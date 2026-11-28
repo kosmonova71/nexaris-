@@ -1806,18 +1806,22 @@ eel_labeled_image_get_fill (const EelLabeledImage *labeled_image)
     return labeled_image->details->fill;
 }
 
-/* GTK4: GtkToggleButton/GtkCheckButton are GtkButton subclasses and
- * gtk_button_set_child() is the single child setter for all of them.
- * (GtkRadioButton does not exist in GTK4; the radio-button convenience
- * constructors below are based on GtkCheckButton, which supports
- * exclusive groups via gtk_check_button_set_group().) */
+/* GTK4: GtkToggleButton/GtkCheckButton are GtkWidget subclasses but are
+ * NOT GtkButtons — gtk_button_set_child() rejects them.  Each family
+ * exposes its own child mechanism: GtkButton/GtkCheckButton have
+ * dedicated setters; GtkToggleButton only has the "child" property. */
 static void
 labeled_image_set_button_child (GtkWidget *button,
                                 GtkWidget *child)
 {
-    g_return_if_fail (GTK_IS_BUTTON (button));
-
-    gtk_button_set_child (GTK_BUTTON (button), child);
+    if (GTK_IS_BUTTON (button))
+        gtk_button_set_child (GTK_BUTTON (button), child);
+    else if (GTK_IS_CHECK_BUTTON (button))
+        gtk_check_button_set_child (GTK_CHECK_BUTTON (button), child);
+    else if (GTK_IS_TOGGLE_BUTTON (button))
+        g_object_set (button, "child", child, NULL);
+    else
+        gtk_widget_set_parent (child, button);
 }
 
 static void

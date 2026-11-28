@@ -310,6 +310,10 @@ caja_compat_container_add (gpointer container, gpointer child)
         gtk_box_append (GTK_BOX (container), cchild);
     else if (GTK_IS_BUTTON (container))
         gtk_button_set_child (GTK_BUTTON (container), cchild);
+    else if (GTK_IS_CHECK_BUTTON (container))
+        gtk_check_button_set_child (GTK_CHECK_BUTTON (container), cchild);
+    else if (GTK_IS_TOGGLE_BUTTON (container))
+        g_object_set (container, "child", cchild, NULL);
     else if (GTK_IS_SCROLLED_WINDOW (container))
         gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (container), cchild);
     else if (GTK_IS_VIEWPORT (container))
@@ -739,6 +743,44 @@ caja_compat_container_foreach (GtkWidget *container,
 #define GTK_BIN(widget) ((widget))
 #endif
 
+/* GTK4: GtkToggleButton and GtkCheckButton are NOT GtkButton
+ * subclasses — the gtk_button_* setters reject them.  All three
+ * button families expose a "child" property; GtkButton/GtkCheckButton
+ * additionally have dedicated setters. */
+static inline void
+caja_compat_button_set_child (gpointer button, gpointer child)
+{
+    GtkWidget *bw = GTK_WIDGET (button);
+    GtkWidget *cw = GTK_WIDGET (child);
+
+    if (GTK_IS_BUTTON (bw))
+        gtk_button_set_child (GTK_BUTTON (bw), cw);
+    else if (GTK_IS_CHECK_BUTTON (bw))
+        gtk_check_button_set_child (GTK_CHECK_BUTTON (bw), cw);
+    else if (GTK_IS_TOGGLE_BUTTON (bw))
+        g_object_set (bw, "child", cw, NULL);
+    else
+        gtk_widget_set_parent (cw, bw);
+}
+
+static inline GtkWidget *
+caja_compat_button_get_child (gpointer button)
+{
+    GtkWidget *bw = GTK_WIDGET (button);
+
+    if (GTK_IS_BUTTON (bw))
+        return gtk_button_get_child (GTK_BUTTON (bw));
+    if (GTK_IS_CHECK_BUTTON (bw))
+        return gtk_check_button_get_child (GTK_CHECK_BUTTON (bw));
+    if (GTK_IS_TOGGLE_BUTTON (bw))
+    {
+        GtkWidget *child = NULL;
+        g_object_get (bw, "child", &child, NULL);
+        return child;
+    }
+    return gtk_widget_get_first_child (bw);
+}
+
 static inline GtkWidget *
 caja_compat_bin_get_child (gpointer bin)
 {
@@ -746,8 +788,10 @@ caja_compat_bin_get_child (gpointer bin)
     if (widget == NULL)
         return NULL;
 
-    if (GTK_IS_BUTTON (widget))
-        return gtk_button_get_child (GTK_BUTTON (widget));
+    /* GtkToggleButton is a GtkButton subclass in GTK4; GtkCheckButton is
+     * a sibling — cover both. */
+    if (GTK_IS_BUTTON (widget) || GTK_IS_CHECK_BUTTON (widget))
+        return caja_compat_button_get_child (widget);
     if (GTK_IS_FRAME (widget))
         return gtk_frame_get_child (GTK_FRAME (widget));
     if (GTK_IS_EXPANDER (widget))
@@ -946,9 +990,47 @@ caja_compat_image_new_from_surface (cairo_surface_t *surface)
 
 #define gtk_image_new_from_surface caja_compat_image_new_from_surface
 
-/* gtk_button_set_image() -> gtk_button_set_child(). */
+/* gtk_button_set_image() -> child setter (dispatched: GtkCheckButton/
+ * GtkToggleButton are not GtkButtons in GTK4). */
 #define gtk_button_set_image(button, image) \
-    gtk_button_set_child (GTK_BUTTON (button), (image))
+    caja_compat_button_set_child ((button), (image))
+
+/* gtk_button_set_child()/get_child() on GtkToggleButton/GtkCheckButton
+ * fail GTK_IS_BUTTON checks; route through the dispatcher. */
+#define gtk_button_set_child(button, child) \
+    caja_compat_button_set_child ((button), (child))
+#define gtk_button_get_child(button) \
+    caja_compat_button_get_child ((button))
+
+/* gtk_button_set_label()/get_label()/set_use_underline() are GtkButton
+ * APIs that reject toggle/check buttons; all three families expose the
+ * same-named properties, so set them generically. */
+static inline void
+caja_compat_button_set_label (gpointer button, const gchar *label)
+{
+    g_object_set (button, "label", label, NULL);
+}
+
+static inline gchar *
+caja_compat_button_get_label (gpointer button)
+{
+    gchar *label = NULL;
+    g_object_get (button, "label", &label, NULL);
+    return label;
+}
+
+static inline void
+caja_compat_button_set_use_underline (gpointer button, gboolean use_underline)
+{
+    g_object_set (button, "use-underline", use_underline, NULL);
+}
+
+#define gtk_button_set_label(button, label) \
+    caja_compat_button_set_label ((button), (label))
+#define gtk_button_get_label(button) \
+    caja_compat_button_get_label ((button))
+#define gtk_button_set_use_underline(button, use_underline) \
+    caja_compat_button_set_use_underline ((button), (use_underline))
 
 /* GtkButtonBox was removed; treat as a plain widget and ignore the
  * secondary-child flag. */
@@ -2458,6 +2540,39 @@ caja_compat_toggle_button_set_mode (gpointer toggle_button, gboolean draw_as_rad
 }
 #define gtk_toggle_button_set_mode caja_compat_toggle_button_set_mode
 
+/* GTK4: GtkCheckButton is NOT a GtkToggleButton (both derive from
+ * GtkWidget/GtkButton respectively as siblings), yet legacy code uses
+ * gtk_toggle_button_{get,set}_active on check buttons.  Dispatch on
+ * the runtime type so both work. */
+static inline void
+caja_compat_toggle_button_set_active (gpointer button, gboolean is_active)
+{
+    if (GTK_IS_CHECK_BUTTON (button))
+        gtk_check_button_set_active (GTK_CHECK_BUTTON (button), is_active);
+    else
+        gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (button), is_active);
+}
+
+static inline gboolean
+caja_compat_toggle_button_get_active (gpointer button)
+{
+    if (GTK_IS_CHECK_BUTTON (button))
+        return gtk_check_button_get_active (GTK_CHECK_BUTTON (button));
+    return gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (button));
+}
+
+#define gtk_toggle_button_set_active(button, is_active) \
+    caja_compat_toggle_button_set_active ((button), (is_active))
+#define gtk_toggle_button_get_active(button) \
+    caja_compat_toggle_button_get_active ((button))
+
+/* GTK_TOGGLE_BUTTON() is a checked cast that spams "invalid cast"
+ * criticals when legacy code applies it to GtkCheckButtons.  The
+ * compat shims above dispatch on the runtime type anyway, so a plain
+ * cast is sufficient and quiet. */
+#undef GTK_TOGGLE_BUTTON
+#define GTK_TOGGLE_BUTTON(widget) ((GtkToggleButton *) (widget))
+
 static inline GtkWidget *
 caja_compat_radio_button_new_with_label (const gchar *label)
 {
@@ -2709,7 +2824,16 @@ caja_compat_image_set_from_surface (GtkImage *image, cairo_surface_t *surface)
 {
     GtkWidget *new_image = caja_compat_image_new_from_surface (surface);
     if (new_image != NULL)
-        gtk_image_set_from_paintable (image, GDK_PAINTABLE (new_image));
+    {
+        GdkPaintable *paintable = gtk_image_get_paintable (GTK_IMAGE (new_image));
+        if (paintable != NULL)
+        {
+            g_object_ref (paintable);
+            gtk_image_set_from_paintable (image, paintable);
+            g_object_unref (paintable);
+        }
+        g_object_unref (new_image);
+    }
 }
 #define gtk_image_set_from_surface caja_compat_image_set_from_surface
 
