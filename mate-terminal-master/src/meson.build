@@ -68,12 +68,14 @@ sources = [
   version_h,
 ]
 
+skey_link = []
 if build_skey
   subdir('skey')
   sources += [
     'skey-popup.c',
     'skey-popup.h',
   ]
+  skey_link = [libskey]
 endif
 
 schemas_data = configuration_data()
@@ -121,9 +123,7 @@ executable('mate-terminal',
     include_directories('..'),
     ],
   dependencies : term_deps,
-  link_with : [
-    libskey,
-    ],
+  link_with : skey_link,
   c_args : cargs,
   install: true,
 )
