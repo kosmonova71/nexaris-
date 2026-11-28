@@ -470,6 +470,16 @@ stubbed drawing paths, not memory errors.
 Beyond that, the known stubbed areas (event signals, DnD, GtkMenu
 widgets) still need the real port.
 
+GTK4 button-hierarchy fix (this pass): `GtkCheckButton` is NOT a
+`GtkToggleButton`/`GtkButton` in GTK4 (siblings under `GtkWidget`), so
+all `gtk_button_*`/`gtk_toggle_button_*` calls on check buttons failed
+silently — every `EelLabeledImageCheckButton` (emblems, permissions)
+and the open-with "remember" checkbox rendered as identical empty
+widgets. Compat shims now dispatch child/label/active setters across
+all three button families; verified via widget-tree dump (each check
+button now contains its `EelLabeledImage` child, zero invalid-cast
+criticals).
+
 Runtime fixes made during verification:
 - `eel-accessibility.c`: label/widget relation setup was a no-op-able
   GTK3-ism; made it a no-op (GTK4 manages those relations itself) —
