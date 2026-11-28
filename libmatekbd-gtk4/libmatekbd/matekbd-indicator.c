@@ -860,7 +860,10 @@ matekbd_indicator_global_init (void)
 {
 	XklConfigRec *xklrec = xkl_config_rec_new ();
 
-	globals.engine = xkl_engine_get_instance(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()));
+#ifdef GDK_WINDOWING_X11
+	if (GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
+		globals.engine = xkl_engine_get_instance (gdk_x11_display_get_xdisplay (gdk_display_get_default ()));
+#endif
 
 	if (globals.engine == NULL)
 	{

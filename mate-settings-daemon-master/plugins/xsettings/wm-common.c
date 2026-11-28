@@ -14,8 +14,8 @@ static Window wm_window = None;
 static char *
 wm_common_get_window_manager_property (Atom atom)
 {
-  Atom utf8_string, type;
   GdkDisplay *display;
+  Atom utf8_string, type;
   int result;
   char *retval;
   int format;
@@ -26,9 +26,12 @@ wm_common_get_window_manager_property (Atom atom)
   if (wm_window == None)
     return NULL;
 
-  utf8_string = gdk_x11_get_xatom_by_name ("UTF8_STRING");
-
   display = gdk_display_get_default ();
+
+  if (!GDK_IS_X11_DISPLAY (display))
+    return NULL;
+
+  utf8_string = gdk_x11_get_xatom_by_name_for_display (display, "UTF8_STRING");
 
   gdk_x11_display_error_trap_push (display);
 
@@ -61,8 +64,14 @@ wm_common_get_window_manager_property (Atom atom)
 char*
 wm_common_get_current_window_manager (void)
 {
-  Atom atom = gdk_x11_get_xatom_by_name ("_NET_WM_NAME");
+  Atom atom;
   char *result;
+  GdkDisplay *display = gdk_display_get_default ();
+
+  if (!GDK_IS_X11_DISPLAY (display))
+    atom = None;
+  else
+    atom = gdk_x11_get_xatom_by_name_for_display (display, "_NET_WM_NAME");
 
   result = wm_common_get_window_manager_property (atom);
   if (result)
@@ -83,8 +92,14 @@ update_wm_window (void)
 
   display = gdk_display_get_default ();
 
-  XGetWindowProperty (GDK_DISPLAY_XDISPLAY (display), GDK_ROOT_WINDOW (),
-		      gdk_x11_get_xatom_by_name ("_NET_SUPPORTING_WM_CHECK"),
+  if (!GDK_IS_X11_DISPLAY (display))
+    {
+      wm_window = None;
+      return;
+    }
+
+  XGetWindowProperty (GDK_DISPLAY_XDISPLAY (display), gdk_x11_display_get_xrootwindow (display),
+		      gdk_x11_get_xatom_by_name_for_display (display, "_NET_SUPPORTING_WM_CHECK"),
 		      0, G_MAXLONG, False, XA_WINDOW, &type, &format,
 		      &nitems, &bytes_after, (guchar **) &xwindow);
 

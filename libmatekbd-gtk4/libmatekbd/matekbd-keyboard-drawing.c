@@ -20,7 +20,6 @@
 #include <config.h>
 #include <gtk/gtk.h>
 #include <gdk/x11/gdkx.h>
-#include <gdk/x11/gdkx.h>
 #include <X11/Xlib.h>
 #include <X11/XKBlib.h>
 #include <X11/extensions/XKBgeom.h>
@@ -2419,22 +2418,22 @@ matekbd_keyboard_drawing_init (MatekbdKeyboardDrawing * drawing)
 		}
 	}
 #endif
-	if (drawing->display == NULL)
-		drawing->display = GDK_DISPLAY_XDISPLAY(gdk_display_get_default());
+#ifdef GDK_WINDOWING_X11
+	if (GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
+		if (drawing->display == NULL)
+			drawing->display = gdk_x11_display_get_xdisplay (gdk_display_get_default ());
 
-	printf ("dpy: %p\n", (void *) drawing->display);
-
-	if (!XkbQueryExtension
-	    (drawing->display, &opcode, &drawing->xkb_event_type, &error,
-	     &major, &minor))
-		g_critical
-		    ("XkbQueryExtension failed! Stuff probably won't work.");
-
-	printf ("evt/error/major/minor: %d/%d/%d/%d\n",
-		drawing->xkb_event_type, error, major, minor);
+		if (drawing->display != NULL &&
+		    !XkbQueryExtension
+		    (drawing->display, &opcode, &drawing->xkb_event_type, &error,
+		     &major, &minor))
+			g_critical
+			    ("XkbQueryExtension failed! Stuff probably won't work.");
+	}
+#endif
 
 #ifdef GDK_WINDOWING_X11
-	if (drawing->display == xkb_evt_display && xkb_evt_base == 0) {
+	if (xkb_evt_display != NULL && drawing->display == xkb_evt_display && xkb_evt_base == 0) {
 		xkb_evt_base = drawing->xkb_event_type;
 		g_atomic_int_set (&xkb_evt_running, TRUE);
 		if (xkb_evt_thread == NULL)
@@ -2972,7 +2971,12 @@ matekbd_keyboard_drawing_new_dialog (gint group, gchar * group_name)
 	XklConfigRec *xkl_data;
 	GdkRectangle *rect;
 	char title[128] = "";
-	XklEngine* engine = xkl_engine_get_instance(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()));
+	XklEngine* engine = NULL;
+
+#ifdef GDK_WINDOWING_X11
+	if (GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
+		engine = xkl_engine_get_instance (gdk_x11_display_get_xdisplay (gdk_display_get_default ()));
+#endif
 
 	/* GtkDialog was removed in GTK4; build the dialog in code. */
 	dialog = gtk_window_new ();
@@ -3000,7 +3004,7 @@ matekbd_keyboard_drawing_new_dialog (gint group, gchar * group_name)
 						 (kbdraw), pGroupsLevels);
 
 	xkl_data = xkl_config_rec_new ();
-	if (xkl_config_rec_get_from_server (xkl_data, engine)) {
+	if (engine != NULL && xkl_config_rec_get_from_server (xkl_data, engine)) {
 		int num_layouts = g_strv_length (xkl_data->layouts);
 		int num_variants = g_strv_length (xkl_data->variants);
 		if (group >= 0 && group < num_layouts

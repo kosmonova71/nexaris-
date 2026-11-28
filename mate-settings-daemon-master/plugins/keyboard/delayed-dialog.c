@@ -49,8 +49,16 @@ msd_delayed_show_dialog (GtkWidget *dialog)
 {
 #ifdef GDK_WINDOWING_X11
         GdkDisplay *display = gtk_widget_get_display (dialog);
-        Display *xdisplay = GDK_DISPLAY_XDISPLAY (display);
+        Display *xdisplay;
         Atom selection_atom;
+
+        if (!GDK_IS_X11_DISPLAY (display))
+        {
+                gtk_widget_show (dialog);
+                return;
+        }
+
+        xdisplay = gdk_x11_display_get_xdisplay (display);
 
         /* GTK4 only supports a single X screen, so the window manager
          * selection is always WM_S0.
@@ -109,8 +117,16 @@ wm_selection_check (gpointer data G_GNUC_UNUSED)
         if (dialogs != NULL) {
                 GtkWidget *dialog = dialogs->data;
                 GdkDisplay *display = gtk_widget_get_display (dialog);
-                Display *xdisplay = GDK_DISPLAY_XDISPLAY (display);
+                Display *xdisplay;
                 Atom selection_atom;
+
+                if (!GDK_IS_X11_DISPLAY (display))
+                {
+                        show_all_pending_dialogs ();
+                        return G_SOURCE_REMOVE;
+                }
+
+                xdisplay = gdk_x11_display_get_xdisplay (display);
 
                 selection_atom = XInternAtom (xdisplay, "WM_S0", True);
                 if (selection_atom &&
