@@ -97,10 +97,15 @@ esac
 [[ "$PREFIX" == /* ]] || fail "Installation prefix must be an absolute path"
 
 if [[ "$DRY_RUN" != true ]] && [[ "$(id -u)" -ne 0 ]]; then
-    if ! command -v sudo >/dev/null 2>&1; then
+    # Allow unprivileged staged installs into a user-writable prefix.
+    if [[ -d "$(dirname -- "$PREFIX")" || "$PREFIX" == /* ]] &&
+       [[ -w "$(dirname -- "$PREFIX")" ]]; then
+        :
+    elif ! command -v sudo >/dev/null 2>&1; then
         fail "Installing outside a user prefix requires root; install sudo or use sudo directly"
+    else
+        exec sudo "$0" "$@"
     fi
-    exec sudo "$0" "$@"
 fi
 
 require_command() {
@@ -159,7 +164,7 @@ meson_options() {
                 -Dhelp=disabled
                 -Dintrospection=disabled
                 -Denable-deprecation-flags=true
-                -Denable-compile-warnings=yes
+                -Dcompile-warnings=yes
                 -Denable-debug=disabled
                 -Denable-x11=enabled
                 -Denable-wayland=auto
@@ -255,8 +260,16 @@ build_project() {
 }
 
 # Keep shared-library lookups usable by Python-based install scripts.
-export LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH="$PREFIX/lib64:$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PREFIX/lib64/pkgconfig:$PREFIX/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+# Vendored dependency packages unpacked under local-rpms/ (e.g. libsoup3
+# -devel, wayfire) must be visible to meson/pkg-config during builds.
+if [[ -d "$SCRIPT_DIR/local-rpms/usr/lib64/pkgconfig" ]]; then
+    export PKG_CONFIG_PATH="$SCRIPT_DIR/local-rpms/usr/lib64/pkgconfig:$SCRIPT_DIR/local-rpms/usr/lib/pkgconfig:$SCRIPT_DIR/local-rpms/usr/share/pkgconfig:$PKG_CONFIG_PATH"
+fi
+if [[ -d "$SCRIPT_DIR/local-tools/lib64/pkgconfig" ]]; then
+    export PKG_CONFIG_PATH="$SCRIPT_DIR/local-tools/lib64/pkgconfig:$SCRIPT_DIR/local-tools/share/pkgconfig:$PKG_CONFIG_PATH"
+fi
 
 log "Installing build tools and MATE dependencies with dnf"
 # shellcheck disable=SC2206
@@ -305,15 +318,19 @@ packages=(
     xorg-x11-proto-devel
 )
 
-if [[ "$DRY_RUN" == true ]]; then
-    printf '  dnf install -y %s\n' "${packages[*]}"
+if [[ "$(id -u)" -eq 0 ]]; then
+    if [[ "$DRY_RUN" == true ]]; then
+        printf '  dnf install -y %s\n' "${packages[*]}"
+    else
+        run dnf install -y "${packages[@]}"
+    fi
 else
-    run dnf install -y "${packages[@]}"
-    require_command meson
-    require_command ninja
-    require_command make
-    require_command pkg-config
+    log "Skipping dnf dependency install (not root); using existing system packages"
 fi
+require_command meson
+require_command ninja
+require_command make
+require_command pkg-config
 
 # Components are ordered by dependency. GTK4-specific forks are used where the
 # classic source tree has not yet been ported.

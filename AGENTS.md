@@ -226,7 +226,7 @@ Component directories at the repo root (verified status in
 ### Supporting Libraries (GTK4 forks in-tree)
 
 - `libwnck-gtk4` — real port, `libwnck-4.so` (own git repo)
-- `libmateweather-gtk4` — compile-only stub, NOT functional
+- `libmateweather-gtk4` — real upstream port; weather widgets still on GTK4 deprecated API
 - `libmatekbd-gtk4` — GTK4 fork (system `libmatekbd-devel` used by install.sh)
 - `mate-menus` — GTK4 links (own git repo)
 

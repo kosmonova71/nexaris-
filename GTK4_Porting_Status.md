@@ -16,8 +16,9 @@
 - **marco GTK4 does not build**: the WM core compiles, but `src/ui/` is
   mid-port. The frame layer (`frames.c`, `ui.c`) is an architectural port,
   not a mechanical one — see below.
-- **libmateweather-gtk4 is a compile-only stub**: it lets the clock applet
-  link, but weather features are non-functional. It is NOT a real port.
+- **libmateweather-gtk4 is a real port**: upstream sources vendored,
+  builds and links; weather fetch + location/timezone widgets verified
+  working (widgets still use GTK4's deprecated widget API — see below).
 
 ## Verified Build Status
 
@@ -29,7 +30,7 @@
 | libwnck-gtk4 | ✅ links | `libwnck-4.so` real port |
 | mate-menus | ✅ links | |
 | marco | ❌ fails | `src/ui/` GTK3-only remnants |
-| libmateweather-gtk4 | ⚠️ stub | compile/link only, no functionality |
+| libmateweather-gtk4 | ✅ links | real upstream port; widgets on deprecated GTK4 API |
 
 ## mate-panel — ported in this pass
 
@@ -62,12 +63,33 @@
   macro in clock-sunpos.c, cairo signedness in window-list.c.
 - Removed dead GTK3-only functions/variables and fixed const-correctness,
   unused-result, and missing-prototype warnings.
-- Remaining ~400 warnings are all deprecated-API notices needing real
-  ports: `GtkTreeView`/`GtkListStore`/`GtkComboBox` → `GtkListView`/
-  `GListStore`/`GtkDropDown` (run dialog, ditem editor, add-to, clock
-  prefs, workspace-switcher pager), `GtkStyleContext` queries,
-  `GtkMessageDialog` → `GtkAlertDialog`, and `gdk_x11_*` calls that are
-  legitimately needed while X11 support exists.
+- **Deprecation cleanup complete**: full `meson compile -C builddir_gtk4`
+  rebuild with `-Denable-deprecation-flags=true` now produces **zero**
+  deprecation warnings and zero warnings overall (was ~493 at the start
+  of the cleanup). Real ports done:
+  - `GtkTreeView`/`GtkListStore`/`GtkTreeModelFilter` → `GtkListView` +
+    `GListStore` + `GtkFilterListModel`/`GtkCustomFilter` +
+    `GtkSignalListItemFactory` rows (clock cities list, run-dialog
+    program list, add-to-panel applet/application lists).
+  - `GtkComboBox`/`GtkComboBoxText` → `GtkDropDown` + `GListStore`
+    (clock prefs, properties dialog, ditem editor) and a
+    `GtkEntry` + history `GtkPopover`/`GtkListView` for the run dialog.
+  - `GtkEntryCompletion` (fully removed from GTK4) → small inline
+    completer in panel-run-dialog.c driven by the existing
+    `completion_items` list.
+  - `GtkFileChooserNative`/`GtkFileChooser` → `GtkFileDialog` async
+    (ditem editor, properties dialog, run dialog).
+  - `GtkMessageDialog`/`GtkDialog` → `PanelDialog`/`PanelMessageDialog`
+    helpers in libpanel-util (core) and new `mate_panel_dialog_*` helpers
+    in libmate-panel-applet (applets: fish, wncklet, clock).
+  - `GtkCellRenderer*` columns → custom list-item factory rows;
+    accel column rendered via `gtk_accelerator_get_label()`.
+  - `gdk_x11_*`, pixbuf→texture/cairo, and unreplaceable style-context
+    queries wrapped in `libmate-panel-applet/mate-panel-compat.h`
+    (`panel_*` wrappers, deprecation warnings suppressed locally).
+  - Hierarchical add-to-panel tree flattened to a single-level list
+    with depth indentation (expand/collapse UI dropped; all add/drag/
+    search behavior preserved).
 
 **Blocked on**: a GTK4-capable `libxfce4windowing` (xfce git master; not
 in any released tarball yet). Until then the wncklet Wayland backend
@@ -112,14 +134,45 @@ This is a rewrite of ~2000 of frames.c's 3111 lines plus new plumbing
 through `ui.c`, `ui.h`, and `display.c`. It is the single largest
 remaining piece of the whole migration and needs a dedicated effort.
 
-## libmateweather — stub, not a port
+## libmateweather — real GTK4 port (was a stub)
 
-`libmateweather-gtk4/stub.c` provides compile-only no-op implementations
-so `clock-applet` links. **Weather features (location entry, timezone
-menu, conditions) are dead code at runtime.** The stub logs a warning on
-load. A real port requires porting `location-entry`/`timezone-menu`
-widgets off GTK3 (`GtkTreeModel`/`GtkEntryCompletion`) — deferred.
-Clock time/date/timezone functionality is unaffected.
+`libmateweather-gtk4` now builds the **real upstream library**
+(vendored from `mate-desktop/libmateweather` into `src/` + `data/`),
+replacing the compile-only `stub.c` (deleted). Meson build generates
+`mateweather-enum-types.{c,h}` via glib-mkenums and `Locations.xml`
+via `xmllint --noblanks --dtdvalid` (English/C locale only — the
+per-locale `Locations.<lang>.xml` msgfmt variants are not generated
+yet; `po-locations/` was not vendored).
+
+GTK3→GTK4 notes:
+
+- The GTK-facing pieces (`location-entry.c`, `timezone-menu.c`,
+  `mateweather-xml.c`) still use `GtkTreeModel`/`GtkTreeStore`/
+  `GtkComboBox`/`GtkEntryCompletion`/`GtkCellRenderer`, which GTK4
+  continues to ship in `gtk/deprecated/`. They compile and **work**
+  under GTK4 (verified: both widgets instantiate and function on
+  Wayland), but emit ~68 deprecation warnings — a future cleanup
+  should move to `GListModel`/`GtkListView`/`GtkPopover`/`GtkDropDown`.
+- Only mechanical fixes were needed: `gtk_entry_set_text()` →
+  `gtk_editable_set_text()`, `ZONEINFO_DIR`/`GETTEXT_PACKAGE`/
+  `MATELOCALEDIR`/`MATEWEATHER_XML_LOCATION_DIR` moved into a meson-
+  generated `config.h`, `-lm` linked.
+- `mateweather-xml.h` is now installed publicly (upstream does;
+  the stub hadn't).
+- libsoup-3.0 `-devel` files are vendored under `local-rpms/usr/`
+  (headers + .pc + .so symlinks, `Requires.private` stripped since
+  only shared linking is used).
+
+**Verified**: `libmateweather.so` builds warning-free (except the
+deprecated-widget notices), installs headers/lib/data/`.pc` correctly,
+`mateweather_location_new_world()` parses the full Locations.xml
+hierarchy (9 regions → countries → adm1 → cities → stations),
+`weather_info_new()` fetches and parses live METAR data
+(`KJFK` → valid, temp, icon), and `MateWeatherLocationEntry` /
+`MateWeatherTimezoneMenu` instantiate and respond correctly under
+GTK4 on Wayland. Installed to `stage/usr`; the clock applet resolves
+it via `mate-env.sh`. Weather features in the clock applet should
+now be functional — runtime verification in a full session pending.
 
 ## Wayland status
 
@@ -267,6 +320,34 @@ Follow-up fixes this pass:
   (`msd-background-manager-wayland.c`) is decoupled behind a new
   `BUILD_WAYLAND_BG` conditional that is currently false — wallpaper
   on Wayland is provided by wayfire's `wf-background` for now.
+
+### X11/Wayland audit fixes (this pass)
+
+A workspace-wide audit of unguarded X11 usage found the core shell is
+almost entirely behind `GDK_WINDOWING_X11` + `GDK_IS_X11_DISPLAY()`
+guards. Fixed the real leftovers:
+
+- `plugins/xsettings/wm-common.c`: GTK4 compile break — `GDK_ROOT_WINDOW()`
+  and `gdk_x11_get_xatom_by_name()` (removed in GTK4) replaced with
+  `gdk_x11_display_get_xrootwindow()` and
+  `gdk_x11_get_xatom_by_name_for_display()`; added `GDK_IS_X11_DISPLAY()`
+  runtime bail-outs so it is a no-op on Wayland.
+- `plugins/keyboard/delayed-dialog.c`: added missing
+  `GDK_IS_X11_DISPLAY()` checks — previously called
+  `GDK_DISPLAY_XDISPLAY()` on Wayland displays (NULL-deref crash when a
+  delayed dialog appeared).
+- `libmatekbd-gtk4`: `matekbd_indicator_global_init`,
+  `matekbd_status_global_init`, and `matekbd_keyboard_drawing_init` no
+  longer call `GDK_DISPLAY_XDISPLAY()`/`XkbQueryExtension` on non-X11
+  displays (would have segfaulted on Wayland); removed a duplicate
+  `gdkx.h` include and two stray `printf()`s in keyboard-drawing.c.
+  Verified with `gcc -fsyntax-only` (0 errors).
+
+Remaining known X11-only-with-no-fallback areas (by design or dormant):
+panel force-quit stub, keybindings/media-keys/mouse/keyboard settings
+plugins, clipboard (needs ext-data-control-v1), startup notification
+(disabled in libmate-desktop), wncklet window list (needs GTK4
+libxfce4windowing), libwnck itself is X11-only.
 
 ## Wayland runtime test — nested session verified
 
@@ -448,8 +529,10 @@ see its section above.)
    cairo-xlib expose path + X-event routing to frame handlers.
 2. **Wait for GTK4 xfw** before enabling wncklet Wayland; the code is
    ready and the gating is honest.
-3. **Decide libmateweather**: real port (medium) or keep the documented
-   stub and mark clock weather "unavailable on GTK4" in the panel UI.
+3. ~~Decide libmateweather~~ — **done**: real upstream port builds,
+   links, and fetches weather data (see the libmateweather section).
+   Remaining polish: per-locale `Locations.<lang>.xml` generation and
+   moving the widgets off GTK4's deprecated widget API.
 4. **Runtime-verify** the GTK4 panel under X11 with staged libs before
    claiming shell readiness — many GTK4 objects still call
    deprecated-but-present APIs that are libAdapta-theming risks.
