@@ -6,20 +6,29 @@
 4. Do not block the core desktop on optional applications
 5. Users can replace dropped apps with modern GTK4/libAdapta ones today
 
-## Theming & Application Compatibility
+## Source of Truth
 
-## libAdapta Usage
+- **`GTK4_Porting_Status.md`** — verified build/port status per component.
+  Trust it over any other doc; earlier docs overstated readiness.
+- `GTK4_Porting_Plan.md`, `GTK4_Porting_Final_Summary.md`, and
+  `MATE Desktop GTK4 Migration Plan` are **superseded** (kept for history).
+- `install.sh` — builds all components in dependency order (Fedora/dnf).
+- `mate-env.sh` — source to get PATH/PKG_CONFIG_PATH/XDG_* for the staged
+  install in `stage/` + `local-rpms/`.
+- `test-wayland-session.sh` — boots a headless/nested Wayland test session.
+
+## libAdapta & Theming
 
 **libAdapta** (XApp soft-fork of libadwaita, based on 1.5) is the practical way
 to get proper theming for GTK4/libadwaita apps on non-GNOME desktops including MATE.
 
 ### What it is
 
-- Same widgets and default look as libAdwaita
+- Same widgets and default look as libadwaita
 - Adds real theme support: looks for a `libadapta-1.5` directory inside the
   active GTK theme and uses those stylesheets + correct window controls
 - Falls back to the normal Adwaita look if the theme has no libAdapta support
-- Includes a compatibility header so most code can switch between libAdwaita
+- Includes a compatibility header so most code can switch between libadwaita
   and libAdapta with almost no changes
 
 ### Repository
@@ -36,33 +45,32 @@ to get proper theming for GTK4/libadwaita apps on non-GNOME desktops including M
 ### Practical Advice
 
 - For new GTK4 apps aimed at traditional desktops -> prefer linking against libAdapta
-- Existing pure libAdwaita apps still need either the Mint-style patch or a
+- Existing pure libadwaita apps still need either the Mint-style patch or a
   rebuild against libAdapta to theme properly
 - libAdapta does NOT port MATE to GTK4; it only provides theming bridge
 
-## GTK4 Migration Plan Summary
+## GTK4 Migration Plan
 
-## Phase 0 - Preparation (Ongoing)
+### Phase 0 - Preparation (Ongoing)
 
 - Finish GTK3 deprecation cleanup across all components
 - Stabilize experimental Wayland support (Marco/Wayfire path)
 - Audit every component for GDK/X11 usage, custom drawing, libwnck dependence,
   out-of-process applets, theme engine assumptions
-- Decide strategy: full in-place port vs gradual replacement vs hybrid with libAdapta
 - Recruit dedicated developers (current core is very small)
 
-## Phase 1 - Foundation (6-18 months)
+### Phase 1 - Foundation
 
-- Port libmate-desktop first (shared API used everywhere)
+- Port libmate-desktop first (shared API used everywhere) — **done, links under GTK4**
 - Evaluate/replace libwnck dependence for panel applets
 - Establish Meson builds and CI for GTK4
 - Prototype basic session startup
 
-## Phase 2 - Core Shell (highest risk/effort)
+### Phase 2 - Core Shell (highest risk/effort)
 
-- Session manager + settings daemon
-- Marco (X11 first, then Wayland)
-- mate-panel + 6 essential applets only:
+- Session manager + settings daemon — **session-manager links under GTK4**
+- Marco (X11 first, then Wayland) — **GTK4 build currently fails in `src/ui/`**
+- mate-panel + 6 essential applets only (**panel + clock/notification-area/wncklet link**):
   - Main menu
   - Window list / tasklist
   - Workspace switcher
@@ -71,19 +79,19 @@ to get proper theming for GTK4/libadwaita apps on non-GNOME desktops including M
   - Show Desktop
 - Minimal settings UI
 
-## Phase 3 - Key Applications
+### Phase 3 - Key Applications
 
 - Caja (file manager) - large but high value
 - mate-terminal (if resources allow)
 
-## Phase 4 - Integration & Polish
+### Phase 4 - Integration & Polish
 
 - Full libAdapta theming support
 - Packaging for major distros (Debian/Ubuntu, Fedora, Arch, etc.)
 - Dual-stack period (GTK3 core still available while GTK4 matures)
 - Documentation and migration notes for users
 
-## Phase 5 - Transition Period
+### Phase 5 - Transition Period
 
 - Support both GTK3 and GTK4 builds simultaneously
 - Clear migration guide for downstream and applet/theme authors
@@ -92,8 +100,6 @@ to get proper theming for GTK4/libadwaita apps on non-GNOME desktops including M
 ## Commit & Pull Request Guidelines
 
 ### Commit Message Conventions
-
-Based on last 20 commits review:
 
 ```text
 feat:     new feature
@@ -118,7 +124,7 @@ Example commit messages from codebase:
 - [ ] Wayland compatibility considered
 - [ ] Theming compatibility noted (libAdapta)
 - [ ] No API breakage without version bump
-- [ ] Tests pass (`make check`)
+- [ ] Tests pass (`make check` / `meson test`)
 - [ ] NEWS entry added for user-visible changes
 
 ## Testing Guidelines
@@ -126,14 +132,14 @@ Example commit messages from codebase:
 ### Test Frameworks
 
 - **autotools**: `make check` runs autotests
-- **Component-specific**: Each project has its own test suite
+- **meson**: `meson test -C builddir`
 - **NEWS file**: Maintain changelog entries for user-visible changes
 
 ### Running Tests
 
 ```bash
 # From component source directory
-make check  # runs all tests
+make check
 
 # Individual test
 ./tests/test-name
@@ -173,117 +179,61 @@ meson test -C builddir --suite name
 - When porting to GTK4, prefer libAdapta for libadwaita theming
 - Maintain backward compatibility with GTK3 where possible
 - Document all API changes between GTK3 and GTK4
+- Report verified build results in `GTK4_Porting_Status.md`
 
 ## Build, Test, and Development Commands
 
-### Building the Project
-change to dnf
+This workspace targets **Fedora (dnf)**. The supported path is `install.sh`,
+which installs dependencies, builds every component in order with Meson, runs
+tests, and installs into `stage/` or a prefix:
+
 ```bash
-sudo apt install build-essential meson pkg-config \
-    gtk+-3.0-dev devhelp intltool libx11-dev libxinerama-dev \
-    libxrandr-dev libxcursor-dev libxcomposite-dev libxdamage-dev \
-    libxxf86vm-dev libgl1-mesa-dev libgl1-mesa-dev-wayland \
-    libwayland-dev libwayland-cursor-dev libinput-dev \
-    libgtk-3-dev libgirepository1.0-dev libglib2.0-dev \
-    libsoup-2.4-dev libxml2-dev libsoup2.4-dev \
-    libnotify-dev libsecret-1-dev libpolkit-gobject1-dev \
-    libcanberra-dev libasound2-dev libudev-dev
-
-./autogen.sh --prefix=/usr --enable-gtk-doc --enable-introspection
-
-meson setup builddir --prefix=/usr -Dgtk_doc=true -Dintrospection=true
-meson compile -C builddir
-meson install -C builddir
-
-cd /path/to/component-master
-./autogen.sh
-make
-sudo make install
+./install.sh --dry-run          # preview
+./install.sh                    # full build + install to /usr (needs root)
+sudo ./install.sh --prefix=$PWD/stage/usr   # staged install
 ```
 
-### Development Commands (per component)
+Per-component builds use Meson directly:
 
 ```bash
-# Caja example
-cd caja-master
-./autogen.sh --prefix=/usr --enable-deprecation-flags
-make
-sudo make install
-
-# Marco example
-cd marco-master
-./autogen.sh
-make
-sudo make install
-
-# Panel example
 cd mate-panel-master
-./autogen.sh
-make
-sudo make install
+meson setup builddir --prefix=/usr
+meson compile -C builddir
+meson test -C builddir
+meson install -C builddir
 ```
 
-### Testing
-
-```bash
-make check
-
-./test-name
-
-make check  # From component source directory
-```
+Components still on autotools use `./autogen.sh && make && sudo make install`.
+After building, `source ./mate-env.sh` to use the staged install, and
+`./test-wayland-session.sh [--nested]` to smoke-test a Wayland session.
 
 ## Project Structure & Module Organization
 
-The MATE Desktop codebase consists of several core components, each with its own
-GTK4 migration status and priority. The structure is organized as follows:
+Component directories at the repo root (verified status in
+`GTK4_Porting_Status.md`):
 
-## Core Components (priorities from this plan)
+### Core Shell
 
-### Must-Port (Core Shell - priority order)
+1. **libmate-desktop** (`mate-desktop-master`) — shared library; GTK4 links
+2. **mate-session-manager** (`mate-session-manager-master`) — GTK4 links
+3. **mate-settings-daemon** (`mate-settings-daemon-master`) — GTK3
+4. **marco** (`marco-master`) — window manager; GTK4 fails in `src/ui/`
+5. **mate-panel** (`mate-panel-master`) + applets — GTK4 links (panel, clock,
+   notification-area, wncklet); wncklet Wayland backend ported but disabled
+   pending a GTK4-capable `libxfce4windowing`
+6. **Settings UI** — minimal control-center, not yet started
 
-1. **libmate-desktop** - Shared library used everywhere; port first
-   - Dependency: gtk+-3.0, gobject-2.0, glib-2.0, gio-2.0, dconf
-   - Build: meson.build based
-   - Status: GTK3 currently; GTK4 port required for foundation
+### Supporting Libraries (GTK4 forks in-tree)
 
-2. **mate-session-manager** - Session management
-   - Dependency: libstartup-notification-1.0, libsystemd
-   - Build: autotools (autogen.sh) with meson fallback
-   - Critical for session startup
+- `libwnck-gtk4` — real port, `libwnck-4.so` (own git repo)
+- `libmateweather-gtk4` — compile-only stub, NOT functional
+- `libmatekbd-gtk4` — GTK4 fork (system `libmatekbd-devel` used by install.sh)
+- `mate-menus` — GTK4 links (own git repo)
 
-3. **mate-settings-daemon** - Control center backend
-   - Dependency: libxfce4util, libxklavier, libxtst
-   - Handles display settings, input devices, power management
+### Applications
 
-### Core Shell Components
-
-1. **marco** - Window manager
-   - Dependency: gtk+-3.0, gdk-pixbuf-2.0, cairo, libpng
-   - X11 extensions: xrandr, xcomposite, xdamage, xpresent, xinerama
-   - Wayland support experimental (via Wayfire)
-   - Must support X11 first, then Wayland
-
-2. **mate-panel** + 6 essential applets
-   - Main menu applet
-   - Window list / tasklist applet (wncklet)
-   - Workspace switcher applet
-   - Notification area / StatusNotifier applet
-   - Clock applet
-   - Show Desktop applet
-   - Dependency: libmate-desktop, libwnck (under evaluation)
-
-3. **Settings UI** - Minimal control-center stripped
-   - Reduced from full mate-control-center
-
-### Strongly Recommended
-
-1. **Caja** - File manager (desktop icons, trash integration)
-   - Large but high value for desktop integration
-   - GTK4 port significant effort
-
-2. **mate-terminal** - Terminal emulator
-   - If resources allow
+- **caja-master** — file manager, GTK4 port not started
+- **mate-terminal-master** — terminal, GTK4 port not started
 
 ### Out of Scope (Do Not Port)
 
@@ -293,5 +243,3 @@ GTK4 migration status and priority. The structure is organized as follows:
 4. **Engrampa** -> File Roller (archive manager)
 5. **Most mate-utils** -> Modern tools
 6. **Extra applets, media tools, games** -> Replace with existing apps
-
-## Repository Guidelines

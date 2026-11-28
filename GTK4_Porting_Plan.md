@@ -1,5 +1,10 @@
 # MATE Desktop GTK4 Porting Plan
 
+> **⚠️ SUPERSEDED — read `GTK4_Porting_Status.md` for the accurate state.**
+> This plan predates the actual porting work: Phase 1 (libmate-desktop),
+> mate-session-manager, mate-panel, libwnck-gtk4, and mate-menus now all
+> build and link under GTK4. Kept for historical reference only.
+
 ## Executive Summary
 This plan outlines the steps to port MATE Desktop from GTK3 to GTK4, following the 5-phase roadmap from the existing MATE Desktop GTK4 Migration Plan. The foundation library `libmate-desktop` is the first component to be ported.
 

@@ -14,23 +14,35 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 STAGE="$ROOT/stage/usr"
 STAGE_LOCAL="$ROOT/stage/usr/local"
 
-export PATH="$STAGE/bin:$STAGE_LOCAL/bin:$ROOT/local-rpms/usr/bin:$PATH"
-export LD_LIBRARY_PATH="$STAGE/lib64:$STAGE/lib:$STAGE_LOCAL/lib64:$STAGE_LOCAL/lib:$ROOT/local-rpms/usr/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export LIBRARY_PATH="$LD_LIBRARY_PATH"
-export PKG_CONFIG_PATH="$STAGE/lib64/pkgconfig:$STAGE/lib/pkgconfig:$STAGE/share/pkgconfig:$STAGE_LOCAL/lib64/pkgconfig:$STAGE_LOCAL/share/pkgconfig:$ROOT/local-rpms/usr/lib64/pkgconfig:$ROOT/local-rpms/usr/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
-export XDG_DATA_DIRS="$STAGE/share:$STAGE_LOCAL/share:$ROOT/local-rpms/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
-export XDG_CONFIG_DIRS="$STAGE/etc/xdg:$STAGE_LOCAL/etc/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
-export GSETTINGS_SCHEMA_DIR="$STAGE/share/glib-2.0/schemas:$STAGE_LOCAL/share/glib-2.0/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
-export XDG_SESSION_TYPE=wayland
-export XDG_CURRENT_DESKTOP=MATE
+# Common staged paths (PATH, LD_LIBRARY_PATH, PKG_CONFIG_PATH, XDG_*,
+# GSETTINGS_SCHEMA_DIR) — shared with mate-env.sh.
+# shellcheck source=mate-env.sh
+source "$ROOT/mate-env.sh"
+
 # wayfire is unpacked under local-rpms (no system install); point it at the
 # vendored plugin dir and the staged plugin metadata.
 export WAYFIRE_PLUGIN_PATH="$ROOT/local-rpms/usr/lib64/wayfire"
 export WAYFIRE_PLUGIN_XML_PATH="$STAGE/share/wayfire/metadata"
 export WAYFIRE_DEFAULT_CONFIG_BACKEND="$ROOT/local-rpms/usr/lib64/wayfire/libdefault-config-backend.so"
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=MATE
+
+MODE="${1:---headless}"
+
+# --nested re-execs inside cage before TEST_HOME exists, so the outer
+# process doesn't leak a temp dir; the inner run (--headless-inner)
+# creates and cleans up its own.
+if [[ "$MODE" == --nested ]]; then
+    if command -v cage >/dev/null; then
+        exec cage -- "$0" --headless-inner
+    fi
+    echo "WARNING: cage not found; falling back to headless backend" >&2
+    MODE=--headless
+fi
 
 # Private config dir so we don't touch the user's real config.
 TEST_HOME="$(mktemp -d /tmp/mate-wayland-test.XXXXXX)"
+trap 'rm -rf "$TEST_HOME"' EXIT
 export HOME="$TEST_HOME"
 export XDG_CONFIG_HOME="$TEST_HOME/.config"
 export XDG_CACHE_HOME="$TEST_HOME/.cache"
@@ -42,16 +54,9 @@ cp "$STAGE_LOCAL/share/mate-session-manager/wayfire.ini" \
 cp "$ROOT/mate-session-manager-master/builddir_gtk4/wayfire/wayfire.ini" \
    "$XDG_CONFIG_HOME/mate/wayfire/wayfire.ini"
 
-MODE="${1:---headless}"
 case "$MODE" in
     --headless)
         export WLR_BACKENDS=headless WLR_RENDERER=pixman
-        ;;
-    --nested)
-        # run inside cage if available so we get a visible window
-        if command -v cage >/dev/null; then
-            exec cage -- "$0" --headless-inner
-        fi
         ;;
     --headless-inner)
         # nested inside cage: run wayfire as a wayland client of the cage
@@ -68,5 +73,6 @@ echo "Press Ctrl-C to end. Logs: $TEST_HOME/wayfire.log"
 # wayfire's [autostart] session line runs `mate-session; killall wayfire`.
 # Run the compositor under a private session bus; everything it spawns
 # inherits the staged PATH/LD_LIBRARY_PATH above.
-exec dbus-run-session -- wayfire -c "$XDG_CONFIG_HOME/mate/wayfire/wayfire.ini" \
+# Not exec'd so the EXIT trap can clean up TEST_HOME afterwards.
+dbus-run-session -- wayfire -c "$XDG_CONFIG_HOME/mate/wayfire/wayfire.ini" \
     >"$TEST_HOME/wayfire.log" 2>&1

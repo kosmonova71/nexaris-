@@ -1,5 +1,10 @@
 # MATE Desktop GTK4 Migration Plan
 
+> **⚠️ SUPERSEDED — read `GTK4_Porting_Status.md` for the accurate state.**
+> This was an early analysis/planning document (no file extension, chat-dump
+> format). The strategy it recommends (libAdapta bridge + minimal core port)
+> is reflected in AGENTS.md; build status lives in GTK4_Porting_Status.md.
+
 Based on my analysis of the MATE codebase (caja 1.29.1, marco 1.29.1, mate-panel 1.29.2, mate-session-manager, mate-settings-daemon), here is the realistic migration plan.
 
 ---
