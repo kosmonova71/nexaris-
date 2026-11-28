@@ -28,6 +28,7 @@
 #include <config.h>
 
 #include "panel-toplevel.h"
+#include "mate-panel-compat.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -285,41 +286,39 @@ static void panel_toplevel_update_autohide_window (PanelToplevel *toplevel);
 static void
 update_style_classes (PanelToplevel *toplevel)
 {
-	GtkStyleContext *context;
-
-	context = gtk_widget_get_style_context (GTK_WIDGET (toplevel));
+	GtkWidget *widget = GTK_WIDGET (toplevel);
 
 	/*ensure the panel BG can always be themed*/
 	/*Without this gtk3.19/20 cannot set the BG color and resetting the bg to system is not immediately applied*/
-	gtk_style_context_add_class(context,"gnome-panel-menu-bar");
-	gtk_style_context_add_class(context,"mate-panel-menu-bar");
+	gtk_widget_add_css_class(widget,"gnome-panel-menu-bar");
+	gtk_widget_add_css_class(widget,"mate-panel-menu-bar");
 
-	gtk_style_context_remove_class (context, "horizontal");
-	gtk_style_context_remove_class (context, "vertical");
-	gtk_style_context_remove_class (context, "right");
-	gtk_style_context_remove_class (context, "left");
-	gtk_style_context_remove_class (context, "top");
-	gtk_style_context_remove_class (context, "bottom");
+	gtk_widget_remove_css_class (widget, "horizontal");
+	gtk_widget_remove_css_class (widget, "vertical");
+	gtk_widget_remove_css_class (widget, "right");
+	gtk_widget_remove_css_class (widget, "left");
+	gtk_widget_remove_css_class (widget, "top");
+	gtk_widget_remove_css_class (widget, "bottom");
 
 	switch (toplevel->priv->orientation) {
 	case PANEL_ORIENTATION_TOP:
-		gtk_style_context_add_class (context, "horizontal");
-		gtk_style_context_add_class (context, "top");
+		gtk_widget_add_css_class (widget, "horizontal");
+		gtk_widget_add_css_class (widget, "top");
 		break;
 
 	case PANEL_ORIENTATION_LEFT:
-		gtk_style_context_add_class (context, "vertical");
-		gtk_style_context_add_class (context, "left");
+		gtk_widget_add_css_class (widget, "vertical");
+		gtk_widget_add_css_class (widget, "left");
 		break;
 
 	case PANEL_ORIENTATION_BOTTOM:
-		gtk_style_context_add_class (context, "horizontal");
-		gtk_style_context_add_class (context, "bottom");
+		gtk_widget_add_css_class (widget, "horizontal");
+		gtk_widget_add_css_class (widget, "bottom");
 		break;
 
 	case PANEL_ORIENTATION_RIGHT:
-		gtk_style_context_add_class (context, "vertical");
-		gtk_style_context_add_class (context, "right");
+		gtk_widget_add_css_class (widget, "vertical");
+		gtk_widget_add_css_class (widget, "right");
 		break;
 
 	default:
@@ -489,9 +488,9 @@ panel_toplevel_x11_grab (PanelToplevel *toplevel,
 			 gboolean       grab_keyboard)
 {
 	GdkDisplay *display = gtk_widget_get_display (GTK_WIDGET (toplevel));
-	Display    *xdisplay = gdk_x11_display_get_xdisplay (display);
+	Display    *xdisplay = panel_x11_display_get_xdisplay (display);
 	GdkSurface *surface = panel_toplevel_get_surface (toplevel);
-	Window      xid = gdk_x11_surface_get_xid (surface);
+	Window      xid = panel_x11_surface_get_xid (surface);
 
 	XGrabPointer (xdisplay, xid, False,
 		      ButtonPressMask | ButtonReleaseMask | PointerMotionMask |
@@ -507,7 +506,7 @@ static void
 panel_toplevel_x11_ungrab (PanelToplevel *toplevel)
 {
 	GdkDisplay *display = gtk_widget_get_display (GTK_WIDGET (toplevel));
-	Display    *xdisplay = gdk_x11_display_get_xdisplay (display);
+	Display    *xdisplay = panel_x11_display_get_xdisplay (display);
 
 	XUngrabKeyboard (xdisplay, CurrentTime);
 	XUngrabPointer (xdisplay, CurrentTime);
@@ -905,7 +904,7 @@ static gboolean panel_toplevel_warp_pointer_increment(PanelToplevel* toplevel, i
 #ifdef HAVE_X11
 	{
 		GdkDisplay *display = gtk_widget_get_display (GTK_WIDGET (toplevel));
-		Display    *xdisplay = gdk_x11_display_get_xdisplay (display);
+		Display    *xdisplay = panel_x11_display_get_xdisplay (display);
 		int         rx, ry;
 		Window      root_return, child_return;
 		int         root_x, root_y;
@@ -1106,7 +1105,7 @@ panel_toplevel_pointer_root_coords (PanelToplevel *toplevel,
 #ifdef HAVE_X11
 	if (GDK_IS_X11_DISPLAY (gtk_widget_get_display (GTK_WIDGET (toplevel)))) {
 		GdkDisplay *display = gtk_widget_get_display (GTK_WIDGET (toplevel));
-		Display    *xdisplay = gdk_x11_display_get_xdisplay (display);
+		Display    *xdisplay = panel_x11_display_get_xdisplay (display);
 		Window      root_return, child_return;
 		int         rx, ry;
 		unsigned int mask;
@@ -1367,13 +1366,11 @@ static void panel_toplevel_update_buttons_showing(PanelToplevel* toplevel)
 static void panel_toplevel_update_hide_buttons_size (GtkWidget *button, int panel_size)
 {
 	GtkCssProvider *css_provider;
-	GtkStyleContext *context;
 	GtkWidget *arrow;
 	GtkSettings *settings;
 	gchar *gtk_theme_name = NULL;
 
-	context = gtk_widget_get_style_context (button);
-	gtk_style_context_add_class (context, "panel-button");
+	gtk_widget_add_css_class (button, "panel-button");
 
 	css_provider = gtk_css_provider_new ();
 	g_free (gtk_theme_name);
@@ -1393,7 +1390,9 @@ static void panel_toplevel_update_hide_buttons_size (GtkWidget *button, int pane
 	 * and so this approach is not viable. */
 	gtk_css_provider_load_from_string (css_provider, ".panel-button {min-height: 13px; min-width: 13px; padding: 0px;}");
 
-	gtk_style_context_add_provider (context, GTK_STYLE_PROVIDER (css_provider), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+	gtk_style_context_add_provider_for_display (gtk_widget_get_display (button),
+						    GTK_STYLE_PROVIDER (css_provider),
+						    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 
 	/* get arrow image */
 	arrow = gtk_widget_get_first_child (button);
@@ -1490,7 +1489,7 @@ static gboolean panel_toplevel_contains_pointer(PanelToplevel* toplevel)
 #ifdef HAVE_X11
 	if (GDK_IS_X11_DISPLAY (gtk_widget_get_display (widget))) {
 		GdkDisplay *display = gtk_widget_get_display (widget);
-		Display    *xdisplay = gdk_x11_display_get_xdisplay (display);
+		Display    *xdisplay = panel_x11_display_get_xdisplay (display);
 		Window      root_return, child_return;
 		int         rx, ry;
 		unsigned int mask;
@@ -1805,11 +1804,11 @@ static void panel_toplevel_update_description(PanelToplevel* toplevel)
 
 static void panel_toplevel_update_attached_position(PanelToplevel* toplevel, gboolean hidden, int* x, int* y, int* w, int* h)
 {
-	GtkAllocation     attach_allocation;
 	PanelOrientation  attach_orientation;
 	GdkRectangle      toplevel_box;
 	GdkRectangle      parent_box;
 	GdkRectangle      attach_box;
+	graphene_rect_t   attach_bounds;
 	int               x_origin = 0, y_origin = 0;
 	GdkRectangle      monitor_geom;
 
@@ -1817,11 +1816,22 @@ static void panel_toplevel_update_attached_position(PanelToplevel* toplevel, gbo
 	    !gtk_widget_get_realized (toplevel->priv->attach_widget))
 		return;
 
-	gtk_widget_get_allocation (GTK_WIDGET (toplevel->priv->attach_widget), &attach_allocation);
+	if (gtk_widget_compute_bounds (GTK_WIDGET (toplevel->priv->attach_widget),
+				       GTK_WIDGET (toplevel->priv->attach_toplevel),
+				       &attach_bounds)) {
+		attach_box.x = attach_bounds.origin.x;
+		attach_box.y = attach_bounds.origin.y;
+		attach_box.width = attach_bounds.size.width;
+		attach_box.height = attach_bounds.size.height;
+	} else {
+		attach_box.x = -1;
+		attach_box.y = -1;
+		attach_box.width = 0;
+		attach_box.height = 0;
+	}
 
 	toplevel_box = toplevel->priv->geometry;
 	parent_box   = toplevel->priv->attach_toplevel->priv->geometry;
-	attach_box   = attach_allocation;
 
 	if (attach_box.x != -1) {
 		/* GTK4 surfaces have no public origin; use the attach widget's
@@ -2024,7 +2034,6 @@ panel_toplevel_update_hidden_position (PanelToplevel *toplevel,
 	int width, height;
 	int min_hide_size;
 	GdkRectangle monitor_geom;
-	GtkAllocation hide_allocation;
 
 	g_assert (x != NULL && y != NULL);
 
@@ -2048,24 +2057,16 @@ panel_toplevel_update_hidden_position (PanelToplevel *toplevel,
 
 	switch (toplevel->priv->state) {
 	case PANEL_STATE_HIDDEN_UP:
-		gtk_widget_get_allocation (toplevel->priv->hide_button_bottom,
-					   &hide_allocation);
-		*y = - (height - MAX (hide_allocation.height, min_hide_size));
+		*y = - (height - MAX (gtk_widget_get_height (toplevel->priv->hide_button_bottom), min_hide_size));
 		break;
 	case PANEL_STATE_HIDDEN_DOWN:
-		gtk_widget_get_allocation (toplevel->priv->hide_button_top,
-					   &hide_allocation);
-		*y = monitor_geom.height - MAX (hide_allocation.height, min_hide_size);
+		*y = monitor_geom.height - MAX (gtk_widget_get_height (toplevel->priv->hide_button_top), min_hide_size);
 		break;
 	case PANEL_STATE_HIDDEN_LEFT:
-		gtk_widget_get_allocation (toplevel->priv->hide_button_right,
-					   &hide_allocation);
-		*x = - (width - MAX (hide_allocation.width, min_hide_size));
+		*x = - (width - MAX (gtk_widget_get_width (toplevel->priv->hide_button_right), min_hide_size));
 		break;
 	case PANEL_STATE_HIDDEN_RIGHT:
-		gtk_widget_get_allocation (toplevel->priv->hide_button_left,
-					   &hide_allocation);
-		*x = monitor_geom.width - MAX (hide_allocation.width, min_hide_size);
+		*x = monitor_geom.width - MAX (gtk_widget_get_width (toplevel->priv->hide_button_left), min_hide_size);
 		break;
 	default:
 		g_assert_not_reached ();
@@ -2353,8 +2354,8 @@ panel_toplevel_update_position (PanelToplevel *toplevel)
 		GtkBorder        padding;
 		int              max_size;
 
-		context = gtk_widget_get_style_context (GTK_WIDGET (toplevel->priv->inner_frame));
-		gtk_style_context_get_padding (context, &padding);
+		context = panel_widget_get_style_context (GTK_WIDGET (toplevel->priv->inner_frame));
+		panel_style_context_get_padding (context, &padding);
 		geometry = &toplevel->priv->geometry;
 
 		if (x <= padding.left && x > 0 &&
@@ -2398,14 +2399,14 @@ calculate_minimum_height (GtkWidget        *widget,
 	int               descent;
 	int               thickness;
 
-	style_context = gtk_widget_get_style_context (widget);
+	style_context = panel_widget_get_style_context (widget);
 	font_desc = pango_font_description_new ();
 
 	pango_context = gtk_widget_get_pango_context (widget);
 	metrics = pango_context_get_metrics (pango_context,
 					     font_desc,
 					     pango_context_get_language (pango_context));
-	gtk_style_context_get_padding (style_context, &padding);
+	panel_style_context_get_padding (style_context, &padding);
 
 	ascent  = pango_font_metrics_get_ascent  (metrics);
 	descent = pango_font_metrics_get_descent (metrics);
@@ -2524,8 +2525,8 @@ panel_toplevel_update_size (PanelToplevel  *toplevel,
 		return;
 
 	widget = GTK_WIDGET (toplevel);
-	context = gtk_widget_get_style_context (widget);
-	gtk_style_context_get_padding (context, &padding);
+	context = panel_widget_get_style_context (widget);
+	panel_style_context_get_padding (context, &padding);
 
 	panel_toplevel_get_monitor_geometry (toplevel, &monitor_geom);
 
@@ -3059,8 +3060,8 @@ panel_toplevel_move_resize_window (PanelToplevel *toplevel,
 		 * For non-X11 backends the panel must be resized through the
 		 * window's own size allocation instead. */
 		if (GDK_IS_X11_DISPLAY (gtk_widget_get_display (widget))) {
-			Display *xdisplay = gdk_x11_display_get_xdisplay (gtk_widget_get_display (widget));
-			Window   xid = gdk_x11_surface_get_xid (gtk_native_get_surface (gtk_widget_get_native (widget)));
+			Display *xdisplay = panel_x11_display_get_xdisplay (gtk_widget_get_display (widget));
+			Window   xid = panel_x11_surface_get_xid (gtk_native_get_surface (gtk_widget_get_native (widget)));
 
 			if (move && resize) {
 				XMoveResizeWindow (xdisplay, xid,
@@ -3425,14 +3426,14 @@ static void panel_toplevel_snapshot(GtkWidget* widget, GtkSnapshot* snapshot)
 	}
 
 	state = gtk_widget_get_state_flags (widget);
-	awidth = gtk_widget_get_allocated_width (widget);
-	aheight = gtk_widget_get_allocated_height (widget);
+	awidth = gtk_widget_get_width (widget);
+	aheight = gtk_widget_get_height (widget);
 
-	context = gtk_widget_get_style_context (widget);
-	gtk_style_context_get_padding (context, &padding);
+	context = panel_widget_get_style_context (widget);
+	panel_style_context_get_padding (context, &padding);
 
-	gtk_style_context_save (context);
-	gtk_style_context_set_state (context, state);
+	panel_style_context_save (context);
+	panel_style_context_set_state (context, state);
 
 	if (toplevel->priv->orientation & PANEL_HORIZONTAL_MASK) {
 		int x, y, width, height;
@@ -3452,7 +3453,7 @@ static void panel_toplevel_snapshot(GtkWidget* widget, GtkSnapshot* snapshot)
 			x += padding.left;
 
 		cairo_save (cr);
-		gtk_render_handle (context, cr, x, y, width, height);
+		panel_gtk_render_handle (context, cr, x, y, width, height);
 		cairo_restore (cr);
 
 		x = awidth - HANDLE_SIZE;
@@ -3460,7 +3461,7 @@ static void panel_toplevel_snapshot(GtkWidget* widget, GtkSnapshot* snapshot)
 			x -= padding.right;
 
 		cairo_save (cr);
-		gtk_render_handle (context, cr, x, y, width, height);
+		panel_gtk_render_handle (context, cr, x, y, width, height);
 		cairo_restore (cr);
 	} else {
 		int x, y, width, height;
@@ -3480,7 +3481,7 @@ static void panel_toplevel_snapshot(GtkWidget* widget, GtkSnapshot* snapshot)
 			y += padding.top;
 
 		cairo_save (cr);
-		gtk_render_handle (context, cr, x, y, width, height);
+		panel_gtk_render_handle (context, cr, x, y, width, height);
 		cairo_restore (cr);
 
 		y = aheight - HANDLE_SIZE;
@@ -3488,11 +3489,11 @@ static void panel_toplevel_snapshot(GtkWidget* widget, GtkSnapshot* snapshot)
 			y -= padding.bottom;
 
 		cairo_save (cr);
-		gtk_render_handle (context, cr, x, y, width, height);
+		panel_gtk_render_handle (context, cr, x, y, width, height);
 		cairo_restore (cr);
 	}
 
-	gtk_style_context_restore (context);
+	panel_style_context_restore (context);
 
 	cairo_destroy (cr);
 

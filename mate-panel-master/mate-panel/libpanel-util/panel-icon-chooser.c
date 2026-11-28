@@ -25,6 +25,7 @@
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
+#include "mate-panel-compat.h"
 
 #include "panel-gtk.h"
 #include "panel-xdg.h"
@@ -254,7 +255,7 @@ _panel_icon_chooser_update (PanelIconChooser *chooser)
 			if (pixbuf) {
 				GdkTexture *texture;
 
-				texture = gdk_texture_new_for_pixbuf (pixbuf);
+				texture = panel_gdk_texture_new_for_pixbuf (pixbuf);
 				gtk_image_set_from_paintable (GTK_IMAGE (chooser->priv->image),
 							       GDK_PAINTABLE (texture));
 				g_object_unref (texture);

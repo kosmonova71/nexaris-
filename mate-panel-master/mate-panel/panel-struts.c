@@ -31,6 +31,7 @@
 #include <gdk/x11/gdkx.h>
 
 #include "panel-struts.h"
+#include "mate-panel-compat.h"
 
 #include "panel-multimonitor.h"
 #include "panel-xutils.h"
@@ -275,8 +276,8 @@ panel_struts_set_window_hint (PanelToplevel *toplevel)
     scale = gtk_widget_get_scale_factor (widget);
     strut_size = strut->allocated_strut_size;
 
-    screen_width  = WidthOfScreen (gdk_x11_display_get_xscreen (strut->screen)) / scale;
-    screen_height = HeightOfScreen (gdk_x11_display_get_xscreen (strut->screen)) / scale;
+    screen_width  = WidthOfScreen (panel_x11_display_get_xscreen (strut->screen)) / scale;
+    screen_height = HeightOfScreen (panel_x11_display_get_xscreen (strut->screen)) / scale;
 
     panel_struts_get_monitor_geometry (strut->monitor,
                                        &monitor_x,

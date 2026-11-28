@@ -44,6 +44,8 @@
 #define GDK_IS_X11_DISPLAY(object)        !(G_TYPE_CHECK_INSTANCE_TYPE ((object), GDK_TYPE_WAYLAND_DISPLAY))
 #endif
 
+#include "mate-panel-compat.h"
+#include "mate-panel-dialog.h"
 #include "wncklet.h"
 #include "showdesktop.h"
 
@@ -149,8 +151,8 @@ static void update_icon(ShowDesktopData* sdd)
 	if (!sdd->icon_theme)
 		return;
 
-	context = gtk_widget_get_style_context (sdd->button);
-	gtk_style_context_get_padding (context, &padding);
+	context = panel_widget_get_style_context (sdd->button);
+	panel_style_context_get_padding (context, &padding);
 
 	switch (sdd->orient) {
 	case GTK_ORIENTATION_HORIZONTAL:
@@ -380,7 +382,7 @@ gboolean show_desktop_applet_fill(MatePanelApplet* applet)
 					 " padding: 0px;\n"
 					 " margin: 0px; }");
 
-	gtk_style_context_add_provider (gtk_widget_get_style_context (sdd->button),
+	gtk_style_context_add_provider_for_display (gtk_widget_get_display (sdd->button),
 					GTK_STYLE_PROVIDER (provider),
 					GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 					g_object_unref (provider);
@@ -488,7 +490,7 @@ static void button_toggled_callback(GtkWidget* button, ShowDesktopData* sdd)
 #ifdef HAVE_X11
 	if (GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
 	{
-		can_show_desktop = gdk_x11_screen_supports_net_wm_hint(gdk_x11_display_get_screen(gtk_widget_get_display(button)),
+		can_show_desktop = panel_x11_screen_supports_net_wm_hint(panel_x11_display_get_screen(gtk_widget_get_display(button)),
 								       "_NET_SHOWING_DESKTOP");
 	}
 #ifdef WNCKLET_HAVE_WAYLAND
@@ -523,11 +525,11 @@ else
 			return;
 		}
 
-		dialog = gtk_message_dialog_new(NULL,
-						GTK_DIALOG_MODAL,
+		dialog = mate_panel_message_dialog_new(NULL,
 						GTK_MESSAGE_ERROR,
-						GTK_BUTTONS_CLOSE,
 						_("Your window manager does not support the show desktop button, or you are not running a window manager."));
+		mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog), _("_Close"), NULL,
+					      GTK_RESPONSE_CLOSE);
 
 		g_object_add_weak_pointer(G_OBJECT(dialog), (gpointer) &dialog);
 

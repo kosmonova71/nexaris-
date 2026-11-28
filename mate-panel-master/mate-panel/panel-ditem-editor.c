@@ -74,7 +74,7 @@ struct _PanelDItemEditorPrivate
 	GtkWidget *command_label;
 	GtkWidget *command_entry;
 	GtkWidget *command_browse_button;
-	GtkWidget *command_browse_filechooser;
+	GArray    *combo_types;
 	GtkWidget *comment_label;
 	GtkWidget *comment_entry;
 	GtkWidget *icon_chooser;
@@ -100,12 +100,6 @@ typedef enum {
 	PANEL_DITEM_EDITOR_TYPE_LINK,
 	PANEL_DITEM_EDITOR_TYPE_DIRECTORY
 } PanelDItemEditorType;
-
-enum {
-	COLUMN_TEXT,
-	COLUMN_TYPE,
-	NUMBER_COLUMNS
-};
 
 typedef struct {
 	const char           *name;
@@ -348,6 +342,12 @@ panel_ditem_editor_set_property (GObject       *object,
 }
 
 static void
+ditem_combo_types_free (gpointer data)
+{
+	g_array_free (data, TRUE);
+}
+
+static void
 panel_ditem_editor_dispose (GObject *object)
 {
 	PanelDItemEditor *dialog;
@@ -373,6 +373,7 @@ panel_ditem_editor_dispose (GObject *object)
 	dialog->priv->revert_key_file = NULL;
 
 	g_clear_pointer (&dialog->priv->uri, g_free);
+	g_clear_pointer (&dialog->priv->combo_types, ditem_combo_types_free);
 
 	G_OBJECT_CLASS (panel_ditem_editor_parent_class)->dispose (object);
 }
@@ -517,60 +518,86 @@ panel_ditem_editor_class_init (PanelDItemEditorClass *klass)
 }
 
 static void
+ditem_string_item_setup (GtkListItemFactory *factory,
+			 GtkListItem        *item,
+			 gpointer            user_data)
+{
+	GtkWidget *label = gtk_label_new (NULL);
+
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_list_item_set_child (item, label);
+}
+
+static void
+ditem_string_item_bind (GtkListItemFactory *factory,
+			GtkListItem        *item,
+			gpointer            user_data)
+{
+	const char *text = gtk_list_item_get_item (item);
+
+	gtk_label_set_text (GTK_LABEL (gtk_list_item_get_child (item)), text);
+}
+
+static void
 setup_combo (GtkWidget            *combo_box,
 	     ComboItem            *items,
 	     int                   nb_items,
-	     const char           *for_type)
+	     const char           *for_type,
+	     GArray              **type_map)
 {
-	GtkListStore          *model;
-	GtkTreeIter            iter;
-	GtkCellRenderer       *renderer;
+	GtkStringList        *model;
+	GtkListItemFactory   *factory;
 	int                    i;
 
-	model = gtk_list_store_new (NUMBER_COLUMNS,
-				    G_TYPE_STRING,
-				    G_TYPE_INT);
+	model = gtk_string_list_new (NULL);
 
-	gtk_combo_box_set_model (GTK_COMBO_BOX (combo_box),
-				 GTK_TREE_MODEL (model));
+	if (*type_map)
+		g_array_set_size (*type_map, 0);
+	else
+		*type_map = g_array_new (FALSE, FALSE, sizeof (PanelDItemEditorType));
 
 	for (i = 0; i < nb_items; i++) {
 		if (for_type && strcmp (for_type, items [i].show_for))
 			continue;
 
-		gtk_list_store_append (model, &iter);
-		gtk_list_store_set (model, &iter,
-				    COLUMN_TEXT, _(items [i].name),
-				    COLUMN_TYPE, items [i].type,
-				    -1);
+		gtk_string_list_append (model, items [i].name ? _(items [i].name) : "");
+		g_array_append_val (*type_map, items [i].type);
 	}
 
-	renderer = gtk_cell_renderer_text_new ();
-	gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (combo_box),
-				    renderer, TRUE);
-	gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (combo_box),
-					renderer, "text", COLUMN_TEXT, NULL);
+	factory = gtk_signal_list_item_factory_new ();
+	g_signal_connect (factory, "setup",
+	                  G_CALLBACK (ditem_string_item_setup), NULL);
+	g_signal_connect (factory, "bind",
+	                  G_CALLBACK (ditem_string_item_bind), NULL);
+	gtk_drop_down_set_factory (GTK_DROP_DOWN (combo_box), factory);
+	g_object_unref (factory);
 
-	gtk_combo_box_set_active (GTK_COMBO_BOX (combo_box), 0);
+	gtk_drop_down_set_model (GTK_DROP_DOWN (combo_box), G_LIST_MODEL (model));
+	g_object_unref (model);
+
+	gtk_drop_down_set_selected (GTK_DROP_DOWN (combo_box), 0);
 }
 
 static PanelDItemEditorType
 panel_ditem_editor_get_item_type (PanelDItemEditor *dialog)
 {
-	GtkTreeIter           iter;
-	GtkTreeModel         *model;
-	PanelDItemEditorType  type;
 
 	if (dialog->priv->type_directory)
 		return PANEL_DITEM_EDITOR_TYPE_DIRECTORY;
 
-	if (!gtk_combo_box_get_active_iter (GTK_COMBO_BOX (dialog->priv->type_combo), &iter))
-		return PANEL_DITEM_EDITOR_TYPE_NULL;
+	{
+		int selected = gtk_drop_down_get_selected (GTK_DROP_DOWN (dialog->priv->type_combo));
 
-	model = gtk_combo_box_get_model (GTK_COMBO_BOX (dialog->priv->type_combo));
-	gtk_tree_model_get (model, &iter, COLUMN_TYPE, &type, -1);
+		if (!dialog->priv->combo_types ||
+		    selected < 0 ||
+		    selected >= (int) dialog->priv->combo_types->len)
+			return PANEL_DITEM_EDITOR_TYPE_NULL;
 
-	return type;
+		return g_array_index (dialog->priv->combo_types,
+		                      PanelDItemEditorType, selected);
+	}
 }
 
 static void
@@ -593,11 +620,11 @@ panel_ditem_editor_setup_ui (PanelDItemEditor *dialog)
 		if (!priv->combo_setuped) {
 			setup_combo (priv->type_combo,
 			             type_items, G_N_ELEMENTS (type_items),
-			             NULL);
+			             NULL, &priv->combo_types);
 			priv->combo_setuped = TRUE;
 		}
 
-		gtk_combo_box_set_active (GTK_COMBO_BOX (priv->type_combo), 0);
+		gtk_drop_down_set_selected (GTK_DROP_DOWN (priv->type_combo), 0);
 
 		show_combo = !priv->type_directory;
 	} else {
@@ -613,23 +640,27 @@ panel_ditem_editor_setup_ui (PanelDItemEditor *dialog)
 	}
 
 	if (show_combo) {
-		GtkTreeIter           iter;
-		GtkTreeModel         *model;
-		PanelDItemEditorType  buf_type;
+		GtkStringList *model;
+		int            i;
 
 		/* FIXME: hack hack hack */
-		model = gtk_combo_box_get_model (GTK_COMBO_BOX (priv->type_combo));
-		if (!gtk_tree_model_get_iter_first (model, &iter))
-			g_assert_not_reached ();
-		do {
-			gtk_tree_model_get (model, &iter,
-					    COLUMN_TYPE, &buf_type, -1);
-			if (buf_type == PANEL_DITEM_EDITOR_TYPE_DIRECTORY) {
-				gtk_list_store_remove (GTK_LIST_STORE (model),
-						       &iter);
-				break;
-			}
-		} while (gtk_tree_model_iter_next (model, &iter));
+		model = gtk_string_list_new (NULL);
+		if (!priv->combo_types)
+			priv->combo_types = g_array_new (FALSE, FALSE,
+			                                 sizeof (PanelDItemEditorType));
+		g_array_set_size (priv->combo_types, 0);
+
+		for (i = 0; i < (int) G_N_ELEMENTS (type_items); i++) {
+			if (type_items[i].type == PANEL_DITEM_EDITOR_TYPE_DIRECTORY)
+				continue;
+			gtk_string_list_append (model,
+			                        type_items[i].name ? _(type_items[i].name) : "");
+			g_array_append_val (priv->combo_types, type_items[i].type);
+		}
+
+		gtk_drop_down_set_model (GTK_DROP_DOWN (priv->type_combo),
+		                         G_LIST_MODEL (model));
+		g_object_unref (model);
 	} else {
 		gtk_widget_set_visible (priv->type_combo, FALSE);
 		gtk_widget_set_visible (priv->type_label, FALSE);
@@ -794,96 +825,75 @@ panel_ditem_editor_icon_changed (PanelDItemEditor *dialog,
 }
 
 static void
-command_browse_chooser_response (GtkFileChooser   *chooser,
-                                 gint              response_id,
-                                 PanelDItemEditor *dialog)
+command_browse_dialog_response (GObject      *source_object,
+                                GAsyncResult *result,
+                                gpointer      user_data)
 {
-	if (response_id == GTK_RESPONSE_ACCEPT) {
+	PanelDItemEditor *dialog = user_data;
+	GFile            *file;
+
+	file = gtk_file_dialog_open_finish (GTK_FILE_DIALOG (source_object),
+	                                    result, NULL);
+	if (file == NULL)
+		return;
+
+	{
 		char *uri;
 		switch (panel_ditem_editor_get_item_type (dialog)) {
 			case PANEL_DITEM_EDITOR_TYPE_APPLICATION:
 			case PANEL_DITEM_EDITOR_TYPE_TERMINAL_APPLICATION: {
-				GFile *file = gtk_file_chooser_get_file (GTK_FILE_CHOOSER (chooser));
-				char *text = file ? g_file_get_path (file) : NULL;
+				char *text = g_file_get_path (file);
 				uri = panel_util_make_exec_uri_for_desktop (text);
 				g_free (text);
 				break;
 			}
-			case PANEL_DITEM_EDITOR_TYPE_LINK: {
-				GFile *file = gtk_file_chooser_get_file (GTK_FILE_CHOOSER (chooser));
-				uri = file ? g_file_get_uri (file) : NULL;
-				if (file)
-					g_object_unref (file);
+			case PANEL_DITEM_EDITOR_TYPE_LINK:
+				uri = g_file_get_uri (file);
 				break;
-			}
 			default:
+				uri = NULL;
 				g_assert_not_reached ();
 		}
 
-		gtk_editable_set_text (GTK_EDITABLE (dialog->priv->command_entry), uri);
-		g_free (uri);
+		if (uri) {
+			gtk_editable_set_text (GTK_EDITABLE (dialog->priv->command_entry), uri);
+			g_free (uri);
+		}
 	}
 
-	gtk_window_destroy (GTK_WINDOW (chooser));
-	dialog->priv->command_browse_filechooser = NULL;
-}
-
-static void
-update_chooser_for_type (PanelDItemEditor *dialog)
-{
-	const char *title;
-	gboolean    local_only;
-	GtkWidget  *chooser;
-
-	if (!dialog->priv->command_browse_filechooser)
-		return;
-
-	switch (panel_ditem_editor_get_item_type (dialog)) {
-	case PANEL_DITEM_EDITOR_TYPE_APPLICATION:
-	case PANEL_DITEM_EDITOR_TYPE_TERMINAL_APPLICATION:
-		title = _("Choose an application...");
-		local_only = TRUE;
-		break;
-	case PANEL_DITEM_EDITOR_TYPE_LINK:
-		title = _("Choose a file...");
-		local_only = FALSE;
-		break;
-	default:
-		g_assert_not_reached ();
-	}
-
-	chooser = dialog->priv->command_browse_filechooser;
-
-	gtk_window_set_title (GTK_WINDOW (chooser),
-			      title);
-	(void) local_only; /* GTK4 removed GtkFileChooser::local-only */
+	g_object_unref (file);
 }
 
 static void
 command_browse_button_clicked (PanelDItemEditor *dialog)
 {
-	GtkWidget *chooser;
+	GtkFileDialog *file_dialog;
+	const char    *title;
 
-	if (dialog->priv->command_browse_filechooser) {
-		gtk_window_present (GTK_WINDOW (dialog->priv->command_browse_filechooser));
-		return;
+	switch (panel_ditem_editor_get_item_type (dialog)) {
+	case PANEL_DITEM_EDITOR_TYPE_APPLICATION:
+	case PANEL_DITEM_EDITOR_TYPE_TERMINAL_APPLICATION:
+		title = _("Choose an application...");
+		break;
+	case PANEL_DITEM_EDITOR_TYPE_LINK:
+		title = _("Choose a file...");
+		break;
+	default:
+		title = _("Choose a file...");
+		break;
 	}
 
-	chooser = GTK_WIDGET (gtk_file_chooser_native_new (_("Choose a file..."),
-							   GTK_WINDOW (dialog),
-							   GTK_FILE_CHOOSER_ACTION_OPEN,
-							   _("Open"),
-							   _("Cancel")));
+	file_dialog = gtk_file_dialog_new ();
+	gtk_file_dialog_set_title (file_dialog, title);
+	gtk_file_dialog_set_accept_label (file_dialog, _("Open"));
 
-	gtk_window_set_destroy_with_parent (GTK_WINDOW (chooser), TRUE);
+	gtk_file_dialog_open (file_dialog,
+	                      GTK_WINDOW (dialog),
+	                      NULL,
+	                      command_browse_dialog_response,
+	                      dialog);
 
-	g_signal_connect (chooser, "response",
-			  G_CALLBACK (command_browse_chooser_response), dialog);
-
-	dialog->priv->command_browse_filechooser = chooser;
-	update_chooser_for_type (dialog);
-
-	gtk_window_present (GTK_WINDOW (chooser));
+	g_object_unref (file_dialog);
 }
 
 static void
@@ -944,7 +954,12 @@ panel_ditem_editor_connect_signals (PanelDItemEditor *dialog)
 				  G_CALLBACK (panel_ditem_editor_changed), \
 				  dialog);
 
-	CONNECT_CHANGED (priv->type_combo, type_combo_changed);
+	g_signal_connect_swapped (priv->type_combo, "notify::selected",
+				  G_CALLBACK (type_combo_changed),
+				  dialog);
+	g_signal_connect_swapped (priv->type_combo, "notify::selected",
+				  G_CALLBACK (panel_ditem_editor_changed),
+				  dialog);
 	CONNECT_CHANGED (priv->name_entry, panel_ditem_editor_name_changed);
 	CONNECT_CHANGED (priv->command_entry, panel_ditem_editor_command_changed);
 	CONNECT_CHANGED (priv->comment_entry, panel_ditem_editor_comment_changed);
@@ -1026,7 +1041,7 @@ panel_ditem_editor_init (PanelDItemEditor *dialog)
 	dialog->priv->save_uri = NULL;
 	dialog->priv->save_uri_data = NULL;
 	dialog->priv->combo_setuped = FALSE;
-	dialog->priv->command_browse_filechooser = NULL;
+	dialog->priv->combo_types = NULL;
 	gtk_widget_init_template (GTK_WIDGET (dialog));
 }
 
@@ -1078,7 +1093,6 @@ type_combo_changed (PanelDItemEditor *dialog)
 	gtk_label_set_mnemonic_widget (GTK_LABEL (dialog->priv->command_label),
 	                               dialog->priv->command_entry);
 
-	update_chooser_for_type (dialog);
 }
 
 static void
@@ -1110,8 +1124,6 @@ panel_ditem_editor_sync_display (PanelDItemEditor *dialog)
 	gboolean              run_in_terminal;
 	GKeyFile             *key_file;
 	char                 *buffer;
-	GtkTreeIter           iter;
-	GtkTreeModel         *model;
 	PanelDItemEditorType  buf_type;
 
 	g_return_if_fail (PANEL_IS_DITEM_EDITOR (dialog));
@@ -1131,7 +1143,7 @@ panel_ditem_editor_sync_display (PanelDItemEditor *dialog)
 	if (!dialog->priv->combo_setuped) {
 		setup_combo (dialog->priv->type_combo,
 		             type_items, G_N_ELEMENTS (type_items),
-		             type);
+		             type, &dialog->priv->combo_types);
 		dialog->priv->combo_setuped = TRUE;
 	}
 
@@ -1140,17 +1152,18 @@ panel_ditem_editor_sync_display (PanelDItemEditor *dialog)
 	editor_type = map_type_from_desktop_item (type, run_in_terminal);
 	g_free (type);
 
-	model = gtk_combo_box_get_model (GTK_COMBO_BOX (dialog->priv->type_combo));
-	if (!gtk_tree_model_get_iter_first (model, &iter))
-		g_assert_not_reached ();
-	do {
-		gtk_tree_model_get (model, &iter, COLUMN_TYPE, &buf_type, -1);
-		if (editor_type == buf_type) {
-			gtk_combo_box_set_active_iter (GTK_COMBO_BOX (dialog->priv->type_combo),
-			                               &iter);
-			break;
+	{
+		int i;
+
+		for (i = 0; i < (int) dialog->priv->combo_types->len; i++) {
+			buf_type = g_array_index (dialog->priv->combo_types,
+			                          PanelDItemEditorType, i);
+			if (editor_type == buf_type) {
+				gtk_drop_down_set_selected (GTK_DROP_DOWN (dialog->priv->type_combo), i);
+				break;
+			}
 		}
-	} while (gtk_tree_model_iter_next (model, &iter));
+	}
 
 	g_assert (editor_type == buf_type ||
 		  editor_type == PANEL_DITEM_EDITOR_TYPE_NULL);

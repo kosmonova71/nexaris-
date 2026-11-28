@@ -72,6 +72,7 @@ typedef struct {
 	GtkWidget     *color_button;
 	GtkWidget     *color_label;
 	GtkWidget     *image_chooser;
+	char          *image_filename;
 	GtkWidget     *opacity_scale;
 	GtkWidget     *opacity_label;
 	GtkWidget     *opacity_legend;
@@ -102,37 +103,29 @@ panel_properties_dialog_free (PanelPropertiesDialog *dialog)
 		gtk_window_destroy (GTK_WINDOW (dialog->properties_dialog));
 	dialog->properties_dialog = NULL;
 
+	g_free (dialog->image_filename);
 	g_free (dialog);
 }
 
 static char *
-file_chooser_get_filename (GtkFileChooser *chooser)
+file_chooser_get_filename (PanelPropertiesDialog *dialog)
 {
-	GFile *file = gtk_file_chooser_get_file (chooser);
-	char  *path = NULL;
-
-	if (file) {
-		path = g_file_get_path (file);
-		g_object_unref (file);
-	}
-
-	return path;
+	return g_strdup (dialog->image_filename);
 }
 
 static void
-file_chooser_set_filename (GtkFileChooser *chooser, const char *filename)
+file_chooser_set_filename (PanelPropertiesDialog *dialog, const char *filename)
 {
-	GFile *file = filename ? g_file_new_for_path (filename) : NULL;
-	gtk_file_chooser_set_file (chooser, file, NULL);
-	if (file)
-		g_object_unref (file);
-}
+	char *label;
 
-enum {
-	COLUMN_TEXT,
-	COLUMN_ITEM,
-	NUMBER_COLUMNS
-};
+	g_free (dialog->image_filename);
+	dialog->image_filename = filename ? g_strdup (filename) : NULL;
+
+	label = dialog->image_filename ? g_path_get_basename (dialog->image_filename) : NULL;
+	gtk_button_set_label (GTK_BUTTON (dialog->image_chooser),
+	                      label ? label : _("No image"));
+	g_free (label);
+}
 
 typedef struct {
 	const char       *name;
@@ -147,25 +140,41 @@ static OrientationComboItem orientation_items [] = {
 };
 
 static void
-panel_properties_dialog_orientation_changed (PanelPropertiesDialog *dialog,
-					     GtkComboBox           *combo_box)
+panel_string_item_setup (GtkListItemFactory *factory,
+			 GtkListItem        *item,
+			 gpointer            user_data)
 {
-	GtkTreeIter           iter;
-	GtkTreeModel         *model;
-	OrientationComboItem *item;
+	GtkWidget *label = gtk_label_new (NULL);
+
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_list_item_set_child (item, label);
+}
+
+static void
+panel_string_item_bind (GtkListItemFactory *factory,
+			GtkListItem        *item,
+			gpointer            user_data)
+{
+	const char *text = gtk_list_item_get_item (item);
+
+	gtk_label_set_text (GTK_LABEL (gtk_list_item_get_child (item)), text);
+}
+
+static void
+panel_properties_dialog_orientation_changed (GtkDropDown           *combo_box,
+					     GParamSpec            *pspec,
+					     PanelPropertiesDialog *dialog)
+{
+	int selected = gtk_drop_down_get_selected (combo_box);
 
 	g_assert (dialog->orientation_combo == GTK_WIDGET (combo_box));
 
-	if (!gtk_combo_box_get_active_iter (combo_box, &iter))
-		return;
-
-	model = gtk_combo_box_get_model (combo_box);
-	gtk_tree_model_get (model, &iter, COLUMN_ITEM, &item, -1);
-	if (item == NULL)
+	if (selected < 0 || selected >= (int) G_N_ELEMENTS (orientation_items))
 		return;
 
 	panel_profile_set_toplevel_orientation (dialog->toplevel,
-						item->orientation);
+						orientation_items[selected].orientation);
 }
 
 static void
@@ -191,9 +200,7 @@ panel_properties_dialog_setup_orientation_combo (PanelPropertiesDialog *dialog,
 						 GtkBuilder            *gui)
 {
 	PanelOrientation  orientation;
-	GtkListStore     *model;
-	GtkTreeIter       iter;
-	GtkCellRenderer  *renderer;
+	GtkStringList    *model;
 	gsize             i;
 
 	dialog->orientation_combo = PANEL_GTK_BUILDER_GET (gui, "orientation_combo");
@@ -203,33 +210,36 @@ panel_properties_dialog_setup_orientation_combo (PanelPropertiesDialog *dialog,
 
 	orientation = panel_profile_get_toplevel_orientation (dialog->toplevel);
 
-	model = gtk_list_store_new (NUMBER_COLUMNS,
-				    G_TYPE_STRING,
-				    G_TYPE_POINTER);
+	model = gtk_string_list_new (NULL);
+	for (i = 0; i < G_N_ELEMENTS (orientation_items); i++)
+		gtk_string_list_append (model,
+		                        g_dpgettext2 (NULL, "Orientation", orientation_items [i].name));
 
-	gtk_combo_box_set_model (GTK_COMBO_BOX (dialog->orientation_combo),
-				 GTK_TREE_MODEL (model));
+	{
+		GtkListItemFactory *factory = gtk_signal_list_item_factory_new ();
 
-	for (i = 0; i < G_N_ELEMENTS (orientation_items); i++) {
-		gtk_list_store_append (model, &iter);
-		gtk_list_store_set (model, &iter,
-				    COLUMN_TEXT, g_dpgettext2 (NULL, "Orientation", orientation_items [i].name),
-				    COLUMN_ITEM, &(orientation_items [i]),
-				    -1);
-		if (orientation == orientation_items [i].orientation)
-			gtk_combo_box_set_active_iter (GTK_COMBO_BOX (dialog->orientation_combo),
-						       &iter);
+		g_signal_connect (factory, "setup",
+		                  G_CALLBACK (panel_string_item_setup), NULL);
+		g_signal_connect (factory, "bind",
+		                  G_CALLBACK (panel_string_item_bind), NULL);
+		gtk_drop_down_set_factory (GTK_DROP_DOWN (dialog->orientation_combo), factory);
+		g_object_unref (factory);
 	}
 
-	renderer = gtk_cell_renderer_text_new ();
-	gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (dialog->orientation_combo),
-				    renderer, TRUE);
-	gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (dialog->orientation_combo),
-					renderer, "text", COLUMN_TEXT, NULL);
+	gtk_drop_down_set_model (GTK_DROP_DOWN (dialog->orientation_combo),
+	                         G_LIST_MODEL (model));
+	g_object_unref (model);
 
-	g_signal_connect_swapped (dialog->orientation_combo, "changed",
-				  G_CALLBACK (panel_properties_dialog_orientation_changed),
-				  dialog);
+	for (i = 0; i < G_N_ELEMENTS (orientation_items); i++) {
+		if (orientation == orientation_items [i].orientation) {
+			gtk_drop_down_set_selected (GTK_DROP_DOWN (dialog->orientation_combo), i);
+			break;
+		}
+	}
+
+	g_signal_connect (dialog->orientation_combo, "notify::selected",
+	                  G_CALLBACK (panel_properties_dialog_orientation_changed),
+	                  dialog);
 
 	panel_properties_dialog_setup_orientation_combo_sensitivty (dialog, NULL);
 }
@@ -348,14 +358,17 @@ SETUP_TOGGLE_BUTTON ("hidebuttons_toggle", hidebuttons_toggle, enable_buttons,  
 SETUP_TOGGLE_BUTTON ("arrows_toggle",      arrows_toggle,      enable_arrows,    PANEL_TOPLEVEL_ENABLE_ARROWS_KEY)
 
 static void
-panel_properties_dialog_color_changed (PanelPropertiesDialog *dialog,
-				       GtkColorChooser       *color_button)
+panel_properties_dialog_color_changed (GtkColorDialogButton  *color_button,
+				       GParamSpec            *pspec,
+				       PanelPropertiesDialog *dialog)
 {
 	GdkRGBA color;
+	const GdkRGBA *rgba;
 
 	g_assert (dialog->color_button == GTK_WIDGET (color_button));
 
-	gtk_color_chooser_get_rgba (color_button, &color);
+	rgba = gtk_color_dialog_button_get_rgba (color_button);
+	color = *rgba;
 	panel_profile_set_background_color (dialog->toplevel, &color);
 	panel_properties_dialog_opacity_changed (dialog);
 }
@@ -373,12 +386,12 @@ panel_properties_dialog_setup_color_button (PanelPropertiesDialog *dialog,
 
 	panel_profile_get_background_color (dialog->toplevel, &color);
 
-	gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (dialog->color_button),
-	                            &color);
+	gtk_color_dialog_button_set_rgba (GTK_COLOR_DIALOG_BUTTON (dialog->color_button),
+	                                  &color);
 
-	g_signal_connect_swapped (dialog->color_button, "color-set",
-				  G_CALLBACK (panel_properties_dialog_color_changed),
-				  dialog);
+	g_signal_connect (dialog->color_button, "notify::rgba",
+	                  G_CALLBACK (panel_properties_dialog_color_changed),
+	                  dialog);
 
 	if ( ! panel_profile_background_key_is_writable (dialog->toplevel, "color")) {
 		gtk_widget_set_sensitive (dialog->color_button, FALSE);
@@ -392,7 +405,7 @@ panel_properties_dialog_image_changed (PanelPropertiesDialog *dialog)
 {
 	char *image;
 
-	image = file_chooser_get_filename (GTK_FILE_CHOOSER (dialog->image_chooser));
+	image = file_chooser_get_filename (dialog);
 
 	/* FIXME: This is an ugly workaround for GTK+ bug #327243.
 	 * FIXME: Note that GTK+ 2.12 and file-set signal might help. */
@@ -405,6 +418,9 @@ panel_properties_dialog_image_changed (PanelPropertiesDialog *dialog)
 	g_free (image);
 }
 
+static void panel_properties_dialog_image_browse (GtkButton             *button,
+					      PanelPropertiesDialog *dialog);
+
 static void
 panel_properties_dialog_setup_image_chooser (PanelPropertiesDialog *dialog,
 					     GtkBuilder            *gui)
@@ -414,25 +430,71 @@ panel_properties_dialog_setup_image_chooser (PanelPropertiesDialog *dialog,
 	dialog->image_chooser = PANEL_GTK_BUILDER_GET (gui, "image_chooser");
 
 	image = panel_profile_get_background_image (dialog->toplevel);
-
-	if (PANEL_GLIB_STR_EMPTY (image))
-		gtk_file_chooser_set_file (GTK_FILE_CHOOSER (dialog->image_chooser), NULL, NULL);
-	else
-		file_chooser_set_filename (GTK_FILE_CHOOSER (dialog->image_chooser),
-					       image);
+	file_chooser_set_filename (dialog,
+	                           PANEL_GLIB_STR_EMPTY (image) ? NULL : image);
 
 	if (image)
 		g_free (image);
 
 	dialog->selection_emitted = 0;
-	g_signal_connect_swapped (dialog->image_chooser, "selection-changed",
-				  G_CALLBACK (panel_properties_dialog_image_changed),
+	g_signal_connect_swapped (dialog->image_chooser, "clicked",
+				  G_CALLBACK (panel_properties_dialog_image_browse),
 				  dialog);
 
 	if ( ! panel_profile_background_key_is_writable (dialog->toplevel, "image")) {
 		gtk_widget_set_sensitive (dialog->image_chooser, FALSE);
 		gtk_widget_set_visible (dialog->writability_warn_background, TRUE);
 	}
+}
+
+static void
+panel_properties_dialog_image_browse_response (GObject      *source_object,
+                                               GAsyncResult *result,
+                                               gpointer      user_data)
+{
+	PanelPropertiesDialog *dialog = user_data;
+	GFile *file;
+	char *path;
+
+	file = gtk_file_dialog_open_finish (GTK_FILE_DIALOG (source_object),
+	                                    result, NULL);
+	if (file == NULL)
+		return;
+
+	path = g_file_get_path (file);
+	g_object_unref (file);
+
+	if (path) {
+		file_chooser_set_filename (dialog, path);
+		g_free (path);
+		panel_properties_dialog_image_changed (dialog);
+	}
+}
+
+static void
+panel_properties_dialog_image_browse (GtkButton             *button,
+                                      PanelPropertiesDialog *dialog)
+{
+	GtkFileDialog *file_dialog;
+	GFile         *initial;
+
+	file_dialog = gtk_file_dialog_new ();
+	gtk_file_dialog_set_title (file_dialog, _("Select background"));
+	gtk_file_dialog_set_accept_label (file_dialog, _("Open"));
+
+	if (dialog->image_filename != NULL) {
+		initial = g_file_new_for_path (dialog->image_filename);
+		gtk_file_dialog_set_initial_file (file_dialog, initial);
+		g_object_unref (initial);
+	}
+
+	gtk_file_dialog_open (file_dialog,
+	                      GTK_WINDOW (dialog->properties_dialog),
+	                      NULL,
+	                      panel_properties_dialog_image_browse_response,
+	                      dialog);
+
+	g_object_unref (file_dialog);
 }
 
 static void
@@ -650,9 +712,7 @@ static void
 panel_properties_dialog_update_orientation (PanelPropertiesDialog *dialog,
 					    PanelOrientation       orientation)
 {
-	GtkTreeModel         *model;
-	GtkTreeIter           iter;
-	OrientationComboItem *item;
+	gsize                 i;
 	int                   max_size;
 	int                   spin_size;
 	int                   profile_size;
@@ -675,19 +735,12 @@ panel_properties_dialog_update_orientation (PanelPropertiesDialog *dialog,
 					   MIN (profile_size, max_size));
 
 	/* update the orientation combo box */
-	model = gtk_combo_box_get_model (GTK_COMBO_BOX (dialog->orientation_combo));
-
-	if (!gtk_tree_model_get_iter_first (model, &iter))
-		return;
-
-	do {
-		gtk_tree_model_get (model, &iter, COLUMN_ITEM, &item, -1);
-		if (item != NULL && item->orientation == orientation) {
-			gtk_combo_box_set_active_iter (GTK_COMBO_BOX (dialog->orientation_combo),
-						       &iter);
+	for (i = 0; i < G_N_ELEMENTS (orientation_items); i++) {
+		if (orientation_items[i].orientation == orientation) {
+			gtk_drop_down_set_selected (GTK_DROP_DOWN (dialog->orientation_combo), i);
 			return;
 		}
-	} while (gtk_tree_model_iter_next (model, &iter));
+	}
 }
 
 static void
@@ -755,12 +808,15 @@ panel_properties_dialog_update_background_color (PanelPropertiesDialog *dialog,
 	if (!gdk_rgba_parse (&new_color, str_color))
 		return;
 
-	gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (dialog->color_button),
-				    &old_color);
+	{
+		const GdkRGBA *old = gtk_color_dialog_button_get_rgba (
+			GTK_COLOR_DIALOG_BUTTON (dialog->color_button));
+		old_color = *old;
+	}
 
 	if (!gdk_rgba_equal (&old_color, &new_color))
-		gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (dialog->color_button),
-					    &new_color);
+		gtk_color_dialog_button_set_rgba (GTK_COLOR_DIALOG_BUTTON (dialog->color_button),
+		                                  &new_color);
 }
 
 static void
@@ -769,14 +825,11 @@ panel_properties_dialog_update_background_image (PanelPropertiesDialog *dialog,
 {
 	char       *old_text;
 
-	old_text = file_chooser_get_filename (GTK_FILE_CHOOSER (dialog->image_chooser));
+	old_text = file_chooser_get_filename (dialog);
 
-	if (PANEL_GLIB_STR_EMPTY (text) && old_text)
-		gtk_file_chooser_set_file (GTK_FILE_CHOOSER (dialog->image_chooser), NULL, NULL);
-	else if (!PANEL_GLIB_STR_EMPTY (text) &&
-		 (!old_text || strcmp (text, old_text)))
-		file_chooser_set_filename (GTK_FILE_CHOOSER (dialog->image_chooser),
-					       text);
+	if (!PANEL_GLIB_STR_EMPTY (text) &&
+	    (!old_text || strcmp (text, old_text)))
+		file_chooser_set_filename (dialog, text);
 
 	if (old_text)
 		g_free (old_text);

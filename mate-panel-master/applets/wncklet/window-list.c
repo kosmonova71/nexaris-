@@ -14,6 +14,7 @@
 
 #include <mate-panel-applet.h>
 #include <mate-panel-applet-gsettings.h>
+#include <mate-panel-compat.h>
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
@@ -304,7 +305,7 @@ preview_window_thumbnail (WnckWindow   *wnck_window,
 	XWindowAttributes attrs;
 
 	win = wnck_window_get_xid (wnck_window);
-	xdpy = gdk_x11_display_get_xdisplay (gdk_display_get_default ());
+	xdpy = panel_x11_display_get_xdisplay (gdk_display_get_default ());
 
 	/* Find the frame window (WM parent) which includes decorations */
 	frame = win;
@@ -486,7 +487,7 @@ preview_window_reposition (WnckTasklist    *tl,
 	GdkSurface *surface;
 	GdkDisplay *display;
 
-	xdpy = gdk_x11_display_get_xdisplay (gdk_display_get_default ());
+	xdpy = panel_x11_display_get_xdisplay (gdk_display_get_default ());
 	display = gdk_display_get_default ();
 
 	/* Get mouse position in root coordinates */
@@ -678,8 +679,8 @@ static gboolean applet_enter_notify_event (WnckTasklist *tl, GList *wnck_windows
 			gtk_widget_get_native (tasklist->preview));
 		if (surface != NULL && GDK_IS_X11_SURFACE (surface))
 		{
-			Display *xdpy = gdk_x11_display_get_xdisplay (gdk_display_get_default ());
-			XMoveWindow (xdpy, gdk_x11_surface_get_xid (surface),
+			Display *xdpy = panel_x11_display_get_xdisplay (gdk_display_get_default ());
+			XMoveWindow (xdpy, panel_x11_surface_get_xid (surface),
 			             tasklist->preview_x, tasklist->preview_y);
 			XFlush (xdpy);
 		}

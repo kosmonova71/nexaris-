@@ -30,6 +30,7 @@
 #endif
 
 #include "panel-action-protocol.h"
+#include "mate-panel-compat.h"
 
 #include <gdk/gdk.h>
 #include <gdk/x11/gdkx.h>
@@ -63,7 +64,6 @@ panel_action_protocol_main_menu (GdkScreen *screen,
 	AppletInfo  *info;
 	GdkVisual *visual;
 	GtkWidget *toplevel;
-	GtkStyleContext *context;
 	GdkSeat *seat;
 	GdkDevice *device;
 
@@ -93,9 +93,8 @@ panel_action_protocol_main_menu (GdkScreen *screen,
 	visual = gdk_screen_get_rgba_visual(screen);
 	gtk_widget_set_visual(GTK_WIDGET(toplevel), visual);
 /* Set menu and it's toplevel window to follow panel theme */
-	context = gtk_widget_get_style_context (GTK_WIDGET(toplevel));
-	gtk_style_context_add_class(context,"gnome-panel-menu-bar");
-	gtk_style_context_add_class(context,"mate-panel-menu-bar");
+	gtk_widget_add_css_class (GTK_WIDGET(toplevel),"gnome-panel-menu-bar");
+	gtk_widget_add_css_class (GTK_WIDGET(toplevel),"mate-panel-menu-bar");
 
 	seat = gdk_display_get_default_seat (gdk_display_get_default());
 	device = gdk_seat_get_pointer (seat);
@@ -176,31 +175,31 @@ panel_action_protocol_init (void)
 	g_assert(GDK_IS_X11_DISPLAY (display));
 
 	atom_mate_panel_action =
-		XInternAtom (GDK_DISPLAY_XDISPLAY (display),
+		XInternAtom (panel_x11_display_get_xdisplay (display),
 			     "_MATE_PANEL_ACTION",
 			     FALSE);
 	atom_gnome_panel_action =
-		XInternAtom (GDK_DISPLAY_XDISPLAY (display),
+		XInternAtom (panel_x11_display_get_xdisplay (display),
 			     "_GNOME_PANEL_ACTION",
 			     FALSE);
 	atom_mate_panel_action_main_menu =
-		XInternAtom (GDK_DISPLAY_XDISPLAY (display),
+		XInternAtom (panel_x11_display_get_xdisplay (display),
 			     "_MATE_PANEL_ACTION_MAIN_MENU",
 			     FALSE);
 	atom_mate_panel_action_run_dialog =
-		XInternAtom (GDK_DISPLAY_XDISPLAY (display),
+		XInternAtom (panel_x11_display_get_xdisplay (display),
 			     "_MATE_PANEL_ACTION_RUN_DIALOG",
 			     FALSE);
 	atom_gnome_panel_action_main_menu =
-		XInternAtom (GDK_DISPLAY_XDISPLAY (display),
+		XInternAtom (panel_x11_display_get_xdisplay (display),
 			     "_GNOME_PANEL_ACTION_MAIN_MENU",
 			     FALSE);
 	atom_gnome_panel_action_run_dialog =
-		XInternAtom (GDK_DISPLAY_XDISPLAY (display),
+		XInternAtom (panel_x11_display_get_xdisplay (display),
 			     "_GNOME_PANEL_ACTION_RUN_DIALOG",
 			     FALSE);
 	atom_mate_panel_action_kill_dialog =
-		XInternAtom (GDK_DISPLAY_XDISPLAY (display),
+		XInternAtom (panel_x11_display_get_xdisplay (display),
 			     "_MATE_PANEL_ACTION_KILL_DIALOG",
 			     FALSE);
 

@@ -27,6 +27,7 @@
 #include <libpanel-util/panel-color.h>
 
 #include "panel-frame.h"
+#include "mate-panel-compat.h"
 #include "panel-typebuiltins.h"
 
 G_DEFINE_TYPE (PanelFrame, panel_frame, GTK_TYPE_WIDGET)
@@ -42,8 +43,8 @@ panel_frame_get_padding (PanelFrame *frame,
 {
 	GtkStyleContext *context;
 
-	context = gtk_widget_get_style_context (GTK_WIDGET (frame));
-	gtk_style_context_get_padding (context, padding);
+	context = panel_widget_get_style_context (GTK_WIDGET (frame));
+	panel_style_context_get_padding (context, padding);
 }
 
 static void
@@ -165,12 +166,12 @@ panel_frame_draw (GtkWidget      *widget,
 	if (edges == PANEL_EDGE_NONE)
 		return;
 
-	context = gtk_widget_get_style_context (widget);
+	context = panel_widget_get_style_context (widget);
 
 	width = gtk_widget_get_width (widget);
 	height = gtk_widget_get_height (widget);
 
-	gtk_style_context_get_color (context, &bg);
+	panel_style_context_get_color (context, &bg);
 
 	panel_frame_shade (&bg, 0.7, &dark);
 	panel_frame_shade (&bg, 1.3, &light);

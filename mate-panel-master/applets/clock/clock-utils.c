@@ -33,6 +33,7 @@
 #include <glib/gi18n.h>
 
 #include <gtk/gtk.h>
+#include <mate-panel-dialog.h>
 
 #include "clock.h"
 
@@ -90,16 +91,15 @@ clock_utils_display_help (GtkWidget  *widget,
 		primary = g_markup_printf_escaped (
 				_("Could not display help document '%s'"),
 				doc_id);
-		dialog = gtk_message_dialog_new (
+		dialog = mate_panel_message_dialog_new (
 				parent ? GTK_WINDOW (parent) : NULL,
-				GTK_DIALOG_MODAL|GTK_DIALOG_DESTROY_WITH_PARENT,
 				GTK_MESSAGE_ERROR,
-				GTK_BUTTONS_CLOSE,
-				"%s", primary);
+				primary);
 
-		gtk_message_dialog_format_secondary_text (
-					GTK_MESSAGE_DIALOG (dialog),
-					"%s", error->message);
+		mate_panel_message_dialog_set_secondary_text (dialog, error->message);
+		mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+					      _("_Close"), "window-close",
+					      GTK_RESPONSE_CLOSE);
 
 		g_error_free (error);
 		g_free (primary);

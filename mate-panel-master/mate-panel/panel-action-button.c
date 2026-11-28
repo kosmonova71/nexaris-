@@ -42,6 +42,7 @@
 #include <libpanel-util/panel-launch.h>
 #include <libpanel-util/panel-session-manager.h>
 #include <libpanel-util/panel-show.h>
+#include <libpanel-util/panel-gtk.h>
 
 #include "applet.h"
 #include "panel-config-global.h"
@@ -254,15 +255,13 @@ wayland_dialog_image_label_new (GtkWidget   *mnemonic_target,
 static void
 show_error_dialog (GtkWidget *label)
 {
-	GtkWidget *dialog, *box, *content_area, *button;
-	dialog = gtk_dialog_new ();
-	button = gtk_dialog_add_button (GTK_DIALOG(dialog),
-			       "_Cancel",
-			       GTK_RESPONSE_CANCEL);
-	gtk_button_set_child (GTK_BUTTON (button),
-			      wayland_dialog_image_label_new (button, "_Cancel", "process-stop"));
+	GtkWidget *dialog, *box, *content_area;
+	dialog = panel_dialog_new (NULL, NULL);
+	panel_dialog_add_button (PANEL_DIALOG (dialog),
+				  _("_Cancel"), "process-stop",
+				  GTK_RESPONSE_CANCEL);
 
-	content_area = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
+	content_area = panel_dialog_get_content (PANEL_DIALOG (dialog));
 	box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
 	gtk_widget_set_hexpand (label, TRUE);
 	gtk_box_append (GTK_BOX (box), label);
@@ -353,20 +352,19 @@ static void wayland_shutdown_response_cb (GtkWidget *dialog, gint response_id)
 	}
 
 static GtkWidget*
-wayland_shutdown_dialog_add_button (GtkDialog   *dialog,
+wayland_shutdown_dialog_add_button (GtkWidget  *dialog,
 				    const gchar *button_text,
 				    const gchar *icon_name,
 				    gint         response_id)
 {
 	GtkWidget *button;
 
-	button = gtk_button_new ();
+	button = panel_dialog_add_button (PANEL_DIALOG (dialog), button_text, NULL, response_id);
 	gtk_button_set_child (GTK_BUTTON (button),
 			      wayland_dialog_image_label_new (button, button_text, icon_name));
 
 	gtk_button_set_use_underline (GTK_BUTTON (button), TRUE);
-	gtk_style_context_add_class (gtk_widget_get_style_context (button), "text-button");
-	gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button, response_id);
+	gtk_widget_add_css_class (button, "text-button");
 
 	return button;
 }
@@ -379,41 +377,32 @@ panel_action_shutdown (GtkWidget *widget)
 	if (GDK_IS_WAYLAND_DISPLAY (display))
 	{
 		GtkWidget *dialog, *hbox, *buttonbox, *shutdown_btn, *label;
-		GtkStyleContext *context;
-
-		dialog = gtk_dialog_new_with_buttons ("System Shutdown",
-						     NULL,
-						     GTK_DIALOG_DESTROY_WITH_PARENT,
-						     NULL,
-						     NULL,
-						     NULL);
+		dialog = panel_dialog_new (NULL, "System Shutdown");
 
 		/*Window icons in dialogs are currently broken or unsupported
 		 *in many wayland compositors but this may not always be so
 		 */
 		gtk_window_set_icon_name (GTK_WINDOW (dialog), "system-shutdown");
-		context = gtk_widget_get_style_context (GTK_WIDGET (dialog));
-		gtk_style_context_add_class (context, "logout-dialog");
-		context = NULL;
+		gtk_widget_add_css_class (dialog, "logout-dialog");
 
 		/*We use the inbuilt gtk response types for simplicity*/
-		wayland_shutdown_dialog_add_button (GTK_DIALOG (dialog),
+		wayland_shutdown_dialog_add_button (dialog,
 						    _("S_uspend"), "battery",
 						    GTK_RESPONSE_APPLY);
 
-		wayland_shutdown_dialog_add_button (GTK_DIALOG (dialog),
+		wayland_shutdown_dialog_add_button (dialog,
 						    _("_Hibernate"), "drive-harddisk",
 						    GTK_RESPONSE_REJECT);
 
-		wayland_shutdown_dialog_add_button (GTK_DIALOG (dialog),
+		wayland_shutdown_dialog_add_button (dialog,
 						    _("_Restart"), "view-refresh",
 						    GTK_RESPONSE_ACCEPT);
 
-		wayland_shutdown_dialog_add_button (GTK_DIALOG (dialog),
+		wayland_shutdown_dialog_add_button (dialog,
 						    _("_Cancel"), "process-stop",
 						    GTK_RESPONSE_CANCEL);
 
-		shutdown_btn = wayland_shutdown_dialog_add_button (GTK_DIALOG (dialog),
+		shutdown_btn = wayland_shutdown_dialog_add_button (dialog,
 								   _("_Shut Down"), "system-shutdown",
 								   GTK_RESPONSE_OK);
 
@@ -432,15 +421,13 @@ panel_action_shutdown (GtkWidget *widget)
 		gtk_widget_set_margin_bottom (hbox, 16);
 		gtk_widget_set_margin_start (hbox, 16);
 		gtk_widget_set_margin_end (hbox, 16);
-		gtk_box_append (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
+		gtk_box_append (GTK_BOX (panel_dialog_get_content (PANEL_DIALOG (dialog))),
 				hbox);
-		gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_OK);
+		panel_dialog_set_default_response (PANEL_DIALOG (dialog), GTK_RESPONSE_OK);
 
 		buttonbox = gtk_widget_get_parent (shutdown_btn);
 		gtk_widget_set_halign (buttonbox,GTK_ALIGN_CENTER);
-		context = gtk_widget_get_style_context (buttonbox);
-		gtk_style_context_add_class (context, "linked");
-		context = NULL;
+		gtk_widget_add_css_class (buttonbox, "linked");
 		gtk_window_present (GTK_WINDOW (dialog));
 	}
 	else

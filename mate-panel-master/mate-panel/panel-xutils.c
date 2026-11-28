@@ -30,6 +30,7 @@
 #endif
 
 #include "panel-xutils.h"
+#include "mate-panel-compat.h"
 
 #include <glib.h>
 #include <gdk/gdk.h>
@@ -82,8 +83,8 @@ panel_xutils_set_strut (GdkSurface        *gdk_window,
     g_return_if_fail (GDK_IS_SURFACE (gdk_window));
     g_return_if_fail (GDK_IS_X11_DISPLAY (gdk_surface_get_display (gdk_window)));
 
-    xdisplay = GDK_SURFACE_XDISPLAY (gdk_window);
-    window = GDK_SURFACE_XID (gdk_window);
+    xdisplay = panel_x11_display_get_xdisplay (gdk_surface_get_display (gdk_window));
+    window = panel_x11_surface_get_xid (gdk_window);
 
     if (net_wm_strut == None)
         net_wm_strut = XInternAtom (xdisplay, "_NET_WM_STRUT", False);
@@ -125,7 +126,7 @@ panel_xutils_set_strut (GdkSurface        *gdk_window,
     area [STRUT_AREA_HEIGHT] = rect->height * scale;
 
     display = gdk_surface_get_display (gdk_window);
-    gdk_x11_display_error_trap_push (display);
+    panel_x11_display_error_trap_push (display);
     XChangeProperty (xdisplay, window, net_wm_strut,
                      XA_CARDINAL, 32, PropModeReplace,
                      (guchar *) &struts, 4);
@@ -135,7 +136,7 @@ panel_xutils_set_strut (GdkSurface        *gdk_window,
     XChangeProperty (xdisplay, window, gnome_wm_strut_area,
                      XA_CARDINAL, 32, PropModeReplace,
                      (guchar *) &area, 4);
-    gdk_x11_display_error_trap_pop_ignored (display);
+    panel_x11_display_error_trap_pop_ignored (display);
 }
 
 void
@@ -146,8 +147,8 @@ panel_xutils_unset_strut (GdkSurface *gdk_window)
     Window xwindow;
 
     display = gdk_surface_get_display (gdk_window);
-    xdisplay = gdk_x11_display_get_xdisplay (display);
-    xwindow = gdk_x11_surface_get_xid (gdk_window);
+    xdisplay = panel_x11_display_get_xdisplay (display);
+    xwindow = panel_x11_surface_get_xid (gdk_window);
 
     if (net_wm_strut == None)
         net_wm_strut = XInternAtom (xdisplay, "_NET_WM_STRUT", False);
@@ -156,13 +157,13 @@ panel_xutils_unset_strut (GdkSurface *gdk_window)
     if (gnome_wm_strut_area == None)
         gnome_wm_strut_area = XInternAtom (xdisplay, "_GNOME_WM_STRUT_AREA", False);
 
-    gdk_x11_display_error_trap_push (display);
+    panel_x11_display_error_trap_push (display);
 
     XDeleteProperty (xdisplay, xwindow, net_wm_strut);
     XDeleteProperty (xdisplay, xwindow, net_wm_strut_partial);
     XDeleteProperty (xdisplay, xwindow, gnome_wm_strut_area);
 
-    gdk_x11_display_error_trap_pop_ignored (display);
+    panel_x11_display_error_trap_pop_ignored (display);
 }
 
 void
@@ -177,13 +178,13 @@ panel_warp_pointer (GdkSurface *gdk_window,
     g_return_if_fail (GDK_IS_SURFACE (gdk_window));
     g_return_if_fail (GDK_IS_X11_DISPLAY (gdk_surface_get_display (gdk_window)));
 
-    xdisplay = GDK_SURFACE_XDISPLAY (gdk_window);
-    window = GDK_SURFACE_XID (gdk_window);
+    xdisplay = panel_x11_display_get_xdisplay (gdk_surface_get_display (gdk_window));
+    window = panel_x11_surface_get_xid (gdk_window);
 
     display = gdk_surface_get_display (gdk_window);
-    gdk_x11_display_error_trap_push (display);
+    panel_x11_display_error_trap_push (display);
     XWarpPointer (xdisplay, None, window, 0, 0, 0, 0, x, y);
-    gdk_x11_display_error_trap_pop_ignored (display);
+    panel_x11_display_error_trap_pop_ignored (display);
 }
 
 guint
@@ -204,7 +205,7 @@ panel_get_real_modifier_mask (guint mask)
     }
 
     g_return_val_if_fail (GDK_IS_X11_DISPLAY (gdk_display_get_default ()), mask);
-    display = GDK_DISPLAY_XDISPLAY (gdk_display_get_default ());
+    display = panel_x11_display_get_xdisplay (gdk_display_get_default ());
 
     XDisplayKeycodes (display, &min_keycode, &max_keycode);
     keysyms_for_keycodes = XGetKeyboardMapping (display,

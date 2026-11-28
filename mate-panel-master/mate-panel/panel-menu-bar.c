@@ -28,6 +28,7 @@
 #include <config.h>
 
 #include "panel-menu-bar.h"
+#include "mate-panel-compat.h"
 
 #include <string.h>
 #include <glib/gi18n.h>
@@ -155,7 +156,7 @@ static void panel_menu_bar_init(PanelMenuBar* menubar)
 		"PanelMenuBar {\n"
 		" border-width: 0px;\n"
 		"}");
-	gtk_style_context_add_provider (gtk_widget_get_style_context (GTK_WIDGET (menubar)),
+	gtk_style_context_add_provider_for_display (gtk_widget_get_display (GTK_WIDGET (menubar)),
 		GTK_STYLE_PROVIDER (provider),
 		GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 	g_object_unref (provider);

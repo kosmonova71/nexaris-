@@ -646,14 +646,17 @@ _mate_panel_applet_frame_get_background_string (MatePanelAppletFrame    *frame,
 					   PanelWidget         *panel,
 					   PanelBackgroundType  type)
 {
-	GtkAllocation allocation;
-	int x;
-	int y;
+	graphene_rect_t bounds;
+	GtkWidget      *parent;
+	int             x = 0;
+	int             y = 0;
 
-	gtk_widget_get_allocation (GTK_WIDGET (frame), &allocation);
-
-	x = allocation.x;
-	y = allocation.y;
+	parent = gtk_widget_get_parent (GTK_WIDGET (frame));
+	if (parent != NULL &&
+	    gtk_widget_compute_bounds (GTK_WIDGET (frame), parent, &bounds)) {
+		x = bounds.origin.x;
+		y = bounds.origin.y;
+	}
 
 	if (frame->priv->has_handle) {
 		switch (frame->priv->orientation) {
@@ -768,29 +771,23 @@ _mate_panel_applet_frame_applet_broken (MatePanelAppletFrame *frame)
 	else
 		dialog_txt = g_strdup (_("Panel object has quit unexpectedly"));
 
-	dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_DESTROY_WITH_PARENT,
-					 GTK_MESSAGE_WARNING, GTK_BUTTONS_NONE,
-					 dialog_txt, applet_name ? applet_name : NULL);
-
-	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-						  _("If you reload a panel object, it will automatically "
-						    "be added back to the panel."));
+	dialog = panel_message_dialog_new (NULL, GTK_MESSAGE_WARNING,
+					   dialog_txt);
+	panel_message_dialog_set_secondary_text (dialog,
+						 _("If you reload a panel object, it will automatically "
+						   "be added back to the panel."));
 
 	if (panel_profile_id_lists_are_writable ()) {
-		gtk_dialog_add_buttons (GTK_DIALOG (dialog),
-					_("D_elete"), PANEL_RESPONSE_DELETE,
-					_("_Don't Reload"), PANEL_RESPONSE_DONT_RELOAD,
-					_("_Reload"), PANEL_RESPONSE_RELOAD,
-					NULL);
-	} else {
-		gtk_dialog_add_buttons (GTK_DIALOG (dialog),
-					_("_Don't Reload"), PANEL_RESPONSE_DONT_RELOAD,
-					_("_Reload"), PANEL_RESPONSE_RELOAD,
-					NULL);
+		panel_dialog_add_button (PANEL_DIALOG (dialog),
+					 _("D_elete"), NULL, PANEL_RESPONSE_DELETE);
 	}
+	panel_dialog_add_button (PANEL_DIALOG (dialog),
+				 _("_Don't Reload"), NULL, PANEL_RESPONSE_DONT_RELOAD);
+	panel_dialog_add_button (PANEL_DIALOG (dialog),
+				 _("_Reload"), NULL, PANEL_RESPONSE_RELOAD);
 
-	gtk_dialog_set_default_response (GTK_DIALOG (dialog),
-					 PANEL_RESPONSE_RELOAD);
+	panel_dialog_set_default_response (PANEL_DIALOG (dialog),
+					   PANEL_RESPONSE_RELOAD);
 
 	g_signal_connect (dialog, "response",
 			  G_CALLBACK (mate_panel_applet_frame_reload_response),

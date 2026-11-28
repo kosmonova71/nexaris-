@@ -262,8 +262,7 @@ typedef struct {
 	GtkWidget* label_row_col;
 	GtkWidget* num_workspaces_spin;
 	GtkWidget* workspaces_tree;
-	GtkListStore* workspaces_store;
-	GtkCellRenderer* cell;
+	GtkStringList* workspaces_store;
 
 	GtkOrientation orientation;
 	int n_rows;				/* for vertical layout this is cols */
@@ -335,8 +334,6 @@ static void update_properties_for_wm(PagerData* pager)
 				gtk_widget_set_visible (pager->workspace_names_scroll, TRUE);
 			if (pager->display_workspaces_toggle)
 				gtk_widget_set_visible (pager->display_workspaces_toggle, TRUE);
-			if (pager->cell)
-				g_object_set (pager->cell, "editable", TRUE, NULL);
 			break;
 		case PAGER_WM_METACITY:
 			if (pager->workspaces_frame)
@@ -347,8 +344,6 @@ static void update_properties_for_wm(PagerData* pager)
 				gtk_widget_set_visible (pager->workspace_names_scroll, TRUE);
 			if (pager->display_workspaces_toggle)
 				gtk_widget_set_visible (pager->display_workspaces_toggle, TRUE);
-			if (pager->cell)
-				g_object_set (pager->cell, "editable", TRUE, NULL);
 			break;
 		case PAGER_WM_I3:
 			if (pager->workspaces_frame)
@@ -361,8 +356,6 @@ static void update_properties_for_wm(PagerData* pager)
 				gtk_widget_set_visible (pager->workspace_names_scroll, FALSE);
 			if (pager->display_workspaces_toggle)
 				gtk_widget_set_visible (pager->display_workspaces_toggle, TRUE);
-			if (pager->cell)
-				g_object_set (pager->cell, "editable", FALSE, NULL);
 			break;
 		case PAGER_WM_XMONAD:
 			if (pager->workspaces_frame)
@@ -375,8 +368,6 @@ static void update_properties_for_wm(PagerData* pager)
 				gtk_widget_set_visible (pager->workspace_names_scroll, FALSE);
 			if (pager->display_workspaces_toggle)
 				gtk_widget_set_visible (pager->display_workspaces_toggle, TRUE);
-			if (pager->cell)
-				g_object_set (pager->cell, "editable", FALSE, NULL);
 			break;
 		case PAGER_WM_COMPIZ:
 			if (pager->workspaces_frame)
@@ -387,8 +378,6 @@ static void update_properties_for_wm(PagerData* pager)
 				gtk_widget_set_visible (pager->workspace_names_scroll, FALSE);
 			if (pager->display_workspaces_toggle)
 				gtk_widget_set_visible (pager->display_workspaces_toggle, FALSE);
-			if (pager->cell)
-				g_object_set (pager->cell, "editable", FALSE, NULL);
 			break;
 		case PAGER_WM_UNKNOWN:
 			if (pager->workspaces_frame)
@@ -672,11 +661,8 @@ gboolean workspace_switcher_applet_fill(MatePanelApplet* applet)
 
 	pager->wm = PAGER_WM_UNKNOWN;
 
-	GtkStyleContext *context;
-	context = gtk_widget_get_style_context (GTK_WIDGET (applet));
-	gtk_style_context_add_class (context, "wnck-applet");
-	context = gtk_widget_get_style_context (pager->pager);
-	gtk_style_context_add_class (context, "wnck-pager");
+	gtk_widget_add_css_class (GTK_WIDGET (applet), "wnck-applet");
+	gtk_widget_add_css_class (pager->pager, "wnck-pager");
 
 	g_signal_connect (pager->pager, "destroy",
 	                  G_CALLBACK (destroy_pager),
@@ -821,6 +807,110 @@ static const char *get_workspace_name(PagerData* pager, int workspace_index)
 	return "workspace";
 }
 
+static void
+workspace_name_commit (GtkWidget *entry, PagerData *pager)
+{
+#ifdef HAVE_X11
+	if (pager->screen)
+	{
+		int idx = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (entry), "ws-index"));
+		const gchar *new_text = gtk_editable_get_text (GTK_EDITABLE (entry));
+		WnckWorkspace *workspace = wnck_screen_get_workspace (pager->screen, idx);
+
+		if (workspace != NULL)
+		{
+			gchar *temp_name = g_strdup (new_text);
+
+			wnck_workspace_change_name (workspace, g_strstrip (temp_name));
+
+			g_free (temp_name);
+		}
+		else
+		{
+			g_warning ("Edited name of workspace %d which no longer exists", idx);
+		}
+	}
+#endif
+}
+
+static void
+workspace_name_focus_leave (GtkEventControllerFocus *controller,
+                            PagerData               *pager)
+{
+	workspace_name_commit (gtk_event_controller_get_widget (
+	                               GTK_EVENT_CONTROLLER (controller)), pager);
+}
+
+static void
+workspaces_item_setup (GtkListItemFactory *factory,
+                       GtkListItem        *item,
+                       gpointer            user_data)
+{
+	PagerData *pager = user_data;
+	GtkWidget *entry = gtk_entry_new ();
+	GtkEventController *focus;
+
+	gtk_widget_set_hexpand (entry, TRUE);
+	gtk_list_item_set_child (item, entry);
+
+	g_signal_connect (entry, "activate",
+	                  G_CALLBACK (workspace_name_commit), pager);
+
+	focus = gtk_event_controller_focus_new ();
+	g_signal_connect (focus, "leave",
+	                  G_CALLBACK (workspace_name_focus_leave), pager);
+	gtk_widget_add_controller (entry, focus);
+}
+
+static void
+workspaces_item_bind (GtkListItemFactory *factory,
+                      GtkListItem        *item,
+                      gpointer            user_data)
+{
+	const char *name = gtk_list_item_get_item (item);
+	GtkWidget  *entry = gtk_list_item_get_child (item);
+
+	gtk_editable_set_text (GTK_EDITABLE (entry), name);
+	g_object_set_data (G_OBJECT (entry), "ws-index",
+	                   GINT_TO_POINTER (gtk_list_item_get_position (item)));
+}
+
+static void
+workspaces_list_refresh (PagerData *pager)
+{
+	GtkStringList     *store;
+	GtkSingleSelection *selection;
+	int                i, nr_ws = 1;
+
+#ifdef HAVE_X11
+	if (pager->screen)
+		nr_ws = wnck_screen_get_workspace_count (pager->screen);
+#endif /* HAVE_X11 */
+
+#ifdef WNCKLET_HAVE_WAYLAND
+	if (pager->is_wayland)
+		nr_ws = wayland_workspace_get_count (pager->pager);
+#endif /* WNCKLET_HAVE_WAYLAND */
+
+	if (nr_ws == 0)
+		nr_ws = 1;
+
+	if (!pager->workspaces_tree)
+		return;
+
+	store = gtk_string_list_new (NULL);
+	for (i = 0; i < nr_ws; i++)
+		gtk_string_list_append (store, get_workspace_name (pager, i));
+
+	selection = gtk_single_selection_new (G_LIST_MODEL (store));
+	gtk_list_view_set_model (GTK_LIST_VIEW (pager->workspaces_tree),
+	                         GTK_SELECTION_MODEL (selection));
+	g_object_unref (selection);
+
+	g_set_object (&pager->workspaces_store, store);
+	g_object_unref (store);
+}
+
 static void update_workspaces_model(PagerData* pager)
 {
 	int nr_ws = 1;
@@ -840,32 +930,19 @@ static void update_workspaces_model(PagerData* pager)
 
 	if (pager->properties_dialog)
 	{
-		int i;
-		GtkTreeIter iter;
-
 		if (nr_ws != gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(pager->num_workspaces_spin)))
 			gtk_spin_button_set_value(GTK_SPIN_BUTTON(pager->num_workspaces_spin), nr_ws);
 
-		gtk_list_store_clear(pager->workspaces_store);
-
-		for (i = 0; i < nr_ws; i++)
-		{
-			gtk_list_store_append(pager->workspaces_store, &iter);
-			const char* name = get_workspace_name(pager, i);
-			gtk_list_store_set(pager->workspaces_store, &iter, 0, name, -1);
-		}
+		workspaces_list_refresh (pager);
 	}
 }
 
 #ifdef HAVE_X11
 static void workspace_renamed(WnckWorkspace* space, PagerData* pager)
 {
-	GtkTreeIter iter;
-
 	g_return_if_fail(WNCK_IS_WORKSPACE(space));
 
-	if (gtk_tree_model_iter_nth_child (GTK_TREE_MODEL (pager->workspaces_store), &iter, NULL, wnck_workspace_get_number (space)))
-		gtk_list_store_set(pager->workspaces_store, &iter, 0, wnck_workspace_get_name(space), -1);
+	workspaces_list_refresh (pager);
 }
 
 static void workspace_created(WnckScreen* screen, WnckWorkspace* space, PagerData* pager)
@@ -902,41 +979,8 @@ on_num_workspaces_value_changed (GtkSpinButton *button,
 static void workspaces_tree_focus_leave(GtkEventControllerFocus* controller, PagerData* pager)
 {
 	GtkWidget *treeview = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (controller));
-	GtkTreeSelection* selection;
 
-	selection = gtk_tree_view_get_selection(GTK_TREE_VIEW(treeview));
-	gtk_tree_selection_unselect_all(selection);
-}
-
-static void workspace_name_edited(GtkCellRendererText* cell_renderer_text, const gchar* path, const gchar* new_text, PagerData* pager)
-{
-#ifdef HAVE_X11
-	if (pager->screen)
-	{
-		const gint* indices;
-		WnckWorkspace* workspace;
-		GtkTreePath* p;
-
-		p = gtk_tree_path_new_from_string(path);
-		indices = gtk_tree_path_get_indices(p);
-		workspace = wnck_screen_get_workspace(pager->screen, indices[0]);
-
-		if (workspace != NULL)
-		{
-			gchar* temp_name = g_strdup(new_text);
-
-			wnck_workspace_change_name(workspace, g_strstrip(temp_name));
-
-			g_free(temp_name);
-		}
-		else
-		{
-			g_warning("Edited name of workspace %d which no longer exists", indices[0]);
-		}
-
-		gtk_tree_path_free(p);
-	}
-#endif
+	gtk_selection_model_unselect_all(gtk_list_view_get_model(GTK_LIST_VIEW(treeview)));
 }
 
 static void properties_dialog_destroyed(GtkWidget* widget, PagerData* pager)
@@ -965,23 +1009,6 @@ static gboolean delete_event(GtkWidget* widget, gpointer data)
 static void close_dialog(GtkWidget* button, gpointer data)
 {
 	PagerData* pager = data;
-	GtkTreeViewColumn* col;
-	GtkCellArea *area;
-	GtkCellEditable *edit_widget;
-
-	/* This is a hack. The "editable" signal for GtkCellRenderer is emitted
-	only on button press or focus cycle. Hence when the user changes the
-	name and closes the preferences dialog without a button-press he would
-	lose the name changes. So, we call the gtk_cell_editable_editing_done
-	to stop the editing. Thanks to Paolo for a better crack than the one I had.
-	*/
-
-	col = gtk_tree_view_get_column(GTK_TREE_VIEW(pager->workspaces_tree), 0);
-
-	area = gtk_cell_layout_get_area (GTK_CELL_LAYOUT (col));
-	edit_widget = gtk_cell_area_get_edit_widget (area);
-	if (edit_widget)
-		gtk_cell_editable_editing_done (edit_widget);
 
 	gtk_window_destroy(GTK_WINDOW(pager->properties_dialog));
 }
@@ -1023,8 +1050,6 @@ setup_sensitivity(PagerData* pager, GtkBuilder* builder, const char* wid1, const
 static void setup_dialog(GtkBuilder* builder, PagerData* pager)
 {
 	gboolean value;
-	GtkTreeViewColumn* column;
-	GtkCellRenderer* cell;
 	GSettings *marco_general_settings = NULL;
 	GSettings *marco_workspaces_settings = NULL;
 
@@ -1145,17 +1170,18 @@ static void setup_dialog(GtkBuilder* builder, PagerData* pager)
 		gtk_widget_add_controller (pager->workspaces_tree, focus);
 	}
 
-	pager->workspaces_store = gtk_list_store_new(1, G_TYPE_STRING, NULL);
+	{
+		GtkListItemFactory *factory = gtk_signal_list_item_factory_new ();
+
+		g_signal_connect (factory, "setup",
+		                  G_CALLBACK (workspaces_item_setup), pager);
+		g_signal_connect (factory, "bind",
+		                  G_CALLBACK (workspaces_item_bind), pager);
+		gtk_list_view_set_factory (GTK_LIST_VIEW (pager->workspaces_tree), factory);
+		g_object_unref (factory);
+	}
+
 	update_workspaces_model(pager);
-	gtk_tree_view_set_model(GTK_TREE_VIEW(pager->workspaces_tree), GTK_TREE_MODEL(pager->workspaces_store));
-
-	g_object_unref(pager->workspaces_store);
-
-	cell = g_object_new(GTK_TYPE_CELL_RENDERER_TEXT, "editable", TRUE, NULL);
-	pager->cell = cell;
-	column = gtk_tree_view_column_new_with_attributes("workspace", cell, "text", 0, NULL);
-	gtk_tree_view_append_column(GTK_TREE_VIEW(pager->workspaces_tree), column);
-	g_signal_connect(cell, "edited", (GCallback) workspace_name_edited, pager);
 
 	update_properties_for_wm(pager);
 }

@@ -27,7 +27,7 @@ libpanel_util_sources = [
 
 libpanel_util = static_library('panel-util',
   libpanel_util_sources,
-  include_directories: libpanel_util_inc,
+  include_directories: [libpanel_util_inc, libmate_panel_applet_inc],
   dependencies: panel_deps + [dconf_dep],
   c_args: ['-DDATADIR="@0@"'.format(mate_panel_datadir)] + disable_deprecated_flags,
 )

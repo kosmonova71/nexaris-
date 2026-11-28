@@ -7,6 +7,7 @@
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
+#include <mate-panel-dialog.h>
 
 #include "clock.h"
 #include "clock-face.h"
@@ -225,12 +226,13 @@ static void
 make_current_cb (gpointer data, GError *error)
 {
         if (error) {
-                GtkWidget *dialog = gtk_message_dialog_new (NULL,
-                                                            0,
-                                                            GTK_MESSAGE_ERROR,
-                                                            GTK_BUTTONS_CLOSE,
-                                                            _("Failed to set the system timezone"));
-                gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog), "%s", error->message);
+                GtkWidget *dialog = mate_panel_message_dialog_new (NULL,
+                                                                   GTK_MESSAGE_ERROR,
+                                                                   _("Failed to set the system timezone"));
+                mate_panel_message_dialog_set_secondary_text (dialog, error->message);
+                mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+                                              _("_Close"), "window-close",
+                                              GTK_RESPONSE_CLOSE);
                 g_signal_connect (dialog, "response",
                                   G_CALLBACK (gtk_window_destroy), NULL);
                 gtk_window_present (GTK_WINDOW (dialog));

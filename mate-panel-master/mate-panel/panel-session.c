@@ -32,6 +32,7 @@
 #endif
 
 #include "panel-shell.h"
+#include "mate-panel-compat.h"
 #include "panel-session.h"
 
 static gboolean do_not_restart = FALSE;
@@ -78,7 +79,7 @@ panel_session_init (void)
 	if (is_using_x11 ()) {
 		/* We don't want the X WM to try and save/restore our
 		* window position */
-		gdk_x11_set_sm_client_id (NULL);
+		panel_x11_set_sm_client_id (NULL);
 	}
 #endif
 }

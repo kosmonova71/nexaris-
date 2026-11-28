@@ -217,7 +217,7 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkComboBox" id="type_combo">
+                  <object class="GtkDropDown" id="type_combo">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="hexpand">True</property>

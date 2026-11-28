@@ -228,7 +228,7 @@ Author: Wolfgang Ulbrich
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkComboBox" id="orientation_combo">
+                      <object class="GtkDropDown" id="orientation_combo">
                         <property name="visible">True</property>
                         <property name="can_focus">False</property>
                       </object>
@@ -489,11 +489,10 @@ Author: Wolfgang Ulbrich
                         <property name="row_spacing">6</property>
                         <property name="column_spacing">12</property>
                         <child>
-                          <object class="GtkColorButton" id="color_button">
+                          <object class="GtkColorDialogButton" id="color_button">
                             <property name="visible">True</property>
                             <property name="can_focus">True</property>
                             <property name="receives_default">False</property>
-                            <property name="title" translatable="yes">Pick a color</property>
                           </object>
                           <packing>
                             <property name="left_attach">1</property>
@@ -633,10 +632,9 @@ Author: Wolfgang Ulbrich
                           </packing>
                         </child>
                         <child>
-                          <object class="GtkFileChooserButton" id="image_chooser">
+                          <object class="GtkButton" id="image_chooser">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
-                            <property name="title" translatable="yes">Select background</property>
+                            <property name="can_focus">True</property>
                           </object>
                           <packing>
                             <property name="expand">True</property>

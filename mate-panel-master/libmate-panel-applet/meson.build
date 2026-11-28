@@ -50,6 +50,9 @@ libmate_panel_applet_enums_c = custom_target('mate-panel-applet-enums.c',
 
 libmate_panel_applet_sources = [
   'mate-panel-applet.h',
+  'mate-panel-compat.h',
+  'mate-panel-dialog.c',
+  'mate-panel-dialog.h',
   'mate-panel-applet.c',
   'mate-panel-applet-factory.h',
   'mate-panel-applet-factory.c',

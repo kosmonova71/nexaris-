@@ -31,6 +31,7 @@
 #include <config.h>
 
 #include "panel-run-dialog.h"
+#include "mate-panel-compat.h"
 
 #include <string.h>
 #include <dirent.h>
@@ -75,7 +76,11 @@ typedef struct {
 	GtkWidget        *main_box;
 	GtkWidget        *program_list_box;
 
-	GtkWidget        *combobox;
+	GtkWidget        *entry;
+	GtkWidget        *history_button;
+	GtkWidget        *history_popover;
+	GtkWidget        *history_list;
+	GListStore       *history_store;
 	GtkWidget        *pixmap;
 	GtkWidget        *run_button;
 	GtkWidget        *file_button;
@@ -86,12 +91,13 @@ typedef struct {
 
 	long              changed_id;
 
-	GtkListStore     *program_list_store;
+	GListStore       *program_list_store;
+	GtkFilterListModel *program_filter_model;
+	GtkCustomFilter    *program_custom_filter;
 
 	GHashTable       *dir_hash;
 	GList		 *possible_executables;
 	GList		 *completion_items;
-	GtkEntryCompletion *completion;
 
 	int	          add_items_idle_id;
 	int		  find_command_idle_id;
@@ -107,17 +113,66 @@ typedef struct {
 	GSettings        *settings;
 } PanelRunDialog;
 
-enum {
-	COLUMN_GICON,
-	COLUMN_NAME,
-	COLUMN_ACCELERATOR_MASK,
-	COLUMN_ACCELERATOR_KEY_VALUE,
-	COLUMN_COMMENT,
-	COLUMN_PATH,
-	COLUMN_EXEC,
-	COLUMN_VISIBLE,
-	NUM_COLUMNS
+#define PANEL_RUN_TYPE_PROGRAM (panel_run_program_get_type ())
+G_DECLARE_FINAL_TYPE (PanelRunProgram, panel_run_program, PANEL_RUN, PROGRAM, GObject)
+
+struct _PanelRunProgram {
+	GObject  parent;
+	GIcon   *icon;
+	char    *name;
+	char    *comment;
+	char    *exec;
+	char    *path;
+	gboolean visible;
+	gint     accel_mods;
+	guint    accel_key;
 };
+
+G_DEFINE_TYPE (PanelRunProgram, panel_run_program, G_TYPE_OBJECT)
+
+static void
+panel_run_program_init (PanelRunProgram *program)
+{
+}
+
+static void
+panel_run_program_dispose (GObject *object);
+static void
+panel_run_program_finalize (GObject *object);
+
+static void
+panel_run_program_class_init (PanelRunProgramClass *klass)
+{
+	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+	object_class->dispose = panel_run_program_dispose;
+	object_class->finalize = panel_run_program_finalize;
+}
+
+static void
+panel_run_program_clear (PanelRunProgram *program)
+{
+	g_clear_object (&program->icon);
+	g_clear_pointer (&program->name, g_free);
+	g_clear_pointer (&program->comment, g_free);
+	g_clear_pointer (&program->exec, g_free);
+	g_clear_pointer (&program->path, g_free);
+}
+
+static void
+panel_run_program_dispose (GObject *object)
+{
+	panel_run_program_clear (PANEL_RUN_PROGRAM (object));
+	G_OBJECT_CLASS (panel_run_program_parent_class)->dispose (object);
+}
+
+static void
+panel_run_program_finalize (GObject *object)
+{
+	panel_run_program_clear (PANEL_RUN_PROGRAM (object));
+	G_OBJECT_CLASS (panel_run_program_parent_class)->finalize (object);
+}
+
 
 typedef struct {
         gint list_item_idx;
@@ -139,9 +194,11 @@ const AcceleratorKeyMapping accelerator_key_mapping[] =
         {9, GDK_ALT_MASK, GDK_KEY_0 },
 };
 
-static GHashTable *accelerator_keys_to_tree_iter_map = NULL;
+static GHashTable *accelerator_keys_to_program_map = NULL;
 
 static PanelRunDialog *static_dialog = NULL;
+
+static char *remove_parameters (const char *exec);
 
 
 #define PANEL_RUN_SCHEMA "org.mate.panel"
@@ -150,39 +207,39 @@ static PanelRunDialog *static_dialog = NULL;
 #define PANEL_RUN_HISTORY_REVERSE_KEY "history-reverse-mate-run"
 #define PANEL_RUN_SHOW_PROGRAM_LIST_KEY "show-program-list"
 
-static GtkTreeModel *
+static GListStore *
 _panel_run_get_recent_programs_list (PanelRunDialog *dialog)
 {
-	GtkListStore *list;
-	gchar       **items;
-	guint         history_max_size;
-	gboolean      history_reverse = FALSE;
-	guint         i = 0;
+	GListStore *list;
+	gchar      **items;
+	guint        history_max_size;
+	gboolean     history_reverse = FALSE;
+	guint        i = 0;
 
-	list = gtk_list_store_new (1, G_TYPE_STRING);
+	list = g_list_store_new (GTK_TYPE_STRING_OBJECT);
 
 	history_max_size = g_settings_get_uint (dialog->settings, PANEL_RUN_HISTORY_MAX_SIZE_KEY);
 	history_reverse = g_settings_get_boolean (dialog->settings, PANEL_RUN_HISTORY_REVERSE_KEY);
 	items = g_settings_get_strv (dialog->settings, PANEL_RUN_HISTORY_KEY);
 	for (i = 0; i < history_max_size && items[i]; i++) {
-		GtkTreeIter iter;
+		GtkStringObject *item = gtk_string_object_new (items[i]);
+
 		/* add history in reverse */
 		if (history_reverse)
-			gtk_list_store_prepend (list, &iter);
+			g_list_store_insert (list, 0, item);
 		else
-			gtk_list_store_append (list, &iter);
-		gtk_list_store_set (list, &iter, 0, items[i], -1);
+			g_list_store_append (list, item);
+		g_object_unref (item);
 	}
 
 	g_strfreev (items);
 
-	return GTK_TREE_MODEL (list);
+	return list;
 }
 
 static void
-_panel_run_save_recent_programs_list (PanelRunDialog   *dialog,
-				      GtkComboBox      *entry,
-				      char             *lastcommand)
+_panel_run_save_recent_programs_list (PanelRunDialog *dialog,
+				      const char     *lastcommand)
 {
 	gboolean history_reverse =
 		g_settings_get_boolean (dialog->settings, PANEL_RUN_HISTORY_REVERSE_KEY);
@@ -192,25 +249,22 @@ _panel_run_save_recent_programs_list (PanelRunDialog   *dialog,
 	if (history_max_size == 0)
 		g_settings_set_strv (dialog->settings, PANEL_RUN_HISTORY_KEY, NULL);
 	else {
-		GtkTreeIter   iter;
-		GtkTreeModel *model = gtk_combo_box_get_model (GTK_COMBO_BOX (entry));
+		guint         n_items, i;
 		/* reasonable upper bound for zero-terminated array with new command */
-		gchar        *items[gtk_tree_model_iter_n_children (model, NULL) + 2];
+		gchar        *items[512];
 		guint         items_added = 0;
 
-		items[0] = lastcommand;
+		items[0] = (char *) lastcommand;
 
-		if (gtk_tree_model_get_iter_first (model, &iter)) {
-			char *command;
-			do {
-				gtk_tree_model_get (model, &iter, 0, &command, -1);
-				if (g_strcmp0 (command, lastcommand) == 0) {
-					g_free (command);
-					continue;
-				}
-				items[items_added + 1] = command;
-				items_added++;
-			} while (gtk_tree_model_iter_next (model, &iter));
+		n_items = g_list_model_get_n_items (G_LIST_MODEL (dialog->history_store));
+		for (i = 0; i < n_items && items_added < G_N_ELEMENTS (items) - 2; i++) {
+			g_autoptr (GObject) obj = g_list_model_get_item (G_LIST_MODEL (dialog->history_store), i);
+			const char *command = gtk_string_object_get_string (GTK_STRING_OBJECT (obj));
+
+			if (g_strcmp0 (command, lastcommand) == 0)
+				continue;
+			items[items_added + 1] = g_strdup (command);
+			items_added++;
 		}
 
 		if (history_reverse) {
@@ -225,6 +279,7 @@ _panel_run_save_recent_programs_list (PanelRunDialog   *dialog,
 
 		if (history_max_size < items_added + 1) {
 			g_clear_pointer (&items[history_max_size], g_free);
+			items[history_max_size] = NULL;
 		} else {
 			items[items_added + 1] = NULL;
 		}
@@ -263,9 +318,13 @@ panel_run_dialog_destroy (PanelRunDialog *dialog)
 		g_hash_table_destroy (dialog->dir_hash);
 	dialog->dir_hash = NULL;
 
-	if (accelerator_keys_to_tree_iter_map)
-		g_hash_table_destroy (accelerator_keys_to_tree_iter_map);
-	accelerator_keys_to_tree_iter_map = NULL;
+	if (accelerator_keys_to_program_map)
+		g_hash_table_destroy (accelerator_keys_to_program_map);
+	accelerator_keys_to_program_map = NULL;
+
+	g_clear_object (&dialog->program_list_store);
+	g_clear_object (&dialog->program_filter_model);
+	g_clear_object (&dialog->history_store);
 
 	for (l = dialog->possible_executables; l; l = l->next)
 		g_free (l->data);
@@ -283,11 +342,7 @@ panel_run_dialog_destroy (PanelRunDialog *dialog)
 static const char *
 panel_run_dialog_get_combo_text (PanelRunDialog *dialog)
 {
-	GtkWidget *entry;
-
-	entry = gtk_combo_box_get_child (GTK_COMBO_BOX (dialog->combobox));
-
-	return gtk_editable_get_text (GTK_EDITABLE (entry));
+	return gtk_editable_get_text (GTK_EDITABLE (dialog->entry));
 }
 
 static void
@@ -526,8 +581,7 @@ panel_run_dialog_execute (PanelRunDialog *dialog)
 
 	if (result) {
 		/* only save working commands in history */
-		_panel_run_save_recent_programs_list
-			(dialog, GTK_COMBO_BOX (dialog->combobox), command);
+		_panel_run_save_recent_programs_list (dialog, command);
 
 		/* only close the dialog if we successfully showed or launched
 		 * something */
@@ -595,7 +649,7 @@ panel_run_dialog_append_file_utf8 (PanelRunDialog *dialog,
 		return;
 
 	quoted = quote_string (file);
-	entry = gtk_combo_box_get_child (GTK_COMBO_BOX (dialog->combobox));
+	entry = dialog->entry;
 	text = gtk_editable_get_text (GTK_EDITABLE (entry));
 	if (text && text [0]) {
 		char *temp = g_strconcat (text, " ", quoted, NULL);
@@ -677,22 +731,16 @@ fuzzy_command_match (const char *cmd1,
 static gboolean
 panel_run_dialog_find_command_idle (PanelRunDialog *dialog)
 {
-	GtkTreeIter   iter;
-	GtkTreeModel *model;
-	GtkTreePath  *path;
-	char         *text;
-	GIcon        *found_icon;
-	char         *found_name;
-	gboolean      fuzzy;
-	gint          visible_program_idx = 0;
+	guint          n_items, i;
+	char          *text;
+	GIcon         *found_icon;
+	char          *found_name;
+	gboolean       fuzzy;
+	gint           visible_program_idx = 0;
 
-	model = GTK_TREE_MODEL (dialog->program_list_store);
-	path = gtk_tree_path_new_first ();
+	n_items = g_list_model_get_n_items (G_LIST_MODEL (dialog->program_list_store));
 
-	if (!path || !gtk_tree_model_get_iter (model, &iter, path)) {
-		if (path)
-			gtk_tree_path_free (path);
-
+	if (n_items == 0) {
 		panel_run_dialog_set_icon (dialog, NULL, FALSE);
 
 		dialog->find_command_idle_id = 0;
@@ -703,79 +751,48 @@ panel_run_dialog_find_command_idle (PanelRunDialog *dialog)
 	found_icon = NULL;
 	found_name = NULL;
 	fuzzy = FALSE;
-	g_hash_table_remove_all (accelerator_keys_to_tree_iter_map);
+	g_hash_table_remove_all (accelerator_keys_to_program_map);
 
-	do {
-		char *exec = NULL;
-		GIcon *icon = NULL;
-		char *name = NULL;
-		char *comment = NULL;
-		gboolean visible = FALSE;
+	for (i = 0; i < n_items; i++) {
+		g_autoptr (GObject) obj =
+			g_list_model_get_item (G_LIST_MODEL (dialog->program_list_store), i);
+		PanelRunProgram *program = PANEL_RUN_PROGRAM (obj);
 
-		gtk_tree_model_get (model, &iter,
-				    COLUMN_EXEC,      &exec,
-				    COLUMN_GICON,     &icon,
-				    COLUMN_NAME,      &name,
-				    COLUMN_COMMENT,   &comment,
-				    -1);
-
-		if (!fuzzy && exec && icon &&
-		    fuzzy_command_match (text, exec, &fuzzy)) {
+		if (!fuzzy && program->exec && program->icon &&
+		    fuzzy_command_match (text, program->exec, &fuzzy)) {
 			g_clear_object (&found_icon);
 			g_free (found_name);
 
-			found_icon = g_object_ref (icon);
-			found_name = g_strdup (name);
+			found_icon = g_object_ref (program->icon);
+			found_name = g_strdup (program->name);
 
-			gtk_list_store_set (dialog->program_list_store,
-					    &iter,
-					    COLUMN_VISIBLE, TRUE,
-					    -1);
-		} else if (panel_g_utf8_strstrcase (exec, text) != NULL ||
-			   panel_g_utf8_strstrcase (name, text) != NULL ||
-			   panel_g_utf8_strstrcase (comment, text) != NULL) {
-			gtk_list_store_set (dialog->program_list_store,
-					    &iter,
-					    COLUMN_VISIBLE, TRUE,
-					    -1);
+			program->visible = TRUE;
+		} else if (panel_g_utf8_strstrcase (program->exec, text) != NULL ||
+			   panel_g_utf8_strstrcase (program->name, text) != NULL ||
+			   panel_g_utf8_strstrcase (program->comment, text) != NULL) {
+			program->visible = TRUE;
 		} else {
-			gtk_list_store_set (dialog->program_list_store,
-					    &iter,
-					    COLUMN_VISIBLE, FALSE,
-					    -1);
+			program->visible = FALSE;
 		}
 
-		gtk_tree_model_get (model, &iter, COLUMN_VISIBLE, &visible, -1);
-		if (visible && visible_program_idx < G_N_ELEMENTS (accelerator_key_mapping)) {
-			gtk_list_store_set (dialog->program_list_store,
-					    &iter,
-					    COLUMN_ACCELERATOR_MASK, (gint)accelerator_key_mapping[visible_program_idx].modifier,
-					    COLUMN_ACCELERATOR_KEY_VALUE, accelerator_key_mapping[visible_program_idx].key_id,
-					    -1);
-			g_hash_table_insert (accelerator_keys_to_tree_iter_map, GUINT_TO_POINTER(accelerator_key_mapping[visible_program_idx].key_id), GINT_TO_POINTER(visible_program_idx));
+		if (program->visible &&
+		    visible_program_idx < G_N_ELEMENTS (accelerator_key_mapping)) {
+			program->accel_mods = (gint) accelerator_key_mapping[visible_program_idx].modifier;
+			program->accel_key  = accelerator_key_mapping[visible_program_idx].key_id;
+			g_hash_table_insert (accelerator_keys_to_program_map,
+					     GUINT_TO_POINTER (program->accel_key),
+					     program);
 			visible_program_idx++;
 		} else {
-			gtk_list_store_set (dialog->program_list_store,
-					    &iter,
-					    COLUMN_ACCELERATOR_MASK, 0,
-					    COLUMN_ACCELERATOR_KEY_VALUE, 0,
-					    -1);
+			program->accel_mods = (gint) GDK_ALT_MASK;
+			program->accel_key  = 0;
 		}
+	}
 
-		g_free (exec);
-		if (icon != NULL)
-			g_object_unref (icon);
-		g_free (name);
-		g_free (comment);
-
-        } while (gtk_tree_model_iter_next (model, &iter));
-
-	if (gtk_tree_model_get_iter (gtk_tree_view_get_model (GTK_TREE_VIEW (dialog->program_list)),
-				     &iter, path))
-		gtk_tree_view_scroll_to_cell (GTK_TREE_VIEW (dialog->program_list),
-					      path, NULL, FALSE, 0, 0);
-
-	gtk_tree_path_free (path);
+	gtk_filter_changed (GTK_FILTER (dialog->program_custom_filter),
+			    GTK_FILTER_CHANGE_DIFFERENT);
+	gtk_list_view_scroll_to (GTK_LIST_VIEW (dialog->program_list), 0,
+				 GTK_LIST_SCROLL_NONE, NULL);
 
 	panel_run_dialog_set_icon (dialog, found_icon, FALSE);
 	/* FIXME update dialog->program_label */
@@ -899,127 +916,209 @@ static GSList* get_all_applications(void)
 }
 
 static gboolean
-panel_run_dialog_add_items_idle (PanelRunDialog *dialog)
+panel_run_program_filter (gpointer item,
+			  gpointer user_data)
 {
-	GtkCellRenderer   *renderer;
-	GtkTreeViewColumn *column;
-	GtkTreeModel      *model_filter;
-	GSList            *all_applications;
-	GSList            *l;
-	GSList            *next;
-	const char        *prev_name;
+	PanelRunProgram *program = item;
 
-	/* create list store */
-	dialog->program_list_store = gtk_list_store_new (NUM_COLUMNS,
-							 G_TYPE_ICON,
-							 G_TYPE_STRING,
-							 G_TYPE_INT, // For accelerator modifier mask
-							 G_TYPE_UINT, // For accelerator key value
-							 G_TYPE_STRING,
-							 G_TYPE_STRING,
-							 G_TYPE_STRING,
-							 G_TYPE_BOOLEAN);
+	return program->visible;
+}
 
-	all_applications = get_all_applications ();
+static void
+panel_run_program_apply (PanelRunDialog   *dialog,
+			 PanelRunProgram *program)
+{
+	char      *path;
+	GKeyFile  *key_file;
+	char      *temp;
+	GIcon     *icon = NULL;
+	gboolean   terminal;
+	GtkWidget *entry;
 
-	/* Strip duplicates */
-	prev_name = NULL;
-	for (l = all_applications; l; l = next) {
-		MateMenuTreeEntry *entry = l->data;
-		const char     *entry_name;
+	path = program->path;
+	if (!path)
+		return;
 
-		next = l->next;
-		GDesktopAppInfo *ginfo;
-		ginfo = matemenu_tree_entry_get_app_info (entry);
+	key_file = g_key_file_new ();
 
-		entry_name = g_app_info_get_display_name(G_APP_INFO(ginfo));
-		if (prev_name && entry_name && strcmp (entry_name, prev_name) == 0) {
-			matemenu_tree_item_unref (entry);
-
-			all_applications = g_slist_delete_link (all_applications, l);
-		} else {
-			prev_name = entry_name;
-		}
+	if (!g_key_file_load_from_file (key_file, path,
+					G_KEY_FILE_NONE, NULL)) {
+		g_key_file_free (key_file);
+		return;
 	}
 
-	gint i = 0;
-	g_hash_table_remove_all (accelerator_keys_to_tree_iter_map);
+	dialog->use_program_list = TRUE;
+	g_free (dialog->desktop_path);
+	dialog->desktop_path = g_strdup (path);
+	g_clear_pointer (&dialog->item_name, g_free);
 
-	for (l = all_applications; l; l = l->next) {
-		MateMenuTreeEntry *entry = l->data;
-		GtkTreeIter    iter;
-		GDesktopAppInfo *ginfo;
-		GIcon *gicon = NULL;
-
-		ginfo = matemenu_tree_entry_get_app_info (entry);
-		gicon = g_app_info_get_icon(G_APP_INFO(ginfo));
-
-		gtk_list_store_append (dialog->program_list_store, &iter);
-		gtk_list_store_set (dialog->program_list_store, &iter,
-				    COLUMN_GICON,     gicon,
-				    COLUMN_NAME,      g_app_info_get_display_name(G_APP_INFO(ginfo)),
-				    COLUMN_COMMENT,   g_app_info_get_description(G_APP_INFO(ginfo)),
-				    COLUMN_EXEC,      g_app_info_get_commandline(G_APP_INFO(ginfo)),
-				    COLUMN_PATH,      matemenu_tree_entry_get_desktop_file_path (entry),
-				    COLUMN_VISIBLE,   TRUE,
-				    -1);
-		if (i < G_N_ELEMENTS (accelerator_key_mapping)) {
-			gtk_list_store_set (dialog->program_list_store, &iter,
-					    COLUMN_ACCELERATOR_MASK, (gint)accelerator_key_mapping[i].modifier,
-					    COLUMN_ACCELERATOR_KEY_VALUE, accelerator_key_mapping[i].key_id,
-					    -1);
-			g_hash_table_insert (accelerator_keys_to_tree_iter_map, GUINT_TO_POINTER(accelerator_key_mapping[i].key_id), GINT_TO_POINTER(i));
-			i++;
-		} else {
-			gtk_list_store_set (dialog->program_list_store, &iter,
-					    COLUMN_ACCELERATOR_MASK, (gint)GDK_ALT_MASK,
-					    COLUMN_ACCELERATOR_KEY_VALUE, 0,
-					    -1);
-		}
+	/* Order is important here. We have to set the text first so that the
+	 * drag source is enabled, otherwise the drag icon can't be set by
+	 * panel_run_dialog_set_icon.
+	 */
+	entry = dialog->entry;
+	temp = panel_key_file_get_string (key_file, "Exec");
+	if (temp) {
+		char *stripped = remove_parameters (temp);
+		gtk_editable_set_text (GTK_EDITABLE (entry), stripped);
+		g_free (stripped);
+	} else {
+		temp = panel_key_file_get_string (key_file, "URL");
+		gtk_editable_set_text (GTK_EDITABLE (entry), sure_string (temp));
 	}
-	g_slist_free_full (all_applications, matemenu_tree_item_unref);
+	g_free (temp);
 
-	model_filter = gtk_tree_model_filter_new (GTK_TREE_MODEL (dialog->program_list_store),
-						  NULL);
-	gtk_tree_model_filter_set_visible_column (GTK_TREE_MODEL_FILTER (model_filter),
-						  COLUMN_VISIBLE);
+	temp = panel_key_file_get_locale_string (key_file, "Icon");
+	icon = panel_gicon_from_icon_name (temp);
+	panel_run_dialog_set_icon (dialog, icon, FALSE);
+	if (icon != NULL)
+		g_object_unref (icon);
+	g_free (temp);
 
-	gtk_tree_view_set_model (GTK_TREE_VIEW (dialog->program_list),
-				 model_filter);
-	/* FIXME use the same search than the fuzzy one? */
-	gtk_tree_view_set_search_column (GTK_TREE_VIEW (dialog->program_list),
-					 COLUMN_NAME);
+	temp = panel_key_file_get_locale_string (key_file, "Comment");
+	/* FIXME: if sure_string () == "", we should display "Will run..." as in entry_changed() */
+	gtk_label_set_text (GTK_LABEL (dialog->program_label),
+			    sure_string (temp));
+	g_free (temp);
 
-	renderer = gtk_cell_renderer_pixbuf_new ();
-	g_object_set (renderer, "stock-size", panel_menu_icon_get_size(), NULL);
-	column = gtk_tree_view_column_new ();
-	gtk_tree_view_column_pack_start (column, renderer, FALSE);
-	gtk_tree_view_column_set_attributes (column, renderer,
-                                             "gicon", COLUMN_GICON,
-                                             NULL);
+	terminal = panel_key_file_get_boolean (key_file, "Terminal", FALSE);
+	gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (dialog->terminal_checkbox),
+				      terminal);
 
-	renderer = gtk_cell_renderer_text_new ();
-	gtk_tree_view_column_pack_start (column, renderer, FALSE);
-	gtk_tree_view_column_set_attributes (column, renderer,
-                                             "text", COLUMN_NAME,
-                                             NULL);
+	g_key_file_free (key_file);
+}
 
-	gtk_tree_view_column_set_sizing (column, 
-	                                 GTK_TREE_VIEW_COLUMN_AUTOSIZE);
+static void
+panel_run_program_activate (PanelRunDialog   *dialog,
+			    PanelRunProgram *program)
+{
+	/* update the entry with the info from the selection */
+	panel_run_program_apply (dialog, program);
 
-	gtk_tree_view_append_column (GTK_TREE_VIEW (dialog->program_list), column);
+	/* now launch the command */
+	panel_run_dialog_response (dialog, GTK_RESPONSE_OK, dialog->run_dialog);
+}
 
-	renderer = gtk_cell_renderer_accel_new ();
-	g_object_set (renderer, "accel-mode", GTK_CELL_RENDERER_ACCEL_MODE_GTK,
-	             "editable", FALSE, NULL);
+static void
+program_list_selection_changed (GtkSingleSelection *selection,
+				GParamSpec         *pspec,
+				PanelRunDialog     *dialog)
+{
+	GtkSelectionModel *model;
+	guint              pos;
+	g_autoptr (GObject) obj = NULL;
+	PanelRunProgram   *program;
 
-	column = gtk_tree_view_column_new_with_attributes ("Shortcut", renderer,
-	                                                  "accel-mods", COLUMN_ACCELERATOR_MASK, "accel-key",
-	                                                  COLUMN_ACCELERATOR_KEY_VALUE, NULL);
-	gtk_tree_view_append_column (GTK_TREE_VIEW (dialog->program_list), column);
+	model = gtk_list_view_get_model (GTK_LIST_VIEW (dialog->program_list));
+	if (model == NULL)
+		return;
 
-	dialog->add_items_idle_id = 0;
-	return G_SOURCE_REMOVE;
+	pos = gtk_single_selection_get_selected (GTK_SINGLE_SELECTION (model));
+	if (pos == GTK_INVALID_LIST_POSITION)
+		return;
+
+	obj = g_list_model_get_item (G_LIST_MODEL (dialog->program_filter_model), pos);
+	if (obj == NULL)
+		return;
+
+	program = PANEL_RUN_PROGRAM (obj);
+	panel_run_program_apply (dialog, program);
+}
+
+static void
+program_list_row_activated (GtkGestureClick *gesture,
+			    int              n_press,
+			    double           x,
+			    double           y,
+			    PanelRunDialog  *dialog)
+{
+	GtkWidget        *row  = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (gesture));
+	PanelRunProgram  *program;
+
+	if (n_press != 2)
+		return;
+
+	program = g_object_get_data (G_OBJECT (row), "program");
+	if (program != NULL)
+		panel_run_program_activate (dialog, program);
+}
+
+static void
+program_list_item_setup (GtkSignalListItemFactory *factory,
+			 GtkListItem               *list_item,
+			 gpointer                   user_data)
+{
+	GtkWidget       *row   = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+	GtkWidget       *image = gtk_image_new ();
+	GtkWidget       *name  = gtk_label_new (NULL);
+	GtkWidget       *accel = gtk_label_new (NULL);
+	GtkGesture      *gesture;
+
+	gtk_label_set_xalign (GTK_LABEL (name), 0.0);
+	gtk_widget_set_hexpand (name, TRUE);
+	gtk_label_set_ellipsize (GTK_LABEL (name), PANGO_ELLIPSIZE_END);
+	gtk_label_set_xalign (GTK_LABEL (accel), 1.0);
+	gtk_widget_set_valign (accel, GTK_ALIGN_CENTER);
+
+	gtk_box_append (GTK_BOX (row), image);
+	gtk_box_append (GTK_BOX (row), name);
+	gtk_box_append (GTK_BOX (row), accel);
+
+	g_object_set_data (G_OBJECT (row), "image", image);
+	g_object_set_data (G_OBJECT (row), "name", name);
+	g_object_set_data (G_OBJECT (row), "accel", accel);
+
+	gesture = gtk_gesture_click_new ();
+	gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (gesture), 0);
+	gtk_widget_add_controller (row, GTK_EVENT_CONTROLLER (gesture));
+	g_signal_connect (gesture, "pressed",
+			  G_CALLBACK (program_list_row_activated), user_data);
+
+	gtk_list_item_set_child (list_item, row);
+}
+
+static void
+program_list_item_bind (GtkSignalListItemFactory *factory,
+			GtkListItem               *list_item,
+			gpointer                   user_data)
+{
+	PanelRunProgram *program = gtk_list_item_get_item (list_item);
+	GtkWidget       *row     = gtk_list_item_get_child (list_item);
+	GtkWidget       *image   = g_object_get_data (G_OBJECT (row), "image");
+	GtkWidget       *name    = g_object_get_data (G_OBJECT (row), "name");
+	GtkWidget       *accel   = g_object_get_data (G_OBJECT (row), "accel");
+	char            *accel_text = NULL;
+
+	g_object_set_data (G_OBJECT (row), "program", program);
+
+	if (program->icon)
+		gtk_image_set_from_gicon (GTK_IMAGE (image), program->icon);
+	else
+		gtk_image_clear (GTK_IMAGE (image));
+
+	gtk_label_set_text (GTK_LABEL (name), program->name ? program->name : "");
+
+	if (program->accel_key)
+		accel_text = gtk_accelerator_get_label (program->accel_key,
+							program->accel_mods);
+	gtk_label_set_text (GTK_LABEL (accel), accel_text ? accel_text : "");
+	g_free (accel_text);
+}
+
+static void
+program_list_item_unbind (GtkSignalListItemFactory *factory,
+			  GtkListItem               *list_item,
+			  gpointer                   user_data)
+{
+	GtkWidget *row   = gtk_list_item_get_child (list_item);
+	GtkWidget *image = g_object_get_data (G_OBJECT (row), "image");
+	GtkWidget *name  = g_object_get_data (G_OBJECT (row), "name");
+	GtkWidget *accel = g_object_get_data (G_OBJECT (row), "accel");
+
+	g_object_set_data (G_OBJECT (row), "program", NULL);
+	gtk_image_clear (GTK_IMAGE (image));
+	gtk_label_set_text (GTK_LABEL (name), "");
+	gtk_label_set_text (GTK_LABEL (accel), "");
 }
 
 static char *
@@ -1058,109 +1157,102 @@ remove_parameters (const char *exec)
 	return g_string_free_and_steal (str);
 }
 
-static void
-program_list_selection_changed (GtkTreeSelection *selection,
-				PanelRunDialog   *dialog)
+static gboolean
+panel_run_dialog_add_items_idle (PanelRunDialog *dialog)
 {
-	GtkTreeModel *filter_model;
-	GtkTreeModel *child_model;
-	GtkTreeIter   iter;
-	GtkTreeIter   filter_iter;
-	char         *temp;
-	char         *path;
-	gboolean      terminal;
-	GKeyFile     *key_file;
-	GtkWidget    *entry;
-	GIcon        *icon = NULL;
+	GSList            *all_applications;
+	GSList            *l;
+	GSList            *next;
+	const char        *prev_name;
+	gint               i = 0;
 
-	if (!gtk_tree_selection_get_selected (selection, &filter_model,
-					      &filter_iter))
-		return;
+	/* create list store */
+	dialog->program_list_store = g_list_store_new (PANEL_RUN_TYPE_PROGRAM);
 
-	gtk_tree_model_filter_convert_iter_to_child_iter (GTK_TREE_MODEL_FILTER (filter_model),
-							  &iter, &filter_iter);
+	all_applications = get_all_applications ();
 
-	path = NULL;
-	child_model = gtk_tree_model_filter_get_model (GTK_TREE_MODEL_FILTER (filter_model));
-	gtk_tree_model_get (child_model, &iter,
-			    COLUMN_PATH, &path,
-			    -1);
+	/* Strip duplicates */
+	prev_name = NULL;
+	for (l = all_applications; l; l = next) {
+		MateMenuTreeEntry *entry = l->data;
+		const char     *entry_name;
 
-	if (!path)
-		return;
+		next = l->next;
+		GDesktopAppInfo *ginfo;
+		ginfo = matemenu_tree_entry_get_app_info (entry);
 
-	key_file = g_key_file_new ();
+		entry_name = g_app_info_get_display_name(G_APP_INFO(ginfo));
+		if (prev_name && entry_name && strcmp (entry_name, prev_name) == 0) {
+			matemenu_tree_item_unref (entry);
 
-	if (!g_key_file_load_from_file (key_file, path,
-					G_KEY_FILE_NONE, NULL)) {
-		g_key_file_free (key_file);
-		g_free (path);
-		return;
+			all_applications = g_slist_delete_link (all_applications, l);
+		} else {
+			prev_name = entry_name;
+		}
 	}
 
-	dialog->use_program_list = TRUE;
-	g_free (dialog->desktop_path);
-	dialog->desktop_path = g_strdup (path);
-	g_clear_pointer (&dialog->item_name, g_free);
+	g_hash_table_remove_all (accelerator_keys_to_program_map);
 
-	/* Order is important here. We have to set the text first so that the
-	 * drag source is enabled, otherwise the drag icon can't be set by
-	 * panel_run_dialog_set_icon.
-	 */
-	entry = gtk_combo_box_get_child (GTK_COMBO_BOX (dialog->combobox));
-	temp = panel_key_file_get_string (key_file, "Exec");
-	if (temp) {
-		char *stripped = remove_parameters (temp);
-		gtk_editable_set_text (GTK_EDITABLE (entry), stripped);
-		g_free (stripped);
-	} else {
-		temp = panel_key_file_get_string (key_file, "URL");
-		gtk_editable_set_text (GTK_EDITABLE (entry), sure_string (temp));
+	for (l = all_applications; l; l = l->next) {
+		MateMenuTreeEntry *entry = l->data;
+		GDesktopAppInfo   *ginfo;
+		GIcon             *gicon = NULL;
+		PanelRunProgram   *program;
+
+		ginfo = matemenu_tree_entry_get_app_info (entry);
+		gicon = g_app_info_get_icon(G_APP_INFO(ginfo));
+
+		program = g_object_new (PANEL_RUN_TYPE_PROGRAM, NULL);
+		program->icon    = gicon ? g_object_ref (gicon) : NULL;
+		program->name    = g_strdup (g_app_info_get_display_name(G_APP_INFO(ginfo)));
+		program->comment = g_strdup (g_app_info_get_description(G_APP_INFO(ginfo)));
+		program->exec    = g_strdup (g_app_info_get_commandline(G_APP_INFO(ginfo)));
+		program->path    = g_strdup (matemenu_tree_entry_get_desktop_file_path (entry));
+		program->visible = TRUE;
+		program->accel_mods = (gint) GDK_ALT_MASK;
+		program->accel_key  = 0;
+
+		if (i < G_N_ELEMENTS (accelerator_key_mapping)) {
+			program->accel_mods = (gint) accelerator_key_mapping[i].modifier;
+			program->accel_key  = accelerator_key_mapping[i].key_id;
+			g_hash_table_insert (accelerator_keys_to_program_map,
+					     GUINT_TO_POINTER (program->accel_key),
+					     program);
+			i++;
+		}
+
+		g_list_store_append (dialog->program_list_store, program);
+		g_object_unref (program);
 	}
-	g_free (temp);
+	g_slist_free_full (all_applications, matemenu_tree_item_unref);
 
-	temp = panel_key_file_get_locale_string (key_file, "Icon");
-	icon = panel_gicon_from_icon_name (temp);
-	panel_run_dialog_set_icon (dialog, icon, FALSE);
-	if (icon != NULL)
-		g_object_unref (icon);
-	g_free (temp);
+	dialog->program_custom_filter = gtk_custom_filter_new (panel_run_program_filter,
+								     NULL, NULL);
+	dialog->program_filter_model = gtk_filter_list_model_new (G_LIST_MODEL (dialog->program_list_store),
+								 GTK_FILTER (dialog->program_custom_filter));
+	g_object_unref (dialog->program_custom_filter);
 
-	temp = panel_key_file_get_locale_string (key_file, "Comment");
-	/* FIXME: if sure_string () == "", we should display "Will run..." as in entry_changed() */
-	gtk_label_set_text (GTK_LABEL (dialog->program_label),
-			    sure_string (temp));
-	g_free (temp);
+	{
+		GtkSingleSelection *selection;
 
-	terminal = panel_key_file_get_boolean (key_file, "Terminal", FALSE);
-	gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (dialog->terminal_checkbox),
-				      terminal);
+		selection = gtk_single_selection_new (G_LIST_MODEL (dialog->program_filter_model));
+		g_signal_connect (selection, "notify::selected",
+				  G_CALLBACK (program_list_selection_changed), dialog);
+		gtk_list_view_set_model (GTK_LIST_VIEW (dialog->program_list),
+					 GTK_SELECTION_MODEL (selection));
+		g_object_unref (selection);
+	}
 
-	g_key_file_free (key_file);
-
-	g_free (path);
-}
-
-static void
-program_list_selection_activated (GtkTreeView       *view,
-				  GtkTreePath       *path,
-				  GtkTreeViewColumn *column,
-				  PanelRunDialog    *dialog)
-{
-	GtkTreeSelection *selection;
-
-	/* update the entry with the info from the selection */
-	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (dialog->program_list));
-	program_list_selection_changed (selection, dialog);
-
-	/* now launch the command */
-	gtk_dialog_response (GTK_DIALOG (dialog->run_dialog), GTK_RESPONSE_OK);
+	dialog->add_items_idle_id = 0;
+	return G_SOURCE_REMOVE;
 }
 
 static void
 panel_run_dialog_setup_program_list (PanelRunDialog *dialog,
 				     GtkBuilder     *gui)
 {
+	GtkListItemFactory *factory;
+
 	dialog->program_list = PANEL_GTK_BUILDER_GET (gui, "program_list");
 	dialog->program_list_box = PANEL_GTK_BUILDER_GET (gui, "program_list_box");
 	dialog->program_label = PANEL_GTK_BUILDER_GET (gui, "program_label");
@@ -1173,20 +1265,18 @@ panel_run_dialog_setup_program_list (PanelRunDialog *dialog,
 	 */
 	g_object_ref (dialog->program_list_box);
 
+	factory = gtk_signal_list_item_factory_new ();
+	g_signal_connect (factory, "setup",
+			  G_CALLBACK (program_list_item_setup), dialog);
+	g_signal_connect (factory, "bind",
+			  G_CALLBACK (program_list_item_bind), dialog);
+	g_signal_connect (factory, "unbind",
+			  G_CALLBACK (program_list_item_unbind), dialog);
+	gtk_list_view_set_factory (GTK_LIST_VIEW (dialog->program_list),
+				   GTK_LIST_ITEM_FACTORY (factory));
+	g_object_unref (factory);
+
 	if (panel_profile_get_enable_program_list ()) {
-		GtkTreeSelection *selection =
-			gtk_tree_view_get_selection (GTK_TREE_VIEW (dialog->program_list));
-
-		gtk_tree_selection_set_mode (selection, GTK_SELECTION_SINGLE);
-
-	        g_signal_connect (selection, "changed",
-				  G_CALLBACK (program_list_selection_changed),
-				  dialog);
-
-	        g_signal_connect (dialog->program_list, "row-activated",
-				  G_CALLBACK (program_list_selection_activated),
-				  dialog);
-
 		/* start loading the list of applications */
 		dialog->add_items_idle_id =
 			g_idle_add_full (G_PRIORITY_LOW, (GSourceFunc) panel_run_dialog_add_items_idle,
@@ -1207,7 +1297,7 @@ panel_run_dialog_update_content (PanelRunDialog *dialog,
 			gtk_widget_unparent (dialog->list_expander);
 
 		gtk_window_set_resizable (GTK_WINDOW (dialog->run_dialog), FALSE);
-                gtk_widget_grab_focus (dialog->combobox);
+                gtk_widget_grab_focus (dialog->entry);
 
 	} else {
 
@@ -1229,7 +1319,7 @@ panel_run_dialog_update_content (PanelRunDialog *dialog,
             gtk_expander_set_expanded (GTK_EXPANDER (dialog->list_expander), FALSE);
 
             gtk_window_set_resizable (GTK_WINDOW (dialog->run_dialog), FALSE);
-            gtk_widget_grab_focus (dialog->combobox);
+            gtk_widget_grab_focus (dialog->entry);
         }
 
         /* the following two conditions occur, when the user changes the expander setting in GSettings */
@@ -1288,50 +1378,43 @@ panel_run_dialog_setup_list_expander (PanelRunDialog *dialog,
 }
 
 static void
-file_button_browse_response (GtkWidget      *chooser,
-			     gint            response,
-			     PanelRunDialog *dialog)
+file_button_browse_response (GObject      *source_object,
+			     GAsyncResult *result,
+			     gpointer      user_data)
 {
+	PanelRunDialog *dialog = user_data;
+	GFile          *gfile;
 
-	if (response == GTK_RESPONSE_OK) {
-		GFile *gfile = gtk_file_chooser_get_file (GTK_FILE_CHOOSER (chooser));
-		char *file = gfile ? g_file_get_path (gfile) : NULL;
+	gfile = gtk_file_dialog_open_finish (GTK_FILE_DIALOG (source_object),
+					     result, NULL);
+	if (gfile) {
+		char *file = g_file_get_path (gfile);
 		panel_run_dialog_append_file (dialog, file);
 		g_free (file);
-		if (gfile)
-			g_object_unref (gfile);
+		g_object_unref (gfile);
 	}
 
-	gtk_window_destroy (GTK_WINDOW (chooser));
-
-	gtk_widget_grab_focus (dialog->combobox);
+	gtk_widget_grab_focus (dialog->entry);
 }
 
 static void
 file_button_clicked (GtkButton      *button,
 		     PanelRunDialog *dialog)
 {
-	GtkWidget *chooser;
+	GtkFileDialog *file_dialog;
 
-	chooser = GTK_WIDGET (gtk_file_chooser_native_new (_("Choose a file to append to the command..."),
-							   GTK_WINDOW (dialog->run_dialog),
-							   GTK_FILE_CHOOSER_ACTION_OPEN,
-							   _("Open"),
-							   _("Cancel")));
+	file_dialog = gtk_file_dialog_new ();
+	gtk_file_dialog_set_title (file_dialog,
+				   _("Choose a file to append to the command..."));
+	gtk_file_dialog_set_accept_label (file_dialog, _("Open"));
 
-	{
-		GFile *home = g_file_new_for_path (g_get_home_dir ());
-		gtk_file_chooser_set_current_folder (GTK_FILE_CHOOSER (chooser),
-						     home, NULL);
-		g_object_unref (home);
-	}
+	gtk_file_dialog_open (file_dialog,
+			      GTK_WINDOW (dialog->run_dialog),
+			      NULL,
+			      file_button_browse_response,
+			      dialog);
 
-	gtk_window_set_destroy_with_parent (GTK_WINDOW (chooser), TRUE);
-
-	g_signal_connect (chooser, "response",
-			  G_CALLBACK (file_button_browse_response), dialog);
-
-	gtk_window_present (GTK_WINDOW (chooser));
+	g_object_unref (file_dialog);
 }
 
 static void
@@ -1469,32 +1552,6 @@ fill_executables (GList *possible_executables,
 	return list;
 }
 
-static GtkTreeModel *
-create_completion_model (GList *list)
-{
-	GtkListStore *store;
-	GtkTreeIter   iter;
-	GList        *l;
-
-	store = gtk_list_store_new (1, G_TYPE_STRING);
-	for (l = list; l; l = l->next)
-	{
-		gtk_list_store_append (store, &iter);
-		gtk_list_store_set (store, &iter, 0, l->data, -1);
-	}
-
-	return GTK_TREE_MODEL (store);
-}
-
-static void
-completion_add_items (GtkEntryCompletion *completion, GList *list)
-{
-	GtkTreeModel          *completion_model;
-
-	completion_model = create_completion_model (list);
-	gtk_entry_completion_set_model (completion, completion_model);
-	g_object_unref (completion_model);
-}
 
 static void
 panel_run_dialog_update_completion (PanelRunDialog *dialog,
@@ -1556,9 +1613,38 @@ panel_run_dialog_update_completion (PanelRunDialog *dialog,
 	if (list == NULL)
 		return;
 
-	completion_add_items (dialog->completion, list);
 	dialog->completion_items = g_list_concat (dialog->completion_items,
 						  list);
+}
+
+static void
+panel_run_dialog_inline_complete (PanelRunDialog *dialog)
+{
+	const char *text;
+	const char *match = NULL;
+	GList      *l;
+	gsize       text_len;
+
+	text = gtk_editable_get_text (GTK_EDITABLE (dialog->entry));
+	text_len = strlen (text);
+
+	for (l = dialog->completion_items; l; l = l->next) {
+		const char *item = l->data;
+
+		if (g_str_has_prefix (item, text) && item[text_len] != '\0') {
+			match = item;
+			break;
+		}
+	}
+
+	if (match != NULL) {
+		gtk_editable_set_text (GTK_EDITABLE (dialog->entry), match);
+		gtk_editable_select_region (GTK_EDITABLE (dialog->entry),
+					    text_len, -1);
+		dialog->completion_started = TRUE;
+	} else {
+		dialog->completion_started = FALSE;
+	}
 }
 
 static gboolean
@@ -1576,9 +1662,13 @@ entry_event (GtkEditable    *entry,
 	   (but only if it is enabled anyway)
 	*/
 	dialog->use_program_list = FALSE;
-	if (panel_profile_get_enable_program_list ()) {
-		GtkTreeSelection *selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (dialog->program_list));
-		gtk_tree_selection_unselect_all (selection);
+	if (panel_profile_get_enable_program_list () &&
+	    dialog->program_filter_model != NULL) {
+		GtkSelectionModel *model;
+
+		model = gtk_list_view_get_model (GTK_LIST_VIEW (dialog->program_list));
+		if (model)
+			gtk_selection_model_unselect_all (model);
 	}
 
 	if (!panel_profile_get_enable_autocompletion ())
@@ -1624,11 +1714,7 @@ entry_event (GtkEditable    *entry,
 			return FALSE;
 
 		panel_run_dialog_update_completion (dialog, nospace_prefix);
-
-		if (!dialog->completion) {
-			g_free (prefix);
-			return FALSE;
-		}
+		panel_run_dialog_inline_complete (dialog);
 
 		g_free (prefix);
 	}
@@ -1642,7 +1728,7 @@ run_dialog_drag_begin (GtkDragSource   *source,
 		       PanelRunDialog *dialog);
 
 static void
-combobox_changed (GtkComboBox    *combobox,
+combobox_changed (GtkEditable   *editable,
 		  PanelRunDialog *dialog)
 {
 	char *text = g_strdup (panel_run_dialog_get_combo_text (dialog));
@@ -1685,40 +1771,36 @@ combobox_changed (GtkComboBox    *combobox,
 			dialog->find_command_idle_id = 0;
 		}
 
-		if (panel_profile_get_enable_program_list ()) {
-			GtkTreeIter   iter;
-			GtkTreePath  *path;
-			GtkTreeModel *model;
-			gint          i = 0;
-			gboolean      valid = FALSE;
+		if (panel_profile_get_enable_program_list () &&
+		    dialog->program_list_store != NULL) {
+			guint  n_items, i;
+			gint   accel_idx = 0;
 
-			g_hash_table_remove_all (accelerator_keys_to_tree_iter_map);
-			model = GTK_TREE_MODEL (dialog->program_list_store);
-			for (valid = gtk_tree_model_get_iter_first (model, &iter); valid; valid = gtk_tree_model_iter_next (model, &iter)) {
-				if (i < G_N_ELEMENTS (accelerator_key_mapping)) {
-					gtk_list_store_set (GTK_LIST_STORE (GTK_TREE_MODEL (dialog->program_list_store)), &iter,
-							    COLUMN_VISIBLE, TRUE,
-							    COLUMN_ACCELERATOR_MASK, (gint)accelerator_key_mapping[i].modifier,
-							    COLUMN_ACCELERATOR_KEY_VALUE, accelerator_key_mapping[i].key_id,
-							    -1);
-					g_hash_table_insert (accelerator_keys_to_tree_iter_map, GUINT_TO_POINTER (accelerator_key_mapping[i].key_id), GINT_TO_POINTER(i));
-					i++;
+			g_hash_table_remove_all (accelerator_keys_to_program_map);
+			n_items = g_list_model_get_n_items (G_LIST_MODEL (dialog->program_list_store));
+			for (i = 0; i < n_items; i++) {
+				g_autoptr (GObject) obj =
+					g_list_model_get_item (G_LIST_MODEL (dialog->program_list_store), i);
+				PanelRunProgram *program = PANEL_RUN_PROGRAM (obj);
+
+				program->visible = TRUE;
+				if (accel_idx < G_N_ELEMENTS (accelerator_key_mapping)) {
+					program->accel_mods = (gint) accelerator_key_mapping[accel_idx].modifier;
+					program->accel_key  = accelerator_key_mapping[accel_idx].key_id;
+					g_hash_table_insert (accelerator_keys_to_program_map,
+							     GUINT_TO_POINTER (program->accel_key),
+							     program);
+					accel_idx++;
 				} else {
-					gtk_list_store_set (GTK_LIST_STORE (GTK_TREE_MODEL (dialog->program_list_store)), &iter,
-							    COLUMN_VISIBLE, TRUE,
-							    COLUMN_ACCELERATOR_MASK, (gint)GDK_ALT_MASK,
-							    COLUMN_ACCELERATOR_KEY_VALUE, 0,
-							    -1);
+					program->accel_mods = (gint) GDK_ALT_MASK;
+					program->accel_key  = 0;
 				}
 			}
 
-			path = gtk_tree_path_new_first ();
-			if (gtk_tree_model_get_iter (gtk_tree_view_get_model (GTK_TREE_VIEW (dialog->program_list)),
-						     &iter, path))
-				gtk_tree_view_scroll_to_cell (GTK_TREE_VIEW (dialog->program_list),
-							      path, NULL,
-							      FALSE, 0, 0);
-			gtk_tree_path_free (path);
+			gtk_filter_changed (GTK_FILTER (dialog->program_custom_filter),
+					    GTK_FILTER_CHANGE_DIFFERENT);
+			gtk_list_view_scroll_to (GTK_LIST_VIEW (dialog->program_list), 0,
+						 GTK_LIST_SCROLL_NONE, NULL);
 		}
 
 		return;
@@ -1766,7 +1848,7 @@ entry_key_pressed (GtkEventControllerKey *controller,
 		   GdkModifierType       state,
 		   PanelRunDialog       *dialog)
 {
-	GtkWidget *entry = gtk_combo_box_get_child (GTK_COMBO_BOX (dialog->combobox));
+	GtkWidget *entry = dialog->entry;
 	const char *ustr = NULL;
 
 	/* build unicode string for the key */
@@ -1838,44 +1920,149 @@ entry_drop_target (GtkDropTarget  *drop_target,
 }
 
 static void
+history_item_activated (GtkGestureClick *gesture,
+			int              n_press,
+			double           x,
+			double           y,
+			PanelRunDialog  *dialog)
+{
+	GtkWidget        *row   = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (gesture));
+	GtkStringObject  *item;
+	const char       *command;
+
+	if (n_press != 1)
+		return;
+
+	item = g_object_get_data (G_OBJECT (row), "history-item");
+	if (item == NULL)
+		return;
+
+	command = gtk_string_object_get_string (item);
+	gtk_editable_set_text (GTK_EDITABLE (dialog->entry), command);
+	gtk_editable_set_position (GTK_EDITABLE (dialog->entry), -1);
+
+	gtk_popover_popdown (GTK_POPOVER (dialog->history_popover));
+	gtk_widget_grab_focus (dialog->entry);
+}
+
+static void
+history_list_item_setup (GtkSignalListItemFactory *factory,
+			 GtkListItem               *list_item,
+			 gpointer                   user_data)
+{
+	GtkWidget *label = gtk_label_new (NULL);
+	GtkGesture *gesture;
+
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
+
+	gesture = gtk_gesture_click_new ();
+	gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (gesture), 0);
+	gtk_widget_add_controller (label, GTK_EVENT_CONTROLLER (gesture));
+	g_signal_connect (gesture, "pressed",
+			  G_CALLBACK (history_item_activated), user_data);
+
+	gtk_list_item_set_child (list_item, label);
+}
+
+static void
+history_list_item_bind (GtkSignalListItemFactory *factory,
+			GtkListItem               *list_item,
+			gpointer                   user_data)
+{
+	GtkStringObject *item = gtk_list_item_get_item (list_item);
+	GtkWidget       *label = gtk_list_item_get_child (list_item);
+
+	g_object_set_data (G_OBJECT (label), "history-item", item);
+	gtk_label_set_text (GTK_LABEL (label), gtk_string_object_get_string (item));
+}
+
+static void
+history_list_item_unbind (GtkSignalListItemFactory *factory,
+			  GtkListItem               *list_item,
+			  gpointer                   user_data)
+{
+	GtkWidget *label = gtk_list_item_get_child (list_item);
+
+	g_object_set_data (G_OBJECT (label), "history-item", NULL);
+	gtk_label_set_text (GTK_LABEL (label), "");
+}
+
+static void
+history_button_toggled (GtkToggleButton *button,
+			PanelRunDialog  *dialog)
+{
+	if (gtk_toggle_button_get_active (button))
+		gtk_popover_popup (GTK_POPOVER (dialog->history_popover));
+}
+
+static void
+history_popover_closed (GtkPopover     *popover,
+			PanelRunDialog *dialog)
+{
+	gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (dialog->history_button), FALSE);
+}
+
+static void
+panel_run_dialog_setup_history (PanelRunDialog *dialog,
+				GtkBuilder     *gui)
+{
+	GtkListItemFactory *factory;
+	GtkSingleSelection *selection;
+
+	dialog->history_button  = PANEL_GTK_BUILDER_GET (gui, "history_button");
+	dialog->history_popover = PANEL_GTK_BUILDER_GET (gui, "history_popover");
+	dialog->history_list    = PANEL_GTK_BUILDER_GET (gui, "history_list");
+	dialog->history_store   = _panel_run_get_recent_programs_list (dialog);
+
+	factory = gtk_signal_list_item_factory_new ();
+	g_signal_connect (factory, "setup",
+			  G_CALLBACK (history_list_item_setup), dialog);
+	g_signal_connect (factory, "bind",
+			  G_CALLBACK (history_list_item_bind), dialog);
+	g_signal_connect (factory, "unbind",
+			  G_CALLBACK (history_list_item_unbind), dialog);
+	gtk_list_view_set_factory (GTK_LIST_VIEW (dialog->history_list),
+				   GTK_LIST_ITEM_FACTORY (factory));
+	g_object_unref (factory);
+
+	selection = gtk_single_selection_new (G_LIST_MODEL (dialog->history_store));
+	gtk_list_view_set_model (GTK_LIST_VIEW (dialog->history_list),
+				 GTK_SELECTION_MODEL (selection));
+	g_object_unref (selection);
+
+	g_signal_connect (dialog->history_button, "toggled",
+			  G_CALLBACK (history_button_toggled), dialog);
+	g_signal_connect (dialog->history_popover, "closed",
+			  G_CALLBACK (history_popover_closed), dialog);
+}
+
+static void
 panel_run_dialog_setup_entry (PanelRunDialog *dialog,
 			      GtkBuilder     *gui)
 {
 	int                    width_request;
-	GtkWidget             *entry;
 
-	dialog->combobox = PANEL_GTK_BUILDER_GET (gui, "comboboxentry");
+	dialog->entry = PANEL_GTK_BUILDER_GET (gui, "comboboxentry");
 	dialog->possible_executables = fill_possible_executables ();
 	dialog->dir_hash = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 
-	entry = gtk_combo_box_get_child (GTK_COMBO_BOX (dialog->combobox));
-	gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
-
-	dialog->completion = gtk_entry_completion_new ();
-	gtk_entry_completion_set_inline_completion (dialog->completion, TRUE);
-	gtk_entry_completion_set_popup_completion (dialog->completion, FALSE);
-	gtk_entry_set_completion (GTK_ENTRY (entry), dialog->completion);
-	gtk_entry_completion_set_text_column (dialog->completion, 0);
-
-	gtk_combo_box_set_model (GTK_COMBO_BOX (dialog->combobox),
-				 _panel_run_get_recent_programs_list (dialog));
-	gtk_combo_box_set_entry_text_column
-		(GTK_COMBO_BOX (dialog->combobox), 0);
+	gtk_entry_set_activates_default (GTK_ENTRY (dialog->entry), TRUE);
 
         /* 1/4 the width of the first monitor should be a good value */
 	width_request = panel_multimonitor_width (0) / 4;
-	g_object_set (G_OBJECT (dialog->combobox),
-		      "width_request", width_request,
-		      NULL);
+	gtk_widget_set_size_request (dialog->entry, width_request, -1);
+
+	panel_run_dialog_setup_history (dialog, gui);
 
 	{
 		GtkEventController *key = gtk_event_controller_key_new ();
 		g_signal_connect (key, "key-pressed",
 				  G_CALLBACK (entry_key_pressed), dialog);
-		gtk_widget_add_controller (entry, key);
+		gtk_widget_add_controller (dialog->entry, key);
 	}
 
-        dialog->changed_id = g_signal_connect (dialog->combobox, "changed",
+        dialog->changed_id = g_signal_connect (dialog->entry, "changed",
 					       G_CALLBACK (combobox_changed),
 					       dialog);
 
@@ -1884,7 +2071,7 @@ panel_run_dialog_setup_entry (PanelRunDialog *dialog,
 		target = gtk_drop_target_new (GDK_TYPE_FILE_LIST, GDK_ACTION_COPY);
 		g_signal_connect (target, "drop",
 				  G_CALLBACK (entry_drop_target), dialog);
-		gtk_widget_add_controller (dialog->combobox,
+		gtk_widget_add_controller (dialog->entry,
 					   GTK_EVENT_CONTROLLER (target));
 	}
 }
@@ -2016,7 +2203,7 @@ key_press_event (GtkEventControllerKey *controller,
 			gtk_widget_grab_focus (dialog->program_list);
 		/* on the program list, jump to the entry box */
 		} else {
-			gtk_widget_grab_focus (dialog->combobox);
+			gtk_widget_grab_focus (dialog->entry);
 		}
 
 		return TRUE;
@@ -2032,13 +2219,45 @@ run_dialog_accel_key_pressed (GtkEventControllerKey *controller,
 			      GdkModifierType       modifier,
 			      PanelRunDialog       *dialog)
 {
-	GtkTreePath *path;
-	gpointer index_of_entry;
-	gboolean found = g_hash_table_lookup_extended (accelerator_keys_to_tree_iter_map, GUINT_TO_POINTER(keyval), NULL, &index_of_entry);
-	if (!found) return;
-	path = gtk_tree_path_new_from_indices(GPOINTER_TO_INT(index_of_entry), -1);
-	gtk_tree_view_set_cursor (GTK_TREE_VIEW (dialog->program_list), path, NULL, FALSE);
+	gpointer program_ptr;
+	gboolean found;
+	guint     pos, n_items, i;
+
+	found = g_hash_table_lookup_extended (accelerator_keys_to_program_map,
+					      GUINT_TO_POINTER (keyval),
+					      NULL, &program_ptr);
+	if (!found || dialog->program_filter_model == NULL)
+		return;
+
+	/* find the position of the program in the filtered model */
+	n_items = g_list_model_get_n_items (G_LIST_MODEL (dialog->program_filter_model));
+	pos = GTK_INVALID_LIST_POSITION;
+	for (i = 0; i < n_items; i++) {
+		g_autoptr (GObject) obj = g_list_model_get_item (G_LIST_MODEL (dialog->program_filter_model), i);
+		if (obj == program_ptr) {
+			pos = i;
+			break;
+		}
+	}
+
+	if (pos != GTK_INVALID_LIST_POSITION) {
+		GtkSelectionModel *model = gtk_list_view_get_model (GTK_LIST_VIEW (dialog->program_list));
+
+		gtk_single_selection_set_selected (GTK_SINGLE_SELECTION (model), pos);
+		gtk_list_view_scroll_to (GTK_LIST_VIEW (dialog->program_list), pos,
+					 GTK_LIST_SCROLL_FOCUS, NULL);
+	}
 	gtk_widget_grab_focus (dialog->program_list);
+}
+
+static void
+panel_run_dialog_button_clicked (GtkButton      *button,
+				 PanelRunDialog *dialog)
+{
+	int response = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (button),
+							   "response-id"));
+
+	panel_run_dialog_response (dialog, response, dialog->run_dialog);
 }
 
 static PanelRunDialog *
@@ -2052,11 +2271,30 @@ panel_run_dialog_new (GdkDisplay *display,
 
 	dialog->run_dialog = PANEL_GTK_BUILDER_GET (gui, "panel_run_dialog");
 
-	g_signal_connect_swapped (dialog->run_dialog, "response",
-				  G_CALLBACK (panel_run_dialog_response), dialog);
-
 	g_signal_connect_swapped (dialog->run_dialog, "destroy",
 				  G_CALLBACK (panel_run_dialog_destroy), dialog);
+
+	{
+		GtkWidget *buttons[] = {
+			PANEL_GTK_BUILDER_GET (gui, "help_button"),
+			PANEL_GTK_BUILDER_GET (gui, "cancel_button"),
+			NULL
+		};
+		int i;
+
+		for (i = 0; buttons[i]; i++) {
+			g_object_set_data (G_OBJECT (buttons[i]), "response-id",
+					   GINT_TO_POINTER (i == 0 ? GTK_RESPONSE_HELP
+							    : GTK_RESPONSE_CANCEL));
+			g_signal_connect (buttons[i], "clicked",
+					  G_CALLBACK (panel_run_dialog_button_clicked), dialog);
+		}
+
+		g_object_set_data (G_OBJECT (dialog->run_button), "response-id",
+				   GINT_TO_POINTER (GTK_RESPONSE_OK));
+		g_signal_connect (dialog->run_button, "clicked",
+				  G_CALLBACK (panel_run_dialog_button_clicked), dialog);
+	}
 
 	{
 		GtkEventController *accel_key = gtk_event_controller_key_new ();
@@ -2090,19 +2328,19 @@ panel_run_dialog_new (GdkDisplay *display,
 
 	gtk_widget_set_sensitive (dialog->run_button, FALSE);
 
-	gtk_dialog_set_default_response (GTK_DIALOG (dialog->run_dialog),
-					 GTK_RESPONSE_OK);
+	gtk_window_set_default_widget (GTK_WINDOW (dialog->run_dialog),
+				       dialog->run_button);
 
 
 
-	gtk_widget_grab_focus (dialog->combobox);
+	gtk_widget_grab_focus (dialog->entry);
 	gtk_widget_realize (dialog->run_dialog);
 #ifdef HAVE_X11
 	if (is_using_x11 () && gtk_widget_get_native (dialog->run_dialog)) {
 		GdkSurface *surface = gtk_native_get_surface
 			(gtk_widget_get_native (dialog->run_dialog));
 		if (GDK_IS_X11_SURFACE (surface))
-			gdk_x11_surface_set_user_time (GDK_X11_SURFACE (surface),
+			panel_x11_surface_set_user_time (GDK_X11_SURFACE (surface),
 						       activate_time);
 	}
 #endif
@@ -2124,18 +2362,18 @@ panel_run_dialog_present (GdkDisplay *display,
 			  guint32    activate_time)
 {
 	GtkBuilder *gui;
-	accelerator_keys_to_tree_iter_map = g_hash_table_new_full (g_direct_hash, g_direct_equal, NULL, NULL);
+	accelerator_keys_to_program_map = g_hash_table_new_full (g_direct_hash, g_direct_equal, NULL, NULL);
 
 	if (panel_lockdown_get_disable_command_line ()) {
-		g_hash_table_destroy (accelerator_keys_to_tree_iter_map);
-		accelerator_keys_to_tree_iter_map = NULL;
+		g_hash_table_destroy (accelerator_keys_to_program_map);
+		accelerator_keys_to_program_map = NULL;
 		return;
 	}
 
 	if (static_dialog) {
 
 		gtk_window_present (GTK_WINDOW (static_dialog->run_dialog));
-		gtk_widget_grab_focus (static_dialog->combobox);
+		gtk_widget_grab_focus (static_dialog->entry);
 		return;
 	}
 

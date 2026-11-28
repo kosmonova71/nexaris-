@@ -26,6 +26,7 @@ libmate_panel_applet_private_inc_dirs = [
   panel_applet_private_inc,
   mate_panel_inc,
   libpanel_util_inc,
+  libmate_panel_applet_inc,
 ]
 
 libmate_panel_applet_private_deps = panel_deps + [dconf_dep]

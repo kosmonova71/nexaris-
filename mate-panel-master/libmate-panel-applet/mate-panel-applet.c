@@ -49,6 +49,7 @@
 #endif
 
 #include "mate-panel-applet.h"
+#include "mate-panel-compat.h"
 #include "panel-applet-private.h"
 #include "mate-panel-applet-factory.h"
 #include "mate-panel-applet-marshal.h"
@@ -520,7 +521,7 @@ mate_panel_applet_find_toplevel_dock_window (MatePanelApplet *applet,
 	if (!GDK_IS_X11_SURFACE (surface))
 		return None;
 
-	xwin = gdk_x11_surface_get_xid (surface);
+	xwin = panel_x11_surface_get_xid (surface);
 
 	child = NULL;
 	parent = root = None;
@@ -593,7 +594,7 @@ mate_panel_applet_request_focus (MatePanelApplet	 *applet,
 	g_return_if_fail (MATE_PANEL_IS_APPLET (applet));
 
 	display = gdk_display_get_default ();
-	xdisplay = GDK_DISPLAY_XDISPLAY (display);
+	xdisplay = panel_x11_display_get_xdisplay (display);
 	xroot	 = XDefaultRootWindow (xdisplay);
 
 	mate_panel_applet_init_atoms (xdisplay);
@@ -1153,12 +1154,12 @@ mate_panel_applet_create_foreign_surface_for_display (GdkDisplay *display,
 	guint width, height, border, depth;
 	Display *xdisplay;
 
-	xdisplay = GDK_DISPLAY_XDISPLAY (display);
+	xdisplay = panel_x11_display_get_xdisplay (display);
 
-	gdk_x11_display_error_trap_push (display);
+	panel_x11_display_error_trap_push (display);
 	result = XGetGeometry (xdisplay, xid, &window,
 	                       &x, &y, &width, &height, &border, &depth);
-	gdk_x11_display_error_trap_pop_ignored (display);
+	panel_x11_display_error_trap_pop_ignored (display);
 
 	if (result == 0)
 		return NULL;
@@ -1209,16 +1210,16 @@ mate_panel_applet_get_pattern_from_pixmap (MatePanelApplet *applet,
 
 	width = gdk_surface_get_width (widget_surface);
 	height = gdk_surface_get_height (widget_surface);
-	surface = gdk_surface_create_similar_surface (widget_surface,
+	surface = panel_gdk_surface_create_similar_surface (widget_surface,
 	                            CAIRO_CONTENT_COLOR_ALPHA,
 	                            width,
 	                            height);
-	gdk_x11_display_error_trap_push (display);
+	panel_x11_display_error_trap_push (display);
 	cr = cairo_create (surface);
 	cairo_set_source_surface (cr, background, -x, -y);
 	cairo_rectangle (cr, 0, 0, width, height);
 	cairo_fill (cr);
-	gdk_x11_display_error_trap_pop_ignored (display);
+	panel_x11_display_error_trap_pop_ignored (display);
 
 	cairo_surface_destroy (background);
 	pattern = NULL;
@@ -1601,17 +1602,13 @@ mate_panel_applet_setup (MatePanelApplet *applet)
 
 void _mate_panel_applet_apply_css(GtkWidget* widget, MatePanelAppletBackgroundType type)
 {
-	GtkStyleContext* context;
-
-	context = gtk_widget_get_style_context (widget);
-
 	switch (type) {
 	case PANEL_NO_BACKGROUND:
-		gtk_style_context_remove_class (context, "mate-custom-panel-background");
+		gtk_widget_remove_css_class (widget, "mate-custom-panel-background");
 		break;
 	case PANEL_COLOR_BACKGROUND:
 	case PANEL_PIXMAP_BACKGROUND:
-		gtk_style_context_add_class (context, "mate-custom-panel-background");
+		gtk_widget_add_css_class (widget, "mate-custom-panel-background");
 		break;
 	default:
 		g_assert_not_reached ();

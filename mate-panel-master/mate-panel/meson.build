@@ -116,6 +116,7 @@ libegg_sources = files(
 
 libegg = static_library('egg',
   libegg_sources,
+  include_directories: libmate_panel_applet_inc,
   dependencies: [ice_dep, sm_dep, gtk_dep, glib_dep],
   c_args: [
     '-DEGG_SM_CLIENT_BACKEND_XSMP',
@@ -137,6 +138,7 @@ panel_common_cpp_args = [
 panel_common_inc_dirs = [
   mate_panel_inc,
   libpanel_util_inc,
+  libmate_panel_applet_inc,
   mate_submodules_inc,
 ]
 

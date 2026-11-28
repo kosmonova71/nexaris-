@@ -30,6 +30,7 @@
 #include <string.h>
 #include <gdk/gdk.h>
 #include <gtk/gtk.h>
+#include "mate-panel-compat.h"
 #include <cairo.h>
 
 #include "panel-util.h"
@@ -39,19 +40,17 @@ static void load_background_file (PanelBackground *background);
 
 void panel_background_apply_css (PanelBackground *background, GtkWidget *widget)
 {
-	GtkStyleContext     *context;
 	PanelBackgroundType  effective_type;
 
-	context = gtk_widget_get_style_context (widget);
 	effective_type = panel_background_effective_type (background);
 
 	switch (effective_type) {
 	case PANEL_BACK_NONE:
-		gtk_style_context_remove_class (context, "mate-custom-panel-background");
+		gtk_widget_remove_css_class (widget, "mate-custom-panel-background");
 		break;
 	case PANEL_BACK_COLOR:
 	case PANEL_BACK_IMAGE:
-		gtk_style_context_add_class (context, "mate-custom-panel-background");
+		gtk_widget_add_css_class (widget, "mate-custom-panel-background");
 		break;
 	default:
 		g_assert_not_reached ();
@@ -129,7 +128,7 @@ composite_image_onto_desktop (PanelBackground *background)
 
 	cr = cairo_create (surface);
 
-	gdk_cairo_set_source_pixbuf (cr, background->transformed_image, 0, 0);
+	panel_gdk_cairo_set_source_pixbuf (cr, background->transformed_image, 0, 0);
 	pattern = cairo_get_source (cr);
 	cairo_pattern_set_extend (pattern, CAIRO_EXTEND_REPEAT);
 

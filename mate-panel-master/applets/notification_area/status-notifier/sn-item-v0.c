@@ -22,6 +22,7 @@
 
 #include "sn-item.h"
 #include "sn-item-v0.h"
+#include "mate-panel-compat.h"
 #include "sn-item-v0-gen.h"
 
 #define SN_ITEM_INTERFACE "org.kde.StatusNotifierItem"
@@ -320,7 +321,7 @@ update (SnItemV0 *v0)
                   pixbuf = scaled_pixbuf;
                 }
 
-              texture = gdk_texture_new_for_pixbuf (pixbuf);
+              texture = panel_gdk_texture_new_for_pixbuf (pixbuf);
               g_object_unref (pixbuf);
               paintable = GDK_PAINTABLE (texture);
             }

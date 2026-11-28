@@ -12,6 +12,7 @@
  */
 
 #include <gtk/gtk.h>
+#include "mate-panel-compat.h"
 #include <math.h>
 #include <time.h>
 
@@ -146,7 +147,7 @@ clock_face_draw_body (GtkWidget *this, cairo_t *cr)
     /* clock back */
     if (priv->face_pixbuf) {
             cairo_save (cr);
-            gdk_cairo_set_source_pixbuf (cr, priv->face_pixbuf, 0, 0);
+            panel_gdk_cairo_set_source_pixbuf (cr, priv->face_pixbuf, 0, 0);
             cairo_paint (cr);
             cairo_restore (cr);
     }

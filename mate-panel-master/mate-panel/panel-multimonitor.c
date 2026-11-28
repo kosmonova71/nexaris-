@@ -43,6 +43,7 @@
 #endif
 
 #include "panel-multimonitor.h"
+#include "mate-panel-compat.h"
 
 #include <string.h>
 
@@ -143,8 +144,8 @@ panel_multimonitor_get_randr_monitors (int           *monitors_ret,
 	 * http://bugzilla.gnome.org/show_bug.cgi?id=562944 for a more
 	 * long-term solution.
 	 */
-	xdisplay = GDK_DISPLAY_XDISPLAY (display);
-	xroot = gdk_x11_display_get_xrootwindow (display);
+	xdisplay = panel_x11_display_get_xdisplay (display);
+	xroot = panel_x11_display_get_xrootwindow (display);
 
 	resources = XRRGetScreenResourcesCurrent (xdisplay, xroot);
 	if (resources->noutput == 0) {
@@ -160,7 +161,7 @@ panel_multimonitor_get_randr_monitors (int           *monitors_ret,
 		return FALSE;
 
 	primary = XRRGetOutputPrimary (xdisplay, xroot);
-	monitor = gdk_x11_display_get_primary_monitor (display);
+	monitor = panel_x11_display_get_primary_monitor (display);
 	if (!monitor) {
 		GListModel *ms = gdk_display_get_monitors (display);
 		if (g_list_model_get_n_items (ms) > 0)
@@ -430,7 +431,7 @@ panel_multimonitor_init_randr (GdkDisplay *display)
 	if (!GDK_IS_X11_DISPLAY (display))
 		return;
 
-	xdisplay = GDK_DISPLAY_XDISPLAY (display);
+	xdisplay = panel_x11_display_get_xdisplay (display);
 
 	/* We don't remember the event/error bases, as we expect to get monitor
 	 * added/removed events from the display instead.

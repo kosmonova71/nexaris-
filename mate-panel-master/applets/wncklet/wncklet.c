@@ -27,6 +27,7 @@
 
 #include <string.h>
 #include <mate-panel-applet.h>
+#include <mate-panel-dialog.h>
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
@@ -80,13 +81,19 @@ void wncklet_display_help(GtkWidget* widget, const char* doc_id, const char* lin
 			parent = NULL;
 
 		primary = g_markup_printf_escaped(_("Could not display help document '%s'"), doc_id);
-		dialog = gtk_message_dialog_new(parent ? GTK_WINDOW(parent) : NULL, GTK_DIALOG_MODAL|GTK_DIALOG_DESTROY_WITH_PARENT, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, "%s", primary);
+		dialog = mate_panel_message_dialog_new(parent ? GTK_WINDOW(parent) : NULL,
+							       GTK_MESSAGE_ERROR,
+							       primary);
 
-		gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dialog), "%s", error->message);
+		mate_panel_message_dialog_set_secondary_text(dialog, error->message);
+		mate_panel_dialog_add_button(MATE_PANEL_DIALOG(dialog),
+					     _("_Close"), "window-close",
+					     GTK_RESPONSE_CLOSE);
 
 		g_error_free(error);
 		g_free(primary);
 
+		g_signal_connect(dialog, "response", G_CALLBACK(gtk_window_destroy), NULL);
 		g_signal_connect(dialog, "close-request", G_CALLBACK(gtk_window_destroy), NULL);
 
 		gtk_window_set_icon_name(GTK_WINDOW(dialog), icon_name);

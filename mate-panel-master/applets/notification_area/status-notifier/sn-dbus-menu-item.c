@@ -18,6 +18,7 @@
 #include <config.h>
 
 #include "sn-dbus-menu-item.h"
+#include "mate-panel-compat.h"
 
 #define SN_MENU_ICON_SIZE 16
 
@@ -159,7 +160,7 @@ sn_dbus_menu_item_set_icon_data (SnDBusMenuItem *item,
       gtk_box_prepend (GTK_BOX (item->content), item->icon);
     }
 
-  texture = icon_data ? gdk_texture_new_for_pixbuf (icon_data) : NULL;
+  texture = icon_data ? panel_gdk_texture_new_for_pixbuf (icon_data) : NULL;
   gtk_image_set_from_paintable (GTK_IMAGE (item->icon),
                                 texture ? GDK_PAINTABLE (texture) : NULL);
   g_clear_object (&texture);

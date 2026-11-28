@@ -28,6 +28,7 @@
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
+#include <mate-panel-compat.h>
 #include <gdk/wayland/gdkwayland.h>
 #include <libxfce4windowing/libxfce4windowing.h>
 
@@ -1732,7 +1733,7 @@ tasklist_drag_begin (GtkDragSource *source, gpointer start,
 					    gtk_widget_get_scale_factor (GTK_WIDGET (source)));
 		if (icon != NULL)
 		{
-			texture = gdk_texture_new_for_pixbuf (icon);
+			texture = panel_gdk_texture_new_for_pixbuf (icon);
 			gtk_drag_source_set_icon (source, GDK_PAINTABLE (texture), 0, 0);
 			g_object_unref (texture);
 		}

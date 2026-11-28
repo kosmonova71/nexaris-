@@ -35,6 +35,8 @@
 #include <glib/gi18n.h>
 #include <glib-object.h>
 #include <gtk/gtk.h>
+#include <mate-panel-compat.h>
+#include <mate-panel-dialog.h>
 #include <gdk/gdkkeysyms.h>
 #include <gio/gio.h>
 
@@ -153,16 +155,19 @@ static void show_help_error_dialog(FishApplet* fish, GError* error)
 	primary = g_markup_printf_escaped (
 			_("Could not display help document '%s'"),
 			"mate-fish");
-	dialog = gtk_message_dialog_new (
+	dialog = mate_panel_message_dialog_new (
 			NULL,
-			GTK_DIALOG_DESTROY_WITH_PARENT,
 			GTK_MESSAGE_ERROR,
-			GTK_BUTTONS_CLOSE,
-			"%s", primary);
+			primary);
 
-	gtk_message_dialog_format_secondary_text (
-				GTK_MESSAGE_DIALOG (dialog),
-				"%s", error->message);
+	mate_panel_message_dialog_set_secondary_text (
+				dialog,
+				error->message);
+	mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+				      _("_Close"), NULL, GTK_RESPONSE_CLOSE);
+	g_signal_connect (dialog, "response",
+			  G_CALLBACK (gtk_window_destroy),
+			  NULL);
 
 	g_free (primary);
 
@@ -454,8 +459,8 @@ static void display_preferences_dialog(FishApplet* fish)
 
 	fish->preview_image = GTK_WIDGET (gtk_builder_get_object (builder, "preview_image"));
 	if (fish->pixbuf)
-		gtk_image_set_from_pixbuf (GTK_IMAGE (fish->preview_image),
-					   fish->pixbuf);
+		panel_image_set_from_pixbuf (GTK_IMAGE (fish->preview_image),
+					     fish->pixbuf);
 
 	fish->image_button = GTK_WIDGET (gtk_builder_get_object (builder, "image_chooser"));
 	path = get_image_path (fish);
@@ -622,11 +627,11 @@ static void something_fishy_going_on(FishApplet* fish, const char* message)
 {
 	GtkWidget *dialog;
 
-	dialog = gtk_message_dialog_new (NULL,
-					 GTK_DIALOG_DESTROY_WITH_PARENT,
+	dialog = mate_panel_message_dialog_new (NULL,
 					 GTK_MESSAGE_ERROR,
-					 GTK_BUTTONS_CLOSE,
-					 "%s", message);
+					 message);
+	mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+				      _("_Close"), NULL, GTK_RESPONSE_CLOSE);
 
 	g_signal_connect (dialog, "response",
 			  G_CALLBACK (gtk_window_destroy),
@@ -816,34 +821,6 @@ set_environment (gpointer display)
 	g_setenv ("DISPLAY", display, TRUE);
 }
 
-static GtkWidget*
-panel_dialog_add_button (GtkDialog   *dialog,
-			 const gchar *button_text,
-			 const gchar *icon_name,
-			       gint   response_id)
-{
-	GtkWidget *button;
-
-	GtkWidget *content;
-	GtkWidget *image;
-
-	button = gtk_button_new_with_mnemonic (button_text);
-
-	content = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-	image = gtk_image_new_from_icon_name (icon_name);
-	gtk_image_set_pixel_size (GTK_IMAGE (image), 16);
-	gtk_box_append (GTK_BOX (content), image);
-	gtk_box_append (GTK_BOX (content),
-			gtk_label_new (button_text));
-	gtk_button_set_child (GTK_BUTTON (button), content);
-
-	gtk_button_set_use_underline (GTK_BUTTON (button), TRUE);
-	gtk_style_context_add_class (gtk_widget_get_style_context (button), "text-button");
-	gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button, response_id);
-
-	return button;
-}
-
 static void display_fortune_dialog(FishApplet* fish)
 {
 	GError      *error = NULL;
@@ -871,22 +848,21 @@ static void display_fortune_dialog(FishApplet* fish)
 		GdkMonitor *monitor;
 		GdkRectangle monitor_geom;
 
-		fish->fortune_dialog = gtk_dialog_new ();
-		gtk_window_set_title (GTK_WINDOW (fish->fortune_dialog), "");
+		fish->fortune_dialog = mate_panel_dialog_new (NULL, "");
 
-		gtk_dialog_add_button (GTK_DIALOG (fish->fortune_dialog),
-				       _("_Speak again"),
-				       FISH_RESPONSE_SPEAK);
+		mate_panel_dialog_add_button (MATE_PANEL_DIALOG (fish->fortune_dialog),
+					      _("_Speak again"), NULL,
+					      FISH_RESPONSE_SPEAK);
 
-		panel_dialog_add_button (GTK_DIALOG (fish->fortune_dialog),
-					 _("_Close"), "window-close",
-					 GTK_RESPONSE_CLOSE);
+		mate_panel_dialog_add_button (MATE_PANEL_DIALOG (fish->fortune_dialog),
+					      _("_Close"), "window-close",
+					      GTK_RESPONSE_CLOSE);
 
 		gtk_window_set_icon_name (GTK_WINDOW (fish->fortune_dialog),
 					  FISH_ICON);
 
-		gtk_dialog_set_default_response (
-			GTK_DIALOG (fish->fortune_dialog), GTK_RESPONSE_CLOSE);
+		mate_panel_dialog_set_default_response (
+			MATE_PANEL_DIALOG (fish->fortune_dialog), GTK_RESPONSE_CLOSE);
 
 		g_signal_connect (fish->fortune_dialog, "close-request",
 				  G_CALLBACK (gtk_window_destroy), NULL);
@@ -951,7 +927,7 @@ static void display_fortune_dialog(FishApplet* fish)
 		gtk_label_set_xalign (GTK_LABEL (fish->fortune_cmd_label), 0.0);
 		gtk_label_set_yalign (GTK_LABEL (fish->fortune_cmd_label), 0.5);
 
-		vbox = gtk_dialog_get_content_area (GTK_DIALOG (fish->fortune_dialog));
+		vbox = mate_panel_dialog_get_content (MATE_PANEL_DIALOG (fish->fortune_dialog));
 		gtk_box_append (GTK_BOX (vbox),
 				fish->fortune_label);
 
@@ -1371,8 +1347,8 @@ static gboolean load_fish_image(FishApplet* fish)
 	fish->pixbuf = pixbuf;
 
 	if (fish->preview_image)
-		gtk_image_set_from_pixbuf (GTK_IMAGE (fish->preview_image),
-					   fish->pixbuf);
+		panel_image_set_from_pixbuf (GTK_IMAGE (fish->preview_image),
+					     fish->pixbuf);
 
 	g_free (path);
 
@@ -1470,7 +1446,7 @@ static void update_pixmap(FishApplet* fish)
 	cairo_set_source_rgb (cr, 1, 1, 1);
 	cairo_paint (cr);
 
-	gdk_cairo_set_source_pixbuf (cr, fish->pixbuf, 0, 0);
+	panel_gdk_cairo_set_source_pixbuf (cr, fish->pixbuf, 0, 0);
 	pattern = cairo_get_source (cr);
 	cairo_pattern_set_filter (pattern, CAIRO_FILTER_BEST);
 
@@ -1579,12 +1555,16 @@ static void change_water(FishApplet* fish)
 {
 	GtkWidget *dialog;
 
-	dialog = gtk_message_dialog_new (
-			NULL, 0, GTK_MESSAGE_INFO,
-			GTK_BUTTONS_OK,
+	dialog = mate_panel_message_dialog_new (
+			NULL, GTK_MESSAGE_INFO,
 			_("The water needs changing"));
-	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-						  _("Look at today's date!"));
+	mate_panel_message_dialog_set_secondary_text (dialog,
+						      _("Look at today's date!"));
+	mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+				      _("_OK"), NULL, GTK_RESPONSE_OK);
+	g_signal_connect (dialog, "response",
+			  G_CALLBACK (gtk_window_destroy),
+			  NULL);
 	gtk_window_set_icon_name (GTK_WINDOW (dialog), FISH_ICON);
 	gtk_window_set_display (GTK_WINDOW (dialog),
 				gtk_widget_get_display (GTK_WIDGET (fish)));

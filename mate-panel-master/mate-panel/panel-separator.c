@@ -28,6 +28,7 @@
 #include "panel-separator.h"
 #include "panel-background.h"
 #include "panel-profile.h"
+#include "mate-panel-compat.h"
 
 #include <gsk/gskcaironode.h>
 
@@ -62,11 +63,11 @@ panel_separator_snapshot (GtkWidget   *widget,
 	width = gtk_widget_get_width (widget);
 	height = gtk_widget_get_height (widget);
 
-	context = gtk_widget_get_style_context (widget);
-	gtk_style_context_get_padding (context, &padding);
+	context = panel_widget_get_style_context (widget);
+	panel_style_context_get_padding (context, &padding);
 
-	gtk_style_context_save (context);
-	gtk_style_context_set_state (context, state);
+	panel_style_context_save (context);
+	panel_style_context_set_state (context, state);
 
 	bounds = GRAPHENE_RECT_INIT (0, 0, width, height);
 	node = gsk_cairo_node_new (&bounds);
@@ -101,7 +102,7 @@ panel_separator_snapshot (GtkWidget   *widget,
 	gtk_snapshot_append_node (snapshot, node);
 	gsk_render_node_unref (node);
 
-	gtk_style_context_restore (context);
+	panel_style_context_restore (context);
 }
 
 static void

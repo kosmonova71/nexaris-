@@ -5,6 +5,8 @@
 #include <cairo.h>
 #include <sys/time.h>
 #include <gtk/gtk.h>
+#include <mate-panel-compat.h>
+#include "mate-panel-compat.h"
 #include <math.h>
 
 #include "clock.h"
@@ -171,25 +173,24 @@ clock_map_refresh (ClockMap *this)
 {
     ClockMapPrivate *priv = clock_map_get_instance_private (this);
 	GtkWidget *widget = GTK_WIDGET (this);
-	GtkAllocation allocation;
-
-	gtk_widget_get_allocation (widget, &allocation);
+	int width = gtk_widget_get_width (widget);
+	int height = gtk_widget_get_height (widget);
 
         /* Only do something if we have some space allocated.
          * Note that 1x1 is not really some space... */
-        if (allocation.width <= 1 || allocation.height <= 1)
+        if (width <= 1 || height <= 1)
                 return;
 
         /* Allocation changed => we reload the map */
-	if (priv->width != allocation.width ||
-	    priv->height != allocation.height) {
+	if (priv->width != width ||
+	    priv->height != height) {
                 if (priv->stock_map_pixbuf) {
                         g_object_unref (priv->stock_map_pixbuf);
                         priv->stock_map_pixbuf = NULL;
                 }
 
-                priv->width = allocation.width;
-                priv->height = allocation.height;
+                priv->width = width;
+                priv->height = height;
         }
 
         if (!priv->stock_map_pixbuf) {
@@ -226,8 +227,8 @@ clock_map_draw_body (GtkWidget *this, cairo_t *cr)
 	GtkStyleContext *context;
 	GdkRGBA color;
 
-	context = gtk_widget_get_style_context (this);
-	gtk_style_context_get_color (context, &color);
+	context = panel_widget_get_style_context (this);
+	panel_style_context_get_color (context, &color);
 
 	if (!priv->shadow_map_pixbuf) {
                 g_warning ("Needed to refresh the map in expose event.");
@@ -237,7 +238,7 @@ clock_map_draw_body (GtkWidget *this, cairo_t *cr)
 	width = gdk_pixbuf_get_width (priv->shadow_map_pixbuf);
 	height = gdk_pixbuf_get_height (priv->shadow_map_pixbuf);
 
-	gdk_cairo_set_source_pixbuf (cr, priv->shadow_map_pixbuf, 0, 0);
+	panel_gdk_cairo_set_source_pixbuf (cr, priv->shadow_map_pixbuf, 0, 0);
 	cairo_rectangle (cr, 0, 0, width, height);
 	cairo_paint (cr);
 

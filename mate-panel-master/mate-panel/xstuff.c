@@ -30,6 +30,7 @@
 #include <X11/Xlib.h>
 
 #include "panel-enums.h"
+#include "mate-panel-compat.h"
 #include "xstuff.h"
 
 static int (* xstuff_old_xio_error_handler) (Display *) = NULL;
@@ -71,8 +72,8 @@ draw_zoom_animation (GdkDisplay *display,
 	int screen;
 	int depth;
 
-	dpy = gdk_x11_display_get_xdisplay (display);
-	root_win = gdk_x11_display_get_xrootwindow (display);
+	dpy = panel_x11_display_get_xdisplay (display);
+	root_win = panel_x11_display_get_xrootwindow (display);
 	screen = DefaultScreen (dpy);
 	depth = DefaultDepth(dpy,screen);
 

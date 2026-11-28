@@ -44,6 +44,8 @@
 
 #include <mate-panel-applet.h>
 #include <mate-panel-applet-gsettings.h>
+#include <mate-panel-compat.h>
+#include <mate-panel-dialog.h>
 
 #include <glib/gi18n.h>
 
@@ -118,13 +120,6 @@
 
 #define _clock_get_widget(x,y) (GTK_WIDGET (gtk_builder_get_object ((x)->builder, (y))))
 
-enum {
-        COL_CITY_NAME = 0,
-        COL_CITY_TZ,
-        COL_CITY_LOC,
-        COL_CITY_LAST
-};
-
 typedef struct _ClockData ClockData;
 
 struct _ClockData {
@@ -152,7 +147,7 @@ struct _ClockData {
 
         /* Preferences dialog */
         GtkWidget *prefs_window;
-        GtkTreeView *prefs_locations;
+        GtkListView *prefs_locations;
 
         GtkWidget *prefs_location_add_button;
         GtkWidget *prefs_location_edit_button;
@@ -168,7 +163,7 @@ struct _ClockData {
         GtkWidget *seconds_spin;
         GtkWidget *set_time_button;
 
-        GtkListStore *cities_store;
+        GListStore *cities_store;
         GtkWidget *cities_section;
         GtkWidget *map_widget;
 
@@ -262,6 +257,7 @@ static void applet_change_orient (MatePanelApplet       *applet,
 static void edit_hide (GtkWidget *unused, ClockData *cd);
 static gboolean edit_delete (GtkWindow *window, ClockData *cd);
 static void save_cities_store (ClockData *cd);
+static int  coords_combo_get (GtkWidget *combo);
 
 /* ClockBox, an instantiable GtkBox */
 
@@ -312,8 +308,8 @@ calculate_minimum_width (GtkWidget   *widget,
         g_object_unref (G_OBJECT (layout));
         layout = NULL;
 
-        style_context = gtk_widget_get_style_context (widget);
-        gtk_style_context_get_padding (style_context, &padding);
+        style_context = panel_widget_get_style_context (widget);
+        panel_style_context_get_padding (style_context, &padding);
         width += padding.left + padding.right;
 
         return width;
@@ -434,8 +430,8 @@ calculate_minimum_height (GtkWidget        *widget,
         pango_font_metrics_unref (metrics);
         pango_font_description_free (font_desc);
 
-        style_context = gtk_widget_get_style_context (widget);
-        gtk_style_context_get_padding (style_context, &padding);
+        style_context = panel_widget_get_style_context (widget);
+        panel_style_context_get_padding (style_context, &padding);
 
         if (orientation == MATE_PANEL_APPLET_ORIENT_UP
             || orientation == MATE_PANEL_APPLET_ORIENT_DOWN) {
@@ -977,7 +973,7 @@ position_calendar_popup (ClockData *cd)
                 Window          popup_xid;
 
                 display = gtk_widget_get_display (GTK_WIDGET (cd->calendar_popup));
-                xdpy = gdk_x11_display_get_xdisplay (display);
+                xdpy = panel_x11_display_get_xdisplay (display);
 
                 /* position of the panel button in root coordinates */
                 toplevel = gtk_widget_get_ancestor (cd->panel_button, GTK_TYPE_WINDOW);
@@ -990,7 +986,7 @@ position_calendar_popup (ClockData *cd)
                         Window child;
                         int rx, ry;
                         XTranslateCoordinates (xdpy,
-                                               gdk_x11_surface_get_xid (toplevel_surface),
+                                               panel_x11_surface_get_xid (toplevel_surface),
                                                DefaultRootWindow (xdpy),
                                                0, 0, &rx, &ry, &child);
                         x = rx;
@@ -1086,7 +1082,7 @@ position_calendar_popup (ClockData *cd)
                                 gtk_widget_get_native (GTK_WIDGET (cd->calendar_popup)));
                         if (surface != NULL && GDK_IS_X11_SURFACE (surface))
                         {
-                                popup_xid = gdk_x11_surface_get_xid (surface);
+                                popup_xid = panel_x11_surface_get_xid (surface);
                                 XMoveWindow (xdpy, popup_xid, x, y);
                                 XFlush (xdpy);
                         }
@@ -1272,9 +1268,92 @@ sort_locations_by_name (gconstpointer a, gconstpointer b)
 }
 
 static void
+clock_cities_item_setup (GtkListItemFactory *factory,
+                         GtkListItem              *item,
+                         gpointer                  user_data)
+{
+        GtkWidget *box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
+        GtkWidget *name = gtk_label_new (NULL);
+        GtkWidget *tz = gtk_label_new (NULL);
+
+        gtk_label_set_xalign (GTK_LABEL (name), 0.0);
+        gtk_label_set_xalign (GTK_LABEL (tz), 0.0);
+        gtk_widget_set_hexpand (name, TRUE);
+        gtk_box_append (GTK_BOX (box), name);
+        gtk_box_append (GTK_BOX (box), tz);
+        gtk_list_item_set_child (item, box);
+}
+
+static void
+clock_cities_item_bind (GtkListItemFactory *factory,
+                        GtkListItem              *item,
+                        gpointer                  user_data)
+{
+        ClockLocation *loc = CLOCK_LOCATION (gtk_list_item_get_item (item));
+        GtkWidget *box = gtk_list_item_get_child (item);
+        GtkWidget *name = gtk_widget_get_first_child (box);
+        GtkWidget *tz = gtk_widget_get_last_child (box);
+
+        /* FIXME: translate the timezone */
+        gtk_label_set_text (GTK_LABEL (name), clock_location_get_display_name (loc));
+        gtk_label_set_text (GTK_LABEL (tz), clock_location_get_timezone (loc));
+}
+
+static void
+clock_string_item_setup (GtkListItemFactory *factory,
+                         GtkListItem              *item,
+                         gpointer                  user_data)
+{
+        GtkWidget *label = gtk_label_new (NULL);
+
+        gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+        gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
+        gtk_widget_set_hexpand (label, TRUE);
+        gtk_list_item_set_child (item, label);
+}
+
+static void
+clock_string_item_bind (GtkListItemFactory *factory,
+                        GtkListItem              *item,
+                        gpointer                  user_data)
+{
+        const char *text = gtk_list_item_get_item (item);
+
+        gtk_label_set_text (GTK_LABEL (gtk_list_item_get_child (item)), text);
+}
+
+static void
+clock_drop_down_set_model (GtkWidget  *widget,
+                           GListModel *model)
+{
+        GtkListItemFactory *factory = gtk_signal_list_item_factory_new ();
+
+        g_signal_connect (factory, "setup",
+                          G_CALLBACK (clock_string_item_setup), NULL);
+        g_signal_connect (factory, "bind",
+                          G_CALLBACK (clock_string_item_bind), NULL);
+
+        gtk_drop_down_set_factory (GTK_DROP_DOWN (widget), factory);
+        gtk_drop_down_set_model (GTK_DROP_DOWN (widget), model);
+
+        g_object_unref (factory);
+}
+
+static void
+clock_cities_update_model (ClockData *cd)
+{
+        GtkWidget         *widget = _clock_get_widget (cd, "cities_list");
+        GtkSingleSelection *selection;
+
+        selection = gtk_single_selection_new (G_LIST_MODEL (cd->cities_store));
+        gtk_list_view_set_model (GTK_LIST_VIEW (widget),
+                                 GTK_SELECTION_MODEL (selection));
+        g_object_unref (selection);
+}
+
+static void
 create_cities_store (ClockData *cd)
 {
-        GtkTreeIter iter;
         GSList *cities = cd->locations;
         GSList *list = NULL;
         GSList *l;
@@ -1284,33 +1363,18 @@ create_cities_store (ClockData *cd)
                 cd->cities_store = NULL;
         }
 
-        /* City name, Timezone name, Coordinates in lat/long */
-        cd->cities_store = gtk_list_store_new (COL_CITY_LAST,
-                                               G_TYPE_STRING,                /* COL_CITY_NAME */
-                                               G_TYPE_STRING,                /* COL_CITY_TZ */
-                                               CLOCK_LOCATION_TYPE);         /* COL_CITY_LOC */
+        cd->cities_store = g_list_store_new (CLOCK_LOCATION_TYPE);
 
         list = g_slist_copy (cities);
         list = g_slist_sort (list, sort_locations_by_name);
 
-        for (l = list; l; l = l->next) {
-                ClockLocation *loc = CLOCK_LOCATION (l->data);
+        for (l = list; l; l = l->next)
+                g_list_store_append (cd->cities_store, l->data);
 
-                gtk_list_store_append (cd->cities_store, &iter);
-                gtk_list_store_set (cd->cities_store, &iter,
-                                    COL_CITY_NAME, clock_location_get_display_name (loc),
-                                    /* FIXME: translate the timezone */
-                                    COL_CITY_TZ, clock_location_get_timezone (loc),
-                                    COL_CITY_LOC, loc,
-                                    -1);
-        }
         g_slist_free (list);
 
-        if (cd->prefs_window) {
-                GtkWidget *widget = _clock_get_widget (cd, "cities_list");
-                gtk_tree_view_set_model (GTK_TREE_VIEW (widget),
-                GTK_TREE_MODEL (cd->cities_store));
-        }
+        if (cd->prefs_window)
+                clock_cities_update_model (cd);
 }
 
 static gint
@@ -1589,9 +1653,10 @@ force_no_button_vertical_padding (GtkWidget *widget)
                                          "padding-left: 4px;\n"
                                          "padding-right: 4px;\n"
                                          "}");
-        gtk_style_context_add_provider (gtk_widget_get_style_context (widget),
-                                        GTK_STYLE_PROVIDER (provider),
-                                        GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+        gtk_style_context_add_provider_for_display (
+                        gdk_surface_get_display (gtk_native_get_surface (gtk_widget_get_native (widget))),
+                        GTK_STYLE_PROVIDER (provider),
+                        GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
         g_object_unref (provider);
 
         gtk_widget_set_name (widget, "clock-applet-button");
@@ -1740,9 +1805,10 @@ set_label_rotation (ClockData *cd, gdouble angle)
                 cd->rotation_provider = gtk_css_provider_new ();
                 gtk_widget_set_name (cd->clockw, "clock-time-label");
                 gtk_widget_set_name (cd->panel_temperature_label, "clock-temp-label");
-                gtk_style_context_add_provider (gtk_widget_get_style_context (cd->applet),
-                                                GTK_STYLE_PROVIDER (cd->rotation_provider),
-                                                GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+                gtk_style_context_add_provider_for_display (
+                                gdk_surface_get_display (gtk_native_get_surface (gtk_widget_get_native (cd->applet))),
+                                GTK_STYLE_PROVIDER (cd->rotation_provider),
+                                GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
         }
 
         cd->label_angle = angle;
@@ -2005,13 +2071,16 @@ set_time_callback (ClockData *cd, GError *error)
         GtkWidget *window;
 
         if (error) {
-                GtkWidget *dialog = gtk_message_dialog_new (NULL,
-                                                            0,
-                                                            GTK_MESSAGE_ERROR,
-                                                            GTK_BUTTONS_CLOSE,
-                                                            _("Failed to set the system time"));
+                GtkWidget *dialog = mate_panel_message_dialog_new (NULL,
+                                                                   GTK_MESSAGE_ERROR,
+                                                                   _("Failed to set the system time"));
 
-                gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog), "%s", error->message);
+                mate_panel_message_dialog_set_secondary_text (dialog, error->message);
+                mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+                                              _("_Close"), "window-close",
+                                              GTK_RESPONSE_CLOSE);
+                g_signal_connect (dialog, "response",
+                                  G_CALLBACK (gtk_window_destroy), NULL);
                 g_signal_connect (dialog, "close-request",
                                   G_CALLBACK (gtk_window_destroy), NULL);
                 gtk_window_present (GTK_WINDOW (dialog));
@@ -2474,8 +2543,8 @@ locations_changed (ClockData *cd)
                 if (cd->weather_obox)
                         gtk_widget_set_visible (cd->weather_obox, FALSE);
                 if (cd->panel_weather_icon)
-                        gtk_image_set_from_pixbuf (GTK_IMAGE (cd->panel_weather_icon),
-                                                   NULL);
+                        gtk_image_set_from_paintable (GTK_IMAGE (cd->panel_weather_icon),
+                                                      NULL);
                 if (cd->panel_temperature_label)
                         gtk_label_set_text (GTK_LABEL (cd->panel_temperature_label),
                                             "");
@@ -2665,7 +2734,7 @@ clock_timezone_changed (SystemTimezone *systz,
         refresh_click_timeout_time_only (cd);
 }
 
-#define unit_combo_box_set_active(x,y) (gtk_combo_box_set_active (GTK_COMBO_BOX (gtk_builder_get_object (cd->builder, (x))), (y)))
+#define unit_combo_box_set_active(x,y) (gtk_drop_down_set_selected (GTK_DROP_DOWN (gtk_builder_get_object (cd->builder, (x))), (y)))
 
 static void
 temperature_unit_changed (GSettings    *settings,
@@ -3013,13 +3082,29 @@ fill_clock_applet (MatePanelApplet *applet)
 }
 
 static void
-prefs_locations_changed (GtkTreeSelection *selection, ClockData *cd)
+prefs_locations_changed (GtkSingleSelection *selection,
+                         GParamSpec          *pspec,
+                         ClockData           *cd)
 {
-        gint n;
+        gboolean selected;
 
-        n = gtk_tree_selection_count_selected_rows (selection);
-        gtk_widget_set_sensitive (cd->prefs_location_edit_button, n > 0);
-        gtk_widget_set_sensitive (cd->prefs_location_remove_button, n > 0);
+        selected = gtk_single_selection_get_selected (selection) != GTK_INVALID_LIST_POSITION;
+        gtk_widget_set_sensitive (cd->prefs_location_edit_button, selected);
+        gtk_widget_set_sensitive (cd->prefs_location_remove_button, selected);
+}
+
+static ClockLocation *
+prefs_locations_selected (ClockData *cd)
+{
+        GtkSelectionModel *selection;
+        guint              pos;
+
+        selection = GTK_SELECTION_MODEL (gtk_list_view_get_model (GTK_LIST_VIEW (cd->prefs_locations)));
+        pos = gtk_single_selection_get_selected (GTK_SINGLE_SELECTION (selection));
+        if (pos == GTK_INVALID_LIST_POSITION)
+                return NULL;
+
+        return CLOCK_LOCATION (g_list_model_get_item (G_LIST_MODEL (cd->cities_store), pos));
 }
 
 static gchar *
@@ -3106,11 +3191,11 @@ run_prefs_edit_save (GtkButton *button, ClockData *cd)
         sscanf (gtk_editable_get_text (GTK_EDITABLE (lat_entry)), "%f", &lat);
         sscanf (gtk_editable_get_text (GTK_EDITABLE (lon_entry)), "%f", &lon);
 
-        if (gtk_combo_box_get_active (GTK_COMBO_BOX (lat_combo)) != 0) {
+        if (coords_combo_get (lat_combo) != 0) {
                 lat = -lat;
         }
 
-        if (gtk_combo_box_get_active (GTK_COMBO_BOX (lon_combo)) != 0) {
+        if (coords_combo_get (lon_combo) != 0) {
                 lon = -lon;
         }
 
@@ -3145,6 +3230,33 @@ run_prefs_edit_save (GtkButton *button, ClockData *cd)
 }
 
 static void
+coords_combo_init (GtkWidget *combo, const char *positive_label, const char *negative_label)
+{
+        GtkStringList *model = gtk_string_list_new ((const char * const []) {
+                        "", positive_label, negative_label, NULL });
+
+        clock_drop_down_set_model (combo, G_LIST_MODEL (model));
+        g_object_unref (model);
+}
+
+static void
+coords_combo_set (GtkWidget *combo, int value)
+{
+        /* -1: unset, 0: positive, 1: negative */
+        gtk_drop_down_set_selected (GTK_DROP_DOWN (combo), value + 1);
+}
+
+static int
+coords_combo_get (GtkWidget *combo)
+{
+        int selected = gtk_drop_down_get_selected (GTK_DROP_DOWN (combo));
+
+        if (selected == GTK_INVALID_LIST_POSITION)
+                return -1;
+        return selected - 1;
+}
+
+static void
 update_coords_helper (gfloat value, GtkWidget *entry, GtkWidget *combo)
 {
         gchar *tmp;
@@ -3153,11 +3265,7 @@ update_coords_helper (gfloat value, GtkWidget *entry, GtkWidget *combo)
         gtk_editable_set_text (GTK_EDITABLE (entry), tmp);
         g_free (tmp);
 
-        if (value > 0) {
-                gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 0);
-        } else {
-                gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 1);
-        }
+        coords_combo_set (combo, value > 0 ? 0 : 1);
 }
 
 static void
@@ -3171,8 +3279,8 @@ update_coords (ClockData *cd, gboolean valid, gfloat lat, gfloat lon)
         if (!valid) {
                 gtk_editable_set_text (GTK_EDITABLE (lat_entry), "");
                 gtk_editable_set_text (GTK_EDITABLE (lon_entry), "");
-                gtk_combo_box_set_active (GTK_COMBO_BOX (lat_combo), -1);
-                gtk_combo_box_set_active (GTK_COMBO_BOX (lon_combo), -1);
+                coords_combo_set (lat_combo, -1);
+                coords_combo_set (lon_combo, -1);
 
                 return;
         }
@@ -3266,8 +3374,8 @@ edit_clear (ClockData *cd)
         gtk_editable_set_text (GTK_EDITABLE (lat_entry), "");
         gtk_editable_set_text (GTK_EDITABLE (lon_entry), "");
 
-        gtk_combo_box_set_active (GTK_COMBO_BOX (lat_combo), -1);
-        gtk_combo_box_set_active (GTK_COMBO_BOX (lon_combo), -1);
+        coords_combo_set (lat_combo, -1);
+        coords_combo_set (lon_combo, -1);
 }
 
 static void
@@ -3306,7 +3414,7 @@ prefs_hide (GtkWidget *widget, ClockData *cd)
 
         tree = _clock_get_widget (cd, "cities_list");
 
-        gtk_tree_selection_unselect_all (gtk_tree_view_get_selection (GTK_TREE_VIEW (tree)));
+        gtk_selection_model_unselect_all (gtk_list_view_get_model (GTK_LIST_VIEW (tree)));
 
         refresh_click_timeout_time_only (cd);
 }
@@ -3327,26 +3435,19 @@ prefs_help (GtkWidget *widget, ClockData *cd)
 }
 
 static void
-remove_tree_row (GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter, gpointer data)
+run_prefs_locations_remove (GtkButton *button, ClockData *cd)
 {
-        ClockData *cd = data;
-        ClockLocation *loc = NULL;
+        ClockLocation *loc = prefs_locations_selected (cd);
 
-        gtk_tree_model_get (model, iter, COL_CITY_LOC, &loc, -1);
+        if (!loc)
+                return;
+
         cd->locations = g_slist_remove (cd->locations, loc);
         g_object_unref (loc);
 
         /* This will update everything related to locations to take into
          * account the removed location (via the gsettings changed signal) */
         save_cities_store (cd);
-}
-
-static void
-run_prefs_locations_remove (GtkButton *button, ClockData *cd)
-{
-        GtkTreeSelection *sel = gtk_tree_view_get_selection (GTK_TREE_VIEW (cd->prefs_locations));
-
-        gtk_tree_selection_selected_foreach (sel, remove_tree_row, cd);
 }
 
 static void
@@ -3374,10 +3475,8 @@ run_prefs_locations_add (GtkButton *button, ClockData *cd)
 }
 
 static void
-edit_tree_row (GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter, gpointer data)
+edit_tree_row (ClockData *cd, ClockLocation *loc)
 {
-        ClockData *cd = data;
-        ClockLocation *loc;
         const char *name;
         gchar *tmp;
         gfloat lat, lon;
@@ -3395,8 +3494,6 @@ edit_tree_row (GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter, gpoint
 
         edit_clear (cd);
 
-        gtk_tree_model_get (model, iter, COL_CITY_LOC, &loc, -1);
-
         mateweather_location_entry_set_city (cd->location_entry,
                                           clock_location_get_city (loc),
                                           clock_location_get_weather_code (loc));
@@ -3413,21 +3510,13 @@ edit_tree_row (GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter, gpoint
         gtk_editable_set_text (GTK_EDITABLE (lat_entry), tmp);
         g_free (tmp);
 
-        if (lat > 0) {
-                gtk_combo_box_set_active (GTK_COMBO_BOX (lat_combo), 0);
-        } else {
-                gtk_combo_box_set_active (GTK_COMBO_BOX (lat_combo), 1);
-        }
+        coords_combo_set (lat_combo, lat > 0 ? 0 : 1);
 
         tmp = g_strdup_printf ("%f", fabsf(lon));
         gtk_editable_set_text (GTK_EDITABLE (lon_entry), tmp);
         g_free (tmp);
 
-        if (lon > 0) {
-                gtk_combo_box_set_active (GTK_COMBO_BOX (lon_combo), 0);
-        } else {
-                gtk_combo_box_set_active (GTK_COMBO_BOX (lon_combo), 1);
-        }
+        coords_combo_set (lon_combo, lon > 0 ? 0 : 1);
 
         location_update_ok_sensitivity (cd);
 
@@ -3443,9 +3532,13 @@ edit_tree_row (GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter, gpoint
 static void
 run_prefs_locations_edit (GtkButton *unused, ClockData *cd)
 {
-        GtkTreeSelection *sel = gtk_tree_view_get_selection (GTK_TREE_VIEW (cd->prefs_locations));
+        ClockLocation *loc = prefs_locations_selected (cd);
 
-        gtk_tree_selection_selected_foreach (sel, edit_tree_row, cd);
+        if (!loc)
+                return;
+
+        edit_tree_row (cd, loc);
+        g_object_unref (loc);
 }
 
 static void
@@ -3462,12 +3555,12 @@ set_12hr_format_radio_cb (GtkWidget *widget, ClockData *cd)
 }
 
 static void
-temperature_combo_changed (GtkComboBox *combo, ClockData *cd)
+temperature_combo_changed (GtkDropDown *combo, GParamSpec *pspec, ClockData *cd)
 {
         int value;
         int old_value;
 
-        value = gtk_combo_box_get_active (combo) + 2;
+        value = gtk_drop_down_get_selected (combo) + 2;
         old_value = cd->temperature_unit;
 
         if (value == old_value)
@@ -3477,12 +3570,12 @@ temperature_combo_changed (GtkComboBox *combo, ClockData *cd)
 }
 
 static void
-speed_combo_changed (GtkComboBox *combo, ClockData *cd)
+speed_combo_changed (GtkDropDown *combo, GParamSpec *pspec, ClockData *cd)
 {
         int value;
         int old_value;
 
-        value = gtk_combo_box_get_active (combo) + 2;
+        value = gtk_drop_down_get_selected (combo) + 2;
         old_value = cd->speed_unit;
 
         if (value == old_value)
@@ -3513,10 +3606,7 @@ fill_prefs_window (ClockData *cd)
         GtkWidget *radio_12hr;
         GtkWidget *radio_24hr;
         GtkWidget *widget;
-        GtkCellRenderer *renderer;
-        GtkTreeViewColumn *col;
-        GtkListStore *store;
-        GtkTreeIter iter;
+        GtkStringList *model;
         int i;
 
         /* Set the 12 hour / 24 hour widget */
@@ -3590,56 +3680,54 @@ fill_prefs_window (ClockData *cd)
         /* Fill the Cities list */
         widget = _clock_get_widget (cd, "cities_list");
 
-        renderer = gtk_cell_renderer_text_new ();
-        col = gtk_tree_view_column_new_with_attributes (_("City Name"), renderer, "text", COL_CITY_NAME, NULL);
-        gtk_tree_view_insert_column (GTK_TREE_VIEW (widget), col, -1);
+        {
+                GtkListItemFactory *factory = gtk_signal_list_item_factory_new ();
 
-        renderer = gtk_cell_renderer_text_new ();
-        col = gtk_tree_view_column_new_with_attributes (_("City Time Zone"), renderer, "text", COL_CITY_TZ, NULL);
-        gtk_tree_view_insert_column (GTK_TREE_VIEW (widget), col, -1);
+                g_signal_connect (factory, "setup",
+                                  G_CALLBACK (clock_cities_item_setup), NULL);
+                g_signal_connect (factory, "bind",
+                                  G_CALLBACK (clock_cities_item_bind), NULL);
+                gtk_list_view_set_factory (GTK_LIST_VIEW (widget), factory);
+                g_object_unref (factory);
+        }
 
         if (cd->cities_store == NULL)
                 create_cities_store (cd);
 
-        gtk_tree_view_set_model (GTK_TREE_VIEW (widget),
-                                 GTK_TREE_MODEL (cd->cities_store));
+        clock_cities_update_model (cd);
 
         /* Temperature combo */
         widget = _clock_get_widget (cd, "temperature_combo");
-        store = gtk_list_store_new (1, G_TYPE_STRING);
-        gtk_combo_box_set_model (GTK_COMBO_BOX (widget), GTK_TREE_MODEL (store));
-        renderer = gtk_cell_renderer_text_new ();
-        gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (widget), renderer, TRUE);
-        gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (widget), renderer, "text", 0, NULL);
+        model = gtk_string_list_new (NULL);
 
         for (i = 0; temperatures[i] != -1; i++)
-                gtk_list_store_insert_with_values (store, &iter, -1,
-                                                   0, mateweather_prefs_get_temp_display_name (temperatures[i]),
-                                                   -1);
+                gtk_string_list_append (model,
+                                        mateweather_prefs_get_temp_display_name (temperatures[i]));
+
+        clock_drop_down_set_model (widget, G_LIST_MODEL (model));
+        g_object_unref (model);
 
         if (cd->temperature_unit > 0)
-                gtk_combo_box_set_active (GTK_COMBO_BOX (widget),
-                                          cd->temperature_unit - 2);
-        g_signal_connect (widget, "changed",
+                gtk_drop_down_set_selected (GTK_DROP_DOWN (widget),
+                                            cd->temperature_unit - 2);
+        g_signal_connect (widget, "notify::selected",
                           G_CALLBACK (temperature_combo_changed), cd);
 
         /* Wind speed combo */
         widget = _clock_get_widget (cd, "wind_speed_combo");
-        store = gtk_list_store_new (1, G_TYPE_STRING);
-        gtk_combo_box_set_model (GTK_COMBO_BOX (widget), GTK_TREE_MODEL (store));
-        renderer = gtk_cell_renderer_text_new ();
-        gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (widget), renderer, TRUE);
-        gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (widget), renderer, "text", 0, NULL);
+        model = gtk_string_list_new (NULL);
 
         for (i = 0; speeds[i] != -1; i++)
-                gtk_list_store_insert_with_values (store, &iter, -1,
-                                                   0, mateweather_prefs_get_speed_display_name (speeds[i]),
-                                                   -1);
+                gtk_string_list_append (model,
+                                        mateweather_prefs_get_speed_display_name (speeds[i]));
+
+        clock_drop_down_set_model (widget, G_LIST_MODEL (model));
+        g_object_unref (model);
 
         if (cd->speed_unit > 0)
-                gtk_combo_box_set_active (GTK_COMBO_BOX (widget),
-                                          cd->speed_unit - 2);
-        g_signal_connect (widget, "changed",
+                gtk_drop_down_set_selected (GTK_DROP_DOWN (widget),
+                                            cd->speed_unit - 2);
+        g_signal_connect (widget, "notify::selected",
                           G_CALLBACK (speed_combo_changed), cd);
 }
 
@@ -3656,7 +3744,7 @@ ensure_prefs_window_is_created (ClockData *cd)
         GtkWidget *zone_box;
         GtkWidget *location_name_label;
         GtkWidget *timezone_label;
-        GtkTreeSelection *selection;
+        GtkSingleSelection *selection;
         MateWeatherLocation *world;
 
         if (cd->prefs_window)
@@ -3669,15 +3757,15 @@ ensure_prefs_window_is_created (ClockData *cd)
         prefs_close_button = _clock_get_widget (cd, "prefs-close-button");
         prefs_help_button = _clock_get_widget (cd, "prefs-help-button");
         clock_options = _clock_get_widget (cd, "clock-options");
-        cd->prefs_locations = GTK_TREE_VIEW (_clock_get_widget (cd, "cities_list"));
+        cd->prefs_locations = GTK_LIST_VIEW (_clock_get_widget (cd, "cities_list"));
         location_name_label = _clock_get_widget (cd, "location-name-label");
         timezone_label = _clock_get_widget (cd, "timezone-label");
 
         if (!clock_locale_supports_am_pm ())
                 gtk_widget_set_visible (clock_options, FALSE);
 
-        selection = gtk_tree_view_get_selection (cd->prefs_locations);
-        g_signal_connect (selection, "changed",
+        selection = GTK_SINGLE_SELECTION (gtk_list_view_get_model (GTK_LIST_VIEW (cd->prefs_locations)));
+        g_signal_connect (selection, "notify::selected",
                           G_CALLBACK (prefs_locations_changed), cd);
 
         g_signal_connect (cd->prefs_window, "close-request",
@@ -3741,6 +3829,11 @@ ensure_prefs_window_is_created (ClockData *cd)
                           G_CALLBACK (location_timezone_changed), cd);
 
         mateweather_location_unref (world);
+
+        coords_combo_init (_clock_get_widget (cd, "edit-location-latitude-combo"),
+                           _("North"), _("South"));
+        coords_combo_init (_clock_get_widget (cd, "edit-location-longitude-combo"),
+                           _("East"), _("West"));
 
         g_signal_connect (edit_cancel_button, "clicked",
                           G_CALLBACK (edit_hide), cd);

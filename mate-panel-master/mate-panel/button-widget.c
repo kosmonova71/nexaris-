@@ -3,6 +3,7 @@
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
+#include "mate-panel-compat.h"
 #include <gdk/gdk.h>
 #include <graphene.h>
 
@@ -131,7 +132,7 @@ button_widget_reload_icon (ButtonWidget *button)
                                                          w, h, TRUE, NULL);
 
         if (pixbuf)
-            button->priv->paintable = GDK_PAINTABLE (gdk_texture_new_for_pixbuf (pixbuf));
+            button->priv->paintable = GDK_PAINTABLE (panel_gdk_texture_new_for_pixbuf (pixbuf));
         else if (gtk_icon_theme_has_icon (icon_theme, "image-missing"))
             button->priv->paintable =
                 GDK_PAINTABLE (gtk_icon_theme_lookup_icon (
@@ -347,7 +348,7 @@ button_widget_snapshot (GtkWidget    *widget,
     if (highlight || disabled)
         gtk_snapshot_pop (snapshot);
 
-    context = gtk_widget_get_style_context (widget);
+    context = panel_widget_get_style_context (widget);
 
     if (button_widget->priv->arrow) {
         int x, y;
@@ -362,10 +363,10 @@ button_widget_snapshot (GtkWidget    *widget,
         cx = x + size / 2.0;
         cy = y + size / 2.0;
 
-        gtk_style_context_save (context);
-        gtk_style_context_set_state (context, state_flags);
-        gtk_style_context_get_color (context, &rgba);
-        gtk_style_context_restore (context);
+        panel_style_context_save (context);
+        panel_style_context_set_state (context, state_flags);
+        panel_style_context_get_color (context, &rgba);
+        panel_style_context_restore (context);
 
         cr = gtk_snapshot_append_cairo (snapshot, NULL);
         cairo_set_source_rgba (cr, rgba.red, rgba.green, rgba.blue, rgba.alpha);

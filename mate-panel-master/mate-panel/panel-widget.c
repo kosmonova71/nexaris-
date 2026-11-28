@@ -11,6 +11,7 @@
 #include <stdlib.h>
 
 #include <gtk/gtk.h>
+#include "mate-panel-compat.h"
 #include <gdk/gdkkeysyms.h>
 
 #ifdef HAVE_X11
@@ -1521,7 +1522,6 @@ gboolean
 panel_widget_is_cursor(PanelWidget *panel, int overlap)
 {
 	GtkWidget     *widget;
-	GtkAllocation allocation;
 	GdkDevice      *device;
 	double         x,y;
 	int            w,h;
@@ -1538,9 +1538,8 @@ panel_widget_is_cursor(PanelWidget *panel, int overlap)
 	device = gdk_seat_get_pointer (gdk_display_get_default_seat (gtk_widget_get_display (widget)));
 	panel_widget_device_position (widget, device, &x, &y, NULL);
 
-	gtk_widget_get_allocation (widget, &allocation);
-	w = allocation.width;
-	h = allocation.height;
+	w = gtk_widget_get_width (widget);
+	h = gtk_widget_get_height (widget);
 
 	if((x+overlap)>=0 &&
 	   (x-overlap)<=w &&
@@ -2061,7 +2060,6 @@ move_timeout_handler(gpointer data)
 	been_moved = FALSE;
 
 	if(panel->currently_dragged_applet && repeat_if_outside) {
-		GtkAllocation  allocation;
 		int            x,y;
 		int            w,h;
 		GtkWidget     *widget = panel->currently_dragged_applet->applet;
@@ -2072,9 +2070,8 @@ move_timeout_handler(gpointer data)
 		x = (int) dx;
 		y = (int) dy;
 
-		gtk_widget_get_allocation (widget, &allocation);
-		w = allocation.width;
-		h = allocation.height;
+		w = gtk_widget_get_width (widget);
+		h = gtk_widget_get_height (widget);
 
 		/* if NOT inside return TRUE, this means we will be
 		 * kept inside the timeout until we hit the damn widget
@@ -2856,7 +2853,7 @@ panel_widget_register_open_dialog (PanelWidget *panel,
 			GdkSurface *surface = gtk_native_get_surface (native);
 
 			if (GDK_IS_X11_SURFACE (surface))
-				gdk_x11_surface_set_skip_taskbar_hint (surface, FALSE);
+				panel_x11_surface_set_skip_taskbar_hint (surface, FALSE);
 		}
 	}
 #endif

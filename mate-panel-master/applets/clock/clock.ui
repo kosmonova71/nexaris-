@@ -290,10 +290,8 @@
                         <property name="hscrollbar-policy">never</property>
                         <property name="vscrollbar-policy">automatic</property>
                         <child>
-                          <object class="GtkTreeView" id="cities_list">
+                          <object class="GtkListView" id="cities_list">
                             <property name="visible">True</property>
-                            <property name="headers-visible">False</property>
-                            <property name="hover-expand">True</property>
                           </object>
                         </child>
                       </object>
@@ -368,8 +366,7 @@
                             <property name="column-spacing">12</property>
                             <property name="column-homogeneous">True</property>
                             <child>
-                              <object class="GtkComboBox" id="visibility_combo">
-                                </object>
+                              <object class="GtkDropDown" id="visibility_combo"/>
                             </child>
                             <child>
                               <object class="GtkLabel" id="label232">
@@ -379,8 +376,7 @@
                               </object>
                             </child>
                             <child>
-                              <object class="GtkComboBox" id="pressure_combo">
-                                </object>
+                              <object class="GtkDropDown" id="pressure_combo"/>
                             </child>
                             <child>
                               <object class="GtkLabel" id="label231">
@@ -390,14 +386,10 @@
                               </object>
                             </child>
                             <child>
-                              <object class="GtkComboBox" id="wind_speed_combo">
-                                <property name="visible">True</property>
-                              </object>
+                              <object class="GtkDropDown" id="wind_speed_combo"/>
                             </child>
                             <child>
-                              <object class="GtkComboBox" id="temperature_combo">
-                                <property name="visible">True</property>
-                              </object>
+                              <object class="GtkDropDown" id="temperature_combo"/>
                             </child>
                             <child>
                               <object class="GtkLabel" id="label228">
@@ -516,34 +508,6 @@
       </object>
     </child>
   </object>
-  <object class="GtkListStore" id="liststore1">
-    <columns>
-      <!-- column-name item -->
-      <column type="gchararray"/>
-    </columns>
-    <data>
-      <row>
-        <col id="0" translatable="yes">East</col>
-      </row>
-      <row>
-        <col id="0" translatable="yes">West</col>
-      </row>
-    </data>
-  </object>
-  <object class="GtkListStore" id="liststore2">
-    <columns>
-      <!-- column-name item -->
-      <column type="gchararray"/>
-    </columns>
-    <data>
-      <row>
-        <col id="0" translatable="yes">North</col>
-      </row>
-      <row>
-        <col id="0" translatable="yes">South</col>
-      </row>
-    </data>
-  </object>
   <object class="GtkWindow" id="edit-location-window">
     <property name="resizable">False</property>
     <child>
@@ -622,16 +586,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkComboBox" id="edit-location-latitude-combo">
-                        <property name="visible">True</property>
-                        <property name="model">liststore2</property>
-                        <child>
-                          <object class="GtkCellRendererText" id="cellrenderertext2"/>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
-                      </object>
+                      <object class="GtkDropDown" id="edit-location-latitude-combo"/>
                     </child>
                     <child>
                       <object class="GtkLabel" id="label240">
@@ -652,16 +607,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkComboBox" id="edit-location-longitude-combo">
-                        <property name="visible">True</property>
-                        <property name="model">liststore1</property>
-                        <child>
-                          <object class="GtkCellRendererText" id="cellrenderertext1"/>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
-                      </object>
+                      <object class="GtkDropDown" id="edit-location-longitude-combo"/>
                     </child>
                     <child>
                       <object class="GtkEntry" id="edit-location-longitude-entry">

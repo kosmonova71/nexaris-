@@ -240,7 +240,7 @@ query_panel_reset (PanelToplevel *toplevel)
 	}
 	panel_dialog_add_button (PANEL_DIALOG (dialog), _("_Cancel"), "", GTK_RESPONSE_CANCEL);
 	panel_dialog_add_button (PANEL_DIALOG (dialog), _("_Reset Panels"), "", GTK_RESPONSE_OK);
-	gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_CANCEL);
+	panel_dialog_set_default_response (PANEL_DIALOG (dialog), GTK_RESPONSE_CANCEL);
 
 	g_signal_connect (dialog, "response",
 			  G_CALLBACK (panel_reset_response),

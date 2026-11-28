@@ -72,12 +72,15 @@ typedef struct {
 	GtkWidget    *label;
 	GtkWidget    *search_entry;
 	GtkWidget    *back_button;
-	GtkWidget    *add_button;
-	GtkWidget    *tree_view;
-	GtkTreeModel *applet_model;
-	GtkTreeModel *filter_applet_model;
-	GtkTreeModel *application_model;
-	GtkTreeModel *filter_application_model;
+	GtkWidget          *add_button;
+	GtkWidget          *list_view;
+	GListStore        *applet_model;
+	GtkFilterListModel *filter_applet_model;
+	GtkCustomFilter    *applet_custom_filter;
+	GListStore        *application_model;
+	GtkFilterListModel *filter_application_model;
+	GtkCustomFilter    *application_custom_filter;
+	GtkFilterListModel *active_filter;
 
 	MateMenuTree    *menu_tree;
 
@@ -123,6 +126,39 @@ typedef struct {
 	GSList             *children;
 	PanelAddtoItemInfo  item_info;
 } PanelAddtoAppList;
+
+#define PANEL_ADDTO_TYPE_ITEM (panel_addto_item_get_type ())
+G_DECLARE_FINAL_TYPE (PanelAddtoItem, panel_addto_item, PANEL_ADDTO, ITEM, GObject)
+
+struct _PanelAddtoItem {
+	GObject             parent;
+	PanelAddtoItemInfo *info;
+	int                 depth;
+};
+
+G_DEFINE_TYPE (PanelAddtoItem, panel_addto_item, G_TYPE_OBJECT)
+
+static void
+panel_addto_item_init (PanelAddtoItem *item)
+{
+}
+
+static void
+panel_addto_item_class_init (PanelAddtoItemClass *klass)
+{
+}
+
+static PanelAddtoItem *
+panel_addto_item_new (PanelAddtoItemInfo *info,
+		      int                 depth)
+{
+	PanelAddtoItem *item = g_object_new (PANEL_ADDTO_TYPE_ITEM, NULL);
+
+	item->info  = info;
+	item->depth = depth;
+
+	return item;
+}
 
 static PanelAddtoItemInfo special_addto_items [] = {
 
@@ -204,24 +240,22 @@ static PanelAddtoItemInfo internal_addto_items [] = {
 };
 
 enum {
-	COLUMN_ICON_NAME,
-	COLUMN_TEXT,
-	COLUMN_DATA,
-	COLUMN_SEARCH,
-	COLUMN_ENABLED,
-	NUMBER_COLUMNS
-};
-
-enum {
 	PANEL_ADDTO_RESPONSE_BACK,
 	PANEL_ADDTO_RESPONSE_ADD
 };
 
 static void panel_addto_present_applications (PanelAddtoDialog *dialog);
 static void panel_addto_present_applets      (PanelAddtoDialog *dialog);
-static gboolean panel_addto_filter_func (GtkTreeModel *model,
-					 GtkTreeIter  *iter,
-					 gpointer      data);
+static void panel_addto_set_model (PanelAddtoDialog *dialog,
+				     GtkFilterListModel *filter);
+static void panel_addto_add_item (PanelAddtoDialog   *dialog,
+				  PanelAddtoItemInfo *item_info);
+static void panel_addto_add_selected (PanelAddtoDialog *dialog);
+static gboolean panel_addto_filter_func (gpointer item,
+					 gpointer user_data);
+static void panel_addto_selection_changed (GtkSingleSelection *selection,
+					   GParamSpec         *pspec,
+					   PanelAddtoDialog   *dialog);
 
 static int
 panel_addto_applet_info_sort_func (PanelAddtoItemInfo *a,
@@ -290,109 +324,108 @@ panel_addto_make_text (const char *name,
 	return result;
 }
 
+static char *
+panel_addto_drag_payload_for (PanelAddtoItemInfo *data)
+{
+	char *payload;
+
+	if (data == NULL || panel_lockdown_get_locked_down ())
+		return NULL;
+
+	switch (data->type) {
+	case PANEL_ADDTO_LAUNCHER: {
+		char *uri;
+
+		uri = g_filename_to_uri (data->launcher_path, NULL, NULL);
+		return uri;
+	}
+	case PANEL_ADDTO_APPLET:
+		return panel_dnd_pack_internal ("applet-iid", data->iid);
+	case PANEL_ADDTO_LAUNCHER_MENU:
+		return NULL;
+	case PANEL_ADDTO_MENU: {
+		char *iid;
+
+		if (data->iid == NULL) {
+			iid = g_strdup_printf ("MENU:%s/%s",
+					       data->menu_filename,
+					       data->menu_path);
+		} else {
+			iid = g_strdup (data->iid);
+		}
+		payload = panel_dnd_pack_internal ("applet-internal", iid);
+		g_free (iid);
+		return payload;
+	}
+	default:
+		return panel_dnd_pack_internal ("applet-internal", data->iid);
+	}
+}
+
 static GdkContentProvider *
 panel_addto_drag_prepare (GtkDragSource *source,
 			  double         x,
 			  double         y,
 			  gpointer       user_data)
 {
-	const char *text = user_data;
-	GValue      value = G_VALUE_INIT;
+	GtkWidget        *row = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (source));
+	PanelAddtoItem   *item;
+	PanelAddtoItemInfo *info;
+	char             *payload;
+	GValue            value = G_VALUE_INIT;
+
+	item = g_object_get_data (G_OBJECT (row), "addto-item");
+	info = item ? item->info : NULL;
+
+	payload = panel_addto_drag_payload_for (info);
+	if (payload == NULL)
+		return NULL;
 
 	g_value_init (&value, G_TYPE_STRING);
-	g_value_set_string (&value, text);
+	g_value_set_string (&value, payload);
+	g_free (payload);
+
 	return gdk_content_provider_new_for_value (&value);
 }
 
 static void
-panel_addto_drag_begin_cb (GtkDragSource *source,
-			   GtkDragIcon   *icon,
-			   gpointer       user_data)
+panel_addto_drag_begin (GtkDragSource *source,
+			GtkDragIcon   *icon,
+			gpointer       user_data)
 {
-	GtkTreeView *tree_view = GTK_TREE_VIEW (user_data);
-	GtkTreeModel *filter_model;
-	GtkTreeModel *child_model;
-	GtkTreePath  *path;
-	GtkTreeIter   iter;
-	GtkTreeIter   filter_iter;
-	gchar         *icon_name;
-	GtkWidget     *image;
+	GtkWidget        *row = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (source));
+	PanelAddtoItem   *item;
+	PanelAddtoItemInfo *info;
+	GtkWidget        *image;
 
-	filter_model = gtk_tree_view_get_model (tree_view);
+	item = g_object_get_data (G_OBJECT (row), "addto-item");
+	info = item ? item->info : NULL;
 
-	gtk_tree_view_get_cursor (tree_view, &path, NULL);
-	if (!path)
-		return;
-	gtk_tree_model_get_iter (filter_model, &filter_iter, path);
-	gtk_tree_path_free (path);
-	gtk_tree_model_filter_convert_iter_to_child_iter (GTK_TREE_MODEL_FILTER (filter_model),
-							  &iter, &filter_iter);
-
-	child_model = gtk_tree_model_filter_get_model (GTK_TREE_MODEL_FILTER (filter_model));
-	gtk_tree_model_get (child_model, &iter,
-	                    COLUMN_ICON_NAME, &icon_name,
-	                    -1);
-
-	if (icon_name) {
-		image = gtk_image_new_from_icon_name (icon_name);
+	if (info && info->icon) {
+		image = gtk_image_new_from_icon_name (info->icon);
 		gtk_drag_icon_set_child (icon, image);
-		g_free (icon_name);
 	}
 }
 
 static void
-panel_addto_setup_drag (GtkTreeView *tree_view,
-			const char  *payload)
+panel_addto_row_activated (GtkGesture       *gesture,
+			   int              n_press,
+			   double           x,
+			   double           y,
+			   PanelAddtoDialog *dialog)
 {
-	GtkDragSource *source;
+	GtkWidget        *row  = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (gesture));
+	PanelAddtoItem   *item;
+	PanelAddtoItemInfo *info;
 
-	if (!payload || panel_lockdown_get_locked_down ())
+	if (n_press != 2)
 		return;
 
-	source = gtk_drag_source_new ();
-	gtk_drag_source_set_actions (source, GDK_ACTION_COPY);
-	gtk_widget_add_controller (GTK_WIDGET (tree_view),
-				   GTK_EVENT_CONTROLLER (source));
+	item = g_object_get_data (G_OBJECT (row), "addto-item");
+	info = item ? item->info : NULL;
 
-	g_signal_connect_data (source, "prepare",
-			       G_CALLBACK (panel_addto_drag_prepare),
-			       g_strdup (payload),
-			       (GClosureNotify) G_CALLBACK (g_free),
-			       0 /* connect_flags */);
-	g_signal_connect (source, "drag-begin",
-			  G_CALLBACK (panel_addto_drag_begin_cb),
-			  tree_view);
-}
-
-static void
-panel_addto_setup_launcher_drag (GtkTreeView *tree_view,
-				 const char  *path)
-{
-	char *uri;
-
-	uri = g_filename_to_uri (path, NULL, NULL);
-	panel_addto_setup_drag (tree_view, uri);
-	g_free (uri);
-}
-
-static void
-panel_addto_setup_applet_drag (GtkTreeView *tree_view,
-			       const char  *iid)
-{
-	char *payload = panel_dnd_pack_internal ("applet-iid", iid);
-
-	panel_addto_setup_drag (tree_view, payload);
-	g_free (payload);
-}
-
-static void
-panel_addto_setup_internal_applet_drag (GtkTreeView *tree_view,
-					const char  *applet_type)
-{
-	char *payload = panel_dnd_pack_internal ("applet-internal", applet_type);
-
-	panel_addto_setup_drag (tree_view, payload);
-	g_free (payload);
+	if (info != NULL)
+		panel_addto_add_item (dialog, info);
 }
 
 static GSList *
@@ -454,41 +487,19 @@ panel_addto_query_applets (GSList *list)
 
 static void
 panel_addto_append_item (PanelAddtoDialog *dialog,
-			 GtkListStore *model,
+			 GListStore        *model,
 			 PanelAddtoItemInfo *applet)
 {
-	GtkTreeIter iter;
+	PanelAddtoItem *item;
 
-	if (applet == NULL) {
-		gtk_list_store_append (model, &iter);
-		gtk_list_store_set (model, &iter,
-				    COLUMN_ICON_NAME, NULL,
-				    COLUMN_TEXT, NULL,
-				    COLUMN_DATA, NULL,
-				    COLUMN_SEARCH, NULL,
-				    COLUMN_ENABLED, TRUE,
-				    -1);
-	} else {
-		gtk_list_store_append (model, &iter);
-
-		char *text = panel_addto_make_text (applet->name,
-		                                    applet->description);
-
-		gtk_list_store_set (model, &iter,
-				    COLUMN_ICON_NAME, applet->icon,
-				    COLUMN_TEXT, text,
-				    COLUMN_DATA, applet,
-				    COLUMN_SEARCH, applet->name,
-				    COLUMN_ENABLED, applet->enabled,
-				    -1);
-
-		g_free (text);
-	}
+	item = panel_addto_item_new (applet, 0);
+	g_list_store_append (model, item);
+	g_object_unref (item);
 }
 
 static void
 panel_addto_append_special_applets (PanelAddtoDialog *dialog,
-				    GtkListStore *model)
+				    GListStore *model)
 {
 	static gboolean translated = FALSE;
 	gsize i;
@@ -512,8 +523,8 @@ panel_addto_append_special_applets (PanelAddtoDialog *dialog,
 static void
 panel_addto_make_applet_model (PanelAddtoDialog *dialog)
 {
-	GtkListStore *model;
-	GSList       *l;
+	GListStore *model;
+	GSList     *l;
 
 	if (dialog->filter_applet_model != NULL)
 		return;
@@ -526,12 +537,7 @@ panel_addto_make_applet_model (PanelAddtoDialog *dialog)
 	dialog->applet_list = g_slist_sort (dialog->applet_list,
 					    (GCompareFunc) panel_addto_applet_info_sort_func);
 
-	model = gtk_list_store_new (NUMBER_COLUMNS,
-				    G_TYPE_STRING,
-				    G_TYPE_STRING,
-				    G_TYPE_POINTER,
-				    G_TYPE_STRING,
-				    G_TYPE_BOOLEAN);
+	model = g_list_store_new (PANEL_ADDTO_TYPE_ITEM);
 
 	if (panel_profile_id_lists_are_writable ()) {
 		panel_addto_append_special_applets (dialog, model);
@@ -542,12 +548,12 @@ panel_addto_make_applet_model (PanelAddtoDialog *dialog)
 	for (l = dialog->applet_list; l; l = l->next)
 		panel_addto_append_item (dialog, model, l->data);
 
-	dialog->applet_model = GTK_TREE_MODEL (model);
-	dialog->filter_applet_model = gtk_tree_model_filter_new (GTK_TREE_MODEL (dialog->applet_model),
-								 NULL);
-	gtk_tree_model_filter_set_visible_func (GTK_TREE_MODEL_FILTER (dialog->filter_applet_model),
-						panel_addto_filter_func,
-						dialog, NULL);
+	dialog->applet_model = model;
+	dialog->applet_custom_filter = gtk_custom_filter_new (panel_addto_filter_func,
+								     dialog, NULL);
+	dialog->filter_applet_model = gtk_filter_list_model_new (G_LIST_MODEL (model),
+							       GTK_FILTER (dialog->applet_custom_filter));
+	g_object_unref (dialog->applet_custom_filter);
 }
 
 static void panel_addto_make_application_list (GSList             **parent_list,
@@ -679,39 +685,30 @@ panel_addto_make_application_list (GSList             **parent_list,
 }
 
 static void
-panel_addto_populate_application_model (GtkTreeStore *store,
-                                        GtkTreeIter  *parent,
-                                        GSList       *app_list)
+panel_addto_populate_application_model (GListStore  *store,
+                                        GSList      *app_list,
+                                        int          depth)
 {
-	GtkTreeIter  iter;
-	GSList      *app;
+	GSList *app;
 
 	for (app = app_list; app != NULL; app = app->next) {
 		PanelAddtoAppList *data = app->data;
+		PanelAddtoItem    *item;
 
-		gtk_tree_store_append (store, &iter, parent);
-		char *text = panel_addto_make_text (data->item_info.name,
-		                                    data->item_info.description);
-		gtk_tree_store_set (store, &iter,
-				    COLUMN_ICON_NAME, data->item_info.icon,
-				    COLUMN_TEXT, text,
-				    COLUMN_DATA, &(data->item_info),
-				    COLUMN_SEARCH, data->item_info.name,
-				    COLUMN_ENABLED, data->item_info.enabled,
-				    -1);
-
-		g_free (text);
+		item = panel_addto_item_new (&(data->item_info), depth);
+		g_list_store_append (store, item);
+		g_object_unref (item);
 
 		if (data->children != NULL)
 			panel_addto_populate_application_model (store,
-								&iter,
-								data->children);
+								data->children,
+								depth + 1);
 	}
 }
 
 static void panel_addto_make_application_model(PanelAddtoDialog* dialog)
 {
-	GtkTreeStore* store;
+	GListStore* store;
 	MateMenuTree* tree;
 	MateMenuTreeDirectory* root;
 	GError *error = NULL;
@@ -719,12 +716,7 @@ static void panel_addto_make_application_model(PanelAddtoDialog* dialog)
 	if (dialog->filter_application_model != NULL)
 		return;
 
-	store = gtk_tree_store_new (NUMBER_COLUMNS,
-				    G_TYPE_STRING,
-				    G_TYPE_STRING,
-				    G_TYPE_POINTER,
-				    G_TYPE_STRING,
-				    G_TYPE_BOOLEAN);
+	store = g_list_store_new (PANEL_ADDTO_TYPE_ITEM);
 
 	tree = matemenu_tree_new ("mate-applications.menu", MATEMENU_TREE_FLAGS_SORT_DISPLAY_NAME);
 	if (! matemenu_tree_load_sync (tree, &error)) {
@@ -736,7 +728,7 @@ static void panel_addto_make_application_model(PanelAddtoDialog* dialog)
 	if ((root = matemenu_tree_get_root_directory (tree)) != NULL )
 	{
 		panel_addto_make_application_list(&dialog->application_list, root, "mate-applications.menu");
-		panel_addto_populate_application_model(store, NULL, dialog->application_list);
+		panel_addto_populate_application_model(store, dialog->application_list, 0);
 
 		matemenu_tree_item_unref(root);
 	}
@@ -752,28 +744,26 @@ static void panel_addto_make_application_model(PanelAddtoDialog* dialog)
 
 	if ((root = matemenu_tree_get_root_directory(tree)))
 	{
-		GtkTreeIter iter;
-
-		gtk_tree_store_append(store, &iter, NULL);
-		gtk_tree_store_set (store, &iter,
-				    COLUMN_ICON_NAME, NULL,
-				    COLUMN_TEXT, NULL,
-				    COLUMN_DATA, NULL,
-				    COLUMN_SEARCH, NULL,
-				    COLUMN_ENABLED, TRUE,
-				    -1);
+		{
+			PanelAddtoItem *sep = panel_addto_item_new (NULL, 0);
+			g_list_store_append (store, sep);
+			g_object_unref (sep);
+		}
 
 		panel_addto_make_application_list(&dialog->settings_list, root, "mate-settings.menu");
-		panel_addto_populate_application_model(store, NULL, dialog->settings_list);
+		panel_addto_populate_application_model(store, dialog->settings_list, 0);
 
 		matemenu_tree_item_unref(root);
 	}
 
 	g_object_unref(tree);
 
-	dialog->application_model = GTK_TREE_MODEL(store);
-	dialog->filter_application_model = gtk_tree_model_filter_new(GTK_TREE_MODEL(dialog->application_model), NULL);
-	gtk_tree_model_filter_set_visible_func(GTK_TREE_MODEL_FILTER(dialog->filter_application_model), panel_addto_filter_func, dialog, NULL);
+	dialog->application_model = store;
+	dialog->application_custom_filter = gtk_custom_filter_new (panel_addto_filter_func,
+								       dialog, NULL);
+	dialog->filter_application_model = gtk_filter_list_model_new (G_LIST_MODEL (store),
+							       GTK_FILTER (dialog->application_custom_filter));
+	g_object_unref (dialog->application_custom_filter);
 }
 
 static void
@@ -834,11 +824,6 @@ panel_addto_dialog_response (GtkWidget *widget_dialog,
 			     guint response_id,
 			     PanelAddtoDialog *dialog)
 {
-	GtkTreeSelection *selection;
-	GtkTreeModel     *filter_model;
-	GtkTreeIter       iter;
-	GtkTreeIter       filter_iter;
-
 	switch (response_id) {
 	case GTK_RESPONSE_HELP:
 		panel_show_help (gtk_widget_get_display (GTK_WIDGET (dialog->addto_dialog)),
@@ -846,21 +831,7 @@ panel_addto_dialog_response (GtkWidget *widget_dialog,
 		break;
 
 	case PANEL_ADDTO_RESPONSE_ADD:
-		selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (dialog->tree_view));
-		if (gtk_tree_selection_get_selected (selection, &filter_model,
-						     &filter_iter)) {
-			PanelAddtoItemInfo *data;
-
-			gtk_tree_model_filter_convert_iter_to_child_iter (GTK_TREE_MODEL_FILTER (filter_model),
-									  &iter,
-									  &filter_iter);
-			GtkTreeModel *child_model = gtk_tree_model_filter_get_model (GTK_TREE_MODEL_FILTER (filter_model));
-			gtk_tree_model_get (child_model, &iter,
-					    COLUMN_DATA, &data, -1);
-
-			if (data != NULL)
-				panel_addto_add_item (dialog, data);
-		}
+		panel_addto_add_selected (dialog);
 		break;
 
 	case PANEL_ADDTO_RESPONSE_BACK:
@@ -894,8 +865,7 @@ panel_addto_present_applications (PanelAddtoDialog *dialog)
 {
 	if (dialog->filter_application_model == NULL)
 		panel_addto_make_application_model (dialog);
-	gtk_tree_view_set_model (GTK_TREE_VIEW (dialog->tree_view),
-				 dialog->filter_application_model);
+	panel_addto_set_model (dialog, dialog->filter_application_model);
 	gtk_window_set_focus (GTK_WINDOW (dialog->addto_dialog),
 			      dialog->search_entry);
 	gtk_widget_set_sensitive (dialog->back_button, TRUE);
@@ -911,8 +881,7 @@ panel_addto_present_applets (PanelAddtoDialog *dialog)
 {
 	if (dialog->filter_applet_model == NULL)
 		panel_addto_make_applet_model (dialog);
-	gtk_tree_view_set_model (GTK_TREE_VIEW (dialog->tree_view),
-				 dialog->filter_applet_model);
+	panel_addto_set_model (dialog, dialog->filter_applet_model);
 	gtk_window_set_focus (GTK_WINDOW (dialog->addto_dialog),
 			      dialog->search_entry);
 	gtk_widget_set_sensitive (dialog->back_button, FALSE);
@@ -1045,27 +1014,21 @@ panel_addto_name_notify (GSettings        *settings,
 }
 
 static gboolean
-panel_addto_filter_func (GtkTreeModel *model,
-			 GtkTreeIter  *iter,
-			 gpointer      userdata)
+panel_addto_filter_func (gpointer item,
+			 gpointer user_data)
 {
-	PanelAddtoDialog   *dialog;
-	PanelAddtoItemInfo *data;
-
-	dialog = (PanelAddtoDialog *) userdata;
+	PanelAddtoDialog   *dialog = user_data;
+	PanelAddtoItem     *aitem = item;
+	PanelAddtoItemInfo *data   = aitem->info;
 
 	if (!dialog->search_text || !dialog->search_text[0])
 		return TRUE;
 
-	gtk_tree_model_get (model, iter, COLUMN_DATA, &data, -1);
-
 	if (data == NULL)
 		return FALSE;
 
-	/* This is more a workaround than anything else: show all the root
-	 * items in a tree store */
-	if (GTK_IS_TREE_STORE (model) &&
-	    gtk_tree_store_iter_depth (GTK_TREE_STORE (model), iter) == 0)
+	/* Keep top-level items visible while searching, as before */
+	if (aitem->depth == 0)
 		return TRUE;
 
 	return (panel_g_utf8_strstrcase (data->name,
@@ -1074,14 +1037,62 @@ panel_addto_filter_func (GtkTreeModel *model,
 					 dialog->search_text) != NULL);
 }
 
+static PanelAddtoItemInfo *
+panel_addto_get_selected_info (PanelAddtoDialog *dialog)
+{
+	GtkSelectionModel *selection;
+	guint               pos;
+	PanelAddtoItem     *item;
+	PanelAddtoItemInfo *info;
+
+	selection = gtk_list_view_get_model (GTK_LIST_VIEW (dialog->list_view));
+	if (selection == NULL || dialog->active_filter == NULL)
+		return NULL;
+
+	pos = gtk_single_selection_get_selected (GTK_SINGLE_SELECTION (selection));
+	if (pos == GTK_INVALID_LIST_POSITION)
+		return NULL;
+
+	item = g_list_model_get_item (G_LIST_MODEL (dialog->active_filter), pos);
+	if (item == NULL)
+		return NULL;
+
+	info = item->info;
+	g_object_unref (item);
+
+	return info;
+}
+
+static void
+panel_addto_add_selected (PanelAddtoDialog *dialog)
+{
+	PanelAddtoItemInfo *data = panel_addto_get_selected_info (dialog);
+
+	if (data != NULL)
+		panel_addto_add_item (dialog, data);
+}
+
+static void
+panel_addto_set_model (PanelAddtoDialog   *dialog,
+		       GtkFilterListModel *filter)
+{
+	GtkSingleSelection *selection;
+
+	dialog->active_filter = filter;
+
+	selection = gtk_single_selection_new (G_LIST_MODEL (filter));
+	g_signal_connect (selection, "notify::selected",
+			  G_CALLBACK (panel_addto_selection_changed), dialog);
+	gtk_list_view_set_model (GTK_LIST_VIEW (dialog->list_view),
+				 GTK_SELECTION_MODEL (selection));
+	g_object_unref (selection);
+}
+
 static void
 panel_addto_search_entry_changed (GtkWidget        *entry,
 				  PanelAddtoDialog *dialog)
 {
-	GtkTreeModel *model;
-	char         *new_text;
-	GtkTreeIter   iter;
-	GtkTreePath  *path;
+	char *new_text;
 
 	new_text = g_strdup (gtk_editable_get_text (GTK_EDITABLE (dialog->search_entry)));
 	g_strchomp (new_text);
@@ -1095,72 +1106,42 @@ panel_addto_search_entry_changed (GtkWidget        *entry,
 	g_free (dialog->search_text);
 	dialog->search_text = new_text;
 
-	model = gtk_tree_view_get_model (GTK_TREE_VIEW (dialog->tree_view));
-	gtk_tree_model_filter_refilter (GTK_TREE_MODEL_FILTER (model));
+	if (dialog->applet_custom_filter)
+		gtk_filter_changed (GTK_FILTER (dialog->applet_custom_filter),
+				     GTK_FILTER_CHANGE_DIFFERENT);
+	if (dialog->application_custom_filter)
+		gtk_filter_changed (GTK_FILTER (dialog->application_custom_filter),
+				     GTK_FILTER_CHANGE_DIFFERENT);
 
-	path = gtk_tree_path_new_first ();
-	if (gtk_tree_model_get_iter (model, &iter, path)) {
-		GtkTreeSelection *selection;
+	/* Select the first visible item */
+	{
+		GtkSelectionModel *selection;
 
-		gtk_tree_view_scroll_to_cell (GTK_TREE_VIEW (dialog->tree_view),
-					      path, NULL, FALSE, 0, 0);
-		selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (dialog->tree_view));
-		gtk_tree_selection_select_path (selection, path);
+		selection = gtk_list_view_get_model (GTK_LIST_VIEW (dialog->list_view));
+		if (selection != NULL &&
+		    g_list_model_get_n_items (G_LIST_MODEL (selection)) > 0)
+			gtk_single_selection_set_selected (GTK_SINGLE_SELECTION (selection), 0);
 	}
-	gtk_tree_path_free (path);
 }
 
 static void
 panel_addto_search_entry_activated (GtkWidget        *entry,
 				    PanelAddtoDialog *dialog)
 {
-	gtk_dialog_response (GTK_DIALOG (dialog->addto_dialog),
-			     PANEL_ADDTO_RESPONSE_ADD);
-}
-
-static gboolean
-panel_addto_selection_func (GtkTreeSelection  *selection,
-			    GtkTreeModel      *model,
-			    GtkTreePath       *path,
-			    gboolean           path_currently_selected,
-			    gpointer           data)
-{
-	GtkTreeIter         iter;
-	gboolean            enabled;
-
-	if (!gtk_tree_model_get_iter (model, &iter, path))
-		return FALSE;
-
-	gtk_tree_model_get (model, &iter,
-			    COLUMN_ENABLED, &enabled,
-			    -1);
-	return enabled;
+	g_signal_emit_by_name (dialog->addto_dialog, "response",
+				PANEL_ADDTO_RESPONSE_ADD);
 }
 
 static void
-panel_addto_selection_changed (GtkTreeSelection *selection,
-			       PanelAddtoDialog *dialog)
+panel_addto_selection_changed (GtkSingleSelection *selection,
+			       GParamSpec         *pspec,
+			       PanelAddtoDialog   *dialog)
 {
-	GtkTreeModel       *filter_model;
-	GtkTreeModel       *child_model;
-	GtkTreeIter         iter;
-	GtkTreeIter         filter_iter;
 	PanelAddtoItemInfo *data;
 
-	if (!gtk_tree_selection_get_selected (selection,
-					      &filter_model,
-					      &filter_iter)) {
-		gtk_widget_set_sensitive (GTK_WIDGET (dialog->add_button),
-					  FALSE);
-		return;
-	}
+	data = panel_addto_get_selected_info (dialog);
 
-	gtk_tree_model_filter_convert_iter_to_child_iter (GTK_TREE_MODEL_FILTER (filter_model),
-							  &iter, &filter_iter);
-	child_model = gtk_tree_model_filter_get_model (GTK_TREE_MODEL_FILTER (filter_model));
-	gtk_tree_model_get (child_model, &iter, COLUMN_DATA, &data, -1);
-
-	if (!data) {
+	if (data == NULL) {
 		gtk_widget_set_sensitive (GTK_WIDGET (dialog->add_button),
 					  FALSE);
 		return;
@@ -1172,70 +1153,120 @@ panel_addto_selection_changed (GtkTreeSelection *selection,
 		gtk_button_set_icon_name (GTK_BUTTON (dialog->add_button), "go-next");
 	else
 		gtk_button_set_icon_name (GTK_BUTTON (dialog->add_button), "list-add");
-
-	/* only allow dragging applets if we can add applets */
-	if (panel_profile_id_lists_are_writable ()) {
-		switch (data->type) {
-		case PANEL_ADDTO_LAUNCHER:
-			panel_addto_setup_launcher_drag (GTK_TREE_VIEW (dialog->tree_view),
-							 data->launcher_path);
-			break;
-		case PANEL_ADDTO_APPLET:
-			panel_addto_setup_applet_drag (GTK_TREE_VIEW (dialog->tree_view),
-						       data->iid);
-			break;
-		case PANEL_ADDTO_LAUNCHER_MENU:
-			gtk_tree_view_unset_rows_drag_source (GTK_TREE_VIEW (dialog->tree_view));
-			break;
-		case PANEL_ADDTO_MENU: {
-			char *iid;
-
-			/* build the iid for menus other than the main menu */
-			if (data->iid == NULL) {
-				iid = g_strdup_printf ("MENU:%s/%s",
-						       data->menu_filename,
-						       data->menu_path);
-			} else {
-				iid = g_strdup (data->iid);
-			}
-			panel_addto_setup_internal_applet_drag (GTK_TREE_VIEW (dialog->tree_view),
-							        iid);
-			g_free (iid);
-			break;
-		}
-		default:
-			panel_addto_setup_internal_applet_drag (GTK_TREE_VIEW (dialog->tree_view),
-							        data->iid);
-			break;
-		}
-	}
 }
 
 static void
-panel_addto_selection_activated (GtkTreeView       *view,
-				 GtkTreePath       *path,
-				 GtkTreeViewColumn *column,
-				 PanelAddtoDialog  *dialog)
+panel_addto_list_item_setup (GtkSignalListItemFactory *factory,
+			     GtkListItem               *list_item,
+			     gpointer                   user_data)
 {
-	gtk_dialog_response (GTK_DIALOG (dialog->addto_dialog),
-			     PANEL_ADDTO_RESPONSE_ADD);
+	GtkWidget        *row     = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+	GtkWidget        *image   = gtk_image_new ();
+	GtkWidget        *label   = gtk_label_new (NULL);
+	GtkWidget        *sep     = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+	GtkDragSource    *source;
+	GtkGesture       *gesture;
+
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
+	gtk_widget_set_valign (sep, GTK_ALIGN_CENTER);
+
+	gtk_box_append (GTK_BOX (row), image);
+	gtk_box_append (GTK_BOX (row), label);
+	gtk_box_append (GTK_BOX (row), sep);
+	gtk_widget_set_visible (sep, FALSE);
+
+	g_object_set_data (G_OBJECT (row), "image", image);
+	g_object_set_data (G_OBJECT (row), "label", label);
+	g_object_set_data (G_OBJECT (row), "separator", sep);
+
+	source = gtk_drag_source_new ();
+	gtk_drag_source_set_actions (source, GDK_ACTION_COPY);
+	gtk_widget_add_controller (row, GTK_EVENT_CONTROLLER (source));
+	g_signal_connect (source, "prepare",
+			  G_CALLBACK (panel_addto_drag_prepare), NULL);
+	g_signal_connect (source, "drag-begin",
+			  G_CALLBACK (panel_addto_drag_begin), NULL);
+
+	gesture = gtk_gesture_click_new ();
+	gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (gesture), 0);
+	gtk_widget_add_controller (row, GTK_EVENT_CONTROLLER (gesture));
+	g_signal_connect (gesture, "pressed",
+			  G_CALLBACK (panel_addto_row_activated),
+			  user_data);
+
+	gtk_list_item_set_child (list_item, row);
 }
 
-static gboolean
-panel_addto_separator_func (GtkTreeModel *model,
-			    GtkTreeIter *iter,
-			    gpointer data)
+static void
+panel_addto_list_item_bind (GtkSignalListItemFactory *factory,
+			    GtkListItem               *list_item,
+			    gpointer                   user_data)
 {
-	int column = GPOINTER_TO_INT (data);
-	char *text;
+	PanelAddtoItem     *item = gtk_list_item_get_item (list_item);
+	GtkWidget          *row  = gtk_list_item_get_child (list_item);
+	GtkWidget          *image;
+	GtkWidget          *label;
+	GtkWidget          *sep;
+	PanelAddtoItemInfo *info;
+	char               *text;
 
-	gtk_tree_model_get (model, iter, column, &text, -1);
+	image = g_object_get_data (G_OBJECT (row), "image");
+	label = g_object_get_data (G_OBJECT (row), "label");
+	sep   = g_object_get_data (G_OBJECT (row), "separator");
 
-	if (!text)
-		return TRUE;
+	info = item->info;
 
-	g_free(text);
-	return FALSE;
+	g_object_set_data (G_OBJECT (row), "addto-item", item);
+	gtk_widget_set_margin_start (row, item->depth * 12);
+
+	if (info == NULL) {
+		gtk_widget_set_visible (sep, TRUE);
+		gtk_widget_set_visible (image, FALSE);
+		gtk_widget_set_visible (label, FALSE);
+		gtk_widget_set_sensitive (row, FALSE);
+		return;
+	}
+
+	gtk_widget_set_visible (sep, FALSE);
+	gtk_widget_set_visible (image, TRUE);
+	gtk_widget_set_visible (label, TRUE);
+	gtk_widget_set_sensitive (row, info->enabled);
+
+	if (info->icon)
+		gtk_image_set_from_icon_name (GTK_IMAGE (image), info->icon);
+	else
+		gtk_image_clear (GTK_IMAGE (image));
+
+	text = panel_addto_make_text (info->name, info->description);
+	gtk_label_set_markup (GTK_LABEL (label), text);
+	g_free (text);
+}
+
+static void
+panel_addto_list_item_unbind (GtkSignalListItemFactory *factory,
+			      GtkListItem               *list_item,
+			      gpointer                   user_data)
+{
+	GtkWidget *row  = gtk_list_item_get_child (list_item);
+	GtkWidget *image;
+	GtkWidget *label;
+	GtkWidget *sep;
+
+	g_object_set_data (G_OBJECT (row), "addto-item", NULL);
+	gtk_widget_set_margin_start (row, 0);
+	gtk_widget_set_sensitive (row, TRUE);
+
+	image = g_object_get_data (G_OBJECT (row), "image");
+	label = g_object_get_data (G_OBJECT (row), "label");
+	sep   = g_object_get_data (G_OBJECT (row), "separator");
+
+	gtk_widget_set_visible (sep, FALSE);
+	gtk_widget_set_visible (image, TRUE);
+	gtk_widget_set_visible (label, TRUE);
+	gtk_image_clear (GTK_IMAGE (image));
+	gtk_label_set_text (GTK_LABEL (label), "");
 }
 
 static PanelAddtoDialog *
@@ -1246,9 +1277,7 @@ panel_addto_dialog_new (PanelWidget *panel_widget)
 	GtkWidget *inner_vbox;
 	GtkWidget *find_hbox;
 	GtkWidget *sw;
-	GtkCellRenderer *renderer;
-	GtkTreeSelection *selection;
-	GtkTreeViewColumn *column;
+	GtkListItemFactory       *factory;
 
 	dialog = g_new0 (PanelAddtoDialog, 1);
 
@@ -1283,12 +1312,12 @@ panel_addto_dialog_new (PanelWidget *panel_widget)
 
 	gtk_widget_set_sensitive (GTK_WIDGET (dialog->add_button), FALSE);
 
-	gtk_dialog_set_default_response (GTK_DIALOG (dialog->addto_dialog),
-					 PANEL_ADDTO_RESPONSE_ADD);
+	panel_dialog_set_default_response (PANEL_DIALOG (dialog->addto_dialog),
+					   PANEL_ADDTO_RESPONSE_ADD);
 
 	gtk_window_set_default_size (GTK_WINDOW (dialog->addto_dialog), 480, 400);
 
-	dialog_vbox = gtk_dialog_get_content_area (GTK_DIALOG (dialog->addto_dialog));
+	dialog_vbox = panel_dialog_get_content (PANEL_DIALOG (dialog->addto_dialog));
 	gtk_box_set_spacing (GTK_BOX (dialog_vbox), 12);
 	
 
@@ -1332,59 +1361,18 @@ panel_addto_dialog_new (PanelWidget *panel_widget)
 	gtk_scrolled_window_set_has_frame (GTK_SCROLLED_WINDOW (sw), TRUE);
 	gtk_box_append (GTK_BOX (inner_vbox), sw);
 
-	dialog->tree_view = gtk_tree_view_new ();
-	gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (dialog->tree_view),
-					   FALSE);
-	gtk_tree_view_expand_all (GTK_TREE_VIEW (dialog->tree_view));
+	factory = gtk_signal_list_item_factory_new ();
+	g_signal_connect (factory, "setup",
+			  G_CALLBACK (panel_addto_list_item_setup), dialog);
+	g_signal_connect (factory, "bind",
+			  G_CALLBACK (panel_addto_list_item_bind), dialog);
+	g_signal_connect (factory, "unbind",
+			  G_CALLBACK (panel_addto_list_item_unbind), dialog);
 
-	renderer = g_object_new (GTK_TYPE_CELL_RENDERER_PIXBUF,
-				 "xpad", 4,
-				 "ypad", 4,
-				 "stock-size", panel_add_to_icon_get_size(),
-				 NULL);
+	dialog->list_view = gtk_list_view_new (NULL, GTK_LIST_ITEM_FACTORY (factory));
+	g_object_unref (factory);
 
-	gtk_tree_view_insert_column_with_attributes (GTK_TREE_VIEW (dialog->tree_view),
-						     -1, NULL,
-						     renderer,
-						     "icon_name", COLUMN_ICON_NAME,
-						     "sensitive", COLUMN_ENABLED,
-						     NULL);
-	renderer = gtk_cell_renderer_text_new ();
-	g_object_set (renderer, "ellipsize", PANGO_ELLIPSIZE_END, NULL);
-	gtk_tree_view_insert_column_with_attributes (GTK_TREE_VIEW (dialog->tree_view),
-						     -1, NULL,
-						     renderer,
-						     "markup", COLUMN_TEXT,
-						     "sensitive", COLUMN_ENABLED,
-						     NULL);
-
-	/* FIXME use the same search than the one for the search entry? */
-	gtk_tree_view_set_search_column (GTK_TREE_VIEW (dialog->tree_view),
-					 COLUMN_SEARCH);
-
-	gtk_tree_view_set_row_separator_func (GTK_TREE_VIEW (dialog->tree_view),
-					      panel_addto_separator_func,
-					      GINT_TO_POINTER (COLUMN_TEXT),
-					      NULL);
-
-	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (dialog->tree_view));
-	gtk_tree_selection_set_mode (selection, GTK_SELECTION_SINGLE);
-
-	column = gtk_tree_view_get_column (GTK_TREE_VIEW (dialog->tree_view),
-					   COLUMN_TEXT);
-	gtk_tree_view_column_set_sizing (column, GTK_TREE_VIEW_COLUMN_FIXED);
-
-	gtk_tree_selection_set_select_function (selection, panel_addto_selection_func, NULL, NULL);
-
-	g_signal_connect (selection, "changed",
-			  G_CALLBACK (panel_addto_selection_changed),
-			  dialog);
-
-	g_signal_connect (dialog->tree_view, "row-activated",
-			  G_CALLBACK (panel_addto_selection_activated),
-			  dialog);
-
-	gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (sw), dialog->tree_view);
+	gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (sw), dialog->list_view);
 
 	gtk_widget_set_visible (dialog_vbox, TRUE);
 
