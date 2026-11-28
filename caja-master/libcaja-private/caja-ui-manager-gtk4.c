@@ -150,6 +150,8 @@ struct _GtkUIManager
     GSimpleActionGroup *win_actions;
     guint         merge_id_counter;
     GList        *accels;       /* accel strings needing registration */
+    GSList       *pending_action_sync; /* GtkAction* needing gaction sync */
+    guint         sync_idle;
     gboolean      dirty;
 };
 
@@ -415,27 +417,68 @@ gtk_action_init (GtkAction *action)
     action->visible = TRUE;
 }
 
+static gboolean
+ui_manager_flush_action_sync (gpointer user_data)
+{
+    GtkUIManager *manager = user_data;
+    GSList *l;
+    GSList *pending;
+
+    manager->sync_idle = 0;
+
+    /* Detach the list first: g_simple_action_set_{enabled,state} can
+     * re-enter action_sync_gaction and append new items. */
+    pending = manager->pending_action_sync;
+    manager->pending_action_sync = NULL;
+
+    for (l = pending; l; l = l->next)
+    {
+        GtkAction *action = l->data;
+        const gchar *name = action->gaction_name;
+        GSimpleAction *gaction = name
+            ? g_hash_table_lookup (manager->gactions, name) : NULL;
+
+        if (gaction)
+        {
+            g_simple_action_set_enabled (gaction, action->sensitive);
+            if (action->is_toggle &&
+                g_action_get_state_type (G_ACTION (gaction)) != NULL)
+            {
+                GVariant *state = g_variant_new_boolean (action->is_active);
+                g_simple_action_set_state (gaction, state);
+                g_variant_unref (state);
+            }
+        }
+        g_object_unref (action);
+    }
+
+    g_slist_free (pending);
+
+    if (manager->pending_action_sync && manager->sync_idle == 0)
+        manager->sync_idle = g_idle_add (ui_manager_flush_action_sync, manager);
+
+    return G_SOURCE_REMOVE;
+}
+
 static void
 action_sync_gaction (GtkAction *action)
 {
     GtkUIManager *manager;
-    GSimpleAction *gaction;
-    const gchar *name;
 
     if (!action->gaction_name || !action->group || !action->group->manager)
         return;
     manager = action->group->manager;
-    name = action->gaction_name;
-    gaction = g_hash_table_lookup (manager->gactions, name);
-    if (!gaction)
+    if (!g_hash_table_lookup (manager->gactions, action->gaction_name))
         return;
-    g_simple_action_set_enabled (gaction, action->sensitive);
-    if (action->is_toggle && g_action_get_state_type (G_ACTION (gaction)) != NULL)
-    {
-        GVariant *state = g_variant_new_boolean (action->is_active);
-        g_simple_action_set_state (gaction, state);
-        g_variant_unref (state);
-    }
+
+    /* Defer the update to idle time: emitting notify::enabled while the
+     * GtkPopoverMenu widgets are still unrealized crashes inside GTK's
+     * menu-tracker sensitivity propagation (gtk_widget_get_scale_factor
+     * dereferences a stale widget root). */
+    manager->pending_action_sync =
+        g_slist_append (manager->pending_action_sync, g_object_ref (action));
+    if (manager->sync_idle == 0)
+        manager->sync_idle = g_idle_add (ui_manager_flush_action_sync, manager);
 }
 
 static void
@@ -1400,6 +1443,13 @@ gtk_ui_manager_finalize (GObject *object)
     g_hash_table_destroy (manager->gactions);
     g_object_unref (manager->win_actions);
     g_list_free_full (manager->accels, g_free);
+    if (manager->sync_idle)
+        g_source_remove (manager->sync_idle);
+    if (manager->pending_action_sync)
+    {
+        g_slist_free_full (manager->pending_action_sync, g_object_unref);
+        manager->pending_action_sync = NULL;
+    }
     G_OBJECT_CLASS (gtk_ui_manager_parent_class)->finalize (object);
 }
 
@@ -1703,8 +1753,8 @@ gtk_ui_manager_remove_action_group (GtkUIManager *manager,
     for (l = action_group->actions; l; l = l->next)
         ui_manager_unregister_action (manager, l->data);
     manager->groups = g_list_remove (manager->groups, action_group);
-    g_object_unref (action_group);
     action_group->manager = NULL;
+    g_object_unref (action_group);
     manager->dirty = TRUE;
 }
 

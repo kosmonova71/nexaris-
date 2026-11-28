@@ -1023,15 +1023,11 @@ caja_navigation_window_initialize_actions (CajaNavigationWindow *window)
                                  action);
     g_object_unref (action);
 
-    action = g_object_new (CAJA_TYPE_VIEW_AS_ACTION,
-                           "name", "ViewAs",
-                           "label", _("_View As"),
-                           "window", window,
-                           "is_important", FALSE,
-                           NULL);
-    gtk_action_group_add_action (action_group,
-                                 action);
-    g_object_unref (action);
+    /* GTK4: CajaViewAsAction is a plain GObject, not a GtkAction, so it
+     * cannot be registered with the action-group shim (doing so writes
+     * past the instance). The "ViewAs" toolitem is skipped until the
+     * toolbar shim can host custom widgets; the View-menu "View as"
+     * entries use the separate view_as_action_group. */
     G_GNUC_END_IGNORE_DEPRECATIONS;
 
     ui_manager = caja_window_get_ui_manager (CAJA_WINDOW (window));
