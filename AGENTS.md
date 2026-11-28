@@ -69,7 +69,7 @@ to get proper theming for GTK4/libadwaita apps on non-GNOME desktops including M
 ### Phase 2 - Core Shell (highest risk/effort)
 
 - Session manager + settings daemon — **session-manager links under GTK4**
-- Marco (X11 first, then Wayland) — **GTK4 build currently fails in `src/ui/`**
+- Marco (X11 first, then Wayland) — **GTK4 build links; runtime as WM unverified**
 - mate-panel + 6 essential applets only (**panel + clock/notification-area/wncklet link**):
   - Main menu
   - Window list / tasklist
@@ -148,6 +148,29 @@ make check
 meson test -C builddir --suite name
 ```
 
+### Workspace-level test/build runs
+
+`install.sh` covers the whole matrix; useful flags for iteration:
+
+```bash
+./install.sh --dry-run                          # preview commands
+./install.sh --no-install --only mate-panel-master   # build+test one component
+./install.sh --no-tests                         # skip test suites
+./install.sh --keep-going                       # build all, report every failure
+./install.sh --only libwnck-gtk4 --only mate-desktop-master  # subset
+```
+
+Notes:
+
+- `--only` skips unlisted projects entirely — their deps must already be
+  installed (e.g. from a previous full `install.sh` run).
+- Test coverage is thin: only libmateweather, mate-desktop, mate-menus, and
+  mate-terminal currently define Meson tests. mate-panel, mate-session-manager,
+  marco, and libwnck-gtk4 have no Meson tests yet.
+- Per-component build dirs are `<component>/builddir_installer`; several
+  components also have ad-hoc dirs (`builddir_gtk4`, `builddir_test`, ...)
+  from manual experiments — prefer `builddir_installer` for reproducibility.
+
 ### Coverage
 
 - No formal coverage requirements
@@ -216,8 +239,8 @@ Component directories at the repo root (verified status in
 
 1. **libmate-desktop** (`mate-desktop-master`) — shared library; GTK4 links
 2. **mate-session-manager** (`mate-session-manager-master`) — GTK4 links
-3. **mate-settings-daemon** (`mate-settings-daemon-master`) — GTK3
-4. **marco** (`marco-master`) — window manager; GTK4 fails in `src/ui/`
+3. **mate-settings-daemon** (`mate-settings-daemon-master`) — GTK4 (autotools; builds and runs on Wayland)
+4. **marco** (`marco-master`) — window manager; GTK4 links, runtime as WM unverified
 5. **mate-panel** (`mate-panel-master`) + applets — GTK4 links (panel, clock,
    notification-area, wncklet); wncklet Wayland backend ported but disabled
    pending a GTK4-capable `libxfce4windowing`

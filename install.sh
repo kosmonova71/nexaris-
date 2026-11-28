@@ -2,11 +2,17 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# Original arguments, saved before the parsing loop consumes "$@" — needed
+# for the sudo re-exec below.
+ORIG_ARGS=("$@")
 PREFIX="/usr"
 BUILD_TYPE="release"
 NO_TESTS=false
+NO_INSTALL=false
+KEEP_GOING=false
 DRY_RUN=false
 WITH_DOCUMENTATION=false
+declare -a ONLY_PROJECTS=()
 
 usage() {
     cat <<'EOF'
@@ -20,12 +26,20 @@ Options:
                          plain, or minsize (default: release)
   --with-documentation   Build GTK-Doc documentation where supported
   --no-tests             Skip Meson test suites after each build
+  --no-install           Build and test only; do not install or refresh caches
+  --keep-going           Continue building remaining projects after a failure
+  --only PROJECT         Build only PROJECT (repeatable). Projects are still
+                         processed in dependency order, but unlisted projects
+                         are skipped entirely — their deps must already be
+                         installed for the build to succeed.
   --dry-run              Print commands without building or installing
   -h, --help             Show this help
 
 Examples:
   sudo ./install.sh
   sudo ./install.sh --prefix=/opt/mate-gtk4 --buildtype=debugoptimized
+  ./install.sh --no-install --only mate-panel-master   # build+test one component
+  ./install.sh --keep-going                            # build everything, report all failures
 EOF
 }
 
@@ -75,6 +89,23 @@ while (($#)); do
             NO_TESTS=true
             shift
             ;;
+        --no-install)
+            NO_INSTALL=true
+            shift
+            ;;
+        --keep-going)
+            KEEP_GOING=true
+            shift
+            ;;
+        --only)
+            (($# >= 2)) || fail "--only requires a project name"
+            ONLY_PROJECTS+=("$2")
+            shift 2
+            ;;
+        --only=*)
+            ONLY_PROJECTS+=("${1#*=}")
+            shift
+            ;;
         --dry-run)
             DRY_RUN=true
             shift
@@ -104,7 +135,7 @@ if [[ "$DRY_RUN" != true ]] && [[ "$(id -u)" -ne 0 ]]; then
     elif ! command -v sudo >/dev/null 2>&1; then
         fail "Installing outside a user prefix requires root; install sudo or use sudo directly"
     else
-        exec sudo "$0" "$@"
+        exec sudo "$0" "${ORIG_ARGS[@]}"
     fi
 fi
 
@@ -155,7 +186,7 @@ meson_options() {
                 -Dintrospection=false
                 -Dvapi=false
                 -Dcollection=false
-                -Dtests=false
+                -Dtests=true
             )
             ;;
         mate-panel-master)
@@ -215,11 +246,15 @@ build_meson_project() {
     local directory="$1"
     local build_dir="$2"
     log "Building $(basename "$directory")"
-    run meson compile -C "$build_dir"
+    # Explicit status checks: under --keep-going these functions run with
+    # errexit suppressed, so a failed step must return nonzero itself.
+    run meson compile -C "$build_dir" || return 1
     if [[ "$NO_TESTS" == false ]]; then
-        run meson test -C "$build_dir" --print-errorlogs
+        run meson test -C "$build_dir" --print-errorlogs --num-processes="$(nproc)" || return 1
     fi
-    run meson install -C "$build_dir"
+    if [[ "$NO_INSTALL" == false ]]; then
+        run meson install -C "$build_dir" || return 1
+    fi
 }
 
 build_autotools_project() {
@@ -227,16 +262,19 @@ build_autotools_project() {
     shift
     log "Building $(basename "$directory")"
     (
-        cd "$directory"
+        cd "$directory" || exit 1
         if [[ ! -x ./autogen.sh ]]; then
-            fail "Missing executable autogen.sh in $directory"
+            printf 'ERROR: Missing executable autogen.sh in %s\n' "$directory" >&2
+            exit 1
         fi
-        run ./autogen.sh "--prefix=$PREFIX" "$@"
-        run make -j"$(nproc)"
+        run ./autogen.sh "--prefix=$PREFIX" "$@" || exit 1
+        run make -j"$(nproc)" || exit 1
         if [[ "$NO_TESTS" == false ]]; then
-            run make check
+            run make check || exit 1
         fi
-        run make install
+        if [[ "$NO_INSTALL" == false ]]; then
+            run make install || exit 1
+        fi
     )
 }
 
@@ -246,16 +284,18 @@ build_project() {
     local build_dir="$directory/builddir_installer"
 
     if ! [[ -d "$directory" ]]; then
-        fail "Project directory not found: $directory"
+        printf 'ERROR: Project directory not found: %s\n' "$directory" >&2
+        return 1
     fi
 
     if check_meson_project "$directory"; then
-        configure_meson_project "$directory" "$build_dir" "$@"
-        build_meson_project "$directory" "$build_dir"
+        configure_meson_project "$directory" "$build_dir" "$@" || return 1
+        build_meson_project "$directory" "$build_dir" || return 1
     elif [[ -x "$directory/autogen.sh" ]]; then
-        build_autotools_project "$directory" "$@"
+        build_autotools_project "$directory" "$@" || return 1
     else
-        fail "Unsupported build system in $directory"
+        printf 'ERROR: Unsupported build system in %s\n' "$directory" >&2
+        return 1
     fi
 }
 
@@ -347,12 +387,51 @@ projects=(
     "mate-terminal-master"
 )
 
+if ((${#ONLY_PROJECTS[@]})); then
+    declare -A wanted=()
+    for name in "${ONLY_PROJECTS[@]}"; do
+        wanted["$name"]=1
+    done
+    filtered_projects=()
+    for project in "${projects[@]}"; do
+        if [[ -v wanted["$project"] ]]; then
+            filtered_projects+=("$project")
+        fi
+    done
+    for name in "${ONLY_PROJECTS[@]}"; do
+        found=false
+        for project in "${projects[@]}"; do
+            [[ "$project" == "$name" ]] && found=true && break
+        done
+        [[ "$found" == true ]] || fail "Unknown project: $name (valid: ${projects[*]})"
+    done
+    projects=("${filtered_projects[@]}")
+fi
+
 log "Configuring and building ${#projects[@]} local projects"
+failed_projects=()
 for project in "${projects[@]}"; do
     directory="$SCRIPT_DIR/$project"
     log "Preparing $project"
-    build_project "$directory"
+    if [[ "$KEEP_GOING" == true ]]; then
+        if ! build_project "$directory"; then
+            failed_projects+=("$project")
+            log "FAILED: $project (continuing)"
+        fi
+    else
+        build_project "$directory"
+    fi
 done
+
+if ((${#failed_projects[@]})); then
+    printf 'ERROR: %d project(s) failed: %s\n' "${#failed_projects[@]}" "${failed_projects[*]}" >&2
+    exit 1
+fi
+
+if [[ "$NO_INSTALL" == true ]]; then
+    log "Build and test complete (--no-install: nothing installed)"
+    exit 0
+fi
 
 log "Refreshing desktop database and icon cache"
 if command -v update-desktop-database >/dev/null 2>&1; then

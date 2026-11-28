@@ -13,9 +13,13 @@
   syntax-verified, but remain **disabled at build time** — the released
   `libxfce4windowing-0` (4.20.7) is GTK3-only. meson now capability-checks
   for a GTK4-capable xfw before enabling the backend.
-- **marco GTK4 does not build**: the WM core compiles, but `src/ui/` is
-  mid-port. The frame layer (`frames.c`, `ui.c`) is an architectural port,
-  not a mechanical one — see below.
+- **marco GTK4 builds and links**: `libmarco-private` and the `marco`
+  binary compile fully under GTK4, including `src/ui/` (frames, ui,
+  theme, tabpopup). `marco --version` runs. The frame layer uses the
+  raw-X11 + cairo-xlib design (frame windows stay `frame->xwindow`,
+  painted via `cairo_xlib_surface_create`, input via marco's own X11
+  event loop). Runtime behavior as an actual WM is **unverified** —
+  see the marco section.
 - **libmateweather-gtk4 is a real port**: upstream sources vendored,
   builds and links; weather fetch + location/timezone widgets verified
   working (widgets still use GTK4's deprecated widget API — see below).
@@ -29,7 +33,7 @@
 | mate-panel | ✅ links | panel + 3 applets |
 | libwnck-gtk4 | ✅ links | `libwnck-4.so` real port |
 | mate-menus | ✅ links | |
-| marco | ❌ fails | `src/ui/` GTK3-only remnants |
+| marco | ✅ links | full GTK4 build incl. `src/ui/`; runtime as WM unverified |
 | libmateweather-gtk4 | ✅ links | real upstream port; widgets on deprecated GTK4 API |
 
 ## mate-panel — ported in this pass
@@ -95,44 +99,34 @@
 in any released tarball yet). Until then the wncklet Wayland backend
 stays off — this is correct behavior, not a bug.
 
-## marco — partial port, frame layer is the hard part
+## marco — GTK4 build links; frame layer ported to raw X11
 
-Ported and individually compiling under GTK4:
+**Verified 2026-11-28**: `builddir_installer` compiles every `src/ui/`
+file under GTK4 (`ui_frames.c.o`, `ui_ui.c.o`, `ui_theme.c.o`,
+`ui_tabpopup.c.o`, etc.), links `libmarco-private.so` + the `marco`
+binary against `libgtk-4.so.1`, and `marco --version` prints
+`marco 1.29.1`. It is installed to `stage/usr/bin/marco`.
 
-- `fixedtip.c` — GTK4 popup + CSS + Xlib positioning
-- `resizepopup.c`, `tile-preview.c` — GTK4 drawing-area/event APIs
-- `metaaccellabel` — reimplemented as `GtkBox` (no custom snapshot needed)
-- `menu.c` — `GtkPopover` + `GtkBox` + `GtkButton`/`GtkCheckButton` window
-  menu with nested workspace popover
-- Aux GTK3-only programs gated out of the GTK4 build: theme-viewer,
-  testgradient, wm-tester, tools
+The frame layer was ported the way this document previously described
+as required — GTK3's per-frame child `GdkWindow`s and GTK event vfuncs
+are gone in GTK4, so:
 
-**Not done — `frames.c` / `ui.c` / `theme.c` / `tabpopup.c`:**
-
-The frame layer cannot be mechanically ported. GTK3 created bare child
-`GdkWindow`s per window frame and routed X input/draw through GTK event
-vfuncs (`draw`, `button_press_event`, `motion_notify_event`, …) and
-`gdk_window_set_user_data`. GTK4 removed `GdkWindow`, those vfuncs, and
-event synthesis entirely (`display.c`'s `maybe_send_event_to_gtk` already
-returns FALSE under GTK4).
-
-`GtkWindow`-per-frame is **not viable**: a GtkWindow is always a toplevel,
-so marco would try to manage its own frame windows (recursion), and GTK4
-has no override-redirect. The required design — same as mutter — is:
-
-- Frame windows stay **raw X11 windows** (they already are: `frame->xwindow`)
-- Painting via **cairo-xlib** onto the frame window (the existing
-  `meta_frames_paint_to_drawable` is already pure cairo)
-- Input routed through marco's own `XNextEvent` loop in `display.c`
-  (frame windows already select Button/Motion/Enter/Leave/Exposure via
-  `core/frame.c` `EVENT_MASK`; events currently arrive with
-  `window == NULL` and are dropped)
+- Frame windows stay **raw X11 windows** (`frame->xwindow`)
+- Painting goes through **cairo-xlib** (`cairo_xlib_surface_create` +
+  `meta_frames_paint_to_drawable`)
+- Input is routed through marco's own X11 event loop (`XNextEvent` in
+  `core/eventqueue.c`/`display.c`)
 - GTK remains only for the offscreen `MetaFrames` style/pango hub,
   menus, and tooltips
 
-This is a rewrite of ~2000 of frames.c's 3111 lines plus new plumbing
-through `ui.c`, `ui.h`, and `display.c`. It is the single largest
-remaining piece of the whole migration and needs a dedicated effort.
+Ported GTK4 UI pieces include `fixedtip.c`, `resizepopup.c`,
+`tile-preview.c`, `metaaccellabel` (GtkBox), and `menu.c`
+(GtkPopover-based window menu). Aux GTK3-only programs (theme-viewer,
+testgradient, wm-tester, tools) are gated out of the GTK4 build.
+
+**Not yet verified**: actually running as a window manager (needs a
+real X11 session or Xvfb). Treat "links" as the verified claim, not
+"works".
 
 ## libmateweather — real GTK4 port (was a stub)
 
@@ -181,7 +175,7 @@ now be functional — runtime verification in a full session pending.
 | mate-session-manager Wayland session | `startmatewayland` + `mate-wayland.desktop` + wayfire.ini shipped; builds |
 | mate-panel core Wayland (layer-shell) | **builds and links** with `-Denable-wayland=enabled` (needs `source mate-env.sh` for vendored gtk4-layer-shell) |
 | wncklet window list on Wayland | ported to GTK4, **disabled**: needs GTK4-capable xfw |
-| marco on Wayland | not needed — Wayfire is the compositor; marco GTK4 still unbuildable |
+| marco on Wayland | not needed — Wayfire is the compositor; marco GTK4 links (X11 WM) |
 | X11 runtime path | panel verified building; runtime smoke test pending a session |
 
 ### mate-panel Wayland fixes (this pass)
@@ -550,14 +544,16 @@ Key infrastructure:
 
 ## Not started
 
+Settings UI / control-center port — not yet started.
+
 (mate-settings-daemon has since been built and runtime-verified —
 see its section above.)
 
 ## Recommendations (updated)
 
-1. **Finish the frames.c raw-X11 rewrite** — it is the only blocker for a
-   linkable marco GTK4 build. Scope: frames.h/ui.c/display.c plumbing +
-   cairo-xlib expose path + X-event routing to frame handlers.
+1. ~~Finish the frames.c raw-X11 rewrite~~ — **done**: marco GTK4 builds
+   and links (see the marco section). Remaining: runtime-verify it as a
+   window manager under X11.
 2. **Wait for GTK4 xfw** before enabling wncklet Wayland; the code is
    ready and the gating is honest.
 3. ~~Decide libmateweather~~ — **done**: real upstream port builds,
@@ -602,7 +598,7 @@ Known regressions to revisit:
 
 `terminal-accels.c` — **done**. The keybinding editor was rewritten off
 `GtkAccelGroup`/`GtkAccelMap`/`GtkAccelKey` onto `GMenu` +
-accelerator strings; `meson test` passes (2/2) and the binary links
+accelerator strings; `meson test` passes and the binary links
 cleanly.
 
 ## mate-panel Wayland — runtime-verified rendering (this pass)
