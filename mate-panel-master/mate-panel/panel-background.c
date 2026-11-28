@@ -255,6 +255,11 @@ get_scaled_and_rotated_pixbuf (PanelBackground *background)
 				GDK_INTERP_BILINEAR);
 	}
 
+	if (width <= 0 || height <= 0) {
+		g_object_unref (scaled);
+		return NULL;
+	}
+
 	if (background->rotate_image &&
 	    background->orientation == GTK_ORIENTATION_VERTICAL) {
 		if (!background->has_alpha) {
@@ -349,7 +354,8 @@ load_background_file (PanelBackground *background)
 {
 	GError *error = NULL;
 
-	if (!g_file_test (background->image, G_FILE_TEST_IS_REGULAR))
+	if (!background->image ||
+	    !g_file_test (background->image, G_FILE_TEST_IS_REGULAR))
 		return;
 
 	/* FIXME add a monitor on the file so that we reload the background

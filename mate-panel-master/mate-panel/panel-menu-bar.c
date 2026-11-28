@@ -110,8 +110,25 @@ static void panel_menu_bar_setup_tooltip(PanelMenuBar* menubar)
 	g_signal_connect(menubar->priv->places_item, "activate", G_CALLBACK (panel_menu_bar_hide_tooltip_and_focus), menubar);
 	g_signal_connect(menubar->priv->desktop_item, "activate", G_CALLBACK (panel_menu_bar_hide_tooltip_and_focus), menubar);
 
-	/* Reset tooltip when the menu bar is not used */
-	g_signal_connect(menubar, "deactivate", G_CALLBACK (panel_menu_bar_reinit_tooltip), menubar);
+	/* Reset tooltip when the menus are closed */
+	{
+		GtkWidget *menu;
+
+		menu = menubar->priv->applications_menu;
+		if (menu)
+			g_signal_connect(menu, "closed",
+			                 G_CALLBACK (panel_menu_bar_reinit_tooltip), menubar);
+
+		menu = panel_menu_item_get_submenu(menubar->priv->places_item);
+		if (menu)
+			g_signal_connect(menu, "closed",
+			                 G_CALLBACK (panel_menu_bar_reinit_tooltip), menubar);
+
+		menu = panel_menu_item_get_submenu(menubar->priv->desktop_item);
+		if (menu)
+			g_signal_connect(menu, "closed",
+			                 G_CALLBACK (panel_menu_bar_reinit_tooltip), menubar);
+	}
 }
 
 static void

@@ -136,8 +136,21 @@ pager_container_measure (GtkWidget      *widget,
 	                    ? GTK_ORIENTATION_VERTICAL
 	                    : GTK_ORIENTATION_HORIZONTAL;
 
-	gtk_widget_measure (child, child_orientation, for_size,
-	                    minimum, natural, minimum_baseline, natural_baseline);
+	{
+		int child_min_baseline = -1;
+		int child_nat_baseline = -1;
+
+		gtk_widget_measure (child, child_orientation, for_size,
+		                    minimum, natural,
+		                    &child_min_baseline, &child_nat_baseline);
+
+		/* Baselines are only meaningful for horizontal measures. */
+		if (orientation == GTK_ORIENTATION_HORIZONTAL)
+		{
+			*minimum_baseline = child_min_baseline;
+			*natural_baseline = child_nat_baseline;
+		}
+	}
 }
 
 static void

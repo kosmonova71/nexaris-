@@ -77,8 +77,8 @@
 #define SNAP_TOLERANCE_FACTOR     6
 #define DEFAULT_ARROW_SIZE        20
 #define HANDLE_SIZE               10
-#define N_ATTACH_TOPLEVEL_SIGNALS 5
-#define N_ATTACH_WIDGET_SIGNALS   5
+#define N_ATTACH_TOPLEVEL_SIGNALS 4
+#define N_ATTACH_WIDGET_SIGNALS   4
 #define AUTO_HIDE_HIT_MARGIN      4
 
 typedef enum {
@@ -172,6 +172,11 @@ struct _PanelToplevelPrivate {
 	gulong                  attach_toplevel_signals [N_ATTACH_TOPLEVEL_SIGNALS];
 	GtkWidget              *attach_widget;
 	gulong                  attach_widget_signals [N_ATTACH_WIDGET_SIGNALS];
+	guint                   attach_size_tick;
+	int                     attach_toplevel_width;
+	int                     attach_toplevel_height;
+	int                     attach_widget_width;
+	int                     attach_widget_height;
 	gint			n_autohide_disablers;
 
 	guint                   auto_hide : 1;
@@ -2656,12 +2661,42 @@ panel_toplevel_attach_widget_destroyed (PanelToplevel *toplevel)
 	panel_toplevel_detach (toplevel);
 }
 
+/* GTK4 has no "configure-event" signal; watch the attached widgets'
+ * allocations each frame and queue a resize when they change. */
 static gboolean
-panel_toplevel_attach_widget_configure (PanelToplevel *toplevel)
+panel_toplevel_attach_size_tick (GtkWidget      *widget,
+				  GdkFrameClock *clock,
+				  gpointer       user_data)
 {
-	gtk_widget_queue_resize (GTK_WIDGET (toplevel));
+	PanelToplevel *toplevel = PANEL_TOPLEVEL (user_data);
+	PanelToplevelPrivate *priv = toplevel->priv;
+	int width, height;
+	gboolean changed = FALSE;
 
-	return FALSE;
+	width  = gtk_widget_get_width  (GTK_WIDGET (priv->attach_toplevel));
+	height = gtk_widget_get_height (GTK_WIDGET (priv->attach_toplevel));
+	if (width != priv->attach_toplevel_width ||
+	    height != priv->attach_toplevel_height)
+	{
+		priv->attach_toplevel_width  = width;
+		priv->attach_toplevel_height = height;
+		changed = TRUE;
+	}
+
+	width  = gtk_widget_get_width  (priv->attach_widget);
+	height = gtk_widget_get_height (priv->attach_widget);
+	if (width != priv->attach_widget_width ||
+	    height != priv->attach_widget_height)
+	{
+		priv->attach_widget_width  = width;
+		priv->attach_widget_height = height;
+		changed = TRUE;
+	}
+
+	if (changed)
+		gtk_widget_queue_resize (widget);
+
+	return G_SOURCE_CONTINUE;
 }
 
 static void
@@ -2807,6 +2842,13 @@ panel_toplevel_disconnect_attached (PanelToplevel *toplevel)
 		}
 	}
 #endif
+
+	if (toplevel->priv->attach_size_tick != 0)
+	{
+		gtk_widget_remove_tick_callback (GTK_WIDGET (toplevel),
+						 toplevel->priv->attach_size_tick);
+		toplevel->priv->attach_size_tick = 0;
+	}
 }
 
 static void
@@ -2838,9 +2880,6 @@ panel_toplevel_connect_attached (PanelToplevel *toplevel)
 		toplevel->priv->attach_toplevel, "notify::orientation",
 		G_CALLBACK (panel_toplevel_update_attach_orientation), toplevel);
 	signals [i++] = g_signal_connect_swapped (
-		toplevel->priv->attach_toplevel, "configure-event",
-		G_CALLBACK (panel_toplevel_attach_widget_configure), toplevel);
-	signals [i++] = g_signal_connect_swapped (
 		toplevel->priv->attach_toplevel, "hiding",
 		G_CALLBACK (panel_toplevel_attach_toplevel_hiding), toplevel);
 	signals [i++] = g_signal_connect_swapped (
@@ -2855,9 +2894,6 @@ panel_toplevel_connect_attached (PanelToplevel *toplevel)
 	signals [i++] = g_signal_connect_swapped (
 		toplevel->priv->attach_widget, "destroy",
 		G_CALLBACK (panel_toplevel_attach_widget_destroyed), toplevel);
-	signals [i++] = g_signal_connect_swapped (
-		toplevel->priv->attach_widget, "configure-event",
-		G_CALLBACK (panel_toplevel_attach_widget_configure), toplevel);
 	signals [i++] = g_signal_connect_swapped (
 		toplevel->priv->attach_widget, "parent-set",
 		G_CALLBACK (panel_toplevel_attach_widget_parent_set), toplevel);
@@ -2893,8 +2929,17 @@ panel_toplevel_attach_to_widget (PanelToplevel *toplevel,
 
 	toplevel->priv->attach_toplevel = attach_toplevel;
 	toplevel->priv->attach_widget   = attach_widget;
+	toplevel->priv->attach_toplevel_width  = -1;
+	toplevel->priv->attach_toplevel_height = -1;
+	toplevel->priv->attach_widget_width    = -1;
+	toplevel->priv->attach_widget_height   = -1;
 
 	panel_toplevel_connect_attached (toplevel);
+
+	toplevel->priv->attach_size_tick =
+		gtk_widget_add_tick_callback (GTK_WIDGET (toplevel),
+					      panel_toplevel_attach_size_tick,
+					      toplevel, NULL);
 
 	panel_toplevel_reverse_arrows (toplevel);
 	panel_toplevel_set_expand (toplevel, FALSE);

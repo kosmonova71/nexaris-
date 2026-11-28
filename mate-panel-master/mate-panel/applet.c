@@ -502,7 +502,7 @@ mate_panel_applet_create_menu (AppletInfo *info)
 	 */
 	g_signal_connect (menu, "show",
 			  G_CALLBACK (applet_menu_show), info);
-	g_signal_connect (menu, "deactivate",
+	g_signal_connect (menu, "closed",
 			  G_CALLBACK (applet_menu_deactivate), info);
 
 	for (l = info->user_menu; l; l = l->next) {

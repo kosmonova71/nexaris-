@@ -1696,14 +1696,8 @@ create_main_clock_label (ClockData *cd)
                           G_CALLBACK (clock_size_request),
                           cd);
 */
-        g_signal_connect_swapped (label, "style-set",
-                                  G_CALLBACK (unfix_size),
-                                  cd);
         gtk_label_set_justify (GTK_LABEL (label), GTK_JUSTIFY_CENTER);
         clock_update_text_gravity (label);
-        g_signal_connect (label, "screen-changed",
-                          G_CALLBACK (clock_update_text_gravity),
-                          NULL);
 
         return label;
 }

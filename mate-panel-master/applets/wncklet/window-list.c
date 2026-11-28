@@ -83,6 +83,8 @@ typedef struct {
 
 	GtkOrientation orientation;
 	int size;
+	gint last_alloc_width;
+	gint last_alloc_height;
 #if !defined(WNCKLET_INPROCESS) && TRUE
 	gboolean needs_hints;
 #endif
@@ -899,7 +901,7 @@ static void setup_gsettings(TasklistData* tasklist)
 					  tasklist);
 }
 
-static void applet_size_allocate(GtkWidget *widget, int width, int height, int baseline, TasklistData *tasklist)
+static void update_size_hints(TasklistData *tasklist)
 {
 	int len;
 	const int* size_hints;
@@ -929,6 +931,25 @@ static void applet_size_allocate(GtkWidget *widget, int width, int height, int b
 	if (tasklist->needs_hints)
 #endif
 		mate_panel_applet_set_size_hints(MATE_PANEL_APPLET(tasklist->applet), size_hints, len, 0);
+}
+
+/* GTK4 has no "size-allocate" signal; poll the applet allocation each
+ * frame and update size hints only when it changes. */
+static gboolean applet_size_allocate_tick(GtkWidget *widget, GdkFrameClock *clock, gpointer user_data)
+{
+	TasklistData *tasklist = user_data;
+	int width = gtk_widget_get_width (widget);
+	int height = gtk_widget_get_height (widget);
+
+	if (width != tasklist->last_alloc_width ||
+	    height != tasklist->last_alloc_height)
+	{
+		tasklist->last_alloc_width = width;
+		tasklist->last_alloc_height = height;
+		update_size_hints(tasklist);
+	}
+
+	return G_SOURCE_CONTINUE;
 }
 
 gboolean window_list_applet_fill(MatePanelApplet* applet)
@@ -1028,9 +1049,11 @@ gboolean window_list_applet_fill(MatePanelApplet* applet)
 	                  tasklist);
 	g_object_weak_ref (G_OBJECT (tasklist->tasklist),
 	                    (GWeakNotify) destroy_tasklist, tasklist);
-	g_signal_connect (tasklist->applet, "size-allocate",
-	                  G_CALLBACK (applet_size_allocate),
-	                  tasklist);
+	tasklist->last_alloc_width = -1;
+	tasklist->last_alloc_height = -1;
+	gtk_widget_add_tick_callback (tasklist->applet,
+	                              applet_size_allocate_tick,
+	                              tasklist, NULL);
 
 	gtk_widget_set_parent (tasklist->tasklist, tasklist->applet);
 
