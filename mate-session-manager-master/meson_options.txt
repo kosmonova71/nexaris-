@@ -1,0 +1,29 @@
+option('enable-deprecation-flags',
+  type: 'boolean',
+  value: false,
+  description: 'use *_DISABLE_DEPRECATED flags'
+)
+
+option('startup-notification',
+  type: 'feature',
+  value: 'auto',
+  description: 'startup notification support'
+)
+
+option('systemd',
+  type: 'feature',
+  value: 'auto',
+  description: 'systemd integration support'
+)
+
+option('default-wm',
+  type: 'string',
+  value: 'marco',
+  description: 'default window manager'
+)
+
+option('default-compositor',
+  type: 'string',
+  value: 'wayfire',
+  description: 'default Wayland compositor'
+)

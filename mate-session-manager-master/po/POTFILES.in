@@ -1,0 +1,18 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/org.mate.session.gschema.xml.in
+data/mate.desktop.in
+data/mate-wm.desktop.in
+data/gsm-inhibit-dialog.ui
+data/mate-session-properties.desktop.in
+data/session-properties.ui
+mate-submodules/libegg/eggdesktopfile.c
+mate-session/gsm-inhibit-dialog.c
+mate-session/gsm-logout-dialog.c
+mate-session/gsm-manager.c
+mate-session/gsm-xsmp-client.c
+mate-session/gsm-xsmp-server.c
+mate-session/gsm-util.c
+mate-session/main.c
+tools/mate-session-inhibit.c
+tools/mate-session-save.c

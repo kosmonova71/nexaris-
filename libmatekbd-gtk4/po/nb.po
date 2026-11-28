@@ -1,0 +1,475 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the libmatekbd package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Kim Malmo <berencamlost@msn.com>, 2019
+# Stefano Karapetsas <stefano@karapetsas.com>, 2020
+# Allan Nordhøy <epost@anotheragency.no>, 2020
+# Kenneth Jenssen <kennethjenssen@yahoo.com>, 2020
+# Imre Kristoffer Eilertsen <imreeil42@gmail.com>, 2020
+# b84df44fb72862b85bae7a669218c6c2, 2020
+# Kaci Heskjestad, 2021
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libmatekbd 1.27.1\n"
+"Report-Msgid-Bugs-To: https://github.com/mate-desktop/libmatekbd\n"
+"POT-Creation-Date: 2024-02-12 23:17+0000\n"
+"PO-Revision-Date: 2018-03-11 15:34+0000\n"
+"Last-Translator: Kaci Heskjestad, 2021\n"
+"Language-Team: Norwegian Bokmål (https://app.transifex.com/mate/teams/13566/"
+"nb/)\n"
+"Language: nb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libmatekbd/matekbd-indicator.c:116 libmatekbd/matekbd-status.c:315
+#, c-format
+msgid "There was an error loading an image: %s"
+msgstr "Det oppsto en feil under lasting av bilde: %s"
+
+#: libmatekbd/matekbd-indicator.c:691 libmatekbd/matekbd-status.c:649
+msgid "XKB initialization error"
+msgstr "Feil ved initiering av XKB"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:644
+msgid ""
+"Scroll\n"
+"Lock"
+msgstr ""
+"Scroll\n"
+"Lock"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:652
+msgid "Sys Rq"
+msgstr "Sys Rq"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:656
+msgid ""
+"Page\n"
+"Up"
+msgstr ""
+"Page\n"
+"Up"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:660
+msgid ""
+"Page\n"
+"Down"
+msgstr ""
+"Page\n"
+"Down"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:664
+msgid ""
+"Num\n"
+"Lock"
+msgstr ""
+"Num\n"
+"Lock"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:668
+msgid "Pg Up"
+msgstr "Pg Up"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:672
+msgid "Pg Dn"
+msgstr "Pg Dn"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:676
+#: libmatekbd/matekbd-keyboard-drawing.c:752
+msgid "Home"
+msgstr "Home"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:680
+#: libmatekbd/matekbd-keyboard-drawing.c:757
+msgid "Left"
+msgstr "Pil venstre"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:684
+#: libmatekbd/matekbd-keyboard-drawing.c:777
+msgid "End"
+msgstr "End"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:688
+#: libmatekbd/matekbd-keyboard-drawing.c:762
+msgid "Up"
+msgstr "Pil opp"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:692
+msgid "Begin"
+msgstr "Begin"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:696
+#: libmatekbd/matekbd-keyboard-drawing.c:767
+msgid "Right"
+msgstr "Pil høyre"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:700
+msgid "Enter"
+msgstr "Enter"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:704
+#: libmatekbd/matekbd-keyboard-drawing.c:772
+msgid "Down"
+msgstr "Pil ned"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:708
+msgid "Ins"
+msgstr "Ins"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:712
+msgid "Del"
+msgstr "Del"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:717
+msgid "ISO_Level3_Shift"
+msgstr "ISO_Level3_Shift"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:722
+#: libmatekbd/matekbd-keyboard-drawing.c:732
+msgid "Tab"
+msgstr "Tab"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:727
+msgid "BackSpace"
+msgstr "Rettetast"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:737
+msgid "Return"
+msgstr "Enter"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:742
+msgid "Pause"
+msgstr "Pause"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:747
+msgid "Esc"
+msgstr "Esc"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:782
+msgid "Print"
+msgstr "Skriv ut"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:787
+msgid "Insert"
+msgstr "Insert"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:792
+msgid "Menu"
+msgstr "Meny"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:797
+msgid "F1"
+msgstr "F1"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:802
+msgid "F2"
+msgstr "F2"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:807
+msgid "F3"
+msgstr "F3"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:812
+msgid "F4"
+msgstr "F4"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:817
+msgid "F5"
+msgstr "F5"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:822
+msgid "F6"
+msgstr "F6"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:827
+msgid "F7"
+msgstr "F7"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:832
+msgid "F8"
+msgstr "F8"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:837
+msgid "F9"
+msgstr "F9"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:842
+msgid "F10"
+msgstr "F10"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:847
+msgid "F11"
+msgstr "F11"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:852
+msgid "F12"
+msgstr "F12"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:857
+#: libmatekbd/matekbd-keyboard-drawing.c:862
+msgid "Shift"
+msgstr "Shift"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:867
+#: libmatekbd/matekbd-keyboard-drawing.c:872
+msgid "Control"
+msgstr "Control"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:877
+msgid ""
+"Caps\n"
+"Lock"
+msgstr ""
+"Caps\n"
+"Lock"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:882
+msgid "Meta"
+msgstr "Meta"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:887
+msgid "Alt"
+msgstr "Alt"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:892
+#: libmatekbd/matekbd-keyboard-drawing.c:897
+msgid "Super"
+msgstr "Super"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:902
+msgid "Delete"
+msgstr "Slett"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:966
+msgid ""
+"horiz\n"
+"conn"
+msgstr ""
+"horiz\n"
+"conn"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:970
+msgid "AltGr"
+msgstr "AltGr"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:974
+msgid "Compose"
+msgstr "Compose"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:2689
+#, c-format
+msgid ""
+"Keyboard layout \"%s\"\n"
+"Copyright &#169; X.Org Foundation and XKeyboardConfig contributors\n"
+"For licensing see package metadata"
+msgstr ""
+"Tastaturutforming «%s»\n"
+"Opphavsrett &#169; X.Org-stiftelsen og XKeyboardConfig-bidragsyterene\n"
+"For lisensdata, se pakkens metadata"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:2771
+msgid "Unknown"
+msgstr "Ukjent"
+
+#: libmatekbd/matekbd-keyboard-drawing.c:2816
+#, c-format
+msgid "Keyboard Layout \"%s\""
+msgstr "Tastaturutforming «%s»"
+
+#: libmatekbd/matekbd-keyboard-config.c:724
+#, c-format
+msgid "layout \"%s\""
+msgid_plural "layouts \"%s\""
+msgstr[0] "utforming «%s»"
+msgstr[1] "utforminger «%s»"
+
+#: libmatekbd/matekbd-keyboard-config.c:742
+#, c-format
+msgid "option \"%s\""
+msgid_plural "options \"%s\""
+msgstr[0] "alternativ «%s»"
+msgstr[1] "alternativer «%s»"
+
+#: libmatekbd/matekbd-keyboard-config.c:750
+#, c-format
+msgid "model \"%s\", %s and %s"
+msgstr "modell «%s», %s og %s"
+
+#: libmatekbd/matekbd-keyboard-config.c:751
+msgid "no layout"
+msgstr "ingen utforming"
+
+#: libmatekbd/matekbd-keyboard-config.c:752
+msgid "no options"
+msgstr "ingen alternativer"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:11
+msgid "Keyboard model"
+msgstr "Tastaturmodell"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:12
+msgid "keyboard model"
+msgstr "tastaturmodell"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:16
+msgid "Keyboard layout"
+msgstr "Tastaturutforming"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:17
+msgid "keyboard layout"
+msgstr "tastaturutforming"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:21
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:22
+msgid "Keyboard options"
+msgstr "Alternativer for tastatur"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:28
+msgid "Keyboard Update Handlers"
+msgstr "Tastaturoppdatering"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:29
+msgid ""
+"A collection of scripts to run whenever the keyboard state is reloaded. "
+"Useful for re-applying xmodmap based adjustments"
+msgstr ""
+"En samling skript som kjøres når tastaturtilstanden skal lastes på nytt. "
+"Nyttig for å legge inn xmodmap-baserte justeringer på nytt"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:33
+msgid "modmap file list"
+msgstr "liste over modmap-filer"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:34
+msgid "A list of modmap files available in the $HOME directory."
+msgstr "En liste over modmap-filer som finnes i katalogen $HOME."
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:38
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:39
+msgid "Default group, assigned on window creation"
+msgstr "Forvalgt gruppe, tildelt ved oppretting av vindu"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:43
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:44
+msgid "Keep and manage separate group per window"
+msgstr "Behold og håndter separate grupper per vindu"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:48
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:49
+msgid "Save/restore indicators together with layout groups"
+msgstr "Lagre/gjenopprett indikatorer sammen med utformingsgrupper"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:53
+msgid "Show layout names instead of group names"
+msgstr "Vis navn på utforming i stedet for gruppenavn"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:54
+msgid ""
+"Show layout names instead of group names (only for versions of XFree "
+"supporting multiple layouts)"
+msgstr ""
+"Vis navn på utforming i stedet for gruppenavn (kun for versjoner av XFree "
+"som støtter flere utforminger)"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:58
+msgid "Load extra configuration items"
+msgstr "Last ekstra oppsettsoppføringer"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:59
+msgid "Load exotic, rarely used layouts and options"
+msgstr "Last eksotiske og lite brukte utforminger og alternativer"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:63
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:64
+msgid "Suppress the \"X sysconfig changed\" warning message"
+msgstr "Ikke vis advarsel om «X-oppsett endret»"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:68
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:69
+msgid "Allow to disable the keyboard indicator tray icon"
+msgstr "Tillat å skru av statusikon for tastaturindikator"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:73
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:74
+msgid "Show keyboard leds indicator"
+msgstr "Vis tastaturLED-indikator"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:80
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:81
+msgid "The Keyboard Preview, X offset"
+msgstr "Forhåndsvisning av tastatur, X-avstand"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:85
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:86
+msgid "The Keyboard Preview, Y offset"
+msgstr "Forhåndsvisning av tastatur, Y-avstand"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:90
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:91
+msgid "The Keyboard Preview, width"
+msgstr "Forhåndsvisning av tastatur, bredde"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:95
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:96
+msgid "The Keyboard Preview, height"
+msgstr "Forhåndsvisning av tastatur, høyde"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:102
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:103
+msgid "Secondary groups"
+msgstr "Sekundære grupper"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:110
+msgid "The font"
+msgstr "Skrifttypen"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:111
+msgid ""
+"The font for the layout indicator. This should be in \"[FAMILY-LIST] [STYLE-"
+"OPTIONS] [SIZE]\" format."
+msgstr ""
+"Skrifttypen for layoutindikator. skal være i formatet »[FAMILIE-LISTE] [STIL-"
+"TILVALG] [STR]«."
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:115
+msgid "The foreground color"
+msgstr "Forgrunnsfarge"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:116
+msgid ""
+"The foreground color for the layout indicator. This should be in \"R G B\" "
+"format, for example \"255 0 0\"."
+msgstr ""
+"Forgrunnsfargen til utseende-indikatoren. Dette skal være i \"R G B\"-"
+"format, for eksempel \"255 0 0\"."
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:120
+msgid "The background color"
+msgstr "Bakgrunnsfarge"
+
+#: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:121
+msgid ""
+"The background color for the layout indicator. This should be in \"R G B\" "
+"format, for example \"255 0 0\"."
+msgstr ""
+"Bakgrunnsfargen til utseende-indikatoren. Dette skal være i \"R G B\"-"
+"format, for eksempel \"255 0 0\"."
+
+#: libmatekbd/show-layout.ui:9
+msgid "Keyboard Layout"
+msgstr "Tastaturutforming"
+
+#: test/matekbd-indicator-test.c:55
+#, c-format
+msgid "Keyboard Indicator Test (%s)"
+msgstr "Test av tastaturindikator (%s)"
+
+#: test/matekbd-indicator-test.c:63
+msgid "Indicator:"
+msgstr "Indikator:"

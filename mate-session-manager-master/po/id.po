@@ -1,0 +1,671 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the mate-session-manager package.
+# se7entime <se7entime@disroot.org>, 2018
+# Ibnu Daru Aji, 2018
+# Martin Wimpress <code@flexion.org>, 2018
+# Rendiyono Wahyu Saputro <rendi.7936@gmail.com>, 2018
+# Anton Toni Agung <vdrive6@gmail.com>, 2018
+# Febrian Setianto (Feber) <febrian.setianto@gmail.com>, 2018
+# Rania el-Amina <reaamina@gmail.com>, 2018
+# Willy Sudiarto Raharjo <willysr@slackware-id.org>, 2018
+# La Ode Muh. Fadlun Akbar <fadlun.net@gmail.com>, 2018
+# hpiece 8 <hpiece8@gmail.com>, 2018
+# Stefano Karapetsas <stefano@karapetsas.com>, 2019
+# Andika Triwidada <andika@gmail.com>, 2023, 2026.
+#
+# Translators:
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: mate-session-manager 1.27.0\n"
+"Report-Msgid-Bugs-To: https://mate-desktop.org/\n"
+"POT-Creation-Date: 2023-09-04 20:19+0200\n"
+"PO-Revision-Date: 2026-10-13 13:18+0000\n"
+"Last-Translator: Andika Triwidada <andika@gmail.com>\n"
+"Language-Team: Indonesian <https://translate.fedoraproject.org/projects/mate-"
+"desktop/applications/mate-session-manager/id/>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.10.1\n"
+
+#: capplet/gsm-app-dialog.c:125
+msgid "Select Command"
+msgstr "Pilih Perintah"
+
+#: capplet/gsm-app-dialog.c:168
+msgid "second"
+msgstr "detik"
+
+#: capplet/gsm-app-dialog.c:170
+msgid "seconds"
+msgstr "detik"
+
+#: capplet/gsm-app-dialog.c:218 mate-session/gsm-logout-dialog.c:453
+#: mate-session/gsm-logout-dialog.c:486
+msgid "_Cancel"
+msgstr "_Batal"
+
+#: capplet/gsm-app-dialog.c:224
+msgid "Add Startup Program"
+msgstr "Tambah Program Awalan"
+
+#: capplet/gsm-app-dialog.c:226 data/session-properties.ui:101
+msgid "_Add"
+msgstr "T_ambah"
+
+#: capplet/gsm-app-dialog.c:229
+msgid "Edit Startup Program"
+msgstr "Sunting Program Awalan"
+
+#: capplet/gsm-app-dialog.c:231
+msgid "_Save"
+msgstr "_Simpan"
+
+#: capplet/gsm-app-dialog.c:544
+msgid "The startup command cannot be empty"
+msgstr "Perintah awalan tidak boleh kosong"
+
+#: capplet/gsm-app-dialog.c:550
+msgid "The startup command is not valid"
+msgstr "Perintah awalan tidak sah"
+
+#: capplet/gsm-properties-dialog.c:616
+msgid "_Help"
+msgstr "_Bantuan"
+
+#: capplet/gsm-properties-dialog.c:620
+msgid "_Close"
+msgstr "_Tutup"
+
+#: capplet/gsm-properties-dialog.c:670
+msgid "Enabled"
+msgstr "Aktif"
+
+#: capplet/gsm-properties-dialog.c:682
+msgid "Icon"
+msgstr "Ikon"
+
+#: capplet/gsm-properties-dialog.c:694
+msgid "Program"
+msgstr "Program"
+
+#: capplet/gsm-properties-dialog.c:900
+msgid "Startup Applications Preferences"
+msgstr "Preferensi Aplikasi Awalan"
+
+#: capplet/gsp-app.c:280
+msgid "No name"
+msgstr "Anonim"
+
+#: capplet/gsp-app.c:286
+msgid "No description"
+msgstr "Tanpa deskripsi"
+
+#: capplet/main.c:36 mate-session/main.c:614
+msgid "Version of this application"
+msgstr "Versi dari aplikasi ini"
+
+#: capplet/main.c:52
+msgid "Could not display help document"
+msgstr "Tidak dapat membuka dokumen bantuan"
+
+#: capplet/main.c:80
+msgid "- MATE Session Properties"
+msgstr "- Properti Sesi MATE"
+
+#: data/org.mate.session.gschema.xml.in:5
+msgid "Current session start time"
+msgstr "Waktu awal sesi ini"
+
+#: data/org.mate.session.gschema.xml.in:6
+msgid "Unix time of the start of the current session."
+msgstr "Waktu unix dari waktu awal sesi ini."
+
+#: data/org.mate.session.gschema.xml.in:10
+msgid "Save sessions"
+msgstr "Simpan sesi"
+
+#: data/org.mate.session.gschema.xml.in:11
+msgid "If enabled, mate-session will save the session automatically."
+msgstr "Apabila diaktifkan, mate-session akan menyimpan sesi secara otomatis."
+
+#: data/org.mate.session.gschema.xml.in:15
+msgid "Show hidden autostart applications"
+msgstr "Tampilkan aplikasi mulai otomatis yang tersembunyi"
+
+#: data/org.mate.session.gschema.xml.in:16
+msgid ""
+"If enabled, mate-session-properties will show hidden autostart applications."
+msgstr ""
+"Bila difungsikan, mate-session-properties akan menunjukkan aplikasi mulai "
+"sendiri yang tersembunyi."
+
+#: data/org.mate.session.gschema.xml.in:20
+msgid "Logout prompt"
+msgstr "Konfirmasi log keluar"
+
+#: data/org.mate.session.gschema.xml.in:21
+msgid "If enabled, mate-session will prompt the user before ending a session."
+msgstr ""
+"Apabila diaktifkan, mate-session akan menanyai pengguna sebelum mengakhiri "
+"sesi."
+
+#: data/org.mate.session.gschema.xml.in:26
+msgid "Logout timeout"
+msgstr "Batas Waktu Keluar"
+
+#: data/org.mate.session.gschema.xml.in:27
+msgid ""
+"If logout prompt is enabled, this set the timeout in seconds before logout "
+"automatically. If 0, automatic logout is disabled."
+msgstr ""
+"Jika konfirmasi keluar diaktifkan, ini akan menetapkan batas waktu dalam "
+"detik sebelum keluar secara otomatis. Jika 0, maka keluar otomatis "
+"dinonaktifkan."
+
+#: data/org.mate.session.gschema.xml.in:31
+msgid "Time before session is considered idle"
+msgstr "Waktu sebelum sesi dianggap menganggur"
+
+#: data/org.mate.session.gschema.xml.in:32
+msgid ""
+"The number of minutes of inactivity before the session is considered idle."
+msgstr "Berapa menit tidak aktif sebelum sesi di anggap sebagai nganggur."
+
+#: data/org.mate.session.gschema.xml.in:36
+msgid "Default session"
+msgstr "Sesi utama"
+
+#: data/org.mate.session.gschema.xml.in:37
+msgid "List of applications that are part of the default session."
+msgstr "Daftar aplikasi yang menjadi bagian sesi utama."
+
+#: data/org.mate.session.gschema.xml.in:41
+msgid "Required session components"
+msgstr "Komponen sesi yang diperlukan"
+
+#: data/org.mate.session.gschema.xml.in:42
+msgid ""
+"List of components that are required as part of the session. (Each element "
+"names a key under \"/org/mate/desktop/session/required_components\"). The "
+"Startup Applications preferences tool will not normally allow users to "
+"remove a required component from the session, and the session manager will "
+"automatically add the required components back to the session at login time "
+"if they do get removed."
+msgstr ""
+"Daftar komponen yang diperlukan sebagai bagian dari sesi. (Setiap elemen "
+"diberi nama pada \"/org/mate/desktop/session/required_components\"). "
+"Perangkat Startup Applications tidak akan mengijinkan pengguna untuk "
+"menghapus komponen yang diperlukan dari sesi, dan session manager akan "
+"secara otomatis menambahkan komponen yang diperlukan kembali pada sesi saat "
+"login apabila mereka dihapus."
+
+#: data/org.mate.session.gschema.xml.in:46
+msgid "Control gnome compatibility component startup"
+msgstr "Kendalikan komponen kompabilitas gnome untuk dijalankan pertama kali"
+
+#: data/org.mate.session.gschema.xml.in:47
+msgid "Control which compatibility components to start."
+msgstr "Kendalikan komponen kompabilitas yang mana untuk dijalankan"
+
+#: data/org.mate.session.gschema.xml.in:54 data/mate-wm.desktop.in:4
+msgid "Window Manager"
+msgstr "Pengelola Jendela"
+
+#: data/org.mate.session.gschema.xml.in:55
+msgid ""
+"The window manager is the program that draws the title bar and borders "
+"around windows, and allows you to move and resize windows."
+msgstr ""
+"Manajer jendela adalah program yang menggambar baris judul serta bingkai di "
+"sekeliling jendela aplikasi, selain itu juga memungkinkan Anda untuk "
+"memindah dan mengubah ukuran jendela tersebut."
+
+#: data/org.mate.session.gschema.xml.in:59
+msgid "Panel"
+msgstr "Panel"
+
+#: data/org.mate.session.gschema.xml.in:60
+msgid ""
+"The panel provides the bar at the top or bottom of the screen containing "
+"menus, the window list, status icons, the clock, etc."
+msgstr ""
+"Panel menyediakan objek berupa bilah yang terdapat pada bagian atas dan "
+"bawah layar, serta terdiri atas menu, daftar jendela, ikon status, jam, dan "
+"lain sebagainya."
+
+#: data/org.mate.session.gschema.xml.in:64
+msgid "File Manager"
+msgstr "Manajer Berkas"
+
+#: data/org.mate.session.gschema.xml.in:65
+msgid ""
+"The file manager provides the desktop icons and allows you to interact with "
+"your saved files."
+msgstr ""
+"Manajer berkas menyediakan ikon-ikon desktop dan memungkinkan Anda "
+"berinteraksi terhadap berkas-berkas Anda yang simpan."
+
+#: data/org.mate.session.gschema.xml.in:69
+msgid "Dock"
+msgstr "Dok"
+
+#: data/org.mate.session.gschema.xml.in:70
+msgid ""
+"A dock provides a dockable area, similar to a panel, for launching and "
+"switching applications."
+msgstr ""
+"Sebuah dok menyediakan wilayah yang dapat dilabuhi, serupa dengan panel, "
+"untuk meluncurkan dan berpindah aplikasi."
+
+#: data/mate.desktop.in:3
+msgid "MATE"
+msgstr "MATE"
+
+#: data/mate.desktop.in:4
+msgid "This session logs you into MATE"
+msgstr "Sesi ini melogkan Anda ke dalam MATE"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/mate.desktop.in:11
+msgid "launch;MATE;desktop;session;"
+msgstr "luncur;MATE;desktop;sesi;"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/mate-wm.desktop.in:7
+msgid "MATE;window;manager;launch;MDM;"
+msgstr "MATE;jendela;manajer;luncur;MDM;"
+
+#: data/gsm-inhibit-dialog.ui:14
+msgid "<b>Some programs are still running:</b>"
+msgstr "<b>Beberapa program masih berjalan:</b>"
+
+#: data/gsm-inhibit-dialog.ui:52 mate-session/gsm-inhibit-dialog.c:643
+msgid ""
+"Waiting for the program to finish.  Interrupting the program may cause you "
+"to lose work."
+msgstr ""
+"Menunggu program selesai. Menginterupsi program dapat menyebabkan Anda "
+"kehilangan hasil pekerjaan."
+
+#: data/mate-session-properties.desktop.in:3
+msgid "Startup Applications"
+msgstr "Aplikasi Awalan"
+
+#: data/mate-session-properties.desktop.in:4
+msgid "Choose what applications to start when you log in"
+msgstr "Memilih aplikasi yang hendak dijalankan saat Anda log masuk"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/mate-session-properties.desktop.in:13
+msgid "MATE;session;properties;applications;login;start;"
+msgstr "MATE;sesi;properti;aplikasi;login;log masuk;mulai;awal;"
+
+#: data/session-properties.ui:35
+msgid "Additional startup _programs:"
+msgstr "_Program awalan lain:"
+
+#: data/session-properties.ui:86
+msgid "_Custom Add"
+msgstr "Tambah _Ubahan"
+
+#: data/session-properties.ui:116
+msgid "_Remove"
+msgstr "_Hapus"
+
+#: data/session-properties.ui:132
+msgid "_Edit"
+msgstr "_Sunting"
+
+#: data/session-properties.ui:162
+msgid "_Show hidden"
+msgstr "Tampilkan yang Ter_sembunyi"
+
+#: data/session-properties.ui:183
+msgid "Startup Programs"
+msgstr "Program Awalan"
+
+#: data/session-properties.ui:198
+msgid "_Automatically remember running applications when logging out"
+msgstr "Otom_atis mengingkat aplikasi yang berjalan ketika log keluar"
+
+#: data/session-properties.ui:240
+msgid "_Remember Currently Running Application"
+msgstr "Ingat Aplikasi yang Kini Be_rjalan"
+
+#: data/session-properties.ui:274
+msgid "Options"
+msgstr "Opsi"
+
+#: data/session-properties.ui:312
+msgid "Browse…"
+msgstr "Ramban…"
+
+#: data/session-properties.ui:355
+msgid "Comm_ent:"
+msgstr "Kom_entar:"
+
+#: data/session-properties.ui:369
+msgid "Co_mmand:"
+msgstr "_Perintah:"
+
+#: data/session-properties.ui:383
+msgid "_Name:"
+msgstr "_Nama:"
+
+#: data/session-properties.ui:397
+msgid "_Delay:"
+msgstr "Je_da:"
+
+#: mate-submodules/libegg/eggdesktopfile.c:169
+msgid "File is not a valid .desktop file"
+msgstr "berkas .desktop tidak sah"
+
+#: mate-submodules/libegg/eggdesktopfile.c:194
+#, c-format
+msgid "Unrecognized desktop file Version '%s'"
+msgstr "Berkas desktop Versi '%s' tak dikenal"
+
+#: mate-submodules/libegg/eggdesktopfile.c:984
+#, c-format
+msgid "Starting %s"
+msgstr "Memulai %s"
+
+#: mate-submodules/libegg/eggdesktopfile.c:1126
+msgid "Application does not accept documents on command line"
+msgstr "Aplikasi tidak menerima dokumen pada baris perintah"
+
+#: mate-submodules/libegg/eggdesktopfile.c:1194
+#, c-format
+msgid "Unrecognized launch option: %d"
+msgstr "Opsi peluncuran tak dikenal: %d"
+
+#: mate-submodules/libegg/eggdesktopfile.c:1410
+msgid "Can't pass document URIs to a 'Type=Link' desktop entry"
+msgstr "Tidak dapat melewatkan URI dokumen pada entri desktop 'Type=Link'"
+
+#: mate-submodules/libegg/eggdesktopfile.c:1431
+msgid "Not a launchable item"
+msgstr "Bukan butir yang dapat diluncurkan"
+
+#: mate-submodules/libegg/eggsmclient.c:234
+msgid "Disable connection to session manager"
+msgstr "Menonaktifkan koneksi ke manajer sesi"
+
+#: mate-submodules/libegg/eggsmclient.c:239
+msgid "Specify file containing saved configuration"
+msgstr "Nyatakan berkas yang memuat konfigurasi tersimpan"
+
+#: mate-submodules/libegg/eggsmclient.c:239
+msgid "FILE"
+msgstr "BERKAS"
+
+#: mate-submodules/libegg/eggsmclient.c:244
+msgid "Specify session management ID"
+msgstr "Tentukan ID manajemen sesi"
+
+#: mate-submodules/libegg/eggsmclient.c:244
+msgid "ID"
+msgstr "ID"
+
+#: mate-submodules/libegg/eggsmclient.c:270
+msgid "Session management options:"
+msgstr "Opsi manajemen sesi:"
+
+#: mate-submodules/libegg/eggsmclient.c:271
+msgid "Show session management options"
+msgstr "Menampilkan opsi manajemen sesi"
+
+#: mate-session/gsm-inhibit-dialog.c:262
+#, c-format
+msgid "Icon '%s' not found"
+msgstr "Tidak menemukan ikon '%s'"
+
+#: mate-session/gsm-inhibit-dialog.c:591
+msgid "Unknown"
+msgstr "Tidak diketahui"
+
+#: mate-session/gsm-inhibit-dialog.c:642
+msgid "A program is still running:"
+msgstr "Sebuah program masih berjalan:"
+
+#: mate-session/gsm-inhibit-dialog.c:646
+msgid "Some programs are still running:"
+msgstr "Beberapa program masih berjalan:"
+
+#: mate-session/gsm-inhibit-dialog.c:647
+msgid ""
+"Waiting for programs to finish.  Interrupting these programs may cause you "
+"to lose work."
+msgstr ""
+"Menunggu program selesai. Menginterupsi program dapat menyebabkan Anda "
+"kehilangan hasil pekerjaan."
+
+#: mate-session/gsm-inhibit-dialog.c:876
+msgid "Switch User Anyway"
+msgstr "Tetap Ganti Pengguna"
+
+#: mate-session/gsm-inhibit-dialog.c:879
+msgid "Log Out Anyway"
+msgstr "Tetap Keluar"
+
+#: mate-session/gsm-inhibit-dialog.c:882
+msgid "Suspend Anyway"
+msgstr "Tetap Suspensi"
+
+#: mate-session/gsm-inhibit-dialog.c:885
+msgid "Hibernate Anyway"
+msgstr "Tetap Hibernasi"
+
+#: mate-session/gsm-inhibit-dialog.c:888
+msgid "Shut Down Anyway"
+msgstr "Tetap Matikan"
+
+#: mate-session/gsm-inhibit-dialog.c:891
+msgid "Reboot Anyway"
+msgstr "Tetap Boot Ulang"
+
+#: mate-session/gsm-inhibit-dialog.c:899
+msgid "Lock Screen"
+msgstr "Kunci Layar"
+
+#: mate-session/gsm-inhibit-dialog.c:902
+msgid "Cancel"
+msgstr "Batal"
+
+#: mate-session/gsm-logout-dialog.c:308
+#, c-format
+msgid "You will be automatically logged out in %d second"
+msgid_plural "You will be automatically logged out in %d seconds"
+msgstr[0] "Anda akan secara otomatis keluar dalam %d detik"
+
+#: mate-session/gsm-logout-dialog.c:316
+#, c-format
+msgid "This system will be automatically shut down in %d second"
+msgid_plural "This system will be automatically shut down in %d seconds"
+msgstr[0] "Sistem ini akan mati secara otomatis dalam %d detik"
+
+#: mate-session/gsm-logout-dialog.c:362
+#, c-format
+msgid "You are currently logged in as \"%s\"."
+msgstr "Anda saat ini masuk sebagai \"%s\"."
+
+#: mate-session/gsm-logout-dialog.c:442
+msgid "Log out of this system now?"
+msgstr "Keluar dari sistem ini sekarang?"
+
+#: mate-session/gsm-logout-dialog.c:448
+msgid "_Switch User"
+msgstr "_Pindah Pengguna"
+
+#: mate-session/gsm-logout-dialog.c:457
+msgid "_Log Out"
+msgstr "_Log Out"
+
+#: mate-session/gsm-logout-dialog.c:463
+msgid "Shut down this system now?"
+msgstr "Matikan sistem ini sekarang?"
+
+#: mate-session/gsm-logout-dialog.c:469
+msgid "S_uspend"
+msgstr "S_uspensi"
+
+#: mate-session/gsm-logout-dialog.c:475
+msgid "_Hibernate"
+msgstr "_Hibernasi"
+
+#: mate-session/gsm-logout-dialog.c:481
+msgid "_Restart"
+msgstr "H_idupkan Ulang"
+
+#: mate-session/gsm-logout-dialog.c:491
+msgid "_Shut Down"
+msgstr "_Matikan"
+
+#: mate-session/gsm-manager.c:1525 mate-session/gsm-manager.c:2349
+msgid "Not responding"
+msgstr "Tidak merespon"
+
+#. It'd be really surprising to reach this code: if we're here,
+#. * then the XSMP client already has set several XSMP
+#. * properties. But it could still be that SmProgram is not set.
+#: mate-session/gsm-xsmp-client.c:593
+msgid "Remembered Application"
+msgstr "Aplikasi yang diingat"
+
+#: mate-session/gsm-xsmp-client.c:1258
+msgid "This program is blocking logout."
+msgstr "Program ini menghalangi log keluar."
+
+#: mate-session/gsm-xsmp-server.c:323
+msgid ""
+"Refusing new client connection because the session is currently being shut "
+"down\n"
+msgstr ""
+"Menolak sambungan dari klien baru, karena sesi sedang dalam proses "
+"dimatikan\n"
+
+#: mate-session/gsm-xsmp-server.c:584
+#, c-format
+msgid "Could not create ICE listening socket: %s"
+msgstr "Tidak dapat membuat soket pendengar ICE: %s"
+
+#. Oh well, no X for you!
+#: mate-session/gsm-util.c:382
+msgid "Unable to start login session (and unable to connect to the X server)"
+msgstr ""
+"Tidak dapat menjalankan sesi log masuk (serta tidak dapat menyambung ke "
+"server X)"
+
+#: mate-session/main.c:611
+msgid "Override standard autostart directories"
+msgstr "Menimpa direktori standar autostart"
+
+#: mate-session/main.c:612
+msgid "Enable debugging code"
+msgstr "Aktifkan kode pencarian kesalahan"
+
+#: mate-session/main.c:613
+msgid "Do not load user-specified applications"
+msgstr "Tidak memuat aplikasi yang ditentukan oleh pengguna"
+
+#: mate-session/main.c:615
+msgid "Disable hardware acceleration check"
+msgstr "Nonaktifkan pemeriksaan akselerasi perangkat keras"
+
+#: mate-session/main.c:637
+msgid " - the MATE session manager"
+msgstr " - manajer sesi MATE"
+
+#: tools/mate-session-inhibit.c:118
+#, c-format
+msgid ""
+"%s [OPTION...] COMMAND\n"
+"\n"
+"Execute COMMAND while inhibiting some session functionality.\n"
+"\n"
+"  -h, --help        Show this help\n"
+"  --version         Show program version\n"
+"  --app-id ID       The application id to use\n"
+"                    when inhibiting (optional)\n"
+"  --reason REASON   The reason for inhibiting (optional)\n"
+"  --inhibit ARG     Things to inhibit, colon-separated list of:\n"
+"                    logout, switch-user, suspend, idle, automount\n"
+"\n"
+"If no --inhibit option is specified, idle is assumed.\n"
+msgstr ""
+"%s [OPTION...] PERINTAH\n"
+"Eksekusi PERINTAH ketika sedang menghambat fungsionalitas beberapa sesi.\n"
+"\n"
+"-h, --help Tampilkan bantuan ini\n"
+"--version Tampilkan versi program\n"
+"--app-id ID Id aplikasi yang digunakan\n"
+"ketika menghambat (optional)\n"
+"--reason REASON Alasan untuk menghambat (optional)\n"
+"--inhibit ARG Apa yang dihambat, titik dua-terpisahkan daftar dari:\n"
+"logout, switch-user, suspend, idle, automount\n"
+"Jika tidak ada option --inhibit terspesifikasi, diasumsikan idle.\n"
+
+#: tools/mate-session-inhibit.c:174 tools/mate-session-inhibit.c:184
+#: tools/mate-session-inhibit.c:194
+#, c-format
+msgid "%s requires an argument\n"
+msgstr "%s membutuhkan sebuah argumen\n"
+
+#: tools/mate-session-inhibit.c:230
+#, c-format
+msgid "Failed to execute %s\n"
+msgstr "Gagal untuk mengeksekusi %s\n"
+
+#: tools/mate-session-save.c:67
+msgid "Log out"
+msgstr "Keluar"
+
+#: tools/mate-session-save.c:68
+msgid "Log out, ignoring any existing inhibitors"
+msgstr "Keluar, mengabaikan sembarang pencegah (keluar paksa)"
+
+#: tools/mate-session-save.c:69
+msgid "Show logout dialog"
+msgstr "Menampilkan dialog keluar sesi"
+
+#: tools/mate-session-save.c:70
+msgid "Show shutdown dialog"
+msgstr "Menampilkan dialog mematikan mesin"
+
+#: tools/mate-session-save.c:71
+msgid "Use dialog boxes for errors"
+msgstr "Menggunakan dialog untuk pesan galat"
+
+#. deprecated options
+#: tools/mate-session-save.c:73
+msgid "Set the current session name"
+msgstr "Menamai sesi yang saat ini berjalan"
+
+#: tools/mate-session-save.c:73
+msgid "NAME"
+msgstr "NAMA"
+
+#: tools/mate-session-save.c:74
+msgid "Kill session"
+msgstr "Mematikan sesi"
+
+#: tools/mate-session-save.c:75
+msgid "Do not require confirmation"
+msgstr "Tidak perlu konfirmasi"
+
+#. Okay, it wasn't the upgrade case, so now we can give up.
+#: tools/mate-session-save.c:127
+msgid "Could not connect to the session manager"
+msgstr "Tidak dapat terhubung dengan manajer sesi"
+
+#: tools/mate-session-save.c:254
+msgid "Program called with conflicting options"
+msgstr "Program dipanggil dengan opsi yang bertentangan"

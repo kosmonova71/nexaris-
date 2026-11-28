@@ -1,0 +1,27 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+# When adding a file here, make sure that the entry point in the API of this
+# file calls _mate_desktop_init_i18n ()
+libmate-desktop/display-name.c
+libmate-desktop/mate-desktop-item.c
+libmate-desktop/mate-desktop-utils.c
+libmate-desktop/mate-languages.c
+schemas/org.mate.accessibility-keyboard.gschema.xml
+schemas/org.mate.accessibility-startup.gschema.xml
+schemas/org.mate.applications-at-mobility.gschema.xml
+schemas/org.mate.applications-at-visual.gschema.xml
+schemas/org.mate.applications-browser.gschema.xml
+schemas/org.mate.applications-calculator.gschema.xml
+schemas/org.mate.applications-messenger.gschema.xml
+schemas/org.mate.applications-office.gschema.xml
+schemas/org.mate.applications-terminal.gschema.xml
+schemas/org.mate.background.gschema.xml.in
+schemas/org.mate.debug.gschema.xml
+schemas/org.mate.file-views.gschema.xml
+schemas/org.mate.interface.gschema.xml
+schemas/org.mate.lockdown.gschema.xml
+schemas/org.mate.sound.gschema.xml
+schemas/org.mate.thumbnail-cache.gschema.xml
+schemas/org.mate.thumbnailers.gschema.xml
+schemas/org.mate.typing-break.gschema.xml
+

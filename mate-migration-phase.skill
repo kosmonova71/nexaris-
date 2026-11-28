@@ -1,0 +1,28 @@
+Skill: mate-migration-phase
+Description: Provide phase-specific guidance for MATE GTK4 migration
+
+Triggers when user mentions:
+- Specific phase references ("phase 0", "phase 1", etc.)
+- Component-specific migration questions
+- Timeline and effort estimates
+- Resource recruitment needs
+
+Core capabilities:
+1. Detail phase objectives and deliverables
+2. List priority components per phase
+3. Provide effort estimates and timelines
+4. Describe recruitment needs per phase
+5. Outline exit criteria for each phase
+
+Output format: Phase detailed guide with objectives, deliverables, estimates
+
+Example trigger: "What are the objectives of Phase 0?"
+Example output: "Phase 0 - Preparation: Finish GTK3 deprecation cleanup, stabilize experimental Wayland support (Marco/Wayfire path), audit every component for GDK/X11 usage, custom drawing, libwnck dependence, out-of-process applets, theme engine assumptions. Decide strategy: full in-place port vs gradual replacement vs hybrid with libAdapta. Recruit dedicated developers (current core is very small)."
+
+Example trigger: "What components are in Phase 2?"
+Example output: "Phase 2 - Core Shell (highest risk/effort): Session manager + settings daemon, Marco (X11 first, then Wayland), mate-panel + 6 essential applets only (main menu, window list/tasklist, workspace switcher, notification area/StatusNotifier, clock, show desktop), minimal settings UI."
+
+Example trigger: "How long does a MATE GTK4 migration take?"
+Example output: "With current contributor levels: effectively stalled / multi-year at best. With 2-4 dedicated experienced developers: still likely 3-5+ years for a solid, production-ready result. Highest risk items: panel + applets, Marco, Caja, and overall resource availability."
+
+Skills: mate-gtk4-migration-plan, mate-gtk4-theme-adapta, mate-migration-phase

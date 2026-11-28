@@ -1,0 +1,189 @@
+/* -*- Mode: C; indent-tabs-mode: t; c-basic-offset: 8; tab-width: 8 -*- */
+
+/* caja-ui-utilities.c - helper functions for GtkUIManager stuff
+
+   Copyright (C) 2004 Red Hat, Inc.
+
+   The Mate Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Library General Public License as
+   published by the Free Software Foundation; either version 2 of the
+   License, or (at your option) any later version.
+
+   The Mate Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Library General Public License for more details.
+
+   You should have received a copy of the GNU Library General Public
+   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
+   Boston, MA 02110-1301, USA.
+
+   Authors: Alexander Larsson <alexl@redhat.com>
+*/
+
+#include <config.h>
+
+#include <gtk/gtk.h>
+#include <gdk-pixbuf/gdk-pixbuf.h>
+#include <gio/gio.h>
+
+#include "caja-gtk4-compat.h"
+
+#include <eel/eel-debug.h>
+#include <eel/eel-graphic-effects.h>
+
+#include "caja-ui-utilities.h"
+#include "caja-file-utilities.h"
+#include "caja-icon-info.h"
+
+/* GTK4: GtkUIManager/GtkAction/GtkActionGroup are gone.  The merge-ui
+ * and action helpers below are stubs pending a GMenuModel/GAction port
+ * of the callers (fm-directory-view, caja-window-menus, etc.). */
+
+void
+caja_ui_unmerge_ui (GtkUIManager *ui_manager,
+                    guint *merge_id,
+                    GtkActionGroup **action_group)
+{
+    /* TODO(GTK4): unmerge GMenuModel/GAction entries */
+    if (*merge_id != 0)
+    {
+        g_warning ("caja_ui_unmerge_ui: GtkUIManager is gone in GTK4");
+        *merge_id = 0;
+    }
+    if (*action_group != NULL)
+    {
+        *action_group = NULL;
+    }
+}
+
+void
+caja_ui_prepare_merge_ui (GtkUIManager *ui_manager,
+                          const char *name,
+                          guint *merge_id,
+                          GtkActionGroup **action_group)
+{
+    /* TODO(GTK4): build GMenuModel/GActionGroup equivalents */
+    g_warning ("caja_ui_prepare_merge_ui: GtkUIManager is gone in GTK4");
+    *merge_id = 0;
+    *action_group = NULL;
+}
+
+char *
+caja_get_ui_directory (void)
+{
+    return g_strdup (DATADIR "/caja/ui");
+}
+
+char *
+caja_ui_file (const char *partial_path)
+{
+    char *path;
+
+    path = g_build_filename (DATADIR "/caja/ui", partial_path, NULL);
+    if (g_file_test (path, G_FILE_TEST_EXISTS))
+    {
+        return path;
+    }
+    g_free (path);
+    return NULL;
+}
+
+const char *
+caja_ui_string_get (const char *filename)
+{
+    static GHashTable *ui_cache = NULL;
+    char *ui;
+
+    if (ui_cache == NULL)
+    {
+        ui_cache = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
+        eel_debug_call_at_shutdown_with_data ((GFreeFunc)g_hash_table_destroy, ui_cache);
+    }
+
+    ui = g_hash_table_lookup (ui_cache, filename);
+    if (ui == NULL)
+    {
+        char *path;
+
+        path = caja_ui_file (filename);
+        if (path == NULL || !g_file_get_contents (path, &ui, NULL, NULL))
+        {
+            g_warning ("Unable to load ui file %s\n", filename);
+        }
+        g_free (path);
+        g_hash_table_insert (ui_cache,
+                             g_strdup (filename),
+                             ui);
+    }
+
+    return ui;
+}
+
+/* TODO(GTK4): GtkAction was removed; callers need GAction/GSimpleAction.
+ * Return NULL for now so extension menu/toolbar items degrade gracefully
+ * instead of crashing. */
+GtkAction *
+caja_action_from_menu_item (CajaMenuItem *item,
+                            GtkWidget    *parent_widget)
+{
+    g_warning ("caja_action_from_menu_item: GtkAction is gone in GTK4");
+    return NULL;
+}
+
+GtkAction *
+caja_toolbar_action_from_menu_item (CajaMenuItem *item, GtkWidget *parent_widget)
+{
+    g_warning ("caja_toolbar_action_from_menu_item: GtkAction is gone in GTK4");
+    return NULL;
+}
+
+static GdkPixbuf *
+caja_get_thumbnail_frame (void)
+{
+    static GdkPixbuf *thumbnail_frame = NULL;
+
+    if (thumbnail_frame == NULL)
+    {
+        char *image_path;
+
+        image_path = caja_pixmap_file ("thumbnail_frame.png");
+        if (image_path != NULL)
+        {
+            thumbnail_frame = gdk_pixbuf_new_from_file (image_path, NULL);
+        }
+        g_free (image_path);
+    }
+
+    return thumbnail_frame;
+}
+
+#define CAJA_THUMBNAIL_FRAME_LEFT 3
+#define CAJA_THUMBNAIL_FRAME_TOP 3
+#define CAJA_THUMBNAIL_FRAME_RIGHT 3
+#define CAJA_THUMBNAIL_FRAME_BOTTOM 3
+
+void
+caja_ui_frame_image (GdkPixbuf **pixbuf)
+{
+    GdkPixbuf *pixbuf_with_frame, *frame;
+    int left_offset, top_offset, right_offset, bottom_offset;
+
+    frame = caja_get_thumbnail_frame ();
+    if (frame == NULL) {
+        return;
+    }
+
+    left_offset = CAJA_THUMBNAIL_FRAME_LEFT;
+    top_offset = CAJA_THUMBNAIL_FRAME_TOP;
+    right_offset = CAJA_THUMBNAIL_FRAME_RIGHT;
+    bottom_offset = CAJA_THUMBNAIL_FRAME_BOTTOM;
+
+    pixbuf_with_frame = eel_embed_image_in_frame
+        (*pixbuf, frame,
+         left_offset, top_offset, right_offset, bottom_offset);
+    g_object_unref (*pixbuf);
+
+    *pixbuf = pixbuf_with_frame;
+}

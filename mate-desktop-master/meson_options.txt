@@ -1,0 +1,39 @@
+option('gtk-doc',
+  type: 'boolean',
+  value: 'true',
+  description: 'use gtk-doc to build documentation')
+
+option('introspection',
+  type: 'boolean',
+  value: 'true',
+  description: 'Enable introspection for this build')
+
+option('startup-notification',
+  type: 'feature',
+  value: 'auto',
+  description: 'startup notification support')
+
+option('systemd',
+  type: 'feature',
+  value: 'auto',
+  description: 'systemd integration support')
+
+option('pnp-ids-path',
+  type: 'string',
+  value: 'internal',
+  description: 'Specify the path to pnp.ids, default is "internal"')
+
+option('enable-deprecation-flags',
+  type: 'boolean',
+  value: 'true',
+  description: 'Enable extra compiler warning flags')
+
+option('libadapta-theme',
+  type: 'boolean',
+  value: 'true',
+  description: 'Enable libAdapta theme support')
+
+option('theme-dir',
+  type: 'string',
+  value: '/usr/share/themes',
+  description: 'Base theme directory for libAdapta lookup')

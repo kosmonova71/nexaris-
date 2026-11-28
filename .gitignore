@@ -1,0 +1,33 @@
+# Build outputs
+builddir/
+builddir_gtk4/
+builddir_installer/
+**/builddir*/
+**/build-*/
+
+# Staged / packaged artifacts
+stage/
+local-rpms/
+local-tools/
+
+# Generated / stray artifacts
+ltmain.sh
+*.log
+*.rpm
+*.src.rpm
+configure
+config.h
+config.status
+libtool
+stamp-h*
+
+# Nested git checkouts (versioned independently)
+mate-menus/
+libwnck-gtk4/
+**/mate-submodules/
+
+# Editor / OS noise
+.vscode/
+*.swp
+*~
+.DS_Store

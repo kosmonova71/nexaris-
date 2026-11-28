@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated with glade 3.38.2 -->
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <object class="GtkImage" id="image1">
+    <property name="icon-name">process-stop</property>
+  </object>
+  <object class="GtkImage" id="image2">
+    <property name="icon-name">gtk-ok</property>
+  </object>
+  <object class="GtkWindow" id="dialog">
+    <property name="title" translatable="yes">Set Title</property>
+    <property name="modal">True</property>
+    <property name="destroy-with-parent">True</property>
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="GtkButtonBox">
+            <property name="hexpand">True</property>
+            <property name="homogeneous">True</property>
+            <child>
+              <object class="GtkButton" id="button1">
+                <property name="label" translatable="yes">_Cancel</property>
+                <property name="use-underline">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="button2">
+                <property name="label" translatable="yes">_OK</property>
+                <property name="use-underline">True</property>
+              </object>
+            </child>
+            <style>
+              <class name="linked"/>
+            </style>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="margin-start">12</property>
+            <property name="margin-end">12</property>
+            <property name="spacing">12</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">_Title:</property>
+                <property name="use-underline">True</property>
+                <property name="mnemonic-widget">title_entry</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkEntry" id="title_entry">
+                <property name="hexpand">True</property>
+                <property name="width-chars">30</property>
+                <property name="activates-default">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

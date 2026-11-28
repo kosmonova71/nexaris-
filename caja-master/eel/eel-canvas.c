@@ -1,0 +1,3869 @@
+/* -*- Mode: C; tab-width: 8; indent-tabs-mode: 8; c-basic-offset: 8 -*- */
+/*
+ * Copyright (C) 1997, 1998, 1999, 2000 Free Software Foundation
+ * All rights reserved.
+ *
+ * This file is part of the Mate Library.
+ *
+ * The Mate Library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public License as
+ * published by the Free Software Foundation; either version 2 of the
+ * License, or (at your option) any later version.
+ *
+ * The Mate Library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with the Mate Library; see the file COPYING.LIB.  If not,
+ * write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
+ * Boston, MA 02110-1301, USA.
+ */
+/*
+  @NOTATION@
+ */
+/*
+ * EelCanvas widget - Tk-like canvas widget for Mate
+ *
+ * EelCanvas is basically a port of the Tk toolkit's most excellent canvas widget.  Tk is
+ * copyrighted by the Regents of the University of California, Sun Microsystems, and other parties.
+ *
+ *
+ * Authors: Federico Mena <federico@nuclecu.unam.mx>
+ *          Raph Levien <raph@gimp.org>
+ */
+
+/*
+ * TO-DO list for the canvas:
+ *
+ * - Allow to specify whether EelCanvasImage sizes are in units or pixels (scale or don't scale).
+ *
+ * - Implement a flag for eel_canvas_item_reparent() that tells the function to keep the item
+ *   visually in the same place, that is, to keep it in the same place with respect to the canvas
+ *   origin.
+ *
+ * - GC put functions for items.
+ *
+ * - Widget item (finish it).
+ *
+ * - GList *eel_canvas_gimme_all_items_contained_in_this_area (EelCanvas *canvas, Rectangle area);
+ *
+ * - Retrofit all the primitive items with microtile support.
+ *
+ * - Curve support for line item.
+ *
+ * - Arc item (Havoc has it; to be integrated in EelCanvasEllipse).
+ *
+ * - Sane font handling API.
+ *
+ * - Get_arg methods for items:
+ *   - How to fetch the outline width and know whether it is in pixels or units?
+ */
+
+#include <config.h>
+
+#include <math.h>
+#include <string.h>
+#include <stdio.h>
+#include <gtk/gtk.h>
+#include <glib/gi18n-lib.h>
+#include <cairo/cairo-gobject.h>
+#include "eel-canvas.h"
+
+#include "eel-marshal.h"
+
+static void eel_canvas_request_update (EelCanvas      *canvas);
+static void group_add                   (EelCanvasGroup *group,
+        EelCanvasItem  *item);
+static void group_remove                (EelCanvasGroup *group,
+        EelCanvasItem  *item);
+static void redraw_and_repick_if_mapped (EelCanvasItem *item);
+
+/*** EelCanvasEvent (boxed event type used by item "event" signals) ***/
+
+static EelCanvasEvent *eel_canvas_event_copy  (EelCanvasEvent *event);
+static void            eel_canvas_event_free  (gpointer        data);
+
+G_DEFINE_BOXED_TYPE (EelCanvasEvent, eel_canvas_event,
+                     eel_canvas_event_copy, eel_canvas_event_free)
+
+static EelCanvasEvent *
+eel_canvas_event_copy (EelCanvasEvent *event)
+{
+    EelCanvasEvent *copy;
+
+    if (event == NULL)
+        return NULL;
+
+    copy = g_new0 (EelCanvasEvent, 1);
+    *copy = *event;
+
+    if (copy->gdk_event != NULL)
+        copy->gdk_event = gdk_event_ref (copy->gdk_event);
+
+    return copy;
+}
+
+static void
+eel_canvas_event_free (gpointer data)
+{
+    EelCanvasEvent *event = data;
+
+    if (event == NULL)
+        return;
+
+    if (event->gdk_event != NULL)
+        gdk_event_unref (event->gdk_event);
+
+    g_free (event);
+}
+
+/*** EelCanvasItem ***/
+
+/* Some convenience stuff */
+#define GCI_UPDATE_MASK (EEL_CANVAS_UPDATE_REQUESTED | EEL_CANVAS_UPDATE_DEEP)
+
+enum
+{
+    ITEM_PROP_0,
+    ITEM_PROP_PARENT,
+    ITEM_PROP_VISIBLE
+};
+
+enum
+{
+    ITEM_DESTROY,
+    ITEM_EVENT,
+    ITEM_LAST_SIGNAL
+};
+
+static void eel_canvas_item_class_init     (EelCanvasItemClass *klass);
+static void eel_canvas_item_init           (EelCanvasItem      *item);
+static int  emit_event                       (EelCanvas *canvas, EelCanvasEvent *event);
+
+static guint item_signals[ITEM_LAST_SIGNAL] = { 0 };
+
+static GObjectClass *item_parent_class;
+
+/**
+ * eel_canvas_item_get_type:
+ *
+ * Registers the &EelCanvasItem class if necessary, and returns the type ID
+ * associated to it.
+ *
+ * Return value:  The type ID of the &EelCanvasItem class.
+ **/
+GType
+eel_canvas_item_get_type (void)
+{
+    static GType canvas_item_type = 0;
+
+    if (!canvas_item_type)
+    {
+        static const GTypeInfo canvas_item_info =
+        {
+            sizeof (EelCanvasItemClass),
+            (GBaseInitFunc) NULL,
+            (GBaseFinalizeFunc) NULL,
+            (GClassInitFunc) eel_canvas_item_class_init,
+            NULL,           /* class_finalize */
+            NULL,           /* class_data */
+            sizeof (EelCanvasItem),
+            0,              /* n_preallocs */
+            (GInstanceInitFunc) eel_canvas_item_init,
+            NULL            /* value_table */
+        };
+
+        canvas_item_type = g_type_register_static (G_TYPE_INITIALLY_UNOWNED,
+        					   "EelCanvasItem",
+        					   &canvas_item_info,
+        					   0);
+    }
+
+    return canvas_item_type;
+}
+
+/* Object initialization function for EelCanvasItem */
+static void
+eel_canvas_item_init (EelCanvasItem *item)
+{
+    item->flags |= EEL_CANVAS_ITEM_VISIBLE;
+}
+
+/**
+ * eel_canvas_item_new:
+ * @parent: The parent group for the new item.
+ * @type: The object type of the item.
+ * @first_arg_name: A list of object argument name/value pairs, NULL-terminated,
+ * used to configure the item.  For example, "fill_color", "black",
+ * "width_units", 5.0, NULL.
+ * @Varargs:
+ *
+ * Creates a new canvas item with @parent as its parent group.  The item is
+ * created at the top of its parent's stack, and starts up as visible.  The item
+ * is of the specified @type, for example, it can be
+ * eel_canvas_rect_get_type().  The list of object arguments/value pairs is
+ * used to configure the item.
+ *
+ * Return value: The newly-created item.
+ **/
+EelCanvasItem *
+eel_canvas_item_new (EelCanvasGroup *parent, GType type, const gchar *first_arg_name, ...)
+{
+    EelCanvasItem *item;
+    va_list args;
+
+    g_return_val_if_fail (EEL_IS_CANVAS_GROUP (parent), NULL);
+    g_return_val_if_fail (g_type_is_a (type, eel_canvas_item_get_type ()), NULL);
+
+    item = EEL_CANVAS_ITEM (g_object_new (type, NULL));
+
+    va_start (args, first_arg_name);
+    eel_canvas_item_construct (item, parent, first_arg_name, args);
+    va_end (args);
+
+    return item;
+}
+
+/* Performs post-creation operations on a canvas item (adding it to its parent
+ * group, etc.)
+ */
+static void
+item_post_create_setup (EelCanvasItem *item)
+{
+    group_add (EEL_CANVAS_GROUP (item->parent), item);
+
+    redraw_and_repick_if_mapped (item);
+}
+
+/* Set_property handler for canvas items */
+static void
+eel_canvas_item_set_property (GObject *gobject, guint param_id,
+                              const GValue *value, GParamSpec *pspec)
+{
+    EelCanvasItem *item;
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (gobject));
+
+    item = EEL_CANVAS_ITEM (gobject);
+
+    switch (param_id)
+    {
+    case ITEM_PROP_PARENT:
+        if (item->parent != NULL)
+        {
+            g_warning ("Cannot set `parent' argument after item has "
+                       "already been constructed.");
+        }
+        else if (g_value_get_object (value))
+        {
+            item->parent = EEL_CANVAS_ITEM (g_value_get_object (value));
+            item->canvas = item->parent->canvas;
+            item_post_create_setup (item);
+        }
+        break;
+    case ITEM_PROP_VISIBLE:
+        if (g_value_get_boolean (value))
+        {
+            eel_canvas_item_show (item);
+        }
+        else
+        {
+            eel_canvas_item_hide (item);
+        }
+        break;
+    default:
+        G_OBJECT_WARN_INVALID_PROPERTY_ID (gobject, param_id, pspec);
+        break;
+    }
+}
+
+/* Get_property handler for canvas items */
+static void
+eel_canvas_item_get_property (GObject *gobject, guint param_id,
+                              GValue *value, GParamSpec *pspec)
+{
+    EelCanvasItem *item;
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (gobject));
+
+    item = EEL_CANVAS_ITEM (gobject);
+
+    switch (param_id)
+    {
+    case ITEM_PROP_VISIBLE:
+        g_value_set_boolean (value, item->flags & EEL_CANVAS_ITEM_VISIBLE);
+        break;
+    default:
+        G_OBJECT_WARN_INVALID_PROPERTY_ID (gobject, param_id, pspec);
+        break;
+    }
+}
+
+/**
+ * eel_canvas_item_construct:
+ * @item: An unconstructed canvas item.
+ * @parent: The parent group for the item.
+ * @first_arg_name: The name of the first argument for configuring the item.
+ * @args: The list of arguments used to configure the item.
+ *
+ * Constructs a canvas item; meant for use only by item implementations.
+ **/
+void
+eel_canvas_item_construct (EelCanvasItem *item, EelCanvasGroup *parent,
+                           const gchar *first_arg_name, va_list args)
+{
+    g_return_if_fail (EEL_IS_CANVAS_GROUP (parent));
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    item->parent = EEL_CANVAS_ITEM (parent);
+    item->canvas = item->parent->canvas;
+
+    g_object_set_valist (G_OBJECT (item), first_arg_name, args);
+
+    item_post_create_setup (item);
+}
+
+static void
+redraw_and_repick_if_mapped (EelCanvasItem *item)
+{
+    if (item->flags & EEL_CANVAS_ITEM_MAPPED)
+    {
+        eel_canvas_item_request_redraw (item);
+        item->canvas->need_repick = TRUE;
+    }
+}
+
+/* Dispose handler for canvas items */
+static void
+eel_canvas_item_dispose (GObject *object)
+{
+    EelCanvasItem *item;
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (object));
+
+    item = EEL_CANVAS_ITEM (object);
+
+    if (item->canvas)
+    {
+        eel_canvas_item_request_redraw (item);
+
+        /* Make the canvas forget about us */
+
+        if (item == item->canvas->current_item)
+        {
+            item->canvas->current_item = NULL;
+            item->canvas->need_repick = TRUE;
+        }
+
+        if (item == item->canvas->new_current_item)
+        {
+            item->canvas->new_current_item = NULL;
+            item->canvas->need_repick = TRUE;
+        }
+
+        eel_canvas_item_ungrab (item);
+
+        if (item == item->canvas->focused_item)
+            item->canvas->focused_item = NULL;
+
+        /* Normal destroy stuff */
+
+        if (item->flags & EEL_CANVAS_ITEM_MAPPED)
+            (* EEL_CANVAS_ITEM_GET_CLASS (item)->unmap) (item);
+
+        if (item->flags & EEL_CANVAS_ITEM_REALIZED)
+            (* EEL_CANVAS_ITEM_GET_CLASS (item)->unrealize) (item);
+
+        if (item->parent)
+            group_remove (EEL_CANVAS_GROUP (item->parent), item);
+
+        item->canvas = NULL;
+    }
+
+    g_object_set_data (object, "in-destruction", GINT_TO_POINTER (1));
+    g_signal_emit (object, item_signals[ITEM_DESTROY], 0);
+
+    g_object_set_data (object, "in-destruction", NULL);
+
+    G_OBJECT_CLASS (item_parent_class)->dispose (object);
+}
+
+void
+eel_canvas_item_destroy (EelCanvasItem *item)
+{
+	if (g_object_get_data (G_OBJECT (item), "in-destruction") == NULL) {
+		g_object_run_dispose (G_OBJECT (item));
+	}
+}
+
+/* Realize handler for canvas items */
+static void
+eel_canvas_item_realize (EelCanvasItem *item)
+{
+    if (item->parent && !(item->parent->flags & EEL_CANVAS_ITEM_REALIZED))
+        (* EEL_CANVAS_ITEM_GET_CLASS (item->parent)->realize) (item->parent);
+
+    if (item->parent == NULL && !gtk_widget_get_realized (GTK_WIDGET (item->canvas)))
+        gtk_widget_realize (GTK_WIDGET (item->canvas));
+
+    item->flags |= EEL_CANVAS_ITEM_REALIZED;
+
+    eel_canvas_item_request_update (item);
+}
+
+/* Unrealize handler for canvas items */
+static void
+eel_canvas_item_unrealize (EelCanvasItem *item)
+{
+    if (item->flags & EEL_CANVAS_ITEM_MAPPED)
+        (* EEL_CANVAS_ITEM_GET_CLASS (item)->unmap) (item);
+
+    item->flags &= ~(EEL_CANVAS_ITEM_REALIZED);
+}
+
+/* Map handler for canvas items */
+static void
+eel_canvas_item_map (EelCanvasItem *item)
+{
+    item->flags |= EEL_CANVAS_ITEM_MAPPED;
+}
+
+/* Unmap handler for canvas items */
+static void
+eel_canvas_item_unmap (EelCanvasItem *item)
+{
+    item->flags &= ~(EEL_CANVAS_ITEM_MAPPED);
+}
+
+/* Update handler for canvas items */
+static void
+eel_canvas_item_update (EelCanvasItem *item, double i2w_dx, double i2w_dy, int flags)
+{
+    item->flags &= ~(EEL_CANVAS_ITEM_NEED_UPDATE);
+    item->flags &= ~(EEL_CANVAS_ITEM_NEED_DEEP_UPDATE);
+}
+
+/*
+ * This routine invokes the update method of the item
+ * Please notice, that we take parent to canvas pixel matrix as argument
+ * unlike virtual method ::update, whose argument is item 2 canvas pixel
+ * matrix
+ *
+ * I will try to force somewhat meaningful naming for affines (Lauris)
+ * General naming rule is FROM2TO, where FROM and TO are abbreviations
+ * So p2cpx is Parent2CanvasPixel and i2cpx is Item2CanvasPixel
+ * I hope that this helps to keep track of what really happens
+ *
+ */
+
+static void
+eel_canvas_item_invoke_update (EelCanvasItem *item,
+                               double i2w_dx,
+                               double i2w_dy,
+                               int flags)
+{
+    int child_flags;
+
+    child_flags = flags;
+
+    /* apply object flags to child flags */
+    child_flags &= ~EEL_CANVAS_UPDATE_REQUESTED;
+
+    if (item->flags & EEL_CANVAS_ITEM_NEED_UPDATE)
+        child_flags |= EEL_CANVAS_UPDATE_REQUESTED;
+
+    if (item->flags & EEL_CANVAS_ITEM_NEED_DEEP_UPDATE)
+        child_flags |= EEL_CANVAS_UPDATE_DEEP;
+
+    if (child_flags & GCI_UPDATE_MASK)
+    {
+        if (EEL_CANVAS_ITEM_GET_CLASS (item)->update)
+            EEL_CANVAS_ITEM_GET_CLASS (item)->update (item, i2w_dx, i2w_dy, child_flags);
+    }
+
+    /* If this fail you probably forgot to chain up to
+     * EelCanvasItem::update from a derived class */
+    g_return_if_fail (!(item->flags & EEL_CANVAS_ITEM_NEED_UPDATE));
+}
+
+/*
+ * This routine invokes the point method of the item.
+ * The arguments x, y should be in the parent item local coordinates.
+ */
+
+static double
+eel_canvas_item_invoke_point (EelCanvasItem *item, double x, double y, int cx, int cy, EelCanvasItem **actual_item)
+{
+    /* Calculate x & y in item local coordinates */
+
+    if (EEL_CANVAS_ITEM_GET_CLASS (item)->point)
+        return EEL_CANVAS_ITEM_GET_CLASS (item)->point (item, x, y, cx, cy, actual_item);
+
+    return 1e18;
+}
+
+/**
+ * eel_canvas_item_set:
+ * @item: A canvas item.
+ * @first_arg_name: The list of object argument name/value pairs used to configure the item.
+ * @Varargs:
+ *
+ * Configures a canvas item.  The arguments in the item are set to the specified
+ * values, and the item is repainted as appropriate.
+ **/
+void
+eel_canvas_item_set (EelCanvasItem *item, const gchar *first_arg_name, ...)
+{
+    va_list args;
+
+    va_start (args, first_arg_name);
+    eel_canvas_item_set_valist (item, first_arg_name, args);
+    va_end (args);
+}
+
+/**
+ * eel_canvas_item_set_valist:
+ * @item: A canvas item.
+ * @first_arg_name: The name of the first argument used to configure the item.
+ * @args: The list of object argument name/value pairs used to configure the item.
+ *
+ * Configures a canvas item.  The arguments in the item are set to the specified
+ * values, and the item is repainted as appropriate.
+ **/
+void
+eel_canvas_item_set_valist (EelCanvasItem *item, const gchar *first_arg_name, va_list args)
+{
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    g_object_set_valist (G_OBJECT (item), first_arg_name, args);
+
+    item->canvas->need_repick = TRUE;
+}
+
+/**
+ * eel_canvas_item_move:
+ * @item: A canvas item.
+ * @dx: Horizontal offset.
+ * @dy: Vertical offset.
+ *
+ * Moves a canvas item by creating an affine transformation matrix for
+ * translation by using the specified values. This happens in item
+ * local coordinate system, so if you have nontrivial transform, it
+ * most probably does not do, what you want.
+ **/
+void
+eel_canvas_item_move (EelCanvasItem *item, double dx, double dy)
+{
+    g_return_if_fail (item != NULL);
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    if (!EEL_CANVAS_ITEM_GET_CLASS (item)->translate)
+    {
+        g_warning ("Item type %s does not implement translate method.\n",
+                   g_type_name (G_OBJECT_TYPE (item)));
+        return;
+    }
+
+    (* EEL_CANVAS_ITEM_GET_CLASS (item)->translate) (item, dx, dy);
+
+    if (item->flags & EEL_CANVAS_ITEM_MAPPED)
+        item->canvas->need_repick = TRUE;
+
+    if (!(item->flags & EEL_CANVAS_ITEM_NEED_DEEP_UPDATE))
+    {
+        item->flags |= EEL_CANVAS_ITEM_NEED_DEEP_UPDATE;
+        if (item->parent != NULL)
+            eel_canvas_item_request_update (item->parent);
+        else
+            eel_canvas_request_update (item->canvas);
+    }
+
+}
+
+static void
+eel_canvas_queue_resize (EelCanvas *canvas)
+{
+    if (gtk_widget_is_drawable (GTK_WIDGET (canvas)))
+            gtk_widget_queue_resize (GTK_WIDGET (canvas));
+}
+
+/* Convenience function to reorder items in a group's child list.  This puts the
+ * specified link after the "before" link. Returns TRUE if the list was changed.
+ */
+static gboolean
+put_item_after (GList *link, GList *before)
+{
+    EelCanvasGroup *parent;
+
+    if (link == before)
+        return FALSE;
+
+    parent = EEL_CANVAS_GROUP (EEL_CANVAS_ITEM (link->data)->parent);
+
+    if (before == NULL)
+    {
+        if (link == parent->item_list)
+            return FALSE;
+
+        link->prev->next = link->next;
+
+        if (link->next)
+            link->next->prev = link->prev;
+        else
+            parent->item_list_end = link->prev;
+
+        link->prev = before;
+        link->next = parent->item_list;
+        link->next->prev = link;
+        parent->item_list = link;
+    }
+    else
+    {
+        if ((link == parent->item_list_end) && (before == parent->item_list_end->prev))
+            return FALSE;
+
+        if (link->next)
+            link->next->prev = link->prev;
+
+        if (link->prev)
+            link->prev->next = link->next;
+        else
+        {
+            parent->item_list = link->next;
+            parent->item_list->prev = NULL;
+        }
+
+        link->prev = before;
+        link->next = before->next;
+
+        link->prev->next = link;
+
+        if (link->next)
+            link->next->prev = link;
+        else
+            parent->item_list_end = link;
+    }
+    return TRUE;
+}
+
+/**
+ * eel_canvas_item_raise:
+ * @item: A canvas item.
+ * @positions: Number of steps to raise the item.
+ *
+ * Raises the item in its parent's stack by the specified number of positions.
+ * If the number of positions is greater than the distance to the top of the
+ * stack, then the item is put at the top.
+ **/
+void
+eel_canvas_item_raise (EelCanvasItem *item, int positions)
+{
+    GList *link, *before;
+    EelCanvasGroup *parent;
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+    g_return_if_fail (positions >= 0);
+
+    if (!item->parent || positions == 0)
+        return;
+
+    parent = EEL_CANVAS_GROUP (item->parent);
+    link = g_list_find (parent->item_list, item);
+    g_assert (link != NULL);
+
+    for (before = link; positions && before; positions--)
+        before = before->next;
+
+    if (!before)
+        before = parent->item_list_end;
+
+    if (put_item_after (link, before))
+    {
+        redraw_and_repick_if_mapped (item);
+    }
+}
+
+/**
+ * eel_canvas_item_lower:
+ * @item: A canvas item.
+ * @positions: Number of steps to lower the item.
+ *
+ * Lowers the item in its parent's stack by the specified number of positions.
+ * If the number of positions is greater than the distance to the bottom of the
+ * stack, then the item is put at the bottom.
+ **/
+void
+eel_canvas_item_lower (EelCanvasItem *item, int positions)
+{
+    GList *link, *before;
+    EelCanvasGroup *parent;
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+    g_return_if_fail (positions >= 1);
+
+    if (!item->parent || positions == 0)
+        return;
+
+    parent = EEL_CANVAS_GROUP (item->parent);
+    link = g_list_find (parent->item_list, item);
+    g_assert (link != NULL);
+
+    if (link->prev)
+        for (before = link->prev; positions && before; positions--)
+            before = before->prev;
+    else
+        before = NULL;
+
+    if (put_item_after (link, before))
+    {
+        redraw_and_repick_if_mapped (item);
+    }
+}
+
+/**
+ * eel_canvas_item_raise_to_top:
+ * @item: A canvas item.
+ *
+ * Raises an item to the top of its parent's stack.
+ **/
+void
+eel_canvas_item_raise_to_top (EelCanvasItem *item)
+{
+    GList *link;
+    EelCanvasGroup *parent;
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    if (!item->parent)
+        return;
+
+    parent = EEL_CANVAS_GROUP (item->parent);
+    link = g_list_find (parent->item_list, item);
+    g_assert (link != NULL);
+
+    if (put_item_after (link, parent->item_list_end))
+    {
+        redraw_and_repick_if_mapped (item);
+    }
+}
+
+/**
+ * eel_canvas_item_lower_to_bottom:
+ * @item: A canvas item.
+ *
+ * Lowers an item to the bottom of its parent's stack.
+ **/
+void
+eel_canvas_item_lower_to_bottom (EelCanvasItem *item)
+{
+    GList *link;
+    EelCanvasGroup *parent;
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    if (!item->parent)
+        return;
+
+    parent = EEL_CANVAS_GROUP (item->parent);
+    link = g_list_find (parent->item_list, item);
+    g_assert (link != NULL);
+
+    if (put_item_after (link, NULL))
+    {
+        redraw_and_repick_if_mapped (item);
+    }
+}
+
+/**
+ * eel_canvas_item_send_behind:
+ * @item: A canvas item.
+ * @behind_item: The canvas item to put item behind, or NULL
+ *
+ * Moves item to a in the position in the stacking order so that
+ * it is placed immediately below behind_item, or at the top if
+ * behind_item is NULL.
+ **/
+void
+eel_canvas_item_send_behind (EelCanvasItem *item,
+                             EelCanvasItem *behind_item)
+{
+    GList *item_list;
+    int item_position, behind_position;
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    if (behind_item == NULL)
+    {
+        eel_canvas_item_raise_to_top (item);
+        return;
+    }
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (behind_item));
+    g_return_if_fail (item->parent == behind_item->parent);
+
+    item_list = EEL_CANVAS_GROUP (item->parent)->item_list;
+
+    item_position = g_list_index (item_list, item);
+    g_assert (item_position != -1);
+    behind_position = g_list_index (item_list, behind_item);
+    g_assert (behind_position != -1);
+    g_assert (item_position != behind_position);
+
+    if (item_position == behind_position - 1)
+    {
+        return;
+    }
+
+    if (item_position < behind_position)
+    {
+        eel_canvas_item_raise (item, (behind_position - 1) - item_position);
+    }
+    else
+    {
+        eel_canvas_item_lower (item, item_position - behind_position);
+    }
+}
+
+/**
+ * eel_canvas_item_show:
+ * @item: A canvas item.
+ *
+ * Shows a canvas item.  If the item was already shown, then no action is taken.
+ **/
+void
+eel_canvas_item_show (EelCanvasItem *item)
+{
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    if (!(item->flags & EEL_CANVAS_ITEM_VISIBLE))
+    {
+        item->flags |= EEL_CANVAS_ITEM_VISIBLE;
+
+        if (!(item->flags & EEL_CANVAS_ITEM_REALIZED))
+            (* EEL_CANVAS_ITEM_GET_CLASS (item)->realize) (item);
+
+        if (item->parent != NULL)
+        {
+            if (!(item->flags & EEL_CANVAS_ITEM_MAPPED) &&
+                    item->parent->flags & EEL_CANVAS_ITEM_MAPPED)
+                (* EEL_CANVAS_ITEM_GET_CLASS (item)->map) (item);
+        }
+        else
+        {
+            if (!(item->flags & EEL_CANVAS_ITEM_MAPPED) &&
+                    gtk_widget_get_mapped (GTK_WIDGET (item->canvas)))
+                (* EEL_CANVAS_ITEM_GET_CLASS (item)->map) (item);
+        }
+
+        redraw_and_repick_if_mapped (item);
+        eel_canvas_queue_resize (item->canvas);
+    }
+}
+
+/**
+ * eel_canvas_item_hide:
+ * @item: A canvas item.
+ *
+ * Hides a canvas item.  If the item was already hidden, then no action is
+ * taken.
+ **/
+void
+eel_canvas_item_hide (EelCanvasItem *item)
+{
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    if (item->flags & EEL_CANVAS_ITEM_VISIBLE)
+    {
+        item->flags &= ~EEL_CANVAS_ITEM_VISIBLE;
+
+        redraw_and_repick_if_mapped (item);
+
+        if (item->flags & EEL_CANVAS_ITEM_MAPPED)
+            (* EEL_CANVAS_ITEM_GET_CLASS (item)->unmap) (item);
+
+        eel_canvas_queue_resize (item->canvas);
+
+        /* No need to unrealize when we just want to hide */
+    }
+}
+
+/**
+ * eel_canvas_item_grab:
+ * @item: A canvas item.
+ * @event_mask: Mask of events that will be sent to this item.
+ * @cursor: If non-NULL, the cursor that will be used while the grab is active.
+ * @event: The event, triggering the grab, if any.  GTK4: unused, kept for
+ *         source compatibility.
+ *
+ * Specifies that all events that match the specified event mask should be
+ * sent to the specified item.
+ *
+ * GTK4 note: there is no Gdk seat grab anymore, so this only performs a
+ * logical grab inside the canvas: while the grab is active, pointer events
+ * that would have gone to other items are routed to the grabbed item.
+ *
+ * Return value: TRUE on success, FALSE if another item already holds a grab
+ * or the item is not mapped.
+ **/
+gboolean
+eel_canvas_item_grab (EelCanvasItem *item,
+                      EelCanvasEventMask event_mask,
+                      GdkCursor *cursor,
+                      const GdkEvent *event)
+{
+    g_return_val_if_fail (EEL_IS_CANVAS_ITEM (item), FALSE);
+    g_return_val_if_fail (gtk_widget_get_mapped (GTK_WIDGET (item->canvas)),
+                          FALSE);
+
+    if (item->canvas->grabbed_item)
+        return FALSE;
+
+    if (!(item->flags & EEL_CANVAS_ITEM_MAPPED))
+        return FALSE;
+
+    /* GTK4 TODO: a real pointer grab across widgets is not possible; apply
+     * the cursor to the canvas widget as a best-effort approximation. */
+    if (cursor != NULL)
+        gtk_widget_set_cursor (GTK_WIDGET (item->canvas), cursor);
+
+    item->canvas->grabbed_item = item;
+    item->canvas->grabbed_event_mask = event_mask;
+    item->canvas->current_item = item; /* So that events go to the grabbed item */
+
+    return TRUE;
+}
+
+/**
+ * eel_canvas_item_ungrab:
+ * @item: A canvas item that holds a grab.
+ *
+ * Ungrabs the item, which must have been grabbed in the canvas.
+ **/
+void
+eel_canvas_item_ungrab (EelCanvasItem *item)
+{
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    if (item->canvas->grabbed_item != item)
+        return;
+
+    item->canvas->grabbed_item = NULL;
+    gtk_widget_set_cursor (GTK_WIDGET (item->canvas), NULL);
+}
+
+/**
+ * eel_canvas_item_w2i:
+ * @item: A canvas item.
+ * @x: X coordinate to convert (input/output value).
+ * @y: Y coordinate to convert (input/output value).
+ *
+ * Converts a coordinate pair from world coordinates to item-relative
+ * coordinates.
+ **/
+void
+eel_canvas_item_w2i (EelCanvasItem *item, double *x, double *y)
+{
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+    g_return_if_fail (x != NULL);
+    g_return_if_fail (y != NULL);
+
+    item = item->parent;
+    while (item)
+    {
+        if (EEL_IS_CANVAS_GROUP (item))
+        {
+            *x -= EEL_CANVAS_GROUP (item)->xpos;
+            *y -= EEL_CANVAS_GROUP (item)->ypos;
+        }
+
+        item = item->parent;
+    }
+}
+
+/**
+ * eel_canvas_item_i2w:
+ * @item: A canvas item.
+ * @x: X coordinate to convert (input/output value).
+ * @y: Y coordinate to convert (input/output value).
+ *
+ * Converts a coordinate pair from item-relative coordinates to world
+ * coordinates.
+ **/
+void
+eel_canvas_item_i2w (EelCanvasItem *item, double *x, double *y)
+{
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+    g_return_if_fail (x != NULL);
+    g_return_if_fail (y != NULL);
+
+    item = item->parent;
+    while (item)
+    {
+        if (EEL_IS_CANVAS_GROUP (item))
+        {
+            *x += EEL_CANVAS_GROUP (item)->xpos;
+            *y += EEL_CANVAS_GROUP (item)->ypos;
+        }
+
+        item = item->parent;
+    }
+}
+
+/* Returns whether the item is an inferior of or is equal to the parent. */
+static int
+is_descendant (EelCanvasItem *item, EelCanvasItem *parent)
+{
+    for (; item; item = item->parent)
+        if (item == parent)
+            return TRUE;
+
+    return FALSE;
+}
+
+/**
+ * eel_canvas_item_reparent:
+ * @item: A canvas item.
+ * @new_group: A canvas group.
+ *
+ * Changes the parent of the specified item to be the new group.  The item keeps
+ * its group-relative coordinates as for its old parent, so the item may change
+ * its absolute position within the canvas.
+ **/
+void
+eel_canvas_item_reparent (EelCanvasItem *item, EelCanvasGroup *new_group)
+{
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+    g_return_if_fail (EEL_IS_CANVAS_GROUP (new_group));
+
+    /* Both items need to be in the same canvas */
+    g_return_if_fail (item->canvas == EEL_CANVAS_ITEM (new_group)->canvas);
+
+    /* The group cannot be an inferior of the item or be the item itself --
+     * this also takes care of the case where the item is the root item of
+     * the canvas.  */
+    g_return_if_fail (!is_descendant (EEL_CANVAS_ITEM (new_group), item));
+
+    /* Everything is ok, now actually reparent the item */
+
+    g_object_ref (G_OBJECT (item)); /* protect it from the unref in group_remove */
+
+    eel_canvas_item_request_redraw (item);
+
+    group_remove (EEL_CANVAS_GROUP (item->parent), item);
+    item->parent = EEL_CANVAS_ITEM (new_group);
+    /* item->canvas is unchanged.  */
+    group_add (new_group, item);
+
+    /* Redraw and repick */
+
+    redraw_and_repick_if_mapped (item);
+
+    g_object_unref (G_OBJECT (item));
+}
+
+/**
+ * eel_canvas_item_grab_focus:
+ * @item: A canvas item.
+ *
+ * Makes the specified item take the keyboard focus, so all keyboard events will
+ * be sent to it.  If the canvas widget itself did not have the focus, it grabs
+ * it as well.
+ **/
+void
+eel_canvas_item_grab_focus (EelCanvasItem *item)
+{
+    EelCanvasItem *focused_item;
+    EelCanvasEvent ev;
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+    g_return_if_fail (gtk_widget_get_can_focus (GTK_WIDGET (item->canvas)));
+
+    focused_item = item->canvas->focused_item;
+
+    memset (&ev, 0, sizeof (ev));
+    ev.type = GDK_FOCUS_CHANGE;
+    ev.focus_in = FALSE;
+    ev.gdk_event = NULL;
+
+    if (focused_item)
+        emit_event (item->canvas, &ev);
+
+    item->canvas->focused_item = item;
+    gtk_widget_grab_focus (GTK_WIDGET (item->canvas));
+
+    ev.focus_in = TRUE;
+    if (focused_item)
+        emit_event (item->canvas, &ev);
+}
+
+/**
+ * eel_canvas_item_get_bounds:
+ * @item: A canvas item.
+ * @x1: Leftmost edge of the bounding box (return value).
+ * @y1: Upper edge of the bounding box (return value).
+ * @x2: Rightmost edge of the bounding box (return value).
+ * @y2: Lower edge of the bounding box (return value).
+ *
+ * Queries the bounding box of a canvas item.  The bounds are returned in the
+ * coordinate system of the item's parent.
+ **/
+void
+eel_canvas_item_get_bounds (EelCanvasItem *item, double *x1, double *y1, double *x2, double *y2)
+{
+    double tx1, ty1, tx2, ty2;
+
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    tx1 = ty1 = tx2 = ty2 = 0.0;
+
+    /* Get the item's bounds in its coordinate system */
+
+    if (EEL_CANVAS_ITEM_GET_CLASS (item)->bounds)
+        (* EEL_CANVAS_ITEM_GET_CLASS (item)->bounds) (item, &tx1, &ty1, &tx2, &ty2);
+
+    /* Return the values */
+
+    if (x1)
+        *x1 = tx1;
+
+    if (y1)
+        *y1 = ty1;
+
+    if (x2)
+        *x2 = tx2;
+
+    if (y2)
+        *y2 = ty2;
+}
+
+/**
+ * eel_canvas_item_request_update
+ * @item: A canvas item.
+ *
+ * To be used only by item implementations.  Requests that the canvas queue an
+ * update for the specified item.
+ **/
+void
+eel_canvas_item_request_update (EelCanvasItem *item)
+{
+    if (NULL == item->canvas)
+        return;
+
+    g_return_if_fail (!item->canvas->doing_update);
+
+    if (item->flags & EEL_CANVAS_ITEM_NEED_UPDATE)
+        return;
+
+    item->flags |= EEL_CANVAS_ITEM_NEED_UPDATE;
+
+    if (item->parent != NULL)
+    {
+        /* Recurse up the tree */
+        eel_canvas_item_request_update (item->parent);
+    }
+    else
+    {
+        /* Have reached the top of the tree, make sure the update call gets scheduled. */
+        eel_canvas_request_update (item->canvas);
+    }
+}
+
+/**
+ * eel_canvas_item_request_update
+ * @item: A canvas item.
+ *
+ * Convenience function that informs a canvas that the specified item needs
+ * to be repainted. To be used by item implementations
+ **/
+void
+eel_canvas_item_request_redraw (EelCanvasItem *item)
+{
+    if (item->flags & EEL_CANVAS_ITEM_MAPPED)
+        eel_canvas_request_redraw (item->canvas,
+                                   item->x1, item->y1,
+                                   item->x2 + 1, item->y2 + 1);
+}
+
+/*** EelCanvasGroup ***/
+
+enum
+{
+    GROUP_PROP_0,
+    GROUP_PROP_X,
+    GROUP_PROP_Y
+};
+
+static void eel_canvas_group_class_init  (EelCanvasGroupClass *klass);
+static void eel_canvas_group_init        (EelCanvasGroup      *group);
+static void eel_canvas_group_set_property(GObject               *object,
+        guint                  param_id,
+        const GValue          *value,
+        GParamSpec            *pspec);
+static void eel_canvas_group_get_property(GObject               *object,
+        guint                  param_id,
+        GValue                *value,
+        GParamSpec            *pspec);
+
+static void eel_canvas_group_destroy     (EelCanvasItem         *object);
+
+static void   eel_canvas_group_update      (EelCanvasItem *item,
+        double           i2w_dx,
+        double           i2w_dy,
+        int              flags);
+static void   eel_canvas_group_unrealize   (EelCanvasItem *item);
+static void   eel_canvas_group_map         (EelCanvasItem *item);
+static void   eel_canvas_group_unmap       (EelCanvasItem *item);
+static void   eel_canvas_group_draw        (EelCanvasItem  *item,
+                                            cairo_t        *cr,
+                                            cairo_region_t *region);
+static double eel_canvas_group_point       (EelCanvasItem *item, double x, double y,
+        int cx, int cy,
+        EelCanvasItem **actual_item);
+static void   eel_canvas_group_translate   (EelCanvasItem *item, double dx, double dy);
+static void   eel_canvas_group_bounds      (EelCanvasItem *item, double *x1, double *y1,
+        double *x2, double *y2);
+
+static EelCanvasItemClass *group_parent_class;
+
+/**
+ * eel_canvas_group_get_type:
+ *
+ * Registers the &EelCanvasGroup class if necessary, and returns the type ID
+ * associated to it.
+ *
+ * Return value:  The type ID of the &EelCanvasGroup class.
+ **/
+GType
+eel_canvas_group_get_type (void)
+{
+    static GType group_type = 0;
+
+    if (!group_type)
+    {
+        static const GTypeInfo group_info =
+        {
+            sizeof (EelCanvasGroupClass),
+            (GBaseInitFunc) NULL,
+            (GBaseFinalizeFunc) NULL,
+            (GClassInitFunc) eel_canvas_group_class_init,
+            NULL,           /* class_finalize */
+            NULL,           /* class_data */
+            sizeof (EelCanvasGroup),
+            0,              /* n_preallocs */
+            (GInstanceInitFunc) eel_canvas_group_init,
+            NULL            /* value_table */
+        };
+
+        group_type = g_type_register_static (eel_canvas_item_get_type (),
+                                             "EelCanvasGroup",
+                                             &group_info,
+                                             0);
+    }
+
+    return group_type;
+}
+
+/* Class initialization function for EelCanvasGroupClass */
+static void
+eel_canvas_group_class_init (EelCanvasGroupClass *klass)
+{
+    GObjectClass *gobject_class;
+    EelCanvasItemClass *item_class;
+
+    gobject_class = (GObjectClass *) klass;
+    item_class = (EelCanvasItemClass *) klass;
+
+    group_parent_class = g_type_class_peek_parent (klass);
+
+    gobject_class->set_property = eel_canvas_group_set_property;
+    gobject_class->get_property = eel_canvas_group_get_property;
+
+    g_object_class_install_property
+    (gobject_class, GROUP_PROP_X,
+     g_param_spec_double ("x",
+                          _("X"),
+                          _("X"),
+                          -G_MAXDOUBLE, G_MAXDOUBLE, 0.0,
+                          G_PARAM_READWRITE));
+    g_object_class_install_property
+    (gobject_class, GROUP_PROP_Y,
+     g_param_spec_double ("y",
+                          _("Y"),
+                          _("Y"),
+                          -G_MAXDOUBLE, G_MAXDOUBLE, 0.0,
+                          G_PARAM_READWRITE));
+
+    item_class->destroy = eel_canvas_group_destroy;
+    item_class->update = eel_canvas_group_update;
+    item_class->unrealize = eel_canvas_group_unrealize;
+    item_class->map = eel_canvas_group_map;
+    item_class->unmap = eel_canvas_group_unmap;
+    item_class->draw = eel_canvas_group_draw;
+    item_class->point = eel_canvas_group_point;
+    item_class->translate = eel_canvas_group_translate;
+    item_class->bounds = eel_canvas_group_bounds;
+}
+
+/* Object initialization function for EelCanvasGroup */
+static void
+eel_canvas_group_init (EelCanvasGroup *group)
+{
+    group->xpos = 0.0;
+    group->ypos = 0.0;
+}
+
+/* Set_property handler for canvas groups */
+static void
+eel_canvas_group_set_property (GObject *gobject, guint param_id,
+                               const GValue *value, GParamSpec *pspec)
+{
+    EelCanvasItem *item;
+    EelCanvasGroup *group;
+    double old;
+    gboolean moved;
+
+    g_return_if_fail (EEL_IS_CANVAS_GROUP (gobject));
+
+    item = EEL_CANVAS_ITEM (gobject);
+    group = EEL_CANVAS_GROUP (gobject);
+
+    moved = FALSE;
+    switch (param_id)
+    {
+    case GROUP_PROP_X:
+        old = group->xpos;
+        group->xpos = g_value_get_double (value);
+        if (old != group->xpos)
+            moved = TRUE;
+        break;
+
+    case GROUP_PROP_Y:
+        old = group->ypos;
+        group->ypos = g_value_get_double (value);
+        if (old != group->ypos)
+            moved = TRUE;
+        break;
+
+    default:
+        G_OBJECT_WARN_INVALID_PROPERTY_ID (gobject, param_id, pspec);
+        break;
+    }
+
+    if (moved)
+    {
+        item->flags |= EEL_CANVAS_ITEM_NEED_DEEP_UPDATE;
+        if (item->parent != NULL)
+            eel_canvas_item_request_update (item->parent);
+        else
+            eel_canvas_request_update (item->canvas);
+    }
+}
+
+/* Get_property handler for canvas groups */
+static void
+eel_canvas_group_get_property (GObject *gobject, guint param_id,
+                               GValue *value, GParamSpec *pspec)
+{
+    EelCanvasGroup *group;
+
+    g_return_if_fail (EEL_IS_CANVAS_GROUP (gobject));
+
+    group = EEL_CANVAS_GROUP (gobject);
+
+    switch (param_id)
+    {
+    case GROUP_PROP_X:
+        g_value_set_double (value, group->xpos);
+        break;
+
+    case GROUP_PROP_Y:
+        g_value_set_double (value, group->ypos);
+        break;
+
+    default:
+        G_OBJECT_WARN_INVALID_PROPERTY_ID (gobject, param_id, pspec);
+        break;
+    }
+}
+
+/* Destroy handler for canvas groups */
+static void
+eel_canvas_group_destroy (EelCanvasItem *object)
+{
+    EelCanvasGroup *group;
+    GList *list;
+    EelCanvasItem *child = NULL;
+
+    g_return_if_fail (EEL_IS_CANVAS_GROUP (object));
+
+    group = EEL_CANVAS_GROUP (object);
+
+    list = group->item_list;
+    while (list)
+    {
+        child = list->data;
+        list = list->next;
+
+        eel_canvas_item_destroy (child);
+    }
+
+    if (EEL_CANVAS_ITEM_CLASS (group_parent_class)->destroy)
+        (* EEL_CANVAS_ITEM_CLASS (group_parent_class)->destroy) (object);
+}
+
+/* Update handler for canvas groups */
+static void
+eel_canvas_group_update (EelCanvasItem *item, double i2w_dx, double i2w_dy, int flags)
+{
+    EelCanvasGroup *group;
+    GList *list;
+    EelCanvasItem *i;
+    double bbox_x0, bbox_y0, bbox_x1, bbox_y1;
+    gboolean first = TRUE;
+
+    group = EEL_CANVAS_GROUP (item);
+
+    (* group_parent_class->update) (item, i2w_dx, i2w_dy, flags);
+
+    bbox_x0 = 0;
+    bbox_y0 = 0;
+    bbox_x1 = 0;
+    bbox_y1 = 0;
+
+    for (list = group->item_list; list; list = list->next)
+    {
+        i = list->data;
+
+        eel_canvas_item_invoke_update (i, i2w_dx + group->xpos, i2w_dy + group->ypos, flags);
+
+        if (first)
+        {
+            first = FALSE;
+            bbox_x0 = i->x1;
+            bbox_y0 = i->y1;
+            bbox_x1 = i->x2;
+            bbox_y1 = i->y2;
+        }
+        else
+        {
+            bbox_x0 = MIN (bbox_x0, i->x1);
+            bbox_y0 = MIN (bbox_y0, i->y1);
+            bbox_x1 = MAX (bbox_x1, i->x2);
+            bbox_y1 = MAX (bbox_y1, i->y2);
+        }
+    }
+    item->x1 = bbox_x0;
+    item->y1 = bbox_y0;
+    item->x2 = bbox_x1;
+    item->y2 = bbox_y1;
+}
+
+/* Unrealize handler for canvas groups */
+static void
+eel_canvas_group_unrealize (EelCanvasItem *item)
+{
+    EelCanvasGroup *group;
+    GList *list;
+    EelCanvasItem *i = NULL;
+
+    group = EEL_CANVAS_GROUP (item);
+
+    /* Unmap group before children to avoid flash */
+    if (item->flags & EEL_CANVAS_ITEM_MAPPED)
+        (* EEL_CANVAS_ITEM_GET_CLASS (item)->unmap) (item);
+
+    for (list = group->item_list; list; list = list->next)
+    {
+        i = list->data;
+
+        if (i->flags & EEL_CANVAS_ITEM_REALIZED)
+            (* EEL_CANVAS_ITEM_GET_CLASS (i)->unrealize) (i);
+    }
+
+    (* group_parent_class->unrealize) (item);
+}
+
+/* Map handler for canvas groups */
+static void
+eel_canvas_group_map (EelCanvasItem *item)
+{
+    EelCanvasGroup *group;
+    GList *list;
+    EelCanvasItem *i = NULL;
+
+    group = EEL_CANVAS_GROUP (item);
+
+    for (list = group->item_list; list; list = list->next)
+    {
+        i = list->data;
+
+        if (i->flags & EEL_CANVAS_ITEM_VISIBLE &&
+                !(i->flags & EEL_CANVAS_ITEM_MAPPED))
+        {
+            if (!(i->flags & EEL_CANVAS_ITEM_REALIZED))
+                (* EEL_CANVAS_ITEM_GET_CLASS (i)->realize) (i);
+
+            (* EEL_CANVAS_ITEM_GET_CLASS (i)->map) (i);
+        }
+    }
+
+    (* group_parent_class->map) (item);
+}
+
+/* Unmap handler for canvas groups */
+static void
+eel_canvas_group_unmap (EelCanvasItem *item)
+{
+    EelCanvasGroup *group;
+    GList *list;
+    EelCanvasItem *i = NULL;
+
+    group = EEL_CANVAS_GROUP (item);
+
+    for (list = group->item_list; list; list = list->next)
+    {
+        i = list->data;
+
+        if (i->flags & EEL_CANVAS_ITEM_MAPPED)
+            (* EEL_CANVAS_ITEM_GET_CLASS (i)->unmap) (i);
+    }
+
+    (* group_parent_class->unmap) (item);
+}
+
+/* Draw handler for canvas groups */
+static void
+eel_canvas_group_draw (EelCanvasItem  *item,
+                       cairo_t        *cr,
+                       cairo_region_t *region)
+{
+    EelCanvasGroup *group;
+    GList *list;
+    EelCanvasItem *child = NULL;
+
+    group = EEL_CANVAS_GROUP (item);
+
+    for (list = group->item_list; list; list = list->next)
+    {
+        child = list->data;
+
+        if ((child->flags & EEL_CANVAS_ITEM_MAPPED) &&
+                (EEL_CANVAS_ITEM_GET_CLASS (child)->draw))
+        {
+            GdkRectangle child_rect;
+
+            child_rect.x = child->x1;
+            child_rect.y = child->y1;
+            child_rect.width = child->x2 - child->x1 + 1;
+            child_rect.height = child->y2 - child->y1 + 1;
+
+            if (cairo_region_contains_rectangle (region, &child_rect) != CAIRO_REGION_OVERLAP_OUT)
+                EEL_CANVAS_ITEM_GET_CLASS (child)->draw (child, cr, region);
+        }
+    }
+}
+
+/* Point handler for canvas groups */
+static double
+eel_canvas_group_point (EelCanvasItem *item, double x, double y, int cx, int cy,
+                        EelCanvasItem **actual_item)
+{
+    int x1, y1, x2, y2;
+    double gx, gy;
+    double dist, best;
+    int has_point;
+    EelCanvasGroup *group;
+    GList *list;
+    EelCanvasItem *point_item;
+    EelCanvasItem *child = NULL;
+
+    group = EEL_CANVAS_GROUP (item);
+
+    x1 = cx - item->canvas->close_enough;
+    y1 = cy - item->canvas->close_enough;
+    x2 = cx + item->canvas->close_enough;
+    y2 = cy + item->canvas->close_enough;
+
+    best = 0.0;
+    *actual_item = NULL;
+
+    gx = x - group->xpos;
+    gy = y - group->ypos;
+
+    dist = 0.0; /* keep gcc happy */
+
+    for (list = group->item_list; list; list = list->next)
+    {
+        child = list->data;
+
+        if ((child->x1 > x2) || (child->y1 > y2) || (child->x2 < x1) || (child->y2 < y1))
+            continue;
+
+        point_item = NULL; /* cater for incomplete item implementations */
+
+        if ((child->flags & EEL_CANVAS_ITEM_MAPPED)
+                && EEL_CANVAS_ITEM_GET_CLASS (child)->point)
+        {
+            dist = eel_canvas_item_invoke_point (child, gx, gy, cx, cy, &point_item);
+            has_point = TRUE;
+        }
+        else
+            has_point = FALSE;
+
+        if (has_point
+                && point_item
+                && ((int) (dist * item->canvas->pixels_per_unit + 0.5)
+                    <= item->canvas->close_enough))
+        {
+            best = dist;
+            *actual_item = point_item;
+        }
+    }
+
+    return best;
+}
+
+void
+eel_canvas_group_translate (EelCanvasItem *item, double dx, double dy)
+{
+    EelCanvasGroup *group;
+
+    group = EEL_CANVAS_GROUP (item);
+
+    group->xpos += dx;
+    group->ypos += dy;
+}
+
+/* Bounds handler for canvas groups */
+static void
+eel_canvas_group_bounds (EelCanvasItem *item, double *x1, double *y1, double *x2, double *y2)
+{
+    EelCanvasGroup *group;
+    EelCanvasItem *child;
+    GList *list;
+    double tx1, ty1, tx2, ty2;
+    double minx, miny, maxx, maxy;
+    int set;
+
+    group = EEL_CANVAS_GROUP (item);
+
+    /* Get the bounds of the first visible item */
+
+    child = NULL; /* Unnecessary but eliminates a warning. */
+
+    set = FALSE;
+
+    for (list = group->item_list; list; list = list->next)
+    {
+        child = list->data;
+
+        if (child->flags & EEL_CANVAS_ITEM_MAPPED)
+        {
+            set = TRUE;
+            eel_canvas_item_get_bounds (child, &minx, &miny, &maxx, &maxy);
+            break;
+        }
+    }
+
+    /* If there were no visible items, return an empty bounding box */
+
+    if (!set)
+    {
+        *x1 = *y1 = *x2 = *y2 = 0.0;
+        return;
+    }
+
+    /* Now we can grow the bounds using the rest of the items */
+
+    list = list->next;
+
+    for (; list; list = list->next)
+    {
+        child = list->data;
+
+        if (!(child->flags & EEL_CANVAS_ITEM_MAPPED))
+            continue;
+
+        eel_canvas_item_get_bounds (child, &tx1, &ty1, &tx2, &ty2);
+
+        if (tx1 < minx)
+            minx = tx1;
+
+        if (ty1 < miny)
+            miny = ty1;
+
+        if (tx2 > maxx)
+            maxx = tx2;
+
+        if (ty2 > maxy)
+            maxy = ty2;
+    }
+
+    /* Make the bounds be relative to our parent's coordinate system */
+
+    if (item->parent)
+    {
+        minx += group->xpos;
+        miny += group->ypos;
+        maxx += group->xpos;
+        maxy += group->ypos;
+    }
+
+    *x1 = minx;
+    *y1 = miny;
+    *x2 = maxx;
+    *y2 = maxy;
+}
+
+/* Adds an item to a group */
+static void
+group_add (EelCanvasGroup *group, EelCanvasItem *item)
+{
+    g_object_ref_sink (item);
+
+    if (!group->item_list)
+    {
+        group->item_list = g_list_append (group->item_list, item);
+        group->item_list_end = group->item_list;
+    }
+    else
+        group->item_list_end = g_list_append (group->item_list_end, item)->next;
+
+    if (item->flags & EEL_CANVAS_ITEM_VISIBLE &&
+            group->item.flags & EEL_CANVAS_ITEM_MAPPED)
+    {
+        if (!(item->flags & EEL_CANVAS_ITEM_REALIZED))
+            (* EEL_CANVAS_ITEM_GET_CLASS (item)->realize) (item);
+
+        if (!(item->flags & EEL_CANVAS_ITEM_MAPPED))
+            (* EEL_CANVAS_ITEM_GET_CLASS (item)->map) (item);
+    }
+
+    if (item->flags & EEL_CANVAS_ITEM_VISIBLE)
+            eel_canvas_queue_resize (EEL_CANVAS_ITEM (group)->canvas);
+}
+
+/* Removes an item from a group */
+static void
+group_remove (EelCanvasGroup *group, EelCanvasItem *item)
+{
+    GList *children;
+
+    g_return_if_fail (EEL_IS_CANVAS_GROUP (group));
+    g_return_if_fail (EEL_IS_CANVAS_ITEM (item));
+
+    for (children = group->item_list; children; children = children->next)
+        if (children->data == item)
+        {
+            if (item->flags & EEL_CANVAS_ITEM_MAPPED) {
+                (* EEL_CANVAS_ITEM_GET_CLASS (item)->unmap) (item);
+            }
+
+            if (item->flags & EEL_CANVAS_ITEM_REALIZED)
+                (* EEL_CANVAS_ITEM_GET_CLASS (item)->unrealize) (item);
+
+            if (item->flags & EEL_CANVAS_ITEM_VISIBLE)
+                    eel_canvas_queue_resize (item->canvas);
+
+            /* Unparent the child */
+
+            item->parent = NULL;
+            /* item->canvas = NULL; */
+            g_object_unref (G_OBJECT (item));
+
+            /* Remove it from the list */
+
+            if (children == group->item_list_end)
+                group->item_list_end = children->prev;
+
+            group->item_list = g_list_remove_link (group->item_list, children);
+            g_list_free (children);
+            break;
+        }
+}
+
+/*** EelCanvas ***/
+
+enum
+{
+    DRAW_BACKGROUND,
+    LAST_SIGNAL
+};
+
+static void eel_canvas_class_init          (EelCanvasClass *klass);
+static void eel_canvas_init                (EelCanvas      *canvas);
+static void eel_canvas_dispose             (GObject         *object);
+static void eel_canvas_map                 (GtkWidget        *widget);
+static void eel_canvas_unmap               (GtkWidget        *widget);
+static void eel_canvas_realize             (GtkWidget        *widget);
+static void eel_canvas_unrealize           (GtkWidget        *widget);
+static void eel_canvas_measure             (GtkWidget        *widget,
+        GtkOrientation    orientation,
+        int               for_size,
+        int              *minimum,
+        int              *natural,
+        int              *minimum_baseline,
+        int              *natural_baseline);
+static void eel_canvas_size_allocate       (GtkWidget        *widget,
+        int               width,
+        int               height,
+        int               baseline);
+static void eel_canvas_snapshot            (GtkWidget        *widget,
+                                            GtkSnapshot     *snapshot);
+static gboolean eel_canvas_scrollable_get_border (GtkScrollable *scrollable,
+                                                  GtkBorder     *border);
+static void eel_canvas_scrollable_iface_init (GtkScrollableInterface *iface);
+static gboolean eel_canvas_motion_enter    (GtkEventControllerMotion *controller,
+                                             gdouble x, gdouble y,
+                                             gpointer user_data);
+static gboolean eel_canvas_motion_leave    (GtkEventControllerMotion *controller,
+                                             gdouble x, gdouble y,
+                                             gpointer user_data);
+static gboolean eel_canvas_motion_notify   (GtkEventControllerMotion *controller,
+                                             gdouble x, gdouble y,
+                                             gpointer user_data);
+static void eel_canvas_button_pressed      (GtkGestureClick *gesture,
+                                             guint n_press, gdouble x, gdouble y,
+                                             gpointer user_data);
+static void eel_canvas_button_released     (GtkGestureClick *gesture,
+                                             guint n_press, gdouble x, gdouble y,
+                                             gpointer user_data);
+static gboolean eel_canvas_key_pressed     (GtkEventControllerKey *controller,
+                                             guint keyval, guint keycode,
+                                             GdkModifierType state,
+                                             gpointer user_data);
+static gboolean eel_canvas_key_released    (GtkEventControllerKey *controller,
+                                             guint keyval, guint keycode,
+                                             GdkModifierType state,
+                                             gpointer user_data);
+static void eel_canvas_focus_in_cb         (GtkEventControllerFocus *controller,
+                                             gpointer user_data);
+static void eel_canvas_focus_out_cb        (GtkEventControllerFocus *controller,
+                                             gpointer user_data);
+static void eel_canvas_request_update_real (EelCanvas      *canvas);
+static void eel_canvas_draw_background     (EelCanvas      *canvas,
+                                            cairo_t        *cr);
+
+static GtkWidgetClass *canvas_parent_class;
+
+static guint canvas_signals[LAST_SIGNAL] = { 0 };
+
+/**
+ * eel_canvas_get_type:
+ *
+ * Registers the &EelCanvas class if necessary, and returns the type ID
+ * associated to it.
+ *
+ * Return value:  The type ID of the &EelCanvas class.
+ **/
+GType
+eel_canvas_get_type (void)
+{
+    static GType canvas_type = 0;
+
+    if (!canvas_type)
+    {
+        static const GTypeInfo canvas_info =
+        {
+            sizeof (EelCanvasClass),
+            (GBaseInitFunc) NULL,
+            (GBaseFinalizeFunc) NULL,
+            (GClassInitFunc) eel_canvas_class_init,
+            NULL,           /* class_finalize */
+            NULL,           /* class_data */
+            sizeof (EelCanvas),
+            0,              /* n_preallocs */
+            (GInstanceInitFunc) eel_canvas_init,
+            NULL            /* value_table */
+        };
+
+        canvas_type = g_type_register_static (GTK_TYPE_WIDGET,
+                                              "EelCanvas",
+                                              &canvas_info,
+                                              0);
+
+        {
+            static const GInterfaceInfo scrollable_info =
+            {
+                (GInterfaceInitFunc) eel_canvas_scrollable_iface_init,
+                NULL,           /* interface_finalize */
+                NULL            /* interface_data */
+            };
+
+            g_type_add_interface_static (canvas_type,
+                                         GTK_TYPE_SCROLLABLE,
+                                         &scrollable_info);
+        }
+    }
+
+    return canvas_type;
+}
+
+/* GtkScrollable property ids (installed in class_init) */
+enum
+{
+    CANVAS_PROP_HADJUSTMENT = 1,
+    CANVAS_PROP_VADJUSTMENT,
+    CANVAS_PROP_HSCROLL_POLICY,
+    CANVAS_PROP_VSCROLL_POLICY
+};
+
+static void
+eel_canvas_get_property (GObject    *object,
+                         guint       prop_id,
+                         GValue     *value,
+                         GParamSpec *pspec)
+{
+    EelCanvas *canvas = EEL_CANVAS (object);
+
+    switch (prop_id)
+    {
+    case CANVAS_PROP_HADJUSTMENT:
+        g_value_set_object (value, canvas->hadjustment);
+        break;
+    case CANVAS_PROP_VADJUSTMENT:
+        g_value_set_object (value, canvas->vadjustment);
+        break;
+    case CANVAS_PROP_HSCROLL_POLICY:
+        g_value_set_enum (value, canvas->hscroll_policy);
+        break;
+    case CANVAS_PROP_VSCROLL_POLICY:
+        g_value_set_enum (value, canvas->vscroll_policy);
+        break;
+    default:
+        G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+        break;
+    }
+}
+
+/* Called when an adjustment's value changes; the canvas needs to repaint
+ * because the scroll offset is applied as a cairo translation. */
+static void
+eel_canvas_adjustment_value_changed (GtkAdjustment *adjustment,
+                                     gpointer       user_data)
+{
+    GtkWidget *widget = user_data;
+
+    gtk_widget_queue_draw (widget);
+}
+
+static void
+eel_canvas_adjustment_changed (GtkAdjustment *adjustment,
+                               gpointer       user_data)
+{
+    GtkWidget *widget = user_data;
+
+    gtk_widget_queue_resize (widget);
+}
+
+static void
+eel_canvas_connect_adjustment (EelCanvas *canvas, GtkAdjustment *adjustment)
+{
+    if (adjustment == NULL)
+        return;
+
+    g_signal_connect (adjustment, "value_changed",
+                      G_CALLBACK (eel_canvas_adjustment_value_changed),
+                      canvas);
+    g_signal_connect (adjustment, "changed",
+                      G_CALLBACK (eel_canvas_adjustment_changed),
+                      canvas);
+}
+
+static void
+eel_canvas_set_property (GObject      *object,
+                         guint         prop_id,
+                         const GValue *value,
+                         GParamSpec   *pspec)
+{
+    EelCanvas *canvas = EEL_CANVAS (object);
+    GtkAdjustment *adjustment;
+
+    switch (prop_id)
+    {
+    case CANVAS_PROP_HADJUSTMENT:
+        adjustment = g_value_get_object (value);
+        if (adjustment == NULL)
+        {
+            /* GTK4: gtk_scrollable_set_hadjustment(NULL) creates a default
+             * adjustment, mirroring the old GtkLayout behaviour. */
+            adjustment = gtk_adjustment_new (0.0, 0.0, 0.0, 1.0, 10.0, 0.0);
+        }
+        if (canvas->hadjustment)
+            g_object_unref (canvas->hadjustment);
+        canvas->hadjustment = g_object_ref (adjustment);
+        eel_canvas_connect_adjustment (canvas, canvas->hadjustment);
+        break;
+    case CANVAS_PROP_VADJUSTMENT:
+        adjustment = g_value_get_object (value);
+        if (adjustment == NULL)
+            adjustment = gtk_adjustment_new (0.0, 0.0, 0.0, 1.0, 10.0, 0.0);
+        if (canvas->vadjustment)
+            g_object_unref (canvas->vadjustment);
+        canvas->vadjustment = g_object_ref (adjustment);
+        eel_canvas_connect_adjustment (canvas, canvas->vadjustment);
+        break;
+    case CANVAS_PROP_HSCROLL_POLICY:
+        canvas->hscroll_policy = g_value_get_enum (value);
+        break;
+    case CANVAS_PROP_VSCROLL_POLICY:
+        canvas->vscroll_policy = g_value_get_enum (value);
+        break;
+    default:
+        G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+        break;
+    }
+}
+
+/* Class initialization function for EelCanvasClass */
+static void
+eel_canvas_class_init (EelCanvasClass *klass)
+{
+    GObjectClass   *gobject_class;
+    GtkWidgetClass *widget_class;
+
+    gobject_class = (GObjectClass *)klass;
+    widget_class  = (GtkWidgetClass *) klass;
+
+    canvas_parent_class = g_type_class_peek_parent (klass);
+
+    gobject_class->dispose = eel_canvas_dispose;
+    gobject_class->set_property = eel_canvas_set_property;
+    gobject_class->get_property = eel_canvas_get_property;
+
+    widget_class->map = eel_canvas_map;
+    widget_class->unmap = eel_canvas_unmap;
+    widget_class->realize = eel_canvas_realize;
+    widget_class->unrealize = eel_canvas_unrealize;
+    widget_class->measure = eel_canvas_measure;
+    widget_class->size_allocate = eel_canvas_size_allocate;
+    widget_class->snapshot = eel_canvas_snapshot;
+
+    klass->draw_background = eel_canvas_draw_background;
+    klass->request_update = eel_canvas_request_update_real;
+
+    canvas_signals[DRAW_BACKGROUND] =
+        g_signal_new ("draw_background",
+                      G_TYPE_FROM_CLASS (klass),
+                      G_SIGNAL_RUN_LAST,
+                      G_STRUCT_OFFSET (EelCanvasClass, draw_background),
+                      NULL, NULL,
+                      g_cclosure_marshal_VOID__BOXED,
+                      G_TYPE_NONE, 1,
+                      CAIRO_GOBJECT_TYPE_CONTEXT);
+
+    /* GtkScrollable properties (GTK4 reads these via g_object_get in
+     * gtk_scrollable_get_hadjustment() etc.) */
+    g_object_class_install_property
+    (gobject_class, 1,
+     g_param_spec_object ("hadjustment", NULL, NULL,
+                          GTK_TYPE_ADJUSTMENT,
+                          G_PARAM_READWRITE));
+    g_object_class_install_property
+    (gobject_class, 2,
+     g_param_spec_object ("vadjustment", NULL, NULL,
+                          GTK_TYPE_ADJUSTMENT,
+                          G_PARAM_READWRITE));
+    g_object_class_install_property
+    (gobject_class, 3,
+     g_param_spec_enum ("hscroll-policy", NULL, NULL,
+                        GTK_TYPE_SCROLLABLE_POLICY,
+                        GTK_SCROLL_NATURAL,
+                        G_PARAM_READWRITE));
+    g_object_class_install_property
+    (gobject_class, 4,
+     g_param_spec_enum ("vscroll-policy", NULL, NULL,
+                        GTK_TYPE_SCROLLABLE_POLICY,
+                        GTK_SCROLL_NATURAL,
+                        G_PARAM_READWRITE));
+}
+
+static gboolean
+eel_canvas_scrollable_get_border (GtkScrollable *scrollable,
+                                  GtkBorder     *border)
+{
+    /* The canvas manages its own scrolling; it has no border. */
+    return FALSE;
+}
+
+static void
+eel_canvas_scrollable_iface_init (GtkScrollableInterface *iface)
+{
+    iface->get_border = eel_canvas_scrollable_get_border;
+}
+
+/* Callback used when the root item of a canvas is destroyed.  The user should
+ * never ever do this, so we panic if this happens.
+ */
+static void
+panic_root_destroyed (GtkWidget *object, gpointer data)
+{
+    g_error ("Eeeek, root item %p of canvas %p was destroyed!", object, data);
+}
+
+/* Object initialization function for EelCanvas */
+static void
+eel_canvas_init (EelCanvas *canvas)
+{
+    canvas->scroll_x1 = 0.0;
+    canvas->scroll_y1 = 0.0;
+    canvas->scroll_x2 = 0.0;
+    canvas->scroll_y2 = 0.0;
+    canvas->pixels_per_unit = 1.0;
+
+    canvas->pick_event.type = GDK_LEAVE_NOTIFY;
+    canvas->pick_event.x = 0;
+    canvas->pick_event.y = 0;
+    canvas->pick_event.gdk_event = NULL;
+
+    canvas->hscroll_policy = GTK_SCROLL_NATURAL;
+    canvas->vscroll_policy = GTK_SCROLL_NATURAL;
+
+    /* Default scroll adjustments (GTK4: GtkScrollable properties) */
+    canvas->hadjustment = gtk_adjustment_new (0.0, 0.0, 0.0, 1.0, 10.0, 0.0);
+    canvas->vadjustment = gtk_adjustment_new (0.0, 0.0, 0.0, 1.0, 10.0, 0.0);
+    eel_canvas_connect_adjustment (canvas, canvas->hadjustment);
+    eel_canvas_connect_adjustment (canvas, canvas->vadjustment);
+
+    gtk_widget_set_can_focus (GTK_WIDGET (canvas), TRUE);
+
+    /* GTK4: input is delivered through event controllers instead of
+     * GdkEventMask + *_event vfuncs. */
+    {
+        GtkEventController *motion;
+        GtkEventController *click;
+        GtkEventController *key;
+        GtkEventController *focus;
+
+        motion = GTK_EVENT_CONTROLLER (gtk_event_controller_motion_new ());
+        g_signal_connect (motion, "enter",
+                          G_CALLBACK (eel_canvas_motion_enter), canvas);
+        g_signal_connect (motion, "leave",
+                          G_CALLBACK (eel_canvas_motion_leave), canvas);
+        g_signal_connect (motion, "motion",
+                          G_CALLBACK (eel_canvas_motion_notify), canvas);
+        gtk_widget_add_controller (GTK_WIDGET (canvas), motion);
+
+        click = GTK_EVENT_CONTROLLER (gtk_gesture_click_new ());
+        g_signal_connect (click, "pressed",
+                          G_CALLBACK (eel_canvas_button_pressed), canvas);
+        g_signal_connect (click, "released",
+                          G_CALLBACK (eel_canvas_button_released), canvas);
+        gtk_widget_add_controller (GTK_WIDGET (canvas), click);
+
+        key = GTK_EVENT_CONTROLLER (gtk_event_controller_key_new ());
+        g_signal_connect (key, "key-pressed",
+                          G_CALLBACK (eel_canvas_key_pressed), canvas);
+        g_signal_connect (key, "key-released",
+                          G_CALLBACK (eel_canvas_key_released), canvas);
+        gtk_widget_add_controller (GTK_WIDGET (canvas), key);
+
+        focus = GTK_EVENT_CONTROLLER (gtk_event_controller_focus_new ());
+        g_signal_connect (focus, "enter",
+                          G_CALLBACK (eel_canvas_focus_in_cb), canvas);
+        g_signal_connect (focus, "leave",
+                          G_CALLBACK (eel_canvas_focus_out_cb), canvas);
+        gtk_widget_add_controller (GTK_WIDGET (canvas), focus);
+    }
+
+    /* Create the root item as a special case */
+
+    canvas->root = EEL_CANVAS_ITEM (g_object_new (eel_canvas_group_get_type (), NULL));
+    canvas->root->canvas = canvas;
+
+    g_object_ref_sink (canvas->root);
+
+    canvas->root_destroy_id = g_signal_connect (G_OBJECT (canvas->root),
+                              "destroy", G_CALLBACK (panic_root_destroyed), canvas);
+
+    canvas->need_repick = TRUE;
+    canvas->doing_update = FALSE;
+}
+
+/* Convenience function to remove the idle handler of a canvas */
+static void
+remove_idle (EelCanvas *canvas)
+{
+    if (canvas->idle_id == 0)
+        return;
+
+    g_source_remove (canvas->idle_id);
+    canvas->idle_id = 0;
+}
+
+/* Removes the transient state of the canvas (idle handler, grabs). */
+static void
+shutdown_transients (EelCanvas *canvas)
+{
+    /* We turn off the need_redraw flag, since if the canvas is mapped again
+     * it will request a redraw anyways.  We do not turn off the need_update
+     * flag, though, because updates are not queued when the canvas remaps
+     * itself.
+     */
+    if (canvas->need_redraw)
+    {
+        canvas->need_redraw = FALSE;
+    }
+
+    if (canvas->grabbed_item)
+    {
+        eel_canvas_item_ungrab (canvas->grabbed_item);
+    }
+
+    remove_idle (canvas);
+}
+
+/* Dispose handler for EelCanvas (GTK4: GtkWidgetClass::destroy was removed;
+ * cleanup happens in dispose, which may run more than once). */
+static void
+eel_canvas_dispose (GObject *object)
+{
+    EelCanvas *canvas;
+
+    g_return_if_fail (EEL_IS_CANVAS (object));
+
+    canvas = EEL_CANVAS (object);
+
+    if (canvas->root_destroy_id)
+    {
+        g_signal_handler_disconnect (G_OBJECT (canvas->root), canvas->root_destroy_id);
+        canvas->root_destroy_id = 0;
+    }
+    if (canvas->root)
+    {
+        EelCanvasItem *root = canvas->root;
+        canvas->root = NULL;
+        eel_canvas_item_destroy (root);
+        g_object_unref (root);
+    }
+
+    shutdown_transients (canvas);
+
+    g_clear_object (&canvas->hadjustment);
+    g_clear_object (&canvas->vadjustment);
+
+    G_OBJECT_CLASS (canvas_parent_class)->dispose (object);
+}
+
+/**
+ * eel_canvas_new:
+ * @void:
+ *
+ * Creates a new empty canvas.  If you wish to use the
+ * &EelCanvasImage item inside this canvas, then you must push the gdk_imlib
+ * visual and colormap before calling this function, and they can be popped
+ * afterwards.
+ *
+ * Return value: A newly-created canvas.
+ **/
+GtkWidget *
+eel_canvas_new (void)
+{
+    return GTK_WIDGET (g_object_new (eel_canvas_get_type (), NULL));
+}
+
+/* Map handler for the canvas */
+static void
+eel_canvas_map (GtkWidget *widget)
+{
+    EelCanvas *canvas;
+
+    g_return_if_fail (EEL_IS_CANVAS (widget));
+
+    if (GTK_WIDGET_CLASS (canvas_parent_class)->map)
+        (* GTK_WIDGET_CLASS (canvas_parent_class)->map) (widget);
+
+    canvas = EEL_CANVAS (widget);
+
+    /* GTK4 TODO: map/unmap vfuncs are deprecated and may not be invoked on
+     * all backends; the item map state is also (re)synchronized lazily from
+     * eel_canvas_ensure_items_state() during snapshot/event dispatch. */
+
+    /* Map items */
+
+    if (canvas->root->flags & EEL_CANVAS_ITEM_VISIBLE &&
+            !(canvas->root->flags & EEL_CANVAS_ITEM_MAPPED) &&
+            EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->map)
+        (* EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->map) (canvas->root);
+}
+
+/* Unmap handler for the canvas */
+static void
+eel_canvas_unmap (GtkWidget *widget)
+{
+    EelCanvas *canvas;
+
+    g_return_if_fail (EEL_IS_CANVAS (widget));
+
+    canvas = EEL_CANVAS (widget);
+
+    shutdown_transients (canvas);
+
+    /* Unmap items */
+
+    if (EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->unmap)
+        (* EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->unmap) (canvas->root);
+
+    /* Normal widget unmapping stuff */
+
+    if (GTK_WIDGET_CLASS (canvas_parent_class)->unmap)
+        (* GTK_WIDGET_CLASS (canvas_parent_class)->unmap) (widget);
+}
+
+/* Realize handler for the canvas */
+static void
+eel_canvas_realize (GtkWidget *widget)
+{
+    EelCanvas *canvas;
+
+    g_return_if_fail (EEL_IS_CANVAS (widget));
+
+    /* Normal widget realization stuff */
+
+    if (GTK_WIDGET_CLASS (canvas_parent_class)->realize)
+        (* GTK_WIDGET_CLASS (canvas_parent_class)->realize) (widget);
+
+    canvas = EEL_CANVAS (widget);
+
+    /* GTK4: there is no GdkWindow to select an event mask on; input is
+     * delivered through the GtkEventControllers added in eel_canvas_init().
+     * Realize all the items. */
+
+    (* EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->realize) (canvas->root);
+}
+
+/* Unrealize handler for the canvas */
+static void
+eel_canvas_unrealize (GtkWidget *widget)
+{
+    EelCanvas *canvas;
+
+    g_return_if_fail (EEL_IS_CANVAS (widget));
+
+    canvas = EEL_CANVAS (widget);
+
+    shutdown_transients (canvas);
+
+    /* Unrealize items and parent widget */
+
+    (* EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->unrealize) (canvas->root);
+
+    if (GTK_WIDGET_CLASS (canvas_parent_class)->unrealize)
+        (* GTK_WIDGET_CLASS (canvas_parent_class)->unrealize) (widget);
+}
+
+/* Handles scrolling of the canvas.  Adjusts the scrolling and zooming offset to
+ * keep as much as possible of the canvas scrolling region in view.
+ */
+static void
+scroll_to (EelCanvas *canvas, int cx, int cy)
+{
+    int scroll_width, scroll_height;
+    int right_limit, bottom_limit;
+    int old_zoom_xofs, old_zoom_yofs;
+    gboolean changed_x;
+    gboolean changed_y;
+    int canvas_width, canvas_height;
+    GtkAllocation allocation;
+    GtkAdjustment *vadjustment, *hadjustment;
+    gdouble adjustment_value;
+    guint width, height;
+
+    gtk_widget_get_allocation (GTK_WIDGET (canvas), &allocation);
+    canvas_width = allocation.width;
+    canvas_height = allocation.height;
+
+    scroll_width = floor ((canvas->scroll_x2 - canvas->scroll_x1) * canvas->pixels_per_unit + 0.5);
+    scroll_height = floor ((canvas->scroll_y2 - canvas->scroll_y1) * canvas->pixels_per_unit + 0.5);
+
+    right_limit = scroll_width - canvas_width;
+    bottom_limit = scroll_height - canvas_height;
+
+    old_zoom_xofs = canvas->zoom_xofs;
+    old_zoom_yofs = canvas->zoom_yofs;
+
+    if (right_limit < 0)
+    {
+        cx = 0;
+        if (canvas->center_scroll_region)
+        {
+            canvas->zoom_xofs = (canvas_width - scroll_width) / 2;
+            scroll_width = canvas_width;
+        }
+        else
+        {
+            canvas->zoom_xofs = 0;
+        }
+    }
+    else if (cx < 0)
+    {
+        cx = 0;
+        canvas->zoom_xofs = 0;
+    }
+    else if (cx > right_limit)
+    {
+        cx = right_limit;
+        canvas->zoom_xofs = 0;
+    }
+    else
+        canvas->zoom_xofs = 0;
+
+    if (bottom_limit < 0)
+    {
+        cy = 0;
+        if (canvas->center_scroll_region)
+        {
+            canvas->zoom_yofs = (canvas_height - scroll_height) / 2;
+            scroll_height = canvas_height;
+        }
+        else
+        {
+            canvas->zoom_yofs = 0;
+        }
+    }
+    else if (cy < 0)
+    {
+        cy = 0;
+        canvas->zoom_yofs = 0;
+    }
+    else if (cy > bottom_limit)
+    {
+        cy = bottom_limit;
+        canvas->zoom_yofs = 0;
+    }
+    else
+        canvas->zoom_yofs = 0;
+
+    if ((canvas->zoom_xofs != old_zoom_xofs) || (canvas->zoom_yofs != old_zoom_yofs))
+    {
+        /* This can only occur, if either canvas size or widget size changes */
+        /* So I think we can request full redraw here */
+        /* More stuff - we have to mark root as needing fresh affine (Lauris) */
+        if (!(canvas->root->flags & EEL_CANVAS_ITEM_NEED_DEEP_UPDATE))
+        {
+            canvas->root->flags |= EEL_CANVAS_ITEM_NEED_DEEP_UPDATE;
+            eel_canvas_request_update (canvas);
+        }
+        gtk_widget_queue_draw (GTK_WIDGET (canvas));
+    }
+
+    hadjustment = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (canvas));
+    vadjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (canvas));
+
+    adjustment_value = gtk_adjustment_get_value (hadjustment);
+    changed_x = ((int) adjustment_value) != cx;
+    if (changed_x)
+        gtk_adjustment_set_value (hadjustment,
+                                  (gdouble) cx);
+
+    adjustment_value = gtk_adjustment_get_value (vadjustment);
+    changed_y = ((int) adjustment_value) != cy;
+    if (changed_y)
+        gtk_adjustment_set_value (vadjustment,
+                                  (gdouble) cy);
+
+    /* GTK4: GtkLayout is gone; track the virtual canvas size ourselves.
+     * This is what GtkWidget::measure() reports to GtkScrolledWindow. */
+    width = canvas->layout_width;
+    height = canvas->layout_height;
+    if ((scroll_width  != (int) width) ||
+        (scroll_height != (int) height))
+    {
+        canvas->layout_width = (guint) scroll_width;
+        canvas->layout_height = (guint) scroll_height;
+
+        /* Keep the adjustments' upper bounds in sync (what GtkLayout did
+         * internally). */
+        gtk_adjustment_set_upper (hadjustment,
+                                  (gdouble) MAX (scroll_width, 0));
+        gtk_adjustment_set_upper (vadjustment,
+                                  (gdouble) MAX (scroll_height, 0));
+
+        gtk_widget_queue_resize (GTK_WIDGET (canvas));
+    }
+
+    /* Signal the adjustments that they should do a redraw. */
+    if (changed_x)
+        g_signal_emit_by_name (hadjustment, "value_changed");
+    if (changed_y)
+        g_signal_emit_by_name (vadjustment, "value_changed");
+}
+
+/* GTK4: GtkWidget::measure — report the virtual canvas size (what
+ * GtkLayout used to report through its own size request). */
+static void
+eel_canvas_measure (GtkWidget      *widget,
+                    GtkOrientation  orientation,
+                    int             for_size,
+                    int            *minimum,
+                    int            *natural,
+                    int            *minimum_baseline,
+                    int            *natural_baseline)
+{
+    EelCanvas *canvas = EEL_CANVAS (widget);
+
+    if (orientation == GTK_ORIENTATION_HORIZONTAL)
+    {
+        *minimum = (int) canvas->layout_width;
+        *natural = (int) canvas->layout_width;
+    }
+    else
+    {
+        *minimum = (int) canvas->layout_height;
+        *natural = (int) canvas->layout_height;
+    }
+
+    if (minimum_baseline)
+        *minimum_baseline = -1;
+    if (natural_baseline)
+        *natural_baseline = -1;
+}
+
+/* Size allocation handler for the canvas */
+static void
+eel_canvas_size_allocate (GtkWidget *widget,
+                          int        width,
+                          int        height,
+                          int        baseline)
+{
+    EelCanvas *canvas;
+    GtkAdjustment *vadjustment, *hadjustment;
+
+    g_return_if_fail (EEL_IS_CANVAS (widget));
+
+    canvas = EEL_CANVAS (widget);
+
+    /* Recenter the view, if appropriate */
+
+    hadjustment = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (canvas));
+    vadjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (canvas));
+
+    gtk_adjustment_set_page_size (hadjustment, width);
+    gtk_adjustment_set_page_increment (hadjustment, width / 2);
+
+    gtk_adjustment_set_page_size (vadjustment, height);
+    gtk_adjustment_set_page_increment (vadjustment, height / 2);
+
+    scroll_to (canvas,
+               gtk_adjustment_get_value (hadjustment),
+               gtk_adjustment_get_value (vadjustment));
+
+    g_signal_emit_by_name (hadjustment, "changed");
+    g_signal_emit_by_name (vadjustment, "changed");
+}
+
+/* Map an EelCanvasEvent type to the grab mask bits used by
+ * eel_canvas_item_grab() (GTK4: replaces the old GdkEventMask mapping). */
+static EelCanvasEventMask
+eel_canvas_event_mask_for_type (GdkEventType type)
+{
+    switch (type)
+    {
+    case GDK_ENTER_NOTIFY:
+        return EEL_CANVAS_EVENT_ENTER_NOTIFY;
+    case GDK_LEAVE_NOTIFY:
+        return EEL_CANVAS_EVENT_LEAVE_NOTIFY;
+    case GDK_MOTION_NOTIFY:
+        return EEL_CANVAS_EVENT_POINTER_MOTION;
+    case GDK_BUTTON_PRESS:
+        return EEL_CANVAS_EVENT_BUTTON_PRESS;
+    case GDK_BUTTON_RELEASE:
+        return EEL_CANVAS_EVENT_BUTTON_RELEASE;
+    case GDK_KEY_PRESS:
+        return EEL_CANVAS_EVENT_KEY_PRESS;
+    case GDK_KEY_RELEASE:
+        return EEL_CANVAS_EVENT_KEY_RELEASE;
+    case GDK_FOCUS_CHANGE:
+        return EEL_CANVAS_EVENT_FOCUS_CHANGE;
+    case GDK_SCROLL:
+        return EEL_CANVAS_EVENT_SCROLL;
+    default:
+        return EEL_CANVAS_EVENT_NONE;
+    }
+}
+
+/* Emits an event for an item in the canvas, be it the current item, grabbed
+ * item, or focused item, as appropriate.
+ *
+ * GTK4: takes an EelCanvasEvent (the old code took a GdkEvent and rewrote
+ * its coordinates to world coordinates in place; GdkEvent is opaque now,
+ * so EelCanvasEvent carries the fields directly).
+ */
+static int
+emit_event (EelCanvas *canvas, EelCanvasEvent *event)
+{
+    EelCanvasEvent ev;
+    gint finished;
+    EelCanvasItem *item;
+    EelCanvasItem *parent;
+    EelCanvasEventMask mask;
+
+    /* Could be an old pick event */
+    if (!gtk_widget_get_realized (GTK_WIDGET (canvas)))
+    {
+        return FALSE;
+    }
+
+    /* Perform checks for grabbed items */
+
+    if (canvas->grabbed_item &&
+            !is_descendant (canvas->current_item, canvas->grabbed_item))
+    {
+        return FALSE;
+    }
+
+    if (canvas->grabbed_item)
+    {
+        mask = eel_canvas_event_mask_for_type (event->type);
+
+        if (!(mask & canvas->grabbed_event_mask))
+            return FALSE;
+    }
+
+    /* Convert the coordinates to world coordinates (the GTK3 version did
+     * this by rewriting the event's x/y fields; same convention here). */
+
+    ev = *event;
+
+    switch (ev.type)
+    {
+    case GDK_ENTER_NOTIFY:
+    case GDK_LEAVE_NOTIFY:
+    case GDK_MOTION_NOTIFY:
+    case GDK_BUTTON_PRESS:
+    case GDK_BUTTON_RELEASE:
+        {
+            double wx, wy;
+
+            eel_canvas_window_to_world (canvas, ev.x, ev.y, &wx, &wy);
+            ev.x = wx;
+            ev.y = wy;
+        }
+        break;
+
+    default:
+        break;
+    }
+
+    /* Choose where we send the event */
+
+    item = canvas->current_item;
+
+    if (canvas->focused_item
+            && ((event->type == GDK_KEY_PRESS) ||
+                (event->type == GDK_KEY_RELEASE) ||
+                (event->type == GDK_FOCUS_CHANGE)))
+        item = canvas->focused_item;
+
+    /* The event is propagated up the hierarchy (for if someone connected to
+     * a group instead of a leaf event), and emission is stopped if a
+     * handler returns TRUE, just like for GtkWidget events.
+     */
+
+    finished = FALSE;
+
+    while (item && !finished)
+    {
+        g_object_ref (item);
+
+        g_signal_emit (
+            G_OBJECT (item), item_signals[ITEM_EVENT], 0,
+            &ev, &finished);
+
+        parent = item->parent;
+        g_object_unref (item);
+
+        item = parent;
+    }
+
+    return finished;
+}
+
+/* Re-picks the current item in the canvas, based on the event's coordinates.
+ * Also emits enter/leave events for items as appropriate.
+ *
+ * GTK4: takes an EelCanvasEvent; x/y are canvas pixel coordinates (the old
+ * code read them out of the GdkEvent union, which is opaque now).
+ */
+static int
+pick_current_item (EelCanvas *canvas, EelCanvasEvent *event)
+{
+    int button_down;
+    double x, y;
+    int retval;
+
+    retval = FALSE;
+
+    /* If a button is down, we'll perform enter and leave events on the
+     * current item, but not enter on any other item.  This is more or less
+     * like X pointer grabbing for canvas items.
+     */
+    button_down = canvas->state & (GDK_BUTTON1_MASK
+                                   | GDK_BUTTON2_MASK
+                                   | GDK_BUTTON3_MASK
+                                   | GDK_BUTTON4_MASK
+                                   | GDK_BUTTON5_MASK);
+    if (!button_down)
+        canvas->left_grabbed_item = FALSE;
+
+    /* Save the event in the canvas.  This is used to synthesize enter and
+     * leave events in case the current item changes.  It is also used to
+     * re-pick the current item if the current one gets deleted.  Also,
+     * synthesize an enter event.
+     *
+     * GTK4: the stored event keeps no GdkEvent pointer (it would go stale);
+     * synthesized enter/leave events therefore carry gdk_event == NULL.
+     */
+    if (event != &canvas->pick_event)
+    {
+        canvas->pick_event = *event;
+        canvas->pick_event.gdk_event = NULL;
+    }
+
+    /* Don't do anything else if this is a recursive call */
+
+    if (canvas->in_repick)
+        return retval;
+
+    /* LeaveNotify means that there is no current item, so we don't look for one */
+
+    if (canvas->pick_event.type != GDK_LEAVE_NOTIFY)
+    {
+        /* canvas pixel coords */
+        int cx, cy;
+
+        x = canvas->pick_event.x;
+        y = canvas->pick_event.y;
+
+        cx = (int) (x + 0.5);
+        cy = (int) (y + 0.5);
+
+        /* world coords */
+        eel_canvas_c2w (canvas, cx, cy, &x, &y);
+
+        /* find the closest item */
+        if (canvas->root->flags & EEL_CANVAS_ITEM_MAPPED)
+            eel_canvas_item_invoke_point (canvas->root, x, y, cx, cy,
+                                          &canvas->new_current_item);
+        else
+            canvas->new_current_item = NULL;
+    }
+    else
+        canvas->new_current_item = NULL;
+
+    if ((canvas->new_current_item == canvas->current_item) && !canvas->left_grabbed_item)
+        return retval; /* current item did not change */
+
+    /* Synthesize events for old and new current items */
+
+    if ((canvas->new_current_item != canvas->current_item)
+            && (canvas->current_item != NULL)
+            && !canvas->left_grabbed_item)
+    {
+        EelCanvasEvent new_event;
+
+        new_event = canvas->pick_event;
+        new_event.type = GDK_LEAVE_NOTIFY;
+        new_event.gdk_event = NULL;
+
+        canvas->in_repick = TRUE;
+        retval = emit_event (canvas, &new_event);
+        canvas->in_repick = FALSE;
+    }
+
+    /* new_current_item may have been set to NULL during the call to emit_event() above */
+
+    if ((canvas->new_current_item != canvas->current_item) && button_down)
+    {
+        canvas->current_item = canvas->new_current_item;
+        canvas->left_grabbed_item = TRUE;
+        return retval;
+    }
+
+    /* Handle the rest of cases */
+
+    canvas->left_grabbed_item = FALSE;
+    canvas->current_item = canvas->new_current_item;
+
+    if (canvas->current_item != NULL)
+    {
+        EelCanvasEvent new_event;
+
+        new_event = canvas->pick_event;
+        new_event.type = GDK_ENTER_NOTIFY;
+        new_event.gdk_event = NULL;
+        retval = emit_event (canvas, &new_event);
+    }
+
+    return retval;
+}
+
+/* GTK4: the old button/motion/key/crossing/focus *_event vfuncs are gone;
+ * input arrives through GtkEventControllers added in eel_canvas_init().
+ *
+ * The helpers below build an EelCanvasEvent from controller coordinates.
+ * Controller x/y are widget-relative; the canvas works in "canvas pixel"
+ * coordinates (what used to be bin_window-relative coordinates), which are
+ * widget coordinates plus the current scroll offset.
+ */
+
+/* Fill in an EelCanvasEvent for a pointer event.  Returns the event's
+ * gdk_event payload (borrowed) via the event struct. */
+static void
+eel_canvas_pointer_event_init (EelCanvas          *canvas,
+                               EelCanvasEvent     *ev,
+                               GdkEventType        type,
+                               gdouble             x,
+                               gdouble             y,
+                               GdkModifierType     state,
+                               GtkEventController *controller)
+{
+    GtkAdjustment *hadjustment, *vadjustment;
+
+    hadjustment = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (canvas));
+    vadjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (canvas));
+
+    memset (ev, 0, sizeof (*ev));
+    ev->type = type;
+    ev->x = x + gtk_adjustment_get_value (hadjustment);
+    ev->y = y + gtk_adjustment_get_value (vadjustment);
+    ev->state = state;
+    ev->gdk_event = gtk_event_controller_get_current_event (controller);
+}
+
+static int
+eel_canvas_button_mask_for_button (guint button)
+{
+    switch (button)
+    {
+    case 1: return GDK_BUTTON1_MASK;
+    case 2: return GDK_BUTTON2_MASK;
+    case 3: return GDK_BUTTON3_MASK;
+    case 4: return GDK_BUTTON4_MASK;
+    case 5: return GDK_BUTTON5_MASK;
+    default: return 0;
+    }
+}
+
+/* Button press handler (GtkGestureClick::pressed) */
+static void
+eel_canvas_button_pressed (GtkGestureClick *gesture,
+                           guint            n_press,
+                           gdouble          x,
+                           gdouble          y,
+                           gpointer         user_data)
+{
+    EelCanvas *canvas = EEL_CANVAS (user_data);
+    EelCanvasEvent ev, pick_ev;
+    GdkModifierType state;
+    guint button;
+    int mask;
+
+    button = gtk_gesture_single_get_current_button (GTK_GESTURE_SINGLE (gesture));
+
+    /* Don't handle extra mouse button events (matches the old > 5 check) */
+    if (button < 1 || button > 5)
+        return;
+
+    mask = eel_canvas_button_mask_for_button (button);
+    state = gtk_event_controller_get_current_event_state (
+        GTK_EVENT_CONTROLLER (gesture));
+
+    /* GTK4 note: there are no GDK_2BUTTON_PRESS/GDK_3BUTTON_PRESS event
+     * types anymore; GtkGestureClick::n_press carries the click count if
+     * consumers need it.  We always report GDK_BUTTON_PRESS. */
+
+    eel_canvas_pointer_event_init (canvas, &ev, GDK_BUTTON_PRESS, x, y,
+                                   state, GTK_EVENT_CONTROLLER (gesture));
+    ev.button = button;
+
+    /* Pick the current item as if the button were not pressed, and
+     * then process the event (same ordering as the GTK3 version). */
+    pick_ev = ev;
+    pick_ev.state = state & ~mask;
+
+    canvas->state = (int) pick_ev.state;
+    pick_current_item (canvas, &pick_ev);
+
+    canvas->state = (int) state;
+    emit_event (canvas, &ev);
+}
+
+/* Button release handler (GtkGestureClick::released) */
+static void
+eel_canvas_button_released (GtkGestureClick *gesture,
+                            guint            n_press,
+                            gdouble          x,
+                            gdouble          y,
+                            gpointer         user_data)
+{
+    EelCanvas *canvas = EEL_CANVAS (user_data);
+    EelCanvasEvent ev, pick_ev;
+    GdkModifierType state;
+    guint button;
+    int mask;
+
+    button = gtk_gesture_single_get_current_button (GTK_GESTURE_SINGLE (gesture));
+
+    if (button < 1 || button > 5)
+        return;
+
+    mask = eel_canvas_button_mask_for_button (button);
+    state = gtk_event_controller_get_current_event_state (
+        GTK_EVENT_CONTROLLER (gesture));
+
+    eel_canvas_pointer_event_init (canvas, &ev, GDK_BUTTON_RELEASE, x, y,
+                                   state, GTK_EVENT_CONTROLLER (gesture));
+    ev.button = button;
+
+    /* Process the event as if the button were pressed, then repick
+     * after the button has been released (same ordering as GTK3). */
+    canvas->state = (int) state;
+    emit_event (canvas, &ev);
+
+    pick_ev = ev;
+    pick_ev.state = state & ~mask;
+
+    canvas->state = (int) pick_ev.state;
+    pick_current_item (canvas, &pick_ev);
+
+    canvas->state = (int) state;
+}
+
+/* Motion event handler (GtkEventControllerMotion::motion) */
+static gboolean
+eel_canvas_motion_notify (GtkEventControllerMotion *controller,
+                          gdouble                   x,
+                          gdouble                   y,
+                          gpointer                  user_data)
+{
+    EelCanvas *canvas = EEL_CANVAS (user_data);
+    EelCanvasEvent ev;
+    GdkModifierType state;
+
+    state = gtk_event_controller_get_current_event_state (
+        GTK_EVENT_CONTROLLER (controller));
+
+    eel_canvas_pointer_event_init (canvas, &ev, GDK_MOTION_NOTIFY, x, y,
+                                   state, GTK_EVENT_CONTROLLER (controller));
+
+    canvas->state = (int) state;
+    pick_current_item (canvas, &ev);
+    return emit_event (canvas, &ev);
+}
+
+/* Crossing handlers (GtkEventControllerMotion::enter/leave) */
+static gboolean
+eel_canvas_motion_enter (GtkEventControllerMotion *controller,
+                         gdouble                   x,
+                         gdouble                   y,
+                         gpointer                  user_data)
+{
+    EelCanvas *canvas = EEL_CANVAS (user_data);
+    EelCanvasEvent ev;
+    GdkModifierType state;
+
+    state = gtk_event_controller_get_current_event_state (
+        GTK_EVENT_CONTROLLER (controller));
+
+    eel_canvas_pointer_event_init (canvas, &ev, GDK_ENTER_NOTIFY, x, y,
+                                   state, GTK_EVENT_CONTROLLER (controller));
+
+    canvas->state = (int) state;
+    return pick_current_item (canvas, &ev);
+}
+
+static gboolean
+eel_canvas_motion_leave (GtkEventControllerMotion *controller,
+                         gdouble                   x,
+                         gdouble                   y,
+                         gpointer                  user_data)
+{
+    EelCanvas *canvas = EEL_CANVAS (user_data);
+    EelCanvasEvent ev;
+    GdkModifierType state;
+
+    state = gtk_event_controller_get_current_event_state (
+        GTK_EVENT_CONTROLLER (controller));
+
+    eel_canvas_pointer_event_init (canvas, &ev, GDK_LEAVE_NOTIFY, x, y,
+                                   state, GTK_EVENT_CONTROLLER (controller));
+
+    canvas->state = (int) state;
+    return pick_current_item (canvas, &ev);
+}
+
+/* Key event handlers (GtkEventControllerKey) */
+static gboolean
+eel_canvas_key_pressed (GtkEventControllerKey *controller,
+                        guint                  keyval,
+                        guint                  keycode,
+                        GdkModifierType        state,
+                        gpointer               user_data)
+{
+    EelCanvas *canvas = EEL_CANVAS (user_data);
+    EelCanvasEvent ev;
+
+    memset (&ev, 0, sizeof (ev));
+    ev.type = GDK_KEY_PRESS;
+    ev.keyval = keyval;
+    ev.state = state;
+    ev.gdk_event = gtk_event_controller_get_current_event (
+        GTK_EVENT_CONTROLLER (controller));
+
+    return emit_event (canvas, &ev);
+}
+
+static gboolean
+eel_canvas_key_released (GtkEventControllerKey *controller,
+                         guint                  keyval,
+                         guint                  keycode,
+                         GdkModifierType        state,
+                         gpointer               user_data)
+{
+    EelCanvas *canvas = EEL_CANVAS (user_data);
+    EelCanvasEvent ev;
+
+    memset (&ev, 0, sizeof (ev));
+    ev.type = GDK_KEY_RELEASE;
+    ev.keyval = keyval;
+    ev.state = state;
+    ev.gdk_event = gtk_event_controller_get_current_event (
+        GTK_EVENT_CONTROLLER (controller));
+
+    return emit_event (canvas, &ev);
+}
+
+/* Focus handlers (GtkEventControllerFocus) — GTK4 has no GdkEventFocus we
+ * can synthesize, so we emit a GDK_FOCUS_CHANGE EelCanvasEvent to the
+ * focused item with gdk_event == NULL. */
+static void
+eel_canvas_focus_in_cb (GtkEventControllerFocus *controller,
+                        gpointer                 user_data)
+{
+    EelCanvas *canvas = EEL_CANVAS (user_data);
+    EelCanvasEvent ev;
+
+    if (canvas->focused_item == NULL)
+        return;
+
+    memset (&ev, 0, sizeof (ev));
+    ev.type = GDK_FOCUS_CHANGE;
+    ev.focus_in = TRUE;
+    ev.gdk_event = NULL;
+
+    emit_event (canvas, &ev);
+}
+
+static void
+eel_canvas_focus_out_cb (GtkEventControllerFocus *controller,
+                         gpointer                 user_data)
+{
+    EelCanvas *canvas = EEL_CANVAS (user_data);
+    EelCanvasEvent ev;
+
+    if (canvas->focused_item == NULL)
+        return;
+
+    memset (&ev, 0, sizeof (ev));
+    ev.type = GDK_FOCUS_CHANGE;
+    ev.focus_in = FALSE;
+    ev.gdk_event = NULL;
+
+    emit_event (canvas, &ev);
+}
+
+/* Compute the integer clip region of a cairo_t.  GTK4: gdk_cairo_get_clip_rectangle
+ * is gone, so a non-rectangular clip yields NULL (full redraw of items). */
+static cairo_region_t *
+eel_cairo_get_clip_region (cairo_t *cr)
+{
+    cairo_rectangle_list_t *list;
+    cairo_region_t *region;
+    int i;
+
+    list = cairo_copy_clip_rectangle_list (cr);
+    if (list->status == CAIRO_STATUS_CLIP_NOT_REPRESENTABLE) {
+        cairo_rectangle_list_destroy (list);
+        return NULL;
+    }
+
+    region = cairo_region_create ();
+    for (i = list->num_rectangles - 1; i >= 0; --i) {
+        cairo_rectangle_t *rect = &list->rectangles[i];
+        cairo_rectangle_int_t clip_rect;
+
+        clip_rect.x = floor (rect->x);
+        clip_rect.y = floor (rect->y);
+        clip_rect.width = ceil (rect->x + rect->width) - clip_rect.x;
+        clip_rect.height = ceil (rect->y + rect->height) - clip_rect.y;
+
+        if (cairo_region_union_rectangle (region, &clip_rect) != CAIRO_STATUS_SUCCESS) {
+            cairo_region_destroy (region);
+            region = NULL;
+            break;
+        }
+    }
+
+    cairo_rectangle_list_destroy (list);
+    return region;
+}
+
+/* GTK4: keep the item realize/map state in sync with the widget state.
+ * The GtkWidget map/unmap/realize vfuncs are deprecated and not reliably
+ * invoked on all backends, so snapshot/event paths call this lazily. */
+static void
+eel_canvas_ensure_items_state (EelCanvas *canvas)
+{
+    if (!gtk_widget_get_realized (GTK_WIDGET (canvas)))
+        return;
+
+    if (!(canvas->root->flags & EEL_CANVAS_ITEM_REALIZED))
+        (* EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->realize) (canvas->root);
+
+    if (gtk_widget_get_mapped (GTK_WIDGET (canvas)))
+    {
+        if ((canvas->root->flags & EEL_CANVAS_ITEM_VISIBLE) &&
+                !(canvas->root->flags & EEL_CANVAS_ITEM_MAPPED) &&
+                EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->map)
+            (* EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->map) (canvas->root);
+    }
+    else if (canvas->root->flags & EEL_CANVAS_ITEM_MAPPED)
+    {
+        if (EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->unmap)
+            (* EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->unmap) (canvas->root);
+    }
+}
+
+/* GTK4: drawing happens inside a GtkSnapshot.  gtk_snapshot_append_cairo()
+ * hands us a cairo_t in widget coordinates; the scroll offset that GtkLayout
+ * used to apply by moving its bin_window is applied here as a translation. */
+static void
+eel_canvas_snapshot_paint (EelCanvas *canvas, cairo_t *cr)
+{
+    cairo_region_t *region;
+    GtkAdjustment *hadjustment, *vadjustment;
+
+    /* If there are any outstanding items that need updating, do them now */
+    if (canvas->idle_id)
+    {
+        g_source_remove (canvas->idle_id);
+        canvas->idle_id = 0;
+    }
+    if (canvas->need_update)
+    {
+        g_return_if_fail (!canvas->doing_update);
+
+        canvas->doing_update = TRUE;
+        eel_canvas_item_invoke_update (canvas->root, 0, 0, 0);
+
+        g_return_if_fail (canvas->doing_update);
+
+        canvas->doing_update = FALSE;
+
+        canvas->need_update = FALSE;
+    }
+
+    region = eel_cairo_get_clip_region (cr);
+    if (region == NULL)
+        return;
+
+#if defined VERBOSE
+      g_print ("Draw\n");
+#endif
+
+    hadjustment = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (canvas));
+    vadjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (canvas));
+
+    cairo_save (cr);
+    cairo_translate (cr,
+                     -gtk_adjustment_get_value (hadjustment),
+                     -gtk_adjustment_get_value (vadjustment));
+
+    g_signal_emit (G_OBJECT (canvas), canvas_signals[DRAW_BACKGROUND], 0,
+                   cr);
+
+    if (canvas->root->flags & EEL_CANVAS_ITEM_MAPPED)
+        EEL_CANVAS_ITEM_GET_CLASS (canvas->root)->draw (canvas->root,
+    						    cr, region);
+
+    cairo_restore (cr);
+
+    cairo_region_destroy (region);
+}
+
+/* Snapshot handler for the canvas (GTK4 replacement for the draw/expose
+ * vfunc; GtkWidget has no children to chain up to here). */
+static void
+eel_canvas_snapshot (GtkWidget   *widget,
+                     GtkSnapshot *snapshot)
+{
+    EelCanvas *canvas = EEL_CANVAS (widget);
+    cairo_t *cr;
+
+    eel_canvas_ensure_items_state (canvas);
+
+    /* NULL bounds = the append covers the whole snapshot clip. */
+    cr = gtk_snapshot_append_cairo (snapshot, NULL);
+    if (cr == NULL)
+        return;
+
+    eel_canvas_snapshot_paint (canvas, cr);
+
+    cairo_destroy (cr);
+}
+
+static void
+eel_canvas_draw_background (EelCanvas *canvas,
+                            cairo_t   *cr)
+{
+    cairo_rectangle_list_t *list;
+    double x0, y0, x1, y1;
+    GtkStyleContext *style_context;
+    GdkRGBA color;
+    gboolean have_color;
+    int i;
+
+    /* GTK4: gdk_cairo_get_clip_rectangle is gone; compute the bounding box
+     * of the clip rectangle list ourselves. */
+    list = cairo_copy_clip_rectangle_list (cr);
+    if (list->status == CAIRO_STATUS_CLIP_NOT_REPRESENTABLE ||
+        list->num_rectangles == 0)
+    {
+        cairo_rectangle_list_destroy (list);
+        return;
+    }
+
+    x0 = y0 = G_MAXDOUBLE;
+    x1 = y1 = -G_MAXDOUBLE;
+    for (i = 0; i < list->num_rectangles; i++)
+    {
+        cairo_rectangle_t *r = &list->rectangles[i];
+        x0 = MIN (x0, r->x);
+        y0 = MIN (y0, r->y);
+        x1 = MAX (x1, r->x + r->width);
+        y1 = MAX (y1, r->y + r->height);
+    }
+    cairo_rectangle_list_destroy (list);
+
+    cairo_save (cr);
+
+    /* By default, we use the widget color (GTK4: the old
+     * BACKGROUND_COLOR style property lookup no longer exists; the
+     * deprecated gtk_style_context_get_color() resolves the widget's
+     * CSS color). */
+    style_context = gtk_widget_get_style_context (GTK_WIDGET (canvas));
+    gtk_style_context_get_color (style_context, &color);
+    have_color = TRUE;
+
+    if (have_color)
+    {
+        gdk_cairo_set_source_rgba (cr, &color);
+        cairo_rectangle (cr, x0, y0, x1 - x0, y1 - y0);
+        cairo_fill (cr);
+    }
+
+    cairo_restore (cr);
+}
+
+static void
+do_update (EelCanvas *canvas)
+{
+    /* Cause the update if necessary */
+
+update_again:
+    if (canvas->need_update)
+    {
+        g_return_if_fail (!canvas->doing_update);
+
+        canvas->doing_update = TRUE;
+        eel_canvas_item_invoke_update (canvas->root, 0, 0, 0);
+
+        g_return_if_fail (canvas->doing_update);
+
+        canvas->doing_update = FALSE;
+
+        canvas->need_update = FALSE;
+    }
+
+    /* Pick new current item */
+
+    while (canvas->need_repick)
+    {
+        canvas->need_repick = FALSE;
+        pick_current_item (canvas, &canvas->pick_event);
+    }
+
+    /* it is possible that during picking we emitted an event in which
+       the user then called some function which then requested update
+       of something.  Without this we'd be left in a state where
+       need_update would have been left TRUE and the canvas would have
+       been left unpainted. */
+    if (canvas->need_update)
+    {
+        goto update_again;
+    }
+}
+
+/* Idle handler for the canvas.  It deals with pending updates and redraws. */
+static gint
+idle_handler (gpointer data)
+{
+    EelCanvas *canvas;
+
+    canvas = EEL_CANVAS (data);
+    do_update (canvas);
+
+    /* Reset idle id */
+    canvas->idle_id = 0;
+
+    return FALSE;
+}
+
+/* Convenience function to add an idle handler to a canvas */
+static void
+add_idle (EelCanvas *canvas)
+{
+    if (!canvas->idle_id)
+    {
+        /* We let the update idle handler have higher priority
+         * than the redraw idle handler so the canvas state
+         * will be updated during the expose event.  canvas in
+         * expose_event.
+         */
+        canvas->idle_id = g_idle_add_full (GDK_PRIORITY_REDRAW - 20,
+                                           idle_handler, canvas, NULL);
+    }
+}
+
+/**
+ * eel_canvas_root:
+ * @canvas: A canvas.
+ *
+ * Queries the root group of a canvas.
+ *
+ * Return value: The root group of the specified canvas.
+ **/
+EelCanvasGroup *
+eel_canvas_root (EelCanvas *canvas)
+{
+    g_return_val_if_fail (EEL_IS_CANVAS (canvas), NULL);
+
+    return EEL_CANVAS_GROUP (canvas->root);
+}
+
+/**
+ * eel_canvas_set_scroll_region:
+ * @canvas: A canvas.
+ * @x1: Leftmost limit of the scrolling region.
+ * @y1: Upper limit of the scrolling region.
+ * @x2: Rightmost limit of the scrolling region.
+ * @y2: Lower limit of the scrolling region.
+ *
+ * Sets the scrolling region of a canvas to the specified rectangle.  The canvas
+ * will then be able to scroll only within this region.  The view of the canvas
+ * is adjusted as appropriate to display as much of the new region as possible.
+ **/
+void
+eel_canvas_set_scroll_region (EelCanvas *canvas, double x1, double y1, double x2, double y2)
+{
+    double wxofs, wyofs;
+    int xofs, yofs;
+    GtkAdjustment *vadjustment, *hadjustment;
+
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    if ((canvas->scroll_x1 == x1) && (canvas->scroll_y1 == y1) &&
+            (canvas->scroll_x2 == x2) && (canvas->scroll_y2 == y2))
+    {
+        return;
+    }
+
+    /*
+     * Set the new scrolling region.  If possible, do not move the visible contents of the
+     * canvas.
+     */
+    hadjustment = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (canvas));
+    vadjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (canvas));
+
+    eel_canvas_c2w (canvas,
+                    gtk_adjustment_get_value (hadjustment) + canvas->zoom_xofs,
+                    gtk_adjustment_get_value (vadjustment) + canvas->zoom_yofs,
+                    /*canvas->zoom_xofs,
+                    canvas->zoom_yofs,*/
+                    &wxofs, &wyofs);
+
+    canvas->scroll_x1 = x1;
+    canvas->scroll_y1 = y1;
+    canvas->scroll_x2 = x2;
+    canvas->scroll_y2 = y2;
+
+    eel_canvas_w2c (canvas, wxofs, wyofs, &xofs, &yofs);
+
+    scroll_to (canvas, xofs, yofs);
+
+    canvas->need_repick = TRUE;
+
+    if (!(canvas->root->flags & EEL_CANVAS_ITEM_NEED_DEEP_UPDATE))
+    {
+        canvas->root->flags |= EEL_CANVAS_ITEM_NEED_DEEP_UPDATE;
+        eel_canvas_request_update (canvas);
+    }
+}
+
+/**
+ * eel_canvas_get_scroll_region:
+ * @canvas: A canvas.
+ * @x1: Leftmost limit of the scrolling region (return value).
+ * @y1: Upper limit of the scrolling region (return value).
+ * @x2: Rightmost limit of the scrolling region (return value).
+ * @y2: Lower limit of the scrolling region (return value).
+ *
+ * Queries the scrolling region of a canvas.
+ **/
+void
+eel_canvas_get_scroll_region (EelCanvas *canvas, double *x1, double *y1, double *x2, double *y2)
+{
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    if (x1)
+        *x1 = canvas->scroll_x1;
+
+    if (y1)
+        *y1 = canvas->scroll_y1;
+
+    if (x2)
+        *x2 = canvas->scroll_x2;
+
+    if (y2)
+        *y2 = canvas->scroll_y2;
+}
+
+void
+eel_canvas_set_center_scroll_region (EelCanvas *canvas,
+                                     gboolean center_scroll_region)
+{
+    GtkAdjustment *vadjustment, *hadjustment;
+
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    canvas->center_scroll_region = center_scroll_region != 0;
+
+    hadjustment = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (canvas));
+    vadjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (canvas));
+
+    scroll_to (canvas,
+               gtk_adjustment_get_value (hadjustment),
+               gtk_adjustment_get_value (vadjustment));
+}
+
+/**
+ * eel_canvas_set_pixels_per_unit:
+ * @canvas: A canvas.
+ * @n: The number of pixels that correspond to one canvas unit.
+ *
+ * Sets the zooming factor of a canvas by specifying the number of pixels that
+ * correspond to one canvas unit.
+ **/
+void
+eel_canvas_set_pixels_per_unit (EelCanvas *canvas, double n)
+{
+    GtkWidget *widget;
+    double cx, cy;
+    int x1, y1;
+    int center_x, center_y;
+    GtkAllocation allocation;
+    GtkAdjustment *vadjustment, *hadjustment;
+
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+    g_return_if_fail (n > EEL_CANVAS_EPSILON);
+
+    widget = GTK_WIDGET (canvas);
+
+    gtk_widget_get_allocation (widget, &allocation);
+    center_x = allocation.width / 2;
+    center_y = allocation.height / 2;
+
+    /* Find the coordinates of the screen center in units. */
+    hadjustment = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (canvas));
+    vadjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (canvas));
+    cx = (gtk_adjustment_get_value (hadjustment) + center_x) / canvas->pixels_per_unit + canvas->scroll_x1 + canvas->zoom_xofs;
+    cy = (gtk_adjustment_get_value (vadjustment) + center_y) / canvas->pixels_per_unit + canvas->scroll_y1 + canvas->zoom_yofs;
+
+    /* Now calculate the new offset of the upper left corner. (round not truncate) */
+    x1 = ((cx - canvas->scroll_x1) * n) - center_x + .5;
+    y1 = ((cy - canvas->scroll_y1) * n) - center_y + .5;
+
+    canvas->pixels_per_unit = n;
+
+    if (!(canvas->root->flags & EEL_CANVAS_ITEM_NEED_DEEP_UPDATE))
+    {
+        canvas->root->flags |= EEL_CANVAS_ITEM_NEED_DEEP_UPDATE;
+        eel_canvas_request_update (canvas);
+    }
+
+    /* GTK4 TODO: the GTK3 version temporarily mapped a background None
+     * window over the bin_window to avoid scroll+expose flicker; there is
+     * no GdkWindow anymore, so a full repaint happens instead. */
+
+    scroll_to (canvas, x1, y1);
+
+    canvas->need_repick = TRUE;
+}
+
+/**
+ * eel_canvas_scroll_to:
+ * @canvas: A canvas.
+ * @cx: Horizontal scrolling offset in canvas pixel units.
+ * @cy: Vertical scrolling offset in canvas pixel units.
+ *
+ * Makes a canvas scroll to the specified offsets, given in canvas pixel units.
+ * The canvas will adjust the view so that it is not outside the scrolling
+ * region.  This function is typically not used, as it is better to hook
+ * scrollbars to the canvas layout's scrolling adjusments.
+ **/
+void
+eel_canvas_scroll_to (EelCanvas *canvas, int cx, int cy)
+{
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    scroll_to (canvas, cx, cy);
+}
+
+/**
+ * eel_canvas_get_scroll_offsets:
+ * @canvas: A canvas.
+ * @cx: Horizontal scrolling offset (return value).
+ * @cy: Vertical scrolling offset (return value).
+ *
+ * Queries the scrolling offsets of a canvas.  The values are returned in canvas
+ * pixel units.
+ **/
+void
+eel_canvas_get_scroll_offsets (EelCanvas *canvas, int *cx, int *cy)
+{
+    GtkAdjustment *vadjustment, *hadjustment;
+
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    hadjustment = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (canvas));
+    vadjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (canvas));
+
+    if (cx)
+        *cx = gtk_adjustment_get_value (hadjustment);
+
+    if (cy)
+        *cy = gtk_adjustment_get_value (vadjustment);
+}
+
+/**
+ * eel_canvas_update_now:
+ * @canvas: A canvas.
+ *
+ * Forces an immediate update and redraw of a canvas.  If the canvas does not
+ * have any pending update or redraw requests, then no action is taken.  This is
+ * typically only used by applications that need explicit control of when the
+ * display is updated, like games.  It is not needed by normal applications.
+ */
+void
+eel_canvas_update_now (EelCanvas *canvas)
+{
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    if (!(canvas->need_update || canvas->need_redraw))
+        return;
+    remove_idle (canvas);
+    do_update (canvas);
+}
+
+/**
+ * eel_canvas_get_item_at:
+ * @canvas: A canvas.
+ * @x: X position in world coordinates.
+ * @y: Y position in world coordinates.
+ *
+ * Looks for the item that is under the specified position, which must be
+ * specified in world coordinates.
+ *
+ * Return value: The sought item, or NULL if no item is at the specified
+ * coordinates.
+ **/
+EelCanvasItem *
+eel_canvas_get_item_at (EelCanvas *canvas, double x, double y)
+{
+    EelCanvasItem *item = NULL;
+    double dist;
+    int cx, cy;
+
+    g_return_val_if_fail (EEL_IS_CANVAS (canvas), NULL);
+
+    eel_canvas_w2c (canvas, x, y, &cx, &cy);
+
+    dist = eel_canvas_item_invoke_point (canvas->root, x, y, cx, cy, &item);
+    if ((int) (dist * canvas->pixels_per_unit + 0.5) <= canvas->close_enough)
+        return item;
+    else
+        return NULL;
+}
+
+/* Queues an update of the canvas */
+static void
+eel_canvas_request_update (EelCanvas *canvas)
+{
+    EEL_CANVAS_GET_CLASS (canvas)->request_update (canvas);
+}
+
+static void
+eel_canvas_request_update_real (EelCanvas *canvas)
+{
+    canvas->need_update = TRUE;
+    add_idle (canvas);
+}
+
+/**
+ * eel_canvas_request_redraw:
+ * @canvas: A canvas.
+ * @x1: Leftmost coordinate of the rectangle to be redrawn.
+ * @y1: Upper coordinate of the rectangle to be redrawn.
+ * @x2: Rightmost coordinate of the rectangle to be redrawn, plus 1.
+ * @y2: Lower coordinate of the rectangle to be redrawn, plus 1.
+ *
+ * Convenience function that informs a canvas that the specified rectangle needs
+ * to be repainted.  The rectangle includes @x1 and @y1, but not @x2 and @y2.
+ * To be used only by item implementations.
+ **/
+void
+eel_canvas_request_redraw (EelCanvas *canvas, int x1, int y1, int x2, int y2)
+{
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    /* GTK4: no GdkWindow invalidation; queue a full-widget redraw.  The
+     * rectangle arguments are kept for API compatibility (the canvas
+     * redraws its whole surface anyway). */
+    if (!gtk_widget_is_drawable (GTK_WIDGET (canvas))
+            || (x1 >= x2) || (y1 >= y2)) return;
+
+    gtk_widget_queue_draw (GTK_WIDGET (canvas));
+}
+
+/**
+ * eel_canvas_w2c:
+ * @canvas: A canvas.
+ * @wx: World X coordinate.
+ * @wy: World Y coordinate.
+ * @cx: X pixel coordinate (return value).
+ * @cy: Y pixel coordinate (return value).
+ *
+ * Converts world coordinates into canvas pixel coordinates.
+ **/
+void
+eel_canvas_w2c (EelCanvas *canvas, double wx, double wy, int *cx, int *cy)
+{
+    double zoom;
+
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    zoom = canvas->pixels_per_unit;
+
+    if (cx)
+        *cx = floor ((wx - canvas->scroll_x1)*zoom + canvas->zoom_xofs + 0.5);
+    if (cy)
+        *cy = floor ((wy - canvas->scroll_y1)*zoom + canvas->zoom_yofs + 0.5);
+}
+
+/**
+ * eel_canvas_w2c:
+ * @canvas: A canvas.
+ * @world: rectangle in world coordinates.
+ * @canvas: rectangle in canvase coordinates.
+ *
+ * Converts rectangles in world coordinates into canvas pixel coordinates.
+ **/
+void
+eel_canvas_w2c_rect_d (EelCanvas *canvas,
+                       double *x1, double *y1,
+                       double *x2, double *y2)
+{
+    eel_canvas_w2c_d (canvas,
+                      *x1, *y1,
+                      x1, y1);
+    eel_canvas_w2c_d (canvas,
+                      *x2, *y2,
+                      x2, y2);
+}
+
+/**
+ * eel_canvas_w2c_d:
+ * @canvas: A canvas.
+ * @wx: World X coordinate.
+ * @wy: World Y coordinate.
+ * @cx: X pixel coordinate (return value).
+ * @cy: Y pixel coordinate (return value).
+ *
+ * Converts world coordinates into canvas pixel coordinates.  This version
+ * produces coordinates in floating point coordinates, for greater precision.
+ **/
+void
+eel_canvas_w2c_d (EelCanvas *canvas, double wx, double wy, double *cx, double *cy)
+{
+    double zoom;
+
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    zoom = canvas->pixels_per_unit;
+
+    if (cx)
+        *cx = (wx - canvas->scroll_x1)*zoom + canvas->zoom_xofs;
+    if (cy)
+        *cy = (wy - canvas->scroll_y1)*zoom + canvas->zoom_yofs;
+}
+
+/**
+ * eel_canvas_c2w:
+ * @canvas: A canvas.
+ * @cx: Canvas pixel X coordinate.
+ * @cy: Canvas pixel Y coordinate.
+ * @wx: X world coordinate (return value).
+ * @wy: Y world coordinate (return value).
+ *
+ * Converts canvas pixel coordinates to world coordinates.
+ **/
+void
+eel_canvas_c2w (EelCanvas *canvas, int cx, int cy, double *wx, double *wy)
+{
+    double zoom;
+
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    zoom = canvas->pixels_per_unit;
+
+    if (wx)
+        *wx = (cx - canvas->zoom_xofs)/zoom + canvas->scroll_x1;
+    if (wy)
+        *wy = (cy - canvas->zoom_yofs)/zoom + canvas->scroll_y1;
+}
+
+/**
+ * eel_canvas_window_to_world:
+ * @canvas: A canvas.
+ * @winx: Window-relative X coordinate.
+ * @winy: Window-relative Y coordinate.
+ * @worldx: X world coordinate (return value).
+ * @worldy: Y world coordinate (return value).
+ *
+ * Converts window-relative coordinates into world coordinates.  You can use
+ * this when you need to convert mouse coordinates into world coordinates, for
+ * example.
+ * Window coordinates are really the same as canvas coordinates now, but this
+ * function is here for backwards compatibility reasons.
+ **/
+void
+eel_canvas_window_to_world (EelCanvas *canvas, double winx, double winy,
+                            double *worldx, double *worldy)
+{
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    if (worldx)
+        *worldx = canvas->scroll_x1 + ((winx - canvas->zoom_xofs)
+                                       / canvas->pixels_per_unit);
+
+    if (worldy)
+        *worldy = canvas->scroll_y1 + ((winy - canvas->zoom_yofs)
+                                       / canvas->pixels_per_unit);
+}
+
+/**
+ * eel_canvas_world_to_window:
+ * @canvas: A canvas.
+ * @worldx: World X coordinate.
+ * @worldy: World Y coordinate.
+ * @winx: X window-relative coordinate.
+ * @winy: Y window-relative coordinate.
+ *
+ * Converts world coordinates into window-relative coordinates.
+ * Window coordinates are really the same as canvas coordinates now, but this
+ * function is here for backwards compatibility reasons.
+ **/
+void
+eel_canvas_world_to_window (EelCanvas *canvas, double worldx, double worldy,
+                            double *winx, double *winy)
+{
+    g_return_if_fail (EEL_IS_CANVAS (canvas));
+
+    if (winx)
+        *winx = (canvas->pixels_per_unit)*(worldx - canvas->scroll_x1) + canvas->zoom_xofs;
+
+    if (winy)
+        *winy = (canvas->pixels_per_unit)*(worldy - canvas->scroll_y1) + canvas->zoom_yofs;
+}
+
+static gboolean
+boolean_handled_accumulator (GSignalInvocationHint *ihint,
+                             GValue                *return_accu,
+                             const GValue          *handler_return,
+                             gpointer               dummy)
+{
+    gboolean continue_emission;
+    gboolean signal_handled;
+
+    signal_handled = g_value_get_boolean (handler_return);
+    g_value_set_boolean (return_accu, signal_handled);
+    continue_emission = !signal_handled;
+
+    return continue_emission;
+}
+
+
+/* Class initialization function for EelCanvasItemClass */
+static void
+eel_canvas_item_class_init (EelCanvasItemClass *klass)
+{
+    GObjectClass *gobject_class = (GObjectClass *) klass;
+
+    item_parent_class = g_type_class_peek_parent (klass);
+
+    gobject_class->set_property = eel_canvas_item_set_property;
+    gobject_class->get_property = eel_canvas_item_get_property;
+    gobject_class->dispose = eel_canvas_item_dispose;
+
+    g_object_class_install_property
+    (gobject_class, ITEM_PROP_PARENT,
+     g_param_spec_object ("parent", NULL, NULL,
+                          EEL_TYPE_CANVAS_ITEM,
+                          G_PARAM_READWRITE));
+
+    g_object_class_install_property
+    (gobject_class, ITEM_PROP_VISIBLE,
+     g_param_spec_boolean ("visible", NULL, NULL,
+                           TRUE,
+                           G_PARAM_READWRITE));
+
+    item_signals[ITEM_EVENT] =
+        g_signal_new ("event",
+                      G_TYPE_FROM_CLASS (klass),
+                      G_SIGNAL_RUN_LAST,
+                      G_STRUCT_OFFSET (EelCanvasItemClass, event),
+                      boolean_handled_accumulator, NULL,
+                      eel_marshal_BOOLEAN__BOXED,
+                      G_TYPE_BOOLEAN, 1,
+                      EEL_TYPE_CANVAS_EVENT);
+
+    item_signals[ITEM_DESTROY] =
+        g_signal_new ("destroy",
+		      G_TYPE_FROM_CLASS (klass),
+		      G_SIGNAL_RUN_CLEANUP | G_SIGNAL_NO_RECURSE | G_SIGNAL_NO_HOOKS,
+		      G_STRUCT_OFFSET (EelCanvasItemClass, destroy),
+		      NULL, NULL,
+		      g_cclosure_marshal_VOID__VOID,
+		      G_TYPE_NONE, 0);
+
+    klass->realize = eel_canvas_item_realize;
+    klass->unrealize = eel_canvas_item_unrealize;
+    klass->map = eel_canvas_item_map;
+    klass->unmap = eel_canvas_item_unmap;
+    klass->update = eel_canvas_item_update;
+
+    /* GTK4: ATK accessible-object support was removed. */
+}

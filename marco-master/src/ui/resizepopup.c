@@ -1,0 +1,286 @@
+/* -*- mode: C; c-file-style: "gnu"; indent-tabs-mode: nil; -*- */
+
+/* Marco resizing-terminal-window feedback */
+
+/*
+ * Copyright (C) 2001 Havoc Pennington
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation; either version 2 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
+ * 02110-1301, USA.
+ */
+
+#include <config.h>
+#include <glib/gi18n-lib.h>
+
+#include "resizepopup.h"
+#include "util.h"
+#include <gtk/gtk.h>
+#include <gdk/x11/gdkx.h>
+
+#if GTK_CHECK_VERSION (4, 0, 0) && defined (GDK_WINDOWING_X11)
+#include <X11/Xlib.h>
+#endif
+
+struct _MetaResizePopup
+{
+  GtkWidget *size_window;
+  GtkWidget *size_label;
+  Display *display;
+  int screen_number;
+
+  int vertical_size;
+  int horizontal_size;
+
+  gboolean showing;
+
+  MetaRectangle rect;
+};
+
+MetaResizePopup*
+meta_ui_resize_popup_new (Display *display,
+                          int      screen_number)
+{
+  MetaResizePopup *popup;
+
+  popup = g_new0 (MetaResizePopup, 1);
+
+  popup->display = display;
+  popup->screen_number = screen_number;
+
+  return popup;
+}
+
+void
+meta_ui_resize_popup_free (MetaResizePopup *popup)
+{
+  g_return_if_fail (popup != NULL);
+
+  if (popup->size_window)
+    {
+      gtk_window_destroy (GTK_WINDOW (popup->size_window));
+    }
+
+  g_free (popup);
+}
+
+static void
+ensure_size_window (MetaResizePopup *popup)
+{
+  GtkWidget *frame;
+
+  if (popup->size_window)
+    return;
+
+  popup->size_window = gtk_window_new ();
+  gtk_window_set_decorated (GTK_WINDOW (popup->size_window), FALSE);
+  /* never shrink the size window */
+  gtk_window_set_resizable (GTK_WINDOW (popup->size_window), TRUE);
+
+  {
+    GdkDisplay *gdk_display = gdk_x11_lookup_xdisplay (popup->display);
+    if (gdk_display != NULL)
+      gtk_window_set_display (GTK_WINDOW (popup->size_window), gdk_display);
+  }
+
+  frame = gtk_frame_new (NULL);
+
+  popup->size_label = gtk_label_new ("");
+  gtk_widget_set_margin_start (popup->size_label, 3);
+  gtk_widget_set_margin_end (popup->size_label, 3);
+  gtk_widget_set_margin_top (popup->size_label, 3);
+  gtk_widget_set_margin_bottom (popup->size_label, 3);
+
+  gtk_frame_set_child (GTK_FRAME (frame), popup->size_label);
+  gtk_window_set_child (GTK_WINDOW (popup->size_window), frame);
+
+  gtk_widget_set_visible (frame, TRUE);
+}
+
+/* GTK4 removed gtk_window_move/gtk_window_get_size/gdk_window_move_resize.
+ * Position and raise the popup via the X11 backend when available.
+ */
+static void
+popup_move_resize (MetaResizePopup *popup, int x, int y, int width, int height)
+{
+#if defined (GDK_WINDOWING_X11)
+  GdkSurface *surface;
+
+  if (popup->size_window == NULL ||
+      !gtk_widget_get_realized (popup->size_window))
+    return;
+
+  surface = gtk_native_get_surface (GTK_NATIVE (popup->size_window));
+  if (GDK_IS_X11_SURFACE (surface))
+    {
+      Display *xdpy = gdk_x11_display_get_xdisplay (gdk_display_get_default ());
+      Window xid = gdk_x11_surface_get_xid (surface);
+      XMoveResizeWindow (xdpy, xid, x, y, width, height);
+      XFlush (xdpy);
+    }
+#else
+  (void) popup; (void) x; (void) y; (void) width; (void) height;
+#endif /* GDK_WINDOWING_X11 */
+}
+
+static void
+update_size_window (MetaResizePopup *popup)
+{
+  char *str;
+  int x, y;
+  int width, height;
+  int scale;
+
+  g_return_if_fail (popup->size_window != NULL);
+
+  scale = gtk_widget_get_scale_factor (GTK_WIDGET (popup->size_window));
+  /* Translators: This represents the size of a window.  The first number is
+   * the width of the window and the second is the height.
+   */
+  str = g_strdup_printf (_("%d x %d"),
+                         popup->horizontal_size,
+                         popup->vertical_size);
+
+  gtk_label_set_text (GTK_LABEL (popup->size_label), str);
+
+  g_free (str);
+
+  if (gtk_widget_get_mapped (popup->size_window))
+    {
+      width = gtk_widget_get_width (popup->size_window);
+      height = gtk_widget_get_height (popup->size_window);
+    }
+  else
+    {
+      /* estimate from the label's natural size plus frame borders */
+      int min_w, nat_w, min_h, nat_h;
+      GtkWidget *frame = gtk_window_get_child (GTK_WINDOW (popup->size_window));
+      gtk_widget_measure (frame, GTK_ORIENTATION_HORIZONTAL, -1,
+                          &min_w, &nat_w, NULL, NULL);
+      gtk_widget_measure (frame, GTK_ORIENTATION_VERTICAL, -1,
+                          &min_h, &nat_h, NULL, NULL);
+      width = nat_w > 0 ? nat_w : 50;
+      height = nat_h > 0 ? nat_h : 30;
+    }
+
+  x = popup->rect.x + (popup->rect.width - width) / 2;
+  y = popup->rect.y + (popup->rect.height - height) / 2;
+
+  if (scale)
+    {
+      x = x / scale;
+      y = y / scale;
+    }
+
+  if (gtk_widget_get_mapped (popup->size_window))
+    {
+      /* using move_resize to avoid jumpiness */
+      popup_move_resize (popup, x, y, width, height);
+    }
+  else
+    {
+      gtk_window_present (GTK_WINDOW (popup->size_window));
+      popup_move_resize (popup, x, y, width, height);
+    }
+}
+
+static void
+sync_showing (MetaResizePopup *popup)
+{
+  if (popup->showing)
+    {
+      if (popup->size_window)
+        gtk_widget_set_visible (popup->size_window, TRUE);
+
+      if (popup->size_window && gtk_widget_get_mapped (popup->size_window))
+        {
+#if defined (GDK_WINDOWING_X11)
+          GdkSurface *surface = gtk_native_get_surface (GTK_NATIVE (popup->size_window));
+          if (GDK_IS_X11_SURFACE (surface))
+            {
+              Display *xdpy = gdk_x11_display_get_xdisplay (gdk_display_get_default ());
+              Window xid = gdk_x11_surface_get_xid (surface);
+              XRaiseWindow (xdpy, xid);
+              XFlush (xdpy);
+            }
+#endif /* GDK_WINDOWING_X11 */
+        }
+    }
+  else
+    {
+      if (popup->size_window)
+        gtk_widget_set_visible (popup->size_window, FALSE);
+    }
+}
+
+void
+meta_ui_resize_popup_set (MetaResizePopup *popup,
+                          MetaRectangle    rect,
+                          int              base_width,
+                          int              base_height,
+                          int              width_inc,
+                          int              height_inc)
+{
+  gboolean need_update_size;
+  int display_w, display_h;
+
+  g_return_if_fail (popup != NULL);
+
+  need_update_size = FALSE;
+
+  display_w = rect.width - base_width;
+  if (width_inc > 0)
+    display_w /= width_inc;
+
+  display_h = rect.height - base_height;
+  if (height_inc > 0)
+    display_h /= height_inc;
+
+  if (!meta_rectangle_equal(&popup->rect, &rect) ||
+      display_w != popup->horizontal_size ||
+      display_h != popup->vertical_size)
+    need_update_size = TRUE;
+
+  popup->rect = rect;
+  popup->vertical_size = display_h;
+  popup->horizontal_size = display_w;
+
+  if (need_update_size)
+    {
+      ensure_size_window (popup);
+      update_size_window (popup);
+    }
+
+  sync_showing (popup);
+}
+
+void
+meta_ui_resize_popup_set_showing  (MetaResizePopup *popup,
+                                   gboolean         showing)
+{
+  g_return_if_fail (popup != NULL);
+
+  if (showing == popup->showing)
+    return;
+
+  popup->showing = !!showing;
+
+  if (popup->showing)
+    {
+      ensure_size_window (popup);
+      update_size_window (popup);
+    }
+
+  sync_showing (popup);
+}

@@ -1,0 +1,27 @@
+Skill: mate-gtk4-theme-adapta
+Description: Manage libAdapta theming integration for GTK4 apps on MATE
+
+Triggers when user mentions:
+- "libadapta", "theme support", "gtk4 theming mate"
+- "theme directory", "libadapta-1.5"
+- "application theming", "visual consistency"
+
+Core capabilities:
+1. Explain libAdapta theme directory requirements
+2. Guide theme authors on libAdapta integration
+3. Describe fallback behavior (Adwaita fallback)
+4. Provide compatibility header guidance
+5. Reference example themes and repos
+
+Output format: Themign configuration guide with directory structure
+
+Example trigger: "How does libAdapta theming work on MATE?"
+Example output: "libAdapta looks for a libadapta-1.5 (or matching version) directory inside the active GTK theme and uses those stylesheets + correct window controls. Falls back to Adwaita if no libAdapta support is found."
+
+Example trigger: "What does a theme need for libAdapta support?"
+Example output: "Themes need a libadapta-* subdirectory inside the GTK theme directory. Example: /usr/share/themes/MATE/gtk-4.0/libadapta-1.5/"
+
+Example trigger: "Can existing libAdwaita apps theme on MATE?"
+Example output: "Existing pure libAdwaita apps still need either the Mint-style patch or a rebuild against libAdapta to theme properly. libAdapta provides a compatibility header for switching between libAdwaita and libAdapta."
+
+Skills: mate-gtk4-migration-plan, mate-gtk4-theme-adapta, mate-migration-phase
