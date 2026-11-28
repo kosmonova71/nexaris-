@@ -443,11 +443,32 @@ dies during window/view setup. Three real bugs fixed in
   (name/label/short-label/tooltip/stock-id/shortcut/accel/icon-name/
   sensitive/visible/is-active/gicon/use-action-appearance/hide-if-empty).
 
-Current blocker: SIGSEGV inside GTK4's `gtk_widget_set_sensitive` →
-`gtk_widget_get_scale_factor` during proxy-widget sensitive sync in
-window construction (likely a widget not yet in a toplevel, or a
-non-widget proxy). Beyond that, the known stubbed areas (event
-signals, DnD, GtkMenu widgets) still need the real port.
+Wayland window-construction crashes — **fixed** (ASan-verified). Three
+more real bugs in `libcaja-private/caja-ui-manager-gtk4.c` and
+`src/caja-navigation-window-menus.c`:
+
+- `gtk_action_group_add_action` heap-buffer-overflow: compat
+  `GTK_IS_ACTION` returns TRUE for any object, and `CajaViewAsAction`
+  is a plain `GObject` — `action->group = group` wrote past the
+  instance. The bogus "ViewAs" registration was removed (only the
+  unimplemented toolbar toolitem referenced it).
+- `gtk_ui_manager_remove_action_group` use-after-free: wrote
+  `action_group->manager = NULL` after `g_object_unref()`; reordered.
+- `action_sync_gaction` → `GSimpleAction` notify::enabled while
+  `GtkPopoverMenu` widgets were unrealized crashed inside GTK's
+  menu-tracker sensitivity propagation (`gtk_widget_set_sensitive` →
+  `gtk_widget_get_scale_factor` → `gdk_display_get_monitors` →
+  `g_list_model_get_item` on a stale widget root). Action→GAction
+  enabled/state sync is now deferred to idle time.
+
+`caja /tmp` now constructs a window and stays alive 25s+ under ASan
+with zero reports in both headless and nested wayfire sessions.
+Remaining GTK-CRITICAL noise (`gtk_image_set_from_paintable`,
+`gtk_snapshot_append_cairo bounds`, `GtkSpinner:active`) is from still-
+stubbed drawing paths, not memory errors.
+
+Beyond that, the known stubbed areas (event signals, DnD, GtkMenu
+widgets) still need the real port.
 
 Runtime fixes made during verification:
 - `eel-accessibility.c`: label/widget relation setup was a no-op-able
@@ -569,10 +590,10 @@ Known regressions to revisit:
 - Icon-from-file path falls back to icon name only
 - `terminal_window_get_ui_manager()` removed (header decl also removed)
 
-Remaining: `terminal-accels.c` (~30 errors) — `GtkAccelGroup`/`GtkAccelMap`/
-`GtkAccelKey` still used by the keybinding editor. Needs a custom accel store
-(parse accel strings, store per-action bindings, feed `terminal_window_add_action`
-accels). After that: clean link, runtime test.
+`terminal-accels.c` — **done**. The keybinding editor was rewritten off
+`GtkAccelGroup`/`GtkAccelMap`/`GtkAccelKey` onto `GMenu` +
+accelerator strings; `meson test` passes (2/2) and the binary links
+cleanly.
 
 ## mate-panel Wayland — runtime-verified rendering (this pass)
 
@@ -622,11 +643,15 @@ protocol source or a single-workspace fallback.
 
 ### Non-fatal warnings still present
 
-- Invalid GTK3 signal connects (`size-allocate`, `style-set`,
-  `screen-changed`, `deactivate`) in applet/menu/label paths — cosmetic,
-  handlers never fire.
+- ~~Invalid GTK3 signal connects~~ — **fixed**: `style-set`/
+  `screen-changed` dropped in clock, `size-allocate` replaced by a
+  tick callback in window-list, `configure-event` likewise in
+  panel-toplevel, `deactivate` replaced by `popdown` wiring for the
+  GtkPopover menu bar.
 - Repeated `gtk_grid_attach` parent assertions in `wayland-workspace.c`.
-- Workspace pager `GtkLabel` min-width + `PagerContainer` baseline
-  warnings.
-- One observed crash-loop when toggling panel background — NOT yet
-  reproduced reliably; keep an eye on `panel_background_draw` color path.
+- ~~Workspace pager `GtkLabel` min-width + `PagerContainer` baseline
+  warnings~~ — **fixed**: `PagerContainer` now forwards baseline.
+- ~~Crash-loop when toggling panel background~~ — **guarded**:
+  `get_scaled_and_rotated_pixbuf`/`load_background_file` now reject
+  NULL images and non-positive region dims (the crash path was
+  `gdk_pixbuf_new()` → NULL → pixel loop on NULL `dest`).
