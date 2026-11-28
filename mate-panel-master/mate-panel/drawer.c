@@ -38,23 +38,9 @@
 /* event handlers */
 
 static void
-drawer_click (GtkWidget *widget,
-              Drawer    *drawer)
-{
-    if (!panel_toplevel_get_is_hidden (drawer->toplevel))
-        panel_toplevel_hide (drawer->toplevel, FALSE, -1);
-    else
-        panel_toplevel_unhide (drawer->toplevel);
-}
-
-static void
 drawer_focus_panel_widget (Drawer           *drawer,
                            GtkDirectionType  direction)
 {
-    PanelWidget *panel_widget;
-
-    panel_widget = panel_toplevel_get_panel_widget (drawer->toplevel);
-
     gtk_window_present (GTK_WINDOW (drawer->toplevel));
 }
 
@@ -346,7 +332,7 @@ create_drawer_applet (PanelToplevel    *toplevel,
     g_object_weak_ref (G_OBJECT (drawer->toplevel),
 		       drawer_toplevel_weak_notify, drawer);
 
-    gtk_widget_show (drawer->button);
+    gtk_widget_set_visible (drawer->button, TRUE);
 
     panel_toplevel_attach_to_widget (drawer->toplevel, parent_toplevel, GTK_WIDGET (drawer->button));
 

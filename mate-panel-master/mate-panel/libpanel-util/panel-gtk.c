@@ -222,6 +222,7 @@ typedef struct {
 
 static guint panel_util_menu_item_signals[1];
 
+GType panel_util_menu_item_get_type (void);
 G_DEFINE_TYPE (PanelUtilMenuItem, panel_util_menu_item, GTK_TYPE_BUTTON)
 
 static void
@@ -276,7 +277,7 @@ panel_util_menu_item_new (const gchar *icon_name,
 		GtkWidget *item = g_object_new
 			(panel_util_menu_item_get_type (), NULL);
 		gtk_button_set_child (GTK_BUTTON (item), box);
-		gtk_widget_show (item);
+		gtk_widget_set_visible (item, TRUE);
 		return item;
 	}
 }

@@ -461,8 +461,6 @@ static void
 panel_menu_button_class_init (PanelMenuButtonClass *klass)
 {
 	GObjectClass   *gobject_class = (GObjectClass   *) klass;
-	GtkWidgetClass *widget_class  = (GtkWidgetClass *) klass;
-	GtkButtonClass *button_class  = (GtkButtonClass *) klass;
 
 	gobject_class->finalize     = panel_menu_button_finalize;
 	gobject_class->get_property = panel_menu_button_get_property;
@@ -705,7 +703,7 @@ static const char *
 split_menu_uri (const char  *menu_uri,
 		char       **menu_scheme)
 {
-	char *p;
+	const char *p;
 
 	if (!menu_uri)
 		return NULL;

@@ -71,7 +71,7 @@ clock_utils_display_help (GtkWidget  *widget,
 	else
 		uri = g_strdup_printf ("help:%s", doc_id);
 
-	gtk_show_uri_full (NULL, uri, 0, NULL, NULL, NULL);
+	g_app_info_launch_default_for_uri (uri, NULL, &error);
 	g_free (uri);
 
 	if (error &&

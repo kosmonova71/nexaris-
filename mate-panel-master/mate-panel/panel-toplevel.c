@@ -518,7 +518,6 @@ static void panel_toplevel_begin_grab_op(PanelToplevel* toplevel, PanelGrabOpTyp
 {
 	GtkWidget     *widget;
 	GdkCursor     *cursor;
-	GdkDisplay    *display;
 
 #ifdef HAVE_WAYLAND
 	/*FIXME: this disables dragging the panel in wayland entirely
@@ -585,7 +584,6 @@ static void panel_toplevel_begin_grab_op(PanelToplevel* toplevel, PanelGrabOpTyp
 	}
 #endif /* HAVE_X11 */
 
-	display = gtk_widget_get_display (widget);
 	cursor = gdk_cursor_new_from_name (
 		panel_toplevel_grab_op_cursor (toplevel, toplevel->priv->grab_op),
 		NULL);
@@ -902,8 +900,6 @@ static void panel_toplevel_rotate_to_pointer(PanelToplevel* toplevel, int pointe
 #ifdef HAVE_X11
 static gboolean panel_toplevel_warp_pointer_increment(PanelToplevel* toplevel, int keyval, int increment)
 {
-	GdkSurface *root_surface;
-	GdkDevice  *device;
 	int         new_x, new_y;
 
 #ifdef HAVE_X11
@@ -1309,7 +1305,7 @@ panel_toplevel_add_hide_button (PanelToplevel *toplevel,
 	arrow = gtk_image_new ();
 	set_arrow_type (GTK_IMAGE (arrow), arrow_type);
 	gtk_button_set_child (GTK_BUTTON (button), arrow);
-	gtk_widget_show (arrow);
+	gtk_widget_set_visible (arrow, TRUE);
 
 	g_object_set_data (G_OBJECT (button),
 			   "arrow-type",
@@ -1335,30 +1331,30 @@ panel_toplevel_add_hide_button (PanelToplevel *toplevel,
 static void panel_toplevel_update_buttons_showing(PanelToplevel* toplevel)
 {
 	if (toplevel->priv->orientation & PANEL_HORIZONTAL_MASK) {
-		gtk_widget_hide (toplevel->priv->hide_button_top);
-		gtk_widget_hide (toplevel->priv->hide_button_bottom);
-		gtk_widget_show (toplevel->priv->hide_button_left);
-		gtk_widget_show (toplevel->priv->hide_button_right);
+		gtk_widget_set_visible (toplevel->priv->hide_button_top, FALSE);
+		gtk_widget_set_visible (toplevel->priv->hide_button_bottom, FALSE);
+		gtk_widget_set_visible (toplevel->priv->hide_button_left, TRUE);
+		gtk_widget_set_visible (toplevel->priv->hide_button_right, TRUE);
 	} else {
-		gtk_widget_show (toplevel->priv->hide_button_top);
-		gtk_widget_show (toplevel->priv->hide_button_bottom);
-		gtk_widget_hide (toplevel->priv->hide_button_left);
-		gtk_widget_hide (toplevel->priv->hide_button_right);
+		gtk_widget_set_visible (toplevel->priv->hide_button_top, TRUE);
+		gtk_widget_set_visible (toplevel->priv->hide_button_bottom, TRUE);
+		gtk_widget_set_visible (toplevel->priv->hide_button_left, FALSE);
+		gtk_widget_set_visible (toplevel->priv->hide_button_right, FALSE);
 	}
 
 	if (toplevel->priv->attached) {
 		switch (panel_toplevel_get_orientation (toplevel->priv->attach_toplevel)) {
 		case PANEL_ORIENTATION_TOP:
-			gtk_widget_hide (toplevel->priv->hide_button_top);
+			gtk_widget_set_visible (toplevel->priv->hide_button_top, FALSE);
 			break;
 		case PANEL_ORIENTATION_BOTTOM:
-			gtk_widget_hide (toplevel->priv->hide_button_bottom);
+			gtk_widget_set_visible (toplevel->priv->hide_button_bottom, FALSE);
 			break;
 		case PANEL_ORIENTATION_LEFT:
-			gtk_widget_hide (toplevel->priv->hide_button_left);
+			gtk_widget_set_visible (toplevel->priv->hide_button_left, FALSE);
 			break;
 		case PANEL_ORIENTATION_RIGHT:
-			gtk_widget_hide (toplevel->priv->hide_button_right);
+			gtk_widget_set_visible (toplevel->priv->hide_button_right, FALSE);
 			break;
 		default:
 			g_assert_not_reached ();
@@ -1448,17 +1444,17 @@ static void panel_toplevel_update_hide_buttons(PanelToplevel* toplevel)
 
 	if (toplevel->priv->arrows_enabled) {
 
-		gtk_widget_show (gtk_widget_get_first_child (toplevel->priv->hide_button_top));
-		gtk_widget_show (gtk_widget_get_first_child (toplevel->priv->hide_button_bottom));
-		gtk_widget_show (gtk_widget_get_first_child (toplevel->priv->hide_button_left));
-		gtk_widget_show (gtk_widget_get_first_child (toplevel->priv->hide_button_right));
+		gtk_widget_set_visible (gtk_widget_get_first_child (toplevel->priv->hide_button_top), TRUE);
+		gtk_widget_set_visible (gtk_widget_get_first_child (toplevel->priv->hide_button_bottom), TRUE);
+		gtk_widget_set_visible (gtk_widget_get_first_child (toplevel->priv->hide_button_left), TRUE);
+		gtk_widget_set_visible (gtk_widget_get_first_child (toplevel->priv->hide_button_right), TRUE);
 
 	} else {
 
-		gtk_widget_hide (gtk_widget_get_first_child (toplevel->priv->hide_button_top));
-		gtk_widget_hide (gtk_widget_get_first_child (toplevel->priv->hide_button_bottom));
-		gtk_widget_hide (gtk_widget_get_first_child (toplevel->priv->hide_button_left));
-		gtk_widget_hide (gtk_widget_get_first_child (toplevel->priv->hide_button_right));
+		gtk_widget_set_visible (gtk_widget_get_first_child (toplevel->priv->hide_button_top), FALSE);
+		gtk_widget_set_visible (gtk_widget_get_first_child (toplevel->priv->hide_button_bottom), FALSE);
+		gtk_widget_set_visible (gtk_widget_get_first_child (toplevel->priv->hide_button_left), FALSE);
+		gtk_widget_set_visible (gtk_widget_get_first_child (toplevel->priv->hide_button_right), FALSE);
 	}
 
 	/* set size after setting the arrow */
@@ -2353,12 +2349,10 @@ panel_toplevel_update_position (PanelToplevel *toplevel)
 	/* There's no bevels with a color/image background */
 	if (panel_background_effective_type (background) == PANEL_BACK_NONE) {
 		GtkStyleContext *context;
-		GtkStateFlags    state;
 		GdkRectangle    *geometry;
 		GtkBorder        padding;
 		int              max_size;
 
-		state = gtk_widget_get_state_flags (GTK_WIDGET (toplevel->priv->inner_frame));
 		context = gtk_widget_get_style_context (GTK_WIDGET (toplevel->priv->inner_frame));
 		gtk_style_context_get_padding (context, &padding);
 		geometry = &toplevel->priv->geometry;
@@ -2395,7 +2389,6 @@ static int
 calculate_minimum_height (GtkWidget        *widget,
 			  PanelOrientation  orientation)
 {
-	GtkStateFlags     state;
 	GtkStyleContext  *style_context;
 	PangoFontDescription *font_desc;
 	GtkBorder         padding;
@@ -2405,7 +2398,6 @@ calculate_minimum_height (GtkWidget        *widget,
 	int               descent;
 	int               thickness;
 
-	state = gtk_widget_get_state_flags (widget);
 	style_context = gtk_widget_get_style_context (widget);
 	font_desc = pango_font_description_new ();
 
@@ -2522,7 +2514,6 @@ panel_toplevel_update_size (PanelToplevel  *toplevel,
 {
 	GtkWidget *widget;
 	GtkStyleContext *context;
-	GtkStateFlags    state;
 	GtkBorder        padding;
 	GdkRectangle     monitor_geom;
 	int              width, height;
@@ -2534,7 +2525,6 @@ panel_toplevel_update_size (PanelToplevel  *toplevel,
 
 	widget = GTK_WIDGET (toplevel);
 	context = gtk_widget_get_style_context (widget);
-	state = gtk_widget_get_state_flags (widget);
 	gtk_style_context_get_padding (context, &padding);
 
 	panel_toplevel_get_monitor_geometry (toplevel, &monitor_geom);
@@ -2819,6 +2809,20 @@ panel_toplevel_disconnect_attached (PanelToplevel *toplevel)
 }
 
 static void
+panel_toplevel_attach_widget_show (GtkWidget *widget,
+                                   gpointer   user_data)
+{
+	gtk_widget_set_visible (widget, TRUE);
+}
+
+static void
+panel_toplevel_attach_widget_hide (GtkWidget *widget,
+                                   gpointer   user_data)
+{
+	gtk_widget_set_visible (widget, FALSE);
+}
+
+static void
 panel_toplevel_connect_attached (PanelToplevel *toplevel)
 {
 	gulong *signals;
@@ -2858,10 +2862,10 @@ panel_toplevel_connect_attached (PanelToplevel *toplevel)
 		G_CALLBACK (panel_toplevel_attach_widget_parent_set), toplevel);
 	signals [i++] = g_signal_connect_swapped (
 		toplevel->priv->attach_widget, "show",
-		G_CALLBACK (gtk_widget_show), toplevel);
+		G_CALLBACK (panel_toplevel_attach_widget_show), toplevel);
 	signals [i++] = g_signal_connect_swapped (
 		toplevel->priv->attach_widget, "hide",
-		G_CALLBACK (gtk_widget_hide), toplevel);
+		G_CALLBACK (panel_toplevel_attach_widget_hide), toplevel);
 
 	g_assert (i == N_ATTACH_WIDGET_SIGNALS);
 }
@@ -3143,8 +3147,6 @@ static void
 set_background_default_style (GtkWidget *widget)
 {
 	PanelToplevel *toplevel;
-	GtkStyleContext *context;
-	GtkStateFlags state;
 	GdkRGBA *bg_color;
 	cairo_pattern_t *bg_image;
 
@@ -3171,7 +3173,6 @@ panel_toplevel_realize (GtkWidget *widget)
 {
 	PanelToplevel *toplevel;
 	GdkDisplay *display;
-	GdkSurface *surface;
 
 	toplevel = PANEL_TOPLEVEL (widget);
 
@@ -3180,7 +3181,6 @@ panel_toplevel_realize (GtkWidget *widget)
 	GTK_WIDGET_CLASS (panel_toplevel_parent_class)->realize (widget);
 
 	display = gtk_widget_get_display (widget);
-	surface = gtk_native_get_surface (gtk_widget_get_native (widget));
 
 	/* Connect to monitor changes to handle dynamic HiDPI scale changes */
 	if (g_signal_lookup ("monitors-changed", G_OBJECT_TYPE (display)))
@@ -3889,7 +3889,7 @@ panel_toplevel_hide (PanelToplevel    *toplevel,
 	/* if the toplevel is attached (-> drawer), hide it after the animation
 	 * this hides the hide button properly as well */
 	if (toplevel->priv->attached) {
-		gtk_widget_hide (GTK_WIDGET (toplevel));
+		gtk_widget_set_visible (GTK_WIDGET (toplevel), FALSE);
         }
 
 	gtk_widget_queue_resize (GTK_WIDGET (toplevel));
@@ -3956,7 +3956,7 @@ panel_toplevel_unhide (PanelToplevel *toplevel)
 	/* if the toplevel is attached (-> drawer), unhide it after the animation
 	 * (same as for hide) */
 	if (toplevel->priv->attached) {
-		gtk_widget_show (GTK_WIDGET (toplevel));
+		gtk_widget_set_visible (GTK_WIDGET (toplevel), TRUE);
 	}
 
 	gtk_widget_queue_resize (GTK_WIDGET (toplevel));
@@ -4122,14 +4122,6 @@ panel_toplevel_focus_out (GtkEventControllerFocus *controller,
 }
 
 static void
-panel_toplevel_style_updated (GtkWidget *widget)
-{
-	panel_toplevel_update_hide_buttons (PANEL_TOPLEVEL (widget));
-
-	set_background_default_style (widget);
-}
-
-static void
 panel_toplevel_drag_threshold_changed (PanelToplevel *toplevel)
 {
 	int threshold;
@@ -4158,16 +4150,6 @@ panel_toplevel_update_gtk_settings (PanelToplevel *toplevel)
 	                          toplevel);
 
 	panel_toplevel_drag_threshold_changed (toplevel);
-}
-
-static void
-panel_toplevel_display_changed (GtkWidget     *widget,
-				GdkDisplay    *display,
-				GdkDisplay    *previous_display)
-{
-	panel_toplevel_update_gtk_settings (PANEL_TOPLEVEL (widget));
-
-	gtk_widget_queue_resize (widget);
 }
 
 static gboolean
@@ -4800,13 +4782,13 @@ panel_toplevel_setup_widgets (PanelToplevel *toplevel)
 
 	if (toplevel->priv->orientation & PANEL_HORIZONTAL_MASK)
 	{
-		gtk_widget_show(toplevel->priv->hide_button_left);
-		gtk_widget_show(toplevel->priv->hide_button_right);
+		gtk_widget_set_visible (toplevel->priv->hide_button_left, TRUE);
+		gtk_widget_set_visible (toplevel->priv->hide_button_right, TRUE);
 	}
 	else
 	{
-		gtk_widget_show(toplevel->priv->hide_button_top);
-		gtk_widget_show(toplevel->priv->hide_button_bottom);
+		gtk_widget_set_visible (toplevel->priv->hide_button_top, TRUE);
+		gtk_widget_set_visible (toplevel->priv->hide_button_bottom, TRUE);
 	}
 
 	toplevel->priv->inner_frame = g_object_new(PANEL_TYPE_FRAME, NULL);
@@ -4815,7 +4797,7 @@ panel_toplevel_setup_widgets (PanelToplevel *toplevel)
 	gtk_widget_set_vexpand (GTK_WIDGET (toplevel->priv->inner_frame), TRUE);
 
 	gtk_grid_attach (GTK_GRID (toplevel->priv->grid), GTK_WIDGET (toplevel->priv->inner_frame), 1, 1, 1, 1);
-	gtk_widget_show (GTK_WIDGET (toplevel->priv->inner_frame));
+	gtk_widget_set_visible (GTK_WIDGET (toplevel->priv->inner_frame), TRUE);
 
 	container = panel_widget_new (toplevel,
 				      !toplevel->priv->expand,
@@ -4828,10 +4810,10 @@ panel_toplevel_setup_widgets (PanelToplevel *toplevel)
 
 	((PanelFrame *) toplevel->priv->inner_frame)->child = container;
 	gtk_widget_set_parent (container, GTK_WIDGET (toplevel->priv->inner_frame));
-	gtk_widget_show(container);
+	gtk_widget_set_visible (container, TRUE);
 
 	gtk_window_set_child (GTK_WINDOW (toplevel), toplevel->priv->grid);
-	gtk_widget_show (toplevel->priv->grid);
+	gtk_widget_set_visible (toplevel->priv->grid, TRUE);
 }
 
 static void

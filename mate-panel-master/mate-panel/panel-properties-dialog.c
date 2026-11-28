@@ -177,7 +177,7 @@ panel_properties_dialog_setup_orientation_combo_sensitivty (PanelPropertiesDialo
 	if (! panel_profile_key_is_writable (dialog->toplevel, PANEL_TOPLEVEL_ORIENTATION_KEY)) {
 		gtk_widget_set_sensitive (dialog->orientation_combo, FALSE);
 		gtk_widget_set_sensitive (dialog->orientation_label, FALSE);
-		gtk_widget_show (dialog->writability_warn_general);
+		gtk_widget_set_visible (dialog->writability_warn_general, TRUE);
 	}
 	else {
 		/* enable orientation only for non-expanded panels */
@@ -270,7 +270,7 @@ panel_properties_dialog_setup_size_spin (PanelPropertiesDialog *dialog,
 		gtk_widget_set_sensitive (dialog->size_spin, FALSE);
 		gtk_widget_set_sensitive (dialog->size_label, FALSE);
 		gtk_widget_set_sensitive (dialog->size_label_pixels, FALSE);
-		gtk_widget_show (dialog->writability_warn_general);
+		gtk_widget_set_visible (dialog->writability_warn_general, TRUE);
 	}
 }
 
@@ -294,7 +294,7 @@ panel_properties_dialog_setup_icon_chooser (PanelPropertiesDialog *dialog,
 	dialog->icon_chooser = panel_icon_chooser_new (NULL);
 	panel_icon_chooser_set_fallback_icon_name (PANEL_ICON_CHOOSER (dialog->icon_chooser),
 						   PANEL_ICON_DRAWER);
-	gtk_widget_show (dialog->icon_chooser);
+	gtk_widget_set_visible (dialog->icon_chooser, TRUE);
 	gtk_widget_set_parent (dialog->icon_chooser,
 			      GTK_WIDGET (dialog->icon_align));
 
@@ -313,7 +313,7 @@ panel_properties_dialog_setup_icon_chooser (PanelPropertiesDialog *dialog,
 		gtk_widget_set_sensitive (dialog->icon_chooser, FALSE);
 		gtk_widget_set_sensitive (dialog->icon_label, FALSE);
 		if (panel_toplevel_get_is_attached (dialog->toplevel))
-			gtk_widget_show (dialog->writability_warn_general);
+			gtk_widget_set_visible (dialog->writability_warn_general, TRUE);
 	}
 }
 
@@ -338,7 +338,7 @@ panel_properties_dialog_setup_icon_chooser (PanelPropertiesDialog *dialog,
 					  G_CALLBACK (panel_properties_dialog_##n), dialog);      \
 		if ( ! panel_profile_key_is_writable (dialog->toplevel, key)) {               \
 			gtk_widget_set_sensitive (dialog->n, FALSE);                              \
-			gtk_widget_show (dialog->writability_warn_general);			  \
+			gtk_widget_set_visible (dialog->writability_warn_general, TRUE);			  \
 		}										  \
 	}
 
@@ -383,7 +383,7 @@ panel_properties_dialog_setup_color_button (PanelPropertiesDialog *dialog,
 	if ( ! panel_profile_background_key_is_writable (dialog->toplevel, "color")) {
 		gtk_widget_set_sensitive (dialog->color_button, FALSE);
 		gtk_widget_set_sensitive (dialog->color_label, FALSE);
-		gtk_widget_show (dialog->writability_warn_background);
+		gtk_widget_set_visible (dialog->writability_warn_background, TRUE);
 	}
 }
 
@@ -431,7 +431,7 @@ panel_properties_dialog_setup_image_chooser (PanelPropertiesDialog *dialog,
 
 	if ( ! panel_profile_background_key_is_writable (dialog->toplevel, "image")) {
 		gtk_widget_set_sensitive (dialog->image_chooser, FALSE);
-		gtk_widget_show (dialog->writability_warn_background);
+		gtk_widget_set_visible (dialog->writability_warn_background, TRUE);
 	}
 }
 
@@ -476,7 +476,7 @@ panel_properties_dialog_setup_opacity_scale (PanelPropertiesDialog *dialog,
 
 	if (!panel_profile_background_key_is_writable (dialog->toplevel, "opacity")) {
 		slider_active = FALSE;
-		gtk_widget_show (dialog->writability_warn_background);
+		gtk_widget_set_visible (dialog->writability_warn_background, TRUE);
 	}
 
 	if (!slider_active) {
@@ -570,7 +570,7 @@ panel_properties_dialog_setup_background_radios (PanelPropertiesDialog *dialog,
 		gtk_widget_set_sensitive (dialog->default_radio, FALSE);
 		gtk_widget_set_sensitive (dialog->color_radio, FALSE);
 		gtk_widget_set_sensitive (dialog->image_radio, FALSE);
-		gtk_widget_show (dialog->writability_warn_background);
+		gtk_widget_set_visible (dialog->writability_warn_background, TRUE);
 	}
 }
 
@@ -826,7 +826,6 @@ panel_properties_dialog_background_notify (GSettings             *settings,
 static void
 panel_properties_dialog_remove_orientation_combo (PanelPropertiesDialog *dialog)
 {
-	GtkWidget    *container = GTK_WIDGET (dialog->general_table);
 	GtkGrid      *grid      = GTK_GRID (dialog->general_table);
 
 	g_object_ref (dialog->size_label);
@@ -857,8 +856,6 @@ panel_properties_dialog_remove_orientation_combo (PanelPropertiesDialog *dialog)
 static void
 panel_properties_dialog_remove_icon_chooser (PanelPropertiesDialog *dialog)
 {
-	GtkWidget *container = GTK_WIDGET (dialog->general_table);
-
 	gtk_widget_unparent (dialog->icon_label);
 	gtk_widget_unparent ( dialog->icon_align);
 
@@ -870,8 +867,6 @@ panel_properties_dialog_remove_icon_chooser (PanelPropertiesDialog *dialog)
 static void
 panel_properties_dialog_remove_toggles (PanelPropertiesDialog *dialog)
 {
-	GtkWidget *container = GTK_WIDGET (dialog->general_vbox);
-
 	gtk_widget_unparent ( dialog->autohide_toggle);
 	gtk_widget_unparent ( dialog->expand_toggle);
 
@@ -1003,6 +998,6 @@ panel_properties_dialog_present (PanelToplevel *toplevel)
 		gtk_window_present (GTK_WINDOW (dialog->properties_dialog));
 	} else {
 		dialog = panel_properties_dialog_new (toplevel);
-		gtk_widget_show (dialog->properties_dialog);
+		gtk_widget_set_visible (dialog->properties_dialog, TRUE);
 	}
 }

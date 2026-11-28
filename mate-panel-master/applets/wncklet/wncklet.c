@@ -61,13 +61,7 @@ void wncklet_display_help(GtkWidget* widget, const char* doc_id, const char* lin
 	else
 		uri = g_strdup_printf("help:%s", doc_id);
 
-	gtk_show_uri_full (NULL, uri, 0, NULL, NULL, NULL);
-	if (error)
-	{
-		/* gtk_show_uri_full reports errors asynchronously; the
-		 * deprecated gtk_show_uri path handled them synchronously.
-		 * Fall through to the async model. */
-	}
+	g_app_info_launch_default_for_uri (uri, NULL, &error);
 	g_free(uri);
 
 	if (error && g_error_matches(error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
@@ -113,8 +107,6 @@ WnckScreen* wncklet_get_screen(WnckHandle* handle, GtkWidget* applet)
 {
 	g_return_val_if_fail (WNCK_IS_HANDLE (handle), NULL);
 	g_return_val_if_fail (GDK_IS_X11_DISPLAY (gdk_display_get_default ()), NULL);
-
-	int screen_num = 0;
 
 	/* GTK4/X11 has a single X screen per display connection; use the
 	 * default screen unless the applet lives on a different display. */

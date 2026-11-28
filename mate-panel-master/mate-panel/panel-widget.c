@@ -986,19 +986,12 @@ panel_widget_update_positions_packed_start (PanelWidget *panel)
 {
 	GList *list,*l;
 	AppletData *ad;
-	int size_all = 0;
 	int pos_next;
 
 	if (panel->packed)
 		return;
 
 	list = get_applet_list_pack (panel, PANEL_OBJECT_PACK_START);
-
-	/* get size used by the objects */
-	for (l = list; l; l = l->next) {
-		ad = l->data;
-		size_all += ad->cells;
-	}
 
 	/* update absolute position of all applets based on this information,
 	 * starting with the first object */

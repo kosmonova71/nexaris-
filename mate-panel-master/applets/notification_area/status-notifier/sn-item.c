@@ -225,7 +225,6 @@ sn_item_button_pressed (GtkGestureClick *gesture,
                         gpointer         user_data)
 {
   SnItem *item;
-  SnItemPrivate *priv;
   guint button;
   gint ax;
   gint ay;
@@ -236,7 +235,6 @@ sn_item_button_pressed (GtkGestureClick *gesture,
     return;
 
   item = SN_ITEM (user_data);
-  priv = SN_ITEM (item)->priv;
 
   sn_item_get_action_coordinates (item, &ax, &ay);
 

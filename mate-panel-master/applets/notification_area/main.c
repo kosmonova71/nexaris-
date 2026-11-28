@@ -212,13 +212,12 @@ help_cb (GSimpleAction *action,
          GVariant      *parameter,
          gpointer       user_data)
 {
-	NaTrayApplet *applet = NA_TRAY_APPLET (user_data);
 	GError* error = NULL;
 	char* uri;
 	#define NA_HELP_DOC "mate-user-guide"
 
 	uri = g_strdup_printf("help:%s/%s", NA_HELP_DOC, "panels-notification-area");
-	gtk_show_uri (NULL, uri, GDK_CURRENT_TIME);
+	g_app_info_launch_default_for_uri (uri, NULL, &error);
 	g_free(uri);
 
 	if (error && g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
@@ -276,7 +275,6 @@ static void about_cb(GSimpleAction *action,
                      GVariant      *parameter,
                      gpointer       user_data)
 {
-	NaTrayApplet *applet = NA_TRAY_APPLET (user_data);
 	const gchar* authors[] = {
 		"Havoc Pennington <hp@redhat.com>",
 		"Anders Carlsson <andersca@gnu.org>",

@@ -348,7 +348,7 @@ mate_panel_applet_frame_dbus_init (MatePanelAppletFrameDBus *frame)
 	frame->priv = mate_panel_applet_frame_dbus_get_instance_private (frame);
 
 	container = mate_panel_applet_container_new ();
-	gtk_widget_show (container);
+	gtk_widget_set_visible (container, TRUE);
 	gtk_box_append (GTK_BOX (frame), container);
 	frame->priv->container = MATE_PANEL_APPLET_CONTAINER (container);
 	frame->priv->bg_operation = NULL;

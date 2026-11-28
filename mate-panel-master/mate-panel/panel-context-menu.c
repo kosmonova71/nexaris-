@@ -168,7 +168,7 @@ panel_context_menu_show_about_dialog (GtkWidget *menuitem)
 			  G_CALLBACK (panel_context_menu_about_destroyed),
 			  &about);
 
-	gtk_widget_show (about);
+	gtk_widget_set_visible (about, TRUE);
 }
 
 static void
@@ -226,10 +226,8 @@ static void
 query_panel_reset (PanelToplevel *toplevel)
 {
 	GtkWidget *dialog;
-	char *text1;
 	char *text2;
 
-	text1 = _("Reset all panels?");
 	text2 = _("When the panels are reset, all \n"
 			 "custom settings are lost.");
 
@@ -248,7 +246,7 @@ query_panel_reset (PanelToplevel *toplevel)
 			  G_CALLBACK (panel_reset_response),
 			  NULL);
 
-	gtk_widget_show (dialog);
+	gtk_widget_set_visible (dialog, TRUE);
 }
 
 static void
@@ -259,7 +257,7 @@ panel_context_menu_build_edition (PanelWidget *panel_widget,
 
 	menuitem = panel_image_menu_item_new_from_icon ("list-add", _("_Add to Panel…"));
 
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 	panel_menu_shell_append (menu, menuitem);
         g_signal_connect (menuitem, "activate",
 	      	       	  G_CALLBACK (panel_addto_present),
@@ -270,7 +268,7 @@ panel_context_menu_build_edition (PanelWidget *panel_widget,
 
 	menuitem = panel_image_menu_item_new_from_icon ("document-properties", _("_Properties"));
 
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 	panel_menu_shell_append (menu, menuitem);
 	g_signal_connect_swapped (menuitem, "activate",
 				  G_CALLBACK (panel_properties_dialog_present),
@@ -280,14 +278,14 @@ panel_context_menu_build_edition (PanelWidget *panel_widget,
 
 	menuitem = panel_image_menu_item_new_from_icon ("document-revert", _("_Reset All Panels"));
 
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 	panel_menu_shell_append (menu, menuitem);
 	g_signal_connect_swapped (menuitem, "activate",
 			  G_CALLBACK (query_panel_reset), panel_widget->toplevel);
 
 	menuitem = panel_image_menu_item_new_from_icon ("edit-delete", _("_Delete This Panel"));
 
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 	panel_menu_shell_append (menu, menuitem);
 	g_signal_connect_swapped (menuitem, "activate",
 	                          G_CALLBACK (panel_context_menu_delete_panel),
@@ -300,7 +298,7 @@ panel_context_menu_build_edition (PanelWidget *panel_widget,
 
 	menuitem = panel_image_menu_item_new_from_icon ("document-new", _("_New Panel"));
 
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 	panel_menu_shell_append (menu, menuitem);
 	g_signal_connect (menuitem, "activate",
 	                  G_CALLBACK (panel_context_menu_create_new_panel),
@@ -342,14 +340,14 @@ panel_context_menu_create (PanelWidget *panel)
 
 	menuitem = panel_image_menu_item_new_from_icon ("help-browser", _("_Help"));
 
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 	panel_menu_shell_append (retval, menuitem);
 	g_signal_connect (menuitem, "activate",
 			  G_CALLBACK (panel_context_menu_show_help), NULL);
 
 	menuitem = panel_image_menu_item_new_from_icon ("help-about", _("A_bout Panels"));
 
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 	panel_menu_shell_append (retval, menuitem);
 	g_signal_connect (menuitem, "activate",
 			  G_CALLBACK (panel_context_menu_show_about_dialog),

@@ -1386,7 +1386,7 @@ panel_addto_dialog_new (PanelWidget *panel_widget)
 
 	gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (sw), dialog->tree_view);
 
-	gtk_widget_show (dialog_vbox);
+	gtk_widget_set_visible (dialog_vbox, TRUE);
 
 	panel_toplevel_push_autohide_disabler (dialog->panel_widget->toplevel);
 	panel_widget_register_open_dialog (panel_widget,

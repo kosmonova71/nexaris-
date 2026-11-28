@@ -990,7 +990,6 @@ panel_profile_create_toplevel (GdkDisplay *screen)
 	PanelOrientation orientation;
 	int              monitor;
 	GSettings       *settings;
-	int              screen_number;
 
 	g_return_if_fail (screen != NULL);
 
@@ -1183,7 +1182,7 @@ panel_profile_load_and_show_toplevel (char *toplevel_id)
 	if (!toplevel)
 		return;
 
-	gtk_widget_show (GTK_WIDGET (toplevel));
+	gtk_widget_set_visible (GTK_WIDGET (toplevel), TRUE);
 
 	loading_queued_applets = FALSE;
 
@@ -1211,7 +1210,7 @@ panel_profile_load_and_show_toplevel_startup (const char *toplevel_id)
 	PanelToplevel *toplevel;
 	toplevel = panel_profile_load_toplevel (toplevel_id);
 	if (toplevel)
-		gtk_widget_show (GTK_WIDGET (toplevel));
+		gtk_widget_set_visible (GTK_WIDGET (toplevel), TRUE);
 }
 
 static void

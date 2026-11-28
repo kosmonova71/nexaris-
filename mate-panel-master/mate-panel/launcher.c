@@ -356,7 +356,7 @@ create_launcher (const char *location)
 	                                         G_FILE_MONITOR_NONE,
 	                                         NULL,
 	                                         NULL);
-	gtk_widget_show (launcher->button);
+	gtk_widget_set_visible (launcher->button, TRUE);
 
 	g_signal_connect_swapped (launcher->button, "clicked",
 				  G_CALLBACK (clicked_cb), launcher);
@@ -646,7 +646,7 @@ launcher_properties (Launcher  *launcher)
 	g_signal_connect (launcher->prop_dialog, "close-request",
 			  G_CALLBACK (launcher_prop_dialog_close_request), launcher);
 
-	gtk_widget_show (launcher->prop_dialog);
+	gtk_widget_set_visible (launcher->prop_dialog, TRUE);
 }
 
 static gboolean
@@ -841,7 +841,7 @@ ask_about_launcher (const char  *file,
 	g_object_set_data (G_OBJECT (dialog), "pos", GINT_TO_POINTER (pos));
 	g_object_set_data (G_OBJECT (dialog), "panel", panel);
 
-	gtk_widget_show (dialog);
+	gtk_widget_set_visible (dialog, TRUE);
 }
 
 void

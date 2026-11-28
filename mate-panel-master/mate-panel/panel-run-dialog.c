@@ -1026,7 +1026,7 @@ static char *
 remove_parameters (const char *exec)
 {
 	GString *str;
-	char    *retval, *p;
+	char    *p;
 
 	str = g_string_new (exec);
 
@@ -1055,10 +1055,7 @@ remove_parameters (const char *exec)
 		}
 	}
 
-	retval = str->str;
-	g_string_free (str, FALSE);
-
-	return retval;
+	return g_string_free_and_steal (str);
 }
 
 static void
@@ -2109,7 +2106,7 @@ panel_run_dialog_new (GdkDisplay *display,
 						       activate_time);
 	}
 #endif
-	gtk_widget_show (dialog->run_dialog);
+	gtk_widget_set_visible (dialog->run_dialog, TRUE);
 
 	return dialog;
 }

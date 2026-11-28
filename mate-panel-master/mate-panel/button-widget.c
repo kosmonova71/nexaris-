@@ -40,7 +40,6 @@ struct _ButtonWidgetPrivate {
     gulong            scale_changed_handler;
 };
 
-static void button_widget_icon_theme_changed (ButtonWidget *button);
 static void button_widget_reload_icon (ButtonWidget *button);
 static void button_widget_on_scale_changed (GtkWidget *widget, GParamSpec *pspec, gpointer user_data);
 
@@ -148,13 +147,6 @@ button_widget_reload_icon (ButtonWidget *button)
                                    button->priv->paintable);
 
     gtk_widget_queue_resize (widget);
-}
-
-static void
-button_widget_icon_theme_changed (ButtonWidget *button)
-{
-    if (button->priv->filename != NULL)
-        button_widget_reload_icon (button);
 }
 
 static void
@@ -399,6 +391,8 @@ button_widget_snapshot (GtkWidget    *widget,
             cairo_line_to (cr, cx - size/2, cy);
             cairo_line_to (cr, cx + size/2, cy + size/2);
             break;
+        case GTK_ARROW_NONE:
+            break;
         }
         cairo_close_path (cr);
         cairo_fill (cr);
@@ -417,27 +411,6 @@ button_widget_snapshot (GtkWidget    *widget,
     }
 
     gtk_snapshot_restore (snapshot);
-}
-
-static int
-button_widget_cross_size (ButtonWidget *button_widget)
-{
-    GtkWidget *parent = gtk_widget_get_parent (GTK_WIDGET (button_widget));
-    int size;
-
-    if (button_widget->priv->orientation & PANEL_HORIZONTAL_MASK)
-        size = parent ? gtk_widget_get_height (parent) : 0;
-    else
-        size = parent ? gtk_widget_get_width (parent) : 0;
-
-    /* should get this value (50) from gsettings, user defined value
-     * in properties of the panel (max_icon_size) OR use 48 */
-    if ((button_widget->priv->orientation & PANEL_VERTICAL_MASK) && size > 50)
-        size = 50;
-    if (size < 0)
-        size = 0;
-
-    return size;
 }
 
 static void

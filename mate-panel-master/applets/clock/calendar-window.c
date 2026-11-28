@@ -188,11 +188,10 @@ static void calendar_mark_today(GtkCalendar *calendar)
 {
 	time_t now;
 	struct tm tm1;
-	guint year, month, day;
+	guint year, month;
 
 	year = gtk_calendar_get_year (calendar);
 	month = gtk_calendar_get_month (calendar);
-	day = gtk_calendar_get_day (calendar);
 	time(&now);
 	localtime_r (&now, &tm1);
 	if ((tm1.tm_mon == (int) month) && (tm1.tm_year + 1900 == (int) year)) {
@@ -271,6 +270,8 @@ hig_frame_content (GtkWidget *frame)
 {
 	return g_object_get_data (G_OBJECT (frame), "hig-content");
 }
+
+GtkWidget *calendar_window_frame_append_child (GtkWidget *frame, GtkWidget *child);
 
 GtkWidget *
 calendar_window_frame_append_child (GtkWidget *frame, GtkWidget *child)

@@ -82,7 +82,7 @@ add_menu_separator (GtkWidget *menu)
 
 	menuitem = panel_separator_menu_item_new ();
 	gtk_widget_set_sensitive (menuitem, FALSE);
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 	panel_menu_shell_append (menu, menuitem);
 
 	return menuitem;
@@ -479,14 +479,14 @@ create_item_context_menu (GtkWidget   *item,
 			  G_CALLBACK (add_app_to_panel), entry);
 	gtk_widget_set_sensitive (menuitem, id_lists_writable);
 	panel_menu_shell_append (menu, menuitem);
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 
 	menuitem = panel_menu_item_new_with_mnemonic (_("Add this launcher to _desktop"));
 	g_signal_connect (menuitem, "activate",
 			  G_CALLBACK (add_app_to_desktop), entry);
 	gtk_widget_set_sensitive (menuitem, id_lists_writable);
 	panel_menu_shell_append (menu, menuitem);
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 
 	submenu = create_empty_menu ();
 
@@ -495,21 +495,21 @@ create_item_context_menu (GtkWidget   *item,
 	menuitem = panel_menu_item_new_with_mnemonic (_("_Entire menu"));
 	panel_menu_item_set_submenu (menuitem, submenu);
 	panel_menu_shell_append (menu, menuitem);
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 
 	menuitem = panel_menu_item_new_with_mnemonic (_("Add this as _drawer to panel"));
 	g_signal_connect (menuitem, "activate",
 			  G_CALLBACK (add_menudrawer_to_panel), entry);
 	gtk_widget_set_sensitive (menuitem, id_lists_writable);
 	panel_menu_shell_append (submenu, menuitem);
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 
 	menuitem = panel_menu_item_new_with_mnemonic (_("Add this as _menu to panel"));
 	g_signal_connect (menuitem, "activate",
 			  G_CALLBACK (add_menu_to_panel), entry);
 	gtk_widget_set_sensitive (menuitem, id_lists_writable);
 	panel_menu_shell_append (submenu, menuitem);
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 
 	return menu;
 }
@@ -540,49 +540,16 @@ show_item_menu (GtkWidget      *item,
 	return TRUE;
 }
 
+void menuitem_secondary_activate (GtkWidget *menuitem,
+				     double     x,
+				     double     y);
+
 void
 menuitem_secondary_activate (GtkWidget *menuitem,
 			     double     x,
 			     double     y)
 {
 	show_item_menu (menuitem, x, y);
-}
-
-static char *
-menu_escape_underscores_and_prepend (const char *text)
-{
-	GString    *escaped_text;
-	const char *src;
-	int         inserted;
-
-	if (!text)
-		return g_strdup (text);
-
-	escaped_text = g_string_sized_new (strlen (text) + 1);
-	g_string_printf (escaped_text, "_%s", text);
-
-	src = text;
-	inserted = 1;
-
-	while (*src) {
-		gunichar c;
-
-		c = g_utf8_get_char (src);
-
-		if (c == (gunichar)-1) {
-			g_warning ("Invalid input string for underscore escaping");
-			g_string_free (escaped_text, TRUE);
-			return g_strdup (text);
-		} else if (c == '_') {
-			g_string_insert_c (escaped_text,
-					   src - text + inserted, '_');
-			inserted++;
-		}
-
-		src = g_utf8_next_char (src);
-	}
-
-	return g_string_free (escaped_text, FALSE);
 }
 
 void
@@ -607,7 +574,7 @@ setup_menuitem_with_icon (GtkWidget   *menuitem,
 	gtk_image_set_pixel_size (GTK_IMAGE (image), PANEL_DEFAULT_MENU_ICON_SIZE);
 	g_clear_object (&icon);
 
-	gtk_widget_show (image);
+	gtk_widget_set_visible (image, TRUE);
 
 	setup_menuitem (menuitem, icon_size, image, title);
 }
@@ -624,11 +591,11 @@ setup_menuitem (GtkWidget   *menuitem,
 	panel_menu_item_set_label (menuitem, title);
 
 	if (image) {
-		gtk_widget_show (image);
+		gtk_widget_set_visible (image, TRUE);
 		panel_menu_item_set_image (menuitem, image);
 	}
 
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 }
 
 static void
@@ -865,7 +832,7 @@ create_submenu_entry (GtkWidget          *menu,
 
 	panel_menu_shell_append (menu, menuitem);
 
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 
 	return menuitem;
 }
@@ -996,7 +963,7 @@ create_menuitem (GtkWidget          *menu,
 	g_signal_connect (menuitem, "activate",
 			  G_CALLBACK (activate_app_def), entry);
 
-	gtk_widget_show (menuitem);
+	gtk_widget_set_visible (menuitem, TRUE);
 }
 
 static void
@@ -1214,12 +1181,12 @@ main_menu_append (GtkWidget *main_menu,
 	item = panel_place_menu_item_new (TRUE);
 	panel_place_menu_item_set_panel (item, panel);
 	panel_menu_shell_append (main_menu, item);
-	gtk_widget_show (item);
+	gtk_widget_set_visible (item, TRUE);
 
 	item = panel_desktop_menu_item_new (TRUE, FALSE);
 	panel_desktop_menu_item_set_panel (item, panel);
 	panel_menu_shell_append (main_menu, item);
-	gtk_widget_show (item);
+	gtk_widget_set_visible (item, TRUE);
 
 	panel_menu_items_append_lock_logout (main_menu);
 }
@@ -1431,8 +1398,6 @@ panel_menu_item_activate (GtkButton *button)
 static void
 panel_menu_item_class_init (PanelMenuItemClass *klass)
 {
-	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-
 	klass->parent_class.activate = panel_menu_item_activate;
 
 	/* GtkButton already provides an "activate" signal in GTK4; reuse it
@@ -1555,7 +1520,7 @@ panel_menu_item_set_image (GtkWidget *widget,
 		gtk_widget_set_valign (image, GTK_ALIGN_CENTER);
 		gtk_box_insert_child_after (GTK_BOX (priv->box), image,
 					    priv->check);
-		gtk_widget_show (image);
+		gtk_widget_set_visible (image, TRUE);
 	}
 }
 

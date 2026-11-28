@@ -217,7 +217,7 @@ main (int argc, char * argv[])
 			g_signal_connect (dlg, "error-reported",
 			                  G_CALLBACK (error_reported),
 			                  NULL);
-			gtk_widget_show (dlg);
+			gtk_widget_set_visible (dlg, TRUE);
 		}
 
 		g_free (uri);

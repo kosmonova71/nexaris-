@@ -455,7 +455,7 @@ panel_place_menu_item_append_gtk_bookmarks (GtkWidget *menu, guint max_items_or_
 					  _("Bookmarks"));
 
 		panel_menu_shell_append (menu, item);
-		gtk_widget_show (item);
+		gtk_widget_set_visible (item, TRUE);
 
 		add_menu = create_empty_menu ();
 		panel_menu_item_set_submenu (item, add_menu);
@@ -897,7 +897,7 @@ panel_place_menu_item_append_local_gio (PanelPlaceMenuItem *place_item,
 		                          _("Removable Media"));
 
 		panel_menu_shell_append (menu, menu_item);
-		gtk_widget_show (menu_item);
+		gtk_widget_set_visible (menu_item, TRUE);
 
 		add_menu = create_empty_menu ();
 		panel_menu_item_set_submenu (menu_item, add_menu);
@@ -983,7 +983,7 @@ panel_place_menu_item_append_remote_gio (PanelPlaceMenuItem *place_item,
 					  _("Network Places"));
 
 		panel_menu_shell_append (menu, item);
-		gtk_widget_show (item);
+		gtk_widget_set_visible (item, TRUE);
 
 		add_menu = create_empty_menu ();
 		panel_menu_item_set_submenu (item, add_menu);

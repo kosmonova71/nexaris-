@@ -65,12 +65,11 @@ panel_background_prepare_css (GdkDisplay *display)
 	GtkCssProvider      *provider;
 
 	provider = gtk_css_provider_new ();
-	gtk_css_provider_load_from_data (provider,
+	gtk_css_provider_load_from_string (provider,
 					 ".mate-custom-panel-background{\n"
 					 " background-color: rgba (0, 0, 0, 0);\n"
 					 " background-image: none;\n"
-					 "}",
-					 -1);
+					 "}");
 	gtk_style_context_add_provider_for_display (display,
 							     GTK_STYLE_PROVIDER (provider),
 							     GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);

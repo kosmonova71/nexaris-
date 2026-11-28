@@ -496,9 +496,6 @@ panel_action_search (GtkWidget *widget)
 static void
 panel_action_force_quit (GtkWidget *widget)
 {
-	GtkWidget *dialog;
-	GtkDialogFlags flags;
-
 #ifdef HAVE_X11
 	if (GDK_IS_X11_DISPLAY (gtk_widget_get_display (widget))) {
 		panel_force_quit (gtk_widget_get_display (widget), 0);
@@ -793,7 +790,6 @@ static void
 panel_action_button_class_init (PanelActionButtonClass *klass)
 {
 	GObjectClass   *gobject_class = (GObjectClass *) klass;
-	GtkWidgetClass *widget_class  = (GtkWidgetClass *) klass;
 	GtkButtonClass *button_class  = (GtkButtonClass *) klass;
 
 	gobject_class->finalize     = panel_action_button_finalize;

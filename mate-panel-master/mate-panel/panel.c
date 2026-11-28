@@ -116,12 +116,6 @@ orient_change_foreach(GtkWidget *w, gpointer data)
 	orientation_change(info,panel);
 }
 
-static void
-panel_orient_change (GtkWidget *widget, gpointer data)
-{
-	foreach_child(widget, (GFunc) orient_change_foreach, widget);
-}
-
 /*we call this recursively*/
 static void size_change_foreach(GtkWidget *w, gpointer data);
 
@@ -301,32 +295,6 @@ set_background_image_from_uri (PanelToplevel *toplevel,
 	g_free (image);
 
 	return FALSE;
-}
-
-static gboolean
-set_background_color (PanelToplevel *toplevel,
-		      guint16       *dropped,
-		      gint          length)
-{
-	GdkRGBA color;
-
-	if (!dropped)
-		return FALSE;
-
-	if ( ! panel_profile_background_key_is_writable (toplevel, "color") ||
-	     ! panel_profile_background_key_is_writable (toplevel, "type"))
-		return FALSE;
-
-	const gdouble scale = 1.0 / 65535.0;
-	color.red   = dropped[0] * scale;
-	color.green = dropped[1] * scale;
-	color.blue  = dropped[2] * scale;
-	color.alpha = (length > 3) ? dropped[3] * scale : 1.0;
-
-	panel_profile_set_background_color (toplevel, &color);
-	panel_profile_set_background_type (toplevel, PANEL_BACK_COLOR);
-
-	return TRUE;
 }
 
 static gboolean
@@ -950,34 +918,13 @@ panel_dnd_unpack (GValue *value, guint *ret_info)
 			return NULL;
 		}
 
-		/* plain string: single URL (former _NETSCAPE_URL/x-url/*) */
+		/* plain string: single URL (former _NETSCAPE_URL/x-url/...) */
 		*ret_info = TARGET_NETSCAPE_URL;
 		return g_strdup (str);
 	}
 
 	*ret_info = G_MAXUINT;
 	return NULL;
-}
-
-static GdkContentFormats *
-panel_drop_formats (void)
-{
-	static GdkContentFormats *formats = NULL;
-
-	if (!formats) {
-		const char *mime_types[] = {
-			"text/uri-list",
-			"text/plain",
-			"_NETSCAPE_URL",
-			"x-url/http",
-			"x-url/ftp",
-		};
-
-		formats = gdk_content_formats_new (mime_types,
-						   G_N_ELEMENTS (mime_types));
-	}
-
-	return formats;
 }
 
 gboolean

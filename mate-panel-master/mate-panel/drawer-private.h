@@ -18,9 +18,6 @@ extern "C" {
 /* Internal functions */
 /* event handlers */
 
-static void  drawer_click                       (GtkWidget        *widget,
-                                                 Drawer           *drawer);
-
 static void  drawer_focus_panel_widget          (Drawer           *drawer,
                                                  GtkDirectionType  direction);
 
@@ -57,12 +54,6 @@ static void  panel_drawer_tooltip_changed       (GSettings        *settings,
                                                  Drawer           *drawer);
 
     /* destroy handlers */
-
-static void  toplevel_destroyed                 (GtkWidget        *widget,
-                                                 Drawer           *drawer);
-
-static void  destroy_drawer                     (GtkWidget        *widget,
-                                                 Drawer           *drawer);
 
 static void  drawer_deletion_response           (GtkWidget        *dialog,
                                                  int               response,

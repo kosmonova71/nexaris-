@@ -240,7 +240,7 @@ panel_ditem_editor_constructor (GType                  type,
 	                                           PANEL_ICON_LAUNCHER);
 	gtk_box_append (GTK_BOX (dialog->priv->icon_chooser_box), dialog->priv->icon_chooser);
 	gtk_widget_set_valign (dialog->priv->icon_chooser, GTK_ALIGN_START);
-	gtk_widget_show (dialog->priv->icon_chooser);
+	gtk_widget_set_visible (dialog->priv->icon_chooser, TRUE);
 
 	if (dialog->priv->key_file) {
 		panel_ditem_editor_key_file_loaded (dialog);
@@ -584,10 +584,10 @@ panel_ditem_editor_setup_ui (PanelDItemEditor *dialog)
 	type = panel_ditem_editor_get_item_type (dialog);
 
 	if (priv->new_file) {
-		gtk_widget_hide (priv->revert_button);
-		gtk_widget_hide (priv->close_button);
-		gtk_widget_show (priv->cancel_button);
-		gtk_widget_show (priv->ok_button);
+		gtk_widget_set_visible (priv->revert_button, FALSE);
+		gtk_widget_set_visible (priv->close_button, FALSE);
+		gtk_widget_set_visible (priv->cancel_button, TRUE);
+		gtk_widget_set_visible (priv->ok_button, TRUE);
 
 
 		if (!priv->combo_setuped) {
@@ -602,10 +602,10 @@ panel_ditem_editor_setup_ui (PanelDItemEditor *dialog)
 		show_combo = !priv->type_directory;
 	} else {
 
-		gtk_widget_show (priv->revert_button);
-		gtk_widget_show (priv->close_button);
-		gtk_widget_hide (priv->cancel_button);
-		gtk_widget_hide (priv->ok_button);
+		gtk_widget_set_visible (priv->revert_button, TRUE);
+		gtk_widget_set_visible (priv->close_button, TRUE);
+		gtk_widget_set_visible (priv->cancel_button, FALSE);
+		gtk_widget_set_visible (priv->ok_button, FALSE);
 
 
 		show_combo = (type != PANEL_DITEM_EDITOR_TYPE_LINK) &&
@@ -631,12 +631,12 @@ panel_ditem_editor_setup_ui (PanelDItemEditor *dialog)
 			}
 		} while (gtk_tree_model_iter_next (model, &iter));
 	} else {
-		gtk_widget_hide (priv->type_combo);
-		gtk_widget_hide (priv->type_label);
+		gtk_widget_set_visible (priv->type_combo, FALSE);
+		gtk_widget_set_visible (priv->type_label, FALSE);
 		if (type == PANEL_DITEM_EDITOR_TYPE_DIRECTORY) {
-			gtk_widget_hide (priv->command_label);
-			gtk_widget_hide (priv->command_entry);
-			gtk_widget_hide (priv->command_browse_button);
+			gtk_widget_set_visible (priv->command_label, FALSE);
+			gtk_widget_set_visible (priv->command_entry, FALSE);
+			gtk_widget_set_visible (priv->command_browse_button, FALSE);
 		}
 	}
 

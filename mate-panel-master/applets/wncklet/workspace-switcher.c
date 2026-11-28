@@ -962,14 +962,6 @@ static gboolean delete_event(GtkWidget* widget, gpointer data)
 	return TRUE;
 }
 
-static void response_cb(GtkWidget* widget, int id, PagerData* pager)
-{
-	if (id == GTK_RESPONSE_HELP)
-		wncklet_display_help(widget, "mate-user-guide", "overview-workspaces", WORKSPACE_SWITCHER_ICON);
-	else
-		gtk_window_destroy(GTK_WINDOW(widget));
-}
-
 static void close_dialog(GtkWidget* button, gpointer data)
 {
 	PagerData* pager = data;

@@ -23,8 +23,6 @@
 static GHashTable *pixbuf_cache = NULL;
 
 static void     clock_face_finalize             (GObject *);
-static gboolean clock_face_draw                 (GtkWidget      *clock,
-                                                 cairo_t        *cr);
 static void     clock_face_snapshot             (GtkWidget      *widget,
                                                  GtkSnapshot    *snapshot);
 static void     clock_face_measure              (GtkWidget      *widget,

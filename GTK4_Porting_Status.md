@@ -48,6 +48,27 @@
 - Tasklist grouping, workspace movement, scrolling, drag reorder,
   context-menu actions, and activation are preserved in the GTK4 path.
 
+### Warning-cleanup pass (polish)
+
+- `gtk_widget_show()`/`gtk_widget_hide()` → `gtk_widget_set_visible()`
+  across mate-panel + clock applet (110 sites; exists in GTK 3.24 too, so
+  dual-stack safe). Signal-callback uses got small wrappers.
+- `gtk_show_uri()`/`gtk_show_uri_full()` → `g_app_info_launch_default_for_uri()`
+  — this also revives the previously dead error-dialog paths (the old
+  calls passed `NULL` for `GError **`).
+- `gtk_css_provider_load_from_data()` → `gtk_css_provider_load_from_string()`.
+- Fixed real bugs: uninitialized `GtkStyleContext` in clock.c
+  `calculate_minimum_height()`, misleading-indentation `NORMALIZE()`
+  macro in clock-sunpos.c, cairo signedness in window-list.c.
+- Removed dead GTK3-only functions/variables and fixed const-correctness,
+  unused-result, and missing-prototype warnings.
+- Remaining ~400 warnings are all deprecated-API notices needing real
+  ports: `GtkTreeView`/`GtkListStore`/`GtkComboBox` → `GtkListView`/
+  `GListStore`/`GtkDropDown` (run dialog, ditem editor, add-to, clock
+  prefs, workspace-switcher pager), `GtkStyleContext` queries,
+  `GtkMessageDialog` → `GtkAlertDialog`, and `gdk_x11_*` calls that are
+  legitimately needed while X11 support exists.
+
 **Blocked on**: a GTK4-capable `libxfce4windowing` (xfce git master; not
 in any released tarball yet). Until then the wncklet Wayland backend
 stays off — this is correct behavior, not a bug.

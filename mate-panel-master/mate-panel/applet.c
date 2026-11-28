@@ -394,7 +394,7 @@ setup_an_item (AppletUserMenu *menu,
 {
 	menu->menuitem = panel_image_menu_item_new_from_gicon (menu->gicon, menu->text);
 
-	gtk_widget_show (menu->menuitem);
+	gtk_widget_set_visible (menu->menuitem, TRUE);
 
 	if(submenu)
 		panel_menu_shell_append (submenu, menu->menuitem);
@@ -532,14 +532,14 @@ mate_panel_applet_create_menu (AppletInfo *info)
 		if (added_anything) {
 			menuitem = panel_separator_menu_item_new ();
 			panel_menu_shell_append (menu, menuitem);
-			gtk_widget_show (menuitem);
+			gtk_widget_set_visible (menuitem, TRUE);
 		}
 
 		menuitem = panel_image_menu_item_new_from_icon ("list-remove", _("_Remove From Panel"));
 
 		g_signal_connect (menuitem, "activate",
 				  G_CALLBACK (applet_remove_callback), info);
-		gtk_widget_show (menuitem);
+		gtk_widget_set_visible (menuitem, TRUE);
 		panel_menu_shell_append (menu, menuitem);
 		gtk_widget_set_sensitive (menuitem, (!locked || lockable) && removable);
 
@@ -547,7 +547,7 @@ mate_panel_applet_create_menu (AppletInfo *info)
 
 		g_signal_connect (menuitem, "activate",
 				  G_CALLBACK (move_applet_callback), info);
-		gtk_widget_show (menuitem);
+		gtk_widget_set_visible (menuitem, TRUE);
 		panel_menu_shell_append (menu, menuitem);
 		gtk_widget_set_sensitive (menuitem, !locked && movable);
 
@@ -559,7 +559,7 @@ mate_panel_applet_create_menu (AppletInfo *info)
 
 		menuitem = panel_separator_menu_item_new ();
 		panel_menu_shell_append (menu, menuitem);
-		gtk_widget_show (menuitem);
+		gtk_widget_set_visible (menuitem, TRUE);
 
 		menuitem = panel_check_menu_item_new_with_mnemonic (_("Loc_k To Panel"));
 
@@ -574,7 +574,7 @@ mate_panel_applet_create_menu (AppletInfo *info)
 		g_signal_connect (menuitem, "activate",
 				  G_CALLBACK (mate_panel_applet_lock), info);
 
-		gtk_widget_show (menuitem);
+		gtk_widget_set_visible (menuitem, TRUE);
 
 		panel_menu_shell_append (menu, menuitem);
 		gtk_widget_set_sensitive (menuitem, lockable);
@@ -1300,7 +1300,7 @@ mate_panel_applet_register (GtkWidget           *applet,
 
 	mate_panel_applet_set_dnd_enabled (info, !locked);
 
-	gtk_widget_show (applet);
+	gtk_widget_set_visible (applet, TRUE);
 
 	orientation_change (info, panel);
 	size_change (info, panel);

@@ -393,7 +393,7 @@ preview_window_thumbnail (WnckWindow   *wnck_window,
 	if (ximage->bits_per_pixel == 32 && ximage->byte_order == LSBFirst)
 	{
 		src_surface = cairo_image_surface_create_for_data (
-			ximage->data, CAIRO_FORMAT_RGB24,
+			(unsigned char *) ximage->data, CAIRO_FORMAT_RGB24,
 			ximage->width, ximage->height, ximage->bytes_per_line);
 	}
 	else if (ximage->bits_per_pixel == 24)
@@ -404,7 +404,7 @@ preview_window_thumbnail (WnckWindow   *wnck_window,
 		                                                  ximage->height);
 		cairo_t *tmp_cr = cairo_create (tmp);
 		cairo_surface_t *xsurf = cairo_image_surface_create_for_data (
-			ximage->data, CAIRO_FORMAT_RGB24,
+			(unsigned char *) ximage->data, CAIRO_FORMAT_RGB24,
 			ximage->width, ximage->height, ximage->bytes_per_line);
 		cairo_set_source_surface (tmp_cr, xsurf, 0, 0);
 		cairo_paint (tmp_cr);
@@ -943,14 +943,13 @@ gboolean window_list_applet_fill(MatePanelApplet* applet)
 	tasklist->applet = GTK_WIDGET(applet);
 
 	provider = gtk_css_provider_new ();
-	gtk_css_provider_load_from_data (provider,
+	gtk_css_provider_load_from_string (provider,
 										".mate-panel-menu-bar button,\n"
 										" #tasklist-button {\n"
 										" padding: 0px;\n"
 										" margin: 0px;\n }\n"
 										" #tasklist-button.urgent {\n"
-										" font-weight: bold;\n }",
-										-1);
+										" font-weight: bold;\n }");
 	gtk_style_context_add_provider_for_display (gtk_widget_get_display (tasklist->applet),
 						     GTK_STYLE_PROVIDER (provider),
 						     GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);

@@ -48,6 +48,8 @@ GSList *panel_list = NULL;
 
 static GMainLoop *main_loop = NULL;
 
+void mate_panel_main_loop_quit (void);
+
 void
 mate_panel_main_loop_quit (void)
 {

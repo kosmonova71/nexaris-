@@ -301,7 +301,6 @@ calculate_minimum_width (GtkWidget   *widget,
         PangoLayout     *layout;
         int              width, height;
         GtkStyleContext *style_context;
-        GtkStateFlags    state;
         GtkBorder        padding;
 
         pango_context = gtk_widget_get_pango_context (widget);
@@ -313,7 +312,6 @@ calculate_minimum_width (GtkWidget   *widget,
         g_object_unref (G_OBJECT (layout));
         layout = NULL;
 
-        state = gtk_widget_get_state_flags (widget);
         style_context = gtk_widget_get_style_context (widget);
         gtk_style_context_get_padding (style_context, &padding);
         width += padding.left + padding.right;
@@ -408,7 +406,6 @@ static int
 calculate_minimum_height (GtkWidget        *widget,
                           MatePanelAppletOrient orientation)
 {
-        GtkStateFlags    state;
         GtkStyleContext *style_context;
         PangoFontDescription *font_desc;
         GtkBorder        padding;
@@ -437,6 +434,7 @@ calculate_minimum_height (GtkWidget        *widget,
         pango_font_metrics_unref (metrics);
         pango_font_description_free (font_desc);
 
+        style_context = gtk_widget_get_style_context (widget);
         gtk_style_context_get_padding (style_context, &padding);
 
         if (orientation == MATE_PANEL_APPLET_ORIENT_UP
@@ -682,7 +680,7 @@ static void
 update_tooltip (ClockData * cd)
 {
         char *tip;
-        char *old_tip;
+        const char *old_tip;
         if (!cd->showdate) {
                 struct tm *tm;
                 char date[256];
@@ -970,7 +968,6 @@ position_calendar_popup (ClockData *cd)
                 int             button_w, button_h;
                 int             x, y;
                 int             w, h;
-                int             i, n;
                 gboolean        found_monitor = FALSE;
                 GdkRectangle    monitor;
                 GdkDisplay     *display;
@@ -990,7 +987,6 @@ position_calendar_popup (ClockData *cd)
                 x = y = 0;
                 if (toplevel_surface != NULL && GDK_IS_X11_SURFACE (toplevel_surface))
                 {
-                        Window root;
                         Window child;
                         int rx, ry;
                         XTranslateCoordinates (xdpy,
@@ -1029,7 +1025,6 @@ position_calendar_popup (ClockData *cd)
                 {
                         GListModel *monitors = gdk_display_get_monitors (display);
                         guint i, n_monitors = monitors ? g_list_model_get_n_items (monitors) : 0;
-                        n = (int) n_monitors;
                         for (i = 0; i < n_monitors; i++) {
                                 GdkMonitor *mon = g_list_model_get_item (monitors, i);
                                 GdkRectangle geom;
@@ -1420,7 +1415,7 @@ create_cities_section (ClockData *cd)
         if (g_slist_length (cities) == 0) {
                 /* if the list is empty, don't bother showing the
                    cities section */
-                gtk_widget_hide (cd->cities_section);
+                gtk_widget_set_visible (cd->cities_section, FALSE);
                 return;
         }
 
@@ -1587,14 +1582,13 @@ force_no_button_vertical_padding (GtkWidget *widget)
         GtkCssProvider  *provider;
 
         provider = gtk_css_provider_new ();
-        gtk_css_provider_load_from_data (provider,
+        gtk_css_provider_load_from_string (provider,
                                          "#clock-applet-button {\n"
                                          "padding-top: 0px;\n"
                                          "padding-bottom: 0px;\n"
                                          "padding-left: 4px;\n"
                                          "padding-right: 4px;\n"
-                                         "}",
-                                         -1);
+                                         "}");
         gtk_style_context_add_provider (gtk_widget_get_style_context (widget),
                                         GTK_STYLE_PROVIDER (provider),
                                         GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
@@ -2026,7 +2020,7 @@ set_time_callback (ClockData *cd, GError *error)
                 update_set_time_button (cd);
 
         window = _clock_get_widget (cd, "set-time-window");
-        gtk_widget_hide (window);
+        gtk_widget_set_visible (window, FALSE);
 }
 
 static void
@@ -2059,7 +2053,7 @@ set_time (GtkWidget *widget, ClockData *cd)
 static void
 cancel_time_settings (GtkWidget *button, ClockData *cd)
 {
-        gtk_widget_hide (cd->set_time_window);
+        gtk_widget_set_visible (cd->set_time_window, FALSE);
 
         refresh_click_timeout_time_only (cd);
 }
@@ -2312,18 +2306,18 @@ update_panel_weather (ClockData *cd)
         if (cd->show_weather)
                 gtk_widget_set_visible (cd->panel_weather_icon, TRUE);
         else
-                gtk_widget_hide (cd->panel_weather_icon);
+                gtk_widget_set_visible (cd->panel_weather_icon, FALSE);
 
         if (cd->show_temperature)
                 gtk_widget_set_visible (cd->panel_temperature_label, TRUE);
         else
-                gtk_widget_hide (cd->panel_temperature_label);
+                gtk_widget_set_visible (cd->panel_temperature_label, FALSE);
 
         if ((cd->show_weather || cd->show_temperature) &&
             g_slist_length (cd->locations) > 0)
                 gtk_widget_set_visible (cd->weather_obox, TRUE);
         else
-                gtk_widget_hide (cd->weather_obox);
+                gtk_widget_set_visible (cd->weather_obox, FALSE);
 
         gtk_widget_queue_resize (cd->applet);
 }
@@ -2478,7 +2472,7 @@ locations_changed (ClockData *cd)
 {
         if (!cd->locations) {
                 if (cd->weather_obox)
-                        gtk_widget_hide (cd->weather_obox);
+                        gtk_widget_set_visible (cd->weather_obox, FALSE);
                 if (cd->panel_weather_icon)
                         gtk_image_set_from_pixbuf (GTK_IMAGE (cd->panel_weather_icon),
                                                    NULL);
@@ -3281,7 +3275,7 @@ edit_hide (GtkWidget *unused, ClockData *cd)
 {
         GtkWidget *edit_window = _clock_get_widget (cd, "edit-location-window");
 
-        gtk_widget_hide (edit_window);
+        gtk_widget_set_visible (edit_window, FALSE);
         edit_clear (cd);
 }
 
@@ -3308,7 +3302,7 @@ prefs_hide (GtkWidget *widget, ClockData *cd)
 
         edit_hide (widget, cd);
 
-        gtk_widget_hide (cd->prefs_window);
+        gtk_widget_set_visible (cd->prefs_window, FALSE);
 
         tree = _clock_get_widget (cd, "cities_list");
 
@@ -3588,9 +3582,9 @@ fill_prefs_window (ClockData *cd)
 #else
         /* Hide the Calendar tab if EDS is not available */
         widget = _clock_get_widget (cd, "vbox-calendar");
-        gtk_widget_hide (widget);
+        gtk_widget_set_visible (widget, FALSE);
         widget = _clock_get_widget (cd, "label-calendar-tab");
-        gtk_widget_hide (widget);
+        gtk_widget_set_visible (widget, FALSE);
 #endif
 
         /* Fill the Cities list */
@@ -3680,7 +3674,7 @@ ensure_prefs_window_is_created (ClockData *cd)
         timezone_label = _clock_get_widget (cd, "timezone-label");
 
         if (!clock_locale_supports_am_pm ())
-                gtk_widget_hide (clock_options);
+                gtk_widget_set_visible (clock_options, FALSE);
 
         selection = gtk_tree_view_get_selection (cd->prefs_locations);
         g_signal_connect (selection, "changed",

@@ -374,12 +374,11 @@ gboolean show_desktop_applet_fill(MatePanelApplet* applet)
 
 	gtk_widget_set_name (sdd->button, "showdesktop-button");
     provider = gtk_css_provider_new ();
-	gtk_css_provider_load_from_data (provider,
+	gtk_css_provider_load_from_string (provider,
 					 "#showdesktop-button {\n"
                      "border-width: 0px; \n" /*a border here causes GTK warnings */
 					 " padding: 0px;\n"
-					 " margin: 0px; }",
-					 -1);
+					 " margin: 0px; }");
 
 	gtk_style_context_add_provider (gtk_widget_get_style_context (sdd->button),
 					GTK_STYLE_PROVIDER (provider),
