@@ -60,6 +60,7 @@
                 </child>
                 <child>
                   <object class="GtkDropDown" id="search-entry">
+                    <property name="hexpand">True</property>
                     <child>
                       <object class="GtkEntry">
                       </object>

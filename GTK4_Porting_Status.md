@@ -280,6 +280,118 @@ inside the nested cage/wayfire session and standalone against
 Remaining noise: one benign `gtk_widget_compute_bounds` critical
 (non-fatal). Installed to `stage/usr/bin/mate-terminal`.
 
+Follow-up cleanup pass: **all X11 code removed** — `gdkx.h`/Xlib
+includes, `_NET_*` atom reads (`_NET_CURRENT_DESKTOP`,
+`_NET_WM_DESKTOP`, `_NET_WM_STATE` demands-attention), `WINDOWID` env,
+workspace tracking, and the `x11` pkg-config dep (meson + autotools).
+Workspace/geometry code now no-ops outside X11. Also removed dead GTK3
+`USE_SCROLLED_WINDOW` blocks in terminal-screen-container.c, dead
+menu/action leftovers (`file_new_*_profile_callback`,
+`terminal_window_map_cb`, `app_setting_notify_cb`,
+`escape_underscores`, etc.), fixed `%d`-vs-float debug formats, and
+cleaned unused-variable/sign-compare warnings. Remaining warnings are
+GTK4 deprecation notices only (GtkTreeView stack in
+terminal-accels/terminal-encoding, deprecated VTE APIs,
+`gtk_widget_show/hide`, `g_value_array`). Builds clean; `meson test`
+passes (desktop-file validation).
+
+### mate-terminal — GTK4 residual bug-fix pass (verified)
+
+Second pass over the port fixed real runtime bugs found by running the
+staged binary (`mate-terminal --disable-factory -e ...` under X11/Wayland):
+
+- `terminal_window_update_geometry`/`realize`: removed dead
+  `gtk_widget_compute_bounds(..., NULL, ...)` debug calls that
+  critical'd at every startup.
+- `terminal_window_update_size_set_geometry`: port had replaced
+  `gtk_widget_get_toplevel()` with
+  `gtk_widget_get_ancestor(widget, GTK_TYPE_WINDOW)`, which returns NULL
+  when the screen isn't inside the window yet → `g_assert` crash on
+  startup. Now uses `gtk_widget_get_root()` and returns early when no
+  `GtkWindow` root exists.
+- `terminal_window_remove_screen`: `gtk_widget_unparent()` on a notebook
+  page leaves GTK4's GtkNotebook internal page list/stack stale →
+  `gtk_widget_snapshot_child` critical on next frame (fired whenever a
+  terminal's child process exited). Now uses `gtk_notebook_page_num()` +
+  `gtk_notebook_remove_page()`.
+- Menubar was appended to `main_vbox` *after* the notebook (rendered at
+  the bottom of the window); reordered before it.
+- `gtk_notebook_set_current_page(..., dest_position)` guarded against
+  `-1` (append) in `terminal_window_move_screen`.
+- Clipboard `contents-changed` is not a GTK4 `GdkClipboard` signal —
+  guarded connect silently never happened, so Edit→Paste sensitivity
+  never updated. Now connects `changed`.
+- `managed_shortcuts`/`sync_keybinding_shortcuts` refcount bugs:
+  `gtk_shortcut_controller_add_shortcut()` takes ownership and
+  `remove_shortcut()` returns it — the array now holds borrowed pointers
+  and removed shortcuts are unreffed (was a double-free/leak).
+- `terminal_screen` background image: `GdkPixbuf`→`GdkTexture` via
+  `gdk_texture_new_from_filename()` (drops deprecated
+  `gdk_texture_new_for_pixbuf` and dead draw-signal machinery).
+- `.ui` files: stripped GTK3-only properties (`<packing>`,
+  `border_width`, `window_position`, `destroy_with_parent`, `type_hint`,
+  `use_underline`, `<attributes>`, `GtkFontDialogButton`/`GtkColorDialogButton`
+  removed props, `GtkButtonBox`→`GtkBox`, dangling `model` refs,
+  `GtkTreeSelection` as treeview child, etc.). Grid children that lost
+  `<packing>` are now attached in code (`terminal-app.c`,
+  `terminal-encoding.c`, `profile-new-dialog.ui` grid).
+- GtkScale `format-value` signal removed in GTK4 →
+  `gtk_scale_set_format_value_func()` in profile-editor.c.
+- **Dialog response handling**: all `.ui` dialogs are plain `GtkWindow`
+  (GTK4 removed `GtkDialog`'s action-area machinery), so `"response"` /
+  `"delete-event"` connects silently failed and dialog buttons were dead.
+  Added `terminal_util_connect_dialog_button_response()` /
+  `terminal_util_connect_dialog_close_response()` helpers and wired
+  confirm-close, set-title, keybinding-editor dialogs (matching upstream
+  `action-widget` response ids); search-find now uses
+  `terminal_search_dialog_set_response_callback()`.
+
+Verified: builds clean (deprecation warnings only), `meson test` passes,
+`mate-terminal --help-all` clean, `-e 'sleep N; exit'` runs produce zero
+Gtk-CRITICALs including the child-exit/remove-screen path, SIGTERM
+shutdown clean.
+
+### mate-terminal — libegg/SM-client GTK4 port + audit fixes
+
+Audit found the default meson build (`sm=true`) was broken two ways:
+`gtk_get_option_group()` doesn't exist in GTK4 (compile error in
+terminal.c), and the vendored `subprojects/mate-submodules` libegg still
+depended on `gtk+-3.0`, so `-Dsm=true` binaries linked libgtk-3 alongside
+libgtk-4 and aborted at startup ("GTK 2/3 symbols detected"). install.sh
+had been masking this with `-Dsm=false`.
+
+Ported libegg to GTK4 following the mate-panel pattern:
+
+- `subprojects/mate-submodules/meson.build`: `gtk+-3.0` → `gtk4`;
+  `libegg/meson.build`: `eggtreemultidnd` dropped (GTK3-only drag API).
+- New `libegg/libegg-compat.h`: `egg_x11_*` wrappers for the deprecated
+  GTK 4.18+ `gdk_x11_*` accessors still needed on X11.
+- `eggsmclient-xsmp.c`, `eggdesktopfile.c`: `<gdk/gdkx.h>` →
+  `<gdk/x11/gdkx.h>`, `GdkScreen` → `GdkDisplay` for
+  `EGG_DESKTOP_FILE_LAUNCH_SCREEN`, startup-notification screen number via
+  compat wrappers, `gtk_window_set_default_icon_from_file` dropped
+  (GTK4 has no file variant), `broadcast_startup_message` calls wrapped
+  in `-Wdeprecated-declarations` pragmas.
+- `terminal.c`: removed the nonexistent `gtk_get_option_group()` call
+  (GTK4 has no GTK option group; the egg SM group is still passed).
+- `meson_options.txt`: `sm` default back to `true`;
+  `install.sh` mate-terminal options now `-Dskey=false -Dsm=true`.
+- `configure.ac`: `GTK_REQUIRED` 3.22.0 → 4.0.0 (stale label).
+
+Verified: default `meson setup` builds with `smclient support: true`,
+`ldd` shows no libgtk-3 (libSM/libICE/libX11 remain — required by XSMP),
+`--help-sm-client` lists the SM options, `meson test` 2/2, and
+`-e 'echo; sleep'` runs clean under headless Wayland (cage) with zero
+Gtk-CRITICALs.
+
+Remaining known debt: `src/mate-submodules` (the autotools git
+submodule) is unpopulated and still GTK3 — the autotools SM path is
+unusable until it's updated or dropped; GtkTreeView-based
+keybinding/encoding dialogs and `g_value_array` property storage in
+terminal-profile.c still use deprecated APIs; VTE deprecated calls
+(`get/set_encoding`, `get_window_title`/`get_icon_title`,
+`set_allow_bold`) remain.
+
 ## mate-settings-daemon — GTK4 port: builds, runs on Wayland
 
 The tree was already GTK4 (`gtk4` in configure.ac, gtk-layer-shell
@@ -542,6 +654,20 @@ Key infrastructure:
 - `caja-freedesktop-generated.{c,h}` needs `gdbus-codegen` at build
   time (already in Makefile.am rules).
 
+### Current-tree verification (2026-11-29)
+
+- `make -j$(nproc)` clean; `make check` passes (`check-eel`,
+  `check-caja` — 1 PASS each, 0 FAIL).
+- `src/caja` links `libgtk-4` + `libgtk4-layer-shell` + wayland-client
+  (X11 libs optional via `PKG_CHECK_MODULES([X11], ...)`).
+- Installed to `stage/usr`; `caja --version`/`--help`/`-c` self-check
+  all run.
+- Headless wayfire session (`test-wayland-session.sh`): two `caja`
+  processes spawn (desktop + window); no Gtk-/Gdk-CRITICALs or crashes
+  in the session log — only the known benign icon-theme critical in
+  `--check` mode (no display) and pre-existing session noise
+  (systemd1/a11y activation).
+
 ## Not started
 
 Settings UI / control-center port — not yet started.
@@ -661,3 +787,105 @@ protocol source or a single-workspace fallback.
   `get_scaled_and_rotated_pixbuf`/`load_background_file` now reject
   NULL images and non-positive region dims (the crash path was
   `gdk_pixbuf_new()` → NULL → pixel loop on NULL `dest`).
+
+## X11→Wayland hardening pass — caja + mate-terminal
+
+Goal: make both apps compile and run correctly on a Wayland-only GTK4
+build (no `GDK_WINDOWING_X11`, no X11 headers/libs), while keeping the
+X11 paths intact for dual-backend systems.
+
+### mate-terminal
+
+- Unguarded `#include <gdk/x11/gdkx.h>` / `<X11/Xlib.h>` /
+  `<X11/Xatom.h>` in `terminal.c` and `terminal-screen.c` are now
+  `#ifdef GDK_WINDOWING_X11`.
+- `get_initial_workspace()` (`_NET_CURRENT_DESKTOP` X11 property read)
+  is fully `#ifdef`'d — returns -1 on non-X11.
+- All other X11 uses were already `#ifdef` + `GDK_IS_X11_DISPLAY`
+  guarded; `terminal_util_x11_clear_demands_attention()` prototype in
+  `terminal-util.h` is now guarded too.
+- `meson.build`: `dependency('x11')` is now `required: false` and only
+  added to `term_deps` when found — Wayland-only GTK4 installs can
+  configure.
+- Builds clean (`builddir_gtk4`); runs under Wayland (cage smoke test,
+  only the known benign `gtk_widget_compute_bounds` critical).
+
+### caja
+
+- **Every** remaining X11 symbol use is now inside
+  `#ifdef GDK_WINDOWING_X11` (verified mechanically — 0 unguarded uses
+  outside the guard). Previously most sites were only guarded by the
+  runtime `GDK_IS_X11_DISPLAY()` check, which does not compile when
+  GTK4 lacks the X11 backend (`GDK_IS_X11_DISPLAY` lives in
+  `gdk/x11/gdkx11display.h`).
+- Unconditional `<gdk/x11/gdkx.h>` / `<X11/...>` includes guarded in:
+  `caja-main.c`, `caja-spatial-window.c`, `caja-application.c`,
+  `caja-desktop-window.c`, `caja-window-manage-views.c`,
+  `fm-directory-view.c`, `fm-desktop-icon-view.c`,
+  `fm-desktop-wayland-bg-dialog.c`, `caja-icon-container.c`,
+  `caja-mime-actions.c`, `caja-autorun.c` (`X11/XKBlib.h`),
+  `caja-file-operations.c`, `caja-program-choosing.c`.
+  Includes were moved after `gtk/gtk.h` where needed so
+  `GDK_WINDOWING_X11` is defined at the guard point.
+- **XF86 keysyms → `GDK_KEY_*`**: the (currently unused)
+  `extra_window_keybindings`/`extra_navigation_window_keybindings`
+  tables used `XF86XK_*` from `<X11/XF86keysym.h>`; replaced with the
+  identical-valued `GDK_KEY_*` keysyms from `gdkkeysyms.h`
+  (`GDK_KEY_Back`, `GDK_KEY_AddFavorite`, `GDK_KEY_ZoomIn`, ...).
+  Works on both backends; `HAVE_X11_XF86KEYSYM_H` check removed from
+  `configure.ac`.
+- **`eel_gdk_parse_geometry()` no longer uses `XParseGeometry()`**:
+  new portable `parse_geometry_string()` implements the same
+  `[=][<w>[x<h>][{+-}x[{+-}y]]]` grammar and returns the same
+  `EelGdkGeometryFlags` bits; `<X11/Xutil.h>` dependency dropped from
+  `eel/` entirely.
+- **Screen geometry** already had monitor-based Wayland branches
+  (`gdk_monitor_get_geometry`/`gdk_monitor_get_workarea`); the X11
+  `WidthOfScreen/HeightOfScreen(gdk_x11_screen_get_xscreen(...))`
+  branches in `fm-desktop-icon-view.c` and `caja-icon-container.c`
+  are now `#ifdef`'d so the monitor path is the only code compiled on
+  Wayland-only builds.
+- **`caja-desktop-window.c`**: Wayland layer-shell path
+  (`gtk_layer_init_for_window`, background layer, "desktop" namespace)
+  already existed; now the whole X11 side (`_NET_WM_WINDOW_TYPE_DESKTOP`,
+  `CAJA_DESKTOP_WINDOW_ID` root property, `XClassHint`,
+  `XDeleteProperty`, `set_wmspec_desktop_hint`, `set_desktop_window_id`,
+  the X11-only `draw` snapshot and its `g_assert(GDK_IS_X11_DISPLAY)`)
+  is `#ifdef GDK_WINDOWING_X11`.
+  `HAVE_WAYLAND` checks were tightened to
+  `defined(HAVE_WAYLAND) && defined(GDK_WINDOWING_WAYLAND)` because
+  `GDK_IS_WAYLAND_DISPLAY` requires the GTK4 Wayland backend, not just
+  wayland-client + gtk4-layer-shell.
+- **`caja-application.c` desktop-manager selection**: replaced the
+  GTK3-era `gtk_selection_owner_set_for_display()` +
+  `gdk_x11_atom_to_xatom_for_display()` calls (both stubs/removed in
+  GTK4) with direct Xlib: `gtk_widget_realize()` the invisible widget,
+  `XSetSelectionOwner()` with `gdk_x11_get_xatom_by_name_for_display()`
+  and `gdk_x11_get_server_time()`. The ownership pre-check uses
+  `XGetSelectionOwner()` directly. Wayland path unchanged.
+- **`caja-autorun.c` `is_shift_pressed()`**: `XkbGetState()` path
+  `#ifdef`'d; returns FALSE on Wayland (no equivalent without
+  libei/portal — media-key autorun is X11-only for now).
+- **`caja-mime-actions.c`**: XID lookup for the packagekit
+  `InstallMimeTypes` call is `#ifdef`'d (xid stays 0 off X11).
+- **`configure.ac`**: `x11` removed from required `CORE_MODULES`;
+  `PKG_CHECK_MODULES([X11], [x11], [], [...])` makes it optional.
+  Note: `configure` could not be regenerated here (pre-existing
+  gtk-doc.m4 stub issue in `autoreconf -fi`); generated files were
+  restored. The Makefile.am build is unaffected.
+- **`mate-submodules/libegg`** already guards its X11 startup
+  notification/XSMP code with `GDK_WINDOWING_X11`; `HAVE_X11` is never
+  defined in this build so the guards behave correctly. Untouched.
+
+### Verified
+
+- `make -j4` full caja build: clean (only pre-existing deprecation
+  warnings). `./src/caja --version` and `--check` pass.
+- Wayland runtime smoke test: `cage` + `GDK_BACKEND=wayland` —
+  `caja /tmp` constructs its window and stays alive ~18s with only the
+  known stubbed-drawing GTK-CRITICAL noise; no X11 errors, no crashes.
+  `mate-terminal` likewise runs under Wayland.
+- Remaining X11-only functionality with no Wayland equivalent (all
+  `#ifdef`'d, inert on Wayland): `_NET_*` EWMH hints, desktop-manager
+  selection ownership, XSMP session management, Xkb media-key state,
+  `WINDOWID` env var, `gtk_widget_add_events(GDK_PROPERTY_CHANGE_MASK)`.

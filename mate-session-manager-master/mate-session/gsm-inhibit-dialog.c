@@ -431,6 +431,9 @@ get_pixbuf_for_window (GdkDisplay *gdkdisplay,
         int width;
         int height;
 
+        if (!GDK_IS_X11_DISPLAY (gdkdisplay))
+                return NULL;
+
         display = GDK_DISPLAY_XDISPLAY (gdkdisplay);
         xwindow = (Window) xid;
         xpixmap = get_pixmap_for_window (display, xwindow, &width, &height);

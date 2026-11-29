@@ -785,6 +785,56 @@ icon_browse_button_clicked_cb (GtkWidget *button,
 		g_object_unref (initial_file);
 }
 
+static void
+background_image_browse_button_clicked_cb (GtkWidget *button,
+                                           GtkWidget *entry)
+{
+	GtkFileDialog *dialog;
+	GtkFileFilter *filter;
+	GListStore *filters;
+	const char *current;
+	GFile *initial_file = NULL;
+
+	dialog = gtk_file_dialog_new ();
+	gtk_file_dialog_set_title (dialog, _("Choose a background image"));
+	gtk_file_dialog_set_accept_label (dialog, _("_Open"));
+	gtk_file_dialog_set_modal (dialog, TRUE);
+
+	filter = gtk_file_filter_new ();
+	gtk_file_filter_add_mime_type (filter, "image/png");
+	gtk_file_filter_add_mime_type (filter, "image/jpeg");
+	gtk_file_filter_add_mime_type (filter, "image/gif");
+	gtk_file_filter_add_mime_type (filter, "image/bmp");
+	gtk_file_filter_add_mime_type (filter, "image/webp");
+	gtk_file_filter_add_mime_type (filter, "image/svg+xml");
+	gtk_file_filter_add_mime_type (filter, "image/tiff");
+	gtk_file_filter_add_mime_type (filter, "image/x-portable-pixmap");
+	gtk_file_filter_add_mime_type (filter, "image/x-xpixmap");
+	gtk_file_filter_set_name (filter, _("Images"));
+	filters = g_list_store_new (GTK_TYPE_FILE_FILTER);
+	g_list_store_append (filters, filter);
+	gtk_file_dialog_set_filters (dialog, G_LIST_MODEL (filters));
+	g_object_unref (filters);
+	g_object_unref (filter);
+
+	current = gtk_editable_get_text (GTK_EDITABLE (entry));
+	if (current != NULL && g_path_is_absolute (current) &&
+	    g_file_test (current, G_FILE_TEST_EXISTS))
+	{
+		initial_file = g_file_new_for_path (current);
+		gtk_file_dialog_set_initial_file (dialog, initial_file);
+	}
+
+	gtk_file_dialog_open (dialog,
+	                      GTK_WINDOW (gtk_widget_get_ancestor (button, GTK_TYPE_WINDOW)),
+	                      NULL,
+	                      icon_file_dialog_open_cb,
+	                      entry);
+
+	if (initial_file != NULL)
+		g_object_unref (initial_file);
+}
+
 
 static void
 profile_editor_destroyed (GtkWidget       *editor,
@@ -953,7 +1003,13 @@ terminal_profile_edit (TerminalProfile *profile,
 	 */
 	g_object_set_data (G_OBJECT (profile), "editor-window", editor);
 
-	g_signal_connect (editor, "destroy",
+	/* GTK4's gtk_window_destroy() only drops GTK's internal toplevel
+	 * reference: it hides and unrealizes the window but emits no
+	 * "destroy" signal.  "unrealize" is the reliable notification that
+	 * the window is going away, and dropping the builder reference here
+	 * also breaks the editor<->builder reference cycle so the window
+	 * can actually be finalized. */
+	g_signal_connect (editor, "unrealize",
 	                  G_CALLBACK (profile_editor_destroyed),
 	                  profile);
 
@@ -1029,7 +1085,14 @@ terminal_profile_edit (TerminalProfile *profile,
 
 #define CONNECT_WITH_FLAGS(name, prop, flags) terminal_util_bind_object_property_to_widget (G_OBJECT (profile), prop, (GtkWidget *) gtk_builder_get_object (builder, name), flags)
 #define CONNECT(name, prop) CONNECT_WITH_FLAGS (name, prop, 0)
-#define SET_ENUM_VALUE(name, value) g_object_set_data (gtk_builder_get_object (builder, name), "enum-value", GINT_TO_POINTER (value))
+/* "enum-value" alone cannot mark presence: enum value 0 (SOLID) stores
+ * NULL via GINT_TO_POINTER, which the binding code would mistake for a
+ * plain boolean checkbutton.  "has-enum-value" is the real marker. */
+#define SET_ENUM_VALUE(name, value) do { \
+		GObject *_o = gtk_builder_get_object (builder, name); \
+		g_object_set_data (_o, "enum-value", GINT_TO_POINTER (value)); \
+		g_object_set_data (_o, "has-enum-value", GINT_TO_POINTER (1)); \
+	} while (0)
 
 	w = GTK_WIDGET (gtk_builder_get_object (builder, "custom-command-entry"));
 	custom_command_entry_changed_cb (GTK_ENTRY (w));
@@ -1043,6 +1106,11 @@ terminal_profile_edit (TerminalProfile *profile,
 	g_signal_connect (w, "clicked",
 	                  G_CALLBACK (icon_browse_button_clicked_cb),
 	                  gtk_builder_get_object (builder, "profile-icon-entry"));
+
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "background-image-browse-button"));
+	g_signal_connect (w, "clicked",
+	                  G_CALLBACK (background_image_browse_button_clicked_cb),
+	                  gtk_builder_get_object (builder, "background-image-filechooser"));
 
 	g_signal_connect (gtk_builder_get_object  (builder, "reset-compat-defaults-button"),
 	                  "clicked",

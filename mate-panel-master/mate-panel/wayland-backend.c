@@ -164,14 +164,6 @@ wayland_panel_toplevel_update_placement (PanelToplevel* toplevel)
 	if (wayland_panel_toplevel_placement_changed (toplevel, orientation, expand)) {
 		/* the panel size is going to change: let it resize in the
 		 * two-anchor corner state first */
-		g_object_set_data (G_OBJECT (toplevel), "wayland-placement-orient",
-				   GINT_TO_POINTER (orientation));
-		if (expand)
-			g_object_set_data (G_OBJECT (toplevel), "wayland-placement-expand",
-					   GINT_TO_POINTER (1));
-		else
-			g_object_set_data (G_OBJECT (toplevel), "wayland-placement-expand", NULL);
-
 		wayland_panel_toplevel_queue_anchor_default (toplevel);
 		return;
 	}

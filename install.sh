@@ -219,7 +219,7 @@ meson_options() {
         mate-terminal-master)
             options+=(
                 -Dskey=false
-                -Dsm=false
+                -Dsm=true
             )
             ;;
         *)

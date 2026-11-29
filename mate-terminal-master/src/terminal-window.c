@@ -255,6 +255,7 @@ static void view_menubar_toggled_callback (GSimpleAction *action,
 static void view_fullscreen_toggled_callback (GSimpleAction *action,
         GVariant *parameter,
         TerminalWindow *window);
+static void terminal_window_fullscreen_notify_cb (TerminalWindow *window);
 static void view_zoom_in_callback (GSimpleAction *action,
         GVariant *parameter,
         TerminalWindow *window);
@@ -1333,7 +1334,7 @@ popup_clipboard_formats_received_cb (GdkClipboard *clipboard,
     n_pages = gtk_notebook_get_n_pages (GTK_NOTEBOOK (priv->notebook));
 
     show_hyperlink = info->hyperlink != NULL;
-    show_link = !show_hyperlink && info->url != NULL && (info->flavor == FLAVOR_AS_IS || info->flavor == FLAVOR_DEFAULT_TO_HTTP);
+    show_link = !show_hyperlink && info->url != NULL && (info->flavor == FLAVOR_AS_IS || info->flavor == FLAVOR_DEFAULT_TO_HTTP || info->flavor == FLAVOR_DEFAULT_TO_FTP);
     show_email_link = !show_hyperlink && info->url != NULL && info->flavor == FLAVOR_EMAIL;
     show_call_link = !show_hyperlink && info->url != NULL && info->flavor == FLAVOR_VOIP_CALL;
 
@@ -2443,6 +2444,10 @@ terminal_window_init (TerminalWindow *window)
 
     g_signal_connect (G_OBJECT (window), "close-request",
                       G_CALLBACK(terminal_window_close_request),
+                      NULL);
+
+    g_signal_connect (G_OBJECT (window), "notify::is-fullscreen",
+                      G_CALLBACK(terminal_window_fullscreen_notify_cb),
                       NULL);
 
 #ifdef MATE_ENABLE_DEBUG
@@ -4284,22 +4289,23 @@ view_menubar_toggled_callback (GSimpleAction *action,
 }
 
 static void
+terminal_window_fullscreen_notify_cb (TerminalWindow *window)
+{
+    terminal_action_set_state (window, "ViewFullscreen",
+                               gtk_window_is_fullscreen (GTK_WINDOW (window)));
+}
+
+static void
 view_fullscreen_toggled_callback (GSimpleAction *action,
 					   GVariant *parameter,
                                   TerminalWindow *window)
 {
-    gboolean toggle_action_check;
-
     g_return_if_fail (gtk_widget_get_realized (GTK_WIDGET (window)));
 
-    {
-        GVariant *state = g_action_get_state (G_ACTION (action));
-        toggle_action_check = state != NULL && g_variant_get_boolean (state);
-    }
-    if (toggle_action_check)
-        gtk_window_fullscreen (GTK_WINDOW (window));
-    else
+    if (gtk_window_is_fullscreen (GTK_WINDOW (window)))
         gtk_window_unfullscreen (GTK_WINDOW (window));
+    else
+        gtk_window_fullscreen (GTK_WINDOW (window));
 }
 
 static const double zoom_factors[] =

@@ -110,6 +110,7 @@ Author: Wolfgang Ulbrich
                     </child>
                     <child>
                       <object class="GtkEntry" id="profile-name-entry">
+                        <property name="hexpand">True</property>
                       </object>
                     </child>
                   </object>
@@ -129,6 +130,7 @@ Author: Wolfgang Ulbrich
                     </child>
                     <child>
                       <object class="GtkEntry" id="profile-icon-entry">
+                        <property name="hexpand">True</property>
                         <property name="placeholder-text" translatable="yes">Icon name or file path</property>
                       </object>
                     </child>
@@ -268,6 +270,7 @@ Author: Wolfgang Ulbrich
                     </child>
                     <child>
                       <object class="GtkEntry" id="word-chars-entry">
+                        <property name="hexpand">True</property>
                       </object>
                     </child>
                   </object>
@@ -381,6 +384,7 @@ Author: Wolfgang Ulbrich
                                 </child>
                                 <child>
                                   <object class="GtkEntry" id="title-entry">
+                                    <property name="hexpand">True</property>
                                   </object>
                                 </child>
                               </object>
@@ -464,6 +468,7 @@ Author: Wolfgang Ulbrich
                                         </child>
                                         <child>
                                           <object class="GtkEntry" id="custom-command-entry">
+                                            <property name="hexpand">True</property>
                                           </object>
                                         </child>
                                       </object>
@@ -889,6 +894,13 @@ Author: Wolfgang Ulbrich
                                 </child>
                                 <child>
                                   <object class="GtkEntry" id="background-image-filechooser">
+                                    <property name="hexpand">True</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkButton" id="background-image-browse-button">
+                                    <property name="label" translatable="yes">_Browse…</property>
+                                    <property name="use-underline">True</property>
                                   </object>
                                 </child>
                               </object>
@@ -948,6 +960,7 @@ Author: Wolfgang Ulbrich
                             <property name="adjustment">adjustment3</property>
                             <property name="digits">2</property>
                             <property name="draw-value">False</property>
+                            <property name="hexpand">True</property>
                             <property name="value-pos">bottom</property>
                           </object>
                         </child>

@@ -1423,6 +1423,7 @@ _terminal_profile_clone (TerminalProfile *base_profile,
 
 	names = g_newa (const char *, n_pspecs);
 	values = g_newa (GValue, n_pspecs);
+	memset (values, 0, n_pspecs * sizeof (GValue));
 	n_params = 0;
 
 	for (i = 0; i < n_pspecs; ++i)

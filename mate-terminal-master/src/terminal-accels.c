@@ -1263,7 +1263,9 @@ terminal_edit_keys_dialog_show (GtkWindow *transient_parent)
 	g_object_unref (key_column);
 
 	edit_keys_dialog = dialog;
-	g_signal_connect (dialog, "destroy",
+	/* GTK4's gtk_window_destroy() emits no "destroy" signal; "unrealize"
+	 * is emitted when the window is hidden and unrealized for destruction. */
+	g_signal_connect (dialog, "unrealize",
 	                  G_CALLBACK (edit_keys_dialog_destroy_cb), NULL);
 	terminal_util_connect_dialog_button_response (GTK_WINDOW (dialog), help_button,
 	                                              GTK_RESPONSE_HELP,

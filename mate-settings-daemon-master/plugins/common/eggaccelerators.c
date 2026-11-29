@@ -573,66 +573,69 @@ reload_modmap (GdkDisplay *keymap,
   int map_size;
   int i;
 
-  /* FIXME multihead */
-  xmodmap = XGetModifierMapping (gdk_x11_display_get_xdisplay (gdk_display_get_default ()));
-
   memset (modmap->mapping, 0, sizeof (modmap->mapping));
 
-  /* there are 8 modifiers in the order shift, shift lock,
-   * control, mod1-5 with up to max_keypermod bindings each
-   */
-  map_size = 8 * xmodmap->max_keypermod;
-  for (i = 3 * xmodmap->max_keypermod; i < map_size; ++i)
+  /* FIXME multihead */
+  if (GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
     {
-      /* get the key code at this point in the map,
-       * see if its keysym is one we're interested in
+      xmodmap = XGetModifierMapping (gdk_x11_display_get_xdisplay (gdk_display_get_default ()));
+
+      /* there are 8 modifiers in the order shift, shift lock,
+       * control, mod1-5 with up to max_keypermod bindings each
        */
-      int keycode = xmodmap->modifiermap[i];
-      GdkKeymapKey *keys;
-      guint *keyvals;
-      int n_entries;
-      int j;
-      EggVirtualModifierType mask;
+      map_size = 8 * xmodmap->max_keypermod;
+      for (i = 3 * xmodmap->max_keypermod; i < map_size; ++i)
+        {
+          /* get the key code at this point in the map,
+           * see if its keysym is one we're interested in
+           */
+          int keycode = xmodmap->modifiermap[i];
+          GdkKeymapKey *keys;
+          guint *keyvals;
+          int n_entries;
+          int j;
+          EggVirtualModifierType mask;
 
-      keys = NULL;
-      keyvals = NULL;
-      n_entries = 0;
+          keys = NULL;
+          keyvals = NULL;
+          n_entries = 0;
 
-      gdk_display_map_keycode (keymap,
+          gdk_display_map_keycode (keymap,
                                           keycode,
                                           &keys, &keyvals, &n_entries);
 
-      mask = 0;
-      for (j = 0; j < n_entries; ++j)
-        {
-          if (keyvals[j] == GDK_KEY_Num_Lock)
-            mask |= EGG_VIRTUAL_NUM_LOCK_MASK;
-          else if (keyvals[j] == GDK_KEY_Scroll_Lock)
-            mask |= EGG_VIRTUAL_SCROLL_LOCK_MASK;
-          else if (keyvals[j] == GDK_KEY_Meta_L ||
-                   keyvals[j] == GDK_KEY_Meta_R)
-            mask |= EGG_VIRTUAL_META_MASK;
-          else if (keyvals[j] == GDK_KEY_Hyper_L ||
-                   keyvals[j] == GDK_KEY_Hyper_R)
-            mask |= EGG_VIRTUAL_HYPER_MASK;
-          else if (keyvals[j] == GDK_KEY_Super_L ||
-                   keyvals[j] == GDK_KEY_Super_R)
-            mask |= EGG_VIRTUAL_SUPER_MASK;
-          else if (keyvals[j] == GDK_KEY_Mode_switch)
-            mask |= EGG_VIRTUAL_MODE_SWITCH_MASK;
+          mask = 0;
+          for (j = 0; j < n_entries; ++j)
+            {
+              if (keyvals[j] == GDK_KEY_Num_Lock)
+                mask |= EGG_VIRTUAL_NUM_LOCK_MASK;
+              else if (keyvals[j] == GDK_KEY_Scroll_Lock)
+                mask |= EGG_VIRTUAL_SCROLL_LOCK_MASK;
+              else if (keyvals[j] == GDK_KEY_Meta_L ||
+                       keyvals[j] == GDK_KEY_Meta_R)
+                mask |= EGG_VIRTUAL_META_MASK;
+              else if (keyvals[j] == GDK_KEY_Hyper_L ||
+                       keyvals[j] == GDK_KEY_Hyper_R)
+                mask |= EGG_VIRTUAL_HYPER_MASK;
+              else if (keyvals[j] == GDK_KEY_Super_L ||
+                       keyvals[j] == GDK_KEY_Super_R)
+                mask |= EGG_VIRTUAL_SUPER_MASK;
+              else if (keyvals[j] == GDK_KEY_Mode_switch)
+                mask |= EGG_VIRTUAL_MODE_SWITCH_MASK;
+            }
+
+          /* Mod1Mask is 1 << 3 for example, i.e. the
+           * fourth modifier, i / keyspermod is the modifier
+           * index
+           */
+          modmap->mapping[i/xmodmap->max_keypermod] |= mask;
+
+          g_free (keyvals);
+          g_free (keys);
         }
 
-      /* Mod1Mask is 1 << 3 for example, i.e. the
-       * fourth modifier, i / keyspermod is the modifier
-       * index
-       */
-      modmap->mapping[i/xmodmap->max_keypermod] |= mask;
-
-      g_free (keyvals);
-      g_free (keys);
+      XFreeModifiermap (xmodmap);
     }
-
-  XFreeModifiermap (xmodmap);
 #else
   memset (modmap->mapping, 0, sizeof (modmap->mapping));
 #endif /* GDK_WINDOWING_X11 */

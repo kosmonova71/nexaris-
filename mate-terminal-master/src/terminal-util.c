@@ -231,6 +231,9 @@ terminal_util_open_url (GtkWidget *parent,
 	case FLAVOR_DEFAULT_TO_HTTP:
 		uri = g_strdup_printf ("http:%s", orig_url);
 		break;
+	case FLAVOR_DEFAULT_TO_FTP:
+		uri = g_strdup_printf ("ftp:%s", orig_url);
+		break;
 	case FLAVOR_EMAIL:
 		if (g_ascii_strncasecmp ("mailto:", orig_url, 7) != 0)
 			uri = g_strdup_printf ("mailto:%s", orig_url);
@@ -303,31 +306,36 @@ terminal_util_resolve_relative_path (const char *path,
 void
 terminal_util_transform_uris_to_quoted_fuse_paths (char **uris)
 {
-	guint i;
+	guint i, j;
 
 	if (!uris)
 		return;
 
-	for (i = 0; uris[i]; ++i)
+	/* URIs that do not resolve to a local path are dropped: leaving
+	 * them unquoted would feed raw URI text (which may contain shell
+	 * metacharacters) into the child process. */
+	for (i = 0, j = 0; uris[i]; ++i)
 	{
 		GFile *file;
-		char *path;
+		char *path, *orig;
 
-		file = g_file_new_for_uri (uris[i]);
+		orig = uris[i];
+		file = g_file_new_for_uri (orig);
+		path = file ? g_file_get_path (file) : NULL;
+		g_clear_object (&file);
 
-		if ((path = g_file_get_path (file)))
+		if (path == NULL)
 		{
-			char *quoted;
-
-			quoted = g_shell_quote (path);
-			g_free (uris[i]);
-			g_free (path);
-
-			uris[i] = quoted;
+			g_free (orig);
+			continue;
 		}
 
-		g_object_unref (file);
+		uris[j] = g_shell_quote (path);
+		j++;
+		g_free (path);
+		g_free (orig);
 	}
+	uris[j] = NULL;
 }
 
 char *
@@ -954,7 +962,7 @@ object_change_notify_cb (PropertyChange *change)
 
 	if (GTK_IS_CHECK_BUTTON (widget))
 	{
-		if (g_object_get_data (G_OBJECT (widget), "enum-value") != NULL)
+		if (g_object_get_data (G_OBJECT (widget), "has-enum-value") != NULL)
 		{
 			int ovalue, rvalue;
 
@@ -1052,12 +1060,18 @@ widget_change_notify_cb (PropertyChange *change)
 
 		active = gtk_check_button_get_active (GTK_CHECK_BUTTON (widget));
 
-		if (g_object_get_data (G_OBJECT (widget), "enum-value") != NULL)
+		if (g_object_get_data (G_OBJECT (widget), "has-enum-value") != NULL)
 		{
 			int value;
 
 			if (!active)
+			{
+				/* These check boxes emulate radio buttons: the
+				 * active one cannot be unchecked.
+				 */
+				gtk_check_button_set_active (GTK_CHECK_BUTTON (widget), TRUE);
 				goto out;
+			}
 
 			value = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "enum-value"));
 			g_object_set (object, object_prop, value, NULL);

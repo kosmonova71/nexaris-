@@ -764,7 +764,9 @@ terminal_encoding_dialog_show (GtkWindow *transient_parent)
 	gtk_window_present (GTK_WINDOW (data->dialog));
 
 	encoding_dialog = data->dialog;
-	g_signal_connect (data->dialog, "destroy",
+	/* GTK4's gtk_window_destroy() emits no "destroy" signal; "unrealize"
+	 * is emitted when the window is hidden and unrealized for destruction. */
+	g_signal_connect (data->dialog, "unrealize",
 	                  G_CALLBACK (encoding_dialog_disposed), &encoding_dialog);
 }
 
