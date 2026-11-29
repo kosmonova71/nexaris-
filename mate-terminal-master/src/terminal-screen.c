@@ -111,6 +111,11 @@ static gboolean terminal_screen_drop_cb (GtkDropTarget *drop_target,
         gdouble            x,
         gdouble            y,
         gpointer           user_data);
+static gboolean terminal_screen_extra_drop_cb (GtkDropTargetAsync *drop_target,
+        GdkDrop            *drop,
+        gdouble             x,
+        gdouble             y,
+        gpointer            user_data);
 static void terminal_screen_snapshot (GtkWidget   *widget,
                           GtkSnapshot *snapshot);
 static void terminal_screen_launch_child_on_idle (TerminalScreen *screen);
@@ -128,6 +133,28 @@ static gboolean terminal_screen_format_title (TerminalScreen *screen, const char
 
 static void terminal_screen_cook_title      (TerminalScreen *screen);
 static void terminal_screen_cook_icon_title (TerminalScreen *screen);
+
+/* Custom drop MIME types handled by the GtkDropTargetAsync (they have
+ * no GType mapping, so GtkDropTarget cannot express them).  Order is
+ * the preference order when a drag offers several of them. */
+enum
+{
+	EXTRA_DROP_COLOR,
+	EXTRA_DROP_MOZ_URL,
+	EXTRA_DROP_NETSCAPE_URL,
+	EXTRA_DROP_BGIMAGE,
+	EXTRA_DROP_RESET_BG,
+	EXTRA_DROP_GNOME_COPIED_FILES,
+};
+
+static const char *terminal_screen_extra_drop_types[] = {
+	[EXTRA_DROP_COLOR]              = "application/x-color",
+	[EXTRA_DROP_MOZ_URL]            = "text/x-moz-url",
+	[EXTRA_DROP_NETSCAPE_URL]       = "_NETSCAPE_URL",
+	[EXTRA_DROP_BGIMAGE]            = "property/bgimage",
+	[EXTRA_DROP_RESET_BG]           = "x-special/mate-reset-background",
+	[EXTRA_DROP_GNOME_COPIED_FILES] = "x-special/gnome-copied-files",
+};
 
 static char* terminal_screen_check_match       (TerminalScreen            *screen,
         double                x,
@@ -327,6 +354,24 @@ terminal_screen_init (TerminalScreen *screen)
 		                           GTK_EVENT_CONTROLLER (drop_target));
 		g_signal_connect (drop_target, "drop",
 		                  G_CALLBACK (terminal_screen_drop_cb), screen);
+	}
+
+	/* GTK4: custom MIME types that have no GType mapping (color,
+	 * browser URL formats, background image/reset) need a
+	 * GtkDropTargetAsync. */
+	{
+		GdkContentFormats *formats;
+		GtkDropTargetAsync *extra_target;
+
+		formats = gdk_content_formats_new (terminal_screen_extra_drop_types,
+		                                   G_N_ELEMENTS (terminal_screen_extra_drop_types));
+		extra_target = gtk_drop_target_async_new (formats,
+		                                         GDK_ACTION_COPY | GDK_ACTION_MOVE);
+		gdk_content_formats_unref (formats);
+		gtk_widget_add_controller (GTK_WIDGET (screen),
+		                           GTK_EVENT_CONTROLLER (extra_target));
+		g_signal_connect (extra_target, "drop",
+		                  G_CALLBACK (terminal_screen_extra_drop_cb), screen);
 	}
 
 	click_gesture = gtk_gesture_click_new ();
@@ -2035,6 +2080,258 @@ terminal_screen_drop_cb (GtkDropTarget *drop_target,
 	}
 
 	return FALSE;
+}
+
+/* GTK4: payloads for the custom MIME types above are read
+ * asynchronously as raw bytes and decoded per type. */
+typedef struct
+{
+	TerminalScreen *screen;
+	GdkDrop        *drop;
+	int             target;
+} TerminalScreenDropRead;
+
+static void
+terminal_screen_extra_drop_read_cb (GObject      *source_object,
+                                    GAsyncResult *result,
+                                    gpointer      user_data);
+
+static void
+terminal_screen_extra_drop_finish (TerminalScreenDropRead *read)
+{
+	gdk_drop_finish (read->drop, GDK_ACTION_COPY);
+	g_object_unref (read->drop);
+	g_free (read);
+}
+
+static void
+terminal_screen_feed_uri_text (TerminalScreen *screen,
+                               const char     *text)
+{
+	char **uris;
+	char *joined;
+	gsize len;
+
+	if (!text || !text[0])
+		return;
+
+	uris = g_uri_list_extract_uris (text);
+	if (!uris || !uris[0])
+	{
+		g_strfreev (uris);
+		vte_terminal_feed_child (VTE_TERMINAL (screen), text, strlen (text));
+		return;
+	}
+
+	terminal_util_transform_uris_to_quoted_fuse_paths (uris);
+	joined = terminal_util_concat_uris (uris, &len);
+	vte_terminal_feed_child (VTE_TERMINAL (screen), joined, len);
+	g_free (joined);
+	g_strfreev (uris);
+}
+
+/* text/x-moz-url and _NETSCAPE_URL carry "URL\npage title"; only the
+ * URL part is fed to the terminal.  MOZ_URL is UTF-16LE despite being
+ * advertised as 8-bit. */
+static void
+terminal_screen_extra_drop_url (TerminalScreen *screen,
+                                const guchar    *data,
+                                gsize            len,
+                                gboolean         utf16)
+{
+	char *text, *newline;
+
+	if (utf16)
+	{
+		if (len == 0 || (len % 2) != 0)
+			return;
+		text = g_utf16_to_utf8 ((const gunichar2 *) data, len / 2,
+		                        NULL, NULL, NULL);
+	}
+	else
+	{
+		text = g_strndup ((const char *) data, len);
+	}
+	if (!text)
+		return;
+
+	newline = strchr (text, '\n');
+	if (newline)
+		*newline = '\0';
+
+	terminal_screen_feed_uri_text (screen, text);
+	g_free (text);
+}
+
+static void
+terminal_screen_extra_drop_read_cb (GObject      *source_object,
+                                    GAsyncResult *result,
+                                    gpointer      user_data)
+{
+	TerminalScreenDropRead *read = user_data;
+	TerminalScreen *screen = read->screen;
+	TerminalScreenPrivate *priv = screen->priv;
+	const GValue *value;
+	GBytes *bytes;
+	const guchar *data;
+	gsize len;
+	GError *error = NULL;
+
+	value = gdk_drop_read_value_finish (read->drop, result, &error);
+	if (error != NULL)
+	{
+		g_warning ("drop data read failed: %s", error->message);
+		g_error_free (error);
+		terminal_screen_extra_drop_finish (read);
+		return;
+	}
+	if (value == NULL || !G_VALUE_HOLDS (value, G_TYPE_BYTES))
+	{
+		terminal_screen_extra_drop_finish (read);
+		return;
+	}
+
+	bytes = g_value_get_boxed (value);
+	data = g_bytes_get_data (bytes, &len);
+
+	switch (read->target)
+	{
+	case EXTRA_DROP_COLOR:
+	{
+		/* 16-bit RGB triplet; KDE's color chooser drops
+		 * application/x-color with format 8, so only the length
+		 * is checked, like the GTK3 code did. */
+		const guint16 *c = (const guint16 *) data;
+		GdkRGBA color;
+
+		if (len != 8)
+			break;
+
+		color.red   = (double) c[0] / 65535.;
+		color.green = (double) c[1] / 65535.;
+		color.blue  = (double) c[2] / 65535.;
+		color.alpha = 1.;
+
+		g_object_set (priv->profile,
+		              TERMINAL_PROFILE_BACKGROUND_TYPE, TERMINAL_BACKGROUND_SOLID,
+		              TERMINAL_PROFILE_USE_THEME_COLORS, FALSE,
+		              TERMINAL_PROFILE_BACKGROUND_COLOR, &color,
+		              NULL);
+		break;
+	}
+	case EXTRA_DROP_MOZ_URL:
+		terminal_screen_extra_drop_url (screen, data, len, TRUE);
+		break;
+	case EXTRA_DROP_NETSCAPE_URL:
+	case EXTRA_DROP_GNOME_COPIED_FILES:
+	{
+		char *text;
+
+		if (read->target == EXTRA_DROP_GNOME_COPIED_FILES)
+		{
+			/* First line is the operation ("copy"/"cut"/"ask");
+			 * the remaining lines are URIs. */
+			char *newline;
+
+			text = g_strndup ((const char *) data, len);
+			newline = strchr (text, '\n');
+			if (newline && !strchr (text, ':'))
+				memmove (text, newline + 1, strlen (newline));
+		}
+		else
+		{
+			text = g_strndup ((const char *) data, len);
+			if (text)
+			{
+				char *newline = strchr (text, '\n');
+				if (newline)
+					*newline = '\0';
+			}
+		}
+		terminal_screen_feed_uri_text (screen, text);
+		g_free (text);
+		break;
+	}
+	case EXTRA_DROP_BGIMAGE:
+	{
+		char *text, **uris;
+
+		text = g_strndup ((const char *) data, len);
+		uris = g_uri_list_extract_uris (text);
+		g_free (text);
+
+		if (uris && uris[0])
+		{
+			char *filename = g_filename_from_uri (uris[0], NULL, NULL);
+
+			if (filename)
+			{
+				g_object_set (priv->profile,
+				              TERMINAL_PROFILE_BACKGROUND_TYPE, TERMINAL_BACKGROUND_IMAGE,
+				              TERMINAL_PROFILE_BACKGROUND_IMAGE_FILE, filename,
+				              NULL);
+				g_free (filename);
+			}
+		}
+		g_strfreev (uris);
+		break;
+	}
+	default:
+		g_assert_not_reached ();
+	}
+
+	terminal_screen_extra_drop_finish (read);
+}
+
+static gboolean
+terminal_screen_extra_drop_cb (GtkDropTargetAsync *drop_target,
+                               GdkDrop             *drop,
+                               gdouble              x,
+                               gdouble              y,
+                               gpointer             user_data)
+{
+	TerminalScreen *screen = TERMINAL_SCREEN (user_data);
+	TerminalScreenPrivate *priv = screen->priv;
+	GdkContentFormats *formats;
+	TerminalScreenDropRead *read;
+	int i;
+
+	formats = gdk_drop_get_formats (drop);
+	read = g_new0 (TerminalScreenDropRead, 1);
+	read->screen = screen;
+	read->drop = g_object_ref (drop);
+	read->target = -1;
+
+	for (i = 0; i < (int) G_N_ELEMENTS (terminal_screen_extra_drop_types); i++)
+	{
+		if (gdk_content_formats_contain_mime_type (formats,
+		                                         terminal_screen_extra_drop_types[i]))
+		{
+			read->target = i;
+			break;
+		}
+	}
+	gdk_content_formats_unref (formats);
+
+	if (read->target < 0)
+	{
+		gdk_drop_finish (drop, GDK_ACTION_COPY);
+		g_free (read);
+		return TRUE;
+	}
+
+	if (read->target == EXTRA_DROP_RESET_BG)
+	{
+		g_object_set (priv->profile,
+		              TERMINAL_PROFILE_BACKGROUND_TYPE, TERMINAL_BACKGROUND_SOLID,
+		              NULL);
+		terminal_screen_extra_drop_finish (read);
+		return TRUE;
+	}
+
+	gdk_drop_read_value_async (drop, G_TYPE_BYTES, G_PRIORITY_DEFAULT,
+	                           NULL, terminal_screen_extra_drop_read_cb, read);
+	return TRUE;
 }
 
 void

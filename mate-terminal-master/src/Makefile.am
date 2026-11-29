@@ -6,10 +6,6 @@ if ENABLE_SKEY
 SUBDIRS += skey
 endif
 
-if ENABLE_SMCLIENT
-SUBDIRS += mate-submodules
-endif
-
 bin_PROGRAMS = mate-terminal
 
 BUILT_SOURCES = \
@@ -71,7 +67,7 @@ endif
 nodist_mate_terminal_SOURCES= $(BUILT_SOURCES)
 
 mate_terminal_CPPFLAGS = \
-	-I$(top_srcdir)/src/mate-submodules/libegg \
+	-I$(top_srcdir)/subprojects/mate-submodules/libegg \
 	-DTERMINAL_COMPILATION \
 	-DTERMINAL_RESOURCES_PATH_PREFIX="\"/org/mate/terminal\"" \
 	-DTERM_DATADIR="\"$(datadir)\"" \
@@ -103,7 +99,31 @@ mate_terminal_LDADD += \
 endif
 
 if ENABLE_SMCLIENT
-mate_terminal_LDADD += $(top_builddir)/src/mate-submodules/libegg/libegg.la
+noinst_LTLIBRARIES = libegg.la
+
+# eggtreemultidnd is GTK3-only (GtkTargetList/GtkSelectionData were
+# removed in GTK4) and is intentionally not built, matching the meson
+# build.  Sources come from the meson wrap checkout so there is a
+# single GTK4-ported copy of libegg.
+libegg_la_SOURCES = \
+	$(top_srcdir)/subprojects/mate-submodules/libegg/eggdesktopfile.c \
+	$(top_srcdir)/subprojects/mate-submodules/libegg/eggdesktopfile.h \
+	$(top_srcdir)/subprojects/mate-submodules/libegg/eggsmclient.c \
+	$(top_srcdir)/subprojects/mate-submodules/libegg/eggsmclient.h \
+	$(top_srcdir)/subprojects/mate-submodules/libegg/eggsmclient-private.h \
+	$(top_srcdir)/subprojects/mate-submodules/libegg/eggsmclient-xsmp.c
+
+libegg_la_CPPFLAGS = \
+	-I$(top_srcdir)/subprojects/mate-submodules/libegg \
+	-DEGG_SM_CLIENT_BACKEND_XSMP \
+	-DG_LOG_DOMAIN='"EggSMClient"' \
+	$(LIBEGG_CFLAGS) \
+	$(AM_CPPFLAGS)
+
+libegg_la_CFLAGS = $(WARN_CFLAGS) $(AM_CFLAGS)
+libegg_la_LIBADD = $(LIBEGG_LIBS)
+
+mate_terminal_LDADD += libegg.la
 endif
 
 TYPES_H_FILES = \

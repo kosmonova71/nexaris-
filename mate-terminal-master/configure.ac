@@ -65,7 +65,7 @@ AC_ARG_ENABLE(smclient,
 
 have_sm=no
 if test "x$enable_smclient" != "xno"; then
-  PKG_CHECK_MODULES(LIBEGG, sm >= 1.0.0 ice >= 1.0.0 gtk4, have_sm=yes, [
+  PKG_CHECK_MODULES(LIBEGG, sm >= 1.0.0 ice >= 1.0.0 gtk4 gthread-2.0, have_sm=yes, [
         if test "x$enable_smclient" = "xyes"; then
           AC_MSG_ERROR([smclient enabled but SM library not found])
         fi
@@ -148,8 +148,6 @@ Makefile
 mate-terminal.appdata.xml.in
 mate-terminal.desktop.in
 src/Makefile
-src/mate-submodules/Makefile
-src/mate-submodules/libegg/Makefile
 src/org.mate.terminal.gschema.xml
 src/terminal-version.h
 help/Makefile

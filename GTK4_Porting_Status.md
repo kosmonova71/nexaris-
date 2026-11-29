@@ -449,13 +449,35 @@ Verified: default `meson setup` builds with `smclient support: true`,
 `-e 'echo; sleep'` runs clean under headless Wayland (cage) with zero
 Gtk-CRITICALs.
 
-Remaining known debt: `src/mate-submodules` (the autotools git
-submodule) is unpopulated and still GTK3 — the autotools SM path is
-unusable until it's updated or dropped; GtkTreeView-based
-keybinding/encoding dialogs and `g_value_array` property storage in
-terminal-profile.c still use deprecated APIs; VTE deprecated calls
-(`get/set_encoding`, `get_window_title`/`get_icon_title`,
-`set_allow_bold`) remain.
+### mate-terminal — drop targets + autotools cleanup (this pass)
+
+- **Custom drop MIME types restored** (`terminal-screen.c`): the GTK3
+  target table's non-GType formats — `application/x-color`,
+  `text/x-moz-url`, `_NETSCAPE_URL`, `property/bgimage`,
+  `x-special/mate-reset-background`, `x-special/gnome-copied-files` —
+  are now accepted via a `GtkDropTargetAsync` (payload read async as
+  `G_TYPE_BYTES`, decoded per type, mirroring the GTK3
+  `drag_data_received` switch). Color drops set the profile background,
+  `property/bgimage` sets the background image, the reset target clears
+  it, and the browser/copied-files formats feed the URI to the shell.
+  Standard uri-list/text/octet-stream drops still go through the
+  existing `GtkDropTarget`.
+- **Autotools SM path fixed**: `src/mate-submodules` (unpopulated,
+  GTK3-only git submodule) is gone. `src/Makefile.am` now builds a
+  `libegg.la` convenience lib directly from the already-ported
+  `subprojects/mate-submodules` checkout (same sources the meson wrap
+  uses), with `eggtreemultidnd` excluded exactly like the meson build.
+  `.gitmodules` removed, `configure.ac`/`po/POTFILES.in` updated.
+  Verified: `./autogen.sh && make && make check` — builds clean,
+  links only `libgtk-4`, `smclient support: yes`, tests PASS.
+
+**Earlier "remaining debt" items are now stale/resolved**: the
+keybinding/encoding dialogs already use `GtkColumnView`/`GtkDropDown`
+(the `.ui` files have no `GtkTreeView`), `g_value_array` storage is
+gone, `gtk_widget_show/hide` and `GtkTreeView`/`GtkComboBox` are fully
+ported, and a clean rebuild shows **zero deprecation warnings**. The
+only `vte_terminal_copy_clipboard` references are dead `#else` branches
+of `VTE_CHECK_VERSION (0, 50, 0)` (never compiled on VTE 0.84).
 
 ## mate-settings-daemon — GTK4 port: builds, runs on Wayland
 
