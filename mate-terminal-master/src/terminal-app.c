@@ -1460,7 +1460,7 @@ terminal_app_manage_profiles (TerminalApp     *app,
 	g_signal_connect (app->manage_profiles_list, "row-activated",
 	                  G_CALLBACK (profile_list_row_activated_cb), app);
 
-	gtk_box_append (GTK_BOX (tree_view_container), app->manage_profiles_list);
+	gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (tree_view_container), app->manage_profiles_list);
 
 	g_signal_connect (new_button, "clicked",
 	                  G_CALLBACK (profile_list_new_button_clicked_cb),
