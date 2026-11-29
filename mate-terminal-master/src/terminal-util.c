@@ -419,6 +419,25 @@ terminal_util_dialog_response_on_delete (GtkWindow *widget)
 	return TRUE;
 }
 
+/* GtkBuilder parents <child> widgets of a GtkGrid but cannot position
+ * them (GTK4 has no <packing>), so they must be detached and re-attached
+ * to their cell.  The temporary reference keeps the widget alive across
+ * gtk_widget_unparent(), which would otherwise drop the last reference
+ * and finalize it. */
+void
+terminal_util_grid_attach_child (GtkWidget *grid,
+                                 GtkWidget *child,
+                                 int        left,
+                                 int        top,
+                                 int        width,
+                                 int        height)
+{
+	g_object_ref (child);
+	gtk_widget_unparent (child);
+	gtk_grid_attach (GTK_GRID (grid), child, left, top, width, height);
+	g_object_unref (child);
+}
+
 typedef struct
 {
 	GtkWindow *window;
@@ -933,14 +952,24 @@ object_change_notify_cb (PropertyChange *change)
 
 	g_signal_handler_block (widget, change->widget_notify_id);
 
-	if (GTK_IS_CHECK_BUTTON (widget) &&
-	    g_object_get_data (G_OBJECT (widget), "enum-value") != NULL)
+	if (GTK_IS_CHECK_BUTTON (widget))
 	{
-		int ovalue, rvalue;
+		if (g_object_get_data (G_OBJECT (widget), "enum-value") != NULL)
+		{
+			int ovalue, rvalue;
 
-		g_object_get (object, object_prop, &ovalue, NULL);
-		rvalue = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "enum-value"));
-		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (widget), ovalue == rvalue);
+			g_object_get (object, object_prop, &ovalue, NULL);
+			rvalue = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "enum-value"));
+			gtk_check_button_set_active (GTK_CHECK_BUTTON (widget), ovalue == rvalue);
+		}
+		else
+		{
+			gboolean enabled;
+
+			g_object_get (object, object_prop, &enabled, NULL);
+			gtk_check_button_set_active (GTK_CHECK_BUTTON (widget),
+			                             transform_boolean (enabled, change->flags));
+		}
 	}
 	else if (GTK_IS_TOGGLE_BUTTON (widget))
 	{
@@ -1017,18 +1046,26 @@ widget_change_notify_cb (PropertyChange *change)
 
 	g_signal_handler_block (change->object, change->object_notify_id);
 
-	if (GTK_IS_CHECK_BUTTON (widget) &&
-	    g_object_get_data (G_OBJECT (widget), "enum-value") != NULL)
+	if (GTK_IS_CHECK_BUTTON (widget))
 	{
 		gboolean active;
-		int value;
 
-		active = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (widget));
-		if (!active)
-			goto out;
+		active = gtk_check_button_get_active (GTK_CHECK_BUTTON (widget));
 
-		value = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "enum-value"));
-		g_object_set (object, object_prop, value, NULL);
+		if (g_object_get_data (G_OBJECT (widget), "enum-value") != NULL)
+		{
+			int value;
+
+			if (!active)
+				goto out;
+
+			value = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "enum-value"));
+			g_object_set (object, object_prop, value, NULL);
+		}
+		else
+		{
+			g_object_set (object, object_prop, transform_boolean (active, change->flags), NULL);
+		}
 	}
 	else if (GTK_IS_TOGGLE_BUTTON (widget))
 	{

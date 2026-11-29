@@ -664,6 +664,7 @@ terminal_encoding_dialog_show (GtkWindow *transient_parent)
 	EncodingDialogData *data;
 	GtkWidget *available_label, *displayed_label;
 	GtkWidget *available_scroll, *buttons_box, *displayed_scroll;
+	GtkWidget *grid;
 	GtkColumnViewColumn *name_column, *charset_column, *active_name_column;
 
 	if (encoding_dialog)
@@ -688,6 +689,7 @@ terminal_encoding_dialog_show (GtkWindow *transient_parent)
 	                                      "scrolledwindow2", &available_scroll,
 	                                      "hbox27", &buttons_box,
 	                                      "scrolledwindow3", &displayed_scroll,
+	                                      "table33", &grid,
 	                                      NULL))
 	{
 		g_free (data);
@@ -697,6 +699,15 @@ terminal_encoding_dialog_show (GtkWindow *transient_parent)
 	g_object_set_data_full (G_OBJECT (data->dialog), "GT::Data", data, (GDestroyNotify) encoding_dialog_data_free);
 
 	gtk_window_set_transient_for (GTK_WINDOW (data->dialog), transient_parent);
+
+	/* GtkBuilder parents <child> widgets of a GtkGrid but cannot
+	 * position them (GTK4 has no <packing>), so attach each
+	 * child to its cell here. */
+	terminal_util_grid_attach_child (grid, available_label, 0, 0, 1, 1);
+	terminal_util_grid_attach_child (grid, displayed_label, 2, 0, 1, 1);
+	terminal_util_grid_attach_child (grid, available_scroll, 0, 1, 1, 1);
+	terminal_util_grid_attach_child (grid, buttons_box, 1, 1, 1, 1);
+	terminal_util_grid_attach_child (grid, displayed_scroll, 2, 1, 1, 1);
 
 	/* buttons */
 	g_signal_connect (data->add_button, "clicked",

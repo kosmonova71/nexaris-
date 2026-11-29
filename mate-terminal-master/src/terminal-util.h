@@ -70,6 +70,13 @@ gboolean terminal_util_load_builder_resource (const char *path,
 
 gboolean terminal_util_dialog_response_on_delete (GtkWindow *widget);
 
+void terminal_util_grid_attach_child (GtkWidget *grid,
+                                      GtkWidget *child,
+                                      int        left,
+                                      int        top,
+                                      int        width,
+                                      int        height);
+
 void terminal_util_connect_dialog_button_response (GtkWindow *window,
                                                    GtkWidget *button,
                                                    int        response_id,

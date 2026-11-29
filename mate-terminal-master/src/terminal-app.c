@@ -1330,11 +1330,12 @@ terminal_app_new_profile (TerminalApp     *app,
 		gtk_entry_set_activates_default (GTK_ENTRY (name_entry), TRUE);
 		gtk_widget_grab_focus (name_entry);
 
-		/* GtkBuilder has no <packing> support in GTK4, so grid
-		 * children from the .ui must be attached here. */
-		gtk_grid_attach (GTK_GRID (grid), name_label, 0, 0, 1, 1);
-		gtk_grid_attach (GTK_GRID (grid), name_entry, 1, 0, 1, 1);
-		gtk_grid_attach (GTK_GRID (grid), base_label, 0, 1, 1, 1);
+		/* GtkBuilder parents <child> widgets of a GtkGrid but cannot
+		 * position them (GTK4 has no <packing>), so attach each
+		 * child to its cell here. */
+		terminal_util_grid_attach_child (grid, name_label, 0, 0, 1, 1);
+		terminal_util_grid_attach_child (grid, name_entry, 1, 0, 1, 1);
+		terminal_util_grid_attach_child (grid, base_label, 0, 1, 1, 1);
 
 		/* the base profile option menu */
 		combo = profile_combo_box_new (app);

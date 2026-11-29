@@ -1159,6 +1159,7 @@ terminal_edit_keys_dialog_show (GtkWindow *transient_parent)
 	TerminalApp *app;
 	GtkWidget *dialog, *tree_view, *disable_mnemonics_button, *disable_menu_accel_button;
 	GtkWidget *help_button, *close_button;
+	GtkWidget *grid, *scrolled_window, *shortcut_label;
 	GtkColumnViewColumn *action_column, *key_column;
 	GtkListItemFactory *action_factory, *key_factory;
 	GtkEventController *key_controller;
@@ -1174,6 +1175,9 @@ terminal_edit_keys_dialog_show (GtkWindow *transient_parent)
 	                                      "accelerators-treeview", &tree_view,
 	                                      "button1", &help_button,
 	                                      "close_button1", &close_button,
+	                                      "table32", &grid,
+	                                      "scrolledwindow1", &scrolled_window,
+	                                      "label59", &shortcut_label,
 	                                      NULL))
 		return;
 
@@ -1182,6 +1186,14 @@ terminal_edit_keys_dialog_show (GtkWindow *transient_parent)
 	        disable_mnemonics_button, 0);
 	terminal_util_bind_object_property_to_widget (G_OBJECT (app), TERMINAL_APP_ENABLE_MENU_BAR_ACCEL,
 	        disable_menu_accel_button, 0);
+
+	/* GtkBuilder parents <child> widgets of a GtkGrid but cannot
+	 * position them (GTK4 has no <packing>), so attach each
+	 * child to its cell here. */
+	terminal_util_grid_attach_child (grid, disable_mnemonics_button, 0, 0, 1, 1);
+	terminal_util_grid_attach_child (grid, disable_menu_accel_button, 0, 1, 1, 1);
+	terminal_util_grid_attach_child (grid, shortcut_label, 0, 2, 1, 1);
+	terminal_util_grid_attach_child (grid, scrolled_window, 0, 3, 1, 1);
 
 	/* Column 1: the action name */
 	action_factory = gtk_signal_list_item_factory_new ();

@@ -109,6 +109,79 @@ profile_editor_get_widget (GtkWidget  *editor,
 	return (GtkWidget *) gtk_builder_get_object  (builder, widget_name);
 }
 
+/* GtkBuilder parents <child> widgets of a GtkGrid but cannot position
+ * them (GTK4 has no <packing>), so each grid child must be detached and
+ * attached to its cell explicitly.  Positions below mirror the
+ * <packing> attributes of the GTK3 profile-preferences.ui. */
+typedef struct
+{
+	const char *grid;
+	const char *child;
+	int left, top;
+} GridChildPos;
+
+static const GridChildPos grid_child_positions[] = {
+	/* table31: foreground/background color pickers */
+	{ "table31", "foreground-colorpicker-label", 0, 0 },
+	{ "table31", "foreground-colorpicker", 1, 0 },
+	{ "table31", "background-colorpicker-label", 0, 1 },
+	{ "table31", "background-colorpicker", 1, 1 },
+	/* grid id is unfortunately the label's name */
+	{ "underline-colorpicker-label", "bold-colorpicker-label", 0, 0 },
+	{ "underline-colorpicker-label", "bold-colorpicker", 1, 0 },
+	{ "underline-colorpicker-label", "label481", 0, 1 },
+	{ "underline-colorpicker-label", "underline-colorpicker", 1, 1 },
+	{ "underline-colorpicker-label", "bold-color-same-as-fg-checkbox", 2, 0 },
+	{ "underline-colorpicker-label", "underline-color-same-as-fg-checkbox", 2, 1 },
+	/* table25: palette selector */
+	{ "table25", "label44", 0, 0 },
+	{ "table25", "palette-combobox", 1, 1 },
+	{ "table25", "palette-optionmenu-label", 0, 1 },
+	{ "table25", "label43", 0, 2 },
+	{ "table25", "palette-table", 1, 2 },
+	/* table27: scrolling options */
+	{ "table27", "scrollbar-position-combobox-label", 0, 0 },
+	{ "table27", "hbox139", 1, 0 },
+	{ "table27", "scrollback-label", 0, 1 },
+	{ "table27", "scrollback-box", 1, 1 },
+	{ "table27", "scrollback-unlimited-checkbutton", 0, 2 },
+	{ "table27", "scroll-on-output-checkbutton", 0, 3 },
+	{ "table27", "scroll-on-keystroke-checkbutton", 0, 4 },
+	/* table30: backspace/delete binding */
+	{ "table30", "backspace-binding-combobox-label", 0, 0 },
+	{ "table30", "backspace-binding-combobox", 1, 0 },
+	{ "table30", "delete-binding-combobox-label", 0, 1 },
+	{ "table30", "delete-binding-combobox", 1, 1 },
+};
+
+static void
+profile_editor_setup_grids (GtkBuilder *builder)
+{
+	GtkWidget *palette_table;
+	guint i;
+
+	for (i = 0; i < G_N_ELEMENTS (grid_child_positions); ++i)
+	{
+		const GridChildPos *pos = &grid_child_positions[i];
+		GtkWidget *grid  = (GtkWidget *) gtk_builder_get_object (builder, pos->grid);
+		GtkWidget *child = (GtkWidget *) gtk_builder_get_object (builder, pos->child);
+
+		terminal_util_grid_attach_child (grid, child, pos->left, pos->top, 1, 1);
+	}
+
+	/* palette-table: 8 columns x 2 rows of color pickers */
+	palette_table = (GtkWidget *) gtk_builder_get_object (builder, "palette-table");
+	for (i = 0; i < TERMINAL_PALETTE_SIZE; ++i)
+	{
+		char name[32];
+		GtkWidget *picker;
+
+		g_snprintf (name, sizeof (name), "palette-colorpicker-%u", i + 1);
+		picker = (GtkWidget *) gtk_builder_get_object (builder, name);
+		terminal_util_grid_attach_child (palette_table, picker, i % 8, i / 8, 1, 1);
+	}
+}
+
 static void
 widget_and_labels_set_sensitive (GtkWidget *widget, gboolean sensitive)
 {
@@ -562,8 +635,8 @@ init_color_scheme_menu (GtkWidget *widget)
 }
 
 static void
-profile_editor_enum_check_toggled_cb (GtkToggleButton *button,
-                                      GtkWidget        *editor)
+profile_editor_enum_check_toggled_cb (GtkCheckButton *button,
+                                      GtkWidget       *editor)
 {
 	static const char * const names[] = {
 		"image-radiobutton", "solid-radiobutton", "transparent-radiobutton", NULL
@@ -571,7 +644,7 @@ profile_editor_enum_check_toggled_cb (GtkToggleButton *button,
 	GtkBuilder *builder;
 	guint i;
 
-	if (!gtk_toggle_button_get_active (button))
+	if (!gtk_check_button_get_active (button))
 		return;
 
 	builder = g_object_get_data (G_OBJECT (editor), "builder");
@@ -583,7 +656,7 @@ profile_editor_enum_check_toggled_cb (GtkToggleButton *button,
 		GtkWidget *other = GTK_WIDGET (gtk_builder_get_object (builder, names[i]));
 
 		if (other != NULL && other != GTK_WIDGET (button))
-			gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (other), FALSE);
+			gtk_check_button_set_active (GTK_CHECK_BUTTON (other), FALSE);
 	}
 }
 
@@ -890,6 +963,7 @@ terminal_profile_edit (TerminalProfile *profile,
 	                  G_CALLBACK (editor_close_button_clicked_cb), editor);
 
 	init_profile_editor_combos (builder);
+	profile_editor_setup_grids (builder);
 
 	w = (GtkWidget *) gtk_builder_get_object  (builder, "color-scheme-combobox");
 	init_color_scheme_menu (w);

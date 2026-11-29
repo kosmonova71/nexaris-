@@ -44,7 +44,7 @@ get_quark (void)
 #define TERMINAL_SEARCH_DIALOG_GET_PRIVATE(object) \
   ((TerminalSearchDialogPrivate *) g_object_get_qdata (G_OBJECT (object), get_quark ()))
 
-#define GET_FLAG(widget) gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (priv->widget))
+#define GET_FLAG(widget) gtk_check_button_get_active (GTK_CHECK_BUTTON (priv->widget))
 
 typedef struct _TerminalSearchDialogPrivate
 {
@@ -85,7 +85,7 @@ search_entry_changed_cb (GtkEditable *editable G_GNUC_UNUSED,
 }
 
 static void
-checkbutton_toggled_cb (GtkToggleButton *toggle G_GNUC_UNUSED,
+checkbutton_toggled_cb (GtkCheckButton *toggle G_GNUC_UNUSED,
                         TerminalSearchDialogPrivate *priv)
 {
 	update_sensitivity (priv);
