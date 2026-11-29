@@ -37,8 +37,10 @@
 #include <glib/gstdio.h>
 #include <glib/gi18n.h>
 #include <gio/gio.h>
-#include <gdk/x11/gdkx.h>
 #include <gtk/gtk.h>
+#ifdef GDK_WINDOWING_X11
+#include <gdk/x11/gdkx.h>
+#endif /* GDK_WINDOWING_X11 */
 #include "caja-gtk4-compat.h"
 #ifdef HAVE_LIBNOTIFY
 #include <libnotify/notify.h>
@@ -641,32 +643,50 @@ static GtkWidget *
 get_desktop_manager_selection (GdkDisplay *display)
 {
     char selection_name[32];
-    GdkAtom selection_atom;
+#ifdef GDK_WINDOWING_X11
     Window selection_owner;
+#endif /* GDK_WINDOWING_X11 */
     GtkWidget *selection_widget;
 
     g_snprintf (selection_name, sizeof (selection_name), "_NET_DESKTOP_MANAGER_S0");
-    selection_atom = gdk_atom_intern (selection_name, FALSE);
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
     {
-        selection_owner = XGetSelectionOwner (GDK_DISPLAY_XDISPLAY (display),
-                                          gdk_x11_atom_to_xatom_for_display (display,
-                                                  selection_atom));
+        Atom xatom = gdk_x11_get_xatom_by_name_for_display (display, selection_name);
+        selection_owner = XGetSelectionOwner (GDK_DISPLAY_XDISPLAY (display), xatom);
         if (selection_owner != None)
         {
         return NULL;
         }
     }
+#endif /* GDK_WINDOWING_X11 */
     selection_widget = gtk_invisible_new_for_screen (gdk_display_get_default_screen (display));
     /* We need this for gdk_x11_get_server_time() */
     gtk_widget_add_events (selection_widget, GDK_PROPERTY_CHANGE_MASK);
 
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
     {
-        if (gtk_selection_owner_set_for_display (display,
-            selection_widget,
-            selection_atom,
-            gdk_x11_get_server_time (gtk_widget_get_window (selection_widget))))
+        /* GTK4 dropped gtk_selection_owner_set_for_display(); take the
+         * selection directly via Xlib.  Realize the invisible widget
+         * first so it has a native surface/window id. */
+        GtkNative *native;
+        GdkSurface *surface;
+        Display *xdisplay;
+        Window xid;
+        Atom xatom;
+        Time timestamp;
+
+        gtk_widget_realize (selection_widget);
+        native = gtk_widget_get_native (selection_widget);
+        surface = native != NULL ? gtk_native_get_surface (native) : NULL;
+        xdisplay = gdk_x11_display_get_xdisplay (display);
+        xid = surface != NULL ? gdk_x11_surface_get_xid (surface) : None;
+        xatom = gdk_x11_get_xatom_by_name_for_display (display, selection_name);
+        timestamp = surface != NULL ? gdk_x11_get_server_time (surface) : CurrentTime;
+
+        if (xid != None &&
+            XSetSelectionOwner (xdisplay, xatom, xid, timestamp) == Success)
         {
             g_signal_connect (selection_widget, "selection_get",
                               G_CALLBACK (selection_get_cb), NULL);
@@ -674,6 +694,7 @@ get_desktop_manager_selection (GdkDisplay *display)
         }
     }
     else
+#endif /* GDK_WINDOWING_X11 */
     {
         g_signal_connect (selection_widget, "selection_get",
                           G_CALLBACK (selection_get_cb), NULL);

@@ -31,10 +31,12 @@
 #include <string.h>
 #include <unistd.h>
 
-#include <X11/Xatom.h>
 #include <gtk/gtk.h>
 #include "caja-gtk4-compat.h"
+#ifdef GDK_WINDOWING_X11
+#include <X11/Xatom.h>
 #include <gdk/x11/gdkx.h>
+#endif /* GDK_WINDOWING_X11 */
 #include <glib/gi18n.h>
 #include <sys/stat.h>
 #include <sys/types.h>

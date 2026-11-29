@@ -24,14 +24,16 @@
 
 #include <config.h>
 
-#include <X11/Xatom.h>
-#include <X11/Xutil.h>
-#include <gdk/x11/gdkx.h>
 #include <gtk/gtk.h>
 #include "caja-gtk4-compat.h"
 #include <gio/gio.h>
 #include <glib/gi18n.h>
-#ifdef HAVE_WAYLAND
+#ifdef GDK_WINDOWING_X11
+#include <X11/Xatom.h>
+#include <X11/Xutil.h>
+#include <gdk/x11/gdkx.h>
+#endif /* GDK_WINDOWING_X11 */
+#if defined(HAVE_WAYLAND) && defined(GDK_WINDOWING_WAYLAND)
 #include <gdk/wayland/gdkwayland.h>
 #include <gtk4-layer-shell.h>
 #endif
@@ -127,6 +129,7 @@ caja_desktop_window_screen_size_changed (GdkDisplay          *display,
 {
     int width_request, height_request;
 
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
     {
         Display *xdisplay = gdk_x11_display_get_xdisplay (display);
@@ -136,6 +139,7 @@ caja_desktop_window_screen_size_changed (GdkDisplay          *display,
         height_request = DisplayHeight (xdisplay, screen_no);
     }
     else
+#endif /* GDK_WINDOWING_X11 */
     {
         /*No root window or primary monitor in wayland unless compositors add it back*/
         GdkRectangle geometry = {0};
@@ -159,11 +163,14 @@ caja_desktop_window_new (CajaApplication *application,
 {
     CajaDesktopWindow *window;
     int width_request, height_request;
+#ifdef GDK_WINDOWING_X11
     int scale;
+#endif /* GDK_WINDOWING_X11 */
 
     /* GdkScreen was merged into GdkDisplay in GTK4; the "screen"
      * parameter is really a display. */
     GdkDisplay *display = screen;
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
     {
         Display *xdisplay = gdk_x11_display_get_xdisplay (display);
@@ -179,6 +186,7 @@ caja_desktop_window_new (CajaApplication *application,
         height_request = DisplayHeight (xdisplay, screen_no) / scale;
     }
     else
+#endif /* GDK_WINDOWING_X11 */
     {
         /*FIXME: There is no primary monitor in wayland itself
         *compositors can implement this but as this is written
@@ -216,7 +224,7 @@ caja_desktop_window_new (CajaApplication *application,
     /*For wayland only
      *Code taken from gtk-layer-shell simple-example.c
      */
-#ifdef HAVE_WAYLAND
+#if defined(HAVE_WAYLAND) && defined(GDK_WINDOWING_WAYLAND)
     if (GDK_IS_WAYLAND_DISPLAY (display))
     {
         GtkWindow *gtkwin;
@@ -245,25 +253,29 @@ caja_desktop_window_new (CajaApplication *application,
     }
 #endif
     /* Special sawmill setting*/
-    GdkSurface *gdkwin;
-    if ((GDK_IS_X11_DISPLAY (display)))
+#ifdef GDK_WINDOWING_X11
+    if (GDK_IS_X11_DISPLAY (display))
         gtk_widget_realize (GTK_WIDGET (window));
     else
+#endif /* GDK_WINDOWING_X11 */
         gtk_widget_show (GTK_WIDGET (window));
 
+#ifdef GDK_WINDOWING_X11
     {
+        GdkSurface *gdkwin;
         GtkNative *native = gtk_widget_get_native (GTK_WIDGET (window));
         gdkwin = native != NULL ? gtk_native_get_surface (native) : NULL;
+        if ((GDK_IS_X11_DISPLAY (display)) && (gdkwin != NULL))
+        {
+            Display *disp = GDK_DISPLAY_XDISPLAY (gdk_surface_get_display (gdkwin));
+            XClassHint *xch = XAllocClassHint ();
+            xch->res_name = "desktop_window";
+            xch->res_class = "Caja";
+            XSetClassHint (disp, gdk_x11_surface_get_xid (gdkwin), xch);
+            XFree(xch);
+        }
     }
-    if ((GDK_IS_X11_DISPLAY (display)) && (gdkwin != NULL))
-    {
-        Display *disp = GDK_DISPLAY_XDISPLAY (gdk_surface_get_display (gdkwin));
-        XClassHint *xch = XAllocClassHint ();
-        xch->res_name = "desktop_window";
-        xch->res_class = "Caja";
-        XSetClassHint (disp, gdk_x11_surface_get_xid (gdkwin), xch);
-        XFree(xch);
-    }
+#endif /* GDK_WINDOWING_X11 */
 
     gtk_window_set_title (GTK_WINDOW (window), _("Desktop"));
 
@@ -299,6 +311,7 @@ unrealize (GtkWidget *widget)
     display = gtk_widget_get_display (widget);
 
     /*Avoid root window on wayland-it's not supposed to work*/
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
     {
         Display *xdisplay = gdk_x11_display_get_xdisplay (display);
@@ -307,6 +320,7 @@ unrealize (GtkWidget *widget)
         XDeleteProperty (xdisplay, root,
                          XInternAtom (xdisplay, "CAJA_DESKTOP_WINDOW_ID", True));
     }
+#endif /* GDK_WINDOWING_X11 */
 
     if (details->size_changed_id != 0) {
         g_signal_handler_disconnect (gtk_widget_get_display (widget),
@@ -317,6 +331,7 @@ unrealize (GtkWidget *widget)
     GTK_WIDGET_CLASS (caja_desktop_window_parent_class)->unrealize (widget);
 }
 
+#ifdef GDK_WINDOWING_X11
 /*This should only be reached in x11*/
 static void
 set_wmspec_desktop_hint (GtkWindow *gtkwindow)
@@ -372,6 +387,7 @@ set_desktop_window_id (CajaDesktopWindow *window,
     XChangeProperty (xdisplay, root, id_atom, XA_WINDOW, 32,
                      PropModeReplace, (unsigned char *) &window_xid, 1);
 }
+#endif /* GDK_WINDOWING_X11 */
 
 static void
 realize (GtkWidget *widget)
@@ -383,22 +399,26 @@ realize (GtkWidget *widget)
     GdkDisplay *display;
 
     display = gtk_widget_get_display (widget);
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
     {
         /* TODO: GTK4 removed gtk_widget_set_events(); configure an
          * event controller if keyboard events are still needed. */
     }
+#endif /* GDK_WINDOWING_X11 */
 
     /*Do the work of realizing. */
     GTK_WIDGET_CLASS (caja_desktop_window_parent_class)->realize (widget);
 
     /* This is the new way to set up the desktop window in x11 but not for wayland */
+#ifdef GDK_WINDOWING_X11
     display = gtk_widget_get_display (widget);
     if (GDK_IS_X11_DISPLAY (display))
     {
         set_wmspec_desktop_hint (GTK_WINDOW (window));
         set_desktop_window_id (window, GTK_WINDOW (window));
     }
+#endif /* GDK_WINDOWING_X11 */
 
     /* GTK4: GdkScreen::size-changed is gone; watch monitor changes
      * on the display instead. */
@@ -423,7 +443,9 @@ draw (GtkWidget   *widget,
 
     cr = gtk_snapshot_append_cairo (snapshot, &bounds);
 
+#ifdef GDK_WINDOWING_X11
     g_assert (GDK_IS_X11_DISPLAY (gdk_display_get_default()));
+#endif /* GDK_WINDOWING_X11 */
     eel_background_draw (widget, cr);
     cairo_destroy (cr);
 
@@ -453,8 +475,10 @@ caja_desktop_window_class_init (CajaDesktopWindowClass *klass)
    /*Drawing the desktop background from here gives a black background in wayland
     *So manage desktop background from the icon container as in navigation windows
     */
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (gdk_display_get_default()))
         wclass->snapshot = draw;
+#endif /* GDK_WINDOWING_X11 */
 
     gtk_widget_class_set_accessible_role (wclass, GTK_ACCESSIBLE_ROLE_WINDOW);
 

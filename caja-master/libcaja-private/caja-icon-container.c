@@ -29,7 +29,9 @@
 #include <math.h>
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
+#ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
+#endif /* GDK_WINDOWING_X11 */
 #include <glib/gi18n.h>
 #include <stdio.h>
 #include <string.h>
@@ -286,6 +288,7 @@ icon_set_position_full (CajaIcon *icon,
     {
         /*Use the older and well tested code in x11*/
         display = gdk_screen_get_display (gdk_screen_get_default());
+#ifdef GDK_WINDOWING_X11
         if  (GDK_IS_X11_DISPLAY (display))
         {
             int scale;
@@ -313,6 +316,7 @@ icon_set_position_full (CajaIcon *icon,
                            - container->details->bottom_margin;
         }
         else
+#endif /* GDK_WINDOWING_X11 */
         {
             GdkWindow *window;
             GdkMonitor *monitor;
@@ -4585,7 +4589,11 @@ draw (GtkWidget *widget, cairo_t *cr)
      *the code used for x11 without compositing somehow fails too
      *But we can get caja's toplevel window from here and draw on it
      */
+#ifdef GDK_WINDOWING_X11
     if  ((!(GDK_IS_X11_DISPLAY (gdk_display_get_default()))) && (CAJA_ICON_CONTAINER (widget)->details->is_desktop))
+#else
+    if  (CAJA_ICON_CONTAINER (widget)->details->is_desktop)
+#endif /* GDK_WINDOWING_X11 */
     {
         GtkWidget *toplevel = gtk_widget_get_toplevel(widget);
         eel_background_draw (toplevel, cr);

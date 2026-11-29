@@ -28,14 +28,9 @@
 #include <config.h>
 
 #include <gdk-pixbuf/gdk-pixbuf.h>
-#include <gdk/x11/gdkx.h>
-#include <gdk/gdkkeysyms.h>
 #include <gtk/gtk.h>
 #include "caja-gtk4-compat.h"
 #include <glib/gi18n.h>
-#ifdef HAVE_X11_XF86KEYSYM_H
-#include <X11/XF86keysym.h>
-#endif
 
 #include <eel/eel-debug.h>
 #include <eel/eel-gtk-macros.h>
@@ -114,21 +109,19 @@ static const struct
     const char *action;
 } extra_window_keybindings [] =
 {
-#ifdef HAVE_X11_XF86KEYSYM_H
-    { XF86XK_AddFavorite,	CAJA_ACTION_ADD_BOOKMARK },
-    { XF86XK_Favorites,	CAJA_ACTION_EDIT_BOOKMARKS },
-    { XF86XK_Go,		CAJA_ACTION_GO_TO_LOCATION },
-    /* TODO?{ XF86XK_History,	CAJA_ACTION_HISTORY }, */
-    { XF86XK_HomePage,      CAJA_ACTION_GO_HOME },
-    { XF86XK_OpenURL,	CAJA_ACTION_GO_TO_LOCATION },
-    { XF86XK_Refresh,	CAJA_ACTION_RELOAD },
-    { XF86XK_Reload,	CAJA_ACTION_RELOAD },
-    { XF86XK_Search,	CAJA_ACTION_SEARCH },
-    { XF86XK_Start,		CAJA_ACTION_GO_HOME },
-    { XF86XK_Stop,		CAJA_ACTION_STOP },
-    { XF86XK_ZoomIn,	CAJA_ACTION_ZOOM_IN },
-    { XF86XK_ZoomOut,	CAJA_ACTION_ZOOM_OUT }
-#endif
+    { GDK_KEY_AddFavorite,	CAJA_ACTION_ADD_BOOKMARK },
+    { GDK_KEY_Favorites,	CAJA_ACTION_EDIT_BOOKMARKS },
+    { GDK_KEY_Go,		CAJA_ACTION_GO_TO_LOCATION },
+    /* TODO?{ GDK_KEY_History,	CAJA_ACTION_HISTORY }, */
+    { GDK_KEY_HomePage,      CAJA_ACTION_GO_HOME },
+    { GDK_KEY_OpenURL,	CAJA_ACTION_GO_TO_LOCATION },
+    { GDK_KEY_Refresh,	CAJA_ACTION_RELOAD },
+    { GDK_KEY_Reload,	CAJA_ACTION_RELOAD },
+    { GDK_KEY_Search,	CAJA_ACTION_SEARCH },
+    { GDK_KEY_Start,		CAJA_ACTION_GO_HOME },
+    { GDK_KEY_Stop,		CAJA_ACTION_STOP },
+    { GDK_KEY_ZoomIn,	CAJA_ACTION_ZOOM_IN },
+    { GDK_KEY_ZoomOut,	CAJA_ACTION_ZOOM_OUT }
 };
 
 static void

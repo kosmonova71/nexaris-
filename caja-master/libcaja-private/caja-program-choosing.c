@@ -27,11 +27,13 @@
 #include <stdlib.h>
 
 #include <gtk/gtk.h>
+#ifdef GDK_WINDOWING_X11
+#include <gdk/x11/gdkx.h>
+#endif /* GDK_WINDOWING_X11 */
 #include <glib/gi18n.h>
 #include <gio/gio.h>
 #include <gio-unix-2.0/gio/gdesktopappinfo.h>
 #include <gdk/gdk.h>
-#include <gdk/x11/gdkx.h>
 
 #include <eel/eel-mate-extensions.h>
 #include <eel/eel-stock-dialogs.h>

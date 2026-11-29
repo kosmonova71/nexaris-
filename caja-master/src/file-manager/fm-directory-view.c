@@ -31,8 +31,10 @@
 #include <math.h>
 
 #include <gdk/gdk.h>
-#include <gdk/x11/gdkx.h>
 #include <gtk/gtk.h>
+#ifdef GDK_WINDOWING_X11
+#include <gdk/x11/gdkx.h>
+#endif /* GDK_WINDOWING_X11 */
 #include "caja-gtk4-compat.h"
 #include <glib/gi18n.h>
 #include <glib/gstdio.h>

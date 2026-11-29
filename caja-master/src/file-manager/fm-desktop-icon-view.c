@@ -32,10 +32,12 @@
 #include <string.h>
 #include <unistd.h>
 
-#include <X11/Xatom.h>
 #include <gtk/gtk.h>
 #include "caja-gtk4-compat.h"
+#ifdef GDK_WINDOWING_X11
+#include <X11/Xatom.h>
 #include <gdk/x11/gdkx.h>
+#endif /* GDK_WINDOWING_X11 */
 #include <glib/gi18n.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -138,6 +140,7 @@ icon_container_set_workarea (CajaIconContainer *icon_container,
     left = right = top = bottom = 0;
 
     display = gdk_screen_get_display (screen);
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
     {
        scale = gdk_window_get_scale_factor (gdk_screen_get_root_window (screen));
@@ -145,6 +148,7 @@ icon_container_set_workarea (CajaIconContainer *icon_container,
        screen_height = HeightOfScreen (gdk_x11_screen_get_xscreen (gdk_x11_display_get_screen (screen))) / scale;
     }
     else
+#endif /* GDK_WINDOWING_X11 */
     {
         scale = 1; /*wayland handles this for us*/
         GdkRectangle geometry = {0};
@@ -275,8 +279,12 @@ get_first_monitor (GdkDisplay *display)
 static void
 unrealized_callback (GtkWidget *widget, FMDesktopIconView *desktop_icon_view)
 {
+#ifdef GDK_WINDOWING_X11
     if (!GDK_IS_X11_DISPLAY (gdk_display_get_default()))
         return;
+#else
+    return;
+#endif /* GDK_WINDOWING_X11 */
 
     /* TODO(GTK4): no GdkWindow filters exist anymore; nothing to
      * remove. */
@@ -304,6 +312,7 @@ realized_callback (GtkWidget *widget, FMDesktopIconView *desktop_icon_view)
      */
     allocation.x = 0;
     allocation.y = 0;
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
     {
            gint scale;
@@ -312,6 +321,7 @@ realized_callback (GtkWidget *widget, FMDesktopIconView *desktop_icon_view)
            allocation.height = HeightOfScreen (gdk_x11_screen_get_xscreen (gdk_x11_display_get_screen (screen))) / scale;
     }
     else
+#endif /* GDK_WINDOWING_X11 */
     {
         /*No real root window or primary monitor in wayland unless compositors add it back*/
         GdkRectangle geometry = {0};
@@ -520,11 +530,13 @@ fm_desktop_icon_view_init (FMDesktopIconView *desktop_icon_view)
                                          CAJA_ICON_LAYOUT_T_B_L_R);
 
     /*Handle the middle click on x11 */
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
     {
         g_signal_connect_object (desktop_icon_view, "middle_click",
                                  G_CALLBACK (fm_desktop_icon_view_handle_middle_click), desktop_icon_view, 0);
     }
+#endif /* GDK_WINDOWING_X11 */
 
     g_signal_connect_object (desktop_icon_view, "realize",
                              G_CALLBACK (realized_callback), desktop_icon_view, 0);
@@ -575,7 +587,7 @@ action_change_background_callback (GtkAction *action,
                                    gpointer data)
 {
     g_assert (FM_DIRECTORY_VIEW (data));
-#ifdef HAVE_WAYLAND
+#if defined(HAVE_WAYLAND) && defined(GDK_WINDOWING_WAYLAND)
     /*Get the new background and switch to it in wayland*/
     if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default()))
     {

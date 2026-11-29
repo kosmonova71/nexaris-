@@ -32,13 +32,9 @@
 #include <math.h>
 
 #include <gdk-pixbuf/gdk-pixbuf.h>
-#include <gdk/x11/gdkx.h>
 #include <gtk/gtk.h>
 #include "caja-gtk4-compat.h"
 #include <glib/gi18n.h>
-#ifdef HAVE_X11_XF86KEYSYM_H
-#include <X11/XF86keysym.h>
-#endif
 #include <sys/time.h>
 
 #include <eel/eel-gtk-extensions.h>
@@ -101,10 +97,8 @@ static const struct
     const char *action;
 } extra_navigation_window_keybindings [] =
 {
-#ifdef HAVE_X11_XF86KEYSYM_H
-    { XF86XK_Back,		CAJA_ACTION_BACK },
-    { XF86XK_Forward,	CAJA_ACTION_FORWARD }
-#endif
+    { GDK_KEY_Back,		CAJA_ACTION_BACK },
+    { GDK_KEY_Forward,	CAJA_ACTION_FORWARD }
 };
 
 static void

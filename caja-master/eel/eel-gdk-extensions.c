@@ -32,7 +32,6 @@
 #include "eel-string.h"
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <gdk/gdk.h>
-#include <X11/Xutil.h>
 #include <stdlib.h>
 #include <pango/pango.h>
 
@@ -425,12 +424,89 @@ eel_gdk_rgba_is_dark (const GdkRGBA *color)
     return intensity < 128;
 }
 
+/* Portable replacement for XParseGeometry().  Parses strings of the
+ * form "[=][<width>[x<height>][{+-}<xoffset>{+-}<yoffset>]]" (e.g.
+ * "800x600+100+50", "=1024x768", "640x480-0-0") and returns the same
+ * information via the EelGdkGeometryFlags bits.  Parsing stops at the
+ * first unrecognized character, matching XParseGeometry(). */
+static EelGdkGeometryFlags
+parse_geometry_string (const char  *string,
+                       int          *x_return,
+                       int          *y_return,
+                       guint        *width_return,
+                       guint        *height_return)
+{
+    const char *p = string;
+    EelGdkGeometryFlags flags = EEL_GDK_NO_VALUE;
+    gulong value;
+
+    if (*p == '=')
+        p++;
+
+    if (g_ascii_isdigit (*p))
+    {
+        value = g_ascii_strtoull (p, (char **) &p, 10);
+        *width_return = (guint) value;
+        flags |= EEL_GDK_WIDTH_VALUE;
+
+        if (*p == 'x' || *p == 'X')
+        {
+            p++;
+            if (g_ascii_isdigit (*p))
+            {
+                value = g_ascii_strtoull (p, (char **) &p, 10);
+                *height_return = (guint) value;
+                flags |= EEL_GDK_HEIGHT_VALUE;
+            }
+        }
+    }
+    else if (*p == 'x' || *p == 'X')
+    {
+        /* "x<height>" without a width is not valid XParseGeometry
+         * input; leave the flags unset. */
+        return EEL_GDK_NO_VALUE;
+    }
+
+    if (*p == '+' || *p == '-')
+    {
+        gboolean negative = (*p == '-');
+        p++;
+        if (g_ascii_isdigit (*p))
+        {
+            value = g_ascii_strtoull (p, (char **) &p, 10);
+            *x_return = negative ? -(int) value : (int) value;
+            flags |= EEL_GDK_X_VALUE;
+            if (negative)
+                flags |= EEL_GDK_X_NEGATIVE;
+        }
+        else
+        {
+            return flags & ~(EEL_GDK_X_VALUE | EEL_GDK_X_NEGATIVE);
+        }
+
+        if (*p == '+' || *p == '-')
+        {
+            negative = (*p == '-');
+            p++;
+            if (g_ascii_isdigit (*p))
+            {
+                value = g_ascii_strtoull (p, (char **) &p, 10);
+                *y_return = negative ? -(int) value : (int) value;
+                flags |= EEL_GDK_Y_VALUE;
+                if (negative)
+                    flags |= EEL_GDK_Y_NEGATIVE;
+            }
+        }
+    }
+
+    return flags;
+}
+
 EelGdkGeometryFlags
 eel_gdk_parse_geometry (const char *string, int *x_return, int *y_return,
                         guint *width_return, guint *height_return)
 {
-    int x11_flags;
-    EelGdkGeometryFlags gdk_flags;
+    EelGdkGeometryFlags flags;
 
     g_return_val_if_fail (string != NULL, EEL_GDK_NO_VALUE);
     g_return_val_if_fail (x_return != NULL, EEL_GDK_NO_VALUE);
@@ -438,36 +514,10 @@ eel_gdk_parse_geometry (const char *string, int *x_return, int *y_return,
     g_return_val_if_fail (width_return != NULL, EEL_GDK_NO_VALUE);
     g_return_val_if_fail (height_return != NULL, EEL_GDK_NO_VALUE);
 
-    x11_flags = XParseGeometry (string, x_return, y_return,
-                                width_return, height_return);
+    flags = parse_geometry_string (string, x_return, y_return,
+                                   width_return, height_return);
 
-    gdk_flags = EEL_GDK_NO_VALUE;
-    if (x11_flags & XValue)
-    {
-        gdk_flags |= EEL_GDK_X_VALUE;
-    }
-    if (x11_flags & YValue)
-    {
-        gdk_flags |= EEL_GDK_Y_VALUE;
-    }
-    if (x11_flags & WidthValue)
-    {
-        gdk_flags |= EEL_GDK_WIDTH_VALUE;
-    }
-    if (x11_flags & HeightValue)
-    {
-        gdk_flags |= EEL_GDK_HEIGHT_VALUE;
-    }
-    if (x11_flags & XNegative)
-    {
-        gdk_flags |= EEL_GDK_X_NEGATIVE;
-    }
-    if (x11_flags & YNegative)
-    {
-        gdk_flags |= EEL_GDK_Y_NEGATIVE;
-    }
-
-    return gdk_flags;
+    return flags;
 }
 
 #if ! defined (EEL_OMIT_SELF_CHECK)

@@ -133,9 +133,6 @@
 /* Have the Wayland development library */
 #undef HAVE_WAYLAND
 
-/* Define to 1 if you have the <X11/XF86keysym.h> header file. */
-#undef HAVE_X11_XF86KEYSYM_H
-
 /* Define to the sub-directory where libtool stores uninstalled libraries. */
 #undef LT_OBJDIR
 

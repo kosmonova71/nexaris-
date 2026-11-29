@@ -27,9 +27,11 @@
 #include <glib/gi18n.h>
 #include <gio/gio.h>
 #include <gtk/gtk.h>
-#include <gdk/x11/gdkx.h>
 #include <gio-unix-2.0/gio/gdesktopappinfo.h>
+#ifdef GDK_WINDOWING_X11
+#include <gdk/x11/gdkx.h>
 #include <X11/XKBlib.h>
+#endif /* GDK_WINDOWING_X11 */
 #include <gdk/gdkkeysyms.h>
 #include <cairo-gobject.h>
 
@@ -816,13 +818,15 @@ is_shift_pressed (void)
 {
     gboolean ret;
     GdkDisplay *display;
-    XkbStateRec state;
-    Bool status;
 
     ret = FALSE;
     display = gdk_display_get_default ();
+#ifdef GDK_WINDOWING_X11
     if  (GDK_IS_X11_DISPLAY (display))
     {
+        XkbStateRec state;
+        Bool status;
+
         gdk_x11_display_error_trap_push (display);
         status = XkbGetState (GDK_DISPLAY_XDISPLAY (display),
                               XkbUseCoreKbd, &state);
@@ -833,10 +837,7 @@ is_shift_pressed (void)
             ret = state.mods & ShiftMask;
         }
     }
-    else
-    {
-        ret=FALSE;
-    }
+#endif /* GDK_WINDOWING_X11 */
 
     return ret;
 }

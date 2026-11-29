@@ -27,7 +27,10 @@
 
 #include <glib/gi18n.h>
 #include <glib/gstdio.h>
+#include <gdk/gdk.h>
+#ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
+#endif /* GDK_WINDOWING_X11 */
 
 #include <eel/eel-glib-extensions.h>
 #include <eel/eel-stock-dialogs.h>
@@ -1453,6 +1456,7 @@ search_for_application_mime_type (ActivateParametersInstall *parameters_install,
 
     /* GTK4: GdkWindow/GDK_WINDOW_XID are gone.  Get the X11 XID from the
      * widget's GdkSurface when running on the X11 backend. */
+#ifdef GDK_WINDOWING_X11
     {
         GtkNative *native;
         GdkSurface *surface;
@@ -1463,6 +1467,7 @@ search_for_application_mime_type (ActivateParametersInstall *parameters_install,
         if (surface != NULL && GDK_IS_X11_SURFACE (surface))
             xid = gdk_x11_surface_get_xid (surface);
     }
+#endif /* GDK_WINDOWING_X11 */
     (void) window;
 
     mime_types[0] = mime_type;

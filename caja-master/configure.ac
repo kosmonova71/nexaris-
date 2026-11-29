@@ -269,18 +269,17 @@ LIBCAJA_EXTENSION_LIBS="`$PKG_CONFIG --libs $LIBCAJA_EXTENSION_MODULES`"
 AC_SUBST(LIBCAJA_EXTENSION_LIBS)
 
 dnl core caja
+dnl x11 is optional: only needed when GTK4 was built with the X11 backend
 PKG_CHECK_MODULES(GMODULE, gmodule-2.0, [GMODULE_ADD="gmodule-2.0"],[GMODULE_ADD=""])
-CORE_MODULES="glib-2.0 $GMODULE_ADD mate-desktop-2.0 gthread-2.0 gio-2.0 gio-unix-2.0 libxml-2.0 gtk4 x11"
-CORE_CFLAGS="`$PKG_CONFIG --cflags $CORE_MODULES`"
+PKG_CHECK_MODULES([X11], [x11], [], [X11_CFLAGS=""; X11_LIBS=""])
+CORE_MODULES="glib-2.0 $GMODULE_ADD mate-desktop-2.0 gthread-2.0 gio-2.0 gio-unix-2.0 libxml-2.0 gtk4"
+CORE_CFLAGS="`$PKG_CONFIG --cflags $CORE_MODULES` $X11_CFLAGS"
 AC_SUBST(CORE_CFLAGS)
-CORE_LIBS="`$PKG_CONFIG --libs $CORE_MODULES`"
+CORE_LIBS="`$PKG_CONFIG --libs $CORE_MODULES` $X11_LIBS"
 AC_SUBST(CORE_LIBS)
 
 DISABLE_DEPRECATED_CFLAGS="-DG_DISABLE_DEPRECATED -DGDK_PIXBUF_DISABLE_DEPRECATED"
 AC_SUBST(DISABLE_DEPRECATED_CFLAGS)
-
-dnl Multimedia keys
-AC_CHECK_HEADERS([X11/XF86keysym.h])
 
 dnl ==============================================
 dnl Special GSettings section

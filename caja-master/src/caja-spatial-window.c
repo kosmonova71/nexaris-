@@ -30,8 +30,10 @@
 #include <config.h>
 
 /* gdkkeysyms.h is pulled in by <gdk/gdk.h>/<gtk/gtk.h> in GTK4 */
-#include <gdk/x11/gdkx.h>
 #include <gtk/gtk.h>
+#ifdef GDK_WINDOWING_X11
+#include <gdk/x11/gdkx.h>
+#endif /* GDK_WINDOWING_X11 */
 #include "caja-gtk4-compat.h"
 #include <glib/gi18n.h>
 
@@ -259,14 +261,16 @@ caja_spatial_window_show (GtkWidget *widget)
     location = caja_window_slot_get_location (slot);
     display = gtk_widget_get_display (widget);
 
+#ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
         g_return_if_fail (location != NULL);
+#endif /* GDK_WINDOWING_X11 */
 
     /*Return silently if this is a wayland desktop
      *as the location isn't ready yet on first rendering
      *but contents show fine, presumably from an update
      */
-    else if (location == NULL)
+    if (location == NULL)
         return;
 
     while (location != NULL) {
