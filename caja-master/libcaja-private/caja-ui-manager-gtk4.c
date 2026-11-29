@@ -445,8 +445,8 @@ ui_manager_flush_action_sync (gpointer user_data)
                 g_action_get_state_type (G_ACTION (gaction)) != NULL)
             {
                 GVariant *state = g_variant_new_boolean (action->is_active);
+                /* set_state consumes the state reference */
                 g_simple_action_set_state (gaction, state);
-                g_variant_unref (state);
             }
         }
         g_object_unref (action);
@@ -1016,18 +1016,18 @@ ui_manager_register_action (GtkUIManager *manager, GtkAction *action)
 {
     static guint counter = 0;
     GSimpleAction *gaction;
-    GVariant *state = NULL;
 
     if (action->gaction_name)
         return;
     action->gaction_name = g_strdup_printf ("a%u", counter++);
-    gaction = g_simple_action_new (action->gaction_name, NULL);
     if (action->is_toggle)
     {
-        state = g_variant_new_boolean (action->is_active);
-        g_simple_action_set_state (gaction, state);
-        g_variant_unref (state);
+        /* new_stateful takes over the state reference */
+        gaction = g_simple_action_new_stateful (action->gaction_name, NULL,
+                                                g_variant_new_boolean (action->is_active));
     }
+    else
+        gaction = g_simple_action_new (action->gaction_name, NULL);
     g_simple_action_set_enabled (gaction, action->sensitive);
     g_signal_connect (gaction, "activate", G_CALLBACK (gaction_activate_cb), action);
     g_hash_table_insert (manager->gactions, g_strdup (action->gaction_name), gaction);
@@ -1307,6 +1307,26 @@ build_submenu_popover (GtkUIManager *manager, UiNode *menu_node)
     return popover;
 }
 
+/* Mark widgets created by the UI-manager toolbar builder so rebuilds
+ * only remove those, and delist action proxies before unparenting
+ * (an unparented widget with no other refs is finalized, which would
+ * leave dangling pointers in GtkAction::proxies). */
+static void
+toolbar_mark_managed (GtkWidget *widget, GtkAction *action)
+{
+    g_object_set_data (G_OBJECT (widget), "caja-ui-managed", GINT_TO_POINTER (1));
+    if (action)
+        g_object_set_data (G_OBJECT (widget), "caja-ui-action", action);
+}
+
+static void
+toolbar_forget_child (GtkWidget *child)
+{
+    GtkAction *action = g_object_get_data (G_OBJECT (child), "caja-ui-action");
+    if (action)
+        action->proxies = g_list_remove (action->proxies, child);
+}
+
 static void
 toolbar_add_toolitem (GtkUIManager *manager, GtkWidget *box, UiNode *node)
 {
@@ -1341,6 +1361,7 @@ toolbar_add_toolitem (GtkUIManager *manager, GtkWidget *box, UiNode *node)
                                            ui_action_label (manager, node->action));
             gtk_widget_set_sensitive (mb, action->sensitive);
             action->proxies = g_list_append (action->proxies, mb);
+            toolbar_mark_managed (mb, action);
             gtk_box_append (GTK_BOX (box), mb);
             return;
         }
@@ -1363,6 +1384,7 @@ toolbar_add_toolitem (GtkUIManager *manager, GtkWidget *box, UiNode *node)
     g_signal_connect_swapped (button, "clicked",
                               G_CALLBACK (gtk_action_activate), action);
     action->proxies = g_list_append (action->proxies, button);
+    toolbar_mark_managed (button, action);
     gtk_box_append (GTK_BOX (box), button);
 }
 
@@ -1380,7 +1402,11 @@ build_toolbar (GtkUIManager *manager, UiNode *node)
         if (child->type == UI_NODE_TOOLITEM)
             toolbar_add_toolitem (manager, box, child);
         else if (child->type == UI_NODE_SEPARATOR)
-            gtk_box_append (GTK_BOX (box), gtk_separator_new (GTK_ORIENTATION_VERTICAL));
+        {
+            GtkWidget *sep = gtk_separator_new (GTK_ORIENTATION_VERTICAL);
+            toolbar_mark_managed (sep, NULL);
+            gtk_box_append (GTK_BOX (box), sep);
+        }
         else if (child->type == UI_NODE_PLACEHOLDER)
         {
             GList *l2;
@@ -1390,7 +1416,11 @@ build_toolbar (GtkUIManager *manager, UiNode *node)
                 if (gc->type == UI_NODE_TOOLITEM)
                     toolbar_add_toolitem (manager, box, gc);
                 else if (gc->type == UI_NODE_SEPARATOR)
-                    gtk_box_append (GTK_BOX (box), gtk_separator_new (GTK_ORIENTATION_VERTICAL));
+                {
+                    GtkWidget *sep = gtk_separator_new (GTK_ORIENTATION_VERTICAL);
+                    toolbar_mark_managed (sep, NULL);
+                    gtk_box_append (GTK_BOX (box), sep);
+                }
             }
         }
     }
@@ -1507,10 +1537,19 @@ ui_manager_rebuild_widget (GtkUIManager *manager, const gchar *path, GtkWidget *
     else if (node->type == UI_NODE_TOOLBAR)
     {
         GtkWidget *child;
-        for (child = gtk_widget_get_first_child (widget);
-             child != NULL;
-             child = gtk_widget_get_next_sibling (child))
-            gtk_widget_unparent (child);
+        child = gtk_widget_get_first_child (widget);
+        while (child != NULL)
+        {
+            GtkWidget *next = gtk_widget_get_next_sibling (child);
+            /* Only remove widgets this builder created; foreign children
+             * (e.g. the navigation spinner) must be preserved. */
+            if (g_object_get_data (G_OBJECT (child), "caja-ui-managed"))
+            {
+                toolbar_forget_child (child);
+                gtk_widget_unparent (child);
+            }
+            child = next;
+        }
         /* rebuild children */
         {
             GList *nl;
@@ -1520,7 +1559,11 @@ ui_manager_rebuild_widget (GtkUIManager *manager, const gchar *path, GtkWidget *
                 if (child->type == UI_NODE_TOOLITEM)
                     toolbar_add_toolitem (manager, widget, child);
                 else if (child->type == UI_NODE_SEPARATOR)
-                    gtk_box_append (GTK_BOX (widget), gtk_separator_new (GTK_ORIENTATION_VERTICAL));
+                {
+                    GtkWidget *sep = gtk_separator_new (GTK_ORIENTATION_VERTICAL);
+                    toolbar_mark_managed (sep, NULL);
+                    gtk_box_append (GTK_BOX (widget), sep);
+                }
                 else if (child->type == UI_NODE_PLACEHOLDER)
                 {
                     GList *l2;
@@ -1530,7 +1573,11 @@ ui_manager_rebuild_widget (GtkUIManager *manager, const gchar *path, GtkWidget *
                         if (gc->type == UI_NODE_TOOLITEM)
                             toolbar_add_toolitem (manager, widget, gc);
                         else if (gc->type == UI_NODE_SEPARATOR)
-                            gtk_box_append (GTK_BOX (widget), gtk_separator_new (GTK_ORIENTATION_VERTICAL));
+                        {
+                            GtkWidget *sep = gtk_separator_new (GTK_ORIENTATION_VERTICAL);
+                            toolbar_mark_managed (sep, NULL);
+                            gtk_box_append (GTK_BOX (widget), sep);
+                        }
                     }
                 }
             }

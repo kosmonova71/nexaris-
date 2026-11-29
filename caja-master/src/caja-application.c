@@ -970,10 +970,13 @@ create_window (CajaApplication *application,
 
     g_return_val_if_fail (CAJA_IS_APPLICATION (application), NULL);
 
+    /* GTK4: GtkWindow has no "screen" property; set the display instead.
+     * (GdkScreen was merged into GdkDisplay.) */
     window = CAJA_WINDOW (gtk_widget_new (window_type,
                                           "app", application,
-                                          "screen", screen,
                                           NULL));
+    if (screen != NULL)
+        gtk_window_set_display (GTK_WINDOW (window), screen);
     g_signal_connect_data (window, "delete_event",
                            G_CALLBACK (caja_window_delete_event_callback), NULL, NULL,
                            G_CONNECT_AFTER);
@@ -2265,8 +2268,11 @@ init_gtk_accels (void)
         g_free (accel_map_filename);
     }
 
-    g_signal_connect (gtk_accel_map_get (), "changed",
-              G_CALLBACK (queue_accel_map_save_callback), NULL);
+    /* GTK4: GtkAccelMap was removed; the compat gtk_accel_map_get()
+     * returns NULL, so there is nothing to connect to. */
+    if (gtk_accel_map_get () != NULL)
+        g_signal_connect (gtk_accel_map_get (), "changed",
+                  G_CALLBACK (queue_accel_map_save_callback), NULL);
 }
 
 static void

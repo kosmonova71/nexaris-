@@ -276,10 +276,10 @@ location_button_create (CajaNavigationWindowPane *pane)
     gtk_widget_show (image);
 
     button = g_object_new (GTK_TYPE_TOGGLE_BUTTON,
-                   "image", image,
                    "focus-on-click", FALSE,
                    "active", location_button_should_be_active (pane),
                    NULL);
+    gtk_button_set_child (GTK_BUTTON (button), image);
 
     gtk_widget_set_tooltip_text (button,
                      _("Toggle between button and text-based location bar"));

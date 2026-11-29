@@ -68,6 +68,8 @@ caja_navigation_window_set_spinner_active (CajaNavigationWindow *window,
     }
 
     window->details->spinner_active = allow;
+    if (window->details->spinner == NULL)
+        return;
     if (allow) {
         gtk_widget_show (window->details->spinner);
         gtk_spinner_start (GTK_SPINNER (window->details->spinner));
