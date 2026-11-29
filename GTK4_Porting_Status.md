@@ -656,9 +656,44 @@ more real bugs in `libcaja-private/caja-ui-manager-gtk4.c` and
 
 `caja /tmp` now constructs a window and stays alive 25s+ under ASan
 with zero reports in both headless and nested wayfire sessions.
-Remaining GTK-CRITICAL noise (`gtk_image_set_from_paintable`,
-`gtk_snapshot_append_cairo bounds`, `GtkSpinner:active`) is from still-
-stubbed drawing paths, not memory errors.
+
+**Window-mapped runtime (this pass, commit 78fe0df)**: `caja /tmp`
+now maps a real toplevel on X11 (verified via `_NET_CLIENT_LIST` on
+Xvfb+marco `:99` with `GDK_BACKEND=x11` — note the dev environment
+defaults `GDK_BACKEND=wayland`, so X11 tests must override it) and on
+the host Wayland session, surviving 45-60s runs without crashing.
+Startup crash chain fixed:
+
+- `create_window()`: `"screen"` widget property no longer exists on
+  `GtkWindow` → `gtk_window_set_display()` instead.
+- `init_gtk_accels()`: `gtk_accel_map_get()` compat returns NULL →
+  guarded the `"changed"` signal connect.
+- `ui_manager_register_action()`: toggle actions must be created with
+  `g_simple_action_new_stateful()`; crucially, both
+  `g_simple_action_new_stateful()` and `g_simple_action_set_state()`
+  **consume** the passed `GVariant` reference (verified with a
+  minimal C repro) — the extra `g_variant_unref()` left dangling
+  action state that crashed GTK's menu tracker
+  (`gtk_menu_tracker_item_action_added` → `g_variant_release_children`).
+- Toolbar rebuild (`ui_manager_rebuild_widget`): was unparenting
+  *every* box child, finalizing proxy buttons still referenced by
+  `GtkAction::proxies` and the navigation-window spinner referenced by
+  `details->spinner` (dangling → `gtk_widget_set_visible` segfault in
+  `real_sync_allow_stop`). UI-built children are now tagged
+  (`caja-ui-managed`/`caja-ui-action` data) and only those are
+  unparented, after delisting them from `action->proxies`.
+- `caja-navigation-window-pane.c`: `GtkToggleButton` has no `"image"`
+  property in GTK4 → `gtk_button_set_child()`.
+- `caja-window-toolbars.c`: `set_spinner_active` ran before the
+  spinner existed → NULL guard.
+
+Remaining log noise (~166 lines/run): dead signal connects
+(`style_set`, `event_after`, `popup-menu`, `motion-notify-event`,
+`unroot`/`root`), removed widget properties (`GtkSpinner:active`,
+`is_important` on actions, `stock-size` on cell renderers), floating-
+object-finalized warnings, and `GtkCellRendererPixbuf` `surface`
+attribute warnings — all non-fatal, to be cleaned up as the remaining
+widget event paths are ported.
 
 Beyond that, the known stubbed areas (event signals, DnD, GtkMenu
 widgets) still need the real port.
