@@ -3237,6 +3237,27 @@ window_activate (MetaWindow     *window,
   meta_topic (META_DEBUG_FOCUS,
               "Focusing window %s due to activation\n",
               window->desc);
+
+  /* Window types that never take focus (same set as
+   * window_state_on_map) must not grab input focus even when a client
+   * explicitly requests activation, e.g. GTK tooltips.
+   */
+  switch (window->type)
+    {
+    case META_WINDOW_UTILITY:
+    case META_WINDOW_TOOLBAR:
+    case META_WINDOW_DOCK:
+    case META_WINDOW_DESKTOP:
+    case META_WINDOW_MENU:
+    case META_WINDOW_SPLASHSCREEN:
+      meta_topic (META_DEBUG_FOCUS,
+                  "Not focusing %s due to activation: window type does not take focus\n",
+                  window->desc);
+      return;
+    default:
+      break;
+    }
+
   meta_window_focus (window, timestamp);
 }
 

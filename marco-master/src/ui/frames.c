@@ -1463,6 +1463,8 @@ redraw_control (MetaFrames *frames,
   meta_frames_calc_geometry (frames, frame, &fgeom);
 
   rect = control_rect (control, &fgeom);
+  if (rect == NULL)
+    return;
 
   /* Request a redraw of just this control's rectangle */
   {
@@ -2871,8 +2873,6 @@ meta_frames_handle_event (MetaFrames *frames,
           xevent->xbutton.time < last_press_time + double_click_time &&
           ABS (xevent->xbutton.x - last_press_x) <= double_click_distance &&
           ABS (xevent->xbutton.y - last_press_y) <= double_click_distance;
-
-        meta_frames_note_press (frame, &fevent);
       }
       /* fall through */
     case ButtonRelease:
@@ -2883,6 +2883,8 @@ meta_frames_handle_event (MetaFrames *frames,
       fevent.y = xevent->xbutton.y;
       fevent.x_root = xevent->xbutton.x_root;
       fevent.y_root = xevent->xbutton.y_root;
+      if (xevent->type == ButtonPress)
+        meta_frames_note_press (frame, &fevent);
       break;
     case MotionNotify:
       fevent.x = xevent->xmotion.x;

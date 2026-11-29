@@ -18,8 +18,9 @@
   theme, tabpopup). `marco --version` runs. The frame layer uses the
   raw-X11 + cairo-xlib design (frame windows stay `frame->xwindow`,
   painted via `cairo_xlib_surface_create`, input via marco's own X11
-  event loop). Runtime behavior as an actual WM is **unverified** —
-  see the marco section.
+  event loop). **Runtime-verified as a WM** under Xvfb/X11: manages
+  clients, draws frames, focus/move/resize/tooltips/maximize all work
+  — see the marco section.
 - **libmateweather-gtk4 is a real port**: upstream sources vendored,
   builds and links; weather fetch + location/timezone widgets verified
   working (widgets still use GTK4's deprecated widget API — see below).
@@ -33,7 +34,7 @@
 | mate-panel | ✅ links | panel + 3 applets |
 | libwnck-gtk4 | ✅ links | `libwnck-4.so` real port |
 | mate-menus | ✅ links | |
-| marco | ✅ links | full GTK4 build incl. `src/ui/`; runtime as WM unverified |
+| marco | ✅ links + **runtime-verified as WM on Xvfb/X11** (frames, focus, move, resize, tooltips, maximize) |
 | libmateweather-gtk4 | ✅ links | real upstream port; widgets on deprecated GTK4 API |
 
 ## mate-panel — ported in this pass
@@ -124,9 +125,42 @@ Ported GTK4 UI pieces include `fixedtip.c`, `resizepopup.c`,
 (GtkPopover-based window menu). Aux GTK3-only programs (theme-viewer,
 testgradient, wm-tester, tools) are gated out of the GTK4 build.
 
-**Not yet verified**: actually running as a window manager (needs a
-real X11 session or Xvfb). Treat "links" as the verified claim, not
-"works".
+**Runtime-verified as a window manager (Xvfb, X11)**: marco runs as
+WM on `Xvfb :99`, sets `_NET_SUPPORTING_WM_CHECK`,
+`_NET_NUMBER_OF_DESKTOPS`=4, and manages clients (`_NET_CLIENT_LIST`,
+`_NET_ACTIVE_WINDOW`, `_NET_WM_STATE_FOCUSED`, `_NET_FRAME_EXTENTS`).
+Verified working: frame painting (cairo-xlib titlebar/borders/shadows),
+click-to-focus both directions, titlebar drag move, bottom-right
+resize, hover tooltips on frame controls (positioned, auto-hide, no
+focus steal), and double-click titlebar maximize/restore
+(`_NET_WM_STATE_MAXIMIZED_*`). gtk3-demo with `GTK_CSD=0` maps
+undecorated per its own MWM hints — correct EWMH behavior.
+
+Runtime bugs found and fixed during verification:
+
+- `src/core/errors.c` — rewritten: `meta_error_trap_push` passed the
+  WM's private `Display*` to `gdk_x11_display_error_trap_push`, which
+  only accepts GDK's own connection → startup segfault. Now a
+  self-contained serial-range trap implementation on the WM
+  connection. Same broken pattern fixed in
+  `src/compositor/compositor-xrender.c`.
+- `src/ui/frames.c` `show_tip_now` — style-attachment fix so control
+  rects/tooltips work; and a double-click detection ordering bug
+  (`meta_frames_note_press` ran before `fevent` fields were filled,
+  so `is_double_click` could never be true) — fixed.
+- `src/ui/fixedtip.c` — rewritten for GTK4: realize+present the tip
+  window before measuring, position it via the WM's own X
+  connection, mark it `_NET_WM_WINDOW_TYPE_UTILITY` (no frame, no
+  taskbar entry), and NULL-safe monitor lookup.
+- `src/core/window.c` `window_activate` — `_NET_ACTIVE_WINDOW`
+  requests no longer focus window types that never take focus
+  (utility/toolbar/dock/desktop/menu/splash), so GTK tooltips don't
+  steal focus.
+
+Known benign noise: "Menta"/"Simple" theme warnings (schema defaults
+to themes not installed; marco falls back), MESA DRI3 warnings under
+Xvfb, and an occasional "Buggy client `_NET_ACTIVE_WINDOW` timestamp
+0" warning from GTK's own present path.
 
 ## libmateweather — real GTK4 port (was a stub)
 
@@ -678,8 +712,8 @@ see its section above.)
 ## Recommendations (updated)
 
 1. ~~Finish the frames.c raw-X11 rewrite~~ — **done**: marco GTK4 builds
-   and links (see the marco section). Remaining: runtime-verify it as a
-   window manager under X11.
+   and links, and is **runtime-verified as a window manager** under
+   Xvfb/X11 (see the marco section).
 2. **Wait for GTK4 xfw** before enabling wncklet Wayland; the code is
    ready and the gating is honest.
 3. ~~Decide libmateweather~~ — **done**: real upstream port builds,
