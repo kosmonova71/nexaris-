@@ -36,7 +36,15 @@ typedef struct {
 
     /*< private >*/
     MateWeatherLocation *location, *top;
-    guint custom_text : 1;
+    GListStore          *model;
+    GtkFilterListModel  *filter_model;
+    GtkSingleSelection  *selection;
+    GtkCustomFilter     *filter;
+    GtkWidget           *popup;
+    GtkListView         *list_view;
+    guint                popup_shown : 1;
+    guint                suppress_popup : 1;
+    guint                custom_text : 1;
 } MateWeatherLocationEntry;
 
 typedef struct {

@@ -8,8 +8,8 @@
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * This program is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
@@ -21,17 +21,9 @@
 #ifndef __MATEWEATHER_XML_H__
 #define __MATEWEATHER_XML_H__
 
-#include <gtk/gtk.h>
-#include <libmateweather/weather.h>
+#include <libmateweather/mateweather-location.h>
 
-enum
-{
-    MATEWEATHER_XML_COL_LOC = 0,
-    MATEWEATHER_XML_COL_POINTER,
-    MATEWEATHER_XML_NUM_COLUMNS
-};
-
-GtkTreeModel *mateweather_xml_load_locations (void);
-void          mateweather_xml_free_locations (GtkTreeModel *locations);
+MateWeatherLocation *mateweather_xml_load_locations (void);
+void                 mateweather_xml_free_locations (MateWeatherLocation *locations);
 
 #endif /* __MATEWEATHER_XML_H__ */

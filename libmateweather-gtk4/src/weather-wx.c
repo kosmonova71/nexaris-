@@ -24,6 +24,14 @@
 #include "weather.h"
 #include "weather-priv.h"
 
+/* gdk-pixbuf 2.44 deprecated every GdkPixbufAnimation loader (the
+ * whole animation API is on its way out in favour of GdkTexture,
+ * which cannot represent animations). The radar feature still
+ * returns a GdkPixbufAnimation through the public API, so keep using
+ * the loaders and silence the warnings locally.
+ */
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+
 static void
 wx_finish (GObject *source, GAsyncResult *result, gpointer data)
 {
@@ -106,3 +114,5 @@ wx_start_open (WeatherInfo *info)
 
     info->requests_pending++;
 }
+
+G_GNUC_END_IGNORE_DEPRECATIONS

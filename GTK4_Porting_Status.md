@@ -174,13 +174,35 @@ yet; `po-locations/` was not vendored).
 
 GTK3→GTK4 notes:
 
-- The GTK-facing pieces (`location-entry.c`, `timezone-menu.c`,
-  `mateweather-xml.c`) still use `GtkTreeModel`/`GtkTreeStore`/
-  `GtkComboBox`/`GtkEntryCompletion`/`GtkCellRenderer`, which GTK4
-  continues to ship in `gtk/deprecated/`. They compile and **work**
-  under GTK4 (verified: both widgets instantiate and function on
-  Wayland), but emit ~68 deprecation warnings — a future cleanup
-  should move to `GListModel`/`GtkListView`/`GtkPopover`/`GtkDropDown`.
+- **Deprecation cleanup complete** (2026-11-29): full rebuild produces
+  zero warnings. The GTK-facing widgets were ported off the deprecated
+  API:
+  - `MateWeatherLocationEntry` keeps its `GtkEntry` base but the
+    `GtkEntryCompletion` was replaced with an inline completer: a
+    `GtkPopover` + `GtkScrolledWindow` + `GtkListView` driven by a
+    `GListStore` of item objects → `GtkCustomFilter` →
+    `GtkFilterListModel` → `GtkSingleSelection`. The original word-match
+    logic is preserved verbatim; Up/Down/Return/Escape are handled by a
+    capture-phase `GtkEventControllerKey`.
+  - `MateWeatherTimezoneMenu` is now a `GtkBox` composite wrapping a
+    `GtkDropDown` (GtkDropDown is final and can't be subclassed). The
+    hierarchical `GtkTreeStore` became a flat `GListStore` of item
+    objects; section headers and the removed blank separator rows are
+    non-selectable items that snap the selection back. Public API
+    (`new`/`set_tzid`/`get_tzid`) is unchanged, but the widget's parent
+    type changed `GtkComboBox` → `GtkBox`.
+  - `mateweather_xml_load_locations()` now returns the
+    `MateWeatherLocation` world tree directly instead of a
+    `GtkTreeModel` of `WeatherLocation*` — the tree model only existed
+    for the removed mateweather applet, and
+    `mateweather_location_get_weather()` already does the
+    `WeatherLocation` conversion publicly. `MATEWEATHER_XML_COL_*` is
+    gone. **API change.**
+  - `weather-wx.c` radar loader calls are wrapped in
+    `G_GNUC_BEGIN/END_IGNORE_DEPRECATIONS`: gdk-pixbuf 2.44 deprecated
+    the entire `GdkPixbufAnimation` loader API with no animation-capable
+    replacement (`GdkTexture` can't animate), and
+    `weather_info_get_radar()` still returns `GdkPixbufAnimation*`.
 - Only mechanical fixes were needed: `gtk_entry_set_text()` →
   `gtk_editable_set_text()`, `ZONEINFO_DIR`/`GETTEXT_PACKAGE`/
   `MATELOCALEDIR`/`MATEWEATHER_XML_LOCATION_DIR` moved into a meson-
@@ -191,16 +213,25 @@ GTK3→GTK4 notes:
   (headers + .pc + .so symlinks, `Requires.private` stripped since
   only shared linking is used).
 
-**Verified**: `libmateweather.so` builds warning-free (except the
-deprecated-widget notices), installs headers/lib/data/`.pc` correctly,
-`mateweather_location_new_world()` parses the full Locations.xml
-hierarchy (9 regions → countries → adm1 → cities → stations),
-`weather_info_new()` fetches and parses live METAR data
-(`KJFK` → valid, temp, icon), and `MateWeatherLocationEntry` /
-`MateWeatherTimezoneMenu` instantiate and respond correctly under
-GTK4 on Wayland. Installed to `stage/usr`; the clock applet resolves
-it via `mate-env.sh`. Weather features in the clock applet should
-now be functional — runtime verification in a full session pending.
+**GTK ownership gotcha worth remembering**: `gtk_list_view_new()`,
+`gtk_filter_list_model_new()`, `gtk_single_selection_new()`, and
+`gtk_drop_down_new()` *consume* the references passed to them
+(transfer-full), while the `set_model`/`set_factory` property setters
+are transfer-none. Passing an owned ref to a `*_new` constructor and
+then unref'ing it is a double-free; the list-item factory must be kept
+alive via `gtk_list_view_set_factory()` (the `new()` path does not ref
+it either).
+
+**Verified**: `libmateweather.so` builds with zero warnings, installs
+headers/lib/data/`.pc` correctly, `meson test` passes
+(`test_libmateweather`), `mateweather_location_new_world()` parses the
+full Locations.xml hierarchy, `weather_info_new()` fetches and parses
+live METAR data (`KJFK` → valid, temp, icon). Runtime-verified under
+Xvfb: location entry filters 5797 items ("new york" → 48 matches),
+`set_city("KJFK")` resolves, timezone menu `set_tzid`/`get_tzid`
+round-trips (incl. NULL and bogus ids), `mateweather_xml_load_locations`
+returns the world tree — all with zero criticals. The clock applet
+rebuilds cleanly against the new headers. Installed to `stage/usr`.
 
 ## Wayland status
 

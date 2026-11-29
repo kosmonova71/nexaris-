@@ -32,14 +32,17 @@
 #define MATEWEATHER_TIMEZONE_MENU_GET_CLASS(obj)  (G_TYPE_INSTANCE_GET_CLASS ((obj), MATEWEATHER_TYPE_TIMEZONE_MENU, MateWeatherTimezoneMenuClass))
 
 typedef struct {
-    GtkComboBox parent;
+    GtkBox parent;
 
     /*< private >*/
+    GtkWidget *dropdown;
     MateWeatherTimezone *zone;
+    guint last_selected;
+    guint updating : 1;
 } MateWeatherTimezoneMenu;
 
 typedef struct {
-    GtkComboBoxClass parent_class;
+    GtkBoxClass parent_class;
 
 } MateWeatherTimezoneMenuClass;
 

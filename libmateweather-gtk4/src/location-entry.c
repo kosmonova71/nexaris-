@@ -46,6 +46,27 @@ enum {
     LAST_PROP
 };
 
+/* A single completion candidate: the text shown in the popup, the
+ * text used for matching, and the location it resolves to.
+ */
+typedef struct _LocationEntryItem LocationEntryItem;
+typedef struct {
+    GObjectClass parent_class;
+} LocationEntryItemClass;
+
+struct _LocationEntryItem {
+    GObject parent;
+
+    gchar *display_name;
+    gchar *compare_name;
+    MateWeatherLocation *location;
+};
+
+G_DEFINE_TYPE (LocationEntryItem, location_entry_item, G_TYPE_OBJECT)
+
+#define LOCATION_ENTRY_ITEM_TYPE (location_entry_item_get_type ())
+#define LOCATION_ENTRY_ITEM(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), LOCATION_ENTRY_ITEM_TYPE, LocationEntryItem))
+
 static void mateweather_location_entry_build_model (MateWeatherLocationEntry *entry,
 						 MateWeatherLocation *top);
 static void set_property (GObject *object, guint prop_id,
@@ -53,43 +74,119 @@ static void set_property (GObject *object, guint prop_id,
 static void get_property (GObject *object, guint prop_id,
 			  GValue *value, GParamSpec *pspec);
 
-enum
-{
-    MATEWEATHER_LOCATION_ENTRY_COL_DISPLAY_NAME = 0,
-    MATEWEATHER_LOCATION_ENTRY_COL_LOCATION,
-    MATEWEATHER_LOCATION_ENTRY_COL_COMPARE_NAME,
-    MATEWEATHER_LOCATION_ENTRY_COL_SORT_NAME,
-    MATEWEATHER_LOCATION_ENTRY_NUM_COLUMNS
-};
-
-static gboolean matcher (GtkEntryCompletion *completion, const char *key,
-			 GtkTreeIter *iter, gpointer user_data);
-static gboolean match_selected (GtkEntryCompletion *completion,
-				GtkTreeModel       *model,
-				GtkTreeIter        *iter,
-				gpointer            entry);
 static void     entry_changed (MateWeatherLocationEntry *entry);
+static void     completion_update_visibility (MateWeatherLocationEntry *entry);
+static void     set_location_internal (MateWeatherLocationEntry *entry,
+				       LocationEntryItem   *item);
+static void     location_entry_item_setup (GtkSignalListItemFactory *factory,
+					   GtkListItem             *list_item,
+					   gpointer                 user_data);
+static void     location_entry_item_bind (GtkSignalListItemFactory *factory,
+					  GtkListItem             *list_item,
+					  gpointer                 user_data);
+static void     location_entry_list_activated (GtkListView             *view,
+					       guint                   pos,
+					       MateWeatherLocationEntry *entry);
+static gboolean location_entry_key_pressed (GtkEventControllerKey    *controller,
+					    guint                   keyval,
+					    guint                   keycode,
+					    GdkModifierType         state,
+					    MateWeatherLocationEntry *entry);
+
+static gboolean matcher (const char *key, LocationEntryItem *item);
+
+static void
+location_entry_item_init (LocationEntryItem *item)
+{
+}
+
+static void
+location_entry_item_finalize (GObject *object)
+{
+    LocationEntryItem *item = LOCATION_ENTRY_ITEM (object);
+
+    g_free (item->display_name);
+    g_free (item->compare_name);
+    if (item->location)
+	mateweather_location_unref (item->location);
+
+    G_OBJECT_CLASS (location_entry_item_parent_class)->finalize (object);
+}
+
+static void
+location_entry_item_class_init (LocationEntryItemClass *klass)
+{
+    GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+    object_class->finalize = location_entry_item_finalize;
+}
+
+static LocationEntryItem *
+location_entry_item_new (const char           *display_name,
+			 const char           *compare_name,
+			 MateWeatherLocation  *location)
+{
+    LocationEntryItem *item;
+
+    item = g_object_new (LOCATION_ENTRY_ITEM_TYPE, NULL);
+    item->display_name = g_strdup (display_name);
+    item->compare_name = g_strdup (compare_name);
+    item->location = location ? mateweather_location_ref (location) : NULL;
+    return item;
+}
 
 static void
 mateweather_location_entry_init (MateWeatherLocationEntry *entry)
 {
-    GtkEntryCompletion *completion;
+    GtkWidget *scrolled, *popover;
+    GtkListItemFactory *factory;
+    GtkEventController *key_controller;
 
-    completion = gtk_entry_completion_new ();
+    factory = gtk_signal_list_item_factory_new ();
+    g_signal_connect (factory, "setup",
+		      G_CALLBACK (location_entry_item_setup), NULL);
+    g_signal_connect (factory, "bind",
+		      G_CALLBACK (location_entry_item_bind), NULL);
 
-    gtk_entry_completion_set_popup_set_width (completion, FALSE);
-    gtk_entry_completion_set_text_column (completion, MATEWEATHER_LOCATION_ENTRY_COL_DISPLAY_NAME);
-    gtk_entry_completion_set_match_func (completion, matcher, NULL, NULL);
+    entry->list_view = GTK_LIST_VIEW (gtk_list_view_new (NULL, NULL));
+    gtk_list_view_set_factory (entry->list_view, factory);
+    g_object_unref (factory);
+    g_signal_connect (entry->list_view, "activate",
+		      G_CALLBACK (location_entry_list_activated), entry);
 
-    g_signal_connect (completion, "match_selected",
-		      G_CALLBACK (match_selected), entry);
+    scrolled = gtk_scrolled_window_new ();
+    gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scrolled),
+				   GTK_WIDGET (entry->list_view));
+    gtk_scrolled_window_set_max_content_height (GTK_SCROLLED_WINDOW (scrolled), 200);
 
-    gtk_entry_set_completion (GTK_ENTRY (entry), completion);
-    g_object_unref (completion);
+    popover = gtk_popover_new ();
+    gtk_popover_set_autohide (GTK_POPOVER (popover), TRUE);
+    gtk_popover_set_child (GTK_POPOVER (popover), scrolled);
+    gtk_widget_set_parent (popover, GTK_WIDGET (entry));
+    entry->popup = popover;
+
+    key_controller = gtk_event_controller_key_new ();
+    gtk_event_controller_set_propagation_phase (key_controller, GTK_PHASE_CAPTURE);
+    g_signal_connect (key_controller, "key-pressed",
+		      G_CALLBACK (location_entry_key_pressed), entry);
+    gtk_widget_add_controller (GTK_WIDGET (entry), key_controller);
 
     entry->custom_text = FALSE;
     g_signal_connect (entry, "changed",
 		      G_CALLBACK (entry_changed), NULL);
+}
+
+static void
+mateweather_location_entry_dispose (GObject *object)
+{
+    MateWeatherLocationEntry *entry = MATEWEATHER_LOCATION_ENTRY (object);
+
+    if (entry->popup) {
+	gtk_widget_unparent (entry->popup);
+	entry->popup = NULL;
+    }
+
+    G_OBJECT_CLASS (mateweather_location_entry_parent_class)->dispose (object);
 }
 
 static void
@@ -110,6 +207,7 @@ mateweather_location_entry_class_init (MateWeatherLocationEntryClass *location_e
 {
     GObjectClass *object_class = G_OBJECT_CLASS (location_entry_class);
 
+    object_class->dispose = mateweather_location_entry_dispose;
     object_class->finalize = finalize;
     object_class->set_property = set_property;
     object_class->get_property = get_property;
@@ -168,33 +266,181 @@ static void
 entry_changed (MateWeatherLocationEntry *entry)
 {
     entry->custom_text = TRUE;
+
+    if (!entry->filter)
+	return;
+
+    gtk_filter_changed (GTK_FILTER (entry->filter), GTK_FILTER_CHANGE_DIFFERENT);
+    if (!entry->suppress_popup)
+	completion_update_visibility (entry);
+}
+
+static void
+completion_update_visibility (MateWeatherLocationEntry *entry)
+{
+    guint n_items;
+
+    n_items = g_list_model_get_n_items (G_LIST_MODEL (entry->filter_model));
+
+    if (n_items == 0) {
+	if (entry->popup_shown) {
+	    gtk_popover_popdown (GTK_POPOVER (entry->popup));
+	    entry->popup_shown = FALSE;
+	}
+	return;
+    }
+
+    if (gtk_single_selection_get_selected (entry->selection) == GTK_INVALID_LIST_POSITION)
+	gtk_single_selection_set_selected (entry->selection, 0);
+
+    if (!entry->popup_shown) {
+	gtk_popover_popup (GTK_POPOVER (entry->popup));
+	entry->popup_shown = TRUE;
+    }
+}
+
+static void
+completion_select (MateWeatherLocationEntry *entry, guint pos)
+{
+    GtkScrollInfo *scroll;
+
+    gtk_single_selection_set_selected (entry->selection, pos);
+
+#if GTK_CHECK_VERSION (4, 12, 0)
+    scroll = gtk_scroll_info_new ();
+    gtk_list_view_scroll_to (entry->list_view, pos, GTK_LIST_SCROLL_NONE, scroll);
+    gtk_scroll_info_unref (scroll);
+#endif
+}
+
+static void
+completion_accept (MateWeatherLocationEntry *entry, guint pos)
+{
+    GObject *obj;
+
+    obj = g_list_model_get_item (G_LIST_MODEL (entry->filter_model), pos);
+    if (!obj)
+	return;
+
+    set_location_internal (entry, LOCATION_ENTRY_ITEM (obj));
+    g_object_unref (obj);
+
+    if (entry->popup_shown) {
+	gtk_popover_popdown (GTK_POPOVER (entry->popup));
+	entry->popup_shown = FALSE;
+    }
+}
+
+static gboolean
+location_entry_key_pressed (GtkEventControllerKey *controller,
+			    guint                  keyval,
+			    guint                  keycode,
+			    GdkModifierType        state,
+			    MateWeatherLocationEntry *entry)
+{
+    guint n_items, pos;
+
+    if (keyval == GDK_KEY_Down && !entry->popup_shown) {
+	completion_update_visibility (entry);
+	if (!entry->popup_shown)
+	    return FALSE;
+	completion_select (entry, 0);
+	return TRUE;
+    }
+
+    if (!entry->popup_shown)
+	return FALSE;
+
+    n_items = g_list_model_get_n_items (G_LIST_MODEL (entry->filter_model));
+    if (n_items == 0)
+	return FALSE;
+
+    switch (keyval) {
+    case GDK_KEY_Down:
+    case GDK_KEY_Up:
+	pos = gtk_single_selection_get_selected (entry->selection);
+	if (pos == GTK_INVALID_LIST_POSITION)
+	    pos = (keyval == GDK_KEY_Down) ? 0 : n_items - 1;
+	else if (keyval == GDK_KEY_Down)
+	    pos = MIN (pos + 1, n_items - 1);
+	else
+	    pos = pos > 0 ? pos - 1 : 0;
+	completion_select (entry, pos);
+	return TRUE;
+
+    case GDK_KEY_Return:
+    case GDK_KEY_KP_Enter:
+	pos = gtk_single_selection_get_selected (entry->selection);
+	if (pos == GTK_INVALID_LIST_POSITION)
+	    return FALSE;
+	completion_accept (entry, pos);
+	return TRUE;
+
+    case GDK_KEY_Escape:
+	gtk_popover_popdown (GTK_POPOVER (entry->popup));
+	entry->popup_shown = FALSE;
+	return TRUE;
+
+    default:
+	return FALSE;
+    }
+}
+
+static void
+location_entry_list_activated (GtkListView            *view,
+			       guint                  pos,
+			       MateWeatherLocationEntry *entry)
+{
+    completion_accept (entry, pos);
+}
+
+static void
+location_entry_item_setup (GtkSignalListItemFactory *factory,
+			   GtkListItem             *list_item,
+			   gpointer                 user_data)
+{
+    GtkWidget *label;
+
+    label = gtk_label_new (NULL);
+    gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+    gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
+    gtk_label_set_max_width_chars (GTK_LABEL (label), 60);
+    gtk_list_item_set_child (list_item, label);
+}
+
+static void
+location_entry_item_bind (GtkSignalListItemFactory *factory,
+			  GtkListItem             *list_item,
+			  gpointer                 user_data)
+{
+    GtkWidget *label = gtk_list_item_get_child (list_item);
+    gpointer item = gtk_list_item_get_item (list_item);
+
+    if (item) {
+	LocationEntryItem *loc_item = LOCATION_ENTRY_ITEM (item);
+
+	gtk_label_set_text (GTK_LABEL (label), loc_item->display_name);
+    }
 }
 
 static void
 set_location_internal (MateWeatherLocationEntry *entry,
-		       GtkTreeModel          *model,
-		       GtkTreeIter           *iter)
+		       LocationEntryItem   *item)
 {
-    MateWeatherLocation *loc;
-    char *name;
-
     if (entry->location)
 	mateweather_location_unref (entry->location);
 
-    if (iter) {
-	gtk_tree_model_get (model, iter,
-			    MATEWEATHER_LOCATION_ENTRY_COL_DISPLAY_NAME, &name,
-			    MATEWEATHER_LOCATION_ENTRY_COL_LOCATION, &loc,
-			    -1);
-	entry->location = mateweather_location_ref (loc);
-	gtk_editable_set_text (GTK_EDITABLE (entry), name);
+    entry->suppress_popup = TRUE;
+    if (item) {
+	entry->location = mateweather_location_ref (item->location);
+	gtk_editable_set_text (GTK_EDITABLE (entry), item->display_name);
 	entry->custom_text = FALSE;
-	g_free (name);
     } else {
 	entry->location = NULL;
 	gtk_editable_set_text (GTK_EDITABLE (entry), "");
 	entry->custom_text = TRUE;
     }
+    entry->suppress_popup = FALSE;
 
     gtk_editable_select_region (GTK_EDITABLE (entry), 0, -1);
     g_object_notify (G_OBJECT (entry), "location");
@@ -213,29 +459,28 @@ void
 mateweather_location_entry_set_location (MateWeatherLocationEntry *entry,
 				      MateWeatherLocation      *loc)
 {
-    GtkEntryCompletion *completion;
-    GtkTreeModel *model;
-    GtkTreeIter iter;
-    MateWeatherLocation *cmploc;
+    guint i, n_items;
+    LocationEntryItem *item;
 
     g_return_if_fail (MATEWEATHER_IS_LOCATION_ENTRY (entry));
 
-    completion = gtk_entry_get_completion (GTK_ENTRY (entry));
-    model = gtk_entry_completion_get_model (completion);
-
-    if (gtk_tree_model_get_iter_first (model, &iter)) {
-        do {
-            gtk_tree_model_get (model, &iter,
-                                MATEWEATHER_LOCATION_ENTRY_COL_LOCATION, &cmploc,
-                                -1);
-            if (loc == cmploc) {
-                set_location_internal (entry, model, &iter);
-                return;
-            }
-        } while (gtk_tree_model_iter_next (model, &iter));
+    if (!entry->model) {
+	set_location_internal (entry, NULL);
+	return;
     }
 
-    set_location_internal (entry, model, NULL);
+    n_items = g_list_model_get_n_items (G_LIST_MODEL (entry->model));
+    for (i = 0; i < n_items; i++) {
+	item = LOCATION_ENTRY_ITEM (g_list_model_get_item (G_LIST_MODEL (entry->model), i));
+	if (item && item->location == loc) {
+	    set_location_internal (entry, item);
+	    g_object_unref (item);
+	    return;
+	}
+	g_clear_object (&item);
+    }
+
+    set_location_internal (entry, NULL);
 }
 
 /**
@@ -297,9 +542,8 @@ mateweather_location_entry_set_city (MateWeatherLocationEntry *entry,
 				  const char            *city_name,
 				  const char            *code)
 {
-    GtkEntryCompletion *completion;
-    GtkTreeModel *model;
-    GtkTreeIter iter;
+    guint i, n_items;
+    LocationEntryItem *item;
     MateWeatherLocation *cmploc;
     const char *cmpcode;
     char *cmpname;
@@ -307,46 +551,57 @@ mateweather_location_entry_set_city (MateWeatherLocationEntry *entry,
     g_return_val_if_fail (MATEWEATHER_IS_LOCATION_ENTRY (entry), FALSE);
     g_return_val_if_fail (code != NULL, FALSE);
 
-    completion = gtk_entry_get_completion (GTK_ENTRY (entry));
-    model = gtk_entry_completion_get_model (completion);
-
-    if (gtk_tree_model_get_iter_first (model, &iter)) {
-        do {
-            gtk_tree_model_get (model, &iter,
-                                MATEWEATHER_LOCATION_ENTRY_COL_LOCATION, &cmploc,
-                                -1);
-
-            cmpcode = mateweather_location_get_code (cmploc);
-            if (!cmpcode || strcmp (cmpcode, code) != 0)
-                continue;
-
-            if (city_name) {
-                cmpname = mateweather_location_get_city_name (cmploc);
-                if (!cmpname || strcmp (cmpname, city_name) != 0) {
-                    g_free (cmpname);
-                    continue;
-                }
-                g_free (cmpname);
-            }
-
-            set_location_internal (entry, model, &iter);
-            return TRUE;
-        } while (gtk_tree_model_iter_next (model, &iter));
+    if (!entry->model) {
+	set_location_internal (entry, NULL);
+	return FALSE;
     }
 
-    set_location_internal (entry, model, NULL);
+    n_items = g_list_model_get_n_items (G_LIST_MODEL (entry->model));
+    for (i = 0; i < n_items; i++) {
+	item = LOCATION_ENTRY_ITEM (g_list_model_get_item (G_LIST_MODEL (entry->model), i));
+	if (!item)
+	    continue;
+
+	cmploc = item->location;
+	if (!cmploc) {
+	    g_object_unref (item);
+	    continue;
+	}
+
+	cmpcode = mateweather_location_get_code (cmploc);
+	if (!cmpcode || strcmp (cmpcode, code) != 0) {
+	    g_object_unref (item);
+	    continue;
+	}
+
+	if (city_name) {
+	    cmpname = mateweather_location_get_city_name (cmploc);
+	    if (!cmpname || strcmp (cmpname, city_name) != 0) {
+		g_free (cmpname);
+		g_object_unref (item);
+		continue;
+	    }
+	    g_free (cmpname);
+	}
+
+	set_location_internal (entry, item);
+	g_object_unref (item);
+	return TRUE;
+    }
+
+    set_location_internal (entry, NULL);
 
     return FALSE;
 }
 
 static void
-fill_location_entry_model (GtkTreeStore *store, MateWeatherLocation *loc,
-			   const char *parent_display_name,
-			   const char *parent_compare_name)
+fill_location_entry_model (GListStore         *store,
+			   MateWeatherLocation *loc,
+			   const char          *parent_display_name,
+			   const char          *parent_compare_name)
 {
     MateWeatherLocation **children;
     char *display_name, *compare_name;
-    GtkTreeIter iter;
     int i;
 
     children = mateweather_location_get_children (loc);
@@ -403,12 +658,10 @@ fill_location_entry_model (GtkTreeStore *store, MateWeatherLocation *loc,
 						mateweather_location_get_sort_name (children[i]),
 						parent_compare_name);
 
-		gtk_tree_store_append (store, &iter, NULL);
-		gtk_tree_store_set (store, &iter,
-				    MATEWEATHER_LOCATION_ENTRY_COL_LOCATION, children[i],
-				    MATEWEATHER_LOCATION_ENTRY_COL_DISPLAY_NAME, display_name,
-				    MATEWEATHER_LOCATION_ENTRY_COL_COMPARE_NAME, compare_name,
-				    -1);
+		g_list_store_append (store,
+				     location_entry_item_new (display_name,
+							      compare_name,
+							      children[i]));
 
 		g_free (display_name);
 		g_free (compare_name);
@@ -425,12 +678,10 @@ fill_location_entry_model (GtkTreeStore *store, MateWeatherLocation *loc,
 					    mateweather_location_get_sort_name (loc),
 					    parent_compare_name);
 
-	    gtk_tree_store_append (store, &iter, NULL);
-	    gtk_tree_store_set (store, &iter,
-				MATEWEATHER_LOCATION_ENTRY_COL_LOCATION, children[0],
-				MATEWEATHER_LOCATION_ENTRY_COL_DISPLAY_NAME, display_name,
-				MATEWEATHER_LOCATION_ENTRY_COL_COMPARE_NAME, compare_name,
-				-1);
+	    g_list_store_append (store,
+				 location_entry_item_new (display_name,
+							  compare_name,
+							  children[0]));
 
 	    g_free (display_name);
 	    g_free (compare_name);
@@ -448,12 +699,10 @@ fill_location_entry_model (GtkTreeStore *store, MateWeatherLocation *loc,
 					mateweather_location_get_sort_name (loc),
 					parent_compare_name);
 
-	gtk_tree_store_append (store, &iter, NULL);
-	gtk_tree_store_set (store, &iter,
-			    MATEWEATHER_LOCATION_ENTRY_COL_LOCATION, loc,
-			    MATEWEATHER_LOCATION_ENTRY_COL_DISPLAY_NAME, display_name,
-			    MATEWEATHER_LOCATION_ENTRY_COL_COMPARE_NAME, compare_name,
-			    -1);
+	g_list_store_append (store,
+			     location_entry_item_new (display_name,
+						      compare_name,
+						      loc));
 
 	g_free (display_name);
 	g_free (compare_name);
@@ -463,34 +712,62 @@ fill_location_entry_model (GtkTreeStore *store, MateWeatherLocation *loc,
     mateweather_location_free_children (loc, children);
 }
 
+static gboolean
+location_entry_filter (gpointer item, gpointer user_data)
+{
+    MateWeatherLocationEntry *entry = user_data;
+    const char *key;
+
+    key = gtk_editable_get_text (GTK_EDITABLE (entry));
+    return matcher (key, LOCATION_ENTRY_ITEM (item));
+}
+
 static void
 mateweather_location_entry_build_model (MateWeatherLocationEntry *entry,
 				     MateWeatherLocation *top)
 {
-    GtkTreeStore *store = NULL;
+    GListStore *store;
+    GtkCustomFilter *filter;
+    GtkFilterListModel *filter_model;
+    GtkSingleSelection *selection;
 
     g_return_if_fail (MATEWEATHER_IS_LOCATION_ENTRY (entry));
     entry->top = mateweather_location_ref (top);
 
-    store = gtk_tree_store_new (4, G_TYPE_STRING, G_TYPE_POINTER, G_TYPE_STRING, G_TYPE_STRING);
+    store = g_list_store_new (LOCATION_ENTRY_ITEM_TYPE);
     fill_location_entry_model (store, top, NULL, NULL);
-    gtk_entry_completion_set_model (gtk_entry_get_completion (GTK_ENTRY (entry)),
-				    GTK_TREE_MODEL (store));
-    g_object_unref (store);
+
+    filter = gtk_custom_filter_new (location_entry_filter, entry, NULL);
+
+    /* These constructors consume the references they're given:
+     * filter_model owns store+filter, selection owns filter_model,
+     * and the list view owns selection. The entry keeps borrowed
+     * pointers for its own use.
+     */
+    filter_model = gtk_filter_list_model_new (G_LIST_MODEL (store),
+					      GTK_FILTER (filter));
+    selection = gtk_single_selection_new (G_LIST_MODEL (filter_model));
+    gtk_list_view_set_model (entry->list_view, GTK_SELECTION_MODEL (selection));
+    g_object_unref (selection);
+
+    entry->model = store;
+    entry->filter = filter;
+    entry->filter_model = filter_model;
+    entry->selection = selection;
 }
 
 static char *
 find_word (const char *full_name, const char *word, int word_len,
 	   gboolean whole_word, gboolean is_first_word)
 {
-    char *p = (char *)full_name - 1;
+    const char *p = full_name - 1;
 
     while ((p = strchr (p + 1, *word))) {
 	if (strncmp (p, word, word_len) != 0)
 	    continue;
 
-	if (p > (char *)full_name) {
-	    char *prev = g_utf8_prev_char (p);
+	if (p > full_name) {
+	    const char *prev = g_utf8_prev_char (p);
 
 	    /* Make sure p points to the start of a word */
 	    if (g_unichar_isalpha (g_utf8_get_char (prev)))
@@ -504,7 +781,7 @@ find_word (const char *full_name, const char *word, int word_len,
 	     * a perfect test. FIXME)
 	     */
 	    if (is_first_word) {
-		if (prev == (char *)full_name || strncmp (prev - 1, ", ", 2) != 0)
+		if (prev == full_name || strncmp (prev - 1, ", ", 2) != 0)
 		    continue;
 	    }
 	}
@@ -512,30 +789,25 @@ find_word (const char *full_name, const char *word, int word_len,
 	if (whole_word && g_unichar_isalpha (g_utf8_get_char (p + word_len)))
 	    continue;
 
-	return p;
+	return (char *) p;
     }
     return NULL;
 }
 
 static gboolean
-matcher (GtkEntryCompletion *completion, const char *key,
-	 GtkTreeIter *iter, gpointer user_data)
+matcher (const char *key, LocationEntryItem *item)
 {
-    char *name, *name_mem;
-    MateWeatherLocation *loc;
+    const char *name;
     gboolean is_first_word = TRUE, match;
     int len;
 
-    gtk_tree_model_get (gtk_entry_completion_get_model (completion), iter,
-			MATEWEATHER_LOCATION_ENTRY_COL_COMPARE_NAME, &name_mem,
-			MATEWEATHER_LOCATION_ENTRY_COL_LOCATION, &loc,
-			-1);
-    name = name_mem;
-
-    if (!loc) {
-	g_free (name_mem);
+    if (!item->location)
 	return FALSE;
-    }
+
+    name = item->compare_name;
+
+    if (!*key)
+	return TRUE;
 
     /* All but the last word in KEY must match a full word from NAME,
      * in order (but possibly skipping some words from NAME).
@@ -543,10 +815,8 @@ matcher (GtkEntryCompletion *completion, const char *key,
     len = strcspn (key, " ");
     while (key[len]) {
 	name = find_word (name, key, len, TRUE, is_first_word);
-	if (!name) {
-	    g_free (name_mem);
+	if (!name)
 	    return FALSE;
-	}
 
 	key += len;
 	while (*key && !g_unichar_isalpha (g_utf8_get_char (key)))
@@ -560,18 +830,7 @@ matcher (GtkEntryCompletion *completion, const char *key,
 
     /* The last word in KEY must match a prefix of a following word in NAME */
     match = find_word (name, key, strlen (key), FALSE, is_first_word) != NULL;
-    g_free (name_mem);
     return match;
-}
-
-static gboolean
-match_selected (GtkEntryCompletion *completion,
-		GtkTreeModel       *model,
-		GtkTreeIter        *iter,
-		gpointer            entry)
-{
-    set_location_internal (entry, model, iter);
-    return TRUE;
 }
 
 /**
