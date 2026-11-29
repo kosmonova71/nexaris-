@@ -870,8 +870,8 @@ caja_navigation_window_pane_setup (CajaNavigationWindowPane *pane)
     g_signal_connect_object (pane->navigation_bar, "cancel",
                              G_CALLBACK (navigation_bar_cancel_callback), pane, 0);
     entry = caja_location_bar_get_entry (CAJA_LOCATION_BAR (pane->navigation_bar));
-    g_signal_connect (entry, "focus-in-event",
-                      G_CALLBACK (navigation_bar_focus_in_callback), pane);
+    caja_compat_connect_focus_in_dash (entry,
+                                       G_CALLBACK (navigation_bar_focus_in_callback), pane);
 
     gtk_box_pack_start (GTK_BOX (hbox),
                         pane->navigation_bar,
@@ -895,13 +895,12 @@ caja_navigation_window_pane_setup (CajaNavigationWindowPane *pane)
                       "tab-close-request",
                       G_CALLBACK (notebook_tab_close_requested),
                       pane);
-    g_signal_connect_after (pane->notebook,
-                            "button_press_event",
-                            G_CALLBACK (notebook_button_press_cb),
-                            pane);
-    g_signal_connect (pane->notebook, "popup-menu",
-                      G_CALLBACK (notebook_popup_menu_cb),
-                      pane);
+    caja_compat_connect_button_press (pane->notebook,
+                                      G_CALLBACK (notebook_button_press_cb),
+                                      pane);
+    caja_compat_connect_popup_menu (pane->notebook,
+                                    G_CALLBACK (notebook_popup_menu_cb),
+                                    pane);
     g_signal_connect (pane->notebook,
                       "switch-page",
                       G_CALLBACK (notebook_switch_page_cb),

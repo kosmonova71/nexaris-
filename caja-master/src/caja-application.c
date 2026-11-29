@@ -977,9 +977,11 @@ create_window (CajaApplication *application,
                                           NULL));
     if (screen != NULL)
         gtk_window_set_display (GTK_WINDOW (window), screen);
-    g_signal_connect_data (window, "delete_event",
-                           G_CALLBACK (caja_window_delete_event_callback), NULL, NULL,
-                           G_CONNECT_AFTER);
+    /* GTK4: delete_event -> close-request via the compat bridge.
+     * (G_CONNECT_AFTER is dropped; close-request has no other
+     * handlers on these windows.) */
+    caja_compat_connect_delete_event ((GtkWidget *) window,
+                                      G_CALLBACK (caja_window_delete_event_callback), NULL);
 
     gtk_application_add_window (GTK_APPLICATION (application),
 				    GTK_WINDOW (window));

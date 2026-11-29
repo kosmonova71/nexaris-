@@ -929,10 +929,9 @@ caja_spatial_window_init (CajaSpatialWindow *window)
     window->details->content_box = vbox;
 
     window->details->location_button = gtk_button_new ();
-    g_signal_connect (window->details->location_button,
-                      "button-press-event",
-                      G_CALLBACK (location_button_pressed_callback),
-                      window);
+    caja_compat_connect_button_press_dash (window->details->location_button,
+                                           G_CALLBACK (location_button_pressed_callback),
+                                           window);
     gtk_button_set_relief (GTK_BUTTON (window->details->location_button),
                            GTK_RELIEF_NORMAL);
 

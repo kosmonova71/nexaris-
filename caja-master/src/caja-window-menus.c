@@ -869,12 +869,12 @@ connect_proxy_cb (GtkUIManager *manager,
     widget = get_event_widget (proxy);
     if (widget)
     {
-        g_signal_connect (widget, "button-press-event",
-                          G_CALLBACK (proxy_button_press_event_cb),
-                          action);
-        g_signal_connect (widget, "button-release-event",
-                          G_CALLBACK (proxy_button_release_event_cb),
-                          action);
+        caja_compat_connect_button_press_dash (widget,
+                                               G_CALLBACK (proxy_button_press_event_cb),
+                                               action);
+        caja_compat_connect_button_release_dash (widget,
+                                                 G_CALLBACK (proxy_button_release_event_cb),
+                                                 action);
     }
 }
 

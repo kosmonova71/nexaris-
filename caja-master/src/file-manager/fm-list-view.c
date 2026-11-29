@@ -758,7 +758,10 @@ button_press_callback (GtkWidget *widget, GdkEventButton *event, gpointer callba
             view->details->double_click_path[1] = view->details->double_click_path[0];
             view->details->double_click_path[0] = gtk_tree_path_copy (path);
         }
-        if (event->type == GDK_2BUTTON_PRESS)
+        /* GTK4: compat maps GDK_2BUTTON_PRESS onto GDK_BUTTON_PRESS, so
+         * the type check alone would match every press; the click
+         * count arrives in n_press instead. */
+        if (event->n_press >= 2)
         {
             /* Double clicking does not trigger a D&D action. */
             view->details->drag_button = 0;
@@ -1861,20 +1864,20 @@ create_and_set_up_tree_view (FMListView *view)
                              G_CALLBACK (drag_begin_callback), view, 0);
     g_signal_connect_object (view->details->tree_view, "drag_data_get",
                              G_CALLBACK (drag_data_get_callback), view, 0);
-    g_signal_connect_object (view->details->tree_view, "motion_notify_event",
-                             G_CALLBACK (motion_notify_callback), view, 0);
-    g_signal_connect_object (view->details->tree_view, "enter_notify_event",
-                             G_CALLBACK (enter_notify_callback), view, 0);
-    g_signal_connect_object (view->details->tree_view, "leave_notify_event",
-                             G_CALLBACK (leave_notify_callback), view, 0);
-    g_signal_connect_object (view->details->tree_view, "button_press_event",
-                             G_CALLBACK (button_press_callback), view, 0);
-    g_signal_connect_object (view->details->tree_view, "button_release_event",
-                             G_CALLBACK (button_release_callback), view, 0);
-    g_signal_connect_object (view->details->tree_view, "key_press_event",
-                             G_CALLBACK (key_press_callback), view, 0);
-    g_signal_connect_object (view->details->tree_view, "popup_menu",
-                             G_CALLBACK (popup_menu_callback), view, 0);
+    caja_compat_connect_motion_notify ((GtkWidget *) view->details->tree_view,
+                                       G_CALLBACK (motion_notify_callback), view);
+    caja_compat_connect_enter_notify ((GtkWidget *) view->details->tree_view,
+                                      G_CALLBACK (enter_notify_callback), view);
+    caja_compat_connect_leave_notify ((GtkWidget *) view->details->tree_view,
+                                      G_CALLBACK (leave_notify_callback), view);
+    caja_compat_connect_button_press ((GtkWidget *) view->details->tree_view,
+                                      G_CALLBACK (button_press_callback), view);
+    caja_compat_connect_button_release ((GtkWidget *) view->details->tree_view,
+                                        G_CALLBACK (button_release_callback), view);
+    caja_compat_connect_key_press ((GtkWidget *) view->details->tree_view,
+                                   G_CALLBACK (key_press_callback), view);
+    caja_compat_connect_popup_menu ((GtkWidget *) view->details->tree_view,
+                                    G_CALLBACK (popup_menu_callback), view);
     g_signal_connect_object (view->details->tree_view, "row_expanded",
                              G_CALLBACK (row_expanded_callback), view, 0);
     g_signal_connect_object (view->details->tree_view, "row_collapsed",
@@ -1882,8 +1885,8 @@ create_and_set_up_tree_view (FMListView *view)
     g_signal_connect_object (view->details->tree_view, "row-activated",
                              G_CALLBACK (row_activated_callback), view, 0);
 
-    g_signal_connect_object (view->details->tree_view, "focus_in_event",
-                             G_CALLBACK(focus_in_event_callback), view, 0);
+    caja_compat_connect_focus_in ((GtkWidget *) view->details->tree_view,
+                                  G_CALLBACK(focus_in_event_callback), view);
     g_signal_connect_object (view->details->tree_view, "query-tooltip",
                              G_CALLBACK (tree_view_query_tooltip_callback), view, 0);
 

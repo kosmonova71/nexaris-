@@ -436,8 +436,8 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
     /* the actual contents are created when necessary */
     property_browser->details->content_frame = NULL;
 
-    g_signal_connect (property_browser, "delete_event",
-                      G_CALLBACK (caja_property_browser_delete_event_callback), NULL);
+    caja_compat_connect_delete_event (property_browser,
+                                      G_CALLBACK (caja_property_browser_delete_event_callback), NULL);
     g_signal_connect (property_browser, "hide",
                       G_CALLBACK (caja_property_browser_hide_callback), NULL);
 

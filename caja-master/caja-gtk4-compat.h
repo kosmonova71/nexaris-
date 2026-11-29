@@ -3710,6 +3710,923 @@ caja_compat_x11_xatom_to_atom_for_display (GdkDisplay *display,
 }
 #define gdk_x11_xatom_to_atom_for_display caja_compat_x11_xatom_to_atom_for_display
 
+/* ------------------------------------------------------------------ */
+/* GTK3 widget *_event signal shims                                     */
+/*                                                                      */
+/* The GtkWidget event signals (button_press_event, key_press_event,   */
+/* motion_notify_event, ...) were removed in GTK4 in favour of          */
+/* GtkEventController/GtkGesture.  These helpers install the matching   */
+/* controller and adapt the legacy callback signature by synthesizing  */
+/* the compat GdkEvent* structs declared near the top of this header.  */
+/*                                                                      */
+/* Usage: replace                                                        */
+/*   g_signal_connect (w, "button_press_event", G_CALLBACK (cb), d);    */
+/* with                                                                 */
+/*   caja_compat_connect_button_press (w, cb, d);                       */
+/* The legacy handler keeps its (widget, GdkEventX *, data) signature.  */
+/* Handlers returning gboolean have their return honoured where the    */
+/* GTK4 signal has one; GtkGestureClick pressed/released are void, so  */
+/* those returns are dropped (the event is still consumed by the       */
+/* gesture itself).                                                     */
+/* ------------------------------------------------------------------ */
+
+typedef struct
+{
+    GCallback callback;
+    gpointer  data;
+} CajaCompatEventHook;
+
+static inline void
+caja_compat_hook_free (gpointer  data,
+                       GClosure *closure)
+{
+    (void) closure;
+    g_free (data);
+}
+
+static inline GtkWidget *
+caja_compat_event_hook_widget (GtkEventController *controller)
+{
+    return gtk_event_controller_get_widget (controller);
+}
+
+static inline guint32
+caja_compat_event_time (void)
+{
+    /* GDK event timestamps are milliseconds; monotonic time is a
+     * compatible timebase for the handlers that consume it. */
+    return (guint32) (g_get_monotonic_time () / 1000);
+}
+
+/* Extract widget-relative x/y from a compat event struct.  All events
+ * flowing through this port are the compat structs above (real GdkEvent
+ * objects are never produced — gtk_get_current_event() is stubbed), so
+ * this is safe to call on any event pointer the legacy code passes
+ * around.  Returns FALSE for event kinds without a position. */
+static inline gboolean
+caja_compat_event_get_xy (const GdkEvent *event,
+                          double        *x,
+                          double        *y)
+{
+    const GdkEventAny *any = (const GdkEventAny *) (const void *) event;
+
+    switch (any->type)
+    {
+    case GDK_BUTTON_PRESS:
+    case GDK_BUTTON_RELEASE:
+        *x = ((const GdkEventButton *) (const void *) event)->x;
+        *y = ((const GdkEventButton *) (const void *) event)->y;
+        return TRUE;
+    case GDK_MOTION_NOTIFY:
+        *x = ((const GdkEventMotion *) (const void *) event)->x;
+        *y = ((const GdkEventMotion *) (const void *) event)->y;
+        return TRUE;
+    case GDK_SCROLL:
+        *x = ((const GdkEventScroll *) (const void *) event)->x;
+        *y = ((const GdkEventScroll *) (const void *) event)->y;
+        return TRUE;
+    case GDK_ENTER_NOTIFY:
+    case GDK_LEAVE_NOTIFY:
+        *x = ((const GdkEventCrossing *) (const void *) event)->x;
+        *y = ((const GdkEventCrossing *) (const void *) event)->y;
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+/* GdkEvent accessor shims.  Every event struct produced by this port
+ * shares the GdkEventAny header layout (type/window/send_event/time/
+ * state), so the generic accessors can read it directly.  Real GdkEvent
+ * objects never reach this code (gtk_get_current_event() is stubbed),
+ * which is what makes it safe to shadow the GTK4 accessors. */
+
+static inline GdkEventType
+caja_compat_gdk_event_get_event_type (const GdkEvent *event)
+{
+    return ((const GdkEventAny *) (const void *) event)->type;
+}
+#define gdk_event_get_event_type caja_compat_gdk_event_get_event_type
+
+static inline gboolean
+caja_compat_gdk_event_get_position (GdkEvent *event,
+                                    double   *x,
+                                    double   *y)
+{
+    return caja_compat_event_get_xy (event, x, y);
+}
+#define gdk_event_get_position caja_compat_gdk_event_get_position
+
+static inline GdkModifierType
+caja_compat_gdk_event_get_modifier_state (const GdkEvent *event)
+{
+    return ((const GdkEventAny *) (const void *) event)->state;
+}
+#define gdk_event_get_modifier_state caja_compat_gdk_event_get_modifier_state
+
+static inline guint32
+caja_compat_gdk_event_get_time (const GdkEvent *event)
+{
+    return ((const GdkEventAny *) (const void *) event)->time;
+}
+#define gdk_event_get_time caja_compat_gdk_event_get_time
+
+static inline guint
+caja_compat_gdk_key_event_get_keyval (const GdkEvent *event)
+{
+    return ((const GdkEventKey *) (const void *) event)->keyval;
+}
+#define gdk_key_event_get_keyval caja_compat_gdk_key_event_get_keyval
+
+/* ---- button press / release (GtkGestureClick) ---- */
+
+static inline void
+caja_compat_button_event_common (GtkGestureClick *gesture,
+                                 guint            n_press,
+                                 double           x,
+                                 double           y,
+                                 gboolean         is_release,
+                                 gpointer         user_data)
+{
+    CajaCompatEventHook *hook = user_data;
+    GtkWidget *widget;
+    GdkEventButton event;
+
+    widget = caja_compat_event_hook_widget (GTK_EVENT_CONTROLLER (gesture));
+
+    memset (&event, 0, sizeof (event));
+    event.type = is_release ? GDK_BUTTON_RELEASE : GDK_BUTTON_PRESS;
+    event.button = gtk_gesture_single_get_current_button
+        (GTK_GESTURE_SINGLE (gesture));
+    event.n_press = n_press;
+    event.x = x;
+    event.y = y;
+    event.state = gtk_event_controller_get_current_event_state
+        (GTK_EVENT_CONTROLLER (gesture));
+    event.time = caja_compat_event_time ();
+    event.time_msec = event.time;
+
+    ((gboolean (*) (GtkWidget *, GdkEventButton *, gpointer))
+        hook->callback) (widget, &event, hook->data);
+}
+
+static inline void
+caja_compat_button_pressed_cb (GtkGestureClick *gesture,
+                               guint            n_press,
+                               double           x,
+                               double           y,
+                               gpointer         user_data)
+{
+    caja_compat_button_event_common (gesture, n_press, x, y, FALSE,
+                                     user_data);
+}
+
+static inline void
+caja_compat_button_released_cb (GtkGestureClick *gesture,
+                                guint            n_press,
+                                double           x,
+                                double           y,
+                                gpointer         user_data)
+{
+    caja_compat_button_event_common (gesture, n_press, x, y, TRUE,
+                                     user_data);
+}
+
+static inline GtkGestureClick *
+caja_compat_new_button_gesture (GtkWidget *widget)
+{
+    GtkGestureClick *gesture = GTK_GESTURE_CLICK (gtk_gesture_click_new ());
+
+    /* button 0 = all buttons; GTK3 handlers saw every button. */
+    gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (gesture), 0);
+    gtk_widget_add_controller (widget, GTK_EVENT_CONTROLLER (gesture));
+    return gesture;
+}
+
+static inline gulong
+caja_compat_connect_button_press (gpointer     widget,
+                                  GCallback    callback,
+                                  gpointer     data)
+{
+    CajaCompatEventHook *hook;
+    GtkGestureClick *gesture;
+
+    hook = g_new0 (CajaCompatEventHook, 1);
+    hook->callback = callback;
+    hook->data = data;
+
+    gesture = caja_compat_new_button_gesture ((GtkWidget *) widget);
+    /* The hook is freed by the signal's destroy notify when the
+     * connection is disconnected or the gesture is finalized. */
+    return g_signal_connect_data (gesture, "pressed",
+                                  G_CALLBACK (caja_compat_button_pressed_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free, 0);
+}
+
+static inline gulong
+caja_compat_connect_button_release (gpointer     widget,
+                                    GCallback    callback,
+                                    gpointer     data)
+{
+    CajaCompatEventHook *hook;
+    GtkGestureClick *gesture;
+    gulong handler_id;
+
+    hook = g_new0 (CajaCompatEventHook, 1);
+    hook->callback = callback;
+    hook->data = data;
+
+    gesture = caja_compat_new_button_gesture ((GtkWidget *) widget);
+    handler_id = g_signal_connect_data (gesture, "released",
+                                        G_CALLBACK (caja_compat_button_released_cb),
+                                        hook, (GClosureNotify) caja_compat_hook_free, 0);
+    return handler_id;
+}
+
+/* GTK3 name variants use '-' instead of '_' */
+static inline gulong
+caja_compat_connect_button_press_dash (gpointer     widget,
+                                       GCallback    callback,
+                                       gpointer     data)
+{
+    return caja_compat_connect_button_press (widget, callback, data);
+}
+
+static inline gulong
+caja_compat_connect_button_release_dash (gpointer     widget,
+                                         GCallback    callback,
+                                         gpointer     data)
+{
+    return caja_compat_connect_button_release (widget, callback, data);
+}
+
+/* ---- key press / release (GtkEventControllerKey) ---- */
+
+static inline gboolean
+caja_compat_key_event_common (GtkEventControllerKey *controller,
+                              guint                  keyval,
+                              guint                  keycode,
+                              GdkModifierType        state,
+                              gboolean                is_release,
+                              gpointer                user_data)
+{
+    CajaCompatEventHook *hook = user_data;
+    GtkWidget *widget;
+    GdkEventKey event;
+
+    widget = caja_compat_event_hook_widget (GTK_EVENT_CONTROLLER (controller));
+
+    memset (&event, 0, sizeof (event));
+    event.type = is_release ? GDK_KEY_RELEASE : GDK_KEY_PRESS;
+    event.keyval = keyval;
+    event.hardware_keycode = (guint8) keycode;
+    event.group = 0;
+    event.state = state;
+    event.time = caja_compat_event_time ();
+    event.time_msec = event.time;
+    event.length = 0;
+    event.string[0] = '\0';
+
+    return ((gboolean (*) (GtkWidget *, GdkEventKey *, gpointer))
+        hook->callback) (widget, &event, hook->data);
+}
+
+static inline gboolean
+caja_compat_key_pressed_cb (GtkEventControllerKey *controller,
+                            guint                  keyval,
+                            guint                  keycode,
+                            GdkModifierType        state,
+                            gpointer                user_data)
+{
+    return caja_compat_key_event_common (controller, keyval, keycode,
+                                         state, FALSE, user_data);
+}
+
+static inline gboolean
+caja_compat_key_released_cb (GtkEventControllerKey *controller,
+                             guint                  keyval,
+                             guint                  keycode,
+                             GdkModifierType        state,
+                             gpointer                user_data)
+{
+    return caja_compat_key_event_common (controller, keyval, keycode,
+                                         state, TRUE, user_data);
+}
+
+static inline GtkEventControllerKey *
+caja_compat_new_key_controller (GtkWidget *widget)
+{
+    GtkEventControllerKey *controller =
+        GTK_EVENT_CONTROLLER_KEY (gtk_event_controller_key_new ());
+
+    gtk_widget_add_controller (widget, GTK_EVENT_CONTROLLER (controller));
+    return controller;
+}
+
+static inline gulong
+caja_compat_connect_key_press (gpointer     widget,
+                               GCallback    callback,
+                               gpointer     data)
+{
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+    GtkEventControllerKey *controller;
+
+    hook->callback = callback;
+    hook->data = data;
+
+    controller = caja_compat_new_key_controller ((GtkWidget *) widget);
+    return g_signal_connect_data (controller, "key-pressed",
+                                  G_CALLBACK (caja_compat_key_pressed_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free, 0);
+}
+
+static inline gulong
+caja_compat_connect_key_press_dash (gpointer     widget,
+                                    GCallback    callback,
+                                    gpointer     data)
+{
+    return caja_compat_connect_key_press (widget, callback, data);
+}
+
+/* Capture-phase variant: the handler runs before the widget's own
+ * controllers, approximating GTK3 signal order for "event_after"-style
+ * post-processing that must still see keys the widget consumes. */
+static inline gulong
+caja_compat_connect_key_press_capture (gpointer     widget,
+                                       GCallback    callback,
+                                       gpointer     data)
+{
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+    GtkEventControllerKey *controller;
+    gulong handler_id;
+
+    hook->callback = callback;
+    hook->data = data;
+
+    controller = caja_compat_new_key_controller ((GtkWidget *) widget);
+    gtk_event_controller_set_propagation_phase
+        (GTK_EVENT_CONTROLLER (controller), GTK_PHASE_CAPTURE);
+    handler_id = g_signal_connect_data (controller, "key-pressed",
+                                        G_CALLBACK (caja_compat_key_pressed_cb),
+                                        hook, (GClosureNotify) caja_compat_hook_free,
+                                        0);
+    return handler_id;
+}
+
+static inline gulong
+caja_compat_connect_key_release (gpointer     widget,
+                                 GCallback    callback,
+                                 gpointer     data)
+{
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+    GtkEventControllerKey *controller;
+
+    hook->callback = callback;
+    hook->data = data;
+
+    controller = caja_compat_new_key_controller ((GtkWidget *) widget);
+    return g_signal_connect_data (controller, "key-released",
+                                  G_CALLBACK (caja_compat_key_released_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free, 0);
+}
+
+static inline gulong
+caja_compat_connect_key_release_dash (gpointer     widget,
+                                      GCallback    callback,
+                                      gpointer     data)
+{
+    return caja_compat_connect_key_release (widget, callback, data);
+}
+
+/* ---- motion / crossing (GtkEventControllerMotion) ---- */
+
+static inline gboolean
+caja_compat_motion_cb (GtkEventControllerMotion *controller,
+                       double                    x,
+                       double                    y,
+                       gpointer                   user_data)
+{
+    CajaCompatEventHook *hook = user_data;
+    GtkWidget *widget;
+    GdkEventMotion event;
+
+    widget = caja_compat_event_hook_widget (GTK_EVENT_CONTROLLER (controller));
+
+    memset (&event, 0, sizeof (event));
+    event.type = GDK_MOTION_NOTIFY;
+    event.x = x;
+    event.y = y;
+    event.state = gtk_event_controller_get_current_event_state
+        (GTK_EVENT_CONTROLLER (controller));
+    event.time = caja_compat_event_time ();
+    event.time_msec = event.time;
+
+    return ((gboolean (*) (GtkWidget *, GdkEventMotion *, gpointer))
+        hook->callback) (widget, &event, hook->data);
+}
+
+static inline void
+caja_compat_crossing_cb (GtkEventControllerMotion *controller,
+                         double                    x,
+                         double                    y,
+                         gboolean                   entering,
+                         gpointer                   user_data)
+{
+    CajaCompatEventHook *hook = user_data;
+    GtkWidget *widget;
+    GdkEventCrossing event;
+
+    widget = caja_compat_event_hook_widget (GTK_EVENT_CONTROLLER (controller));
+
+    memset (&event, 0, sizeof (event));
+    event.type = entering ? GDK_ENTER_NOTIFY : GDK_LEAVE_NOTIFY;
+    event.mode = GDK_CROSSING_NORMAL;
+    event.detail = GDK_NOTIFY_UNKNOWN;
+    event.x = (guint16) x;
+    event.y = (guint16) y;
+    event.state = gtk_event_controller_get_current_event_state
+        (GTK_EVENT_CONTROLLER (controller));
+
+    ((void (*) (GtkWidget *, GdkEventCrossing *, gpointer))
+        hook->callback) (widget, &event, hook->data);
+}
+
+static inline void
+caja_compat_enter_cb (GtkEventControllerMotion *controller,
+                      double                    x,
+                      double                    y,
+                      gpointer                   user_data)
+{
+    caja_compat_crossing_cb (controller, x, y, TRUE, user_data);
+}
+
+static inline void
+caja_compat_leave_cb (GtkEventControllerMotion *controller,
+                      double                    x,
+                      double                    y,
+                      gpointer                   user_data)
+{
+    caja_compat_crossing_cb (controller, x, y, FALSE, user_data);
+}
+
+static inline GtkEventControllerMotion *
+caja_compat_new_motion_controller (GtkWidget *widget)
+{
+    GtkEventControllerMotion *controller =
+        GTK_EVENT_CONTROLLER_MOTION (gtk_event_controller_motion_new ());
+
+    gtk_widget_add_controller (widget, GTK_EVENT_CONTROLLER (controller));
+    return controller;
+}
+
+static inline gulong
+caja_compat_connect_motion_notify (gpointer     widget,
+                                   GCallback    callback,
+                                   gpointer     data)
+{
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+    GtkEventControllerMotion *controller;
+
+    hook->callback = callback;
+    hook->data = data;
+
+    controller = caja_compat_new_motion_controller ((GtkWidget *) widget);
+    return g_signal_connect_data (controller, "motion",
+                                  G_CALLBACK (caja_compat_motion_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free, 0);
+}
+
+static inline gulong
+caja_compat_connect_motion_notify_dash (gpointer     widget,
+                                        GCallback    callback,
+                                        gpointer     data)
+{
+    return caja_compat_connect_motion_notify (widget, callback, data);
+}
+
+static inline gulong
+caja_compat_connect_enter_notify (gpointer     widget,
+                                  GCallback    callback,
+                                  gpointer     data)
+{
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+    GtkEventControllerMotion *controller;
+
+    hook->callback = callback;
+    hook->data = data;
+
+    controller = caja_compat_new_motion_controller ((GtkWidget *) widget);
+    return g_signal_connect_data (controller, "enter",
+                                  G_CALLBACK (caja_compat_enter_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free, 0);
+}
+
+static inline gulong
+caja_compat_connect_enter_notify_dash (gpointer     widget,
+                                       GCallback    callback,
+                                       gpointer     data)
+{
+    return caja_compat_connect_enter_notify (widget, callback, data);
+}
+
+static inline gulong
+caja_compat_connect_leave_notify (gpointer     widget,
+                                  GCallback    callback,
+                                  gpointer     data)
+{
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+    GtkEventControllerMotion *controller;
+
+    hook->callback = callback;
+    hook->data = data;
+
+    controller = caja_compat_new_motion_controller ((GtkWidget *) widget);
+    return g_signal_connect_data (controller, "leave",
+                                  G_CALLBACK (caja_compat_leave_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free, 0);
+}
+
+static inline gulong
+caja_compat_connect_leave_notify_dash (gpointer     widget,
+                                       GCallback    callback,
+                                       gpointer     data)
+{
+    return caja_compat_connect_leave_notify (widget, callback, data);
+}
+
+/* ---- scroll (GtkEventControllerScroll) ---- */
+
+static inline gboolean
+caja_compat_scroll_cb (GtkEventControllerScroll *controller,
+                       double                    dx,
+                       double                    dy,
+                       gpointer                   user_data)
+{
+    CajaCompatEventHook *hook = user_data;
+    GtkWidget *widget;
+    GdkEventScroll event;
+
+    widget = caja_compat_event_hook_widget (GTK_EVENT_CONTROLLER (controller));
+
+    memset (&event, 0, sizeof (event));
+    event.type = GDK_SCROLL;
+    if (dy < 0)
+        event.direction = GDK_SCROLL_UP;
+    else if (dy > 0)
+        event.direction = GDK_SCROLL_DOWN;
+    else if (dx < 0)
+        event.direction = GDK_SCROLL_LEFT;
+    else if (dx > 0)
+        event.direction = GDK_SCROLL_RIGHT;
+    else
+        event.direction = GDK_SCROLL_SMOOTH;
+    event.delta_x = dx;
+    event.delta_y = dy;
+    event.state = gtk_event_controller_get_current_event_state
+        (GTK_EVENT_CONTROLLER (controller));
+    event.time = caja_compat_event_time ();
+    event.time_msec = event.time;
+
+    return ((gboolean (*) (GtkWidget *, GdkEventScroll *, gpointer))
+        hook->callback) (widget, &event, hook->data);
+}
+
+static inline gulong
+caja_compat_connect_scroll_event (gpointer     widget,
+                                  GCallback    callback,
+                                  gpointer     data)
+{
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+    GtkEventControllerScroll *controller;
+
+    hook->callback = callback;
+    hook->data = data;
+
+    controller = GTK_EVENT_CONTROLLER_SCROLL
+        (gtk_event_controller_scroll_new
+         (GTK_EVENT_CONTROLLER_SCROLL_BOTH_AXES));
+    gtk_widget_add_controller ((GtkWidget *) widget,
+                               GTK_EVENT_CONTROLLER (controller));
+    return g_signal_connect_data (controller, "scroll",
+                                  G_CALLBACK (caja_compat_scroll_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free, 0);
+}
+
+static inline gulong
+caja_compat_connect_scroll_event_dash (gpointer     widget,
+                                       GCallback    callback,
+                                       gpointer     data)
+{
+    return caja_compat_connect_scroll_event (widget, callback, data);
+}
+
+/* ---- focus in / out (GtkEventControllerFocus) ---- */
+
+static inline void
+caja_compat_focus_cb (GtkEventControllerFocus *controller,
+                      gboolean                  entering,
+                      gpointer                   user_data)
+{
+    CajaCompatEventHook *hook = user_data;
+    GtkWidget *widget;
+    GdkEventFocus event;
+
+    widget = caja_compat_event_hook_widget (GTK_EVENT_CONTROLLER (controller));
+
+    memset (&event, 0, sizeof (event));
+    /* GTK4 merged focus in/out into GDK_FOCUS_CHANGE; the compat
+     * struct's `in` field carries the direction for legacy handlers. */
+    event.type = GDK_FOCUS_CHANGE;
+    event.in = entering;
+    event.state = gtk_event_controller_get_current_event_state
+        (GTK_EVENT_CONTROLLER (controller));
+    event.time = caja_compat_event_time ();
+
+    ((void (*) (GtkWidget *, GdkEventFocus *, gpointer))
+        hook->callback) (widget, &event, hook->data);
+}
+
+static inline void
+caja_compat_focus_enter_cb (GtkEventControllerFocus *controller,
+                            gpointer                  user_data)
+{
+    caja_compat_focus_cb (controller, TRUE, user_data);
+}
+
+static inline void
+caja_compat_focus_leave_cb (GtkEventControllerFocus *controller,
+                            gpointer                  user_data)
+{
+    caja_compat_focus_cb (controller, FALSE, user_data);
+}
+
+static inline GtkEventControllerFocus *
+caja_compat_new_focus_controller (GtkWidget *widget)
+{
+    GtkEventControllerFocus *controller =
+        GTK_EVENT_CONTROLLER_FOCUS (gtk_event_controller_focus_new ());
+
+    gtk_widget_add_controller (widget, GTK_EVENT_CONTROLLER (controller));
+    return controller;
+}
+
+static inline gulong
+caja_compat_connect_focus_in (gpointer     widget,
+                              GCallback    callback,
+                              gpointer     data)
+{
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+    GtkEventControllerFocus *controller;
+
+    hook->callback = callback;
+    hook->data = data;
+
+    controller = caja_compat_new_focus_controller ((GtkWidget *) widget);
+    return g_signal_connect_data (controller, "enter",
+                                  G_CALLBACK (caja_compat_focus_enter_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free, 0);
+}
+
+static inline gulong
+caja_compat_connect_focus_in_dash (gpointer     widget,
+                                   GCallback    callback,
+                                   gpointer     data)
+{
+    return caja_compat_connect_focus_in (widget, callback, data);
+}
+
+static inline gulong
+caja_compat_connect_focus_out (gpointer     widget,
+                               GCallback    callback,
+                               gpointer     data)
+{
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+    GtkEventControllerFocus *controller;
+
+    hook->callback = callback;
+    hook->data = data;
+
+    controller = caja_compat_new_focus_controller ((GtkWidget *) widget);
+    return g_signal_connect_data (controller, "leave",
+                                  G_CALLBACK (caja_compat_focus_leave_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free, 0);
+}
+
+static inline gulong
+caja_compat_connect_focus_out_dash (gpointer     widget,
+                                    GCallback    callback,
+                                    gpointer     data)
+{
+    return caja_compat_connect_focus_out (widget, callback, data);
+}
+
+/* ---- delete_event -> close-request (GtkWindow only) ---- */
+
+static inline gboolean
+caja_compat_delete_event_cb (GtkWindow  *window,
+                             gpointer    user_data)
+{
+    CajaCompatEventHook *hook = user_data;
+    GdkEventAny event;
+
+    memset (&event, 0, sizeof (event));
+    event.type = GDK_DELETE;
+    event.time = caja_compat_event_time ();
+
+    return ((gboolean (*) (GtkWidget *, GdkEventAny *, gpointer))
+        hook->callback) (GTK_WIDGET (window), &event, hook->data);
+}
+
+static inline gulong
+caja_compat_connect_delete_event (gpointer     widget,
+                                  GCallback    callback,
+                                  gpointer     data)
+{
+    /* GTK4: GtkWindow::close-request replaces delete_event; the
+     * gboolean return semantics are the same (TRUE = veto close).
+     * The legacy (widget, GdkEvent*, data) signature is preserved by
+     * the adapter thunk above. */
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+
+    hook->callback = callback;
+    hook->data = data;
+
+    return g_signal_connect_data (widget, "close-request",
+                                  G_CALLBACK (caja_compat_delete_event_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free,
+                                  0);
+}
+
+static inline gulong
+caja_compat_connect_delete_event_dash (gpointer     widget,
+                                       GCallback    callback,
+                                       gpointer     data)
+{
+    return caja_compat_connect_delete_event (widget, callback, data);
+}
+
+/* ---- root/unroot -> notify::root (GtkWidget property) ---- */
+
+static inline void
+caja_compat_root_notify_cb (gpointer     widget,
+                            GParamSpec  *pspec,
+                            gpointer     user_data)
+{
+    CajaCompatEventHook *hook = user_data;
+    GtkRoot *root;
+
+    (void) pspec;
+
+    root = gtk_widget_get_root (widget);
+
+    ((void (*) (GtkWidget *, GtkRoot *, gpointer))
+        hook->callback) (widget, root, hook->data);
+}
+
+static inline gulong
+caja_compat_connect_root_notify (gpointer     widget,
+                                 GCallback    callback,
+                                 gpointer     data)
+{
+    /* GTK3 GtkWidget had "root"/"unroot" signals; GTK4 exposes the
+     * GtkRoot* as a property, so notify::root covers both directions.
+     * The callback receives (widget, GtkRoot *root_or_NULL, data). */
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+
+    hook->callback = callback;
+    hook->data = data;
+
+    return g_signal_connect_data (widget, "notify::root",
+                                  G_CALLBACK (caja_compat_root_notify_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free,
+                                  0);
+}
+
+/* ---- popup-menu -> GtkEventControllerKey (Menu key / Shift+F10) ---- */
+
+static inline gboolean
+caja_compat_popup_menu_key_cb (GtkEventControllerKey *controller,
+                               guint                  keyval,
+                               guint                  keycode,
+                               GdkModifierType        state,
+                               gpointer                user_data)
+{
+    CajaCompatEventHook *hook = user_data;
+    GtkWidget *widget;
+
+    (void) keycode;
+
+    /* GTK3 emitted ::popup-menu for the Menu key and for Shift+F10. */
+    if (keyval != GDK_KEY_Menu &&
+        !(keyval == GDK_KEY_F10 && (state & GDK_SHIFT_MASK) != 0))
+    {
+        return FALSE;
+    }
+
+    widget = caja_compat_event_hook_widget (GTK_EVENT_CONTROLLER (controller));
+
+    return ((gboolean (*) (GtkWidget *, gpointer))
+        hook->callback) (widget, hook->data);
+}
+
+static inline gulong
+caja_compat_connect_popup_menu (gpointer     widget,
+                                GCallback    callback,
+                                gpointer     data)
+{
+    CajaCompatEventHook *hook = g_new0 (CajaCompatEventHook, 1);
+    GtkEventControllerKey *controller;
+
+    hook->callback = callback;
+    hook->data = data;
+
+    controller = caja_compat_new_key_controller ((GtkWidget *) widget);
+    return g_signal_connect_data (controller, "key-pressed",
+                                  G_CALLBACK (caja_compat_popup_menu_key_cb),
+                                  hook, (GClosureNotify) caja_compat_hook_free,
+                                  0);
+}
+
+static inline gulong
+caja_compat_connect_popup_menu_dash (gpointer     widget,
+                                     GCallback    callback,
+                                     gpointer     data)
+{
+    return caja_compat_connect_popup_menu (widget, callback, data);
+}
+
+/* ---- draw -> snapshot + append_cairo (GtkDrawingArea et al.) ---- */
+
+typedef struct
+{
+    GtkWidget *widget;
+    GCallback  callback;
+    gpointer   data;
+} CajaCompatDrawHook;
+
+static inline void
+caja_compat_draw_hook_free (gpointer  data,
+                            GClosure *closure)
+{
+    (void) closure;
+    g_free (data);
+}
+
+static inline void
+caja_compat_draw_snapshot_cb (gpointer     widget,
+                              GtkSnapshot *snapshot,
+                              gpointer     user_data)
+{
+    /* GTK4: gtk_snapshot_append_cairo() returns a cairo_t the caller
+     * draws into (transfer full). */
+    CajaCompatDrawHook *hook = user_data;
+    graphene_rect_t bounds;
+    cairo_t *cr;
+
+    bounds.origin.x = 0;
+    bounds.origin.y = 0;
+    bounds.size.width = gtk_widget_get_width (widget);
+    bounds.size.height = gtk_widget_get_height (widget);
+
+    cr = gtk_snapshot_append_cairo (snapshot, &bounds);
+    if (cr == NULL)
+        return;
+
+    ((void (*) (GtkWidget *, cairo_t *, gpointer))
+        hook->callback) (hook->widget, cr, hook->data);
+
+    cairo_destroy (cr);
+}
+
+static inline gulong
+caja_compat_connect_draw (gpointer     widget,
+                          GCallback    callback,
+                          gpointer     data)
+{
+    /* GTK4: the GtkWidget "draw" signal was replaced by "snapshot",
+     * which hands out a GtkSnapshot instead of a cairo_t.  Bridge it
+     * with gtk_snapshot_append_cairo so legacy (widget, cairo_t *,
+     * data) paint callbacks keep working. */
+    CajaCompatDrawHook *hook = g_new0 (CajaCompatDrawHook, 1);
+
+    hook->widget = (GtkWidget *) widget;
+    hook->callback = callback;
+    hook->data = data;
+
+    return g_signal_connect_data (widget, "snapshot",
+                                  G_CALLBACK (caja_compat_draw_snapshot_cb),
+                                  hook, (GClosureNotify) caja_compat_draw_hook_free,
+                                  0);
+}
+
+static inline gulong
+caja_compat_connect_draw_dash (gpointer     widget,
+                               GCallback    callback,
+                               gpointer     data)
+{
+    return caja_compat_connect_draw (widget, callback, data);
+}
+
 G_END_DECLS
 
 #endif /* CAJA_GTK4_COMPAT_H */

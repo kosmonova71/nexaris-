@@ -255,7 +255,10 @@ Component directories at the repo root (verified status in
 
 ### Applications
 
-- **caja-master** — file manager, GTK4 port not started
+- **caja-master** — file manager, GTK4 port in progress (autotools
+  build links; window maps on X11/Wayland; widget *_event signals
+  bridged via compat event-controller shims; DnD/UI-manager layers
+  still stubbed — see GTK4_Porting_Status.md)
 - **mate-terminal-master** — terminal, GTK4 port not started
 
 ### Out of Scope (Do Not Port)

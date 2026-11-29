@@ -416,18 +416,18 @@ create_emblem_widget_with_pixbuf (CajaEmblemSidebar *emblem_sidebar,
 
     gtk_drag_source_set_icon_pixbuf (event_box, pixbuf);
 
-    g_signal_connect (event_box, "button_press_event",
-                      G_CALLBACK (caja_emblem_sidebar_button_press_cb),
-                      emblem_sidebar);
+    caja_compat_connect_button_press (event_box,
+                                      G_CALLBACK (caja_emblem_sidebar_button_press_cb),
+                                      emblem_sidebar);
     g_signal_connect (event_box, "drag-data-get",
                       G_CALLBACK (caja_emblem_sidebar_drag_data_get_cb),
                       emblem_sidebar);
-    g_signal_connect (event_box, "enter-notify-event",
-                      G_CALLBACK (caja_emblem_sidebar_enter_notify_cb),
-                      emblem_sidebar);
-    g_signal_connect (event_box, "leave-notify-event",
-                      G_CALLBACK (caja_emblem_sidebar_leave_notify_cb),
-                      emblem_sidebar);
+    caja_compat_connect_enter_notify_dash (event_box,
+                                           G_CALLBACK (caja_emblem_sidebar_enter_notify_cb),
+                                           emblem_sidebar);
+    caja_compat_connect_leave_notify_dash (event_box,
+                                           G_CALLBACK (caja_emblem_sidebar_leave_notify_cb),
+                                           emblem_sidebar);
 
     g_object_set_data_full (G_OBJECT (event_box),
                             "emblem-keyword",

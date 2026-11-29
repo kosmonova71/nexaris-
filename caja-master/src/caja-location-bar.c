@@ -496,7 +496,10 @@ caja_location_bar_init (CajaLocationBar *bar)
     gtk_label_set_justify (GTK_LABEL (label), GTK_JUSTIFY_RIGHT);
     gtk_label_set_xalign (GTK_LABEL (label), 1.0);
     gtk_label_set_yalign (GTK_LABEL (label), 0.5);
-    g_signal_connect (label, "style_set",
+    /* GTK4: "style_set" is gone; size the label once up front and
+     * again when the scale factor changes (font metrics source). */
+    style_set_handler (label, NULL);
+    g_signal_connect (label, "notify::scale-factor",
                       G_CALLBACK (style_set_handler), NULL);
 
     gtk_box_pack_start (GTK_BOX (bar), event_box, FALSE, TRUE, 4);
@@ -513,8 +516,8 @@ caja_location_bar_init (CajaLocationBar *bar)
     eel_accessibility_set_up_label_widget_relation (label, entry);
 
     /* Label context menu */
-    g_signal_connect (event_box, "button-press-event",
-                      G_CALLBACK (label_button_pressed_callback), NULL);
+    caja_compat_connect_button_press_dash (event_box,
+                                           G_CALLBACK (label_button_pressed_callback), NULL);
 
     /* Drag source */
     gtk_drag_source_set (GTK_WIDGET (event_box),

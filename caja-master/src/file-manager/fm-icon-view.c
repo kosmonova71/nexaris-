@@ -3109,8 +3109,8 @@ create_icon_container (FMIconView *icon_view)
     gtk_widget_set_can_focus (GTK_WIDGET (icon_container), TRUE);
     gtk_widget_set_has_tooltip (GTK_WIDGET (icon_container), TRUE);
 
-    g_signal_connect_object (icon_container, "focus_in_event",
-                             G_CALLBACK (focus_in_event_callback), icon_view, 0);
+    caja_compat_connect_focus_in ((GtkWidget *) icon_container,
+                                  G_CALLBACK (focus_in_event_callback), icon_view);
     g_signal_connect_object (icon_container, "query-tooltip",
                              G_CALLBACK (icon_container_query_tooltip_callback), icon_view, 0);
     g_signal_connect_object (icon_container, "activate",

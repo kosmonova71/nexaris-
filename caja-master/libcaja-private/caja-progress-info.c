@@ -260,9 +260,8 @@ get_progress_window (void)
     gtk_container_add (GTK_CONTAINER (progress_window),
                        vbox);
 
-    g_signal_connect (progress_window,
-                      "delete_event",
-                      (GCallback)delete_event, NULL);
+    caja_compat_connect_delete_event (progress_window,
+                                      (GCallback)delete_event, NULL);
 
     status_icon = gtk_status_icon_new_from_icon_name ("system-file-manager");
     g_signal_connect (status_icon, "activate",

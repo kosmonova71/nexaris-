@@ -210,20 +210,13 @@ caja_compat_menu_popup_at_pointer (GtkWidget      *menu,
         gtk_widget_set_parent (menu, parent);
     }
 
-    /* GdkEvent positions are in surface coordinates; convert to the
-     * parent widget's coordinate space via its bounds in the toplevel. */
+    /* Compat events carry widget-relative coordinates already (they are
+     * synthesized by the *_event shims in caja-gtk4-compat.h, not real
+     * GdkEvents), so gdk_event_get_position() must not be used on them. */
     if (trigger_event != NULL &&
-        gdk_event_get_position ((GdkEvent *) trigger_event, &sx, &sy))
+        caja_compat_event_get_xy (trigger_event, &sx, &sy))
     {
-        GtkWidget *toplevel = gtk_widget_get_toplevel (parent);
-        graphene_rect_t bounds;
-
-        if (toplevel != NULL &&
-            gtk_widget_compute_bounds (parent, toplevel, &bounds))
-        {
-            sx -= bounds.origin.x;
-            sy -= bounds.origin.y;
-        }
+        /* sx/sy are already in the anchor widget's coordinate space. */
     }
 
     rect.x = (int) sx;

@@ -4684,6 +4684,9 @@ style_updated (GtkWidget           *widget,
     }
 }
 
+static void caja_icon_container_search_dialog_hide (GtkWidget *search_dialog,
+                                                  CajaIconContainer *container);
+
 static gboolean
 button_press_event (GtkWidget *widget,
                     GdkEventButton *event)
@@ -4695,6 +4698,16 @@ button_press_event (GtkWidget *widget,
 
     container = CAJA_ICON_CONTAINER (widget);
     container->details->button_down_time = event->time;
+
+    /* GTK4: presses outside the interactive-search popup no longer
+     * reach the popup (GTK3 relied on a modal grab forwarding them);
+     * dismiss it here so click-outside still closes the search. */
+    if (container->details->search_window != NULL &&
+            gtk_widget_get_visible (container->details->search_window))
+    {
+        caja_icon_container_search_dialog_hide (container->details->search_window,
+                                                container);
+    }
 
     /* Forget about the old keyboard selection now that we've started mousing. */
     clear_keyboard_focus (container);
@@ -5345,40 +5358,9 @@ caja_icon_container_search_position_func (CajaIconContainer *container,
     gtk_window_move (GTK_WINDOW (search_dialog), x, y);
 }
 
-static gboolean
-caja_icon_container_real_search_enable_popdown (gpointer data)
-{
-    CajaIconContainer *container = (CajaIconContainer *)data;
-
-    container->details->disable_popdown = FALSE;
-
-    g_object_unref (container);
-
-    return FALSE;
-}
-
-static void
-caja_icon_container_search_enable_popdown (GtkWidget *widget,
-        gpointer   data)
-{
-    CajaIconContainer *container = (CajaIconContainer *) data;
-
-    g_object_ref (container);
-    g_timeout_add (200, caja_icon_container_real_search_enable_popdown, data);
-}
-
-static void
-caja_icon_container_search_disable_popdown (GtkEntry *entry,
-        GtkMenu  *menu,
-        gpointer  data)
-{
-    CajaIconContainer *container = (CajaIconContainer *) data;
-
-    container->details->disable_popdown = TRUE;
-    g_signal_connect (menu, "hide",
-                      G_CALLBACK (caja_icon_container_search_enable_popdown),
-                      data);
-}
+/* GTK4: GtkEntry has no "populate-popup" signal, so the popdown
+ * disable/enable callback chain is gone.  The disable_popdown flag
+ * remains (always FALSE) for the search_dialog_hide check below. */
 
 /* GTK4 removed focus-change event synthesis (gtk_widget_send_focus_change
  * and gtk_widget_event are gone).  Keep a no-op so the search-entry call
@@ -5475,12 +5457,15 @@ caja_icon_container_search_button_press_event (GtkWidget *widget,
 {
     g_assert (GTK_IS_WIDGET (widget));
 
+    (void) event;
+
     caja_icon_container_search_dialog_hide (widget, container);
 
-    if (event->window == gtk_layout_get_bin_window (GTK_LAYOUT (container)))
-    {
-        button_press_event (GTK_WIDGET (container), event);
-    }
+    /* GTK4: GtkGestureClick on the popup fires for presses on the
+     * popup itself; presses that land on the container never reach
+     * this handler (they are handled by the container's own input
+     * path, which hides the popup there).  The GTK3 grab-based
+     * event->window == bin_window forwarding has no equivalent. */
 
     return TRUE;
 }
@@ -5791,18 +5776,18 @@ caja_icon_container_ensure_interactive_directory (CajaIconContainer *container)
     gtk_window_set_type_hint (GTK_WINDOW (container->details->search_window),
                               GDK_WINDOW_TYPE_HINT_COMBO);
 
-    g_signal_connect (container->details->search_window, "delete_event",
-                      G_CALLBACK (caja_icon_container_search_delete_event),
-                      container);
-    g_signal_connect (container->details->search_window, "key_press_event",
-                      G_CALLBACK (caja_icon_container_search_key_press_event),
-                      container);
-    g_signal_connect (container->details->search_window, "button_press_event",
-                      G_CALLBACK (caja_icon_container_search_button_press_event),
-                      container);
-    g_signal_connect (container->details->search_window, "scroll_event",
-                      G_CALLBACK (caja_icon_container_search_scroll_event),
-                      container);
+    caja_compat_connect_delete_event (container->details->search_window,
+                                      G_CALLBACK (caja_icon_container_search_delete_event),
+                                      container);
+    caja_compat_connect_key_press (container->details->search_window,
+                                   G_CALLBACK (caja_icon_container_search_key_press_event),
+                                   container);
+    caja_compat_connect_button_press (container->details->search_window,
+                                      G_CALLBACK (caja_icon_container_search_button_press_event),
+                                      container);
+    caja_compat_connect_scroll_event (container->details->search_window,
+                                      G_CALLBACK (caja_icon_container_search_scroll_event),
+                                      container);
 
     frame = gtk_frame_new (NULL);
     gtk_frame_set_shadow_type (GTK_FRAME (frame), GTK_SHADOW_ETCHED_IN);
@@ -5817,9 +5802,9 @@ caja_icon_container_ensure_interactive_directory (CajaIconContainer *container)
     /* add entry */
     container->details->search_entry = gtk_entry_new ();
     gtk_widget_show (container->details->search_entry);
-    g_signal_connect (container->details->search_entry, "populate_popup",
-                      G_CALLBACK (caja_icon_container_search_disable_popdown),
-                      container);
+    /* GTK4: GtkEntry has no "populate-popup" signal (and no built-in
+     * context menu to suppress), so the old disable_popdown connect
+     * is gone. */
     g_signal_connect (container->details->search_entry, "activate",
                       G_CALLBACK (caja_icon_container_search_activate),
                       container);

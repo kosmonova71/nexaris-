@@ -444,8 +444,11 @@ caja_location_entry_init (CajaLocationEntry *entry)
 
     caja_entry_set_special_tab_handling (CAJA_ENTRY (entry), TRUE);
 
-    g_signal_connect (entry, "event_after",
-                      G_CALLBACK (editable_event_after_callback), entry);
+    /* GTK4: "event_after" is gone; a capture-phase key controller sees
+     * every key (including ones GtkEntry consumes) before the widget
+     * handles it, which preserves the post-processing intent. */
+    caja_compat_connect_key_press_capture (entry,
+                                           G_CALLBACK (editable_event_after_callback), entry);
 
     g_signal_connect (entry, "notify::text",
                       G_CALLBACK (caja_location_entry_text_changed), NULL);

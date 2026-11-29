@@ -1570,8 +1570,8 @@ pk_proxy_appeared_cb (GObject *source,
     g_signal_connect (dialog, "response",
                       G_CALLBACK (application_unhandled_file_install),
                       parameters_install);
-    g_signal_connect (dialog, "delete-event",
-                      G_CALLBACK (delete_cb), NULL);
+    caja_compat_connect_delete_event_dash (dialog,
+                                           G_CALLBACK (delete_cb), NULL);
     gtk_widget_show_all (dialog);
     g_free (mime_type);
 }

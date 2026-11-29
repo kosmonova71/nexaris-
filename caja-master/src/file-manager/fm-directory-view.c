@@ -422,6 +422,9 @@ static void fm_directory_view_root_set (GtkWidget *widget,
 					GtkRoot   *root);
 static void fm_directory_view_unroot_set (GtkWidget *widget,
 					  GtkRoot   *old_root);
+static void fm_directory_view_root_notify (GtkWidget *widget,
+					   GtkRoot   *root,
+					   gpointer   user_data);
 
 static void action_undo_callback (GtkAction *action, gpointer callback_data);
 
@@ -2055,10 +2058,10 @@ fm_directory_view_init (FMDirectoryView *view)
 		gtk_widget_add_controller (GTK_WIDGET (view), scroll_controller);
 	}
 
-	g_signal_connect (view, "root",
-			  G_CALLBACK (fm_directory_view_root_set), NULL);
-	g_signal_connect (view, "unroot",
-			  G_CALLBACK (fm_directory_view_unroot_set), NULL);
+	/* GTK4: "root"/"unroot" signals are gone; notify::root via the
+	 * compat bridge dispatches to the same handlers. */
+	caja_compat_connect_root_notify ((GtkWidget *) view,
+					 G_CALLBACK (fm_directory_view_root_notify), NULL);
 
 	set_up_scripts_directory_global ();
 	scripts_directory = caja_directory_get_by_uri (scripts_directory_uri);
@@ -11226,6 +11229,19 @@ fm_directory_view_scroll_cb (GtkEventControllerScroll *controller,
 
 /* GTK4: GtkWidgetClass::parent_set is gone; the "root"/"unroot" signals
  * are used instead (see fm_directory_view_init()). */
+static void
+fm_directory_view_root_notify (GtkWidget *widget,
+			       GtkRoot   *root,
+			       gpointer   user_data)
+{
+	(void) user_data;
+
+	if (root != NULL)
+		fm_directory_view_root_set (widget, root);
+	else
+		fm_directory_view_unroot_set (widget, NULL);
+}
+
 static void
 fm_directory_view_root_set (GtkWidget *widget,
 			    GtkRoot   *root)

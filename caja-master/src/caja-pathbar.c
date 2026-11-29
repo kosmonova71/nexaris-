@@ -1820,8 +1820,8 @@ make_directory_button (CajaPathBar  *path_bar,
     caja_path_bar_update_button_state (button_data, current_dir);
 
     g_signal_connect (button_data->button, "clicked", G_CALLBACK (button_clicked_cb), button_data);
-    g_signal_connect (button_data->button, "button-press-event", G_CALLBACK (button_event_cb), button_data);
-    g_signal_connect (button_data->button, "button-release-event", G_CALLBACK (button_event_cb), button_data);
+    caja_compat_connect_button_press_dash (button_data->button, G_CALLBACK (button_event_cb), button_data);
+    caja_compat_connect_button_release_dash (button_data->button, G_CALLBACK (button_event_cb), button_data);
     g_signal_connect (button_data->button, "drag-begin", G_CALLBACK (button_drag_begin_cb), button_data);
     g_object_weak_ref (G_OBJECT (button_data->button), (GWeakNotify) button_data_free, button_data);
 

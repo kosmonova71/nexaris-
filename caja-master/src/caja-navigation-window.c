@@ -354,24 +354,29 @@ side_pane_close_requested_callback (GtkWidget *widget,
     caja_navigation_window_hide_sidebar (window);
 }
 
+/* GTK4: "size-allocate" is gone; notify::width reports the same
+ * information through gtk_widget_get_width(). */
 static void
-side_pane_size_allocate_callback (GtkWidget *widget,
-                                  GtkAllocation *allocation,
-                                  gpointer user_data)
+side_pane_size_allocate_callback (GtkWidget   *widget,
+                                  GParamSpec  *pspec,
+                                  gpointer      user_data)
 {
     CajaNavigationWindow *window;
+    GtkAllocation allocation;
     gint scale;
+
+    (void) pspec;
 
     window = CAJA_NAVIGATION_WINDOW (user_data);
     scale = gtk_widget_get_scale_factor (widget);
 
-    allocation->width = allocation->width / scale;
-    if (allocation->width != window->details->side_pane_width)
+    allocation.width = gtk_widget_get_width (widget) / scale;
+    if (allocation.width != window->details->side_pane_width)
     {
-        window->details->side_pane_width = allocation->width;
+        window->details->side_pane_width = allocation.width;
         g_settings_set_int (caja_window_state,
                             CAJA_WINDOW_STATE_SIDEBAR_WIDTH,
-                            allocation->width <= 1 ? 0 : allocation->width);
+                            allocation.width <= 1 ? 0 : allocation.width);
     }
 }
 
@@ -448,7 +453,7 @@ caja_navigation_window_set_up_sidebar (CajaNavigationWindow *window)
 
     setup_side_pane_width (window);
     g_signal_connect (window->sidebar,
-                      "size_allocate",
+                      "notify::width",
                       G_CALLBACK (side_pane_size_allocate_callback),
                       window);
 

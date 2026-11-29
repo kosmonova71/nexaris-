@@ -3429,8 +3429,8 @@ caja_places_sidebar_init (CajaPlacesSidebar *sidebar)
                        caja_shortcuts_drop_targets, G_N_ELEMENTS (caja_shortcuts_drop_targets),
                        GDK_ACTION_MOVE | GDK_ACTION_COPY | GDK_ACTION_LINK);
 
-    g_signal_connect (tree_view, "key-press-event",
-                      G_CALLBACK (bookmarks_key_press_event_cb), sidebar);
+    caja_compat_connect_key_press_dash (tree_view,
+                                        G_CALLBACK (bookmarks_key_press_event_cb), sidebar);
 
     g_signal_connect (tree_view, "drag-motion",
                       G_CALLBACK (drag_motion_callback), sidebar);
@@ -3443,14 +3443,14 @@ caja_places_sidebar_init (CajaPlacesSidebar *sidebar)
 
     g_signal_connect (selection, "changed",
                       G_CALLBACK (bookmarks_selection_changed_cb), sidebar);
-    g_signal_connect (tree_view, "popup-menu",
-                      G_CALLBACK (bookmarks_popup_menu_cb), sidebar);
-    g_signal_connect (tree_view, "button-press-event",
-                      G_CALLBACK (bookmarks_button_press_event_cb), sidebar);
-    g_signal_connect (tree_view, "motion-notify-event",
-                      G_CALLBACK (bookmarks_motion_event_cb), sidebar);
-    g_signal_connect (tree_view, "button-release-event",
-                      G_CALLBACK (bookmarks_button_release_event_cb), sidebar);
+    caja_compat_connect_popup_menu_dash (tree_view,
+                                         G_CALLBACK (bookmarks_popup_menu_cb), sidebar);
+    caja_compat_connect_button_press_dash (tree_view,
+                                           G_CALLBACK (bookmarks_button_press_event_cb), sidebar);
+    caja_compat_connect_motion_notify_dash (tree_view,
+                                            G_CALLBACK (bookmarks_motion_event_cb), sidebar);
+    caja_compat_connect_button_release_dash (tree_view,
+                                             G_CALLBACK (bookmarks_button_release_event_cb), sidebar);
 
     eel_gtk_tree_view_set_activate_on_single_click (sidebar->tree_view,
             TRUE);

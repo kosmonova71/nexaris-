@@ -1217,3 +1217,98 @@ signal/property connects — functionality loss, not crashes):
 - Icon/sidebar `surface` cell-renderer attributes need a real
   `GIcon`/`GdkPaintable` port; `GtkMenuToolButton`/ui-manager menu-item
   proxies remain stubbed.
+
+## Caja — widget *_event signal port via compat event-controller shims (this pass)
+
+Finished wiring the remaining dead GTK3 `*_event`/`-event` signal connects
+through a new compat layer in `caja-gtk4-compat.h`. The header gained
+`caja_compat_connect_*` helpers that install the matching GTK4
+`GtkEventController*`/`GtkGesture*` and synthesize the compat
+`GdkEvent*` structs the legacy handlers expect:
+
+- button press/release -> `GtkGestureClick` (button 0 = all buttons,
+  `n_press` carries the click count)
+- key press/release -> `GtkEventControllerKey` (`key-pressed`/
+  `key-released`, gboolean return honoured)
+- motion/enter/leave -> `GtkEventControllerMotion`
+- scroll -> `GtkEventControllerScroll` (BOTH_AXES)
+- focus in/out -> `GtkEventControllerFocus` (enter/leave)
+- delete_event -> `GtkWindow::close-request` via an adapter thunk that
+  preserves the (widget, GdkEventAny{GDK_DELETE}, data) signature
+- popup-menu -> `GtkEventControllerKey` matching `GDK_KEY_Menu` and
+  Shift+F10 (GTK3 ::popup-menu semantics)
+- root/unroot -> `notify::root` property notify
+- draw -> `snapshot` + `gtk_snapshot_append_cairo` (cairo_t returned
+  by append_cairo is drawn into and destroyed by the caller)
+- `key_press_capture` variant sets `GTK_PHASE_CAPTURE` for
+  event_after-style post-processing that must see consumed keys
+- accessor shims `gdk_event_get_event_type`/`_get_position`/
+  `_get_modifier_state`/`_get_time`/`gdk_key_event_get_keyval` read the
+  compat event structs (safe because no real GdkEvent objects are ever
+  produced — `gtk_get_current_event()` is stubbed)
+- `gtk_menu_popup_at_pointer` compat no longer calls real
+  `gdk_event_get_position()` on compat events; positions are already
+  widget-relative
+
+Call sites converted (all previously dead connects):
+
+- `caja-icon-container` interactive-search popup (delete/key/button/
+  scroll on the GtkWindow popup). The GTK3 modal-grab forwarding of
+  outside presses has no GTK4 equivalent: presses on the popup now only
+  hide it, and `button_press_event()` on the container itself hides a
+  visible search popup — reproducing click-outside dismiss+select.
+  `GtkEntry` "populate-popup" connect removed (signal and popup are
+  both gone in GTK4); the disable/enable popdown callback chain was
+  deleted with it.
+- `fm-list-view` tree_view: motion/enter/leave/button press+release/
+  key press/focus in/popup-menu. Double-click activation now keys off
+  `event->n_press >= 2` (compat maps GDK_2BUTTON_PRESS onto
+  GDK_BUTTON_PRESS, so the old type check matched every press).
+  Drag-start path still goes through the stubbed
+  `gtk_drag_begin_with_coordinates` (DnD gap, unchanged).
+- `fm-icon-view` icon_container focus_in; `fm-properties-window`
+  name_field focus_out + the three cairo "draw" canvases (pie chart /
+  used / free legends) now paint via the draw->snapshot bridge.
+- `fm-directory-view`/`fm-tree-view` root/unroot -> notify::root
+  dispatchers.
+- `caja-bookmarks-window` list button/key, window delete_event,
+  name/uri focus_out, window key_press (Ctrl+W close accelerator).
+- `caja-places-sidebar` bookmarks tree: popup-menu, button-press,
+  motion, button-release, key-press (all dash variants).
+- `caja-emblem-sidebar` emblem event_box button-press + enter/leave
+  notify (prelight pixbuf swap works again).
+- `caja-navigation-window-pane` notebook button-press/popup-menu,
+  location-entry focus-in; `caja-navigation-window` sidebar
+  size_allocate -> notify::width; `caja-navigation-action` and
+  `caja-window-menus` toolbar proxy middle-click press/release.
+- `caja-application` window delete_event -> close-request
+  (`caja_window_close()` still does the real teardown);
+  `caja-property-browser`, `caja-progress-info`,
+  `caja-file-management-properties`, `caja-mime-actions`,
+  `caja-autorun` (combo Enter=OK), `caja-spatial-window`
+  location-button press, `caja-pathbar` button press/release,
+  `caja-location-bar` label press + style_set -> direct call +
+  notify::scale-factor, `caja-location-entry` event_after ->
+  capture-phase key controller, `caja-zoom-control` style_set ->
+  notify::scale-factor, `test/test.c` delete_event.
+
+Verified: full `make` clean, `make check` passes under `mate-env.sh`
+(check-eel/check-caja), `src/caja /tmp` runs the full 20s smoke window
+on the host Wayland session with no crash and no new invalid-signal
+warnings — remaining log noise is the known GtkUIManager/GtkAction
+compat layer and the DnD signal gap (drag-data-get/-received/-begin/
+-drop connects still dead by design).
+
+Known limitations of this pass:
+
+- GtkGestureClick "pressed"/"released" are void signals, so legacy
+  gboolean returns from button handlers are dropped (the gesture still
+  consumes the event). Key/motion/scroll/focus returns ARE honoured.
+- GtkTreeView's own GTK4 event controllers also see the same events;
+  ordering vs. the compat bubble-phase controllers is GTK4's, not
+  GTK3's user-handler-first order. Keys the treeview handles natively
+  (arrows, Return) may shadow the legacy handlers — native behaviour
+  is close but not identical (e.g. Shift+Return alternate-activate).
+- `gtk_drag_check_threshold`/`gtk_drag_begin*` remain stubs, so
+  press-drag-move in list/icon views does not start a drag yet.
+- `gdk_window_set_cursor` hand-cursor hover in list view is a no-op.

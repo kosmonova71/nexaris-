@@ -1848,11 +1848,10 @@ fm_tree_view_init (FMTreeView *view)
 
     gtk_widget_show (GTK_WIDGET (view));
 
-    /* GTK4 has no "parent-set" signal on GtkWidget; "root" is emitted
-     * when the widget is added to a rooted hierarchy, which is the
-     * earliest point where create_tree() can run. */
-    g_signal_connect_object (view, "root",
-                             G_CALLBACK (parent_set_callback), view, 0);
+    /* GTK4 has no "parent-set"/"root" signal on GtkWidget; the compat
+     * bridge maps notify::root onto the same callback. */
+    caja_compat_connect_root_notify ((GtkWidget *) view,
+                                     G_CALLBACK (parent_set_callback), view);
 
     view->details->selection_location = NULL;
 

@@ -1197,10 +1197,9 @@ show_dialog:
 
     combo_box = gtk_combo_box_new ();
     caja_autorun_prepare_combo_box (combo_box, x_content_type, FALSE, TRUE, FALSE, autorun_combo_changed, data);
-    g_signal_connect (G_OBJECT (combo_box),
-                      "key-press-event",
-                      G_CALLBACK (combo_box_enter_ok),
-                      dialog);
+    caja_compat_connect_key_press_dash (combo_box,
+                                        G_CALLBACK (combo_box_enter_ok),
+                                        dialog);
 
     gtk_box_pack_start (GTK_BOX (vbox), combo_box, TRUE, TRUE, 0);
 

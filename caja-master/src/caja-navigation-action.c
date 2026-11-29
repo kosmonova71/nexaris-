@@ -255,8 +255,8 @@ connect_proxy (GtkAction *action, GtkWidget *proxy)
         /* Make sure that middle click works. Note that there is some code duplication
          * between here and caja-window-menus.c */
         child = eel_gtk_menu_tool_button_get_button (button);
-        g_signal_connect (child, "button-press-event", G_CALLBACK (proxy_button_press_event_cb), NULL);
-        g_signal_connect (child, "button-release-event", G_CALLBACK (proxy_button_release_event_cb), NULL);
+        caja_compat_connect_button_press_dash (child, G_CALLBACK (proxy_button_press_event_cb), NULL);
+        caja_compat_connect_button_release_dash (child, G_CALLBACK (proxy_button_release_event_cb), NULL);
     }
 
     G_GNUC_BEGIN_IGNORE_DEPRECATIONS;

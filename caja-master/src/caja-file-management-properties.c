@@ -1316,8 +1316,8 @@ caja_file_management_properties_dialog_show (GCallback close_callback, GtkWindow
 
     g_signal_connect (gtk_builder_get_object (builder, "file_management_dialog"), "response",
                       close_callback, NULL);
-    g_signal_connect (gtk_builder_get_object (builder, "file_management_dialog"), "delete_event",
-                      G_CALLBACK (delete_event_callback), close_callback);
+    caja_compat_connect_delete_event ((GtkWidget *) gtk_builder_get_object (builder, "file_management_dialog"),
+                                      G_CALLBACK (delete_event_callback), close_callback);
 
     caja_file_management_properties_dialog_setup (builder, window);
 

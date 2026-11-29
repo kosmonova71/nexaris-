@@ -359,17 +359,17 @@ create_bookmarks_window (CajaBookmarkList *list, CajaWindow *window_source)
         g_signal_connect (bookmark_list_widget, "row_activated",
                           G_CALLBACK (on_row_activated), window_source);
     button_pressed_signal_id =
-        g_signal_connect (bookmark_list_widget, "button_press_event",
-                          G_CALLBACK (on_button_pressed), NULL);
+        (gulong) caja_compat_connect_button_press ((GtkWidget *) bookmark_list_widget,
+                                                   G_CALLBACK (on_button_pressed), NULL);
     key_pressed_signal_id =
-        g_signal_connect (bookmark_list_widget, "key_press_event",
-                          G_CALLBACK (on_key_pressed), NULL);
+        (gulong) caja_compat_connect_key_press ((GtkWidget *) bookmark_list_widget,
+                                                G_CALLBACK (on_key_pressed), NULL);
     selection_changed_id =
         g_signal_connect (bookmark_selection, "changed",
                           G_CALLBACK (on_selection_changed), NULL);
 
-    g_signal_connect (window, "delete_event",
-                      G_CALLBACK (on_window_delete_event), NULL);
+    caja_compat_connect_delete_event (window,
+                                      G_CALLBACK (on_window_delete_event), NULL);
     g_signal_connect (window, "hide",
                       G_CALLBACK (on_window_hide_event), NULL);
     g_signal_connect (window, "destroy",
@@ -381,8 +381,8 @@ create_bookmarks_window (CajaBookmarkList *list, CajaWindow *window_source)
         g_signal_connect (name_field, "changed",
                           G_CALLBACK (on_name_field_changed), NULL);
 
-    g_signal_connect (name_field, "focus_out_event",
-                      G_CALLBACK (on_text_field_focus_out_event), NULL);
+    caja_compat_connect_focus_out (name_field,
+                                   G_CALLBACK (on_text_field_focus_out_event), NULL);
     g_signal_connect (name_field, "activate",
                       G_CALLBACK (name_or_uri_field_activate), NULL);
 
@@ -390,8 +390,8 @@ create_bookmarks_window (CajaBookmarkList *list, CajaWindow *window_source)
         g_signal_connect (uri_field, "changed",
                           G_CALLBACK (on_uri_field_changed), NULL);
 
-    g_signal_connect (uri_field, "focus_out_event",
-                      G_CALLBACK (on_text_field_focus_out_event), NULL);
+    caja_compat_connect_focus_out (uri_field,
+                                   G_CALLBACK (on_text_field_focus_out_event), NULL);
     g_signal_connect (uri_field, "activate",
                       G_CALLBACK (name_or_uri_field_activate), NULL);
     g_signal_connect (remove_button, "clicked",
@@ -1097,6 +1097,6 @@ set_up_close_accelerator (GtkWidget *window)
      * here because we have to handle saving geometry before hiding the
      * window.
      */
-    g_signal_connect (window, "key_press_event",
-                      G_CALLBACK (handle_close_accelerator), NULL);
+    caja_compat_connect_key_press (window,
+                                   G_CALLBACK (handle_close_accelerator), NULL);
 }

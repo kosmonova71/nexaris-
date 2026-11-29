@@ -636,8 +636,8 @@ set_name_field (FMPropertiesWindow *window,
 
 			gtk_label_set_mnemonic_widget (GTK_LABEL (window->details->name_label), window->details->name_field);
 
-			g_signal_connect_object (window->details->name_field, "focus_out_event",
-						 G_CALLBACK (name_field_focus_out), window, 0);
+			caja_compat_connect_focus_out (window->details->name_field,
+							  G_CALLBACK (name_field_focus_out), window);
 			g_signal_connect_object (window->details->name_field, "activate",
 						 G_CALLBACK (name_field_activate), window, 0);
 		}
@@ -3209,12 +3209,12 @@ create_pie_widget (FMPropertiesWindow *window)
 	gtk_grid_attach_next_to (grid, fstype_label, capacity_label,
 				 GTK_POS_BOTTOM, 2, 1);
 
-	g_signal_connect (pie_canvas, "draw",
-	                  G_CALLBACK (paint_pie_chart), window);
-	g_signal_connect (used_canvas, "draw",
-	                  G_CALLBACK (paint_used_legend), window);
-	g_signal_connect (free_canvas, "draw",
-	                  G_CALLBACK (paint_free_legend), window);
+	caja_compat_connect_draw (pie_canvas,
+	                          G_CALLBACK (paint_pie_chart), window);
+	caja_compat_connect_draw (used_canvas,
+	                          G_CALLBACK (paint_used_legend), window);
+	caja_compat_connect_draw (free_canvas,
+	                          G_CALLBACK (paint_free_legend), window);
 
 	return GTK_WIDGET (grid);
 

@@ -286,8 +286,10 @@ caja_zoom_control_init (CajaZoomControl *zoom_control)
                       zoom_control);
 
     zoom_control->details->zoom_label = gtk_label_new ("100%");
+    /* GTK4: "style_set" is gone; set_label_size() below covers the
+     * initial sizing and notify::scale-factor covers DPI changes. */
     g_signal_connect (zoom_control->details->zoom_label,
-                      "style_set",
+                      "notify::scale-factor",
                       G_CALLBACK (label_style_set_callback),
                       zoom_control);
     set_label_size (zoom_control);
