@@ -1369,7 +1369,9 @@ panel_addto_dialog_new (PanelWidget *panel_widget)
 	g_signal_connect (factory, "unbind",
 			  G_CALLBACK (panel_addto_list_item_unbind), dialog);
 
-	dialog->list_view = gtk_list_view_new (NULL, GTK_LIST_ITEM_FACTORY (factory));
+	dialog->list_view = gtk_list_view_new (NULL, NULL);
+	gtk_list_view_set_factory (GTK_LIST_VIEW (dialog->list_view),
+				   GTK_LIST_ITEM_FACTORY (factory));
 	g_object_unref (factory);
 
 	gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (sw), dialog->list_view);
