@@ -171,9 +171,46 @@ enum
 #define DEFAULT_VISIBLE_NAME          (N_("Unnamed"))
 #define DEFAULT_WORD_CHARS            ("-A-Za-z0-9,./?%&#:_=+@~")
 
+typedef struct
+{
+	guint n_colors;
+	GdkRGBA *colors;
+} TerminalPalette;
+
+static TerminalPalette *terminal_palette_copy (const TerminalPalette *palette);
+static void terminal_palette_free (TerminalPalette *palette);
+
+GType terminal_palette_get_type (void);
+
+G_DEFINE_BOXED_TYPE (TerminalPalette, terminal_palette,
+                     (GBoxedCopyFunc) terminal_palette_copy,
+                     (GBoxedFreeFunc) terminal_palette_free)
+
+#define TERMINAL_TYPE_PALETTE (terminal_palette_get_type ())
+
+static TerminalPalette *
+terminal_palette_copy (const TerminalPalette *palette)
+{
+	TerminalPalette *copy;
+
+	copy = g_new (TerminalPalette, 1);
+	copy->n_colors = palette->n_colors;
+	copy->colors = g_memdup2 (palette->colors,
+	                          palette->n_colors * sizeof (GdkRGBA));
+
+	return copy;
+}
+
+static void
+terminal_palette_free (TerminalPalette *palette)
+{
+	g_free (palette->colors);
+	g_free (palette);
+}
+
 struct _TerminalProfilePrivate
 {
-	GValueArray *properties;
+	GValue *properties;
 	gboolean *locked;
 
 	GSettings *settings;
@@ -370,7 +407,7 @@ get_prop_value_from_prop_name (TerminalProfile *profile,
 	if (G_UNLIKELY (pspec->param_id == PROP_BACKGROUND_IMAGE))
 		ensure_pixbuf_property (profile, PROP_BACKGROUND_IMAGE_FILE, PROP_BACKGROUND_IMAGE, &priv->background_load_failed);
 
-	return g_value_array_get_nth (priv->properties, pspec->param_id);
+	return &profile->priv->properties[pspec->param_id];
 }
 
 static void
@@ -378,32 +415,21 @@ set_value_from_palette (GValue *ret_value,
                         const GdkRGBA *colors,
                         guint n_colors)
 {
-	GValueArray *array;
-	guint i, max_n_colors;
+	TerminalPalette *palette;
+	guint i, n_colors_total;
 
-	max_n_colors = MAX (n_colors, TERMINAL_PALETTE_SIZE);
-	array = g_value_array_new (max_n_colors);
-	for (i = 0; i < max_n_colors; ++i)
-		g_value_array_append (array, NULL);
+	n_colors_total = MAX (n_colors, TERMINAL_PALETTE_SIZE);
+	palette = g_new0 (TerminalPalette, 1);
+	palette->n_colors = n_colors_total;
+	palette->colors = g_new0 (GdkRGBA, n_colors_total);
 
-	for (i = 0; i < n_colors; ++i)
-	{
-		GValue *value = g_value_array_get_nth (array, i);
-
-		g_value_init (value, GDK_TYPE_RGBA);
-		g_value_set_boxed (value, &colors[i]);
-	}
+	memcpy (palette->colors, colors, n_colors * sizeof (GdkRGBA));
 
 	/* If we haven't enough colours yet, fill up with the default palette */
 	for (i = n_colors; i < TERMINAL_PALETTE_SIZE; ++i)
-	{
-		GValue *value = g_value_array_get_nth (array, i);
+		palette->colors[i] = DEFAULT_PALETTE[i];
 
-		g_value_init (value, GDK_TYPE_RGBA);
-		g_value_set_boxed (value, &DEFAULT_PALETTE[i]);
-	}
-
-	g_value_take_boxed (ret_value, array);
+	g_value_take_boxed (ret_value, palette);
 }
 
 static int
@@ -428,21 +454,19 @@ values_equal (GParamSpec *pspec,
 	if (G_PARAM_SPEC_VALUE_TYPE (pspec) == PANGO_TYPE_FONT_DESCRIPTION)
 		return pango_font_description_equal (g_value_get_boxed (va), g_value_get_boxed (vb));
 
-	if (G_IS_PARAM_SPEC_VALUE_ARRAY (pspec) &&
-	        G_PARAM_SPEC_VALUE_TYPE (G_PARAM_SPEC_VALUE_ARRAY (pspec)->element_spec) == GDK_TYPE_RGBA)
+	if (G_PARAM_SPEC_VALUE_TYPE (pspec) == TERMINAL_TYPE_PALETTE)
 	{
-		GValueArray *ara, *arb;
+		const TerminalPalette *pa, *pb;
 		guint i;
 
-		ara = g_value_get_boxed (va);
-		arb = g_value_get_boxed (vb);
+		pa = g_value_get_boxed (va);
+		pb = g_value_get_boxed (vb);
 
-		if (!ara || !arb || ara->n_values != arb->n_values)
+		if (!pa || !pb || pa->n_colors != pb->n_colors)
 			return FALSE;
 
-		for (i = 0; i < ara->n_values; ++i)
-			if (!rgba_equal (g_value_get_boxed (g_value_array_get_nth (ara, i)),
-			                      g_value_get_boxed (g_value_array_get_nth (arb, i))))
+		for (i = 0; i < pa->n_colors; ++i)
+			if (!rgba_equal (&pa->colors[i], &pb->colors[i]))
 				return FALSE;
 
 		return TRUE;
@@ -464,7 +488,7 @@ ensure_pixbuf_property (TerminalProfile *profile,
 	char *path;
 	GError *error = NULL;
 
-	pixbuf_value = g_value_array_get_nth (priv->properties, pixbuf_prop_id);
+	pixbuf_value = &priv->properties[pixbuf_prop_id];
 
 	pixbuf = g_value_get_object (pixbuf_value);
 	if (pixbuf)
@@ -473,7 +497,7 @@ ensure_pixbuf_property (TerminalProfile *profile,
 	if (*load_failed)
 		return;
 
-	path_value = g_value_array_get_nth (priv->properties, path_prop_id);
+	path_value = &priv->properties[path_prop_id];
 	path_utf8 = g_value_get_string (path_value);
 	if (!path_utf8 || !path_utf8[0])
 		goto failed;
@@ -517,7 +541,7 @@ terminal_profile_reset_property_internal (TerminalProfile *profile,
 		g_value_init (value, G_PARAM_SPEC_VALUE_TYPE (pspec));
 	}
 	else
-		value = g_value_array_get_nth (priv->properties, pspec->param_id);
+		value = &priv->properties[pspec->param_id];
 	g_assert (value != NULL);
 
 	/* A few properties don't have defaults via the param spec; set them explicitly */
@@ -655,8 +679,7 @@ terminal_profile_gsettings_notify_cb (GSettings *settings,
 
 		g_value_set_int (&value, g_settings_get_int(settings, key));
 	}
-	else if (G_IS_PARAM_SPEC_VALUE_ARRAY (pspec) &&
-	         G_PARAM_SPEC_VALUE_TYPE (G_PARAM_SPEC_VALUE_ARRAY (pspec)->element_spec) == GDK_TYPE_RGBA)
+	else if (G_PARAM_SPEC_VALUE_TYPE (pspec) == TERMINAL_TYPE_PALETTE)
 	{
 		char **color_strings;
 		GdkRGBA *colors;
@@ -703,7 +726,7 @@ terminal_profile_gsettings_notify_cb (GSettings *settings,
 	/* Only set the property if the value is different than our current value,
 	 * so we don't go into an infinite loop.
 	 */
-	equal = values_equal (pspec, &value, g_value_array_get_nth (priv->properties, pspec->param_id));
+	equal = values_equal (pspec, &value, &priv->properties[pspec->param_id]);
 #ifdef MATE_ENABLE_DEBUG
 	_TERMINAL_DEBUG_IF (TERMINAL_DEBUG_PROFILE)
 	{
@@ -713,7 +736,7 @@ terminal_profile_gsettings_notify_cb (GSettings *settings,
 			                       "  now: %s\n"
 			                       "  new: %s\n",
 			                       pspec->name,
-			                       g_strdup_value_contents (g_value_array_get_nth (priv->properties, pspec->param_id)),
+			                       g_strdup_value_contents (&priv->properties[pspec->param_id]),
 			                       g_strdup_value_contents (&value));
 	}
 #endif
@@ -756,7 +779,7 @@ terminal_profile_gsettings_changeset_add (TerminalProfile *profile,
 	if (!key)
 		return;
 
-	value = g_value_array_get_nth (priv->properties, pspec->param_id);
+	value = &priv->properties[pspec->param_id];
 
 	_terminal_debug_print (TERMINAL_DEBUG_PROFILE,
 	                       "Adding pspec %s with value %s to the GSettings changeset\n",
@@ -813,33 +836,29 @@ terminal_profile_gsettings_changeset_add (TerminalProfile *profile,
 		g_settings_set_double (changeset, key, g_value_get_double (value));
 	else if (G_IS_PARAM_SPEC_INT (pspec))
 		g_settings_set_int (changeset, key, g_value_get_int (value));
-	else if (G_IS_PARAM_SPEC_VALUE_ARRAY (pspec) &&
-	         G_PARAM_SPEC_VALUE_TYPE (G_PARAM_SPEC_VALUE_ARRAY (pspec)->element_spec) == GDK_TYPE_RGBA)
+	else if (G_PARAM_SPEC_VALUE_TYPE (pspec) == TERMINAL_TYPE_PALETTE)
 	{
-		GValueArray *array;
+		const TerminalPalette *palette;
 		GString *string;
-		guint n_colors, i;
+		guint i;
 
 		/* We need to do this ourselves, because the gtk_color_selection_palette_to_string
 		 * does not carry all the bytes, and xterm's palette is messed up...
 		 */
 
-		array = g_value_get_boxed (value);
-		if (!array)
+		palette = g_value_get_boxed (value);
+		if (!palette)
 			goto cleanup;
 
-		n_colors = array->n_values;
-		string = g_string_sized_new (n_colors * (1 /* # */ + 3 * 4) + n_colors /* : separators and terminating \0 */);
-		for (i = 0; i < n_colors; ++i)
+		string = g_string_sized_new (palette->n_colors * (1 /* # */ + 3 * 4) + palette->n_colors /* : separators and terminating \0 */);
+		for (i = 0; i < palette->n_colors; ++i)
 		{
-			GdkRGBA *color;
+			const GdkRGBA *color;
 
 			if (i > 0)
 				g_string_append_c (string, ':');
 
-			color = g_value_get_boxed (g_value_array_get_nth (array, i));
-			if (!color)
-				continue;
+			color = &palette->colors[i];
 
 			g_string_append_printf (string,
 			                        "#%04X%04X%04X",
@@ -931,9 +950,7 @@ terminal_profile_init (TerminalProfile *profile)
 	priv->gsettings_notification_pspec = NULL;
 	priv->locked = g_new0 (gboolean, LAST_PROP);
 
-	priv->properties = g_value_array_new (LAST_PROP);
-	for (i = 0; i < LAST_PROP; ++i)
-		g_value_array_append (priv->properties, NULL);
+	priv->properties = g_new0 (GValue, LAST_PROP);
 
 	pspecs = g_object_class_list_properties (G_OBJECT_CLASS (TERMINAL_PROFILE_GET_CLASS (profile)), &n_pspecs);
 	for (i = 0; i < n_pspecs; ++i)
@@ -945,7 +962,7 @@ terminal_profile_init (TerminalProfile *profile)
 			continue;
 
 		g_assert (pspec->param_id < LAST_PROP);
-		value = g_value_array_get_nth (priv->properties, pspec->param_id);
+		value = &priv->properties[pspec->param_id];
 		g_value_init (value, pspec->value_type);
 		g_param_value_set_default (pspec, value);
 	}
@@ -980,7 +997,7 @@ terminal_profile_constructor (GType type,
 	profile = TERMINAL_PROFILE (object);
 	priv = profile->priv;
 
-	name = g_value_get_string (g_value_array_get_nth (priv->properties, PROP_NAME));
+	name = g_value_get_string (&priv->properties[PROP_NAME]);
 	g_assert (name != NULL);
 
 	concat = g_strconcat (CONF_PROFILE_PREFIX, name, "/", NULL);
@@ -1038,6 +1055,7 @@ terminal_profile_finalize (GObject *object)
 {
 	TerminalProfile *profile = TERMINAL_PROFILE (object);
 	TerminalProfilePrivate *priv = profile->priv;
+	guint i;
 
 	g_signal_handlers_disconnect_by_func (priv->settings,
 		G_CALLBACK(terminal_profile_gsettings_notify_cb),
@@ -1057,7 +1075,11 @@ terminal_profile_finalize (GObject *object)
 
 	g_free (priv->profile_dir);
 	g_free (priv->locked);
-	g_value_array_free (priv->properties);
+
+	for (i = 0; i < LAST_PROP; ++i)
+		if (G_VALUE_TYPE (&priv->properties[i]) != 0)
+			g_value_unset (&priv->properties[i]);
+	g_free (priv->properties);
 
 	G_OBJECT_CLASS (terminal_profile_parent_class)->finalize (object);
 }
@@ -1087,7 +1109,7 @@ terminal_profile_get_property (GObject *object,
 		break;
 	}
 
-	g_value_copy (g_value_array_get_nth (priv->properties, prop_id), value);
+	g_value_copy (&priv->properties[prop_id], value);
 }
 
 static void
@@ -1106,7 +1128,7 @@ terminal_profile_set_property (GObject *object,
 		return;
 	}
 
-	prop_value = g_value_array_get_nth (priv->properties, prop_id);
+	prop_value = &priv->properties[prop_id];
 
 	/* Preprocessing */
 	switch (prop_id)
@@ -1165,7 +1187,7 @@ terminal_profile_set_property (GObject *object,
 
 	case PROP_BACKGROUND_IMAGE_FILE:
 		/* Clear the cached image */
-		g_value_set_object (g_value_array_get_nth (priv->properties, PROP_BACKGROUND_IMAGE), NULL);
+		g_value_set_object (&priv->properties[PROP_BACKGROUND_IMAGE], NULL);
 		priv->background_load_failed = FALSE;
 		g_object_notify (object, TERMINAL_PROFILE_BACKGROUND_IMAGE);
 		break;
@@ -1292,15 +1314,6 @@ terminal_profile_class_init (TerminalProfileClass *klass)
                          propDefault,\
                          G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | TERMINAL_PROFILE_PSPEC_STATIC))
 
-#define TERMINAL_PROFILE_PROPERTY_VALUE_ARRAY_BOXED(prop, propElementName, propElementType, propGSettings)\
-  TERMINAL_PROFILE_PROPERTY (PROP_##prop,\
-    g_param_spec_value_array (TERMINAL_PROFILE_##prop, NULL, NULL,\
-                              g_param_spec_boxed (propElementName, NULL, NULL,\
-                                                  propElementType, \
-                                                  G_PARAM_READWRITE | TERMINAL_PROFILE_PSPEC_STATIC),\
-                              G_PARAM_READWRITE | TERMINAL_PROFILE_PSPEC_STATIC),\
-    propGSettings)
-
 	TERMINAL_PROFILE_PROPERTY_BOOLEAN (ALLOW_BOLD, DEFAULT_ALLOW_BOLD, KEY_ALLOW_BOLD);
 	TERMINAL_PROFILE_PROPERTY_BOOLEAN (BOLD_COLOR_SAME_AS_FG, DEFAULT_BOLD_COLOR_SAME_AS_FG, KEY_BOLD_COLOR_SAME_AS_FG);
 	TERMINAL_PROFILE_PROPERTY_BOOLEAN (DEFAULT_SHOW_MENUBAR, DEFAULT_DEFAULT_SHOW_MENUBAR, KEY_DEFAULT_SHOW_MENUBAR);
@@ -1350,7 +1363,7 @@ terminal_profile_class_init (TerminalProfileClass *klass)
 	TERMINAL_PROFILE_PROPERTY_STRING (VISIBLE_NAME, _(DEFAULT_VISIBLE_NAME), KEY_VISIBLE_NAME);
 	TERMINAL_PROFILE_PROPERTY_STRING (WORD_CHARS, DEFAULT_WORD_CHARS, KEY_WORD_CHARS);
 
-	TERMINAL_PROFILE_PROPERTY_VALUE_ARRAY_BOXED (PALETTE, "palette-color", GDK_TYPE_RGBA, KEY_PALETTE);
+	TERMINAL_PROFILE_PROPERTY_BOXED (PALETTE, TERMINAL_TYPE_PALETTE, KEY_PALETTE);
 }
 
 /* Semi-Public API */
@@ -1390,7 +1403,8 @@ _terminal_profile_clone (TerminalProfile *base_profile,
 	GObject *base_object = G_OBJECT (base_profile);
 	TerminalProfilePrivate *new_priv;
 	char profile_name[32];
-	GParameter *params;
+	const char **names;
+	GValue *values;
 	GParamSpec **pspecs;
 	guint n_pspecs, i, n_params, profile_num;
 	TerminalProfile *new_profile;
@@ -1407,7 +1421,8 @@ _terminal_profile_clone (TerminalProfile *base_profile,
 	/* Now we have an unused profile name */
 	pspecs = g_object_class_list_properties (G_OBJECT_CLASS (TERMINAL_PROFILE_GET_CLASS (base_profile)), &n_pspecs);
 
-	params = g_newa (GParameter, n_pspecs);
+	names = g_newa (const char *, n_pspecs);
+	values = g_newa (GValue, n_pspecs);
 	n_params = 0;
 
 	for (i = 0; i < n_pspecs; ++i)
@@ -1419,10 +1434,9 @@ _terminal_profile_clone (TerminalProfile *base_profile,
 		        (pspec->flags & G_PARAM_WRITABLE) == 0)
 			continue;
 
-		params[n_params].name = pspec->name;
+		names[n_params] = pspec->name;
 
-		value = &params[n_params].value;
-		G_VALUE_TYPE (value) = 0;
+		value = &values[n_params];
 		g_value_init (value, G_PARAM_SPEC_VALUE_TYPE (pspec));
 
 		if (pspec->name == I_(TERMINAL_PROFILE_NAME))
@@ -1435,12 +1449,12 @@ _terminal_profile_clone (TerminalProfile *base_profile,
 		++n_params;
 	}
 
-	new_profile = g_object_newv (TERMINAL_TYPE_PROFILE, n_params, params);
+	new_profile = (TerminalProfile *) g_object_new_with_properties (TERMINAL_TYPE_PROFILE, n_params, names, values);
 
 	g_object_unref (base_profile);
 
 	for (i = 0; i < n_params; ++i)
-		g_value_unset (&params[i].value);
+		g_value_unset (&values[i]);
 
 	/* Flush the new profile to GSettings */
 	new_priv = new_profile->priv;
@@ -1606,26 +1620,20 @@ terminal_profile_get_palette (TerminalProfile *profile,
                               guint *n_colors)
 {
 	TerminalProfilePrivate *priv;
-	GValueArray *array;
+	const TerminalPalette *palette;
 	guint i, n;
 
 	g_return_val_if_fail (TERMINAL_IS_PROFILE (profile), FALSE);
 	g_return_val_if_fail (colors != NULL && n_colors != NULL, FALSE);
 
 	priv = profile->priv;
-	array = g_value_get_boxed (g_value_array_get_nth (priv->properties, PROP_PALETTE));
-	if (!array)
+	palette = g_value_get_boxed (&priv->properties[PROP_PALETTE]);
+	if (!palette)
 		return FALSE;
 
-	n = MIN (array->n_values, *n_colors);
+	n = MIN (palette->n_colors, *n_colors);
 	for (i = 0; i < n; ++i)
-	{
-		GdkRGBA *color = g_value_get_boxed (g_value_array_get_nth (array, i));
-		if (!color)
-			continue; /* shouldn't happen!! */
-
-		colors[i] = *color;
-	}
+		colors[i] = palette->colors[i];
 
 	*n_colors = n;
 	return TRUE;
@@ -1662,7 +1670,7 @@ terminal_profile_set_palette_builtin (TerminalProfile *profile,
 
 	g_return_if_fail (n < TERMINAL_PALETTE_N_BUILTINS);
 
-	g_value_init (&value, G_TYPE_VALUE_ARRAY);
+	g_value_init (&value, TERMINAL_TYPE_PALETTE);
 	set_value_from_palette (&value, terminal_palettes[n], TERMINAL_PALETTE_SIZE);
 	g_object_set_property (G_OBJECT (profile), TERMINAL_PROFILE_PALETTE, &value);
 	g_value_unset (&value);
@@ -1674,23 +1682,20 @@ terminal_profile_modify_palette_entry (TerminalProfile *profile,
                                        const GdkRGBA   *color)
 {
 	TerminalProfilePrivate *priv = profile->priv;
-	GValueArray *array;
+	TerminalPalette *palette, *new_palette;
 	GValue *value;
-	GdkRGBA *old_color;
 
-	array = g_value_get_boxed (g_value_array_get_nth (priv->properties, PROP_PALETTE));
-	if (!array ||
-	        i >= array->n_values)
-		return FALSE;
+	value = &priv->properties[PROP_PALETTE];
+	palette = g_value_get_boxed (value);
+	if (!palette ||
+	        i >= palette->n_colors ||
+	        rgba_equal (&palette->colors[i], color))
+		return palette != NULL && i < palette->n_colors;
 
-	value = g_value_array_get_nth (array, i);
-	old_color = g_value_get_boxed (value);
-	if (!old_color ||
-	        !rgba_equal (old_color, color))
-	{
-		g_value_set_boxed (value, color);
-		g_object_notify (G_OBJECT (profile), TERMINAL_PROFILE_PALETTE);
-	}
+	new_palette = terminal_palette_copy (palette);
+	new_palette->colors[i] = *color;
+	g_value_take_boxed (value, new_palette);
+	g_object_notify (G_OBJECT (profile), TERMINAL_PROFILE_PALETTE);
 
 	return TRUE;
 }

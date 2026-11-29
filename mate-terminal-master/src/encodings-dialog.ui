@@ -47,7 +47,7 @@
                 <property name="vexpand">True</property>
                 <property name="hscrollbar-policy">never</property>
                 <child>
-                  <object class="GtkTreeView" id="available-treeview"/>
+                  <object class="GtkColumnView" id="available-treeview"/>
                 </child>
               </object>
             </child>
@@ -87,7 +87,7 @@
                 <property name="vexpand">True</property>
                 <property name="hscrollbar-policy">never</property>
                 <child>
-                  <object class="GtkTreeView" id="displayed-treeview"/>
+                  <object class="GtkColumnView" id="displayed-treeview"/>
                 </child>
               </object>
             </child>

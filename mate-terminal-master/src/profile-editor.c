@@ -157,9 +157,9 @@ profile_notify_sensitivity_cb (TerminalProfile *profile,
 		               !terminal_profile_property_locked (profile, TERMINAL_PROFILE_CUSTOM_COMMAND));
 	}
 
-	gtk_widget_hide (profile_editor_get_widget (editor, "darken-background-transparent-or-image-scale-label"));
-	gtk_widget_show (profile_editor_get_widget (editor, "darken-background-transparent-scale-label"));
-	gtk_widget_hide (profile_editor_get_widget (editor, "scroll-background-checkbutton"));
+	gtk_widget_set_visible (profile_editor_get_widget (editor, "darken-background-transparent-or-image-scale-label"), FALSE);
+	gtk_widget_set_visible (profile_editor_get_widget (editor, "darken-background-transparent-scale-label"), TRUE);
+	gtk_widget_set_visible (profile_editor_get_widget (editor, "scroll-background-checkbutton"), FALSE);
 	if (!prop_name || prop_name == I_(TERMINAL_PROFILE_BACKGROUND_TYPE))
 	{
 		gboolean bg_type_locked = terminal_profile_property_locked (profile, TERMINAL_PROFILE_BACKGROUND_TYPE);
@@ -873,7 +873,7 @@ terminal_profile_edit (TerminalProfile *profile,
 	g_object_set_data_full (G_OBJECT (editor), "builder",
 	                        builder, (GDestroyNotify) g_object_unref);
 #ifndef ENABLE_SKEY
-	gtk_widget_hide (profile_editor_get_widget (editor, "use-skey-checkbutton"));
+	gtk_widget_set_visible (profile_editor_get_widget (editor, "use-skey-checkbutton"), FALSE);
 #endif
 	/* Store the dialogue on the profile, so we can acccess it above to check if
 	 * there's already a profile editor for this profile.

@@ -771,7 +771,7 @@ terminal_set_encoding_callback (GSimpleAction *action,
         return;
 
     charset = g_variant_get_string (parameter, NULL);
-    vte_terminal_set_encoding (VTE_TERMINAL (priv->active_screen), charset, NULL);
+    g_object_set (priv->active_screen, "encoding", charset, NULL);
 }
 
 static void
@@ -2452,10 +2452,7 @@ terminal_window_init (TerminalWindow *window)
     }
 #endif
 
-    GtkStyleContext *context;
-
-    context = gtk_widget_get_style_context (GTK_WIDGET (window));
-    gtk_style_context_add_class (context, "mate-terminal");
+    gtk_widget_add_css_class (GTK_WIDGET (window), "mate-terminal");
 
     gtk_window_set_title (GTK_WINDOW (window), _("Terminal"));
 
@@ -3789,8 +3786,9 @@ terminal_window_update_geometry (TerminalWindow *window)
                            grid_width, grid_height, char_width, char_height,
                            char_width * grid_width, char_height * grid_height);
 
-    gtk_style_context_get_padding (gtk_widget_get_style_context (widget),
-                                   &padding);
+    /* GTK4 widgets have no style-context padding; margins are
+     * per-widget and don't apply here. */
+    memset (&padding, 0, sizeof (padding));
 
     _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY, "padding = %dx%d px\n",
                            padding.left + padding.right,

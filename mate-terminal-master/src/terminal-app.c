@@ -498,7 +498,7 @@ profile_combo_box_new (TerminalApp *app)
 	g_signal_connect (app, "profile-list-changed",
 	                  G_CALLBACK (profile_combo_box_refill), combo);
 
-	gtk_widget_show (combo);
+	gtk_widget_set_visible (combo, TRUE);
 	return combo;
 }
 

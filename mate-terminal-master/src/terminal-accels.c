@@ -278,12 +278,203 @@ static KeyEntryList all_entries[] =
 	{ help_entries, G_N_ELEMENTS (help_entries), N_("Help") }
 };
 
+/* Item type stored in the keybinding editor's GListStore: one row per
+ * section header (entry == NULL) or per keybinding. */
+
+typedef struct
+{
+	GObject parent_instance;
+
+	char *action;
+	char *key_label;
+	gboolean key_sensitive;
+	gboolean key_visible;
+	KeyEntry *entry;
+	int section;
+} AccelItem;
+
+typedef struct
+{
+	GObjectClass parent_class;
+} AccelItemClass;
+
+GType accel_item_get_type (void);
+#define ACCEL_TYPE_ITEM (accel_item_get_type ())
+#define ACCEL_ITEM(o)   (G_TYPE_CHECK_INSTANCE_CAST ((o), ACCEL_TYPE_ITEM, AccelItem))
+
+G_DEFINE_TYPE (AccelItem, accel_item, G_TYPE_OBJECT)
+
 enum
 {
-    ACTION_COLUMN,
-    KEYVAL_COLUMN,
-    N_COLUMNS
+	ACCEL_ITEM_PROP_0,
+	ACCEL_ITEM_PROP_ACTION,
+	ACCEL_ITEM_PROP_KEY_LABEL,
+	ACCEL_ITEM_PROP_KEY_SENSITIVE,
+	ACCEL_ITEM_PROP_KEY_VISIBLE,
+	ACCEL_ITEM_PROP_LAST
 };
+
+static char *
+binding_display_name (guint            keyval,
+                      GdkModifierType  mask);
+
+static void
+accel_item_set_property (GObject      *object,
+                         guint         prop_id,
+                         const GValue *value,
+                         GParamSpec   *pspec)
+{
+	AccelItem *item = ACCEL_ITEM (object);
+
+	switch (prop_id)
+	{
+	case ACCEL_ITEM_PROP_ACTION:
+		g_free (item->action);
+		item->action = g_value_dup_string (value);
+		break;
+	case ACCEL_ITEM_PROP_KEY_LABEL:
+		g_free (item->key_label);
+		item->key_label = g_value_dup_string (value);
+		break;
+	case ACCEL_ITEM_PROP_KEY_SENSITIVE:
+		item->key_sensitive = g_value_get_boolean (value);
+		break;
+	case ACCEL_ITEM_PROP_KEY_VISIBLE:
+		item->key_visible = g_value_get_boolean (value);
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+accel_item_get_property (GObject    *object,
+                         guint       prop_id,
+                         GValue     *value,
+                         GParamSpec *pspec)
+{
+	AccelItem *item = ACCEL_ITEM (object);
+
+	switch (prop_id)
+	{
+	case ACCEL_ITEM_PROP_ACTION:
+		g_value_set_string (value, item->action);
+		break;
+	case ACCEL_ITEM_PROP_KEY_LABEL:
+		g_value_set_string (value, item->key_label);
+		break;
+	case ACCEL_ITEM_PROP_KEY_SENSITIVE:
+		g_value_set_boolean (value, item->key_sensitive);
+		break;
+	case ACCEL_ITEM_PROP_KEY_VISIBLE:
+		g_value_set_boolean (value, item->key_visible);
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+accel_item_finalize (GObject *object)
+{
+	AccelItem *item = ACCEL_ITEM (object);
+
+	g_free (item->action);
+	g_free (item->key_label);
+
+	G_OBJECT_CLASS (accel_item_parent_class)->finalize (object);
+}
+
+static void
+accel_item_class_init (AccelItemClass *klass)
+{
+	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+	object_class->set_property = accel_item_set_property;
+	object_class->get_property = accel_item_get_property;
+	object_class->finalize = accel_item_finalize;
+
+	g_object_class_install_property (object_class,
+	                                 ACCEL_ITEM_PROP_ACTION,
+	                                 g_param_spec_string ("action", NULL, NULL,
+	                                                      NULL,
+	                                                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+	g_object_class_install_property (object_class,
+	                                 ACCEL_ITEM_PROP_KEY_LABEL,
+	                                 g_param_spec_string ("key-label", NULL, NULL,
+	                                                      NULL,
+	                                                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+	g_object_class_install_property (object_class,
+	                                 ACCEL_ITEM_PROP_KEY_SENSITIVE,
+	                                 g_param_spec_boolean ("key-sensitive", NULL, NULL,
+	                                                       FALSE,
+	                                                       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+	g_object_class_install_property (object_class,
+	                                 ACCEL_ITEM_PROP_KEY_VISIBLE,
+	                                 g_param_spec_boolean ("key-visible", NULL, NULL,
+	                                                       TRUE,
+	                                                       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+}
+
+static void
+accel_item_init (AccelItem *item)
+{
+}
+
+static char *
+accel_key_label (KeyEntry *entry,
+                 gboolean *sensitive)
+{
+	if (entry == NULL)
+	{
+		*sensitive = FALSE;
+		return g_strdup ("");
+	}
+
+	*sensitive = entry->writable;
+	return binding_display_name (entry->keyval, entry->mask);
+}
+
+static AccelItem *
+accel_item_new (int section, KeyEntry *entry, const char *action)
+{
+	AccelItem *item;
+
+	item = g_object_new (ACCEL_TYPE_ITEM,
+	                     "action", action,
+	                     NULL);
+	item->section = section;
+	item->entry = entry;
+	item->key_label = accel_key_label (entry, &item->key_sensitive);
+	item->key_visible = entry != NULL;
+
+	return item;
+}
+
+static void
+accel_item_update (AccelItem *item)
+{
+	char *label;
+	gboolean sensitive;
+
+	label = accel_key_label (item->entry, &sensitive);
+	if (g_strcmp0 (item->key_label, label) != 0)
+	{
+		g_free (item->key_label);
+		item->key_label = label;
+		g_object_notify (G_OBJECT (item), "key-label");
+	}
+	else
+		g_free (label);
+
+	if (item->key_sensitive != sensitive)
+	{
+		item->key_sensitive = sensitive;
+		g_object_notify (G_OBJECT (item), "key-sensitive");
+	}
+}
 
 static void keys_change_notify (GSettings *settings,
                                 const gchar *key,
@@ -297,13 +488,34 @@ static gboolean binding_from_value  (GVariant        *value,
                                      guint           *accelerator_key,
                                      GdkModifierType *accelerator_mods);
 
-static gboolean update_model_foreach (GtkTreeModel *model,
-                                      GtkTreePath  *path,
-                                      GtkTreeIter  *iter,
-                                      gpointer      data);
+static void
+update_model_item (GListStore *store,
+                   KeyEntry   *key_entry)
+{
+	guint i, n;
+
+	n = g_list_model_get_n_items (G_LIST_MODEL (store));
+	for (i = 0; i < n; ++i)
+	{
+		AccelItem *item;
+
+		item = g_list_model_get_item (G_LIST_MODEL (store), i);
+		if (item != NULL)
+		{
+			if (ACCEL_ITEM (item)->entry == key_entry)
+			{
+				accel_item_update (ACCEL_ITEM (item));
+				g_object_unref (item);
+				return;
+			}
+			g_object_unref (item);
+		}
+	}
+}
 
 static GtkWidget *edit_keys_dialog = NULL;
-static GtkTreeStore *edit_keys_store = NULL;
+static GListStore *edit_keys_store = NULL;
+static GtkSingleSelection *edit_keys_selection = NULL;
 static GHashTable *gsettings_key_to_entry;
 static GHashTable *action_name_to_entry;
 static GSettings *settings_keybindings;
@@ -460,26 +672,6 @@ terminal_accels_get_tab_switch_accel (guint tab_index)
 	return NULL;
 }
 
-static gboolean
-update_model_foreach (GtkTreeModel *model,
-                      GtkTreePath  *path,
-                      GtkTreeIter  *iter,
-                      gpointer      data)
-{
-	KeyEntry *key_entry = NULL;
-
-	gtk_tree_model_get (model, iter,
-	                    KEYVAL_COLUMN, &key_entry,
-	                    -1);
-
-	if (key_entry == (KeyEntry *) data)
-	{
-		gtk_tree_model_row_changed (model, path, iter);
-		return TRUE;
-	}
-	return FALSE;
-}
-
 static void
 keys_change_notify (GSettings *settings,
                     const gchar *key,
@@ -541,9 +733,9 @@ keys_change_notify (GSettings *settings,
 
 	key_entry->writable = g_settings_is_writable (settings, key);
 
-	/* Keep the editor tree model in sync (it may not exist) */
+	/* Keep the editor model in sync (it may not exist) */
 	if (edit_keys_store)
-		gtk_tree_model_foreach (GTK_TREE_MODEL (edit_keys_store), update_model_foreach, key_entry);
+		update_model_item (edit_keys_store, key_entry);
 
 	g_variant_unref(val);
 }
@@ -588,93 +780,6 @@ binding_from_value (GVariant         *value,
 	return binding_from_string (g_variant_get_string (value,NULL),
 	                            accelerator_key,
 	                            accelerator_mods);
-}
-
-/* We have the same KeyEntry* in both columns;
- * we only have two columns because we want to be able
- * to sort by either one of them.
- */
-
-static void
-accel_set_func (GtkTreeViewColumn *tree_column,
-                GtkCellRenderer   *cell,
-                GtkTreeModel      *model,
-                GtkTreeIter       *iter,
-                gpointer           data)
-{
-	KeyEntry *ke;
-	char *name;
-
-	gtk_tree_model_get (model, iter,
-	                    KEYVAL_COLUMN, &ke,
-	                    -1);
-
-	if (ke == NULL)
-	{
-		/* This is a title row */
-		g_object_set (cell,
-		              "visible", FALSE,
-		              NULL);
-		return;
-	}
-
-	name = binding_display_name (ke->keyval, ke->mask);
-	g_object_set (cell,
-	              "visible", TRUE,
-	              "sensitive", ke->writable,
-	              "text", name,
-	              NULL);
-	g_free (name);
-}
-
-static int
-accel_compare_func (GtkTreeModel *model,
-                    GtkTreeIter  *a,
-                    GtkTreeIter  *b,
-                    gpointer      user_data)
-{
-	KeyEntry *ke_a;
-	KeyEntry *ke_b;
-	char *name_a;
-	char *name_b;
-	int result;
-
-	gtk_tree_model_get (model, a,
-	                    KEYVAL_COLUMN, &ke_a,
-	                    -1);
-	if (ke_a == NULL)
-	{
-		gtk_tree_model_get (model, a,
-		                    ACTION_COLUMN, &name_a,
-		                    -1);
-	}
-	else
-	{
-		name_a = binding_display_name (ke_a->keyval,
-		                               ke_a->mask);
-	}
-
-	gtk_tree_model_get (model, b,
-	                    KEYVAL_COLUMN, &ke_b,
-	                    -1);
-	if (ke_b == NULL)
-	{
-		gtk_tree_model_get (model, b,
-		                    ACTION_COLUMN, &name_b,
-		                    -1);
-	}
-	else
-	{
-		name_b = binding_display_name (ke_b->keyval,
-		                               ke_b->mask);
-	}
-
-	result = g_utf8_collate (name_a, name_b);
-
-	g_free (name_a);
-	g_free (name_b);
-
-	return result;
 }
 
 /* Find another KeyEntry already using the given binding, or NULL. */
@@ -774,6 +879,143 @@ accel_string_from_key_press (guint           keyval,
 	return g_string_free (str, FALSE);
 }
 
+enum
+{
+	ACCEL_SORT_ACTION,
+	ACCEL_SORT_KEY
+};
+
+/* Sort rows by section first so the flattened list keeps the original
+ * menu grouping, then by the requested column within each section. */
+static gint
+accel_item_compare (gconstpointer a,
+                    gconstpointer b,
+                    gpointer      user_data)
+{
+	const AccelItem *ia = a;
+	const AccelItem *ib = b;
+	gboolean by_key = GPOINTER_TO_INT (user_data) == ACCEL_SORT_KEY;
+	const char *sa, *sb;
+
+	if (ia->section != ib->section)
+		return ia->section < ib->section ? -1 : 1;
+
+	/* Section header rows stay at the top of their section */
+	if ((ia->entry == NULL) != (ib->entry == NULL))
+		return ia->entry == NULL ? -1 : 1;
+	if (ia->entry == NULL)
+		return 0;
+
+	sa = by_key ? ia->key_label : ia->action;
+	sb = by_key ? ib->key_label : ib->action;
+
+	return g_utf8_collate (sa ? sa : "", sb ? sb : "");
+}
+
+static void
+accel_binding_free (gpointer data)
+{
+	GBinding *binding = data;
+
+	g_binding_unbind (binding);
+	g_object_unref (binding);
+}
+
+static void
+accel_bind (GObject   *item,
+            const char *item_property,
+            GtkWidget *label,
+            const char *label_property)
+{
+	GBinding *binding;
+
+	binding = g_object_bind_property (item, item_property, label, label_property,
+	                                  G_BINDING_SYNC_CREATE);
+	g_object_set_data_full (G_OBJECT (label), item_property, binding, accel_binding_free);
+}
+
+static void
+accel_label_setup (GtkSignalListItemFactory *factory,
+                   GtkListItem *list_item,
+                   gpointer user_data)
+{
+	GtkWidget *label;
+
+	label = gtk_label_new ("");
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
+	gtk_widget_set_hexpand (label, TRUE);
+
+	gtk_list_item_set_child (list_item, label);
+}
+
+static void
+accel_action_bind (GtkSignalListItemFactory *factory,
+                   GtkListItem *list_item,
+                   gpointer user_data)
+{
+	GtkWidget *label = gtk_list_item_get_child (list_item);
+	GObject *item = gtk_list_item_get_item (list_item);
+
+	accel_bind (item, "action", label, "label");
+}
+
+static void
+accel_action_unbind (GtkSignalListItemFactory *factory,
+                     GtkListItem *list_item,
+                     gpointer user_data)
+{
+	GtkWidget *label = gtk_list_item_get_child (list_item);
+
+	g_object_set_data (G_OBJECT (label), "action", NULL);
+}
+
+static void
+accel_key_bind (GtkSignalListItemFactory *factory,
+                GtkListItem *list_item,
+                gpointer user_data)
+{
+	GtkWidget *label = gtk_list_item_get_child (list_item);
+	GObject *item = gtk_list_item_get_item (list_item);
+
+	accel_bind (item, "key-label", label, "label");
+	accel_bind (item, "key-sensitive", label, "sensitive");
+	accel_bind (item, "key-visible", label, "visible");
+}
+
+static void
+accel_key_unbind (GtkSignalListItemFactory *factory,
+                  GtkListItem *list_item,
+                  gpointer user_data)
+{
+	GtkWidget *label = gtk_list_item_get_child (list_item);
+
+	g_object_set_data (G_OBJECT (label), "key-label", NULL);
+	g_object_set_data (G_OBJECT (label), "key-sensitive", NULL);
+	g_object_set_data (G_OBJECT (label), "key-visible", NULL);
+}
+
+static GtkColumnViewColumn *
+accel_create_column (const char *title,
+                     GtkListItemFactory *factory,
+                     int sort_column)
+{
+	GtkColumnViewColumn *column;
+	GtkCustomSorter *sorter;
+
+	column = gtk_column_view_column_new (title, factory);
+
+	gtk_column_view_column_set_resizable (column, TRUE);
+	gtk_column_view_column_set_expand (column, TRUE);
+
+	sorter = gtk_custom_sorter_new (accel_item_compare,
+	                                GUINT_TO_POINTER (sort_column), NULL);
+	gtk_column_view_column_set_sorter (column, (GtkSorter *) sorter);
+	g_object_unref (sorter);
+
+	return column;
+}
+
 static void
 edit_keys_capture_start (KeyEntry *key_entry)
 {
@@ -797,10 +1039,7 @@ edit_keys_key_pressed_cb (GtkEventControllerKey *controller,
                           GdkModifierType        state,
                           gpointer                user_data)
 {
-	GtkTreeView *view = GTK_TREE_VIEW (user_data);
-	GtkTreeModel *model;
-	GtkTreeSelection *selection;
-	GtkTreeIter iter;
+	GtkWidget *view = user_data;
 	KeyEntry *ke;
 	char *str;
 
@@ -826,24 +1065,21 @@ edit_keys_key_pressed_cb (GtkEventControllerKey *controller,
 
 			if (other != NULL)
 			{
-				GtkWidget *dialog;
+				GtkAlertDialog *dialog;
 				char *name;
 				GtkWindow *parent;
 
 				name = gtk_accelerator_get_label (new_keyval, new_mask);
-				parent = GTK_WINDOW (gtk_widget_get_ancestor (GTK_WIDGET (view),
+				parent = GTK_WINDOW (gtk_widget_get_ancestor (view,
 				                                            GTK_TYPE_WINDOW));
-				dialog = gtk_message_dialog_new (parent,
-				                                  GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
-				                                  GTK_MESSAGE_WARNING,
-				                                  GTK_BUTTONS_OK,
-				                                  _("The shortcut key “%s” is already bound to the “%s” action"),
+				dialog = gtk_alert_dialog_new (_("The shortcut key “%s” is already bound to the “%s” action"),
 				                                  name,
 				                                  other->user_visible_name ? _(other->user_visible_name) : other->gsettings_key);
+				gtk_alert_dialog_set_buttons (GTK_ALERT_DIALOG (dialog),
+				                              (const char * const []) { _("OK"), NULL });
+				gtk_alert_dialog_show (GTK_ALERT_DIALOG (dialog), parent);
+				g_object_unref (dialog);
 				g_free (name);
-
-				g_signal_connect (dialog, "response", G_CALLBACK (gtk_window_destroy), NULL);
-				gtk_window_present (GTK_WINDOW (dialog));
 
 				g_free (str);
 				edit_keys_capture_stop ();
@@ -860,15 +1096,17 @@ edit_keys_key_pressed_cb (GtkEventControllerKey *controller,
 		return TRUE;
 	}
 
-	model = gtk_tree_view_get_model (view);
-	selection = gtk_tree_view_get_selection (view);
+	{
+		GtkSelectionModel *selection;
+		AccelItem *item;
 
-	if (!gtk_tree_selection_get_selected (selection, NULL, &iter))
-		return FALSE;
+		selection = gtk_column_view_get_model (GTK_COLUMN_VIEW (user_data));
+		item = gtk_single_selection_get_selected_item (GTK_SINGLE_SELECTION (selection));
+		ke = item != NULL ? ACCEL_ITEM (item)->entry : NULL;
 
-	gtk_tree_model_get (model, &iter, KEYVAL_COLUMN, &ke, -1);
-	if (ke == NULL)
-		return FALSE;
+		if (ke == NULL)
+			return FALSE;
+	}
 
 	if (keyval == GDK_KEY_Delete || keyval == GDK_KEY_BackSpace ||
 	    keyval == GDK_KEY_KP_Delete)
@@ -896,7 +1134,8 @@ edit_keys_dialog_destroy_cb (GtkWidget *widget,
                              gpointer user_data)
 {
 	edit_keys_dialog = NULL;
-	edit_keys_store = NULL;
+	g_clear_object (&edit_keys_store);
+	g_clear_object (&edit_keys_selection);
 	capture_entry = NULL;
 }
 
@@ -914,29 +1153,16 @@ edit_keys_dialog_response_cb (GtkWidget *editor,
 	gtk_window_destroy (GTK_WINDOW (editor));
 }
 
-#ifdef MATE_ENABLE_DEBUG
-static void
-row_changed (GtkTreeModel *tree_model,
-             GtkTreePath  *path,
-             GtkTreeIter  *iter,
-             gpointer      user_data)
-{
-	_terminal_debug_print (TERMINAL_DEBUG_ACCELS,
-	                       "ROW-CHANGED [%s]\n", gtk_tree_path_to_string (path) /* leak */);
-}
-#endif
-
 void
 terminal_edit_keys_dialog_show (GtkWindow *transient_parent)
 {
 	TerminalApp *app;
 	GtkWidget *dialog, *tree_view, *disable_mnemonics_button, *disable_menu_accel_button;
 	GtkWidget *help_button, *close_button;
-	GtkTreeViewColumn *column;
-	GtkCellRenderer *cell_renderer;
-	GtkTreeStore *tree;
+	GtkColumnViewColumn *action_column, *key_column;
+	GtkListItemFactory *action_factory, *key_factory;
 	GtkEventController *key_controller;
-	guint i;
+	guint i, j;
 
 	if (edit_keys_dialog != NULL)
 		goto done;
@@ -957,24 +1183,30 @@ terminal_edit_keys_dialog_show (GtkWindow *transient_parent)
 	terminal_util_bind_object_property_to_widget (G_OBJECT (app), TERMINAL_APP_ENABLE_MENU_BAR_ACCEL,
 	        disable_menu_accel_button, 0);
 
-	/* Column 1 */
-	cell_renderer = gtk_cell_renderer_text_new ();
-	column = gtk_tree_view_column_new_with_attributes (_("_Action"),
-	         cell_renderer,
-	         "text", ACTION_COLUMN,
-	         NULL);
-	gtk_tree_view_append_column (GTK_TREE_VIEW (tree_view), column);
-	gtk_tree_view_column_set_sort_column_id (column, ACTION_COLUMN);
+	/* Column 1: the action name */
+	action_factory = gtk_signal_list_item_factory_new ();
+	g_signal_connect (action_factory, "setup",
+	                  G_CALLBACK (accel_label_setup), NULL);
+	g_signal_connect (action_factory, "bind",
+	                  G_CALLBACK (accel_action_bind), NULL);
+	g_signal_connect (action_factory, "unbind",
+	                  G_CALLBACK (accel_action_unbind), NULL);
 
-	/* Column 2: the binding, rendered by accel_set_func */
-	cell_renderer = gtk_cell_renderer_text_new ();
+	/* gtk_column_view_column_new() takes ownership of the factory */
+	action_column = accel_create_column (_("_Action"), action_factory, ACCEL_SORT_ACTION);
+	gtk_column_view_append_column (GTK_COLUMN_VIEW (tree_view), action_column);
 
-	column = gtk_tree_view_column_new ();
-	gtk_tree_view_column_set_title (column, _("Shortcut _Key"));
-	gtk_tree_view_column_pack_start (column, cell_renderer, TRUE);
-	gtk_tree_view_column_set_cell_data_func (column, cell_renderer, accel_set_func, NULL, NULL);
-	gtk_tree_view_column_set_sort_column_id (column, KEYVAL_COLUMN);
-	gtk_tree_view_append_column (GTK_TREE_VIEW (tree_view), column);
+	/* Column 2: the binding, bound to the item's key-* properties */
+	key_factory = gtk_signal_list_item_factory_new ();
+	g_signal_connect (key_factory, "setup",
+	                  G_CALLBACK (accel_label_setup), NULL);
+	g_signal_connect (key_factory, "bind",
+	                  G_CALLBACK (accel_key_bind), NULL);
+	g_signal_connect (key_factory, "unbind",
+	                  G_CALLBACK (accel_key_unbind), NULL);
+
+	key_column = accel_create_column (_("Shortcut _Key"), key_factory, ACCEL_SORT_KEY);
+	gtk_column_view_append_column (GTK_COLUMN_VIEW (tree_view), key_column);
 
 	/* Capture/clear keys: Return starts capture, Delete clears */
 	key_controller = gtk_event_controller_key_new ();
@@ -984,45 +1216,39 @@ terminal_edit_keys_dialog_show (GtkWindow *transient_parent)
 
 	/* Add the data */
 
-	tree = edit_keys_store = gtk_tree_store_new (N_COLUMNS, G_TYPE_STRING, G_TYPE_POINTER);
-
-#ifdef MATE_ENABLE_DEBUG
-	_TERMINAL_DEBUG_IF (TERMINAL_DEBUG_ACCELS)
-	g_signal_connect (tree, "row-changed", G_CALLBACK (row_changed), NULL);
-#endif
+	edit_keys_store = g_list_store_new (ACCEL_TYPE_ITEM);
 
 	for (i = 0; i < G_N_ELEMENTS (all_entries); ++i)
 	{
-		GtkTreeIter parent_iter;
-		guint j;
+		AccelItem *header;
 
-		gtk_tree_store_append (tree, &parent_iter, NULL);
-		gtk_tree_store_set (tree, &parent_iter,
-		                    ACTION_COLUMN, _(all_entries[i].user_visible_name),
-		                    -1);
+		header = accel_item_new (i, NULL, _(all_entries[i].user_visible_name));
+		g_list_store_append (edit_keys_store, header);
+		g_object_unref (header);
 
 		for (j = 0; j < all_entries[i].n_elements; ++j)
 		{
 			KeyEntry *key_entry = &(all_entries[i].key_entry[j]);
-			GtkTreeIter iter;
+			AccelItem *item;
 
-			gtk_tree_store_insert_with_values (tree, &iter, &parent_iter, -1,
-			                                   ACTION_COLUMN, _(key_entry->user_visible_name),
-			                                   KEYVAL_COLUMN, key_entry,
-			                                   -1);
+			item = accel_item_new (i, key_entry, _(key_entry->user_visible_name));
+			g_list_store_append (edit_keys_store, item);
+			g_object_unref (item);
 		}
 	}
 
-	gtk_tree_sortable_set_sort_func (GTK_TREE_SORTABLE (tree),
-	                                 KEYVAL_COLUMN, accel_compare_func,
-	                                 NULL, NULL);
-	gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE (tree), ACTION_COLUMN,
-	                                      GTK_SORT_ASCENDING);
+	/* GtkColumnView does not own its selection model; keep a ref
+	 * until the dialog is destroyed. */
+	edit_keys_selection = gtk_single_selection_new (G_LIST_MODEL (edit_keys_store));
+	gtk_single_selection_set_autoselect (edit_keys_selection, TRUE);
+	gtk_single_selection_set_can_unselect (edit_keys_selection, FALSE);
+	gtk_column_view_set_model (GTK_COLUMN_VIEW (tree_view),
+	                           GTK_SELECTION_MODEL (edit_keys_selection));
 
-	gtk_tree_view_set_model (GTK_TREE_VIEW (tree_view), GTK_TREE_MODEL (tree));
-	g_object_unref (tree);
-
-	gtk_tree_view_expand_all (GTK_TREE_VIEW (tree_view));
+	/* Sort by action within each section, like the old tree view did */
+	gtk_column_view_sort_by_column (GTK_COLUMN_VIEW (tree_view), action_column, GTK_SORT_ASCENDING);
+	g_object_unref (action_column);
+	g_object_unref (key_column);
 
 	edit_keys_dialog = dialog;
 	g_signal_connect (dialog, "destroy",

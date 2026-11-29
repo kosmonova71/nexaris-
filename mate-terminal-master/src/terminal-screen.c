@@ -118,8 +118,6 @@ static void terminal_screen_child_exited (VteTerminal *terminal, int status);
 
 static void terminal_screen_window_title_changed      (VteTerminal *vte_terminal,
         TerminalScreen *screen);
-static void terminal_screen_icon_title_changed        (VteTerminal *vte_terminal,
-        TerminalScreen *screen);
 
 static void update_color_scheme                      (TerminalScreen *screen);
 
@@ -341,9 +339,6 @@ terminal_screen_init (TerminalScreen *screen)
 
 	g_signal_connect (screen, "window-title-changed",
 	                  G_CALLBACK (terminal_screen_window_title_changed),
-	                  screen);
-	g_signal_connect (screen, "icon-title-changed",
-	                  G_CALLBACK (terminal_screen_icon_title_changed),
 	                  screen);
 
 	g_signal_connect (terminal_app_get (), "notify::system-font",
@@ -978,8 +973,10 @@ terminal_screen_profile_notify_cb (TerminalProfile *profile,
 		                                 terminal_profile_get_property_enum (profile, TERMINAL_PROFILE_DELETE_BINDING));
 
 	if (!prop_name || prop_name == I_(TERMINAL_PROFILE_ALLOW_BOLD))
-		vte_terminal_set_allow_bold (vte_terminal,
-		                             terminal_profile_get_property_boolean (profile, TERMINAL_PROFILE_ALLOW_BOLD));
+		g_object_set (vte_terminal,
+		              "allow-bold",
+		              terminal_profile_get_property_boolean (profile, TERMINAL_PROFILE_ALLOW_BOLD),
+		              NULL);
 
 	if (!prop_name || prop_name == I_(TERMINAL_PROFILE_CURSOR_BLINK_MODE))
 		vte_terminal_set_cursor_blink_mode (vte_terminal,
@@ -1455,7 +1452,7 @@ static void handle_error_child (TerminalScreen *screen,
 	gtk_box_append (GTK_BOX (terminal_screen_container_get_from_screen (screen)),
 	                info_bar);
 	terminal_info_bar_set_default_response (TERMINAL_INFO_BAR (info_bar), GTK_RESPONSE_CANCEL);
-	gtk_widget_show (info_bar);
+	gtk_widget_set_visible (info_bar, TRUE);
 }
 
 static void term_spawn_callback (GtkWidget *terminal,
@@ -1846,17 +1843,8 @@ terminal_screen_window_title_changed (VteTerminal *vte_terminal,
                                       TerminalScreen *screen)
 {
 	terminal_screen_set_dynamic_title (screen,
-	                                   vte_terminal_get_window_title (vte_terminal),
+	                                   vte_terminal_get_termprop_string (vte_terminal, VTE_TERMPROP_XTERM_TITLE, NULL),
 	                                   FALSE);
-}
-
-static void
-terminal_screen_icon_title_changed (VteTerminal *vte_terminal,
-                                    TerminalScreen *screen)
-{
-	terminal_screen_set_dynamic_icon_title (screen,
-	                                        vte_terminal_get_icon_title (vte_terminal),
-	                                        FALSE);
 }
 
 static void
@@ -1916,7 +1904,7 @@ terminal_screen_child_exited (VteTerminal *terminal, int status)
 		gtk_box_append (GTK_BOX (terminal_screen_container_get_from_screen (screen)),
 		                info_bar);
 		terminal_info_bar_set_default_response (TERMINAL_INFO_BAR (info_bar), RESPONSE_RELAUNCH);
-		gtk_widget_show (info_bar);
+		gtk_widget_set_visible (info_bar, TRUE);
 		break;
 	}
 

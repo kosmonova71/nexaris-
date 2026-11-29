@@ -131,16 +131,150 @@ static const struct
 #endif
 };
 
+/* Item type stored in the dialog's GListStore: carries everything the
+ * two list columns need to display and sort by. */
+
+typedef struct
+{
+	GObject parent_instance;
+
+	char *name;
+	char *charset;
+	TerminalEncoding *encoding;
+} EncodingItem;
+
+typedef struct
+{
+	GObjectClass parent_class;
+} EncodingItemClass;
+
+GType encoding_item_get_type (void);
+#define ENCODING_TYPE_ITEM (encoding_item_get_type ())
+#define ENCODING_ITEM(o)   (G_TYPE_CHECK_INSTANCE_CAST ((o), ENCODING_TYPE_ITEM, EncodingItem))
+
+G_DEFINE_TYPE (EncodingItem, encoding_item, G_TYPE_OBJECT)
+
+enum
+{
+	ENCODING_ITEM_PROP_0,
+	ENCODING_ITEM_PROP_NAME,
+	ENCODING_ITEM_PROP_CHARSET,
+	ENCODING_ITEM_PROP_LAST
+};
+
+static void
+encoding_item_set_property (GObject      *object,
+                            guint         prop_id,
+                            const GValue *value,
+                            GParamSpec   *pspec)
+{
+	EncodingItem *item = ENCODING_ITEM (object);
+
+	switch (prop_id)
+	{
+	case ENCODING_ITEM_PROP_NAME:
+		g_free (item->name);
+		item->name = g_value_dup_string (value);
+		break;
+	case ENCODING_ITEM_PROP_CHARSET:
+		g_free (item->charset);
+		item->charset = g_value_dup_string (value);
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+encoding_item_get_property (GObject    *object,
+                            guint       prop_id,
+                            GValue     *value,
+                            GParamSpec *pspec)
+{
+	EncodingItem *item = ENCODING_ITEM (object);
+
+	switch (prop_id)
+	{
+	case ENCODING_ITEM_PROP_NAME:
+		g_value_set_string (value, item->name);
+		break;
+	case ENCODING_ITEM_PROP_CHARSET:
+		g_value_set_string (value, item->charset);
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+encoding_item_finalize (GObject *object)
+{
+	EncodingItem *item = ENCODING_ITEM (object);
+
+	terminal_encoding_unref (item->encoding);
+	g_free (item->name);
+	g_free (item->charset);
+
+	G_OBJECT_CLASS (encoding_item_parent_class)->finalize (object);
+}
+
+static void
+encoding_item_class_init (EncodingItemClass *klass)
+{
+	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+	object_class->set_property = encoding_item_set_property;
+	object_class->get_property = encoding_item_get_property;
+	object_class->finalize = encoding_item_finalize;
+
+	g_object_class_install_property (object_class,
+	                                 ENCODING_ITEM_PROP_NAME,
+	                                 g_param_spec_string ("name", NULL, NULL,
+	                                                      NULL,
+	                                                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+	g_object_class_install_property (object_class,
+	                                 ENCODING_ITEM_PROP_CHARSET,
+	                                 g_param_spec_string ("charset", NULL, NULL,
+	                                                      NULL,
+	                                                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+}
+
+static void
+encoding_item_init (EncodingItem *item)
+{
+}
+
+static EncodingItem *
+encoding_item_new (TerminalEncoding *encoding)
+{
+	EncodingItem *item;
+
+	item = g_object_new (ENCODING_TYPE_ITEM,
+	                     "name", encoding->name,
+	                     "charset", terminal_encoding_get_charset (encoding),
+	                     NULL);
+	item->encoding = terminal_encoding_ref (encoding);
+
+	return item;
+}
+
+static TerminalEncoding *
+encoding_item_get_encoding (EncodingItem *item)
+{
+	return item->encoding;
+}
+
 typedef struct
 {
 	GtkWidget *dialog;
-	GtkListStore *base_store;
-	GtkTreeView *available_tree_view;
-	GtkTreeSelection *available_selection;
-	GtkTreeModel *available_model;
-	GtkTreeView *active_tree_view;
-	GtkTreeSelection *active_selection;
-	GtkTreeModel *active_model;
+	GListStore *available_store;
+	GListStore *active_store;
+	GtkSelectionModel *available_selection;
+	GtkSelectionModel *active_selection;
+	GtkWidget *available_view;
+	GtkWidget *active_view;
 	GtkWidget *add_button;
 	GtkWidget *remove_button;
 	GtkWidget *help_button;
@@ -332,29 +466,29 @@ help_button_clicked_cb (GtkWidget *button,
 	terminal_util_show_help ("mate-terminal-encoding-add", window);
 }
 
-enum
+static GtkSelectionModel *
+encoding_dialog_get_selection (EncodingDialogData *data,
+                               GtkWidget          *view)
 {
-    COLUMN_NAME,
-    COLUMN_CHARSET,
-    COLUMN_DATA,
-    N_COLUMNS
-};
+	return gtk_column_view_get_model (GTK_COLUMN_VIEW (view));
+}
 
 static void
-selection_changed_cb (GtkTreeSelection *selection,
+selection_changed_cb (GtkSelectionModel *selection,
                       EncodingDialogData *data)
 {
 	GtkWidget *button;
 	gboolean have_selection;
 
-	if (selection == data->available_selection)
+	if (selection == encoding_dialog_get_selection (data, data->available_view))
 		button = data->add_button;
-	else if (selection == data->active_selection)
+	else if (selection == encoding_dialog_get_selection (data, data->active_view))
 		button = data->remove_button;
 	else
 		g_assert_not_reached ();
 
-	have_selection = gtk_tree_selection_get_selected (selection, NULL, NULL);
+	have_selection = gtk_single_selection_get_selected (GTK_SINGLE_SELECTION (selection)) !=
+	                 GTK_INVALID_LIST_POSITION;
 	gtk_widget_set_sensitive (button, have_selection);
 }
 
@@ -362,27 +496,22 @@ static void
 button_clicked_cb (GtkWidget *button,
                    EncodingDialogData *data)
 {
-	GtkTreeSelection *selection;
-	GtkTreeModel *model;
-	GtkTreeIter filter_iter, iter;
+	GtkSelectionModel *selection;
+	EncodingItem *item;
 	TerminalEncoding *encoding;
 
 	if (button == data->add_button)
-		selection = data->available_selection;
+		selection = encoding_dialog_get_selection (data, data->available_view);
 	else if (button == data->remove_button)
-		selection = data->active_selection;
+		selection = encoding_dialog_get_selection (data, data->active_view);
 	else
 		g_assert_not_reached ();
 
-	if (!gtk_tree_selection_get_selected (selection, &model, &filter_iter))
+	item = gtk_single_selection_get_selected_item (GTK_SINGLE_SELECTION (selection));
+	if (item == NULL)
 		return;
 
-	gtk_tree_model_filter_convert_iter_to_child_iter (GTK_TREE_MODEL_FILTER (model),
-	        &iter,
-	        &filter_iter);
-
-	model = GTK_TREE_MODEL (data->base_store);
-	gtk_tree_model_get (model, &iter, COLUMN_DATA, &encoding, -1);
+	encoding = encoding_item_get_encoding (item);
 	g_assert (encoding != NULL);
 
 	if (button == data->add_button)
@@ -392,68 +521,67 @@ button_clicked_cb (GtkWidget *button,
 	else
 		g_assert_not_reached ();
 
-	terminal_encoding_unref (encoding);
-
-	/* We don't need to emit row-changed here, since updating the GSettings pref
+	/* We don't need to update the view here, since updating the GSettings pref
 	 * will update the models.
 	 */
 	update_active_encodings_gsettings ();
 }
 
+typedef struct
+{
+	GListStore *store;
+	gboolean active;
+} EncodingStoreFill;
+
 static void
 liststore_insert_encoding (gpointer key,
                            TerminalEncoding *encoding,
-                           GtkListStore *store)
+                           EncodingStoreFill *fill)
 {
-	GtkTreeIter iter;
+	EncodingItem *item;
 
-	if (!terminal_encoding_is_valid (encoding))
+	if (!terminal_encoding_is_valid (encoding) ||
+	    encoding->is_active != fill->active)
 		return;
 
-	gtk_list_store_insert_with_values (store, &iter, -1,
-	                                   COLUMN_CHARSET, terminal_encoding_get_charset (encoding),
-	                                   COLUMN_NAME, encoding->name,
-	                                   COLUMN_DATA, encoding,
-	                                   -1);
+	item = encoding_item_new (encoding);
+	g_list_store_append (fill->store, item);
+	g_object_unref (item);
 }
 
-static gboolean
-filter_active_encodings (GtkTreeModel *child_model,
-                         GtkTreeIter *child_iter,
-                         gpointer data)
+static GtkSelectionModel *
+encodings_create_selection (GListStore *store,
+                            GtkWidget  *view)
 {
-	TerminalEncoding *encoding;
-	gboolean active = GPOINTER_TO_UINT (data);
-	gboolean visible;
+	GtkSingleSelection *selection;
 
-	gtk_tree_model_get (child_model, child_iter, COLUMN_DATA, &encoding, -1);
-	visible = active ? encoding->is_active : !encoding->is_active;
-	terminal_encoding_unref (encoding);
+	selection = gtk_single_selection_new (G_LIST_MODEL (store));
+	gtk_single_selection_set_autoselect (selection, TRUE);
 
-	return visible;
-}
+	/* GtkColumnView does not own its selection model; the caller
+	 * must keep a reference for the lifetime of the dialog. */
+	gtk_column_view_set_model (GTK_COLUMN_VIEW (view),
+	                           GTK_SELECTION_MODEL (selection));
 
-static GtkTreeModel *
-encodings_create_treemodel (GtkListStore *base_store,
-                            gboolean active)
-{
-	GtkTreeModel *model;
-
-	model = gtk_tree_model_filter_new (GTK_TREE_MODEL (base_store), NULL);
-	gtk_tree_model_filter_set_visible_func (GTK_TREE_MODEL_FILTER (model),
-	                                        filter_active_encodings,
-	                                        GUINT_TO_POINTER (active), NULL);
-
-	return model;
+	return GTK_SELECTION_MODEL (selection);
 }
 
 static void
 encodings_list_changed_cb (TerminalApp *app,
                            EncodingDialogData *data)
 {
-	gtk_list_store_clear (data->base_store);
+	EncodingStoreFill fill;
 
-	g_hash_table_foreach (terminal_app_get_encodings (app), (GHFunc) liststore_insert_encoding, data->base_store);
+	g_list_store_remove_all (data->available_store);
+	g_list_store_remove_all (data->active_store);
+
+	fill.store = data->available_store;
+	fill.active = FALSE;
+	g_hash_table_foreach (terminal_app_get_encodings (app), (GHFunc) liststore_insert_encoding, &fill);
+
+	fill.store = data->active_store;
+	fill.active = TRUE;
+	g_hash_table_foreach (terminal_app_get_encodings (app), (GHFunc) liststore_insert_encoding, &fill);
 }
 
 static void
@@ -463,19 +591,80 @@ encoding_dialog_data_free (EncodingDialogData *data)
 	                                      G_CALLBACK (encodings_list_changed_cb),
 	                                      data);
 
+	g_clear_object (&data->available_store);
+	g_clear_object (&data->active_store);
+	g_clear_object (&data->available_selection);
+	g_clear_object (&data->active_selection);
 	g_free (data);
+}
+
+static void
+encoding_label_setup (GtkSignalListItemFactory *factory,
+                      GtkListItem *list_item,
+                      gpointer user_data)
+{
+	GtkWidget *label;
+
+	label = gtk_label_new ("");
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
+	gtk_widget_set_hexpand (label, TRUE);
+
+	gtk_list_item_set_child (list_item, label);
+}
+
+static void
+encoding_label_bind (GtkSignalListItemFactory *factory,
+                     GtkListItem *list_item,
+                     gpointer user_data)
+{
+	GtkWidget *label = gtk_list_item_get_child (list_item);
+	GObject *item = gtk_list_item_get_item (list_item);
+	const char *property = user_data;
+	char *text = NULL;
+
+	g_object_get (item, property, &text, NULL);
+	gtk_label_set_text (GTK_LABEL (label), text);
+	g_free (text);
+}
+
+static GtkColumnViewColumn *
+encodings_create_column (const char *title,
+                         const char *property)
+{
+	GtkListItemFactory *factory;
+	GtkColumnViewColumn *column;
+	GtkExpression *expression;
+	GtkSorter *sorter;
+
+	factory = gtk_signal_list_item_factory_new ();
+	g_signal_connect (factory, "setup",
+	                  G_CALLBACK (encoding_label_setup), NULL);
+	g_signal_connect (factory, "bind",
+	                  G_CALLBACK (encoding_label_bind), (gpointer) property);
+
+	column = gtk_column_view_column_new (title, factory);
+
+	gtk_column_view_column_set_resizable (column, TRUE);
+	gtk_column_view_column_set_expand (column, TRUE);
+
+	expression = gtk_property_expression_new (ENCODING_TYPE_ITEM, NULL, property);
+	sorter = (GtkSorter *) gtk_string_sorter_new (expression);
+	gtk_column_view_column_set_sorter (column, sorter);
+	gtk_expression_unref (expression);
+	g_object_unref (sorter);
+
+	return column;
 }
 
 void
 terminal_encoding_dialog_show (GtkWindow *transient_parent)
 {
 	TerminalApp *app;
-	GtkCellRenderer *cell_renderer;
-	GtkTreeViewColumn *column;
-	GtkTreeModel *model;
 	EncodingDialogData *data;
-	GtkWidget *grid, *available_label, *displayed_label;
+	GtkWidget *available_label, *displayed_label;
 	GtkWidget *available_scroll, *buttons_box, *displayed_scroll;
+	GtkColumnViewColumn *name_column, *charset_column, *active_name_column;
 
 	if (encoding_dialog)
 	{
@@ -490,11 +679,10 @@ terminal_encoding_dialog_show (GtkWindow *transient_parent)
 	                                      "encodings-dialog", &data->dialog,
 	                                      "add-button", &data->add_button,
 	                                      "remove-button", &data->remove_button,
-	                                      "available-treeview", &data->available_tree_view,
-	                                      "displayed-treeview", &data->active_tree_view,
+	                                      "available-treeview", &data->available_view,
+	                                      "displayed-treeview", &data->active_view,
 	                                      "helpbutton1", &data->help_button,
 	                                      "closebutton1", &data->close_button,
-	                                      "table33", &grid,
 	                                      "available-label", &available_label,
 	                                      "displayed-label", &displayed_label,
 	                                      "scrolledwindow2", &available_scroll,
@@ -505,14 +693,6 @@ terminal_encoding_dialog_show (GtkWindow *transient_parent)
 		g_free (data);
 		return;
 	}
-
-	/* GtkBuilder has no <packing> support in GTK4; attach the grid
-	 * children explicitly (positions from the old .ui packing). */
-	gtk_grid_attach (GTK_GRID (grid), available_label, 0, 0, 1, 1);
-	gtk_grid_attach (GTK_GRID (grid), displayed_label, 2, 0, 1, 1);
-	gtk_grid_attach (GTK_GRID (grid), available_scroll, 0, 1, 1, 1);
-	gtk_grid_attach (GTK_GRID (grid), buttons_box, 1, 1, 1, 1);
-	gtk_grid_attach (GTK_GRID (grid), displayed_scroll, 2, 1, 1, 1);
 
 	g_object_set_data_full (G_OBJECT (data->dialog), "GT::Data", data, (GDestroyNotify) encoding_dialog_data_free);
 
@@ -525,79 +705,45 @@ terminal_encoding_dialog_show (GtkWindow *transient_parent)
 	g_signal_connect (data->remove_button, "clicked",
 	                  G_CALLBACK (button_clicked_cb), data);
 
-	/* Tree view of available encodings */
-	/* Column 1 */
-	cell_renderer = gtk_cell_renderer_text_new ();
-	column = gtk_tree_view_column_new_with_attributes (_("_Description"),
-	         cell_renderer,
-	         "text", COLUMN_NAME,
-	         NULL);
-	gtk_tree_view_append_column (data->available_tree_view, column);
-	gtk_tree_view_column_set_sort_column_id (column, COLUMN_NAME);
+	data->available_store = g_list_store_new (ENCODING_TYPE_ITEM);
+	data->active_store = g_list_store_new (ENCODING_TYPE_ITEM);
 
-	/* Column 2 */
-	cell_renderer = gtk_cell_renderer_text_new ();
-	column = gtk_tree_view_column_new_with_attributes (_("_Encoding"),
-	         cell_renderer,
-	         "text", COLUMN_CHARSET,
-	         NULL);
-	gtk_tree_view_append_column (data->available_tree_view, column);
-	gtk_tree_view_column_set_sort_column_id (column, COLUMN_CHARSET);
+	/* List view of available encodings */
+	name_column = encodings_create_column (_("_Description"), "name");
+	gtk_column_view_append_column (GTK_COLUMN_VIEW (data->available_view), name_column);
 
-	data->available_selection = gtk_tree_view_get_selection (data->available_tree_view);
-	gtk_tree_selection_set_mode (data->available_selection, GTK_SELECTION_BROWSE);
+	charset_column = encodings_create_column (_("_Encoding"), "charset");
+	gtk_column_view_append_column (GTK_COLUMN_VIEW (data->available_view), charset_column);
+	g_object_unref (charset_column);
 
-	g_signal_connect (data->available_selection, "changed",
+	data->available_selection = encodings_create_selection (data->available_store, data->available_view);
+	g_signal_connect (data->available_selection, "selection-changed",
 	                  G_CALLBACK (selection_changed_cb), data);
 
-	/* Tree view of selected encodings */
-	/* Column 1 */
-	cell_renderer = gtk_cell_renderer_text_new ();
-	column = gtk_tree_view_column_new_with_attributes (_("_Description"),
-	         cell_renderer,
-	         "text", COLUMN_NAME,
-	         NULL);
-	gtk_tree_view_append_column (data->active_tree_view, column);
-	gtk_tree_view_column_set_sort_column_id (column, COLUMN_NAME);
+	/* List view of selected encodings */
+	active_name_column = encodings_create_column (_("_Description"), "name");
+	gtk_column_view_append_column (GTK_COLUMN_VIEW (data->active_view), active_name_column);
 
-	/* Column 2 */
-	cell_renderer = gtk_cell_renderer_text_new ();
-	column = gtk_tree_view_column_new_with_attributes (_("_Encoding"),
-	         cell_renderer,
-	         "text", COLUMN_CHARSET,
-	         NULL);
-	gtk_tree_view_append_column (data->active_tree_view, column);
-	gtk_tree_view_column_set_sort_column_id (column, COLUMN_CHARSET);
+	charset_column = encodings_create_column (_("_Encoding"), "charset");
+	gtk_column_view_append_column (GTK_COLUMN_VIEW (data->active_view), charset_column);
+	g_object_unref (charset_column);
 
 	/* Add the data */
 
-	data->active_selection = gtk_tree_view_get_selection (data->active_tree_view);
-	gtk_tree_selection_set_mode (data->active_selection, GTK_SELECTION_BROWSE);
-
-	g_signal_connect (data->active_selection, "changed",
+	data->active_selection = encodings_create_selection (data->active_store, data->active_view);
+	g_signal_connect (data->active_selection, "selection-changed",
 	                  G_CALLBACK (selection_changed_cb), data);
-
-	data->base_store = gtk_list_store_new (N_COLUMNS, G_TYPE_STRING, G_TYPE_STRING, TERMINAL_TYPE_ENCODING);
 
 	app = terminal_app_get ();
 	encodings_list_changed_cb (app, data);
 	g_signal_connect (app, "encoding-list-changed",
 	                  G_CALLBACK (encodings_list_changed_cb), data);
 
-	/* Now turn on sorting */
-	gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE (data->base_store),
-	                                      COLUMN_NAME,
-	                                      GTK_SORT_ASCENDING);
-
-	model = encodings_create_treemodel (data->base_store, FALSE);
-	gtk_tree_view_set_model (data->available_tree_view, model);
-	g_object_unref (model);
-
-	model = encodings_create_treemodel (data->base_store, TRUE);
-	gtk_tree_view_set_model (data->active_tree_view, model);
-	g_object_unref (model);
-
-	g_object_unref (data->base_store);
+	/* Sort by description, like the old tree view did */
+	gtk_column_view_sort_by_column (GTK_COLUMN_VIEW (data->available_view), name_column, GTK_SORT_ASCENDING);
+	gtk_column_view_sort_by_column (GTK_COLUMN_VIEW (data->active_view), active_name_column, GTK_SORT_ASCENDING);
+	g_object_unref (name_column);
+	g_object_unref (active_name_column);
 
 	g_signal_connect (data->help_button, "clicked",
 	                  G_CALLBACK (help_button_clicked_cb), data->dialog);

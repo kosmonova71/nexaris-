@@ -1104,7 +1104,7 @@ terminal_util_bind_object_property_to_widget (GObject *object,
 	g_assert (g_object_get_data (G_OBJECT (widget), "GT:PCD") == NULL);
 	g_object_set_data_full (G_OBJECT (widget), "GT:PCD", change, (GDestroyNotify) property_change_free);
 
-	if (GTK_IS_TOGGLE_BUTTON (widget))
+	if (GTK_IS_CHECK_BUTTON (widget))
 		signal_name = "notify::active";
 	else if (GTK_IS_SPIN_BUTTON (widget))
 		signal_name = "notify::value";
