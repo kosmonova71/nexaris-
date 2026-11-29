@@ -1163,3 +1163,57 @@ that makes any unguarded X11 include or symbol a compile error.
   mate-panel (layer-shell surfaces), caja all spawn and run ~2 min,
   clean shutdown; only pre-existing noise (a11y.Bus activation,
   systemd1, wayfire layer-shell exclusive-zone warnings).
+
+## Caja — headless cage Wayland smoke test + warning cleanup (this pass)
+
+Ran `caja /tmp` under `cage` on the wlroots headless backend
+(`WLR_BACKENDS=headless WLR_RENDERER=pixman dbus-run-session -- cage --
+caja /tmp`): the window constructs, stays alive for the full 40s
+timeout, and **no longer crashes or emits the previous criticals**.
+Verified gone vs. the earlier runs:
+
+- `gtk_snapshot_append_cairo: bounds != NULL` failures (were ~33/run,
+  from `caja-icon-container`, `eel-canvas`, `eel-labeled-image`,
+  `eel-editable-label`, `eel-background-box`, `caja-desktop-window` —
+  fixed by the earlier icon-container input/snapshot pass).
+- `g_simple_action_set_state: state_type != NULL` (was 11/run —
+  resolved by the stateful-action fix in `caja-ui-manager-gtk4.c`).
+- `gtk_widget_get_next_sibling: GTK_IS_WIDGET` popover-menu crash path.
+- `gtk_widget_unparent` non-widget SIGSEGV.
+- `Gtk-ERROR` from `gtk_builder_new_from_resource` on
+  `caja-file-management-properties.ui` / `caja-bookmarks-window.ui`:
+  GTK3-only `border-width` properties and a `CairoSurface` list-store
+  column aborted the builder; all removed/typed as `gpointer`.
+
+Fixes this pass (commit 2df1e51):
+
+- `gtk_drop_target_async_new()` takes ownership of the passed
+  `GdkContentFormats` (transfer full) — removed the double
+  `gdk_content_formats_unref()` in `caja-dnd.c`, `caja-icon-dnd.c`,
+  `caja-information-panel.c`; added a `gdk_content_formats_ref()` on
+  the shared cached formats in `caja-tree-view-drag-dest.c`.
+- `caja-sidebar-title.c`: `gtk_style_context_get()` style-property
+  queries return NULL under GTK4 — guarded all `*c` dereferences;
+  title font now read from `gtk_widget_get_pango_context()` instead of
+  the removed `GTK_STYLE_PROPERTY_FONT` query.
+
+Remaining log noise (~96 lines per 40s run, all non-fatal dead
+signal/property connects — functionality loss, not crashes):
+
+- GTK3 signal names that don't exist in GTK4 and therefore never
+  connect: `connect-proxy` on every `GtkActionGroup` (~30/run),
+  `button-press-event`/`button-release-event`/`drag-data-get`/
+  `drag-begin` on `GtkToggleButton`/`GtkBox`, `style_set`,
+  `event_after`, `focus-in-event`, `popup-menu`/`button_press_event`
+  on `CajaNotebook`, `delete_event` on `CajaNavigationWindow`,
+  `root`/`unroot`/`changed`/`transitioned` on `MateBG`/views.
+- Removed widget properties: `is_important` on `CajaNavigationAction`/
+  `CajaZoomAction`, `active` on `GtkSpinner`, `screen` on
+  `CajaNavigationWindow`, `image` on `GtkToggleButton`,
+  `stock-size` on `GtkCellRendererPixbuf`, `surface` cell attribute.
+- ~5 floating-object-finalized warnings and a handful of
+  `validate_and_install_class_property` READABLE-without-getter
+  warnings on custom classes.
+- Icon/sidebar `surface` cell-renderer attributes need a real
+  `GIcon`/`GdkPaintable` port; `GtkMenuToolButton`/ui-manager menu-item
+  proxies remain stubbed.
