@@ -1535,9 +1535,12 @@ caja_tree_view_drag_dest_new (GtkTreeView *tree_view)
     /* GTK4: set up a GtkDropTargetAsync accepting all the drop mime
      * types.  GtkDropTargetAsync is used instead of GtkDropTarget
      * because the drop payload is fetched asynchronously. */
+    /* get_drop_formats() returns a shared cached object; the drop
+     * target takes ownership of one reference (transfer full), so hand
+     * it an extra ref to keep the cache valid. */
     dest->details->drop_target =
         GTK_DROP_TARGET_ASYNC (gtk_drop_target_async_new
-                               (get_drop_formats (),
+                               (gdk_content_formats_ref (get_drop_formats ()),
                                 GDK_ACTION_MOVE | GDK_ACTION_COPY |
                                 GDK_ACTION_LINK | GDK_ACTION_ASK));
 

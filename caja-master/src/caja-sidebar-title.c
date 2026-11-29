@@ -231,7 +231,7 @@ caja_sidebar_title_select_text_color (CajaSidebarTitle *sidebar_title,
     GdkRGBA *light_info_color, *dark_info_color;
     GtkStyleContext *style;
     GdkRGBA color;
-    GdkRGBA *c;
+    GdkRGBA *c = NULL;
 
     g_assert (CAJA_IS_SIDEBAR_TITLE (sidebar_title));
     g_return_if_fail (gtk_widget_get_realized (GTK_WIDGET (sidebar_title)));
@@ -269,15 +269,18 @@ caja_sidebar_title_select_text_color (CajaSidebarTitle *sidebar_title,
     gtk_style_context_get (style, GTK_STATE_FLAG_SELECTED,
                            GTK_STYLE_PROPERTY_BACKGROUND_COLOR,
                            &c, NULL);
-    color = *c;
+    if (c != NULL)
+        color = *c;
 
     setup_gc_with_fg (sidebar_title, LABEL_INFO_COLOR_HIGHLIGHT,
                       eel_gdk_rgba_is_dark (&color) ? light_info_color : dark_info_color);
 
+    c = NULL;
     gtk_style_context_get (style, GTK_STATE_FLAG_ACTIVE,
                            GTK_STYLE_PROPERTY_BACKGROUND_COLOR,
                            &c, NULL);
-    color = *c;
+    if (c != NULL)
+        color = *c;
 
     setup_gc_with_fg (sidebar_title, LABEL_INFO_COLOR_ACTIVE,
                       eel_gdk_rgba_is_dark (&color) ? light_info_color : dark_info_color);
@@ -290,10 +293,12 @@ caja_sidebar_title_select_text_color (CajaSidebarTitle *sidebar_title,
         gtk_style_context_get_color (style, &color);
         setup_gc_with_fg (sidebar_title, LABEL_COLOR, &color);
 
+        c = NULL;
         gtk_style_context_get (style, GTK_STATE_FLAG_NORMAL,
                                GTK_STYLE_PROPERTY_BACKGROUND_COLOR,
                                &color, NULL);
-        color = *c;
+        if (c != NULL)
+            color = *c;
 
         setup_gc_with_fg (sidebar_title, LABEL_INFO_COLOR,
                           eel_gdk_rgba_is_dark (&color) ?
@@ -419,6 +424,9 @@ override_title_font (GtkWidget   *widget,
     GtkCssProvider *provider;
     gchar          *tempsize;
 
+    if (font == NULL)
+        return;
+
     provider = gtk_css_provider_new ();
     tempsize = g_strdup (font);
 
@@ -446,8 +454,6 @@ update_title_font (CajaSidebarTitle *sidebar_title)
 {
     int available_width, width;
     int max_fit_font_size, max_style_font_size;
-    GtkStyleContext *context;
-    GtkStateFlags    state;
     GtkAllocation allocation;
     PangoFontDescription *title_font, *tmp_font;
     PangoLayout *layout;
@@ -469,9 +475,12 @@ update_title_font (CajaSidebarTitle *sidebar_title)
         return;
     }
 
-    context = gtk_widget_get_style_context (GTK_WIDGET (sidebar_title));
-    state = gtk_widget_get_state_flags (GTK_WIDGET (sidebar_title));
-    gtk_style_context_get (context, state, GTK_STYLE_PROPERTY_FONT, &title_font, NULL);
+    /* GTK4: gtk_style_context_get() style properties are gone; take the
+     * font from the widget's pango context instead (reflects CSS). */
+    title_font = pango_context_get_font_description
+        (gtk_widget_get_pango_context (GTK_WIDGET (sidebar_title)));
+    if (title_font == NULL)
+        title_font = pango_font_description_new ();
     max_style_font_size = pango_font_description_get_size (title_font) * 1.8 / PANGO_SCALE;
     if (max_style_font_size < MIN_TITLE_FONT_SIZE + 1)
     {
@@ -502,7 +511,8 @@ update_title_font (CajaSidebarTitle *sidebar_title)
     pango_font_description_set_weight (title_font, PANGO_WEIGHT_BOLD);
 
     title_font_str = pango_font_description_to_string (title_font);
-    override_title_font (sidebar_title->details->title_label, title_font_str);
+    if (title_font_str != NULL)
+        override_title_font (sidebar_title->details->title_label, title_font_str);
     g_free (title_font_str);
 
     pango_font_description_free (title_font);

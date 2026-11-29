@@ -1940,12 +1940,13 @@ caja_drag_slot_proxy_init (GtkWidget *widget,
 
     /* GTK4 replacement for gtk_drag_dest_set() + the drag-motion /
      * drag-drop / drag-data-received / drag-leave signal handlers. */
+    /* gtk_drop_target_async_new() takes ownership of @formats
+     * (transfer full); do not unref it here. */
     target = gtk_drop_target_async_new (formats,
                                         GDK_ACTION_MOVE |
                                         GDK_ACTION_COPY |
                                         GDK_ACTION_LINK |
                                         GDK_ACTION_ASK);
-    gdk_content_formats_unref (formats);
 
     gtk_widget_add_controller (widget, GTK_EVENT_CONTROLLER (target));
 

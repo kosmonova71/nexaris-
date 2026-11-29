@@ -2238,10 +2238,11 @@ caja_icon_dnd_init (CajaIconContainer *container)
         formats = gdk_content_formats_builder_free_to_formats (builder);
     }
 
+    /* gtk_drop_target_async_new() takes ownership of @formats
+     * (transfer full); do not unref it here. */
     container->details->dnd_info->drop_target =
         GTK_DROP_TARGET_ASYNC (gtk_drop_target_async_new (formats,
         GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_LINK | GDK_ACTION_ASK));
-    gdk_content_formats_unref (formats);
 
     gtk_widget_add_controller (GTK_WIDGET (container),
         GTK_EVENT_CONTROLLER (container->details->dnd_info->drop_target));

@@ -298,9 +298,10 @@ caja_information_panel_init (CajaInformationPanel *information_panel)
 
         formats = gdk_content_formats_new ((const char **) target_mime_types,
                                            G_N_ELEMENTS (target_mime_types));
+        /* gtk_drop_target_async_new() takes ownership of @formats
+         * (transfer full); do not unref it here. */
         drop_target = gtk_drop_target_async_new (formats,
                 GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_ASK);
-        gdk_content_formats_unref (formats);
         g_signal_connect (drop_target, "drop",
                           G_CALLBACK (caja_information_panel_drop_cb),
                           information_panel);
