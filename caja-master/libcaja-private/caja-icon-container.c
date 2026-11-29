@@ -4574,35 +4574,50 @@ measure (GtkWidget      *widget,
     (void) for_size;
 }
 
-static gboolean
-draw (GtkWidget *widget, cairo_t *cr)
+/* GTK4: GtkWidgetClass.draw was replaced by snapshot().  The canvas
+ * parent paints the (translated) scroll region and items; the widget
+ * background is drawn here first, in untransformed widget coordinates,
+ * matching what the GTK3 draw() vfunc did via eel_background_draw(). */
+static void
+snapshot (GtkWidget   *widget,
+          GtkSnapshot *snapshot)
 {
-    if (!CAJA_ICON_CONTAINER (widget)->details->is_desktop)
+    cairo_t *cr;
+    graphene_rect_t bounds;
+
+    /* bounds must be non-NULL; cover the whole widget. */
+    graphene_rect_init (&bounds, 0, 0,
+                        gtk_widget_get_width (widget),
+                        gtk_widget_get_height (widget));
+    cr = gtk_snapshot_append_cairo (snapshot, &bounds);
+    if (cr != NULL)
     {
-        eel_background_draw (widget, cr);
-    }
-    /*If this is the desktop on wayland, we must draw it from here
-     *Calling eel_background_draw() from caja_desktop_window_class_init()
-     *as we do in x11 gives a black background on wayland
-     *Wayland is always composited but never has a root window
-     *We don't have a root window to draw on
-     *the code used for x11 without compositing somehow fails too
-     *But we can get caja's toplevel window from here and draw on it
-     */
+        if (!CAJA_ICON_CONTAINER (widget)->details->is_desktop)
+        {
+            eel_background_draw (widget, cr);
+        }
+        /*If this is the desktop on wayland, we must draw it from here
+         *Calling eel_background_draw() from caja_desktop_window_class_init()
+         *as we do in x11 gives a black background on wayland
+         *Wayland is always composited but never has a root window
+         *We don't have a root window to draw on
+         *the code used for x11 without compositing somehow fails too
+         *But we can get caja's toplevel window from here and draw on it
+         */
 #ifdef GDK_WINDOWING_X11
-    if  ((!(GDK_IS_X11_DISPLAY (gdk_display_get_default()))) && (CAJA_ICON_CONTAINER (widget)->details->is_desktop))
+        if  ((!(GDK_IS_X11_DISPLAY (gdk_display_get_default()))) && (CAJA_ICON_CONTAINER (widget)->details->is_desktop))
 #else
-    if  (CAJA_ICON_CONTAINER (widget)->details->is_desktop)
+        if  (CAJA_ICON_CONTAINER (widget)->details->is_desktop)
 #endif /* GDK_WINDOWING_X11 */
-    {
-        GtkWidget *toplevel = gtk_widget_get_toplevel(widget);
-        eel_background_draw (toplevel, cr);
+        {
+            GtkWidget *toplevel = gtk_widget_get_toplevel(widget);
+            eel_background_draw (toplevel, cr);
+        }
+
+        cairo_destroy (cr);
     }
 
-    /* GTK4: GtkWidgetClass.draw was replaced by snapshot(); the parent
-     * chain-up is dropped (background is drawn via eel_background_draw
-     * above for non-desktop containers). */
-    return FALSE;
+    GTK_WIDGET_CLASS (caja_icon_container_parent_class)->snapshot (widget, snapshot);
 }
 
 static void
@@ -4685,7 +4700,9 @@ button_press_event (GtkWidget *widget,
     clear_keyboard_focus (container);
     clear_keyboard_rubberband_start (container);
 
-    if (event->type == GDK_2BUTTON_PRESS || event->type == GDK_3BUTTON_PRESS)
+    /* GTK4: compat maps GDK_2/3BUTTON_PRESS onto GDK_BUTTON_PRESS; use
+     * n_press instead so ordinary presses are not swallowed. */
+    if (event->n_press > 1)
     {
         /* We use our own double-click detection. */
         return TRUE;
@@ -6048,36 +6065,33 @@ key_press_event (GtkWidget *widget,
             event->keyval != GDK_KEY_BackSpace &&
             event->keyval != GDK_KEY_Delete)
     {
-        GdkEvent *new_event;
-        GdkWindow *window;
-        char *old_text;
-        const char *new_text;
-        gboolean retval;
+        const gchar *new_text;
+        gchar *old_text;
         gboolean text_modified;
-        gulong popup_menu_id;
+        gunichar ch;
 
         caja_icon_container_ensure_interactive_directory (container);
 
         /* Make a copy of the current text */
         old_text = g_strdup (gtk_entry_get_text (GTK_ENTRY (container->details->search_entry)));
-        new_event = gdk_event_copy ((GdkEvent *) event);
-        window = ((GdkEventKey *) new_event)->window;
-        ((GdkEventKey *) new_event)->window = gtk_widget_get_window (container->details->search_entry);
-        gtk_widget_realize (container->details->search_window);
 
-        popup_menu_id = g_signal_connect (container->details->search_entry,
-                                          "popup_menu", G_CALLBACK (gtk_true), NULL);
+        /* GTK4: gtk_widget_event() is gone, so the key event can no longer
+         * be forwarded to the hidden entry.  Approximate it by appending
+         * the key's Unicode character; dead keys and IM composition are
+         * not reproduced. */
+        ch = gdk_keyval_to_unicode (event->keyval);
+        if (ch != 0)
+        {
+            gchar utf8[6];
+            gchar *entry_text;
 
-        gtk_widget_show (container->details->search_window);
+            g_unichar_to_utf8 (ch, utf8);
+            entry_text = g_strconcat (old_text, utf8, NULL);
 
-        /* Send the event to the window.  If the preedit_changed signal is emitted
-         * during this event, we will set priv->imcontext_changed  */
-        container->details->imcontext_changed = FALSE;
-        retval = gtk_widget_event (container->details->search_entry, new_event);
-        gtk_widget_hide (container->details->search_window);
+            gtk_entry_set_text (GTK_ENTRY (container->details->search_entry), entry_text);
 
-        g_signal_handler_disconnect (container->details->search_entry,
-                                     popup_menu_id);
+            g_free (entry_text);
+        }
 
         /* We check to make sure that the entry tried to handle the text, and that
          * the text has changed. */
@@ -6085,7 +6099,7 @@ key_press_event (GtkWidget *widget,
         text_modified = strcmp (old_text, new_text) != 0;
         g_free (old_text);
         if (container->details->imcontext_changed ||    /* we're in a preedit */
-                (retval && text_modified))                  /* ...or the text was modified */
+                text_modified)                           /* ...or the text was modified */
         {
             if (caja_icon_container_real_start_interactive_search (container, FALSE))
             {
@@ -6098,9 +6112,6 @@ key_press_event (GtkWidget *widget,
                 return FALSE;
             }
         }
-
-        ((GdkEventKey *) new_event)->window = window;
-        gdk_event_free (new_event);
     }
 
     return handled;
@@ -6125,6 +6136,81 @@ popup_menu (GtkWidget *widget)
     }
 
     return TRUE;
+}
+
+/* GTK4: the widget-level *_event vfuncs are gone.  EelCanvas delivers
+ * input that no canvas item consumed through its "event" signal as an
+ * EelCanvasEvent whose x/y are canvas pixel coordinates (the GTK3
+ * window-coordinate convention the handlers below expect).  These
+ * helpers rebuild the compatibility event structs they consume. */
+static void
+canvas_event_to_button (const EelCanvasEvent *event,
+                        GdkEventButton       *button_event)
+{
+    memset (button_event, 0, sizeof (*button_event));
+    button_event->type = event->type;
+    button_event->button = event->button;
+    button_event->n_press = event->n_press;
+    button_event->state = event->state;
+    button_event->x = event->x;
+    button_event->y = event->y;
+    button_event->time = event->time;
+    button_event->time_msec = event->time;
+}
+
+static void
+canvas_event_to_motion (const EelCanvasEvent *event,
+                        GdkEventMotion       *motion_event)
+{
+    memset (motion_event, 0, sizeof (*motion_event));
+    motion_event->type = event->type;
+    motion_event->state = event->state;
+    motion_event->x = event->x;
+    motion_event->y = event->y;
+    motion_event->time = event->time;
+    motion_event->time_msec = event->time;
+}
+
+static void
+canvas_event_to_key (const EelCanvasEvent *event,
+                     GdkEventKey         *key_event)
+{
+    memset (key_event, 0, sizeof (*key_event));
+    key_event->type = event->type;
+    key_event->keyval = event->keyval;
+    key_event->state = event->state;
+    key_event->time = event->time;
+    key_event->time_msec = event->time;
+}
+
+static gboolean
+canvas_event_cb (GtkWidget     *widget,
+                 EelCanvasEvent *event,
+                 gpointer        user_data)
+{
+    GdkEventButton button_event;
+    GdkEventMotion motion_event;
+    GdkEventKey    key_event;
+
+    (void) user_data;
+
+    switch (event->type)
+    {
+    case GDK_BUTTON_PRESS:
+        canvas_event_to_button (event, &button_event);
+        return button_press_event (widget, &button_event);
+    case GDK_BUTTON_RELEASE:
+        canvas_event_to_button (event, &button_event);
+        return button_release_event (widget, &button_event);
+    case GDK_MOTION_NOTIFY:
+        canvas_event_to_motion (event, &motion_event);
+        return motion_notify_event (widget, &motion_event);
+    case GDK_KEY_PRESS:
+        canvas_event_to_key (event, &key_event);
+        return key_press_event (widget, &key_event);
+    default:
+        return FALSE;
+    }
 }
 
 static void
@@ -6566,11 +6652,9 @@ caja_icon_container_class_init (CajaIconContainerClass *class)
     widget_class->size_allocate = size_allocate;
     widget_class->get_request_mode = get_request_mode;
     widget_class->measure = measure;
-    /* GTK4: snapshot must not be NULL or GTK crashes calling it.  Chain
-     * to the EelCanvas parent implementation; the icon drawing itself
-     * still needs a real port (was draw() in GTK3). */
-    widget_class->snapshot = GTK_WIDGET_CLASS
-        (g_type_class_peek_parent (class))->snapshot;
+    /* GTK4: snapshot draws the widget background, then chains to the
+     * EelCanvas snapshot for the scroll region and canvas items. */
+    widget_class->snapshot = snapshot;
     widget_class->realize = realize;
     widget_class->unrealize = unrealize;
     widget_class->css_changed = style_updated;
@@ -6626,22 +6710,25 @@ update_selected (CajaIconContainer *container)
     }
 }
 
-static gboolean
-handle_focus_in_event (GtkWidget *widget, GdkEventFocus *event, gpointer user_data)
+/* GTK4: GtkEventControllerFocus::enter/leave callbacks. */
+static void
+handle_focus_in_event (GtkEventControllerFocus *controller,
+                       gpointer                 user_data)
 {
-    update_selected (CAJA_ICON_CONTAINER (widget));
-
-    return FALSE;
+    update_selected (CAJA_ICON_CONTAINER (gtk_event_controller_get_widget (
+        GTK_EVENT_CONTROLLER (controller))));
 }
 
-static gboolean
-handle_focus_out_event (GtkWidget *widget, GdkEventFocus *event, gpointer user_data)
+static void
+handle_focus_out_event (GtkEventControllerFocus *controller,
+                        gpointer                 user_data)
 {
+    GtkWidget *widget = gtk_event_controller_get_widget (
+        GTK_EVENT_CONTROLLER (controller));
+
     /* End renaming and commit change. */
     end_renaming_mode (CAJA_ICON_CONTAINER (widget), TRUE);
     update_selected (CAJA_ICON_CONTAINER (widget));
-
-    return FALSE;
 }
 
 static void
@@ -6770,10 +6857,24 @@ caja_icon_container_init (CajaIconContainer *container)
     /* when the background changes, we must set up the label text color */
     background = eel_get_widget_background (GTK_WIDGET (container));
 
-    g_signal_connect (container, "focus-in-event",
-                      G_CALLBACK (handle_focus_in_event), NULL);
-    g_signal_connect (container, "focus-out-event",
-                      G_CALLBACK (handle_focus_out_event), NULL);
+    /* GTK4: "focus-in-event"/"focus-out-event" widget signals are gone;
+     * use a GtkEventControllerFocus instead. */
+    {
+        GtkEventController *focus_controller;
+
+        focus_controller = GTK_EVENT_CONTROLLER (gtk_event_controller_focus_new ());
+        g_signal_connect (focus_controller, "enter",
+                          G_CALLBACK (handle_focus_in_event), NULL);
+        g_signal_connect (focus_controller, "leave",
+                          G_CALLBACK (handle_focus_out_event), NULL);
+        gtk_widget_add_controller (GTK_WIDGET (container), focus_controller);
+    }
+
+    /* Input events that no canvas item consumed arrive through the
+     * canvas-level "event" signal (GTK4 replacement for the widget
+     * *_event vfuncs). */
+    g_signal_connect (container, "event",
+                      G_CALLBACK (canvas_event_cb), NULL);
 
     g_signal_connect (container, "notify::scale-factor",
                       G_CALLBACK (handle_scale_factor_changed), NULL);
@@ -6859,7 +6960,10 @@ handle_icon_button_press (CajaIconContainer *container,
 
     details = container->details;
 
-    if (event->type == GDK_2BUTTON_PRESS || event->type == GDK_3BUTTON_PRESS)
+    /* GTK4: there are no GDK_2/3BUTTON_PRESS event types; n_press
+     * carries the click count (compat maps the old types onto
+     * GDK_BUTTON_PRESS, so the old type check would match every press). */
+    if (event->n_press > 1)
     {
         return TRUE;
     }
@@ -6987,11 +7091,12 @@ item_event_callback (EelCanvasItem  *item,
 
             button_event.type = event->type;
             button_event.button = event->button;
+            button_event.n_press = event->n_press;
             button_event.state = event->state;
             button_event.x = event->x;
             button_event.y = event->y;
-            button_event.time = event->gdk_event != NULL ?
-                ((GdkEventButton *) event->gdk_event)->time_msec : 0;
+            button_event.time = event->time;
+            button_event.time_msec = event->time;
 
             if (handle_icon_button_press (container, icon, &button_event))
             {

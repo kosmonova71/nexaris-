@@ -74,6 +74,10 @@
 #include "eel-marshal.h"
 
 static void eel_canvas_request_update (EelCanvas      *canvas);
+static gboolean boolean_handled_accumulator (GSignalInvocationHint *ihint,
+                                             GValue                *return_accu,
+                                             const GValue          *handler_return,
+                                             gpointer               dummy);
 static void group_add                   (EelCanvasGroup *group,
         EelCanvasItem  *item);
 static void group_remove                (EelCanvasGroup *group,
@@ -1789,6 +1793,7 @@ group_remove (EelCanvasGroup *group, EelCanvasItem *item)
 enum
 {
     DRAW_BACKGROUND,
+    EVENT,
     LAST_SIGNAL
 };
 
@@ -2053,6 +2058,16 @@ eel_canvas_class_init (EelCanvasClass *klass)
                       g_cclosure_marshal_VOID__BOXED,
                       G_TYPE_NONE, 1,
                       CAIRO_GOBJECT_TYPE_CONTEXT);
+
+    canvas_signals[EVENT] =
+        g_signal_new ("event",
+                      G_TYPE_FROM_CLASS (klass),
+                      G_SIGNAL_RUN_LAST,
+                      G_STRUCT_OFFSET (EelCanvasClass, event),
+                      boolean_handled_accumulator, NULL,
+                      eel_marshal_BOOLEAN__BOXED,
+                      G_TYPE_BOOLEAN, 1,
+                      EEL_TYPE_CANVAS_EVENT);
 
     /* GtkScrollable properties (GTK4 reads these via g_object_get in
      * gtk_scrollable_get_hadjustment() etc.) */
@@ -2830,6 +2845,7 @@ eel_canvas_pointer_event_init (EelCanvas          *canvas,
     ev->x = x + gtk_adjustment_get_value (hadjustment);
     ev->y = y + gtk_adjustment_get_value (vadjustment);
     ev->state = state;
+    ev->time = gtk_event_controller_get_current_event_time (controller);
     ev->gdk_event = gtk_event_controller_get_current_event (controller);
 }
 
@@ -2845,6 +2861,22 @@ eel_canvas_button_mask_for_button (guint button)
     case 5: return GDK_BUTTON5_MASK;
     default: return 0;
     }
+}
+
+/* GTK4: deliver an input event that no canvas item consumed to the
+ * canvas-level "event" signal.  This replaces the GTK3 widget-level
+ * *_event vfuncs (button_press_event etc.) that subclasses used for
+ * background handling, rubberband selection and keyboard navigation.
+ * The event coordinates are canvas pixel coordinates (the GTK3
+ * window-coordinate convention). */
+static gboolean
+eel_canvas_emit_event_signal (EelCanvas *canvas, EelCanvasEvent *event)
+{
+    gboolean handled = FALSE;
+
+    g_signal_emit (G_OBJECT (canvas), canvas_signals[EVENT], 0,
+                   event, &handled);
+    return handled;
 }
 
 /* Button press handler (GtkGestureClick::pressed) */
@@ -2878,6 +2910,7 @@ eel_canvas_button_pressed (GtkGestureClick *gesture,
     eel_canvas_pointer_event_init (canvas, &ev, GDK_BUTTON_PRESS, x, y,
                                    state, GTK_EVENT_CONTROLLER (gesture));
     ev.button = button;
+    ev.n_press = n_press;
 
     /* Pick the current item as if the button were not pressed, and
      * then process the event (same ordering as the GTK3 version). */
@@ -2888,7 +2921,8 @@ eel_canvas_button_pressed (GtkGestureClick *gesture,
     pick_current_item (canvas, &pick_ev);
 
     canvas->state = (int) state;
-    emit_event (canvas, &ev);
+    if (!emit_event (canvas, &ev))
+        eel_canvas_emit_event_signal (canvas, &ev);
 }
 
 /* Button release handler (GtkGestureClick::released) */
@@ -2917,11 +2951,13 @@ eel_canvas_button_released (GtkGestureClick *gesture,
     eel_canvas_pointer_event_init (canvas, &ev, GDK_BUTTON_RELEASE, x, y,
                                    state, GTK_EVENT_CONTROLLER (gesture));
     ev.button = button;
+    ev.n_press = n_press;
 
     /* Process the event as if the button were pressed, then repick
      * after the button has been released (same ordering as GTK3). */
     canvas->state = (int) state;
-    emit_event (canvas, &ev);
+    if (!emit_event (canvas, &ev))
+        eel_canvas_emit_event_signal (canvas, &ev);
 
     pick_ev = ev;
     pick_ev.state = state & ~mask;
@@ -2951,7 +2987,9 @@ eel_canvas_motion_notify (GtkEventControllerMotion *controller,
 
     canvas->state = (int) state;
     pick_current_item (canvas, &ev);
-    return emit_event (canvas, &ev);
+    if (emit_event (canvas, &ev))
+        return TRUE;
+    return eel_canvas_emit_event_signal (canvas, &ev);
 }
 
 /* Crossing handlers (GtkEventControllerMotion::enter/leave) */
@@ -3010,10 +3048,14 @@ eel_canvas_key_pressed (GtkEventControllerKey *controller,
     ev.type = GDK_KEY_PRESS;
     ev.keyval = keyval;
     ev.state = state;
+    ev.time = gtk_event_controller_get_current_event_time (
+        GTK_EVENT_CONTROLLER (controller));
     ev.gdk_event = gtk_event_controller_get_current_event (
         GTK_EVENT_CONTROLLER (controller));
 
-    return emit_event (canvas, &ev);
+    if (emit_event (canvas, &ev))
+        return TRUE;
+    return eel_canvas_emit_event_signal (canvas, &ev);
 }
 
 static gboolean
@@ -3030,10 +3072,14 @@ eel_canvas_key_released (GtkEventControllerKey *controller,
     ev.type = GDK_KEY_RELEASE;
     ev.keyval = keyval;
     ev.state = state;
+    ev.time = gtk_event_controller_get_current_event_time (
+        GTK_EVENT_CONTROLLER (controller));
     ev.gdk_event = gtk_event_controller_get_current_event (
         GTK_EVENT_CONTROLLER (controller));
 
-    return emit_event (canvas, &ev);
+    if (emit_event (canvas, &ev))
+        return TRUE;
+    return eel_canvas_emit_event_signal (canvas, &ev);
 }
 
 /* Focus handlers (GtkEventControllerFocus) — GTK4 has no GdkEventFocus we
@@ -3205,8 +3251,15 @@ eel_canvas_snapshot (GtkWidget   *widget,
 
     eel_canvas_ensure_items_state (canvas);
 
-    /* NULL bounds = the append covers the whole snapshot clip. */
-    cr = gtk_snapshot_append_cairo (snapshot, NULL);
+    /* bounds must be non-NULL; cover the whole widget. */
+    {
+        graphene_rect_t bounds;
+
+        graphene_rect_init (&bounds, 0, 0,
+                            gtk_widget_get_width (widget),
+                            gtk_widget_get_height (widget));
+        cr = gtk_snapshot_append_cairo (snapshot, &bounds);
+    }
     if (cr == NULL)
         return;
 

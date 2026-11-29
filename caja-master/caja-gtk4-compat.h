@@ -117,6 +117,8 @@ typedef struct {
     GdkDevice   *device;
     GdkDevice   *source_device;
     guint32      time_msec;
+    /* GTK4: GtkGestureClick::n_press replaces GDK_2/3BUTTON_PRESS. */
+    guint        n_press;
 } GdkEventButton;
 
 typedef struct {

@@ -718,17 +718,41 @@ Key infrastructure:
   in `caja-dnd`, `caja-clipboard*`, `caja-icon-dnd`,
   `caja-tree-view-drag-dest`, `caja-information-panel`, `fm-list-view`.
 
+### Icon-container input pass (2026-11-30)
+
+- `eel-canvas`: new canvas-level `"event"` signal (`EelCanvasClass.event`
+  vfunc) emitted for input events no canvas item consumed — the GTK4
+  replacement for the widget `*_event` vfuncs. Pointer/key controller
+  callbacks now route unhandled events there; `EelCanvasEvent` gained
+  `time` and `n_press` fields (GtkGestureClick click count replaces
+  GDK_2/3BUTTON_PRESS).
+- `caja-icon-container`: `canvas_event_cb` dispatches the signal to the
+  GTK3 handlers (button press/release, motion, key press) via synthesized
+  compat event structs; background drawing moved from the dead `draw()`
+  vfunc into a real `snapshot()` vfunc (background first, then the canvas
+  parent paints scroll region + items); focus in/out moved to
+  `GtkEventControllerFocus`; typeahead search approximated by appending
+  the key's Unicode char to the hidden entry (gtk_widget_event is gone —
+  dead keys/IM composition not reproduced).
+- Fixed `gtk_snapshot_append_cairo(bounds=NULL)` criticals in
+  `eel_canvas_snapshot` and the container snapshot.
+- Fixed `GDK_2/3BUTTON_PRESS` compat landmine (they alias
+  GDK_BUTTON_PRESS, so old type checks swallowed every press) — icon
+  button handling now uses `n_press`.
+- Verified: full `make` clean; `caja /tmp` runs 12s+ under headless
+  wayfire with no crash and no append_cairo criticals. Remaining log
+  noise is the known GtkUIManager/GtkAction/GtkMenu stub layer and
+  unrelated widget signal stubs (`style_set`, `event_after`,
+  `enter/leave-notify-event`, `drag-data-get` on GtkBox).
+
 **Major remaining gaps (compile-clean but functionally stubbed):**
 - `GtkUIManager`/`GtkAction`/`GtkMenu` layer is compat stubs — menus,
   toolbars, context menus and action sensitivity have NO runtime
   behavior. Real port to `GMenu`/`GAction`/`GtkPopoverMenu` required.
-- `caja-icon-container.c` event handling and `snapshot` are stubbed —
-  the desktop/icon view will not draw or respond until ported to
-  `GtkEventController*` + canvas snapshot path.
 - Many `*_event`/`button_press_event`/`key_press_event`/`configure_event`
-  vfunc assignments were removed rather than re-implemented (window
-  shortcuts, mouse nav buttons, geometry autosave, icon-container
-  input). Needs `GtkEventController*`/`GtkShortcut` pass.
+  vfunc assignments in other widgets (windows, views, side pane) were
+  removed rather than re-implemented. Needs `GtkEventController*`/
+  `GtkShortcut` pass.
 - XDS direct-save, `_NET_WORKAREA` desktop workarea, X11 atom
   conversion, `gtk_widget_style_get` metrics — stubbed/TODO'd.
 - ATK accessibility removed everywhere (GTK4 `GtkAccessible` port

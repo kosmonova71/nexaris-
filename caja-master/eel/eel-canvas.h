@@ -107,6 +107,14 @@ extern "C" {
         /* Button number for GDK_BUTTON_PRESS/GDK_BUTTON_RELEASE */
         guint button;
 
+        /* Click count (1, 2, 3, ...) for GDK_BUTTON_PRESS/RELEASE.
+         * GTK4 has no GDK_2BUTTON_PRESS/GDK_3BUTTON_PRESS event types;
+         * GtkGestureClick::n_press carries this instead. */
+        guint n_press;
+
+        /* Timestamp in milliseconds for the event */
+        guint32 time;
+
         /* Keyval for GDK_KEY_PRESS/GDK_KEY_RELEASE */
         guint keyval;
 
@@ -502,6 +510,14 @@ extern "C" {
          */
         void (* draw_background) (EelCanvas *canvas,
                                   cairo_t *cr);
+
+        /* Emitted (as the "event" signal) for input events that no canvas
+         * item consumed, so the canvas widget itself (or subclasses such
+         * as CajaIconContainer) can handle background presses, rubberband
+         * selection, keyboard navigation, etc.  x/y are in canvas pixel
+         * coordinates (the GTK3 window-coordinate convention).  The
+         * return value reports whether the event was handled. */
+        gboolean (* event) (EelCanvas *canvas, EelCanvasEvent *event);
 
         /* Private Virtual methods for groping the canvas inside matecomponent */
         void (* request_update) (EelCanvas *canvas);
