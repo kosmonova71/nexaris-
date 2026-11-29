@@ -32,9 +32,6 @@
 #include <gio/gio.h>
 
 #include <gdk/gdk.h>
-#include <gdk/x11/gdkx.h>
-#include <X11/Xlib.h>
-#include <X11/Xatom.h>
 
 #ifdef HAVE_SMCLIENT
 #include "eggsmclient.h"
@@ -434,34 +431,10 @@ get_factory_name_for_display (const char *display_name)
 }
 
 static int
-get_initial_workspace (GdkDisplay *display)
+get_initial_workspace (GdkDisplay *display G_GNUC_UNUSED)
 {
-  int ret = -1;
-  Display *xdisplay;
-  Window root;
-  Atom atom;
-  Atom type;
-  int format;
-  unsigned long nitems, bytes_after;
-  unsigned char *data = NULL;
-
-  if (!GDK_IS_X11_DISPLAY (display))
-    return ret;
-
-  xdisplay = gdk_x11_display_get_xdisplay (display);
-  if (xdisplay == NULL)
-    return ret;
-  root = DefaultRootWindow (xdisplay);
-
-  atom = XInternAtom (xdisplay, "_NET_CURRENT_DESKTOP", False);
-
-  if (XGetWindowProperty (xdisplay, root, atom, 0, 1, False, XA_CARDINAL,
-                          &type, &format, &nitems, &bytes_after, &data) == Success
-      && data != NULL) {
-	  ret = *(int *)data;
-	  XFree (data);
-  }
-  return ret;
+  /* No workspace concept on non-X11 backends. */
+  return -1;
 }
 
 int
@@ -513,7 +486,6 @@ main (int argc, char **argv)
 	                                  &argc, &argv,
 	                                  &error,
 #ifdef HAVE_SMCLIENT
-	                                  gtk_get_option_group (TRUE),
 	                                  egg_sm_client_get_option_group (),
 #endif /* HAVE_SMCLIENT */
 	                                  NULL);

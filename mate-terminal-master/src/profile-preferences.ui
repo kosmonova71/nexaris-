@@ -74,7 +74,7 @@ Author: Wolfgang Ulbrich
         <property name="orientation">vertical</property>
         <property name="spacing">2</property>
         <child>
-          <object class="GtkButtonBox" id="dialog-action_area1">
+          <object class="GtkBox" id="dialog-action_area1">
             <child>
               <object class="GtkButton" id="helpbutton2">
                 <property name="label" translatable="yes">_Help</property>
@@ -145,7 +145,6 @@ Author: Wolfgang Ulbrich
                     <property name="label" translatable="yes">_Use the system fixed width font</property>
                     <property name="halign">start</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -166,8 +165,6 @@ Author: Wolfgang Ulbrich
                         <child>
                           <object class="GtkFontDialogButton" id="font-selector">
                             <property name="focus-on-click">False</property>
-                            <property name="font">Sans 12</property>
-                            <property name="title" translatable="yes">Choose A Terminal Font</property>
                             <property name="use-font">True</property>
                             <property name="use-size">True</property>
                           </object>
@@ -181,7 +178,6 @@ Author: Wolfgang Ulbrich
                     <property name="label" translatable="yes">_Allow bold text</property>
                     <property name="halign">start</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -189,7 +185,6 @@ Author: Wolfgang Ulbrich
                     <property name="label" translatable="yes">Show _menubar by default in new terminals</property>
                     <property name="halign">start</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -197,7 +192,6 @@ Author: Wolfgang Ulbrich
                     <property name="label" translatable="yes">Terminal _bell</property>
                     <property name="halign">start</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -205,7 +199,6 @@ Author: Wolfgang Ulbrich
                     <property name="label" translatable="yes">Copy selected text into _clipboard</property>
                     <property name="halign">start</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -213,7 +206,6 @@ Author: Wolfgang Ulbrich
                     <property name="label" translatable="yes">Highlight _S/Key challenges under mouse pointer</property>
                     <property name="halign">start</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -221,7 +213,6 @@ Author: Wolfgang Ulbrich
                     <property name="label" translatable="yes">Highlight _URLs under mouse pointer</property>
                     <property name="halign">start</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -239,12 +230,6 @@ Author: Wolfgang Ulbrich
                     <child>
                       <object class="GtkDropDown" id="cursor-blink-combobox">
                         <property name="width-request">120</property>
-                        <property name="model">model9</property>
-                        <child>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
                       </object>
                     </child>
                   </object>
@@ -264,12 +249,6 @@ Author: Wolfgang Ulbrich
                     <child>
                       <object class="GtkDropDown" id="cursor-shape-combobox">
                         <property name="width-request">120</property>
-                        <property name="model">model1</property>
-                        <child>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
                       </object>
                     </child>
                   </object>
@@ -298,7 +277,6 @@ Author: Wolfgang Ulbrich
                     <property name="label" translatable="yes">Use custom default terminal si_ze</property>
                     <property name="halign">start</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -422,12 +400,6 @@ Author: Wolfgang Ulbrich
                                 </child>
                                 <child>
                                   <object class="GtkDropDown" id="title-mode-combobox">
-                                    <property name="model">model2</property>
-                                    <child>
-                                      <attributes>
-                                        <attribute name="text">0</attribute>
-                                      </attributes>
-                                    </child>
                                   </object>
                                 </child>
                               </object>
@@ -465,7 +437,6 @@ Author: Wolfgang Ulbrich
                                     <property name="label" translatable="yes">_Run command as a login shell</property>
                                     <property name="halign">start</property>
                                     <property name="use-underline">True</property>
-                                    <property name="draw-indicator">True</property>
                                   </object>
                                 </child>
                                 <child>
@@ -473,7 +444,6 @@ Author: Wolfgang Ulbrich
                                     <property name="label" translatable="yes">Ru_n a custom command instead of my shell</property>
                                     <property name="halign">start</property>
                                     <property name="use-underline">True</property>
-                                    <property name="draw-indicator">True</property>
                                   </object>
                                 </child>
                                 <child>
@@ -515,12 +485,6 @@ Author: Wolfgang Ulbrich
                                     </child>
                                     <child>
                                       <object class="GtkDropDown" id="exit-action-combobox">
-                                        <property name="model">model3</property>
-                                        <child>
-                                          <attributes>
-                                            <attribute name="text">0</attribute>
-                                          </attributes>
-                                        </child>
                                       </object>
                                     </child>
                                   </object>
@@ -571,7 +535,6 @@ Author: Wolfgang Ulbrich
                               <object class="GtkCheckButton" id="use-theme-colors-checkbutton">
                                 <property name="label" translatable="yes">_Use colors from system theme</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
                               </object>
                             </child>
                             <child>
@@ -591,7 +554,6 @@ Author: Wolfgang Ulbrich
                                   <object class="GtkDropDown" id="color-scheme-combobox">
                                     <property name="width-request">120</property>
                                     <property name="valign">start</property>
-                                    <property name="model">model4</property>
                                   </object>
                                 </child>
                               </object>
@@ -616,12 +578,10 @@ Author: Wolfgang Ulbrich
                                     </child>
                                     <child>
                                       <object class="GtkColorDialogButton" id="background-colorpicker">
-                                        <property name="title" translatable="yes">Choose Terminal Background Color</property>
                                       </object>
                                     </child>
                                     <child>
                                       <object class="GtkColorDialogButton" id="foreground-colorpicker">
-                                        <property name="title" translatable="yes">Choose Terminal Text Color</property>
                                       </object>
                                     </child>
                                     <child>
@@ -682,7 +642,6 @@ Author: Wolfgang Ulbrich
                                         <property name="label" translatable="yes">_Same as text color</property>
                                         <property name="use-underline">True</property>
                                         <property name="active">True</property>
-                                        <property name="draw-indicator">True</property>
                                       </object>
                                     </child>
                                     <child>
@@ -690,7 +649,6 @@ Author: Wolfgang Ulbrich
                                         <property name="label" translatable="yes">_Same as text color</property>
                                         <property name="use-underline">True</property>
                                         <property name="active">True</property>
-                                        <property name="draw-indicator">True</property>
                                       </object>
                                     </child>
                                     <child>
@@ -747,13 +705,11 @@ Author: Wolfgang Ulbrich
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-1">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-2">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
@@ -764,79 +720,66 @@ Author: Wolfgang Ulbrich
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-4">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-5">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-6">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-7">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-8">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-16">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-15">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-14">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-13">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-12">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-11">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-10">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkColorDialogButton" id="palette-colorpicker-9">
                                     <property name="tooltip-text">dummy</property>
-                                    <property name="use-alpha">True</property>
                                   </object>
                                 </child>
                                 <child>
@@ -859,12 +802,6 @@ Author: Wolfgang Ulbrich
                             </child>
                             <child>
                               <object class="GtkDropDown" id="palette-combobox">
-                                <property name="model">model5</property>
-                                <child>
-                                  <attributes>
-                                    <attribute name="text">0</attribute>
-                                  </attributes>
-                                </child>
                               </object>
                             </child>
                             <child>
@@ -918,7 +855,6 @@ Author: Wolfgang Ulbrich
                     <property name="label" translatable="yes">_Solid color</property>
                     <property name="use-underline">True</property>
                     <property name="active">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -929,7 +865,6 @@ Author: Wolfgang Ulbrich
                       <object class="GtkCheckButton" id="image-radiobutton">
                         <property name="label" translatable="yes">_Background image</property>
                         <property name="use-underline">True</property>
-                        <property name="draw-indicator">True</property>
                       </object>
                     </child>
                     <child>
@@ -954,7 +889,6 @@ Author: Wolfgang Ulbrich
                                 </child>
                                 <child>
                                   <object class="GtkEntry" id="background-image-filechooser">
-                                    <property name="title" translatable="yes">Select Background Image</property>
                                   </object>
                                 </child>
                               </object>
@@ -963,7 +897,6 @@ Author: Wolfgang Ulbrich
                               <object class="GtkCheckButton" id="scroll-background-checkbutton">
                                 <property name="label" translatable="yes">Background image _scrolls</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
                               </object>
                             </child>
                           </object>
@@ -976,7 +909,6 @@ Author: Wolfgang Ulbrich
                   <object class="GtkCheckButton" id="transparent-radiobutton">
                     <property name="label" translatable="yes">_Transparent background</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -1061,7 +993,6 @@ Author: Wolfgang Ulbrich
                     <property name="halign">start</property>
                     <property name="valign">center</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -1069,7 +1000,6 @@ Author: Wolfgang Ulbrich
                     <property name="label" translatable="yes">Scroll on _keystroke</property>
                     <property name="halign">start</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -1109,7 +1039,6 @@ Author: Wolfgang Ulbrich
                     <property name="valign">center</property>
                     <property name="margin-start">12</property>
                     <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
                 </child>
                 <child>
@@ -1117,12 +1046,6 @@ Author: Wolfgang Ulbrich
                     <property name="valign">center</property>
                     <child>
                       <object class="GtkDropDown" id="scrollbar-position-combobox">
-                        <property name="model">model6</property>
-                        <child>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
                       </object>
                     </child>
                   </object>
@@ -1168,23 +1091,11 @@ Author: Wolfgang Ulbrich
                     <child>
                       <object class="GtkDropDown" id="backspace-binding-combobox">
                         <property name="width-request">120</property>
-                        <property name="model">model7</property>
-                        <child>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
                       </object>
                     </child>
                     <child>
                       <object class="GtkDropDown" id="delete-binding-combobox">
                         <property name="width-request">120</property>
-                        <property name="model">model8</property>
-                        <child>
-                          <attributes>
-                            <attribute name="text">0</attribute>
-                          </attributes>
-                        </child>
                       </object>
                     </child>
                     <child>
@@ -1210,7 +1121,7 @@ Author: Wolfgang Ulbrich
                   </object>
                 </child>
                 <child>
-                  <object class="GtkButtonBox" id="hbuttonbox1">
+                  <object class="GtkBox" id="hbuttonbox1">
                     <child>
                       <object class="GtkButton" id="reset-compat-defaults-button">
                         <property name="label" translatable="yes">_Reset Compatibility Options to Defaults</property>

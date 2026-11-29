@@ -931,6 +931,7 @@ terminal_edit_keys_dialog_show (GtkWindow *transient_parent)
 {
 	TerminalApp *app;
 	GtkWidget *dialog, *tree_view, *disable_mnemonics_button, *disable_menu_accel_button;
+	GtkWidget *help_button, *close_button;
 	GtkTreeViewColumn *column;
 	GtkCellRenderer *cell_renderer;
 	GtkTreeStore *tree;
@@ -945,6 +946,8 @@ terminal_edit_keys_dialog_show (GtkWindow *transient_parent)
 	                                      "disable-mnemonics-checkbutton", &disable_mnemonics_button,
 	                                      "disable-menu-accel-checkbutton", &disable_menu_accel_button,
 	                                      "accelerators-treeview", &tree_view,
+	                                      "button1", &help_button,
+	                                      "close_button1", &close_button,
 	                                      NULL))
 		return;
 
@@ -1024,9 +1027,14 @@ terminal_edit_keys_dialog_show (GtkWindow *transient_parent)
 	edit_keys_dialog = dialog;
 	g_signal_connect (dialog, "destroy",
 	                  G_CALLBACK (edit_keys_dialog_destroy_cb), NULL);
-	g_signal_connect (dialog, "response",
-	                  G_CALLBACK (edit_keys_dialog_response_cb),
-	                  NULL);
+	terminal_util_connect_dialog_button_response (GTK_WINDOW (dialog), help_button,
+	                                              GTK_RESPONSE_HELP,
+	                                              G_CALLBACK (edit_keys_dialog_response_cb), NULL);
+	terminal_util_connect_dialog_button_response (GTK_WINDOW (dialog), close_button,
+	                                              GTK_RESPONSE_CLOSE,
+	                                              G_CALLBACK (edit_keys_dialog_response_cb), NULL);
+	terminal_util_connect_dialog_close_response (GTK_WINDOW (dialog),
+	                                             G_CALLBACK (edit_keys_dialog_response_cb), NULL);
 	gtk_window_set_default_size (GTK_WINDOW (dialog), -1, 350);
 
 done:

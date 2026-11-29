@@ -70,6 +70,15 @@ gboolean terminal_util_load_builder_resource (const char *path,
 
 gboolean terminal_util_dialog_response_on_delete (GtkWindow *widget);
 
+void terminal_util_connect_dialog_button_response (GtkWindow *window,
+                                                   GtkWidget *button,
+                                                   int        response_id,
+                                                   GCallback  callback,
+                                                   gpointer   user_data);
+void terminal_util_connect_dialog_close_response (GtkWindow *window,
+                                                  GCallback  callback,
+                                                  gpointer   user_data);
+
 void terminal_util_key_file_set_string_escape    (GKeyFile *key_file,
         const char *group,
         const char *key,
@@ -102,7 +111,6 @@ void terminal_util_bind_object_property_to_widget (GObject *object,
         GtkWidget *widget,
         PropertyChangeFlags flags);
 
-void terminal_util_x11_clear_demands_attention (GdkSurface *surface);
 
 char *terminal_util_hyperlink_uri_label (const char *str);
 

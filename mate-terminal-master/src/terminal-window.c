@@ -24,9 +24,6 @@
 #include <stdlib.h>
 #include <gtk/gtk.h>
 #include <gdk/gdk.h>
-#ifdef GDK_WINDOWING_X11
-#include <gdk/x11/gdkx.h>
-#endif
 
 
 #include "terminal-accels.h"
@@ -137,14 +134,6 @@ struct _TerminalWindowPrivate
     guint use_default_menubar_visibility : 1;
     guint tabs_menu_visible : 1;
     guint clipboard_has_uris : 1;
-
-    /* Compositing manager integration */
-    guint have_argb_visual : 1;
-
-    /* Used to clear stray "demands attention" flashing on our window when we
-     * unmap and map it to switch to an ARGB visual.
-     */
-    guint clear_demands_attention : 1;
 
     guint disposed : 1;
     guint present_on_insert : 1;
@@ -344,55 +333,6 @@ sync_screen_icon_title (TerminalScreen *screen,
 
 G_DEFINE_TYPE_WITH_PRIVATE (TerminalWindow, terminal_window, GTK_TYPE_WINDOW)
 
-/* Menubar mnemonics & accel settings handling */
-
-static void
-app_setting_notify_cb (TerminalApp *app,
-                       GParamSpec *pspec,
-                       GdkDisplay *display)
-{
-    GtkSettings *settings;
-    const char *prop_name;
-
-    if (pspec)
-        prop_name = pspec->name;
-    else
-        prop_name = NULL;
-
-    settings = gtk_settings_get_for_display (display);
-
-    if (!prop_name || prop_name == I_(TERMINAL_APP_ENABLE_MNEMONICS))
-    {
-        gboolean enable_mnemonics;
-
-        g_object_get (app, TERMINAL_APP_ENABLE_MNEMONICS, &enable_mnemonics, NULL);
-        g_object_set (settings, "gtk-enable-mnemonics", enable_mnemonics, NULL);
-    }
-
-    if (!prop_name || prop_name == I_(TERMINAL_APP_ENABLE_MENU_BAR_ACCEL))
-    {
-        /* const */ char *saved_menubar_accel;
-        gboolean enable_menubar_accel;
-
-        /* FIXME: Once gtk+ bug 507398 is fixed, use that to reset the property instead */
-        /* Now this is a bad hack on so many levels. */
-        saved_menubar_accel = g_object_get_data (G_OBJECT (settings), "GT::gtk-menu-bar-accel");
-        if (!saved_menubar_accel)
-        {
-            g_object_get (settings, "gtk-menu-bar-accel", &saved_menubar_accel, NULL);
-            g_object_set_data_full (G_OBJECT (settings), "GT::gtk-menu-bar-accel",
-                                    saved_menubar_accel, (GDestroyNotify) g_free);
-        }
-
-        g_object_get (app, TERMINAL_APP_ENABLE_MENU_BAR_ACCEL, &enable_menubar_accel, NULL);
-        if (enable_menubar_accel)
-            g_object_set (settings, "gtk-menu-bar-accel", saved_menubar_accel, NULL);
-        else
-            g_object_set (settings, "gtk-menu-bar-accel", NULL, NULL);
-    }
-}
-
-
 /* GTK4 forward declarations */
 static char *terminal_menu_text (const char *text);
 static char *terminal_profile_menu_label (TerminalProfile *profile, int position);
@@ -419,15 +359,7 @@ static void terminal_window_update_tabs_menu_sensitivity (TerminalWindow *window
 static void terminal_window_update_readonly_checkbox (TerminalWindow *window);
 static void update_edit_menu (TerminalWindow *window);
 static void terminal_window_dialog_destroyed_cb (GtkWidget *dialog, gpointer data);
-static gboolean search_dialog_delete_event_cb (GtkWidget *widget, GdkEvent *event, gpointer user_data);
-
-static void
-app_setting_notify_destroy_cb (GdkDisplay *display)
-{
-    g_signal_handlers_disconnect_by_func (terminal_app_get (),
-                                          G_CALLBACK (app_setting_notify_cb),
-                                          display);
-}
+static gboolean search_dialog_close_request_cb (GtkWindow *window, gpointer user_data);
 
 /* utility functions */
 
@@ -600,28 +532,6 @@ terminal_window_XParseGeometry (const char *string,
 	return (mask);
 }
 
-static char *
-escape_underscores (const char *name)
-{
-    GString *escaped_name;
-
-    g_assert (name != NULL);
-
-    /* Who'd use more that 4 underscores in a profile name... */
-    escaped_name = g_string_sized_new (strlen (name) + 4 + 1);
-
-    while (*name)
-    {
-        if (*name == '_')
-            g_string_append (escaped_name, "__");
-        else
-            g_string_append_c (escaped_name, *name);
-        name++;
-    }
-
-    return g_string_free (escaped_name, FALSE);
-}
-
 static int
 find_tab_num_at_pos (GtkNotebook *nb,
                      int x,
@@ -670,7 +580,7 @@ terminal_set_profile_callback (GSimpleAction *action,
 
     index = g_variant_get_int32 (parameter);
     profiles = terminal_app_get_profile_list (terminal_app_get ());
-    profile = (index >= 0 && index < g_list_length (profiles)) ?
+    profile = (index >= 0 && (guint) index < g_list_length (profiles)) ?
               (TerminalProfile *) g_list_nth_data (profiles, index) : NULL;
     g_list_free (profiles);
 
@@ -741,7 +651,7 @@ terminal_window_profile_for_index (TerminalWindow *window,
         return;
 
     profiles = terminal_app_get_profile_list (terminal_app_get ());
-    if (index < g_list_length (profiles))
+    if ((guint) index < g_list_length (profiles))
         *profile_out = (TerminalProfile *) g_list_nth_data (profiles, index);
     g_list_free (profiles);
 }
@@ -850,22 +760,6 @@ terminal_window_screen_update (TerminalWindow *window, GdkDisplay *display)
 }
 
 static void
-file_new_window_profile_callback (GSimpleAction *action,
-                                  GVariant *parameter,
-                                  TerminalWindow *window)
-{
-    file_new_window_callback (action, parameter, window);
-}
-
-static void
-file_new_tab_profile_callback (GSimpleAction *action,
-                               GVariant *parameter,
-                               TerminalWindow *window)
-{
-    file_new_tab_callback (action, parameter, window);
-}
-
-static void
 terminal_set_encoding_callback (GSimpleAction *action,
                                 GVariant *parameter,
                                 TerminalWindow *window)
@@ -886,18 +780,12 @@ terminal_window_rebuild_encoding_menu (TerminalWindow *window)
     TerminalWindowPrivate *priv = window->priv;
     TerminalApp *app;
     GSList *encodings, *l;
-    const char *charset;
     guint n = 0;
 
     if (priv->encodings_menu == NULL)
         return;
 
     g_menu_remove_all (priv->encodings_menu);
-
-    if (priv->active_screen)
-        charset = vte_terminal_get_encoding (VTE_TERMINAL (priv->active_screen));
-    else
-        charset = "current";
 
     app = terminal_app_get ();
     encodings = terminal_app_get_active_encodings (app);
@@ -1418,7 +1306,6 @@ popup_clipboard_formats_received_cb (GdkClipboard *clipboard,
     gboolean show_email_link, show_call_link, show_input_method_menu;
     int n_pages;
     GMenu *menu;
-    GtkWidget *popover;
     GdkRectangle rect;
 
     formats = gdk_clipboard_get_formats (clipboard);
@@ -1612,15 +1499,12 @@ terminal_window_realize (GtkWidget *widget)
 {
     TerminalWindow *window = TERMINAL_WINDOW (widget);
     TerminalWindowPrivate *priv = window->priv;
-    graphene_rect_t allocation;
-
-    gtk_widget_compute_bounds (widget, NULL, &allocation);
 
     _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY,
-                           "[window %p] realize, size %d : %d at (%d, %d)\n",
+                           "[window %p] realize, size %d : %d\n",
                            widget,
-                           allocation.size.width, allocation.size.height,
-                           allocation.origin.x, allocation.origin.y);
+                           gtk_widget_get_width (widget),
+                           gtk_widget_get_height (widget));
 
     GTK_WIDGET_CLASS (terminal_window_parent_class)->realize (widget);
 
@@ -1645,7 +1529,6 @@ terminal_window_snapshot (GtkWidget   *widget,
 		TerminalProfile *profile = terminal_screen_get_profile (priv->active_screen);
 		const GdkRGBA *bg_rgba;
 		GdkRGBA bg;
-		GdkRGBA *theme_bg = NULL;
 
 		bg_rgba = (const GdkRGBA *) terminal_profile_get_property_boxed (profile, TERMINAL_PROFILE_BACKGROUND_COLOR);
 		if (bg_rgba != NULL)
@@ -1665,8 +1548,7 @@ terminal_window_snapshot (GtkWidget   *widget,
 
 		gtk_snapshot_save (snapshot);
 		gtk_snapshot_translate (snapshot, &GRAPHENE_POINT_INIT (child_bounds.origin.x, child_bounds.origin.y));
-		gtk_snapshot_append_color (snapshot,
-		                           gdk_rgba_is_opaque (&bg) ? &bg : &bg,
+		gtk_snapshot_append_color (snapshot, &bg,
 		                           &GRAPHENE_RECT_INIT (0, 0,
 		                                                child_bounds.size.width,
 		                                                child_bounds.size.height));
@@ -1736,21 +1618,6 @@ terminal_action_set_state (TerminalWindow *window,
     if (action != NULL)
         g_simple_action_set_state (G_SIMPLE_ACTION (action),
                                    g_variant_new_boolean (active));
-}
-
-static gboolean
-terminal_action_get_state (GSimpleAction *action)
-{
-    GVariant *state = g_action_get_state (G_ACTION (action));
-
-    return state != NULL && g_variant_get_boolean (state);
-}
-
-static void
-terminal_action_toggle_state (GSimpleAction *action)
-{
-    g_simple_action_set_state (action,
-                               g_variant_new_boolean (!terminal_action_get_state (action)));
 }
 
 static GAction *
@@ -1953,6 +1820,7 @@ terminal_window_sync_keybinding_shortcuts (TerminalWindow *window)
     {
         GtkShortcut *shortcut = g_ptr_array_index (priv->managed_shortcuts, i);
         gtk_shortcut_controller_remove_shortcut (priv->shortcut_controller, shortcut);
+        g_object_unref (shortcut); /* ownership returned by remove_shortcut() */
     }
     g_ptr_array_set_size (priv->managed_shortcuts, 0);
 
@@ -2229,8 +2097,6 @@ terminal_window_build_menus (TerminalWindow *window)
 static void
 terminal_window_rebuild_menubar (TerminalWindow *window)
 {
-    TerminalWindowPrivate *priv = window->priv;
-
     terminal_window_rebuild_profile_menus (window);
     terminal_window_rebuild_new_terminal_menus (window);
     terminal_window_rebuild_encoding_menu (window);
@@ -2570,7 +2436,10 @@ terminal_window_init (TerminalWindow *window)
     priv->n_menu_entries = G_N_ELEMENTS (menu_entries);
     priv->toggle_menu_entries = toggle_menu_entries;
     priv->n_toggle_menu_entries = G_N_ELEMENTS (toggle_menu_entries);
-    priv->managed_shortcuts = g_ptr_array_new_with_free_func (g_object_unref);
+    /* Shortcuts are owned by the shortcut controller: add_shortcut()
+     * consumes our reference, remove_shortcut() hands it back (we
+     * unref below). The array only tracks borrowed pointers. */
+    priv->managed_shortcuts = g_ptr_array_new ();
 
     g_signal_connect (G_OBJECT (window), "close-request",
                       G_CALLBACK(terminal_window_close_request),
@@ -2770,6 +2639,8 @@ terminal_window_init (TerminalWindow *window)
         G_MENU_MODEL (priv->menubar_menu));
     gtk_widget_set_hexpand (priv->menubar, TRUE);
     gtk_box_append (GTK_BOX (priv->main_vbox), priv->menubar);
+    /* The notebook was appended first; the menubar belongs on top */
+    gtk_box_reorder_child_after (GTK_BOX (priv->main_vbox), priv->menubar, NULL);
 
     /* Add tabs menu */
     priv->tabs_menu = terminal_tabs_menu_new (window);
@@ -2787,9 +2658,8 @@ terminal_window_init (TerminalWindow *window)
     {
         GList *profiles = terminal_app_get_profile_list (app);
         GList *l;
-        guint n = 0;
 
-        for (l = profiles; l != NULL; l = l->next, n++)
+        for (l = profiles; l != NULL; l = l->next)
         {
             TerminalProfile *profile = (TerminalProfile *) l->data;
             g_signal_connect (profile, "notify::" TERMINAL_PROFILE_VISIBLE_NAME,
@@ -2812,8 +2682,11 @@ terminal_window_init (TerminalWindow *window)
         GdkClipboard *clipboard = gdk_display_get_clipboard (
             gtk_widget_get_display (GTK_WIDGET (window)));
 
-        if (g_signal_lookup ("contents-changed", G_TYPE_FROM_INSTANCE (clipboard)) != 0)
-            g_signal_connect_data (clipboard, "contents-changed",
+        /* GdkClipboard has "changed" since GTK 4.16; older GTK4 only
+         * had the (X11-only) contents-changed equivalent missing, so
+         * fall back to the lookup-guarded connect. */
+        if (g_signal_lookup ("changed", G_TYPE_FROM_INSTANCE (clipboard)) != 0)
+            g_signal_connect_data (clipboard, "changed",
                                    G_CALLBACK (update_edit_menu), window, NULL,
                                    G_CONNECT_SWAPPED);
     }
@@ -2913,12 +2786,10 @@ terminal_window_finalize (GObject *object)
 
 
     if (priv->confirm_close_dialog)
-        gtk_dialog_response (GTK_DIALOG (priv->confirm_close_dialog),
-                             GTK_RESPONSE_DELETE_EVENT);
+        gtk_window_destroy (GTK_WINDOW (priv->confirm_close_dialog));
 
     if (priv->search_find_dialog)
-        gtk_dialog_response (GTK_DIALOG (priv->search_find_dialog),
-                             GTK_RESPONSE_DELETE_EVENT);
+        gtk_window_destroy (GTK_WINDOW (priv->search_find_dialog));
 
     g_free (priv->icon);
 
@@ -2956,28 +2827,6 @@ terminal_window_goto_tab_cb (GSimpleAction *action,
     gtk_notebook_set_current_page (GTK_NOTEBOOK (priv->notebook), page);
 }
 
-static void
-terminal_window_map_cb (GtkWidget *widget,
-                        gpointer data)
-{
-    TerminalWindow *window = TERMINAL_WINDOW (widget);
-    TerminalWindowPrivate *priv = window->priv;
-    graphene_rect_t allocation;
-
-    gtk_widget_compute_bounds (widget, NULL, &allocation);
-
-    if (priv->active_screen != NULL)
-        terminal_window_update_copy_selection (priv->active_screen, window);
-
-    terminal_window_update_geometry (window);
-
-    _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY,
-                           "[window %p] map, size %d : %d at (%d, %d)\n",
-                           widget,
-                           allocation.size.width, allocation.size.height,
-                           allocation.origin.x, allocation.origin.y);
-}
-
 TerminalWindow*
 terminal_window_new (void)
 {
@@ -2995,8 +2844,6 @@ terminal_window_set_is_restored (TerminalWindow *window)
 {
     g_return_if_fail (TERMINAL_IS_WINDOW (window));
     g_return_if_fail (!gtk_widget_get_mapped (GTK_WIDGET (window)));
-
-    window->priv->clear_demands_attention = TRUE;
 }
 
 static void
@@ -3149,7 +2996,7 @@ terminal_window_add_screen (TerminalWindow *window,
                                       TRUE);
     gtk_notebook_set_tab_detachable (GTK_NOTEBOOK (priv->notebook),
                                      screen_container,
-                                     TRUE);
+                                     getenv("MT_NODETACH") == NULL);
 }
 
 void
@@ -3171,7 +3018,14 @@ terminal_window_remove_screen (TerminalWindow *window,
         detach_tab = FALSE;
     }
     else
-        gtk_widget_unparent (GTK_WIDGET (screen_container));
+    {
+        int page_num = gtk_notebook_page_num (GTK_NOTEBOOK (priv->notebook),
+                                              GTK_WIDGET (screen_container));
+        if (page_num >= 0)
+            gtk_notebook_remove_page (GTK_NOTEBOOK (priv->notebook), page_num);
+        else
+            gtk_widget_unparent (GTK_WIDGET (screen_container));
+    }
 }
 
 void
@@ -3208,7 +3062,11 @@ terminal_window_move_screen (TerminalWindow *source_window,
     g_object_unref (screen_container);
 
     terminal_window_add_screen (dest_window, screen, dest_position);
-    gtk_notebook_set_current_page (GTK_NOTEBOOK (dest_window->priv->notebook), dest_position);
+    if (dest_position >= 0)
+        gtk_notebook_set_current_page (GTK_NOTEBOOK (dest_window->priv->notebook), dest_position);
+    else
+        gtk_notebook_set_current_page (GTK_NOTEBOOK (dest_window->priv->notebook),
+                                       gtk_notebook_get_n_pages (GTK_NOTEBOOK (dest_window->priv->notebook)) - 1);
     g_object_unref (screen);
 }
 
@@ -3355,7 +3213,6 @@ terminal_window_update_size_set_geometry (TerminalWindow *window,
     int grid_width, grid_height;
     gint pixel_width, pixel_height;
     GdkToplevelState toplevel_state = 0;
-    GdkGravity pos_gravity;
     GdkSurface *surface;
 
     surface = gtk_native_get_surface (GTK_NATIVE (window));
@@ -3379,8 +3236,12 @@ terminal_window_update_size_set_geometry (TerminalWindow *window,
     else
         widget = GTK_WIDGET (window);
 
-    app = gtk_widget_get_ancestor (widget, GTK_TYPE_WINDOW);
-    g_assert (app != NULL);
+    {
+        GtkRoot *root = gtk_widget_get_root (widget);
+        app = GTK_IS_WINDOW (root) ? GTK_WIDGET (root) : NULL;
+    }
+    if (app == NULL)
+        return result;
 
     terminal_screen_get_size (screen, &grid_width, &grid_height);
     if (geometry_string != NULL)
@@ -3417,31 +3278,10 @@ terminal_window_update_size_set_geometry (TerminalWindow *window,
                            priv->old_chrome_width, priv->old_chrome_height,
                            pixel_width, pixel_height);
 
-    pos_gravity = GDK_GRAVITY_NORTH_WEST;
-    if ((geom_result & XNegative) != 0 && (geom_result & YNegative) != 0)
-        pos_gravity = GDK_GRAVITY_SOUTH_EAST;
-    else if ((geom_result & XNegative) != 0)
-        pos_gravity = GDK_GRAVITY_NORTH_EAST;
-    else if ((geom_result & YNegative) != 0)
-        pos_gravity = GDK_GRAVITY_SOUTH_WEST;
-
     if ((geom_result & XValue) == 0)
         force_pos_x = 0;
     if ((geom_result & YValue) == 0)
         force_pos_y = 0;
-
-#ifdef GDK_WINDOWING_X11
-    if (GDK_IS_X11_DISPLAY (gtk_widget_get_display (app))) {
-        if (pos_gravity == GDK_GRAVITY_SOUTH_EAST ||
-            pos_gravity == GDK_GRAVITY_NORTH_EAST)
-            force_pos_x = DisplayWidth (gdk_x11_display_get_xdisplay (gtk_widget_get_display (app)), DefaultScreen (gdk_x11_display_get_xdisplay (gtk_widget_get_display (app)))) -
-                          pixel_width + force_pos_x;
-        if (pos_gravity == GDK_GRAVITY_SOUTH_WEST ||
-            pos_gravity == GDK_GRAVITY_SOUTH_EAST)
-            force_pos_y = DisplayHeight (gdk_x11_display_get_xdisplay (gtk_widget_get_display (app)), DefaultScreen (gdk_x11_display_get_xdisplay (gtk_widget_get_display (app)))) -
-                          pixel_height + force_pos_y;
-    }
-#endif
 
     /* we don't let you put a window offscreen; maybe some people would
      * prefer to be able to, but it's kind of a bogus thing to do.
@@ -3497,7 +3337,6 @@ notebook_gesture_pressed_cb (GtkGestureClick *gesture,
     guint button;
     GdkModifierType state;
     GtkWidget *menu_widget;
-    GdkRectangle rect;
 
     button = gtk_gesture_single_get_current_button (GTK_GESTURE_SINGLE (gesture));
     state = gtk_event_controller_get_current_event_state (GTK_EVENT_CONTROLLER (gesture));
@@ -3803,7 +3642,7 @@ notebook_page_added_callback (GtkWidget       *notebook,
 
     if (priv->present_on_insert)
     {
-        gtk_window_present_with_time (GTK_WINDOW (window), 0 /* FIXME event time */);
+        gtk_window_present (GTK_WINDOW (window));
         priv->present_on_insert = FALSE;
     }
     pages = gtk_notebook_get_n_pages (GTK_NOTEBOOK (notebook));
@@ -3932,8 +3771,6 @@ terminal_window_update_geometry (TerminalWindow *window)
     int grid_width, grid_height;
     int char_width, char_height;
     int chrome_width, chrome_height;
-    int csd_width = 0, csd_height = 0;
-    gboolean suppress_hints = FALSE;
 
     if (priv->active_screen == NULL)
         return;
@@ -3967,45 +3804,6 @@ terminal_window_update_geometry (TerminalWindow *window)
     chrome_height = vbox_request.height - (char_height * grid_height);
     _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY, "chrome: %dx%d px\n",
                            chrome_width, chrome_height);
-
-    if (gtk_widget_get_realized (GTK_WIDGET (window))) {
-        graphene_rect_t toplevel_allocation, vbox_allocation;
-
-        gtk_widget_compute_bounds (priv->main_vbox, GTK_WIDGET (window), &vbox_allocation);
-        _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY,
-                               "terminal widget allocation %dx%d px\n",
-                               vbox_allocation.size.width, vbox_allocation.size.height);
-
-        gtk_widget_compute_bounds (GTK_WIDGET (window), NULL, &toplevel_allocation);
-        _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY, "window allocation %dx%d px\n",
-                               toplevel_allocation.size.width, toplevel_allocation.size.height);
-
-        csd_width = toplevel_allocation.size.width - vbox_allocation.size.width;
-        csd_height = toplevel_allocation.size.height - vbox_allocation.size.height;
-        _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY, "CSDs: %dx%d px\n",
-                               csd_width, csd_height);
-    }
-
-    if (!gtk_widget_get_realized (GTK_WIDGET (window)))
-    {
-        /* Don't actually set the geometry hints until we have been realized,
-         * because we don't know how large the client-side decorations are going
-         * to be.
-         *
-         * Similarly, the size request doesn't seem to include the padding
-         * until we've been redrawn at least once. Don't resize the window
-         * until we've done that. */
-        _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY, "not realized yet\n");
-
-        suppress_hints = TRUE;
-    }
-
-#ifdef GDK_WINDOWING_X11
-    // On X11 it would make the window to rescale without font size granularity.
-    if (GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
-        suppress_hints = FALSE;
-    }
-#endif
 
     priv->old_geometry_widget = widget;
     {
@@ -4180,14 +3978,22 @@ confirm_close_window_or_tab (TerminalWindow *window,
         gtk_button_set_label (GTK_BUTTON (gtk_builder_get_object (builder, "button_close")), _("C_lose Terminal"));
     }
     gtk_label_set_text (GTK_LABEL (gtk_builder_get_object (builder, "description_text")), confirm_msg);
-    g_object_unref (builder);
 
     g_object_set_data (G_OBJECT (dialog), "close-screen", screen);
 
     g_signal_connect (dialog, "destroy",
                       G_CALLBACK (terminal_window_dialog_destroyed_cb), &priv->confirm_close_dialog);
-    g_signal_connect (dialog, "response",
-                      G_CALLBACK (confirm_close_response_cb), window);
+    terminal_util_connect_dialog_button_response (GTK_WINDOW (dialog),
+                                                  GTK_WIDGET (gtk_builder_get_object (builder, "button_cancel")),
+                                                  GTK_RESPONSE_CANCEL,
+                                                  G_CALLBACK (confirm_close_response_cb), window);
+    terminal_util_connect_dialog_button_response (GTK_WINDOW (dialog),
+                                                  GTK_WIDGET (gtk_builder_get_object (builder, "button_close")),
+                                                  GTK_RESPONSE_ACCEPT,
+                                                  G_CALLBACK (confirm_close_response_cb), window);
+    terminal_util_connect_dialog_close_response (GTK_WINDOW (dialog),
+                                                 G_CALLBACK (confirm_close_response_cb), window);
+    g_object_unref (builder);
 
     gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (window));
     gtk_window_set_title (GTK_WINDOW (dialog), "");
@@ -4289,7 +4095,7 @@ file_save_contents_callback (GSimpleAction *action,
     gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
 
     g_signal_connect (dialog, "response", G_CALLBACK (save_contents_dialog_on_response), terminal);
-    g_signal_connect (dialog, "delete_event", G_CALLBACK (terminal_util_dialog_response_on_delete), NULL);
+    g_signal_connect (dialog, "close-request", G_CALLBACK (terminal_util_dialog_response_on_delete), NULL);
 
     gtk_window_present (GTK_WINDOW (dialog));
 #endif /* ENABLE_SAVE */
@@ -4644,9 +4450,8 @@ search_find_response_callback (GtkWidget *dialog,
 }
 
 static gboolean
-search_dialog_delete_event_cb (GtkWidget   *widget,
-                               GdkEvent    *event,
-                               gpointer     user_data)
+search_dialog_close_request_cb (GtkWindow  *window G_GNUC_UNUSED,
+                                gpointer    user_data G_GNUC_UNUSED)
 {
     /* prevent destruction */
     return TRUE;
@@ -4667,10 +4472,11 @@ search_find_callback (GSimpleAction *action,
 
         g_signal_connect (dialog, "destroy",
                           G_CALLBACK (terminal_window_dialog_destroyed_cb), &priv->search_find_dialog);
-        g_signal_connect (dialog, "response",
-                          G_CALLBACK (search_find_response_callback), window);
+        terminal_search_dialog_set_response_callback (dialog,
+                                                      G_CALLBACK (search_find_response_callback),
+                                                      window);
         g_signal_connect (dialog, "close-request",
-                          G_CALLBACK (search_dialog_delete_event_cb), NULL);
+                          G_CALLBACK (search_dialog_close_request_cb), NULL);
     }
 
     terminal_search_dialog_present (priv->search_find_dialog);
@@ -4799,17 +4605,26 @@ terminal_set_title_callback (GSimpleAction *action,
     builder = gtk_builder_new_from_resource (TERMINAL_RESOURCES_PATH_PREFIX G_DIR_SEPARATOR_S "ui/set-title-dialog.ui");
     dialog = GTK_WIDGET (gtk_builder_get_object (builder, "dialog"));
     entry = GTK_WIDGET (gtk_builder_get_object (builder, "title_entry"));
-    g_object_unref (builder);
 
     gtk_widget_grab_focus (entry);
     gtk_editable_set_text (GTK_EDITABLE (entry), terminal_screen_get_raw_title (priv->active_screen));
     gtk_editable_select_region (GTK_EDITABLE (entry), 0, -1);
     g_object_set_data (G_OBJECT (dialog), "title-entry", entry);
 
-    g_signal_connect (dialog, "response",
-                      G_CALLBACK (terminal_set_title_dialog_response_cb), priv->active_screen);
-    g_signal_connect (dialog, "delete-event",
-                      G_CALLBACK (terminal_util_dialog_response_on_delete), NULL);
+    terminal_util_connect_dialog_button_response (GTK_WINDOW (dialog),
+                                                  GTK_WIDGET (gtk_builder_get_object (builder, "button1")),
+                                                  GTK_RESPONSE_CANCEL,
+                                                  G_CALLBACK (terminal_set_title_dialog_response_cb),
+                                                  priv->active_screen);
+    terminal_util_connect_dialog_button_response (GTK_WINDOW (dialog),
+                                                  GTK_WIDGET (gtk_builder_get_object (builder, "button2")),
+                                                  GTK_RESPONSE_OK,
+                                                  G_CALLBACK (terminal_set_title_dialog_response_cb),
+                                                  priv->active_screen);
+    terminal_util_connect_dialog_close_response (GTK_WINDOW (dialog),
+                                                 G_CALLBACK (terminal_set_title_dialog_response_cb),
+                                                 priv->active_screen);
+    g_object_unref (builder);
 
     gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (window));
 
@@ -4952,7 +4767,7 @@ tabs_detach_tab_callback (GSimpleAction *action,
     /* FIXME: this seems wrong if tabs are shown in the window */
     terminal_window_update_size (new_window, screen, FALSE);
 
-    gtk_window_present_with_time (GTK_WINDOW (new_window), 0 /* FIXME event time */);
+    gtk_window_present (GTK_WINDOW (new_window));
 }
 
 static void
@@ -5066,7 +4881,6 @@ terminal_window_save_state (TerminalWindow *window,
     char **tab_names;
     gsize len;
 
-    //XXXif (priv->menub)//XXX
     g_key_file_set_boolean (key_file, group, TERMINAL_CONFIG_WINDOW_PROP_MENUBAR_VISIBLE,
                             priv->menubar_visible);
 

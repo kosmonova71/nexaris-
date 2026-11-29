@@ -29,7 +29,6 @@
 #include <gdk/gdkkeysyms.h>
 
 #include <gdk/gdk.h>
-#include <gdk/x11/gdkx.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <cairo.h>
 
@@ -73,7 +72,7 @@ struct _TerminalScreenPrivate
 	gboolean user_title; /* title was manually set */
 	GSList *match_tags;
 	guint launch_child_source_id;
-	GdkPixbuf *bg_image;
+	GdkTexture *bg_texture;
 };
 
 enum
@@ -350,7 +349,7 @@ terminal_screen_init (TerminalScreen *screen)
 	g_signal_connect (terminal_app_get (), "notify::system-font",
 	                  G_CALLBACK (terminal_screen_system_font_notify_cb), screen);
 
-	priv->bg_image = NULL;
+	priv->bg_texture = NULL;
 
 #ifdef MATE_ENABLE_DEBUG
 	_TERMINAL_DEBUG_IF (TERMINAL_DEBUG_GEOMETRY)
@@ -621,8 +620,7 @@ terminal_screen_finalize (GObject *object)
 	g_slist_foreach (priv->match_tags, (GFunc) free_tag_data, NULL);
 	g_slist_free (priv->match_tags);
 
-	if (priv->bg_image)
-		g_object_unref (priv->bg_image);
+	g_clear_object (&priv->bg_texture);
 
 	G_OBJECT_CLASS (terminal_screen_parent_class)->finalize (object);
 }
@@ -634,12 +632,11 @@ terminal_screen_snapshot (GtkWidget   *widget,
 	TerminalScreen *screen = TERMINAL_SCREEN (widget);
 	TerminalScreenPrivate *priv = screen->priv;
 
-	if (priv->bg_image)
+	if (priv->bg_texture)
 	{
-		GdkPixbuf *bg_image = priv->bg_image;
+		GdkTexture *texture = priv->bg_texture;
 		int width = gtk_widget_get_width (widget);
 		int height = gtk_widget_get_height (widget);
-		GdkTexture *texture = gdk_texture_new_for_pixbuf (bg_image);
 		int pw = gdk_texture_get_width (texture);
 		int ph = gdk_texture_get_height (texture);
 		int x, y;
@@ -650,7 +647,6 @@ terminal_screen_snapshot (GtkWidget   *widget,
 				                              &GRAPHENE_RECT_INIT (
 				                                  (float) x, (float) y,
 				                                  (float) pw, (float) ph));
-		g_object_unref (texture);
 	}
 
 	GTK_WIDGET_CLASS (terminal_screen_parent_class)->snapshot (widget, snapshot);
@@ -1072,12 +1068,15 @@ update_color_scheme (TerminalScreen *screen)
 	  bg_alpha = 0.0;
 	bg.alpha = bg_alpha;
 
+	g_clear_object (&priv->bg_texture);
+
 	if (bg_type == TERMINAL_BACKGROUND_IMAGE)
 	{
-		g_clear_object (&priv->bg_image);
-		priv->bg_image = gdk_pixbuf_new_from_file (bg_image_file, &error);
+		if (bg_image_file != NULL && bg_image_file[0] != '\0')
+			priv->bg_texture = gdk_texture_new_from_filename (bg_image_file, &error);
 
-		if (error) {
+		if (error != NULL)
+		{
 			g_printerr ("Failed to load background image: %s\n", error->message);
 			g_clear_error (&error);
 		}
@@ -1333,7 +1332,6 @@ get_child_environment (TerminalScreen *screen,
 	TerminalScreenPrivate *priv = screen->priv;
 	GtkWidget *term = GTK_WIDGET (screen);
 	GtkWidget *window;
-	GdkDisplay *display;
 	char **env;
 	char *e, *v;
 	GHashTable *env_table;
@@ -1345,7 +1343,6 @@ get_child_environment (TerminalScreen *screen,
 
 	window = gtk_widget_get_ancestor (term, GTK_TYPE_WINDOW);
 	g_assert (window != NULL);
-	display = gtk_widget_get_display (term);
 
 	env_table = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
 
@@ -1375,15 +1372,6 @@ get_child_environment (TerminalScreen *screen,
 
 	g_hash_table_replace (env_table, g_strdup ("TERM"), g_strdup ("xterm-256color")); /* FIXME configurable later? */
 
-	/* FIXME: moving the tab between windows, or the window between displays will make the next two invalid... */
-#ifdef GDK_WINDOWING_X11
-    if (GDK_IS_X11_DISPLAY (display)) {
-        {
-            GdkSurface *surface = gtk_native_get_surface (gtk_widget_get_native (window));
-            g_hash_table_replace (env_table, g_strdup ("WINDOWID"), g_strdup_printf ("%ld", gdk_x11_surface_get_xid (surface)));
-        }
-    }
-#endif
 	g_settings_schema_source_list_schemas (g_settings_schema_source_get_default (), TRUE, &list_schemas, NULL);
 
 	schema_exists = FALSE;

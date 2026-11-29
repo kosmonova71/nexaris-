@@ -26,7 +26,7 @@
         <property name="orientation">vertical</property>
         <property name="spacing">2</property>
         <child>
-          <object class="GtkButtonBox" id="hbuttonbox2">
+          <object class="GtkBox" id="hbuttonbox2">
             <child>
               <object class="GtkButton" id="button-close">
                 <property name="label" translatable="yes">_Close</property>
@@ -59,8 +59,7 @@
                   </object>
                 </child>
                 <child>
-                  <object class="GtkComboBoxText" id="search-entry">
-                    <property name="has-entry">True</property>
+                  <object class="GtkDropDown" id="search-entry">
                     <child>
                       <object class="GtkEntry">
                       </object>
@@ -75,7 +74,6 @@
                 <property name="focus-on-click">False</property>
                 <property name="halign">start</property>
                 <property name="use-underline">True</property>
-                <property name="draw-indicator">True</property>
               </object>
             </child>
             <child>
@@ -84,7 +82,6 @@
                 <property name="focus-on-click">False</property>
                 <property name="halign">start</property>
                 <property name="use-underline">True</property>
-                <property name="draw-indicator">True</property>
               </object>
             </child>
             <child>
@@ -93,7 +90,6 @@
                 <property name="focus-on-click">False</property>
                 <property name="halign">start</property>
                 <property name="use-underline">True</property>
-                <property name="draw-indicator">True</property>
               </object>
             </child>
             <child>
@@ -103,7 +99,6 @@
                 <property name="halign">start</property>
                 <property name="use-underline">True</property>
                 <property name="active">True</property>
-                <property name="draw-indicator">True</property>
               </object>
             </child>
             <child>
@@ -113,7 +108,6 @@
                 <property name="halign">start</property>
                 <property name="use-underline">True</property>
                 <property name="active">True</property>
-                <property name="draw-indicator">True</property>
               </object>
             </child>
           </object>

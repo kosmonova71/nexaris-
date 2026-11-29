@@ -119,7 +119,7 @@ pkgdatadir = join_paths(datadir, package_name)
 # Dependencies
 glib_req = '>= 2.50.0'
 gio_req = '>= 2.50.0'
-gtk_req = '>= 4.0.0'
+gtk_req = '>= 4.16.0'
 vte_req = '>= 0.84'
 dconf_req = '>= 0.13.4'
 ice_req = '>= 1.0.0'
@@ -130,7 +130,6 @@ gtk_dep = dependency('gtk4', version: gtk_req)
 gio_dep = dependency('gio-2.0', version: gio_req)
 vte_dep = dependency('vte-2.91-gtk4', version: vte_req)
 dconf_dep = dependency('dconf', version: dconf_req)
-x11_dep = dependency('x11')
 sm_dep = dependency('sm', version: sm_req, required: false)
 
 term_deps = [
@@ -139,7 +138,6 @@ term_deps = [
   gio_dep,
   gtk_dep,
   dconf_dep,
-  x11_dep,
 ]
 
 build_skey = false

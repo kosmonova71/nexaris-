@@ -637,9 +637,9 @@ format_percent_value (GtkScale *scale,
 static void
 init_background_darkness_scale (GtkWidget *scale)
 {
-	g_signal_connect (scale, "format-value",
-	                  G_CALLBACK (format_percent_value),
-	                  NULL);
+	gtk_scale_set_format_value_func (GTK_SCALE (scale),
+	                                 format_percent_value,
+	                                 NULL, NULL);
 }
 
 static void

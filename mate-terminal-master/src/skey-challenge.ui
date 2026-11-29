@@ -23,7 +23,7 @@
                 <property name="halign">center</property>
                 <property name="valign">start</property>
                 <property name="icon-name">dialog-password</property>
-                <property name="icon-size">48</property>
+                <property name="pixel-size">48</property>
               </object>
             </child>
             <child>

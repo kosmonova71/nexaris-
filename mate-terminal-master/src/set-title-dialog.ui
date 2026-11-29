@@ -16,10 +16,10 @@
       <object class="GtkBox">
         <property name="orientation">vertical</property>
         <child>
-          <object class="GtkButtonBox">
+          <object class="GtkBox">
             <property name="hexpand">True</property>
             <property name="homogeneous">True</property>
-            <child>
+                        <child>
               <object class="GtkButton" id="button1">
                 <property name="label" translatable="yes">_Cancel</property>
                 <property name="use-underline">True</property>

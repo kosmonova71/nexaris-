@@ -14,11 +14,7 @@
     <property name="modal">True</property>
     <property name="destroy-with-parent">True</property>
     <property name="can_focus">False</property>
-    <property name="border_width">5</property>
     <property name="modal">True</property>
-    <property name="window_position">center-on-parent</property>
-    <property name="destroy_with_parent">True</property>
-    <property name="type_hint">dialog</property>
     <child type="titlebar">
     </child>
     <child>
@@ -27,29 +23,22 @@
         <property name="orientation">vertical</property>
         <property name="spacing">14</property>
         <child>
-          <object class="GtkButtonBox">
+          <object class="GtkBox">
             <property name="can_focus">False</property>
             <property name="hexpand">True</property>
             <property name="homogeneous">True</property>
-            <property name="layout_style">expand</property>
-            <child>
+                        <child>
               <object class="GtkButton" id="button_cancel">
                 <property name="label" translatable="yes">_Cancel</property>
                 <property name="can_focus">True</property>
-                <property name="receives_default">True</property>
                 <property name="use_underline">True</property>
-                <property name="always_show_image">True</property>
               </object>
             </child>
             <child>
               <object class="GtkButton" id="button_close">
                 <property name="label" translatable="yes">C_lose Window</property>
                 <property name="can_focus">True</property>
-                <property name="can_default">True</property>
-                <property name="has_default">True</property>
-                <property name="receives_default">True</property>
                 <property name="use_underline">True</property>
-                <property name="always_show_image">True</property>
               </object>
             </child>
             <style>
@@ -60,18 +49,16 @@
         <child>
           <object class="GtkBox" id="vbox8">
             <property name="can_focus">False</property>
-            <property name="border_width">6</property>
             <child>
               <object class="GtkBox" id="hbox3">
                 <property name="can_focus">False</property>
-                <property name="border_width">5</property>
-                <property name="spacing">12</property>
+                    <property name="spacing">12</property>
                 <child>
                   <object class="GtkImage">
                     <property name="can_focus">False</property>
                     <property name="valign">start</property>
                     <property name="icon_name">dialog-warning</property>
-                    <property name="icon-size">6</property>
+                    <property name="pixel-size">24</property>
                   </object>
                 </child>
                 <child>

@@ -41,10 +41,6 @@
 #include <string.h>
 #include <stdlib.h>
 
-#ifdef GDK_WINDOWING_X11
-#include <gdk/x11/gdkx.h>
-#endif
-
 #ifdef HAVE_SMCLIENT
 #include "eggsmclient.h"
 #include "eggdesktopfile.h"
@@ -275,46 +271,10 @@ terminal_app_get_display_by_name (const char *display_name)
 }
 
 static int
-terminal_app_get_workspace_for_window (TerminalWindow *window)
+terminal_app_get_workspace_for_window (TerminalWindow *window G_GNUC_UNUSED)
 {
-#ifdef GDK_WINDOWING_X11
-	GdkSurface *surface;
-	GdkDisplay *display;
-	Display *xdisplay;
-	Window xid;
-	Atom desktop_atom, cardinal_atom;
-	Atom actual_type;
-	int actual_format;
-	unsigned long nitems, bytes_after;
-	unsigned char *data = NULL;
-	int ret = -1;
-
-	surface = gtk_native_get_surface (GTK_NATIVE (window));
-	if (surface == NULL)
-		return -1;
-
-	display = gdk_surface_get_display (surface);
-	if (!GDK_IS_X11_DISPLAY (display))
-		return -1;
-
-	xdisplay = gdk_x11_display_get_xdisplay (display);
-	xid = gdk_x11_surface_get_xid (surface);
-
-	desktop_atom = XInternAtom (xdisplay, "_NET_WM_DESKTOP", False);
-	cardinal_atom = XInternAtom (xdisplay, "CARDINAL", False);
-
-	if (XGetWindowProperty (xdisplay, xid, desktop_atom, 0, 8, False, cardinal_atom,
-	                        &actual_type, &actual_format, &nitems, &bytes_after, &data) == Success &&
-	    data != NULL)
-		ret = *(int *) data;
-
-	if (data != NULL)
-		XFree (data);
-
-	return ret;
-#else
+	/* No per-window workspace tracking without an X11 window manager. */
 	return -1;
-#endif
 }
 
 /* Menubar mnemonics settings handling */
@@ -425,7 +385,7 @@ profile_label_bind_cb (GtkSignalListItemFactory *factory G_GNUC_UNUSED,
 {
 	GObject *object;
 	GtkWidget *label;
-	const char *text = NULL;
+	char *text = NULL;
 
 	object = gtk_list_item_get_item (item);
 	if (object != NULL)
@@ -1370,9 +1330,15 @@ terminal_app_new_profile (TerminalApp     *app,
 		gtk_entry_set_activates_default (GTK_ENTRY (name_entry), TRUE);
 		gtk_widget_grab_focus (name_entry);
 
+		/* GtkBuilder has no <packing> support in GTK4, so grid
+		 * children from the .ui must be attached here. */
+		gtk_grid_attach (GTK_GRID (grid), name_label, 0, 0, 1, 1);
+		gtk_grid_attach (GTK_GRID (grid), name_entry, 1, 0, 1, 1);
+		gtk_grid_attach (GTK_GRID (grid), base_label, 0, 1, 1, 1);
+
 		/* the base profile option menu */
 		combo = profile_combo_box_new (app);
-		gtk_grid_attach (GTK_GRID (grid), combo, 2, 1, 1, 1);
+		gtk_grid_attach (GTK_GRID (grid), combo, 1, 1, 1, 1);
 		g_object_set_data (G_OBJECT (app->new_profile_dialog), "base_option_menu", combo);
 		terminal_util_set_atk_name_description (combo, NULL, _("Choose base profile"));
 

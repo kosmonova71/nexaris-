@@ -33,11 +33,6 @@
 #include <gio/gio.h>
 #include <gtk/gtk.h>
 
-#ifdef GDK_WINDOWING_X11
-#include <gdk/x11/gdkx.h>
-#include <X11/Xatom.h>
-#endif
-
 #include "terminal-accels.h"
 #include "terminal-app.h"
 #include "terminal-intl.h"
@@ -110,7 +105,7 @@ terminal_util_show_error_dialog (GtkWindow *transient_parent,
 		gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 		gtk_window_set_default_size (GTK_WINDOW (dialog), 420, -1);
 		g_signal_connect (dialog, "close-request",
-		                  G_CALLBACK (gtk_window_destroy), NULL);
+		                  G_CALLBACK (terminal_util_dialog_response_on_delete), NULL);
 
 		content_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
 		gtk_widget_set_margin_top (content_box, 12);
@@ -184,7 +179,6 @@ void
 terminal_util_show_help (const char *topic,
                          GtkWindow  *parent)
 {
-	GError *error = NULL;
 	char *url;
 
 	if (topic)
@@ -228,7 +222,6 @@ terminal_util_open_url (GtkWidget *parent,
                         TerminalURLFlavor flavor,
                         guint32 user_time)
 {
-	GError *error = NULL;
 	char *uri;
 
 	g_return_if_fail (orig_url != NULL);
@@ -424,6 +417,87 @@ terminal_util_dialog_response_on_delete (GtkWindow *widget)
 {
 	gtk_window_destroy (widget);
 	return TRUE;
+}
+
+typedef struct
+{
+	GtkWindow *window;
+	GCallback callback;
+	gpointer user_data;
+	int response_id;
+} DialogResponseInfo;
+
+static void
+dialog_button_response_clicked_cb (GtkButton *button G_GNUC_UNUSED,
+                                   gpointer   user_data)
+{
+	DialogResponseInfo *info = user_data;
+
+	((void (*) (gpointer, int, gpointer)) info->callback)
+		(info->window, info->response_id, info->user_data);
+}
+
+static gboolean
+dialog_close_request_response_cb (GtkWindow *window,
+                                  gpointer   user_data)
+{
+	DialogResponseInfo *info = user_data;
+
+	((void (*) (gpointer, int, gpointer)) info->callback)
+		(window, GTK_RESPONSE_DELETE_EVENT, info->user_data);
+	return TRUE;
+}
+
+/* GTK4 removed GtkDialog; .ui dialogs are plain GtkWindows whose
+ * buttons no longer emit "response". These helpers wire a button
+ * (or the window-close request) to a response-style callback of
+ * the form void (*)(GtkWidget *dialog, int response, gpointer data).
+ */
+void
+terminal_util_connect_dialog_button_response (GtkWindow *window,
+                                              GtkWidget *button,
+                                              int        response_id,
+                                              GCallback  callback,
+                                              gpointer   user_data)
+{
+	DialogResponseInfo *info;
+
+	g_return_if_fail (GTK_IS_WINDOW (window));
+	g_return_if_fail (GTK_IS_BUTTON (button));
+
+	info = g_new0 (DialogResponseInfo, 1);
+	info->window = window;
+	info->callback = callback;
+	info->user_data = user_data;
+	info->response_id = response_id;
+
+	g_object_set_data_full (G_OBJECT (button), "GT:dialog-response",
+	                        info, g_free);
+	g_signal_connect (button, "clicked",
+	                  G_CALLBACK (dialog_button_response_clicked_cb),
+	                  info);
+}
+
+void
+terminal_util_connect_dialog_close_response (GtkWindow *window,
+                                             GCallback  callback,
+                                             gpointer   user_data)
+{
+	DialogResponseInfo *info;
+
+	g_return_if_fail (GTK_IS_WINDOW (window));
+
+	info = g_new0 (DialogResponseInfo, 1);
+	info->window = window;
+	info->callback = callback;
+	info->user_data = user_data;
+	info->response_id = GTK_RESPONSE_DELETE_EVENT;
+
+	g_object_set_data_full (G_OBJECT (window), "GT:dialog-response",
+	                        info, g_free);
+	g_signal_connect (window, "close-request",
+	                  G_CALLBACK (dialog_close_request_response_cb),
+	                  info);
 }
 
 /* Like g_key_file_set_string, but escapes characters so that
@@ -803,7 +877,7 @@ char *terminal_util_hyperlink_uri_label (const char *uri)
 		const char *hostname = strchr(unesc, '@');
 		if (hostname != NULL)
 		{
-			const char *unidn = g_hostname_to_unicode(++hostname);
+			char *unidn = g_hostname_to_unicode(++hostname);
 			replace_hostname = unidn != NULL && g_ascii_strcasecmp(unidn, hostname) != 0;
 			if (replace_hostname)
 			{
@@ -1057,40 +1131,3 @@ terminal_util_bind_object_property_to_widget (GObject *object,
 	object_change_notify_cb (change);
 	change->object_notify_id = g_signal_connect_swapped (object, notify_signal_name, G_CALLBACK (object_change_notify_cb), change);
 }
-
-#ifdef GDK_WINDOWING_X11
-
-/* Asks the window manager to turn off the "demands attention" state on the window.
- *
- * This only works for windows that are currently window managed; if the window
- * is unmapped (in the withdrawn state) it would be necessary to change _NET_WM_STATE
- * directly.
- */
-void
-terminal_util_x11_clear_demands_attention (GdkSurface *surface)
-{
-	GdkDisplay *display = gdk_surface_get_display (surface);
-	XClientMessageEvent xclient;
-
-	memset (&xclient, 0, sizeof (xclient));
-	xclient.type = ClientMessage;
-	xclient.serial = 0;
-	xclient.send_event = True;
-	xclient.window = gdk_x11_surface_get_xid (surface);
-	xclient.message_type = gdk_x11_get_xatom_by_name_for_display (display, "_NET_WM_STATE");
-	xclient.format = 32;
-
-	xclient.data.l[0] = 0; /* _NET_WM_STATE_REMOVE */
-	xclient.data.l[1] = gdk_x11_get_xatom_by_name_for_display (display, "_NET_WM_STATE_DEMANDS_ATTENTION");
-	xclient.data.l[2] = 0;
-	xclient.data.l[3] = 0;
-	xclient.data.l[4] = 0;
-
-	XSendEvent (GDK_DISPLAY_XDISPLAY (display),
-	            gdk_x11_display_get_xrootwindow (display),
-	            False,
-	            SubstructureRedirectMask | SubstructureNotifyMask,
-	            (XEvent *)&xclient);
-}
-
-#endif /* GDK_WINDOWING_X11 */

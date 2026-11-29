@@ -474,6 +474,8 @@ terminal_encoding_dialog_show (GtkWindow *transient_parent)
 	GtkTreeViewColumn *column;
 	GtkTreeModel *model;
 	EncodingDialogData *data;
+	GtkWidget *grid, *available_label, *displayed_label;
+	GtkWidget *available_scroll, *buttons_box, *displayed_scroll;
 
 	if (encoding_dialog)
 	{
@@ -492,11 +494,25 @@ terminal_encoding_dialog_show (GtkWindow *transient_parent)
 	                                      "displayed-treeview", &data->active_tree_view,
 	                                      "helpbutton1", &data->help_button,
 	                                      "closebutton1", &data->close_button,
+	                                      "table33", &grid,
+	                                      "available-label", &available_label,
+	                                      "displayed-label", &displayed_label,
+	                                      "scrolledwindow2", &available_scroll,
+	                                      "hbox27", &buttons_box,
+	                                      "scrolledwindow3", &displayed_scroll,
 	                                      NULL))
 	{
 		g_free (data);
 		return;
 	}
+
+	/* GtkBuilder has no <packing> support in GTK4; attach the grid
+	 * children explicitly (positions from the old .ui packing). */
+	gtk_grid_attach (GTK_GRID (grid), available_label, 0, 0, 1, 1);
+	gtk_grid_attach (GTK_GRID (grid), displayed_label, 2, 0, 1, 1);
+	gtk_grid_attach (GTK_GRID (grid), available_scroll, 0, 1, 1, 1);
+	gtk_grid_attach (GTK_GRID (grid), buttons_box, 1, 1, 1, 1);
+	gtk_grid_attach (GTK_GRID (grid), displayed_scroll, 2, 1, 1, 1);
 
 	g_object_set_data_full (G_OBJECT (data->dialog), "GT::Data", data, (GDestroyNotify) encoding_dialog_data_free);
 

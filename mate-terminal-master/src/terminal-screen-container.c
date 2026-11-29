@@ -29,12 +29,8 @@
 struct _TerminalScreenContainerPrivate
 {
 	TerminalScreen *screen;
-#ifdef USE_SCROLLED_WINDOW
-	GtkWidget *scrolled_window;
-#else
 	GtkWidget *hbox;
 	GtkWidget *vscrollbar;
-#endif
 	GtkPolicyType hscrollbar_policy;
 	GtkPolicyType vscrollbar_policy;
 	GtkCornerType window_placement;
@@ -61,9 +57,6 @@ terminal_screen_container_set_placement_internal (TerminalScreenContainer *conta
 {
 	TerminalScreenContainerPrivate *priv = container->priv;
 
-#ifdef USE_SCROLLED_WINDOW
-	gtk_scrolled_window_set_placement (GTK_SCROLLED_WINDOW (priv->scrolled_window), corner);
-#else
 	switch (corner)
 	{
 	case GTK_CORNER_TOP_LEFT:
@@ -77,7 +70,6 @@ terminal_screen_container_set_placement_internal (TerminalScreenContainer *conta
 	default:
 		g_assert_not_reached ();
 	}
-#endif
 
 	priv->window_placement = corner;
 	g_object_notify (G_OBJECT (container), "window-placement");
@@ -89,25 +81,9 @@ terminal_screen_container_set_placement_set (TerminalScreenContainer *container,
 {
 	TerminalScreenContainerPrivate *priv = container->priv;
 
-#ifdef USE_SCROLLED_WINDOW
-	g_object_set (priv->scrolled_window, "window-placement-set", set, NULL);
-#endif
-
 	priv->window_placement_set = set != FALSE;
 	g_object_notify (G_OBJECT (container), "window-placement-set");
 }
-
-#if defined(USE_SCROLLED_WINDOW) && defined(MATE_ENABLE_DEBUG)
-static void
-size_allocate_cb (GtkWidget *widget,
-                  GdkRectangle *rect,
-                  TerminalScreenContainer *container)
-{
-	_terminal_debug_print (TERMINAL_DEBUG_GEOMETRY,
-	                       "[screen %p] scrolled-window size alloc %d : %d\n",
-	                       container->priv->screen, rect->width, rect->height);
-}
-#endif
 
 /* Class implementation */
 
@@ -143,25 +119,6 @@ terminal_screen_container_constructor (GType type,
 
 	g_assert (priv->screen != NULL);
 
-#ifdef USE_SCROLLED_WINDOW
-	priv->scrolled_window = gtk_scrolled_window_new (NULL, gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (priv->screen)));
-
-	gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (priv->scrolled_window),
-	                                priv->hscrollbar_policy,
-	                                priv->vscrollbar_policy);
-	gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (priv->scrolled_window),
-	                                     GTK_SHADOW_NONE);
-	gtk_container_add (GTK_CONTAINER (priv->scrolled_window), GTK_WIDGET (priv->screen));
-	gtk_widget_show (GTK_WIDGET (priv->screen));
-	gtk_box_pack_end (GTK_BOX (container), priv->scrolled_window, TRUE, TRUE, 0);
-	gtk_widget_show (priv->scrolled_window);
-
-#ifdef MATE_ENABLE_DEBUG
-	g_signal_connect (priv->scrolled_window, "size-allocate", G_CALLBACK (size_allocate_cb), container);
-#endif
-
-#else
-
 	priv->hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 
 	priv->vscrollbar = gtk_scrollbar_new (GTK_ORIENTATION_VERTICAL, gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (priv->screen)));
@@ -174,7 +131,6 @@ terminal_screen_container_constructor (GType type,
 	gtk_widget_set_hexpand (priv->hbox, TRUE);
 	gtk_widget_set_vexpand (priv->hbox, TRUE);
 	gtk_box_append (GTK_BOX (container), priv->hbox);
-#endif /* USE_SCROLLED_WINDOW */
 
 	_terminal_screen_update_scrollbar (priv->screen);
 
@@ -379,22 +335,18 @@ terminal_screen_container_set_policy (TerminalScreenContainer *container,
 		g_object_notify (object, "vscrollbar-policy");
 	}
 
-#ifdef USE_SCROLLED_WINDOW
-	gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (priv->scrolled_window), hpolicy, vpolicy);
-#else
 	switch (vpolicy)
 	{
 	case GTK_POLICY_NEVER:
-		gtk_widget_hide (priv->vscrollbar);
+		gtk_widget_set_visible (priv->vscrollbar, FALSE);
 		break;
 	case GTK_POLICY_AUTOMATIC:
 	case GTK_POLICY_ALWAYS:
-		gtk_widget_show (priv->vscrollbar);
+		gtk_widget_set_visible (priv->vscrollbar, TRUE);
 		break;
 	default:
 		g_assert_not_reached ();
 	}
-#endif
 
 	g_object_thaw_notify (object);
 }

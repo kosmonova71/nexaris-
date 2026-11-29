@@ -1,3 +1,18 @@
+### mate-terminal 1.28.4 (unreleased)
+
+  * Port to GTK 4 (requires GTK >= 4.16)
+  * Remove all X11-specific code; workspace and geometry handling
+    is now a no-op off X11
+  * Replace GtkDialog usage with plain GtkWindow dialogs; wire
+    buttons via close-request/response helpers
+  * Replace deprecated notebook/menu/shortcut APIs with GTK4
+    equivalents (GtkPopoverMenu, GtkShortcutController, GAction)
+  * Port vendored libegg SM client to GTK 4; session management
+    works again under the GTK4 build
+  * Known limitation: real transparent backgrounds are no longer
+    possible; the transparency profile option now blends the
+    background colour instead of showing the desktop through
+
 ### mate-terminal 1.28.3
 
   * Update translations from transifex
