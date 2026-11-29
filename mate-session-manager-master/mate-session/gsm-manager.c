@@ -41,7 +41,9 @@
 
 #include <gtk/gtk.h> /* for logout dialog */
 #include <gio/gio.h> /* for gsettings */
+#ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
+#endif
 
 #include "gsm-manager.h"
 #include "gsm-manager-glue.h"

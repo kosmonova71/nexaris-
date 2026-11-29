@@ -107,7 +107,9 @@ if not dconf_dep.found()
 else
   config_h.set('HAVE_DCONF', '1')
 endif
-x11_dep = dependency('x11', required: true)
+# X11 is optional: all X11 code paths (startup notification, RandR,
+# mate-rr) are stubbed out in this GTK4-only build.
+x11_dep = dependency('x11', required: false)
 randr_dep = dependency('xrandr', version: '>= 1.3', required: false)
 config_h.set('HAVE_RANDR', randr_dep.found())
 # iso-codes - optional, for locale/country support

@@ -33,11 +33,14 @@
 #include <fcntl.h>
 #include <errno.h>
 
+#include <gtk/gtk.h>
+
+#ifdef GDK_WINDOWING_X11
 #include <X11/Xatom.h>
 #include <X11/Xlib.h>
-
-#include <gtk/gtk.h>
 #include <gdk/x11/gdkx.h>
+#endif
+
 #include <gio/gio.h>
 
 #include "msm-gnome.h"
@@ -48,7 +51,9 @@
 #define GNOME_KEYRING_DAEMON "gnome-keyring-daemon"
 
 static gboolean gnome_compat_started = FALSE;
+#ifdef GDK_WINDOWING_X11
 static Window gnome_smproxy_window = None;
+#endif
 
 static void
 gnome_keyring_daemon_finished (GPid pid,
@@ -93,6 +98,7 @@ gnome_keyring_daemon_startup (void)
 static void
 msm_compat_gnome_smproxy_startup (void)
 {
+#ifdef GDK_WINDOWING_X11
   Atom gnome_sm_proxy;
   Display *dpy;
   Window root;
@@ -124,11 +130,13 @@ msm_compat_gnome_smproxy_startup (void)
 
   XSync (dpy, False);
   gdk_x11_display_error_trap_pop_ignored (gdkdisplay);
+#endif /* GDK_WINDOWING_X11 */
 }
 
 static void
 msm_compat_gnome_smproxy_shutdown (void)
 {
+#ifdef GDK_WINDOWING_X11
   GdkDisplay *gdkdisplay;
 
   if (! GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
@@ -144,6 +152,7 @@ msm_compat_gnome_smproxy_shutdown (void)
       gnome_smproxy_window = None;
     }
   gdk_x11_display_error_trap_pop_ignored (gdkdisplay);
+#endif /* GDK_WINDOWING_X11 */
 }
 
 void
@@ -162,6 +171,7 @@ msm_gnome_start (void)
 
     for (i = 0; array[i]; i++) {
       if (strcmp (array[i], "smproxy") == 0) {
+#ifdef GDK_WINDOWING_X11
         if (GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
           g_debug ("MsmGnome: starting smproxy");
           msm_compat_gnome_smproxy_startup ();
@@ -170,6 +180,10 @@ msm_gnome_start (void)
           /* The GNOME_SM_PROXY window is an X11-only mechanism. */
           g_debug ("MsmGnome: skipping smproxy on non-X11 session");
         }
+#else
+        /* The GNOME_SM_PROXY window is an X11-only mechanism. */
+        g_debug ("MsmGnome: skipping smproxy (no X11 support)");
+#endif
       } else if (strcmp (array[i], "keyring") == 0) {
         g_debug ("MsmGnome: starting keyring");
         gnome_keyring_daemon_startup ();

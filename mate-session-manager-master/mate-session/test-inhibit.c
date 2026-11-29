@@ -28,7 +28,9 @@
 #include <unistd.h>
 
 #include <gtk/gtk.h>
+#ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
+#endif
 #include <dbus/dbus-glib.h>
 
 #include "gsm-util.h"
@@ -77,7 +79,11 @@ do_inhibit_for_window (GdkSurface *surface)
         startup_id = g_getenv ("DESKTOP_AUTOSTART_ID");
         app_id = "caja-cd-burner";
         reason = "A CD burn is in progress.";
+#ifdef GDK_WINDOWING_X11
         toplevel_xid = gdk_x11_surface_get_xid (surface);
+#else
+        toplevel_xid = 0;
+#endif
 
         flags = GSM_INHIBITOR_FLAG_LOGOUT
                 | GSM_INHIBITOR_FLAG_SWITCH_USER

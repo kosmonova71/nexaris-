@@ -38,8 +38,10 @@
 #include <sys/socket.h>
 #include <sys/un.h>
 
-#include <X11/Xauth.h>
 #include <gdk/gdk.h>
+#ifdef GDK_WINDOWING_X11
+#include <X11/Xauth.h>
+#endif
 
 #include "mdm.h"
 
@@ -161,6 +163,7 @@ static char* get_display_number(void)
 
 static gboolean mdm_authenticate_connection(MdmProtocolData* data)
 {
+#ifdef GDK_WINDOWING_X11
 	#define MDM_MIT_MAGIC_COOKIE_LEN 16
 
 	const char* xau_path;
@@ -246,6 +249,10 @@ static gboolean mdm_authenticate_connection(MdmProtocolData* data)
 	return retval;
 
 	#undef MDM_MIT_MAGIC_COOKIE_LEN
+#else
+	/* Xauthority cookie auth is X11-only. */
+	return FALSE;
+#endif /* GDK_WINDOWING_X11 */
 }
 
 static void mdm_shutdown_protocol_connection(MdmProtocolData *data)

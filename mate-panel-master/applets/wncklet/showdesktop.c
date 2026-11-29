@@ -73,8 +73,8 @@ typedef struct {
 
 #ifdef HAVE_X11
 	WnckHandle* wnck_handle;
-#endif
 	WnckScreen* wnck_screen;
+#endif
 #ifdef WNCKLET_HAVE_WAYLAND
 	XfwScreen* xfw_screen;
 #endif
@@ -283,10 +283,12 @@ static void show_desktop_applet_realized(MatePanelApplet* applet, gpointer data)
 	if (sdd->icon_theme != NULL)
 		g_signal_handlers_disconnect_by_func(sdd->icon_theme, theme_changed_callback, sdd);
 
+#ifdef HAVE_X11
 	if (sdd->wnck_screen != NULL)
 		g_signal_handlers_disconnect_by_func(sdd->wnck_screen, show_desktop_changed_callback, sdd);
 
 	sdd->wnck_screen = NULL;
+#endif
 
 #ifdef HAVE_X11
 	if (GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
@@ -493,24 +495,18 @@ static void button_toggled_callback(GtkWidget* button, ShowDesktopData* sdd)
 		can_show_desktop = panel_x11_screen_supports_net_wm_hint(panel_x11_display_get_screen(gtk_widget_get_display(button)),
 								       "_NET_SHOWING_DESKTOP");
 	}
+	else
+#endif /* HAVE_X11 */
 #ifdef WNCKLET_HAVE_WAYLAND
-	else if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
-#endif
-#endif
-#ifdef WNCKLET_HAVE_WAYLAND
-#ifndef HAVE_X11
 	if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
-#endif
 	{
 		can_show_desktop = sdd->xfw_screen != NULL;
 		if (can_show_desktop)
 			xfw_screen_set_show_desktop (sdd->xfw_screen,
 			                             gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (button)));
 	}
-#endif
-
-else
-
+	else
+#endif /* WNCKLET_HAVE_WAYLAND */
 	{ /* not using X11 or wayland */
 		can_show_desktop = FALSE;
 	}

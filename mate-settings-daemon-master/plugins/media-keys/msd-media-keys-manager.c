@@ -271,6 +271,7 @@ update_kbd_cb (GSettings           *settings,
                gchar               *settings_key,
                MsdMediaKeysManager *manager)
 {
+#ifdef GDK_WINDOWING_X11
         int      i;
         GdkDisplay *dpy;
         gboolean need_flush = TRUE;
@@ -323,10 +324,16 @@ update_kbd_cb (GSettings           *settings,
 
         if (need_flush)
                 gdk_display_flush (dpy);
+#else /* !GDK_WINDOWING_X11 */
+        (void) settings;
+        (void) settings_key;
+        (void) manager;
+#endif /* GDK_WINDOWING_X11 */
 }
 
 static void init_kbd(MsdMediaKeysManager* manager)
 {
+#ifdef GDK_WINDOWING_X11
 	int i;
 	GdkDisplay *dpy;
 	gboolean need_flush = FALSE;
@@ -385,6 +392,9 @@ static void init_kbd(MsdMediaKeysManager* manager)
 	}
 
 	mate_settings_profile_end(NULL);
+#else /* !GDK_WINDOWING_X11 */
+	(void) manager;
+#endif /* GDK_WINDOWING_X11 */
 }
 
 static void
@@ -1498,6 +1508,7 @@ do_action (MsdMediaKeysManager *manager,
         return FALSE;
 }
 
+#ifdef GDK_WINDOWING_X11
 static gboolean
 acme_handle_event (MsdMediaKeysManager *manager,
                    XEvent              *xev)
@@ -1533,6 +1544,7 @@ acme_handle_event (MsdMediaKeysManager *manager,
 
         return FALSE;
 }
+#endif /* GDK_WINDOWING_X11 */
 
 #ifdef GDK_WINDOWING_X11
 typedef struct {
@@ -1618,7 +1630,9 @@ static gboolean
 start_media_keys_idle_cb (MsdMediaKeysManager *manager)
 {
         GdkDisplay *dpy;
+#ifdef GDK_WINDOWING_X11
         XWindowAttributes atts;
+#endif /* GDK_WINDOWING_X11 */
 
         g_debug ("Starting media_keys manager");
         mate_settings_profile_start (NULL);
@@ -1634,8 +1648,11 @@ start_media_keys_idle_cb (MsdMediaKeysManager *manager)
         /* Private X connection for grabs and grabbed-key events:
          * GTK4 has no Gdk event filters, so a thread reads KeyPress
          * events here and marshals them to the main context. */
-        manager->priv->xdisplay =
-                XOpenDisplay (DisplayString (GDK_DISPLAY_XDISPLAY (dpy)));
+#ifdef GDK_WINDOWING_X11
+        if (GDK_IS_X11_DISPLAY (dpy)) {
+                manager->priv->xdisplay =
+                        XOpenDisplay (DisplayString (GDK_DISPLAY_XDISPLAY (dpy)));
+        }
         if (manager->priv->xdisplay != NULL) {
                 XGetWindowAttributes (manager->priv->xdisplay,
                                       XDefaultRootWindow (manager->priv->xdisplay),
@@ -1649,6 +1666,7 @@ start_media_keys_idle_cb (MsdMediaKeysManager *manager)
                         g_thread_new ("msd-media-keys-events",
                                       media_keys_events_thread, manager);
         }
+#endif /* GDK_WINDOWING_X11 */
 
         init_kbd (manager);
 
@@ -1786,7 +1804,9 @@ msd_media_keys_manager_stop (MsdMediaKeysManager *manager)
         for (i = 0; i < HANDLED_KEYS; ++i) {
                 if (keys[i].key) {
                         need_flush = TRUE;
+#ifdef GDK_WINDOWING_X11
                         grab_key_unsafe_on_display (priv->xdisplay, keys[i].key, FALSE);
+#endif /* GDK_WINDOWING_X11 */
 
                         g_free (keys[i].key->keycodes);
                         g_free (keys[i].key);

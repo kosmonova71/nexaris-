@@ -31,6 +31,9 @@
 #include "ext-idle-notify-v1-client.h"
 #endif /* HAVE_WAYLAND */
 
+#include <gdk/gdk.h>
+
+#ifdef GDK_WINDOWING_X11
 #include <X11/Xlib.h>
 #include <X11/extensions/sync.h>
 
@@ -39,9 +42,10 @@
 #include <X11/extensions/XTest.h>
 #endif /* HAVE_XTEST */
 
-#include <glib.h>
 #include <gdk/x11/gdkx.h>
-#include <gdk/gdk.h>
+#endif /* GDK_WINDOWING_X11 */
+
+#include <glib.h>
 
 #include "gs-idle-monitor.h"
 
@@ -50,6 +54,8 @@ static void gs_idle_monitor_finalize   (GObject             *object);
 struct _GSIdleMonitor {
         GObject      parent;
         GHashTable  *watches;
+
+#ifdef GDK_WINDOWING_X11
         int          sync_event_base;
         XSyncCounter counter;
         Display     *xdisplay;
@@ -60,6 +66,7 @@ struct _GSIdleMonitor {
         int          keycode1;
         int          keycode2;
         gboolean     have_xtest;
+#endif /* GDK_WINDOWING_X11 */
 
 #ifdef HAVE_WAYLAND
         /* For use with the ext-idle-notify-v1 protocol */
@@ -78,8 +85,11 @@ typedef struct
         GSIdleMonitorWatchFunc callback;
         gpointer               user_data;
         GSIdleMonitor         *monitor;
+
+#ifdef GDK_WINDOWING_X11
         XSyncAlarm             xalarm_positive;
         XSyncAlarm             xalarm_negative;
+#endif /* GDK_WINDOWING_X11 */
 
 #ifdef HAVE_WAYLAND
         struct ext_idle_notification_v1 *notification;
@@ -101,9 +111,14 @@ gs_idle_monitor_using_wayland (GSIdleMonitor *monitor)
                 return FALSE;
         }
 
+#ifdef GDK_WINDOWING_X11
         return ! GDK_IS_X11_DISPLAY (display);
+#else
+        return TRUE;
+#endif
 }
 
+#ifdef GDK_WINDOWING_X11
 static gint64
 _xsyncvalue_to_int64 (XSyncValue value)
 {
@@ -120,6 +135,7 @@ _int64_to_xsyncvalue (gint64 value)
 
         return ret;
 }
+#endif /* GDK_WINDOWING_X11 */
 
 static void
 gs_idle_monitor_dispose (GObject *object)
@@ -144,6 +160,7 @@ gs_idle_monitor_dispose (GObject *object)
         }
 #endif
 
+#ifdef GDK_WINDOWING_X11
         if (monitor->xsource_id != 0) {
                 g_source_remove (monitor->xsource_id);
                 monitor->xsource_id = 0;
@@ -153,6 +170,7 @@ gs_idle_monitor_dispose (GObject *object)
                 XCloseDisplay (monitor->xdisplay);
                 monitor->xdisplay = NULL;
         }
+#endif /* GDK_WINDOWING_X11 */
 
         if (monitor->watches != NULL) {
                 g_hash_table_destroy (monitor->watches);
@@ -162,6 +180,7 @@ gs_idle_monitor_dispose (GObject *object)
         G_OBJECT_CLASS (gs_idle_monitor_parent_class)->dispose (object);
 }
 
+#ifdef GDK_WINDOWING_X11
 static gboolean
 _find_alarm (gpointer            key,
              GSIdleMonitorWatch *watch,
@@ -187,7 +206,7 @@ find_watch_for_alarm (GSIdleMonitor *monitor,
         return watch;
 }
 
-#ifdef HAVE_XTEST
+#if defined(HAVE_XTEST)
 static gboolean
 send_fake_event (GSIdleMonitor *monitor)
 {
@@ -218,6 +237,7 @@ send_fake_event (GSIdleMonitor *monitor)
         return TRUE;
 }
 #endif /* HAVE_XTEST */
+#endif /* GDK_WINDOWING_X11 */
 
 void
 gs_idle_monitor_reset (GSIdleMonitor *monitor)
@@ -230,7 +250,7 @@ gs_idle_monitor_reset (GSIdleMonitor *monitor)
                 return;
         }
 
-#ifdef HAVE_XTEST
+#if defined(GDK_WINDOWING_X11) && defined(HAVE_XTEST)
         /* FIXME: is there a better way to reset the IDLETIME? */
         send_fake_event (monitor);
 #endif
@@ -405,6 +425,7 @@ _wayland_notification_set (GSIdleMonitor      *monitor,
 
 #endif /* HAVE_WAYLAND */
 
+#ifdef GDK_WINDOWING_X11
 static void
 handle_alarm_notify_event (GSIdleMonitor         *monitor,
                            XSyncAlarmNotifyEvent *alarm_event)
@@ -448,7 +469,9 @@ handle_alarm_notify_event (GSIdleMonitor         *monitor,
                 gs_idle_monitor_reset (monitor);
         }
 }
+#endif /* GDK_WINDOWING_X11 */
 
+#ifdef GDK_WINDOWING_X11
 /* GTK4 removed GdkFilter, so XSync alarm events are received on a
  * dedicated X connection watched through GIOChannel instead of GDK */
 static gboolean
@@ -563,6 +586,7 @@ _init_xtest (GSIdleMonitor *monitor)
         XUnlockDisplay (monitor->xdisplay);
 #endif /* HAVE_XTEST */
 }
+#endif /* GDK_WINDOWING_X11 */
 
 static GObject *
 gs_idle_monitor_constructor (GType                  type,
@@ -570,12 +594,15 @@ gs_idle_monitor_constructor (GType                  type,
                              GObjectConstructParam *construct_properties)
 {
         GSIdleMonitor *monitor;
+#ifdef GDK_WINDOWING_X11
         GdkDisplay    *display;
+#endif
 
         monitor = GS_IDLE_MONITOR (G_OBJECT_CLASS (gs_idle_monitor_parent_class)->constructor (type,
                                                                                                n_construct_properties,
                                                                                                construct_properties));
 
+#ifdef GDK_WINDOWING_X11
         display = gdk_display_get_default ();
 
         if (display != NULL && GDK_IS_X11_DISPLAY (display)) {
@@ -590,7 +617,9 @@ gs_idle_monitor_constructor (GType                  type,
                                 return NULL;
                         }
                 }
-        } else {
+        } else
+#endif /* GDK_WINDOWING_X11 */
+        {
 #ifdef HAVE_WAYLAND
                 if (! init_wayland (monitor)) {
                         /* Fall back to a monitor that never reports idle. */
@@ -638,8 +667,10 @@ idle_monitor_watch_new (guint interval)
         watch = g_slice_new0 (GSIdleMonitorWatch);
         watch->interval_ms = interval;
         watch->id = get_next_watch_serial ();
+#ifdef GDK_WINDOWING_X11
         watch->xalarm_positive = None;
         watch->xalarm_negative = None;
+#endif /* GDK_WINDOWING_X11 */
 
         return watch;
 }
@@ -656,12 +687,14 @@ idle_monitor_watch_free (GSIdleMonitorWatch *watch)
                 watch->notification = NULL;
         }
 #endif
+#ifdef GDK_WINDOWING_X11
         if (watch->xalarm_positive != None) {
                 XSyncDestroyAlarm (watch->monitor->xdisplay, watch->xalarm_positive);
         }
         if (watch->xalarm_negative != None) {
                 XSyncDestroyAlarm (watch->monitor->xdisplay, watch->xalarm_negative);
         }
+#endif /* GDK_WINDOWING_X11 */
         g_slice_free (GSIdleMonitorWatch, watch);
 }
 
@@ -673,7 +706,9 @@ gs_idle_monitor_init (GSIdleMonitor *monitor)
                                                   NULL,
                                                   (GDestroyNotify)idle_monitor_watch_free);
 
+#ifdef GDK_WINDOWING_X11
         monitor->counter = None;
+#endif /* GDK_WINDOWING_X11 */
 }
 
 static void
@@ -702,6 +737,7 @@ gs_idle_monitor_new (void)
         return GS_IDLE_MONITOR (idle_monitor);
 }
 
+#ifdef GDK_WINDOWING_X11
 static gboolean
 _xsync_alarm_set (GSIdleMonitor      *monitor,
                   GSIdleMonitorWatch *watch)
@@ -755,6 +791,7 @@ _xsync_alarm_set (GSIdleMonitor      *monitor,
 
         return TRUE;
 }
+#endif /* GDK_WINDOWING_X11 */
 
 guint
 gs_idle_monitor_add_watch (GSIdleMonitor         *monitor,
@@ -778,9 +815,13 @@ gs_idle_monitor_add_watch (GSIdleMonitor         *monitor,
 #else
                 g_warning ("GSIdleMonitor: Wayland idle notifications not supported");
 #endif
-        } else {
+        }
+#ifdef GDK_WINDOWING_X11
+        else
+        {
                 _xsync_alarm_set (monitor, watch);
         }
+#endif /* GDK_WINDOWING_X11 */
 
         g_hash_table_insert (monitor->watches,
                              GUINT_TO_POINTER (watch->id),

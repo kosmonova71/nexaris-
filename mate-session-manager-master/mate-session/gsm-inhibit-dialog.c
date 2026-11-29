@@ -30,8 +30,10 @@
 #include <glib/gi18n.h>
 #include <glib-object.h>
 #include <gtk/gtk.h>
+#if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER)
 #include <gdk/x11/gdkx.h>
 #include <cairo-xlib.h>
+#endif
 
 #include "gsm-inhibit-dialog.h"
 #include "gsm-store.h"
@@ -40,7 +42,7 @@
 #include "eggdesktopfile.h"
 #include "gsm-util.h"
 
-#ifdef HAVE_XRENDER
+#if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER)
 #include <X11/extensions/Xrender.h>
 #endif
 
@@ -332,7 +334,7 @@ scale_pixbuf (GdkPixbuf *pixbuf,
         }
 }
 
-#ifdef HAVE_XRENDER
+#if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER)
 static GdkPixbuf *
 pixbuf_get_from_pixmap (Display *display,
                         Pixmap xpixmap,
@@ -424,7 +426,7 @@ get_pixbuf_for_window (GdkDisplay *gdkdisplay,
                        int thumb_height)
 {
         GdkPixbuf *pixbuf = NULL;
-#ifdef HAVE_XRENDER
+#if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER)
         Display   *display;
         Window     xwindow;
         Pixmap     xpixmap;
@@ -972,14 +974,14 @@ gsm_inhibit_dialog_constructor (GType                  type,
                                 GObjectConstructParam *construct_properties)
 {
         GsmInhibitDialog *dialog;
-#ifdef HAVE_XRENDER
+#if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER)
         GdkDisplay *gdkdisplay;
 #endif /* HAVE_XRENDER */
         dialog = GSM_INHIBIT_DIALOG (G_OBJECT_CLASS (gsm_inhibit_dialog_parent_class)->constructor (type,
                                                                                                     n_construct_properties,
                                                                                                     construct_properties));
 
-#ifdef HAVE_XRENDER
+#if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER)
         gdkdisplay = gdk_display_get_default ();
         if (GDK_IS_X11_DISPLAY (gdkdisplay)) {
                 gdk_x11_display_error_trap_push (gdkdisplay);

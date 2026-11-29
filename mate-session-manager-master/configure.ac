@@ -59,12 +59,18 @@ PKG_CHECK_MODULES(SESSION_PROPERTIES,
         gtk4 >= $GTK_REQUIRED
 )
 
-PKG_CHECK_MODULES(X11, x11)
+dnl X11 is optional: only needed when GTK4 was built with the X11 backend
+dnl (GDK_WINDOWING_X11). XSMP (sm/ice) is display-protocol independent.
+have_x11=no
+PKG_CHECK_MODULES(X11, x11, [have_x11=yes], [X11_CFLAGS=""; X11_LIBS=""])
 PKG_CHECK_MODULES(SM, sm)
 PKG_CHECK_MODULES(ICE, ice)
-PKG_CHECK_MODULES(XEXT, xext xau)
+have_xext=no
+PKG_CHECK_MODULES(XEXT, xext xau, [have_xext=yes], [XEXT_CFLAGS=""; XEXT_LIBS=""])
+AM_CONDITIONAL([HAVE_X11_BUILD], [test "x$have_x11" = "xyes"])
 PKG_CHECK_MODULES(GTK, gtk4 >= $GTK_REQUIRED)
-PKG_CHECK_MODULES(GL_TEST, xcomposite gl glib-2.0 epoxy)
+dnl only needed by the X11-only check-accelerated helpers
+PKG_CHECK_MODULES(GL_TEST, xcomposite gl glib-2.0 epoxy, [], [GL_TEST_CFLAGS=""; GL_TEST_LIBS=""])
 
 PKG_CHECK_MODULES(DBUS_GLIB, dbus-glib-1 >= $DBUS_GLIB_REQUIRED)
 
@@ -205,7 +211,9 @@ dnl Check for XTest extension
 dnl ====================================================================
 
 have_xtest=no
-PKG_CHECK_MODULES(XTEST, xtst, have_xtest=yes, have_xtest=no)
+if test "x$have_x11" = "xyes"; then
+    PKG_CHECK_MODULES(XTEST, xtst, have_xtest=yes, have_xtest=no)
+fi
 if test "$have_xtest" = yes; then
     AC_DEFINE(HAVE_XTEST, 1, [Have the XTest extension library])
 fi
@@ -217,7 +225,10 @@ dnl ====================================================================
 dnl XRender checks
 dnl ====================================================================
 
-PKG_CHECK_MODULES(XRENDER, xrender, have_xrender=yes, have_xrender=no)
+have_xrender=no
+if test "x$have_x11" = "xyes"; then
+    PKG_CHECK_MODULES(XRENDER, xrender, have_xrender=yes, have_xrender=no)
+fi
 AM_CONDITIONAL(HAVE_XRENDER, test x$have_xrender = xyes)
 if test $have_xrender=yes; then
     AC_DEFINE(HAVE_XRENDER, 1, [Have the Render X extension])

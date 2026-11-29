@@ -889,3 +889,101 @@ X11 paths intact for dual-backend systems.
   `#ifdef`'d, inert on Wayland): `_NET_*` EWMH hints, desktop-manager
   selection ownership, XSMP session management, Xkb media-key state,
   `WINDOWID` env var, `gtk_widget_add_events(GDK_PROPERTY_CHANGE_MASK)`.
+
+## X11-support removal pass — panel, session-manager, settings-daemon, desktop
+
+Goal: components build and run on a GTK4 **without** the X11 backend
+(`GDK_WINDOWING_X11` undefined, no X11 headers/libs). Verified with a
+shadow-header harness (`/tmp/nox11*` stub `gdkconfig.h`/`gdkx.h`/`X11/*`)
+that makes any unguarded X11 include or symbol a compile error.
+
+### mate-panel (meson)
+
+- `meson.build` auto-detects the GTK4 backend: `enable-x11` /
+  `enable-wayland` now default to whether `GDK_WINDOWING_X11` /
+  `GDK_WINDOWING_WAYLAND` are compiled into GTK4 (compile check), so a
+  Wayland-only GTK4 disables X11 code even if libX11 is installed.
+- `HAVE_X11` gates `xstuff.c`, `panel-xutils.c` (already guarded) plus
+  fixes in `showdesktop.c`, `wncklet.c`, `window-list.c` where guards
+  had been broken by earlier edits.
+- `builddir_wlonly` (`-Denable-x11=disabled -Denable-wayland=enabled`):
+  all 119 sources pass the no-X11 harness; ninja build clean; installed
+  and runtime-verified in the headless wayfire session below.
+
+### mate-session-manager (meson + autotools configure.ac)
+
+- `meson.build`: `x11_dep`, `xext_dep`, `xau_dep`, `xtrans_dep`,
+  `xtst_dep`, `xrender_dep` all `required: false`; `have_x11` now
+  requires **both** libX11 and a GTK4 X11 backend (same compile check
+  as panel). `tools/mate-session-check-accelerated*` (GLX/X11-only)
+  only build when `have_x11`.
+- `configure.ac`: same GTK4-X11-backend check drives
+  `AM_CONDITIONAL(GTK4_X11)`; X11 libs (`X11_LIBS`, `XINPUT_LIBS`,
+  `XKB.h` header check) only probed when the backend exists;
+  `--enable-keyboard-xkb` forced off without it.
+- Source guards (`GDK_WINDOWING_X11`): `gsm-manager.c`, `gsm-util.c`
+  (`gsm_util_session_is_wayland`), `msm-gnome.c` (smproxy X11-only),
+  `gsm-inhibit-dialog.c` (XRender path), `gs-idle-monitor.c` (XSync/
+  XTest idle monitoring; Wayland ext-idle-notify path already existed),
+  `mdm.c` (Xauth), `test-inhibit.c`.
+- **XSMP/ICE/SM kept**: `gsm-xsmp-client/server` implement the X11
+  session-management protocol (libSM/libICE) which `gsm-manager`
+  depends on structurally; they contain no GTK/Xlib display code and
+  still compile without X11 headers. `sm`/`ice` remain required meson
+  deps — they are protocol libs, not display deps.
+- Harness: 33 files checked, only the two (now `have_x11`-gated)
+  accelerated-check tools reference X11. Normal `builddir_installer`
+  rebuild clean.
+
+### mate-settings-daemon (autotools)
+
+- `configure.ac`: new GTK4-X11-backend check → `GTK4_X11` conditional.
+  `X11_LIBS`/`XINPUT_LIBS`/`XKB.h` probe only run when the GTK4 X11
+  backend exists (previously `AC_PATH_XTRA` + unconditional `-lX11`
+  made X11 mandatory).
+- `plugins/Makefile.am`: X11-only plugins moved behind `GTK4_X11` —
+  disabled on Wayland-only GTK4: `a11y-keyboard`, `clipboard`,
+  `keybindings`, `keyboard`, `mouse`, `xrandr`, `xrdb`, `xsettings`
+  (XKB layouts, XRandR, Xresources, XSETTINGS, XInput pointer/keyboard
+  control have no Wayland equivalent in msd today).
+- Kept plugins made backend-clean: `media-keys` (whole keygrab/event
+  thread/`acme_handle_event`/`init_kbd`/`update_kbd_cb` X11 blocks now
+  `GDK_WINDOWING_X11`-guarded; media keys simply don't grab on
+  Wayland), `common/msd-keygrab.[ch]` (Xlib/XEvent API decls guarded;
+  `Key`/`key_uses_keycode`/`grab_key_unsafe` remain portable),
+  `common/msd-input-helper.[ch]` (XInput touchpad probe stubbed to
+  FALSE off X11), `background`, `mpris`, `dummy`, `typing-break`
+  (vestigial `gdkx.h`/`Xatom.h` includes guarded).
+- **Verified both ways**: normal configure+make clean (X11 present,
+  `GTK4_X11=yes`, all plugins build); and a VPATH no-X11 build
+  (`CFLAGS=-I<shadow gdkconfig.h>` simulating Wayland-only GTK4,
+  `INCLUDES=-I/tmp/nox11` for stub X11 headers) — `GTK4_X11=no`, the
+  8 X11 plugins dropped from `SUBDIRS`, everything else compiles and
+  links with **zero** X11 references.
+
+### mate-desktop (meson)
+
+- `x11_dep` made `required: false` in root and `libmate-desktop`
+  meson.builds; XRandR/MateRR code was already stubbed in
+  `mate-gtk4-stubs.c`. `builddir_wlcheck` builds all 134 targets clean.
+
+### Inherently-X11 exceptions (documented, not ported)
+
+- **marco**: raw-X11 frame layer by design; Wayfire is the Wayland WM.
+- **libwnck-gtk4**: X11 window-tracking library (wncklet uses it only
+  on X11; Wayland backend needs GTK4 `libxfce4windowing`).
+- **libmatekbd-gtk4**: XKB keyboard-layout library (`X11/XKBlib.h`,
+  `XKBgeom`); keyboard layout on Wayland is the compositor's job.
+  Only consumer was the now-disabled `keyboard` msd plugin.
+- **XSMP session management** in mate-session-manager (see above).
+
+### Verified
+
+- mate-panel `builddir_wlonly` ninja build clean; installed.
+- mate-session-manager `builddir_installer` rebuild clean; installed.
+- mate-settings-daemon in-tree configure+make clean (X11 path) and
+  VPATH no-X11 build clean (Wayland-only path); installed.
+- `./test-wayland-session.sh` headless wayfire session: mate-session,
+  mate-panel (layer-shell surfaces), caja all spawn and run ~2 min,
+  clean shutdown; only pre-existing noise (a11y.Bus activation,
+  systemd1, wayfire layer-shell exclusive-zone warnings).

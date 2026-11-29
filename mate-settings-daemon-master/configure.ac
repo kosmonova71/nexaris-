@@ -161,6 +161,28 @@ AM_CONDITIONAL(BUILD_WAYLAND, test "x${have_wayland}" = "xyes")
 # GTK3-only; keep it disabled in the GTK4 tree until it is ported.
 AM_CONDITIONAL(BUILD_WAYLAND_BG, test "x${have_wayland}" = "xno")
 
+# ---------------------------------------------------------------------------
+# - GTK4 X11 backend
+# ---------------------------------------------------------------------------
+
+# GDK_WINDOWING_X11 is defined by GTK4's gdkconfig.h only when GTK4 itself was
+# built with the X11 backend. X11-only plugins are disabled when it is absent.
+AC_MSG_CHECKING([for GTK4 X11 backend])
+save_CPPFLAGS="$CPPFLAGS"
+CPPFLAGS="$CPPFLAGS $SETTINGS_PLUGIN_CFLAGS"
+AC_COMPILE_IFELSE(
+	[AC_LANG_PROGRAM(
+		[[#include <gtk/gtk.h>
+		  #ifndef GDK_WINDOWING_X11
+		  #error "GTK4 was built without the X11 backend"
+		  #endif]],
+		[[return 0;]])],
+	[have_gtk4_x11=yes],
+	[have_gtk4_x11=no])
+CPPFLAGS="$save_CPPFLAGS"
+AC_MSG_RESULT([$have_gtk4_x11])
+AM_CONDITIONAL(GTK4_X11, test "x${have_gtk4_x11}" = "xyes")
+
 PKG_CHECK_MODULES(DCONF, dconf >= 0.13.4)
 
 AC_PATH_PROG(GLIB_GENMARSHAL, glib-genmarshal)
@@ -274,16 +296,25 @@ AC_DEFUN([AC_CHECK_X_LIB], [
 
 AC_PATH_XTRA
 
-ALL_X_LIBS="$X_LIBS $X_PRE_LIBS -lXext -lX11 $X_EXTRA_LIBS"
+if test "x${have_gtk4_x11}" = "xyes"; then
+	ALL_X_LIBS="$X_LIBS $X_PRE_LIBS -lXext -lX11 $X_EXTRA_LIBS"
 
-X11_LIBS="$ALL_X_LIBS"
-AC_SUBST(X11_LIBS)
+	X11_LIBS="$ALL_X_LIBS"
+	AC_SUBST(X11_LIBS)
 
-dnl ---------------------------------------------------------------------------
-dnl - XInput
-dnl ---------------------------------------------------------------------------
+	PKG_CHECK_MODULES(XINPUT, xi, [], [XINPUT_LIBS=""; XINPUT_CFLAGS=""])
+	AC_SUBST(XINPUT_LIBS)
+	AC_SUBST(XINPUT_CFLAGS)
 
-PKG_CHECK_MODULES(XINPUT, xi)
+	AC_CHECK_X_HEADERS([X11/extensions/XKB.h])
+else
+	X11_LIBS=""
+	XINPUT_LIBS=""
+	XINPUT_CFLAGS=""
+	AC_SUBST(X11_LIBS)
+	AC_SUBST(XINPUT_LIBS)
+	AC_SUBST(XINPUT_CFLAGS)
+fi
 
 dnl ---------------------------------------------------------------------------
 dnl - Fontconfig
@@ -295,12 +326,13 @@ dnl ---------------------------------------------------------------------------
 dnl - Keyboard plugin stuff
 dnl ---------------------------------------------------------------------------
 
-AC_CHECK_X_HEADERS([X11/extensions/XKB.h])
-
 AC_ARG_ENABLE([keyboard-xkb],
   AS_HELP_STRING([--enable-keyboard-xkb],
                  [enable keyboard layout switching (requires a GTK4 port of libmatekbd)]),
   [], [enable_keyboard_xkb=no])
+if test "x${enable_keyboard_xkb}" = "xyes" -a "x${have_gtk4_x11}" != "xyes"; then
+	enable_keyboard_xkb=no
+fi
 AM_CONDITIONAL([ENABLE_KEYBOARD_XKB], [test "x$enable_keyboard_xkb" = "xyes"])
 
 if test "x$enable_keyboard_xkb" = "xyes"; then

@@ -27,7 +27,9 @@
 #endif /* GDK_WINDOWING_X11 */
 
 #include <sys/types.h>
+#ifdef GDK_WINDOWING_X11
 #include <X11/Xatom.h>
+#endif /* GDK_WINDOWING_X11 */
 
 #include "msd-input-helper.h"
 
@@ -49,6 +51,8 @@ supports_xinput_devices (void)
         return FALSE;
 #endif /* GDK_WINDOWING_X11 */
 }
+
+#ifdef GDK_WINDOWING_X11
 
 static gboolean
 device_has_property (XDevice    *device,
@@ -139,3 +143,13 @@ touchpad_is_present (void)
 
         return retval;
 }
+
+#else /* !GDK_WINDOWING_X11 */
+
+gboolean
+touchpad_is_present (void)
+{
+        return FALSE;
+}
+
+#endif /* GDK_WINDOWING_X11 */

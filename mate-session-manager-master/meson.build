@@ -38,11 +38,11 @@ libstartup_dep = dependency('libstartup-notification-1.0', version: '>= 0.5', re
 mate_desktop_dep = dependency('mate-desktop-2.0', required: true)
 dbus_glib_dep = dependency('dbus-glib-1', version: '>= 0.76', required: true)
 
-x11_dep = dependency('x11', required: true)
+x11_dep = dependency('x11', required: false)
 sm_dep = dependency('sm', required: true)
 ice_dep = dependency('ice', required: true)
-xext_dep = dependency('xext', required: true)
-xau_dep = dependency('xau', required: true)
+xext_dep = dependency('xext', required: false)
+xau_dep = dependency('xau', required: false)
 xtst_dep = dependency('xtst', required: false)
 xrender_dep = dependency('xrender', required: false)
 xtrans_dep = dependency('xtrans', required: false)
@@ -103,17 +103,31 @@ else
     config_h.set('HAVE_DCONF', '0')
 endif
 
-build_xtest = xtst_dep.found()
+# X11 support requires both libX11 and a GTK4 build with the X11 backend
+# (GDK_WINDOWING_X11); a Wayland-only GTK4 cannot use the X11 code paths.
+gtk4_has_x11 = cc.compiles('''
+#include <gtk/gtk.h>
+#ifndef GDK_WINDOWING_X11
+#error "GTK4 was built without the X11 backend"
+#endif
+int main (void) { return 0; }
+''', name: 'GTK4 X11 backend check', dependencies: gtk_dep)
+have_x11 = x11_dep.found() and gtk4_has_x11
+if x11_dep.found() and not gtk4_has_x11
+    message('libX11 found but GTK4 has no X11 backend: X11 support disabled')
+endif
+
+build_xtest = have_x11 and xtst_dep.found()
 if build_xtest
     config_h.set('HAVE_XTEST', 1)
 endif
 
-build_xrender = xrender_dep.found()
+build_xrender = have_x11 and xrender_dep.found()
 if build_xrender
     config_h.set('HAVE_XRENDER', 1)
 endif
 
-build_xsync = cc.has_header('X11/extensions/sync.h', prefix: '#include <X11/Xlib.h>')
+build_xsync = have_x11 and cc.has_header('X11/extensions/sync.h', prefix: '#include <X11/Xlib.h>')
 if build_xsync
     config_h.set('HAVE_XSYNC', 1)
 endif
@@ -174,12 +188,12 @@ mate_session_deps = [
     gtk_dep,
     dbus_glib_dep,
     mate_desktop_dep,
-    x11_dep,
     sm_dep,
     ice_dep,
-    xext_dep,
-    xau_dep,
 ]
+if have_x11
+    mate_session_deps += [x11_dep, xext_dep, xau_dep]
+endif
 if build_xtest
     mate_session_deps += [xtst_dep]
 endif
@@ -208,7 +222,7 @@ libegg = static_library(
     'libegg',
     'mate-submodules/libegg/eggdesktopfile.c',
     'mate-submodules/libegg/eggdesktopfile.h',
-    dependencies: [glib_dep, gio_dep, gtk_dep, x11_dep],
+    dependencies: [glib_dep, gio_dep, gtk_dep] + (have_x11 ? [x11_dep] : []),
     include_directories: libegg_inc,
 )
 libegg_dep = declare_dependency(

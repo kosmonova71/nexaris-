@@ -155,7 +155,7 @@ static void tasklist_update(TasklistData* tasklist)
 		wnck_tasklist_set_middle_click_close (WNCK_TASKLIST (tasklist->tasklist), tasklist->middle_click_close);
 	}
 #endif /* HAVE_X11 */
-#ifndef WNCKLET_HAVE_WAYLAND
+#if defined(HAVE_X11) && !defined(WNCKLET_HAVE_WAYLAND)
 	else
 	{
 		gtk_widget_queue_resize (GTK_WIDGET (tasklist->tasklist));
@@ -195,7 +195,7 @@ static void tasklist_apply_orientation(TasklistData* tasklist)
 		wnck_tasklist_set_orientation(WNCK_TASKLIST(tasklist->tasklist), tasklist->orientation);
 	}
 #endif /* HAVE_X11 */
-#ifndef WNCKLET_HAVE_WAYLAND
+#if defined(HAVE_X11) && !defined(WNCKLET_HAVE_WAYLAND)
 	else
 	{
 		gtk_widget_queue_resize (GTK_WIDGET (tasklist->tasklist));

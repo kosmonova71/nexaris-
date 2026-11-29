@@ -26,8 +26,12 @@ extern "C" {
 #endif
 
 #include <glib.h>
+#include <gdk/gdk.h>
+
+#ifdef GDK_WINDOWING_X11
 #include <X11/Xlib.h>
 #include <X11/keysym.h>
+#endif /* GDK_WINDOWING_X11 */
 
 typedef struct {
         guint keysym;
@@ -39,15 +43,17 @@ void	        grab_key_unsafe	(Key     *key,
 		        	 gboolean grab,
 			         GSList  *screens);
 
+gboolean        key_uses_keycode (const Key *key,
+                                  guint keycode);
+
+#ifdef GDK_WINDOWING_X11
 gboolean        match_key       (Key     *key,
                                  XEvent  *event);
 
 void            grab_key_unsafe_on_display (Display *dpy,
                                             Key     *key,
                                             gboolean grab);
-
-gboolean        key_uses_keycode (const Key *key,
-                                  guint keycode);
+#endif /* GDK_WINDOWING_X11 */
 
 #ifdef __cplusplus
 }

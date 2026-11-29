@@ -47,7 +47,9 @@
 
 #define MATE_DESKTOP_USE_UNSTABLE_API
 #include <libmate-desktop/mate-bg.h>
+#ifdef GDK_WINDOWING_X11
 #include <X11/Xatom.h>
+#endif /* GDK_WINDOWING_X11 */
 
 #include "mate-settings-profile.h"
 #include "msd-background-manager.h"

@@ -199,7 +199,19 @@ m_dep = cc.find_library('m', required: false)
 # X11 support
 x11_opt = get_option('enable-x11')
 x11_dep = dependency('x11', required: x11_opt)
-have_x11 = x11_dep.found()
+# The panel's X11 code needs both libX11 headers and a GTK4 build that
+# includes the X11 backend (GDK_WINDOWING_X11).
+gtk4_has_x11 = cc.compiles('''
+#include <gtk/gtk.h>
+#ifndef GDK_WINDOWING_X11
+#error "GTK4 was built without the X11 backend"
+#endif
+int main (void) { return 0; }
+''', name: 'GTK4 X11 backend check', dependencies: gtk_dep)
+have_x11 = x11_dep.found() and gtk4_has_x11
+if x11_dep.found() and not gtk4_has_x11
+  message('libX11 found but GTK4 has no X11 backend: X11 support disabled')
+endif
 config_h.set('HAVE_X11', have_x11)
 
 # Wayland support

@@ -27,7 +27,7 @@
 #ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
 #endif /* GDK_WINDOWING_X11 */
-#ifdef HAVE_X11_EXTENSIONS_XKB_H
+#if defined(GDK_WINDOWING_X11) && defined(HAVE_X11_EXTENSIONS_XKB_H)
 #include <X11/XKBlib.h>
 #include <X11/extensions/XKB.h>
 #include <gdk/gdkkeysyms.h>
@@ -68,6 +68,8 @@ setup_modifiers (void)
                 msd_used_mods &= ~dynmods;
 	}
 }
+
+#ifdef GDK_WINDOWING_X11
 
 static void
 grab_key_real_on_display (Display  *dpy,
@@ -168,6 +170,8 @@ grab_key_unsafe_internal (Key        *key,
         (void) screens;
 }
 
+#endif /* GDK_WINDOWING_X11 */
+
 void
 grab_key_unsafe (Key        *key,
                  gboolean    grab,
@@ -188,18 +192,17 @@ grab_key_unsafe (Key        *key,
 
 /* Grab on an explicit X connection; used by plugins that read grabbed-key
  * events on a private Display (GTK4 has no Gdk event filters). */
+#ifdef GDK_WINDOWING_X11
 void
 grab_key_unsafe_on_display (Display  *dpy,
                             Key      *key,
                             gboolean  grab)
 {
-#ifdef GDK_WINDOWING_X11
         grab_key_unsafe_internal (key, grab, NULL, dpy);
-#else
-        g_warning ("Key grabbing is not supported without X11");
-#endif /* GDK_WINDOWING_X11 */
 }
+#endif /* GDK_WINDOWING_X11 */
 
+#ifdef GDK_WINDOWING_X11
 static gboolean
 have_xkb (Display *dpy)
 {
@@ -223,6 +226,7 @@ have_xkb (Display *dpy)
 
 	return have_xkb;
 }
+#endif /* GDK_WINDOWING_X11 */
 
 gboolean
 key_uses_keycode (const Key *key, guint keycode)
@@ -277,11 +281,5 @@ match_key (Key *key, XEvent *event)
 	/* The key we passed doesn't have a keysym, so try with just the keycode */
         return (key->state == (event->xkey.state & msd_used_mods)
                 && key_uses_keycode (key, event->xkey.keycode));
-}
-#else /* !GDK_WINDOWING_X11 */
-gboolean
-match_key (Key *key, XEvent *event)
-{
-	return FALSE;
 }
 #endif /* GDK_WINDOWING_X11 */

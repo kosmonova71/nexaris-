@@ -24,13 +24,18 @@
 G_BEGIN_DECLS
 
 #include <glib.h>
+#include <gdk/gdk.h>
 
+#ifdef GDK_WINDOWING_X11
 #include <X11/extensions/XInput.h>
 #include <X11/extensions/XIproto.h>
+#endif /* GDK_WINDOWING_X11 */
 
 gboolean  supports_xinput_devices (void);
-XDevice  *device_is_touchpad      (XDeviceInfo *deviceinfo);
 gboolean  touchpad_is_present     (void);
+#ifdef GDK_WINDOWING_X11
+XDevice  *device_is_touchpad      (XDeviceInfo *deviceinfo);
+#endif /* GDK_WINDOWING_X11 */
 
 G_END_DECLS
 

@@ -36,7 +36,6 @@
 #include <gdk/x11/gdkx.h>
 #define WNCK_I_KNOW_THIS_IS_UNSTABLE
 #include <libwnck/libwnck.h>
-#include "workspace-switcher.h"
 #endif
 #ifndef HAVE_X11
 #ifdef HAVE_GTK4
@@ -51,6 +50,7 @@
 #include "window-menu.h"
 #include "window-list.h"
 #include "showdesktop.h"
+#include "workspace-switcher.h"
 
 void wncklet_display_help(GtkWidget* widget, const char* doc_id, const char* link_id, const char* icon_name)
 {

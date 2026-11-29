@@ -52,7 +52,6 @@ common_sources = files(
 sources = common_sources + files('mate-gtk4-stubs.c')
 
 deps = [
-  x11_dep,
   gtk_dep,
   m_dep,
   libmdt_dep,
