@@ -1452,23 +1452,13 @@ popup_menu_closed (GtkPopover *popover, gpointer data)
 }
 
 /* GTK4: context menus are GtkPopovers containing a box of buttons.
- * eel_image_menu_item_new_from_icon() now returns the icon+label
- * content widget, so wrap it in a flat GtkButton. */
+ * eel_image_menu_item_new_from_icon() already returns a flat,
+ * activatable GtkButton row. */
 static GtkWidget *
 fm_tree_view_popup_item_new (const char *icon_name,
                              const char *label)
 {
-    GtkWidget *button;
-    GtkWidget *content;
-
-    button = gtk_button_new ();
-    gtk_widget_add_css_class (button, "flat");
-    gtk_widget_set_hexpand (button, TRUE);
-
-    content = eel_image_menu_item_new_from_icon (icon_name, label);
-    gtk_button_set_child (GTK_BUTTON (button), content);
-
-    return button;
+    return eel_image_menu_item_new_from_icon (icon_name, label);
 }
 
 static GtkWidget *

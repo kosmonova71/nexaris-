@@ -378,7 +378,16 @@ eel_image_menu_item_new_from_icon (const gchar *icon_name,
     g_object_unref(icon_settings);
     g_free (concat);
 
-    return box;
+    /* GTK4: return an activatable row.  GtkButton still emits the
+     * "activate" signal legacy callers connect to; the icon+label box
+     * is its child. */
+    {
+        GtkWidget *button = gtk_button_new ();
+        gtk_widget_add_css_class (button, "flat");
+        gtk_widget_set_hexpand (button, TRUE);
+        gtk_button_set_child (GTK_BUTTON (button), box);
+        return button;
+    }
 }
 
 /* Convert a cairo image surface to a GdkTexture (a GdkPaintable) for
@@ -439,7 +448,14 @@ eel_image_menu_item_new_from_surface (cairo_surface_t *icon_surface,
 
     g_free (concat);
 
-    return box;
+    /* GTK4: return an activatable row (see _new_from_icon). */
+    {
+        GtkWidget *button = gtk_button_new ();
+        gtk_widget_add_css_class (button, "flat");
+        gtk_widget_set_hexpand (button, TRUE);
+        gtk_button_set_child (GTK_BUTTON (button), box);
+        return button;
+    }
 }
 
 /**

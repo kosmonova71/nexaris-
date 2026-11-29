@@ -1748,84 +1748,54 @@ void gtk_window_add_accel_group (GtkWindow *window, gpointer accel_group);
 /* GtkUIManagerItemType is defined near the top of this stub section. */
 
 /* ---- GtkMenu widgets (removed in GTK4) -------------------------------- */
+/*
+ * Real implementations live in libcaja-private/caja-menu-compat.c: a
+ * "menu" is a GtkPopover containing a GtkBox of GtkButton/GtkCheckButton
+ * rows (GTK4 GtkButton still emits "activate").  Only call sites that
+ * link libcaja-private may use these.
+ */
 
-static inline GtkWidget *
-caja_compat_menu_new (void)
-{
-    /* TODO: use GtkPopoverMenu + GMenu */
-    return NULL;
-}
+GtkWidget *caja_compat_menu_new (void);
 #define gtk_menu_new caja_compat_menu_new
 
-static inline void
-caja_compat_menu_shell_append (GtkWidget *menu_shell, GtkWidget *child)
-{
-    (void) menu_shell; (void) child;
-}
+void caja_compat_menu_shell_append (GtkWidget *menu_shell, GtkWidget *child);
 #define gtk_menu_shell_append caja_compat_menu_shell_append
 
-static inline void
-caja_compat_menu_shell_prepend (GtkWidget *menu_shell, GtkWidget *child)
-{
-    (void) menu_shell; (void) child;
-}
+void caja_compat_menu_shell_prepend (GtkWidget *menu_shell, GtkWidget *child);
 #define gtk_menu_shell_prepend caja_compat_menu_shell_prepend
 
-static inline void
-caja_compat_menu_shell_insert (GtkWidget *menu_shell, GtkWidget *child,
-                               gint position)
-{
-    (void) menu_shell; (void) child; (void) position;
-}
+void caja_compat_menu_shell_insert (GtkWidget *menu_shell, GtkWidget *child,
+                                    gint position);
 #define gtk_menu_shell_insert caja_compat_menu_shell_insert
 
-static inline void
-caja_compat_menu_shell_select_item (GtkWidget *menu_shell, GtkWidget *item)
-{
-    (void) menu_shell; (void) item;
-}
+void caja_compat_menu_shell_select_item (GtkWidget *menu_shell,
+                                         GtkWidget *item);
 #define gtk_menu_shell_select_item caja_compat_menu_shell_select_item
 
-static inline void
-caja_compat_menu_shell_select_first (GtkWidget *menu_shell, gboolean search_sensitive)
-{
-    (void) menu_shell; (void) search_sensitive;
-}
+void caja_compat_menu_shell_select_first (GtkWidget *menu_shell,
+                                          gboolean search_sensitive);
 #define gtk_menu_shell_select_first caja_compat_menu_shell_select_first
 
-static inline void
-caja_compat_menu_shell_deactivate (GtkWidget *menu_shell)
-{
-    (void) menu_shell;
-}
+void caja_compat_menu_shell_deactivate (GtkWidget *menu_shell);
 #define gtk_menu_shell_deactivate caja_compat_menu_shell_deactivate
 
-static inline void
-caja_compat_menu_popup_at_widget (GtkWidget *menu, GtkWidget *widget,
-                                  GdkGravity gravity, GdkGravity pointer_gravity,
-                                  const GdkEvent *trigger_event)
-{
-    (void) menu; (void) widget; (void) gravity;
-    (void) pointer_gravity; (void) trigger_event;
-}
+void caja_compat_menu_popup_at_widget (GtkWidget *menu, GtkWidget *widget,
+                                       gint gravity, gint pointer_gravity,
+                                       const GdkEvent *trigger_event);
 #define gtk_menu_popup_at_widget caja_compat_menu_popup_at_widget
 
-static inline void
-caja_compat_menu_popup_at_pointer (GtkWidget *menu, const GdkEvent *trigger_event)
-{
-    (void) menu; (void) trigger_event;
-}
+void caja_compat_menu_popup_at_pointer (GtkWidget *menu,
+                                        const GdkEvent *trigger_event);
 #define gtk_menu_popup_at_pointer caja_compat_menu_popup_at_pointer
 
-static inline void
-caja_compat_menu_popup (GtkWidget *menu, guint button, guint32 activate_time)
-{
-    (void) menu; (void) button; (void) activate_time;
-}
+void caja_compat_menu_popup (GtkWidget *menu, guint button,
+                             guint32 activate_time);
 #define gtk_menu_popup caja_compat_menu_popup
 
-/* GTK3 had both 3- and 4-arg forms; accept any arity and ignore. */
-#define gtk_menu_attach_to_widget(menu, attach_widget, direction, ...) ((void) 0)
+void caja_compat_menu_attach_to_widget (GtkWidget *menu,
+                                        GtkWidget *attach_widget,
+                                        gpointer direction, ...);
+#define gtk_menu_attach_to_widget caja_compat_menu_attach_to_widget
 
 static inline void
 caja_compat_menu_set_reserve_toggle_size (GtkWidget *menu, gboolean reserve)
@@ -1841,73 +1811,34 @@ caja_compat_menu_set_screen (GtkWidget *menu, GdkScreen *screen)
 }
 #define gtk_menu_set_screen caja_compat_menu_set_screen
 
-static inline GtkWidget *
-caja_compat_menu_item_new (void)
-{
-    return NULL;
-}
+GtkWidget *caja_compat_menu_item_new (void);
 #define gtk_menu_item_new caja_compat_menu_item_new
 
-static inline GtkWidget *
-caja_compat_menu_item_new_with_label (const gchar *label)
-{
-    (void) label;
-    return NULL;
-}
+GtkWidget *caja_compat_menu_item_new_with_label (const gchar *label);
 #define gtk_menu_item_new_with_label caja_compat_menu_item_new_with_label
 
-static inline GtkWidget *
-caja_compat_check_menu_item_new_with_label (const gchar *label)
-{
-    (void) label;
-    return NULL;
-}
+GtkWidget *caja_compat_check_menu_item_new_with_label (const gchar *label);
 #define gtk_check_menu_item_new_with_label caja_compat_check_menu_item_new_with_label
 
-static inline GtkWidget *
-caja_compat_check_menu_item_new_with_mnemonic (const gchar *label)
-{
-    (void) label;
-    return NULL;
-}
+GtkWidget *caja_compat_check_menu_item_new_with_mnemonic (const gchar *label);
 #define gtk_check_menu_item_new_with_mnemonic caja_compat_check_menu_item_new_with_mnemonic
 
-static inline gboolean
-caja_compat_check_menu_item_get_active (GtkWidget *item)
-{
-    (void) item;
-    return FALSE;
-}
+gboolean caja_compat_check_menu_item_get_active (GtkWidget *item);
 #define gtk_check_menu_item_get_active caja_compat_check_menu_item_get_active
 
-static inline void
-caja_compat_check_menu_item_set_active (GtkWidget *item, gboolean active)
-{
-    (void) item; (void) active;
-}
+void caja_compat_check_menu_item_set_active (GtkWidget *item,
+                                             gboolean active);
 #define gtk_check_menu_item_set_active caja_compat_check_menu_item_set_active
 
-static inline void
-caja_compat_check_menu_item_set_inconsistent (GtkWidget *item, gboolean setting)
-{
-    (void) item; (void) setting;
-}
+void caja_compat_check_menu_item_set_inconsistent (GtkWidget *item,
+                                                   gboolean setting);
 #define gtk_check_menu_item_set_inconsistent caja_compat_check_menu_item_set_inconsistent
 
-static inline GtkWidget *
-caja_compat_radio_menu_item_new_with_label (GSList *group, const gchar *label)
-{
-    (void) group; (void) label;
-    return NULL;
-}
+GtkWidget *caja_compat_radio_menu_item_new_with_label (GSList *group,
+                                                       const gchar *label);
 #define gtk_radio_menu_item_new_with_label caja_compat_radio_menu_item_new_with_label
 
-static inline GSList *
-caja_compat_radio_menu_item_get_group (GtkWidget *item)
-{
-    (void) item;
-    return NULL;
-}
+GSList *caja_compat_radio_menu_item_get_group (GtkWidget *item);
 #define gtk_radio_menu_item_get_group caja_compat_radio_menu_item_get_group
 
 static inline void
@@ -1917,11 +1848,7 @@ caja_compat_menu_item_set_submenu (GtkWidget *item, GtkWidget *submenu)
 }
 #define gtk_menu_item_set_submenu caja_compat_menu_item_set_submenu
 
-static inline GtkWidget *
-caja_compat_separator_menu_item_new (void)
-{
-    return NULL;
-}
+GtkWidget *caja_compat_separator_menu_item_new (void);
 #define gtk_separator_menu_item_new caja_compat_separator_menu_item_new
 
 static inline void
@@ -2171,7 +2098,10 @@ caja_compat_selection_data_get_data (const GtkSelectionData *selection)
 static inline void
 caja_compat_menu_item_set_label (gpointer item, const gchar *label)
 {
-    (void) item; (void) label;
+    if (GTK_IS_BUTTON (item))
+        gtk_button_set_label (GTK_BUTTON (item), label);
+    else if (GTK_IS_CHECK_BUTTON (item))
+        gtk_check_button_set_label (GTK_CHECK_BUTTON (item), label);
 }
 #define gtk_menu_item_set_label caja_compat_menu_item_set_label
 

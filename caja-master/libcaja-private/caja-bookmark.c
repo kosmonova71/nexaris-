@@ -636,12 +636,18 @@ bookmark_image_menu_item_new_from_surface (cairo_surface_t   *icon_surface,
     gtk_container_add (GTK_CONTAINER (box), icon);
     gtk_container_add (GTK_CONTAINER (box), label_menu);
 
-    /* GTK4: GtkMenuItem was removed.  Return the box widget directly;
-     * callers porting to GMenu/PopoverMenu will need to adapt. */
-    gtk_widget_set_hexpand (box, TRUE);
-    gtk_widget_show_all (box);
+    /* GTK4: GtkMenuItem was removed.  Return a GtkButton row (still
+     * emits "activate") with the icon+label box as its child. */
+    {
+        GtkWidget *button = gtk_button_new ();
 
-    return box;
+        gtk_widget_add_css_class (button, "flat");
+        gtk_widget_set_hexpand (button, TRUE);
+        gtk_button_set_child (GTK_BUTTON (button), box);
+        gtk_widget_show_all (button);
+
+        return button;
+    }
 }
 
 /**

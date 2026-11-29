@@ -660,7 +660,9 @@ location_button_clicked_callback (GtkWidget         *widget,
 
     loop = g_main_loop_new (NULL, FALSE);
 
-    g_signal_connect (popup, "deactivate",
+    /* GTK4: the compat menu is a GtkPopover; "closed" replaces the
+     * GtkMenu "deactivate" signal. */
+    g_signal_connect (popup, "closed",
                       G_CALLBACK (menu_deactivate_callback),
                       loop);
 

@@ -780,10 +780,40 @@ Key infrastructure:
   unrelated widget signal stubs (`style_set`, `event_after`,
   `enter/leave-notify-event`, `drag-data-get` on GtkBox).
 
+**GtkMenu compat layer (2026-11-30 pass)**: the hand-built popup menus
+that were complete no-ops now work. `libcaja-private/caja-menu-compat.c`
+implements the `gtk_menu_*`/`gtk_*_menu_item_*` compat surface on real
+GTK4 widgets: a "menu" is a `GtkPopover` + vertical `GtkBox`, items are
+`GtkButton`/`GtkCheckButton` rows (GTK4 `GtkButton` still emits
+`activate`), separators are `GtkSeparator`. `gtk_menu_attach_to_widget`
+records the anchor; `gtk_menu_popup_at_widget`/`_at_pointer`/`_popup`
+parent the popover to the anchor and `gtk_popover_popup()` it (note:
+`gtk_popover_present()` does NOT show a manually-parented popover —
+verified empirically). GTK4 `gtk_widget_set_parent` *adopts* the widget
+(parent owns the only ref; `unparent` finalizes it), so menus stay
+parented+hidden after close — same lifetime semantics as GTK3
+`gtk_menu_attach_to_widget`. Covered: emblem-sidebar rename/delete,
+navigation-window-pane tab popup, spatial-window location popup
+(`"deactivate"`→`"closed"` for its nested main loop), navigation-action
+history menu shell. `eel_image_menu_item_new_from_icon/_from_surface`
+and `bookmark_image_menu_item_new_from_surface` now return flat
+`GtkButton` rows, which also revives the previously dead `"activate"`
+callbacks in places-sidebar. `gtk_menu_item_set_label` now really sets
+button/check-button labels. `GtkMenuToolButton` proxy path
+(`gtk_menu_tool_button_set_menu`, `"show-menu"`) remains stubbed —
+back/forward history dropdown still absent. Verified: standalone compat
+test (present/map/close/re-present, activate callbacks) clean;
+`caja /tmp` 30s run on host Wayland, no crash, no new warnings.
+
 **Major remaining gaps (compile-clean but functionally stubbed):**
-- `GtkUIManager`/`GtkAction`/`GtkMenu` layer is compat stubs — menus,
-  toolbars, context menus and action sensitivity have NO runtime
-  behavior. Real port to `GMenu`/`GAction`/`GtkPopoverMenu` required.
+- `GtkUIManager`/`GtkAction` layer is partially ported
+  (`caja-ui-manager-gtk4.c`: GMenuModel trees + GtkPopoverMenuBar/
+  PopoverMenu/Box toolbars + GSimpleAction bridge) but `GtkMenu`-era
+  details remain: `GtkMenuToolButton` proxies, `"show-menu"` refills,
+  menu-item proxies for `gtk_ui_manager_get_widget`, action sensitivity
+  edge cases. Context menus via ui-manager popups are real; the
+  hand-built menus above are real; everything else still needs the
+  full `GMenu`/`GAction`/`GtkPopoverMenu` treatment.
 - Many `*_event`/`button_press_event`/`key_press_event`/`configure_event`
   vfunc assignments in other widgets (windows, views, side pane) were
   removed rather than re-implemented. Needs `GtkEventController*`/

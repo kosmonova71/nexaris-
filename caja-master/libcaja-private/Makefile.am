@@ -170,6 +170,7 @@ libcaja_private_la_SOURCES = \
 	caja-thumbnails.h \
 	caja-trash-monitor.c \
 	caja-trash-monitor.h \
+	caja-menu-compat.c \
 	caja-tree-view-drag-dest.c \
 	caja-tree-view-drag-dest.h \
 	caja-ui-manager-gtk4.c \

@@ -451,11 +451,9 @@ caja_side_pane_add_panel (CajaSidePane *side_pane,
 
     gtk_widget_show (widget);
 
-    /* GTK4: menu items are GtkButtons inside the popover's box; the
-     * eel helper returns the icon+label content widget. */
-    panel->menu_item = gtk_button_new ();
-    gtk_button_set_child (GTK_BUTTON (panel->menu_item),
-                          eel_image_menu_item_new_from_icon (NULL, title));
+    /* GTK4: eel_image_menu_item_new_from_icon() returns a flat,
+     * activatable GtkButton row. */
+    panel->menu_item = eel_image_menu_item_new_from_icon (NULL, title);
     gtk_widget_show (panel->menu_item);
     gtk_box_append (GTK_BOX (side_pane_menu_box (side_pane)),
                     panel->menu_item);
