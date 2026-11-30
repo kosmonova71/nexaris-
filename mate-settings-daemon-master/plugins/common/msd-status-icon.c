@@ -575,9 +575,10 @@ menu_make_dbus_item (MsdStatusIconMenu *menu,
                         dbusmenu_menuitem_property_set (dbus_item,
                                                         DBUSMENU_MENUITEM_PROP_TOGGLE_TYPE,
                                                         radio ? "radio" : "check");
-                        dbusmenu_menuitem_property_set (dbus_item,
-                                                        DBUSMENU_MENUITEM_PROP_TOGGLE_STATE,
-                                                        checked ? "1" : "0");
+                        dbusmenu_menuitem_property_set_int (dbus_item,
+                                                            DBUSMENU_MENUITEM_PROP_TOGGLE_STATE,
+                                                            checked ? DBUSMENU_MENUITEM_TOGGLE_STATE_CHECKED
+                                                                    : DBUSMENU_MENUITEM_TOGGLE_STATE_UNCHECKED);
                 }
         }
 
@@ -722,9 +723,10 @@ msd_status_icon_menu_item_set_checked (MsdStatusIconMenuItem *item,
                                        gboolean                checked)
 {
         g_return_if_fail (item != NULL);
-        dbusmenu_menuitem_property_set (item->dbus_item,
-                                        DBUSMENU_MENUITEM_PROP_TOGGLE_STATE,
-                                        checked ? "1" : "0");
+        dbusmenu_menuitem_property_set_int (item->dbus_item,
+                                            DBUSMENU_MENUITEM_PROP_TOGGLE_STATE,
+                                            checked ? DBUSMENU_MENUITEM_TOGGLE_STATE_CHECKED
+                                                    : DBUSMENU_MENUITEM_TOGGLE_STATE_UNCHECKED);
 }
 
 void

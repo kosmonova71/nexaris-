@@ -32,9 +32,7 @@
 #define MATE_DESKTOP_USE_UNSTABLE_API
 #include <libmate-desktop/mate-desktop-utils.h>
 
-#ifdef HAVE_APP_INDICATOR
-#include <libayatana-appindicator/app-indicator.h>
-#endif
+#include "msd-status-icon.h"
 
 #include <wayland-client.h>
 #include "wlr-output-management-unstable-v1-client-protocol.h"
@@ -163,10 +161,7 @@ struct MsdWlrandrManagerPrivate {
         gboolean                 initial_config_applied;
         struct zwlr_output_configuration_v1 *pending_config;
         gboolean                 probing;
-#ifdef HAVE_APP_INDICATOR
-        AppIndicator            *indicator;
-#endif
-        GtkWidget               *menu;
+        MsdStatusIcon           *status_icon;
         GtkWidget               *confirm_dialog;
         guint                    icon_changed_id;
 
@@ -1069,6 +1064,7 @@ typedef struct {
         GtkLabel  *countdown_label;
         guint      countdown;
         guint      timeout_id;
+        gboolean   restored;
 } ConfirmationData;
 
 static void
@@ -1102,18 +1098,40 @@ confirmation_timeout_cb (gpointer data)
 }
 
 static void
+confirmation_restore (ConfirmationData *cd)
+{
+        if (!cd->restored) {
+                cd->restored = TRUE;
+                restore_previous_configuration (cd->manager, cd->previous);
+        }
+}
+
+static void
 confirmation_dialog_response_cb (GtkDialog *dialog, gint response_id, gpointer data)
 {
         ConfirmationData *cd = data;
 
         if (response_id != GTK_RESPONSE_ACCEPT)
-                restore_previous_configuration (cd->manager, cd->previous);
+                confirmation_restore (cd);
 
-        gtk_widget_destroy (cd->dialog);
+        gtk_window_destroy (GTK_WINDOW (cd->dialog));
+}
+
+static gboolean
+confirmation_dialog_close_request_cb (GtkWindow *window G_GNUC_UNUSED, gpointer data)
+{
+        ConfirmationData *cd = data;
+
+        /* Window closed without a dialog response (e.g. via the window
+         * manager): treat it like cancelling and restore the previous
+         * configuration.  GTK4 has no "destroy" signal; cleanup happens
+         * on "unrealize". */
+        confirmation_restore (cd);
+        return FALSE;
 }
 
 static void
-confirmation_dialog_destroy_cb (GtkWidget *widget, gpointer data)
+confirmation_dialog_unrealize_cb (GtkWidget *widget G_GNUC_UNUSED, gpointer data)
 {
         ConfirmationData *cd = data;
 
@@ -1164,16 +1182,17 @@ queue_rollback_confirmation (MsdWlrandrManager *manager, WlrConfig *previous)
         gtk_widget_show (countdown_label);
 
         content = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
-        gtk_container_add (GTK_CONTAINER (content), countdown_label);
+        gtk_box_append (GTK_BOX (content), countdown_label);
 
         cd->dialog = dialog;
         cd->countdown_label = GTK_LABEL (countdown_label);
 
         g_signal_connect (dialog, "response", G_CALLBACK (confirmation_dialog_response_cb), cd);
-        g_signal_connect (dialog, "destroy", G_CALLBACK (confirmation_dialog_destroy_cb), cd);
+        g_signal_connect (dialog, "close-request", G_CALLBACK (confirmation_dialog_close_request_cb), cd);
+        g_signal_connect (dialog, "unrealize", G_CALLBACK (confirmation_dialog_unrealize_cb), cd);
 
         manager->priv->confirm_dialog = dialog;
-        gtk_widget_show_all (dialog);
+        gtk_window_present (GTK_WINDOW (dialog));
 
         cd->timeout_id = g_timeout_add (1000, confirmation_timeout_cb, cd);
 }
@@ -2248,32 +2267,43 @@ register_manager_dbus (MsdWlrandrManager *manager)
  *  Menu actions                                                       *
  * ------------------------------------------------------------------ */
 
-static void
-monitor_activate_cb (GtkCheckMenuItem *item, MsdWlrandrManager *manager)
+static WlOutputHead *
+find_head_by_name (MsdWlrandrManager *manager, const char *name)
 {
-        WlOutputHead *head = g_object_get_data (G_OBJECT (item), "head");
-        gboolean on = gtk_check_menu_item_get_active (item);
+        GList *l;
+
+        for (l = manager->priv->heads; l != NULL; l = l->next) {
+                WlOutputHead *head = l->data;
+                if (g_strcmp0 (head->name, name) == 0)
+                        return head;
+        }
+        return NULL;
+}
+
+static WlOutputMode *
+find_mode_by_geometry (WlOutputHead *head, int width, int height, int rate)
+{
+        GList *l;
+
+        for (l = head->modes; l != NULL; l = l->next) {
+                WlOutputMode *mode = l->data;
+                if (mode->width == width && mode->height == height &&
+                    (rate <= 0 || mode->refresh == rate))
+                        return mode;
+        }
+        return NULL;
+}
+
+static void
+toggle_head_enabled (MsdWlrandrManager *manager, WlOutputHead *head)
+{
+        gboolean on = !head->enabled;
         WlrConfig *config;
         WlrOutputInfo *info;
 
-        if (head == NULL)
-                return;
-
-        if (head->enabled == on)
-                return;
-
         if (!on && enabled_head_count (manager) <= 1) {
-                gulong activate_id;
-
                 g_warning ("msd-wlrandr: refusing to disable the last output");
                 notify_config_error (_("The last active output cannot be turned off"));
-
-                activate_id = (gulong) GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (item), "activate-id"));
-                if (activate_id > 0) {
-                        g_signal_handler_block (item, activate_id);
-                        gtk_check_menu_item_set_active (item, TRUE);
-                        g_signal_handler_unblock (item, activate_id);
-                }
                 return;
         }
 
@@ -2309,17 +2339,18 @@ monitor_activate_cb (GtkCheckMenuItem *item, MsdWlrandrManager *manager)
 }
 
 static void
-mode_activate_cb (GtkCheckMenuItem *item, MsdWlrandrManager *manager)
+set_head_mode (MsdWlrandrManager *manager, WlOutputHead *head,
+               int width, int height, int rate)
 {
-        WlOutputHead *head = g_object_get_data (G_OBJECT (item), "head");
-        WlOutputMode *mode = g_object_get_data (G_OBJECT (item), "mode");
+        WlOutputMode *mode;
         WlrConfig *config;
         WlrOutputInfo *info;
 
-        if (head == NULL || mode == NULL)
+        if (head == NULL)
                 return;
 
-        if (!gtk_check_menu_item_get_active (item))
+        mode = find_mode_by_geometry (head, width, height, rate);
+        if (mode == NULL)
                 return;
 
         config = snapshot_config (manager);
@@ -2338,17 +2369,12 @@ mode_activate_cb (GtkCheckMenuItem *item, MsdWlrandrManager *manager)
 }
 
 static void
-rotation_activate_cb (GtkCheckMenuItem *item, MsdWlrandrManager *manager)
+set_head_transform (MsdWlrandrManager *manager, WlOutputHead *head, int transform)
 {
-        WlOutputHead *head = g_object_get_data (G_OBJECT (item), "head");
-        int transform = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (item), "transform"));
         WlrConfig *config;
         WlrOutputInfo *info;
 
         if (head == NULL)
-                return;
-
-        if (!gtk_check_menu_item_get_active (item))
                 return;
 
         config = snapshot_config (manager);
@@ -2365,10 +2391,9 @@ rotation_activate_cb (GtkCheckMenuItem *item, MsdWlrandrManager *manager)
 }
 
 static void
-adaptive_sync_activate_cb (GtkCheckMenuItem *item, MsdWlrandrManager *manager)
+toggle_head_adaptive_sync (MsdWlrandrManager *manager, WlOutputHead *head)
 {
-        WlOutputHead *head = g_object_get_data (G_OBJECT (item), "head");
-        gboolean on = gtk_check_menu_item_get_active (item);
+        gboolean on = !head->adaptive_sync;
         WlrConfig *config;
         WlrOutputInfo *info;
 
@@ -2376,16 +2401,7 @@ adaptive_sync_activate_cb (GtkCheckMenuItem *item, MsdWlrandrManager *manager)
                 return;
 
         if (head->adaptive_sync_supported != 1) {
-                gulong activate_id;
-
                 g_debug ("msd-wlrandr: adaptive sync support not confirmed on %s", head->name);
-
-                activate_id = (gulong) GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (item), "activate-id"));
-                if (activate_id > 0) {
-                        g_signal_handler_block (item, activate_id);
-                        gtk_check_menu_item_set_active (item, head->adaptive_sync);
-                        g_signal_handler_unblock (item, activate_id);
-                }
                 return;
         }
 
@@ -2407,17 +2423,50 @@ run_display_capplet (MsdWlrandrManager *manager)
 {
         GError *error = NULL;
 
-        if (!mate_gdk_spawn_command_line_on_screen (gdk_screen_get_default (),
+        if (!mate_gdk_spawn_command_line_on_screen ((GdkScreen *) gdk_display_get_default (),
                                                     MSD_WLRANDR_DISPLAY_CAPPLET, &error)) {
                 g_warning ("Could not spawn %s: %s", MSD_WLRANDR_DISPLAY_CAPPLET, error->message);
                 g_error_free (error);
         }
 }
 
+/* Menu item activations arrive as action strings through the status
+ * icon's "menu-item-activated" signal:
+ *   "enable:<output>"            toggle output on/off
+ *   "mode:<output>:<w>:<h>:<rate>"  set mode (rate in mHz)
+ *   "rot:<output>:<transform>"   set rotation
+ *   "sync:<output>"              toggle adaptive sync
+ *   "configure"                  open the display capplet            */
 static void
-configure_display_cb (GtkMenuItem *item, MsdWlrandrManager *manager)
+wlrandr_menu_item_activated_cb (MsdStatusIcon *icon G_GNUC_UNUSED,
+                                const char    *action,
+                                gpointer       data)
 {
-        run_display_capplet (manager);
+        MsdWlrandrManager *manager = MSD_WLRANDR_MANAGER (data);
+        char **parts;
+        gsize n_parts;
+
+        parts = g_strsplit (action, ":", -1);
+        n_parts = g_strv_length ((char **) parts);
+
+        if (g_strcmp0 (parts[0], "enable") == 0 && n_parts == 2) {
+                toggle_head_enabled (manager, find_head_by_name (manager, parts[1]));
+        } else if (g_strcmp0 (parts[0], "mode") == 0 && n_parts == 5) {
+                set_head_mode (manager,
+                               find_head_by_name (manager, parts[1]),
+                               atoi (parts[2]), atoi (parts[3]), atoi (parts[4]));
+        } else if (g_strcmp0 (parts[0], "rot") == 0 && n_parts == 3) {
+                set_head_transform (manager,
+                                    find_head_by_name (manager, parts[1]),
+                                    atoi (parts[2]));
+        } else if (g_strcmp0 (parts[0], "sync") == 0 && n_parts == 2) {
+                toggle_head_adaptive_sync (manager,
+                                           find_head_by_name (manager, parts[1]));
+        } else if (g_strcmp0 (parts[0], "configure") == 0) {
+                run_display_capplet (manager);
+        }
+
+        g_strfreev (parts);
 }
 
 /* ------------------------------------------------------------------ *
@@ -2425,80 +2474,50 @@ configure_display_cb (GtkMenuItem *item, MsdWlrandrManager *manager)
  * ------------------------------------------------------------------ */
 
 static void
-append_output_title_item (GtkMenu *menu, WlOutputHead *head)
+append_output_title_item (MsdStatusIconMenu *menu, WlOutputHead *head)
 {
-        GtkWidget *item;
-        GtkWidget *box;
-        GtkWidget *image;
-        GtkWidget *label;
-        char *markup;
+        MsdStatusIconMenuItem *item;
         char *display_name;
-
-        item = gtk_menu_item_new ();
-        box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-        image = gtk_image_new_from_icon_name ("computer", GTK_ICON_SIZE_MENU);
-        gtk_container_add (GTK_CONTAINER (box), image);
 
         display_name = head->description != NULL && *head->description != '\0'
                 ? g_strdup (head->description) : g_strdup (head->name);
 
-        markup = g_markup_printf_escaped ("<b>%s</b>", display_name);
-        label = gtk_label_new (NULL);
-        gtk_label_set_markup (GTK_LABEL (label), markup);
-        gtk_widget_set_margin_start (label, 6);
-        gtk_widget_set_margin_end (label, 6);
-        gtk_container_add (GTK_CONTAINER (box), label);
+        item = msd_status_icon_menu_append (menu, display_name, "computer", NULL);
+        msd_status_icon_menu_item_set_sensitive (item, FALSE);
 
-        gtk_container_add (GTK_CONTAINER (item), box);
-        gtk_widget_set_sensitive (item, FALSE);
-        gtk_widget_show_all (item);
-        gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
-
-        g_free (markup);
         g_free (display_name);
 }
 
 static void
-append_enable_item (GtkMenu *menu, MsdWlrandrManager *manager, WlOutputHead *head)
+append_enable_item (MsdStatusIconMenu *menu, MsdWlrandrManager *manager, WlOutputHead *head)
 {
-        GtkWidget *item;
-        gulong activate_id;
+        const char *label;
+        char *action;
+        MsdStatusIconMenuItem *item;
 
-        item = gtk_check_menu_item_new ();
+        if (head->enabled)
+                label = _("ON");
+        else
+                label = _("OFF");
 
-        if (head->enabled) {
-                gtk_menu_item_set_label (GTK_MENU_ITEM (item), _("ON"));
-                gtk_widget_set_tooltip_text (item, _("Turn this monitor off"));
-        } else {
-                gtk_menu_item_set_label (GTK_MENU_ITEM (item), _("OFF"));
-                gtk_widget_set_tooltip_text (item, _("Turn this monitor on"));
-        }
-
-        g_object_set_data (G_OBJECT (item), "head", head);
-
-        activate_id = g_signal_connect (item, "activate", G_CALLBACK (monitor_activate_cb), manager);
-        g_object_set_data (G_OBJECT (item), "activate-id", GUINT_TO_POINTER ((guint) activate_id));
-
-        g_signal_handler_block (item, activate_id);
-        gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (item), head->enabled);
-        g_signal_handler_unblock (item, activate_id);
+        action = g_strdup_printf ("enable:%s", head->name);
+        item = msd_status_icon_menu_append_checkable (menu, label, NULL, action,
+                                                      head->enabled, FALSE);
+        g_free (action);
 
         if (head->enabled && enabled_head_count (manager) <= 1)
-                gtk_widget_set_sensitive (item, FALSE);
-
-        gtk_widget_show_all (item);
-        gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
+                msd_status_icon_menu_item_set_sensitive (item, FALSE);
 }
 
 static void
-append_resolution_submenu (GtkMenu *menu, MsdWlrandrManager *manager, WlOutputHead *head)
+append_resolution_submenu (MsdStatusIconMenu *menu, MsdWlrandrManager *manager, WlOutputHead *head)
 {
-        GtkWidget *submenu;
-        GtkWidget *item;
+        MsdStatusIconMenuItem *parent;
+        MsdStatusIconMenu *submenu;
         GList *l;
-        GSList *group = NULL;
 
-        submenu = gtk_menu_new ();
+        parent = msd_status_icon_menu_append (menu, _("Resolution"), NULL, NULL);
+        submenu = msd_status_icon_menu_item_submenu (parent);
 
         for (l = head->modes; l != NULL; l = l->next) {
                 WlOutputMode *mode = l->data;
@@ -2507,44 +2526,25 @@ append_resolution_submenu (GtkMenu *menu, MsdWlrandrManager *manager, WlOutputHe
                 int width = swapped ? mode->height : mode->width;
                 int height = swapped ? mode->width : mode->height;
                 char *label;
-                gulong activate_id;
+                char *action;
 
                 if (mode->refresh > 0)
                         label = g_strdup_printf ("%dx%d @ %g Hz", width, height, mode->refresh / 1000.0);
                 else
                         label = g_strdup_printf ("%dx%d", width, height);
 
-                item = gtk_radio_menu_item_new_with_label (group, label);
-                group = gtk_radio_menu_item_get_group (GTK_RADIO_MENU_ITEM (item));
+                action = g_strdup_printf ("mode:%s:%d:%d:%d",
+                                          head->name, mode->width, mode->height,
+                                          mode->refresh);
+                msd_status_icon_menu_append_checkable (submenu, label, NULL, action,
+                                                       head->current_mode == mode, TRUE);
+                g_free (action);
                 g_free (label);
-
-                g_object_set_data (G_OBJECT (item), "head", head);
-                g_object_set_data (G_OBJECT (item), "mode", mode);
-
-                if (mode->preferred)
-                        gtk_widget_set_tooltip_text (item, _("Preferred resolution"));
-
-                if (head->current_mode == mode) {
-                        activate_id = g_signal_connect (item, "toggled", G_CALLBACK (mode_activate_cb), manager);
-                        g_signal_handler_block (item, activate_id);
-                        gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (item), TRUE);
-                        g_signal_handler_unblock (item, activate_id);
-                } else {
-                        g_signal_connect (item, "toggled", G_CALLBACK (mode_activate_cb), manager);
-                }
-
-                gtk_widget_show_all (item);
-                gtk_menu_shell_append (GTK_MENU_SHELL (submenu), item);
         }
-
-        item = gtk_menu_item_new_with_label (_("Resolution"));
-        gtk_menu_item_set_submenu (GTK_MENU_ITEM (item), submenu);
-        gtk_widget_show (item);
-        gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
 }
 
 static void
-append_rotation_submenu (GtkMenu *menu, MsdWlrandrManager *manager, WlOutputHead *head)
+append_rotation_submenu (MsdStatusIconMenu *menu, MsdWlrandrManager *manager, WlOutputHead *head)
 {
         typedef struct {
                 int          transform;
@@ -2558,144 +2558,87 @@ append_rotation_submenu (GtkMenu *menu, MsdWlrandrManager *manager, WlOutputHead
                 { WL_OUTPUT_TRANSFORM_180,    N_("Upside Down") },
         };
 
-        GtkWidget *submenu;
-        GtkWidget *item;
-        GSList *group = NULL;
+        MsdStatusIconMenuItem *parent;
+        MsdStatusIconMenu *submenu;
         int i;
 
-        submenu = gtk_menu_new ();
+        parent = msd_status_icon_menu_append (menu, _("Rotation"), NULL, NULL);
+        submenu = msd_status_icon_menu_item_submenu (parent);
 
         for (i = 0; i < G_N_ELEMENTS (rotations); i++) {
-                gulong activate_id;
+                char *action;
+                MsdStatusIconMenuItem *item;
 
-                item = gtk_radio_menu_item_new_with_label (group, _(rotations[i].name));
-                group = gtk_radio_menu_item_get_group (GTK_RADIO_MENU_ITEM (item));
+                action = g_strdup_printf ("rot:%s:%d", head->name, rotations[i].transform);
+                item = msd_status_icon_menu_append_checkable (submenu, _(rotations[i].name), NULL, action,
+                                                              head->transform == rotations[i].transform, TRUE);
+                g_free (action);
 
+                /* Rotation can't be changed while the output is off */
                 if (!head->enabled)
-                        gtk_widget_set_sensitive (item, FALSE);
-
-                g_object_set_data (G_OBJECT (item), "head", head);
-                g_object_set_data (G_OBJECT (item), "transform", GINT_TO_POINTER (rotations[i].transform));
-
-                if (head->transform == rotations[i].transform) {
-                        activate_id = g_signal_connect (item, "toggled", G_CALLBACK (rotation_activate_cb), manager);
-                        g_signal_handler_block (item, activate_id);
-                        gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (item), TRUE);
-                        g_signal_handler_unblock (item, activate_id);
-                } else {
-                        g_signal_connect (item, "toggled", G_CALLBACK (rotation_activate_cb), manager);
-                }
-
-                gtk_widget_show_all (item);
-                gtk_menu_shell_append (GTK_MENU_SHELL (submenu), item);
+                        msd_status_icon_menu_item_set_sensitive (item, FALSE);
         }
-
-        item = gtk_menu_item_new_with_label (_("Rotation"));
-        gtk_menu_item_set_submenu (GTK_MENU_ITEM (item), submenu);
-        gtk_widget_show (item);
-        gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
 }
 
 static void
-append_adaptive_sync_item (GtkMenu *menu, MsdWlrandrManager *manager, WlOutputHead *head)
+append_adaptive_sync_item (MsdStatusIconMenu *menu, MsdWlrandrManager *manager, WlOutputHead *head)
 {
-        GtkWidget *item;
-        gulong activate_id;
         gboolean unavailable;
+        gboolean checked;
+        char *action;
+        MsdStatusIconMenuItem *item;
 
         if (head_is_wayland_backend (head) && head->adaptive_sync_supported == -1)
                 head->adaptive_sync_supported = 0;
 
         unavailable = !head->enabled || head_is_wayland_backend (head) || head->adaptive_sync_supported != 1;
+        checked = !unavailable && head->adaptive_sync;
 
-        item = gtk_check_menu_item_new_with_label (_("Adaptive Sync (VRR)"));
-        g_object_set_data (G_OBJECT (item), "head", head);
-
-        activate_id = g_signal_connect (item, "activate", G_CALLBACK (adaptive_sync_activate_cb), manager);
-        g_object_set_data (G_OBJECT (item), "activate-id", GUINT_TO_POINTER ((guint) activate_id));
-
-        g_signal_handler_block (item, activate_id);
-        if (unavailable)
-                gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (item), FALSE);
-        else
-                gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (item), head->adaptive_sync);
-        g_signal_handler_unblock (item, activate_id);
+        action = g_strdup_printf ("sync:%s", head->name);
+        item = msd_status_icon_menu_append_checkable (menu, _("Adaptive Sync (VRR)"), NULL, action,
+                                                      checked, FALSE);
+        g_free (action);
 
         if (unavailable)
-                gtk_widget_set_sensitive (item, FALSE);
-
-        gtk_widget_show_all (item);
-        gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
+                msd_status_icon_menu_item_set_sensitive (item, FALSE);
 }
 
 static void
-append_configure_item (GtkMenu *menu, MsdWlrandrManager *manager)
+append_configure_item (MsdStatusIconMenu *menu)
 {
-        GtkWidget *item;
-        GtkWidget *box;
-        GtkWidget *image;
-        GtkWidget *label;
-        GSettings *icon_settings;
-
-        item = gtk_menu_item_new ();
-        box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 10);
-        image = gtk_image_new_from_icon_name ("preferences-system", GTK_ICON_SIZE_MENU);
-        label = gtk_label_new_with_mnemonic (_("_Configure Display Settings…"));
-
-        icon_settings = g_settings_new ("org.mate.interface");
-        if (g_settings_get_boolean (icon_settings, "menus-have-icons"))
-                gtk_container_add (GTK_CONTAINER (box), image);
-        g_object_unref (icon_settings);
-
-        gtk_container_add (GTK_CONTAINER (box), label);
-        gtk_container_add (GTK_CONTAINER (item), box);
-
-        g_signal_connect (item, "activate", G_CALLBACK (configure_display_cb), manager);
-
-        gtk_widget_show_all (item);
-        gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
+        msd_status_icon_menu_append (menu,
+                                     _("Configure Display Settings…"),
+                                     "preferences-system", "configure");
 }
 
 static void
 rebuild_menu (MsdWlrandrManager *manager)
 {
         struct MsdWlrandrManagerPrivate *priv = manager->priv;
-        GtkWidget *menu;
+        MsdStatusIconMenu *menu;
         GList *l;
 
-#ifndef HAVE_APP_INDICATOR
-        /* there is no tray icon to attach the menu to */
-        return;
-#else
-        if (priv->indicator == NULL)
+        if (priv->status_icon == NULL)
                 return;
-#endif
 
-        menu = gtk_menu_new ();
+        menu = msd_status_icon_menu_new ();
 
         for (l = priv->heads; l != NULL; l = l->next) {
                 WlOutputHead *head = l->data;
 
-                append_output_title_item (GTK_MENU (menu), head);
-                append_enable_item (GTK_MENU (menu), manager, head);
-                append_resolution_submenu (GTK_MENU (menu), manager, head);
-                append_rotation_submenu (GTK_MENU (menu), manager, head);
-                append_adaptive_sync_item (GTK_MENU (menu), manager, head);
+                append_output_title_item (menu, head);
+                append_enable_item (menu, manager, head);
+                append_resolution_submenu (menu, manager, head);
+                append_rotation_submenu (menu, manager, head);
+                append_adaptive_sync_item (menu, manager, head);
         }
 
-        gtk_menu_shell_append (GTK_MENU_SHELL (menu), gtk_separator_menu_item_new ());
+        msd_status_icon_menu_append_separator (menu);
 
-        append_configure_item (GTK_MENU (menu), manager);
+        append_configure_item (menu);
 
-        gtk_widget_show_all (menu);
-
-        if (priv->menu != NULL)
-                gtk_widget_destroy (priv->menu);
-        priv->menu = menu;
-
-#ifdef HAVE_APP_INDICATOR
-        app_indicator_set_menu (priv->indicator, GTK_MENU (menu));
-#endif
+        /* set_menu() takes ownership of the menu tree */
+        msd_status_icon_set_menu (priv->status_icon, menu);
 }
 
 /* ------------------------------------------------------------------ *
@@ -2703,19 +2646,74 @@ rebuild_menu (MsdWlrandrManager *manager)
  * ------------------------------------------------------------------ */
 
 static void
+status_icon_activate_cb (MsdStatusIcon *icon G_GNUC_UNUSED, gpointer data)
+{
+        MsdWlrandrManager *manager = MSD_WLRANDR_MANAGER (data);
+
+        rebuild_menu (manager);
+}
+
+static void
+status_icon_popup_menu_cb (MsdStatusIcon *icon G_GNUC_UNUSED,
+                           guint          button G_GNUC_UNUSED,
+                           guint32        timestamp G_GNUC_UNUSED,
+                           gpointer       data)
+{
+        MsdWlrandrManager *manager = MSD_WLRANDR_MANAGER (data);
+
+        /* rebuild so the checkmarks reflect the latest configuration */
+        rebuild_menu (manager);
+}
+
+static void
+status_icon_start (MsdWlrandrManager *manager)
+{
+        struct MsdWlrandrManagerPrivate *priv = manager->priv;
+
+        if (priv->status_icon == NULL) {
+                priv->status_icon = msd_status_icon_new_from_icon_name (MSD_WLRANDR_ICON_NAME);
+                msd_status_icon_set_tooltip_text (priv->status_icon, _("Configure display settings"));
+                msd_status_icon_set_name (priv->status_icon, _("Configure display settings"));
+
+                g_signal_connect (priv->status_icon, "activate",
+                                  G_CALLBACK (status_icon_activate_cb), manager);
+                g_signal_connect (priv->status_icon, "popup-menu",
+                                  G_CALLBACK (status_icon_popup_menu_cb), manager);
+                g_signal_connect (priv->status_icon, "menu-item-activated",
+                                  G_CALLBACK (wlrandr_menu_item_activated_cb), manager);
+        }
+
+        msd_status_icon_set_visible (priv->status_icon, TRUE);
+        rebuild_menu (manager);
+}
+
+static void
+status_icon_stop (MsdWlrandrManager *manager)
+{
+        struct MsdWlrandrManagerPrivate *priv = manager->priv;
+
+        if (priv->status_icon) {
+                g_signal_handlers_disconnect_by_func (
+                        priv->status_icon, G_CALLBACK (status_icon_activate_cb), manager);
+                g_signal_handlers_disconnect_by_func (
+                        priv->status_icon, G_CALLBACK (status_icon_popup_menu_cb), manager);
+                g_signal_handlers_disconnect_by_func (
+                        priv->status_icon, G_CALLBACK (wlrandr_menu_item_activated_cb), manager);
+
+                msd_status_icon_set_visible (priv->status_icon, FALSE);
+                g_object_unref (priv->status_icon);
+                priv->status_icon = NULL;
+        }
+}
+
+static void
 start_or_stop_icon (MsdWlrandrManager *manager)
 {
-        gboolean show = g_settings_get_boolean (manager->priv->settings, CONF_KEY_SHOW_NOTIFICATION_ICON);
-
-        if (show) {
-#ifdef HAVE_APP_INDICATOR
-                app_indicator_set_status (manager->priv->indicator, APP_INDICATOR_STATUS_ACTIVE);
-#endif
-                rebuild_menu (manager);
-        } else {
-#ifdef HAVE_APP_INDICATOR
-                app_indicator_set_status (manager->priv->indicator, APP_INDICATOR_STATUS_PASSIVE);
-#endif
+        if (g_settings_get_boolean (manager->priv->settings, CONF_KEY_SHOW_NOTIFICATION_ICON)) {
+                status_icon_start (manager);
+        }
+        else {
+                status_icon_stop (manager);
         }
 }
 
@@ -2770,14 +2768,9 @@ msd_wlrandr_manager_finalize (GObject *object)
                 g_object_unref (priv->settings);
         }
 
-#ifdef HAVE_APP_INDICATOR
-        if (priv->indicator != NULL)
-                g_object_unref (priv->indicator);
-#endif
-        if (priv->menu != NULL)
-                gtk_widget_destroy (priv->menu);
+        status_icon_stop (manager);
         if (priv->confirm_dialog != NULL)
-                gtk_widget_destroy (priv->confirm_dialog);
+                gtk_window_destroy (GTK_WINDOW (priv->confirm_dialog));
 
         for (l = priv->heads; l != NULL; l = l->next)
                 wlr_output_head_free (l->data);
@@ -2819,7 +2812,6 @@ msd_wlrandr_manager_start (MsdWlrandrManager *manager, GError **error)
 {
         struct MsdWlrandrManagerPrivate *priv = manager->priv;
         GdkDisplay *gdk_display;
-        GSettings *icon_settings;
 
         g_return_val_if_fail (MSD_IS_WLRANDR_MANAGER (manager), FALSE);
 
@@ -2849,20 +2841,6 @@ msd_wlrandr_manager_start (MsdWlrandrManager *manager, GError **error)
         priv->registry = wl_display_get_registry (priv->display);
         wl_registry_add_listener (priv->registry, &registry_listener, manager);
         wl_display_flush (priv->display);
-
-#ifdef HAVE_APP_INDICATOR
-        priv->indicator = app_indicator_new ("org.mate.settingsdaemon.wlrandr",
-                                             MSD_WLRANDR_ICON_NAME,
-                                             APP_INDICATOR_CATEGORY_APPLICATION_STATUS);
-        app_indicator_set_title (priv->indicator, _("Configure display settings"));
-#endif
-
-        icon_settings = g_settings_new ("org.mate.interface");
-#ifdef HAVE_APP_INDICATOR
-        if (g_settings_get_boolean (icon_settings, "menus-have-icons"))
-                app_indicator_set_icon_theme_path (priv->indicator, NULL);
-#endif
-        g_object_unref (icon_settings);
 
         priv->icon_changed_id = g_signal_connect (priv->settings, "changed::" CONF_KEY_SHOW_NOTIFICATION_ICON,
                                                   G_CALLBACK (on_config_changed), manager);
@@ -2927,21 +2905,10 @@ msd_wlrandr_manager_stop (MsdWlrandrManager *manager)
                 priv->settings = NULL;
         }
 
-#ifdef HAVE_APP_INDICATOR
-        if (priv->indicator != NULL) {
-                app_indicator_set_status (priv->indicator, APP_INDICATOR_STATUS_PASSIVE);
-                g_object_unref (priv->indicator);
-                priv->indicator = NULL;
-        }
-#endif
-
-        if (priv->menu != NULL) {
-                gtk_widget_destroy (priv->menu);
-                priv->menu = NULL;
-        }
+        status_icon_stop (manager);
 
         if (priv->confirm_dialog != NULL) {
-                gtk_widget_destroy (priv->confirm_dialog);
+                gtk_window_destroy (GTK_WINDOW (priv->confirm_dialog));
                 priv->confirm_dialog = NULL;
         }
 

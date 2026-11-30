@@ -506,10 +506,45 @@ plugins load. Expected Wayland limitations (graceful, by design):
   fail — no GNOME session services; mate-session provides its own
   endpoints where implemented.
 
-`wlrandr` plugin deliberately not built: it is GTK3-only
-(GtkMenu/GtkStatusIcon UI + ayatana-appindicator tray, which has no
-GTK4 equivalent). The plugin source is kept for a future port;
-`plugins/Makefile.am` lists it under `disabled_plugins`.
+`wlrandr` plugin **ported to GTK4 and enabled** (this pass):
+
+- `plugins/wlrandr/msd-wlrandr-manager.c` — the ~2400-line Wayland
+  core (wlr-output-management protocol, config persistence,
+  D-Bus `org.mate.SettingsDaemon.WLRANDR`/`_2` API, rollback
+  confirmation) was already GTK-free; the GTK3 surface was only the
+  ayatana-appindicator tray + GtkMenu popup and one
+  GtkMessageDialog. The tray is now `MsdStatusIcon`
+  (`plugins/common/msd-status-icon.c`, a StatusNotifierItem +
+  dbusmenu implementation already used by the xrandr plugin): menu
+  items are built with `msd_status_icon_menu_*` and activations
+  arrive as action strings (`enable:`, `mode:`, `rot:`, `sync:`,
+  `configure`) dispatched to the same apply paths. Submenus
+  (Resolution/Rotation) use `msd_status_icon_menu_item_submenu`.
+- Rollback confirmation dialog kept on deprecated-but-shipped GTK4
+  `GtkDialog`/`GtkMessageDialog`; `gtk_widget_destroy` →
+  `gtk_window_destroy`, `gtk_container_add` → `gtk_box_append`,
+  `gtk_widget_show_all` → `gtk_window_present`, and the GTK3
+  `destroy` signal → `unrealize` + `close-request` (GTK4 has no
+  widget `destroy` signal).
+- `plugins/wlrandr/Makefile.am`: dropped `APPINDICATOR_*`, added
+  `libcommon.la` + `plugins/common` include path;
+  `plugins/Makefile.am`: wlrandr moved from `disabled_plugins` to
+  `enabled_plugins`.
+- Fixed a latent bug in `msd-status-icon.c`: `toggle-state` was set
+  as a string ("1"/"0") but dbusmenu expects an int — now uses
+  `dbusmenu_menuitem_property_set_int` with
+  `DBUSMENU_MENUITEM_TOGGLE_STATE_*` (was spamming
+  LIBDBUSMENU-GLIB-WARNINGs and leaving checkmarks unset).
+
+Verified on headless wayfire + private session bus: msd loads the
+plugin, `org.mate.SettingsDaemon.WLRANDR`/`_2` introspect and
+`GetConfiguration` answer, and with
+`org.mate.SettingsDaemon.plugins.wlrandr show-notification-icon=true`
+the icon publishes `org.kde.StatusNotifierItem-*` on the bus with a
+submenu-bearing dbusmenu and zero warnings. This completes the
+Wayland display chain: `mate-display-properties` (GTK4 build uses
+`-Dwayland=disabled`) → D-Bus `WLRANDR` → this plugin →
+`zwlr_output_manager_v1`.
 
 Follow-up fixes this pass:
 - `configure.ac`: `gtk-layer-shell-0` → `gtk4-layer-shell-0`

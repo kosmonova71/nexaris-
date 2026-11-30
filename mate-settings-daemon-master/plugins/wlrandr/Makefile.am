@@ -59,6 +59,7 @@ libwlrandr_la_SOURCES = 		\
 
 libwlrandr_la_CPPFLAGS =						\
 	-I$(top_srcdir)/mate-settings-daemon			\
+	-I$(top_srcdir)/plugins/common				\
 	-I$(builddir)						\
 	-DBINDIR=\"$(bindir)\"					\
 	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\"	\
@@ -67,7 +68,6 @@ libwlrandr_la_CPPFLAGS =						\
 libwlrandr_la_CFLAGS =			\
 	$(SETTINGS_PLUGIN_CFLAGS)	\
 	$(WAYLAND_CLIENT_CFLAGS)	\
-	$(APPINDICATOR_CFLAGS)		\
 	$(LIBNOTIFY_CFLAGS)		\
 	$(MATE_DESKTOP_CFLAGS)		\
 	$(AM_CFLAGS)			\
@@ -77,9 +77,9 @@ libwlrandr_la_LDFLAGS = 		\
 	$(MSD_PLUGIN_LDFLAGS)
 
 libwlrandr_la_LIBADD  =			\
+	$(top_builddir)/plugins/common/libcommon.la	\
 	$(SETTINGS_PLUGIN_LIBS)		\
 	$(WAYLAND_CLIENT_LIBS)		\
-	$(APPINDICATOR_LIBS)		\
 	$(LIBNOTIFY_LIBS)		\
 	$(MATE_DESKTOP_LIBS)		\
 	$(NULL)

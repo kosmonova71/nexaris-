@@ -45,9 +45,7 @@ else
 disabled_plugins += rfkill
 endif
 
-# wlrandr is GTK3-only (GtkMenu/GtkStatusIcon UI + appindicator tray);
-# not built in the GTK4 tree. Source kept for a future GTK4 port.
-disabled_plugins += wlrandr
+enabled_plugins += wlrandr
 
 SUBDIRS = common $(enabled_plugins)
 DIST_SUBDIRS = $(SUBDIRS) $(disabled_plugins)
