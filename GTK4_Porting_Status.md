@@ -922,9 +922,6 @@ benign GTK3-theme CSS warnings):
 **Excluded from build** (documented in `capplets/meson.build` /
 `meson.build`):
 
-- `shell/` — the control-center launcher window (~7000 lines of
-  libslab-derived custom widgets: GtkLayout, GtkImage pixbuf,
-  `drag_begin` vfunc, GtkMenu — all removed APIs).
 - `keybindings/` — keyboard-shortcuts editor; `eggaccelerators.c`
   needs `GdkKeymap` (removed; requires libxkbcommon rewrite) and
   `eggcellrendererkeys.c` needs a `GtkCellRenderer`/`GtkEventBox`
@@ -945,9 +942,61 @@ Sub-dialogs loaded lazily may still hit residual GTK3 `.ui` properties
 (e.g. `events`, underscore-style packing props, `GtkTable` sections) —
 verified only for the main windows.
 
+## mate-control-center — shell/ launcher ported (GTK4)
+
+`shell/` (~5500 lines of libslab-derived widgets) is now built and
+runs: `mate-control-center` launches with zero criticals (verified
+10s headless run). Ports:
+
+- `themed-icon` — `GtkImage` subclass → `GtkWidget` holding a
+  `GdkPaintable` (snapshot-scaled); `mate-utils` now resolves icon
+  names/absolute paths via `gtk_icon_theme_lookup_icon` /
+  `gdk_texture_new_for_pixbuf`.
+- `app-resizer` — `GtkLayout` subclass → `GtkWidget` + `GtkScrollable`
+  (GTK4 scrollable = `hadjustment`/`vadjustment`/`hscroll-policy`/
+  `vscroll-policy` GObject properties, `get_border` iface only);
+  measure/size_allocate/snapshot vfuncs; column-relayout logic kept.
+- `tile` — GTK3 widget vfuncs (`button_release_event`, `key_release`,
+  `popup_menu`, `drag_begin`/`drag_data_get`, `draw`) replaced by
+  `GtkGestureClick` + `GtkEventControllerKey`/`Focus`/`Motion`
+  controllers; URI drag now a real `GtkDragSource` with a
+  `text/uri-list` `GdkContentProvider`.
+- `tile-action`/`application-tile` — `GtkMenuItem` fields → `GtkWidget*`
+  (compat menu items are `GtkButton`s); context-menu population via
+  `gtk_menu_shell_append`; ATK calls go through the existing
+  `GtkAccessible` shims; removed `size-allocate` callback (GTK4 labels
+  wrap natively) and a `gtk_widget_show_all` on the popover menu that
+  crashed realize-without-parent.
+- `slab-section` — `style-set`/`expose-event` gone; title colors now a
+  fixed MATE selection orange (`#f57900`) for Style1 and GTK4's
+  `dim-label` class for unselected Style2 titles (theme-color lookup
+  is not available in GTK4).
+- `shell-window` — dropped `gtk_widget_set_app_paintable` /
+  `gtk_frame_set_shadow_type` (removed APIs); `search-bar` grab_focus
+  returns gboolean (GTK4 signature), `GtkSearchEntry` treated as
+  `GtkWidget`+`GtkEditable` (not a `GtkEntry` subclass in GTK4);
+  `control-center.c` uses `gtk_init()` + manual `--hide` scan
+  (`gtk_init_with_args` misuse dropped); window `delete-event` →
+  `close-request`, `key-press-event` → `GtkEventControllerKey`.
+- `matecc-menu-compat.c` — the GtkMenu/GtkMenuItem compat layer
+  (GtkPopover + GtkBox of GtkButton/GtkCheckButton rows) is compiled
+  into the launcher; menu items pop up via `gtk_popover_popup`.
+- Compat header additions: `gtk_init_with_args`, preferred-size
+  accessors, `gtk_container_set_focus_vadjustment` no-op,
+  `atk_object_set_description`, `gtk_icon_theme_get_for_screen`,
+  `gtk_icon_theme_load_surface` NULL stub, `GTK_STYLE_CLASS_*`,
+  `gtk_widget_has_screen`/`get_screen`, drag-target stubs,
+  `gtk_widget_set_child_visible`.
+
+Known approximations: selection highlight in app-resizer is a fixed
+translucent `#4a90d9` (no theme color lookup in GTK4); Style1 section
+title is hardcoded MATE orange rather than theme-derived; menu
+submenus (`gtk_menu_item_set_submenu`) remain no-ops; context-menu
+items are plain buttons (no keyboard nav/accelerators).
+
 ## Not started
 
-- `shell/` control-center launcher and `keybindings/` shortcuts
+- `keybindings/` shortcuts
   editor (see above).
 - `mate-rr` RandR port in libmate-desktop (blocks xrandr display path).
 
