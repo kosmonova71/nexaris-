@@ -102,6 +102,15 @@ stays off — this is correct behavior, not a bug.
 
 ## marco — GTK4 build links; frame layer ported to raw X11
 
+> **Direction note (2026-11-30): X11 and XWayland are being made
+> redundant — the target is a Wayland-only desktop.** Wayfire is the
+> compositor and handles all window management, including (today)
+> XWayland clients via its built-in `xwayland` support. Marco is an
+> X11-only window manager by design (its whole core is Xlib/XCB) and
+> has no Wayland path; treat it as **frozen/maintenance-only** — the
+> GTK4 port stays because it keeps the standalone X11 session working,
+> but it is not a port target. Do not schedule Wayland work on marco.
+
 **Verified 2026-11-28**: `builddir_installer` compiles every `src/ui/`
 file under GTK4 (`ui_frames.c.o`, `ui_ui.c.o`, `ui_theme.c.o`,
 `ui_tabpopup.c.o`, etc.), links `libmarco-private.so` + the `marco`
@@ -240,7 +249,7 @@ rebuilds cleanly against the new headers. Installed to `stage/usr`.
 | mate-session-manager Wayland session | `startmatewayland` + `mate-wayland.desktop` + wayfire.ini shipped; builds |
 | mate-panel core Wayland (layer-shell) | **builds and links** with `-Denable-wayland=enabled` (needs `source mate-env.sh` for vendored gtk4-layer-shell) |
 | wncklet window list on Wayland | ported to GTK4, **disabled**: needs GTK4-capable xfw |
-| marco on Wayland | not needed — Wayfire is the compositor; marco GTK4 links (X11 WM) |
+| marco on Wayland | not needed — Wayfire is the compositor; marco GTK4 links (X11 WM). X11/XWayland are being dropped entirely; marco is frozen, X11-session-only |
 | X11 runtime path | panel verified building; runtime smoke test pending a session |
 
 ### mate-panel Wayland fixes (this pass)
@@ -1312,3 +1321,56 @@ Known limitations of this pass:
 - `gtk_drag_check_threshold`/`gtk_drag_begin*` remain stubs, so
   press-drag-move in list/icon views does not start a drag yet.
 - `gdk_window_set_cursor` hand-cursor hover in list view is a no-op.
+
+### Icon attributes + drag sources pass (2026-11-30, commits 8fc473f, ccb8b69, 982862c)
+
+- **`"surface"` cell-renderer attribute fixed everywhere.** GTK4's
+  deprecated `GtkCellRendererPixbuf` has no `surface` property — only
+  `texture` (GdkTexture), `pixbuf`, `gicon`, `icon-name`. A
+  `g_value_register_transform_func` (cairo-surface → GdkTexture) was
+  added to `caja-gtk4-compat.h` and registered once in
+  `caja_application_class_init`; all `gtk_tree_view_column_set_attributes`
+  / `gtk_cell_layout_set_attributes` call sites (bookmarks sidebar +
+  window, history sidebar, places sidebar, autorun combo, open-with
+  dialog, fm-list-view, fm-tree-view) now use `"texture"`. Models keep
+  storing `CAIRO_GOBJECT_TYPE_SURFACE` columns unchanged. The
+  `pixbuf_cell_data_func` hidden-file alpha path converts the final
+  surface to a `GdkPixbuf` and sets `"pixbuf"` directly.
+  Verified: zero `surface`-attribute warnings at runtime.
+- **fm-list-view row drags work.** `gtk_tree_view_enable_model_drag_source`
+  (real GTK4 signature — the compat header's GTK3-signature macro is
+  `#undef`'d in this file) + `egg_tree_multi_drag_add_drag_support()`
+  install a `GtkDragSource` that drags the whole selection via the
+  model's `EggTreeMultiDragSource` iface (which already returns a
+  `GdkContentProvider`). The dead manual
+  `gtk_drag_check_threshold`/`gtk_drag_begin_with_coordinates`/
+  `drag_data_get`/`drag_begin` path was removed.
+- **caja-property-browser property drags work.** The removed
+  `drag_begin`/`drag_data_get`/`drag_end` widget vfuncs were replaced:
+  `element_clicked_callback` now computes the payload
+  (`property/keyword` string, `application/x-color` 4×uint16 array, or
+  the image-file URI — NUL-terminated for string payloads) and starts
+  the drag with `gdk_drag_begin()` + `gdk_content_provider_new_for_bytes`.
+  The drag icon uses `gtk_drag_icon_set_from_paintable` (pixbuf →
+  GdkTexture); `GdkDrag::dnd-finished` replaces `drag_end` and still
+  hides the browser unless `keep_around`.
+- **ATK cleanup**: deleted the `#if 0`'d custom AtkObject/AtkAction/
+  AtkValue implementation in `caja-zoom-control.c` (~230 lines); the
+  remaining `atk_object_set_name` sites already go through the
+  GtkAccessible shims in `caja-gtk4-compat.h` (verified the shim calls
+  `gtk_accessible_update_property` correctly — no format string needed).
+- **Noise reduction**: `GtkActionGroup` compat class now registers
+  `connect-proxy`/`disconnect-proxy`/`pre-activate` signals (never
+  emitted — no widget proxies in the GTK4 menu layer) so the ~30
+  invalid-signal criticals per run are gone. Runtime critical count
+  dropped ~55 → 19, all remaining are known dead-signal/property noise.
+
+Verified: `make -j` clean, `make check` passes (check-eel/check-caja),
+`caja /tmp` 20s run stable on host Wayland.
+
+**Still stubbed in caja**: places-sidebar drop destination
+(`gtk_drag_dest_set`/`drag_data_received`), XDS direct-save,
+`_NET_WORKAREA`/`gtk_widget_style_get` metrics, `GtkMenuToolButton`
+ui-manager proxies, remaining dead `*_event` connects on a few widgets
+(button_release/canvas leftovers), icon-view rubber-band selection
+edge cases.
