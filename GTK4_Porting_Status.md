@@ -853,9 +853,68 @@ test (present/map/close/re-present, activate callbacks) clean;
   `--check` mode (no display) and pre-existing session noise
   (systemd1/a11y activation).
 
+## mate-control-center — GTK4 port: 4 capplets build and run
+
+Upstream `mate-control-center` 1.29.1 (`mate-control-center-master/`,
+Meson, `builddir_gtk4`, prefix `stage/usr`). A ~5000-line
+`matecc-gtk4-compat.h` (force-included via `add_project_arguments`)
+provides the GTK3 API surface the capplets need; it self-disables on
+targets without GTK4 cflags (glib-only unit tests).
+
+**Builds, installs, and launches cleanly** (verified 8s runs, only
+benign GTK3-theme CSS warnings):
+
+- `mate-appearance-properties` — themes, background, fonts, desktop
+  icons. `theme-thumbnail.c` fully rewritten: `GtkOffscreenWindow` /
+  `meta_preview_*` replaced by realize+map+measure+`GtkSnapshot` →
+  `GskCairoRenderer` → `GdkTexture` → `GdkPixbuf` (verified recipe).
+  `wm-common.c` rewritten: raw Xlib + polling `GSource` (GTK4 dropped
+  `gdk_window_add_filter`/`GdkXEvent`). Icon-theme `load_icon` shim
+  rasterizes `GtkIconPaintable` via the same snapshot path.
+- `mate-mouse-properties`
+- `mate-keyboard-properties` — XKB layout picker; radio-button groups
+  bridged to `GtkCheckButton` groups.
+- `mate-display-properties` — **wlrandr (Wayland) path works**:
+  `scrollarea.c` fully rewritten as a `GtkWidget`+`GtkScrollable`
+  canvas (GtkGestureClick/EventControllerMotion input, `snapshot`
+  vfunc, cairo backing store preserved). Monitor hotplug moved to the
+  `GListModel` `items-changed` signal; key-nudge ported to
+  `GtkEventControllerKey`. **xrandr (X11) path is stubbed upstream**:
+  `mate_rr_screen_new` in the GTK4 libmate-desktop returns
+  "RandR is not supported in the GTK4 stub build" — porting mate-rr
+  (libxrandr) is separate future work.
+
+**Excluded from build** (documented in `capplets/meson.build` /
+`meson.build`):
+
+- `shell/` — the control-center launcher window (~7000 lines of
+  libslab-derived custom widgets: GtkLayout, GtkImage pixbuf,
+  `drag_begin` vfunc, GtkMenu — all removed APIs).
+- `keybindings/` — keyboard-shortcuts editor; `eggaccelerators.c`
+  needs `GdkKeymap` (removed; requires libxkbcommon rewrite) and
+  `eggcellrendererkeys.c` needs a `GtkCellRenderer`/`GtkEventBox`
+  rewrite.
+- `font-viewer/` — separate GNOME-descendants app, not a capplet.
+- `about-me`, `accessibility`, `default-applications`, `network`,
+  `system-info`, `time-admin`, `windows` — excluded earlier for
+  missing deps (gtop, udisks2, accountsservice, xscrnsaver).
+
+**UI-file fixes applied** to the built capplets' `.ui` files:
+`internal-child="vbox"/"action_area"` → plain children,
+`GtkButtonBox`→`GtkBox` (+`layout-style`/`can-default`/`image`/
+`always-show-image`/`secondary` props stripped), `GtkAlignment`→`GtkBox`,
+`GtkRadioButton`→`GtkCheckButton`, `GtkEventBox`→`GtkBox`,
+`draw-indicator`/`use-stock`/`shadow-type`/`relief` props stripped,
+`visible-window` stripped, `left/right/top/bottom-padding` stripped.
+Sub-dialogs loaded lazily may still hit residual GTK3 `.ui` properties
+(e.g. `events`, underscore-style packing props, `GtkTable` sections) —
+verified only for the main windows.
+
 ## Not started
 
-Settings UI / control-center port — not yet started.
+- `shell/` control-center launcher and `keybindings/` shortcuts
+  editor (see above).
+- `mate-rr` RandR port in libmate-desktop (blocks xrandr display path).
 
 (mate-settings-daemon has since been built and runtime-verified —
 see its section above.)

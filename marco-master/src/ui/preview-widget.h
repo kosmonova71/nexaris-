@@ -40,7 +40,7 @@ typedef struct _MetaPreviewClass	MetaPreviewClass;
 
 struct _MetaPreview
 {
-  GtkBin bin;
+  GtkWidget widget;
 
   MetaTheme *theme;
   char *title;
@@ -57,7 +57,7 @@ struct _MetaPreview
 
 struct _MetaPreviewClass
 {
-  GtkBinClass parent_class;
+  GtkWidgetClass parent_class;
 };
 
 GType    meta_preview_get_type (void) G_GNUC_CONST;

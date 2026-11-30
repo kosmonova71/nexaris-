@@ -240,7 +240,10 @@ Component directories at the repo root (verified status in
 1. **libmate-desktop** (`mate-desktop-master`) — shared library; GTK4 links
 2. **mate-session-manager** (`mate-session-manager-master`) — GTK4 links
 3. **mate-settings-daemon** (`mate-settings-daemon-master`) — GTK4 (autotools; builds and runs on Wayland)
-4. **marco** (`marco-master`) — window manager; GTK4 links, runtime as WM unverified
+4. **marco** (`marco-master`) — X11 window manager; GTK4 links,
+   runtime-verified as WM on X11, **frozen** — the project targets
+   Wayland-only (Wayfire compositor, X11/XWayland being dropped), so
+   marco gets no further port work; keep it only for the legacy X11 session
 5. **mate-panel** (`mate-panel-master`) + applets — GTK4 links (panel, clock,
    notification-area, wncklet); wncklet Wayland backend ported but disabled
    pending a GTK4-capable `libxfce4windowing`

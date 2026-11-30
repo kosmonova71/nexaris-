@@ -31,7 +31,9 @@
 
 /* GtkShadowType was removed in GTK4; marionette theme files still use it
  * as a pure data type for frame style attributes, so keep a compat enum.
- */
+ * mate-control-center's matecc-gtk4-compat.h provides the same enum when
+ * force-included; skip the redefinition in that case. */
+#ifndef MATECC_GTK4_COMPAT_H
 typedef enum {
   GTK_SHADOW_NONE,
   GTK_SHADOW_IN,
@@ -39,6 +41,7 @@ typedef enum {
   GTK_SHADOW_ETCHED_IN,
   GTK_SHADOW_ETCHED_OUT
 } GtkShadowType;
+#endif
 
 typedef struct _MetaFrameStyle MetaFrameStyle;
 typedef struct _MetaFrameStyleSet MetaFrameStyleSet;
