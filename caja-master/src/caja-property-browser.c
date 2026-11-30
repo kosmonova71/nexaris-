@@ -145,15 +145,12 @@ static gboolean caja_property_browser_delete_event_callback (GtkWidget          
         gpointer                       user_data);
 static void     caja_property_browser_hide_callback         (GtkWidget                     *widget,
         gpointer                       user_data);
-static void     caja_property_browser_drag_end              (GtkWidget                     *widget,
-        GdkDragContext                *context);
-static void     caja_property_browser_drag_begin            (GtkWidget                     *widget,
-        GdkDragContext                *context);
-static void     caja_property_browser_drag_data_get         (GtkWidget                     *widget,
-        GdkDragContext                *context,
-        GtkSelectionData              *selection_data,
-        guint                          info,
-        guint32                        time);
+static void     caja_property_browser_drag_end              (GdkDrag                     *drag,
+        gpointer                       user_data);
+static void     property_browser_start_drag                 (CajaPropertyBrowser       *property_browser,
+        const char                    *mime_type,
+        GtkWidget                     *child,
+        const EelImageTableEvent       *event);
 static void     emit_emblems_changed_signal                     (void);
 static void     emblems_changed_callback                        (GObject                       *signaller,
         CajaPropertyBrowser       *property_browser);
@@ -186,16 +183,6 @@ static GdkPixbuf * make_color_drag_image                        (CajaPropertyBro
 #define IMAGE_TABLE_Y_SPACING 4
 
 #define ERASE_OBJECT_NAME "erase.png"
-
-enum
-{
-    PROPERTY_TYPE
-};
-
-static GtkTargetEntry drag_types[] =
-{
-    { "text/uri-list",  0, PROPERTY_TYPE }
-};
 
 G_DEFINE_TYPE_WITH_PRIVATE (CajaPropertyBrowser, caja_property_browser, GTK_TYPE_WINDOW)
 
@@ -249,11 +236,7 @@ caja_property_browser_dispose (GObject *object)
 static void
 caja_property_browser_class_init (CajaPropertyBrowserClass *klass)
 {
-    GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
-
     G_OBJECT_CLASS (klass)->dispose = caja_property_browser_dispose;
-    /* TODO(GTK4): drag_begin/drag_data_get/drag_end vfuncs were removed;
-     * the drag implementation needs GtkDragSource/GtkDropTarget. */
 }
 
 /* initialize the instance's fields, create the necessary subviews, etc. */
@@ -526,25 +509,108 @@ caja_property_browser_set_drag_type (CajaPropertyBrowser *property_browser,
     property_browser->details->drag_type = g_strdup (new_drag_type);
 }
 
-static void
-caja_property_browser_drag_begin (GtkWidget *widget,
-                                  GdkDragContext *context)
+/* GTK4: produce the drag payload bytes for the mime type the drag
+ * advertises.  Replaces the old GtkSelectionData drag_data_get vfunc;
+ * string payloads are NUL-terminated because drop handlers read them
+ * as C strings. */
+static GBytes *
+property_browser_drag_data_get_bytes (CajaPropertyBrowser *property_browser)
 {
-    CajaPropertyBrowser *property_browser;
-    GtkWidget *child;
-    GdkPixbuf *pixbuf;
+    char *image_file_name, *image_file_uri;
+    gboolean is_reset = FALSE;
+    GBytes *bytes;
+
+    /* formulate the drag data based on the drag type.  Eventually, we will
+       probably select the behavior from properties in the category xml definition,
+       but for now we hardwire it to the drag_type */
+
+    if (strcmp (property_browser->details->drag_type,
+                "property/keyword") == 0)
+    {
+        char *keyword_str = eel_filename_strip_extension (property_browser->details->dragged_file);
+        bytes = g_bytes_new (keyword_str, strlen (keyword_str) + 1);
+        g_free (keyword_str);
+        return bytes;
+    }
+    else if (strcmp (property_browser->details->drag_type,
+                     "application/x-color") == 0)
+    {
+        /* handle the "reset" case as an image */
+        if (g_strcmp0 (property_browser->details->dragged_file, RESET_IMAGE_NAME) != 0)
+        {
+            GdkRGBA color;
+            guint16 colorArray [4];
+
+            gdk_rgba_parse (&color, property_browser->details->dragged_file);
+
+            colorArray [0] = (guint16) (color.red   * 65535.0);
+            colorArray [1] = (guint16) (color.green * 65535.0);
+            colorArray [2] = (guint16) (color.blue  * 65535.0);
+            colorArray [3] = USHRT_MAX;
+
+            return g_bytes_new (colorArray, sizeof colorArray);
+        }
+        else
+        {
+            is_reset = TRUE;
+        }
+    }
+
+    image_file_name = g_strdup_printf ("%s/%s/%s",
+                                       CAJA_DATADIR,
+                                       is_reset ? "patterns" : property_browser->details->category,
+                                       property_browser->details->dragged_file);
+
+    if (!g_file_test (image_file_name, G_FILE_TEST_EXISTS))
+    {
+        char *user_directory;
+        g_free (image_file_name);
+
+        user_directory = caja_get_user_directory ();
+        image_file_name = g_strdup_printf ("%s/%s/%s",
+                                           user_directory,
+                                           property_browser->details->category,
+                                           property_browser->details->dragged_file);
+
+        g_free (user_directory);
+    }
+
+    image_file_uri = g_filename_to_uri (image_file_name, NULL, NULL);
+    bytes = g_bytes_new (image_file_uri, strlen (image_file_uri) + 1);
+
+    g_free (image_file_name);
+    g_free (image_file_uri);
+
+    return bytes;
+}
+
+/* GTK4: gdk_drag_begin() + a GdkContentProvider replaces the old
+ * gtk_drag_begin_with_coordinates() call; the "dnd-finished" signal
+ * replaces the drag_end vfunc. */
+static void
+property_browser_start_drag (CajaPropertyBrowser       *property_browser,
+                             const char                *mime_type,
+                             GtkWidget                 *child,
+                             const EelImageTableEvent   *event)
+{
     char *element_name;
-
-    property_browser = CAJA_PROPERTY_BROWSER (widget);
-
-    child = g_object_steal_data (G_OBJECT (property_browser), "dragged-image");
-    g_return_if_fail (child != NULL);
+    GdkPixbuf *pixbuf = NULL;
+    GdkTexture *texture = NULL;
+    GBytes *payload;
+    GdkContentProvider *provider;
+    GtkNative *native;
+    GdkSurface *surface;
+    GdkDisplay *display;
+    GdkSeat *seat;
+    GdkDevice *device;
+    GdkDrag *drag;
+    int hot_x = 0, hot_y = 0;
 
     element_name = g_object_get_data (G_OBJECT (child), "property-name");
-    g_return_if_fail (child != NULL);
+    g_return_if_fail (element_name != NULL);
 
-    /* compute the offsets for dragging */
-    if (strcmp (drag_types[0].target, "application/x-color") != 0)
+    /* compute the drag icon (the old drag_begin vfunc) */
+    if (strcmp (mime_type, "application/x-color") != 0)
     {
         /* it's not a color, so, for now, it must be an image */
         /* fiddle with the category to handle the "reset" case properly */
@@ -561,124 +627,85 @@ caja_property_browser_drag_begin (GtkWidget *widget,
         pixbuf = make_color_drag_image (property_browser, element_name, TRUE);
     }
 
-    /* set the pixmap and mask for dragging */
     if (pixbuf != NULL)
     {
-        int x_delta, y_delta;
+        hot_x = gdk_pixbuf_get_width (pixbuf) / 2;
+        hot_y = gdk_pixbuf_get_height (pixbuf) / 2;
 
-        x_delta = gdk_pixbuf_get_width (pixbuf) / 2;
-        y_delta = gdk_pixbuf_get_height (pixbuf) / 2;
-
-        gtk_drag_set_icon_pixbuf
-        (context,
-         pixbuf,
-         x_delta, y_delta);
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+        texture = gdk_texture_new_for_pixbuf (pixbuf);
+        G_GNUC_END_IGNORE_DEPRECATIONS
         g_object_unref (pixbuf);
     }
 
-}
-
-/* drag and drop data get handler */
-
-static void
-caja_property_browser_drag_data_get (GtkWidget *widget,
-                                     GdkDragContext *context,
-                                     GtkSelectionData *selection_data,
-                                     guint info,
-                                     guint32 time)
-{
-    char  *image_file_name, *image_file_uri;
-    gboolean is_reset;
-    CajaPropertyBrowser *property_browser = CAJA_PROPERTY_BROWSER(widget);
-    GdkAtom target;
-
-    g_return_if_fail (widget != NULL);
-    g_return_if_fail (context != NULL);
-
-    target = gtk_selection_data_get_target (selection_data);
-
-    switch (info)
+    payload = property_browser_drag_data_get_bytes (property_browser);
+    if (payload == NULL)
     {
-    case PROPERTY_TYPE:
-        /* formulate the drag data based on the drag type.  Eventually, we will
-           probably select the behavior from properties in the category xml definition,
-           but for now we hardwire it to the drag_type */
+        g_clear_object (&texture);
+        return;
+    }
 
-        is_reset = FALSE;
-        if (strcmp (property_browser->details->drag_type,
-                    "property/keyword") == 0)
+    provider = gdk_content_provider_new_for_bytes (mime_type, payload);
+    g_bytes_unref (payload);
+    if (provider == NULL)
+    {
+        g_clear_object (&texture);
+        return;
+    }
+
+    native = gtk_widget_get_native (GTK_WIDGET (property_browser));
+    if (native == NULL)
+    {
+        g_object_unref (provider);
+        g_clear_object (&texture);
+        return;
+    }
+
+    surface = gtk_native_get_surface (native);
+    display = gdk_surface_get_display (surface);
+    seat = gdk_display_get_default_seat (display);
+    device = gdk_seat_get_pointer (seat);
+
+    /* event->x/y are window coordinates, which for a toplevel GtkWindow
+     * match the GdkSurface coordinates gdk_drag_begin() expects. */
+    drag = gdk_drag_begin (surface, device, provider,
+                           GDK_ACTION_ASK | GDK_ACTION_MOVE | GDK_ACTION_COPY,
+                           event->x, event->y);
+    g_object_unref (provider);
+
+    if (drag != NULL)
+    {
+        if (texture != NULL)
         {
-            char *keyword_str = eel_filename_strip_extension (property_browser->details->dragged_file);
-            gtk_selection_data_set (selection_data, target, 8, keyword_str, strlen (keyword_str));
-            g_free (keyword_str);
-            return;
-        }
-        else if (strcmp (property_browser->details->drag_type,
-                         "application/x-color") == 0)
-        {
-            /* handle the "reset" case as an image */
-            if (g_strcmp0 (property_browser->details->dragged_file, RESET_IMAGE_NAME) != 0)
-            {
-                GdkRGBA color;
-                guint16 colorArray [4];
-
-                gdk_rgba_parse (&color, property_browser->details->dragged_file);
-
-                colorArray [0] = (guint16) (color.red   * 65535.0);
-                colorArray [1] = (guint16) (color.green * 65535.0);
-                colorArray [2] = (guint16) (color.blue  * 65535.0);
-                colorArray [3] = USHRT_MAX;
-
-                gtk_selection_data_set(selection_data,
-                                       target, 16, (const char *) &colorArray[0], 8);
-                return;
-            }
-            else
-            {
-                is_reset = TRUE;
-            }
-
-        }
-
-        image_file_name = g_strdup_printf ("%s/%s/%s",
-                                           CAJA_DATADIR,
-                                           is_reset ? "patterns" : property_browser->details->category,
-                                           property_browser->details->dragged_file);
-
-        if (!g_file_test (image_file_name, G_FILE_TEST_EXISTS))
-        {
-            char *user_directory;
-            g_free (image_file_name);
-
-            user_directory = caja_get_user_directory ();
-            image_file_name = g_strdup_printf ("%s/%s/%s",
-                                               user_directory,
-                                               property_browser->details->category,
-                                               property_browser->details->dragged_file);
-
-            g_free (user_directory);
+            gtk_drag_icon_set_from_paintable (drag,
+                                              GDK_PAINTABLE (texture),
+                                              hot_x, hot_y);
+            g_object_unref (texture);
         }
 
-        image_file_uri = g_filename_to_uri (image_file_name, NULL, NULL);
-        gtk_selection_data_set (selection_data, target, 8, image_file_uri, strlen (image_file_uri));
-        g_free (image_file_name);
-        g_free (image_file_uri);
-
-        break;
-    default:
-        g_assert_not_reached ();
+        g_signal_connect (drag, "dnd-finished",
+                          G_CALLBACK (caja_property_browser_drag_end),
+                          property_browser);
+    }
+    else
+    {
+        g_clear_object (&texture);
     }
 }
 
 /* drag and drop end handler, where we destroy ourselves, since the transaction is complete */
 
 static void
-caja_property_browser_drag_end (GtkWidget *widget, GdkDragContext *context)
+caja_property_browser_drag_end (GdkDrag   *drag,
+                                gpointer   user_data)
 {
-    CajaPropertyBrowser *property_browser = CAJA_PROPERTY_BROWSER(widget);
+    CajaPropertyBrowser *property_browser = CAJA_PROPERTY_BROWSER(user_data);
+
+    (void) drag;
+
     if (!property_browser->details->keep_around)
     {
-        gtk_widget_hide (GTK_WIDGET (widget));
+        gtk_widget_hide (GTK_WIDGET (property_browser));
     }
 }
 
@@ -1723,7 +1750,7 @@ element_clicked_callback (GtkWidget *image_table,
                           gpointer callback_data)
 {
     CajaPropertyBrowser *property_browser;
-    GtkTargetList *target_list;
+    const char *mime_type;
     const char *element_name;
 
     g_return_if_fail (EEL_IS_IMAGE_TABLE (image_table));
@@ -1746,28 +1773,17 @@ element_clicked_callback (GtkWidget *image_table,
     }
 
     /* set up the drag and drop type corresponding to the category */
-    drag_types[0].target = property_browser->details->drag_type;
+    mime_type = property_browser->details->drag_type;
 
     /* treat the reset property in the colors section specially */
     if (g_strcmp0 (element_name, RESET_IMAGE_NAME) == 0)
     {
-        drag_types[0].target = "x-special/mate-reset-background";
+        mime_type = "x-special/mate-reset-background";
     }
 
-    target_list = gtk_target_list_new (drag_types, G_N_ELEMENTS (drag_types));
     caja_property_browser_set_dragged_file(property_browser, element_name);
 
-    g_object_set_data (G_OBJECT (property_browser), "dragged-image", child);
-
-    gtk_drag_begin_with_coordinates (GTK_WIDGET (property_browser),
-                                     target_list,
-                                     GDK_ACTION_ASK | GDK_ACTION_MOVE | GDK_ACTION_COPY,
-                                     event->button,
-                                     event->event,
-                                     event->x,
-                                     event->y);
-
-    gtk_target_list_unref (target_list);
+    property_browser_start_drag (property_browser, mime_type, child, event);
 
     /* optionally (if the shift key is down) hide the property browser - it will later be destroyed when the drag ends */
     property_browser->details->keep_around = (event->state & GDK_SHIFT_MASK) == 0;

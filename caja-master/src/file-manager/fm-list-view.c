@@ -67,6 +67,11 @@
 #include "fm-error-reporting.h"
 #include "fm-list-model.h"
 
+/* caja-gtk4-compat.h maps gtk_tree_view_enable_model_drag_source to the
+ * GTK3 GtkTargetEntry signature; this file needs the real GTK4
+ * GdkContentFormats version. */
+#undef gtk_tree_view_enable_model_drag_source
+
 struct FMListViewDetails
 {
     GtkTreeView *tree_view;
@@ -375,166 +380,9 @@ fm_list_view_did_not_drag (FMListView *view,
 }
 
 static void
-drag_data_get_callback (GtkWidget *widget,
-                        GdkDragContext *context,
-                        GtkSelectionData *selection_data,
-                        guint info,
-                        guint time)
-{
-    GtkTreeView *tree_view;
-    GtkTreeModel *model;
-    GList *ref_list;
-
-    tree_view = GTK_TREE_VIEW (widget);
-
-    model = gtk_tree_view_get_model (tree_view);
-
-    if (model == NULL)
-    {
-        return;
-    }
-
-    ref_list = g_object_get_data (G_OBJECT (context), "drag-info");
-
-    if (ref_list == NULL)
-    {
-        return;
-    }
-
-    if (EGG_IS_TREE_MULTI_DRAG_SOURCE (model))
-    {
-        /* GTK4: the ported libegg API returns a GdkContentProvider
-         * instead of filling GtkSelectionData.  The provider is of no
-         * use to this legacy signal handler; release it. */
-        GdkContentProvider *provider;
-
-        provider = egg_tree_multi_drag_source_drag_data_get
-            (EGG_TREE_MULTI_DRAG_SOURCE (model), ref_list);
-        if (provider != NULL)
-            g_object_unref (provider);
-    }
-    else
-    {
-        (void) selection_data;
-    }
-}
-
-static void
-filtered_selection_foreach (GtkTreeModel *model,
-                            GtkTreePath *path,
-                            GtkTreeIter *iter,
-                            gpointer data)
-{
-    struct SelectionForeachData *selection_data;
-    GtkTreeIter parent;
-    GtkTreeIter child;
-
-    selection_data = data;
-
-    /* If the parent folder is also selected, don't include this file in the
-     * file operation, since that would copy it to the toplevel target instead
-     * of keeping it as a child of the copied folder
-     */
-    child = *iter;
-    while (gtk_tree_model_iter_parent (model, &parent, &child))
-    {
-        if (gtk_tree_selection_iter_is_selected (selection_data->selection,
-                &parent))
-        {
-            return;
-        }
-        child = parent;
-    }
-
-    selection_data->list = g_list_prepend (selection_data->list,
-                                           gtk_tree_row_reference_new (model, path));
-}
-
-static GList *
-get_filtered_selection_refs (GtkTreeView *tree_view)
-{
-    struct SelectionForeachData selection_data;
-
-    selection_data.list = NULL;
-    selection_data.selection = gtk_tree_view_get_selection (tree_view);
-
-    gtk_tree_selection_selected_foreach (selection_data.selection,
-                                         filtered_selection_foreach,
-                                         &selection_data);
-    return g_list_reverse (selection_data.list);
-}
-
-static void
-ref_list_free (GList *ref_list)
-{
-    g_list_free_full (ref_list, (GDestroyNotify) gtk_tree_row_reference_free);
-}
-
-static void
 stop_drag_check (FMListView *view)
 {
     view->details->drag_button = 0;
-}
-
-static cairo_surface_t *
-get_drag_surface (FMListView *view)
-{
-    GtkTreePath *path;
-    GtkTreeIter iter;
-    cairo_surface_t *ret;
-    GdkRectangle cell_area;
-
-    ret = NULL;
-
-    if (gtk_tree_view_get_path_at_pos (view->details->tree_view,
-                                       view->details->drag_x,
-                                       view->details->drag_y,
-                                       &path, NULL, NULL, NULL))
-    {
-        GtkTreeModel *model;
-
-        model = gtk_tree_view_get_model (view->details->tree_view);
-        gtk_tree_model_get_iter (model, &iter, path);
-        gtk_tree_model_get (model, &iter,
-                            fm_list_model_get_column_id_from_zoom_level (view->details->zoom_level),
-                            &ret,
-                            -1);
-
-        gtk_tree_view_get_cell_area (view->details->tree_view,
-                                     path,
-                                     view->details->file_name_column,
-                                     &cell_area);
-
-        gtk_tree_path_free (path);
-    }
-
-    return ret;
-}
-
-static void
-drag_begin_callback (GtkWidget *widget,
-                     GdkDragContext *context,
-                     FMListView *view)
-{
-    GList *ref_list;
-    cairo_surface_t *surface;
-
-    surface = get_drag_surface (view);
-    if (surface) {
-        gtk_drag_set_icon_surface (context, surface);
-        cairo_surface_destroy (surface);
-    }
-    /* TODO(GTK4): there is no default drag icon; pick one via
-     * gdk_drag_set_icon_name()/texture when DnD is ported. */
-
-    stop_drag_check (view);
-    view->details->drag_started = TRUE;
-
-    ref_list = get_filtered_selection_refs (GTK_TREE_VIEW (widget));
-    g_object_set_data_full (G_OBJECT (context),
-                            "drag-info",
-                            ref_list,
-                            (GDestroyNotify)ref_list_free);
 }
 
 static gboolean
@@ -579,27 +427,11 @@ motion_notify_callback (GtkWidget *widget,
         }
     }
 
+    /* GTK4: row drags are handled by the GtkDragSource installed via
+     * egg_tree_multi_drag_add_drag_support(); the GTK3 manual
+     * gtk_drag_begin_with_coordinates() path is gone. */
     if (view->details->drag_button != 0)
     {
-        if (!source_drag_formats)
-        {
-            source_drag_formats = fm_list_model_get_drag_formats ();
-        }
-
-        if (gtk_drag_check_threshold (widget,
-                                      view->details->drag_x,
-                                      view->details->drag_y,
-                                      event->x,
-                                      event->y))
-        {
-            gtk_drag_begin_with_coordinates (widget,
-                                             (GtkTargetList *) source_drag_formats,
-                                             GDK_ACTION_MOVE | GDK_ACTION_COPY | GDK_ACTION_LINK | GDK_ACTION_ASK,
-                                             view->details->drag_button,
-                                             (GdkEvent*)event,
-                                             event->x,
-                                             event->y);
-        }
         return TRUE;
     }
 
@@ -1664,8 +1496,31 @@ pixbuf_cell_data_func (GtkTreeViewColumn *column,
         cairo_surface_destroy (original_surface);
     }
 
-    /* Set the surface and clean up */
-    g_object_set (renderer, "surface", surface, NULL);
+    /* GTK4: GtkCellRendererPixbuf has no "surface" property; convert
+     * the cairo surface to a GdkPixbuf for the "pixbuf" property. */
+    if (surface != NULL)
+    {
+        GdkPixbuf *pixbuf;
+        int width, height;
+
+        width = cairo_image_surface_get_width (surface);
+        height = cairo_image_surface_get_height (surface);
+
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+        pixbuf = gdk_pixbuf_get_from_surface (surface, 0, 0, width, height);
+        G_GNUC_END_IGNORE_DEPRECATIONS
+
+        g_object_set (renderer, "pixbuf", pixbuf, NULL);
+
+        if (pixbuf != NULL)
+        {
+            g_object_unref (pixbuf);
+        }
+    }
+    else
+    {
+        g_object_set (renderer, "pixbuf", NULL, NULL);
+    }
 
     if (surface != NULL)
     {
@@ -1860,10 +1715,23 @@ create_and_set_up_tree_view (FMListView *view)
                              "changed",
                              G_CALLBACK (list_selection_changed_callback), view, 0);
 
-    g_signal_connect_object (view->details->tree_view, "drag_begin",
-                             G_CALLBACK (drag_begin_callback), view, 0);
-    g_signal_connect_object (view->details->tree_view, "drag_data_get",
-                             G_CALLBACK (drag_data_get_callback), view, 0);
+    /* GTK4: row drags go through GtkDragSource controllers.  The
+     * deprecated GtkTreeView still tracks the drag-source flags the
+     * libegg multi-row source reads; the parenthesized call bypasses
+     * the GTK3-signature compat macro in caja-gtk4-compat.h. */
+    if (source_drag_formats == NULL)
+    {
+        source_drag_formats = fm_list_model_get_drag_formats ();
+    }
+    gtk_tree_view_enable_model_drag_source (view->details->tree_view,
+                                              GDK_BUTTON1_MASK,
+                                              source_drag_formats,
+                                              GDK_ACTION_MOVE |
+                                              GDK_ACTION_COPY |
+                                              GDK_ACTION_LINK |
+                                              GDK_ACTION_ASK);
+    egg_tree_multi_drag_add_drag_support (view->details->tree_view);
+
     caja_compat_connect_motion_notify ((GtkWidget *) view->details->tree_view,
                                        G_CALLBACK (motion_notify_callback), view);
     caja_compat_connect_enter_notify ((GtkWidget *) view->details->tree_view,
@@ -3136,7 +3004,7 @@ fm_list_view_set_zoom_level (FMListView *view,
     column = fm_list_model_get_column_id_from_zoom_level (new_level);
     gtk_tree_view_column_set_attributes (view->details->file_name_column,
                                          GTK_CELL_RENDERER (view->details->pixbuf_cell),
-                                         "surface", column,
+                                         "texture", column,
                                          NULL);
 
     /* Scale text. */

@@ -797,7 +797,7 @@ caja_open_with_dialog_add_items_idle (CajaOpenWithDialog *dialog)
     column = gtk_tree_view_column_new ();
     gtk_tree_view_column_pack_start (column, renderer, FALSE);
     gtk_tree_view_column_set_attributes (column, renderer,
-                                         "surface", COLUMN_ICON,
+                                         "texture", COLUMN_ICON,
                                          NULL);
 
     renderer = gtk_cell_renderer_text_new ();

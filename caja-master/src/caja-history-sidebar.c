@@ -264,7 +264,7 @@ caja_history_sidebar_init (CajaHistorySidebar *sidebar)
     cell = gtk_cell_renderer_pixbuf_new ();
     gtk_tree_view_column_pack_start (col, cell, FALSE);
     gtk_tree_view_column_set_attributes (col, cell,
-                                         "surface", HISTORY_SIDEBAR_COLUMN_ICON,
+                                         "texture", HISTORY_SIDEBAR_COLUMN_ICON,
                                          NULL);
 
     cell = gtk_cell_renderer_text_new ();

@@ -16,6 +16,7 @@
 
 #include <gtk/gtk.h>
 #include <gdk/gdk.h>
+#include <cairo-gobject.h>
 #include <stdarg.h>
 
 G_BEGIN_DECLS
@@ -4625,6 +4626,61 @@ caja_compat_connect_draw_dash (gpointer     widget,
                                gpointer     data)
 {
     return caja_compat_connect_draw (widget, callback, data);
+}
+
+/* ---- GtkCellRendererPixbuf "surface" attribute --------------------
+ *
+ * GTK3's GtkCellRendererPixbuf had a "surface" property taking a
+ * cairo_surface_t; GTK4's deprecated renderer only has "texture"
+ * (GdkTexture), "pixbuf" (GdkPixbuf), "gicon" and "icon-name".
+ * Tree models throughout Caja still carry cairo surfaces
+ * (CAIRO_GOBJECT_TYPE_SURFACE columns), so register a GValue transform
+ * cairo-surface -> GdkTexture once and use the "texture" attribute
+ * name at the gtk_tree_view_column_set_attributes() call sites.
+ * g_value_transform() pre-initializes the destination value, so the
+ * transform must not g_value_init() it. */
+
+static inline void
+caja_compat_surface_to_texture_transform (const GValue *src,
+                                          GValue       *dest)
+{
+    cairo_surface_t *surface = g_value_get_boxed (src);
+    GdkTexture *texture = NULL;
+
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+    if (surface != NULL &&
+        cairo_surface_get_type (surface) == CAIRO_SURFACE_TYPE_IMAGE)
+    {
+        GdkPixbuf *pixbuf;
+
+        pixbuf = gdk_pixbuf_get_from_surface (surface, 0, 0,
+                                              cairo_image_surface_get_width (surface),
+                                              cairo_image_surface_get_height (surface));
+        if (pixbuf != NULL)
+        {
+            /* gdk_texture_new_for_pixbuf() is deprecated in GTK 4.20;
+             * there is no non-deprecated surface->texture path yet. */
+            texture = gdk_texture_new_for_pixbuf (pixbuf);
+            g_object_unref (pixbuf);
+        }
+    }
+    G_GNUC_END_IGNORE_DEPRECATIONS
+
+    g_value_take_object (dest, texture);
+}
+
+static inline void
+caja_compat_register_surface_texture_transform (void)
+{
+    static gboolean registered = FALSE;
+
+    if (registered)
+        return;
+    registered = TRUE;
+
+    g_value_register_transform_func (CAIRO_GOBJECT_TYPE_SURFACE,
+                                     GDK_TYPE_TEXTURE,
+                                     caja_compat_surface_to_texture_transform);
 }
 
 G_END_DECLS

@@ -2401,6 +2401,10 @@ caja_application_class_init (CajaApplicationClass *class)
     GObjectClass *object_class;
     GApplicationClass *application_class;
 
+    /* GTK4: let "texture" cell-renderer attributes accept the cairo
+     * surfaces still stored in tree models. */
+    caja_compat_register_surface_texture_transform ();
+
     object_class = G_OBJECT_CLASS (class);
     object_class->finalize = caja_application_finalize;
 

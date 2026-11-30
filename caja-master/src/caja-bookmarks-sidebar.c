@@ -402,7 +402,7 @@ caja_bookmarks_sidebar_init (CajaBookmarksSidebar *sidebar)
     cell = gtk_cell_renderer_pixbuf_new ();
     gtk_tree_view_column_pack_start (col, cell, FALSE);
     gtk_tree_view_column_set_attributes (col, cell,
-                                         "surface", BOOKMARKS_SIDEBAR_COLUMN_ICON,
+                                         "texture", BOOKMARKS_SIDEBAR_COLUMN_ICON,
                                          "visible", BOOKMARKS_SIDEBAR_COLUMN_ICON_VISIBLE,
                                          NULL);
 
