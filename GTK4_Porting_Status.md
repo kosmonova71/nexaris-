@@ -922,10 +922,6 @@ benign GTK3-theme CSS warnings):
 **Excluded from build** (documented in `capplets/meson.build` /
 `meson.build`):
 
-- `keybindings/` — keyboard-shortcuts editor; `eggaccelerators.c`
-  needs `GdkKeymap` (removed; requires libxkbcommon rewrite) and
-  `eggcellrendererkeys.c` needs a `GtkCellRenderer`/`GtkEventBox`
-  rewrite.
 - `font-viewer/` — separate GNOME-descendants app, not a capplet.
 - `about-me`, `accessibility`, `default-applications`, `network`,
   `system-info`, `time-admin`, `windows` — excluded earlier for
@@ -994,10 +990,36 @@ title is hardcoded MATE orange rather than theme-derived; menu
 submenus (`gtk_menu_item_set_submenu`) remain no-ops; context-menu
 items are plain buttons (no keyboard nav/accelerators).
 
+## mate-control-center — keybindings/ ported (GTK4)
+
+`capplets/keybindings/` (~4000 lines) is now built and launches cleanly
+(headless run, no criticals).  This was a from-scratch rewrite of the
+view layer:
+
+- `eggaccelerators.c/.h` — `GdkKeymap`/`XGetModifierMapping` replaced
+  with libxkbcommon (`xkb_keymap_new_from_names` + keycode scan for
+  keyval→keycode; static XKB modmap: Mod1=Alt, Mod2=NumLock, Mod4=Super).
+- `eggcellrendererkeys.c/.h` → `eggaccelbutton.c/.h` — the custom
+  `GtkCellRenderer` became `EggAccelButton`, a `GtkButton` subclass
+  that captures the next key press via `GtkEventControllerKey`
+  (Backspace clears, Escape cancels; modifier-only presses ignored).
+- `mate-keybinding-properties.c` — `GtkTreeStore`/`GtkTreeModel` kept
+  as the data model (still shipped, deprecated); the `GtkTreeView` was
+  replaced by a `GtkListView` + `GtkSignalListItemFactory` showing a
+  flattened `ShortcutRow` list (section headers expand/collapse,
+  double-click/Enter activates, `GtkSingleSelection` drives the
+  remove-button sensitivity).
+- `.ui` — `GtkTreeView` removed (list built in code), `GtkButtonBox`→
+  `GtkBox`, GTK3-only properties dropped.
+
+Known simplifications: section collapse state is per-title (not per
+path), list rebuilds on any keybinding change (scroll/selection not
+preserved), inline description editing was dropped in favour of the
+existing custom-shortcut dialog, and interactive column sorting is
+gone (insertion order kept).
+
 ## Not started
 
-- `keybindings/` shortcuts
-  editor (see above).
 - `mate-rr` RandR port in libmate-desktop (blocks xrandr display path).
 
 (mate-settings-daemon has since been built and runtime-verified —
