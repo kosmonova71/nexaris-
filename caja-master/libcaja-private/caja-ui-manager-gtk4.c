@@ -772,7 +772,29 @@ gtk_action_group_finalize (GObject *object)
 static void
 gtk_action_group_class_init (GtkActionGroupClass *klass)
 {
-    G_OBJECT_CLASS (klass)->finalize = gtk_action_group_finalize;
+    GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
+
+    gobject_class->finalize = gtk_action_group_finalize;
+
+    /* GTK3 GtkActionGroup signals that callers still connect to.
+     * The compat layer has no widget proxies, so these are never
+     * emitted; registering them keeps g_signal_connect() from
+     * critical'ing. */
+    g_signal_new ("connect-proxy",
+                  GTK_TYPE_ACTION_GROUP, G_SIGNAL_RUN_LAST,
+                  0, NULL, NULL,
+                  g_cclosure_marshal_generic,
+                  G_TYPE_NONE, 2, GTK_TYPE_ACTION, GTK_TYPE_WIDGET);
+    g_signal_new ("disconnect-proxy",
+                  GTK_TYPE_ACTION_GROUP, G_SIGNAL_RUN_LAST,
+                  0, NULL, NULL,
+                  g_cclosure_marshal_generic,
+                  G_TYPE_NONE, 2, GTK_TYPE_ACTION, GTK_TYPE_WIDGET);
+    g_signal_new ("pre-activate",
+                  GTK_TYPE_ACTION_GROUP, G_SIGNAL_RUN_LAST,
+                  0, NULL, NULL,
+                  g_cclosure_marshal_generic,
+                  G_TYPE_NONE, 1, GTK_TYPE_ACTION);
 }
 
 static void
