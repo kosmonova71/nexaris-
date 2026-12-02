@@ -222,25 +222,14 @@ wayland_deps = [
   dependency('wayland-client', required: wayland_opt),
 ]
 have_wayland = wayland_deps[0].found() and wayland_deps[1].found()
-# libxfce4windowing is only needed by the wncklet applet's Wayland backend,
-# not by the panel core itself. Released libxfce4windowing is GTK3-only, so
-# verify its headers actually compile against GTK4 before enabling the backend.
-xfw_dep = dependency('libxfce4windowing-0', version: '>= 4.20.2', required: false)
-have_wncklet_wayland = false
-if have_wayland and xfw_dep.found()
-  xfw_dep_usable = cc.compiles('''
-#include <libxfce4windowing.h>
-int main (void) { return 0; }
-''', name: 'libxfce4windowing header check',
-     dependencies: [xfw_dep, gtk_dep])
-  if xfw_dep_usable
-    have_wncklet_wayland = true
-  else
-    message('libxfce4windowing-0 found but its headers do not compile against GTK4: wncklet Wayland backend disabled')
-  endif
-endif
+# The wncklet applet's Wayland backend uses a minimal in-tree
+# libxfce4windowing-compatible shim (applets/wncklet/xfw-lite) over
+# wlr-foreign-toplevel-management, so no external xfw dependency is
+# needed. wayland-scanner is required to generate the protocol bindings.
+wayland_scanner = find_program('wayland-scanner', required: have_wayland)
+have_wncklet_wayland = have_wayland and wayland_scanner.found()
 if have_wayland and not have_wncklet_wayland
-  message('libxfce4windowing-0 >= 4.20.2 (GTK4-capable) not found: wncklet Wayland backend disabled')
+  message('wayland-scanner not found: wncklet Wayland backend disabled')
 endif
 config_h.set('WNCKLET_HAVE_WAYLAND', have_wncklet_wayland)
 config_h.set('HAVE_WAYLAND', have_wayland)

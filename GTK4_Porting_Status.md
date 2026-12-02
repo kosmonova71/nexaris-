@@ -9,10 +9,15 @@
 
 - **mate-panel GTK4 build links and works**: `mate-panel`, `clock-applet`,
   `notification-area-applet`, and `wnck-applet` all compile and link.
-- **Wayland support**: wncklet Wayland backend files are ported to GTK4 and
-  syntax-verified, but remain **disabled at build time** — the released
-  `libxfce4windowing-0` (4.20.7) is GTK3-only. meson now capability-checks
-  for a GTK4-capable xfw before enabling the backend.
+- **Wayland support**: wncklet Wayland backend is **enabled and
+  runtime-verified** — it uses an in-tree `xfw-lite` shim
+  (`applets/wncklet/xfw-lite/`) implementing the
+  libxfce4windowing API surface the applets need over
+  `zwlr_foreign_toplevel_management_unstable_v1` (which wayfire
+  provides via its `foreign-toplevel` plugin) plus a single dummy
+  workspace (wayfire has no workspace protocol). Verified in a
+  headless wayfire session: real toplevels enumerate with correct
+  state/active tracking.
 - **marco GTK4 builds and links**: `libmarco-private` and the `marco`
   binary compile fully under GTK4, including `src/ui/` (frames, ui,
   theme, tabpopup). `marco --version` runs. The frame layer uses the
@@ -47,10 +52,9 @@
   `GtkEventControllerScroll`, `GtkDragSource`/`GtkDropTarget`, GTK4 icon
   APIs, `gtk_widget_add_tick_callback`, `gtk_box_reorder_child_after`,
   `gdk_content_provider_new_for_bytes`.
-- `meson.build`: `gtk4-layer-shell-0`/`gtk-layer-shell-0` detection plus a
-  compile capability check on xfw headers. **Honest gating**: a GTK3-only
-  xfw makes the backend stay disabled instead of failing or silently
-  mis-enabling.
+- `meson.build`: `gtk4-layer-shell-0`/`gtk-layer-shell-0` detection;
+  `WNCKLET_HAVE_WAYLAND` now gates on `have_wayland` + `wayland-scanner`
+  (no external xfw needed — the backend uses the in-tree xfw-lite shim).
 - Tasklist grouping, workspace movement, scrolling, drag reorder,
   context-menu actions, and activation are preserved in the GTK4 path.
 
@@ -96,9 +100,8 @@
     with depth indentation (expand/collapse UI dropped; all add/drag/
     search behavior preserved).
 
-**Blocked on**: a GTK4-capable `libxfce4windowing` (xfce git master; not
-in any released tarball yet). Until then the wncklet Wayland backend
-stays off — this is correct behavior, not a bug.
+**Resolved**: the GTK4-capable-xfw blocker was bypassed with the
+in-tree `xfw-lite` shim described above — no external dependency.
 
 ## marco — GTK4 build links; frame layer ported to raw X11
 
@@ -248,7 +251,7 @@ rebuilds cleanly against the new headers. Installed to `stage/usr`.
 |-------|-------|
 | mate-session-manager Wayland session | `startmatewayland` + `mate-wayland.desktop` + wayfire.ini shipped; builds |
 | mate-panel core Wayland (layer-shell) | **builds and links** with `-Denable-wayland=enabled` (needs `source mate-env.sh` for vendored gtk4-layer-shell) |
-| wncklet window list on Wayland | ported to GTK4, **disabled**: needs GTK4-capable xfw |
+| wncklet window list on Wayland | **enabled** via in-tree xfw-lite shim over wlr-foreign-toplevel; runtime-verified |
 | marco on Wayland | not needed — Wayfire is the compositor; marco GTK4 links (X11 WM). X11/XWayland are being dropped entirely; marco is frozen, X11-session-only |
 | X11 runtime path | panel verified building; runtime smoke test pending a session |
 
@@ -1030,8 +1033,8 @@ see its section above.)
 1. ~~Finish the frames.c raw-X11 rewrite~~ — **done**: marco GTK4 builds
    and links, and is **runtime-verified as a window manager** under
    Xvfb/X11 (see the marco section).
-2. **Wait for GTK4 xfw** before enabling wncklet Wayland; the code is
-   ready and the gating is honest.
+2. ~~Wait for GTK4 xfw~~ — **done**: in-tree `xfw-lite` shim enables the
+   wncklet Wayland backend without external xfw (see mate-panel section).
 3. ~~Decide libmateweather~~ — **done**: real upstream port builds,
    links, and fetches weather data (see the libmateweather section).
    Remaining polish: per-locale `Locations.<lang>.xml` generation and
@@ -1102,26 +1105,43 @@ widget-tree inspection (gdb):
     `GTK_TYPE_FIXED_LAYOUT` layout manager; applet insertion switched from
     `gtk_fixed_put()` to `gtk_widget_set_parent()` because positions are
     computed in `panel_widget_size_allocate()`.
-- **"Blank" bottom bar was a theme-contrast artifact, not a bug.** The
-  wncklet applets currently build placeholder `GtkLabel`s
-  ("[Tasklist not supported on this platform]", "[Pager not supported
-  on this platform]") because `WNCKLET_HAVE_WAYLAND` is off. Their text is
-  light-on-light against the default light panel background, so it was
-  invisible; setting a dark panel background confirmed the labels render
-  fine. Clock/menu text renders correctly (dark button faces + light
-  text, matching the dark theme).
+- ~~**"Blank" bottom bar was a theme-contrast artifact, not a bug.**~~ —
+  resolved: `WNCKLET_HAVE_WAYLAND` is now on, so the wncklet applets
+  build the real GTK4 tasklist/workspace-switcher UI instead of the
+  placeholder labels.
 - **Notification area** collapses to ~0px — expected, no StatusNotifier
   items are running in the test session.
 
-### Remaining wncklet Wayland gap (the real blocker)
+### wncklet Wayland backend — resolved via xfw-lite (2026-12-03)
 
-`WNCKLET_HAVE_WAYLAND` is **disabled**: `libxfce4windowing-0` is not
-installed at all (not merely GTK4-incompatible). Until a GTK4-capable xfw
-(or a custom backend over `zwlr_foreign_toplevel_manager_v1` +
-`ext_workspace_v1`) exists, window-list and workspace-switcher stay as
-placeholders. wayfire already has `foreign-toplevel` enabled; it lacks an
-`ext-workspace-v1` plugin, so workspace switching would still need a
-protocol source or a single-workspace fallback.
+`WNCKLET_HAVE_WAYLAND` is **enabled**. Since no GTK4-capable
+`libxfce4windowing` exists (and upstream xfw speaks Xfce-private
+protocols wayfire does not implement), an in-tree shim
+`applets/wncklet/xfw-lite/` provides the xfw API surface the applets
+use, backed by `zwlr_foreign-toplevel-management-unstable-v1`
+(protocol XML vendored in `applets/wncklet/protocol/`, bindings
+generated with wayland-scanner at build time). Known limitations of
+the shim:
+
+- **Single dummy workspace** — wayfire has no workspace protocol, so
+  the workspace switcher shows one always-active workspace and
+  workspace movement is a no-op.
+- **No skip-tasklist/pager/urgent/shaded/above/below/pinned state** —
+  wlr-foreign-toplevel only reports maximized/minimized/activated/
+  fullscreen; those `is_*` predicates return FALSE and the
+  corresponding setters are no-ops. Consequence: desk-helper windows
+  (e.g. the caja desktop) appear in the task list.
+- **No real capabilities** — all windows report the full capability
+  set; unsupported ops (start_move/start_resize) return
+  `G_IO_ERROR_NOT_SUPPORTED`.
+- **activate()** passes serial 0 / the bound wl_seat; **set_rectangle**
+  uses the panel's own wl_surface via `xfw_window_set_button_geometry`.
+- **show-desktop** is unsupported (`xfw_screen_set_show_desktop`
+  returns FALSE) — the Show Desktop applet will report unsupported.
+- Window icons come from `.desktop` files via `app_id`; `get_icon()`
+  renders the `GIcon` through a GtkImage snapshot (real icons, not
+  fallback) — verified path compiles; themed fallback is
+  `application-x-executable`/`unknown`.
 
 ### Non-fatal warnings still present
 
@@ -1321,7 +1341,8 @@ that makes any unguarded X11 include or symbol a compile error.
 
 - **marco**: raw-X11 frame layer by design; Wayfire is the Wayland WM.
 - **libwnck-gtk4**: X11 window-tracking library (wncklet uses it only
-  on X11; Wayland backend needs GTK4 `libxfce4windowing`).
+  on X11; the Wayland backend uses the in-tree xfw-lite shim instead of
+  `libxfce4windowing`).
 - **libmatekbd-gtk4**: XKB keyboard-layout library (`X11/XKBlib.h`,
   `XKBgeom`); keyboard layout on Wayland is the compositor's job.
   Only consumer was the now-disabled `keyboard` msd plugin.

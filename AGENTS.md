@@ -247,8 +247,10 @@ Component directories at the repo root (verified status in
    Wayland-only (Wayfire compositor, X11/XWayland being dropped), so
    marco gets no further port work; keep it only for the legacy X11 session
 5. **mate-panel** (`mate-panel-master`) + applets — GTK4 links (panel, clock,
-   notification-area, wncklet); wncklet Wayland backend ported but disabled
-   pending a GTK4-capable `libxfce4windowing`
+   notification-area, wncklet); wncklet Wayland backend **enabled** via the
+   in-tree `xfw-lite` shim (`applets/wncklet/xfw-lite/`) — a minimal
+   libxfce4windowing-compatible API over `zwlr-foreign-toplevel-management`
+   (wayfire's `foreign-toplevel` plugin) with a single dummy workspace
 6. **Settings UI** — mate-control-center GTK4 port (capplets + shell;
    see the Applications section)
 

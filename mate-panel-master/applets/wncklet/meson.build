@@ -55,6 +55,20 @@ wncklet_sources = [
 ]
 
 if have_wncklet_wayland
+  # wlr-foreign-toplevel-management protocol bindings for xfw-lite
+  wlr_ft_proto_h = custom_target(
+    'wlr-ft-client-protocol-h',
+    input: 'protocol/wlr-foreign-toplevel-management-unstable-v1.xml',
+    output: 'wlr-foreign-toplevel-management-unstable-v1-client-protocol.h',
+    command: [wayland_scanner, 'client-header', '@INPUT@', '@OUTPUT@'],
+  )
+  wlr_ft_proto_c = custom_target(
+    'wlr-ft-protocol-c',
+    input: 'protocol/wlr-foreign-toplevel-management-unstable-v1.xml',
+    output: 'wlr-foreign-toplevel-management-unstable-v1-protocol.c',
+    command: [wayland_scanner, 'private-code', '@INPUT@', '@OUTPUT@'],
+  )
+
   wncklet_sources += [
     'wayland-backend.c',
     'wayland-backend.h',
@@ -62,6 +76,9 @@ if have_wncklet_wayland
     'wayland-workspace.h',
     'wayland-window-menu.c',
     'wayland-window-menu.h',
+    'xfw-lite/xfw-lite.c',
+    wlr_ft_proto_h,
+    wlr_ft_proto_c,
   ]
 endif
 
@@ -75,13 +92,17 @@ if have_x11
 endif
 
 if have_wncklet_wayland
-  wncklet_deps += [xfw_dep]
+  wncklet_deps += [wayland_deps[1]]
 endif
 
 wncklet_inc_dirs = [
   include_directories('.'),
   libmate_panel_applet_inc,
 ]
+
+if have_wncklet_wayland
+  wncklet_inc_dirs += include_directories('xfw-lite')
+endif
 
 wncklet_c_args = [
   '-DMATELOCALEDIR="@0@"'.format(mate_panel_localedir),

@@ -1871,7 +1871,7 @@ toplevel_task_send_rectangle_tick (GtkWidget *widget, GdkFrameClock *clock,
 	GtkWidget *toplevel_widget;
 	graphene_rect_t bounds;
 	GdkRectangle rect;
-	GdkSurface *surface;
+	GdkSurface *surface = NULL;
 
 	if (!task->window || !gtk_widget_get_realized (widget))
 		return G_SOURCE_CONTINUE;
