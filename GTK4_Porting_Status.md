@@ -14,10 +14,19 @@
   (`applets/wncklet/xfw-lite/`) implementing the
   libxfce4windowing API surface the applets need over
   `zwlr_foreign_toplevel_management_unstable_v1` (which wayfire
-  provides via its `foreign-toplevel` plugin) plus a single dummy
-  workspace (wayfire has no workspace protocol). Verified in a
-  headless wayfire session: real toplevels enumerate with correct
-  state/active tracking.
+  provides via its `foreign-toplevel` plugin) **plus real workspace
+  support via wayfire's JSON IPC socket** (`ipc` + `ipc-rules`
+  plugins): workspace groups map to wayfire workspace-sets, each
+  exposing the full vwidth×vheight grid as XfwWorkspace cells;
+  activation goes through `vswitch/set-workspace`, per-window
+  workspace tracking through `view-workspace-changed` events and
+  `window-rules/list-views` matching, `move_to_workspace` through
+  `vswitch/send-view`, pinned/above/below through `wm-actions/*`,
+  and show-desktop through `wm-actions/toggle_showdesktop`. A
+  single-dummy-workspace fallback remains for compositors without
+  the IPC socket. Verified in a headless wayfire session: 4
+  workspaces enumerated, activation/switching/show-desktop/move all
+  exercised successfully.
 - **marco GTK4 builds and links**: `libmarco-private` and the `marco`
   binary compile fully under GTK4, including `src/ui/` (frames, ui,
   theme, tabpopup). `marco --version` runs. The frame layer uses the
@@ -323,7 +332,9 @@ than feared: `foreign-toplevel` — the ext-foreign-toplevel-management
 implementation GTK4/wlroots clients need — is already vendored and
 enabled in wayfire.ini. `ext-workspace-v1` has no wayfire plugin at
 all; wayfire-plugins-extra requires wayfire >= 0.11 and doesn't ship
-it either.)
+it either.) Workspaces are instead driven through wayfire's JSON IPC
+(`ipc`, `ipc-rules`, `vswitch` plugins — now enabled in the shipped
+wayfire.ini) — see the xfw-lite notes above.
 
 ## mate-terminal — GTK4 port: runtime-verified on Wayland
 
@@ -503,8 +514,9 @@ plugins load. Expected Wayland limitations (graceful, by design):
 
 - xsettings plugin disabled (X11-only).
 - background plugin requires X11 — disabled.
-- clipboard plugin needs `ext-data-control-v1` (not in wayfire) —
-  disabled.
+- clipboard plugin is built for `zwlr-data-control-manager-v1`
+  (wayfire's clipboard protocol) — enabled; runtime clipboard sync
+  requires the compositor to actually serve the global (wayfire does).
 - `org.gnome.SessionManager`/media-keys GrabMediaPlayerKeys calls
   fail — no GNOME session services; mate-session provides its own
   endpoints where implemented.
@@ -556,7 +568,8 @@ Follow-up fixes this pass:
   `gdk/gdkwayland.h` check updated to GTK4's
   `gdk/wayland/gdkwayland.h`.
 - Wayland detection (`HAVE_WAYLAND`) kept for the clipboard plugin
-  (ext-data-control-v1), but the GTK3-only Wayland background manager
+  (now on `zwlr-data-control-manager-v1`, which wayfire serves), but
+  the GTK3-only Wayland background manager
   (`msd-background-manager-wayland.c`) is decoupled behind a new
   `BUILD_WAYLAND_BG` conditional that is currently false — wallpaper
   on Wayland is provided by wayfire's `wf-background` for now.
@@ -585,9 +598,9 @@ guards. Fixed the real leftovers:
 
 Remaining known X11-only-with-no-fallback areas (by design or dormant):
 panel force-quit stub, keybindings/media-keys/mouse/keyboard settings
-plugins, clipboard (needs ext-data-control-v1), startup notification
-(disabled in libmate-desktop), wncklet window list (needs GTK4
-libxfce4windowing), libwnck itself is X11-only.
+plugins, startup notification (disabled in libmate-desktop),
+libwnck itself is X11-only. (Clipboard and wncklet Wayland gaps are
+now closed — see their sections.)
 
 ## Wayland runtime test — nested session verified
 
@@ -1123,21 +1136,36 @@ use, backed by `zwlr_foreign-toplevel-management-unstable-v1`
 generated with wayland-scanner at build time). Known limitations of
 the shim:
 
-- **Single dummy workspace** — wayfire has no workspace protocol, so
-  the workspace switcher shows one always-active workspace and
-  workspace movement is a no-op.
-- **No skip-tasklist/pager/urgent/shaded/above/below/pinned state** —
+- **Real workspaces via wayfire IPC** — the shim includes a minimal
+  JSON parser + IPC client (`$WAYFIRE_SOCKET` or
+  `$XDG_RUNTIME_DIR/wayfire-<display>-.socket`, 4-byte LE length +
+  JSON). Workspace groups map to wayfire workspace-sets
+  (`window-rules/list-wsets`); each group's vwidth×vheight grid
+  becomes XfwWorkspace cells. `xfw_workspace_activate` calls
+  `vswitch/set-workspace {x,y,output-id}`; `wset-workspace-changed`
+  and layout events drive a debounced refresh; per-window workspace
+  coords come from `view-workspace-changed` events plus
+  `window-rules/list-views` matching (app-id+title → wayfire view
+  id). `xfw_window_move_to_workspace` uses `vswitch/send-view`;
+  pinned/above/below use `wm-actions/set-sticky` /
+  `set-always-on-top` / `set-always-on-bottom`; show-desktop uses
+  `wm-actions/toggle_showdesktop` (toggle semantics — state is
+  tracked optimistically). Requires the `ipc`, `ipc-rules`, and
+  `vswitch` wayfire plugins (enabled in the shipped wayfire.ini).
+  Without IPC, a single-dummy-workspace fallback is used.
+- **No skip-tasklist/pager/urgent/shaded state** —
   wlr-foreign-toplevel only reports maximized/minimized/activated/
   fullscreen; those `is_*` predicates return FALSE and the
-  corresponding setters are no-ops. Consequence: desk-helper windows
-  (e.g. the caja desktop) appear in the task list.
+  corresponding setters are no-ops. Pinned/above/below ARE
+  supported via IPC. Consequence: desk-helper windows (e.g. the
+  caja desktop) appear in the task list.
 - **No real capabilities** — all windows report the full capability
   set; unsupported ops (start_move/start_resize) return
   `G_IO_ERROR_NOT_SUPPORTED`.
 - **activate()** passes serial 0 / the bound wl_seat; **set_rectangle**
   uses the panel's own wl_surface via `xfw_window_set_button_geometry`.
-- **show-desktop** is unsupported (`xfw_screen_set_show_desktop`
-  returns FALSE) — the Show Desktop applet will report unsupported.
+- **show-desktop** works via `wm-actions/toggle_showdesktop` IPC —
+  the Show Desktop applet toggles wayfire's showdesktop mode.
 - Window icons come from `.desktop` files via `app_id`; `get_icon()`
   renders the `GIcon` through a GtkImage snapshot (real icons, not
   fallback) — verified path compiles; themed fallback is

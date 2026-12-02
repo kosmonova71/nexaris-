@@ -250,7 +250,8 @@ Component directories at the repo root (verified status in
    notification-area, wncklet); wncklet Wayland backend **enabled** via the
    in-tree `xfw-lite` shim (`applets/wncklet/xfw-lite/`) — a minimal
    libxfce4windowing-compatible API over `zwlr-foreign-toplevel-management`
-   (wayfire's `foreign-toplevel` plugin) with a single dummy workspace
+   (wayfire's `foreign-toplevel` plugin) plus real workspaces via
+   wayfire's JSON IPC (`ipc`/`ipc-rules`/`vswitch` plugins)
 6. **Settings UI** — mate-control-center GTK4 port (capplets + shell;
    see the Applications section)
 
