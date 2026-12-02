@@ -1,10 +1,10 @@
 NULL =
 
 if BUILD_WAYLAND
-WAYLAND_PROTOCOL_XML = $(WAYLAND_PROTOCOLS_DATADIR)/staging/ext-data-control/ext-data-control-v1.xml
+WAYLAND_PROTOCOL_XML = $(srcdir)/wlr-data-control-unstable-v1.xml
 WAYLAND_PROTOCOL_GENERATED = \
-	ext-data-control-v1-client.c		\
-	ext-data-control-v1-client.h		\
+	wlr-data-control-unstable-v1-client.c	\
+	wlr-data-control-unstable-v1-client.h	\
 	$(NULL)
 WAYLAND_CLIPBOARD_SOURCES = \
 	msd-clipboard-manager-wayland.c	\
@@ -62,10 +62,10 @@ libclipboard_la_LIBADD  = 	\
 
 $(WAYLAND_PROTOCOL_GENERATED): $(WAYLAND_PROTOCOL_XML)
 
-ext-data-control-v1-client.h: $(WAYLAND_PROTOCOL_XML)
+wlr-data-control-unstable-v1-client.h: $(WAYLAND_PROTOCOL_XML)
 	$(AM_V_GEN)$(WAYLAND_SCANNER) client-header $(WAYLAND_PROTOCOL_XML) $@
 
-ext-data-control-v1-client.c: $(WAYLAND_PROTOCOL_XML)
+wlr-data-control-unstable-v1-client.c: $(WAYLAND_PROTOCOL_XML)
 	$(AM_V_GEN)$(WAYLAND_SCANNER) private-code $(WAYLAND_PROTOCOL_XML) $@
 
 plugin_in_files = 		\
@@ -76,6 +76,7 @@ plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-
 
 EXTRA_DIST = 			\
 	$(plugin_in_files)	\
+	wlr-data-control-unstable-v1.xml \
 	$(NULL)
 
 CLEANFILES = 			\

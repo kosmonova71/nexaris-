@@ -1004,7 +1004,7 @@ gboolean
 #endif /* HAVE_WAYLAND && GDK_WINDOWING_WAYLAND */
 
         g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-                     "The clipboard plugin requires an X11 or a Wayland display with the ext-data-control protocol");
+                     "The clipboard plugin requires an X11 or a Wayland display with the wlr-data-control protocol");
         mate_settings_profile_end (NULL);
 
         return FALSE;

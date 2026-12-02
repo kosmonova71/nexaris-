@@ -30,7 +30,7 @@
 #include <gio/gio.h>
 #include <wayland-client.h>
 
-#include "ext-data-control-v1-client.h"
+#include "wlr-data-control-unstable-v1-client.h"
 #include "msd-clipboard-manager-wayland.h"
 
 typedef enum
@@ -62,10 +62,10 @@ typedef struct
 {
         MsdClipboardManagerWayland           *wl;
         SelectionKind                         kind;
-        struct ext_data_control_offer_v1     *offer;
+        struct zwlr_data_control_offer_v1     *offer;
         GPtrArray                            *cache;
         GPtrArray                            *receives;
-        struct ext_data_control_source_v1    *source;
+        struct zwlr_data_control_source_v1    *source;
         gboolean                              reoffer_pending;
         guint                                 reoffer_timeout;
         gint64                                last_activity_ms;
@@ -75,12 +75,12 @@ struct _MsdClipboardManagerWayland
 {
         struct wl_display                   *display;
         struct wl_registry                  *registry;
-        struct ext_data_control_manager_v1  *dc_manager;
+        struct zwlr_data_control_manager_v1  *dc_manager;
         struct wl_seat                      *seat;
-        struct ext_data_control_device_v1   *device;
+        struct zwlr_data_control_device_v1   *device;
         guint                                display_source;
 
-        struct ext_data_control_offer_v1    *pending_offer;
+        struct zwlr_data_control_offer_v1    *pending_offer;
         GPtrArray                           *pending_mimes;
 
         SelectionState                       clipboard;
@@ -297,7 +297,7 @@ receive_dispatch_cb (gint         fd,
 
 static void
 start_receives (SelectionState                          *state,
-                struct ext_data_control_offer_v1       *offer,
+                struct zwlr_data_control_offer_v1       *offer,
                 GPtrArray                              *mimes)
 {
         guint i;
@@ -323,7 +323,7 @@ start_receives (SelectionState                          *state,
                 if (pipe (fds) < 0)
                         continue;
 
-                ext_data_control_offer_v1_receive (offer, mimes->pdata[i], fds[1]);
+                zwlr_data_control_offer_v1_receive (offer, mimes->pdata[i], fds[1]);
                 close (fds[1]);
 
                 recv = g_new0 (ClipReceive, 1);
@@ -380,7 +380,7 @@ source_write_all (gint                fd,
 
 static void
 handle_source_send (void                                 *data,
-                    struct ext_data_control_source_v1    *source,
+                    struct zwlr_data_control_source_v1    *source,
                     const char                           *mime_type,
                     int32_t                               fd)
 {
@@ -407,19 +407,19 @@ handle_source_send (void                                 *data,
 
 static void
 handle_source_cancelled (void                              *data,
-                         struct ext_data_control_source_v1 *source)
+                         struct zwlr_data_control_source_v1 *source)
 {
         SelectionState *state = data;
 
         if (state->source == source) {
-                ext_data_control_source_v1_destroy (source);
+                zwlr_data_control_source_v1_destroy (source);
                 state->source = NULL;
         }
 
         state->last_activity_ms = g_get_monotonic_time () / 1000;
 }
 
-static const struct ext_data_control_source_v1_listener source_listener = {
+static const struct zwlr_data_control_source_v1_listener source_listener = {
         .send = handle_source_send,
         .cancelled = handle_source_cancelled,
 };
@@ -427,7 +427,7 @@ static const struct ext_data_control_source_v1_listener source_listener = {
 static void
 start_reoffer (SelectionState *state)
 {
-        struct ext_data_control_source_v1 *source;
+        struct zwlr_data_control_source_v1 *source;
         guint                              i;
 
         if (state->cache == NULL || state->cache->len == 0)
@@ -437,29 +437,29 @@ start_reoffer (SelectionState *state)
         if (state->source != NULL)
                 return;
 
-        source = ext_data_control_manager_v1_create_data_source (state->wl->dc_manager);
-        ext_data_control_source_v1_add_listener (source, &source_listener, state);
+        source = zwlr_data_control_manager_v1_create_data_source (state->wl->dc_manager);
+        zwlr_data_control_source_v1_add_listener (source, &source_listener, state);
 
         for (i = 0; i < state->cache->len; i++) {
                 ClipEntry *entry;
 
                 entry = state->cache->pdata[i];
-                ext_data_control_source_v1_offer (source, entry->mime);
+                zwlr_data_control_source_v1_offer (source, entry->mime);
         }
 
         state->source = source;
 
         if (state->kind == MSD_WAYLAND_SELECTION_PRIMARY)
-                ext_data_control_device_v1_set_primary_selection (state->wl->device, source);
+                zwlr_data_control_device_v1_set_primary_selection (state->wl->device, source);
         else
-                ext_data_control_device_v1_set_selection (state->wl->device, source);
+                zwlr_data_control_device_v1_set_selection (state->wl->device, source);
 
         wl_display_flush (state->wl->display);
 }
 
 static void
 handle_offer (void                             *data,
-              struct ext_data_control_offer_v1 *offer,
+              struct zwlr_data_control_offer_v1 *offer,
               const char                       *mime_type)
 {
         MsdClipboardManagerWayland *wl = data;
@@ -468,14 +468,14 @@ handle_offer (void                             *data,
                 g_ptr_array_add (wl->pending_mimes, g_strdup (mime_type));
 }
 
-static const struct ext_data_control_offer_v1_listener offer_listener = {
+static const struct zwlr_data_control_offer_v1_listener offer_listener = {
         .offer = handle_offer,
 };
 
 static void
 handle_selection_for (MsdClipboardManagerWayland      *wl,
                       SelectionState                  *state,
-                      struct ext_data_control_offer_v1 *offer)
+                      struct zwlr_data_control_offer_v1 *offer)
 {
         if (offer != NULL && state->source != NULL) {
                 /* The compositor is echoing our own set_selection back to
@@ -484,7 +484,7 @@ handle_selection_for (MsdClipboardManagerWayland      *wl,
                  * Keep the source alive and ignore the echoed offer.
                  */
                 if (state->offer != NULL && state->offer != offer)
-                        ext_data_control_offer_v1_destroy (state->offer);
+                        zwlr_data_control_offer_v1_destroy (state->offer);
                 state->offer = offer;
 
                 if (wl->pending_offer != NULL)
@@ -497,12 +497,12 @@ handle_selection_for (MsdClipboardManagerWayland      *wl,
         }
 
         if (state->source != NULL) {
-                ext_data_control_source_v1_destroy (state->source);
+                zwlr_data_control_source_v1_destroy (state->source);
                 state->source = NULL;
         }
 
         if (state->offer != NULL && state->offer != offer) {
-                ext_data_control_offer_v1_destroy (state->offer);
+                zwlr_data_control_offer_v1_destroy (state->offer);
                 state->offer = NULL;
         }
 
@@ -538,8 +538,8 @@ handle_selection_for (MsdClipboardManagerWayland      *wl,
 
 static void
 handle_selection (void                              *data,
-                  struct ext_data_control_device_v1 *device,
-                  struct ext_data_control_offer_v1  *offer)
+                  struct zwlr_data_control_device_v1 *device,
+                  struct zwlr_data_control_offer_v1  *offer)
 {
         MsdClipboardManagerWayland *wl = data;
 
@@ -548,8 +548,8 @@ handle_selection (void                              *data,
 
 static void
 handle_primary_selection (void                              *data,
-                          struct ext_data_control_device_v1 *device,
-                          struct ext_data_control_offer_v1  *offer)
+                          struct zwlr_data_control_device_v1 *device,
+                          struct zwlr_data_control_offer_v1  *offer)
 {
         MsdClipboardManagerWayland *wl = data;
 
@@ -558,32 +558,32 @@ handle_primary_selection (void                              *data,
 
 static void
 handle_data_offer (void                              *data,
-                   struct ext_data_control_device_v1 *device,
-                   struct ext_data_control_offer_v1  *offer)
+                   struct zwlr_data_control_device_v1 *device,
+                   struct zwlr_data_control_offer_v1  *offer)
 {
         MsdClipboardManagerWayland *wl = data;
 
         if (wl->pending_offer != NULL)
-                ext_data_control_offer_v1_destroy (wl->pending_offer);
+                zwlr_data_control_offer_v1_destroy (wl->pending_offer);
         if (wl->pending_mimes != NULL)
                 g_ptr_array_free (wl->pending_mimes, TRUE);
 
         wl->pending_offer = offer;
         wl->pending_mimes = g_ptr_array_new_with_free_func (g_free);
-        ext_data_control_offer_v1_add_listener (offer, &offer_listener, wl);
+        zwlr_data_control_offer_v1_add_listener (offer, &offer_listener, wl);
 }
 
 static void
 handle_finished (void                              *data,
-                 struct ext_data_control_device_v1 *device)
+                 struct zwlr_data_control_device_v1 *device)
 {
         MsdClipboardManagerWayland *wl = data;
 
-        ext_data_control_device_v1_destroy (device);
+        zwlr_data_control_device_v1_destroy (device);
         wl->device = NULL;
 }
 
-static const struct ext_data_control_device_v1_listener device_listener = {
+static const struct zwlr_data_control_device_v1_listener device_listener = {
         .data_offer = handle_data_offer,
         .selection = handle_selection,
         .finished = handle_finished,
@@ -599,11 +599,11 @@ registry_handle_global (void             *data,
 {
         MsdClipboardManagerWayland *wl = data;
 
-        if (g_strcmp0 (interface, "ext_data_control_manager_v1") == 0) {
+        if (g_strcmp0 (interface, "zwlr_data_control_manager_v1") == 0) {
                 wl->dc_manager = wl_registry_bind (registry,
                                                    name,
-                                                   &ext_data_control_manager_v1_interface,
-                                                   MIN (version, 1u));
+                                                   &zwlr_data_control_manager_v1_interface,
+                                                   MIN (version, 2u));
         } else if (g_strcmp0 (interface, "wl_seat") == 0) {
                 wl->seat = wl_registry_bind (registry,
                                              name,
@@ -654,12 +654,12 @@ selection_state_clear (SelectionState *state)
         cancel_reoffer (state);
 
         if (state->source != NULL) {
-                ext_data_control_source_v1_destroy (state->source);
+                zwlr_data_control_source_v1_destroy (state->source);
                 state->source = NULL;
         }
 
         if (state->offer != NULL) {
-                ext_data_control_offer_v1_destroy (state->offer);
+                zwlr_data_control_offer_v1_destroy (state->offer);
                 state->offer = NULL;
         }
 
@@ -703,13 +703,13 @@ msd_clipboard_manager_wayland_new (GError **error)
 
         if (wl->dc_manager == NULL || wl->seat == NULL) {
                 g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-                             "The compositor does not support the ext-data-control protocol");
+                             "The compositor does not support the wlr-data-control protocol");
                 msd_clipboard_manager_wayland_destroy (wl);
                 return NULL;
         }
 
-        wl->device = ext_data_control_manager_v1_get_data_device (wl->dc_manager, wl->seat);
-        ext_data_control_device_v1_add_listener (wl->device, &device_listener, wl);
+        wl->device = zwlr_data_control_manager_v1_get_data_device (wl->dc_manager, wl->seat);
+        zwlr_data_control_device_v1_add_listener (wl->device, &device_listener, wl);
 
         wl->display_source = g_unix_fd_add (wl_display_get_fd (wl->display),
                                             G_IO_IN | G_IO_HUP | G_IO_ERR,
@@ -736,7 +736,7 @@ msd_clipboard_manager_wayland_destroy (MsdClipboardManagerWayland *wl)
         selection_state_clear (&wl->primary);
 
         if (wl->pending_offer != NULL) {
-                ext_data_control_offer_v1_destroy (wl->pending_offer);
+                zwlr_data_control_offer_v1_destroy (wl->pending_offer);
                 wl->pending_offer = NULL;
         }
         if (wl->pending_mimes != NULL) {
@@ -745,11 +745,11 @@ msd_clipboard_manager_wayland_destroy (MsdClipboardManagerWayland *wl)
         }
 
         if (wl->device != NULL) {
-                ext_data_control_device_v1_destroy (wl->device);
+                zwlr_data_control_device_v1_destroy (wl->device);
                 wl->device = NULL;
         }
         if (wl->dc_manager != NULL) {
-                ext_data_control_manager_v1_destroy (wl->dc_manager);
+                zwlr_data_control_manager_v1_destroy (wl->dc_manager);
                 wl->dc_manager = NULL;
         }
         if (wl->seat != NULL) {
