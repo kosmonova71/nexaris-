@@ -1124,7 +1124,7 @@ panel_ditem_editor_sync_display (PanelDItemEditor *dialog)
 	gboolean              run_in_terminal;
 	GKeyFile             *key_file;
 	char                 *buffer;
-	PanelDItemEditorType  buf_type;
+	PanelDItemEditorType  buf_type = PANEL_DITEM_EDITOR_TYPE_NULL;
 
 	g_return_if_fail (PANEL_IS_DITEM_EDITOR (dialog));
 

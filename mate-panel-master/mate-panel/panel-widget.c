@@ -1302,7 +1302,7 @@ panel_widget_measure (GtkWidget        *widget,
 		      int             *minimum_baseline,
 		      int             *natural_baseline)
 {
-	GtkRequisition req_min, req_natural;
+	GtkRequisition req_min = { 0, 0 }, req_natural = { 0, 0 };
 
 	g_return_if_fail (PANEL_IS_WIDGET (widget));
 

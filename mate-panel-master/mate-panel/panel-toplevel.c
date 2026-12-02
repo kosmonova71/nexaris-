@@ -5893,7 +5893,7 @@ panel_toplevel_get_minimum_size (PanelToplevel *toplevel)
 int
 panel_toplevel_get_maximum_size (PanelToplevel *toplevel)
 {
-	GdkRectangle monitor_geom;
+	GdkRectangle monitor_geom = { 0, 0, 0, 0 };
 
 	panel_toplevel_get_monitor_geometry (toplevel, &monitor_geom);
 

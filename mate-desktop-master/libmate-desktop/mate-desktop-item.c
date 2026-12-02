@@ -952,7 +952,7 @@ find_section (MateDesktopItem *item, const char *section)
 static Section *
 section_from_key (MateDesktopItem *item, const char *key)
 {
-	char *p;
+	const char *p;
 	char *name;
 	Section *sec;
 
@@ -975,7 +975,7 @@ section_from_key (MateDesktopItem *item, const char *key)
 static const char *
 key_basename (const char *key)
 {
-	char *p = strrchr (key, '/');
+	const char *p = strrchr (key, '/');
 	if (p != NULL)
 		return p+1;
 	else
@@ -1754,7 +1754,6 @@ static char **
 make_environment_for_screen (GdkScreen  *screen,
 			     char      **envp)
 {
-	GdkDisplay *display;
 	char      **retval;
 	char      **freeme;
 	char       *display_name;

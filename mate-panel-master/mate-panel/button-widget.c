@@ -351,7 +351,7 @@ button_widget_snapshot (GtkWidget    *widget,
     context = panel_widget_get_style_context (widget);
 
     if (button_widget->priv->arrow) {
-        int x, y;
+        int x = 0, y = 0;
         gdouble angle, size;
         GtkArrowType arrow_type;
         cairo_t *cr;

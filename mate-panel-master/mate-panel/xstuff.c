@@ -180,7 +180,7 @@ xstuff_zoom_animate (GtkWidget *widget,
 	GdkRectangle rect, dest;
 	GdkDisplay *display;
 	GdkMonitor *monitor;
-	GtkWidget *toplevel;
+	GtkWidget *toplevel = widget;
 	graphene_rect_t bounds;
 
 	/* GTK4 has no per-widget windows, translucent override-redirect
