@@ -24,6 +24,9 @@ plugins = \
   idle \
   input-method-v1 \
   invert \
+  ipc \
+  ipc-rules \
+  vswitch \
   move \
   oswitch \
   place \

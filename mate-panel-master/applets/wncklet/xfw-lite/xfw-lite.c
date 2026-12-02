@@ -2,7 +2,8 @@
  * xfw-lite — minimal libxfce4windowing-compatible backend for the
  * wncklet Wayland applets, implemented over
  * wlr-foreign-toplevel-management-unstable-v1 (provided by wayfire)
- * plus a single dummy workspace (wayfire has no workspace protocol).
+ * plus real workspace support via wayfire's JSON IPC socket
+ * (window-rules/ and vswitch/ methods, ipc + ipc-rules plugins).
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
@@ -17,6 +18,12 @@
 #include "wlr-foreign-toplevel-management-unstable-v1-client-protocol.h"
 
 #include <wayland-util.h>
+
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <sys/poll.h>
+#include <fcntl.h>
+#include <unistd.h>
 
 /* zwlr_foreign_toplevel state bits (see protocol XML) */
 #define ZWLR_STATE_MAXIMIZED  1
@@ -67,11 +74,705 @@ enum {
 };
 static guint manager_signals[N_MANAGER_SIGNALS];
 
-/* forward declarations */
+/* ------------------------------------------------------------------ */
+/* minimal JSON parser (wayfire IPC payloads)                           */
+/* ------------------------------------------------------------------ */
+
+typedef enum {
+	JSON_NULL,
+	JSON_BOOL,
+	JSON_NUM,
+	JSON_STR,
+	JSON_ARR,
+	JSON_OBJ,
+} JsonType;
+
+typedef struct Json Json;
+typedef struct {
+	char *key;
+	Json *val;
+} JsonMember;
+
+struct Json {
+	JsonType type;
+	gboolean boolean;
+	double num;
+	char *str;
+	GPtrArray *arr;  /* Json* */
+	GList *members;  /* JsonMember* */
+};
+
+typedef struct {
+	const char *p;
+	const char *end;
+} JsonParser;
+
+static void json_free (Json *j);
+
+static void
+json_skip_ws (JsonParser *parser)
+{
+	while (parser->p < parser->end &&
+	       (*parser->p == ' ' || *parser->p == '\t' ||
+	        *parser->p == '\n' || *parser->p == '\r'))
+		parser->p++;
+}
+
+static Json *
+json_new (JsonType type)
+{
+	Json *j = g_new0 (Json, 1);
+	j->type = type;
+	return j;
+}
+
+static void
+json_free (Json *j)
+{
+	GList *l;
+
+	if (!j)
+		return;
+	g_free (j->str);
+	if (j->arr)
+		g_ptr_array_unref (j->arr);
+	for (l = j->members; l != NULL; l = l->next)
+	{
+		JsonMember *m = l->data;
+		g_free (m->key);
+		json_free (m->val);
+		g_free (m);
+	}
+	g_list_free (j->members);
+	g_free (j);
+}
+
+static void
+json_append_utf8 (GString *out, guint32 cp)
+{
+	if (cp < 0x80)
+		g_string_append_c (out, (char) cp);
+	else if (cp < 0x800)
+	{
+		g_string_append_c (out, (char) (0xC0 | (cp >> 6)));
+		g_string_append_c (out, (char) (0x80 | (cp & 0x3F)));
+	}
+	else if (cp < 0x10000)
+	{
+		g_string_append_c (out, (char) (0xE0 | (cp >> 12)));
+		g_string_append_c (out, (char) (0x80 | ((cp >> 6) & 0x3F)));
+		g_string_append_c (out, (char) (0x80 | (cp & 0x3F)));
+	}
+	else
+	{
+		g_string_append_c (out, (char) (0xF0 | (cp >> 18)));
+		g_string_append_c (out, (char) (0x80 | ((cp >> 12) & 0x3F)));
+		g_string_append_c (out, (char) (0x80 | ((cp >> 6) & 0x3F)));
+		g_string_append_c (out, (char) (0x80 | (cp & 0x3F)));
+	}
+}
+
+static Json *json_parse_value (JsonParser *parser);
+
+static char *
+json_parse_string_raw (JsonParser *parser)
+{
+	GString *out;
+
+	if (parser->p >= parser->end || *parser->p != '"')
+		return NULL;
+	parser->p++;
+	out = g_string_new (NULL);
+	while (parser->p < parser->end)
+	{
+		char c = *parser->p++;
+
+		if (c == '"')
+			return g_string_free (out, FALSE);
+		if (c == '\\')
+		{
+			char e;
+
+			if (parser->p >= parser->end)
+				break;
+			e = *parser->p++;
+			switch (e)
+			{
+			case '"':  g_string_append_c (out, '"');  break;
+			case '\\': g_string_append_c (out, '\\'); break;
+			case '/':  g_string_append_c (out, '/');  break;
+			case 'b':  g_string_append_c (out, '\b'); break;
+			case 'f':  g_string_append_c (out, '\f'); break;
+			case 'n':  g_string_append_c (out, '\n'); break;
+			case 'r':  g_string_append_c (out, '\r'); break;
+			case 't':  g_string_append_c (out, '\t'); break;
+			case 'u':
+			{
+				guint32 cp = 0;
+				int i;
+
+				for (i = 0; i < 4 && parser->p < parser->end; i++)
+				{
+					char h = *parser->p++;
+					cp <<= 4;
+					if (h >= '0' && h <= '9')      cp |= (guint32) (h - '0');
+					else if (h >= 'a' && h <= 'f') cp |= (guint32) (h - 'a' + 10);
+					else if (h >= 'A' && h <= 'F') cp |= (guint32) (h - 'A' + 10);
+				}
+				json_append_utf8 (out, cp);
+				break;
+			}
+			default:
+				g_string_append_c (out, e);
+				break;
+			}
+		}
+		else
+			g_string_append_c (out, c);
+	}
+	g_string_free (out, TRUE);
+	return NULL;
+}
+
+static Json *
+json_parse_array (JsonParser *parser)
+{
+	Json *arr = json_new (JSON_ARR);
+
+	arr->arr = g_ptr_array_new_with_free_func ((GDestroyNotify) json_free);
+	parser->p++; /* '[' */
+	json_skip_ws (parser);
+	if (parser->p < parser->end && *parser->p == ']')
+	{
+		parser->p++;
+		return arr;
+	}
+	while (parser->p < parser->end)
+	{
+		Json *item = json_parse_value (parser);
+		if (!item)
+		{
+			json_free (arr);
+			return NULL;
+		}
+		g_ptr_array_add (arr->arr, item);
+		json_skip_ws (parser);
+		if (parser->p < parser->end && *parser->p == ',')
+		{
+			parser->p++;
+			json_skip_ws (parser);
+			continue;
+		}
+		if (parser->p < parser->end && *parser->p == ']')
+		{
+			parser->p++;
+			return arr;
+		}
+		json_free (arr);
+		return NULL;
+	}
+	json_free (arr);
+	return NULL;
+}
+
+static Json *
+json_parse_object (JsonParser *parser)
+{
+	Json *obj = json_new (JSON_OBJ);
+
+	parser->p++; /* '{' */
+	json_skip_ws (parser);
+	if (parser->p < parser->end && *parser->p == '}')
+	{
+		parser->p++;
+		return obj;
+	}
+	while (parser->p < parser->end)
+	{
+		char *key;
+		Json *val;
+		JsonMember *m;
+
+		key = json_parse_string_raw (parser);
+		if (!key)
+		{
+			json_free (obj);
+			return NULL;
+		}
+		json_skip_ws (parser);
+		if (parser->p >= parser->end || *parser->p != ':')
+		{
+			g_free (key);
+			json_free (obj);
+			return NULL;
+		}
+		parser->p++;
+		json_skip_ws (parser);
+		val = json_parse_value (parser);
+		if (!val)
+		{
+			g_free (key);
+			json_free (obj);
+			return NULL;
+		}
+		m = g_new (JsonMember, 1);
+		m->key = key;
+		m->val = val;
+		obj->members = g_list_append (obj->members, m);
+		json_skip_ws (parser);
+		if (parser->p < parser->end && *parser->p == ',')
+		{
+			parser->p++;
+			json_skip_ws (parser);
+			continue;
+		}
+		if (parser->p < parser->end && *parser->p == '}')
+		{
+			parser->p++;
+			return obj;
+		}
+		json_free (obj);
+		return NULL;
+	}
+	json_free (obj);
+	return NULL;
+}
+
+static Json *
+json_parse_value (JsonParser *parser)
+{
+	char c;
+
+	json_skip_ws (parser);
+	if (parser->p >= parser->end)
+		return NULL;
+	c = *parser->p;
+	switch (c)
+	{
+	case '{': return json_parse_object (parser);
+	case '[': return json_parse_array (parser);
+	case '"':
+	{
+		Json *j = json_new (JSON_STR);
+		j->str = json_parse_string_raw (parser);
+		if (!j->str)
+		{
+			json_free (j);
+			return NULL;
+		}
+		return j;
+	}
+	case 't':
+		if (parser->end - parser->p >= 4 &&
+		    strncmp (parser->p, "true", 4) == 0)
+		{
+			Json *j = json_new (JSON_BOOL);
+			j->boolean = TRUE;
+			parser->p += 4;
+			return j;
+		}
+		break;
+	case 'f':
+		if (parser->end - parser->p >= 5 &&
+		    strncmp (parser->p, "false", 5) == 0)
+		{
+			Json *j = json_new (JSON_BOOL);
+			j->boolean = FALSE;
+			parser->p += 5;
+			return j;
+		}
+		break;
+	case 'n':
+		if (parser->end - parser->p >= 4 &&
+		    strncmp (parser->p, "null", 4) == 0)
+		{
+			parser->p += 4;
+			return json_new (JSON_NULL);
+		}
+		break;
+	default:
+		if (c == '-' || (c >= '0' && c <= '9'))
+		{
+			char *end = NULL;
+			Json *j = json_new (JSON_NUM);
+
+			j->num = g_ascii_strtod (parser->p, &end);
+			if (end == parser->p)
+			{
+				json_free (j);
+				return NULL;
+			}
+			parser->p = end;
+			return j;
+		}
+		break;
+	}
+	return NULL;
+}
+
+static Json *
+json_parse (const char *data, gsize len)
+{
+	JsonParser parser;
+	Json *root;
+
+	parser.p = data;
+	parser.end = data + len;
+	root = json_parse_value (&parser);
+	if (!root)
+		return NULL;
+	json_skip_ws (&parser);
+	if (parser.p != parser.end)
+	{
+		json_free (root);
+		return NULL;
+	}
+	return root;
+}
+
+static Json *
+json_obj_get (Json *obj, const char *key)
+{
+	GList *l;
+
+	if (!obj || obj->type != JSON_OBJ)
+		return NULL;
+	for (l = obj->members; l != NULL; l = l->next)
+	{
+		JsonMember *m = l->data;
+		if (strcmp (m->key, key) == 0)
+			return m->val;
+	}
+	return NULL;
+}
+
+static int64_t
+json_get_int (Json *obj, const char *key, int64_t fallback)
+{
+	Json *v = json_obj_get (obj, key);
+	return (v && v->type == JSON_NUM) ? (int64_t) v->num : fallback;
+}
+
+static gboolean
+json_get_bool (Json *obj, const char *key, gboolean fallback)
+{
+	Json *v = json_obj_get (obj, key);
+	return (v && v->type == JSON_BOOL) ? v->boolean : fallback;
+}
+
+static const char *
+json_get_str (Json *obj, const char *key, const char *fallback)
+{
+	Json *v = json_obj_get (obj, key);
+	return (v && v->type == JSON_STR && v->str) ? v->str : fallback;
+}
+
+static Json *
+json_get_obj (Json *obj, const char *key)
+{
+	Json *v = json_obj_get (obj, key);
+	return (v && v->type == JSON_OBJ) ? v : NULL;
+}
+
+static Json *
+json_arr_get (Json *arr, gsize index)
+{
+	if (!arr || arr->type != JSON_ARR || index >= arr->arr->len)
+		return NULL;
+	return g_ptr_array_index (arr->arr, index);
+}
+
+static gsize
+json_arr_len (Json *arr)
+{
+	return (arr && arr->type == JSON_ARR) ? arr->arr->len : 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* wayfire JSON IPC client                                              */
+/*                                                                     */
+/* Socket path: $WAYFIRE_SOCKET, else $XDG_RUNTIME_DIR/wayfire-<display>-.socket
+ * Protocol: 4-byte little-endian length + JSON method/data payload.   */
+/* Two connections: a synchronous query channel and a persistent event  */
+/* subscription channel.                                                 */
+/* ------------------------------------------------------------------ */
+
+typedef struct {
+	int fd;
+	GIOChannel *channel;
+	GString *rx;
+	guint watch_id;
+	gpointer owner; /* XfwScreen* for the event connection */
+} XfwIpcConn;
+
+static void xfw_screen_ipc_event (XfwScreen *screen, Json *event);
+
+static void
+ipc_conn_close (XfwIpcConn *conn)
+{
+	if (!conn)
+		return;
+	if (conn->watch_id)
+	{
+		g_source_remove (conn->watch_id);
+		conn->watch_id = 0;
+	}
+	if (conn->channel)
+	{
+		g_io_channel_shutdown (conn->channel, TRUE, NULL);
+		g_io_channel_unref (conn->channel);
+		conn->channel = NULL;
+	}
+	if (conn->fd >= 0)
+	{
+		close (conn->fd);
+		conn->fd = -1;
+	}
+	if (conn->rx) { g_string_free (conn->rx, TRUE); conn->rx = NULL; }
+}
+
+static gboolean
+ipc_conn_open (XfwIpcConn *conn, const char *path)
+{
+	struct sockaddr_un addr;
+	int fd;
+
+	memset (&addr, 0, sizeof (addr));
+	addr.sun_family = AF_UNIX;
+	if (g_strlcpy (addr.sun_path, path, sizeof (addr.sun_path)) >=
+	    sizeof (addr.sun_path))
+		return FALSE;
+
+	fd = socket (AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+	if (fd < 0)
+		return FALSE;
+	if (connect (fd, (struct sockaddr *) &addr, sizeof (addr)) < 0)
+	{
+		close (fd);
+		return FALSE;
+	}
+
+	conn->fd = fd;
+	conn->rx = g_string_new (NULL);
+	conn->channel = g_io_channel_unix_new (fd);
+	g_io_channel_set_encoding (conn->channel, NULL, NULL);
+	g_io_channel_set_buffered (conn->channel, FALSE);
+	return TRUE;
+}
+
+static char *
+xfw_ipc_socket_path (void)
+{
+	const char *path;
+	const char *runtime;
+	const char *display;
+	GString *candidate;
+
+	path = getenv ("WAYFIRE_SOCKET");
+	if (path && *path && g_file_test (path, G_FILE_TEST_EXISTS))
+		return g_strdup (path);
+
+	runtime = getenv ("XDG_RUNTIME_DIR");
+	display = getenv ("WAYLAND_DISPLAY");
+	if (runtime && display)
+	{
+		candidate = g_string_new (NULL);
+		g_string_printf (candidate, "%s/wayfire-%s-.socket",
+		                 runtime, display);
+		if (g_file_test (candidate->str, G_FILE_TEST_EXISTS))
+			return g_string_free (candidate, FALSE);
+		g_string_free (candidate, TRUE);
+	}
+
+	/* last resort: first wayfire socket in the runtime dir */
+	if (runtime)
+	{
+		g_autoptr (GDir) dir = g_dir_open (runtime, 0, NULL);
+		const char *name;
+
+		if (dir)
+		{
+			while ((name = g_dir_read_name (dir)) != NULL)
+			{
+				if (g_str_has_prefix (name, "wayfire-") &&
+				    g_str_has_suffix (name, ".socket"))
+				{
+					g_autofree char *full =
+						g_build_filename (runtime, name, NULL);
+					return g_steal_pointer (&full);
+				}
+			}
+		}
+	}
+	return NULL;
+}
+
+static gboolean
+ipc_conn_send (XfwIpcConn *conn, const char *payload, gsize len)
+{
+	guint32 n = GUINT32_TO_LE ((guint32) len);
+
+	if (send (conn->fd, &n, 4, MSG_NOSIGNAL) != 4)
+		return FALSE;
+	if (len > 0 && send (conn->fd, payload, len, MSG_NOSIGNAL) !=
+	    (ssize_t) len)
+		return FALSE;
+	return TRUE;
+}
+
+/* synchronous request/response; returns parsed Json or NULL.
+ * The response is a single JSON value; errors arrive as
+ * {"error": ..., "method": ...}. */
+static Json *
+ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
+{
+	g_autofree char *req = NULL;
+	guint32 len;
+	Json *resp = NULL;
+	gsize want, have;
+	guint8 *buf;
+
+	if (!conn || conn->fd < 0)
+		return NULL;
+
+	req = g_strdup_printf ("{\"method\":\"%s\",\"data\":%s}",
+	                       method, params ? params : "{}");
+	len = (guint32) strlen (req);
+	if (!ipc_conn_send (conn, req, len))
+		return NULL;
+
+	buf = g_malloc (4);
+	have = 0;
+	while (have < 4)
+	{
+		struct pollfd pfd = { conn->fd, POLLIN, 0 };
+		ssize_t r;
+
+		if (poll (&pfd, 1, 1000) <= 0 ||
+		    (r = recv (conn->fd, buf + have, 4 - have, 0)) <= 0)
+		{
+			g_free (buf);
+			return NULL;
+		}
+		have += (gsize) r;
+	}
+	{
+		guint32 payload_len;
+
+		memcpy (&payload_len, buf, 4);
+		payload_len = GUINT32_FROM_LE (payload_len);
+		want = payload_len;
+	}
+	g_free (buf);
+
+	have = 0;
+	buf = g_malloc (want ? want : 1);
+	while (have < want)
+	{
+		struct pollfd pfd = { conn->fd, POLLIN, 0 };
+		ssize_t r;
+
+		if (poll (&pfd, 1, 1000) <= 0 ||
+		    (r = recv (conn->fd, buf + have, want - have, 0)) <= 0)
+		{
+			g_free (buf);
+			return NULL;
+		}
+		have += (gsize) r;
+	}
+
+	resp = json_parse ((const char *) buf, want);
+	g_free (buf);
+	return resp;
+}
+
+static gboolean
+ipc_conn_send_watch (XfwIpcConn *conn)
+{
+	/* no "events" list: subscribe to every auto-registered event;
+	 * naming an unknown event rejects the whole request */
+	static const char *watch =
+		"{\"method\":\"window-rules/events/watch\",\"data\":{}}";
+
+	return ipc_conn_send (conn, watch, strlen (watch));
+}
+
+static void xfw_screen_ipc_event (XfwScreen *screen, Json *event);
+static void xfw_screen_ipc_refresh (XfwScreen *screen);
+
+/* process all complete frames currently buffered; keeps conn->rx
+ * for partial frames */
+static void
+ipc_conn_drain (XfwIpcConn *conn, XfwScreen *screen)
+{
+	while (conn->rx->len >= 4)
+	{
+		guint32 flen;
+		Json *msg;
+
+		memcpy (&flen, conn->rx->str, 4);
+		flen = GUINT32_FROM_LE (flen);
+		if (conn->rx->len < 4 + flen)
+			break;
+		msg = json_parse (conn->rx->str + 4, flen);
+		g_string_erase (conn->rx, 0, 4 + flen);
+		if (!msg)
+			continue;
+		if (json_obj_get (msg, "event"))
+			xfw_screen_ipc_event (screen, msg);
+		else
+			json_free (msg); /* e.g. the watch acknowledgement */
+	}
+}
+
+static gboolean
+ipc_events_readable (GIOChannel *channel, GIOCondition cond, gpointer data)
+{
+	XfwIpcConn *conn = data;
+	XfwScreen *screen = conn->owner;
+	guint8 tmp[8192];
+	GError *error = NULL;
+	gsize bytes = 0;
+	GIOStatus st;
+
+	(void) cond;
+	while (TRUE)
+	{
+		st = g_io_channel_read_chars (channel, (gchar *) tmp,
+		                              sizeof (tmp), &bytes, &error);
+		if (st == G_IO_STATUS_NORMAL && bytes > 0)
+		{
+			g_string_append_len (conn->rx, (const gchar *) tmp, bytes);
+			ipc_conn_drain (conn, screen);
+			continue;
+		}
+		if (st == G_IO_STATUS_EOF)
+		{
+			g_clear_error (&error);
+			return G_SOURCE_REMOVE;
+		}
+		/* WOULD_BLOCK / other error: wait for the next watch */
+		g_clear_error (&error);
+		break;
+	}
+	return G_SOURCE_CONTINUE;
+}
+
+/* ------------------------------------------------------------------ */
+/* forward declarations                                                */
+/* ------------------------------------------------------------------ */
 static void xfw_screen_add_window (XfwScreen *screen, XfwWindow *window);
 static void xfw_screen_remove_window (XfwScreen *screen, XfwWindow *window);
 static void xfw_screen_set_window_app_id (XfwScreen *screen, XfwWindow *window, const char *app_id);
 static void xfw_screen_update_active (XfwScreen *screen);
+static void xfw_screen_sync_views (XfwScreen *screen);
+static void xfw_screen_ipc_schedule_refresh (XfwScreen *screen);
+static void xfw_screen_ipc_schedule_sync (XfwScreen *screen);
+static Json *xfw_window_ipc_query (XfwWindow *window, const char *method,
+                                   const char *params);
+static int xfw_ws_grid_x (XfwWorkspace *ws);
+static int xfw_ws_grid_y (XfwWorkspace *ws);
+static int xfw_ws_group_index (XfwWorkspaceGroup *group);
 static GdkPixbuf *xfw_gicon_to_pixbuf (GIcon *icon, int size);
 static void xfw_window_finalize (GObject *object);
 static void xfw_application_finalize (GObject *object);
@@ -113,6 +814,14 @@ struct _XfwWindow {
 	char *title;
 	char *app_id;
 	guint states; /* zwlr state bitmask */
+
+	/* wayfire IPC view tracking (window-rules/list-views) */
+	gint64 view_id;   /* wayfire view id, -1 = unmatched */
+	gint ws_x, ws_y;  /* workspace grid coords, -1 = unknown */
+	gint ws_wset;     /* workspace-set index, -1 = unknown */
+	gboolean sticky;
+	gboolean above;
+	gboolean below;
 };
 
 typedef struct {
@@ -296,6 +1005,10 @@ xfw_window_class_init (XfwWindowClass *klass)
 static void
 xfw_window_init (XfwWindow *window)
 {
+	window->view_id = -1;
+	window->ws_x = -1;
+	window->ws_y = -1;
+	window->ws_wset = -1;
 }
 
 static void
@@ -456,13 +1169,6 @@ xfw_window_set_button_geometry (XfwWindow *window, GdkSurface *relative_to,
 }
 
 gboolean
-xfw_window_move_to_workspace (XfwWindow *window, XfwWorkspace *workspace, GError **error)
-{
-	/* single-workspace compositor: nothing to do */
-	return TRUE;
-}
-
-gboolean
 xfw_window_set_minimized (XfwWindow *window, gboolean is_minimized, GError **error)
 {
 	return xfw_window_set_minmax (window, is_minimized, FALSE);
@@ -488,10 +1194,7 @@ xfw_window_set_fullscreen (XfwWindow *window, gboolean is_fullscreen, GError **e
 
 gboolean xfw_window_set_skip_pager    (XfwWindow *w, gboolean v, GError **e) { return TRUE; }
 gboolean xfw_window_set_skip_tasklist (XfwWindow *w, gboolean v, GError **e) { return TRUE; }
-gboolean xfw_window_set_pinned        (XfwWindow *w, gboolean v, GError **e) { return TRUE; }
 gboolean xfw_window_set_shaded        (XfwWindow *w, gboolean v, GError **e) { return TRUE; }
-gboolean xfw_window_set_above         (XfwWindow *w, gboolean v, GError **e) { return TRUE; }
-gboolean xfw_window_set_below         (XfwWindow *w, gboolean v, GError **e) { return TRUE; }
 
 #define WINDOW_IS_STATE(w, bit) (((w)->states & (bit)) != 0)
 
@@ -501,22 +1204,29 @@ gboolean xfw_window_is_maximized  (XfwWindow *w) { return WINDOW_IS_STATE (w, ZW
 gboolean xfw_window_is_fullscreen (XfwWindow *w) { return WINDOW_IS_STATE (w, ZWLR_STATE_FULLSCREEN); }
 gboolean xfw_window_is_skip_pager     (XfwWindow *w) { return FALSE; }
 gboolean xfw_window_is_skip_tasklist  (XfwWindow *w) { return FALSE; }
-gboolean xfw_window_is_pinned         (XfwWindow *w) { return FALSE; }
+gboolean xfw_window_is_pinned         (XfwWindow *w) { return w->sticky; }
 gboolean xfw_window_is_shaded         (XfwWindow *w) { return FALSE; }
-gboolean xfw_window_is_above          (XfwWindow *w) { return FALSE; }
-gboolean xfw_window_is_below          (XfwWindow *w) { return FALSE; }
+gboolean xfw_window_is_above          (XfwWindow *w) { return w->above; }
+gboolean xfw_window_is_below          (XfwWindow *w) { return w->below; }
 gboolean xfw_window_is_urgent         (XfwWindow *w) { return FALSE; }
 
 gboolean
 xfw_window_is_on_workspace (XfwWindow *window, XfwWorkspace *workspace)
 {
-	return xfw_window_get_workspace (window) == workspace;
+	XfwWorkspace *win_ws;
+
+	if (!window || !workspace)
+		return FALSE;
+	if (window->sticky)
+		return TRUE;
+	win_ws = xfw_window_get_workspace (window);
+	return win_ws == workspace;
 }
 
 gboolean
 xfw_window_is_in_viewport (XfwWindow *window, XfwWorkspace *workspace)
 {
-	return TRUE;
+	return xfw_window_is_on_workspace (window, workspace);
 }
 
 /* ------------------------------------------------------------------ */
@@ -668,6 +1378,9 @@ xfw_application_instance_get_windows (XfwApplicationInstance *instance)
 struct _XfwWorkspace {
 	GObject parent;
 	XfwWorkspaceGroup *group;
+	int x, y;          /* position in the wset workspace grid */
+	char *id;
+	guint number;
 };
 
 typedef struct {
@@ -693,13 +1406,14 @@ xfw_workspace_finalize (GObject *object)
 {
 	XfwWorkspace *ws = XFW_WORKSPACE (object);
 	g_clear_object (&ws->group);
+	g_free (ws->id);
 	G_OBJECT_CLASS (xfw_workspace_parent_class)->finalize (object);
 }
 
 const gchar *
 xfw_workspace_get_id (XfwWorkspace *ws)
 {
-	return "1";
+	return ws->id;
 }
 
 const gchar *
@@ -714,16 +1428,10 @@ xfw_workspace_get_capabilities (XfwWorkspace *ws)
 	return XFW_WORKSPACE_CAPABILITIES_ACTIVATE;
 }
 
-XfwWorkspaceState
-xfw_workspace_get_state (XfwWorkspace *ws)
-{
-	return XFW_WORKSPACE_STATE_ACTIVE;
-}
-
 guint
 xfw_workspace_get_number (XfwWorkspace *ws)
 {
-	return 1;
+	return ws->number;
 }
 
 XfwWorkspaceGroup *
@@ -732,23 +1440,18 @@ xfw_workspace_get_workspace_group (XfwWorkspace *ws)
 	return ws->group;
 }
 
-XfwWorkspace *
-xfw_workspace_get_neighbor (XfwWorkspace *ws, XfwDirection direction)
-{
-	return NULL;
-}
-
-gboolean
-xfw_workspace_activate (XfwWorkspace *ws, GError **error)
-{
-	return TRUE;
-}
-
 struct _XfwWorkspaceGroup {
 	GObject parent;
 	XfwWorkspaceManager *manager;
-	XfwWorkspace *workspace;
 	GList *workspaces;
+	XfwWorkspace *active;
+
+	/* wayfire workspace-set (wset) info */
+	int index;      /* wset index */
+	int output_id;  /* attached output id, -1 = detached */
+	char *name;
+	int cur_x, cur_y; /* current workspace grid coords */
+	int gw, gh;       /* workspace grid size */
 };
 
 typedef struct {
@@ -784,6 +1487,9 @@ xfw_workspace_group_class_init (XfwWorkspaceGroupClass *klass)
 static void
 xfw_workspace_group_init (XfwWorkspaceGroup *group)
 {
+	group->output_id = -1;
+	group->cur_x = -1;
+	group->cur_y = -1;
 }
 
 static void
@@ -792,8 +1498,9 @@ xfw_workspace_group_finalize (GObject *object)
 	XfwWorkspaceGroup *group = XFW_WORKSPACE_GROUP (object);
 
 	g_list_free (group->workspaces);
-	g_clear_object (&group->workspace);
+	g_clear_pointer (&group->active, g_object_unref);
 	g_clear_object (&group->manager);
+	g_free (group->name);
 
 	G_OBJECT_CLASS (xfw_workspace_group_parent_class)->finalize (object);
 }
@@ -807,7 +1514,7 @@ xfw_workspace_group_get_capabilities (XfwWorkspaceGroup *group)
 guint
 xfw_workspace_group_get_workspace_count (XfwWorkspaceGroup *group)
 {
-	return 1;
+	return g_list_length (group->workspaces);
 }
 
 GList *
@@ -819,7 +1526,7 @@ xfw_workspace_group_list_workspaces (XfwWorkspaceGroup *group)
 XfwWorkspace *
 xfw_workspace_group_get_active_workspace (XfwWorkspaceGroup *group)
 {
-	return group->workspace;
+	return group->active;
 }
 
 XfwWorkspaceManager *
@@ -828,11 +1535,52 @@ xfw_workspace_group_get_workspace_manager (XfwWorkspaceGroup *group)
 	return group->manager;
 }
 
+XfwWorkspaceState
+xfw_workspace_get_state (XfwWorkspace *ws)
+{
+	if (ws->group && ws->group->active == ws)
+		return XFW_WORKSPACE_STATE_ACTIVE;
+	return XFW_WORKSPACE_STATE_NONE;
+}
+
+/* find the workspace cell at grid coords (x, y) inside a group */
+static XfwWorkspace *
+xfw_group_find_workspace (XfwWorkspaceGroup *group, int x, int y)
+{
+	GList *l;
+
+	for (l = group->workspaces; l != NULL; l = l->next)
+	{
+		XfwWorkspace *ws = l->data;
+		if (ws->x == x && ws->y == y)
+			return ws;
+	}
+	return NULL;
+}
+
+XfwWorkspace *
+xfw_workspace_get_neighbor (XfwWorkspace *ws, XfwDirection direction)
+{
+	int dx = 0, dy = 0;
+
+	if (!ws->group)
+		return NULL;
+	switch (direction)
+	{
+	case XFW_DIRECTION_LEFT:  dx = -1; break;
+	case XFW_DIRECTION_RIGHT: dx =  1; break;
+	case XFW_DIRECTION_UP:    dy = -1; break;
+	case XFW_DIRECTION_DOWN:  dy =  1; break;
+	}
+	return xfw_group_find_workspace (ws->group, ws->x + dx, ws->y + dy);
+}
+
 struct _XfwWorkspaceManager {
 	GObject parent;
-	XfwWorkspaceGroup *group;
 	GList *groups;
 	GList *workspaces;
+	guint next_number;
+	XfwIpcConn *ipc; /* wayfire IPC query channel (borrowed) */
 };
 
 typedef struct {
@@ -882,7 +1630,6 @@ xfw_workspace_manager_finalize (GObject *object)
 
 	g_list_free (manager->groups);
 	g_list_free (manager->workspaces);
-	g_clear_object (&manager->group);
 
 	G_OBJECT_CLASS (xfw_workspace_manager_parent_class)->finalize (object);
 }
@@ -897,6 +1644,293 @@ GList *
 xfw_workspace_manager_list_workspaces (XfwWorkspaceManager *manager)
 {
 	return manager->workspaces;
+}
+
+static XfwWorkspaceGroup *
+xfw_manager_find_group (XfwWorkspaceManager *manager, int index)
+{
+	GList *l;
+
+	for (l = manager->groups; l != NULL; l = l->next)
+	{
+		XfwWorkspaceGroup *group = l->data;
+		if (group->index == index)
+			return group;
+	}
+	return NULL;
+}
+
+static void
+xfw_manager_remove_workspace (XfwWorkspaceManager *manager,
+                              XfwWorkspaceGroup *group, XfwWorkspace *ws)
+{
+	manager->workspaces = g_list_remove (manager->workspaces, ws);
+	group->workspaces = g_list_remove (group->workspaces, ws);
+	if (group->active == ws)
+		group->active = NULL;
+	g_signal_emit (manager, manager_signals[MANAGER_WORKSPACE_DESTROYED], 0, ws);
+	g_signal_emit (group, group_signals[GROUP_WORKSPACE_REMOVED], 0, ws);
+	g_object_unref (ws);
+}
+
+static void
+xfw_manager_destroy_group (XfwWorkspaceManager *manager,
+                           XfwWorkspaceGroup *group)
+{
+	while (group->workspaces)
+		xfw_manager_remove_workspace (manager, group,
+	                               group->workspaces->data);
+	manager->groups = g_list_remove (manager->groups, group);
+	g_signal_emit (manager, manager_signals[MANAGER_GROUP_DESTROYED], 0, group);
+	g_object_unref (group);
+}
+
+static XfwWorkspace *
+xfw_group_add_workspace (XfwWorkspaceGroup *group, int x, int y)
+{
+	XfwWorkspaceManager *manager = group->manager;
+	XfwWorkspace *ws = g_object_new (XFW_TYPE_WORKSPACE, NULL);
+
+	ws->x = x;
+	ws->y = y;
+	ws->number = ++manager->next_number;
+	ws->id = g_strdup_printf ("%u", ws->number);
+	g_set_object (&ws->group, group);
+
+	group->workspaces = g_list_append (group->workspaces, ws);
+	manager->workspaces = g_list_append (manager->workspaces, ws);
+	g_signal_emit (manager, manager_signals[MANAGER_WORKSPACE_CREATED], 0, ws);
+	g_signal_emit (group, group_signals[GROUP_WORKSPACE_ADDED], 0, ws);
+	return ws;
+}
+
+static void
+xfw_group_populate (XfwWorkspaceGroup *group)
+{
+	int x, y;
+
+	for (y = 0; y < group->gh; y++)
+		for (x = 0; x < group->gw; x++)
+			xfw_group_add_workspace (group, x, y);
+}
+
+static gint
+xfw_group_index_compare (gconstpointer a, gconstpointer b)
+{
+	const XfwWorkspaceGroup *ga = *(XfwWorkspaceGroup * const *) a;
+	const XfwWorkspaceGroup *gb = *(XfwWorkspaceGroup * const *) b;
+	return ga->index - gb->index;
+}
+
+/* desired wset info parsed from window-rules/list-wsets */
+typedef struct {
+	int index;
+	int output_id;
+	char *name;
+	int cx, cy, gw, gh;
+} WsetInfo;
+
+static void
+wset_info_free (WsetInfo *info)
+{
+	g_free (info->name);
+	g_free (info);
+}
+
+static WsetInfo *
+wset_info_from_json (Json *obj)
+{
+	WsetInfo *info;
+	Json *ws;
+
+	info = g_new0 (WsetInfo, 1);
+	info->index = (int) json_get_int (obj, "index", -1);
+	info->output_id = (int) json_get_int (obj, "output-id", -1);
+	info->name = g_strdup (json_get_str (obj, "name", NULL));
+	ws = json_get_obj (obj, "workspace");
+	if (ws)
+	{
+		info->cx = (int) json_get_int (ws, "x", 0);
+		info->cy = (int) json_get_int (ws, "y", 0);
+		info->gw = (int) json_get_int (ws, "grid_width", 1);
+		info->gh = (int) json_get_int (ws, "grid_height", 1);
+	}
+	else
+	{
+		info->gw = 1;
+		info->gh = 1;
+	}
+	if (info->gw < 1) info->gw = 1;
+	if (info->gh < 1) info->gh = 1;
+	return info;
+}
+
+static void
+xfw_manager_set_active (XfwWorkspaceManager *manager,
+                        XfwWorkspaceGroup *group, int x, int y)
+{
+	XfwWorkspace *ws;
+
+	if (x < 0 || y < 0 || x >= group->gw || y >= group->gh)
+		return;
+	ws = xfw_group_find_workspace (group, x, y);
+	if (!ws || group->active == ws)
+		return;
+	group->active = ws;
+	g_signal_emit (group, group_signals[GROUP_ACTIVE_WORKSPACE_CHANGED],
+	               0, ws);
+	(void) manager;
+}
+
+/* Reconcile the workspace group/workspace objects with the wsets
+ * reported by wayfire IPC. Called on IPC events (debounced). */
+static void
+xfw_manager_sync (XfwWorkspaceManager *manager, Json *wsets)
+{
+	GPtrArray *desired;
+	GList *l;
+	gsize i;
+
+	if (!wsets || wsets->type != JSON_ARR)
+		return;
+
+	desired = g_ptr_array_new_with_free_func ((GDestroyNotify) wset_info_free);
+	for (i = 0; i < json_arr_len (wsets); i++)
+	{
+		Json *item = json_arr_get (wsets, i);
+		if (item && item->type == JSON_OBJ)
+			g_ptr_array_add (desired, wset_info_from_json (item));
+	}
+
+	/* destroy groups that disappeared */
+	for (l = manager->groups; l != NULL;)
+	{
+		XfwWorkspaceGroup *group = l->data;
+		GList *next = l->next;
+		gboolean found = FALSE;
+
+		for (i = 0; i < desired->len; i++)
+		{
+			WsetInfo *info = g_ptr_array_index (desired, i);
+			if (info->index == group->index)
+			{
+				found = TRUE;
+				break;
+			}
+		}
+		if (!found)
+			xfw_manager_destroy_group (manager, group);
+		l = next;
+	}
+
+	/* create or update groups */
+	for (i = 0; i < desired->len; i++)
+	{
+		WsetInfo *info = g_ptr_array_index (desired, i);
+		XfwWorkspaceGroup *group = xfw_manager_find_group (manager,
+		                                                info->index);
+		gboolean dims_changed = FALSE;
+
+		if (!group)
+		{
+			group = g_object_new (XFW_TYPE_WORKSPACE_GROUP, NULL);
+			g_set_object (&group->manager, manager);
+			group->index = info->index;
+			manager->groups = g_list_append (manager->groups, group);
+			g_signal_emit (manager,
+			               manager_signals[MANAGER_GROUP_CREATED], 0, group);
+		}
+		else if (group->gw != info->gw || group->gh != info->gh)
+		{
+			dims_changed = TRUE;
+		}
+
+		g_free (group->name);
+		group->name = g_strdup (info->name);
+		group->output_id = info->output_id;
+		group->cur_x = info->cx;
+		group->cur_y = info->cy;
+
+		if (!group->workspaces || dims_changed)
+		{
+			while (group->workspaces)
+				xfw_manager_remove_workspace (manager, group,
+				                           group->workspaces->data);
+			group->gw = info->gw;
+			group->gh = info->gh;
+			xfw_group_populate (group);
+		}
+
+		/* update current workspace (active cell) */
+		xfw_manager_set_active (manager, group, info->cx, info->cy);
+	}
+
+	/* keep groups sorted by wset index and workspaces in grid order */
+	manager->groups = g_list_sort (manager->groups,
+	                               xfw_group_index_compare);
+	g_list_free (manager->workspaces);
+	manager->workspaces = NULL;
+	for (l = manager->groups; l != NULL; l = l->next)
+	{
+		XfwWorkspaceGroup *group = l->data;
+		GList *wl;
+		for (wl = group->workspaces; wl != NULL; wl = wl->next)
+			manager->workspaces = g_list_append (manager->workspaces,
+			                                     wl->data);
+	}
+
+	g_ptr_array_unref (desired);
+}
+
+gboolean
+xfw_workspace_activate (XfwWorkspace *ws, GError **error)
+{
+	XfwWorkspaceGroup *group = ws->group;
+	XfwWorkspaceManager *manager;
+	g_autofree char *params = NULL;
+	Json *resp;
+	Json *err;
+	const char *errmsg;
+
+	if (!group || !group->manager || !group->manager->ipc)
+	{
+		if (error)
+			g_set_error (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+			             "No workspace IPC available");
+		return FALSE;
+	}
+	manager = group->manager;
+	if (group->output_id < 0)
+	{
+		if (error)
+			g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+			             "Workspace is not attached to an output");
+		return FALSE;
+	}
+
+	params = g_strdup_printf ("{\"x\":%d,\"y\":%d,\"output-id\":%d}",
+	                          ws->x, ws->y, group->output_id);
+	resp = ipc_conn_query (manager->ipc, "vswitch/set-workspace", params);
+	if (!resp)
+	{
+		if (error)
+			g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+			             "wayfire IPC request failed");
+		return FALSE;
+	}
+	err = json_obj_get (resp, "error");
+	if (err)
+	{
+		errmsg = json_get_str (err, "message",
+		                        json_get_str (resp, "error", "unknown"));
+		if (error)
+			g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+			             "%s", errmsg);
+		json_free (resp);
+		return FALSE;
+	}
+	json_free (resp);
+	return TRUE;
 }
 
 /* ------------------------------------------------------------------ */
@@ -915,6 +1949,14 @@ struct _XfwScreen {
 	XfwWindow *active_window; /* not owned */
 	XfwWorkspaceManager *workspace_manager;
 	GHashTable *apps; /* app_id -> XfwApplication* */
+
+	/* wayfire JSON IPC (workspaces, view tracking, show-desktop) */
+	XfwIpcConn ipc_query;
+	XfwIpcConn ipc_events;
+	gboolean ipc_up;
+	gboolean show_desktop;
+	guint ipc_refresh_idle;
+	guint ipc_sync_idle;
 };
 
 typedef struct {
@@ -999,6 +2041,8 @@ xfw_screen_add_window (XfwScreen *screen, XfwWindow *window)
 {
 	screen->windows = g_list_append (screen->windows, window);
 	g_signal_emit (screen, screen_signals[SCREEN_WINDOW_OPENED], 0, window);
+	/* let the IPC view sync pick up the new toplevel */
+	xfw_screen_ipc_schedule_sync (screen);
 }
 
 static void
@@ -1107,10 +2151,12 @@ static void
 xfw_screen_get_property (GObject *object, guint prop_id,
                          GValue *value, GParamSpec *pspec)
 {
+	XfwScreen *screen = XFW_SCREEN (object);
+
 	switch (prop_id)
 	{
 	case PROP_SCREEN_SHOW_DESKTOP:
-		g_value_set_boolean (value, FALSE);
+		g_value_set_boolean (value, screen->show_desktop);
 		break;
 	default:
 		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -1150,12 +2196,21 @@ xfw_screen_init (XfwScreen *screen)
 {
 	screen->apps = g_hash_table_new_full (g_str_hash, g_str_equal,
 	                                      NULL, g_object_unref);
+	screen->ipc_query.fd = -1;
+	screen->ipc_events.fd = -1;
 }
 
 static void
 xfw_screen_finalize (GObject *object)
 {
 	XfwScreen *screen = XFW_SCREEN (object);
+
+	if (screen->ipc_refresh_idle)
+		g_source_remove (screen->ipc_refresh_idle);
+	if (screen->ipc_sync_idle)
+		g_source_remove (screen->ipc_sync_idle);
+	ipc_conn_close (&screen->ipc_events);
+	ipc_conn_close (&screen->ipc_query);
 
 	g_list_free_full (screen->windows, g_object_unref);
 	g_hash_table_destroy (screen->apps);
@@ -1170,6 +2225,319 @@ xfw_screen_finalize (GObject *object)
 	/* wl_display is owned by GDK: do not disconnect it */
 
 	G_OBJECT_CLASS (xfw_screen_parent_class)->finalize (object);
+}
+
+/* ------------------------------------------------------------------ */
+/* wayfire IPC integration                                              */
+/* ------------------------------------------------------------------ */
+
+static gboolean
+xfw_screen_ipc_refresh_idle (gpointer data)
+{
+	XfwScreen *screen = data;
+
+	screen->ipc_refresh_idle = 0;
+	xfw_screen_ipc_refresh (screen);
+	return G_SOURCE_REMOVE;
+}
+
+static gboolean
+xfw_screen_ipc_sync_idle (gpointer data)
+{
+	XfwScreen *screen = data;
+
+	screen->ipc_sync_idle = 0;
+	xfw_screen_sync_views (screen);
+	return G_SOURCE_REMOVE;
+}
+
+static void
+xfw_screen_ipc_schedule_refresh (XfwScreen *screen)
+{
+	if (!screen->ipc_up || screen->ipc_refresh_idle)
+		return;
+	screen->ipc_refresh_idle =
+		g_idle_add (xfw_screen_ipc_refresh_idle, screen);
+}
+
+static void
+xfw_screen_ipc_schedule_sync (XfwScreen *screen)
+{
+	if (!screen->ipc_up || screen->ipc_sync_idle)
+		return;
+	screen->ipc_sync_idle =
+		g_idle_add (xfw_screen_ipc_sync_idle, screen);
+}
+
+/* refresh workspace groups from window-rules/list-wsets, then
+ * re-sync window->view mapping */
+static void
+xfw_screen_ipc_refresh (XfwScreen *screen)
+{
+	Json *resp;
+
+	if (!screen->ipc_up || !screen->workspace_manager)
+		return;
+	resp = ipc_conn_query (&screen->ipc_query, "window-rules/list-wsets",
+	                       NULL);
+	if (resp)
+	{
+		xfw_manager_sync (screen->workspace_manager, resp);
+		json_free (resp);
+	}
+	xfw_screen_sync_views (screen);
+}
+
+/* wayfire reports "nil" for missing app-ids; normalize to NULL */
+static const char *
+xfw_ipc_norm_app_id (const char *app_id)
+{
+	if (!app_id || !*app_id || strcmp (app_id, "nil") == 0)
+		return NULL;
+	return app_id;
+}
+
+static gboolean
+xfw_window_matches_view (XfwWindow *window, const char *app_id,
+                         const char *title)
+{
+	const char *w_app = window->app_id;
+
+	if (w_app && (!app_id || strcmp (w_app, app_id) != 0))
+		return FALSE;
+	if (!w_app && app_id)
+		return FALSE;
+	return g_strcmp0 (window->title, title) == 0;
+}
+
+/* find the XfwWindow for a wayfire view: by view id first, then by
+ * app-id+title among windows not yet matched */
+static XfwWindow *
+xfw_screen_find_window_for_view (XfwScreen *screen, gint64 view_id,
+                                 const char *app_id, const char *title)
+{
+	GList *l;
+	XfwWindow *fallback = NULL;
+
+	for (l = screen->windows; l != NULL; l = l->next)
+	{
+		XfwWindow *w = l->data;
+
+		if (view_id >= 0 && w->view_id == view_id)
+			return w;
+		if (w->view_id < 0 && fallback == NULL &&
+		    xfw_window_matches_view (w, app_id, title))
+			fallback = w;
+	}
+	return fallback;
+}
+
+/* match XfwWindows to wayfire views from window-rules/list-views so
+ * that per-window workspace coords, sticky and stacking flags are
+ * known for IPC calls (vswitch/send-view, wm-actions/) */
+static void
+xfw_screen_sync_views (XfwScreen *screen)
+{
+	Json *views;
+	GHashTable *seen; /* gint64 view ids present in the list */
+	GList *l;
+	gsize i;
+
+	if (!screen->ipc_up)
+		return;
+	views = ipc_conn_query (&screen->ipc_query, "window-rules/list-views",
+	                        NULL);
+	if (!views || views->type != JSON_ARR)
+	{
+		json_free (views);
+		return;
+	}
+
+	seen = g_hash_table_new (g_direct_hash, g_direct_equal);
+	for (i = 0; i < json_arr_len (views); i++)
+	{
+		Json *v = json_arr_get (views, i);
+		const char *role;
+		const char *app_id;
+		const char *title;
+		gint64 vid;
+		gint wset;
+		XfwWindow *w;
+		XfwWorkspaceGroup *group;
+
+		if (!v || v->type != JSON_OBJ)
+			continue;
+		role = json_get_str (v, "role", "");
+		if (strcmp (role, "toplevel") != 0)
+			continue;
+		vid = (gint64) json_get_int (v, "id", -1);
+		if (vid < 0)
+			continue;
+		g_hash_table_add (seen, GINT_TO_POINTER ((gint) vid));
+
+		app_id = xfw_ipc_norm_app_id (json_get_str (v, "app-id", NULL));
+		title = json_get_str (v, "title", NULL);
+		wset = (gint) json_get_int (v, "wset-index", -1);
+		w = xfw_screen_find_window_for_view (screen, vid, app_id, title);
+		if (!w)
+			continue;
+
+		w->view_id = vid;
+		w->ws_wset = wset;
+		w->sticky = json_get_bool (v, "sticky", w->sticky);
+		w->above = json_get_bool (v, "always-on-top", w->above);
+		w->below = json_get_bool (v, "always-on-bottom", w->below);
+
+		/* first match: assume the view sits on the current
+		 * workspace of its wset until a view-workspace-changed
+		 * event tells us otherwise */
+		if (w->ws_x < 0 && screen->workspace_manager)
+		{
+			group = xfw_manager_find_group (screen->workspace_manager,
+			                                wset);
+			if (!group && screen->workspace_manager->groups)
+				group = screen->workspace_manager->groups->data;
+			if (group && group->active)
+			{
+				w->ws_x = group->active->x;
+				w->ws_y = group->active->y;
+			}
+		}
+	}
+
+	/* drop view ids that no longer exist */
+	for (l = screen->windows; l != NULL; l = l->next)
+	{
+		XfwWindow *w = l->data;
+		if (w->view_id >= 0 &&
+		    !g_hash_table_contains (seen,
+		        GINT_TO_POINTER ((gint) w->view_id)))
+			w->view_id = -1;
+	}
+
+	g_hash_table_destroy (seen);
+	json_free (views);
+}
+
+static void
+xfw_screen_on_view_workspace_changed (XfwScreen *screen, Json *event)
+{
+	Json *view = json_get_obj (event, "view");
+	Json *to = json_get_obj (event, "to");
+	gint64 vid;
+	int x, y;
+	gint wset;
+	const char *app_id;
+	const char *title;
+	XfwWindow *w;
+
+	if (!view)
+		return;
+	vid = (gint64) json_get_int (view, "id", -1);
+	x = to ? (int) json_get_int (to, "x", -1) : -1;
+	y = to ? (int) json_get_int (to, "y", -1) : -1;
+	wset = (gint) json_get_int (view, "wset-index", -1);
+	app_id = xfw_ipc_norm_app_id (json_get_str (view, "app-id", NULL));
+	title = json_get_str (view, "title", NULL);
+
+	w = xfw_screen_find_window_for_view (screen, vid, app_id, title);
+	if (!w)
+		return;
+	if (vid >= 0)
+		w->view_id = vid;
+	w->ws_wset = wset;
+	if (x >= 0 && y >= 0)
+	{
+		w->ws_x = x;
+		w->ws_y = y;
+	}
+}
+
+static void
+xfw_screen_ipc_event (XfwScreen *screen, Json *event)
+{
+	const char *name = json_get_str (event, "event", "");
+
+	if (strcmp (name, "view-workspace-changed") == 0)
+		xfw_screen_on_view_workspace_changed (screen, event);
+	else if (strcmp (name, "wset-workspace-changed") == 0 ||
+	         strcmp (name, "output-wset-changed") == 0 ||
+	         strcmp (name, "output-added") == 0 ||
+	         strcmp (name, "output-removed") == 0 ||
+	         strcmp (name, "output-layout-changed") == 0)
+		xfw_screen_ipc_schedule_refresh (screen);
+	/* view-mapped/unmapped/set-output/wset-changed: window lifecycle
+	 * is already driven by the foreign-toplevel protocol */
+
+	json_free (event);
+}
+
+/* connect to the wayfire IPC socket and populate the workspace
+ * manager; returns without a manager when IPC is unavailable */
+static void
+xfw_screen_ipc_init (XfwScreen *screen)
+{
+	g_autofree char *path = NULL;
+
+	path = xfw_ipc_socket_path ();
+	if (!path)
+		return;
+
+	if (!ipc_conn_open (&screen->ipc_query, path))
+		return;
+	if (!ipc_conn_open (&screen->ipc_events, path))
+	{
+		ipc_conn_close (&screen->ipc_query);
+		return;
+	}
+	screen->ipc_events.owner = screen;
+	/* the event channel is drained from a GIO watch; it must be
+	 * non-blocking or read_chars stalls the main loop */
+	fcntl (screen->ipc_events.fd, F_SETFL,
+	       fcntl (screen->ipc_events.fd, F_GETFL) | O_NONBLOCK);
+	if (!ipc_conn_send_watch (&screen->ipc_events))
+	{
+		ipc_conn_close (&screen->ipc_events);
+		ipc_conn_close (&screen->ipc_query);
+		return;
+	}
+	screen->ipc_events.watch_id =
+		g_io_add_watch (screen->ipc_events.channel, G_IO_IN,
+		                ipc_events_readable, &screen->ipc_events);
+
+	screen->workspace_manager =
+		g_object_new (XFW_TYPE_WORKSPACE_MANAGER, NULL);
+	screen->workspace_manager->ipc = &screen->ipc_query;
+	screen->ipc_up = TRUE;
+
+	xfw_screen_ipc_refresh (screen);
+}
+
+/* fallback for compositors without wayfire IPC: a single
+ * always-active workspace so the applets still work */
+static void
+xfw_screen_create_dummy_workspace (XfwScreen *screen)
+{
+	XfwWorkspaceGroup *group;
+	XfwWorkspace *ws;
+	XfwWorkspaceManager *manager;
+
+	manager = g_object_new (XFW_TYPE_WORKSPACE_MANAGER, NULL);
+	screen->workspace_manager = manager;
+
+	group = g_object_new (XFW_TYPE_WORKSPACE_GROUP, NULL);
+	g_set_object (&group->manager, manager);
+	manager->groups = g_list_append (manager->groups, group);
+
+	ws = g_object_new (XFW_TYPE_WORKSPACE, NULL);
+	ws->x = 0;
+	ws->y = 0;
+	ws->number = 1;
+	ws->id = g_strdup ("1");
+	g_set_object (&ws->group, group);
+	group->workspaces = g_list_append (group->workspaces, ws);
+	manager->workspaces = g_list_append (manager->workspaces, ws);
+	group->active = ws;
 }
 
 XfwScreen *
@@ -1210,27 +2578,12 @@ xfw_screen_get_default (void)
 		default_screen);
 	wl_display_roundtrip (wl_display);
 
-	/* wayfire exposes no workspace protocol: provide a single
-	 * always-active dummy workspace */
-	default_screen->workspace_manager =
-		g_object_new (XFW_TYPE_WORKSPACE_MANAGER, NULL);
-	default_screen->workspace_manager->group =
-		g_object_new (XFW_TYPE_WORKSPACE_GROUP, NULL);
-	default_screen->workspace_manager->group->manager =
-		default_screen->workspace_manager;
-	default_screen->workspace_manager->group->workspace =
-		g_object_new (XFW_TYPE_WORKSPACE, NULL);
-	default_screen->workspace_manager->group->workspace->group =
-		default_screen->workspace_manager->group;
-	default_screen->workspace_manager->group->workspaces =
-		g_list_append (default_screen->workspace_manager->group->workspaces,
-		               default_screen->workspace_manager->group->workspace);
-	default_screen->workspace_manager->groups =
-		g_list_append (default_screen->workspace_manager->groups,
-		               default_screen->workspace_manager->group);
-	default_screen->workspace_manager->workspaces =
-		g_list_append (default_screen->workspace_manager->workspaces,
-		               default_screen->workspace_manager->group->workspace);
+	/* wayfire workspace state lives behind its JSON IPC socket
+	 * (ipc + ipc-rules plugins); fall back to a single dummy
+	 * workspace when unavailable */
+	xfw_screen_ipc_init (default_screen);
+	if (default_screen->workspace_manager == NULL)
+		xfw_screen_create_dummy_workspace (default_screen);
 
 	return g_object_ref (default_screen);
 }
@@ -1274,14 +2627,35 @@ xfw_screen_get_monitors (XfwScreen *screen)
 gboolean
 xfw_screen_get_show_desktop (XfwScreen *screen)
 {
-	return FALSE;
+	return screen->show_desktop;
 }
 
 gboolean
 xfw_screen_set_show_desktop (XfwScreen *screen, gboolean show)
 {
-	/* wlr-foreign-toplevel has no show-desktop request */
-	return FALSE;
+	Json *resp;
+
+	if (!screen->ipc_up)
+		return FALSE;
+	if (show == screen->show_desktop)
+		return TRUE;
+
+	/* wm-actions/toggle_showdesktop is a plain toggle; only call it
+	 * when the desired state differs from the tracked one */
+	resp = ipc_conn_query (&screen->ipc_query,
+	                       "wm-actions/toggle_showdesktop", NULL);
+	if (!resp)
+		return FALSE;
+	if (json_obj_get (resp, "error"))
+	{
+		json_free (resp);
+		return FALSE;
+	}
+	json_free (resp);
+
+	screen->show_desktop = show;
+	g_object_notify (G_OBJECT (screen), "show-desktop");
+	return TRUE;
 }
 
 gboolean
@@ -1305,15 +2679,203 @@ xfw_window_get_gicon (XfwWindow *window)
 	return g_themed_icon_new ("unknown");
 }
 
+static int
+xfw_ws_grid_x (XfwWorkspace *ws)
+{
+	return ws->x;
+}
+
+static int
+xfw_ws_grid_y (XfwWorkspace *ws)
+{
+	return ws->y;
+}
+
+static int
+xfw_ws_group_index (XfwWorkspaceGroup *group)
+{
+	return group ? group->index : -1;
+}
+
+static Json *
+xfw_window_ipc_query (XfwWindow *window, const char *method,
+                      const char *params)
+{
+	XfwWorkspaceManager *manager;
+
+	if (!window->screen || !window->screen->workspace_manager)
+		return NULL;
+	manager = window->screen->workspace_manager;
+	if (!manager->ipc)
+		return NULL;
+	return ipc_conn_query (manager->ipc, method, params);
+}
+
+/* run an IPC call that may fail with {"error": ...}; returns TRUE on
+ * success, fills error otherwise */
+static gboolean
+xfw_window_ipc_call (XfwWindow *window, const char *method,
+                     const char *params, GError **error)
+{
+	Json *resp;
+	Json *err;
+	const char *msg;
+
+	resp = xfw_window_ipc_query (window, method, params);
+	if (!resp)
+	{
+		if (error)
+			g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+			             "wayfire IPC request failed");
+		return FALSE;
+	}
+	err = json_obj_get (resp, "error");
+	if (err)
+	{
+		Json *inner = json_obj_get (err, "message");
+		msg = (inner && inner->type == JSON_STR) ? inner->str
+		    : json_get_str (resp, "error", "unknown error");
+		if (error)
+			g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+			             "%s", msg);
+		json_free (resp);
+		return FALSE;
+	}
+	json_free (resp);
+	return TRUE;
+}
+
+gboolean
+xfw_window_move_to_workspace (XfwWindow *window, XfwWorkspace *workspace,
+                              GError **error)
+{
+	XfwWorkspaceGroup *group;
+	g_autofree char *params = NULL;
+
+	if (!window || !workspace)
+		return FALSE;
+	group = xfw_workspace_get_workspace_group (workspace);
+	if (!group)
+	{
+		if (error)
+			g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+			             "Workspace has no group");
+		return FALSE;
+	}
+
+	/* resolve the wayfire view id if not matched yet */
+	if (window->view_id < 0 && window->screen && window->screen->ipc_up)
+		xfw_screen_sync_views (window->screen);
+	if (window->view_id < 0)
+	{
+		if (error)
+			g_set_error (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+			             "Window is not known to the compositor");
+		return FALSE;
+	}
+
+	params = g_strdup_printf ("{\"x\":%d,\"y\":%d,\"view-id\":%lld}",
+	                          xfw_ws_grid_x (workspace),
+	                          xfw_ws_grid_y (workspace),
+	                          (long long) window->view_id);
+	if (!xfw_window_ipc_call (window, "vswitch/send-view", params, error))
+		return FALSE;
+
+	/* optimistic update; view-workspace-changed confirms */
+	window->ws_x = xfw_ws_grid_x (workspace);
+	window->ws_y = xfw_ws_grid_y (workspace);
+	window->ws_wset = xfw_ws_group_index (group);
+	return TRUE;
+}
+
+gboolean
+xfw_window_set_pinned (XfwWindow *window, gboolean is_pinned, GError **error)
+{
+	g_autofree char *params = NULL;
+
+	if (window->view_id < 0 && window->screen && window->screen->ipc_up)
+		xfw_screen_sync_views (window->screen);
+	if (window->view_id < 0)
+	{
+		if (error)
+			g_set_error (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+			             "Window is not known to the compositor");
+		return FALSE;
+	}
+	params = g_strdup_printf ("{\"view-id\":%lld,\"state\":%s}",
+	                          (long long) window->view_id,
+	                          is_pinned ? "true" : "false");
+	if (!xfw_window_ipc_call (window, "wm-actions/set-sticky", params,
+	                          error))
+		return FALSE;
+	window->sticky = is_pinned;
+	return TRUE;
+}
+
+static gboolean
+xfw_window_set_above_below (XfwWindow *window, const char *method,
+                            gboolean state, gboolean *flag, GError **error)
+{
+	g_autofree char *params = NULL;
+
+	if (window->view_id < 0 && window->screen && window->screen->ipc_up)
+		xfw_screen_sync_views (window->screen);
+	if (window->view_id < 0)
+	{
+		if (error)
+			g_set_error (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+			             "Window is not known to the compositor");
+		return FALSE;
+	}
+	params = g_strdup_printf ("{\"view-id\":%lld,\"state\":%s}",
+	                          (long long) window->view_id,
+	                          state ? "true" : "false");
+	if (!xfw_window_ipc_call (window, method, params, error))
+		return FALSE;
+	*flag = state;
+	return TRUE;
+}
+
+gboolean
+xfw_window_set_above (XfwWindow *window, gboolean is_above, GError **error)
+{
+	return xfw_window_set_above_below (window, "wm-actions/set-always-on-top",
+	                                   is_above, &window->above, error);
+}
+
+gboolean
+xfw_window_set_below (XfwWindow *window, gboolean is_below, GError **error)
+{
+	return xfw_window_set_above_below (window,
+	                                   "wm-actions/set-always-on-bottom",
+	                                   is_below, &window->below, error);
+}
+
 XfwWorkspace *
 xfw_window_get_workspace (XfwWindow *window)
 {
 	XfwWorkspaceManager *manager;
+	XfwWorkspaceGroup *group = NULL;
+	XfwWorkspace *ws;
 
-	if (!window->screen)
+	if (!window->screen || !window->screen->workspace_manager)
 		return NULL;
 	manager = window->screen->workspace_manager;
-	return manager && manager->group ? manager->group->workspace : NULL;
+
+	if (window->ws_wset >= 0)
+		group = xfw_manager_find_group (manager, window->ws_wset);
+	if (!group && manager->groups)
+		group = manager->groups->data;
+	if (!group)
+		return NULL;
+
+	if (window->ws_x >= 0 && window->ws_y >= 0)
+	{
+		ws = xfw_group_find_workspace (group, window->ws_x, window->ws_y);
+		if (ws)
+			return ws;
+	}
+	return group->active;
 }
 
 /* ------------------------------------------------------------------ */
