@@ -515,8 +515,14 @@ plugins load. Expected Wayland limitations (graceful, by design):
 - xsettings plugin disabled (X11-only).
 - background plugin requires X11 — disabled.
 - clipboard plugin is built for `zwlr-data-control-manager-v1`
-  (wayfire's clipboard protocol) — enabled; runtime clipboard sync
-  requires the compositor to actually serve the global (wayfire does).
+  (wayfire's clipboard protocol) — enabled and **runtime-verified**
+  in the headless wayfire session: `wl-copy`/`wl-paste` round-trip,
+  primary selection (`wl-copy -p`/`wl-paste -p`), correct MIME
+  advertisement, and clipboard persistence — msd caches offers and
+  re-asserts its own `zwlr_data_control_source_v1` after the source
+  client exits (up to ~2 s reoffer delay), so pasting still works
+  after `wl-copy` terminates. The X11 code path is retained for X11
+  sessions behind `GDK_WINDOWING_X11` ifdefs.
 - `org.gnome.SessionManager`/media-keys GrabMediaPlayerKeys calls
   fail — no GNOME session services; mate-session provides its own
   endpoints where implemented.
