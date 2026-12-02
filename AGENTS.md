@@ -12,7 +12,8 @@
   Trust it over any other doc; earlier docs overstated readiness.
 - `GTK4_Porting_Plan.md`, `GTK4_Porting_Final_Summary.md`, and
   `MATE Desktop GTK4 Migration Plan` are **superseded** (kept for history).
-- `install.sh` — builds all components in dependency order (Fedora/dnf).
+- `install.sh` — builds all components in dependency order (Fedora/dnf),
+  including `libmatekbd-gtk4` and `mate-control-center-master`.
 - `mate-env.sh` — source to get PATH/PKG_CONFIG_PATH/XDG_* for the staged
   install in `stage/` + `local-rpms/`.
 - `test-wayland-session.sh` — boots a headless/nested Wayland test session.
@@ -82,7 +83,7 @@ to get proper theming for GTK4/libadwaita apps on non-GNOME desktops including M
 ### Phase 3 - Key Applications
 
 - Caja (file manager) - large but high value
-- mate-terminal (if resources allow)
+- mate-terminal - ported and runtime-verified
 
 ### Phase 4 - Integration & Polish
 
@@ -164,9 +165,10 @@ Notes:
 
 - `--only` skips unlisted projects entirely — their deps must already be
   installed (e.g. from a previous full `install.sh` run).
-- Test coverage is thin: only libmateweather, mate-desktop, mate-menus, and
-  mate-terminal currently define Meson tests. mate-panel, mate-session-manager,
-  marco, and libwnck-gtk4 have no Meson tests yet.
+- Test coverage is thin: libmateweather, mate-desktop, mate-menus,
+  mate-terminal, and mate-control-center (display tests only) define
+  Meson tests. mate-panel, mate-session-manager, marco, libwnck-gtk4,
+  and libmatekbd-gtk4 have no Meson tests yet.
 - Per-component build dirs are `<component>/builddir_installer`; several
   components also have ad-hoc dirs (`builddir_gtk4`, `builddir_test`, ...)
   from manual experiments — prefer `builddir_installer` for reproducibility.
@@ -247,7 +249,8 @@ Component directories at the repo root (verified status in
 5. **mate-panel** (`mate-panel-master`) + applets — GTK4 links (panel, clock,
    notification-area, wncklet); wncklet Wayland backend ported but disabled
    pending a GTK4-capable `libxfce4windowing`
-6. **Settings UI** — minimal control-center, not yet started
+6. **Settings UI** — mate-control-center GTK4 port (capplets + shell;
+   see the Applications section)
 
 ### Supporting Libraries (GTK4 forks in-tree)
 
@@ -262,7 +265,13 @@ Component directories at the repo root (verified status in
   build links; window maps on X11/Wayland; widget *_event signals
   bridged via compat event-controller shims; DnD/UI-manager layers
   still stubbed — see GTK4_Porting_Status.md)
-- **mate-terminal-master** — terminal, GTK4 port not started
+- **mate-terminal-master** — terminal, GTK4 port done and
+  runtime-verified on Wayland (see GTK4_Porting_Status.md)
+- **mate-control-center-master** — settings UI, GTK4 port done:
+  appearance/mouse/keyboard/display/keybindings capplets + the
+  libslab-derived `shell/` launcher build and run (separate nested
+  git repo; built last by install.sh with wayland/accountsservice/
+  libappindicator disabled, matching the verified builddir_gtk4)
 
 ### Out of Scope (Do Not Port)
 

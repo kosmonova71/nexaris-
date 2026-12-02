@@ -1539,3 +1539,34 @@ Verified: `make -j` clean, `make check` passes (check-eel/check-caja),
 ui-manager proxies, remaining dead `*_event` connects on a few widgets
 (button_release/canvas leftovers), icon-view rubber-band selection
 edge cases.
+
+## Workspace audit fixes (2026-12-03)
+
+Full audit + rebuild pass (`install.sh --keep-going`, all projects
+build and install clean; headless wayfire session ~75 s, zero
+CRITICAL/ERROR):
+
+- **`install.sh` now covers all 12 components**: added
+  `libmatekbd-gtk4` (autotools, builds via `./autogen.sh && make`)
+  and `mate-control-center-master` (meson, last in dependency
+  order) with a `meson_options` mapping matching the verified
+  `builddir_gtk4` config (`-Daccountsservice=disabled
+  -Dlibappindicator=disabled -Dwayland=disabled`). Previously a
+  fresh `./install.sh` could not reproduce the staged
+  control-center or the GTK4 libmatekbd in `stage/`.
+- **mate-control-center has Meson tests**: `display-head` and
+  `display-layout` (2/2 pass) — earlier notes saying it had none
+  were wrong.
+- **mate-panel warning cleanup**: fixed the last 10
+  `-Wmaybe-uninitialized` warnings (GCC 16). One was a real bug —
+  `xstuff_zoom_animate()` used `toplevel` uninitialized whenever
+  `opt_rect` was passed (`gtk_native_get_surface` on a garbage
+  pointer). The rest were defensive initializations in
+  `button-widget.c`, `panel-widget.c`, `panel-ditem-editor.c`, and
+  `panel-toplevel.c`. Panel now builds with **zero warnings**.
+- **mate-desktop warning cleanup**: wrapped the two
+  `gtk_style_context_get_color` calls in
+  `mate-desktop-utils.c` in `G_GNUC_IGNORE_DEPRECATIONS` (no
+  non-deprecated GTK4 equivalent for arbitrary style color lookup)
+  and fixed const-discard/unused-variable warnings in
+  `mate-desktop-item.c`. Now builds with **zero warnings**.
