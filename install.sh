@@ -222,6 +222,16 @@ meson_options() {
                 -Dsm=true
             )
             ;;
+        mate-control-center-master)
+            # Matches the verified builddir_gtk4 configuration: the
+            # wayland option gates mate-wayland-protocols (not installed),
+            # accountsservice/libappindicator are optional extras.
+            options+=(
+                -Daccountsservice=disabled
+                -Dlibappindicator=disabled
+                -Dwayland=disabled
+            )
+            ;;
         *)
             fail "No Meson option mapping for project: $project"
             ;;
@@ -377,6 +387,7 @@ require_command pkg-config
 projects=(
     "libwnck-gtk4"
     "libmateweather-gtk4"
+    "libmatekbd-gtk4"
     "mate-desktop-master"
     "mate-menus"
     "mate-panel-master"
@@ -385,6 +396,7 @@ projects=(
     "marco-master"
     "caja-master"
     "mate-terminal-master"
+    "mate-control-center-master"
 )
 
 if ((${#ONLY_PROJECTS[@]})); then

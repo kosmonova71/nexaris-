@@ -24,6 +24,7 @@ stamp-h*
 # Nested git checkouts (versioned independently)
 mate-menus/
 libwnck-gtk4/
+mate-control-center-master/
 **/mate-submodules/
 
 # Editor / OS noise
