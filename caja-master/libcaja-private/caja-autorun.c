@@ -28,6 +28,9 @@
 #include <gio/gio.h>
 #include <gtk/gtk.h>
 #include <gio-unix-2.0/gio/gdesktopappinfo.h>
+/* Caja is built without X11: drop GDK_WINDOWING_X11 so no X11 code
+ * paths compile and no libX11 symbols are referenced. */
+#undef GDK_WINDOWING_X11
 #ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
 #include <X11/XKBlib.h>
@@ -816,30 +819,16 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
 static gboolean
 is_shift_pressed (void)
 {
-    gboolean ret;
     GdkDisplay *display;
+    GdkSeat *seat;
+    GdkDevice *device;
 
-    ret = FALSE;
     display = gdk_display_get_default ();
-#ifdef GDK_WINDOWING_X11
-    if  (GDK_IS_X11_DISPLAY (display))
-    {
-        XkbStateRec state;
-        Bool status;
+    seat = display ? gdk_display_get_default_seat (display) : NULL;
+    device = seat ? gdk_seat_get_pointer (seat) : NULL;
 
-        gdk_x11_display_error_trap_push (display);
-        status = XkbGetState (GDK_DISPLAY_XDISPLAY (display),
-                              XkbUseCoreKbd, &state);
-        gdk_x11_display_error_trap_pop_ignored (display);
-
-        if (status == Success)
-        {
-            ret = state.mods & ShiftMask;
-        }
-    }
-#endif /* GDK_WINDOWING_X11 */
-
-    return ret;
+    return device != NULL &&
+           (gdk_device_get_modifier_state (device) & GDK_SHIFT_MASK) != 0;
 }
 
 enum

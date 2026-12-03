@@ -27,6 +27,9 @@
 
 #include <config.h>
 #include <gtk/gtk.h>
+/* Caja is built without X11: drop GDK_WINDOWING_X11 so no X11 code
+ * paths compile and no libX11 symbols are referenced. */
+#undef GDK_WINDOWING_X11
 #include <gio/gio.h>
 #include <math.h>
 #include <stdio.h>

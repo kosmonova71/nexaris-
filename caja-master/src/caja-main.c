@@ -39,10 +39,10 @@
 #include <unistd.h>
 
 #include <gtk/gtk.h>
+#include "caja-gtk4-compat.h"
 #ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
 #endif /* GDK_WINDOWING_X11 */
-#include "caja-gtk4-compat.h"
 #include <glib/gi18n.h>
 /* gio/gdesktopappinfo.h is unavailable in this build env. */
 #include <libxml/parser.h>

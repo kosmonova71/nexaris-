@@ -28,6 +28,9 @@
 #include <glib/gi18n.h>
 #include <glib/gstdio.h>
 #include <gdk/gdk.h>
+/* Caja is built without X11: drop GDK_WINDOWING_X11 so no X11 code
+ * paths compile and no libX11 symbols are referenced. */
+#undef GDK_WINDOWING_X11
 #ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
 #endif /* GDK_WINDOWING_X11 */

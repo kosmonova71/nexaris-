@@ -257,7 +257,7 @@ if test "x$enable_packagekit" != "xno"; then
 fi
 
 dnl ==========================================================================
-PKG_CHECK_MODULES(LIBEGG, ice sm gtk4)
+PKG_CHECK_MODULES(LIBEGG, gtk4)
 AC_SUBST(LIBEGG_CFLAGS)
 AC_SUBST(LIBEGG_LIBS)
 
@@ -269,13 +269,11 @@ LIBCAJA_EXTENSION_LIBS="`$PKG_CONFIG --libs $LIBCAJA_EXTENSION_MODULES`"
 AC_SUBST(LIBCAJA_EXTENSION_LIBS)
 
 dnl core caja
-dnl x11 is optional: only needed when GTK4 was built with the X11 backend
 PKG_CHECK_MODULES(GMODULE, gmodule-2.0, [GMODULE_ADD="gmodule-2.0"],[GMODULE_ADD=""])
-PKG_CHECK_MODULES([X11], [x11], [], [X11_CFLAGS=""; X11_LIBS=""])
 CORE_MODULES="glib-2.0 $GMODULE_ADD mate-desktop-2.0 gthread-2.0 gio-2.0 gio-unix-2.0 libxml-2.0 gtk4"
-CORE_CFLAGS="`$PKG_CONFIG --cflags $CORE_MODULES` $X11_CFLAGS"
+CORE_CFLAGS="`$PKG_CONFIG --cflags $CORE_MODULES`"
 AC_SUBST(CORE_CFLAGS)
-CORE_LIBS="`$PKG_CONFIG --libs $CORE_MODULES` $X11_LIBS"
+CORE_LIBS="`$PKG_CONFIG --libs $CORE_MODULES`"
 AC_SUBST(CORE_LIBS)
 
 DISABLE_DEPRECATED_CFLAGS="-DG_DISABLE_DEPRECATED -DGDK_PIXBUF_DISABLE_DEPRECATED"
