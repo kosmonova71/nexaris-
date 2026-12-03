@@ -346,20 +346,16 @@ fm_list_view_did_not_drag (FMListView *view,
     if (gtk_tree_view_get_path_at_pos (tree_view, event->x, event->y,
                                        &path, NULL, NULL, NULL))
     {
+        /* GTK4: collapse the selection to the clicked row on a plain
+         * click, matching the GTK3 behaviour.  Modified clicks (Ctrl /
+         * Shift) are left alone — GtkTreeView already applied its native
+         * toggle or range selection on button press. */
         if ((event->button == 1 || event->button == 2)
-                && ((event->state & GDK_CONTROL_MASK) != 0 ||
-                    (event->state & GDK_SHIFT_MASK) == 0)
+                && !button_event_modifies_selection (event)
                 && view->details->row_selected_on_button_down)
         {
-            if (!button_event_modifies_selection (event))
-            {
-                gtk_tree_selection_unselect_all (selection);
-                gtk_tree_selection_select_path (selection, path);
-            }
-            else
-            {
-                gtk_tree_selection_unselect_path (selection, path);
-            }
+            gtk_tree_selection_unselect_all (selection);
+            gtk_tree_selection_select_path (selection, path);
         }
 
         if ((click_policy_auto_value == CAJA_CLICK_POLICY_SINGLE)
@@ -506,9 +502,7 @@ button_press_callback (GtkWidget *widget, GdkEventButton *event, gpointer callba
     FMListView *view;
     GtkTreeView *tree_view;
     GtkTreePath *path;
-    gboolean call_parent;
     GtkTreeSelection *selection;
-    GtkWidgetClass *tree_view_class;
     gint64 current_time;
     static gint64 last_click_time = 0;
     static int click_count = 0;
@@ -518,7 +512,6 @@ button_press_callback (GtkWidget *widget, GdkEventButton *event, gpointer callba
 
     view = FM_LIST_VIEW (callback_data);
     tree_view = GTK_TREE_VIEW (widget);
-    tree_view_class = GTK_WIDGET_GET_CLASS (tree_view);
     selection = gtk_tree_view_get_selection (tree_view);
 
     /* Don't handle extra mouse buttons here */
@@ -526,7 +519,6 @@ button_press_callback (GtkWidget *widget, GdkEventButton *event, gpointer callba
     {
         return FALSE;
     }
-
     if (event->window != gtk_tree_view_get_bin_window ((GtkWidget *) tree_view))
     {
         return FALSE;
@@ -563,7 +555,6 @@ button_press_callback (GtkWidget *widget, GdkEventButton *event, gpointer callba
 
     view->details->ignore_button_release = FALSE;
 
-    call_parent = TRUE;
     if (gtk_tree_view_get_path_at_pos (tree_view, event->x, event->y,
                                        &path, NULL, NULL, NULL))
     {
@@ -597,14 +588,19 @@ button_press_callback (GtkWidget *widget, GdkEventButton *event, gpointer callba
         {
             /* Double clicking does not trigger a D&D action. */
             view->details->drag_button = 0;
+            /* GTK4: button-1 double-clicks are activated natively through
+             * the row-activated signal; handling them here too would
+             * activate twice.  Only middle/right double-clicks still need
+             * manual activation. */
             if (view->details->double_click_path[1] &&
                     gtk_tree_path_compare (view->details->double_click_path[0], view->details->double_click_path[1]) == 0 &&
-                    !on_expander)
+                    !on_expander &&
+                    event->button != 1)
             {
                 /* NOTE: Activation can actually destroy the view if we're switching */
                 if (!button_event_modifies_selection (event))
                 {
-                    if ((event->button == 1 || event->button == 3))
+                    if (event->button == 3)
                     {
                         activate_selected_items (view);
                     }
@@ -613,103 +609,23 @@ button_press_callback (GtkWidget *widget, GdkEventButton *event, gpointer callba
                         activate_selected_items_alternate (view, NULL, TRUE);
                     }
                 }
-                else if (event->button == 1 &&
-                         (event->state & GDK_SHIFT_MASK) != 0)
-                {
-                    CajaFile *file;
-                    file = fm_list_model_file_for_path (view->details->model, path);
-                    if (file != NULL)
-                    {
-                        activate_selected_items_alternate (view, file, TRUE);
-                        caja_file_unref (file);
-                    }
-                }
-            }
-            else
-            {
-                /* TODO(GTK4): GtkWidgetClass::button_press_event is
-                 * gone; GtkTreeView handles row presses natively via
-                 * its own event controllers. */
             }
         }
         else
         {
+            /* GTK4: GtkTreeView's own event controllers implement the
+             * GTK3 selection semantics natively — plain clicks select,
+             * Ctrl toggles, Shift ranges, and clicks outside rows clear
+             * the selection.  The manual gtk_tree_selection_* calls that
+             * used to live here ran on top of that native handling and
+             * corrupted multi-selection, so only the bookkeeping the
+             * release/drag code needs is kept. */
 
-            /* We're going to filter out some situations where
-             * we can't let the default code run because all
-             * but one row would be would be deselected. We don't
-             * want that; we want the right click menu or single
-             * click to apply to everything that's currently selected. */
-
-            if (event->button == 3 && gtk_tree_selection_path_is_selected (selection, path))
+            if ((event->button == 1 || event->button == 2))
             {
-                call_parent = FALSE;
-            }
-
-            if ((event->button == 1 || event->button == 2) &&
-                    ((event->state & GDK_CONTROL_MASK) != 0 ||
-                     (event->state & GDK_SHIFT_MASK) == 0))
-            {
-                view->details->row_selected_on_button_down = gtk_tree_selection_path_is_selected (selection, path);
-                if (view->details->row_selected_on_button_down)
-                {
-                    call_parent = on_expander;
-                    view->details->ignore_button_release = call_parent;
-                }
-                else if ((event->state & GDK_CONTROL_MASK) != 0)
-                {
-                    GList *selected_rows;
-                    GList *l;
-
-                    call_parent = FALSE;
-                    if ((event->state & GDK_SHIFT_MASK) != 0)
-                    {
-                        GtkTreePath *cursor;
-                        gtk_tree_view_get_cursor (tree_view, &cursor, NULL);
-                        if (cursor != NULL)
-                        {
-                            gtk_tree_selection_select_range (selection, cursor, path);
-                        }
-                        else
-                        {
-                            gtk_tree_selection_select_path (selection, path);
-                        }
-                    }
-                    else
-                    {
-                        gtk_tree_selection_select_path (selection, path);
-                    }
-                    selected_rows = gtk_tree_selection_get_selected_rows (selection, NULL);
-
-                    /* This unselects everything */
-                    gtk_tree_view_set_cursor (tree_view, path, NULL, FALSE);
-
-                    /* So select it again */
-                    l = selected_rows;
-                    while (l != NULL)
-                    {
-                        GtkTreePath *p = l->data;
-                        l = l->next;
-                        gtk_tree_selection_select_path (selection, p);
-                        gtk_tree_path_free (p);
-                    }
-                    g_list_free (selected_rows);
-                }
-                else
-                {
-                    view->details->ignore_button_release = on_expander;
-                }
-            }
-
-            if (call_parent)
-            {
-                /* TODO(GTK4): GtkWidgetClass::button_press_event is
-                 * gone; GtkTreeView handles row presses natively via
-                 * its own event controllers. */
-            }
-            else if (gtk_tree_selection_path_is_selected (selection, path))
-            {
-                gtk_widget_grab_focus (widget);
+                view->details->row_selected_on_button_down =
+                    gtk_tree_selection_path_is_selected (selection, path);
+                view->details->ignore_button_release = on_expander;
             }
 
             if ((event->button == 1 || event->button == 2) &&

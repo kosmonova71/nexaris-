@@ -375,7 +375,10 @@ caja_path_bar_class_init (CajaPathBarClass *path_bar_class)
                       NULL, NULL, NULL,
                       G_TYPE_BOOLEAN, 2,
                       G_TYPE_FILE,
-                      GDK_TYPE_EVENT);
+                      /* GTK4: the compat layer passes a stack
+                       * GdkEventButton stand-in; GDK_TYPE_EVENT would
+                       * box-copy it via gdk_event_ref and crash. */
+                      G_TYPE_POINTER);
 }
 
 static void

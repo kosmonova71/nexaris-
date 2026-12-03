@@ -151,9 +151,20 @@ struct _GtkUIManager
     guint         merge_id_counter;
     GList        *accels;       /* accel strings needing registration */
     GSList       *pending_action_sync; /* GtkAction* needing gaction sync */
+    GSList       *shortcut_tuples; /* ShortcutTuple: window+model bindings */
     guint         sync_idle;
     gboolean      dirty;
 };
+
+/* Binds a GtkWindow's GtkShortcutController (created from a GListModel)
+ * to this UI manager so accelerators stay live as action groups and
+ * actions come and go. */
+typedef struct
+{
+    GtkWindow   *window;
+    GtkShortcutController *controller;
+    GListStore  *shortcut_model;
+} ShortcutTuple;
 
 typedef struct
 {
@@ -171,6 +182,7 @@ G_DEFINE_TYPE (GtkUIManager, gtk_ui_manager, G_TYPE_OBJECT)
 static void ui_manager_register_action (GtkUIManager *manager, GtkAction *action);
 static void ui_manager_unregister_action (GtkUIManager *manager, GtkAction *action);
 static void ui_manager_rebuild (GtkUIManager *manager);
+static void ui_manager_refresh_shortcuts (GtkUIManager *manager);
 static GtkAction *ui_manager_find_action (GtkUIManager *manager, const gchar *name);
 
 static void
@@ -186,7 +198,10 @@ gtk_action_finalize (GObject *object)
     g_free (action->accel_path);
     g_free (action->gaction_name);
     g_list_free (action->proxies);
-    g_slist_free (action->radio_group);
+    /* radio_group is a GSList shared by every member of the radio group
+     * (gtk_action_group_add_radio_actions assigns the same list to all
+     * members), so freeing it per-action double-frees.  GTK3 treats the
+     * group as borrowed; don't free it here. */
     G_OBJECT_CLASS (gtk_action_parent_class)->finalize (object);
 }
 
@@ -692,6 +707,8 @@ gtk_action_set_accel_path (GtkAction *action, const gchar *accel_path)
     g_return_if_fail (GTK_IS_ACTION (action));
     g_free (action->accel_path);
     action->accel_path = g_strdup (accel_path);
+    if (action->group && action->group->manager)
+        ui_manager_refresh_shortcuts (action->group->manager);
 }
 
 void
@@ -764,7 +781,8 @@ gtk_radio_action_set_group (GtkRadioAction *action, GSList *group)
         return;
     GtkAction *a = GTK_ACTION (action);
     g_return_if_fail (GTK_IS_ACTION (a));
-    g_slist_free (a->radio_group);
+    /* GTK3: the group list is shared/borrowed — do not free the old
+     * one here (it may be shared with sibling radio actions). */
     a->radio_group = group;
     /* add self to each member's group? GTK3 semantics: group is a list the
      * action belongs to; ensure siblings know about each other. */
@@ -1015,7 +1033,10 @@ gtk_action_group_add_action (GtkActionGroup *group, GtkAction *action)
     group->actions = g_list_append (group->actions, g_object_ref (action));
     action->group = group;
     if (group->manager)
+    {
         ui_manager_register_action (group->manager, action);
+        ui_manager_refresh_shortcuts (group->manager);
+    }
 }
 
 void
@@ -1031,6 +1052,10 @@ gtk_action_group_add_action_with_accel (GtkActionGroup *group,
         {
             g_free (a->accel);
             a->accel = g_strdup (accel);
+            /* add_action() already refreshed shortcuts before the
+             * accel was stored; rebuild so it takes effect. */
+            if (a->group && a->group->manager)
+                ui_manager_refresh_shortcuts (a->group->manager);
         }
     }
 }
@@ -1080,6 +1105,10 @@ g_return_if_fail (GTK_IS_ACTION_GROUP (group));
                 ui_manager_unregister_action (group->manager, action);
             action->group = NULL;
             group->actions = g_list_remove (group->actions, action);
+            /* Rebuild shortcuts after delisting but before the unref
+             * can free the action. */
+            if (group->manager)
+                ui_manager_refresh_shortcuts (group->manager);
             g_object_unref (action);
             return;
         }
@@ -1580,6 +1609,16 @@ gtk_ui_manager_finalize (GObject *object)
         g_slist_free_full (manager->pending_action_sync, g_object_unref);
         manager->pending_action_sync = NULL;
     }
+    while (manager->shortcut_tuples)
+    {
+        ShortcutTuple *tuple = manager->shortcut_tuples->data;
+        if (tuple->shortcut_model)
+            g_object_unref (tuple->shortcut_model);
+        g_free (tuple);
+        manager->shortcut_tuples =
+            g_slist_delete_link (manager->shortcut_tuples,
+                                 manager->shortcut_tuples);
+    }
     G_OBJECT_CLASS (gtk_ui_manager_parent_class)->finalize (object);
 }
 
@@ -1885,6 +1924,7 @@ gtk_ui_manager_insert_action_group (GtkUIManager *manager,
         action->group = action_group;
         ui_manager_register_action (manager, action);
     }
+    ui_manager_refresh_shortcuts (manager);
     manager->dirty = TRUE;
 }
 
@@ -1899,10 +1939,19 @@ gtk_ui_manager_remove_action_group (GtkUIManager *manager,
     g_return_if_fail (GTK_IS_UI_MANAGER (manager));
     g_return_if_fail (GTK_IS_ACTION_GROUP (action_group));
 
+    /* Only drop the manager's ref if the group is actually inserted;
+     * callers may pass groups belonging to a different (already torn
+     * down) UI manager, and an unconditional unref would free a group
+     * the caller still owns. */
+    if (!g_list_find (manager->groups, action_group))
+        return;
     for (l = action_group->actions; l; l = l->next)
         ui_manager_unregister_action (manager, l->data);
     manager->groups = g_list_remove (manager->groups, action_group);
     action_group->manager = NULL;
+    /* Rebuild window shortcuts before the group (and its actions) is
+     * potentially freed, so no shortcut keeps a dangling action. */
+    ui_manager_refresh_shortcuts (manager);
     g_object_unref (action_group);
     manager->dirty = TRUE;
 }
@@ -1983,11 +2032,89 @@ gtk_ui_manager_get_accel_group (GtkUIManager *manager)
     return manager;
 }
 
-static void
-shortcut_activate_cb (GtkShortcut *shortcut, gpointer user_data)
+static gboolean
+shortcut_func (GtkWidget *widget, GVariant *args, gpointer user_data)
 {
-    (void) shortcut;
+    (void) widget;
+    (void) args;
     gtk_action_activate (user_data);
+    return TRUE;
+}
+
+static GtkShortcut *
+shortcut_for_action (GtkAction *action, const gchar *accel)
+{
+    GtkShortcutTrigger *trigger;
+    GtkShortcutAction *shortcut_action;
+
+    trigger = gtk_shortcut_trigger_parse_string (accel);
+    if (!trigger)
+        return NULL;
+
+    shortcut_action = gtk_callback_action_new (shortcut_func, action, NULL);
+    return gtk_shortcut_new (trigger, shortcut_action);
+}
+
+/* Rebuild every registered window's shortcut model from the current
+ * action groups.  Called whenever groups or action accelerators change;
+ * gtk_window_add_accel_group() runs before any group is inserted, so a
+ * one-shot snapshot would leave all accelerators dead. */
+static void
+ui_manager_refresh_shortcuts (GtkUIManager *manager)
+{
+    GSList *l;
+    GSList *dead = NULL;
+
+    for (l = manager->shortcut_tuples; l; l = l->next)
+    {
+        ShortcutTuple *tuple = l->data;
+        GList *groups;
+
+        if (tuple->window == NULL || tuple->controller == NULL ||
+            tuple->shortcut_model == NULL)
+        {
+            dead = g_slist_append (dead, l);
+            continue;
+        }
+
+        g_list_store_remove_all (G_LIST_STORE (tuple->shortcut_model));
+
+        for (groups = manager->groups; groups; groups = groups->next)
+        {
+            GtkActionGroup *group = groups->data;
+            GList *al;
+
+            for (al = group->actions; al; al = al->next)
+            {
+                GtkAction *action = al->data;
+                const gchar *accel = action->accel ? action->accel
+                                                   : action->accel_path;
+                GtkShortcut *shortcut;
+
+                if (!accel || !accel[0])
+                    continue;
+                shortcut = shortcut_for_action (action, accel);
+                if (!shortcut)
+                    continue;
+                g_list_store_append (G_LIST_STORE (tuple->shortcut_model),
+                                     shortcut);
+                g_object_unref (shortcut);
+            }
+        }
+    }
+
+    while (dead)
+    {
+        GSList *n = dead->next;
+        ShortcutTuple *tuple = dead->data;
+
+        if (tuple->shortcut_model)
+            g_object_unref (tuple->shortcut_model);
+        g_free (tuple);
+        manager->shortcut_tuples = g_slist_remove (manager->shortcut_tuples,
+                                                   tuple);
+        dead = n;
+    }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1998,38 +2125,30 @@ void
 gtk_window_add_accel_group (GtkWindow *window, gpointer accel_group)
 {
     GtkUIManager *manager = accel_group;
-    GtkShortcutController *controller;
-    GList *l;
+    ShortcutTuple *tuple;
 
     if (!GTK_IS_WINDOW (window) || !GTK_IS_UI_MANAGER (manager))
         return;
 
-    controller = GTK_SHORTCUT_CONTROLLER (gtk_shortcut_controller_new ());
-    for (l = manager->groups; l; l = l->next)
-    {
-        GtkActionGroup *group = l->data;
-        GList *al;
-        for (al = group->actions; al; al = al->next)
-        {
-            GtkAction *action = al->data;
-            const gchar *accel = action->accel ? action->accel : action->accel_path;
-            GtkShortcutTrigger *trigger;
-            GtkShortcut *shortcut;
-
-            if (!accel || !accel[0])
-                continue;
-            trigger = gtk_shortcut_trigger_parse_string (accel);
-            if (!trigger)
-                continue;
-            shortcut = gtk_shortcut_new (trigger, NULL);
-            g_object_unref (trigger);
-            g_signal_connect_data (shortcut, "activate",
-                                   G_CALLBACK (shortcut_activate_cb), action,
-                                   NULL, 0);
-            gtk_shortcut_controller_add_shortcut (controller, shortcut);
-            g_object_unref (shortcut);
-        }
-    }
+    tuple = g_new0 (ShortcutTuple, 1);
+    tuple->window = window;
+    tuple->shortcut_model = g_list_store_new (GTK_TYPE_SHORTCUT);
+    g_object_ref_sink (tuple->shortcut_model);
+    tuple->controller = GTK_SHORTCUT_CONTROLLER (
+        gtk_shortcut_controller_new_for_model (
+            G_LIST_MODEL (tuple->shortcut_model)));
     gtk_widget_add_controller (GTK_WIDGET (window),
-                               GTK_EVENT_CONTROLLER (controller));
+                               GTK_EVENT_CONTROLLER (tuple->controller));
+
+    /* Weak pointers keep the tuple valid if the window is destroyed
+     * before the UI manager. */
+    g_object_add_weak_pointer (G_OBJECT (window), (gpointer *) &tuple->window);
+    g_object_add_weak_pointer (G_OBJECT (tuple->controller),
+                               (gpointer *) &tuple->controller);
+    g_object_add_weak_pointer (G_OBJECT (tuple->shortcut_model),
+                               (gpointer *) &tuple->shortcut_model);
+    manager->shortcut_tuples =
+        g_slist_prepend (manager->shortcut_tuples, tuple);
+
+    ui_manager_refresh_shortcuts (manager);
 }

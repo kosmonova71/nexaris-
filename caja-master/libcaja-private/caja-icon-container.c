@@ -6301,7 +6301,9 @@ caja_icon_container_class_init (CajaIconContainerClass *class)
                         NULL, NULL,
                         caja_marshal_BOOLEAN__POINTER,
                         G_TYPE_BOOLEAN, 1,
-                        GDK_TYPE_EVENT);
+                        /* GTK4: stack GdkEventButton stand-in; see
+                         * caja-pathbar.c path-event. */
+                        G_TYPE_POINTER);
     signals[ACTIVATE]
         = g_signal_new ("activate",
                         G_TYPE_FROM_CLASS (class),

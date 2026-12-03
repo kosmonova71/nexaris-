@@ -56,10 +56,12 @@ caja_ui_unmerge_ui (GtkUIManager *ui_manager,
     }
     if (*action_group != NULL)
     {
+        /* gtk_ui_manager_remove_action_group() drops the manager's
+         * ref, which is the last one: prepare_merge_ui hands ownership
+         * to the manager (same convention as real_merge_menus, which
+         * unrefs right after insert).  No extra unref here — the group
+         * may already be freed. */
         gtk_ui_manager_remove_action_group (ui_manager, *action_group);
-        /* Drop the creation ref; the manager's own ref was already
-         * released by gtk_ui_manager_remove_action_group(). */
-        g_object_unref (*action_group);
         *action_group = NULL;
     }
 }
@@ -73,6 +75,9 @@ caja_ui_prepare_merge_ui (GtkUIManager *ui_manager,
     *merge_id = gtk_ui_manager_new_merge_id (ui_manager);
     *action_group = gtk_action_group_new (name);
     gtk_ui_manager_insert_action_group (ui_manager, *action_group, -1);
+    /* The manager holds the only ref from here on (GTK3 convention:
+     * callers unref after insert, e.g. real_merge_menus). */
+    g_object_unref (*action_group);
 }
 
 char *

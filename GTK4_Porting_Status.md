@@ -1773,3 +1773,54 @@ Result: caja runs with **0 criticals and 0 warnings** under
 a11y-bus spawn failure. Remaining known gaps: DnD still stubbed
 (GtkDragSource/DropController port pending), extension-menu actions
 (`caja_action_from_menu_item`) still return NULL.
+
+## Caja accelerators + list-view selection runtime fixes (2026-12-03, this pass)
+
+Runtime-tested with wayfire's `zwlr_virtual_pointer_manager_v1` /
+`zwp_virtual_keyboard_manager_v1` (custom `/tmp/vpin/vpinject` injector —
+absolute pointer motion/buttons + xkb keymap via memfd). This exposed
+and fixed several real bugs:
+
+- **Dead accelerators reworked**: `gtk_window_add_accel_group` used to
+  snapshot `manager->groups` once at window setup — before any action
+  group was merged — leaving every accelerator dead. Now each window
+  gets a `GtkShortcutController` bound to a per-window `GListStore`
+  (`gtk_shortcut_controller_new_for_model`) that
+  `ui_manager_refresh_shortcuts()` rebuilds on every group/action/accel
+  mutation (insert/remove group, add/remove action, add_action_with_accel,
+  set_accel_path, remove_ui). Weak pointers handle window-before-manager
+  teardown.
+- **`GtkShortcut` has no `activate` signal** — shortcuts now use
+  `gtk_callback_action_new()` wrapping `gtk_action_activate()`.
+  `gtk_shortcut_new()` takes ownership of trigger AND action (an extra
+  `g_object_unref(trigger)` caused a heap-corruption SIGSEGV in
+  `gtk_shortcut_dispose` on window close).
+- **`add_action_with_accel` ordering bug**: accel was stored after
+  `add_action()` had already refreshed shortcuts — added a second
+  refresh.
+- **Merge-ui double-free**: `gtk_action_group_finalize` /
+  `gtk_action_finalize` freed `proxies`/`radio_group` lists without
+  clearing (radio_group is shared across group members) → heap
+  corruption on `caja_ui_unmerge_ui`. Lists now cleared/nulled;
+  add_actions/add_radio_actions NULL-tolerant; `unmerge_ui` no longer
+  unrefs a group the manager already freed.
+- **Signal param type fixes**: `path-event` (caja-pathbar) and
+  `button_press` (caja-icon-container) declared `GDK_TYPE_EVENT` but
+  emit stack `GdkEventButton` stand-ins → SIGSEGV on click. Changed to
+  `G_TYPE_POINTER`, matching sibling signals.
+- **List-view selection rewritten for GTK4 native handling**
+  (fm-list-view.c): the GTK3 manual `gtk_tree_selection_*` block in
+  `button_press_callback` ran on top of GtkTreeView's own controllers —
+  ctrl+click produced erratic counts (n=3 after two clicks) and
+  deselect was broken. Removed all manual selection mutation; kept
+  bookkeeping (row_selected_on_button_down, drag coords, expander,
+  popup). `did_not_drag` collapse-to-row now restricted to unmodified
+  clicks so it can't fight native Ctrl/Shift handling. Button-1
+  double-click activation removed (native `row-activated` covers it —
+  was double-firing); middle/right double-clicks stay manual.
+
+Verified live: Ctrl+W closes window, Ctrl+A/Ctrl+I fire view actions,
+plain/ctrl/shift-click selection all correct (n=1→2→1 toggle, range
+select, collapse-on-reclick). Note: per-directory `caja-default-view`
+GVfs metadata returned NULL in testing — `default-folder-viewer`
+gsettings is the reliable way to force list view.
