@@ -512,8 +512,11 @@ Wayland hooks). Autotools build in `builddir/`, installed to stage
 Verified running inside the Wayland session — daemon stays alive,
 plugins load. Expected Wayland limitations (graceful, by design):
 
-- xsettings plugin disabled (X11-only).
-- background plugin requires X11 — disabled.
+- xsettings plugin runs for XWayland clients (its GTK4-invalid
+  monitor signals were replaced with the monitors `GListModel`
+  `items-changed` — see below).
+- background plugin **ported to GTK4 and enabled on Wayland** —
+  see "Wayland background manager" below.
 - clipboard plugin is built for `zwlr-data-control-manager-v1`
   (wayfire's clipboard protocol) — enabled and **runtime-verified**
   in the headless wayfire session: `wl-copy`/`wl-paste` round-trip,
@@ -574,11 +577,58 @@ Follow-up fixes this pass:
   `gdk/gdkwayland.h` check updated to GTK4's
   `gdk/wayland/gdkwayland.h`.
 - Wayland detection (`HAVE_WAYLAND`) kept for the clipboard plugin
-  (now on `zwlr-data-control-manager-v1`, which wayfire serves), but
-  the GTK3-only Wayland background manager
-  (`msd-background-manager-wayland.c`) is decoupled behind a new
-  `BUILD_WAYLAND_BG` conditional that is currently false — wallpaper
-  on Wayland is provided by wayfire's `wf-background` for now.
+  (now on `zwlr-data-control-manager-v1`, which wayfire serves).
+
+### Wayland background manager (ported to GTK4, runtime-verified)
+
+`plugins/background/msd-background-manager-wayland.c` was GTK3-only
+and gated behind `BUILD_WAYLAND_BG` (forced false). It is now built
+whenever `have_wayland=yes` and **runtime-verified** in the headless
+wayfire session: `mate-background` appears in
+`window-rules/list-views` as a `background`-layer surface covering
+the full output (`0,0 1280x720`, under the panels like swaybg).
+
+Port notes:
+
+- Per-monitor `GtkWindow`s on the `GTK_LAYER_SHELL_LAYER_BACKGROUND`
+  layer via gtk4-layer-shell; `GtkDrawingArea` renders through
+  `gtk_drawing_area_set_draw_func` (GTK4 has no widget `snapshot`
+  signal / `size-allocate`).
+- **gtk4-layer-shell link order**: the library interposes
+  wayland-client symbols and must load before libwayland-client.
+  Plugins are dlopen'd after `gtk_init_check()` — too late — so
+  `libgtk4-layer-shell` is now linked into the `mate-settings-daemon`
+  binary *ahead of* `libgtk-4` in `DT_NEEDED`
+  (`mate-settings-daemon/Makefile.am`), with a `gtk_layer_is_supported()`
+  call in `main()` keeping it under `--as-needed`. The old
+  `g_module_open()` preload could not fix symbol order (wayland-client
+  loads as its dependency first).
+- **Full-output coverage**: layer-shell effective geometry excludes
+  higher layers' exclusive zones (panels), which inset the wallpaper.
+  GDK4 has no workarea API, so the plugin queries wayfire's JSON IPC
+  (`window-rules/list-outputs`, `$WAYFIRE_SOCKET`) for each output's
+  workarea and counteracts the insets with negative layer margins.
+  Non-wayfire compositors fall back to zero insets.
+- **Monitor changes**: GTK4 dropped `GdkDisplay::monitors-changed` and
+  per-monitor change signals; add/remove now comes from the monitors
+  `GListModel` `items-changed`, and output resizes are caught by the
+  draw func's size-change detection.
+- **`show-desktop-icons` toggling** works via `caja_desktop_is_showing`
+  + `changed::show-desktop-icons` (3-arg detailed-signal signature).
+- `plugins/xsettings`: same GTK4 signal removals — monitor scale
+  recalc now hooks the monitors `GListModel` `items-changed`.
+
+`libmate-desktop` `MateBG` was a stub with no-op
+`mate_bg_load_from_gsettings`/`mate_bg_draw` and no `changed`/
+`transitioned` signals. `mate-gtk4-stubs.c` now implements real
+settings loading (all `org.mate.background` keys, with change
+detection emitting `changed`), save-to-gsettings (hex colors), and
+actual rendering: solid/horizontal/vertical-gradient background,
+image placements (tiled/zoomed/centered/scaled/stretched/spanned),
+and `picture-opacity`. `mate_bg_draw` renders through an RGB24
+cairo surface so the result can be `copy_area`'d into opaque caller
+pixbufs. Other MateBG APIs (crossfade, thumbnails, root-surface
+helpers) remain stubs.
 
 ### X11/Wayland audit fixes (this pass)
 

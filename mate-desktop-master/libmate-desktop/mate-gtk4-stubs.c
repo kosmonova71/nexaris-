@@ -61,12 +61,21 @@ struct _MateBG
 	GdkRGBA          primary;
 	GdkRGBA          secondary;
 	gboolean         draw_background;
+	guint            picture_opacity;
 };
 
 struct _MateBGClass
 {
 	GObjectClass parent_class;
 };
+
+enum {
+	CHANGED,
+	TRANSITIONED,
+	LAST_SIGNAL
+};
+
+static guint mate_bg_signals[LAST_SIGNAL];
 
 G_DEFINE_TYPE (MateBG, mate_bg, G_TYPE_OBJECT)
 
@@ -76,6 +85,7 @@ mate_bg_init (MateBG *bg)
 	bg->placement = MATE_BG_PLACEMENT_ZOOMED;
 	bg->color_type = MATE_BG_COLOR_SOLID;
 	bg->draw_background = TRUE;
+	bg->picture_opacity = 100;
 }
 
 static void
@@ -93,6 +103,120 @@ mate_bg_class_init (MateBGClass *klass)
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	object_class->finalize = mate_bg_finalize;
+
+	mate_bg_signals[CHANGED] =
+		g_signal_new ("changed",
+			      G_TYPE_FROM_CLASS (klass),
+			      G_SIGNAL_RUN_LAST,
+			      0, NULL, NULL,
+			      g_cclosure_marshal_VOID__VOID,
+			      G_TYPE_NONE, 0);
+	mate_bg_signals[TRANSITIONED] =
+		g_signal_new ("transitioned",
+			      G_TYPE_FROM_CLASS (klass),
+			      G_SIGNAL_RUN_LAST,
+			      0, NULL, NULL,
+			      g_cclosure_marshal_VOID__VOID,
+			      G_TYPE_NONE, 0);
+}
+
+static gboolean
+mate_bg_settings_equal (MateBG    *bg,
+			const char *filename,
+			MateBGPlacement placement,
+			MateBGColorType color_type,
+			const GdkRGBA *primary,
+			const GdkRGBA *secondary,
+			gboolean draw_background,
+			guint picture_opacity)
+{
+	return g_strcmp0 (bg->filename, filename) == 0 &&
+	       bg->placement == placement &&
+	       bg->color_type == color_type &&
+	       gdk_rgba_equal (&bg->primary, primary) &&
+	       gdk_rgba_equal (&bg->secondary, secondary) &&
+	       bg->draw_background == draw_background &&
+	       bg->picture_opacity == picture_opacity;
+}
+
+static void
+mate_bg_apply (MateBG          *bg,
+	       const char       *filename,
+	       MateBGPlacement   placement,
+	       MateBGColorType   color_type,
+	       const GdkRGBA    *primary,
+	       const GdkRGBA    *secondary,
+	       gboolean          draw_background,
+	       guint             picture_opacity)
+{
+	if (mate_bg_settings_equal (bg, filename, placement, color_type,
+				    primary, secondary, draw_background,
+				    picture_opacity))
+		return;
+
+	g_free (bg->filename);
+	bg->filename = g_strdup (filename);
+	bg->placement = placement;
+	bg->color_type = color_type;
+	bg->primary = *primary;
+	bg->secondary = *secondary;
+	bg->draw_background = draw_background;
+	bg->picture_opacity = picture_opacity;
+
+	g_signal_emit (bg, mate_bg_signals[CHANGED], 0);
+}
+
+static void
+mate_bg_rgba_to_hex (const GdkRGBA *rgba,
+		     char          out[8])
+{
+	guint r = CLAMP (rgba->red * 255 + 0.5, 0, 255);
+	guint g = CLAMP (rgba->green * 255 + 0.5, 0, 255);
+	guint b = CLAMP (rgba->blue * 255 + 0.5, 0, 255);
+
+	g_snprintf (out, 8, "#%02X%02X%02X", r, g, b);
+}
+
+static MateBGPlacement
+mate_bg_parse_placement (const char *nick)
+{
+	if (g_strcmp0 (nick, "wallpaper") == 0)
+		return MATE_BG_PLACEMENT_TILED;
+	if (g_strcmp0 (nick, "zoom") == 0)
+		return MATE_BG_PLACEMENT_ZOOMED;
+	if (g_strcmp0 (nick, "centered") == 0)
+		return MATE_BG_PLACEMENT_CENTERED;
+	if (g_strcmp0 (nick, "scaled") == 0)
+		return MATE_BG_PLACEMENT_SCALED;
+	if (g_strcmp0 (nick, "stretched") == 0)
+		return MATE_BG_PLACEMENT_FILL_SCREEN;
+	if (g_strcmp0 (nick, "spanned") == 0)
+		return MATE_BG_PLACEMENT_SPANNED;
+	return MATE_BG_PLACEMENT_ZOOMED;
+}
+
+static MateBGColorType
+mate_bg_parse_color_type (const char *nick)
+{
+	if (g_strcmp0 (nick, "horizontal-gradient") == 0)
+		return MATE_BG_COLOR_H_GRADIENT;
+	if (g_strcmp0 (nick, "vertical-gradient") == 0)
+		return MATE_BG_COLOR_V_GRADIENT;
+	return MATE_BG_COLOR_SOLID;
+}
+
+static void
+mate_bg_load_color (GSettings       *settings,
+		    const char      *key,
+		    GdkRGBA         *color)
+{
+	gchar *str;
+
+	str = g_settings_get_string (settings, key);
+	if (str == NULL || !gdk_rgba_parse (color, str)) {
+		gdk_rgba_parse (color, "#000000");
+	}
+	g_free (str);
 }
 
 MateBG *
@@ -102,13 +226,64 @@ mate_bg_new (void)
 }
 
 void
+mate_bg_load_from_gsettings (MateBG    *bg,
+			     GSettings *settings)
+{
+	GdkRGBA         primary = { 0, 0, 0, 1 };
+	GdkRGBA         secondary = { 0, 0, 0, 1 };
+	MateBGPlacement placement;
+	MateBGColorType color_type;
+	const char     *filename;
+	gchar          *filename_copy = NULL;
+	gboolean        draw_background;
+	guint           opacity;
+	gchar          *placement_nick, *color_nick;
+
+	g_return_if_fail (MATE_IS_BG (bg));
+	g_return_if_fail (G_IS_SETTINGS (settings));
+
+	draw_background = g_settings_get_boolean (settings,
+						  MATE_BG_KEY_DRAW_BACKGROUND);
+	opacity = g_settings_get_int (settings, MATE_BG_KEY_PICTURE_OPACITY);
+	if (opacity > 100)
+		opacity = 100;
+
+	mate_bg_load_color (settings, MATE_BG_KEY_PRIMARY_COLOR, &primary);
+	mate_bg_load_color (settings, MATE_BG_KEY_SECONDARY_COLOR, &secondary);
+
+	color_nick = g_settings_get_string (settings, MATE_BG_KEY_COLOR_TYPE);
+	color_type = mate_bg_parse_color_type (color_nick);
+	g_free (color_nick);
+
+	placement_nick = g_settings_get_string (settings,
+						MATE_BG_KEY_PICTURE_PLACEMENT);
+	placement = mate_bg_parse_placement (placement_nick);
+	g_free (placement_nick);
+
+	filename = g_settings_get_string (settings, MATE_BG_KEY_PICTURE_FILENAME);
+	filename_copy = g_strdup (filename);
+
+	mate_bg_apply (bg, filename_copy, placement, color_type,
+		       &primary, &secondary, draw_background, opacity);
+	g_free (filename_copy);
+}
+
+void
 mate_bg_load_from_preferences (MateBG *bg)
 {
+	GSettings *settings;
+
+	g_return_if_fail (MATE_IS_BG (bg));
+
+	settings = g_settings_new (MATE_BG_SCHEMA);
+	mate_bg_load_from_gsettings (bg, settings);
+	g_object_unref (settings);
 }
 
 void
 mate_bg_load_from_system_preferences (MateBG *bg)
 {
+	mate_bg_load_from_preferences (bg);
 }
 
 void
@@ -116,23 +291,81 @@ mate_bg_load_from_system_gsettings (MateBG    *bg,
 				    GSettings *settings,
 				    gboolean   reset_apply)
 {
-}
-
-void
-mate_bg_load_from_gsettings (MateBG    *bg,
-			     GSettings *settings)
-{
-}
-
-void
-mate_bg_save_to_preferences (MateBG *bg)
-{
+	mate_bg_load_from_gsettings (bg, settings);
 }
 
 void
 mate_bg_save_to_gsettings (MateBG    *bg,
 			   GSettings *settings)
 {
+	const char *placement_nick, *color_nick;
+	char        primary_hex[8], secondary_hex[8];
+
+	g_return_if_fail (MATE_IS_BG (bg));
+	g_return_if_fail (G_IS_SETTINGS (settings));
+
+	mate_bg_rgba_to_hex (&bg->primary, primary_hex);
+	mate_bg_rgba_to_hex (&bg->secondary, secondary_hex);
+
+	switch (bg->color_type) {
+	case MATE_BG_COLOR_H_GRADIENT:
+		color_nick = "horizontal-gradient";
+		break;
+	case MATE_BG_COLOR_V_GRADIENT:
+		color_nick = "vertical-gradient";
+		break;
+	default:
+		color_nick = "solid";
+		break;
+	}
+
+	switch (bg->placement) {
+	case MATE_BG_PLACEMENT_TILED:
+		placement_nick = "wallpaper";
+		break;
+	case MATE_BG_PLACEMENT_CENTERED:
+		placement_nick = "centered";
+		break;
+	case MATE_BG_PLACEMENT_SCALED:
+		placement_nick = "scaled";
+		break;
+	case MATE_BG_PLACEMENT_FILL_SCREEN:
+		placement_nick = "stretched";
+		break;
+	case MATE_BG_PLACEMENT_SPANNED:
+		placement_nick = "spanned";
+		break;
+	default:
+		placement_nick = "zoom";
+		break;
+	}
+
+	g_settings_set_boolean (settings, MATE_BG_KEY_DRAW_BACKGROUND,
+				bg->draw_background);
+	g_settings_set_string (settings, MATE_BG_KEY_PICTURE_FILENAME,
+			       bg->filename ? bg->filename : "");
+	g_settings_set_string (settings, MATE_BG_KEY_PICTURE_PLACEMENT,
+			       placement_nick);
+	g_settings_set_int (settings, MATE_BG_KEY_PICTURE_OPACITY,
+			    bg->picture_opacity);
+	g_settings_set_string (settings, MATE_BG_KEY_PRIMARY_COLOR,
+			       primary_hex);
+	g_settings_set_string (settings, MATE_BG_KEY_SECONDARY_COLOR,
+			       secondary_hex);
+	g_settings_set_string (settings, MATE_BG_KEY_COLOR_TYPE,
+			       color_nick);
+}
+
+void
+mate_bg_save_to_preferences (MateBG *bg)
+{
+	GSettings *settings;
+
+	g_return_if_fail (MATE_IS_BG (bg));
+
+	settings = g_settings_new (MATE_BG_SCHEMA);
+	mate_bg_save_to_gsettings (bg, settings);
+	g_object_unref (settings);
 }
 
 void
@@ -218,12 +451,166 @@ mate_bg_get_filename (MateBG *bg)
 	return bg->filename;
 }
 
+/* Render the background into a new ARGB32 cairo surface of @width x @height. */
+static cairo_surface_t *
+mate_bg_render_surface (MateBG *bg,
+			int     width,
+			int     height)
+{
+	cairo_surface_t *surface;
+	cairo_t         *cr;
+	cairo_pattern_t *gradient;
+	double           x0, y0, x1, y1;
+
+	if (width <= 0 || height <= 0)
+		return NULL;
+
+	/* RGB24: the result is always opaque (the background color is
+	 * painted first), and callers hand us opaque GdkPixbufs - an
+	 * ARGB32 surface would make gdk_pixbuf_get_from_surface return
+	 * an alpha pixbuf that cannot be copy_area'd into them.
+	 */
+	surface = cairo_image_surface_create (CAIRO_FORMAT_RGB24, width, height);
+	cr = cairo_create (surface);
+
+	/* Background color / gradient */
+	if (bg->color_type == MATE_BG_COLOR_SOLID ||
+	    gdk_rgba_equal (&bg->primary, &bg->secondary)) {
+		gdk_cairo_set_source_rgba (cr, &bg->primary);
+		cairo_paint (cr);
+	} else {
+		if (bg->color_type == MATE_BG_COLOR_H_GRADIENT) {
+			x0 = 0; y0 = 0; x1 = width; y1 = 0;
+		} else {
+			x0 = 0; y0 = 0; x1 = 0; y1 = height;
+		}
+		gradient = cairo_pattern_create_linear (x0, y0, x1, y1);
+		cairo_pattern_add_color_stop_rgba (gradient, 0.0,
+						   bg->primary.red,
+						   bg->primary.green,
+						   bg->primary.blue,
+						   bg->primary.alpha);
+		cairo_pattern_add_color_stop_rgba (gradient, 1.0,
+						   bg->secondary.red,
+						   bg->secondary.green,
+						   bg->secondary.blue,
+						   bg->secondary.alpha);
+		cairo_set_source (cr, gradient);
+		cairo_paint (cr);
+		cairo_pattern_destroy (gradient);
+	}
+
+	/* Wallpaper image */
+	if (bg->draw_background && bg->filename != NULL &&
+	    bg->filename[0] != '\0') {
+		GdkPixbuf *img;
+		int        iw, ih;
+		double     scale, dx, dy, alpha;
+
+		img = gdk_pixbuf_new_from_file (bg->filename, NULL);
+		if (img != NULL) {
+			iw = gdk_pixbuf_get_width (img);
+			ih = gdk_pixbuf_get_height (img);
+			alpha = CLAMP (bg->picture_opacity / 100.0, 0.0, 1.0);
+
+			switch (bg->placement) {
+			case MATE_BG_PLACEMENT_TILED:
+				for (dy = 0; dy < height; dy += ih) {
+					for (dx = 0; dx < width; dx += iw) {
+						cairo_save (cr);
+						cairo_translate (cr, dx, dy);
+						gdk_cairo_set_source_pixbuf (cr, img, 0, 0);
+						cairo_paint_with_alpha (cr, alpha);
+						cairo_restore (cr);
+					}
+				}
+				break;
+
+			case MATE_BG_PLACEMENT_CENTERED:
+				dx = (width - iw) / 2.0;
+				dy = (height - ih) / 2.0;
+				cairo_save (cr);
+				cairo_translate (cr, dx, dy);
+				gdk_cairo_set_source_pixbuf (cr, img, 0, 0);
+				cairo_paint_with_alpha (cr, alpha);
+				cairo_restore (cr);
+				break;
+
+			case MATE_BG_PLACEMENT_SCALED:
+				scale = MIN ((double) width / iw,
+					    (double) height / ih);
+				dx = (width - iw * scale) / 2.0;
+				dy = (height - ih * scale) / 2.0;
+				cairo_save (cr);
+				cairo_translate (cr, dx, dy);
+				cairo_scale (cr, scale, scale);
+				gdk_cairo_set_source_pixbuf (cr, img, 0, 0);
+				cairo_paint_with_alpha (cr, alpha);
+				cairo_restore (cr);
+				break;
+
+			case MATE_BG_PLACEMENT_FILL_SCREEN:
+				cairo_save (cr);
+				cairo_scale (cr, (double) width / iw,
+					     (double) height / ih);
+				gdk_cairo_set_source_pixbuf (cr, img, 0, 0);
+				cairo_paint_with_alpha (cr, alpha);
+				cairo_restore (cr);
+				break;
+
+			case MATE_BG_PLACEMENT_SPANNED:
+			case MATE_BG_PLACEMENT_ZOOMED:
+			default:
+				scale = MAX ((double) width / iw,
+					    (double) height / ih);
+				dx = (width - iw * scale) / 2.0;
+				dy = (height - ih * scale) / 2.0;
+				cairo_save (cr);
+				cairo_translate (cr, dx, dy);
+				cairo_scale (cr, scale, scale);
+				gdk_cairo_set_source_pixbuf (cr, img, 0, 0);
+				cairo_paint_with_alpha (cr, alpha);
+				cairo_restore (cr);
+				break;
+			}
+
+			g_object_unref (img);
+		}
+	}
+
+	cairo_destroy (cr);
+	return surface;
+}
+
 void
 mate_bg_draw (MateBG       *bg,
 	      GdkPixbuf     *dest,
 	      GdkScreen     *screen,
 	      gboolean       is_root)
 {
+	cairo_surface_t *surface;
+	GdkPixbuf       *rendered;
+	int              width, height;
+
+	g_return_if_fail (MATE_IS_BG (bg));
+	g_return_if_fail (GDK_IS_PIXBUF (dest));
+
+	width = gdk_pixbuf_get_width (dest);
+	height = gdk_pixbuf_get_height (dest);
+
+	surface = mate_bg_render_surface (bg, width, height);
+	if (surface == NULL)
+		return;
+
+	rendered = gdk_pixbuf_get_from_surface (surface, 0, 0,
+						width, height);
+	cairo_surface_destroy (surface);
+
+	if (rendered != NULL) {
+		gdk_pixbuf_copy_area (rendered, 0, 0, width, height,
+				      dest, 0, 0);
+		g_object_unref (rendered);
+	}
 }
 
 cairo_surface_t *
@@ -233,7 +620,7 @@ mate_bg_create_surface (MateBG        *bg,
 			int             height,
 			gboolean        root)
 {
-	return NULL;
+	return mate_bg_render_surface (bg, width, height);
 }
 
 cairo_surface_t *
@@ -244,7 +631,9 @@ mate_bg_create_surface_scale (MateBG        *bg,
 			      int             scale,
 			      gboolean        root)
 {
-	return NULL;
+	if (scale < 1)
+		scale = 1;
+	return mate_bg_render_surface (bg, width * scale, height * scale);
 }
 
 gboolean

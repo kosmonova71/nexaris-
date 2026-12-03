@@ -149,6 +149,7 @@ if test "x${enable_wayland}" != "xno"; then
 
 	if test "x${have_wayland}" = "xyes"; then
 		AC_DEFINE(HAVE_WAYLAND, 1, [Define if Wayland support is enabled])
+		AC_DEFINE(HAVE_WAYLAND_BG, 1, [Define if the Wayland background manager is available])
 	fi
 
 	if test "x${have_wayland}" = "xno" -a "x${enable_wayland}" = "xyes"; then
@@ -157,9 +158,10 @@ if test "x${enable_wayland}" != "xno"; then
 fi
 AM_CONDITIONAL(BUILD_WAYLAND, test "x${have_wayland}" = "xyes")
 
-# The Wayland background manager (msd-background-manager-wayland.c) is still
-# GTK3-only; keep it disabled in the GTK4 tree until it is ported.
-AM_CONDITIONAL(BUILD_WAYLAND_BG, test "x${have_wayland}" = "xno")
+# The Wayland background manager (msd-background-manager-wayland.c) creates
+# per-monitor layer-shell surfaces; it needs gtk4-layer-shell, which is part
+# of the have_wayland check above.
+AM_CONDITIONAL(BUILD_WAYLAND_BG, test "x${have_wayland}" = "xyes")
 
 # ---------------------------------------------------------------------------
 # - GTK4 X11 backend

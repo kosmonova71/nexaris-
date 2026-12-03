@@ -33,6 +33,7 @@
 #include <glib/gstdio.h>
 #include <glib-unix.h>
 #include <gio/gio.h>
+#include <gmodule.h>
 #include <gtk/gtk.h>
 
 #ifdef HAVE_LIBNOTIFY
@@ -41,6 +42,7 @@
 
 #ifdef HAVE_WAYLAND
 #include <gdk/wayland/gdkwayland.h>
+#include <gtk4-layer-shell.h>
 #endif /* HAVE_WAYLAND */
 
 #include "mate-settings-manager.h"
@@ -449,6 +451,18 @@ main (int argc, char *argv[])
 		    g_setenv ("G_MESSAGES_DEBUG", "all", FALSE);
 		}
         }
+
+#ifdef HAVE_WAYLAND
+        /* gtk4-layer-shell interposes wayland-client symbols, so it must be
+         * loaded before libwayland-client. Plugins are dlopen'd only after
+         * gtk_init_check() has opened the Wayland connection, which is too
+         * late; the library is therefore linked into this binary ahead of
+         * GTK and this call keeps it in DT_NEEDED under --as-needed.
+         */
+        mate_settings_profile_start ("checking gtk4-layer-shell");
+        g_debug ("gtk4-layer-shell supported: %d", gtk_layer_is_supported ());
+        mate_settings_profile_end ("checking gtk4-layer-shell");
+#endif /* HAVE_WAYLAND */
 
         mate_settings_profile_start ("opening gtk display");
         if (! gtk_init_check ()) {

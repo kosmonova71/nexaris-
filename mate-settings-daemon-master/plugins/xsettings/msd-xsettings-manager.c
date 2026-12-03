@@ -714,6 +714,19 @@ update_xft_settings (MateXSettingsManager *manager)
         mate_settings_profile_end (NULL);
 }
 
+static void recalculate_scale_callback (GdkDisplay *display,
+                                        MateXSettingsManager *manager);
+
+static void
+recalculate_scale_items_changed_cb (GListModel          *model G_GNUC_UNUSED,
+                                    guint                position G_GNUC_UNUSED,
+                                    guint                removed G_GNUC_UNUSED,
+                                    guint                added G_GNUC_UNUSED,
+                                    MateXSettingsManager *manager)
+{
+        recalculate_scale_callback (NULL, manager);
+}
+
 static void
 recalculate_scale_callback (GdkDisplay           *display G_GNUC_UNUSED,
                             MateXSettingsManager *manager)
@@ -1019,25 +1032,16 @@ mate_xsettings_manager_start (MateXSettingsManager *manager,
                 g_variant_unref (val);
         }
 
-        /* Detect changes in monitor configuration / scale */
+        /* Detect changes in monitor configuration / scale. GTK4 has no
+         * GdkDisplay::monitors-changed or per-monitor change signals;
+         * monitor add/remove is reported by the monitors GListModel.
+         */
         display = gdk_display_get_default ();
-        g_signal_connect (display, "monitors-changed",
-                          G_CALLBACK (recalculate_scale_callback), manager);
         {
                 GListModel *monitors = gdk_display_get_monitors (display);
-                guint n = monitors != NULL ? g_list_model_get_n_items (monitors) : 0;
 
-                for (guint mi = 0; mi < n; mi++) {
-                        GdkMonitor *m = g_list_model_get_item (monitors, mi);
-
-                        g_signal_connect (m, "geometry-changed",
-                                          G_CALLBACK (recalculate_scale_callback), manager);
-                        g_signal_connect (m, "scale-factor-changed",
-                                          G_CALLBACK (recalculate_scale_callback), manager);
-                        g_signal_connect (m, "workarea-changed",
-                                          G_CALLBACK (recalculate_scale_callback), manager);
-                        g_object_unref (m);
-                }
+                g_signal_connect (monitors, "items-changed",
+                                  G_CALLBACK (recalculate_scale_items_changed_cb), manager);
         }
 
         manager->priv->gsettings_font = g_settings_new (FONT_RENDER_SCHEMA);

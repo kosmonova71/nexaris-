@@ -60,7 +60,8 @@ mate_settings_daemon_SOURCES =		\
 	$(NULL)
 
 mate_settings_daemon_CPPFLAGS = \
-	$(AM_CPPFLAGS)
+	$(AM_CPPFLAGS) \
+	$(GTK_LAYER_SHELL_CFLAGS)
 
 mate_settings_daemon_CFLAGS = 		\
 	$(MATE_DESKTOP_CFLAGS)          \
@@ -71,6 +72,7 @@ mate_settings_daemon_LDFLAGS = 	\
 
 mate_settings_daemon_LDADD = 		\
 	libmsd-profile.la		\
+	$(GTK_LAYER_SHELL_LIBS)	\
 	$(SETTINGS_DAEMON_LIBS)	\
 	$(MATE_DESKTOP_LIBS)    \
 	$(LIBNOTIFY_LIBS)

@@ -94,6 +94,9 @@
 /* Define if Wayland support is enabled */
 #undef HAVE_WAYLAND
 
+/* Define if the Wayland background manager is available */
+#undef HAVE_WAYLAND_BG
+
 /* Define to 1 if you have the <X11/extensions/XKB.h> header file. */
 #undef HAVE_X11_EXTENSIONS_XKB_H
 
