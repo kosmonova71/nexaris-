@@ -1609,6 +1609,7 @@ create_tree (FMTreeView *view)
                                 (gtk_tree_model_sort_new_with_model (GTK_TREE_MODEL (view->details->child_model)));
     view->details->tree_widget = GTK_TREE_VIEW
                                  (gtk_tree_view_new_with_model (GTK_TREE_MODEL (view->details->sort_model)));
+    caja_compat_tree_view_avoid_css_assert (GTK_WIDGET (view->details->tree_widget));
     g_object_unref (view->details->sort_model);
 
     gtk_tree_sortable_set_default_sort_func (GTK_TREE_SORTABLE (view->details->sort_model),

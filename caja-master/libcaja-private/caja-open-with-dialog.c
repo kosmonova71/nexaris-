@@ -952,6 +952,7 @@ caja_open_with_dialog_init (CajaOpenWithDialog *dialog)
     gtk_scrolled_window_set_overlay_scrolling (GTK_SCROLLED_WINDOW (scrolled_window), FALSE);
 
     dialog->details->program_list = gtk_tree_view_new ();
+    caja_compat_tree_view_avoid_css_assert (dialog->details->program_list);
     gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (dialog->details->program_list),
                                        FALSE);
     gtk_container_add (GTK_CONTAINER (scrolled_window), dialog->details->program_list);

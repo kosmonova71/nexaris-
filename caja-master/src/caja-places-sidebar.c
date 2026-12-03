@@ -3278,6 +3278,7 @@ caja_places_sidebar_init (CajaPlacesSidebar *sidebar)
 
     /* tree view */
     tree_view = GTK_TREE_VIEW (gtk_tree_view_new ());
+    caja_compat_tree_view_avoid_css_assert (GTK_WIDGET (tree_view));
     gtk_tree_view_set_headers_visible (tree_view, FALSE);
 
     col = GTK_TREE_VIEW_COLUMN (gtk_tree_view_column_new ());

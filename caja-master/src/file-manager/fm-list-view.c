@@ -1588,6 +1588,7 @@ create_and_set_up_tree_view (FMListView *view)
     GList *l;
 
     view->details->tree_view = GTK_TREE_VIEW (gtk_tree_view_new ());
+    caja_compat_tree_view_avoid_css_assert (GTK_WIDGET (view->details->tree_view));
     view->details->columns = g_hash_table_new_full (g_str_hash,
                              g_str_equal,
                              (GDestroyNotify)g_free,

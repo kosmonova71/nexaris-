@@ -236,6 +236,7 @@ add_tree_view (CajaColumnChooser *chooser)
     GtkTreeSelection *selection;
 
     view = gtk_tree_view_new ();
+    caja_compat_tree_view_avoid_css_assert (view);
     gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (view), FALSE);
 
     store = gtk_list_store_new (NUM_COLUMNS,

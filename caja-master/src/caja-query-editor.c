@@ -860,6 +860,7 @@ type_combo_changed (GtkComboBox *combo_box, CajaQueryEditorRow *row)
         gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_WIDGET (dialog))), scrolled, TRUE, TRUE, 6);
 
         treeview = gtk_tree_view_new ();
+        caja_compat_tree_view_avoid_css_assert (treeview);
         gtk_tree_view_set_model (GTK_TREE_VIEW (treeview),
                                  GTK_TREE_MODEL (store));
         gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE (store), 0,

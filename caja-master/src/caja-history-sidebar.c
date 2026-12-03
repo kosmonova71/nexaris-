@@ -256,6 +256,7 @@ caja_history_sidebar_init (CajaHistorySidebar *sidebar)
     GtkTreeSelection  *selection;
 
     tree_view = GTK_TREE_VIEW (gtk_tree_view_new ());
+    caja_compat_tree_view_avoid_css_assert (GTK_WIDGET (tree_view));
     gtk_tree_view_set_headers_visible (tree_view, FALSE);
     gtk_widget_show (GTK_WIDGET (tree_view));
 

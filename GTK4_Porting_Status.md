@@ -1824,3 +1824,40 @@ plain/ctrl/shift-click selection all correct (n=1→2→1 toggle, range
 select, collapse-on-reclick). Note: per-directory `caja-default-view`
 GVfs metadata returned NULL in testing — `default-folder-viewer`
 gsettings is the reliable way to force list view.
+
+## Caja GtkTreeView css-node assertion workaround (2026-12-03, this pass)
+
+Typing a printable key while a `GtkTreeView` had focus produced
+`Gtk-CRITICAL: gtk_css_node_insert_after: assertion
+'previous_sibling == NULL || previous_sibling->parent == parent' failed`
+(backtrace: `gtk_widget_reposition_after` ←
+`gtk_tree_view_ensure_interactive_directory` ←
+`gtk_tree_view_forward_controller_key_pressed`). This is an **upstream
+GTK 4.24 bug** (same backtrace as transmission#4574): column header
+buttons are widget children of the tree view, but GTK deliberately
+reparents their CSS nodes under the internal `header` CSS node
+(`gtk_tree_view_update_button_position`). When interactive search (or a
+cell editor via `gtk_tree_view_put`) later calls
+`gtk_widget_set_parent()` on the tree view, the redundant CSS insert
+after the last widget child's CSS node asserts because the column
+button's CSS parent is `header_node`, not the tree view node. GTK's own
+explicit `gtk_css_node_insert_after(..., header_node)` already placed
+the popover/editor CSS node correctly, so the failure is cosmetic — but
+it is a critical on every typeahead search and every cell-edit start.
+
+Workaround in `caja-gtk4-compat.h`:
+`caja_compat_tree_view_avoid_css_assert()` parents a hidden,
+non-focusable `GtkBox` to the tree view **before any columns are
+added**. Column buttons are prepended (`gtk_widget_insert_after
+(..., NULL)`), so the dummy stays the last widget child and its CSS node
+remains a direct child of the tree view's CSS node — the assertion now
+passes. Applied at all 9 `gtk_tree_view_new*` sites (fm-list-view,
+fm-tree-view, column-chooser, mime-application-chooser,
+open-with-dialog, query-editor, bookmarks/history/places sidebars).
+
+Verified live via vpinject: click + 'a' typeahead and F2-style cell
+editing produce **0 criticals** (previously the css_node assertion on
+every trigger). Side effect: the redundant CSS insert now succeeds and
+moves the popover/editor CSS node to just after the dummy (first CSS
+child) — no visual overlap with header buttons or rows, so paint order
+is unaffected.

@@ -460,6 +460,37 @@ caja_compat_container_add (gpointer container, gpointer child)
 #define gtk_container_remove(container, child) gtk_widget_unparent (child)
 
 /* ------------------------------------------------------------------ */
+/* GtkTreeView CSS workaround                                            */
+/* ------------------------------------------------------------------ */
+
+/* GTK <= 4.24 GtkTreeView bug: column header buttons are widget children
+ * of the tree view, but their CSS nodes are deliberately reparented under
+ * the internal "header" CSS node (gtk_tree_view_update_button_position).
+ * When GTK later parents another widget to the tree view — the
+ * interactive-search popover in gtk_tree_view_ensure_interactive_directory
+ * or a cell-editing widget via gtk_tree_view_put — gtk_widget_set_parent()
+ * inserts the new widget's CSS node after the last widget child's CSS node
+ * and asserts previous_sibling->parent == parent.  That fails for the
+ * column buttons, producing a Gtk-CRITICAL (and an abort under
+ * G_DEBUG=fatal-criticals).
+ *
+ * Workaround: parent a hidden, non-focusable widget to the tree view BEFORE
+ * any columns are added.  Column buttons are prepended via
+ * gtk_widget_insert_after (..., NULL), so this widget remains the last
+ * widget child; its CSS node stays a direct child of the tree view's CSS
+ * node, satisfying the assertion.  Must be called before the first
+ * gtk_tree_view_append/insert_column(). */
+static inline void
+caja_compat_tree_view_avoid_css_assert (GtkWidget *tree_view)
+{
+    GtkWidget *dummy = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+
+    gtk_widget_set_visible (dummy, FALSE);
+    gtk_widget_set_focusable (dummy, FALSE);
+    gtk_widget_set_parent (dummy, tree_view);
+}
+
+/* ------------------------------------------------------------------ */
 /* GtkBox packing                                                       */
 /* ------------------------------------------------------------------ */
 

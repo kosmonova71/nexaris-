@@ -234,6 +234,7 @@ create_tree_view (CajaMimeApplicationChooser *chooser)
     GtkTreeSelection *selection;
 
     treeview = gtk_tree_view_new ();
+    caja_compat_tree_view_avoid_css_assert (treeview);
     gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (treeview), FALSE);
 
     store = gtk_list_store_new (NUM_COLUMNS,
