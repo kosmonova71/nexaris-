@@ -1861,3 +1861,49 @@ every trigger). Side effect: the redundant CSS insert now succeeds and
 moves the popover/editor CSS node to just after the dummy (first CSS
 child) — no visual overlap with header buttons or rows, so paint order
 is unaffected.
+
+## Caja clipboard copy/cut/paste fix (2026-12-03, this pass)
+
+Full copy/cut/paste verified end-to-end in the nested wayfire session
+via the virtual-input injector (`/tmp/vpin/vpinject`, evdev keycodes:
+a=30 c=46 v=47 w=17 x=45, ctrl = `mod 4`).
+
+Bugs fixed (commit 6fdb9b5):
+
+- **Double-unref of union content providers** —
+  `gdk_content_provider_new_union()` takes ownership of its provider
+  array; four call sites (fm-directory-view, fm-tree-view,
+  caja-clipboard-monitor, caja-dnd) unref'd each element anyway, so
+  `gdk_clipboard_set_content` received a provider failing
+  `GDK_IS_CONTENT_PROVIDER` -> NULL. Ctrl+C fired but copied nothing.
+- **Ctrl+V eaten by view key handlers** — fm-list-view and
+  caja-icon-container swallowed Control+V (and all modified keys fell
+  into typeahead). Removed the eat-cases; added a modifier guard so
+  shortcuts reach the window-level GtkShortcutController.
+- **Nested-main-loop clipboard read deadlock** — the sync-read helpers
+  pumped `g_main_loop_run(NULL)` on the default context (contended by a
+  "gmain" worker thread -> futex stall), and the finished callback then
+  drained the `GdkPipeInputStream` with a *blocking*
+  `g_input_stream_read()` whose cond wait can only be satisfied while
+  the context keeps iterating — self-deadlock. Both helpers now use a
+  private `GMainContext` pushed as thread-default plus chained
+  `g_input_stream_read_async()` calls.
+- **Paste-time crashes** — empty clipboard lines produced empty URIs ->
+  `g_file_new_for_uri("")` -> NULL basename -> `g_utf8_validate(NULL)`
+  SIGSEGV in `custom_basename_to_string`; skip empty lines/items and
+  NULL-guard the basename.
+- **Progress-dialog UAF** — `caja_compat_box_reorder_child()` called
+  `gtk_widget_unparent()` without holding a ref, finalizing freshly
+  packed progress widgets and leaving `ProgressWidgetData` dangling ->
+  SIGSEGV in `update_data()`. Hold a temp ref across the move; also
+  disconnect `info` signal handlers in `progress_widget_data_free`.
+
+Verified: Ctrl+A selects all, Ctrl+C publishes
+`x-special/mate-copied-files` + `text/uri-list` with correct file://
+URIs, Ctrl+V duplicates into the same dir (auto " (copy)"), and
+Ctrl+X/Ctrl+V *moves* files between two browser windows (GDK_ACTION_MOVE,
+clipboard cleared afterwards). **0 criticals** across the session.
+
+Note: keycodes for vpinject are **evdev codes** (a=30, c=46, v=47,
+w=17, x=45) — earlier notes claiming ASCII-ish values (97/99/118)
+were wrong; verify with a key-logging GTK4 app before assuming.
