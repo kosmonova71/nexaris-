@@ -943,7 +943,14 @@ key_press_callback (GtkWidget *widget, GdkEventKey *event, gpointer callback_dat
         break;
     case GDK_KEY_Return:
     case GDK_KEY_KP_Enter:
-	if (GTK_IS_CELL_EDITABLE (listview->details->editable_widget) &&
+	if (event->state & GDK_ALT_MASK)
+	{
+		/* GTK4: let Alt+Return reach the window-level shortcut
+		 * controller (Properties); the GTK3 accel system used to
+		 * claim it before this handler ran. */
+		handled = FALSE;
+	}
+	else if (GTK_IS_CELL_EDITABLE (listview->details->editable_widget) &&
 	    ((event->state & GDK_SHIFT_MASK) || (event->state & GDK_CONTROL_MASK)))
 	{
 		event->state = 0;
@@ -962,13 +969,10 @@ key_press_callback (GtkWidget *widget, GdkEventKey *event, gpointer callback_dat
 	        handled = TRUE;
 	}
         break;
-    case GDK_KEY_v:
-        /* Eat Control + v to not enable type ahead */
-        if ((event->state & GDK_CONTROL_MASK) != 0)
-        {
-            handled = TRUE;
-        }
-        break;
+    /* GTK4: Control+V is no longer eaten here.  In GTK3 the accel
+     * system claimed it before this handler ran; now the event must
+     * propagate to the window-level shortcut controller for Paste.
+     * GtkTreeView's interactive search ignores modified keys. */
 
     default:
         handled = FALSE;

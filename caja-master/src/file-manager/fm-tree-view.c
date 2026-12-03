@@ -1075,7 +1075,6 @@ copy_or_cut_files (FMTreeView *view,
     GString *text_list;
     char *uri;
     GFile *file;
-    int i;
 
     info.cut = cut;
     info.files = g_list_prepend (NULL, view->details->popup_file);
@@ -1114,8 +1113,8 @@ copy_or_cut_files (FMTreeView *view,
                     g_bytes_new (text_list->str, text_list->len));
 
     provider = gdk_content_provider_new_union (providers, 3);
-    for (i = 0; i < 3; i++)
-        g_object_unref (providers[i]);
+    /* new_union() takes ownership of the providers (transfer full);
+     * do not unref them here. */
 
     clipboard = fm_tree_view_get_clipboard (view);
     gdk_clipboard_set_content (clipboard, provider);

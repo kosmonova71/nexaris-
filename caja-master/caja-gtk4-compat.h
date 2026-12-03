@@ -820,10 +820,16 @@ caja_compat_box_reorder_child (GtkBox    *box,
     g_return_if_fail (GTK_IS_BOX (box));
     g_return_if_fail (child != NULL);
 
+    /* gtk_widget_unparent() drops the parent's reference; if that was
+     * the last one the widget is finalized on the spot.  Hold a
+     * temporary reference across the move. */
+    g_object_ref (child);
+
     if (position < 0)
     {
         gtk_widget_unparent (child);
         gtk_box_append (box, child);
+        g_object_unref (child);
         return;
     }
 
@@ -856,6 +862,8 @@ caja_compat_box_reorder_child (GtkBox    *box,
     }
     else
         gtk_box_append (box, child);
+
+    g_object_unref (child);
 }
 
 #define gtk_box_reorder_child(box, child, position) \

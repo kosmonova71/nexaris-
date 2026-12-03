@@ -6117,13 +6117,15 @@ copy_or_cut_files (FMDirectoryView *view,
 	g_bytes_unref (bytes);
 	g_bytes_unref (uri_bytes);
 	provider = gdk_content_provider_new_union (providers, 2);
-	g_object_unref (providers[0]);
-	g_object_unref (providers[1]);
+	/* new_union() takes ownership of the providers (transfer full);
+	 * do not unref them here. */
 
 	clipboard = caja_clipboard_get (GTK_WIDGET (view));
 	if (clipboard != NULL)
-		/* gdk_clipboard_set_content() takes ownership of provider */
+	{
 		gdk_clipboard_set_content (clipboard, provider);
+		g_object_unref (provider);
+	}
 	else
 		g_object_unref (provider);
 
@@ -6324,9 +6326,29 @@ action_cut_files_callback (GtkAction *action,
  * caja_clipboard_read_bytes_sync() in libcaja-private). */
 typedef struct
 {
-	GMainLoop    *loop;
-	GBytes       *bytes;
+	GMainLoop     *loop;
+	GMainContext  *context;
+	GBytes        *bytes;
 } FMDirectoryViewClipboardRead;
+
+/* Chunk state for the async stream reads.  The stream must be drained
+ * with g_input_stream_read_async(): a synchronous g_input_stream_read()
+ * blocks in gdk_pipe_input_stream_read()'s condition variable, and the
+ * content-provider write that feeds the pipe can only complete while
+ * the main context keeps iterating -- a synchronous read inside the
+ * finished callback deadlocks the nested loop. */
+typedef struct
+{
+	FMDirectoryViewClipboardRead *read_data;
+	GInputStream *stream;
+	GString *accum;
+	guchar buffer[8192];
+} FMDirectoryViewClipboardChunk;
+
+static void
+fm_directory_view_clipboard_chunk_read (GObject      *source_object,
+					GAsyncResult *res,
+					gpointer      user_data);
 
 static void
 fm_directory_view_clipboard_read_finished (GObject      *source_object,
@@ -6337,9 +6359,7 @@ fm_directory_view_clipboard_read_finished (GObject      *source_object,
 	GInputStream *stream;
 	const char *out_mime_type = NULL;
 	GError *error = NULL;
-	guchar buffer[8192];
-	GString *accum;
-	gssize n_read;
+	FMDirectoryViewClipboardChunk *chunk;
 
 	read_data = user_data;
 
@@ -6352,19 +6372,53 @@ fm_directory_view_clipboard_read_finished (GObject      *source_object,
 		return;
 	}
 
-	accum = g_string_new (NULL);
-	while ((n_read = g_input_stream_read (stream, buffer,
-					      sizeof (buffer), NULL,
-					      &error)) > 0)
+	chunk = g_new0 (FMDirectoryViewClipboardChunk, 1);
+	chunk->read_data = read_data;
+	chunk->stream = stream;
+	chunk->accum = g_string_new (NULL);
+
+	g_main_context_push_thread_default (read_data->context);
+	g_input_stream_read_async (stream, chunk->buffer, sizeof (chunk->buffer),
+				   G_PRIORITY_DEFAULT, NULL,
+				   fm_directory_view_clipboard_chunk_read, chunk);
+	g_main_context_pop_thread_default (read_data->context);
+}
+
+static void
+fm_directory_view_clipboard_chunk_read (GObject      *source_object,
+					GAsyncResult *res,
+					gpointer      user_data)
+{
+	FMDirectoryViewClipboardChunk *chunk;
+	FMDirectoryViewClipboardRead *read_data;
+	gssize n_read;
+	GError *error = NULL;
+
+	chunk = user_data;
+	read_data = chunk->read_data;
+
+	n_read = g_input_stream_read_finish (G_INPUT_STREAM (source_object),
+					     res, &error);
+	if (n_read > 0)
 	{
-		g_string_append_len (accum, (const char *) buffer, n_read);
+		g_string_append_len (chunk->accum,
+				     (const char *) chunk->buffer, n_read);
+		g_main_context_push_thread_default (read_data->context);
+		g_input_stream_read_async (chunk->stream, chunk->buffer,
+					   sizeof (chunk->buffer),
+					   G_PRIORITY_DEFAULT, NULL,
+					   fm_directory_view_clipboard_chunk_read,
+					   chunk);
+		g_main_context_pop_thread_default (read_data->context);
+		return;
 	}
+
 	g_clear_error (&error);
+	read_data->bytes = g_string_free_to_bytes (chunk->accum);
 
-	read_data->bytes = g_string_free_to_bytes (accum);
-
-	g_input_stream_close (stream, NULL, NULL);
-	g_object_unref (stream);
+	g_input_stream_close (chunk->stream, NULL, NULL);
+	g_object_unref (chunk->stream);
+	g_free (chunk);
 	g_main_loop_quit (read_data->loop);
 }
 
@@ -6390,19 +6444,29 @@ fm_directory_view_read_copied_files (FMDirectoryView *view)
 		return NULL;
 	}
 
-	read_data.loop = g_main_loop_new (NULL, FALSE);
+	/* GTK4 port fix: pump a private main context instead of the
+	 * default one.  g_main_loop_run() on the default context blocks
+	 * on g_main_context_acquire() whenever another thread is inside
+	 * a long g_main_context_iteration() (e.g. a "gmain" worker),
+	 * deadlocking the UI.  Pushing the private context as
+	 * thread-default makes the async read completion dispatch here. */
+	read_data.context = g_main_context_new ();
+	read_data.loop = g_main_loop_new (read_data.context, FALSE);
 	read_data.bytes = NULL;
 
 	mime_types[0] = copied_files_mime_type;
 	mime_types[1] = NULL;
 
+	g_main_context_push_thread_default (read_data.context);
 	gdk_clipboard_read_async (clipboard, mime_types, G_PRIORITY_DEFAULT,
 				  NULL,
 				  fm_directory_view_clipboard_read_finished,
 				  &read_data);
+	g_main_context_pop_thread_default (read_data.context);
 
 	g_main_loop_run (read_data.loop);
 	g_main_loop_unref (read_data.loop);
+	g_main_context_unref (read_data.context);
 
 	return read_data.bytes;
 }

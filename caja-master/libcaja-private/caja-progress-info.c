@@ -303,6 +303,12 @@ typedef struct _ProgressWidgetData
 static void
 progress_widget_data_free (ProgressWidgetData *data)
 {
+    /* The changed/progress_changed/finished signals on info are connected
+     * with data as user data but are never disconnected otherwise; once
+     * the widget is destroyed the info may still emit (e.g. a final
+     * status update after FINISHED), which would call update_data() on
+     * freed widget pointers. */
+    g_signal_handlers_disconnect_by_data (data->info, data);
     g_object_unref (data->info);
     g_free (data);
 }

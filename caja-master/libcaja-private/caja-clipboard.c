@@ -91,6 +91,10 @@ convert_lines_to_str_list (char **lines, gboolean *cut)
     result = NULL;
     for (i = 1; lines[i] != NULL; i++)
     {
+        /* Skip empty lines: the payload ends with a trailing newline,
+         * which would otherwise produce a bogus empty URI item. */
+        if (lines[i][0] == '\0')
+            continue;
         result = g_list_prepend (result, g_strdup (lines[i]));
     }
     return g_list_reverse (result);
@@ -137,10 +141,22 @@ caja_clipboard_get (GtkWidget *widget)
 typedef struct
 {
     GMainLoop *loop;
+    GMainContext *context;
     GdkClipboard *clipboard;
     const char *mime_type;
     GBytes *bytes;
 } CajaClipboardSyncRead;
+
+/* Chunk state for async stream reads; see the matching comment in
+ * fm-directory-view.c -- a synchronous g_input_stream_read() on the
+ * GdkPipeInputStream deadlocks the nested main loop. */
+typedef struct
+{
+    CajaClipboardSyncRead *read_data;
+    GInputStream *stream;
+    GString *accum;
+    guchar buffer[8192];
+} CajaClipboardSyncChunk;
 
 static void
 caja_clipboard_sync_read_free_stream (GInputStream *stream)
@@ -153,6 +169,11 @@ caja_clipboard_sync_read_free_stream (GInputStream *stream)
 }
 
 static void
+caja_clipboard_sync_chunk_read (GObject      *source_object,
+                                GAsyncResult *res,
+                                gpointer      user_data);
+
+static void
 caja_clipboard_sync_read_finished (GObject      *source_object,
                                    GAsyncResult *res,
                                    gpointer      user_data)
@@ -161,9 +182,7 @@ caja_clipboard_sync_read_finished (GObject      *source_object,
     GInputStream *stream;
     const char *out_mime_type = NULL;
     GError *error = NULL;
-    guchar buffer[8192];
-    GString *accum;
-    gssize n_read;
+    CajaClipboardSyncChunk *chunk;
 
     read_data = user_data;
 
@@ -176,18 +195,52 @@ caja_clipboard_sync_read_finished (GObject      *source_object,
         return;
     }
 
-    accum = g_string_new (NULL);
-    while ((n_read = g_input_stream_read (stream, buffer,
-                                          sizeof (buffer), NULL,
-                                          &error)) > 0)
+    chunk = g_new0 (CajaClipboardSyncChunk, 1);
+    chunk->read_data = read_data;
+    chunk->stream = stream;
+    chunk->accum = g_string_new (NULL);
+
+    g_main_context_push_thread_default (read_data->context);
+    g_input_stream_read_async (stream, chunk->buffer, sizeof (chunk->buffer),
+                               G_PRIORITY_DEFAULT, NULL,
+                               caja_clipboard_sync_chunk_read, chunk);
+    g_main_context_pop_thread_default (read_data->context);
+}
+
+static void
+caja_clipboard_sync_chunk_read (GObject      *source_object,
+                                GAsyncResult *res,
+                                gpointer      user_data)
+{
+    CajaClipboardSyncChunk *chunk;
+    CajaClipboardSyncRead *read_data;
+    gssize n_read;
+    GError *error = NULL;
+
+    chunk = user_data;
+    read_data = chunk->read_data;
+
+    n_read = g_input_stream_read_finish (G_INPUT_STREAM (source_object),
+                                         res, &error);
+    if (n_read > 0)
     {
-        g_string_append_len (accum, (const char *) buffer, n_read);
+        g_string_append_len (chunk->accum,
+                             (const char *) chunk->buffer, n_read);
+        g_main_context_push_thread_default (read_data->context);
+        g_input_stream_read_async (chunk->stream, chunk->buffer,
+                                   sizeof (chunk->buffer),
+                                   G_PRIORITY_DEFAULT, NULL,
+                                   caja_clipboard_sync_chunk_read,
+                                   chunk);
+        g_main_context_pop_thread_default (read_data->context);
+        return;
     }
+
     g_clear_error (&error);
+    read_data->bytes = g_string_free_to_bytes (chunk->accum);
 
-    read_data->bytes = g_string_free_to_bytes (accum);
-
-    caja_clipboard_sync_read_free_stream (stream);
+    caja_clipboard_sync_read_free_stream (chunk->stream);
+    g_free (chunk);
     g_main_loop_quit (read_data->loop);
 }
 
@@ -211,7 +264,14 @@ caja_clipboard_read_bytes_sync (GdkClipboard *clipboard,
         return NULL;
     }
 
-    read_data.loop = g_main_loop_new (NULL, FALSE);
+    /* GTK4 port fix: pump a private main context rather than the
+     * default one.  g_main_loop_run() on the default context can
+     * block forever in g_main_context_acquire() while another
+     * thread holds it inside a long g_main_context_iteration().
+     * Pushing the private context as thread-default routes the
+     * async read completion here. */
+    read_data.context = g_main_context_new ();
+    read_data.loop = g_main_loop_new (read_data.context, FALSE);
     read_data.clipboard = clipboard;
     read_data.mime_type = mime_type;
     read_data.bytes = NULL;
@@ -219,13 +279,16 @@ caja_clipboard_read_bytes_sync (GdkClipboard *clipboard,
     mime_types[0] = mime_type;
     mime_types[1] = NULL;
 
+    g_main_context_push_thread_default (read_data.context);
     gdk_clipboard_read_async (clipboard, mime_types, G_PRIORITY_DEFAULT,
                               NULL,
                               caja_clipboard_sync_read_finished,
                               &read_data);
+    g_main_context_pop_thread_default (read_data.context);
 
     g_main_loop_run (read_data.loop);
     g_main_loop_unref (read_data.loop);
+    g_main_context_unref (read_data.context);
 
     return read_data.bytes;
 }

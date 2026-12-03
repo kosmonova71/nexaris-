@@ -839,7 +839,9 @@ custom_basename_to_string (char *format, va_list va)
 
 	if (name == NULL) {
 		basename = g_file_get_basename (file);
-		if (g_utf8_validate (basename, -1, NULL)) {
+		if (basename == NULL) {
+			name = g_strdup ("");
+		} else if (g_utf8_validate (basename, -1, NULL)) {
 			name = basename;
 		} else {
 			name = g_uri_escape_string (basename, G_URI_RESERVED_CHARS_ALLOWED_IN_PATH, TRUE);
@@ -5919,8 +5921,15 @@ location_list_from_uri_list (const GList *uris)
 
 	files = NULL;
 	for (l = uris; l != NULL; l = l->next) {
+		/* Skip empty/invalid URIs: a trailing newline in a
+		 * clipboard payload can produce an empty string item,
+		 * and g_file_new_for_uri() may return NULL or a
+		 * basename-less GFile that crashes the error paths. */
+		if (l->data == NULL || *(const char *) l->data == '\0')
+			continue;
 		f = g_file_new_for_uri (l->data);
-		files = g_list_prepend (files, f);
+		if (f != NULL)
+			files = g_list_prepend (files, f);
 	}
 
 	return g_list_reverse (files);
@@ -5970,8 +5979,10 @@ caja_file_operations_copy_move (const GList *item_uris,
 	}
 
 	locations = location_list_from_uri_list (item_uris);
+	if (locations == NULL)
+		return;
 
-	for (p = location_list_from_uri_list (item_uris); p != NULL; p = p->next) {
+	for (p = locations; p != NULL; p = p->next) {
 		if (!g_file_has_uri_scheme ((GFile* )p->data, "burn")) {
 			have_nonmapping_source = TRUE;
 		}

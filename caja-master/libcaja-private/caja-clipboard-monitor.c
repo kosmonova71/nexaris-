@@ -332,7 +332,9 @@ caja_clipboard_monitor_get_content_provider (void)
 
     result = gdk_content_provider_new_union
              ((GdkContentProvider **) providers->pdata, providers->len);
-    g_ptr_array_set_free_func (providers, g_object_unref);
+    /* new_union() takes ownership of the providers (transfer full);
+     * free the array container without unreffing the elements. */
+    g_ptr_array_set_free_func (providers, NULL);
     g_ptr_array_free (providers, TRUE);
 
     return result;

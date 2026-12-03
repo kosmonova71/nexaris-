@@ -6024,13 +6024,8 @@ key_press_event (GtkWidget *widget,
                                          "context_click_background");
             }
             break;
-        case GDK_KEY_v:
-            /* Eat Control + v to not enable type ahead */
-            if ((event->state & GDK_CONTROL_MASK) != 0)
-            {
-                handled = TRUE;
-            }
-            break;
+        /* GTK4: Control+V is no longer eaten here; it must propagate
+         * to the window-level shortcut controller for Paste. */
         default:
             break;
         }
@@ -6045,7 +6040,11 @@ key_press_event (GtkWidget *widget,
     /* We pass the event to the search_entry.  If its text changes, then we
      * start the typeahead find capabilities.
      * Copied from CajaIconContainer */
+    /* GTK4: modified keys (Ctrl/Alt/Super) are shortcuts, not typeahead
+     * input; without this guard they would be swallowed here before the
+     * window-level shortcut controller ever sees them. */
     if (!handled &&
+            (event->state & (GDK_CONTROL_MASK | GDK_ALT_MASK | GDK_SUPER_MASK)) == 0 &&
             event->keyval != GDK_KEY_slash /* don't steal slash key event, used for "go to" */ &&
             event->keyval != GDK_KEY_BackSpace &&
             event->keyval != GDK_KEY_Delete)

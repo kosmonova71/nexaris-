@@ -2049,9 +2049,19 @@ shortcut_for_action (GtkAction *action, const gchar *accel)
 
     trigger = gtk_shortcut_trigger_parse_string (accel);
     if (!trigger)
+    {
+        if (g_getenv ("CAJA_DEBUG_SHORTCUTS"))
+            g_printerr ("shortcut_for_action: parse failed for '%s'\n", accel);
         return NULL;
+    }
 
     shortcut_action = gtk_callback_action_new (shortcut_func, action, NULL);
+    if (g_getenv ("CAJA_DEBUG_SHORTCUTS"))
+    {
+        char *ts = gtk_shortcut_trigger_to_string (trigger);
+        g_printerr ("shortcut_for_action: '%s' -> '%s'\n", accel, ts);
+        g_free (ts);
+    }
     return gtk_shortcut_new (trigger, shortcut_action);
 }
 
