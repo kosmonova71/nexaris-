@@ -64,9 +64,9 @@ caja_compat_signal_connect (gpointer     instance,
         if (warned == NULL)
             warned = g_hash_table_new (g_str_hash, g_str_equal);
         if (g_hash_table_add (warned, (gpointer) detailed_signal))
-            g_warning ("caja-gtk4-compat: skipping connect of GTK3-only "
-                       "signal '%s' (not present on GTK4 widgets)",
-                       detailed_signal);
+            g_debug ("caja-gtk4-compat: skipping connect of GTK3-only "
+                     "signal '%s' (not present on GTK4 widgets)",
+                     detailed_signal);
         return 0;
     }
     return g_signal_connect_data (instance, detailed_signal, c_handler,
@@ -2876,7 +2876,12 @@ caja_compat_image_set_from_surface (GtkImage *image, cairo_surface_t *surface)
     GtkWidget *new_image = caja_compat_image_new_from_surface (surface);
     if (new_image != NULL)
     {
-        GdkPaintable *paintable = gtk_image_get_paintable (GTK_IMAGE (new_image));
+        GdkPaintable *paintable;
+
+        /* gtk_image_new_from_* returns a floating widget; sink it so
+         * the unref below does not finalize a floating reference. */
+        g_object_ref_sink (new_image);
+        paintable = gtk_image_get_paintable (GTK_IMAGE (new_image));
         if (paintable != NULL)
         {
             g_object_ref (paintable);

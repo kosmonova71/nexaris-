@@ -13,7 +13,8 @@
 /* desktop mode */
 .caja-desktop.caja-canvas-item {
     color: #ffffff;
-    text-shadow: 1px 1px alpha (#000000, 0.8);
+    /* GTK4: alpha() is not a color function; use rgba() */
+    text-shadow: 1px 1px rgba(0,0,0,0.8);
 }
 
 .caja-desktop.caja-canvas-item:selected,

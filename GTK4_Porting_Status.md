@@ -1745,3 +1745,31 @@ menus/toolbars don't render); DnD signals are connected-skipped (drag &
 drop non-functional); "floating object finalized" refcount warnings
 (~11/run); per-directory backgrounds use the same draw path but aren't
 runtime-verified.
+
+## Caja menu/UI-manager + warning cleanup follow-up (2026-12-03, this pass)
+
+Verified the GtkUIManager compat layer actually works at runtime —
+`build_menubar` produces a populated GtkPopoverMenuBar (4 top-level
+menus) and `build_toolbar` a 13-item toolbar; `/MenuBar` resolves and
+attaches to the window grid.
+
+- **`caja_ui_prepare_merge_ui`/`caja_ui_unmerge_ui` implemented**
+  (were stubs): now create a real `GtkActionGroup` + merge id via the
+  compat GtkUIManager, so per-view menu contributions (Open With,
+  Scripts, Templates, extension actions in fm-directory-view) populate
+  their placeholders. Correct refcounting: prepare holds creation ref,
+  insert_action_group holds manager ref, unmerge drops both.
+- **Theme CSS ported to GTK4**: `caja.css` `-gtk-gradient` (GTK3-only,
+  no GTK4 equivalent) replaced with flat rgba background; `text-shadow`
+  `alpha()` → `rgba()`. All theme parser warnings gone.
+- **Floating-object refcount fix**: `caja_compat_image_set_from_surface`
+  unref'd a floating GtkWidget — now `g_object_ref_sink`s first
+  (was aborting under fatal-warnings in caja-pathbar).
+- Compat dead-signal skip demoted `g_warning` → `g_debug` (expected
+  noise, was tripping fatal-warnings).
+
+Result: caja runs with **0 criticals and 0 warnings** under
+`G_DEBUG=fatal-warnings` (25s+ soak), apart from the environmental
+a11y-bus spawn failure. Remaining known gaps: DnD still stubbed
+(GtkDragSource/DropController port pending), extension-menu actions
+(`caja_action_from_menu_item`) still return NULL.

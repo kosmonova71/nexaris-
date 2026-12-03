@@ -37,23 +37,29 @@
 #include "caja-file-utilities.h"
 #include "caja-icon-info.h"
 
-/* GTK4: GtkUIManager/GtkAction/GtkActionGroup are gone.  The merge-ui
- * and action helpers below are stubs pending a GMenuModel/GAction port
- * of the callers (fm-directory-view, caja-window-menus, etc.). */
+/* GTK4: GtkUIManager/GtkAction/GtkActionGroup are provided by the
+ * compat layer in caja-ui-manager-gtk4.c; these helpers map onto its
+ * merge-id + action-group API. */
 
 void
 caja_ui_unmerge_ui (GtkUIManager *ui_manager,
                     guint *merge_id,
                     GtkActionGroup **action_group)
 {
-    /* TODO(GTK4): unmerge GMenuModel/GAction entries */
+    if (ui_manager == NULL)
+        return;
+
     if (*merge_id != 0)
     {
-        g_warning ("caja_ui_unmerge_ui: GtkUIManager is gone in GTK4");
+        gtk_ui_manager_remove_ui (ui_manager, *merge_id);
         *merge_id = 0;
     }
     if (*action_group != NULL)
     {
+        gtk_ui_manager_remove_action_group (ui_manager, *action_group);
+        /* Drop the creation ref; the manager's own ref was already
+         * released by gtk_ui_manager_remove_action_group(). */
+        g_object_unref (*action_group);
         *action_group = NULL;
     }
 }
@@ -64,10 +70,9 @@ caja_ui_prepare_merge_ui (GtkUIManager *ui_manager,
                           guint *merge_id,
                           GtkActionGroup **action_group)
 {
-    /* TODO(GTK4): build GMenuModel/GActionGroup equivalents */
-    g_warning ("caja_ui_prepare_merge_ui: GtkUIManager is gone in GTK4");
-    *merge_id = 0;
-    *action_group = NULL;
+    *merge_id = gtk_ui_manager_new_merge_id (ui_manager);
+    *action_group = gtk_action_group_new (name);
+    gtk_ui_manager_insert_action_group (ui_manager, *action_group, -1);
 }
 
 char *
