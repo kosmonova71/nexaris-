@@ -1,6 +1,7 @@
 [MATE Settings Plugin]
 Module=xrdb
 IAge=0
+X11Only=true
 Name=X Resource Database
 Description=Manage the X resource database
 Authors=Ross Burton

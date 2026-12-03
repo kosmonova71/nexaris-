@@ -515,6 +515,16 @@ plugins load. Expected Wayland limitations (graceful, by design):
 - xsettings plugin runs for XWayland clients (its GTK4-invalid
   monitor signals were replaced with the monitors `GListModel`
   `items-changed` — see below).
+- X11-only plugins are gated by `X11Only=true` in their
+  `.mate-settings-plugin` files (`mate-settings-plugin-info.c`
+  skips them on Wayland): a11y-keyboard, keybindings, keyboard,
+  media-keys, mouse, xrandr — plus **xrdb**, which was missing the
+  flag and is now `X11Only=true` (it only spawned `xrdb` against an
+  X display; verified `libxrdb` no longer loads on Wayland).
+  wlrandr is `WaylandOnly=true`. Keyboard layout, keybinding grabs,
+  and pointer acceleration are compositor-side on Wayland (wayfire
+  `xkb-bindings`/`bindsym`), so those plugins have no client-side
+  port path — gating is the correct end state.
 - background plugin **ported to GTK4 and enabled on Wayland** —
   see "Wayland background manager" below.
 - clipboard plugin is built for `zwlr-data-control-manager-v1`
