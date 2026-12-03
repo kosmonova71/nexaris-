@@ -546,18 +546,6 @@ update_user_env_variable (const gchar  *variable,
         return environment_updated;
 }
 
-static gboolean
-delayed_toggle_bg_draw (gpointer value)
-{
-        GSettings *settings;
-
-        settings = g_settings_new ("org.mate.background");
-        g_settings_set_boolean (settings, "show-desktop-icons", GPOINTER_TO_BOOLEAN (value));
-        g_object_unref (settings);
-
-        return G_SOURCE_REMOVE;
-}
-
 static void
 scale_change_workarounds (MateXSettingsManager *manager, int new_scale, int unscaled_dpi)
 {

@@ -1093,7 +1093,9 @@ confirmation_timeout_cb (gpointer data)
         }
 
         cd->timeout_id = 0;
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS;
         gtk_dialog_response (GTK_DIALOG (cd->dialog), GTK_RESPONSE_CANCEL);
+        G_GNUC_END_IGNORE_DEPRECATIONS;
         return G_SOURCE_REMOVE;
 }
 
@@ -1165,6 +1167,7 @@ queue_rollback_confirmation (MsdWlrandrManager *manager, WlrConfig *previous)
         cd->previous = previous;
         cd->countdown = CONFIRMATION_DIALOG_SECONDS;
 
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS;
         dialog = gtk_message_dialog_new (NULL,
                                          GTK_DIALOG_MODAL,
                                          GTK_MESSAGE_QUESTION,
@@ -1179,9 +1182,9 @@ queue_rollback_confirmation (MsdWlrandrManager *manager, WlrConfig *previous)
         markup = g_markup_printf_escaped (_("Reverting in %u seconds…"), cd->countdown);
         gtk_label_set_markup (GTK_LABEL (countdown_label), markup);
         g_free (markup);
-        gtk_widget_show (countdown_label);
 
         content = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
+        G_GNUC_END_IGNORE_DEPRECATIONS;
         gtk_box_append (GTK_BOX (content), countdown_label);
 
         cd->dialog = dialog;
