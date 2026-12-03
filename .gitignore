@@ -9,6 +9,7 @@ builddir_installer/
 stage/
 local-rpms/
 local-tools/
+local-pkgconfig/
 
 # Generated / stray artifacts
 ltmain.sh

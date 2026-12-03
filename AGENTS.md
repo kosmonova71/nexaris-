@@ -167,7 +167,7 @@ Notes:
   installed (e.g. from a previous full `install.sh` run).
 - Test coverage is thin: libmateweather, mate-desktop, mate-menus,
   mate-terminal, and mate-control-center (display tests only) define
-  Meson tests. mate-panel, mate-session-manager, marco, libwnck-gtk4,
+  Meson tests. mate-panel, mate-session-manager, libwnck-gtk4,
   and libmatekbd-gtk4 have no Meson tests yet.
 - Per-component build dirs are `<component>/builddir_installer`; several
   components also have ad-hoc dirs (`builddir_gtk4`, `builddir_test`, ...)
@@ -184,7 +184,7 @@ Notes:
 
 - **automake** default settings via Makefile.am
 - **meson** warning_level=1, buildtype=debugoptimized
-- **c_std=gnu11** (marco), **c_std=c11** (others)
+- **c_std=gnu11** (marco, historical), **c_std=c11** (others)
 
 ### Formatter
 
@@ -195,7 +195,11 @@ Notes:
 ### Type Checking
 
 - No strict type checking beyond GCC warnings
-- **marco**: -Werror=format-security, -Werror=format=2 enabled
+- **marco** (removed): was the X11 window manager; the project targets
+  Wayland-only (Wayfire compositor, X11/XWayland being dropped), so the
+  `marco-master/` tree was deleted from the workspace entirely
+  (2026-12-04). `install.sh` no longer builds it; stale staged binaries
+  may remain under `stage/` but cannot be rebuilt.
 - **General**: Deprecation flags controllable via meson option
 
 ### Agent Rules
@@ -242,10 +246,11 @@ Component directories at the repo root (verified status in
 1. **libmate-desktop** (`mate-desktop-master`) — shared library; GTK4 links
 2. **mate-session-manager** (`mate-session-manager-master`) — GTK4 links
 3. **mate-settings-daemon** (`mate-settings-daemon-master`) — GTK4 (autotools; builds and runs on Wayland)
-4. **marco** (`marco-master`) — X11 window manager; GTK4 links,
-   runtime-verified as WM on X11, **frozen** — the project targets
-   Wayland-only (Wayfire compositor, X11/XWayland being dropped), so
-   marco gets no further port work; keep it only for the legacy X11 session
+4. **marco** (`marco-master`) — **removed from the workspace**
+   (2026-12-04). Was the X11 window manager, GTK4-linked and
+   runtime-verified as WM on X11, frozen pending the Wayland-only
+   direction (Wayfire compositor; X11/XWayland being dropped). The
+   tree is deleted and `install.sh` no longer builds it.
 5. **mate-panel** (`mate-panel-master`) + applets — GTK4 links (panel, clock,
    notification-area, wncklet); wncklet Wayland backend **enabled** via the
    in-tree `xfw-lite` shim (`applets/wncklet/xfw-lite/`) — a minimal

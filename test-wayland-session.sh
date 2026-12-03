@@ -48,7 +48,11 @@ export XDG_CONFIG_HOME="$TEST_HOME/.config"
 export XDG_CACHE_HOME="$TEST_HOME/.cache"
 mkdir -p "$XDG_CONFIG_HOME/mate/wayfire"
 
-# wayfire.ini template -> user config (mirrors startmatewayland behavior)
+# wayfire.ini template -> user config (mirrors startmatewayland behavior).
+# Prefer the staged install (stage/usr); stage/usr/local is a stale
+# leftover tree kept only as a last resort.
+cp "$STAGE/share/mate-session-manager/wayfire.ini" \
+   "$XDG_CONFIG_HOME/mate/wayfire/wayfire.ini" 2>/dev/null || \
 cp "$STAGE_LOCAL/share/mate-session-manager/wayfire.ini" \
    "$XDG_CONFIG_HOME/mate/wayfire/wayfire.ini" 2>/dev/null || \
 cp "$ROOT/mate-session-manager-master/builddir_gtk4/wayfire/wayfire.ini" \

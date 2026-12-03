@@ -197,7 +197,7 @@ meson_options() {
                 -Denable-deprecation-flags=true
                 -Dcompile-warnings=yes
                 -Denable-debug=disabled
-                -Denable-x11=enabled
+                -Denable-x11=auto
                 -Denable-wayland=auto
                 -Denable-eds=disabled
                 -Din-process-applets=all
@@ -208,12 +208,6 @@ meson_options() {
                 -Denable-deprecation-flags=true
                 -Dstartup-notification=enabled
                 -Dsystemd=enabled
-            )
-            ;;
-        marco-master)
-            options+=(
-                -Dsm=true
-                -Dstartup-notification=true
             )
             ;;
         mate-terminal-master)
@@ -333,7 +327,7 @@ packages=(
     gcc-c++
     git
     gobject-introspection-devel
-    gtk-layer-shell-devel
+    gtk4-layer-shell-devel
     gtk4-devel
     iso-codes-devel
     itstool
@@ -362,7 +356,7 @@ packages=(
     pulseaudio-libs-devel
     python3
     redhat-rpm-config
-    vte291-devel
+    vte291-gtk4-devel
     wayland-devel
     wayland-protocols-devel
     xorg-x11-proto-devel
@@ -393,7 +387,6 @@ projects=(
     "mate-panel-master"
     "mate-session-manager-master"
     "mate-settings-daemon-master"
-    "marco-master"
     "caja-master"
     "mate-terminal-master"
     "mate-control-center-master"

@@ -81,9 +81,9 @@ modifier = <super> <alt>
 # the display manager sees the session end and returns to the login screen.
 session = mate-session; killall wayfire
 
-# The background and panel are managed by MATE itself (mate-settings-daemon and
-# mate-panel), so do not start the wf-shell clients. swaybg provides a
-# placeholder background until the GTK4 background manager is ported
+# The background and panel are managed by MATE itself (the GTK4-port
+# mate-settings-daemon draws the desktop background and mate-panel
+# provides the panel), so do not start the wf-shell clients
 # (wf-background crashes: Fedora's wayfire has no background plugin).
 autostart_wf_shell = false
 

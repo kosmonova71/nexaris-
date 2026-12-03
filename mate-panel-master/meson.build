@@ -216,7 +216,13 @@ config_h.set('HAVE_X11', have_x11)
 
 # Wayland support
 wayland_opt = get_option('enable-wayland')
-layer_shell_dep = dependency(['gtk4-layer-shell-0', 'gtk-layer-shell-0'], required: wayland_opt)
+# Prefer the GTK4 layer-shell; fall back to the GTK3 one only when the
+# GTK4 variant is unavailable.  They are alternatives, not a pair —
+# requiring both would disable Wayland on systems without gtk-layer-shell.
+layer_shell_dep = dependency('gtk4-layer-shell-0', required: false)
+if not layer_shell_dep.found()
+  layer_shell_dep = dependency('gtk-layer-shell-0', required: wayland_opt)
+endif
 wayland_deps = [
   layer_shell_dep,
   dependency('wayland-client', required: wayland_opt),

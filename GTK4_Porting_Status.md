@@ -1907,3 +1907,141 @@ clipboard cleared afterwards). **0 criticals** across the session.
 Note: keycodes for vpinject are **evdev codes** (a=30, c=46, v=47,
 w=17, x=45) — earlier notes claiming ASCII-ish values (97/99/118)
 were wrong; verify with a key-logging GTK4 app before assuming.
+
+## Caja — X11 removal completed (2026-12-03, this pass)
+
+Follow-up to the audit: the earlier `#undef GDK_WINDOWING_X11` sweep
+was inconsistent (undef placed after the `gdk/x11/gdkx.h` include
+guards in half the files, and libegg still compiled its XSMP backend).
+
+- **Uniform undef placement**: every caja TU now drops
+  `GDK_WINDOWING_X11` before any X11 include block —
+  `caja-gtk4-compat.h` for files that include it (moved above the
+  include guards in `caja-application.c`, `caja-main.c`,
+  `caja-spatial-window.c`, `caja-window-manage-views.c`,
+  `fm-directory-view.c`), explicit `#undef` after the gtk/gdk
+  includes in `eel-background.c`, `caja-autorun.c`,
+  `caja-file-operations.c`, `caja-icon-container.c`,
+  `caja-mime-actions.c`, `caja-program-choosing.c`. No caja TU
+  includes `gdk/x11/gdkx.h` or `<X11/...>` anymore.
+- **libegg XSMP backend removed**: `eggsmclient-xsmp.c` dropped from
+  `EGG_SMCLIENT_FILES` and `-DEGG_SM_CLIENT_BACKEND_XSMP` from
+  `libegg_la_CFLAGS` (autotools + meson.build);
+  `PKG_CHECK_MODULES(LIBEGG, ice sm gtk4)` -> `gtk4` only in
+  configure.ac. `egg_sm_client_get()` now falls back to the dummy
+  client (XSMP session save/restore is X11-only anyway). Added the
+  same `#undef` to `eggdesktopfile.c` so its startup-notification
+  `gdk_x11_*` calls compile out.
+- **`is_shift_pressed()` ported**: the X11-only `XkbGetState` path
+  (which the undef reduced to `return FALSE`) is replaced by
+  `gdk_device_get_modifier_state()` on the default seat's pointer —
+  works on Wayland and X11 alike.
+- Regenerated `configure`/`Makefile.in`s (`autoconf`,
+  `automake-1.18`, `config.status --recheck` with the original
+  PKG_CONFIG_PATH + `local-pkgconfig` so `-lmate-desktop-2` resolves
+  to `stage/usr/lib64`).
+
+Verified: full `make` clean; `src/.libs/caja` has **zero** undefined
+`gdk_x11_*`/`Ice*`/`Smc*`/`X*` symbols and no `libSM`/`libICE` NEEDED
+entries (libX11/libxcb remain only as transitive deps of libgtk-4
+itself). `make check` passes check-eel + check-caja (needs
+`LD_LIBRARY_PATH=stage/usr/lib64` — the staged lib isn't on the
+default linker path; pre-existing env quirk). `caja --check` self-tests
+run clean headless aside from the known no-display icon-theme
+critical.
+
+Still open from the audit: the no-op DnD/binding-set stubs in
+`caja-gtk4-compat.h` (places-sidebar drop target dead, empty
+`GdkContentFormats` on tree-view drag sources), ~10 GTK4 TODOs in
+`caja-icon-dnd.c` (XDS unimplemented), and the unrelated uncommitted
+mate-settings-daemon changes still need their own commit.
+
+## Workspace audit fixes (2026-12-04, this pass)
+
+Full-workspace audit follow-up. Fixes applied and verified:
+
+- **marco-master removed from the build**: the source tree was deleted
+  from the working tree (400 files) while `install.sh` still listed it,
+  so a plain `./install.sh` failed with "Project directory not found".
+  `marco-master` is removed from `install.sh`'s `projects` list and
+  `meson_options()`, and the tree deletion is committed. The project
+  targets Wayfire-only anyway (X11/XWayland being dropped); the staged
+  `stage/usr/bin/marco` + `libmarco-private` binaries remain but can no
+  longer be rebuilt. AGENTS.md updated accordingly.
+- **install.sh dependency list corrected**: `gtk-layer-shell-devel`
+  (GTK3) -> `gtk4-layer-shell-devel`, `vte291-devel` ->
+  `vte291-gtk4-devel` — both are real Fedora packages and what the GTK4
+  builds actually need. mate-panel's forced `-Denable-x11=enabled` is
+  now `-Denable-x11=auto` so Wayland-only configurations are possible.
+- **mate-panel meson layer-shell dep fixed**: `meson.build` required
+  BOTH `gtk4-layer-shell-0` and `gtk-layer-shell-0` .pc files, silently
+  disabling Wayland on systems without the GTK3 variant. Now prefers
+  `gtk4-layer-shell-0` and only falls back to `gtk-layer-shell-0` when
+  the GTK4 one is missing. Verified: `builddir_installer`
+  reconfigured with `-Denable-x11=auto` and compiles clean.
+- **caja aux dialogs fixed** (previously only the main `caja` binary
+  was verified):
+  - `data/caja-file-management-properties.ui` and
+    `data/caja-bookmarks-window.ui` converted from GTK3 GtkBuilder
+    syntax (~250 + ~34 offending properties: `window-position`,
+    `type-hint`, `internal-child`, `<packing>`, `use-underline`,
+    `draw-indicator`, `<attributes>`, `shadow-type`,
+    `layout-style`, `tab-fill`, button `image` props, etc.) and
+    `gtk+` requirement bumped to 4.0. Both parse and resolve under
+    GTK4.
+  - **`gtk_main()`/`gtk_main_quit()` were silently no-ops**:
+    `caja-gtk4-compat.h` defined a working GMainLoop-backed
+    implementation early in the file, then re-defined `gtk_main()` as
+    `((void) 0)` and `gtk_main_quit` as a no-op ~2000 lines later —
+    the later definitions won, so every `gtk_main()` caller returned
+    instantly. Removed the shadowing block; the real implementation
+    now applies. (matecc-gtk4-compat.h already had it right — its stub
+    is unused, not a redefinition.)
+  - `caja-connect-server-dialog-main.c` never called `gtk_init()` —
+    the SIGSEGV in `gtk_css_value_initial_compute` on first widget
+    creation. Added `gtk_init()` and replaced the dead `"destroy"`
+    signal connect with a `g_object_weak_ref` notify (GTK4 windows
+    finalize on `gtk_window_destroy`/`close-request`, verified
+    empirically).
+  - `caja-file-management-properties-main.c` now calls
+    `caja_compat_register_surface_texture_transform()` — the autorun
+    combo boxes' `"texture"` cell-renderer attributes need the
+    cairo-surface -> GdkTexture transform that only `caja-application`
+    used to register, causing ~80 GLib-GObject-CRITICALs per dialog
+    open.
+  - Verified: `caja-connect-server` and
+    `caja-file-management-properties` (src/.libs and staged
+    `stage/usr/bin/`) map their dialogs and stay running with **zero
+    criticals/warnings** besides the transient-parent note; `make`
+    clean, `make check` PASS (check-eel + check-caja).
+- **test-wayland-session.sh**: preferred the stale `stage/usr/local`
+  tree over `stage/usr` for wayfire.ini — reordered to
+  `stage/usr` -> `stage/usr/local` -> `builddir_gtk4`.
+- **wayfire.ini**: removed the stale "swaybg placeholder background"
+  comment (msd's GTK4 background manager is ported and autostarts).
+  **Correction to an earlier claim in this document**: `[command]`
+  `binding_*` keys are NOT dead in wayfire 0.10.1 — runtime logs show
+  `command/binding_<id>` is a demanded option alongside
+  `always_binding_`/`release_binding_`/`repeatable_binding_` (the
+  unset modes log harmless "neither specified nor has a default
+  value" errors regardless of which mode is used). `binding_*` is the
+  correct normal-mode prefix — `always_binding_*` would fire shortcuts
+  even on the lock screen. Kept `binding_*`; updated all generated
+  copies (`builddir*/wayfire/wayfire.ini`, both staged copies).
+- **startmewayland executable bit**: staged
+  `stage/usr/bin/startmewayland` and `stage/usr/local/bin/` copy were
+  mode 0644 — `mate-wayland.desktop`'s `TryExec` would fail. chmod +x
+  applied to staged copies and all `builddir*/wayfire/` generated
+  files.
+- **Repo hygiene**: `local-pkgconfig/` added to `.gitignore`;
+  deleted stray `vk.xml`/`vk_try` (duplicate virtual-keyboard
+  protocol XML) and `firebase-debug.log`; removed empty root
+  `builddir/`; deleted 34 `.la`/`.a` libtool artifacts that
+  `make install` drops into `stage/usr/lib/mate-settings-daemon/`.
+  (~150 `*.src.rpm` remain at root — gitignored, needed for
+  local-tools rebuilds.)
+
+Still open: the ~10 GTK4 TODOs in `caja-icon-dnd.c`, the no-op
+DnD/binding-set stubs in `caja-gtk4-compat.h`, uncommitted
+mate-control-center changes, and the stale `stage/usr/local` duplicate
+tree (now last-resort only).
