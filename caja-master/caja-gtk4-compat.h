@@ -22,6 +22,114 @@
 G_BEGIN_DECLS
 
 /* ------------------------------------------------------------------ */
+/* Guarded signal connection                                            */
+/*                                                                      */
+/* Several GTK3 signals still referenced by the port (drag_*,          */
+/* selection_*, *_event leftovers) were removed in GTK4.  Connecting   */
+/* them only produces "invalid signal" criticals, so route every       */
+/* g_signal_connect* through a lookup: dead signals are skipped with a */
+/* one-time warning instead of spamming the log.                        */
+/* ------------------------------------------------------------------ */
+
+static inline gboolean
+caja_compat_signal_exists (gpointer     instance,
+                           const gchar *detailed_signal)
+{
+    char       name_buf[128];
+    const char *sep;
+    GType       type;
+
+    if (instance == NULL)
+        return FALSE;
+
+    g_strlcpy (name_buf, detailed_signal, sizeof name_buf);
+    sep = strstr (name_buf, "::");
+    if (sep != NULL)
+        * (char *) sep = '\0';
+
+    type = G_OBJECT_TYPE (instance);
+    return g_signal_lookup (name_buf, type) != 0;
+}
+
+static inline gulong
+caja_compat_signal_connect (gpointer     instance,
+                            const gchar *detailed_signal,
+                            GCallback    c_handler,
+                            gpointer     data)
+{
+    if (!caja_compat_signal_exists (instance, detailed_signal))
+    {
+        static GHashTable *warned;
+
+        if (warned == NULL)
+            warned = g_hash_table_new (g_str_hash, g_str_equal);
+        if (g_hash_table_add (warned, (gpointer) detailed_signal))
+            g_warning ("caja-gtk4-compat: skipping connect of GTK3-only "
+                       "signal '%s' (not present on GTK4 widgets)",
+                       detailed_signal);
+        return 0;
+    }
+    return g_signal_connect_data (instance, detailed_signal, c_handler,
+                                  data, NULL, 0);
+}
+#define g_signal_connect caja_compat_signal_connect
+
+static inline gulong
+caja_compat_signal_connect_after (gpointer     instance,
+                                  const gchar *detailed_signal,
+                                  GCallback    c_handler,
+                                  gpointer     data)
+{
+    if (!caja_compat_signal_exists (instance, detailed_signal))
+        return 0;
+    return g_signal_connect_data (instance, detailed_signal, c_handler,
+                                  data, NULL, G_CONNECT_AFTER);
+}
+#define g_signal_connect_after caja_compat_signal_connect_after
+
+static inline gulong
+caja_compat_signal_connect_swapped (gpointer     instance,
+                                    const gchar *detailed_signal,
+                                    GCallback    c_handler,
+                                    gpointer     data)
+{
+    if (!caja_compat_signal_exists (instance, detailed_signal))
+        return 0;
+    return g_signal_connect_data (instance, detailed_signal, c_handler,
+                                  data, NULL, G_CONNECT_SWAPPED);
+}
+#define g_signal_connect_swapped caja_compat_signal_connect_swapped
+
+static inline gulong
+caja_compat_signal_connect_object (gpointer      instance,
+                                   const gchar  *detailed_signal,
+                                   GCallback     c_handler,
+                                   gpointer      gobject,
+                                   GConnectFlags connect_flags)
+{
+    if (!caja_compat_signal_exists (instance, detailed_signal))
+        return 0;
+    return (g_signal_connect_object) (instance, detailed_signal,
+                                      c_handler, gobject, connect_flags);
+}
+#define g_signal_connect_object caja_compat_signal_connect_object
+
+static inline gulong
+caja_compat_signal_connect_data (gpointer      instance,
+                                 const gchar  *detailed_signal,
+                                 GCallback     c_handler,
+                                 gpointer      data,
+                                 GClosureNotify destroy_data,
+                                 GConnectFlags connect_flags)
+{
+    if (!caja_compat_signal_exists (instance, detailed_signal))
+        return 0;
+    return (g_signal_connect_data) (instance, detailed_signal, c_handler,
+                                    data, destroy_data, connect_flags);
+}
+#define g_signal_connect_data caja_compat_signal_connect_data
+
+/* ------------------------------------------------------------------ */
 /* GTK3 types removed in GTK4 - minimal stand-ins                       */
 /* ------------------------------------------------------------------ */
 
@@ -2589,10 +2697,20 @@ caja_compat_window_set_type_hint (GtkWindow         *window,
 static inline GdkWindow *
 caja_compat_widget_get_window (GtkWidget *widget)
 {
-    (void) widget;
-    /* TODO: GTK4 uses GdkSurface via GtkNative; most gdk_window_*
-     * calls have no equivalent and must be ported by hand. */
-    return NULL;
+    GtkNative *native;
+    GdkSurface *surface;
+
+    /* GTK4: a widget's pixels live on the GdkSurface of its GtkNative
+     * ancestor.  Only realized widgets have one. */
+    if (widget == NULL || !gtk_widget_get_realized (widget))
+        return NULL;
+
+    native = gtk_widget_get_native (widget);
+    if (native == NULL)
+        return NULL;
+
+    surface = gtk_native_get_surface (native);
+    return (GdkWindow *) surface;
 }
 #define gtk_widget_get_window caja_compat_widget_get_window
 
@@ -2702,12 +2820,12 @@ static inline void
 caja_compat_widget_class_install_style_property (GtkWidgetClass *widget_class,
                                                  GParamSpec      *pspec)
 {
-    /* GTK4 has no style properties; install the spec as a plain
-     * widget property instead (readable custom properties still work). */
-    if (pspec != NULL)
-        g_object_class_install_property (G_OBJECT_CLASS (widget_class),
-                                         g_quark_from_string (g_param_spec_get_name (pspec)),
-                                         pspec);
+    /* GTK4 has no style properties and the GTK3-style readers
+     * (gtk_style_context_get_style()) are stubbed out, so nothing
+     * consumes these specs.  Installing a READABLE spec on a class
+     * without get_property() only produces criticals - skip it. */
+    (void) widget_class;
+    (void) pspec;
 }
 #define gtk_widget_class_install_style_property caja_compat_widget_class_install_style_property
 
@@ -3597,8 +3715,9 @@ caja_compat_invisible_new_for_screen (gpointer screen)
 static inline GdkScreen *
 caja_compat_display_get_default_screen (GdkDisplay *display)
 {
-    (void) display;
-    return NULL;
+    /* GdkScreen is GdkDisplay in GTK4; there is only ever one
+     * "screen" per display. */
+    return display;
 }
 #define gdk_display_get_default_screen caja_compat_display_get_default_screen
 

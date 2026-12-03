@@ -3339,7 +3339,7 @@ caja_places_sidebar_init (CajaPlacesSidebar *sidebar)
     sidebar->eject_icon_cell_renderer = cell;
     g_object_set (cell,
                   "mode", GTK_CELL_RENDERER_MODE_ACTIVATABLE,
-                  "stock-size", GTK_ICON_SIZE_MENU,
+                  /* GTK4: GtkCellRenderer has no "stock-size" property */
                   "xpad", EJECT_BUTTON_XPAD,
                   /* align right, because for some reason gtk+ expands
                   this even though we tell it not to. */

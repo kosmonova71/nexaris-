@@ -287,7 +287,7 @@ fm_list_model_get_icon_scale (FMListModel *model)
         retval = monitor != NULL ? gdk_monitor_get_scale_factor (monitor) : 1;
 
         g_clear_object (&monitor);
-        g_clear_object (&monitors);
+        /* gdk_display_get_monitors() is transfer-none: do NOT unref. */
     }
 
     return retval;

@@ -741,6 +741,15 @@ mate_bg_crossfade_class_init (MateBGCrossfadeClass *klass)
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	object_class->finalize = mate_bg_crossfade_finalize;
+
+	/* Callers (e.g. eel-background) connect to "finished"; the GTK4
+	 * stub never runs a real animation so it is never emitted, but
+	 * the signal must exist for g_signal_connect to succeed. */
+	g_signal_new ("finished", G_TYPE_FROM_CLASS (klass),
+		      G_SIGNAL_RUN_LAST,
+		      0, NULL, NULL,
+		      g_cclosure_marshal_VOID__POINTER,
+		      G_TYPE_NONE, 1, G_TYPE_POINTER);
 }
 
 MateBGCrossfade *
@@ -786,7 +795,14 @@ mate_bg_crossfade_start_widget (MateBGCrossfade *fade,
 gboolean
 mate_bg_crossfade_is_started (MateBGCrossfade *fade)
 {
-	return fade->priv->started;
+	/* The crossfade animation is not implemented for GTK4/Wayland.
+	 * Report "not started" so callers draw the final surface
+	 * immediately instead of waiting forever for a "finished"
+	 * signal that would never arrive (which used to leave the
+	 * desktop background permanently undrawn when
+	 * org.mate.background background-fade is enabled).
+	 */
+	return FALSE;
 }
 
 void

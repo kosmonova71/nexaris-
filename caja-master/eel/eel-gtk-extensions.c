@@ -83,7 +83,7 @@ sanity_check_window_dimensions (guint *width, guint *height)
     GdkMonitor *monitor = NULL;
     GdkRectangle geom = { 0, 0, 0, 0 };
 
-    if (g_list_model_get_n_items (monitors) > 0)
+    if (monitors != NULL && g_list_model_get_n_items (monitors) > 0)
         monitor = GDK_MONITOR (g_list_model_get_item (monitors, 0));
 
     /* Pin the size of the window to the monitor, so we don't end up in

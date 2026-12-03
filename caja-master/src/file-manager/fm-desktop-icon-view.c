@@ -266,12 +266,9 @@ get_first_monitor (GdkDisplay *display)
     GdkMonitor *monitor = NULL;
 
     monitors = gdk_display_get_monitors (display);
-    if (monitors != NULL)
-    {
-        if (g_list_model_get_n_items (monitors) > 0)
-            monitor = GDK_MONITOR (g_list_model_get_item (monitors, 0));
-        g_object_unref (monitors);
-    }
+    /* gdk_display_get_monitors() is transfer-none: do NOT unref. */
+    if (monitors != NULL && g_list_model_get_n_items (monitors) > 0)
+        monitor = GDK_MONITOR (g_list_model_get_item (monitors, 0));
 
     return monitor;
 }
@@ -513,9 +510,14 @@ fm_desktop_icon_view_init (FMDesktopIconView *desktop_icon_view)
     gtk_adjustment_set_value (hadj, 0);
     gtk_adjustment_set_value (vadj, 0);
 
-    gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (desktop_icon_view),
-                                         GTK_SHADOW_NONE);
-    gtk_scrolled_window_set_overlay_scrolling (GTK_SCROLLED_WINDOW (desktop_icon_view), FALSE);
+    /* GTK4: FMDirectoryView is a GtkWidget owning an internal
+     * GtkScrolledWindow; configure that, not the view itself. */
+    gtk_scrolled_window_set_shadow_type
+        (GTK_SCROLLED_WINDOW (FM_DIRECTORY_VIEW (desktop_icon_view)->scrolled_window),
+         GTK_SHADOW_NONE);
+    gtk_scrolled_window_set_overlay_scrolling
+        (GTK_SCROLLED_WINDOW (FM_DIRECTORY_VIEW (desktop_icon_view)->scrolled_window),
+         FALSE);
 
     fm_directory_view_ignore_hidden_file_preferences
     (FM_DIRECTORY_VIEW (desktop_icon_view));

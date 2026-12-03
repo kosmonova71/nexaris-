@@ -239,6 +239,8 @@ caja_bookmark_get_surface (CajaBookmark *bookmark,
         if (monitors != NULL && g_list_model_get_n_items (monitors) > 0)
             monitor = (GdkMonitor *) g_list_model_get_item (monitors, 0);
         pixel_scale = monitor != NULL ? gdk_monitor_get_scale_factor (monitor) : 1;
+        g_clear_object (&monitor);
+        /* gdk_display_get_monitors() is transfer-none: do NOT unref. */
     }
     info = caja_icon_info_lookup (icon, pixel_size, pixel_scale);
     result = caja_icon_info_get_surface_at_size (info, pixel_size);

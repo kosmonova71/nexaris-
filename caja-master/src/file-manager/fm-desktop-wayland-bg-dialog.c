@@ -74,8 +74,14 @@ update_preview (gboolean starting, GtkWidget *box, gchar *filename,
         /*Get the size and shape of the desktop*/
         GdkDisplay *display = gdk_screen_get_display (gdk_screen_get_default());
         GListModel *monitors = gdk_display_get_monitors (display);
-        GdkMonitor *monitor = g_list_model_get_item (monitors, 0);
-        gdk_monitor_get_geometry (monitor, &geometry);
+        GdkMonitor *monitor = NULL;
+
+        /* gdk_display_get_monitors() is transfer-none: do NOT unref. */
+        if (monitors != NULL && g_list_model_get_n_items (monitors) > 0)
+            monitor = g_list_model_get_item (monitors, 0);
+        if (monitor != NULL)
+            gdk_monitor_get_geometry (monitor, &geometry);
+        g_clear_object (&monitor);
 
         preview = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
         gtk_widget_set_size_request (preview, geometry.width / 5, geometry.height / 5);

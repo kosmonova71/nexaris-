@@ -331,7 +331,8 @@ eel_background_get_monitor_at_index (GdkDisplay *display, guint index)
     GListModel *monitors = gdk_display_get_monitors (display);
     GdkMonitor *monitor = NULL;
 
-    if (monitors != NULL && index < g_list_model_get_n_items (monitors))
+    if (monitors != NULL && G_IS_LIST_MODEL (monitors) &&
+        index < g_list_model_get_n_items (monitors))
         monitor = g_list_model_get_item (monitors, index);
 
     return monitor;
@@ -382,11 +383,35 @@ drawable_get_adjusted_size (EelBackground *self,
 
             surface = eel_background_get_widget_surface (self->details->widget);
             if (surface != NULL)
+            {
+                /* transfer-none */
                 monitor = gdk_display_get_monitor_at_surface (display, surface);
+                if (monitor != NULL)
+                    gdk_monitor_get_geometry (monitor, &geom);
+            }
             if (monitor == NULL)
+            {
+                /* transfer-full: unref after use */
                 monitor = eel_background_get_monitor_at_index (display, 0);
-            if (monitor != NULL)
-                gdk_monitor_get_geometry (monitor, &geom);
+                if (monitor != NULL)
+                {
+                    gdk_monitor_get_geometry (monitor, &geom);
+                    g_object_unref (monitor);
+                }
+            }
+
+            /* Fall back to the widget surface size: for the desktop
+             * layer surface this is the full output, which is exactly
+             * the area the background must cover. This also covers
+             * compositors/displays where the monitor list is empty. */
+            if (geom.width <= 0 || geom.height <= 0)
+            {
+                if (surface != NULL)
+                {
+                    geom.width = gdk_surface_get_width (surface);
+                    geom.height = gdk_surface_get_height (surface);
+                }
+            }
 
             *width = geom.width;
             *height = geom.height;
@@ -758,8 +783,21 @@ widget_realized_setup (GtkWidget     *widget,
         g_signal_handler_disconnect ((GObject *) display,
                                      self->details->screen_monitors_handler);
     }
-    self->details->screen_monitors_handler =
-        g_signal_connect (display, "monitors-changed", G_CALLBACK (screen_monitors_changed), self);
+    /* GTK4: GdkDisplay has no "monitors-changed" signal; the monitors
+     * GListModel emits "items-changed" instead. */
+    {
+        GListModel *monitors = gdk_display_get_monitors (display);
+        if (monitors != NULL)
+        {
+            self->details->screen_monitors_handler =
+                g_signal_connect (monitors, "items-changed",
+                                  G_CALLBACK (screen_monitors_changed), self);
+        }
+        else
+        {
+            self->details->screen_monitors_handler = 0;
+        }
+    }
 
 #ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
@@ -803,8 +841,11 @@ widget_unrealize_cb (GtkWidget *widget,
     }
 
     if (self->details->screen_monitors_handler > 0) {
-        g_signal_handler_disconnect (display,
-                                     self->details->screen_monitors_handler);
+        /* The handler lives on the monitors GListModel, not the display. */
+        GListModel *monitors = gdk_display_get_monitors (display);
+        if (monitors != NULL)
+            g_signal_handler_disconnect (monitors,
+                                         self->details->screen_monitors_handler);
         self->details->screen_monitors_handler = 0;
     }
 

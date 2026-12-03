@@ -265,12 +265,9 @@ get_first_monitor (GdkDisplay *display)
     GdkMonitor *monitor = NULL;
 
     monitors = gdk_display_get_monitors (display);
-    if (monitors != NULL)
-    {
-        if (g_list_model_get_n_items (monitors) > 0)
-            monitor = GDK_MONITOR (g_list_model_get_item (monitors, 0));
-        g_object_unref (monitors);
-    }
+    /* gdk_display_get_monitors() is transfer-none: do NOT unref. */
+    if (monitors != NULL && g_list_model_get_n_items (monitors) > 0)
+        monitor = GDK_MONITOR (g_list_model_get_item (monitors, 0));
 
     return monitor;
 }

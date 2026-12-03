@@ -36,6 +36,10 @@
 #if defined(HAVE_WAYLAND) && defined(GDK_WINDOWING_WAYLAND)
 #include <gdk/wayland/gdkwayland.h>
 #include <gtk4-layer-shell.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <unistd.h>
 #endif
 #include <eel/eel-background.h>
 #include <eel/eel-vfs-extensions.h>
@@ -117,10 +121,30 @@ caja_desktop_window_get_monitor (GdkDisplay *display)
     GdkMonitor *monitor = NULL;
 
     monitors = gdk_display_get_monitors (display);
-    if (monitors != NULL && g_list_model_get_n_items (monitors) > 0)
+    if (monitors != NULL && G_IS_LIST_MODEL (monitors) &&
+        g_list_model_get_n_items (monitors) > 0)
         monitor = GDK_MONITOR (g_list_model_get_item (monitors, 0));
 
     return monitor;
+}
+
+static void caja_desktop_window_screen_size_changed (GdkDisplay          *display,
+        CajaDesktopWindow *window);
+
+/* GTK4: the monitors GListModel emits "items-changed" (position,
+ * removed, added) rather than a display-level "monitors-changed". */
+static void
+desktop_window_monitors_changed_cb (GListModel  *monitors,
+                                    guint         position,
+                                    guint         removed,
+                                    guint         added,
+                                    gpointer      user_data)
+{
+    GdkDisplay *display = gdk_display_get_default ();
+
+    (void) monitors; (void) position; (void) removed; (void) added;
+    caja_desktop_window_screen_size_changed (display,
+                                             CAJA_DESKTOP_WINDOW (user_data));
 }
 
 static void
@@ -156,6 +180,276 @@ caja_desktop_window_screen_size_changed (GdkDisplay          *display,
                   "height_request", height_request,
                   NULL);
 }
+
+#if defined(HAVE_WAYLAND) && defined(GDK_WINDOWING_WAYLAND)
+/* Wayfire IPC: per-output workarea.                            */
+/* ------------------------------------------------------------------ */
+/*
+ * Layer-shell positions surfaces inside the layer's effective geometry,
+ * which excludes the exclusive zones claimed by higher layers (panels,
+ * docks). The desktop should cover the whole output so its icons line up
+ * with physical screen coordinates, so we counteract those insets with
+ * negative margins. No standard Wayland protocol exposes the workarea;
+ * wayfire provides it through its JSON IPC socket ($WAYFIRE_SOCKET,
+ * 4-byte little-endian length + payload). When the socket is absent
+ * (other compositors) we fall back to zero insets.
+ */
+
+static int
+caja_wayland_ipc_connect (void)
+{
+    const gchar   *path = g_getenv ("WAYFIRE_SOCKET");
+    gchar          fallback[512];
+    struct sockaddr_un addr;
+    int            fd;
+
+    if (path == NULL) {
+        const gchar *runtime = g_getenv ("XDG_RUNTIME_DIR");
+        const gchar *display = g_getenv ("WAYLAND_DISPLAY");
+
+        if (runtime == NULL || display == NULL)
+            return -1;
+        g_snprintf (fallback, sizeof (fallback),
+                    "%s/wayfire-%s-.socket", runtime, display);
+        path = fallback;
+    }
+
+    fd = socket (AF_UNIX, SOCK_STREAM, 0);
+    if (fd < 0)
+        return -1;
+
+    memset (&addr, 0, sizeof (addr));
+    addr.sun_family = AF_UNIX;
+    g_strlcpy (addr.sun_path, path, sizeof (addr.sun_path));
+
+    if (connect (fd, (struct sockaddr *) &addr, sizeof (addr)) < 0) {
+        close (fd);
+        return -1;
+    }
+
+    return fd;
+}
+
+static gchar *
+caja_wayland_ipc_query (const gchar *method)
+{
+    gchar         req[256];
+    gchar        *payload = NULL;
+    guint32       len, rlen;
+    struct timeval tv = { 1, 0 };
+    int           fd, n;
+    gsize         payload_len = 0;
+
+    fd = caja_wayland_ipc_connect ();
+    if (fd < 0)
+        return NULL;
+
+    setsockopt (fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof (tv));
+
+    len = g_snprintf (req, sizeof (req),
+                      "{\"method\":\"%s\",\"data\":{}}", method);
+    if (send (fd, &len, sizeof (len), 0) != sizeof (len) ||
+        send (fd, req, len, 0) != (ssize_t) len) {
+        close (fd);
+        return NULL;
+    }
+
+    /* Response: 4-byte LE length followed by the JSON payload. */
+    if (recv (fd, &rlen, sizeof (rlen), MSG_WAITALL) != sizeof (rlen) ||
+        rlen > (1u << 20)) {
+        close (fd);
+        return NULL;
+    }
+
+    payload = g_malloc (rlen + 1);
+    payload_len = 0;
+    while (payload_len < rlen) {
+        n = recv (fd, payload + payload_len, rlen - payload_len, 0);
+        if (n <= 0)
+            break;
+        payload_len += n;
+    }
+    close (fd);
+
+    if (payload_len != rlen) {
+        g_free (payload);
+        return NULL;
+    }
+
+    payload[rlen] = '\0';
+    return payload;
+}
+
+/* Locate the '{' opening the object value of "key" within [start,end). */
+static const gchar *
+caja_json_find_object (const gchar *start, const gchar *end, const gchar *key)
+{
+    gsize klen = strlen (key);
+    const gchar *p = start;
+
+    while (p && p < end - (gssize)(klen + 4)) {
+        p = strstr (p, "\"");
+        if (p == NULL || p >= end)
+            break;
+        p++;
+        if (end - p < (gssize) klen || strncmp (p, key, klen) != 0 ||
+            p[klen] != '"') {
+            continue;
+        }
+        p += klen + 1;
+        while (p < end && (*p == ' ' || *p == '\t' || *p == ':'))
+            p++;
+        if (p < end && *p == '{')
+            return p;
+        return NULL;
+    }
+    return NULL;
+}
+
+/* Find the matching '}' for the '{' at @open. */
+static const gchar *
+caja_json_match_brace (const gchar *open, const gchar *end)
+{
+    int depth = 0;
+    gboolean in_str = FALSE, esc = FALSE;
+    const gchar *p;
+
+    for (p = open; p < end; p++) {
+        if (in_str) {
+            if (esc)
+                esc = FALSE;
+            else if (*p == '\\')
+                esc = TRUE;
+            else if (*p == '"')
+                in_str = FALSE;
+            continue;
+        }
+        if (*p == '"')
+            in_str = TRUE;
+        else if (*p == '{')
+            depth++;
+        else if (*p == '}' && --depth == 0)
+            return p;
+    }
+    return NULL;
+}
+
+static gboolean
+caja_json_rect_in_object (const gchar *open, const gchar *end,
+                          const gchar *obj_key,
+                          GdkRectangle *rect)
+{
+    const gchar *obj, *obj_end, *p;
+
+    obj = caja_json_find_object (open, end, obj_key);
+    if (obj == NULL)
+        return FALSE;
+    obj_end = caja_json_match_brace (obj, end);
+    if (obj_end == NULL)
+        return FALSE;
+
+    for (p = obj; p < obj_end; p++) {
+        if (*p == '"') {
+            const gchar *k = p + 1;
+            const gchar *colon, *v;
+            gsize        klen;
+            gint64       val;
+
+            while (k < obj_end && *k != '"')
+                k++;
+            if (k >= obj_end)
+                break;
+            klen = k - (p + 1);
+            colon = k + 1;
+            while (colon < obj_end && (*colon == ' ' || *colon == '\t'))
+                colon++;
+            if (colon >= obj_end || *colon != ':') {
+                p = k;
+                continue;
+            }
+            v = colon + 1;
+            while (v < obj_end && (*v == ' ' || *v == '\t'))
+                v++;
+            val = g_ascii_strtoll (v, NULL, 10);
+
+            if (klen == 1 && p[1] == 'x')
+                rect->x = (int) val;
+            else if (klen == 1 && p[1] == 'y')
+                rect->y = (int) val;
+            else if (klen == 5 && strncmp (p + 1, "width", 5) == 0)
+                rect->width = (int) val;
+            else if (klen == 6 && strncmp (p + 1, "height", 6) == 0)
+                rect->height = (int) val;
+            p = k;
+        }
+    }
+
+    return rect->width > 0 && rect->height > 0;
+}
+
+/* Query wayfire for the workarea of the output matching @geom.
+ * Returns TRUE and fills @workarea on success. */
+static gboolean
+caja_wayland_get_workarea (const GdkRectangle *geom,
+                           GdkRectangle       *workarea,
+                           GdkRectangle       *out_geom)
+{
+    gchar       *json, *p, *end;
+    gboolean     found = FALSE;
+
+    json = caja_wayland_ipc_query ("window-rules/list-outputs");
+    if (json == NULL)
+        return FALSE;
+
+    p = strchr (json, '[');
+    if (p == NULL) {
+        g_free (json);
+        return FALSE;
+    }
+    end = json + strlen (json);
+    p++;
+
+    /* Iterate the top-level array elements (one object per output). */
+    while (p < end) {
+        const gchar *obj_end;
+        GdkRectangle o_geom = { 0 }, o_work = { 0 };
+
+        while (p < end && (*p == ' ' || *p == '\t' || *p == '\n' ||
+                           *p == '\r' || *p == ','))
+            p++;
+        if (p >= end || *p == ']')
+            break;
+        if (*p != '{') {
+            p++;
+            continue;
+        }
+
+        obj_end = caja_json_match_brace (p, end);
+        if (obj_end == NULL)
+            break;
+
+        if (caja_json_rect_in_object (p, obj_end, "geometry", &o_geom) &&
+            caja_json_rect_in_object (p, obj_end, "workarea", &o_work)) {
+            /* With no monitor geometry to match against, take the
+             * first output (covers the common single-output case). */
+            if (geom->width <= 0 ||
+                (o_geom.x == geom->x && o_geom.y == geom->y &&
+                 o_geom.width == geom->width && o_geom.height == geom->height)) {
+                *workarea = o_work;
+                if (out_geom != NULL)
+                    *out_geom = o_geom;
+                found = TRUE;
+                break;
+            }
+        }
+
+        p = (gchar *) (obj_end + 1);
+    }
+
+    g_free (json);
+    return found;
+}
+#endif /* HAVE_WAYLAND && GDK_WINDOWING_WAYLAND */
 
 CajaDesktopWindow *
 caja_desktop_window_new (CajaApplication *application,
@@ -250,6 +544,42 @@ caja_desktop_window_new (CajaApplication *application,
 
         /*Enable keyboard use on the desktop*/
         gtk_layer_set_keyboard_mode (gtkwin, GTK_LAYER_SHELL_KEYBOARD_MODE_ON_DEMAND);
+
+        /* Layer-shell effective geometry excludes the exclusive zones of
+         * higher layers (panels). The desktop should cover the whole
+         * output so icon positions match physical screen coordinates;
+         * counteract the insets with negative margins. The workarea is
+         * not exposed by GDK; query it via wayfire IPC when available.
+         */
+        {
+            GdkRectangle geom = { 0 }, workarea = { 0 }, out_geom = { 0 };
+            GdkMonitor  *monitor = caja_desktop_window_get_monitor (display);
+
+            if (monitor != NULL)
+                gdk_monitor_get_geometry (monitor, &geom);
+            if (!caja_wayland_get_workarea (&geom, &workarea, &out_geom))
+            {
+                workarea = geom;
+                out_geom = geom;
+            }
+            /* When the monitor list is unavailable the IPC output
+             * geometry is the best approximation of the surface's
+             * output geometry for computing the exclusive-zone
+             * insets. */
+            if (geom.width <= 0)
+                geom = out_geom;
+
+            gtk_layer_set_margin (gtkwin, GTK_LAYER_SHELL_EDGE_TOP,
+                                  geom.y - workarea.y);
+            gtk_layer_set_margin (gtkwin, GTK_LAYER_SHELL_EDGE_BOTTOM,
+                                  (workarea.y + workarea.height) -
+                                  (geom.y + geom.height));
+            gtk_layer_set_margin (gtkwin, GTK_LAYER_SHELL_EDGE_LEFT,
+                                  geom.x - workarea.x);
+            gtk_layer_set_margin (gtkwin, GTK_LAYER_SHELL_EDGE_RIGHT,
+                                  (workarea.x + workarea.width) -
+                                  (geom.x + geom.width));
+        }
     }
 #endif
     /* Special sawmill setting*/
@@ -323,8 +653,10 @@ unrealize (GtkWidget *widget)
 #endif /* GDK_WINDOWING_X11 */
 
     if (details->size_changed_id != 0) {
-        g_signal_handler_disconnect (gtk_widget_get_display (widget),
-                         details->size_changed_id);
+        /* The handler lives on the monitors GListModel, not the display. */
+        GListModel *monitors = gdk_display_get_monitors (display);
+        if (monitors != NULL)
+            g_signal_handler_disconnect (monitors, details->size_changed_id);
         details->size_changed_id = 0;
     }
 
@@ -420,11 +752,16 @@ realize (GtkWidget *widget)
     }
 #endif /* GDK_WINDOWING_X11 */
 
-    /* GTK4: GdkScreen::size-changed is gone; watch monitor changes
-     * on the display instead. */
-    details->size_changed_id =
-        g_signal_connect (gtk_widget_get_display (widget), "monitors-changed",
-                          G_CALLBACK (caja_desktop_window_screen_size_changed), window);
+    /* GTK4: GdkDisplay has no "monitors-changed"; watch the monitors
+     * GListModel's "items-changed" instead. */
+    {
+        GListModel *monitors = gdk_display_get_monitors (display);
+        if (monitors != NULL)
+            details->size_changed_id =
+                g_signal_connect (monitors, "items-changed",
+                                  G_CALLBACK (desktop_window_monitors_changed_cb),
+                                  window);
+    }
 }
 
 /* Should only reached in x11*/

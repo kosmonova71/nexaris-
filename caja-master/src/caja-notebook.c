@@ -292,8 +292,10 @@ caja_notebook_sync_loading (CajaNotebook *notebook,
     icon = GTK_WIDGET (g_object_get_data (G_OBJECT (tab_label), "icon"));
     g_return_if_fail (spinner != NULL && icon != NULL);
 
-    active = FALSE;
-    g_object_get (spinner, "active", &active, NULL);
+    /* GTK4: GtkSpinner has no "active"/"running" property.  This code
+     * always pairs show+start and hide+stop, so visibility is an exact
+     * proxy for the running state the GTK3 property reported. */
+    active = gtk_widget_get_visible (spinner);
     if (active == slot->allow_stop)
     {
         return;

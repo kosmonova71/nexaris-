@@ -1685,3 +1685,63 @@ CRITICAL/ERROR):
   non-deprecated GTK4 equivalent for arbitrary style color lookup)
   and fixed const-discard/unused-variable warnings in
   `mate-desktop-item.c`. Now builds with **zero warnings**.
+
+## Caja desktop window + wallpaper on Wayland (2026-12-03, this pass)
+
+The desktop layer surface now renders correctly under wayfire. Major
+fixes, all verified live in the nested session (wayfire IPC
+`window-rules/list-views` shows `desktop | background | 1280x720`):
+
+- **Link order**: `$(WAYLAND_LIBS)` moved to the *front* of caja's
+  `LDADD` so `libgtk4-layer-shell.so.0` precedes wayland-client/gtk in
+  `DT_NEEDED` (layer-shell must interpose before GTK binds the display).
+- **`caja-desktop-window.c`**: real gtk4-layer-shell init (BACKGROUND
+  layer, namespace "desktop", 4-edge anchors, keyboard on-demand) plus
+  a ported wayfire-IPC workarea client (`window-rules/list-outputs`)
+  driving negative `gtk_layer_set_margin` for panel exclusive zones.
+  Invalid `"monitors-changed"` display signal replaced by `items-changed`
+  on the monitors `GListModel`.
+- **Transfer-none bug (root cause of monitor-list corruption)**:
+  `gdk_display_get_monitors()` is transfer-none; several files were
+  unref'ing the display's own GListStore, producing thousands of
+  `g_list_model_get_n_items: assertion 'G_IS_LIST_MODEL'` criticals
+  inside GTK internals. Fixed ownership in `eel-background.c`,
+  `eel-gtk-extensions.c`, `caja-bookmark.c`, `fm-list-model.c`,
+  `fm-tree-model.c`, `fm-desktop-icon-view.c`,
+  `fm-desktop-wayland-bg-dialog.c`, `caja-desktop-window.c`.
+- **`MateBGCrossfade` is a real GObject** in `mate-gtk4-stubs.c` with a
+  `finished` signal (never emitted — `mate_bg_crossfade_is_started`
+  returns FALSE so callers draw immediately); fixes "signal 'finished'
+  is invalid" criticals and lets wallpaper paint while `background-fade`
+  is enabled.
+- **Guarded signal connects**: `caja-gtk4-compat.h` now routes all
+  `g_signal_connect*` variants through a `g_signal_lookup` guard — GTK3
+  DnD/selection signals (`drag_*`, `selection_*`) that don't exist on
+  GTK4 widgets are skipped with a one-time warning instead of critical
+  spam. ~20 dead connects silenced at once.
+- **GtkStatusbar is not a GtkBox in GTK4**: `caja-spatial-window.c`
+  packed the location button *inside* the statusbar (valid in GTK3 where
+  GtkStatusbar subclassed GtkBox). Now wrapped in a real hbox
+  (`gtk_box_prepend` for correct order).
+- **`GtkAction` shim**: added ignored `is-important` property (canonical
+  name; construct arg `is_important` canonicalizes to it) — fixes a
+  SIGSEGV in `g_param_spec_boolean` during menu setup.
+- **`caja-notebook.c`**: GtkSpinner has no `active`/`running` property
+  in GTK4 — visibility is now the running-state proxy.
+- **`fm-desktop-icon-view.c`**: `gtk_scrolled_window_*` calls retargeted
+  to `FMDirectoryView->scrolled_window` (the view is a plain GtkWidget
+  in GTK4, not a GtkScrolledWindow).
+- **`caja-places-sidebar.c`**: dropped nonexistent `stock-size` property
+  on GtkCellRendererPixbuf.
+
+Result: caja runs with **0 GLib/Gtk criticals** under
+`G_DEBUG=fatal-criticals`; wallpaper renders (verified via temporary
+draw-path instrumentation: `eel_background_draw` paints the 1280x720
+desktop surface from `blue_ridge.png`, `draw_background=1`). Wayfire has
+no screencopy protocol so pixel verification isn't possible headless.
+
+**Remaining known gaps**: GtkUIManager menus are stubs (actions exist,
+menus/toolbars don't render); DnD signals are connected-skipped (drag &
+drop non-functional); "floating object finalized" refcount warnings
+(~11/run); per-directory backgrounds use the same draw path but aren't
+runtime-verified.

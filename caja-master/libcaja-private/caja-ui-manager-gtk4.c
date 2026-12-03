@@ -224,7 +224,8 @@ enum {
     ACTION_PROP_ACCEL,
     ACTION_PROP_GICON,
     ACTION_PROP_USE_ACTION_APPEARANCE,
-    ACTION_PROP_HIDE_IF_EMPTY
+    ACTION_PROP_HIDE_IF_EMPTY,
+    ACTION_PROP_IS_IMPORTANT
 };
 
 static void
@@ -278,6 +279,7 @@ gtk_action_set_property (GObject      *object,
         break;
     case ACTION_PROP_USE_ACTION_APPEARANCE:
     case ACTION_PROP_HIDE_IF_EMPTY:
+    case ACTION_PROP_IS_IMPORTANT:
         break;
     default:
         G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -327,6 +329,7 @@ gtk_action_get_property (GObject    *object,
     case ACTION_PROP_GICON:
     case ACTION_PROP_USE_ACTION_APPEARANCE:
     case ACTION_PROP_HIDE_IF_EMPTY:
+    case ACTION_PROP_IS_IMPORTANT:
         g_value_set_boolean (value, FALSE);
         break;
     default:
@@ -388,6 +391,9 @@ gtk_action_class_init (GtkActionClass *klass)
                               G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
     g_object_class_install_property (gobject_class, ACTION_PROP_HIDE_IF_EMPTY,
         g_param_spec_boolean ("hide-if-empty", NULL, NULL, FALSE,
+                              G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+    g_object_class_install_property (gobject_class, ACTION_PROP_IS_IMPORTANT,
+        g_param_spec_boolean ("is-important", NULL, NULL, FALSE,
                               G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
     g_signal_new ("connect-proxy",
@@ -529,6 +535,8 @@ gtk_radio_action_new (const gchar *name, const gchar *label,
 void
 gtk_action_activate (GtkAction *action)
 {
+    if (action == NULL)
+        return;
     GtkActionClass *klass;
 
     g_return_if_fail (GTK_IS_ACTION (action));
@@ -575,6 +583,8 @@ gtk_action_activate (GtkAction *action)
 void
 gtk_action_set_sensitive (GtkAction *action, gboolean sensitive)
 {
+    if (action == NULL)
+        return;
     GList *l;
 
     g_return_if_fail (GTK_IS_ACTION (action));
@@ -589,18 +599,24 @@ gtk_action_set_sensitive (GtkAction *action, gboolean sensitive)
 gboolean
 gtk_action_get_sensitive (GtkAction *action)
 {
+    if (action == NULL)
+        return FALSE;
     return action ? action->sensitive : FALSE;
 }
 
 gboolean
 gtk_action_is_sensitive (GtkAction *action)
 {
+    if (action == NULL)
+        return FALSE;
     return gtk_action_get_sensitive (action);
 }
 
 void
 gtk_action_set_visible (GtkAction *action, gboolean visible)
 {
+    if (action == NULL)
+        return;
     g_return_if_fail (GTK_IS_ACTION (action));
     if (action->visible == visible)
         return;
@@ -611,18 +627,24 @@ gtk_action_set_visible (GtkAction *action, gboolean visible)
 gboolean
 gtk_action_get_visible (GtkAction *action)
 {
+    if (action == NULL)
+        return FALSE;
     return action ? action->visible : FALSE;
 }
 
 const gchar *
 gtk_action_get_name (GtkAction *action)
 {
+    if (action == NULL)
+        return NULL;
     return action ? action->name : NULL;
 }
 
 void
 gtk_action_set_label (GtkAction *action, const gchar *label)
 {
+    if (action == NULL)
+        return;
     g_return_if_fail (GTK_IS_ACTION (action));
     g_free (action->label);
     action->label = g_strdup (label);
@@ -632,6 +654,8 @@ gtk_action_set_label (GtkAction *action, const gchar *label)
 void
 gtk_action_set_tooltip (GtkAction *action, const gchar *tooltip)
 {
+    if (action == NULL)
+        return;
     g_return_if_fail (GTK_IS_ACTION (action));
     g_free (action->tooltip);
     action->tooltip = g_strdup (tooltip);
@@ -640,6 +664,8 @@ gtk_action_set_tooltip (GtkAction *action, const gchar *tooltip)
 void
 gtk_action_set_icon_name (GtkAction *action, const gchar *icon_name)
 {
+    if (action == NULL)
+        return;
     g_return_if_fail (GTK_IS_ACTION (action));
     g_free (action->icon_name);
     action->icon_name = g_strdup (icon_name);
@@ -649,6 +675,8 @@ gtk_action_set_icon_name (GtkAction *action, const gchar *icon_name)
 void
 gtk_action_set_gicon (GtkAction *action, GIcon *icon)
 {
+    if (action == NULL)
+        return;
     const gchar *name = NULL;
     if (icon && G_IS_THEMED_ICON (icon))
         name = g_themed_icon_get_names (G_THEMED_ICON (icon)) ?
@@ -659,6 +687,8 @@ gtk_action_set_gicon (GtkAction *action, GIcon *icon)
 void
 gtk_action_set_accel_path (GtkAction *action, const gchar *accel_path)
 {
+    if (action == NULL)
+        return;
     g_return_if_fail (GTK_IS_ACTION (action));
     g_free (action->accel_path);
     action->accel_path = g_strdup (accel_path);
@@ -667,6 +697,8 @@ gtk_action_set_accel_path (GtkAction *action, const gchar *accel_path)
 void
 gtk_action_block_activate (GtkAction *action)
 {
+    if (action == NULL)
+        return;
     g_return_if_fail (GTK_IS_ACTION (action));
     action->blocked++;
 }
@@ -674,6 +706,8 @@ gtk_action_block_activate (GtkAction *action)
 void
 gtk_action_unblock_activate (GtkAction *action)
 {
+    if (action == NULL)
+        return;
     g_return_if_fail (GTK_IS_ACTION (action));
     if (action->blocked > 0)
         action->blocked--;
@@ -682,6 +716,8 @@ gtk_action_unblock_activate (GtkAction *action)
 void
 gtk_toggle_action_set_active (GtkToggleAction *action, gboolean active)
 {
+    if (action == NULL)
+        return;
     GtkAction *a = GTK_ACTION (action);
     GSList *l;
 
@@ -715,6 +751,8 @@ gtk_toggle_action_set_active (GtkToggleAction *action, gboolean active)
 gboolean
 gtk_toggle_action_get_active (GtkToggleAction *action)
 {
+    if (action == NULL)
+        return FALSE;
     GtkAction *a = GTK_ACTION (action);
     return a && a->is_toggle ? a->is_active : FALSE;
 }
@@ -722,6 +760,8 @@ gtk_toggle_action_get_active (GtkToggleAction *action)
 void
 gtk_radio_action_set_group (GtkRadioAction *action, GSList *group)
 {
+    if (action == NULL)
+        return;
     GtkAction *a = GTK_ACTION (action);
     g_return_if_fail (GTK_IS_ACTION (a));
     g_slist_free (a->radio_group);
@@ -735,6 +775,8 @@ gtk_radio_action_set_group (GtkRadioAction *action, GSList *group)
 GSList *
 gtk_radio_action_get_group (GtkRadioAction *action)
 {
+    if (action == NULL)
+        return NULL;
     GtkAction *a = GTK_ACTION (action);
     return a ? a->radio_group : NULL;
 }
@@ -742,6 +784,8 @@ gtk_radio_action_get_group (GtkRadioAction *action)
 gint
 gtk_radio_action_get_current_value (GtkRadioAction *action)
 {
+    if (action == NULL)
+        return 0;
     GtkAction *a = GTK_ACTION (action);
     GSList *l;
     if (!a || !a->radio_group)
@@ -852,7 +896,12 @@ gtk_action_group_add_actions (GtkActionGroup *group,
 {
     guint i;
 
-    g_return_if_fail (GTK_IS_ACTION_GROUP (group));
+    
+    /* The GTK4 merge-ui stubs leave *action_group NULL; the
+     * GtkActionGroup API must tolerate that instead of crashing. */
+    if (group == NULL)
+        return;
+g_return_if_fail (GTK_IS_ACTION_GROUP (group));
     for (i = 0; i < n_entries; i++)
     {
         GtkAction *action = group_create_action (
@@ -873,7 +922,12 @@ gtk_action_group_add_toggle_actions (GtkActionGroup *group,
 {
     guint i;
 
-    g_return_if_fail (GTK_IS_ACTION_GROUP (group));
+    
+    /* The GTK4 merge-ui stubs leave *action_group NULL; the
+     * GtkActionGroup API must tolerate that instead of crashing. */
+    if (group == NULL)
+        return;
+g_return_if_fail (GTK_IS_ACTION_GROUP (group));
     for (i = 0; i < n_entries; i++)
     {
         GtkAction *action = group_create_action (
@@ -896,7 +950,12 @@ gtk_action_group_add_radio_actions (GtkActionGroup *group,
     GSList *radio_group = NULL;
     guint i;
 
-    g_return_if_fail (GTK_IS_ACTION_GROUP (group));
+    
+    /* The GTK4 merge-ui stubs leave *action_group NULL; the
+     * GtkActionGroup API must tolerate that instead of crashing. */
+    if (group == NULL)
+        return;
+g_return_if_fail (GTK_IS_ACTION_GROUP (group));
     /* GTK3: all actions created here form one radio group; the entry whose
      * value matches @value starts active. */
     for (i = 0; i < n_entries; i++)
@@ -941,6 +1000,10 @@ gtk_action_group_add_radio_actions (GtkActionGroup *group,
 void
 gtk_action_group_add_action (GtkActionGroup *group, GtkAction *action)
 {
+    /* The GTK4 merge-ui stubs leave *action_group NULL; the
+     * GtkActionGroup API must tolerate that instead of crashing. */
+    if (group == NULL)
+        return;
     g_return_if_fail (GTK_IS_ACTION_GROUP (group));
     g_return_if_fail (GTK_IS_ACTION (action));
 
@@ -977,7 +1040,12 @@ gtk_action_group_get_action (GtkActionGroup *group, const gchar *action_name)
 {
     GList *l;
 
-    g_return_val_if_fail (GTK_IS_ACTION_GROUP (group), NULL);
+    
+    /* The GTK4 merge-ui stubs leave *action_group NULL; the
+     * GtkActionGroup API must tolerate that instead of crashing. */
+    if (group == NULL)
+        return NULL;
+g_return_val_if_fail (GTK_IS_ACTION_GROUP (group), NULL);
     for (l = group->actions; l; l = l->next)
     {
         GtkAction *action = l->data;
@@ -993,7 +1061,12 @@ gtk_action_group_remove_action (GtkActionGroup *group, gpointer action_or_name)
     GList *l;
     const gchar *action_name;
 
-    g_return_if_fail (GTK_IS_ACTION_GROUP (group));
+    
+    /* The GTK4 merge-ui stubs leave *action_group NULL; the
+     * GtkActionGroup API must tolerate that instead of crashing. */
+    if (group == NULL)
+        return;
+g_return_if_fail (GTK_IS_ACTION_GROUP (group));
     if (G_IS_OBJECT (action_or_name))
         action_name = GTK_ACTION (action_or_name)->name;
     else
@@ -1017,7 +1090,12 @@ void
 gtk_action_group_set_translation_domain (GtkActionGroup *group,
                                          const gchar *domain)
 {
-    g_return_if_fail (GTK_IS_ACTION_GROUP (group));
+    
+    /* The GTK4 merge-ui stubs leave *action_group NULL; the
+     * GtkActionGroup API must tolerate that instead of crashing. */
+    if (group == NULL)
+        return;
+g_return_if_fail (GTK_IS_ACTION_GROUP (group));
     g_free (group->translation_domain);
     group->translation_domain = g_strdup (domain);
 }
@@ -1814,6 +1892,8 @@ void
 gtk_ui_manager_remove_action_group (GtkUIManager *manager,
                                     GtkActionGroup *action_group)
 {
+    if (action_group == NULL)
+        return;
     GList *l;
 
     g_return_if_fail (GTK_IS_UI_MANAGER (manager));

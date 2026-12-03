@@ -897,6 +897,7 @@ caja_spatial_window_init (CajaSpatialWindow *window)
 {
     GtkWidget *arrow;
     GtkWidget *hbox, *vbox;
+    GtkWidget *statusbar_box;
     GtkActionGroup *action_group;
     GtkUIManager *ui_manager;
     GtkTargetList *targets;
@@ -908,10 +909,16 @@ caja_spatial_window_init (CajaSpatialWindow *window)
 
     win = CAJA_WINDOW (window);
 
+    /* GTK3's GtkStatusbar was a GtkBox and the location button was packed
+     * inside it; in GTK4 GtkStatusbar is a plain widget, so wrap both in a
+     * real box. */
+    statusbar_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_widget_set_hexpand (win->details->statusbar, TRUE);
+    gtk_box_append (GTK_BOX (statusbar_box), win->details->statusbar);
     gtk_grid_attach (GTK_GRID (win->details->grid),
-                     win->details->statusbar,
+                     statusbar_box,
                      0, 5, 1, 1);
+    gtk_widget_show (statusbar_box);
     gtk_widget_show (win->details->statusbar);
 
     pane = caja_window_pane_new (win);
@@ -974,12 +981,11 @@ caja_spatial_window_init (CajaSpatialWindow *window)
     g_signal_connect (window->details->location_button,
                       "clicked",
                       G_CALLBACK (location_button_clicked_callback), window);
-    gtk_box_pack_start (GTK_BOX (CAJA_WINDOW (window)->details->statusbar),
-                        window->details->location_button,
-                        FALSE, TRUE, 0);
-
-    gtk_box_reorder_child (GTK_BOX (CAJA_WINDOW (window)->details->statusbar),
-                           window->details->location_button, 0);
+    /* Button goes first (left of the statusbar), matching the GTK3
+     * layout where it was packed at position 0 inside the statusbar. */
+    gtk_box_prepend (GTK_BOX (statusbar_box),
+                     window->details->location_button);
+    gtk_widget_set_valign (window->details->location_button, GTK_ALIGN_CENTER);
 
     G_GNUC_BEGIN_IGNORE_DEPRECATIONS;
     action_group = gtk_action_group_new ("SpatialActions");

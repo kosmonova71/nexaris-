@@ -28,7 +28,18 @@ AM_CPPFLAGS = \
 	$(DISABLE_DEPRECATED_CFLAGS) \
 	$(NULL)
 
+if ENABLE_WAYLAND
+AM_CPPFLAGS += $(WAYLAND_CFLAGS)
+# gtk4-layer-shell interposes wayland-client symbols, so it must be
+# linked ahead of every library that can pull in libwayland-client
+# (gtk-4, the file-manager lib, ...). Keep it first in LDADD.
+WAYLAND_LDLIBS = $(WAYLAND_LIBS)
+else
+WAYLAND_LDLIBS =
+endif
+
 LDADD = \
+	$(WAYLAND_LDLIBS) \
 	$(top_builddir)/src/file-manager/libcaja-file-manager.la \
 	$(top_builddir)/libcaja-private/libcaja-private.la \
 	$(CORE_LIBS) \
@@ -39,12 +50,6 @@ LDADD = \
 
 if USE_LIBNOTIFY
 AM_CPPFLAGS += $(LIBNOTIFY_CFLAGS)
-endif
-
-if ENABLE_WAYLAND
-AM_CPPFLAGS += $(WAYLAND_CFLAGS)
-LDADD += \
-	$(WAYLAND_LIBS)
 endif
 
 dbus_freedesktop_built_sources =			\
