@@ -847,7 +847,7 @@ static TranslationEntry *
 find_translation_entry (GSettings *gsettings, const char *key)
 {
         guint i;
-        char *schema;
+        char *schema = NULL;
 
         g_object_get (gsettings, "schema", &schema, NULL);
 
