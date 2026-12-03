@@ -2045,3 +2045,110 @@ Still open: the ~10 GTK4 TODOs in `caja-icon-dnd.c`, the no-op
 DnD/binding-set stubs in `caja-gtk4-compat.h`, uncommitted
 mate-control-center changes, and the stale `stage/usr/local` duplicate
 tree (now last-resort only).
+
+## Workspace audit (2026-12-04, second pass)
+
+Full re-audit of all 11 `install.sh` components: git trees clean,
+`meson compile` no-op-clean on all 8 Meson projects, in-tree autotools
+`make` clean for caja + libmatekbd. Findings and fixes:
+
+- **Stale `stage/usr/lib64/pkgconfig/mate-desktop-2.0.pc` (real bug,
+  fixed)**: the staged .pc had `prefix=/usr` (left over from an
+  earlier `/usr`-prefix install), so `pkg-config --cflags
+  mate-desktop-2.0` emitted `-I/usr/include/mate-desktop-2.0`, which
+  does not exist. This broke the supported `./install.sh` autotools
+  path for **mate-settings-daemon-master** (`main.c` fatal error:
+  `libmate-desktop/mate-gsettings.h: No such file or directory`) and
+  would break any fresh autotools consumer of staged libs. Fixed by
+  `meson install -C mate-desktop-master/builddir_installer`, which
+  regenerated the .pc with `prefix=$PWD/stage/usr`. Verified: msd's
+  `./autogen.sh && make && make install` now completes clean via
+  `install.sh --only mate-settings-daemon-master`.
+- **Stale staged binaries refreshed**: `stage/usr` predated the latest
+  builds for mate-panel, mate-session-manager, mate-control-center,
+  mate-settings-daemon, and libmatekbdui. Reinstalled all five from
+  their build dirs; every staged binary/lib now postdates its build
+  output. Notably the previously staged msd binary predated the
+  Nov 29–30 Wayland port changes — the running session would not have
+  had them.
+- **msd `builddir/` is a broken ad-hoc autotools dir**: reconfigured
+  Dec 3 but never rebuilt; `make` there fails on the .pc issue above
+  even with `mate-env.sh` sourced. Not used by `install.sh` (which
+  builds in-tree); safe to delete.
+- **msd is now deprecation-clean**: the wlrandr rollback-confirmation
+  dialog's deprecated GTK4 dialog calls (`gtk_message_dialog_new`,
+  `gtk_dialog_add_button`, `gtk_dialog_set_default_response`,
+  `gtk_dialog_get_content_area`, `gtk_dialog_response`) are wrapped in
+  `G_GNUC_BEGIN/END_IGNORE_DEPRECATIONS` (matching the libmateweather
+  precedent) and the no-op `gtk_widget_show` on the countdown label was
+  removed; the dead `delayed_toggle_bg_draw` in xsettings was deleted.
+  `make` rebuilds `libwlrandr` and `libxsettings` with zero warnings,
+  matching panel and mate-desktop.
+- **Doc staleness**: the "uncommitted mate-control-center changes" open
+  item is resolved — matecc repo is clean at `51ba655` (4 commits ahead
+  of upstream `origin/master`, 3 behind; the GTK4 work is local-only,
+  unpushed). libwnck-gtk4 and mate-menus are each 1 commit ahead,
+  also unpushed.
+- **Tracked build artifacts**: `libmatekbd-gtk4` has ~86 compiled
+  `.o`/`.libs`/`.deps` files committed to git (autotools in-tree
+  outputs). They get dirtied by any local `make`; consider
+  `git rm -r --cached` + gitignore, or leave as-is knowingly.
+- **Still present (known)**: `stage/usr/local` duplicate tree,
+  stale `stage/usr/bin/marco` + `bin/mate-wm` + `libmarco-private.pc`
+  (component removed, cannot rebuild), `.root-owned` builddir
+  leftovers in libmateweather/libwnck/mate-desktop, ~10 GTK4 TODOs in
+  `caja-icon-dnd.c` (XDS direct-save, drag-icon, drop-finish paths),
+  no-op DnD/binding-set/`GtkStatusIcon` stubs in
+  `caja-gtk4-compat.h` (tray icon will not appear), `mate-rr` RandR
+  unported, libmateweather per-locale `Locations.<lang>.xml` not
+  generated, mate-terminal known regressions (geometry hints, window
+  move restore, icon-from-file).
+
+Not re-verified this pass: runtime Wayfire session boot and `meson
+test` suites (display-dependent; last verified states are recorded
+above).
+
+## GTK3 dependency removal pass (2026-12-04, this pass)
+
+Removed the remaining GTK3 build/runtime dependencies across the
+workspace; nothing in `stage/` links `libgtk-3` anymore (verified via
+`readelf -d` NEEDED scan of every staged binary and library).
+
+- **libmateweather-gtk4**: `mateweather.pc` / `mateweather-uninstalled.pc`
+  `Requires:` changed `gtk+-3.0` -> `gtk4` (the library already built
+  against gtk4; the .pc was stale). Reinstalled; staged .pc now correct.
+- **mate-desktop-master**: `configure.ac` `GTK_REQUIRED` 3.22.0 -> 4.0.0
+  (it was already checking `gtk4`).
+- **mate-submodules (caja + mate-terminal subproject)**: stale GTK3
+  `configure.ac`/`meson.build` metadata (`gtk+-3.0`, `GTK_REQUIRED
+  3.22.0`) updated to gtk4. These files are not used by the parent
+  builds (caja is autotools-only and feeds `LIBEGG_CFLAGS=gtk4`;
+  mate-terminal uses the meson subproject, whose meson.build was
+  already gtk4).
+- **mate-control-center-master**: the autotools build was the last
+  GTK3 build system left (`gtk+-3.0`, `libcanberra-gtk3`,
+  `libmarco-private` — marco is gone, so it could not build anyway).
+  Removed `configure.ac`, `autogen.sh`, all `Makefile.am`, `git.mk`,
+  `gla11y.mk`, `makepot`, `its/`; meson is now the only build system.
+  CI workflows already guard autotools with `if [ -f autogen.sh ]`.
+- **AppIndicator (GTK3-only) removed**: dropped the `libappindicator`
+  meson option and `appindicator3-0.1`/`ayatana-appindicator3-0.1`
+  deps from mate-control-center (only used by unbuilt typing-break),
+  excised the appindicator code from `typing-break/drwright.c`,
+  removed the dead `--enable-appindicator`/`ayatana-appindicator3`
+  check from mate-settings-daemon's `configure.ac` (no source used
+  `HAVE_APP_INDICATOR`), and dropped
+  `libayatana-appindicator-gtk3-devel` + `libmatekbd-devel` (system
+  GTK3 libmatekbdui) from `install.sh`'s dnf package list. The staged
+  GTK4 `libmatekbdui` from `libmatekbd-gtk4` is used instead.
+- **Kept intentionally**: `gtk-3.0` *data paths* for theme/bookmark
+  compatibility (`~/.config/gtk-3.0/bookmarks`, theme `gtk-3.0/` dirs
+  in mate-theme-info), the `GTK_ENGINE_DIR` define (GTK2/GTK3 theme
+  engine detection in the appearance capplet), and the
+  `*-gtk4-compat.h` shims (they *are* the GTK4 port, not a GTK3 dep).
+  typing-break/font-viewer and the unwired capplet dirs remain
+  unported GTK3-era source but are not built by meson.
+- **Verified**: `./install.sh --prefix=$PWD/stage/usr --only
+  libmateweather-gtk4 --only mate-control-center-master` builds clean
+  (m-c-c required wiping `builddir_installer` — its cached
+  `cmd_line.txt` still had the removed `libappindicator` option).

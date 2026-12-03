@@ -219,10 +219,9 @@ meson_options() {
         mate-control-center-master)
             # Matches the verified builddir_gtk4 configuration: the
             # wayland option gates mate-wayland-protocols (not installed),
-            # accountsservice/libappindicator are optional extras.
+            # accountsservice is an optional extra.
             options+=(
                 -Daccountsservice=disabled
-                -Dlibappindicator=disabled
                 -Dwayland=disabled
             )
             ;;
@@ -331,11 +330,9 @@ packages=(
     gtk4-devel
     iso-codes-devel
     itstool
-    libayatana-appindicator-gtk3-devel
     libSM-devel
     libcanberra-devel
     libexif-devel
-    libmatekbd-devel
     libmatemixer-devel
     libnotify-devel
     libsecret-devel
