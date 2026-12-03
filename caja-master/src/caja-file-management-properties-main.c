@@ -54,6 +54,11 @@ main (int argc, char *argv[])
 
     gtk_init (&argc, &argv);
 
+    /* The autorun combo boxes use "texture" cell-renderer attributes
+     * backed by cairo surfaces; the transform is otherwise only
+     * registered by the main caja application. */
+    caja_compat_register_surface_texture_transform ();
+
     caja_global_preferences_init ();
 
     caja_module_setup ();

@@ -43,8 +43,8 @@
 static GSimpleAsyncResult *display_location_res = NULL;
 
 static void
-main_dialog_destroyed (GtkWidget *widget,
-                       gpointer   user_data)
+main_dialog_destroyed (gpointer data,
+                       GObject  *where_the_object_was)
 {
     /* this only happens when user clicks "cancel"
      * on the main dialog or when we are all done.
@@ -135,14 +135,16 @@ main (int argc, char *argv[])
 
     g_option_context_free (context);
 
+    gtk_init (&argc, &argv);
+
     caja_global_preferences_init ();
 
     gtk_window_set_default_icon_name (CAJA_ICON_FOLDER);
 
     dialog = caja_connect_server_dialog_new (NULL);
 
-    g_signal_connect (dialog, "destroy",
-                      G_CALLBACK (main_dialog_destroyed), NULL);
+    g_object_weak_ref (G_OBJECT (dialog),
+                       main_dialog_destroyed, NULL);
 
     gtk_widget_show (dialog);
 

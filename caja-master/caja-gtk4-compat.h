@@ -19,6 +19,14 @@
 #include <cairo-gobject.h>
 #include <stdarg.h>
 
+/* Caja is built without X11 support.  GTK4 defines GDK_WINDOWING_X11
+ * when it has the X11 backend; undef it here so none of the
+ * #ifdef GDK_WINDOWING_X11 code paths compile and caja never
+ * references any libX11 symbol. */
+#ifdef GDK_WINDOWING_X11
+#undef GDK_WINDOWING_X11
+#endif
+
 G_BEGIN_DECLS
 
 /* ------------------------------------------------------------------ */
@@ -2775,15 +2783,6 @@ caja_compat_grab_remove (GtkWidget *widget)
     (void) widget;
 }
 #define gtk_grab_remove caja_compat_grab_remove
-
-static inline void
-caja_compat_main_quit (void)
-{
-    /* TODO: GTK4 apps use GApplication; gtk_main() is gone. */
-}
-#define gtk_main_quit caja_compat_main_quit
-
-#define gtk_main() ((void) 0)
 
 /* gtk_init()/gtk_init_check() lost their argc/argv parameters in GTK4
  * (handled by GtkApplication/g_application). */

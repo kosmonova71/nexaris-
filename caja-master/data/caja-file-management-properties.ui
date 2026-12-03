@@ -1,43 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated with glade 3.38.2 -->
+<?xml version='1.0' encoding='UTF-8'?>
 <interface>
-  <requires lib="gtk+" version="3.22"/>
+  <requires lib="gtk+" version="4.0" />
   <object class="GtkListStore" id="extension_store">
     <columns>
-      <!-- column-name ext-state -->
-      <column type="gboolean"/>
-      <!-- column-name ext-icon -->
-      <column type="gpointer"/>
-      <!-- column-name ext-info -->
-      <column type="gchararray"/>
-      <!-- column-name ext-struct -->
-      <column type="gpointer"/>
+      <column type="gboolean" />
+      <column type="gpointer" />
+      <column type="gchararray" />
+      <column type="gpointer" />
     </columns>
-  </object>
-  <object class="GtkImage" id="image1">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="icon-name">help-about</property>
-  </object>
-  <object class="GtkImage" id="image2">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="icon-name">preferences-desktop</property>
-  </object>
-  <object class="GtkImage" id="image3">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="icon-name">help-browser</property>
-  </object>
-  <object class="GtkImage" id="image4">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="icon-name">window-close</property>
   </object>
   <object class="GtkListStore" id="model1">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -53,8 +27,7 @@
   </object>
   <object class="GtkListStore" id="model10">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -70,8 +43,7 @@
   </object>
   <object class="GtkListStore" id="model11">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -96,8 +68,7 @@
   </object>
   <object class="GtkListStore" id="model2">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -137,8 +108,7 @@
   </object>
   <object class="GtkListStore" id="model3">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -166,8 +136,7 @@
   </object>
   <object class="GtkListStore" id="model4">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -195,8 +164,7 @@
   </object>
   <object class="GtkListStore" id="model5">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -224,8 +192,7 @@
   </object>
   <object class="GtkListStore" id="model6">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -241,8 +208,7 @@
   </object>
   <object class="GtkListStore" id="model7">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -258,8 +224,7 @@
   </object>
   <object class="GtkListStore" id="model8">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -296,8 +261,7 @@
   </object>
   <object class="GtkListStore" id="model9">
     <columns>
-      <!-- column-name gchararray -->
-      <column type="gchararray"/>
+      <column type="gchararray" />
     </columns>
     <data>
       <row>
@@ -314,65 +278,19 @@
   <object class="GtkDialog" id="file_management_dialog">
     <property name="can-focus">False</property>
     <property name="title" translatable="yes">File Management Preferences</property>
-    <property name="window-position">center</property>
     <property name="default-width">400</property>
     <property name="default-height">400</property>
-    <property name="type-hint">dialog</property>
-    <child internal-child="vbox">
+    <child>
       <object class="GtkBox" id="dialog-vbox1">
         <property name="visible">True</property>
         <property name="can-focus">False</property>
         <property name="orientation">vertical</property>
         <property name="spacing">2</property>
-        <child internal-child="action_area">
-          <object class="GtkButtonBox" id="dialog-action_area1">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
-            <property name="layout-style">end</property>
-            <child>
-              <object class="GtkButton" id="helpbutton1">
-                <property name="label" translatable="yes">_Help</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="can-default">True</property>
-                <property name="receives-default">False</property>
-                <property name="image">image3</property>
-                <property name="use-underline">True</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">False</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkButton" id="closebutton1">
-                <property name="label" translatable="yes">_Close</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="can-default">True</property>
-                <property name="receives-default">False</property>
-                <property name="image">image4</property>
-                <property name="use-underline">True</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">False</property>
-                <property name="position">1</property>
-              </packing>
-            </child>
-          </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="pack-type">end</property>
-            <property name="position">0</property>
-          </packing>
-        </child>
         <child>
           <object class="GtkNotebook" id="notebook1">
             <property name="visible">True</property>
             <property name="can-focus">True</property>
+            <property name="vexpand">True</property>
             <child>
               <object class="GtkBox" id="vbox1">
                 <property name="visible">True</property>
@@ -391,13 +309,8 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Default View&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="vbox14">
@@ -416,15 +329,9 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                                 <property name="label" translatable="yes">View _new folders using:</property>
-                                <property name="use-underline">True</property>
                                 <property name="mnemonic-widget">default_view_combobox</property>
-                                <property name="xalign">0</property>
+                                <property name="halign">start</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBox" id="default_view_combobox">
@@ -432,24 +339,14 @@
                                 <property name="can-focus">False</property>
                                 <property name="model">model1</property>
                                 <child>
-                                  <object class="GtkCellRendererText" id="renderer1"/>
+                                  <object class="GtkCellRendererText" id="renderer1" />
                                   <attributes>
                                     <attribute name="text">0</attribute>
                                   </attributes>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="hbox11">
@@ -461,15 +358,9 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                                 <property name="label" translatable="yes">_Arrange items:</property>
-                                <property name="use-underline">True</property>
                                 <property name="mnemonic-widget">sort_order_combobox</property>
-                                <property name="xalign">0</property>
+                                <property name="halign">start</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBox" id="sort_order_combobox">
@@ -477,86 +368,42 @@
                                 <property name="can-focus">False</property>
                                 <property name="model">model2</property>
                                 <child>
-                                  <object class="GtkCellRendererText" id="renderer2"/>
+                                  <object class="GtkCellRendererText" id="renderer2" />
                                   <attributes>
                                     <attribute name="text">0</attribute>
                                   </attributes>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="sort_folders_first_checkbutton">
                             <property name="label" translatable="yes">Sort _folders before files</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">2</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="hidden_files_checkbutton">
                             <property name="label" translatable="yes">Show hidden files</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">3</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="backup_files_checkbutton">
                             <property name="label" translatable="yes">Show backup files</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">4</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkFrame">
@@ -564,8 +411,6 @@
                     <property name="can-focus">False</property>
                     <property name="hexpand">True</property>
                     <property name="vexpand">True</property>
-                    <property name="label-xalign">0</property>
-                    <property name="shadow-type">none</property>
                     <child>
                       <object class="GtkNotebook" id="view_defaults_notebook">
                         <property name="visible">True</property>
@@ -588,15 +433,9 @@
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">Default _zoom level:</property>
-                                    <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">icon_view_zoom_combobox</property>
-                                    <property name="xalign">0</property>
+                                    <property name="halign">start</property>
                                   </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">0</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkComboBox" id="icon_view_zoom_combobox">
@@ -604,72 +443,38 @@
                                     <property name="can-focus">False</property>
                                     <property name="model">model3</property>
                                     <child>
-                                      <object class="GtkCellRendererText" id="renderer3"/>
+                                      <object class="GtkCellRendererText" id="renderer3" />
                                       <attributes>
                                         <attribute name="text">0</attribute>
                                       </attributes>
                                     </child>
                                   </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">True</property>
-                                    <property name="position">1</property>
-                                  </packing>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkCheckButton" id="compact_layout_checkbutton">
                                 <property name="label" translatable="yes">_Use compact layout</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
                                 <property name="halign">start</property>
-                                <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkCheckButton" id="labels_beside_icons_checkbutton">
                                 <property name="label" translatable="yes">_Text beside icons</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
                                 <property name="halign">start</property>
-                                <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">2</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkCheckButton" id="display_git_branch_checkbutton">
                                 <property name="label" translatable="yes">_Display git branch</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
                                 <property name="halign">start</property>
-                                <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">3</property>
-                              </packing>
                             </child>
                           </object>
                         </child>
@@ -679,9 +484,6 @@
                             <property name="can-focus">False</property>
                             <property name="label" translatable="yes">Icon View</property>
                           </object>
-                          <packing>
-                            <property name="tab-fill">False</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="vbox42">
@@ -699,15 +501,9 @@
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">_Default zoom level:</property>
-                                    <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">compact_view_zoom_combobox</property>
-                                    <property name="xalign">0</property>
+                                    <property name="halign">start</property>
                                   </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">0</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkComboBox" id="compact_view_zoom_combobox">
@@ -715,45 +511,24 @@
                                     <property name="can-focus">False</property>
                                     <property name="model">model4</property>
                                     <child>
-                                      <object class="GtkCellRendererText" id="renderer4"/>
+                                      <object class="GtkCellRendererText" id="renderer4" />
                                       <attributes>
                                         <attribute name="text">0</attribute>
                                       </attributes>
                                     </child>
                                   </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">True</property>
-                                    <property name="position">1</property>
-                                  </packing>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkCheckButton" id="all_columns_same_width_checkbutton">
                                 <property name="label" translatable="yes">A_ll columns have the same width</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
                                 <property name="halign">start</property>
-                                <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                         <child type="tab">
                           <object class="GtkLabel">
@@ -761,10 +536,6 @@
                             <property name="can-focus">False</property>
                             <property name="label" translatable="yes">Compact View</property>
                           </object>
-                          <packing>
-                            <property name="position">1</property>
-                            <property name="tab-fill">False</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="vbox15">
@@ -782,15 +553,9 @@
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">D_efault zoom level:</property>
-                                    <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">list_view_zoom_combobox</property>
-                                    <property name="xalign">0</property>
+                                    <property name="halign">start</property>
                                   </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">0</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkComboBox" id="list_view_zoom_combobox">
@@ -798,45 +563,24 @@
                                     <property name="can-focus">False</property>
                                     <property name="model">model5</property>
                                     <child>
-                                      <object class="GtkCellRendererText" id="renderer5"/>
+                                      <object class="GtkCellRendererText" id="renderer5" />
                                       <attributes>
                                         <attribute name="text">0</attribute>
                                       </attributes>
                                     </child>
                                   </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">True</property>
-                                    <property name="position">1</property>
-                                  </packing>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkCheckButton" id="show_icons_in_list_view">
                                 <property name="label" translatable="yes">_Show icons</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
                                 <property name="halign">start</property>
-                                <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="position">2</property>
-                          </packing>
                         </child>
                         <child type="tab">
                           <object class="GtkLabel">
@@ -844,10 +588,6 @@
                             <property name="can-focus">False</property>
                             <property name="label" translatable="yes">List View</property>
                           </object>
-                          <packing>
-                            <property name="position">2</property>
-                            <property name="tab-fill">False</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="vbox25">
@@ -860,21 +600,10 @@
                                 <property name="label" translatable="yes">Show _only folders</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
                                 <property name="halign">start</property>
-                                <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="position">3</property>
-                          </packing>
                         </child>
                         <child type="tab">
                           <object class="GtkLabel">
@@ -882,10 +611,6 @@
                             <property name="can-focus">False</property>
                             <property name="label" translatable="yes">Tree View</property>
                           </object>
-                          <packing>
-                            <property name="position">3</property>
-                            <property name="tab-fill">False</property>
-                          </packing>
                         </child>
                       </object>
                     </child>
@@ -895,17 +620,9 @@
                         <property name="can-focus">False</property>
                         <property name="margin-bottom">6</property>
                         <property name="label" translatable="yes">Defaults</property>
-                        <attributes>
-                          <attribute name="weight" value="bold"/>
-                        </attributes>
                       </object>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">1</property>
-                  </packing>
                 </child>
               </object>
             </child>
@@ -915,9 +632,6 @@
                 <property name="can-focus">False</property>
                 <property name="label" translatable="yes">Views</property>
               </object>
-              <packing>
-                <property name="tab-fill">False</property>
-              </packing>
             </child>
             <child>
               <object class="GtkBox" id="vbox5">
@@ -937,13 +651,8 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Behavior&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="vbox17">
@@ -952,68 +661,33 @@
                         <property name="margin-start">12</property>
                         <property name="orientation">vertical</property>
                         <child>
-                          <object class="GtkRadioButton" id="single_click_radiobutton">
+                          <object class="GtkCheckButton" id="single_click_radiobutton">
                             <property name="label" translatable="yes">_Single click to open items</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                         <child>
-                          <object class="GtkRadioButton" id="double_click_radiobutton">
+                          <object class="GtkCheckButton" id="double_click_radiobutton">
                             <property name="label" translatable="yes">_Double click to open items</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                             <property name="group">single_click_radiobutton</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="padding">6</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="always_use_browser_checkbutton">
                             <property name="label" translatable="yes">Open each _folder in its own window</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">2</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkBox" id="vbox7">
@@ -1027,13 +701,8 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Executable Text Files&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="vbox18">
@@ -1043,68 +712,34 @@
                         <property name="orientation">vertical</property>
                         <property name="spacing">6</property>
                         <child>
-                          <object class="GtkRadioButton" id="scripts_execute_radiobutton">
+                          <object class="GtkCheckButton" id="scripts_execute_radiobutton">
                             <property name="label" translatable="yes">_Run executable text files when they are opened</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                         <child>
-                          <object class="GtkRadioButton" id="scripts_view_radiobutton">
+                          <object class="GtkCheckButton" id="scripts_view_radiobutton">
                             <property name="label" translatable="yes">_View executable text files when they are opened</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                             <property name="group">scripts_execute_radiobutton</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                         <child>
-                          <object class="GtkRadioButton" id="scripts_confirm_radiobutton">
+                          <object class="GtkCheckButton" id="scripts_confirm_radiobutton">
                             <property name="label" translatable="yes">_Ask each time</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                             <property name="group">scripts_execute_radiobutton</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">2</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">1</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkBox" id="vbox8">
@@ -1118,13 +753,8 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Trash&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="vbox19">
@@ -1138,67 +768,30 @@
                             <property name="label" translatable="yes">Ask before _emptying the Trash or deleting files</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="trash_confirm_trash_checkbutton">
                             <property name="label" translatable="yes">Ask before moving files to the _Trash</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkCheckButton" id="trash_delete_checkbutton">
                             <property name="label" translatable="yes">I_nclude a Delete command that bypasses Trash</property>
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
                             <property name="halign">start</property>
-                            <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">2</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">2</property>
-                  </packing>
                 </child>
               </object>
-              <packing>
-                <property name="position">1</property>
-              </packing>
             </child>
             <child type="tab">
               <object class="GtkLabel" id="label2">
@@ -1206,10 +799,6 @@
                 <property name="can-focus">False</property>
                 <property name="label" translatable="yes">Behavior</property>
               </object>
-              <packing>
-                <property name="position">1</property>
-                <property name="tab-fill">False</property>
-              </packing>
             </child>
             <child>
               <object class="GtkBox" id="vbox26">
@@ -1229,13 +818,8 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Icon Captions&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="vbox28">
@@ -1250,13 +834,8 @@
                             <property name="can-focus">False</property>
                             <property name="label" translatable="yes">Choose the order of information to appear beneath icon names. More information will appear when zooming in closer.</property>
                             <property name="wrap">True</property>
-                            <property name="xalign">0</property>
+                            <property name="halign">start</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="hbox28">
@@ -1267,29 +846,14 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBoxText" id="captions_0_combobox">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="hbox29">
@@ -1299,31 +863,15 @@
                               <object class="GtkLabel" id="captions_label_1">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="use-underline">True</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBoxText" id="captions_1_combobox">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">2</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="hbox30">
@@ -1334,43 +882,18 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBoxText" id="captions_2_combobox">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">3</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkBox" id="vbox31">
@@ -1384,13 +907,8 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Date&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="hbox33">
@@ -1403,39 +921,18 @@
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="label" translatable="yes">_Format:</property>
-                            <property name="use-underline">True</property>
                             <property name="mnemonic-widget">date_format_combobox</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkComboBoxText" id="date_format_combobox">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">1</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkBox" id="vbox32">
@@ -1449,42 +946,21 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Size&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkCheckButton" id="use_iec_units">
                         <property name="label" translatable="yes">_Show file sizes with IEC units</property>
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
-                        <property name="receives-default">False</property>
                         <property name="halign">start</property>
                         <property name="margin-start">12</property>
-                        <property name="use-underline">True</property>
-                        <property name="draw-indicator">True</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">2</property>
-                  </packing>
                 </child>
               </object>
-              <packing>
-                <property name="position">2</property>
-              </packing>
             </child>
             <child type="tab">
               <object class="GtkLabel" id="label24">
@@ -1492,10 +968,6 @@
                 <property name="can-focus">False</property>
                 <property name="label" translatable="yes">Display</property>
               </object>
-              <packing>
-                <property name="position">2</property>
-                <property name="tab-fill">False</property>
-              </packing>
             </child>
             <child>
               <object class="GtkBox" id="vbox29">
@@ -1509,19 +981,15 @@
                     <property name="can-focus">False</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">6</property>
+                    <property name="vexpand">True</property>
                     <child>
                       <object class="GtkLabel" id="label31">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;List Columns&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="list_columns_vbox">
@@ -1529,41 +997,24 @@
                         <property name="can-focus">False</property>
                         <property name="orientation">vertical</property>
                         <property name="spacing">6</property>
+                        <property name="vexpand">True</property>
                         <child>
                           <object class="GtkLabel" id="label33">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="label" translatable="yes">Choose the order of information to appear in the list view.</property>
                             <property name="wrap">True</property>
-                            <property name="xalign">0</property>
+                            <property name="halign">start</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                         <child>
-                          <placeholder/>
+                          <placeholder />
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">True</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">True</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
                 </child>
               </object>
-              <packing>
-                <property name="position">3</property>
-              </packing>
             </child>
             <child type="tab">
               <object class="GtkLabel" id="label30">
@@ -1571,10 +1022,6 @@
                 <property name="can-focus">False</property>
                 <property name="label" translatable="yes">List Columns</property>
               </object>
-              <packing>
-                <property name="position">3</property>
-                <property name="tab-fill">False</property>
-              </packing>
             </child>
             <child>
               <object class="GtkBox" id="vbox9">
@@ -1594,13 +1041,8 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Text Files&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="vbox20">
@@ -1619,15 +1061,9 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                                 <property name="label" translatable="yes">Show te_xt in icons:</property>
-                                <property name="use-underline">True</property>
                                 <property name="mnemonic-widget">preview_text_combobox</property>
-                                <property name="xalign">0</property>
+                                <property name="halign">start</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBox" id="preview_text_combobox">
@@ -1635,38 +1071,18 @@
                                 <property name="can-focus">False</property>
                                 <property name="model">model6</property>
                                 <child>
-                                  <object class="GtkCellRendererText" id="renderer6"/>
+                                  <object class="GtkCellRendererText" id="renderer6" />
                                   <attributes>
                                     <attribute name="text">0</attribute>
                                   </attributes>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkBox" id="vbox11">
@@ -1680,13 +1096,8 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Other Previewable Files&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="vbox21">
@@ -1705,15 +1116,9 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                                 <property name="label" translatable="yes">Show _thumbnails:</property>
-                                <property name="use-underline">True</property>
                                 <property name="mnemonic-widget">preview_image_combobox</property>
-                                <property name="xalign">0</property>
+                                <property name="halign">start</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBox" id="preview_image_combobox">
@@ -1721,24 +1126,14 @@
                                 <property name="can-focus">False</property>
                                 <property name="model">model7</property>
                                 <child>
-                                  <object class="GtkCellRendererText" id="renderer7"/>
+                                  <object class="GtkCellRendererText" id="renderer7" />
                                   <attributes>
                                     <attribute name="text">0</attribute>
                                   </attributes>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="hbox21">
@@ -1750,15 +1145,9 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                                 <property name="label" translatable="yes">_Only for files smaller than:</property>
-                                <property name="use-underline">True</property>
                                 <property name="mnemonic-widget">preview_image_size_combobox</property>
-                                <property name="xalign">0</property>
+                                <property name="halign">start</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBox" id="preview_image_size_combobox">
@@ -1766,24 +1155,14 @@
                                 <property name="can-focus">False</property>
                                 <property name="model">model8</property>
                                 <child>
-                                  <object class="GtkCellRendererText" id="renderer8"/>
+                                  <object class="GtkCellRendererText" id="renderer8" />
                                   <attributes>
                                     <attribute name="text">0</attribute>
                                   </attributes>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="hbox_thumbnail_directory_limit">
@@ -1795,15 +1174,9 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                                 <property name="label" translatable="yes">Only in _folders with fewer than:</property>
-                                <property name="use-underline">True</property>
                                 <property name="mnemonic-widget">preview_image_directory_limit_combobox</property>
-                                <property name="xalign">0</property>
+                                <property name="halign">start</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBox" id="preview_image_directory_limit_combobox">
@@ -1811,38 +1184,18 @@
                                 <property name="can-focus">False</property>
                                 <property name="model">model11</property>
                                 <child>
-                                  <object class="GtkCellRendererText" id="renderer11"/>
+                                  <object class="GtkCellRendererText" id="renderer11" />
                                   <attributes>
                                     <attribute name="text">0</attribute>
                                   </attributes>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">2</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">1</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkBox" id="vbox12">
@@ -1856,13 +1209,8 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Sound Files&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="vbox22">
@@ -1881,15 +1229,9 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                                 <property name="label" translatable="yes">Preview _sound files:</property>
-                                <property name="use-underline">True</property>
                                 <property name="mnemonic-widget">preview_sound_combobox</property>
-                                <property name="xalign">0</property>
+                                <property name="halign">start</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBox" id="preview_sound_combobox">
@@ -1897,38 +1239,18 @@
                                 <property name="can-focus">False</property>
                                 <property name="model">model9</property>
                                 <child>
-                                  <object class="GtkCellRendererText" id="renderer9"/>
+                                  <object class="GtkCellRendererText" id="renderer9" />
                                   <attributes>
                                     <attribute name="text">0</attribute>
                                   </attributes>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">2</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkBox" id="vbox13">
@@ -1942,13 +1264,8 @@
                         <property name="can-focus">False</property>
                         <property name="label" translatable="yes">&lt;b&gt;Folders&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
-                        <property name="xalign">0</property>
+                        <property name="halign">start</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="vbox23">
@@ -1967,15 +1284,9 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                                 <property name="label" translatable="yes">Count _number of items:</property>
-                                <property name="use-underline">True</property>
                                 <property name="mnemonic-widget">preview_folder_combobox</property>
-                                <property name="xalign">0</property>
+                                <property name="halign">start</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
                               <object class="GtkComboBox" id="preview_folder_combobox">
@@ -1983,43 +1294,20 @@
                                 <property name="can-focus">False</property>
                                 <property name="model">model10</property>
                                 <child>
-                                  <object class="GtkCellRendererText" id="renderer10"/>
+                                  <object class="GtkCellRendererText" id="renderer10" />
                                   <attributes>
                                     <attribute name="text">0</attribute>
                                   </attributes>
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">3</property>
-                  </packing>
                 </child>
               </object>
-              <packing>
-                <property name="position">4</property>
-              </packing>
             </child>
             <child type="tab">
               <object class="GtkLabel" id="label3">
@@ -2027,10 +1315,6 @@
                 <property name="can-focus">False</property>
                 <property name="label" translatable="yes">Preview</property>
               </object>
-              <packing>
-                <property name="position">4</property>
-                <property name="tab-fill">False</property>
-              </packing>
             </child>
             <child>
               <object class="GtkBox" id="vbox34">
@@ -2056,13 +1340,8 @@
                             <property name="can-focus">False</property>
                             <property name="label" translatable="yes">&lt;b&gt;Media Handling&lt;/b&gt;</property>
                             <property name="use-markup">True</property>
-                            <property name="xalign">0</property>
+                            <property name="halign">start</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="vbox52">
@@ -2078,16 +1357,10 @@
                                 <property name="label" translatable="yes">Choose what happens when inserting media or connecting devices to the system</property>
                                 <property name="use-markup">True</property>
                                 <property name="wrap">True</property>
-                                <property name="xalign">0</property>
+                                <property name="halign">start</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
-                              <!-- n-columns=3 n-rows=5 -->
                               <object class="GtkGrid">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
@@ -2098,14 +1371,9 @@
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">CD _Audio:</property>
-                                    <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">media_audio_cdda_combobox</property>
-                                    <property name="xalign">0</property>
+                                    <property name="halign">start</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">0</property>
-                                    <property name="top-attach">0</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkComboBox" id="media_audio_cdda_combobox">
@@ -2113,24 +1381,15 @@
                                     <property name="can-focus">False</property>
                                     <property name="hexpand">True</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">1</property>
-                                    <property name="top-attach">0</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkLabel" id="media_video_dvd_label">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">_DVD Video:</property>
-                                    <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">media_video_dvd_combobox</property>
-                                    <property name="xalign">0</property>
+                                    <property name="halign">start</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">0</property>
-                                    <property name="top-attach">1</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkComboBox" id="media_video_dvd_combobox">
@@ -2138,24 +1397,15 @@
                                     <property name="can-focus">False</property>
                                     <property name="hexpand">True</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">1</property>
-                                    <property name="top-attach">1</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkLabel" id="media_music_player_label">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">_Music Player:</property>
-                                    <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">media_music_player_combobox</property>
-                                    <property name="xalign">0</property>
+                                    <property name="halign">start</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">0</property>
-                                    <property name="top-attach">2</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkComboBox" id="media_music_player_combobox">
@@ -2163,24 +1413,15 @@
                                     <property name="can-focus">False</property>
                                     <property name="hexpand">True</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">1</property>
-                                    <property name="top-attach">2</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkLabel" id="media_dcf_label">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">_Photos:</property>
-                                    <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">media_dcf_combobox</property>
-                                    <property name="xalign">0</property>
+                                    <property name="halign">start</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">0</property>
-                                    <property name="top-attach">3</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkComboBox" id="media_dcf_combobox">
@@ -2188,24 +1429,15 @@
                                     <property name="can-focus">False</property>
                                     <property name="hexpand">True</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">1</property>
-                                    <property name="top-attach">3</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkLabel" id="media_software_label">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">_Software:</property>
-                                    <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">media_software_combobox</property>
-                                    <property name="xalign">0</property>
+                                    <property name="halign">start</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">0</property>
-                                    <property name="top-attach">4</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkComboBox" id="media_software_combobox">
@@ -2213,46 +1445,27 @@
                                     <property name="can-focus">False</property>
                                     <property name="hexpand">True</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">1</property>
-                                    <property name="top-attach">4</property>
-                                  </packing>
                                 </child>
                                 <child>
-                                  <placeholder/>
+                                  <placeholder />
                                 </child>
                                 <child>
-                                  <placeholder/>
+                                  <placeholder />
                                 </child>
                                 <child>
-                                  <placeholder/>
+                                  <placeholder />
                                 </child>
                                 <child>
-                                  <placeholder/>
+                                  <placeholder />
                                 </child>
                                 <child>
-                                  <placeholder/>
+                                  <placeholder />
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkBox" id="vbox50">
@@ -2266,13 +1479,8 @@
                             <property name="can-focus">False</property>
                             <property name="label" translatable="yes">&lt;b&gt;Other Media&lt;/b&gt;</property>
                             <property name="use-markup">True</property>
-                            <property name="xalign">0</property>
+                            <property name="halign">start</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">0</property>
-                          </packing>
                         </child>
                         <child>
                           <object class="GtkBox" id="vbox51">
@@ -2288,16 +1496,10 @@
                                 <property name="label" translatable="yes">Less common media formats can be configured here</property>
                                 <property name="use-markup">True</property>
                                 <property name="wrap">True</property>
-                                <property name="xalign">0</property>
+                                <property name="halign">start</property>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
                             </child>
                             <child>
-                              <!-- n-columns=3 n-rows=3 -->
                               <object class="GtkGrid">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
@@ -2308,28 +1510,18 @@
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">_Type:</property>
-                                    <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">media_other_type_combobox</property>
-                                    <property name="xalign">0</property>
+                                    <property name="halign">start</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">0</property>
-                                    <property name="top-attach">0</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkLabel" id="media_other_action_label">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">Acti_on:</property>
-                                    <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">media_other_action_combobox</property>
-                                    <property name="xalign">0</property>
+                                    <property name="halign">start</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">0</property>
-                                    <property name="top-attach">1</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkComboBox" id="media_other_type_combobox">
@@ -2337,10 +1529,6 @@
                                     <property name="can-focus">False</property>
                                     <property name="hexpand">True</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">1</property>
-                                    <property name="top-attach">0</property>
-                                  </packing>
                                 </child>
                                 <child>
                                   <object class="GtkComboBox" id="media_other_action_combobox">
@@ -2348,90 +1536,47 @@
                                     <property name="can-focus">False</property>
                                     <property name="hexpand">True</property>
                                   </object>
-                                  <packing>
-                                    <property name="left-attach">1</property>
-                                    <property name="top-attach">1</property>
-                                  </packing>
                                 </child>
                                 <child>
-                                  <placeholder/>
+                                  <placeholder />
                                 </child>
                                 <child>
-                                  <placeholder/>
+                                  <placeholder />
                                 </child>
                                 <child>
-                                  <placeholder/>
+                                  <placeholder />
                                 </child>
                                 <child>
-                                  <placeholder/>
+                                  <placeholder />
                                 </child>
                                 <child>
-                                  <placeholder/>
+                                  <placeholder />
                                 </child>
                               </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
                             </child>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">0</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkCheckButton" id="media_autorun_never_checkbutton">
                     <property name="label" translatable="yes">_Never prompt or start programs on media insertion</property>
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
-                    <property name="receives-default">False</property>
                     <property name="halign">start</property>
-                    <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">1</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkCheckButton" id="media_automount_open_checkbutton">
                     <property name="label" translatable="yes">B_rowse media when inserted</property>
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
-                    <property name="receives-default">False</property>
                     <property name="halign">start</property>
-                    <property name="use-underline">True</property>
-                    <property name="draw-indicator">True</property>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">2</property>
-                  </packing>
                 </child>
               </object>
-              <packing>
-                <property name="position">5</property>
-              </packing>
             </child>
             <child type="tab">
               <object class="GtkLabel" id="label38">
@@ -2439,10 +1584,6 @@
                 <property name="can-focus">False</property>
                 <property name="label" translatable="yes">Media</property>
               </object>
-              <packing>
-                <property name="position">5</property>
-                <property name="tab-fill">False</property>
-              </packing>
             </child>
             <child>
               <object class="GtkBox" id="extension_manager_box">
@@ -2456,20 +1597,14 @@
                     <property name="can-focus">False</property>
                     <property name="label" translatable="yes">&lt;b&gt;Available _Extensions:&lt;/b&gt;</property>
                     <property name="use-markup">True</property>
-                    <property name="use-underline">True</property>
-                    <property name="xalign">0</property>
+                    <property name="halign">start</property>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkScrolledWindow" id="scrolledwindow1">
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
-                    <property name="shadow-type">in</property>
+                    <property name="vexpand">True</property>
                     <child>
                       <object class="GtkTreeView" id="extension_view">
                         <property name="width-request">100</property>
@@ -2478,9 +1613,8 @@
                         <property name="can-focus">True</property>
                         <property name="model">extension_store</property>
                         <property name="headers-visible">False</property>
-                        <property name="rules-hint">True</property>
                         <child internal-child="selection">
-                          <object class="GtkTreeSelection"/>
+                          <object class="GtkTreeSelection" />
                         </child>
                         <child>
                           <object class="GtkTreeViewColumn" id="treeviewcolumn1">
@@ -2488,7 +1622,7 @@
                             <property name="title" translatable="yes">column</property>
                             <property name="clickable">True</property>
                             <child>
-                              <object class="GtkCellRendererToggle" id="extension_toggle"/>
+                              <object class="GtkCellRendererToggle" id="extension_toggle" />
                               <attributes>
                                 <attribute name="active">0</attribute>
                               </attributes>
@@ -2500,7 +1634,7 @@
                             <property name="resizable">True</property>
                             <property name="title" translatable="yes">Extension</property>
                             <child>
-                              <object class="GtkCellRendererPixbuf" id="cellrendererpixbuf1"/>
+                              <object class="GtkCellRendererPixbuf" id="cellrendererpixbuf1" />
                             </child>
                           </object>
                         </child>
@@ -2508,7 +1642,7 @@
                           <object class="GtkTreeViewColumn" id="treeviewcolumn3">
                             <property name="title" translatable="yes">column</property>
                             <child>
-                              <object class="GtkCellRendererText" id="cellrenderertext1"/>
+                              <object class="GtkCellRendererText" id="cellrenderertext1" />
                               <attributes>
                                 <attribute name="markup">2</attribute>
                               </attributes>
@@ -2518,33 +1652,21 @@
                       </object>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">True</property>
-                    <property name="fill">True</property>
-                    <property name="position">1</property>
-                  </packing>
                 </child>
                 <child>
-                  <object class="GtkButtonBox" id="hbuttonbox1">
+                  <object class="GtkBox" id="hbuttonbox1">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="spacing">8</property>
-                    <property name="layout-style">end</property>
+                    <property name="orientation">horizontal</property>
                     <child>
                       <object class="GtkButton" id="about_extension_button">
                         <property name="label" translatable="yes">_About Extension</property>
                         <property name="visible">True</property>
                         <property name="sensitive">False</property>
                         <property name="can-focus">True</property>
-                        <property name="receives-default">True</property>
-                        <property name="image">image1</property>
-                        <property name="use-underline">True</property>
+                        <property name="icon-name">help-about</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">0</property>
-                      </packing>
                     </child>
                     <child>
                       <object class="GtkButton" id="configure_extension_button">
@@ -2552,27 +1674,12 @@
                         <property name="visible">True</property>
                         <property name="sensitive">False</property>
                         <property name="can-focus">True</property>
-                        <property name="receives-default">True</property>
-                        <property name="image">image2</property>
-                        <property name="use-underline">True</property>
+                        <property name="icon-name">preferences-desktop</property>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">False</property>
-                        <property name="position">1</property>
-                      </packing>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">2</property>
-                  </packing>
                 </child>
               </object>
-              <packing>
-                <property name="position">6</property>
-              </packing>
             </child>
             <child type="tab">
               <object class="GtkLabel" id="label39">
@@ -2580,17 +1687,8 @@
                 <property name="can-focus">False</property>
                 <property name="label" translatable="yes">Extensions</property>
               </object>
-              <packing>
-                <property name="position">3</property>
-                <property name="tab-fill">False</property>
-              </packing>
             </child>
           </object>
-          <packing>
-            <property name="expand">True</property>
-            <property name="fill">True</property>
-            <property name="position">1</property>
-          </packing>
         </child>
       </object>
     </child>
@@ -2601,43 +1699,55 @@
   </object>
   <object class="GtkSizeGroup" id="caption_labels_sizegroup">
     <widgets>
-      <widget name="captions_label_0"/>
-      <widget name="captions_label_1"/>
-      <widget name="captions_label_2"/>
+      <widget name="captions_label_0" />
+      <widget name="captions_label_1" />
+      <widget name="captions_label_2" />
     </widgets>
   </object>
   <object class="GtkSizeGroup" id="media_labels_sizegroup">
     <widgets>
-      <widget name="media_audio_cdda_label"/>
-      <widget name="media_video_dvd_label"/>
-      <widget name="media_music_player_label"/>
-      <widget name="media_dcf_label"/>
-      <widget name="media_software_label"/>
-      <widget name="media_other_type_label"/>
-      <widget name="media_other_action_label"/>
+      <widget name="media_audio_cdda_label" />
+      <widget name="media_video_dvd_label" />
+      <widget name="media_music_player_label" />
+      <widget name="media_dcf_label" />
+      <widget name="media_software_label" />
+      <widget name="media_other_type_label" />
+      <widget name="media_other_action_label" />
     </widgets>
   </object>
   <object class="GtkSizeGroup" id="preview_labels_sizegroup">
     <widgets>
-      <widget name="preview_label_0"/>
-      <widget name="preview_label_1"/>
-      <widget name="preview_label_2"/>
-      <widget name="preview_label_directory_limit"/>
-      <widget name="preview_label_3"/>
-      <widget name="preview_label_4"/>
+      <widget name="preview_label_0" />
+      <widget name="preview_label_1" />
+      <widget name="preview_label_2" />
+      <widget name="preview_label_directory_limit" />
+      <widget name="preview_label_3" />
+      <widget name="preview_label_4" />
     </widgets>
   </object>
   <object class="GtkSizeGroup" id="view_defaults_labels_sizegroup">
     <widgets>
-      <widget name="views_label_4"/>
-      <widget name="views_label_3"/>
-      <widget name="views_label_2"/>
+      <widget name="views_label_4" />
+      <widget name="views_label_3" />
+      <widget name="views_label_2" />
     </widgets>
   </object>
   <object class="GtkSizeGroup" id="view_labels_sizegroup">
     <widgets>
-      <widget name="views_label_0"/>
-      <widget name="views_label_1"/>
+      <widget name="views_label_0" />
+      <widget name="views_label_1" />
     </widgets>
+  </object>
+  <object class="GtkButton" id="helpbutton1">
+    <property name="label" translatable="yes">_Help</property>
+    <property name="visible">True</property>
+    <property name="can-focus">True</property>
+    <property name="icon-name">help-browser</property>
+  </object>
+  <object class="GtkButton" id="closebutton1">
+    <property name="label" translatable="yes">_Close</property>
+    <property name="visible">True</property>
+    <property name="can-focus">True</property>
+    <property name="icon-name">window-close</property>
   </object>
 </interface>
