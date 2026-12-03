@@ -209,7 +209,21 @@ void
 wayland_panel_toplevel_update_exclusive_zone (PanelToplevel* toplevel,
                                               gint           exclusive_zone)
 {
-	gtk_layer_set_exclusive_zone (GTK_WINDOW (toplevel), exclusive_zone);
+	GtkWindow *window = GTK_WINDOW (toplevel);
+	guint anchored = 0;
+
+	/* The layer-shell protocol only defines an exclusive zone for
+	 * surfaces anchored to a single edge; requesting one on a
+	 * multi-edge (corner) surface is meaningless and makes compositors
+	 * such as wayfire log an error. */
+	for (int i = 0; i < GTK_LAYER_SHELL_EDGE_ENTRY_NUMBER; i++) {
+		if (gtk_layer_get_anchor (window, i))
+			anchored++;
+	}
+	if (anchored != 1)
+		exclusive_zone = 0;
+
+	gtk_layer_set_exclusive_zone (window, exclusive_zone);
 }
 
 
@@ -232,7 +246,8 @@ wayland_panel_toplevel_create_autohide_window (PanelToplevel *toplevel)
 	gtk_layer_init_for_window (window);
 	gtk_layer_set_layer (window, GTK_LAYER_SHELL_LAYER_TOP);
 	gtk_layer_set_namespace (window, "panel");
-	gtk_layer_set_exclusive_zone (window, -1);
+	/* input-only surface anchored to two edges: no exclusive zone */
+	gtk_layer_set_exclusive_zone (window, 0);
 	gtk_layer_set_keyboard_mode (window, GTK_LAYER_SHELL_KEYBOARD_MODE_NONE);
 
 	/* place it with the {left, top} corner margins, like the panel */

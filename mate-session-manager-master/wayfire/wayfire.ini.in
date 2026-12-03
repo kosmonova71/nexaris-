@@ -94,22 +94,41 @@ autostart_wf_shell = false
 # Start a terminal
 binding_terminal = <ctrl> <alt> KEY_T
 command_terminal = mate-terminal
+# Wayfire's command plugin groups bindings into four compounds
+# (regular/repeatable/always/release); every command_* key must have a
+# sibling binding in each compound or wayfire logs compound-option
+# errors. Empty values mean "no binding".
+always_binding_terminal =
+release_binding_terminal =
+repeatable_binding_terminal =
 
 # Start the MATE run dialog
 binding_launcher = <alt> KEY_F2
 command_launcher = mate-panel --run-dialog
+always_binding_launcher =
+release_binding_launcher =
+repeatable_binding_launcher =
 
 # Lock the screen
 binding_lock = <super> KEY_L
 command_lock = mate-screensaver-command --lock
+always_binding_lock =
+release_binding_lock =
+repeatable_binding_lock =
 
 # Log out
 binding_logout = <ctrl> <alt> KEY_DELETE
 command_logout = mate-session-quit --logout
+always_binding_logout =
+release_binding_logout =
+repeatable_binding_logout =
 
 # Take a screenshot
 binding_screenshot = KEY_PRINT
 command_screenshot = mate-screenshot
+always_binding_screenshot =
+release_binding_screenshot =
+repeatable_binding_screenshot =
 
 # Windows ----------------------------------------------------------------------
 

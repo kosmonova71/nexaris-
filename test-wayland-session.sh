@@ -77,6 +77,14 @@ echo "Press Ctrl-C to end. Logs: $TEST_HOME/wayfire.log"
 # wayfire's [autostart] session line runs `mate-session; killall wayfire`.
 # Run the compositor under a private session bus; everything it spawns
 # inherits the staged PATH/LD_LIBRARY_PATH above.
+# at-spi-bus-launcher is started explicitly because the private bus has
+# no systemd --user instance, so dbus activation of org.a11y.Bus fails
+# with "Failed to execute program org.a11y.Bus: Permission denied".
 # Not exec'd so the EXIT trap can clean up TEST_HOME afterwards.
-dbus-run-session -- wayfire -c "$XDG_CONFIG_HOME/mate/wayfire/wayfire.ini" \
+dbus-run-session -- bash -c '
+    for p in /usr/libexec/at-spi-bus-launcher /usr/lib/at-spi-bus-launcher; do
+        if [ -x "$p" ]; then "$p" & break; fi
+    done
+    exec wayfire -c "$1"
+' _ "$XDG_CONFIG_HOME/mate/wayfire/wayfire.ini" \
     >"$TEST_HOME/wayfire.log" 2>&1

@@ -2152,3 +2152,31 @@ workspace; nothing in `stage/` links `libgtk-3` anymore (verified via
   libmateweather-gtk4 --only mate-control-center-master` builds clean
   (m-c-c required wiping `builddir_installer` — its cached
   `cmd_line.txt` still had the removed `libappindicator` option).
+
+## Test-session log noise fixes (2026-12-04, this pass)
+
+- **wayfire.ini `[command]`**: every `command_*` key is seen by all four
+  command-plugin binding compounds (regular/repeatable/always/release);
+  missing `always_binding_*`/`release_binding_*`/`repeatable_binding_*`
+  siblings produced 15 `compound-option` errors at startup. Added empty
+  sibling keys for each command — verified they parse cleanly and emit
+  no bindings. Errors gone in the nested test session.
+- **mate-panel wayland-backend**: the panel requested a layer-shell
+  exclusive zone while anchored to two edges ({top,left} corner state)
+  and the autohide input window used `exclusive_zone = -1` on a
+  two-edge surface. wayfire only supports exclusive zones on
+  single-edge surfaces and logged an error per surface. The panel now
+  only requests a zone when exactly one edge is anchored (0 otherwise),
+  and the autohide window requests 0 — matching what wayfire already
+  effectively did. Errors gone.
+- **test-wayland-session.sh**: the private `dbus-run-session` bus has
+  no systemd --user, so dbus activation of `org.a11y.Bus` failed with
+  "Permission denied". The script now launches
+  `at-spi-bus-launcher` explicitly (distro-tolerant path lookup)
+  before wayfire; the a11y bus comes up cleanly.
+- **Remaining benign noise** (not fixable in-tree): `org.freedesktop.
+  systemd1` activation retries (the session service file is a
+  `Exec=/bin/false` stub; the real session bus has systemd --user),
+  `/usr/share/wayfire/metadata` WW (vendored wayfire's compiled-in
+  default dir; `WAYFIRE_PLUGIN_XML_PATH` still works), gvfs
+  fusermount, xkbcomp warnings, adaptive-sync/xwayland notices.
