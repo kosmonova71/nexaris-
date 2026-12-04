@@ -172,6 +172,10 @@ Notes:
 - Per-component build dirs are `<component>/builddir_installer`; several
   components also have ad-hoc dirs (`builddir_gtk4`, `builddir_test`, ...)
   from manual experiments — prefer `builddir_installer` for reproducibility.
+- Autotools components (caja, mate-settings-daemon, libmatekbd-gtk4):
+  bare `make check` fails for caja's `eel/check-eel` unless the staged
+  libs are on the linker path — run `source ./mate-env.sh` first, or go
+  through `install.sh` (it exports `LD_LIBRARY_PATH` for the prefix).
 
 ### Coverage
 

@@ -39,6 +39,40 @@
   builds and links; weather fetch + location/timezone widgets verified
   working (widgets still use GTK4's deprecated widget API — see below).
 
+## Known Wayland/X11 gaps (2026-12-05 audit)
+
+Functionality that is stubbed, X11-only, or missing under the
+Wayland-only target. None of these block the build; they are runtime
+feature gaps.
+
+- **mate-panel force-quit dialog**: `panel-force-quit-stub.c` is a
+  no-op — the X11 `GdkScreen`/`XInput2` implementation has no GTK4
+  equivalent, so unresponsive-app force-quit is unavailable on
+  Wayland.
+- **`_MATE_PANEL_ACTION`/`_GNOME_PANEL_ACTION` protocol**: disabled
+  (`panel-action-protocol.c`, `#if 0`) — GTK4 removed
+  `gdk_window_add_filter()`/`GdkXEvent`, so ClientMessage snooping on
+  the root window is gone. Keyboard shortcuts for menu/run/kill
+  dialogs do not work.
+- **libwnck-gtk4 is X11-only**: `libwnck/util.c` requires
+  `GDK_IS_X11_DISPLAY`; `screen.c`/`xutils.c` are raw Xlib. Nothing in
+  the current session links it on Wayland (wncklet uses the in-tree
+  `xfw-lite` shim instead), but any future consumer gets no window
+  list off X11.
+- **libmatekbd-gtk4 keyboard visuals are X11-only**: XKB event
+  handling and the status/indicator widgets use a private X
+  connection under `#ifdef GDK_WINDOWING_X11`; no Wayland backend.
+- **mate-control-center capplets**: only appearance, display,
+  keybindings, keyboard, mouse (+ common lib) are built; about-me,
+  accessibility, default-applications, network, system-info,
+  time-admin, windows, typing-break remain unported GTK3-era source.
+- **caja spatial windows**: geometry autosave and window-state
+  tracking TODOs (`configure_event`/`window_state_event` vfuncs were
+  removed in GTK4); DnD highlight uses a hardcoded color.
+- **xfw-lite IPC**: frame sizes are now capped at 16 MiB
+  (`XFW_IPC_MAX_FRAME`); `\uXXXX` escapes validate hex digits and
+  reject surrogates/out-of-range codepoints.
+
 ## Verified Build Status
 
 | Component | GTK4 build | Notes |
@@ -970,7 +1004,7 @@ test (present/map/close/re-present, activate callbacks) clean;
   `--check` mode (no display) and pre-existing session noise
   (systemd1/a11y activation).
 
-## mate-control-center — GTK4 port: 4 capplets build and run
+## mate-control-center — GTK4 port: 5 capplets build and run
 
 Upstream `mate-control-center` 1.29.1 (`mate-control-center-master/`,
 Meson, `builddir_gtk4`, prefix `stage/usr`). A ~5000-line
