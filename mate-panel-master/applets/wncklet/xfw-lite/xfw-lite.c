@@ -209,17 +209,30 @@ json_parse_string_raw (JsonParser *parser)
 			case 'u':
 			{
 				guint32 cp = 0;
+				gboolean ok = TRUE;
 				int i;
 
-				for (i = 0; i < 4 && parser->p < parser->end; i++)
+				for (i = 0; i < 4; i++)
 				{
-					char h = *parser->p++;
+					char h;
+
+					if (parser->p >= parser->end)
+					{
+						ok = FALSE;
+						break;
+					}
+					h = *parser->p++;
 					cp <<= 4;
 					if (h >= '0' && h <= '9')      cp |= (guint32) (h - '0');
 					else if (h >= 'a' && h <= 'f') cp |= (guint32) (h - 'a' + 10);
 					else if (h >= 'A' && h <= 'F') cp |= (guint32) (h - 'A' + 10);
+					else { ok = FALSE; break; }
 				}
-				json_append_utf8 (out, cp);
+				/* skip lone surrogates and out-of-range codepoints,
+				 * which would produce invalid UTF-8 */
+				if (ok && cp <= 0x10FFFF &&
+				    !(cp >= 0xD800 && cp <= 0xDFFF))
+					json_append_utf8 (out, cp);
 				break;
 			}
 			default:
@@ -497,6 +510,11 @@ json_arr_len (Json *arr)
 /* subscription channel.                                                 */
 /* ------------------------------------------------------------------ */
 
+/* Wayfire IPC messages are small JSON documents; cap frame sizes so a
+ * malformed or hostile peer cannot make us allocate or buffer
+ * unboundedly. */
+#define XFW_IPC_MAX_FRAME (16 * 1024 * 1024)
+
 typedef struct {
 	int fd;
 	GIOChannel *channel;
@@ -661,6 +679,11 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 
 		memcpy (&payload_len, buf, 4);
 		payload_len = GUINT32_FROM_LE (payload_len);
+		if (payload_len > XFW_IPC_MAX_FRAME)
+		{
+			g_free (buf);
+			return NULL;
+		}
 		want = payload_len;
 	}
 	g_free (buf);
@@ -712,6 +735,13 @@ ipc_conn_drain (XfwIpcConn *conn, XfwScreen *screen)
 
 		memcpy (&flen, conn->rx->str, 4);
 		flen = GUINT32_FROM_LE (flen);
+		if (flen > XFW_IPC_MAX_FRAME)
+		{
+			/* oversized frame: the stream is desynced and there is
+			 * no way to resync, so drop everything buffered */
+			g_string_erase (conn->rx, 0, conn->rx->len);
+			return;
+		}
 		if (conn->rx->len < 4 + flen)
 			break;
 		msg = json_parse (conn->rx->str + 4, flen);
@@ -743,7 +773,12 @@ ipc_events_readable (GIOChannel *channel, GIOCondition cond, gpointer data)
 		if (st == G_IO_STATUS_NORMAL && bytes > 0)
 		{
 			g_string_append_len (conn->rx, (const gchar *) tmp, bytes);
-			ipc_conn_drain (conn, screen);
+			/* a partial frame can never legitimately exceed the
+			 * maximum frame size plus its length prefix */
+			if (conn->rx->len > XFW_IPC_MAX_FRAME + 4)
+				g_string_erase (conn->rx, 0, conn->rx->len);
+			else
+				ipc_conn_drain (conn, screen);
 			continue;
 		}
 		if (st == G_IO_STATUS_EOF)
