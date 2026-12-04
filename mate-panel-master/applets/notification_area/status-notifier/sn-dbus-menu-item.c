@@ -268,6 +268,7 @@ sn_dbus_menu_item_new (GVariant *props)
           item->activate_signal = NULL;
 
           popover = gtk_popover_new ();
+          gtk_popover_set_position (GTK_POPOVER (popover), GTK_POS_RIGHT);
           submenu_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
           gtk_widget_add_css_class (submenu_box, "sn-dbus-menu");
           gtk_popover_set_child (GTK_POPOVER (popover), submenu_box);

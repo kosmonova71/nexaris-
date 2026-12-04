@@ -2312,11 +2312,15 @@ attach_grid_children (GtkBuilder *builder)
         for (i = 0; i < G_N_ELEMENTS (clock_grid_attach); i++) {
                 GtkWidget *grid = GTK_WIDGET (gtk_builder_get_object (builder, clock_grid_attach[i].grid));
                 GtkWidget *child = GTK_WIDGET (gtk_builder_get_object (builder, clock_grid_attach[i].child));
-                if (grid != NULL && child != NULL)
+                if (grid != NULL && child != NULL) {
+                        /* GTK4 has no reparent; detach first */
+                        if (gtk_widget_get_parent (child) != NULL)
+                                gtk_widget_unparent (child);
                         gtk_grid_attach (GTK_GRID (grid), child,
                                          clock_grid_attach[i].left,
                                          clock_grid_attach[i].top,
                                          clock_grid_attach[i].width, 1);
+                }
         }
 }
 

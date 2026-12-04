@@ -99,15 +99,11 @@ gf_watch_free (gpointer data)
 }
 
 static void
-name_vanished_cb (GDBusConnection *connection,
-                  const char      *name,
-                  gpointer         user_data)
+watch_vanished_confirmed (GfWatch *watch)
 {
-  GfWatch *watch;
   GfSnWatcherV0 *v0;
   GfSnWatcherV0Gen *gen;
 
-  watch = (GfWatch *) user_data;
   v0 = watch->v0;
   gen = GF_SN_WATCHER_V0_GEN (v0);
 
@@ -139,6 +135,73 @@ name_vanished_cb (GDBusConnection *connection,
     }
 
   gf_watch_free (watch);
+}
+
+static void
+name_vanished_recheck_cb (GObject      *source,
+                          GAsyncResult *res,
+                          gpointer      user_data)
+{
+  GfWatch *watch;
+  GError *error;
+  GVariant *variant;
+  const gchar *owner;
+
+  watch = (GfWatch *) user_data;
+
+  error = NULL;
+  variant = g_dbus_connection_call_finish (G_DBUS_CONNECTION (source),
+                                           res, &error);
+
+  if (error != NULL)
+    {
+      /* can't verify; keep the old behaviour and treat as vanished */
+      g_error_free (error);
+      watch_vanished_confirmed (watch);
+      g_object_unref (watch->v0);
+      return;
+    }
+
+  owner = NULL;
+  g_variant_get (variant, "(s)", &owner);
+  g_variant_unref (variant);
+
+  if (owner == NULL || owner[0] == '\0')
+    watch_vanished_confirmed (watch);
+  /* otherwise the vanished notification was spurious (e.g. delivered while
+   * the name was being re-acquired); keep watching */
+
+  g_object_unref (watch->v0);
+}
+
+static void
+name_vanished_cb (GDBusConnection *connection,
+                  const char      *name,
+                  gpointer         user_data)
+{
+  GfWatch *watch;
+
+  watch = (GfWatch *) user_data;
+
+  /* keep the watcher (and therefore the watch) alive until the recheck
+   * completes; dispose would otherwise free the watch under us */
+  g_object_ref (watch->v0);
+
+  /* g_bus_watch_name can report a spurious "vanished" right after the watch
+   * is created while a name ownership change is still propagating.  Verify
+   * with the bus before tearing the item down. */
+  g_dbus_connection_call (connection,
+                          "org.freedesktop.DBus",
+                          "/org/freedesktop/DBus",
+                          "org.freedesktop.DBus",
+                          "GetNameOwner",
+                          g_variant_new ("(s)", name),
+                          G_VARIANT_TYPE ("(s)"),
+                          G_DBUS_CALL_FLAGS_NONE,
+                          -1,
+                          NULL,
+                          name_vanished_recheck_cb,
+                          user_data);
 }
 
 static GfWatch *

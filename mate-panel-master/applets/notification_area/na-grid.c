@@ -111,7 +111,11 @@ sort_items (GtkWidget *item,
       col = data->index % data->grid->cols;
     }
 
-  /* re-attaching updates the child's grid position if it has changed */
+  /* re-attaching updates the child's grid position if it has changed;
+   * GTK4 has no reparent, so detach first */
+  if (gtk_widget_get_parent (item) != NULL)
+    gtk_widget_unparent (item);
+
   gtk_grid_attach (GTK_GRID (data->grid),
                    item,
                    col,
