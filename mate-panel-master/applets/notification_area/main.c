@@ -454,6 +454,10 @@ na_tray_applet_init (NaTrayApplet *applet)
   orient = mate_panel_applet_get_orient (MATE_PANEL_APPLET (applet));
   applet->priv->grid = na_grid_new (get_gtk_orientation_from_applet_orient (orient));
 
+  /* GTK4: gtk_box_append() does not set expand; match the old
+   * gtk_container_add() packing (expand + fill). */
+  gtk_widget_set_hexpand (GTK_WIDGET (applet->priv->grid), TRUE);
+  gtk_widget_set_vexpand (GTK_WIDGET (applet->priv->grid), TRUE);
   gtk_box_append (GTK_BOX (applet), GTK_WIDGET (applet->priv->grid));
   gtk_widget_set_visible (GTK_WIDGET (applet->priv->grid), TRUE);
 

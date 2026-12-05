@@ -1044,26 +1044,11 @@ out:
 
 static gboolean
 clicked_eject_button (CajaPlacesSidebar *sidebar,
-                      GtkTreePath **path)
+                      double              x,
+                      double              y,
+                      GtkTreePath       **path)
 {
-    GdkEvent *event = gtk_get_current_event ();
-    GdkEventType type;
-    double x = 0, y = 0;
-    gboolean result = FALSE;
-
-    if (event == NULL)
-        return FALSE;
-
-    type = gdk_event_get_event_type (event);
-    if (type == GDK_BUTTON_PRESS || type == GDK_BUTTON_RELEASE)
-    {
-        gdk_event_get_position (event, &x, &y);
-        result = over_eject_button (sidebar, (gint) x, (gint) y, path);
-    }
-
-    gdk_event_free (event);
-
-    return result;
+    return over_eject_button (sidebar, (gint) x, (gint) y, path);
 }
 
 static void
@@ -2914,7 +2899,7 @@ bookmarks_button_release_event_cb (GtkWidget *widget,
 
     gdk_event_get_position (event, &x, &y);
 
-    if (clicked_eject_button (sidebar, &path))
+    if (clicked_eject_button (sidebar, x, y, &path))
     {
         eject_or_unmount_bookmark (sidebar, path);
         gtk_tree_path_free (path);
@@ -3404,6 +3389,10 @@ caja_places_sidebar_init (CajaPlacesSidebar *sidebar)
 
         gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scrolled_window),
                                        GTK_WIDGET (tree_view));
+        /* GTK4: gtk_box_append() does not set expand; the child must
+         * request it itself or it stays at its natural width. */
+        gtk_widget_set_hexpand (scrolled_window, TRUE);
+        gtk_widget_set_vexpand (scrolled_window, TRUE);
         gtk_box_append (GTK_BOX (sidebar), scrolled_window);
     }
     gtk_widget_show (GTK_WIDGET (tree_view));

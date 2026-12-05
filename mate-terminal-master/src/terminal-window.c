@@ -2510,6 +2510,10 @@ terminal_window_init (TerminalWindow *window)
     g_signal_connect (priv->notebook, "create-window",
                     G_CALLBACK (handle_tab_droped_on_desktop), window);
 
+    /* GTK4: gtk_box_append() does not set expand; the notebook must
+     * request it to fill the window. */
+    gtk_widget_set_hexpand (priv->notebook, TRUE);
+    gtk_widget_set_vexpand (priv->notebook, TRUE);
     gtk_box_append (GTK_BOX (priv->main_vbox), priv->notebook);
     gtk_widget_set_visible (priv->notebook, TRUE);
 

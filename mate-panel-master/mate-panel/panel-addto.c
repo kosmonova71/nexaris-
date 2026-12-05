@@ -1349,6 +1349,7 @@ panel_addto_dialog_new (PanelWidget *panel_widget)
 			  G_CALLBACK (panel_addto_search_entry_activated),
 	                  dialog);
 
+	gtk_widget_set_hexpand (dialog->search_entry, TRUE);
 	gtk_box_append (GTK_BOX (find_hbox), dialog->search_entry);
 
 	gtk_label_set_mnemonic_widget (GTK_LABEL (dialog->label),
@@ -1359,6 +1360,8 @@ panel_addto_dialog_new (PanelWidget *panel_widget)
 					GTK_POLICY_AUTOMATIC,
 					GTK_POLICY_AUTOMATIC);
 	gtk_scrolled_window_set_has_frame (GTK_SCROLLED_WINDOW (sw), TRUE);
+	gtk_widget_set_hexpand (sw, TRUE);
+	gtk_widget_set_vexpand (sw, TRUE);
 	gtk_box_append (GTK_BOX (inner_vbox), sw);
 
 	factory = gtk_signal_list_item_factory_new ();

@@ -103,7 +103,6 @@ pager_container_measure (GtkWidget      *widget,
 {
 	PagerContainer *self = PAGER_CONTAINER (widget);
 	GtkWidget *child = pager_container_get_child (self);
-	GtkOrientation child_orientation;
 
 	*minimum = *natural = 0;
 	*minimum_baseline = *natural_baseline = -1;
@@ -132,15 +131,14 @@ pager_container_measure (GtkWidget      *widget,
 		for_size = self->size;
 	}
 
-	child_orientation = (orientation == GTK_ORIENTATION_HORIZONTAL)
-	                    ? GTK_ORIENTATION_VERTICAL
-	                    : GTK_ORIENTATION_HORIZONTAL;
-
+	/* Measure the pager along the same axis that was requested; the
+	 * panel-thickness axis already returned early above.  for_size is
+	 * the thickness the pager will actually get. */
 	{
 		int child_min_baseline = -1;
 		int child_nat_baseline = -1;
 
-		gtk_widget_measure (child, child_orientation, for_size,
+		gtk_widget_measure (child, orientation, for_size,
 		                    minimum, natural,
 		                    &child_min_baseline, &child_nat_baseline);
 

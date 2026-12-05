@@ -1223,9 +1223,9 @@ panel_widget_get_preferred_size(GtkWidget	     *widget,
 			if (minimum_size->width < child_min_size.width &&
 			    !ad->size_constrained)
 				minimum_size->width = child_min_size.width;
-			if (natural_size->width < child_min_size.width &&
+			if (natural_size->width < child_natural_size.width &&
 			    !ad->size_constrained)
-				natural_size->width = child_min_size.width;
+				natural_size->width = child_natural_size.width;
 
 			if (panel->packed && ad->expand_major && ad->size_hints)
 				ad_with_hints = g_list_prepend (ad_with_hints,
@@ -1365,7 +1365,7 @@ panel_widget_size_allocate(GtkWidget *widget, int width, int height, int baselin
 			AppletData *ad = list->data;
 			GtkAllocation challoc;
 			GtkRequisition chreq;
-			gtk_widget_get_preferred_size (ad->applet, &chreq, NULL);
+			gtk_widget_get_preferred_size (ad->applet, NULL, &chreq);
 
 			ad->constrained = i;
 
@@ -1413,16 +1413,18 @@ panel_widget_size_allocate(GtkWidget *widget, int width, int height, int baselin
 		     list != NULL;
 		     list = g_list_next (list)) {
 			AppletData *ad = list->data;
-			GtkRequisition chreq;
-			gtk_widget_get_preferred_size (ad->applet, &chreq, NULL);
+			GtkRequisition chmin;
+			GtkRequisition chnat;
+			gtk_widget_get_preferred_size (ad->applet, &chmin, &chnat);
 
 			if (!ad->expand_major || !ad->size_hints) {
-				if(panel->orient == GTK_ORIENTATION_HORIZONTAL)
-					ad->cells = chreq.width;
-				else
-					ad->cells = chreq.height;
-
-				ad->min_cells = ad->cells;
+				if(panel->orient == GTK_ORIENTATION_HORIZONTAL) {
+					ad->cells = chnat.width;
+					ad->min_cells = chmin.width;
+				} else {
+					ad->cells = chnat.height;
+					ad->min_cells = chmin.height;
+				}
 			} else {
 				ad->cells = ad->size_hints [ad->size_hints_len - 1];
 				ad->min_cells = ad->size_hints [ad->size_hints_len - 1];
@@ -1466,7 +1468,7 @@ panel_widget_size_allocate(GtkWidget *widget, int width, int height, int baselin
 			AppletData *ad = list->data;
 			GtkAllocation challoc;
 			GtkRequisition chreq;
-			gtk_widget_get_preferred_size (ad->applet, &chreq, NULL);
+			gtk_widget_get_preferred_size (ad->applet, NULL, &chreq);
 
 			challoc.width = chreq.width;
 			challoc.height = chreq.height;
