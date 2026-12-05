@@ -332,7 +332,21 @@ on_workspace_destroyed (XfwWorkspaceManager *manager,
 static void
 wayland_pager_data_free (WaylandWorkspaceData *data)
 {
+	/* The workspace manager is owned by the screen and outlives the
+	 * pager; drop its signals too or they would fire on freed data. */
+	if (data->workspace_manager != NULL)
+	{
+		g_signal_handlers_disconnect_by_func (data->workspace_manager,
+						      on_workspace_group_created, data);
+		g_signal_handlers_disconnect_by_func (data->workspace_manager,
+						      on_workspace_group_destroyed, data);
+		g_signal_handlers_disconnect_by_func (data->workspace_manager,
+						      on_workspace_created, data);
+		g_signal_handlers_disconnect_by_func (data->workspace_manager,
+						      on_workspace_destroyed, data);
+	}
 	disconnect_group_signals (data);
+	g_clear_object (&data->screen);
 	g_free (data);
 }
 

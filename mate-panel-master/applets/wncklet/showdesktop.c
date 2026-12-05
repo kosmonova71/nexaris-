@@ -307,6 +307,16 @@ static void show_desktop_applet_realized(MatePanelApplet* applet, gpointer data)
 #ifdef WNCKLET_HAVE_WAYLAND
 	if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
 	{
+		/* realize can fire more than once; drop the previous
+		 * connection before taking a new screen reference. */
+		if (sdd->xfw_screen != NULL)
+		{
+			g_signal_handlers_disconnect_by_func (sdd->xfw_screen,
+			                                      wayland_show_desktop_changed,
+			                                      sdd);
+			g_object_unref (sdd->xfw_screen);
+			sdd->xfw_screen = NULL;
+		}
 		XfwScreen* xfw_screen = xfw_screen_get_default ();
 		if (xfw_screen != NULL)
 		{
