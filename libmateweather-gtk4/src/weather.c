@@ -715,10 +715,19 @@ weather_info_get_update (WeatherInfo *info)
 	}
 	g_free (timeformat);
 
-	/* Convert to UTF-8 */
+	/* Convert to UTF-8; g_locale_to_utf8() can expand the string
+	 * (e.g. non-ASCII locale bytes), so copy with a bound and
+	 * tolerate conversion failure. */
 	utf8 = g_locale_to_utf8 (buf, -1, NULL, NULL, NULL);
-	strcpy (buf, utf8);
-	g_free (utf8);
+	if (utf8 != NULL)
+	{
+	    g_strlcpy (buf, utf8, sizeof (buf));
+	    g_free (utf8);
+	}
+	else
+	{
+	    strcpy (buf, "???");
+	}
     } else {
         strncpy (buf, _("Unknown observation time"), sizeof (buf));
 	buf[sizeof (buf)-1] = '\0';
