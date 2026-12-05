@@ -2237,6 +2237,9 @@ icon_container_activate_alternate_callback (CajaIconContainer *container,
         {
             open_in_tab = TRUE;
         }
+
+        if (event != NULL)
+            gdk_event_free (event);
     }
 
     flags = CAJA_WINDOW_OPEN_FLAG_CLOSE_BEHIND;

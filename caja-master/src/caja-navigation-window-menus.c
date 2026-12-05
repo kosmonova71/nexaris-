@@ -109,7 +109,10 @@ should_open_in_new_tab (void)
 
     if (button_event->type == GDK_BUTTON_PRESS || button_event->type == GDK_BUTTON_RELEASE)
     {
-        return button_event->button == 2;
+        gboolean result = button_event->button == 2;
+
+        gdk_event_free (event);
+        return result;
     }
 
     gdk_event_free (event);

@@ -343,6 +343,47 @@ typedef struct {
 } GdkEventProximity;
 #endif /* CAJA_GTK4_EVENT_TYPES */
 
+/* Recorded "current event" for gtk_get_current_event().  GTK3 let
+ * activate-style handlers inspect the input event that triggered them
+ * (e.g. middle-click on a menu item meaning "open in new tab").  The
+ * menu compat layer records a synthetic button event here while it
+ * emits "activate"; readers get a heap copy they must release with
+ * gdk_event_free() (mapped to g_free() for compat events below). */
+typedef struct {
+    GdkEventButton event;
+    gboolean       valid;
+} CajaCompatActivationEvent;
+
+/* Weak definition on purpose: the writer (libcaja-private/
+ * caja-menu-compat.c) and the readers (src/*.c) are different
+ * translation units, and a plain static would give each TU its own
+ * copy.  The linker coalesces the per-TU weak definitions into one
+ * shared instance. */
+__attribute__ ((weak)) CajaCompatActivationEvent caja_compat_activation_event =
+    { { 0 }, FALSE };
+
+static inline void
+caja_compat_set_activation_event (guint           button,
+                                  GdkModifierType state)
+{
+    memset (&caja_compat_activation_event.event, 0,
+            sizeof (caja_compat_activation_event.event));
+    caja_compat_activation_event.event.type = GDK_BUTTON_RELEASE;
+    caja_compat_activation_event.event.button = (guint8) button;
+    caja_compat_activation_event.event.state = state;
+    caja_compat_activation_event.event.time =
+        (guint32) (g_get_monotonic_time () / 1000);
+    caja_compat_activation_event.event.time_msec =
+        caja_compat_activation_event.event.time;
+    caja_compat_activation_event.valid = TRUE;
+}
+
+static inline void
+caja_compat_clear_activation_event (void)
+{
+    caja_compat_activation_event.valid = FALSE;
+}
+
 /* ------------------------------------------------------------------ */
 /* Removed GDK types                                                    */
 /* ------------------------------------------------------------------ */
@@ -2764,11 +2805,14 @@ caja_compat_widget_get_window (GtkWidget *widget)
 static inline GdkEvent *
 caja_compat_get_current_event (void)
 {
-    return NULL;
+    /* Return a heap copy: callers may keep or gdk_event_free() it, and
+     * the recorded event must survive past the activate emission. */
+    if (!caja_compat_activation_event.valid)
+        return NULL;
+    return g_memdup2 (&caja_compat_activation_event.event,
+                      sizeof (GdkEventButton));
 }
 #define gtk_get_current_event caja_compat_get_current_event
-
-#define gdk_event_free gdk_event_unref
 
 static inline void
 caja_compat_grab_add (GtkWidget *widget)
@@ -3233,10 +3277,6 @@ caja_compat_widget_send_focus_change (GtkWidget *widget, GdkEvent *event)
 #define gtk_widget_send_focus_change caja_compat_widget_send_focus_change
 #endif
 
-#ifndef gdk_event_copy
-#define gdk_event_copy(e) gdk_event_ref (e)
-#endif
-
 #ifndef gtk_true
 static inline gboolean
 caja_compat_gtk_true (void)
@@ -3370,14 +3410,69 @@ caja_compat_gdk_screen_get_default (void)
 }
 #define gdk_screen_get_default caja_compat_gdk_screen_get_default
 
-/* TODO: GTK4 GdkEvent is opaque/refcounted; this only keeps the old
- * copy-and-store pattern compiling. */
+/* Compat event memory model.  Every GdkEvent* in this port is one of
+ * the plain structs defined above (real GdkEvent objects are never
+ * produced — widget signals carry no events in GTK4), so the GTK4
+ * refcounting API must not be used on them: gdk_event_free()/
+ * gdk_event_unref() would unref non-GdkEvent memory.  Heap copies made
+ * by gdk_event_copy()/gtk_get_current_event() are g_malloc()ed and are
+ * released with g_free(); stack/const events are borrowed and must
+ * never be freed (callers only free values they obtained from
+ * gtk_get_current_event()/gdk_event_copy(), matching GTK3 ownership). */
+static inline gsize
+caja_compat_event_size (GdkEventType type)
+{
+    /* Only the types the event shims actually fabricate need exact
+     * sizes; everything else falls back to the GdkEventAny header. */
+    switch (type)
+    {
+    case GDK_BUTTON_PRESS:
+    case GDK_BUTTON_RELEASE:
+        return sizeof (GdkEventButton);
+    case GDK_KEY_PRESS:
+    case GDK_KEY_RELEASE:
+        return sizeof (GdkEventKey);
+    case GDK_MOTION_NOTIFY:
+        return sizeof (GdkEventMotion);
+    case GDK_SCROLL:
+        return sizeof (GdkEventScroll);
+    case GDK_ENTER_NOTIFY:
+    case GDK_LEAVE_NOTIFY:
+        return sizeof (GdkEventCrossing);
+    case GDK_FOCUS_CHANGE:
+        return sizeof (GdkEventFocus);
+    default:
+        return sizeof (GdkEventAny);
+    }
+}
+
 static inline GdkEvent *
 caja_compat_gdk_event_copy (const GdkEvent *event)
 {
-    return (GdkEvent *) event;
+    gsize size;
+
+    if (event == NULL)
+        return NULL;
+    size = caja_compat_event_size (((const GdkEventAny *) (const void *) event)->type);
+    return g_memdup2 (event, size);
 }
 #define gdk_event_copy caja_compat_gdk_event_copy
+
+static inline GdkEvent *
+caja_compat_gdk_event_ref (GdkEvent *event)
+{
+    /* Compat events are not refcounted; treat ref as a borrow. */
+    return event;
+}
+#define gdk_event_ref caja_compat_gdk_event_ref
+
+static inline void
+caja_compat_gdk_event_unref (GdkEvent *event)
+{
+    g_free (event);
+}
+#define gdk_event_unref caja_compat_gdk_event_unref
+#define gdk_event_free caja_compat_gdk_event_unref
 
 static inline void
 caja_compat_gdk_event_get_scroll_deltas (const GdkEvent *event,
@@ -4000,6 +4095,13 @@ caja_compat_gdk_key_event_get_keyval (const GdkEvent *event)
     return ((const GdkEventKey *) (const void *) event)->keyval;
 }
 #define gdk_key_event_get_keyval caja_compat_gdk_key_event_get_keyval
+
+static inline guint
+caja_compat_gdk_button_event_get_button (const GdkEvent *event)
+{
+    return ((const GdkEventButton *) (const void *) event)->button;
+}
+#define gdk_button_event_get_button caja_compat_gdk_button_event_get_button
 
 /* ---- button press / release (GtkGestureClick) ---- */
 

@@ -2254,7 +2254,8 @@ fm_directory_view_finalize (GObject *object)
 
 	unschedule_pop_up_location_context_menu (view);
 	if (view->details->location_popup_event != NULL) {
-		gdk_event_free ((GdkEvent *) view->details->location_popup_event);
+		g_free (view->details->location_popup_event);
+		view->details->location_popup_event = NULL;
 	}
 
 	g_hash_table_destroy (view->details->non_ready_files);
@@ -7923,6 +7924,9 @@ pre_activate (FMDirectoryView *view,
 	event = gtk_get_current_event ();
 	proxy = gtk_get_event_widget (event);
 
+	if (event != NULL)
+		gdk_event_free (event);
+
 	if (proxy != NULL) {
 		GtkWidget *toplevel;
 		GdkWindowTypeHint hint;
@@ -9599,9 +9603,15 @@ schedule_pop_up_location_context_menu (FMDirectoryView *view,
 	g_assert (CAJA_IS_FILE (file));
 
 	if (view->details->location_popup_event != NULL) {
-		gdk_event_free ((GdkEvent *) view->details->location_popup_event);
+		g_free (view->details->location_popup_event);
+		view->details->location_popup_event = NULL;
 	}
-	view->details->location_popup_event = (GdkEventButton *) gdk_event_copy ((GdkEvent *)event);
+	if (event != NULL) {
+		/* Compat events are plain structs that may live on the
+		 * caller's stack; keep a heap copy (released with g_free()). */
+		view->details->location_popup_event = g_new (GdkEventButton, 1);
+		*view->details->location_popup_event = *event;
+	}
 
 	if (file == view->details->location_popup_directory_as_file) {
 		if (caja_file_check_if_ready (file, CAJA_FILE_ATTRIBUTE_INFO |

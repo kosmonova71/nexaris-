@@ -255,28 +255,127 @@ caja_compat_menu_popup (GtkWidget *menu, guint button, guint32 activate_time)
 
 /* ---- menu items ---------------------------------------------------- */
 
+/* GtkButton only listens to the primary button, so middle-click on a
+ * menu item produced no "activate" at all in GTK4.  Restore the GTK3
+ * behavior: record the press as the "current event" (so handlers that
+ * call gtk_get_current_event(), e.g. open-in-new-tab checks, see the
+ * real button/modifiers) and emit "activate" ourselves on middle
+ * release. */
+static guint caja_menu_activation_clear_idle = 0;
+
+static gboolean
+menu_item_clear_activation_idle (gpointer data)
+{
+    (void) data;
+    caja_menu_activation_clear_idle = 0;
+    caja_compat_clear_activation_event ();
+    return G_SOURCE_REMOVE;
+}
+
+static void
+menu_item_track_button_pressed (GtkGestureClick *gesture,
+                                guint            n_press,
+                                double           x,
+                                double           y,
+                                gpointer         user_data)
+{
+    (void) n_press;
+    (void) x;
+    (void) y;
+    (void) user_data;
+
+    caja_compat_set_activation_event (
+        gtk_gesture_single_get_current_button (GTK_GESTURE_SINGLE (gesture)),
+        gtk_event_controller_get_current_event_state
+            (GTK_EVENT_CONTROLLER (gesture)));
+
+    /* The activate emission happens on release, within the same event
+     * dispatch; clearing on idle keeps the record valid for it while
+     * ensuring later (e.g. keyboard) activations see no stale event. */
+    if (caja_menu_activation_clear_idle == 0)
+        caja_menu_activation_clear_idle =
+            g_idle_add (menu_item_clear_activation_idle, NULL);
+}
+
+static void
+menu_item_middle_click_released (GtkGestureClick *gesture,
+                                 guint            n_press,
+                                 double           x,
+                                 double           y,
+                                 gpointer         user_data)
+{
+    GtkWidget *item = user_data;
+
+    (void) n_press;
+    (void) x;
+    (void) y;
+
+    if (gtk_gesture_single_get_current_button (GTK_GESTURE_SINGLE (gesture)) != 2)
+        return;
+
+    /* Refresh the recorded event with release-time modifier state. */
+    caja_compat_set_activation_event (
+        2,
+        gtk_event_controller_get_current_event_state
+            (GTK_EVENT_CONTROLLER (gesture)));
+    g_signal_emit_by_name (item, "activate");
+    caja_compat_clear_activation_event ();
+}
+
+static void
+menu_item_track_activation_buttons (GtkWidget *item)
+{
+    GtkGestureClick *track = GTK_GESTURE_CLICK (gtk_gesture_click_new ());
+    GtkGestureClick *middle = GTK_GESTURE_CLICK (gtk_gesture_click_new ());
+
+    /* Observe every button for the "current event" record; non-exclusive
+     * so it cannot interfere with GtkButton's own primary-button
+     * gesture. */
+    gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (track), 0);
+    gtk_gesture_single_set_exclusive (GTK_GESTURE_SINGLE (track), FALSE);
+    g_signal_connect (track, "pressed",
+                      G_CALLBACK (menu_item_track_button_pressed), item);
+    gtk_widget_add_controller (item, GTK_EVENT_CONTROLLER (track));
+
+    /* Middle button only: GtkButton ignores it, so emit activate
+     * ourselves on release. */
+    gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (middle), 2);
+    gtk_gesture_single_set_exclusive (GTK_GESTURE_SINGLE (middle), FALSE);
+    g_signal_connect (middle, "released",
+                      G_CALLBACK (menu_item_middle_click_released), item);
+    gtk_widget_add_controller (item, GTK_EVENT_CONTROLLER (middle));
+}
+
 GtkWidget *
 caja_compat_menu_item_new (void)
 {
-    return gtk_button_new ();
+    GtkWidget *item = gtk_button_new ();
+    menu_item_track_activation_buttons (item);
+    return item;
 }
 
 GtkWidget *
 caja_compat_menu_item_new_with_label (const gchar *label)
 {
-    return gtk_button_new_with_label (label);
+    GtkWidget *item = gtk_button_new_with_label (label);
+    menu_item_track_activation_buttons (item);
+    return item;
 }
 
 GtkWidget *
 caja_compat_check_menu_item_new_with_label (const gchar *label)
 {
-    return gtk_check_button_new_with_label (label);
+    GtkWidget *item = gtk_check_button_new_with_label (label);
+    menu_item_track_activation_buttons (item);
+    return item;
 }
 
 GtkWidget *
 caja_compat_check_menu_item_new_with_mnemonic (const gchar *label)
 {
-    return gtk_check_button_new_with_mnemonic (label);
+    GtkWidget *item = gtk_check_button_new_with_mnemonic (label);
+    menu_item_track_activation_buttons (item);
+    return item;
 }
 
 gboolean
@@ -308,10 +407,14 @@ GtkWidget *
 caja_compat_radio_menu_item_new_with_label (GSList      *group,
                                             const gchar *label)
 {
+    GtkWidget *item;
+
     /* GTK4 removed GtkRadioButton; a check button is the closest
      * equivalent (exclusive-group semantics are not reproduced). */
     (void) group;
-    return gtk_check_button_new_with_label (label);
+    item = gtk_check_button_new_with_label (label);
+    menu_item_track_activation_buttons (item);
+    return item;
 }
 
 GSList *
