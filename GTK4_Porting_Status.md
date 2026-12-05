@@ -5,6 +5,65 @@
 > below reflects what was actually verified by building each component
 > against GTK 4.24 in this environment.
 
+## How to read this document
+
+- **Top of file (through "mate-panel Wayland — runtime-verified rendering")**:
+  per-component status, organized by component then subsystem.
+- **"X11→Wayland hardening pass" onward**: a chronological pass log —
+  workspace-wide audits and fix batches, newest last. Cross-cutting
+  changes (install.sh, wayfire.ini, GTK3-dependency removal) live there.
+- The **Verified component status** table is the authoritative snapshot;
+  dated sections below it are the evidence trail.
+- `AGENTS.md` summarizes the same state in condensed form; this file is
+  the source of truth when they disagree.
+
+## Table of contents
+
+**Current state**
+
+- [Executive summary](#executive-summary)
+- [Verified component status](#verified-component-status)
+- [Known Wayland/X11 gaps](#known-waylandx11-gaps-2026-12-05-audit)
+- [Not started](#not-started)
+- [Recommendations](#recommendations-updated)
+
+**By component**
+
+- [mate-panel](#mate-panel--ported-in-this-pass)
+- [marco](#marco--gtk4-build-links-frame-layer-ported-to-raw-x11)
+- [libmateweather](#libmateweather--real-gtk4-port-was-a-stub)
+- [mate-terminal](#mate-terminal--gtk4-port-runtime-verified-on-wayland)
+- [mate-settings-daemon](#mate-settings-daemon--gtk4-port-builds-runs-on-wayland)
+- [caja](#caja--mechanical-gtk4-sweep--autotools-build-verification)
+- [mate-control-center](#mate-control-center--gtk4-port-5-capplets-build-and-run)
+
+**Wayland session / runtime**
+
+- [Wayland status](#wayland-status)
+- [Wayland runtime test — session boots (headless)](#wayland-runtime-test--session-boots-headless)
+- [Wayland runtime test — nested session verified](#wayland-runtime-test--nested-session-verified)
+
+**Pass log (chronological, newest last)**
+
+- [Session update — menu/action layer ported](#session-update--menuaction-layer-ported)
+- [mate-panel Wayland — runtime-verified rendering](#mate-panel-wayland--runtime-verified-rendering-this-pass)
+- [X11→Wayland hardening pass](#x11wayland-hardening-pass--caja--mate-terminal)
+- [X11-support removal pass](#x11-support-removal-pass--panel-session-manager-settings-daemon-desktop)
+- [Caja headless cage smoke test + warning cleanup](#caja--headless-cage-wayland-smoke-test--warning-cleanup-this-pass)
+- [Caja widget *_event signal port](#caja--widget-_event-signal-port-via-compat-event-controller-shims-this-pass)
+- [Caja icon attributes + drag sources](#icon-attributes--drag-sources-pass-2026-11-30-commits-8fc473f-ccb6b69-982862c)
+- [Workspace audit fixes (2026-12-03)](#workspace-audit-fixes-2026-12-03)
+- [Caja desktop window + wallpaper](#caja-desktop-window--wallpaper-on-wayland-2026-12-03-this-pass)
+- [Caja menu/UI-manager cleanup](#caja-menuui-manager--warning-cleanup-follow-up-2026-12-03-this-pass)
+- [Caja accelerators + list-view selection](#caja-accelerators--list-view-selection-runtime-fixes-2026-12-03-this-pass)
+- [Caja GtkTreeView css-node workaround](#caja-gttreeview-css-node-assertion-workaround-2026-12-03-this-pass)
+- [Caja clipboard copy/cut/paste fix](#caja-clipboard-copycutpaste-fix-2026-12-03-this-pass)
+- [Caja X11 removal completed](#caja--x11-removal-completed-2026-12-03-this-pass)
+- [Workspace audit fixes (2026-12-04)](#workspace-audit-fixes-2026-12-04-this-pass)
+- [Workspace audit (2026-12-04, second pass)](#workspace-audit-2026-12-04-second-pass)
+- [GTK3 dependency removal pass](#gtk3-dependency-removal-pass-2026-12-04-this-pass)
+- [Test-session log noise fixes](#test-session-log-noise-fixes-2026-12-04-this-pass)
+
 ## Executive Summary
 
 - **mate-panel GTK4 build links and works**: `mate-panel`, `clock-applet`,
@@ -27,17 +86,16 @@
   the IPC socket. Verified in a headless wayfire session: 4
   workspaces enumerated, activation/switching/show-desktop/move all
   exercised successfully.
-- **marco GTK4 builds and links**: `libmarco-private` and the `marco`
-  binary compile fully under GTK4, including `src/ui/` (frames, ui,
-  theme, tabpopup). `marco --version` runs. The frame layer uses the
-  raw-X11 + cairo-xlib design (frame windows stay `frame->xwindow`,
-  painted via `cairo_xlib_surface_create`, input via marco's own X11
-  event loop). **Runtime-verified as a WM** under Xvfb/X11: manages
-  clients, draws frames, focus/move/resize/tooltips/maximize all work
-  — see the marco section.
+- **marco — removed from the workspace** (2026-12-04): the GTK4 port
+  did build and link, and was runtime-verified as a WM under
+  Xvfb/X11 (frames, focus, move, resize, tooltips, maximize), but the
+  tree was deleted when the project went Wayland-only (Wayfire is the
+  compositor; X11/XWayland are being dropped). Staged binaries remain
+  but cannot be rebuilt. See the marco section.
 - **libmateweather-gtk4 is a real port**: upstream sources vendored,
-  builds and links; weather fetch + location/timezone widgets verified
-  working (widgets still use GTK4's deprecated widget API — see below).
+  builds and links with zero warnings; weather fetch +
+  location/timezone widgets verified working, now off the deprecated
+  GTK4 widget API.
 
 ## Known Wayland/X11 gaps (2026-12-05 audit)
 
@@ -73,17 +131,27 @@ feature gaps.
   (`XFW_IPC_MAX_FRAME`); `\uXXXX` escapes validate hex digits and
   reject surrogates/out-of-range codepoints.
 
-## Verified Build Status
+## Verified component status
 
-| Component | GTK4 build | Notes |
-|-----------|-----------|-------|
-| libmate-desktop | ✅ links | |
-| mate-session-manager | ✅ links | all binaries build |
-| mate-panel | ✅ links | panel + 3 applets |
-| libwnck-gtk4 | ✅ links | `libwnck-4.so` real port |
-| mate-menus | ✅ links | |
-| marco | ✅ links + **runtime-verified as WM on Xvfb/X11** (frames, focus, move, resize, tooltips, maximize) |
-| libmateweather-gtk4 | ✅ links | real upstream port; widgets on deprecated GTK4 API |
+Build status reflects `install.sh` / `builddir_installer` (meson) or
+in-tree autotools builds; runtime status reflects the Wayland test
+sessions described below. "Wayland" = runs correctly under Wayfire
+(X11/XWayland is being dropped, so X11-only paths are legacy, not gaps).
+
+| Component | Build | Runtime | Wayland | Notes |
+|-----------|-------|---------|---------|-------|
+| libmate-desktop | ✅ links | ✅ session | ✅ | `MateBG`/`mate-rr` partial stubs in `mate-gtk4-stubs.c` |
+| mate-session-manager | ✅ links | ✅ session | ✅ | XSMP/ICE kept (protocol libs, X11-only semantics) |
+| mate-panel + applets | ✅ links, zero warnings | ✅ session | ✅ | layer-shell + in-process applets; gaps listed above |
+| libwnck-gtk4 | ✅ links | n/a (lib) | ❌ X11-only | unused on Wayland (xfw-lite instead) |
+| mate-menus | ✅ links | ✅ session | ✅ | |
+| libmateweather-gtk4 | ✅ links, zero warnings | ✅ widgets verified | ✅ | per-locale `Locations.<lang>.xml` not generated |
+| libmatekbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | keyboard visuals/layout X11-only; consumer plugin gated off |
+| mate-terminal | ✅ links | ✅ verified | ✅ | known regressions: geometry hints, window-move restore |
+| mate-settings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | 8 X11-only plugins gated `X11Only`; wlrandr/clipboard/background ported |
+| caja | ✅ builds (`make` clean) | ✅ window maps, 0 criticals | ✅ partial | DnD + GtkUIManager edge cases stubbed — see caja sections |
+| mate-control-center | ✅ links | ✅ capplets + shell launch | ✅ wlrandr path | 5 capplets + keybindings + shell; 7 capplet dirs unported |
+| **marco** | ❌ removed from workspace | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction; staged binaries remain |
 
 ## mate-panel — ported in this pass
 
@@ -1136,7 +1204,14 @@ gone (insertion order kept).
 
 ## Not started
 
-- `mate-rr` RandR port in libmate-desktop (blocks xrandr display path).
+- `mate-rr` RandR port in libmate-desktop (blocks the xrandr display
+  path — X11-only; wlrandr covers Wayland, so this is low priority
+  under the Wayland-only direction).
+- Remaining unported mate-control-center capplets: about-me,
+  accessibility, default-applications, network, system-info,
+  time-admin, windows, typing-break.
+- libmateweather per-locale `Locations.<lang>.xml` generation
+  (`po-locations/` not vendored).
 
 (mate-settings-daemon has since been built and runtime-verified —
 see its section above.)
@@ -1152,9 +1227,14 @@ see its section above.)
    links, and fetches weather data (see the libmateweather section).
    Remaining polish: per-locale `Locations.<lang>.xml` generation and
    moving the widgets off GTK4's deprecated widget API.
-4. **Runtime-verify** the GTK4 panel under X11 with staged libs before
-   claiming shell readiness — many GTK4 objects still call
-   deprecated-but-present APIs that are libAdapta-theming risks.
+4. **Usable-session gaps** (the real remaining work, in rough priority
+   order): caja DnD drop targets + remaining GtkUIManager edge cases;
+   the known Wayland/X11 gaps listed above (force-quit dialog,
+   `_MATE_PANEL_ACTION` protocol, X11-only settings plugins); and a
+   real-DRM (non-cage-nested) Wayland session test. X11 runtime
+   verification is no longer a goal — X11/XWayland are being dropped.
+   libAdapta theming validation across the GTK4 apps is also still
+   outstanding.
 
 ## Session update — menu/action layer ported
 
