@@ -2209,9 +2209,8 @@ icon_container_activate_alternate_callback (CajaIconContainer *container,
 
         event = gtk_get_current_event ();
 
-        /* TODO(GTK4): gtk_get_current_event() is stubbed to NULL and
-         * GdkEvent is opaque; read the type through the compat event
-         * struct until this is ported to event controllers. */
+        /* TODO(GTK4): read the type through the compat event struct
+         * until this is ported to event controllers. */
         if (event != NULL &&
             (((GdkEventAny *) (void *) event)->type == GDK_BUTTON_PRESS ||
              ((GdkEventAny *) (void *) event)->type == GDK_BUTTON_RELEASE ||

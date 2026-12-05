@@ -44,6 +44,7 @@ typedef struct
   gchar         *bus_name;
   gchar         *object_path;
   guint          watch_id;
+  gboolean       recheck_pending;
 } GfWatch;
 
 static void gf_sn_watcher_v0_gen_init (GfSnWatcherV0GenIface *iface);
@@ -155,10 +156,12 @@ name_vanished_recheck_cb (GObject      *source,
 
   if (error != NULL)
     {
+      GfSnWatcherV0 *v0 = watch->v0;
+
       /* can't verify; keep the old behaviour and treat as vanished */
       g_error_free (error);
       watch_vanished_confirmed (watch);
-      g_object_unref (watch->v0);
+      g_object_unref (v0);
       return;
     }
 
@@ -167,10 +170,17 @@ name_vanished_recheck_cb (GObject      *source,
   g_variant_unref (variant);
 
   if (owner == NULL || owner[0] == '\0')
-    watch_vanished_confirmed (watch);
-  /* otherwise the vanished notification was spurious (e.g. delivered while
-   * the name was being re-acquired); keep watching */
+    {
+      GfSnWatcherV0 *v0 = watch->v0;
 
+      watch_vanished_confirmed (watch);
+      g_object_unref (v0);
+      return;
+    }
+
+  /* the vanished notification was spurious (e.g. delivered while the
+   * name was being re-acquired); keep watching */
+  watch->recheck_pending = FALSE;
   g_object_unref (watch->v0);
 }
 
@@ -182,6 +192,13 @@ name_vanished_cb (GDBusConnection *connection,
   GfWatch *watch;
 
   watch = (GfWatch *) user_data;
+
+  /* a second "vanished" while a recheck is in flight would queue
+   * another async callback on the same watch; the pending one already
+   * resolves the name's state */
+  if (watch->recheck_pending)
+    return;
+  watch->recheck_pending = TRUE;
 
   /* keep the watcher (and therefore the watch) alive until the recheck
    * completes; dispose would otherwise free the watch under us */

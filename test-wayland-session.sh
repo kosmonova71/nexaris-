@@ -28,6 +28,10 @@ export XDG_SESSION_TYPE=wayland
 export XDG_CURRENT_DESKTOP=MATE
 
 MODE="${1:---headless}"
+if [[ "$MODE" != --headless && "$MODE" != --headless-inner && "$MODE" != --nested ]]; then
+    echo "ERROR: unknown mode '$MODE' (expected --nested)" >&2
+    exit 1
+fi
 
 # --nested re-execs inside cage before TEST_HOME exists, so the outer
 # process doesn't leak a temp dir; the inner run (--headless-inner)

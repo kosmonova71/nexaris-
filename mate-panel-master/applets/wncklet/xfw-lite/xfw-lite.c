@@ -176,6 +176,32 @@ json_append_utf8 (GString *out, guint32 cp)
 
 static Json *json_parse_value (JsonParser *parser);
 
+/* Read exactly four hex digits into *out.  On failure the parser has
+ * still advanced past whatever it consumed; callers that need to
+ * backtrack must save parser->p first. */
+static gboolean
+json_parse_hex4 (JsonParser *parser, guint32 *out)
+{
+	guint32 cp = 0;
+	int i;
+
+	for (i = 0; i < 4; i++)
+	{
+		char h;
+
+		if (parser->p >= parser->end)
+			return FALSE;
+		h = *parser->p++;
+		cp <<= 4;
+		if (h >= '0' && h <= '9')      cp |= (guint32) (h - '0');
+		else if (h >= 'a' && h <= 'f') cp |= (guint32) (h - 'a' + 10);
+		else if (h >= 'A' && h <= 'F') cp |= (guint32) (h - 'A' + 10);
+		else return FALSE;
+	}
+	*out = cp;
+	return TRUE;
+}
+
 static char *
 json_parse_string_raw (JsonParser *parser)
 {
@@ -210,29 +236,31 @@ json_parse_string_raw (JsonParser *parser)
 			case 't':  g_string_append_c (out, '\t'); break;
 			case 'u':
 			{
-				guint32 cp = 0;
-				gboolean ok = TRUE;
-				int i;
+				guint32 cp;
 
-				for (i = 0; i < 4; i++)
+				if (!json_parse_hex4 (parser, &cp))
+					break;
+				/* Combine a high surrogate with a following \uXXXX
+				 * low surrogate so non-BMP characters (emoji, rare
+				 * CJK) in window titles survive the round trip. */
+				if (cp >= 0xD800 && cp <= 0xDBFF &&
+				    parser->end - parser->p > 1 &&
+				    parser->p[0] == '\\' && parser->p[1] == 'u')
 				{
-					char h;
+					const char *save = parser->p;
+					guint32 lo;
 
-					if (parser->p >= parser->end)
-					{
-						ok = FALSE;
-						break;
-					}
-					h = *parser->p++;
-					cp <<= 4;
-					if (h >= '0' && h <= '9')      cp |= (guint32) (h - '0');
-					else if (h >= 'a' && h <= 'f') cp |= (guint32) (h - 'a' + 10);
-					else if (h >= 'A' && h <= 'F') cp |= (guint32) (h - 'A' + 10);
-					else { ok = FALSE; break; }
+					parser->p += 2;
+					if (json_parse_hex4 (parser, &lo) &&
+					    lo >= 0xDC00 && lo <= 0xDFFF)
+						cp = 0x10000 + ((cp - 0xD800) << 10) +
+						     (lo - 0xDC00);
+					else
+						parser->p = save;
 				}
 				/* skip lone surrogates and out-of-range codepoints,
 				 * which would produce invalid UTF-8 */
-				if (ok && cp <= 0x10FFFF &&
+				if (cp <= 0x10FFFF &&
 				    !(cp >= 0xD800 && cp <= 0xDFFF))
 					json_append_utf8 (out, cp);
 				break;
@@ -541,6 +569,7 @@ typedef struct {
 	GString *rx;
 	guint watch_id;
 	gpointer owner; /* XfwScreen* for the event connection */
+	char *path;    /* socket path, kept so a dead conn can reopen */
 } XfwIpcConn;
 
 static void xfw_screen_ipc_event (XfwScreen *screen, Json *event);
@@ -567,6 +596,8 @@ ipc_conn_close (XfwIpcConn *conn)
 		conn->fd = -1;
 	}
 	if (conn->rx) { g_string_free (conn->rx, TRUE); conn->rx = NULL; }
+	/* conn->path is kept across close so ipc_conn_query() can reopen a
+	 * dead connection; it is released in xfw_screen_finalize(). */
 }
 
 static gboolean
@@ -574,6 +605,15 @@ ipc_conn_open (XfwIpcConn *conn, const char *path)
 {
 	struct sockaddr_un addr;
 	int fd;
+
+	if (conn->fd >= 0)
+		ipc_conn_close (conn);
+	/* strdup before freeing: callers may pass conn->path itself */
+	{
+		char *path_copy = g_strdup (path);
+		g_free (conn->path);
+		conn->path = path_copy;
+	}
 
 	memset (&addr, 0, sizeof (addr));
 	addr.sun_family = AF_UNIX;
@@ -694,14 +734,21 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 	gsize want, have;
 	guint8 *buf;
 
-	if (!conn || conn->fd < 0)
+	if (!conn || !conn->path)
+		return NULL;
+	/* lazily reopen a connection that died (e.g. wayfire restarted);
+	 * callers only see NULL until the socket is back */
+	if (conn->fd < 0 && !ipc_conn_open (conn, conn->path))
 		return NULL;
 
 	req = g_strdup_printf ("{\"method\":\"%s\",\"data\":%s}",
 	                       method, params ? params : "{}");
 	len = (guint32) strlen (req);
 	if (!ipc_conn_send (conn, req, len))
+	{
+		ipc_conn_close (conn);
 		return NULL;
+	}
 
 	buf = g_malloc (4);
 	have = 0;
@@ -710,9 +757,18 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 		struct pollfd pfd = { conn->fd, POLLIN, 0 };
 		ssize_t r;
 
-		if (poll (&pfd, 1, 1000) <= 0 ||
-		    (r = recv (conn->fd, buf + have, 4 - have, 0)) <= 0)
+		if (poll (&pfd, 1, 1000) <= 0)
 		{
+			/* the request was already sent; a late reply would
+			 * desync the next query, so drop the connection */
+			ipc_conn_close (conn);
+			g_free (buf);
+			return NULL;
+		}
+		r = recv (conn->fd, buf + have, 4 - have, 0);
+		if (r <= 0)
+		{
+			ipc_conn_close (conn);
 			g_free (buf);
 			return NULL;
 		}
@@ -725,6 +781,9 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 		payload_len = GUINT32_FROM_LE (payload_len);
 		if (payload_len > XFW_IPC_MAX_FRAME)
 		{
+			/* protocol violation: the peer is desynced or hostile;
+			 * drop the connection so the next query starts clean */
+			ipc_conn_close (conn);
 			g_free (buf);
 			return NULL;
 		}
@@ -739,9 +798,16 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 		struct pollfd pfd = { conn->fd, POLLIN, 0 };
 		ssize_t r;
 
-		if (poll (&pfd, 1, 1000) <= 0 ||
-		    (r = recv (conn->fd, buf + have, want - have, 0)) <= 0)
+		if (poll (&pfd, 1, 1000) <= 0)
 		{
+			ipc_conn_close (conn);
+			g_free (buf);
+			return NULL;
+		}
+		r = recv (conn->fd, buf + have, want - have, 0);
+		if (r <= 0)
+		{
+			ipc_conn_close (conn);
 			g_free (buf);
 			return NULL;
 		}
@@ -817,12 +883,11 @@ ipc_events_readable (GIOChannel *channel, GIOCondition cond, gpointer data)
 		if (st == G_IO_STATUS_NORMAL && bytes > 0)
 		{
 			g_string_append_len (conn->rx, (const gchar *) tmp, bytes);
-			/* a partial frame can never legitimately exceed the
-			 * maximum frame size plus its length prefix */
-			if (conn->rx->len > XFW_IPC_MAX_FRAME + 4)
-				g_string_erase (conn->rx, 0, conn->rx->len);
-			else
-				ipc_conn_drain (conn, screen);
+			/* ipc_conn_drain() enforces the frame cap per frame;
+			 * rx can only ever hold one partial frame (bounded by
+			 * its declared length), so no buffer-level check is
+			 * needed here. */
+			ipc_conn_drain (conn, screen);
 			continue;
 		}
 		if (st == G_IO_STATUS_EOF)
@@ -2290,6 +2355,8 @@ xfw_screen_finalize (GObject *object)
 		g_source_remove (screen->ipc_sync_idle);
 	ipc_conn_close (&screen->ipc_events);
 	ipc_conn_close (&screen->ipc_query);
+	g_free (screen->ipc_events.path);
+	g_free (screen->ipc_query.path);
 
 	g_list_free_full (screen->windows, g_object_unref);
 	g_hash_table_destroy (screen->apps);

@@ -129,8 +129,7 @@ esac
 
 if [[ "$DRY_RUN" != true ]] && [[ "$(id -u)" -ne 0 ]]; then
     # Allow unprivileged staged installs into a user-writable prefix.
-    if [[ -d "$(dirname -- "$PREFIX")" || "$PREFIX" == /* ]] &&
-       [[ -w "$(dirname -- "$PREFIX")" ]]; then
+    if [[ -w "$(dirname -- "$PREFIX")" ]]; then
         :
     elif ! command -v sudo >/dev/null 2>&1; then
         fail "Installing outside a user prefix requires root; install sudo or use sudo directly"
@@ -436,10 +435,12 @@ if [[ "$NO_INSTALL" == true ]]; then
 fi
 
 log "Refreshing desktop database and icon cache"
-if command -v update-desktop-database >/dev/null 2>&1; then
+if command -v update-desktop-database >/dev/null 2>&1 &&
+   [[ -d "$PREFIX/share/applications" ]]; then
     run update-desktop-database "$PREFIX/share/applications"
 fi
-if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+if command -v gtk-update-icon-cache >/dev/null 2>&1 &&
+   [[ -d "$PREFIX/share/icons/hicolor" ]]; then
     run gtk-update-icon-cache -f -t "$PREFIX/share/icons/hicolor"
 fi
 

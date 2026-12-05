@@ -80,9 +80,13 @@ struct _PagerContainer
 G_DEFINE_TYPE (PagerContainer, pager_container, GTK_TYPE_WIDGET)
 
 static gboolean
-queue_resize_idle_cb (gpointer user_data)
+queue_resize_tick_cb (GtkWidget      *widget,
+                      GdkFrameClock *clock,
+                      gpointer       user_data)
 {
-	gtk_widget_queue_resize (GTK_WIDGET (user_data));
+	(void) clock;
+	(void) user_data;
+	gtk_widget_queue_resize (widget);
 	return G_SOURCE_REMOVE;
 }
 
@@ -167,7 +171,10 @@ pager_container_size_allocate (GtkWidget *widget,
 	if (self->size != size)
 	{
 		self->size = size;
-		g_idle_add (queue_resize_idle_cb, self);
+		/* tick callback (not g_idle_add) so the widget cannot be
+		 * destroyed before the resize is queued */
+		gtk_widget_add_tick_callback (GTK_WIDGET (self),
+		                              queue_resize_tick_cb, NULL, NULL);
 	}
 
 	GTK_WIDGET_CLASS (pager_container_parent_class)->size_allocate (widget,
