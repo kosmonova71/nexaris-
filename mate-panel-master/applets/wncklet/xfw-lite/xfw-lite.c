@@ -24,6 +24,7 @@
 #include <sys/poll.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <errno.h>
 
 /* zwlr_foreign_toplevel state bits (see protocol XML) */
 #define ZWLR_STATE_MAXIMIZED  1
@@ -105,6 +106,7 @@ struct Json {
 typedef struct {
 	const char *p;
 	const char *end;
+	guint depth;
 } JsonParser;
 
 static void json_free (Json *j);
@@ -351,8 +353,12 @@ json_parse_object (JsonParser *parser)
 	return NULL;
 }
 
+/* Nesting cap: peer-controlled JSON could otherwise exhaust the stack
+ * through unbounded recursion in json_parse_value(). */
+#define XFW_JSON_MAX_DEPTH 128
+
 static Json *
-json_parse_value (JsonParser *parser)
+json_parse_value_inner (JsonParser *parser)
 {
 	char c;
 
@@ -424,6 +430,19 @@ json_parse_value (JsonParser *parser)
 }
 
 static Json *
+json_parse_value (JsonParser *parser)
+{
+	Json *result;
+
+	if (parser->depth >= XFW_JSON_MAX_DEPTH)
+		return NULL;
+	parser->depth++;
+	result = json_parse_value_inner (parser);
+	parser->depth--;
+	return result;
+}
+
+static Json *
 json_parse (const char *data, gsize len)
 {
 	JsonParser parser;
@@ -431,6 +450,7 @@ json_parse (const char *data, gsize len)
 
 	parser.p = data;
 	parser.end = data + len;
+	parser.depth = 0;
 	root = json_parse_value (&parser);
 	if (!root)
 		return NULL;
@@ -625,15 +645,39 @@ xfw_ipc_socket_path (void)
 	return NULL;
 }
 
+/* send() on a stream socket may write fewer bytes than requested;
+ * loop until the whole buffer is out or the connection fails. */
+static gboolean
+ipc_send_all (int fd, const void *buf, gsize len)
+{
+	const guint8 *p = buf;
+
+	while (len > 0)
+	{
+		ssize_t w = send (fd, p, len, MSG_NOSIGNAL);
+
+		if (w < 0)
+		{
+			if (errno == EINTR)
+				continue;
+			return FALSE;
+		}
+		if (w == 0)
+			return FALSE;
+		p += w;
+		len -= (gsize) w;
+	}
+	return TRUE;
+}
+
 static gboolean
 ipc_conn_send (XfwIpcConn *conn, const char *payload, gsize len)
 {
 	guint32 n = GUINT32_TO_LE ((guint32) len);
 
-	if (send (conn->fd, &n, 4, MSG_NOSIGNAL) != 4)
+	if (!ipc_send_all (conn->fd, &n, 4))
 		return FALSE;
-	if (len > 0 && send (conn->fd, payload, len, MSG_NOSIGNAL) !=
-	    (ssize_t) len)
+	if (len > 0 && !ipc_send_all (conn->fd, payload, len))
 		return FALSE;
 	return TRUE;
 }
