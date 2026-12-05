@@ -228,7 +228,7 @@ void
 caja_sidebar_title_select_text_color (CajaSidebarTitle *sidebar_title,
                                       EelBackground    *background)
 {
-    GdkRGBA *light_info_color, *dark_info_color;
+    GdkRGBA *light_info_color = NULL, *dark_info_color = NULL;
     GtkStyleContext *style;
     GdkRGBA color;
     GdkRGBA *c = NULL;
