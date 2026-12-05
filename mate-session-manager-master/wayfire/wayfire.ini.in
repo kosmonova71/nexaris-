@@ -116,16 +116,18 @@ always_binding_lock =
 release_binding_lock =
 repeatable_binding_lock =
 
-# Log out
+# Log out (mate-session-quit is not part of this build; mate-session
+# owns org.gnome.SessionManager and its Logout method does the same)
 binding_logout = <ctrl> <alt> KEY_DELETE
-command_logout = mate-session-quit --logout
+command_logout = gdbus call --session --dest org.gnome.SessionManager --object-path /org/gnome/SessionManager --method org.gnome.SessionManager.Logout uint32:0
 always_binding_logout =
 release_binding_logout =
 repeatable_binding_logout =
 
-# Take a screenshot
+# Take a screenshot (mate-screenshot is not part of this build;
+# grim is the vendored wlroots screenshot tool)
 binding_screenshot = KEY_PRINT
-command_screenshot = mate-screenshot
+command_screenshot = grim /tmp/mate-screenshot.png
 always_binding_screenshot =
 release_binding_screenshot =
 repeatable_binding_screenshot =
