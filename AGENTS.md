@@ -12,8 +12,10 @@
   Trust it over any other doc; earlier docs overstated readiness.
 - `GTK4_Porting_Plan.md`, `GTK4_Porting_Final_Summary.md`, and
   `MATE Desktop GTK4 Migration Plan` are **superseded** (kept for history).
-- `install.sh` — builds all components in dependency order (Fedora/dnf),
-  including `libmatekbd-gtk4` and `mate-control-center-master`.
+- `install.sh` — builds all GTK4 components in dependency order
+  (Fedora/dnf), including `libmatekbd-gtk4` and
+  `mate-control-center-master`. Still-GTK3 components are skipped
+  unless `--with-gtk3` (or `--only <name>`) is passed.
 - `mate-env.sh` — source to get PATH/PKG_CONFIG_PATH/XDG_* for the staged
   install in `stage/` + `local-rpms/`.
 - `test-wayland-session.sh` — boots a headless/nested Wayland test session.
@@ -284,6 +286,23 @@ Component directories at the repo root (verified status in
   libslab-derived `shell/` launcher build and run (separate nested
   git repo; built last by install.sh with wayland/accountsservice/
   libappindicator disabled, matching the verified builddir_gtk4)
+
+### Workspace-wide GTK4 port (in progress, 2026-12-06)
+
+`install.sh` covers every buildable component. Ported and
+verified: **mate-applets**, **mate-notification-daemon** (daemon +
+themes; panel applet disabled), **mate-polkit**, **libmatemixer** (no
+GTK dep), **caja-dropbox**, **mate-user-share**, **mozo**,
+**python-caja** (C extension; examples still GTK2-era docs-only).
+Still GTK3 — excluded from default `install.sh` runs, built only
+with `--with-gtk3` or `--only <name>`: caja-extensions,
+mate-sensors-applet, mate-media, mate-power-manager, caja-actions,
+eom, remaining mate-control-center capplets, mate-rr,
+python-caja examples. Hard-blocked: mate-indicator-
+applet (GTK3-only indicator libs), mate-system-monitor (no gtkmm
+packaged), mate-netbook (X11-only libfakekey/libwnck). Full per-
+component notes: `GTK4_Porting_Status.md` → "Workspace-wide GTK4
+port pass".
 
 ### Out of Scope (Do Not Port)
 

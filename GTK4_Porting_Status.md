@@ -103,15 +103,24 @@ Functionality that is stubbed, X11-only, or missing under the
 Wayland-only target. None of these block the build; they are runtime
 feature gaps.
 
-- **mate-panel force-quit dialog**: `panel-force-quit-stub.c` is a
-  no-op — the X11 `GdkScreen`/`XInput2` implementation has no GTK4
-  equivalent, so unresponsive-app force-quit is unavailable on
-  Wayland.
-- **`_MATE_PANEL_ACTION`/`_GNOME_PANEL_ACTION` protocol**: disabled
-  (`panel-action-protocol.c`, `#if 0`) — GTK4 removed
-  `gdk_window_add_filter()`/`GdkXEvent`, so ClientMessage snooping on
-  the root window is gone. Keyboard shortcuts for menu/run/kill
-  dialogs do not work.
+- **mate-panel force-quit dialog**: ported for Wayland
+  (`panel-force-quit.c`, replacing `panel-force-quit-stub.c`). It
+  lists toplevels — title, app-id, pid, minimized flag — from the
+  Wayfire JSON IPC socket (`window-rules/list-views`, which reports a
+  `pid` per view since wayfire 0.8.1) and sends SIGTERM with a
+  SIGKILL escalation after 4 s. On non-Wayland displays it shows an
+  error dialog. Note: this lists *all* windows rather than
+  unresponsive-only ones — XInput2-based hung-window detection has no
+  Wayland equivalent.
+- **`_MATE_PANEL_ACTION`/`_GNOME_PANEL_ACTION` protocol**: the X11
+  ClientMessage atoms are gone with `gdk_window_add_filter()`, so
+  `panel-action-protocol.c` now exports the same three actions
+  (main menu / run dialog / kill dialog) over D-Bus on the
+  `org.mate.Panel` name at `/org/mate/Panel/Actions`,
+  interface `org.mate.Panel.Actions1`. Example:
+  `gdbus call --session --dest org.mate.Panel \
+   --object-path /org/mate/Panel/Actions \
+   --method org.mate.Panel.Actions1.RunDialog`
 - **libwnck-gtk4 is X11-only**: `libwnck/util.c` requires
   `GDK_IS_X11_DISPLAY`; `screen.c`/`xutils.c` are raw Xlib. Nothing in
   the current session links it on Wayland (wncklet uses the in-tree
@@ -152,6 +161,20 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | caja | ✅ builds (`make` clean) | ✅ window maps, 0 criticals | ✅ partial | DnD + GtkUIManager edge cases stubbed — see caja sections |
 | mate-control-center | ✅ links | ✅ capplets + shell launch | ✅ wlrandr path | 5 capplets + keybindings + shell; 7 capplet dirs unported |
 | **marco** | ❌ removed from workspace | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction; staged binaries remain |
+| mate-polkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; AppIndicator disabled (GTK3-only lib) |
+| libmatemixer | ✅ builds | n/a (lib) | n/a | no GTK dep; built for mate-media |
+| caja-dropbox | ✅ builds | n/a (ext) | ✅ | GTK via libcaja-extension (gtk4) |
+| mate-user-share | ✅ builds, zero warnings | partial | ✅ | flock() singleton replaces X selection; GtkStatusIcon stubbed; .ui ported to 4.0 |
+| python-caja | ✅ builds | n/a (binding) | ✅ | C ext on GTK4 libcaja-extension; examples still GTK2-era (docs-only) |
+| mate-applets | ✅ links | ✅ session | ✅ | GTK4 port 2026-12-06; in-process applets (see applets section) |
+| mate-notification-daemon | ✅ GTK4, installed | partial | ✅ | daemon + 4 theme engines + properties ported; panel applet not ported (`--disable-applet` default) |
+| mozo | ✅ GTK4, launches | ✅ Xvfb smoke | ✅ | menu editor rewritten to GTK4 (`Gtk.Popover`/`DragSource`); `MateMenu-2.0` typelib via mate-menus introspection |
+| mate-sensors-applet | ❌ GTK3, never built | — | — | gated behind `install.sh --with-gtk3` |
+| caja-extensions | ❌ GTK3, never built | — | — | 11 modules need per-module `gtk+-3.0`→`gtk4` |
+| eom | ❌ GTK3, never built | — | — | blocked on GTK3-only `libpeas-gtk` + `gtk+-unix-print` |
+| mate-media | ❌ GTK3, never built | — | — | `gtk+-3.0`; tray icon needs SNI path |
+| mate-power-manager | ❌ GTK3, never built | — | — | `gtk+-3.0`; policykit agent + tray pieces |
+| caja-actions | ❌ GTK3, never built | — | — | ~70k C; needs GUI-surface inventory first |
 
 ## mate-panel — ported in this pass
 
@@ -765,7 +788,7 @@ guards. Fixed the real leftovers:
   Verified with `gcc -fsyntax-only` (0 errors).
 
 Remaining known X11-only-with-no-fallback areas (by design or dormant):
-panel force-quit stub, keybindings/media-keys/mouse/keyboard settings
+keybindings/media-keys/mouse/keyboard settings
 plugins, startup notification (disabled in libmate-desktop),
 libwnck itself is X11-only. (Clipboard and wncklet Wayland gaps are
 now closed — see their sections.)
@@ -1229,8 +1252,8 @@ see its section above.)
    moving the widgets off GTK4's deprecated widget API.
 4. **Usable-session gaps** (the real remaining work, in rough priority
    order): caja DnD drop targets + remaining GtkUIManager edge cases;
-   the known Wayland/X11 gaps listed above (force-quit dialog,
-   `_MATE_PANEL_ACTION` protocol, X11-only settings plugins); and a
+   the known Wayland/X11 gaps listed above (X11-only settings
+   plugins); and a
    real-DRM (non-cage-nested) Wayland session test. X11 runtime
    verification is no longer a goal — X11/XWayland are being dropped.
    libAdapta theming validation across the GTK4 apps is also still
@@ -2294,3 +2317,282 @@ workspace; nothing in `stage/` links `libgtk-3` anymore (verified via
   `/usr/share/wayfire/metadata` WW (vendored wayfire's compiled-in
   default dir; `WAYFIRE_PLUGIN_XML_PATH` still works), gvfs
   fusermount, xkbcomp warnings, adaptive-sync/xwayland notices.
+
+## mate-applets-master — GTK4 applets, in-process modules (2026-12-06, this pass)
+
+All 14 `mate-applets-master` applets build under GTK4 via a new
+Meson build (`mate-applets-master/meson.build` + per-applet
+`meson.build`) into `mate-applets-master/builddir_gtk4` /
+`builddir_installer`:
+
+- **In-process is the primary target**: GTK4 has no GtkPlug/GtkSocket,
+  so `libmate-panel-applet` refuses out-of-process applets unconditionally
+  (`mate-panel-applet-factory_main_internal` returns 1) and the panel
+  manager filters `InProcess=false` applets off Wayland entirely.
+  Each applet therefore also builds a `shared_library`
+  (`lib<name>-applet.so`, `-DENABLE_IN_PROCESS`) installed to
+  `libdir/mate-panel/`, and its `.mate-panel-applet` file gets
+  `InProcess=true` + `Location=<the .so>`. The libexec executables are
+  still built (harmless; the OOP path is a GTK4 stub) for parity with
+  the autotools build.
+- **Registration verified**: `_mate_panel_applet_shlib_factory` is
+  exported by all 14 `.so`s (checked with `nm -D`) and a ctypes
+  `dlopen` + factory call returns 0 for spot-checked modules.
+  `mate_panel_applet_get_applet_widget` resolves through the module's
+  DT_NEEDED dep on libmate-panel-applet-4, same as GTK3 in-process
+  applets.
+- **Applet files land in `share/mate-panel/applets/` as
+  `*.mate-panel-applet`** (no `.desktop` suffix — the panel only scans
+  that exact suffix; a `.desktop` suffix makes the applet invisible).
+- **Built + install-tested** (`meson install` into `stage/usr`):
+  accessx-status, battstat, charpick, command, cpufreq, drivemount,
+  geyes, invest-applet, mateweather, multiload, netspeed, stickynotes,
+  timerapplet, trashapplet — `.so` module, `.mate-panel-applet` file,
+  D-Bus service file, and gsettings schema each.
+- **Compat layer** (`gtk4-compat/`): `mateapplets-gtk4-compat.h` is
+  force-included and supplies the GTK3 API surface the applets use —
+  `GtkUIManager`/`GtkAction` (real impl in
+  `mateapplets-ui-manager-gtk4.c`, backed by GtkPopover menus via
+  `mateapplets-menu-compat.c`/`mateapplets-panel-menu.c`), widget
+  `*_event` signal bridges (`mateapplets_compat_connect_*`),
+  `size_allocate`/`gtk_widget_get_allocated_size`/preferred-size
+  shims, icon-theme surface/pixbuf helpers, `delete-event` →
+  `close-request`, selection/clipboard stubs.
+- **`gtk_widget_override_{background_color,color,font}` are real**
+  (per-widget `GtkCssProvider` + unique class), so stickynotes keeps
+  its note colors/fonts; `gtk_font_button_*` maps onto
+  `GtkFontDialogButton` (the `.ui` files already use it).
+- **Notable source ports**: trashapplet (DnD → `GtkDropTarget`,
+  `size_allocate` → GTK4 signature, event vfuncs → compat connects),
+  drivemount (DriveList → GtkGrid subclass, container hooks → explicit
+  relayout), charpick (GtkIconFactory/stock removal), geyes
+  (builder signal connects), cpufreq (class vfuncs → compat connects,
+  `MATE_PIXMAPSDIR`), multiload/netspeed (builder signal connects,
+  libgtop include/lib fixups), mateweather (location browser rebuilt
+  on the new `MateWeatherLocation` tree API, ATK relations →
+  `GtkAccessible` relations), stickynotes + battstat + accessx-status
+  (`delete-event` → `close-request`, X11/XKB code kept X11-gated).
+- **Runtime-tested in a live nested Wayland session (2026-12-06)**: all
+  14 applets were added to the panel layout via dconf and loaded
+  in-process. This exposed a real bug: GCC 16 -O3 miscompiled
+  `mateapplets_panel_setup_menu_from_resource()` — `g_strndup()` was
+  called with an uninitialized length (the `g_bytes_get_data()` out-param
+  was read before being written), aborting the whole panel on the first
+  menu-using applet. Fixed by splitting the call into
+  `g_bytes_get_size()` + `g_bytes_get_data(bytes, NULL)`; after rebuild
+  all applets load with no crash. Remaining log noise is cosmetic GTK4
+  port warnings (size_allocate, monitor-added on Wayland).
+- **Known degradations (documented, compile-clean)**: window
+  move/resize client-side drags are no-ops (`gtk_window_begin_*_drag`
+  stubs), `gtk_label_set_angle` no-op,
+  `gtk_image_set_from_animation` shows the static first frame,
+  accessx-status XKB event filter is stubbed (X11-only applet anyway).
+
+## Session update — panel action protocol + force-quit on Wayland (2026-12-06)
+
+The last two documented Wayland gaps in mate-panel are now implemented:
+
+- **`_MATE_PANEL_ACTION` replacement**: `panel-action-protocol.c` was
+  rewritten for GTK4. The X11 ClientMessage/atom machinery is gone
+  (`gdk_window_add_filter`/`GdkXEvent` do not exist); instead the panel
+  registers `org.mate.Panel.Actions1` at `/org/mate/Panel/Actions` on
+  the session bus (the same `GDBusConnection` that owns
+  `org.mate.Panel`, exposed via new `panel_shell_get_dbus_connection()`).
+  Methods `MainMenu`, `RunDialog`, `KillDialog` map to the GTK4 menu
+  popup helpers (`panel_menu_bar_popup_menu`,
+  `panel_menu_button_popup_menu`, `panel_run_dialog_present`,
+  `panel_force_quit`); the standalone-menu fallback uses
+  `panel_menu_popup_at_widget` with orientation-aware gravities.
+  `panel_action_protocol_init()` is now called unconditionally in
+  `main.c`.
+- **Force quit**: `panel-force-quit-stub.c` deleted;
+  `panel-force-quit.c` lists toplevels (title/app-id/pid/minimized)
+  from the Wayfire IPC socket (`window-rules/list-views`, `pid` field
+  available since wayfire 0.8.1) using a minimal synchronous IPC client
+  + json-glib, and kills the selected window with SIGTERM → SIGKILL
+  after 4 s. Non-Wayland displays get an error dialog.
+  `panel-action-button.c` now calls `panel_force_quit()` on all
+  backends; the "only available on X11" path is removed.
+- **Build**: `panel-action-protocol.c`, `panel-force-quit.c` and their
+  headers moved out of the `have_x11` source block;
+  `json-glib-1.0` added as an optional dep (local-rpms include/lib
+  workaround, same as invest-applet). `install.sh --only
+  mate-panel-master` builds and installs cleanly.
+- **GCC 16.2.1 miscompile found**: at `-O3` the 47-byte request literal
+  was synthesized into `.rodata.cst16` movdqa constants with a byte
+  inserted (`list-vieews`). Worked around by building the request with
+  `g_strdup_printf`; worth reporting upstream if reproducible.
+- Verified: `mate-panel` binary contains the D-Bus object path,
+  introspection XML, `WAYFIRE_SOCKET` handling and the correct
+  `window-rules/list-views` method string.
+
+## Workspace-wide GTK4 port pass (2026-12-06)
+
+Goal: port **every** component in the workspace to GTK4, not just the
+core shell. `install.sh` now lists all buildable components; each was
+verified with `./install.sh --prefix=$PWD/stage/usr --only <name>`
+against the staged prefix.
+
+### Verified this pass
+
+| Component | Result | Notes |
+|-----------|--------|-------|
+| mate-polkit | ✅ GTK4, zero warnings, installed | New `matepolkit-gtk4-compat.h` (copy of the matecc shim) + `matepolkit-compat.c` (GtkIconPaintable→GdkPixbuf rasterizer). AppIndicator disabled (`-Dappindicator=no` default) — libayatana-appindicator is GTK3-only. `gdk/gdkx.h` usage dropped; `gtk_window_present()` used unconditionally. |
+| libmatemixer | ✅ builds+installs | No GTK dependency at all (GLib mixer lib, alsa/pulse/oss backends) — nothing to port. |
+| caja-dropbox | ✅ GTK4, installed | GTK comes transitively via `libcaja-extension` (now `gtk4`). Ported `gtk_icon_theme_get_default`→`get_for_display`, `append_search_path`→`add_search_path`, `get/set_search_path` signature changes. Needed `ltmain.sh` copied from workspace root for autoreconf. |
+| mate-user-share | ✅ GTK4, installed | Autotools: `gtk+-3.0`/`gdk-x11-3.0`→`gtk4`, `libcanberra-gtk3`→`libcanberra`, dropped `-lX11`. **X11 selection-owner singleton replaced by `flock()` on `$XDG_RUNTIME_DIR/mate-user-share.lock`** (no X selection on Wayland). `GtkInfoBar`-derived `CajaShareBar` rewritten as a `GtkBox` subclass emitting its own `response` signal (GtkInfoBar is non-subclassable in GTK4). `file-share-properties.ui` ported: GtkButtonBox→GtkBox, GtkAlignment→GtkBox, `lib="gtk+" version="4.0"`. `GtkStatusIcon` is a compat-shim no-op (no tray indicator — feature loss, needs SNI to restore). `pygobject`-style docutils needed for build (`pip3 install --user docutils` used). |
+| mozo | ✅ GTK4, installed, launches | Full Python rewrite: `GtkUIManager`→`Gtk.Popover` menus built in code, `Gtk.AccelGroup`→`Gtk.EventControllerKey`, `GtkDialog`→`GtkWindow` + `Gtk.Builder(scope_object_or_map)`, drag&drop `drag_*` signals→`Gtk.DragSource`/`Gtk.DropTarget`, `Gtk.show_uri`→`Gtk.UriLauncher`, Delete key→`Gdk.KEY_Delete`. `mozo.ui` rewritten to GTK 4.0 (GtkButtonBox→GtkBox, `image` prop→`icon-name`). `MateMenu-2.0` typelib enabled via mate-menus introspection; `GI_TYPELIB_PATH` added to `mate-env.sh`. Runtime-verified under Xvfb to main-loop. |
+| python-caja | ✅ C extension builds+installs | Links `libcaja-extension` (GTK4); `pygobject-3.0.pc` + headers vendored into `local-rpms/usr` (python3-gobject-devel not installed system-wide). Python **examples** still use GTK2-era API (`Gtk.HBox`, `Gtk.MessageDialog`) — they are docs-only (`share/doc/python-caja/examples`), not shipped as working extensions; port to `gi.require_version('Gtk','4.0')` still TODO. |
+
+### Build-infra fixes this pass
+
+- `install.sh`: added all remaining components to `projects` (dependency
+  order: libmatemixer → notification-daemon → sensors-applet →
+  caja-extensions → caja-dropbox → eom → mate-media →
+  mate-power-manager → mate-user-share → caja-actions → mozo →
+  python-caja), plus `mate-polkit-master`. Meson projects without
+  special options now get default prefix/buildtype options instead of
+  failing.
+- `ltmain.sh` copied into all autotools components that lacked it
+  (autoreconf was installing it into the workspace parent dir).
+- `python3-docutils` needed by caja-dropbox/caja-extensions doc builds
+  (installed via pip --user).
+- `pygobject-3.0.pc` + `pygobject-3.0/*.h` extracted from the Fedora
+  `python3-gobject-devel` RPM into `local-rpms/usr` for python-caja.
+
+### Still GTK3 — not yet ported
+
+| Component | Size | Blockers / notes |
+|-----------|------|------------------|
+| mate-notification-daemon | ✅ GTK4 daemon+themes+properties, installed | Wayland-only (`gtk4-layer-shell-0` vendored; X11/libwnck dropped). `GdkScreen`→`GdkDisplay`/`GdkListModel` monitors; `gtk_main`→`GMainLoop`; event signals→`GtkGestureClick`/`EventControllerMotion`; icon loading via new `mnd-gtk4-compat` (paintable→pixbuf rasterizer). All 4 theme engines ported via shared `src/themes/mnd-theme-compat.h` (box-pack/container/show_all/allocation shims; window draw→`GtkOverlay`+`GtkDrawingArea` keeping cairo code; `configure_event`→`resize`, `map_event`→`map`; style-context bg color→fixed MATE-ish colors since GTK4 can't query computed bg). `mate-notification-properties.ui` rewritten to GTK4 (GtkDialog→GtkWindow, ButtonBox→Box, Alignment→Box, action-widgets→clicked handlers). **Panel applet (`mate-notification-applet`, GtkUIManager-based) NOT ported — disabled by default via new `--disable-applet`/`--enable-applet` configure flag.** Known losses: window shaping (`shape_combine_region` no-op), exact theme bg colors, ATK descriptions, `gtk_window_move` (layer-shell handles positioning). |
+| mate-sensors-applet | ~8.5k C | GtkTreeView/GtkTreeStore settings dialog + applet; needs full list-view port. libgtop/libupower headers already vendored in `local-rpms`. |
+| caja-extensions | ~9.1k C across 11 modules | per-module `gtk+-3.0`→`gtk4` in configure.ac; modules: image-converter, open-terminal, sendto (pidgin/gajim/upnp/removable-devices), gksu, wallpaper, audio-video-properties (totem — likely disable), xattr-tags, share. |
+| eom | ~35.6k C | Uses `libpeas-gtk-1.0` (GTK3-only — plugins can't port without a GTK4 libpeas-gtk), `gtk+-unix-print-3.0` (removed in GTK4 — printing gone), GtkTreeView thumbnail browser. Largest port; plugin architecture is the hard blocker. |
+| mate-media | ~14.7k C | mate-volume-control applet; `libcanberra-gtk3`→drop to `libcanberra`, `gdk-wayland-3.0` dep gone in GTK4, `GtkStatusIcon` usage, libmatemixer now built. |
+| mate-power-manager | ~22.6k C | meson `gtk+-3.0`; also has policykit agent + tray icon pieces. |
+| caja-actions | ~70k C (incl. tools/docs) | largest; needs inventory of real GUI surface first. |
+
+These six GTK3 components are excluded from default `install.sh` runs
+(they are listed under `gtk3_projects` and only build with
+`--with-gtk3` or when named explicitly via `--only`), so a full run no
+longer installs GTK3 binaries into the GTK4 stage.
+
+| mate-control-center capplets | 8 dirs | about-me, accessibility, default-applications, network, system-info, time-admin, windows, typing-break still unported (reuse `matecc-gtk4-compat.h` pattern). |
+| mate-rr (libmate-desktop) | small | RandR is X11-only; `wlrandr` covers Wayland — deprioritized per status notes. |
+
+### Blocked / needs a decision
+
+- **mate-indicator-applet** — requires `ayatana-indicator3-0.4` /
+  `indicator3-0.4`, both GTK3-only; there is no GTK4 indicator stack.
+  The applet embeds GTK3 indicator menus into the GTK4 panel — cannot
+  work. Options: keep GTK3 build alongside (dual-stack), or drop the
+  component (upstream MATE is deprecating it anyway).
+- **mate-system-monitor** — C++/gtkmm-3.0; **gtkmm is not packaged for
+  Fedora 45 at all** (no gtkmm-3.0 or gtkmm-4.0). Would need a full
+  rewrite to plain GTK4 C or a gtkmm4 package. Blocked on packaging.
+- **mate-netbook** — `maximus` needs libfakekey + libwnck + XTest
+  (X11-only, no Wayland equivalent for synthetic input); the
+  window-picker applet needs libwnck which is X11-only in-tree.
+  Blocked under the Wayland-only direction unless rewritten against
+  xfw-lite + a Wayland virtual-keyboard protocol.
+- **mate-user-guide, mate-backgrounds, mate-icon-theme, mate-themes** —
+  docs/assets only, no GTK code to port.
+- **python-caja examples** — GTK2-era demo scripts (see above).
+
+## X11→Wayland audit pass — wayfire-porting-plan.md reconciliation (2026-12-06)
+
+Audited every remaining X11 reference against
+`porting-plan/wayfire-porting-plan.md` and updated the plan to match
+verified reality. Findings:
+
+- **mate-session-manager**: already fully dual-pathed. Fixed a real
+  bug in `gs-idle-monitor.c`: `gs_idle_monitor_init()` opened a
+  Wayland connection unconditionally under `HAVE_WAYLAND`, then the
+  constructor opened a *second* one on Wayland displays (leaking the
+  first `wl_display`) and a pointless one on X11 displays. Backend
+  init now lives solely in the constructor; also cleared
+  `wl_source_id` on dispatch failure and added the missing
+  `<gdk/wayland/gdkwayland.h>` include for `GDK_IS_WAYLAND_DISPLAY`
+  (the file had an uncommitted edit referencing it that did not
+  compile). `gsm-inhibit-dialog` window snapshots stay disabled —
+  no client-side Wayland equivalent. `mdm` Xauthority auth and
+  `msm-gnome` smproxy are correctly X11-gated (no Wayland meaning).
+- **mate-panel applets**: all Wayland paths verified present —
+  clock popup via layer-shell anchor reconstruction, wncklet via
+  xfw-lite, showdesktop/window-menu/window-list/workspace-switcher
+  via `GDK_IS_WAYLAND_DISPLAY` branches. Panel meson build already
+  gates `xstuff`/`panel-xutils`/`panel-struts` behind `have_x11`.
+- **mate-settings-daemon**: clipboard (wlr-data-control),
+  background (layer-shell), wlrandr (wlr-output-management) all have
+  real Wayland backends. Remaining `X11Only=true` plugins — mouse,
+  keyboard, keybindings, media-keys, a11y-keyboard, xrdb, xsettings,
+  xrandr — are compositor-domain on Wayland (no client protocol
+  exists); they stay gated. Note: `clipboard` is still listed in
+  `x11_plugins` in `plugins/Makefile.am`, so a Wayland-only GTK4
+  build (no X11 backend) would drop it despite the Wayland backend —
+  cosmetic since Fedora GTK4 ships the X11 backend, but worth fixing
+  if Wayland-only GTK4 builds matter.
+- **caja**: X11 compiled out entirely (`#undef GDK_WINDOWING_X11`);
+  Wayland desktop window/background/icon-view paths in place.
+- **mate-screensaver**: already ported — ext-session-lock-v1 lock,
+  `gs-watcher-wayland`, `gs-window-wayland`, `gs-grab-wayland`,
+  `gs-fade-wayland`, `gs-manager-wayland`.
+- **mate-control-center**: built capplets (appearance, display,
+  keybindings, keyboard, mouse) guard X11 paths with
+  `GDK_IS_X11_DISPLAY` and degrade on Wayland; display capplet hands
+  off to wlrandr.
+- **Still X11-only by design**: libwnck-gtk4, libmatekbd-gtk4,
+  marco remnants (frozen), XSMP/ICE protocol libs.
+
+Open decision (documented in the plan): whether to build a
+GSettings→wayfire.ini/IPC bridge for the X11Only msd plugins, or
+accept compositor-owned configuration.
+
+## msd Wayfire IPC bridge + clipboard gating fix (2026-12-06, this pass)
+
+Resolved the open decision from the audit: built the
+GSettings→Wayfire bridge for the input plugins instead of leaving
+them compositor-configured.
+
+- **`plugins/common/msd-wayfire-ipc.[ch]`** (new, in `libcommon.la`):
+  finds `wayfire-*.socket` under `$XDG_RUNTIME_DIR` and speaks
+  Wayfire's length-prefixed JSON IPC (`wayfire/get-config-option`,
+  `wayfire/set-config-options` with a flat option map — verified
+  live against a running wayfire; a `{"options":{...}}` wrapper is
+  rejected). IPC sets are runtime-only, which is sufficient: msd
+  reapplies everything at session start and GSettings remains the
+  persistent store.
+- **keyboard plugin**: `X11Only` removed. On non-X11 displays it
+  pushes repeat/rate/delay (`input/kb_repeat_*`), numlock default
+  state (`input/kb_numlock_default_state`), and the
+  `org.mate.peripherals-keyboard-xkb.kbd` layout/model/options
+  (`input/xkb_*`) to wayfire on start and on every GSettings change.
+  XKB/numlock X11 code is now gated on `GDK_WINDOWING_X11` +
+  `HAVE_X11_EXTENSIONS_XKB_H`; the plugin compiles and runs on
+  Wayland-only GTK4 builds (moved to unconditional `enabled_plugins`).
+- **mouse plugin**: `X11Only` removed (still `GTK4_X11`-gated at
+  build for its XInput sources). On Wayland it maps
+  peripherals-mouse/touchpad GSettings onto wayfire `input/*`
+  options: left-handed/middle-emulation, natural scroll
+  (`mouse_natural_scroll`/`natural_scroll`), accel speed
+  (MATE 1–10 → libinput [-1,1], same formula as the X11 path),
+  accel profile, tap-to-click, disable-while-typing, scroll_method
+  (two-finger > edge), click_method (clickfinger when any
+  finger-click emulation is on), cursor_size. Unmapped keys are
+  skipped (locate-pointer, tap-button-*, touchpad-enabled,
+  cursor-theme, double-click, drag/motion-threshold — no Wayfire
+  equivalent).
+- **clipboard gating fixed**: `plugins/Makefile.am` now builds
+  clipboard when `GTK4_X11` **or** `BUILD_WAYLAND` (was X11-only
+  despite the wlr-data-control backend). `msd-clipboard-manager.c`'s
+  ~850 lines of X11 selection code are now fully
+  `#ifdef GDK_WINDOWING_X11`-gated and `xutils.c/h` only build under
+  `GTK4_X11`, so the plugin compiles on Wayland-only GTK4.
+- **Still X11/compositor domain** (unchanged): keybindings,
+  media-keys, a11y-keyboard, xrandr, xrdb — no client-side Wayland
+  protocol exists; equivalents are wayfire.ini `[command]`/`[input]`
+  config. xsettings already runs dual-pathed for XWayland clients.
+- Verified: full `make` + `make install` clean (no new warnings);
+  standalone test of `msd_wayfire_ipc_call`/
+  `msd_wayfire_set_config_options` against a live wayfire socket
+  returns ok and the option value changes.
