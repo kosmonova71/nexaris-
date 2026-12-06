@@ -30,12 +30,17 @@ libclipboard_la_SOURCES = 	\
 	msd-clipboard-manager.h	\
 	msd-clipboard-manager.c	\
 	$(WAYLAND_CLIPBOARD_SOURCES) \
-	xutils.h		\
-	xutils.c		\
 	list.h			\
 	list.c			\
 	$(WAYLAND_PROTOCOL_GENERATED) \
 	$(NULL)
+
+if GTK4_X11
+libclipboard_la_SOURCES += \
+	xutils.h		\
+	xutils.c		\
+	$(NULL)
+endif
 
 libclipboard_la_CPPFLAGS = \
 	-I$(top_srcdir)/mate-settings-daemon		\

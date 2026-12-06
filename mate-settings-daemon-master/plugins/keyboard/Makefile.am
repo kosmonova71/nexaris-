@@ -44,6 +44,7 @@ libkeyboard_la_LIBADD  = 	\
 	$(MATE_DESKTOP_LIBS)	\
 	$(X11_LIBS)		\
 	$(XINPUT_LIBS)		\
+	$(top_builddir)/plugins/common/libcommon.la \
 	$(NULL)
 
 plugin_in_files = 		\

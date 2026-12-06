@@ -11,7 +11,9 @@ libcommon_la_SOURCES = \
 	msd-osd-window.c	\
 	msd-osd-window.h	\
 	msd-status-icon.c	\
-	msd-status-icon.h
+	msd-status-icon.h	\
+	msd-wayfire-ipc.c	\
+	msd-wayfire-ipc.h
 
 libcommon_la_CPPFLAGS = \
 	$(AM_CPPFLAGS)

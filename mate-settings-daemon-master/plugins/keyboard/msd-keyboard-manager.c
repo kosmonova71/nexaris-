@@ -45,14 +45,23 @@
 #include <X11/keysym.h>
 #endif
 
+/* XKB autorepeat/numlock handling needs both the XKB headers and a
+ * GTK X11 backend; on Wayland-only builds the compositor owns these
+ * settings instead. */
+#if defined (GDK_WINDOWING_X11) && defined (HAVE_X11_EXTENSIONS_XKB_H)
+#define MSD_KEYBOARD_X11_XKB 1
+#endif
+
 #include "mate-settings-profile.h"
 #include "msd-keyboard-manager.h"
+#include "../common/msd-wayfire-ipc.h"
 
 #ifdef ENABLE_KEYBOARD_XKB
 #include "msd-keyboard-xkb.h"
 #endif
 
 #define MSD_KEYBOARD_SCHEMA "org.mate.peripherals-keyboard"
+#define MSD_KEYBOARD_XKB_SCHEMA "org.mate.peripherals-keyboard-xkb.kbd"
 
 #define KEY_REPEAT         "repeat"
 #define KEY_CLICK          "click"
@@ -84,7 +93,21 @@ G_DEFINE_TYPE_WITH_PRIVATE (MsdKeyboardManager, msd_keyboard_manager, G_TYPE_OBJ
 
 static gpointer manager_object = NULL;
 
-#ifdef HAVE_X11_EXTENSIONS_XKB_H
+/* TRUE when the session display is X11.  Everything else (Wayland)
+ * takes the compositor-IPC path. */
+static gboolean
+display_is_x11 (void)
+{
+#ifdef GDK_WINDOWING_X11
+        GdkDisplay *display = gdk_display_get_default ();
+
+        return display != NULL && GDK_IS_X11_DISPLAY (display);
+#else
+        return FALSE;
+#endif /* GDK_WINDOWING_X11 */
+}
+
+#ifdef MSD_KEYBOARD_X11_XKB
 static gboolean xkb_set_keyboard_autorepeat_rate(int delay, int rate)
 {
 	int interval = (rate <= 0) ? 1000000 : 1000/rate;
@@ -98,7 +121,7 @@ static gboolean xkb_set_keyboard_autorepeat_rate(int delay, int rate)
 }
 #endif
 
-#ifdef HAVE_X11_EXTENSIONS_XKB_H
+#ifdef MSD_KEYBOARD_X11_XKB
 
 typedef enum {
         NUMLOCK_STATE_OFF = 0,
@@ -276,14 +299,123 @@ numlock_install_xkb_callback (MsdKeyboardManager *manager)
 #endif /* GDK_WINDOWING_X11 */
 }
 
-#endif /* HAVE_X11_EXTENSIONS_XKB_H */
+#endif /* MSD_KEYBOARD_X11_XKB */
+
+/* Wayland: key repeat, LED default state and the XKB layout are owned
+ * by the compositor.  Push the MATE GSettings values to Wayfire over
+ * its JSON IPC.  Bell/click-volume settings have no Wayfire
+ * equivalent and are ignored. */
+static void
+apply_wayfire_keyboard_settings (GSettings *settings,
+                                  gchar     *key)
+{
+        GString   *opts = g_string_new ("{");
+        gboolean   first = TRUE;
+        gboolean   repeat;
+        gboolean   rnumlock;
+        int        rate, delay, numlock_state;
+
+        /* input/kb_repeat_rate is in chars/sec, 0 disables repeat;
+         * input/kb_repeat_delay is in ms.  MATE rate is also
+         * chars/sec and delay is ms. */
+        repeat = g_settings_get_boolean (settings, KEY_REPEAT);
+        rate   = g_settings_get_int    (settings, KEY_RATE);
+        delay  = g_settings_get_int    (settings, KEY_DELAY);
+
+        g_string_append_printf (opts, "\"input/kb_repeat_rate\":\"%d\",",
+                                repeat ? rate : 0);
+        g_string_append_printf (opts, "\"input/kb_repeat_delay\":\"%d\",",
+                                delay);
+        first = FALSE;
+
+        rnumlock = g_settings_get_boolean (settings, KEY_NUMLOCK_REMEMBER);
+        numlock_state = g_settings_get_enum (settings, KEY_NUMLOCK_STATE);
+
+        if (rnumlock && numlock_state != 2 /* NUMLOCK_STATE_UNKNOWN */)
+        {
+                g_string_append_printf (opts,
+                                        "\"input/kb_numlock_default_state\":\"%s\",",
+                                        numlock_state == 1 ? "true" : "false");
+        }
+        else if (!first && opts->str[opts->len - 1] == ',')
+        {
+                /* keep the JSON tidy; trailing commas are tolerated
+                 * by wayfire but avoid emitting one */
+        }
+
+        /* XKB layout/model/options from libmatekbd's GSettings schema
+         * (org.mate.peripherals-keyboard-xkb.kbd), when present. */
+        {
+                GSettingsSchemaSource *source = g_settings_schema_source_get_default ();
+                GSettingsSchema       *schema;
+
+                schema = g_settings_schema_source_lookup (
+                        source, MSD_KEYBOARD_XKB_SCHEMA, TRUE);
+                if (schema != NULL)
+                {
+                        GSettings *xkb = g_settings_new (MSD_KEYBOARD_XKB_SCHEMA);
+                        gchar    **layouts  = g_settings_get_strv (xkb, "layouts");
+                        gchar    **options  = g_settings_get_strv (xkb, "options");
+                        gchar     *model    = g_settings_get_string (xkb, "model");
+                        gchar     *joined;
+                        gchar     *esc;
+
+                        if (layouts != NULL && layouts[0] != NULL)
+                        {
+                                joined = g_strjoinv (",", layouts);
+                                esc = msd_wayfire_json_escape (joined);
+                                g_string_append_printf (opts, "\"input/xkb_layout\":%s,",
+                                                        esc);
+                                g_free (esc);
+                                g_free (joined);
+                        }
+
+                        if (options != NULL && options[0] != NULL)
+                        {
+                                joined = g_strjoinv (",", options);
+                                esc = msd_wayfire_json_escape (joined);
+                                g_string_append_printf (opts, "\"input/xkb_options\":%s,",
+                                                        esc);
+                                g_free (esc);
+                                g_free (joined);
+                        }
+
+                        if (model != NULL && model[0] != '\0')
+                        {
+                                esc = msd_wayfire_json_escape (model);
+                                g_string_append_printf (opts, "\"input/xkb_model\":%s,",
+                                                        esc);
+                                g_free (esc);
+                        }
+
+                        g_free (model);
+                        g_strfreev (options);
+                        g_strfreev (layouts);
+                        g_object_unref (xkb);
+                        g_settings_schema_unref (schema);
+                }
+        }
+
+        /* Strip the trailing comma, close the object. */
+        if (opts->str[opts->len - 1] == ',')
+                g_string_truncate (opts, opts->len - 1);
+        g_string_append_c (opts, '}');
+
+        if (!msd_wayfire_set_config_options (opts->str))
+                g_debug ("keyboard: failed to push settings to wayfire IPC");
+
+        g_string_free (opts, TRUE);
+}
 
 static void
 apply_settings (GSettings          *settings,
                 gchar              *key,
                 MsdKeyboardManager *manager)
 {
+#ifdef GDK_WINDOWING_X11
         XKeyboardControl kbdcontrol;
+        GdkDisplay      *display;
+#endif /* GDK_WINDOWING_X11 */
         gboolean         repeat;
         gboolean         click;
         int              click_volume;
@@ -291,10 +423,9 @@ apply_settings (GSettings          *settings,
         int              bell_pitch;
         int              bell_duration;
         char            *volume_string;
-        GdkDisplay      *display;
-#ifdef HAVE_X11_EXTENSIONS_XKB_H
+#ifdef MSD_KEYBOARD_X11_XKB
         gboolean         rnumlock;
-#endif /* HAVE_X11_EXTENSIONS_XKB_H */
+#endif /* MSD_KEYBOARD_X11_XKB */
 
         repeat        = g_settings_get_boolean  (settings, KEY_REPEAT);
         click         = g_settings_get_boolean  (settings, KEY_CLICK);
@@ -306,6 +437,12 @@ apply_settings (GSettings          *settings,
         bell_volume   = (volume_string && !strcmp (volume_string, "on")) ? 50 : 0;
         g_free (volume_string);
 
+        if (!display_is_x11 ()) {
+                apply_wayfire_keyboard_settings (settings, key);
+                return;
+        }
+
+#ifdef GDK_WINDOWING_X11
         display = gdk_display_get_default ();
         gdk_x11_display_error_trap_push (display);
         if (repeat) {
@@ -313,10 +450,10 @@ apply_settings (GSettings          *settings,
 
                 XAutoRepeatOn (GDK_DISPLAY_XDISPLAY (display));
                 /* Use XKB in preference */
-#ifdef HAVE_X11_EXTENSIONS_XKB_H
+#ifdef MSD_KEYBOARD_X11_XKB
                 rate_set = xkb_set_keyboard_autorepeat_rate (g_settings_get_int (settings, KEY_DELAY),
                                                              g_settings_get_int (settings, KEY_RATE));
-#endif /* HAVE_X11_EXTENSIONS_XKB_H */
+#endif /* MSD_KEYBOARD_X11_XKB */
                 if (!rate_set)
                         g_warning ("Neither XKeyboard not Xfree86's keyboard extensions are available,\n"
                                    "no way to support keyboard autorepeat rate settings");
@@ -338,7 +475,7 @@ apply_settings (GSettings          *settings,
                                 KBKeyClickPercent | KBBellPercent | KBBellPitch | KBBellDuration,
                                 &kbdcontrol);
 
-#ifdef HAVE_X11_EXTENSIONS_XKB_H
+#ifdef MSD_KEYBOARD_X11_XKB
         rnumlock = g_settings_get_boolean (settings, KEY_NUMLOCK_REMEMBER);
 
         if (rnumlock == 0 || key == NULL) {
@@ -346,10 +483,11 @@ apply_settings (GSettings          *settings,
                         numlock_set_xkb_state (numlock_get_settings_state (settings));
                 }
         }
-#endif /* HAVE_X11_EXTENSIONS_XKB_H */
+#endif /* MSD_KEYBOARD_X11_XKB */
 
         XSync (GDK_DISPLAY_XDISPLAY (display), FALSE);
         gdk_x11_display_error_trap_pop_ignored (display);
+#endif /* GDK_WINDOWING_X11 */
 }
 
 void
@@ -370,7 +508,8 @@ start_keyboard_idle_cb (MsdKeyboardManager *manager)
 
         /* Essential - xkb initialization should happen before */
 #ifdef ENABLE_KEYBOARD_XKB
-        msd_keyboard_xkb_init (manager);
+        if (display_is_x11 ())
+                msd_keyboard_xkb_init (manager);
 #endif
 
 #ifdef GDK_WINDOWING_X11
@@ -383,18 +522,19 @@ start_keyboard_idle_cb (MsdKeyboardManager *manager)
         }
 #endif /* GDK_WINDOWING_X11 */
 
-#ifdef HAVE_X11_EXTENSIONS_XKB_H
-        numlock_xkb_init (manager);
-#endif /* HAVE_X11_EXTENSIONS_XKB_H */
+#ifdef MSD_KEYBOARD_X11_XKB
+        if (display_is_x11 ())
+                numlock_xkb_init (manager);
+#endif /* MSD_KEYBOARD_X11_XKB */
 
         /* apply current settings before we install the callback */
         msd_keyboard_manager_apply_settings (manager);
 
         g_signal_connect (manager->priv->settings, "changed", G_CALLBACK (apply_settings), manager);
 
-#ifdef HAVE_X11_EXTENSIONS_XKB_H
+#ifdef MSD_KEYBOARD_X11_XKB
         numlock_install_xkb_callback (manager);
-#endif /* HAVE_X11_EXTENSIONS_XKB_H */
+#endif /* MSD_KEYBOARD_X11_XKB */
 
         mate_settings_profile_end (NULL);
 
@@ -407,20 +547,8 @@ msd_keyboard_manager_start (MsdKeyboardManager *manager,
 {
         mate_settings_profile_start (NULL);
 
-#ifdef GDK_WINDOWING_X11
-        if (!GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
-                g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-                             "X11 display is required for the keyboard plugin");
-                mate_settings_profile_end (NULL);
-                return FALSE;
-        }
-#else
-        g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-                     "The keyboard plugin was built without X11 support");
-        mate_settings_profile_end (NULL);
-        return FALSE;
-#endif /* GDK_WINDOWING_X11 */
-
+        /* Works on both X11 (XKB/XInput) and Wayland (compositor IPC);
+         * there is no display requirement at start time. */
         g_idle_add ((GSourceFunc) start_keyboard_idle_cb, manager);
 
         mate_settings_profile_end (NULL);
@@ -435,30 +563,28 @@ msd_keyboard_manager_stop (MsdKeyboardManager *manager)
 
         g_debug ("Stopping keyboard manager");
 
-#ifdef GDK_WINDOWING_X11
-        if (!GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
-                return;
-#endif /* GDK_WINDOWING_X11 */
-
         if (p->settings != NULL) {
                 g_object_unref (p->settings);
                 p->settings = NULL;
         }
 
 #ifdef GDK_WINDOWING_X11
-        if (p->event_thread != NULL) {
-                g_atomic_int_set (&p->events_running, FALSE);
-                g_thread_join (p->event_thread);
-                p->event_thread = NULL;
+        if (display_is_x11 ()) {
+                if (p->event_thread != NULL) {
+                        g_atomic_int_set (&p->events_running, FALSE);
+                        g_thread_join (p->event_thread);
+                        p->event_thread = NULL;
+                }
+                if (p->xdisplay != NULL) {
+                        XCloseDisplay (p->xdisplay);
+                        p->xdisplay = NULL;
+                }
         }
-        if (p->xdisplay != NULL) {
-                XCloseDisplay (p->xdisplay);
-                p->xdisplay = NULL;
-        }
-#endif /* GDK_WINDOWING_XKB_H */
+#endif /* GDK_WINDOWING_X11 */
 
 #ifdef ENABLE_KEYBOARD_XKB
-        msd_keyboard_xkb_shutdown ();
+        if (display_is_x11 ())
+                msd_keyboard_xkb_shutdown ();
 #endif
 }
 

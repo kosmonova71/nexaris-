@@ -38,17 +38,17 @@
 #include <glib/gi18n.h>
 #include <gio/gio.h>
 #include <gdk/gdk.h>
-#ifdef GDK_WINDOWING_X11
-#include <gdk/x11/gdkx.h>
-#endif /* GDK_WINDOWING_X11 */
 #ifdef GDK_WINDOWING_WAYLAND
 #include <gdk/wayland/gdkwayland.h>
 #endif /* GDK_WINDOWING_WAYLAND */
+#ifdef GDK_WINDOWING_X11
+#include <gdk/x11/gdkx.h>
 #include <X11/Xlib.h>
 #include <X11/Xatom.h>
 
 #include "xutils.h"
 #include "list.h"
+#endif /* GDK_WINDOWING_X11 */
 
 #include "mate-settings-profile.h"
 #include "msd-clipboard-manager.h"
@@ -58,6 +58,7 @@
 
 struct MsdClipboardManagerPrivate
 {
+#ifdef GDK_WINDOWING_X11
         Display *display;
         Window   window;
         Time     timestamp;
@@ -70,12 +71,14 @@ struct MsdClipboardManagerPrivate
         Window   requestor;
         Atom     property;
         Time     time;
+#endif /* GDK_WINDOWING_X11 */
 
 #ifdef HAVE_WAYLAND
         MsdClipboardManagerWayland *wayland;
 #endif /* HAVE_WAYLAND */
 };
 
+#ifdef GDK_WINDOWING_X11
 typedef struct
 {
         unsigned char *data;
@@ -94,19 +97,23 @@ typedef struct
         Window      requestor;
         int         offset;
 } IncrConversion;
+#endif /* GDK_WINDOWING_X11 */
 
 static void     msd_clipboard_manager_finalize    (GObject *object);
 
+#ifdef GDK_WINDOWING_X11
 static void     clipboard_manager_watch_cb        (MsdClipboardManager *manager,
                                                    Window               window,
                                                    Bool                 is_start,
                                                    long                 mask,
                                                    void                *cb_data);
+#endif /* GDK_WINDOWING_X11 */
 
 G_DEFINE_TYPE_WITH_PRIVATE (MsdClipboardManager, msd_clipboard_manager, G_TYPE_OBJECT)
 
 static gpointer manager_object = NULL;
 
+#ifdef GDK_WINDOWING_X11
 /* We need to use reference counting for the target data, since we may
  * need to keep the data around after loosing the CLIPBOARD ownership
  * to complete incremental transfers.
@@ -972,6 +979,7 @@ start_clipboard_idle_cb (MsdClipboardManager *manager)
 
         return FALSE;
 }
+#endif /* GDK_WINDOWING_X11 */
 
 gboolean
  msd_clipboard_manager_start (MsdClipboardManager *manager,
@@ -1075,8 +1083,6 @@ msd_clipboard_manager_init (MsdClipboardManager *manager)
         } else {
                 manager->priv->display = NULL;
         }
-#else
-        manager->priv->display = NULL;
 #endif /* GDK_WINDOWING_X11 */
 }
 
