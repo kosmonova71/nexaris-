@@ -165,3 +165,9 @@ panel_shell_quit (void)
 
 	mate_panel_main_loop_quit ();
 }
+
+GDBusConnection *
+panel_shell_get_dbus_connection (void)
+{
+	return dbus_connection;
+}

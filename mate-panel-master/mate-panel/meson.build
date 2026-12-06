@@ -190,6 +190,8 @@ panel_sources = [
   'panel-modules.c',
   'panel-applet-info.c',
   'panel-reset.c',
+  'panel-force-quit.c',
+  'panel-action-protocol.c',
   'panel-types.h',
   'panel-widget.h',
   'panel-globals.h',
@@ -233,6 +235,8 @@ panel_sources = [
   'panel-applet-info.h',
   'panel-reset.h',
   'panel-schemas.h',
+  'panel-force-quit.h',
+  'panel-action-protocol.h',
 ]
 
 if have_wayland
@@ -243,13 +247,9 @@ if have_x11
   panel_sources += [
     'xstuff.c',
     'panel-xutils.c',
-    'panel-force-quit-stub.c',
-    'panel-action-protocol.c',
     'panel-struts.c',
     'xstuff.h',
     'panel-xutils.h',
-    'panel-force-quit.h',
-    'panel-action-protocol.h',
     'panel-struts.h',
   ]
 endif
@@ -258,15 +258,35 @@ mate_panel_deps = panel_common_deps + [randr_dep]
 if have_x11
   mate_panel_deps += x11_dep
 endif
+# panel-force-quit uses the Wayfire IPC socket + json-glib on Wayland
+json_glib_dep = dependency('json-glib-1.0', required: false)
+panel_json_c_args = []
+panel_json_link_args = []
 if have_wayland
   mate_panel_deps += wayland_deps
+  if json_glib_dep.found()
+    config_h.set('HAVE_JSON_GLIB', true)
+    mate_panel_deps += json_glib_dep
+    # the extracted json-glib-devel RPM under ../local-rpms ships a .pc
+    # with prefix=/usr; point at the real include/lib dirs (same
+    # workaround as mate-applets-master/invest-applet)
+    local_rpms = meson.project_source_root() / '..' / 'local-rpms' / 'usr'
+    panel_json_c_args = [
+      '-I' + join_paths(local_rpms, 'include', 'json-glib-1.0'),
+    ]
+    panel_json_link_args = [
+      '-L' + join_paths(local_rpms, 'lib64'),
+    ]
+  endif
 endif
 
 executable('mate-panel',
   panel_sources,
   include_directories: panel_common_inc_dirs,
   dependencies: mate_panel_deps,
-  c_args: panel_common_cpp_args + ['-DMATEMENU_I_KNOW_THIS_IS_UNSTABLE'],
+  c_args: panel_common_cpp_args + panel_json_c_args +
+    ['-DMATEMENU_I_KNOW_THIS_IS_UNSTABLE'],
+  link_args: panel_json_link_args,
   link_with: [libegg, libmate_panel_applet_private, libpanel_util],
   export_dynamic: true,
   install: true,

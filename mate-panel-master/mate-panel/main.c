@@ -188,10 +188,7 @@ main (int argc, char **argv)
 
 	display = gdk_display_get_default ();
 
-#ifdef HAVE_X11
-	if (GDK_IS_X11_DISPLAY (display))
-		panel_action_protocol_init ();
-#endif
+	panel_action_protocol_init ();
 
 	panel_multimonitor_init ();
 	panel_init_stock_icons_and_items ();

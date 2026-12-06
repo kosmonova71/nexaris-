@@ -483,18 +483,7 @@ panel_action_search (GtkWidget *widget)
 static void
 panel_action_force_quit (GtkWidget *widget)
 {
-#ifdef HAVE_X11
-	if (GDK_IS_X11_DISPLAY (gtk_widget_get_display (widget))) {
-		panel_force_quit (gtk_widget_get_display (widget), 0);
-		return;
-	}
-#endif
-	panel_error_dialog (NULL,
-			    gtk_widget_get_display (widget),
-			    "force_quit",
-			    TRUE,
-			    _("Force quit"),
-			    _("Force quit is only available on X11"));
+	panel_force_quit (gtk_widget_get_display (widget), 0);
 }
 
 /* Connect Server

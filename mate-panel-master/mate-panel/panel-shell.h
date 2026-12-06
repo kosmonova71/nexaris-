@@ -31,8 +31,10 @@
 #define __PANEL_SHELL_H__
 
 #include <glib.h>
+#include <gio/gio.h>
 
-gboolean panel_shell_register (gboolean replace);
-void     panel_shell_quit     (void);
+gboolean        panel_shell_register             (gboolean replace);
+void            panel_shell_quit                 (void);
+GDBusConnection *panel_shell_get_dbus_connection (void);
 
 #endif /* __PANEL_SHELL_H__ */

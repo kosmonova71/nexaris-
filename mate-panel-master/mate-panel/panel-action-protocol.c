@@ -1,5 +1,5 @@
 /*
- * panel-action-protocol.h: _MATE_PANEL_ACTION protocol impl.
+ * panel-action-protocol.c: _MATE_PANEL_ACTION protocol impl.
  *
  * Copyright (C) 2003 Sun Microsystems, Inc.
  * Copyright (C) 2012-2021 MATE Developers
@@ -25,20 +25,16 @@
 
 #include <config.h>
 
-#ifndef HAVE_X11
-#error file should only be built when HAVE_X11 is enabled
-#endif
-
 #include "panel-action-protocol.h"
 #include "mate-panel-compat.h"
 
 #include <gdk/gdk.h>
-#include <gdk/x11/gdkx.h>
-#include <X11/Xlib.h>
+#include <gio/gio.h>
 
 #include "menu.h"
 #include "applet.h"
 #include "panel-globals.h"
+#include "panel-shell.h"
 #include "panel-toplevel.h"
 #include "panel-util.h"
 #include "panel-force-quit.h"
@@ -46,166 +42,166 @@
 #include "panel-menu-button.h"
 #include "panel-menu-bar.h"
 
-static Atom atom_mate_panel_action            = None;
-static Atom atom_gnome_panel_action           = None;
-static Atom atom_mate_panel_action_main_menu  = None;
-static Atom atom_mate_panel_action_run_dialog = None;
-static Atom atom_gnome_panel_action_main_menu  = None;
-static Atom atom_gnome_panel_action_run_dialog = None;
-static Atom atom_mate_panel_action_kill_dialog = None;
+/* The X11 _MATE_PANEL_ACTION/_GNOME_PANEL_ACTION ClientMessage protocol
+ * cannot work under GTK4 (gdk_window_add_filter()/GdkXEvent are gone),
+ * so the panel actions are exported over D-Bus on the org.mate.Panel
+ * name instead.  Clients can invoke them with e.g.:
+ *
+ *   gdbus call --session --dest org.mate.Panel \
+ *     --object-path /org/mate/Panel/Actions \
+ *     --method org.mate.Panel.Actions1.RunDialog
+ */
 
-#if 0 /* GTK3-only code kept for reference; needs GMenu/PopoverMenu port */
 static void
-panel_action_protocol_main_menu (GdkScreen *screen,
-				 guint32    activate_time, GdkEvent  *event)
+panel_action_protocol_main_menu (GdkDisplay *display,
+				 guint32     activate_time)
 {
 	PanelWidget *panel_widget;
 	GtkWidget   *menu;
 	AppletInfo  *info;
-	GdkVisual *visual;
-	GtkWidget *toplevel;
-	GdkSeat *seat;
-	GdkDevice *device;
+	GdkGravity   widget_anchor = GDK_GRAVITY_SOUTH_WEST;
+	GdkGravity   menu_anchor    = GDK_GRAVITY_NORTH_WEST;
 
-	info = mate_panel_applet_get_by_type (PANEL_OBJECT_MENU_BAR, screen);
+	info = mate_panel_applet_get_by_type (PANEL_OBJECT_MENU_BAR, display);
 	if (info) {
 		panel_menu_bar_popup_menu (PANEL_MENU_BAR (info->widget),
 					   activate_time);
 		return;
 	}
 
-	info = mate_panel_applet_get_by_type (PANEL_OBJECT_MENU, screen);
-	if (info && !panel_menu_button_get_use_menu_path (PANEL_MENU_BUTTON (info->widget))) {
+	info = mate_panel_applet_get_by_type (PANEL_OBJECT_MENU, display);
+	if (info &&
+	    !panel_menu_button_get_use_menu_path (
+		PANEL_MENU_BUTTON (info->widget))) {
 		panel_menu_button_popup_menu (PANEL_MENU_BUTTON (info->widget),
 					      1, activate_time);
 		return;
 	}
 
 	panel_widget = panels->data;
+	if (panel_widget == NULL)
+		return;
+
+	/* No menu applet: fall back to a standalone main-menu popover
+	 * anchored to the panel, like the GTK3 gtk_menu_popup fallback. */
+	switch (panel_toplevel_get_orientation (panel_widget->toplevel)) {
+	case PANEL_ORIENTATION_TOP:
+		widget_anchor = GDK_GRAVITY_SOUTH_WEST;
+		menu_anchor   = GDK_GRAVITY_NORTH_WEST;
+		break;
+	case PANEL_ORIENTATION_BOTTOM:
+		widget_anchor = GDK_GRAVITY_NORTH_WEST;
+		menu_anchor   = GDK_GRAVITY_SOUTH_WEST;
+		break;
+	case PANEL_ORIENTATION_LEFT:
+		widget_anchor = GDK_GRAVITY_EAST;
+		menu_anchor   = GDK_GRAVITY_NORTH_EAST;
+		break;
+	case PANEL_ORIENTATION_RIGHT:
+		widget_anchor = GDK_GRAVITY_WEST;
+		menu_anchor   = GDK_GRAVITY_NORTH_WEST;
+		break;
+	default:
+		break;
+	}
+
 	menu = create_main_menu (panel_widget);
 
 	panel_toplevel_push_autohide_disabler (panel_widget->toplevel);
 
-	gtk_menu_set_screen (GTK_MENU (menu), screen);
-/* Set up theme and transparency support */
-	toplevel = gtk_widget_get_toplevel (menu);
-/* Fix any failures of compiz/other wm's to communicate with gtk for transparency */
-	visual = gdk_screen_get_rgba_visual(screen);
-	gtk_widget_set_visual(GTK_WIDGET(toplevel), visual);
-/* Set menu and it's toplevel window to follow panel theme */
-	gtk_widget_add_css_class (GTK_WIDGET(toplevel),"gnome-panel-menu-bar");
-	gtk_widget_add_css_class (GTK_WIDGET(toplevel),"mate-panel-menu-bar");
-
-	seat = gdk_display_get_default_seat (gdk_display_get_default());
-	device = gdk_seat_get_pointer (seat);
-	gdk_event_set_device (event, device);
-
-	gtk_menu_popup_at_pointer (GTK_MENU (menu),event);
+	panel_menu_popup_at_widget (menu, GTK_WIDGET (panel_widget),
+				    widget_anchor, menu_anchor, NULL);
 }
 
 static void
-panel_action_protocol_run_dialog (GdkScreen *screen,
-				  guint32    activate_time)
+panel_action_protocol_run_dialog (GdkDisplay *display,
+				  guint32     activate_time)
 {
-	panel_run_dialog_present (screen, activate_time);
+	panel_run_dialog_present (display, activate_time);
 }
 
 static void
-panel_action_protocol_kill_dialog (GdkScreen *screen,
-				   guint32    activate_time)
+panel_action_protocol_kill_dialog (GdkDisplay *display,
+				   guint32     activate_time)
 {
-	panel_force_quit (screen, activate_time);
+	panel_force_quit (display, activate_time);
 }
 
-static GdkFilterReturn
-panel_action_protocol_filter (GdkXEvent *gdk_xevent,
-			      GdkEvent  *event,
-			      gpointer   data)
+static void
+panel_action_protocol_method_call (GDBusConnection       *connection,
+				   const gchar          *sender,
+				   const gchar          *object_path,
+				   const gchar          *interface_name,
+				   const gchar          *method_name,
+				   GVariant             *parameters,
+				   GDBusMethodInvocation *invocation,
+				   gpointer               user_data)
 {
-	GdkWindow *window;
-	GdkScreen *screen;
-	GdkDisplay *display;
-	XEvent    *xevent = (XEvent *) gdk_xevent;
+	GdkDisplay *display = gdk_display_get_default ();
 
-	if (xevent->type != ClientMessage)
-		return GDK_FILTER_CONTINUE;
-
-	if ((xevent->xclient.message_type != atom_mate_panel_action) &&
-	   (xevent->xclient.message_type != atom_gnome_panel_action))
-		return GDK_FILTER_CONTINUE;
-
-	screen = gdk_event_get_screen (event);
-	display = gdk_screen_get_display (screen);
-	if (!GDK_IS_X11_DISPLAY (display))
-		return GDK_FILTER_CONTINUE;
-	window = gdk_x11_window_lookup_for_display (display, xevent->xclient.window);
-	if (!window)
-		return GDK_FILTER_CONTINUE;
-
-	if (window != gdk_screen_get_root_window (screen))
-		return GDK_FILTER_CONTINUE;
-
-	if (xevent->xclient.data.l [0] < 0)
-		return GDK_FILTER_CONTINUE;
-
-	if (xevent->xclient.data.l [0] == (long) atom_mate_panel_action_main_menu)
-		panel_action_protocol_main_menu (screen, xevent->xclient.data.l [1], event);
-	else if (xevent->xclient.data.l [0] == (long) atom_mate_panel_action_run_dialog)
-		panel_action_protocol_run_dialog (screen, xevent->xclient.data.l [1]);
-	else if (xevent->xclient.data.l [0] == (long) atom_gnome_panel_action_main_menu)
-		panel_action_protocol_main_menu (screen, xevent->xclient.data.l [1], event);
-	else if (xevent->xclient.data.l [0] == (long) atom_gnome_panel_action_run_dialog)
-		panel_action_protocol_run_dialog (screen, xevent->xclient.data.l [1]);
-	else if (xevent->xclient.data.l [0] == (long) atom_mate_panel_action_kill_dialog)
-		panel_action_protocol_kill_dialog (screen, xevent->xclient.data.l [1]);
+	if (g_strcmp0 (method_name, "MainMenu") == 0)
+		panel_action_protocol_main_menu (display, 0);
+	else if (g_strcmp0 (method_name, "RunDialog") == 0)
+		panel_action_protocol_run_dialog (display, 0);
+	else if (g_strcmp0 (method_name, "KillDialog") == 0)
+		panel_action_protocol_kill_dialog (display, 0);
 	else
-		return GDK_FILTER_CONTINUE;
+	{
+		g_dbus_method_invocation_return_error (
+			invocation, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_METHOD,
+			"Unknown method %s", method_name);
+		return;
+	}
 
-	return GDK_FILTER_REMOVE;
+	g_dbus_method_invocation_return_value (invocation, NULL);
 }
-
-#endif /* GTK3-only */
 
 void
 panel_action_protocol_init (void)
 {
-	GdkDisplay *display;
+	GDBusConnection   *connection;
+	GDBusNodeInfo     *introspection;
+	GDBusInterfaceInfo *interface_info;
+	static const GDBusInterfaceVTable vtable = {
+		.method_call = panel_action_protocol_method_call,
+	};
+	static const gchar introspection_xml[] =
+		"<node>"
+		"  <interface name='org.mate.Panel.Actions1'>"
+		"    <method name='MainMenu'/>"
+		"    <method name='RunDialog'/>"
+		"    <method name='KillDialog'/>"
+		"  </interface>"
+		"</node>";
 
-	display = gdk_display_get_default ();
-	g_assert(GDK_IS_X11_DISPLAY (display));
+	connection = panel_shell_get_dbus_connection ();
+	if (connection == NULL) {
+		g_warning ("Panel D-Bus connection unavailable; "
+			   "panel actions will not be remotely invocable");
+		return;
+	}
 
-	atom_mate_panel_action =
-		XInternAtom (panel_x11_display_get_xdisplay (display),
-			     "_MATE_PANEL_ACTION",
-			     FALSE);
-	atom_gnome_panel_action =
-		XInternAtom (panel_x11_display_get_xdisplay (display),
-			     "_GNOME_PANEL_ACTION",
-			     FALSE);
-	atom_mate_panel_action_main_menu =
-		XInternAtom (panel_x11_display_get_xdisplay (display),
-			     "_MATE_PANEL_ACTION_MAIN_MENU",
-			     FALSE);
-	atom_mate_panel_action_run_dialog =
-		XInternAtom (panel_x11_display_get_xdisplay (display),
-			     "_MATE_PANEL_ACTION_RUN_DIALOG",
-			     FALSE);
-	atom_gnome_panel_action_main_menu =
-		XInternAtom (panel_x11_display_get_xdisplay (display),
-			     "_GNOME_PANEL_ACTION_MAIN_MENU",
-			     FALSE);
-	atom_gnome_panel_action_run_dialog =
-		XInternAtom (panel_x11_display_get_xdisplay (display),
-			     "_GNOME_PANEL_ACTION_RUN_DIALOG",
-			     FALSE);
-	atom_mate_panel_action_kill_dialog =
-		XInternAtom (panel_x11_display_get_xdisplay (display),
-			     "_MATE_PANEL_ACTION_KILL_DIALOG",
-			     FALSE);
+	introspection = g_dbus_node_info_new_for_xml (introspection_xml, NULL);
+	if (introspection == NULL) {
+		g_warning ("Failed to parse panel actions introspection XML");
+		return;
+	}
 
-		/* GTK4 removed gdk_window_add_filter()/GdkXEvent, so there is no
-	 * way to snoop ClientMessages on the root window. The
-	 * _MATE_PANEL_ACTION/_GNOME_PANEL_ACTION protocol is therefore
-	 * unavailable under GTK4 until an alternative transport exists. */
-	g_warning ("_MATE_PANEL_ACTION protocol is not supported under GTK4");
+	interface_info = g_dbus_node_info_lookup_interface (
+		introspection, "org.mate.Panel.Actions1");
+	if (interface_info == NULL) {
+		g_warning ("Failed to parse panel actions introspection XML");
+		g_dbus_node_info_unref (introspection);
+		return;
+	}
+
+	if (g_dbus_connection_register_object (connection,
+						"/org/mate/Panel/Actions",
+						interface_info,
+						&vtable,
+						NULL, NULL, NULL) == 0)
+		g_warning ("Failed to register org.mate.Panel.Actions1");
+
+	g_dbus_interface_info_unref (interface_info);
+	g_dbus_node_info_unref (introspection);
 }
