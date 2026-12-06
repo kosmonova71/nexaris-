@@ -1,0 +1,142 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the mate-indicator-applet package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Stefano Karapetsas <stefano@karapetsas.com>, 2018
+# Michael Steenbeek <m.o.steenbeek@gmail.com>, 2018
+# Pjotr <pjotrvertaalt@gmail.com>, 2021
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: mate-indicator-applet 1.26.0\n"
+"Report-Msgid-Bugs-To: https://github.com/mate-desktop/mate-indicator-applet/issues\n"
+"POT-Creation-Date: 2022-10-29 15:29+0200\n"
+"PO-Revision-Date: 2018-03-11 18:40+0000\n"
+"Last-Translator: Pjotr <pjotrvertaalt@gmail.com>, 2021\n"
+"Language-Team: Dutch (https://app.transifex.com/mate/teams/13566/nl/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/org.mate.applets.Indicator.mate-panel-applet.desktop.in.in:5
+#: data/org.mate.applets.Indicator.mate-panel-applet.desktop.in.in:6
+msgid "Indicator Applet Factory"
+msgstr "Maker van aanwijzer-werkbalkhulpje"
+
+#: data/org.mate.applets.Indicator.mate-panel-applet.desktop.in.in:9
+#: src/applet-main.c:1019
+msgid "Indicator Applet"
+msgstr "Aanwijzer-werkbalkhulpje"
+
+#: data/org.mate.applets.Indicator.mate-panel-applet.desktop.in.in:10
+msgid "An indicator of something that needs your attention on the desktop"
+msgstr "Een aanwijzer van iets op het bureaublad dat uw aandacht nodig heeft"
+
+#: data/org.mate.applets.IndicatorComplete.mate-panel-applet.desktop.in.in:5
+#: data/org.mate.applets.IndicatorComplete.mate-panel-applet.desktop.in.in:6
+msgid "Indicator Applet Complete Factory"
+msgstr "Maker van aanwijzer-werkbalkhulpje compleet"
+
+#: data/org.mate.applets.IndicatorComplete.mate-panel-applet.desktop.in.in:9
+#: src/applet-main.c:1022
+msgid "Indicator Applet Complete"
+msgstr "Aanwijzer-werkbalkhulpje compleet"
+
+#: data/org.mate.applets.IndicatorComplete.mate-panel-applet.desktop.in.in:10
+msgid "A unified applet containing all of the indicators."
+msgstr "Een verenigd werkbalkhulpje dat alle aanwijzers bevat."
+
+#: data/org.mate.applets.IndicatorAppmenu.mate-panel-applet.desktop.in.in:5
+#: data/org.mate.applets.IndicatorAppmenu.mate-panel-applet.desktop.in.in:6
+msgid "Indicator Applet Appmenu Factory"
+msgstr "Maker van aanwijzer-werkbalkhulpje toepassingenmenu"
+
+#: data/org.mate.applets.IndicatorAppmenu.mate-panel-applet.desktop.in.in:9
+msgid "Indicator Applet Appmenu"
+msgstr "Aanwijzer-werkbalkhulpje voor toepassingenmenu"
+
+#: data/org.mate.applets.IndicatorAppmenu.mate-panel-applet.desktop.in.in:10
+msgid "A applet containing the application menus."
+msgstr "Een werkbalkhulpje dat de toepassingenmenu's bevat."
+
+#: src/applet-main.c:833
+msgid ""
+"This program is free software: you can redistribute it and/or modify it "
+"under the terms of the GNU General Public License version 3, as published by"
+" the Free Software Foundation."
+msgstr ""
+"Dit programma is vrije programmatuur: u kunt het opnieuw verspreiden en/of "
+"aanpassen onder de voorwaarden van de GNU General Public License versie 3, "
+"zoals gepubliceerd door de Free Software Foundation."
+
+#: src/applet-main.c:836
+msgid ""
+"This program is distributed in the hope that it will be useful, but WITHOUT "
+"ANY WARRANTY; without even the implied warranties of MERCHANTABILITY, "
+"SATISFACTORY QUALITY, or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU "
+"General Public License for more details."
+msgstr ""
+"Dit programma wordt uitgegeven in de hoop dat het nuttig zal zijn, maar "
+"ZONDER ENIGE GARANTIE; zelfs zonder de impliciete garanties van "
+"VERHANDELBAARHEID, BEVREDIGENDE KWALITEIT of GESCHIKTHEID VOOR EEN BEPAALD "
+"DOEL. Zie de GNU General Public License voor meer details."
+
+#: src/applet-main.c:840
+msgid ""
+"You should have received a copy of the GNU General Public License along with"
+" this program.  If not, see <http://www.gnu.org/licenses/>."
+msgstr ""
+"U zou bij dit programma een exemplaar van de GNU General Public License "
+"moeten hebben ontvangen. Indien dat niet zo is, zie "
+"<http://www.gnu.org/licenses/>."
+
+#: src/applet-main.c:850
+msgid ""
+"Copyright © 2009-2010 Canonical, Ltd.\n"
+"Copyright © 2011-2021 MATE developers"
+msgstr ""
+"Auteursrecht © 2009-2010 Canonical, Ltd.\n"
+"Auteursrecht © 2011-2021 MATE-ontwikkelaars"
+
+#: src/applet-main.c:853
+msgid "An applet to hold your application menus."
+msgstr "Een werkbalkhulpje om uw toepassingenmenu's in te bewaren."
+
+#: src/applet-main.c:855
+msgid "An applet to hold all of the system indicators."
+msgstr "Een werkbalkhulpje om alle systeemaanwijzers te bevatten."
+
+#: src/applet-main.c:859
+msgid "translator-credits"
+msgstr ""
+"Launchpad-bijdragers:\n"
+"  Daniël H. https://launchpad.net/~daan-is-here\n"
+"  Mark Cilissen https://launchpad.net/~pixlism\n"
+"  Peter van der Does https://launchpad.net/~pdoes\n"
+"  Tom Louwrier https://launchpad.net/~tom-louwrier\n"
+"  Twan Coenraad https://launchpad.net/~t.coenraad\n"
+"  cumulus007 https://launchpad.net/~cumulus-007\n"
+"  kactusrvm https://launchpad.net/~kactusrvm\n"
+"  kriekske https://launchpad.net/~kriekenbuik-gmail\n"
+"Andere bijdragers:\n"
+"Pjotr"
+
+#: src/applet-main.c:863
+msgid "MATE Website"
+msgstr "Website van MATE"
+
+#: src/applet-main.c:1006
+msgid "_About"
+msgstr "_Info"
+
+#: src/applet-main.c:1025
+msgid "Indicator Applet Application Menu"
+msgstr "Toepassingenmenu van Aanwijzer-werkbalkhulpje"
+
+#: src/applet-main.c:1089
+msgid "No Indicators"
+msgstr "Geen aanwijzers"

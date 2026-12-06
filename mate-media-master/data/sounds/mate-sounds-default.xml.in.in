@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sounds>
+  <sound deleted="false">
+    <name>Bark</name>
+    <filename>@datadir@/sounds/mate/default/alerts/bark.ogg</filename>
+  </sound>
+  <sound deleted="false">
+    <name>Drip</name>
+    <filename>@datadir@/sounds/mate/default/alerts/drip.ogg</filename>
+  </sound>
+  <sound deleted="false">
+    <name>Glass</name>
+    <filename>@datadir@/sounds/mate/default/alerts/glass.ogg</filename>
+  </sound>
+  <sound deleted="false">
+    <name>Sonar</name>
+    <filename>@datadir@/sounds/mate/default/alerts/sonar.ogg</filename>
+  </sound>
+</sounds>

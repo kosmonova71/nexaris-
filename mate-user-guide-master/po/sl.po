@@ -1,0 +1,34 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the mate-user-guide package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# worm <thewormhole@gmail.com>, 2018
+# Martin Srebotnjak <miles@filmsi.net>, 2021
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: mate-user-guide 1.26.0\n"
+"Report-Msgid-Bugs-To: https://github.com/mate-desktop/mate-user-guide/issues/new\n"
+"POT-Creation-Date: 2022-10-29 15:30+0200\n"
+"PO-Revision-Date: 2018-03-12 09:05+0000\n"
+"Last-Translator: Martin Srebotnjak <miles@filmsi.net>, 2021\n"
+"Language-Team: Slovenian (https://app.transifex.com/mate/teams/13566/sl/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sl\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+#: mate-user-guide.desktop.in.in:4
+msgid "Help"
+msgstr "Pomoč"
+
+#: mate-user-guide.desktop.in.in:5
+msgid "Get help with MATE"
+msgstr "Dobi pomoč z MATE"
+
+#: mate-user-guide.desktop.in.in:6
+msgid "documentation;information;manual;"
+msgstr "dokumentacija;informacije;priročnik;navodila"

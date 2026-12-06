@@ -1,0 +1,5 @@
+SUBDIRS = \
+	ContrastHigh \
+	Fog \
+	Quid
+

@@ -1,0 +1,479 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the mate-sensors-applet package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Stefano Karapetsas <stefano@karapetsas.com>, 2021
+# exoos <mince.lesovski@gmail.com>, 2021
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: mate-sensors-applet 1.27.0\n"
+"Report-Msgid-Bugs-To: https://github.com/mate-desktop/mate-sensors-applet/issues\n"
+"POT-Creation-Date: 2023-09-04 18:15+0200\n"
+"PO-Revision-Date: 2018-03-12 07:35+0000\n"
+"Last-Translator: exoos <mince.lesovski@gmail.com>, 2021\n"
+"Language-Team: Macedonian (https://app.transifex.com/mate/teams/13566/mk/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mk\n"
+"Plural-Forms: nplurals=2; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : 1;\n"
+
+#: org.mate.applets.SensorsApplet.mate-panel-applet.desktop.in.in:6
+msgid "Sensors Applet Factory"
+msgstr ""
+
+#: org.mate.applets.SensorsApplet.mate-panel-applet.desktop.in.in:10
+msgid "Hardware Sensors Monitor"
+msgstr ""
+
+#: org.mate.sensors-applet.gschema.xml.in:5
+msgid "Font size in points"
+msgstr "Големина на фонтот во точки"
+
+#: org.mate.sensors-applet.gschema.xml.in:9
+msgid "Specify if show or hide sensor units"
+msgstr "Одреди дали да се прикажат или скријат мерните единици за сензорот"
+
+#: org.mate.sensors-applet.gschema.xml.in:13
+msgid "Set if display icons or text labels"
+msgstr "Подеси дали да прикажува икони или текстуални ознаки"
+
+#: org.mate.sensors-applet.gschema.xml.in:17
+msgid "Set value beside or below label"
+msgstr "Подеси ги вредностите покрај или под ознаката"
+
+#: org.mate.sensors-applet.gschema.xml.in:21
+msgid "Show temperature in Kelvin, Celsius or Fahrenheit"
+msgstr ""
+"Прикажи ја температурата во Келвинови, Целзиусови или Фаренхајтови степени"
+
+#: org.mate.sensors-applet.gschema.xml.in:25
+msgid "Whether to display notifications"
+msgstr "Каде да се прикажат известувањата"
+
+#: org.mate.sensors-applet.gschema.xml.in:29
+msgid "Delay (in ms) between refreshes"
+msgstr "Одлагање (во милисекунди) помеѓу рефреширањата"
+
+#: org.mate.sensors-applet.gschema.xml.in:33
+msgid ""
+"The size of the graph in pixels (width if horizontal, height if vertical)"
+msgstr ""
+"Големина на графата во пиксели (ширина ако е хоризонтална, висина ако е "
+"вертикална)"
+
+#: org.mate.sensors-applet.gschema.xml.in:37
+msgid "List of sensors"
+msgstr "Листа на сензори"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:5
+msgid "Path to filename"
+msgstr "Патека до името на датотеката"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:9
+msgid "Sensor device ids"
+msgstr "Id ознаки на сензорските уреди"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:13
+msgid "The sensor device interface"
+msgstr "Интерфејс на сензорските уреди"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:17
+msgid "User defined label"
+msgstr "Ознака дефинирана од корисникот"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:21
+msgid "Whether a sensor is enabled or not"
+msgstr "Дали сензорот е вклучен или не"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:25
+msgid "Low value"
+msgstr "Ниска вредност"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:29
+msgid "High value"
+msgstr "Висока вредност"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:33
+msgid "Whether the sensor has its alarm enabled"
+msgstr "Дали е вклучен алармот на сензорот"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:37
+#: org.mate.sensors-applet.sensor.gschema.xml.in:41
+msgid "Command to execute when the alarm is activated"
+msgstr "Команда која се извршува кога алармот е активиран"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:45
+msgid "How often each alarm should be sounded (in seconds)"
+msgstr "Колку често ќе се слуша секој аларм (во секунди)"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:49
+msgid "Used to identify a sensor in a list"
+msgstr "Се користи да го препознае сензорот во листа"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:53
+msgid "Multiplier"
+msgstr "Множител"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:57
+msgid "Offset"
+msgstr "Поместување"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:61
+msgid "Icon type"
+msgstr "Вид на иконата"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:65
+msgid "Color of the graph for the sensor"
+msgstr "Боја на графата за сензорот"
+
+#: plugins/pmu-sys/pmu-sys-plugin.c:57 plugins/i2c-sys/i2c-sys-plugin.c:51
+#: plugins/i8k/i8k-plugin.c:46 plugins/omnibook/omnibook-plugin.c:45
+#: plugins/i2c-proc/i2c-proc-plugin.c:51 plugins/acpi/acpi-plugin.c:50
+#: plugins/smu-sys/smu-sys-plugin.c:55
+msgid "CPU"
+msgstr "Процесор"
+
+#: plugins/pmu-sys/pmu-sys-plugin.c:62 plugins/nvidia/nvidia-plugin.c:129
+#: plugins/nvidia/nvidia-plugin.c:149 plugins/nvidia/nvidia-plugin.c:174
+#: plugins/smu-sys/smu-sys-plugin.c:60
+msgid "GPU"
+msgstr "Графички адаптер"
+
+#: plugins/pmu-sys/pmu-sys-plugin.c:67
+msgid "CASE"
+msgstr "Куќиште"
+
+#: plugins/pmu-sys/pmu-sys-plugin.c:72 plugins/smu-sys/smu-sys-plugin.c:65
+msgid "FAN"
+msgstr "Вентилатор"
+
+#: plugins/i8k/i8k-plugin.c:55
+msgid "FAN1"
+msgstr "Вентилатор1"
+
+#: plugins/i8k/i8k-plugin.c:64
+msgid "FAN2"
+msgstr "Вентилатор2"
+
+#: plugins/ibm-acpi/ibm-acpi-plugin.c:66
+msgid "MiniPCI"
+msgstr "Мини PCI"
+
+#: plugins/ibm-acpi/ibm-acpi-plugin.c:90
+#: plugins/ibm-acpi/ibm-acpi-plugin.c:102
+msgid "Battery"
+msgstr "Батерија"
+
+#: plugins/ibm-acpi/ibm-acpi-plugin.c:119
+msgid "Fan"
+msgstr "Вентилатор"
+
+#: plugins/sonypi/sonypi-plugin.c:65
+msgid "CPU TEMP"
+msgstr "Температура на процесорот"
+
+#: plugins/omnibook/omnibook-plugin.c:44 sensors-applet/sensors-applet.c:319
+msgid "temperature"
+msgstr "температура"
+
+#: plugins/nvidia/nvidia-plugin.c:191
+msgid "Ambient"
+msgstr "Околина"
+
+#: sensors-applet/prefs-dialog.c:415
+msgid "Sensors Applet Preferences"
+msgstr "Подесувања на апликацијата за сензорите"
+
+#: sensors-applet/prefs-dialog.c:452 sensors-applet/sensors-applet.c:1279
+msgid "No sensors found!"
+msgstr "Сензори не се пронајдени!"
+
+#: sensors-applet/prefs-dialog.c:457
+msgid "Display"
+msgstr "Прикажи"
+
+#: sensors-applet/prefs-dialog.c:469
+msgid "label with value"
+msgstr "Ознака со вредност"
+
+#: sensors-applet/prefs-dialog.c:470
+msgid "icon with value"
+msgstr "Икона со вредност"
+
+#: sensors-applet/prefs-dialog.c:471
+msgid "value only"
+msgstr "само вредност"
+
+#: sensors-applet/prefs-dialog.c:472
+msgid "icon only"
+msgstr "само икона"
+
+#: sensors-applet/prefs-dialog.c:473
+msgid "graph only"
+msgstr "само графа"
+
+#: sensors-applet/prefs-dialog.c:486
+msgid "_Display sensors in panel as"
+msgstr "_Прикажи ги сензорите во панелот како"
+
+#: sensors-applet/prefs-dialog.c:498
+msgid "beside labels / icons"
+msgstr "ознаки покрај / икони"
+
+#: sensors-applet/prefs-dialog.c:499
+msgid "below labels / icons"
+msgstr "под ознаки / икони"
+
+#: sensors-applet/prefs-dialog.c:512
+msgid "Preferred _position of sensor values"
+msgstr "Преферирана _позиција за вредностите на сензорите"
+
+#: sensors-applet/prefs-dialog.c:524
+msgid "Kelvin"
+msgstr "Келвинови"
+
+#: sensors-applet/prefs-dialog.c:525
+msgid "Celsius"
+msgstr "Целзиусови"
+
+#: sensors-applet/prefs-dialog.c:526
+msgid "Fahrenheit"
+msgstr "Фаренхајтови"
+
+#: sensors-applet/prefs-dialog.c:539
+msgid "_Temperature scale"
+msgstr "_Температурна скала"
+
+#: sensors-applet/prefs-dialog.c:565
+msgid "Graph _size (pixels)"
+msgstr "Големина на графата (пиксели)"
+
+#: sensors-applet/prefs-dialog.c:577
+msgid "Show _units"
+msgstr ""
+
+#: sensors-applet/prefs-dialog.c:585
+msgid "Update"
+msgstr "Ажурурање"
+
+#: sensors-applet/prefs-dialog.c:612
+msgid "Update _interval (secs)"
+msgstr "Интервал на ажурирање (секунди)"
+
+#: sensors-applet/prefs-dialog.c:622
+msgid "Notifications"
+msgstr "Известувања"
+
+#: sensors-applet/prefs-dialog.c:632
+msgid "Display _notifications"
+msgstr "Прикажи _известувања"
+
+#: sensors-applet/prefs-dialog.c:766
+msgid "Sensor"
+msgstr "Сензор"
+
+#: sensors-applet/prefs-dialog.c:773
+msgid "Label"
+msgstr "Ознака"
+
+#: sensors-applet/prefs-dialog.c:783
+msgid "Labels can be edited directly by clicking on them."
+msgstr "Ознаките може да се уредуваат директно со кликнување на нив."
+
+#: sensors-applet/prefs-dialog.c:784
+msgid "Enabled"
+msgstr "Овозможено"
+
+#: sensors-applet/prefs-dialog.c:792 sensors-applet/sensor-config-dialog.c:436
+msgid "Icon"
+msgstr "Икона"
+
+#: sensors-applet/prefs-dialog.c:824
+msgid "_Up"
+msgstr "_Горе"
+
+#: sensors-applet/prefs-dialog.c:832
+msgid "_Down"
+msgstr ""
+
+#: sensors-applet/prefs-dialog.c:866
+msgid "_Properties"
+msgstr "_Својства"
+
+#: sensors-applet/prefs-dialog.c:913
+msgid "General Options"
+msgstr "Општи опции"
+
+#: sensors-applet/prefs-dialog.c:917
+msgid "Sensors"
+msgstr "Сензори"
+
+#: sensors-applet/sensors-applet.h:58
+msgid "RPM"
+msgstr "RPM-врт/мин "
+
+#: sensors-applet/sensors-applet.h:59
+msgid "V"
+msgstr "V-волти"
+
+#: sensors-applet/sensors-applet.h:60
+msgid "A"
+msgstr "А-ампери"
+
+#: sensors-applet/active-sensor.c:565
+msgid "ERROR"
+msgstr "ГРЕШКА"
+
+#: sensors-applet/about-dialog.c:41
+msgid ""
+"Copyright © 2005-2009 Alex Murray\n"
+"Copyright © 2011 Stefano Karapetsas\n"
+"Copyright © 2012-2021 MATE developers"
+msgstr ""
+
+#: sensors-applet/about-dialog.c:47
+msgid "translator-credits"
+msgstr "Арангел Ангов <ufo@linux.net.mk>"
+
+#: sensors-applet/sensor-config-dialog.c:383
+msgid "Sensor Properties"
+msgstr "Карактеристики на сензорите"
+
+#: sensors-applet/sensor-config-dialog.c:409
+msgid "Graph"
+msgstr "Графа"
+
+#: sensors-applet/sensor-config-dialog.c:422
+msgid "Graph Color"
+msgstr "Боја на графата"
+
+#: sensors-applet/sensor-config-dialog.c:425
+msgid "Graph _color"
+msgstr "_боја на графата"
+
+#: sensors-applet/sensor-config-dialog.c:481
+msgid "Sensor _icon"
+msgstr "_икона за сензорот"
+
+#: sensors-applet/sensor-config-dialog.c:487
+msgid "Scaling Parameters"
+msgstr "Параметри на скалирање"
+
+#: sensors-applet/sensor-config-dialog.c:516
+msgid "Sensor value _multiplier"
+msgstr "Вредност на сензорот _множител"
+
+#: sensors-applet/sensor-config-dialog.c:544
+msgid "Sensor value _offset"
+msgstr "Вредност на сензорот _поместување"
+
+#: sensors-applet/sensor-config-dialog.c:553
+msgid "Sensor Limits"
+msgstr "Гранични вредност на сензорот"
+
+#: sensors-applet/sensor-config-dialog.c:581
+msgid "Sensor _low value"
+msgstr "Сензор _ниска вредност"
+
+#: sensors-applet/sensor-config-dialog.c:609
+msgid "Sensor _high value"
+msgstr "Сензор _висока вредност"
+
+#: sensors-applet/sensor-config-dialog.c:617
+#: sensors-applet/sensors-applet.c:358
+msgid "Alarm"
+msgstr "Аларм"
+
+#: sensors-applet/sensor-config-dialog.c:646
+msgid "Alarm _repeat interval (secs)"
+msgstr "Аларм _интервал на повторување (секунди)"
+
+#: sensors-applet/sensor-config-dialog.c:665
+msgid "Lo_w alarm command"
+msgstr "Команда за ниска вредност на алармот"
+
+#: sensors-applet/sensor-config-dialog.c:686
+msgid "Hi_gh alarm command"
+msgstr "Команда за висока вредност на алармот"
+
+#: sensors-applet/sensor-config-dialog.c:699
+msgid "_Enable alarm"
+msgstr "_Вклучи аларм"
+
+#: sensors-applet/sensors-applet.c:239
+msgid "_Preferences"
+msgstr "_Параметри"
+
+#: sensors-applet/sensors-applet.c:242
+msgid "_Help"
+msgstr "_Помош"
+
+#: sensors-applet/sensors-applet.c:245
+msgid "_About"
+msgstr "_За"
+
+#: sensors-applet/sensors-applet.c:300
+msgid "is very low"
+msgstr "е многу ниска"
+
+#: sensors-applet/sensors-applet.c:301
+msgid "lower limit"
+msgstr "долна граница"
+
+#: sensors-applet/sensors-applet.c:306
+msgid "is very high"
+msgstr "е многу висока"
+
+#: sensors-applet/sensors-applet.c:307
+msgid "upper limit"
+msgstr "горна граница"
+
+#: sensors-applet/sensors-applet.c:318
+msgid "Temperature"
+msgstr "Температура"
+
+#: sensors-applet/sensors-applet.c:338
+msgid "Voltage"
+msgstr "Волтажа"
+
+#: sensors-applet/sensors-applet.c:339
+msgid "voltage"
+msgstr "волтажа"
+
+#: sensors-applet/sensors-applet.c:344
+msgid "Fan Speed"
+msgstr "Брзина на вентилаторот"
+
+#: sensors-applet/sensors-applet.c:345
+msgid "fan speed"
+msgstr "брзина на вентилаторот"
+
+#: sensors-applet/sensors-applet.c:350
+msgid "Current"
+msgstr "Струја"
+
+#: sensors-applet/sensors-applet.c:351
+msgid "current"
+msgstr "струја"
+
+#: sensors-applet/sensors-applet.c:372
+#, c-format
+msgid "Error updating sensor %s"
+msgstr "Грешка при ажурирање на сензорот %s"
+
+#: sensors-applet/sensors-applet.c:373
+#, c-format
+msgid ""
+"An error occurred while trying to update the value of the sensor %s located "
+"at %s."
+msgstr ""
+"Се појави грешка при обидот за ажурирање на вредноста на сензорот %s лоциран"
+" во %s."
+
+#: sensors-applet/sensors-applet.c:474
+msgid "No sensors enabled!"
+msgstr "Нема вклучени сензори!"

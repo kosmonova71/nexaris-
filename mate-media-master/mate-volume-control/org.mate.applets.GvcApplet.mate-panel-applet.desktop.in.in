@@ -1,0 +1,12 @@
+[Applet Factory]
+Id=GvcAppletFactory
+InProcess=@IN_PROCESS@
+Location=@APPLET_LOCATION@
+Name=Volume Control Factory
+Description=Volume Control Factory
+
+[GvcApplet]
+Name=Volume Control
+Description=Control multimedia volume
+Icon=multimedia-volume-control
+

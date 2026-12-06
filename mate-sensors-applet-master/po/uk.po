@@ -1,0 +1,486 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the mate-sensors-applet package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# zubr139, 2021
+# Микола Ткач <chistomov@gmail.com>, 2021
+# Юрій Яновський <lytvyn349@ukr.net>, 2021
+# Serhii <sergiy@gorichenko.com>, 2022
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: mate-sensors-applet 1.27.0\n"
+"Report-Msgid-Bugs-To: https://github.com/mate-desktop/mate-sensors-applet/issues\n"
+"POT-Creation-Date: 2023-09-04 18:15+0200\n"
+"PO-Revision-Date: 2018-03-12 07:35+0000\n"
+"Last-Translator: Serhii <sergiy@gorichenko.com>, 2022\n"
+"Language-Team: Ukrainian (https://app.transifex.com/mate/teams/13566/uk/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+
+#: org.mate.applets.SensorsApplet.mate-panel-applet.desktop.in.in:6
+msgid "Sensors Applet Factory"
+msgstr "Фабрика аплету «Сенсори»"
+
+#: org.mate.applets.SensorsApplet.mate-panel-applet.desktop.in.in:10
+msgid "Hardware Sensors Monitor"
+msgstr "Контроль датчиків обладнання"
+
+#: org.mate.sensors-applet.gschema.xml.in:5
+msgid "Font size in points"
+msgstr "Розмір шрифту у пунктах"
+
+#: org.mate.sensors-applet.gschema.xml.in:9
+msgid "Specify if show or hide sensor units"
+msgstr "Показувати або ховати блоки датчиків"
+
+#: org.mate.sensors-applet.gschema.xml.in:13
+msgid "Set if display icons or text labels"
+msgstr "Показувати піктограми або текстові мітки"
+
+#: org.mate.sensors-applet.gschema.xml.in:17
+msgid "Set value beside or below label"
+msgstr "Встановлює значення поряд або під міткою"
+
+#: org.mate.sensors-applet.gschema.xml.in:21
+msgid "Show temperature in Kelvin, Celsius or Fahrenheit"
+msgstr "Показувати температуру у градусах Кельвіна, Цельсія або Фаренгейта"
+
+#: org.mate.sensors-applet.gschema.xml.in:25
+msgid "Whether to display notifications"
+msgstr "Чи показувати сповіщення"
+
+#: org.mate.sensors-applet.gschema.xml.in:29
+msgid "Delay (in ms) between refreshes"
+msgstr "Затримка (у мс) між оновленнями"
+
+#: org.mate.sensors-applet.gschema.xml.in:33
+msgid ""
+"The size of the graph in pixels (width if horizontal, height if vertical)"
+msgstr ""
+"Розмір графіку у пікселях (ширина, якщо горизонтальний, висота, якщо "
+"вертикальний)"
+
+#: org.mate.sensors-applet.gschema.xml.in:37
+msgid "List of sensors"
+msgstr "Перелік датчиків"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:5
+msgid "Path to filename"
+msgstr "Шлях до імени файлу"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:9
+msgid "Sensor device ids"
+msgstr "Ідентифікатори пристрою датчика"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:13
+msgid "The sensor device interface"
+msgstr "Інтерфейс пристрою датчика"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:17
+msgid "User defined label"
+msgstr "Визначена користувачем мітка"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:21
+msgid "Whether a sensor is enabled or not"
+msgstr "Чи увімкнено датчик"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:25
+msgid "Low value"
+msgstr "Низьке значення"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:29
+msgid "High value"
+msgstr "Високе значення"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:33
+msgid "Whether the sensor has its alarm enabled"
+msgstr "Чи увімкнено сигнал тривоги датчика"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:37
+#: org.mate.sensors-applet.sensor.gschema.xml.in:41
+msgid "Command to execute when the alarm is activated"
+msgstr "Команда для виконання, коли запущено сигнал тривоги"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:45
+msgid "How often each alarm should be sounded (in seconds)"
+msgstr "Як часто кожен сигнал тривоги має звучати (у секундах)"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:49
+msgid "Used to identify a sensor in a list"
+msgstr "Використовується для визначення датчика у переліку"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:53
+msgid "Multiplier"
+msgstr "Множник"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:57
+msgid "Offset"
+msgstr "Зсув"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:61
+msgid "Icon type"
+msgstr "Тип піктограми"
+
+#: org.mate.sensors-applet.sensor.gschema.xml.in:65
+msgid "Color of the graph for the sensor"
+msgstr "Колір графіку для датчика"
+
+#: plugins/pmu-sys/pmu-sys-plugin.c:57 plugins/i2c-sys/i2c-sys-plugin.c:51
+#: plugins/i8k/i8k-plugin.c:46 plugins/omnibook/omnibook-plugin.c:45
+#: plugins/i2c-proc/i2c-proc-plugin.c:51 plugins/acpi/acpi-plugin.c:50
+#: plugins/smu-sys/smu-sys-plugin.c:55
+msgid "CPU"
+msgstr "ЦП"
+
+#: plugins/pmu-sys/pmu-sys-plugin.c:62 plugins/nvidia/nvidia-plugin.c:129
+#: plugins/nvidia/nvidia-plugin.c:149 plugins/nvidia/nvidia-plugin.c:174
+#: plugins/smu-sys/smu-sys-plugin.c:60
+msgid "GPU"
+msgstr "ГПП"
+
+#: plugins/pmu-sys/pmu-sys-plugin.c:67
+msgid "CASE"
+msgstr "CASE"
+
+#: plugins/pmu-sys/pmu-sys-plugin.c:72 plugins/smu-sys/smu-sys-plugin.c:65
+msgid "FAN"
+msgstr "Студ"
+
+#: plugins/i8k/i8k-plugin.c:55
+msgid "FAN1"
+msgstr "Студ 1"
+
+#: plugins/i8k/i8k-plugin.c:64
+msgid "FAN2"
+msgstr "Студ 2"
+
+#: plugins/ibm-acpi/ibm-acpi-plugin.c:66
+msgid "MiniPCI"
+msgstr "MiniPCI"
+
+#: plugins/ibm-acpi/ibm-acpi-plugin.c:90
+#: plugins/ibm-acpi/ibm-acpi-plugin.c:102
+msgid "Battery"
+msgstr "Акумулятор"
+
+#: plugins/ibm-acpi/ibm-acpi-plugin.c:119
+msgid "Fan"
+msgstr "Студ"
+
+#: plugins/sonypi/sonypi-plugin.c:65
+msgid "CPU TEMP"
+msgstr "CPU TEMP"
+
+#: plugins/omnibook/omnibook-plugin.c:44 sensors-applet/sensors-applet.c:319
+msgid "temperature"
+msgstr "температура"
+
+#: plugins/nvidia/nvidia-plugin.c:191
+msgid "Ambient"
+msgstr "Зовнішній"
+
+#: sensors-applet/prefs-dialog.c:415
+msgid "Sensors Applet Preferences"
+msgstr "Налаштування аплету Сенсори"
+
+#: sensors-applet/prefs-dialog.c:452 sensors-applet/sensors-applet.c:1279
+msgid "No sensors found!"
+msgstr "Датчиків не знайдено!"
+
+#: sensors-applet/prefs-dialog.c:457
+msgid "Display"
+msgstr "Зовнішній вигляд"
+
+#: sensors-applet/prefs-dialog.c:469
+msgid "label with value"
+msgstr "назва та значення"
+
+#: sensors-applet/prefs-dialog.c:470
+msgid "icon with value"
+msgstr "піктограма та значення"
+
+#: sensors-applet/prefs-dialog.c:471
+msgid "value only"
+msgstr "лише значення"
+
+#: sensors-applet/prefs-dialog.c:472
+msgid "icon only"
+msgstr "лише піктограма"
+
+#: sensors-applet/prefs-dialog.c:473
+msgid "graph only"
+msgstr "лише графік"
+
+#: sensors-applet/prefs-dialog.c:486
+msgid "_Display sensors in panel as"
+msgstr "_Показувати у панелі як"
+
+#: sensors-applet/prefs-dialog.c:498
+msgid "beside labels / icons"
+msgstr "поряд з піктограмою"
+
+#: sensors-applet/prefs-dialog.c:499
+msgid "below labels / icons"
+msgstr "нижче піктограми"
+
+#: sensors-applet/prefs-dialog.c:512
+msgid "Preferred _position of sensor values"
+msgstr "Розташування значень піктограми"
+
+#: sensors-applet/prefs-dialog.c:524
+msgid "Kelvin"
+msgstr "Кельвін"
+
+#: sensors-applet/prefs-dialog.c:525
+msgid "Celsius"
+msgstr "Цельсій"
+
+#: sensors-applet/prefs-dialog.c:526
+msgid "Fahrenheit"
+msgstr "Фаренгейт"
+
+#: sensors-applet/prefs-dialog.c:539
+msgid "_Temperature scale"
+msgstr "Од. вим. _температури"
+
+#: sensors-applet/prefs-dialog.c:565
+msgid "Graph _size (pixels)"
+msgstr "Ширина _графіку (пікселі)"
+
+#: sensors-applet/prefs-dialog.c:577
+msgid "Show _units"
+msgstr "Показати одиниці виміру"
+
+#: sensors-applet/prefs-dialog.c:585
+msgid "Update"
+msgstr "Замінити"
+
+#: sensors-applet/prefs-dialog.c:612
+msgid "Update _interval (secs)"
+msgstr "Період _оновлення (секунди)"
+
+#: sensors-applet/prefs-dialog.c:622
+msgid "Notifications"
+msgstr "Сповіщення"
+
+#: sensors-applet/prefs-dialog.c:632
+msgid "Display _notifications"
+msgstr "Показувати _сповіщення"
+
+#: sensors-applet/prefs-dialog.c:766
+msgid "Sensor"
+msgstr "Датчик"
+
+#: sensors-applet/prefs-dialog.c:773
+msgid "Label"
+msgstr "Позначка"
+
+#: sensors-applet/prefs-dialog.c:783
+msgid "Labels can be edited directly by clicking on them."
+msgstr "Позначки може бути змінено якщо Ви клацнете по ним."
+
+#: sensors-applet/prefs-dialog.c:784
+msgid "Enabled"
+msgstr "Увімкнено"
+
+#: sensors-applet/prefs-dialog.c:792 sensors-applet/sensor-config-dialog.c:436
+msgid "Icon"
+msgstr "Піктограма"
+
+#: sensors-applet/prefs-dialog.c:824
+msgid "_Up"
+msgstr "У_гору"
+
+#: sensors-applet/prefs-dialog.c:832
+msgid "_Down"
+msgstr "_Вниз"
+
+#: sensors-applet/prefs-dialog.c:866
+msgid "_Properties"
+msgstr "В_ластивості"
+
+#: sensors-applet/prefs-dialog.c:913
+msgid "General Options"
+msgstr "Загальні налаштування"
+
+#: sensors-applet/prefs-dialog.c:917
+msgid "Sensors"
+msgstr "Датчики"
+
+#: sensors-applet/sensors-applet.h:58
+msgid "RPM"
+msgstr "об/хв"
+
+#: sensors-applet/sensors-applet.h:59
+msgid "V"
+msgstr "В"
+
+#: sensors-applet/sensors-applet.h:60
+msgid "A"
+msgstr "A"
+
+#: sensors-applet/active-sensor.c:565
+msgid "ERROR"
+msgstr "ПОМИЛКА"
+
+#: sensors-applet/about-dialog.c:41
+msgid ""
+"Copyright © 2005-2009 Alex Murray\n"
+"Copyright © 2011 Stefano Karapetsas\n"
+"Copyright © 2012-2021 MATE developers"
+msgstr ""
+"Авторське право © 2005-2009 Олексій Мюррей\n"
+"Авторське право © 2011 Стефано Карапецас\n"
+"Авторське право © 2012-2021 Розробники MATE"
+
+#: sensors-applet/about-dialog.c:47
+msgid "translator-credits"
+msgstr ""
+"Yarema aka Knedlyk <yupadmin@gmail.com>,\n"
+"Микола Ткач <Stuartlittle1970@gmail.com>,\n"
+"Oleh Tsyupka <myr4yk@gmail.com>\n"
+"Юрій Яновський <lytvyn349@ukr.net>"
+
+#: sensors-applet/sensor-config-dialog.c:383
+msgid "Sensor Properties"
+msgstr "Налаштування датчика"
+
+#: sensors-applet/sensor-config-dialog.c:409
+msgid "Graph"
+msgstr "Графік"
+
+#: sensors-applet/sensor-config-dialog.c:422
+msgid "Graph Color"
+msgstr "Колір графіку"
+
+#: sensors-applet/sensor-config-dialog.c:425
+msgid "Graph _color"
+msgstr "_Колір графіку"
+
+#: sensors-applet/sensor-config-dialog.c:481
+msgid "Sensor _icon"
+msgstr "_Піктограма датчика"
+
+#: sensors-applet/sensor-config-dialog.c:487
+msgid "Scaling Parameters"
+msgstr "Параметри значень датчика"
+
+#: sensors-applet/sensor-config-dialog.c:516
+msgid "Sensor value _multiplier"
+msgstr "Значення датчика _множника"
+
+#: sensors-applet/sensor-config-dialog.c:544
+msgid "Sensor value _offset"
+msgstr "Значення датчика _зсуву"
+
+#: sensors-applet/sensor-config-dialog.c:553
+msgid "Sensor Limits"
+msgstr "Діапазон значень датчика"
+
+#: sensors-applet/sensor-config-dialog.c:581
+msgid "Sensor _low value"
+msgstr "Долішня межа"
+
+#: sensors-applet/sensor-config-dialog.c:609
+msgid "Sensor _high value"
+msgstr "Горішня межа"
+
+#: sensors-applet/sensor-config-dialog.c:617
+#: sensors-applet/sensors-applet.c:358
+msgid "Alarm"
+msgstr "Сигнал тривоги"
+
+#: sensors-applet/sensor-config-dialog.c:646
+msgid "Alarm _repeat interval (secs)"
+msgstr "_Період повтору сигналу тривоги (сек)"
+
+#: sensors-applet/sensor-config-dialog.c:665
+msgid "Lo_w alarm command"
+msgstr "_Команда для долішнього значення"
+
+#: sensors-applet/sensor-config-dialog.c:686
+msgid "Hi_gh alarm command"
+msgstr "_Команда для горішнього значення"
+
+#: sensors-applet/sensor-config-dialog.c:699
+msgid "_Enable alarm"
+msgstr "_Увімкнути сигнал тривоги"
+
+#: sensors-applet/sensors-applet.c:239
+msgid "_Preferences"
+msgstr "_Налаштування"
+
+#: sensors-applet/sensors-applet.c:242
+msgid "_Help"
+msgstr "_Допомога"
+
+#: sensors-applet/sensors-applet.c:245
+msgid "_About"
+msgstr "_Про програму"
+
+#: sensors-applet/sensors-applet.c:300
+msgid "is very low"
+msgstr "дуже низька"
+
+#: sensors-applet/sensors-applet.c:301
+msgid "lower limit"
+msgstr "долішня межа"
+
+#: sensors-applet/sensors-applet.c:306
+msgid "is very high"
+msgstr "дуже висока"
+
+#: sensors-applet/sensors-applet.c:307
+msgid "upper limit"
+msgstr "горішня межа"
+
+#: sensors-applet/sensors-applet.c:318
+msgid "Temperature"
+msgstr "Температура"
+
+#: sensors-applet/sensors-applet.c:338
+msgid "Voltage"
+msgstr "Вольтаж"
+
+#: sensors-applet/sensors-applet.c:339
+msgid "voltage"
+msgstr "вольтаж"
+
+#: sensors-applet/sensors-applet.c:344
+msgid "Fan Speed"
+msgstr "Швидкість обертання студника"
+
+#: sensors-applet/sensors-applet.c:345
+msgid "fan speed"
+msgstr "швидкість обертання студника"
+
+#: sensors-applet/sensors-applet.c:350
+msgid "Current"
+msgstr "Поточний"
+
+#: sensors-applet/sensors-applet.c:351
+msgid "current"
+msgstr "поточний"
+
+#: sensors-applet/sensors-applet.c:372
+#, c-format
+msgid "Error updating sensor %s"
+msgstr "Помилка оновлення датчика %s"
+
+#: sensors-applet/sensors-applet.c:373
+#, c-format
+msgid ""
+"An error occurred while trying to update the value of the sensor %s located "
+"at %s."
+msgstr ""
+"Сталася помилка при спробі оновити значення датчика %s розташованого на %s."
+
+#: sensors-applet/sensors-applet.c:474
+msgid "No sensors enabled!"
+msgstr "Немає увімкнених датчиків!"

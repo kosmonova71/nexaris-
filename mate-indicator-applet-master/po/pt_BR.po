@@ -1,0 +1,153 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the mate-indicator-applet package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Stefano Karapetsas <stefano@karapetsas.com>, 2018
+# Felipe Rozelio <feliperozelio@gmail.com>, 2018
+# 65f2af3cfa184c075942a0418b98d2de_d688669, 2018
+# Davi Ricieri, 2024
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: mate-indicator-applet 1.26.0\n"
+"Report-Msgid-Bugs-To: https://github.com/mate-desktop/mate-indicator-applet/issues\n"
+"POT-Creation-Date: 2022-10-29 15:29+0200\n"
+"PO-Revision-Date: 2018-03-11 18:40+0000\n"
+"Last-Translator: Davi Ricieri, 2024\n"
+"Language-Team: Portuguese (Brazil) (https://app.transifex.com/mate/teams/13566/pt_BR/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#: data/org.mate.applets.Indicator.mate-panel-applet.desktop.in.in:5
+#: data/org.mate.applets.Indicator.mate-panel-applet.desktop.in.in:6
+msgid "Indicator Applet Factory"
+msgstr "Fábrica de de Applets Indicadores"
+
+#: data/org.mate.applets.Indicator.mate-panel-applet.desktop.in.in:9
+#: src/applet-main.c:1019
+msgid "Indicator Applet"
+msgstr "Miniaplicativo Indicador"
+
+#: data/org.mate.applets.Indicator.mate-panel-applet.desktop.in.in:10
+msgid "An indicator of something that needs your attention on the desktop"
+msgstr "Um indicador de que algo precisa de sua atenção no computador"
+
+#: data/org.mate.applets.IndicatorComplete.mate-panel-applet.desktop.in.in:5
+#: data/org.mate.applets.IndicatorComplete.mate-panel-applet.desktop.in.in:6
+msgid "Indicator Applet Complete Factory"
+msgstr "Fábrica Completa de Applets Indicadores"
+
+#: data/org.mate.applets.IndicatorComplete.mate-panel-applet.desktop.in.in:9
+#: src/applet-main.c:1022
+msgid "Indicator Applet Complete"
+msgstr "Miniaplicativo Indicador Completo"
+
+#: data/org.mate.applets.IndicatorComplete.mate-panel-applet.desktop.in.in:10
+msgid "A unified applet containing all of the indicators."
+msgstr "Um miniaplicativo unificado contendo todos os indicadores"
+
+#: data/org.mate.applets.IndicatorAppmenu.mate-panel-applet.desktop.in.in:5
+#: data/org.mate.applets.IndicatorAppmenu.mate-panel-applet.desktop.in.in:6
+msgid "Indicator Applet Appmenu Factory"
+msgstr "Fábrica de Applets Appmenu Indicadores"
+
+#: data/org.mate.applets.IndicatorAppmenu.mate-panel-applet.desktop.in.in:9
+msgid "Indicator Applet Appmenu"
+msgstr "Miniaplicativo Indicador do Appmenu"
+
+#: data/org.mate.applets.IndicatorAppmenu.mate-panel-applet.desktop.in.in:10
+msgid "A applet containing the application menus."
+msgstr "Um miniaplicativo contendo menu de aplicativos."
+
+#: src/applet-main.c:833
+msgid ""
+"This program is free software: you can redistribute it and/or modify it "
+"under the terms of the GNU General Public License version 3, as published by"
+" the Free Software Foundation."
+msgstr ""
+"Este programa é um software livre: você pode redistribuí-lo e/ou modificá-lo"
+" sob os termos da GNU General Public License versão 3, como publicado na "
+"Free Software Foundation."
+
+#: src/applet-main.c:836
+msgid ""
+"This program is distributed in the hope that it will be useful, but WITHOUT "
+"ANY WARRANTY; without even the implied warranties of MERCHANTABILITY, "
+"SATISFACTORY QUALITY, or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU "
+"General Public License for more details."
+msgstr ""
+"Este programa é distribuído na esperança de que seja útil, mas SEM QUALQUER "
+"GARANTIA; sem mesmo a garantia implícita de COMERCIABILIDADE, QUALIDADE "
+"SATISFATÓRIA, ou ADEQUAÇÃO PARA UM DETERMINADO PROPÓSITO. Veja a GNU General"
+" Public License para mais detalhes."
+
+#: src/applet-main.c:840
+msgid ""
+"You should have received a copy of the GNU General Public License along with"
+" this program.  If not, see <http://www.gnu.org/licenses/>."
+msgstr ""
+"Você deve ter recebido uma cópia da GNU General Public License junto com "
+"este programa. Se não, veja <http://www.gnu.org/licenses/>."
+
+#: src/applet-main.c:850
+msgid ""
+"Copyright © 2009-2010 Canonical, Ltd.\n"
+"Copyright © 2011-2021 MATE developers"
+msgstr ""
+"Direitos autorais © 2009-2010 Canonical, Ltd. \n"
+"Direitos autorais © 2011-2021 Desenvolvedores do MATE"
+
+#: src/applet-main.c:853
+msgid "An applet to hold your application menus."
+msgstr "Um miniaplicativo que mantém seus menus de aplicativos."
+
+#: src/applet-main.c:855
+msgid "An applet to hold all of the system indicators."
+msgstr "Um miniaplicativo que mantém todos os indicadores do sistema."
+
+#: src/applet-main.c:859
+msgid "translator-credits"
+msgstr ""
+"Equipe de tradução no Transifex:\n"
+"Fabrizzio Alphonsus Soares https://www.transifex.com/accounts/profile/fabrizzio\n"
+"Alberto Federman Neto https://www.transifex.com/accounts/profile/albfneto\n"
+"Appes https://www.transifex.com/accounts/profile/apps\n"
+"arm332 https://www.transifex.com/accounts/profile/arm332\n"
+"augusteiner https://www.transifex.com/accounts/profile/augusteiner\n"
+"dreto https://www.transifex.com/accounts/profile/dreto\n"
+"Enrico Nicoletto https://www.transifex.com/accounts/profile/EnricoNicoletto\n"
+"everton_seib https://www.transifex.com/accounts/profile/everton_seib\n"
+"Felipe Rozelio https://www.transifex.com/accounts/profile/feliperozelio\n"
+"João Paulo da Silva Júnior https://www.transifex.com/accounts/profile/jpsilvaj\n"
+"Juliana Paula Felix https://www.transifex.com/accounts/profile/jufelix\n"
+"Lucas Cenir Friederich https://www.transifex.com/user/profile/lucasalvarokedrines\n"
+"Marcelo Ghelman https://www.transifex.com/accounts/profile/marcelo.ghelman\n"
+"Marcio Andre Padula https://www.transifex.com/accounts/profile/Padula\n"
+"Marcus Vinícius Marques https://www.transifex.com/accounts/profile/Pygmalion\n"
+"Matheus Macabu https://www.transifex.com/accounts/profile/mkbu95\n"
+"Matheus Martins https://www.transifex.com/accounts/profile/Matheus_Martins\n"
+"Michele dos Santos da Silva https://www.transifex.com/accounts/profile/mchelem\n"
+"Thiago Cangussu https://www.transifex.com/accounts/profile/cangussu.thg\n"
+"vitorgatti https://www.transifex.com/accounts/profile/vitorgatti\n"
+"Davi Ricieri de Castro https://www.transifex.com/accounts/profile/neblinus"
+
+#: src/applet-main.c:863
+msgid "MATE Website"
+msgstr "Site do MATE"
+
+#: src/applet-main.c:1006
+msgid "_About"
+msgstr "_Sobre"
+
+#: src/applet-main.c:1025
+msgid "Indicator Applet Application Menu"
+msgstr "Menu de Aplicativos do Miniaplicativo Indicador"
+
+#: src/applet-main.c:1089
+msgid "No Indicators"
+msgstr "Sem Indicadores"
