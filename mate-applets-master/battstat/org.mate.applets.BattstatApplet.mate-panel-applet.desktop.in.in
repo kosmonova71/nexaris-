@@ -1,0 +1,19 @@
+[Applet Factory]
+Id=BattstatAppletFactory
+Location=@APPLET_LOCATION@
+InProcess=@APPLET_IN_PROCESS@
+Name=Battstat Factory
+Description=Battstat Factory
+
+[BattstatApplet]
+Name=Battery Charge Monitor
+Description=Monitor a laptop's remaining power
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=battery
+MateComponentId=OAFIID:MATE_BattstatApplet
+Platforms=X11;Wayland;
+X-MATE-Bugzilla-Bugzilla=MATE
+X-MATE-Bugzilla-Product=mate-applets
+X-MATE-Bugzilla-Component=battery
+X-MATE-Bugzilla-Version=@VERSION@
+X-MATE-Bugzilla-OtherBinaries=battstat-applet-2

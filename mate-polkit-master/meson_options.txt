@@ -1,0 +1,11 @@
+option('accountsservice',
+  type : 'boolean', 
+  value : true, 
+  description : 'Use accountsservice to retrieve face'
+)
+
+option('appindicator',
+  type : 'string',
+  value : 'no',
+  description : 'Support for application indicators (GTK3-only; disabled in the GTK4 port)'
+)

@@ -1,0 +1,301 @@
+/* GTK4 compatibility helpers for mate-notification-daemon theme engines */
+#ifndef MND_THEME_COMPAT_H
+#define MND_THEME_COMPAT_H
+
+#include <gtk/gtk.h>
+#include <gdk/gdk.h>
+#include <gdk-pixbuf/gdk-pixbuf.h>
+
+G_BEGIN_DECLS
+
+/* ---- display / monitor helpers ---- */
+
+static inline GdkDisplay *
+mnd_widget_get_display (GtkWidget *widget)
+{
+	GtkNative  *native;
+	GdkSurface *surface;
+
+	if (widget == NULL)
+		return gdk_display_get_default ();
+
+	native = gtk_widget_get_native (widget);
+	if (native == NULL)
+		return gdk_display_get_default ();
+
+	surface = gtk_native_get_surface (native);
+	if (surface == NULL)
+		return gdk_display_get_default ();
+
+	return gdk_surface_get_display (surface);
+}
+
+static inline GdkMonitor *
+mnd_display_get_monitor_at_point (GdkDisplay *display, int x, int y)
+{
+	GListModel *monitors;
+	guint       n, i;
+	GdkMonitor *found = NULL;
+
+	if (display == NULL)
+		return NULL;
+
+	monitors = gdk_display_get_monitors (display);
+	if (monitors == NULL)
+		return NULL;
+
+	n = g_list_model_get_n_items (monitors);
+	for (i = 0; i < n; i++)
+	{
+		GdkMonitor   *m = g_list_model_get_item (monitors, i);
+		GdkRectangle  g;
+
+		gdk_monitor_get_geometry (m, &g);
+		if (x >= g.x && x < g.x + g.width &&
+		    y >= g.y && y < g.y + g.height)
+		{
+			found = m;
+			break;
+		}
+		g_object_unref (m);
+	}
+
+	return found;
+}
+
+/* ---- style helpers ----
+ * GTK4 no longer exposes computed "background-color" through
+ * GtkStyleContext.  Return fixed approximations of the classic MATE
+ * notification colors (white body, bluish selected stripe). */
+
+static inline void
+mnd_get_background_color (GtkStyleContext *context,
+                          GtkStateFlags    state,
+                          GdkRGBA         *color)
+{
+	(void) context;
+
+	if (state & GTK_STATE_FLAG_SELECTED)
+	{
+		color->red   = 0.55;
+		color->green = 0.70;
+		color->blue  = 0.90;
+		color->alpha = 1.0;
+	}
+	else
+	{
+		color->red   = 1.0;
+		color->green = 1.0;
+		color->blue  = 1.0;
+		color->alpha = 1.0;
+	}
+}
+
+/* ---- icon loading: GIcon/name -> GdkPixbuf ---- */
+
+static inline GdkPixbuf *
+mnd_icon_load_pixbuf (GIcon      *gicon,
+                      const char *icon_name,
+                      int         size)
+{
+	GtkIconTheme     *theme;
+	GtkIconPaintable *paintable;
+	GdkPaintable     *image;
+	GdkTexture       *texture;
+	GBytes           *bytes;
+	GdkPixbuf        *pixbuf = NULL;
+
+	theme = gtk_icon_theme_get_for_display (gdk_display_get_default ());
+
+	if (gicon != NULL)
+		paintable = gtk_icon_theme_lookup_by_gicon (theme, gicon, size, 1,
+							    GTK_TEXT_DIR_LTR,
+							    GTK_ICON_LOOKUP_PRELOAD);
+	else if (icon_name != NULL)
+		paintable = gtk_icon_theme_lookup_icon (theme, icon_name, NULL,
+							size, 1, GTK_TEXT_DIR_LTR,
+							GTK_ICON_LOOKUP_PRELOAD);
+	else
+		return NULL;
+
+	if (paintable == NULL)
+		return NULL;
+
+	image = gdk_paintable_get_current_image (GDK_PAINTABLE (paintable));
+	if (image != NULL && GDK_IS_TEXTURE (image))
+	{
+		int w, h;
+
+		texture = GDK_TEXTURE (image);
+		w = gdk_texture_get_width (texture);
+		h = gdk_texture_get_height (texture);
+		bytes = gdk_texture_save_to_png_bytes (texture);
+		if (bytes != NULL)
+			pixbuf = gdk_pixbuf_new_from_bytes (bytes, GDK_COLORSPACE_RGB,
+							   TRUE, 8, w, h, w * 4);
+	}
+
+	g_object_unref (paintable);
+	return pixbuf;
+}
+
+static inline GdkPixbuf *
+mnd_icon_name_to_pixbuf (const char *icon_name, int size)
+{
+	return mnd_icon_load_pixbuf (NULL, icon_name, size);
+}
+
+/* ---- container helpers ---- */
+
+static inline void
+mnd_box_pack (GtkBox     *box,
+              GtkWidget *child,
+              gboolean   expand,
+              gboolean   fill,
+              guint      padding)
+{
+	gtk_box_append (box, child);
+
+	if (padding > 0)
+	{
+		gtk_widget_set_margin_start  (child, padding);
+		gtk_widget_set_margin_end    (child, padding);
+		gtk_widget_set_margin_top    (child, padding);
+		gtk_widget_set_margin_bottom (child, padding);
+	}
+
+	if (expand)
+	{
+		gtk_widget_set_hexpand (child, TRUE);
+		gtk_widget_set_vexpand (child, TRUE);
+	}
+	else if (!fill)
+	{
+		gtk_widget_set_halign (child, GTK_ALIGN_FILL);
+		gtk_widget_set_valign (child, GTK_ALIGN_FILL);
+	}
+}
+
+#define gtk_box_pack_start mnd_box_pack
+#define gtk_box_pack_end   mnd_box_pack
+
+#define GTK_CONTAINER(w) ((GtkWidget *) (w))
+
+static inline void
+mnd_container_add (GtkWidget *container, GtkWidget *widget)
+{
+	if (GTK_IS_BOX (container))
+		gtk_box_append (GTK_BOX (container), widget);
+	else if (GTK_IS_WINDOW (container))
+		gtk_window_set_child (GTK_WINDOW (container), widget);
+	else if (GTK_IS_BUTTON (container))
+		gtk_button_set_child (GTK_BUTTON (container), widget);
+	else
+		gtk_widget_set_parent (widget, container);
+}
+
+#define gtk_container_add mnd_container_add
+
+static inline void
+mnd_show_all (GtkWidget *widget)
+{
+	GtkWidget *child;
+
+	gtk_widget_set_visible (widget, TRUE);
+	child = gtk_widget_get_first_child (widget);
+	while (child != NULL)
+	{
+		mnd_show_all (child);
+		child = gtk_widget_get_next_sibling (child);
+	}
+}
+
+#define gtk_widget_show_all mnd_show_all
+
+/* Remove and destroy all children of a container widget. */
+static inline void
+mnd_container_clear_children (GtkWidget *container)
+{
+	GtkWidget *child = gtk_widget_get_first_child (container);
+
+	while (child != NULL)
+	{
+		GtkWidget *next = gtk_widget_get_next_sibling (child);
+		gtk_widget_unparent (child);
+		child = next;
+	}
+}
+
+/* ---- misc ---- */
+
+#define gtk_widget_destroy(w) \
+	(GTK_IS_WINDOW (w) ? gtk_window_destroy (GTK_WINDOW (w)) \
+	                   : gtk_widget_unparent (GTK_WIDGET (w)))
+
+/* gtk_window_set_type_hint() has no GTK4 equivalent; positioning is
+ * handled by gtk4-layer-shell on Wayland. */
+#define gtk_window_set_type_hint(win, hint) ((void) 0)
+
+/* GTK3 types/functions removed in GTK4 */
+typedef graphene_point_t GdkPoint;
+#define GTK_STYLE_CLASS_VIEW "view"
+
+G_END_DECLS
+
+
+/* ---- allocation helpers ---- */
+
+static inline void
+mnd_widget_get_allocation (GtkWidget *widget, GtkAllocation *allocation)
+{
+	allocation->x = 0;
+	allocation->y = 0;
+	allocation->width  = gtk_widget_get_width  (widget);
+	allocation->height = gtk_widget_get_height (widget);
+}
+
+static inline void
+mnd_widget_get_allocation_rel (GtkWidget *widget, GtkWidget *base,
+                               GtkAllocation *allocation)
+{
+	graphene_rect_t bounds;
+
+	if (gtk_widget_compute_bounds (widget, base, &bounds))
+	{
+		allocation->x      = (int) bounds.origin.x;
+		allocation->y      = (int) bounds.origin.y;
+		allocation->width  = (int) bounds.size.width;
+		allocation->height = (int) bounds.size.height;
+	}
+	else
+	{
+		mnd_widget_get_allocation (widget, allocation);
+	}
+}
+
+#define gtk_widget_get_allocation mnd_widget_get_allocation
+
+/* ---- more GTK3 -> GTK4 shims ---- */
+
+/* Window positioning is handled by gtk4-layer-shell on Wayland;
+ * gtk_window_move() no longer exists. */
+#define gtk_window_move(win, x, y) ((void) 0)
+#define GTK_WINDOW_POPUP 0
+#define GTK_WINDOW_TOPLEVEL 1
+
+#define gtk_label_set_line_wrap(w, b)      gtk_label_set_wrap (GTK_LABEL (w), (b) ? PANGO_WRAP_WORD : PANGO_WRAP_NONE)
+#define gtk_label_set_line_wrap_mode(l, m) gtk_label_set_wrap_mode (GTK_LABEL (l), (m))
+#define gtk_button_set_relief(b, r)        ((void) 0)
+#define GTK_RELIEF_NONE 0
+#define GTK_ICON_SIZE_MENU   GTK_ICON_SIZE_NORMAL
+#define GTK_ICON_SIZE_BUTTON GTK_ICON_SIZE_NORMAL
+#define gtk_image_new_from_icon_name(n, s) gtk_image_new_from_icon_name (n)
+#define gtk_button_new_from_icon_name(n, s) gtk_button_new_from_icon_name (n)
+#define gtk_widget_queue_draw_area(w, x, y, ww, hh) gtk_widget_queue_draw (w)
+#define gtk_container_set_border_width(c, w) ((void) 0)
+
+#endif /* MND_THEME_COMPAT_H */
+
+#define gtk_widget_shape_combine_region(w, r) ((void) 0)
+#define gtk_widget_set_app_paintable(w, b)    ((void) 0)
+#define gtk_style_context_get_color(c, s, col) gtk_style_context_get_color (c, col)

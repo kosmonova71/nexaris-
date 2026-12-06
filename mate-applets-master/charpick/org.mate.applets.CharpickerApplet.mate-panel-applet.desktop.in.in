@@ -1,0 +1,19 @@
+[Applet Factory]
+Id=CharpickerAppletFactory
+Location=@APPLET_LOCATION@
+InProcess=@APPLET_IN_PROCESS@
+Name=Charpicker Applet Factory
+Description=Charpicker Applet Factory
+
+[CharpickerApplet]
+Name=Character Palette
+Description=Insert characters
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=accessories-character-map
+MateComponentId=OAFIID:MATE_CharpickerApplet
+Platforms=X11;Wayland;
+X-MATE-Bugzilla-Bugzilla=MATE
+X-MATE-Bugzilla-Product=mate-applets
+X-MATE-Bugzilla-Component=charpick
+X-MATE-Bugzilla-Version=@VERSION@
+X-MATE-Bugzilla-OtherBinaries=charpick_applet2

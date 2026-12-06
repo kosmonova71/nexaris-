@@ -1,0 +1,98 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the caja-dropbox package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# heskjestad, 2021
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: caja-dropbox 1.26.0\n"
+"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"POT-Creation-Date: 2022-10-29 15:35+0200\n"
+"PO-Revision-Date: 2021-03-05 20:20+0000\n"
+"Last-Translator: heskjestad, 2021\n"
+"Language-Team: Norwegian Bokmål (https://app.transifex.com/mate/teams/13566/nb/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nb\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: caja-dropbox.in:67
+msgid ""
+"Dropbox is the easiest way to share and store your files online. Want to "
+"learn more? Head to"
+msgstr ""
+"Dropbox er den enkleste måten å dele og lagre filene dine på nettet. Vil du "
+"vite mer? Besøk"
+
+#: caja-dropbox.in:69
+msgid "In order to use Dropbox, you must download the proprietary daemon."
+msgstr "For å bruke Dropbox må du laste ned en produsenteid nisse."
+
+#: caja-dropbox.in:70
+msgid ""
+"Note: python-gpg (python-gpgme for Ubuntu 16.10 and lower) is not installed,"
+" we will not be able to verify binary signatures."
+msgstr ""
+"NB: python-gpg (python-gpgme for Ubuntu 16.10 og lavere) er ikke installert,"
+" og du vil ikke kunne verifisere binærsignaturer."
+
+#: caja-dropbox.in:71
+msgid ""
+"Trouble connecting to Dropbox servers. Maybe your internet connection is "
+"down, or you need to set your http_proxy environment variable."
+msgstr ""
+"Klarte ikke koble til Dropbox-tjenerne. Kanskje internett-tilkoblingen er "
+"nede, eller miljøvariabelen «http_proxy» må angis."
+
+#: caja-dropbox.in:72
+msgid "Downloaded binary does not match Dropbox signature, aborting install."
+msgstr ""
+"Nedlastet binærfil samsvarte ikke med Dropbox-signaturen – avbryter "
+"installasjon."
+
+#: caja-dropbox.in:73
+msgid ""
+"Could not start the Dropbox daemon. Make sure your computer meets the minimum requirements:\n"
+"https://www.dropbox.com/help/desktop-web/system-requirements#desktop"
+msgstr ""
+"Klarte ikke starte Dropbox-nissen. Sørg for at datamaskinen oppfyller minimumskravene:\n"
+"https://www.dropbox.com/help/desktop-web/system-requirements#desktop"
+
+#: caja-dropbox.in:78
+#, c-format
+msgid "Downloading Dropbox... %d%%"
+msgstr "Laster ned Dropbox … %d%%"
+
+#: caja-dropbox.in:79
+#, c-format
+msgid "Unpacking Dropbox... %d%%"
+msgstr "Pakker ut Dropbox … %d%%"
+
+#: caja-dropbox.in:451
+msgid "Dropbox Installation"
+msgstr "Dropbox-installasjon"
+
+#: caja-dropbox.in:512
+msgid "_Don't show this again"
+msgstr "Ikke vis _dette igjen"
+
+#: data/caja-dropbox.desktop.in:4
+msgid "Caja Dropbox"
+msgstr "Caja Dropbox"
+
+#: data/caja-dropbox.desktop.in:5
+msgid "File Synchronizer For Mate"
+msgstr "Filsynkronisering for Mate"
+
+#: data/caja-dropbox.desktop.in:6
+msgid "Installs and launches proprietary Dropbox cloud software"
+msgstr "Installerer og starter opp det produsenteide programmet Dropbox"
+
+#: data/caja-dropbox.desktop.in:13
+msgid "file;synchronization;sharing;collaboration;cloud;storage;backup;"
+msgstr ""
+"fil;synkronisering;deling;samarbeid;sky;lagring;backup;reservekopi;sikkerhetskopi;"

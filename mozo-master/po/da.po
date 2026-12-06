@@ -1,0 +1,121 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the mozo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Aputsiak Niels Janussen <aputtu@gmail.com>, 2021
+# Stefano Karapetsas <stefano@karapetsas.com>, 2021
+# Joe Hansen <joedalton2@yahoo.dk>, 2021
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: mozo 1.26.0\n"
+"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"POT-Creation-Date: 2022-10-29 15:31+0200\n"
+"PO-Revision-Date: 2018-03-12 09:38+0000\n"
+"Last-Translator: Joe Hansen <joedalton2@yahoo.dk>, 2021\n"
+"Language-Team: Danish (https://app.transifex.com/mate/teams/13566/da/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: da\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: Mozo/MainWindow.py:178
+msgid "Name"
+msgstr "Navn"
+
+#: Mozo/MainWindow.py:195
+msgid "Show"
+msgstr "Vis"
+
+#: Mozo/MainWindow.py:203
+msgid "Item"
+msgstr "Punkt"
+
+#: data/mozo.desktop.in.in:3 data/mozo.ui:207
+msgid "Main Menu"
+msgstr "Hovedmenu"
+
+#: data/mozo.desktop.in.in:4
+msgid "Change which applications are shown on the main menu"
+msgstr "Tilret hvilke programmer der vises i hovedmenuen"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/mozo.desktop.in.in:11
+msgid "application;main;menu;editor;customize;MATE;"
+msgstr "program;hovedprogram;menu;redigeringsprogram;tilpas;MATE;"
+
+#: data/mozo.ui:67
+msgid "Revert Changes?"
+msgstr "Fortryd ændringer?"
+
+#: data/mozo.ui:85
+msgid "_Cancel"
+msgstr "_Afbryd"
+
+#: data/mozo.ui:100 data/mozo.ui:278
+msgid "_Revert"
+msgstr "_Forkast"
+
+#: data/mozo.ui:142
+msgid "Revert all menus to original settings?"
+msgstr "Gendan alle menuer til standardopsætninger?"
+
+#: data/mozo.ui:177
+msgid "_Revert to Original"
+msgstr "Gendan til original"
+
+#: data/mozo.ui:230
+msgid "_Help"
+msgstr "_Hjælp"
+
+#: data/mozo.ui:246
+msgid "_Undo"
+msgstr "_Fortryd"
+
+#: data/mozo.ui:262
+msgid "R_edo"
+msgstr "_Omgør"
+
+#: data/mozo.ui:294
+msgid "_Close"
+msgstr "_Luk"
+
+#: data/mozo.ui:335
+msgid "_Menus:"
+msgstr "_Menuer:"
+
+#: data/mozo.ui:388
+msgid "_Items:"
+msgstr "_Punkter:"
+
+#: data/mozo.ui:455
+msgid "_New Menu"
+msgstr "_Ny menu"
+
+#: data/mozo.ui:471
+msgid "Ne_w Item"
+msgstr "_Nyt punkt"
+
+#: data/mozo.ui:487
+msgid "New _Separator"
+msgstr "Ny _separator"
+
+#: data/mozo.ui:502
+msgid "_Properties"
+msgstr "_Egenskaber"
+
+#: data/mozo.ui:518
+msgid "_Delete"
+msgstr "_Slet"
+
+#: data/mozo.ui:549
+msgid "Move _Up"
+msgstr "Flyt _op"
+
+#: data/mozo.ui:565
+msgid "Move _Down"
+msgstr "Flyt _ned"

@@ -1,0 +1,17 @@
+[Applet Factory]
+Id=MateNotificationAppletFactory
+Location=@APPLET_LOCATION@
+InProcess=@ENABLE_IN_PROCESS@
+Name=Mate Notification Applet Factory
+Description=Mate Notification Applet Factory
+
+[MateNotificationApplet]
+Name=Notification Status
+Description=Monitor and control notification status.
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=mate-notification-properties
+MateComponentId=OAFIID:MATE_Panel_Notification_Applet
+X-MATE-Bugzilla-Bugzilla=MATE
+X-MATE-Bugzilla-Product=mate-notification-daemon
+X-MATE-Bugzilla-Component=notification applet
+X-MATE-Bugzilla-Version=@VERSION@

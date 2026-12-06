@@ -1,0 +1,21 @@
+[![Translation status](https://translate.fedoraproject.org/widget/mate-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/mate-desktop/)
+
+Mozo
+==========
+
+Mozo is a menu editor for MATE using the freedesktop.org menu
+specification.
+
+Mozo is a fork of Alacarte.
+
+Installation
+============
+
+See http://wiki.mate-desktop.org.
+
+How to report bugs
+==================
+
+Bugs should be filed in MATE's bug tracker on GitHub
+(https://github.com/mate-desktop/mozo/issues). You will
+need to create an account on github for yourself.

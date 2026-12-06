@@ -1,0 +1,123 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the mozo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Giuseppe Pignataro (Fastbyte01) <rogepix@gmail.com>, 2018
+# Stefano Karapetsas <stefano@karapetsas.com>, 2021
+# clefebvre <clement.lefebvre@linuxmint.com>, 2021
+# Dario Di Nucci <linkin88mail@gmail.com>, 2021
+# Alessandro Volturno <alelvb@inwind.it>, 2022
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: mozo 1.26.0\n"
+"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"POT-Creation-Date: 2022-10-29 15:31+0200\n"
+"PO-Revision-Date: 2018-03-12 09:38+0000\n"
+"Last-Translator: Alessandro Volturno <alelvb@inwind.it>, 2022\n"
+"Language-Team: Italian (https://app.transifex.com/mate/teams/13566/it/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#: Mozo/MainWindow.py:178
+msgid "Name"
+msgstr "Nome"
+
+#: Mozo/MainWindow.py:195
+msgid "Show"
+msgstr "Mostra"
+
+#: Mozo/MainWindow.py:203
+msgid "Item"
+msgstr "Elemento"
+
+#: data/mozo.desktop.in.in:3 data/mozo.ui:207
+msgid "Main Menu"
+msgstr "Menù Principale"
+
+#: data/mozo.desktop.in.in:4
+msgid "Change which applications are shown on the main menu"
+msgstr "Sceglie le applicazioni da mostrare nel menù principale"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/mozo.desktop.in.in:11
+msgid "application;main;menu;editor;customize;MATE;"
+msgstr "application;main;menu;editor;customize;MATE;"
+
+#: data/mozo.ui:67
+msgid "Revert Changes?"
+msgstr "Ripristinare le modifiche?"
+
+#: data/mozo.ui:85
+msgid "_Cancel"
+msgstr "Annulla"
+
+#: data/mozo.ui:100 data/mozo.ui:278
+msgid "_Revert"
+msgstr "_Ripristina"
+
+#: data/mozo.ui:142
+msgid "Revert all menus to original settings?"
+msgstr "Ripristinare tutti i menù alle impostazioni originali?"
+
+#: data/mozo.ui:177
+msgid "_Revert to Original"
+msgstr "_Ripristina come in origine"
+
+#: data/mozo.ui:230
+msgid "_Help"
+msgstr "Aiuto"
+
+#: data/mozo.ui:246
+msgid "_Undo"
+msgstr "Annulla"
+
+#: data/mozo.ui:262
+msgid "R_edo"
+msgstr "Rip_eti"
+
+#: data/mozo.ui:294
+msgid "_Close"
+msgstr "_Chiudi"
+
+#: data/mozo.ui:335
+msgid "_Menus:"
+msgstr "_Menù:"
+
+#: data/mozo.ui:388
+msgid "_Items:"
+msgstr "Element_i:"
+
+#: data/mozo.ui:455
+msgid "_New Menu"
+msgstr "_Nuovo Menù"
+
+#: data/mozo.ui:471
+msgid "Ne_w Item"
+msgstr "Nuovo Elemento"
+
+#: data/mozo.ui:487
+msgid "New _Separator"
+msgstr "Nuovo _Separatore"
+
+#: data/mozo.ui:502
+msgid "_Properties"
+msgstr "Pr_oprietà"
+
+#: data/mozo.ui:518
+msgid "_Delete"
+msgstr "Elimina"
+
+#: data/mozo.ui:549
+msgid "Move _Up"
+msgstr "Sposta in alto"
+
+#: data/mozo.ui:565
+msgid "Move _Down"
+msgstr "Sposta in basso"

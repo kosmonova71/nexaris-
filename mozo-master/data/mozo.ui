@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk+" version="4.0"/>
+  <object class="GtkImage" id="cancel-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">process-stop</property>
+  </object>
+  <object class="GtkImage" id="close-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">window-close</property>
+  </object>
+  <object class="GtkImage" id="delete-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">edit-delete</property>
+  </object>
+  <object class="GtkImage" id="help-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">help-browser</property>
+  </object>
+  <object class="GtkImage" id="move-down-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">go-down</property>
+  </object>
+  <object class="GtkImage" id="move-up-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">go-up</property>
+  </object>
+  <object class="GtkImage" id="new-item-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">list-add</property>
+  </object>
+  <object class="GtkImage" id="new-menu-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">document-new</property>
+  </object>
+  <object class="GtkImage" id="properties-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">document-properties</property>
+  </object>
+  <object class="GtkImage" id="redo-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">edit-redo</property>
+  </object>
+  <object class="GtkImage" id="revert-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">document-revert</property>
+  </object>
+  <object class="GtkImage" id="revert-icon1">
+    <property name="visible">True</property>
+    <property name="icon-name">document-revert</property>
+  </object>
+  <object class="GtkImage" id="undo-icon">
+    <property name="visible">True</property>
+    <property name="icon-name">edit-undo</property>
+  </object>
+  <object class="GtkWindow" id="revertdialog">
+    <property name="title" translatable="yes">Revert Changes?</property>
+    <property name="resizable">False</property>
+    <property name="modal">True</property>
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">12</property>
+        <property name="margin-start">12</property>
+        <property name="margin-end">12</property>
+        <property name="margin-top">12</property>
+        <property name="margin-bottom">12</property>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">horizontal</property>
+            <property name="spacing">12</property>
+            <child>
+              <object class="GtkImage">
+                <property name="icon-name">dialog-question</property>
+                <property name="pixel-size">48</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Revert all menus to original settings?</property>
+                <property name="wrap">True</property>
+                <property name="xalign">0</property>
+                <property name="hexpand">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">horizontal</property>
+            <property name="spacing">6</property>
+            <property name="halign">end</property>
+            <child>
+              <object class="GtkButton" id="cancel_revert_button">
+                <property name="label" translatable="yes">_Cancel</property>
+                <property name="use-underline">True</property>
+                <property name="icon-name">process-stop</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="revert_button1">
+                <property name="label" translatable="yes">_Revert</property>
+                <property name="use-underline">True</property>
+                <property name="icon-name">document-revert</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+  <object class="GtkWindow" id="mainwindow">
+    <property name="title" translatable="yes">Main Menu</property>
+    <property name="default-width">675</property>
+    <property name="default-height">530</property>
+    <signal name="close-request" handler="on_delete_event" swapped="no"/>
+    <signal name="destroy" handler="on_close_button_clicked" swapped="no"/>
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">2</property>
+        <property name="margin-start">6</property>
+        <property name="margin-end">6</property>
+        <property name="margin-top">6</property>
+        <property name="margin-bottom">6</property>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">horizontal</property>
+            <property name="spacing">6</property>
+            <property name="halign">end</property>
+            <child>
+              <object class="GtkButton" id="help_button">
+                <property name="label" translatable="yes">_Help</property>
+                <property name="use-underline">True</property>
+                <property name="icon-name">help-browser</property>
+                <signal name="clicked" handler="on_help_button_clicked" swapped="no"/>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="undo_button">
+                <property name="label" translatable="yes">_Undo</property>
+                <property name="use-underline">True</property>
+                <property name="icon-name">edit-undo</property>
+                <signal name="clicked" handler="on_undo_button_clicked" swapped="no"/>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="redo_button">
+                <property name="label" translatable="yes">R_edo</property>
+                <property name="use-underline">True</property>
+                <property name="icon-name">edit-redo</property>
+                <signal name="clicked" handler="on_redo_button_clicked" swapped="no"/>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="revert_button">
+                <property name="label" translatable="yes">_Revert</property>
+                <property name="use-underline">True</property>
+                <property name="icon-name">document-revert</property>
+                <signal name="clicked" handler="on_revert_button_clicked" swapped="no"/>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="close_button">
+                <property name="label" translatable="yes">_Close</property>
+                <property name="use-underline">True</property>
+                <property name="icon-name">window-close</property>
+                <signal name="clicked" handler="on_close_button_clicked" swapped="no"/>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="visible">True</property>
+            <property name="hexpand">True</property>
+            <property name="vexpand">True</property>
+            <child>
+              <object class="GtkPaned">
+                <property name="visible">True</property>
+                <property name="hexpand">True</property>
+                <property name="vexpand">True</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="visible">True</property>
+                    <property name="vexpand">True</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">4</property>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="visible">True</property>
+                        <property name="halign">start</property>
+                        <property name="margin-start">4</property>
+                        <property name="margin-bottom">2</property>
+                        <property name="label" translatable="yes">_Menus:</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkScrolledWindow">
+                        <property name="visible">True</property>
+                        <property name="vexpand">True</property>
+                        <property name="hexpand">True</property>
+                        <child>
+                          <object class="GtkTreeView" id="menu_tree">
+                            <property name="visible">True</property>
+                            <property name="headers-visible">False</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="visible">True</property>
+                    <property name="vexpand">True</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">4</property>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="visible">True</property>
+                        <property name="halign">start</property>
+                        <property name="margin-start">4</property>
+                        <property name="margin-bottom">2</property>
+                        <property name="label" translatable="yes">_Items:</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkScrolledWindow">
+                        <property name="visible">True</property>
+                        <property name="vexpand">True</property>
+                        <property name="hexpand">True</property>
+                        <child>
+                          <object class="GtkTreeView" id="item_tree">
+                            <property name="visible">True</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="spacing">6</property>
+            <property name="margin-top">10</property>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">6</property>
+                <property name="halign">start</property>
+                <child>
+                  <object class="GtkButton" id="new_menu_button">
+                    <property name="label" translatable="yes">_New Menu</property>
+                    <property name="use-underline">True</property>
+                    <property name="icon-name">document-new</property>
+                    <signal name="clicked" handler="on_new_menu_button_clicked" swapped="no"/>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="new_item_button">
+                    <property name="label" translatable="yes">Ne_w Item</property>
+                    <property name="use-underline">True</property>
+                    <property name="icon-name">list-add</property>
+                    <signal name="clicked" handler="on_new_item_button_clicked" swapped="no"/>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="new_separator_button">
+                    <property name="label" translatable="yes">New _Separator</property>
+                    <property name="use-underline">True</property>
+                    <signal name="clicked" handler="on_new_separator_button_clicked" swapped="no"/>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="properties_button">
+                    <property name="label" translatable="yes">_Properties</property>
+                    <property name="use-underline">True</property>
+                    <property name="icon-name">document-properties</property>
+                    <signal name="clicked" handler="on_properties_button_clicked" swapped="no"/>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="delete_button">
+                    <property name="label" translatable="yes">_Delete</property>
+                    <property name="use-underline">True</property>
+                    <property name="icon-name">edit-delete</property>
+                    <signal name="clicked" handler="on_delete_button_clicked" swapped="no"/>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">6</property>
+                <property name="halign">start</property>
+                <property name="margin-top">6</property>
+                <child>
+                  <object class="GtkButton" id="move_up_button">
+                    <property name="label" translatable="yes">Move _Up</property>
+                    <property name="use-underline">True</property>
+                    <property name="icon-name">go-up</property>
+                    <signal name="clicked" handler="on_move_up_button_clicked" swapped="no"/>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="move_down_button">
+                    <property name="label" translatable="yes">Move _Down</property>
+                    <property name="use-underline">True</property>
+                    <property name="icon-name">go-down</property>
+                    <signal name="clicked" handler="on_move_down_button_clicked" swapped="no"/>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>
