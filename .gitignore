@@ -26,12 +26,6 @@ libtool
 stamp-h*
 Makefile
 Makefile.in
-compile
-depcomp
-install-sh
-missing
-test-driver
-mkinstalldirs
 *.o
 *.lo
 *.la
