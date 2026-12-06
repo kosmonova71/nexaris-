@@ -64,7 +64,13 @@ cp "$ROOT/mate-session-manager-master/builddir_gtk4/wayfire/wayfire.ini" \
 
 case "$MODE" in
     --headless)
-        export WLR_BACKENDS=headless WLR_RENDERER=pixman
+        export WLR_BACKENDS=headless
+        # Do not force WLR_RENDERER=pixman: the headless backend can use
+        # GLES2 through surfaceless EGL when a GPU is present, and wlroots
+        # falls back to pixman automatically when it is not. Forcing pixman
+        # makes wayfire reject the GLES2-only plugins (invert, switcher)
+        # and downgrades animate. Set WLR_RENDERER=pixman explicitly to
+        # test the software path.
         ;;
     --headless-inner)
         # nested inside cage: run wayfire as a wayland client of the cage
