@@ -19,3 +19,4 @@ export PKG_CONFIG_PATH="$_STAGE/lib64/pkgconfig:$_STAGE/lib/pkgconfig:$_STAGE/sh
 export XDG_DATA_DIRS="$_STAGE/share:$_STAGE_LOCAL/share:$_RPMS/share:$_TOOLS/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 export XDG_CONFIG_DIRS="$_STAGE/etc/xdg:$_STAGE_LOCAL/etc/xdg:$_RPMS/etc/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 export GSETTINGS_SCHEMA_DIR="$_STAGE/share/glib-2.0/schemas:$_STAGE_LOCAL/share/glib-2.0/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
+export GI_TYPELIB_PATH="$_STAGE/lib64/girepository-1.0:$_STAGE/lib/girepository-1.0:$_STAGE_LOCAL/lib64/girepository-1.0:$_STAGE_LOCAL/lib/girepository-1.0:$_RPMS/lib64/girepository-1.0:$_RPMS/lib/girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
