@@ -12,6 +12,7 @@ NO_INSTALL=false
 KEEP_GOING=false
 DRY_RUN=false
 WITH_DOCUMENTATION=false
+WITH_GTK3=false
 declare -a ONLY_PROJECTS=()
 
 usage() {
@@ -31,7 +32,11 @@ Options:
   --only PROJECT         Build only PROJECT (repeatable). Projects are still
                          processed in dependency order, but unlisted projects
                          are skipped entirely — their deps must already be
-                         installed for the build to succeed.
+                         installed for the build to succeed. GTK3-only
+                         projects may be named explicitly.
+  --with-gtk3            Also build components that are still GTK3 (not yet
+                         ported). Off by default so a full run does not
+                         install GTK3 binaries into the GTK4 stage.
   --dry-run              Print commands without building or installing
   -h, --help             Show this help
 
@@ -83,6 +88,10 @@ while (($#)); do
             ;;
         --with-documentation)
             WITH_DOCUMENTATION=true
+            shift
+            ;;
+        --with-gtk3)
+            WITH_GTK3=true
             shift
             ;;
         --no-tests)
@@ -182,7 +191,7 @@ meson_options() {
             ;;
         mate-menus)
             options+=(
-                -Dintrospection=false
+                -Dintrospection=true
                 -Dvapi=false
                 -Dcollection=false
                 -Dtests=true
@@ -224,8 +233,13 @@ meson_options() {
                 -Dwayland=disabled
             )
             ;;
+        mate-applets-master)
+            # GTK4 port; deps come from the staged tree plus system
+            # libgtop/upower/json-glib/soup development packages.
+            ;;
         *)
-            fail "No Meson option mapping for project: $project"
+            # Projects without special option requirements get only the
+            # standard prefix/buildtype options.
             ;;
     esac
 
@@ -381,12 +395,32 @@ projects=(
     "mate-desktop-master"
     "mate-menus"
     "mate-panel-master"
+    "mate-applets-master"
     "mate-session-manager-master"
     "mate-settings-daemon-master"
     "caja-master"
     "mate-terminal-master"
     "mate-control-center-master"
+    "mate-polkit-master"
+    "libmatemixer-master"
+    "mate-notification-daemon-master"
+    "mozo-master"
+    "python-caja-master"
 )
+
+# Components still on GTK3 (not yet ported). Excluded from default builds
+# so `install.sh` does not silently install GTK3 binaries into the GTK4
+# stage; build them with --with-gtk3 or by naming them via --only.
+gtk3_projects=(
+    "mate-sensors-applet-master"
+    "caja-extensions-master"
+    "eom-master"
+    "mate-media-master"
+    "mate-power-manager-master"
+    "caja-actions-master"
+)
+
+all_projects=("${projects[@]}" "${gtk3_projects[@]}")
 
 if ((${#ONLY_PROJECTS[@]})); then
     declare -A wanted=()
@@ -394,19 +428,23 @@ if ((${#ONLY_PROJECTS[@]})); then
         wanted["$name"]=1
     done
     filtered_projects=()
-    for project in "${projects[@]}"; do
+    for project in "${all_projects[@]}"; do
         if [[ -v wanted["$project"] ]]; then
             filtered_projects+=("$project")
         fi
     done
     for name in "${ONLY_PROJECTS[@]}"; do
         found=false
-        for project in "${projects[@]}"; do
+        for project in "${all_projects[@]}"; do
             [[ "$project" == "$name" ]] && found=true && break
         done
-        [[ "$found" == true ]] || fail "Unknown project: $name (valid: ${projects[*]})"
+        [[ "$found" == true ]] || fail "Unknown project: $name (valid: ${all_projects[*]})"
     done
     projects=("${filtered_projects[@]}")
+elif [[ "$WITH_GTK3" == true ]]; then
+    projects+=("${gtk3_projects[@]}")
+else
+    log "Skipping GTK3-only components (use --with-gtk3 to include): ${gtk3_projects[*]}"
 fi
 
 log "Configuring and building ${#projects[@]} local projects"
