@@ -33,6 +33,10 @@
 
 #include <gdk/gdk.h>
 
+#ifdef GDK_WINDOWING_WAYLAND
+#include <gdk/wayland/gdkwayland.h>
+#endif
+
 #ifdef GDK_WINDOWING_X11
 #include <X11/Xlib.h>
 #include <X11/extensions/sync.h>
@@ -111,10 +115,12 @@ gs_idle_monitor_using_wayland (GSIdleMonitor *monitor)
                 return FALSE;
         }
 
-#ifdef GDK_WINDOWING_X11
-        return ! GDK_IS_X11_DISPLAY (display);
+        /* Check if this is a Wayland display */
+#ifdef GDK_WINDOWING_WAYLAND
+        return GDK_IS_WAYLAND_DISPLAY (display);
 #else
-        return TRUE;
+        /* Fallback: if not X11, assume Wayland */
+        return ! GDK_IS_X11_DISPLAY (display);
 #endif
 }
 
@@ -345,6 +351,7 @@ wl_dispatch_source_cb (GIOChannel   *source,
 
         if (condition & (G_IO_HUP | G_IO_ERR)) {
                 g_warning ("GSIdleMonitor: Wayland connection lost; idle detection disabled");
+                monitor->wl_source_id = 0;
                 wl_display_disconnect (monitor->wl_display);
                 monitor->wl_display = NULL;
                 monitor->wl_notifier = NULL;
@@ -353,6 +360,7 @@ wl_dispatch_source_cb (GIOChannel   *source,
 
         if (wl_display_dispatch (monitor->wl_display) < 0) {
                 g_warning ("GSIdleMonitor: Wayland dispatch failed; idle detection disabled");
+                monitor->wl_source_id = 0;
                 wl_display_disconnect (monitor->wl_display);
                 monitor->wl_display = NULL;
                 monitor->wl_notifier = NULL;
