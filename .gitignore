@@ -3,7 +3,6 @@ builddir/
 builddir_gtk4/
 builddir_installer/
 **/builddir*/
-**/build-*/
 
 # Staged / packaged artifacts
 stage/
