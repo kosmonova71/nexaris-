@@ -471,11 +471,8 @@ gs_job_start (GSJob *job)
 		return FALSE;
 	}
 
-	if (job->priv->widget == NULL)
-	{
-		gs_debug ("Could not start job: screensaver window is not set.");
-		return FALSE;
-	}
+	/* On Wayland there is no embedding widget; get_env_vars() and
+	   spawn_on_widget() already handle a NULL widget. */
 
 	if (job->priv->command == NULL)
 	{

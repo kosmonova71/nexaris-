@@ -321,19 +321,16 @@ job_set_theme (const char *theme)
 }
 
 static void
-preview_on_snapshot (GtkWidget   *widget,
-                     GtkSnapshot *snapshot,
-                     gpointer     data)
+preview_on_draw (GtkDrawingArea *area,
+                 cairo_t        *cr,
+                 int             width,
+                 int             height,
+                 gpointer        data)
 {
 	if (job == NULL || !gs_job_is_running (job))
 	{
-		GdkRGBA         black = { 0.0, 0.0, 0.0, 1.0 };
-		graphene_rect_t bounds;
-
-		bounds = GRAPHENE_RECT_INIT (0, 0,
-		                             gtk_widget_get_width (widget),
-		                             gtk_widget_get_height (widget));
-		gtk_snapshot_append_color (snapshot, &black, &bounds);
+		cairo_set_source_rgb (cr, 0.0, 0.0, 0.0);
+		cairo_paint (cr);
 	}
 }
 
@@ -909,8 +906,9 @@ time_to_string_text (long time)
 }
 
 static char *
-format_value_callback_time (GtkScale *scale,
-                            gdouble   value)
+format_value_callback_time (GtkScale  *scale,
+                            gdouble    value,
+                            gpointer   user_data)
 {
 	gchar *time_str, *big_time_str;
 	GtkAdjustment *adj;
@@ -1245,48 +1243,33 @@ fullscreen_preview_start_cb (GtkWidget *widget,
 }
 
 static void
-constrain_list_size (GtkWidget      *widget,
-                     GtkAllocation  *allocation,
-                     GtkWidget      *to_size)
-{
-	GtkRequisition req;
-	int            max_height;
-
-	/* constrain height to be the list height up to a max */
-	{
-		GdkDisplay  *display;
-		GListModel  *monitors;
-		GdkMonitor  *monitor = NULL;
-		GdkRectangle geometry;
-
-		display = gtk_widget_get_display (widget);
-		monitors = gdk_display_get_monitors (display);
-		if (monitors != NULL && g_list_model_get_n_items (monitors) > 0)
-		{
-			monitor = g_list_model_get_item (monitors, 0);
-		}
-		if (monitor != NULL)
-		{
-			gdk_monitor_get_geometry (monitor, &geometry);
-			max_height = geometry.height / 4;
-			g_object_unref (monitor);
-		}
-		else
-		{
-			max_height = allocation->height;
-		}
-	}
-
-	gtk_widget_get_preferred_size (to_size, &req, NULL);
-	allocation->height = MIN (req.height, max_height);
-}
-
-static void
 setup_list_size_constraint (GtkWidget *widget,
                             GtkWidget *to_size)
 {
-	g_signal_connect (widget, "size-allocate",
-	                  G_CALLBACK (constrain_list_size), to_size);
+	GdkDisplay  *display;
+	GListModel  *monitors;
+	GdkMonitor  *monitor = NULL;
+	GdkRectangle geometry;
+	int          max_height = -1;
+
+	/* In GTK4 the scrolled window propagates its child's natural size,
+	 * so we only need to cap the content height at a quarter of the
+	 * monitor height. */
+	display = gtk_widget_get_display (widget);
+	monitors = gdk_display_get_monitors (display);
+	if (monitors != NULL && g_list_model_get_n_items (monitors) > 0)
+	{
+		monitor = g_list_model_get_item (monitors, 0);
+	}
+	if (monitor != NULL)
+	{
+		gdk_monitor_get_geometry (monitor, &geometry);
+		max_height = geometry.height / 4;
+		g_object_unref (monitor);
+	}
+
+	gtk_scrolled_window_set_max_content_height (GTK_SCROLLED_WINDOW (widget),
+	                                            max_height);
 }
 
 static gboolean
@@ -1466,8 +1449,8 @@ init_capplet (void)
 	{
 		gtk_widget_set_sensitive (activate_delay_hscale, FALSE);
 	}
-	g_signal_connect (activate_delay_hscale, "format-value",
-	                  G_CALLBACK (format_value_callback_time), NULL);
+	gtk_scale_set_format_value_func (GTK_SCALE (activate_delay_hscale),
+	                                 format_value_callback_time, NULL, NULL);
 
 	activate_delay = config_get_lock_delay (&is_writable);
 	ui_set_delay ("lock_delay_hscale", activate_delay);
@@ -1475,8 +1458,8 @@ init_capplet (void)
 	{
 		gtk_widget_set_sensitive (lock_delay_hscale, FALSE);
 	}
-	g_signal_connect (lock_delay_hscale, "format-value",
-	                  G_CALLBACK (format_value_callback_time), NULL);
+	gtk_scale_set_format_value_func (GTK_SCALE (lock_delay_hscale),
+	                                 format_value_callback_time, NULL, NULL);
 
 	gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (lock_checkbox), config_get_lock (&is_writable));
 	if (! is_writable)
@@ -1507,9 +1490,8 @@ init_capplet (void)
 	gtk_window_set_icon_name (GTK_WINDOW (dialog), "preferences-desktop-screensaver");
 	gtk_window_set_icon_name (GTK_WINDOW (fullscreen_preview_window), "screensaver");
 
-	g_signal_connect (fullscreen_preview_area,
-	                  "snapshot", G_CALLBACK (preview_on_snapshot),
-	                  NULL);
+	gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (fullscreen_preview_area),
+	                                preview_on_draw, NULL, NULL);
 
 	{
 		GtkDropTarget *drop_target;
@@ -1533,7 +1515,8 @@ init_capplet (void)
 		g_strfreev (list);
 	}
 
-	g_signal_connect (preview, "snapshot", G_CALLBACK (preview_on_snapshot), NULL);
+	gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (preview),
+	                                preview_on_draw, NULL, NULL);
 	gs_job_set_widget (job, preview);
 
 	if (check_is_root_user ())

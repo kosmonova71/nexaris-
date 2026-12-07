@@ -94,3 +94,14 @@ starfield = executable(
   install: true,
   install_dir: join_paths(get_option('libexecdir'), 'mate-screensaver'),
 )
+
+blank = executable(
+  'blank',
+  'blank.c',
+  'gs-theme-window.c',
+  include_directories: engine_inc,
+  dependencies: saver_deps,
+  c_args: saver_c_args,
+  install: true,
+  install_dir: join_paths(get_option('libexecdir'), 'mate-screensaver'),
+)

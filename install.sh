@@ -405,6 +405,7 @@ projects=(
     "mate-notification-daemon-master"
     "mozo-master"
     "python-caja-master"
+    "mate-screensaver-master"
 )
 
 # GTK3-only components have been removed from this workspace as part of the

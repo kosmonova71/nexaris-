@@ -50,7 +50,7 @@
 #include "gs-theme-manager.h"
 #include "gs-debug.h"
 
-#define GS_LOCK_CLIENT LIBEXECDIR "/mate-screensaver-lock"
+#define GS_LOCK_CLIENT LIBEXECDIR "/mate-screensaver/mate-screensaver-lock"
 #define GS_BLANK_SAVER   LIBEXECDIR "/mate-screensaver/blank"
 
 static void gs_manager_finalize (GObject *object);
@@ -155,11 +155,11 @@ static void
 manager_select_saver_for_job (GSManager *manager)
 {
 	const char *theme;
-	const char *command = NULL;
+	GSThemeInfo *info = NULL;
 
 	if (manager->priv->saver_mode == GS_MODE_BLANK_ONLY)
 	{
-		command = GS_BLANK_SAVER;
+		gs_job_set_command (manager->priv->job, GS_BLANK_SAVER);
 	}
 	else
 	{
@@ -167,22 +167,27 @@ manager_select_saver_for_job (GSManager *manager)
 
 		if (theme != NULL)
 		{
-			GSThemeInfo *info;
-
 			info = gs_theme_manager_lookup_theme_info (manager->priv->theme_manager, theme);
 			if (info != NULL)
 			{
-				command = gs_theme_info_get_exec (info);
-				gs_theme_info_unref (info);
+				gs_job_set_command (manager->priv->job, gs_theme_info_get_exec (info));
 			}
 			else
 			{
 				gs_debug ("Could not find information for theme: %s", theme);
+				gs_job_set_command (manager->priv->job, NULL);
 			}
+		}
+		else
+		{
+			gs_job_set_command (manager->priv->job, NULL);
 		}
 	}
 
-	gs_job_set_command (manager->priv->job, command);
+	if (info != NULL)
+	{
+		gs_theme_info_unref (info);
+	}
 }
 
 static void

@@ -296,10 +296,13 @@ verified: **mate-applets**, **mate-notification-daemon** (daemon +
 themes; panel applet disabled), **mate-polkit**, **libmatemixer** (no
 GTK dep), **caja-dropbox**, **mate-user-share**, **mozo**,
 **python-caja** (C extension; examples still GTK2-era docs-only).
-**mate-screensaver** has an in-progress GTK4/Wayland port (meson
-build compiles: daemon + lock client + command + preferences +
-copy-theme-dialog + 4 savers; X11 backend, auth dialog, and
-gl-helper unported; not runtime-verified; not in `install.sh`).
+**mate-screensaver** has a GTK4/Wayland port (meson build compiles:
+daemon + lock client + command + preferences + copy-theme-dialog +
+5 savers; X11 backend, auth dialog, and gl-helper unported).
+Runtime smoke-tested on the headless wayfire session: saver
+activate/deactivate cycles work, preferences UI loads; screen
+locking requires compositor `ext-session-lock-v1` support (wayfire
+lacks it — saver runs unlocked). In `install.sh`.
 All GTK3-only and X11-only project directories have been removed from this workspace.
 To rebuild GTK3/X11 support, restore the project sources from the upstream
 MATE repositories (github.com/mate-desktop) — `--with-gtk3` is accepted by

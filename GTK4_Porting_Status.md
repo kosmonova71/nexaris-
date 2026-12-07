@@ -2606,8 +2606,8 @@ Full audit of the workspace after the GTK3/X11 tree removal:
 
 - **`mate-calc-master` deleted** — was the last GTK3-only app left on
   disk (`gtk+-3.0` in configure.ac, not in `install.sh`, undocumented).
-- **`mate-screensaver-master` — GTK4/Wayland port IN PROGRESS
-  (builds, not runtime-verified)**. Meson port is now functional:
+- **`mate-screensaver-master` — GTK4/Wayland port, runtime smoke-tested
+  on the headless Wayland session**. Meson port is functional:
   `src/meson.build` + `savers/meson.build` exist and the project
   configures and compiles cleanly. Built targets: `mate-screensaver`
   daemon (`gs-manager-wayland`, `gs-grab-wayland`, `gs-fade-wayland`,
@@ -2634,9 +2634,27 @@ Full audit of the workspace after the GTK3/X11 tree removal:
   mate-screensaver-lock), `gl-helper` (X11 GL visual probe),
   `gs-window-wayland.c` (dead code — Wayland daemon uses no
   per-monitor windows), PAM variant (`gs-auth-pam`; `pam-devel` not
-  installed). `configure.ac` remains the GTK3 autotools build. NOT in
-  `install.sh`; runtime verification on a live Wayland session is
-  still needed before adding it.
+  installed). `configure.ac` remains the GTK3 autotools build.
+  Runtime-verified on the staged headless wayfire session
+  (2026-12): daemon answers D-Bus (`-q`/`-a`/`-d`), theme
+  resolution via mate-screensavers.menu works when
+  `XDG_CURRENT_DESKTOP=MATE`, `starfield`/`popsquares`/`slideshow`
+  spawn and stop cleanly across repeated activate/deactivate cycles
+  (a use-after-free of `GSThemeInfo->exec` in
+  `manager_select_saver_for_job` was found and fixed), `blank` saver
+  added (`GS_BLANK_SAVER` pointed at a nonexistent binary), and
+  `mate-screensaver-preferences` loads its `.ui` cleanly (remaining
+  GTK3-isms removed: `packing` blocks → hexpand/vexpand,
+  `GtkButtonBox` → `GtkBox`, `border_width`/`type_hint`/
+  `mnemonic-widget`/`shadow_type`/`layout_style`/`draw_indicator`
+  dropped, `format-value` signal → `gtk_scale_set_format_value_func`,
+  `size-allocate` hack → `GtkScrolledWindow:max-content-height`,
+  snapshot connects → `gtk_drawing_area_set_draw_func`). Known
+  limitations: locking requires compositor `ext-session-lock-v1`
+  (wayfire lacks it — `mate-screensaver-lock` exits cleanly and the
+  daemon continues unlocked), saver visuals could not be screenshotted
+  on the headless backend, `floaters` requires an image argument by
+  design. Now included in `install.sh`.
 - **`install.sh`/`AGENTS.md` corrected**: `--with-gtk3` is now
   documented as a no-op compatibility flag (`gtk3_projects` is empty);
   AGENTS.md no longer implies GTK3 sources remain in-tree.
