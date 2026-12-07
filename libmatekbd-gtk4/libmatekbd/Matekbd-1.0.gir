@@ -300,7 +300,7 @@ and/or use gtk-doc annotations.  -->
         <return-value transfer-ownership="none">
           <doc xml:space="preserve"
                filename="matekbd-indicator.c"
-               line="953">List of group names</doc>
+               line="956">List of group names</doc>
           <array c:type="gchar**">
             <type name="utf8"/>
           </array>
@@ -331,7 +331,7 @@ and/or use gtk-doc annotations.  -->
         <return-value transfer-ownership="none">
           <doc xml:space="preserve"
                filename="matekbd-indicator.c"
-               line="942">The engine shared by all MatekbdIndicator objects</doc>
+               line="945">The engine shared by all MatekbdIndicator objects</doc>
           <type name="Xkl.Engine" c:type="XklEngine*"/>
         </return-value>
       </function>
@@ -1054,57 +1054,57 @@ and/or use gtk-doc annotations.  -->
       <method name="render" c:identifier="matekbd_keyboard_drawing_render">
         <doc xml:space="preserve"
              filename="matekbd-keyboard-drawing.c"
-             line="2606">Renders a keyboard layout to a cairo_t context.  @cr and @layout can be got
+             line="2605">Renders a keyboard layout to a cairo_t context.  @cr and @layout can be got
 from e.g. a GtkWidget or a GtkPrintContext.  @cr and @layout may be modified
 by the function but will not be unreffed.</doc>
         <source-position filename="matekbd-keyboard-drawing.h" line="174"/>
         <return-value transfer-ownership="none">
           <doc xml:space="preserve"
                filename="matekbd-keyboard-drawing.c"
-               line="2620">%TRUE on success, %FALSE on failure</doc>
+               line="2619">%TRUE on success, %FALSE on failure</doc>
           <type name="gboolean" c:type="gboolean"/>
         </return-value>
         <parameters>
           <instance-parameter name="kbdrawing" transfer-ownership="none">
             <doc xml:space="preserve"
                  filename="matekbd-keyboard-drawing.c"
-                 line="2608">keyboard layout to render</doc>
+                 line="2607">keyboard layout to render</doc>
             <type name="KeyboardDrawing" c:type="MatekbdKeyboardDrawing*"/>
           </instance-parameter>
           <parameter name="cr" transfer-ownership="none">
             <doc xml:space="preserve"
                  filename="matekbd-keyboard-drawing.c"
-                 line="2609">Cairo context to render to</doc>
+                 line="2608">Cairo context to render to</doc>
             <type name="cairo.Context" c:type="cairo_t*"/>
           </parameter>
           <parameter name="layout" transfer-ownership="none">
             <doc xml:space="preserve"
                  filename="matekbd-keyboard-drawing.c"
-                 line="2610">Pango layout to use to render text</doc>
+                 line="2609">Pango layout to use to render text</doc>
             <type name="Pango.Layout" c:type="PangoLayout*"/>
           </parameter>
           <parameter name="x" transfer-ownership="none">
             <doc xml:space="preserve"
                  filename="matekbd-keyboard-drawing.c"
-                 line="2611">left coordinate (pixels) of region to render in</doc>
+                 line="2610">left coordinate (pixels) of region to render in</doc>
             <type name="gdouble" c:type="double"/>
           </parameter>
           <parameter name="y" transfer-ownership="none">
             <doc xml:space="preserve"
                  filename="matekbd-keyboard-drawing.c"
-                 line="2612">top coordinate (pixels) of region to render in</doc>
+                 line="2611">top coordinate (pixels) of region to render in</doc>
             <type name="gdouble" c:type="double"/>
           </parameter>
           <parameter name="width" transfer-ownership="none">
             <doc xml:space="preserve"
                  filename="matekbd-keyboard-drawing.c"
-                 line="2613">width (pixels) of region to render in</doc>
+                 line="2612">width (pixels) of region to render in</doc>
             <type name="gdouble" c:type="double"/>
           </parameter>
           <parameter name="height" transfer-ownership="none">
             <doc xml:space="preserve"
                  filename="matekbd-keyboard-drawing.c"
-                 line="2614">height (pixels) of region to render in</doc>
+                 line="2613">height (pixels) of region to render in</doc>
             <type name="gdouble" c:type="double"/>
           </parameter>
           <parameter name="dpi_x" transfer-ownership="none">
@@ -1483,7 +1483,7 @@ by the function but will not be unreffed.</doc>
         <return-value transfer-ownership="none">
           <doc xml:space="preserve"
                filename="matekbd-status.c"
-               line="932">List of group names</doc>
+               line="935">List of group names</doc>
           <array c:type="gchar**">
             <type name="utf8"/>
           </array>
@@ -1507,7 +1507,7 @@ by the function but will not be unreffed.</doc>
         <return-value transfer-ownership="none">
           <doc xml:space="preserve"
                filename="matekbd-status.c"
-               line="921">The engine shared by all MatekbdStatus objects</doc>
+               line="924">The engine shared by all MatekbdStatus objects</doc>
           <type name="Xkl.Engine" c:type="XklEngine*"/>
         </return-value>
       </function>

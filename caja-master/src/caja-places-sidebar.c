@@ -62,6 +62,11 @@
 #include "caja-places-sidebar.h"
 #include "caja-window.h"
 
+/* caja-gtk4-compat.h maps gtk_tree_view_enable_model_drag_source to the
+ * GTK3 GtkTargetEntry signature; this file needs the real GTK4
+ * GdkContentFormats version. */
+#undef gtk_tree_view_enable_model_drag_source
+
 #define EJECT_BUTTON_XPAD 6
 
 typedef struct
@@ -86,6 +91,14 @@ typedef struct
     gboolean  drag_data_received;
     int       drag_data_info;
     gboolean  drop_occured;
+    /* GTK4 async drop state; current_drop is a borrowed pointer that is
+     * only valid while the drag is over the widget. */
+    GdkDrop          *current_drop;
+    GCancellable     *read_cancellable;
+    int               read_in_progress;
+    GBytes           *drop_data;
+    double            last_drop_x;
+    double            last_drop_y;
 
     GtkWidget *popup_menu;
     GtkWidget *popup_menu_open_in_new_tab_item;
@@ -181,24 +194,13 @@ static void  check_unmount_and_eject                   (GMount *mount,
 
 static void bookmarks_check_popup_sensitivity          (CajaPlacesSidebar *sidebar);
 
-/* Identifiers for target types */
+/* Payload kinds for drag_data_info.  GTK_TREE_MODEL_ROW marks an
+ * internal bookmark-row drag (GTK_TYPE_TREE_ROW_DATA payload);
+ * TEXT_URI_LIST marks a file/URI drop.  -1 marks a rejected payload. */
 enum
 {
     GTK_TREE_MODEL_ROW,
     TEXT_URI_LIST
-};
-
-/* Target types for dragging from the shortcuts list */
-static const GtkTargetEntry caja_shortcuts_source_targets[] =
-{
-    { "GTK_TREE_MODEL_ROW", GTK_TARGET_SAME_WIDGET, GTK_TREE_MODEL_ROW }
-};
-
-/* Target types for dropping into the shortcuts list */
-static const GtkTargetEntry caja_shortcuts_drop_targets [] =
-{
-    { "GTK_TREE_MODEL_ROW", GTK_TARGET_SAME_WIDGET, GTK_TREE_MODEL_ROW },
-    { "text/uri-list", 0, TEXT_URI_LIST }
 };
 
 /* Drag and drop interface declarations */
@@ -1175,24 +1177,93 @@ compute_drop_position (GtkTreeView *tree_view,
     return TRUE;
 }
 
-static gboolean
-get_drag_data (GtkTreeView *tree_view,
-               GdkDragContext *context,
-               unsigned int time)
+/* GTK4: formats accepted by the drop target — internal bookmark-row
+ * drags (GTK_TYPE_TREE_ROW_DATA) and text/uri-list drops. */
+static GdkContentFormats *
+get_drop_formats (void)
 {
-    GdkAtom target;
+    static GdkContentFormats *formats = NULL;
+    GdkContentFormatsBuilder *builder;
 
-    target = gtk_drag_dest_find_target (GTK_WIDGET (tree_view),
-                                        context,
-                                        NULL);
-
-    if (target == GDK_NONE)
+    if (formats == NULL)
     {
-        return FALSE;
+        builder = gdk_content_formats_builder_new ();
+        gdk_content_formats_builder_add_gtype (builder, GTK_TYPE_TREE_ROW_DATA);
+        gdk_content_formats_builder_add_mime_type (builder,
+                                                   CAJA_ICON_DND_URI_LIST_TYPE);
+        formats = gdk_content_formats_builder_free_to_formats (builder);
     }
 
-    gtk_drag_get_data (GTK_WIDGET (tree_view),
-                       context, target, time);
+    return formats;
+}
+
+static void sidebar_drop_read_finished (GObject      *source_object,
+                                        GAsyncResult *res,
+                                        gpointer      user_data);
+static void sidebar_row_read_finished (GObject      *source_object,
+                                       GAsyncResult *res,
+                                       gpointer      user_data);
+static GdkDragAction sidebar_drag_motion_update (CajaPlacesSidebar *sidebar,
+                                                  GdkDrop            *drop,
+                                                  double              x,
+                                                  double              y);
+static void sidebar_handle_drop (CajaPlacesSidebar *sidebar,
+                                 GdkDrop            *drop,
+                                 int                 x,
+                                 int                 y);
+
+/* GTK4 replacement for gtk_drag_dest_find_target() +
+ * gtk_drag_get_data(): inspects the drop's formats and starts an
+ * async read of the payload. */
+static gboolean
+get_drag_data (CajaPlacesSidebar *sidebar,
+               GdkDrop            *drop)
+{
+    GdkContentFormats *formats;
+    const char *mime_types[2];
+
+    if (sidebar->drag_data_received || sidebar->read_in_progress)
+    {
+        return TRUE;
+    }
+
+    formats = gdk_drop_get_formats (drop);
+
+    if (sidebar->read_cancellable == NULL)
+    {
+        sidebar->read_cancellable = g_cancellable_new ();
+    }
+    else
+    {
+        g_cancellable_reset (sidebar->read_cancellable);
+    }
+
+    sidebar->read_in_progress = TRUE;
+    sidebar->current_drop = drop;
+
+    if (gdk_content_formats_contain_gtype (formats, GTK_TYPE_TREE_ROW_DATA))
+    {
+        gdk_drop_read_value_async (drop, GTK_TYPE_TREE_ROW_DATA,
+                                   G_PRIORITY_DEFAULT,
+                                   sidebar->read_cancellable,
+                                   sidebar_row_read_finished, sidebar);
+    }
+    else if (gdk_content_formats_contain_mime_type (formats,
+                                                    CAJA_ICON_DND_URI_LIST_TYPE))
+    {
+        mime_types[0] = CAJA_ICON_DND_URI_LIST_TYPE;
+        mime_types[1] = NULL;
+
+        gdk_drop_read_async (drop, mime_types, G_PRIORITY_DEFAULT,
+                             sidebar->read_cancellable,
+                             sidebar_drop_read_finished, sidebar);
+    }
+    else
+    {
+        sidebar->read_in_progress = FALSE;
+        sidebar->current_drop = NULL;
+        return FALSE;
+    }
 
     return TRUE;
 }
@@ -1201,11 +1272,19 @@ static void
 free_drag_data (CajaPlacesSidebar *sidebar)
 {
     sidebar->drag_data_received = FALSE;
+    sidebar->drag_data_info = 0;
+    sidebar->read_in_progress = FALSE;
 
     if (sidebar->drag_list)
     {
         caja_drag_destroy_selection_list (sidebar->drag_list);
         sidebar->drag_list = NULL;
+    }
+
+    if (sidebar->drop_data)
+    {
+        g_bytes_unref (sidebar->drop_data);
+        sidebar->drop_data = NULL;
     }
 }
 
@@ -1242,14 +1321,16 @@ can_accept_items_as_bookmarks (const GList *items)
     return TRUE;
 }
 
-static gboolean
-drag_motion_callback (GtkTreeView *tree_view,
-                      GdkDragContext *context,
-                      int x,
-                      int y,
-                      unsigned int time,
-                      CajaPlacesSidebar *sidebar)
+/* Shared motion logic for the GtkDropTargetAsync "drag-motion" signal
+ * and for re-evaluating the drop state when the async payload read
+ * completes mid-drag.  Returns the preferred GdkDragAction. */
+static GdkDragAction
+sidebar_drag_motion_update (CajaPlacesSidebar *sidebar,
+                            GdkDrop            *drop,
+                            double              x,
+                            double              y)
 {
+    GtkTreeView *tree_view;
     GtkTreePath *path;
     GtkTreeViewDropPosition pos;
     int action = 0;
@@ -1257,16 +1338,28 @@ drag_motion_callback (GtkTreeView *tree_view,
     char *uri;
     gboolean res;
 
+    tree_view = sidebar->tree_view;
+
+    sidebar->last_drop_x = x;
+    sidebar->last_drop_y = y;
+
+    if (sidebar->drag_data_info < 0)
+    {
+        /* Payload was rejected (e.g. a row drag from another model). */
+        return 0;
+    }
+
     if (!sidebar->drag_data_received)
     {
-        if (!get_drag_data (tree_view, context, time))
+        if (!get_drag_data (sidebar, drop))
         {
-            return FALSE;
+            return 0;
         }
     }
 
     path = NULL;
-    res = compute_drop_position (tree_view, x, y, &path, &pos, sidebar);
+    res = compute_drop_position (tree_view, (int) x, (int) y,
+                                 &path, &pos, sidebar);
 
     if (!res) {
         goto out;
@@ -1303,9 +1396,7 @@ drag_motion_callback (GtkTreeView *tree_view,
                                 &iter,
                                 PLACES_SIDEBAR_COLUMN_URI, &uri,
                                 -1);
-            /* TODO(GTK4): context is really a GdkDrop in the ported DnD
-             * path; cast until the callback signatures are converted. */
-            caja_drag_default_drop_action_for_icons ((GdkDrop *) context, uri,
+            caja_drag_default_drop_action_for_icons (drop, uri,
                     sidebar->drag_list,
                     &action);
             g_free (uri);
@@ -1316,41 +1407,96 @@ drag_motion_callback (GtkTreeView *tree_view,
         gtk_tree_view_set_drag_dest_row (tree_view, path, pos);
     }
 
+ out:
     if (path != NULL) {
         gtk_tree_path_free (path);
     }
 
- out:
-    g_signal_stop_emission_by_name (tree_view, "drag-motion");
-
-    if (action != 0)
-    {
-        gdk_drag_status (context, action, time);
-    }
-    else
-    {
-        gdk_drag_status (context, 0, time);
-    }
-
-    return TRUE;
+    return action;
 }
 
-static void
-drag_leave_callback (GtkTreeView *tree_view,
-                     GdkDragContext *context,
-                     unsigned int time,
-                     CajaPlacesSidebar *sidebar)
+/* GTK4: "drag-motion" signal of the GtkDropTargetAsync; the return
+ * value replaces gdk_drag_status(). */
+static GdkDragAction
+sidebar_drag_motion (GtkDropTargetAsync *target,
+                     GdkDrop             *drop,
+                     double               x,
+                     double               y,
+                     gpointer             user_data)
 {
+    CajaPlacesSidebar *sidebar;
+
+    sidebar = CAJA_PLACES_SIDEBAR (user_data);
+
+    return sidebar_drag_motion_update (sidebar, drop, x, y);
+}
+
+/* GTK4: "drag-enter" signal of the GtkDropTargetAsync; stores the
+ * drop and resets per-drag state. */
+static GdkDragAction
+sidebar_drag_enter (GtkDropTargetAsync *target,
+                    GdkDrop             *drop,
+                    double               x,
+                    double               y,
+                    gpointer             user_data)
+{
+    CajaPlacesSidebar *sidebar;
+
+    sidebar = CAJA_PLACES_SIDEBAR (user_data);
+
+    sidebar->current_drop = drop;
+    sidebar->drop_occured = FALSE;
+    sidebar->last_drop_x = x;
+    sidebar->last_drop_y = y;
+
     free_drag_data (sidebar);
-    gtk_tree_view_set_drag_dest_row (tree_view, NULL, GTK_TREE_VIEW_DROP_BEFORE);
-    g_signal_stop_emission_by_name (tree_view, "drag-leave");
+
+    return caja_drag_drop_suggested_action (drop);
+}
+
+/* GTK4: "drag-leave" signal of the GtkDropTargetAsync. */
+static void
+sidebar_drag_leave (GtkDropTargetAsync *target,
+                    GdkDrop             *drop,
+                    gpointer             user_data)
+{
+    CajaPlacesSidebar *sidebar;
+
+    sidebar = CAJA_PLACES_SIDEBAR (user_data);
+
+    if (sidebar->read_cancellable != NULL)
+    {
+        g_cancellable_cancel (sidebar->read_cancellable);
+    }
+
+    free_drag_data (sidebar);
+    sidebar->current_drop = NULL;
+
+    gtk_tree_view_set_drag_dest_row (sidebar->tree_view, NULL,
+                                     GTK_TREE_VIEW_DROP_BEFORE);
+}
+
+/* Returns the NUL-terminated uri-list payload text, or NULL. */
+static const char *
+drop_uri_data (CajaPlacesSidebar *sidebar)
+{
+    const char *data;
+    gsize length;
+
+    if (sidebar->drop_data == NULL)
+    {
+        return NULL;
+    }
+
+    data = g_bytes_get_data (sidebar->drop_data, &length);
+    return data;
 }
 
 /* Parses a "text/uri-list" string and inserts its URIs as bookmarks */
 static void
 bookmarks_drop_uris (CajaPlacesSidebar *sidebar,
-                     GtkSelectionData      *selection_data,
-                     int                    position)
+                     const char         *uri_data,
+                     int                 position)
 {
     CajaBookmark *bookmark;
     char *name;
@@ -1360,7 +1506,7 @@ bookmarks_drop_uris (CajaPlacesSidebar *sidebar,
     GIcon *icon;
     CajaFile *file = NULL;
 
-    uris = gtk_selection_data_get_uris (selection_data);
+    uris = g_uri_list_extract_uris (uri_data);
     if (!uris)
         return;
 
@@ -1486,18 +1632,16 @@ reorder_bookmarks (CajaPlacesSidebar *sidebar,
                                   new_position);
 }
 
+/* GTK4: performs the drop once the payload is available.  Replaces
+ * the second half of the old drag_data_received_callback(). */
 static void
-drag_data_received_callback (GtkWidget *widget,
-                             GdkDragContext *context,
-                             int x,
-                             int y,
-                             GtkSelectionData *selection_data,
-                             unsigned int info,
-                             unsigned int time,
-                             CajaPlacesSidebar *sidebar)
+sidebar_handle_drop (CajaPlacesSidebar *sidebar,
+                     GdkDrop            *drop,
+                     int                 x,
+                     int                 y)
 {
     GtkTreeView *tree_view;
-    GtkTreePath *tree_path;
+    GtkTreePath *tree_path = NULL;
     GtkTreeViewDropPosition tree_pos;
     GtkTreeIter iter;
     int position;
@@ -1508,24 +1652,7 @@ drag_data_received_callback (GtkWidget *widget,
     SectionType section_type;
     gboolean success;
 
-    tree_view = GTK_TREE_VIEW (widget);
-
-    if (!sidebar->drag_data_received)
-    {
-        if (gtk_selection_data_get_target (selection_data) != GDK_NONE &&
-                info == TEXT_URI_LIST)
-        {
-            sidebar->drag_list = build_selection_list (gtk_selection_data_get_data (selection_data));
-        }
-        else
-        {
-            sidebar->drag_list = NULL;
-        }
-        sidebar->drag_data_received = TRUE;
-        sidebar->drag_data_info = info;
-    }
-
-    g_signal_stop_emission_by_name (widget, "drag-data-received");
+    tree_view = sidebar->tree_view;
 
     if (!sidebar->drop_occured)
     {
@@ -1570,10 +1697,10 @@ drag_data_received_callback (GtkWidget *widget,
             position++;
         }
 
-        switch (info)
+        switch (sidebar->drag_data_info)
         {
         case TEXT_URI_LIST:
-            bookmarks_drop_uris (sidebar, selection_data, position);
+            bookmarks_drop_uris (sidebar, drop_uri_data (sidebar), position);
             success = TRUE;
             break;
         case GTK_TREE_MODEL_ROW:
@@ -1581,7 +1708,6 @@ drag_data_received_callback (GtkWidget *widget,
             success = TRUE;
             break;
         default:
-            g_assert_not_reached ();
             break;
         }
     }
@@ -1590,13 +1716,13 @@ drag_data_received_callback (GtkWidget *widget,
         GdkDragAction real_action;
 
         /* file transfer requested */
-        real_action = caja_drag_drop_selected_action ((GdkDrop *) context);
+        real_action = caja_drag_drop_selected_action (drop);
 
         if (real_action == GDK_ACTION_ASK)
         {
             real_action =
                 caja_drag_drop_action_ask (GTK_WIDGET (tree_view),
-                                           gdk_drop_get_actions ((GdkDrop *) context));
+                                           gdk_drop_get_actions (drop));
         }
 
         if (real_action > 0)
@@ -1608,10 +1734,10 @@ drag_data_received_callback (GtkWidget *widget,
                                 PLACES_SIDEBAR_COLUMN_URI, &drop_uri,
                                 -1);
 
-            switch (info)
+            switch (sidebar->drag_data_info)
             {
             case TEXT_URI_LIST:
-                selection_list = build_selection_list (gtk_selection_data_get_data (selection_data));
+                selection_list = build_selection_list (drop_uri_data (sidebar));
                 uris = uri_list_from_selection (selection_list);
                 caja_file_operations_copy_move (uris, NULL, drop_uri,
                                                 real_action, GTK_WIDGET (tree_view),
@@ -1624,7 +1750,6 @@ drag_data_received_callback (GtkWidget *widget,
                 success = FALSE;
                 break;
             default:
-                g_assert_not_reached ();
                 break;
             }
 
@@ -1635,24 +1760,206 @@ drag_data_received_callback (GtkWidget *widget,
 out:
     sidebar->drop_occured = FALSE;
     free_drag_data (sidebar);
-    gtk_drag_finish (context, success, FALSE, time);
+    sidebar->current_drop = NULL;
+    gdk_drop_finish (drop,
+                     success ? caja_drag_drop_selected_action (drop) :
+                               (GdkDragAction) 0);
 
-    gtk_tree_path_free (tree_path);
+    if (tree_path != NULL)
+    {
+        gtk_tree_path_free (tree_path);
+    }
 }
 
-static gboolean
-drag_drop_callback (GtkTreeView *tree_view,
-                    GdkDragContext *context,
-                    int x,
-                    int y,
-                    unsigned int time,
-                    CajaPlacesSidebar *sidebar)
+/* GTK4: called when the async text/uri-list payload read completes.
+ * Stores the payload and, if the drop already occurred, performs the
+ * drop handling; otherwise re-evaluates the drop position so the
+ * highlight/action feedback catches up. */
+static void
+sidebar_drop_read_finished (GObject      *source_object,
+                            GAsyncResult *res,
+                            gpointer      user_data)
 {
-    gboolean retval = FALSE;
+    CajaPlacesSidebar *sidebar;
+    GdkDrop *drop;
+    GInputStream *stream;
+    const char *out_mime_type = NULL;
+    GError *error = NULL;
+    guchar buffer[8192];
+    GString *accum;
+    gssize n_read;
+    GBytes *bytes;
+    const char *raw;
+    gsize raw_len;
+    char *copy;
+
+    drop = GDK_DROP (source_object);
+    sidebar = CAJA_PLACES_SIDEBAR (user_data);
+    sidebar->read_in_progress = FALSE;
+
+    /* Ignore completions for a drag that already ended. */
+    if (drop != sidebar->current_drop)
+    {
+        return;
+    }
+
+    stream = gdk_drop_read_finish (drop, res, &out_mime_type, &error);
+    if (stream == NULL)
+    {
+        g_clear_error (&error);
+        sidebar->drag_data_received = TRUE;
+        sidebar->drag_data_info = -1;
+        return;
+    }
+
+    accum = g_string_new (NULL);
+    while ((n_read = g_input_stream_read (stream, buffer,
+                                          sizeof (buffer), NULL,
+                                          &error)) > 0)
+    {
+        g_string_append_len (accum, (const char *) buffer, n_read);
+    }
+    g_input_stream_close (stream, NULL, NULL);
+    g_object_unref (stream);
+
+    if (error != NULL)
+    {
+        g_string_free (accum, TRUE);
+        g_clear_error (&error);
+        sidebar->drag_data_received = TRUE;
+        sidebar->drag_data_info = -1;
+        return;
+    }
+
+    bytes = g_string_free_to_bytes (accum);
+    raw = g_bytes_get_data (bytes, &raw_len);
+
+    /* NUL-terminate the payload so it can be used as a C string. */
+    copy = g_strndup (raw, raw_len);
+    sidebar->drop_data = g_bytes_new_take (copy, raw_len + 1);
+    g_bytes_unref (bytes);
+
+    sidebar->drag_list = build_selection_list (drop_uri_data (sidebar));
+    sidebar->drag_data_received = TRUE;
+    sidebar->drag_data_info = TEXT_URI_LIST;
+
+    if (sidebar->drop_occured)
+    {
+        sidebar_handle_drop (sidebar, drop,
+                             (int) sidebar->last_drop_x,
+                             (int) sidebar->last_drop_y);
+    }
+    else
+    {
+        sidebar_drag_motion_update (sidebar, drop,
+                                    sidebar->last_drop_x,
+                                    sidebar->last_drop_y);
+    }
+}
+
+/* GTK4: called when the async GTK_TYPE_TREE_ROW_DATA read completes.
+ * Only row drags whose source model is this sidebar's filter model
+ * are accepted; GTK3 restricted this with GTK_TARGET_SAME_WIDGET. */
+static void
+sidebar_row_read_finished (GObject      *source_object,
+                           GAsyncResult *res,
+                           gpointer      user_data)
+{
+    CajaPlacesSidebar *sidebar;
+    GdkDrop *drop;
+    const GValue *value;
+    GtkTreeModel *model;
+    GtkTreePath *path;
+    GError *error = NULL;
+
+    drop = GDK_DROP (source_object);
+    sidebar = CAJA_PLACES_SIDEBAR (user_data);
+    sidebar->read_in_progress = FALSE;
+
+    if (drop != sidebar->current_drop)
+    {
+        return;
+    }
+
+    value = gdk_drop_read_value_finish (drop, res, &error);
+    if (value == NULL || error != NULL)
+    {
+        g_clear_error (&error);
+        sidebar->drag_data_received = TRUE;
+        sidebar->drag_data_info = -1;
+        return;
+    }
+
+    model = NULL;
+    path = NULL;
+
+    if (gtk_tree_get_row_drag_data (value, &model, &path) &&
+            model == GTK_TREE_MODEL (sidebar->filter_model))
+    {
+        sidebar->drag_data_received = TRUE;
+        sidebar->drag_data_info = GTK_TREE_MODEL_ROW;
+    }
+    else
+    {
+        sidebar->drag_data_received = TRUE;
+        sidebar->drag_data_info = -1;
+    }
+
+    if (path != NULL)
+    {
+        gtk_tree_path_free (path);
+    }
+
+    if (sidebar->drop_occured)
+    {
+        sidebar_handle_drop (sidebar, drop,
+                             (int) sidebar->last_drop_x,
+                             (int) sidebar->last_drop_y);
+    }
+    else
+    {
+        sidebar_drag_motion_update (sidebar, drop,
+                                    sidebar->last_drop_x,
+                                    sidebar->last_drop_y);
+    }
+}
+
+/* GTK4: "drop" signal of the GtkDropTargetAsync; returns whether the
+ * drop was accepted at the position. */
+static gboolean
+sidebar_drop (GtkDropTargetAsync *target,
+              GdkDrop             *drop,
+              double               x,
+              double               y,
+              gpointer             user_data)
+{
+    CajaPlacesSidebar *sidebar;
+
+    sidebar = CAJA_PLACES_SIDEBAR (user_data);
+
+    sidebar->current_drop = drop;
     sidebar->drop_occured = TRUE;
-    retval = get_drag_data (tree_view, context, time);
-    g_signal_stop_emission_by_name (tree_view, "drag-drop");
-    return retval;
+    sidebar->last_drop_x = x;
+    sidebar->last_drop_y = y;
+
+    gtk_tree_view_set_drag_dest_row (sidebar->tree_view, NULL,
+                                     GTK_TREE_VIEW_DROP_BEFORE);
+
+    if (!get_drag_data (sidebar, drop))
+    {
+        return FALSE;
+    }
+
+    /* If the payload is still being read asynchronously,
+     * sidebar_handle_drop() runs from the read-finished callback. */
+    if (sidebar->read_in_progress)
+    {
+        return TRUE;
+    }
+
+    sidebar_handle_drop (sidebar, drop, (int) x, (int) y);
+
+    return TRUE;
 }
 
 /* Callback used when the file list's popup menu is detached */
@@ -3409,27 +3716,41 @@ caja_places_sidebar_init (CajaPlacesSidebar *sidebar)
                                             sidebar,
                                             NULL);
 
-    gtk_tree_view_enable_model_drag_source (GTK_TREE_VIEW (tree_view),
-                                            GDK_BUTTON1_MASK,
-                                            caja_shortcuts_source_targets,
-                                            G_N_ELEMENTS (caja_shortcuts_source_targets),
-                                            GDK_ACTION_MOVE);
-    gtk_drag_dest_set (GTK_WIDGET (tree_view),
-                       0,
-                       caja_shortcuts_drop_targets, G_N_ELEMENTS (caja_shortcuts_drop_targets),
-                       GDK_ACTION_MOVE | GDK_ACTION_COPY | GDK_ACTION_LINK);
+    /* GTK4: row drags offer GTK_TYPE_TREE_ROW_DATA; the payload is
+     * produced by gtk_tree_create_row_drag_content() via the model's
+     * GtkTreeDragSource fallback in gtk_tree_view_drag_data_get(). */
+    {
+        GdkContentFormats *formats;
+
+        formats = gdk_content_formats_new_for_gtype (GTK_TYPE_TREE_ROW_DATA);
+        gtk_tree_view_enable_model_drag_source (GTK_TREE_VIEW (tree_view),
+                                                GDK_BUTTON1_MASK,
+                                                formats,
+                                                GDK_ACTION_MOVE);
+        gdk_content_formats_unref (formats);
+    }
+
+    {
+        GtkDropTargetAsync *drop_target;
+
+        drop_target = gtk_drop_target_async_new (get_drop_formats (),
+                                                 GDK_ACTION_MOVE |
+                                                 GDK_ACTION_COPY |
+                                                 GDK_ACTION_LINK);
+        g_signal_connect (drop_target, "drag-enter",
+                          G_CALLBACK (sidebar_drag_enter), sidebar);
+        g_signal_connect (drop_target, "drag-motion",
+                          G_CALLBACK (sidebar_drag_motion), sidebar);
+        g_signal_connect (drop_target, "drag-leave",
+                          G_CALLBACK (sidebar_drag_leave), sidebar);
+        g_signal_connect (drop_target, "drop",
+                          G_CALLBACK (sidebar_drop), sidebar);
+        gtk_widget_add_controller (GTK_WIDGET (tree_view),
+                                   GTK_EVENT_CONTROLLER (drop_target));
+    }
 
     caja_compat_connect_key_press_dash (tree_view,
                                         G_CALLBACK (bookmarks_key_press_event_cb), sidebar);
-
-    g_signal_connect (tree_view, "drag-motion",
-                      G_CALLBACK (drag_motion_callback), sidebar);
-    g_signal_connect (tree_view, "drag-leave",
-                      G_CALLBACK (drag_leave_callback), sidebar);
-    g_signal_connect (tree_view, "drag-data-received",
-                      G_CALLBACK (drag_data_received_callback), sidebar);
-    g_signal_connect (tree_view, "drag-drop",
-                      G_CALLBACK (drag_drop_callback), sidebar);
 
     g_signal_connect (selection, "changed",
                       G_CALLBACK (bookmarks_selection_changed_cb), sidebar);

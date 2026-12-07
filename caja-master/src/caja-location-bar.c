@@ -89,16 +89,11 @@ enum {
 
 static guint signals[LAST_SIGNAL];
 
-static const GtkTargetEntry drag_types [] =
+/* GTK4: drop-target MIME types (previously GtkTargetEntry). */
+static const char *drop_mime_types [] =
 {
-    { CAJA_DND_URI_LIST_TYPE,   0, CAJA_DND_URI_LIST },
-    { CAJA_DND_TEXT_PLAIN_TYPE, 0, CAJA_DND_TEXT_PLAIN },
-};
-
-static const GtkTargetEntry drop_types [] =
-{
-    { CAJA_DND_URI_LIST_TYPE,   0, CAJA_DND_URI_LIST },
-    { CAJA_DND_TEXT_PLAIN_TYPE, 0, CAJA_DND_TEXT_PLAIN },
+    CAJA_DND_URI_LIST_TYPE,
+    CAJA_DND_TEXT_PLAIN_TYPE,
 };
 
 G_DEFINE_TYPE_WITH_PRIVATE (CajaLocationBar, caja_location_bar, GTK_TYPE_BOX);
@@ -147,33 +142,22 @@ emit_location_changed (CajaLocationBar *bar)
     g_free (location);
 }
 
-static void
-drag_data_received_callback (GtkWidget *widget,
-                             GdkDragContext *context,
-                             int x,
-                             int y,
-                             GtkSelectionData *data,
-                             guint info,
-                             guint32 time,
-                             gpointer callback_data)
+/* GTK4: shared body of the drop handlers.  Consumes a NULL-terminated
+ * URI list; returns whether the drop was accepted. */
+static gboolean
+location_bar_handle_drop_uris (GtkWidget *widget,
+                               char     **names)
 {
-    char **names;
     int name_count;
     CajaNavigationWindow *window;
     gboolean new_windows_for_extras;
     CajaLocationBar *self = CAJA_LOCATION_BAR (widget);
 
-    g_assert (data != NULL);
-    g_assert (callback_data == NULL);
-
-    names = g_uri_list_extract_uris (gtk_selection_data_get_data (data));
-
     if (names == NULL || *names == NULL)
     {
         g_warning ("No D&D URI's");
         g_strfreev (names);
-        gtk_drag_finish (context, FALSE, FALSE, time);
-        return;
+        return FALSE;
     }
 
     window = caja_location_bar_get_window (widget);
@@ -213,8 +197,7 @@ drag_data_received_callback (GtkWidget *widget,
         if (!new_windows_for_extras)
         {
             g_strfreev (names);
-            gtk_drag_finish (context, FALSE, FALSE, time);
-            return;
+            return FALSE;
         }
     }
 
@@ -244,38 +227,126 @@ drag_data_received_callback (GtkWidget *widget,
 
     g_strfreev (names);
 
-    gtk_drag_finish (context, TRUE, FALSE, time);
+    return TRUE;
 }
 
-static void
-drag_data_get_callback (GtkWidget *widget,
-                        GdkDragContext *context,
-                        GtkSelectionData *selection_data,
-                        guint info,
-                        guint32 time,
-                        gpointer callback_data)
+/* GTK4: GtkDropTargetAsync "drop" plumbing; the payload is read
+ * asynchronously then dispatched to location_bar_handle_drop_uris(). */
+typedef struct
 {
-    CajaLocationBar *self;
-    char *entry_text;
+    GtkWidget *widget;
+    GdkDrop *drop;
+} LocationBarDropRead;
 
-    g_assert (selection_data != NULL);
-    self = callback_data;
+static void
+location_bar_drop_read_cb (GObject      *source_object,
+                           GAsyncResult *result,
+                           gpointer      user_data)
+{
+    LocationBarDropRead *read = user_data;
+    GError *error = NULL;
+    const GValue *value;
+    GdkDragAction action;
+
+    value = gdk_drop_read_value_finish (read->drop, result, &error);
+    if (error != NULL)
+    {
+        g_warning ("drop data read failed: %s", error->message);
+        g_error_free (error);
+    }
+
+    if (value != NULL && G_VALUE_HOLDS_STRING (value))
+    {
+        char **names = g_uri_list_extract_uris (g_value_get_string (value));
+
+        location_bar_handle_drop_uris (read->widget, names);
+    }
+
+    /* GTK4 has no negotiated "selected action"; prefer COPY. */
+    action = gdk_drop_get_actions (read->drop);
+    if (action != GDK_ACTION_ASK)
+    {
+        if (action & GDK_ACTION_COPY)
+            action = GDK_ACTION_COPY;
+        else if (action & GDK_ACTION_MOVE)
+            action = GDK_ACTION_MOVE;
+        else if (action & GDK_ACTION_LINK)
+            action = GDK_ACTION_LINK;
+        else
+            action = GDK_ACTION_COPY;
+    }
+
+    gdk_drop_finish (read->drop, action);
+    g_object_unref (read->drop);
+    g_free (read);
+}
+
+static gboolean
+location_bar_drop_cb (GtkDropTargetAsync *drop_target,
+                      GdkDrop             *drop,
+                      gdouble              x,
+                      gdouble              y,
+                      gpointer             user_data)
+{
+    GtkWidget *widget = user_data;
+    LocationBarDropRead *read;
+    GdkContentFormats *formats;
+
+    /* Only handle payloads we can turn into a URI list. */
+    formats = gdk_drop_get_formats (drop);
+    if (!gdk_content_formats_contain_mime_type (formats, CAJA_DND_URI_LIST_TYPE) &&
+        !gdk_content_formats_contain_mime_type (formats, CAJA_DND_TEXT_PLAIN_TYPE))
+    {
+        gdk_content_formats_unref (formats);
+        gdk_drop_finish (drop, GDK_ACTION_COPY);
+        return TRUE;
+    }
+    gdk_content_formats_unref (formats);
+
+    read = g_new0 (LocationBarDropRead, 1);
+    read->widget = widget;
+    read->drop = g_object_ref (drop);
+
+    gdk_drop_read_value_async (drop, G_TYPE_STRING, G_PRIORITY_DEFAULT,
+                               NULL, location_bar_drop_read_cb, read);
+
+    return TRUE;
+}
+
+/* GTK4: GtkDragSource "prepare" signal; the payload is the entry
+ * text offered as both text/uri-list and text/plain. */
+static GdkContentProvider *
+location_bar_drag_prepare (GtkDragSource *source,
+                           double         x,
+                           double         y,
+                           gpointer       user_data)
+{
+    CajaLocationBar *self = user_data;
+    char *entry_text;
+    GBytes *bytes;
+    GdkContentProvider *providers[2];
+    GdkContentProvider *provider;
 
     entry_text = caja_location_bar_get_location (self);
-
-    switch (info)
-    {
-    case CAJA_DND_URI_LIST:
-    case CAJA_DND_TEXT_PLAIN:
-        gtk_selection_data_set (selection_data,
-                                gtk_selection_data_get_target (selection_data),
-                                8, (guchar *) entry_text,
-                                eel_strlen (entry_text));
-        break;
-    default:
-        g_assert_not_reached ();
-    }
+    bytes = g_bytes_new (entry_text, eel_strlen (entry_text));
     g_free (entry_text);
+
+    providers[0] = gdk_content_provider_new_for_bytes
+                   (CAJA_DND_URI_LIST_TYPE, bytes);
+    providers[1] = gdk_content_provider_new_for_bytes
+                   (CAJA_DND_TEXT_PLAIN_TYPE, bytes);
+    g_bytes_unref (bytes);
+
+    if (providers[0] == NULL || providers[1] == NULL)
+    {
+        g_clear_object (&providers[0]);
+        g_clear_object (&providers[1]);
+        return NULL;
+    }
+
+    provider = gdk_content_provider_new_union (providers, 2);
+
+    return provider;
 }
 
 /* routine that determines the usize for the label widget as larger
@@ -519,21 +590,34 @@ caja_location_bar_init (CajaLocationBar *bar)
     caja_compat_connect_button_press_dash (event_box,
                                            G_CALLBACK (label_button_pressed_callback), NULL);
 
-    /* Drag source */
-    gtk_drag_source_set (GTK_WIDGET (event_box),
-                         GDK_BUTTON1_MASK | GDK_BUTTON3_MASK,
-                         drag_types, G_N_ELEMENTS (drag_types),
-                         GDK_ACTION_COPY | GDK_ACTION_LINK);
-    g_signal_connect_object (event_box, "drag_data_get",
-                             G_CALLBACK (drag_data_get_callback), bar, 0);
+    /* Drag source (GTK4: GtkDragSource; the entry text is offered as
+     * text/uri-list and text/plain via a union provider). */
+    {
+        GtkDragSource *drag_source = gtk_drag_source_new ();
 
-    /* Drag dest. */
-    gtk_drag_dest_set (GTK_WIDGET (bar),
-                       GTK_DEST_DEFAULT_ALL,
-                       drop_types, G_N_ELEMENTS (drop_types),
-                       GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_LINK);
-    g_signal_connect (bar, "drag_data_received",
-                      G_CALLBACK (drag_data_received_callback), NULL);
+        /* GtkDragSource only supports a single start button; the
+         * GTK3 code allowed buttons 1 and 3. */
+        gtk_drag_source_set_actions (drag_source,
+                                     GDK_ACTION_COPY | GDK_ACTION_LINK);
+        g_signal_connect (drag_source, "prepare",
+                          G_CALLBACK (location_bar_drag_prepare), bar);
+        gtk_widget_add_controller (GTK_WIDGET (event_box),
+                                   GTK_EVENT_CONTROLLER (drag_source));
+    }
+
+    /* Drag dest (GTK4: GtkDropTargetAsync). */
+    {
+        GdkContentFormats *formats = gdk_content_formats_new (drop_mime_types,
+                                                               G_N_ELEMENTS (drop_mime_types));
+        GtkDropTargetAsync *drop_target;
+
+        drop_target = gtk_drop_target_async_new (formats,
+                                                 GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_LINK);
+        g_signal_connect (drop_target, "drop",
+                          G_CALLBACK (location_bar_drop_cb), bar);
+        gtk_widget_add_controller (GTK_WIDGET (bar),
+                                   GTK_EVENT_CONTROLLER (drop_target));
+    }
 
     bar->details->label = GTK_LABEL (label);
     bar->details->entry = CAJA_ENTRY (entry);

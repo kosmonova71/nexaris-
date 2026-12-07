@@ -87,10 +87,14 @@ struct _CajaSpatialWindowPrivate
     GtkWidget *location_icon;
 };
 
-static const GtkTargetEntry location_button_drag_types[] =
+/* GTK4: drag & drop targets are mime type strings, not GtkTargetEntry
+ * arrays. */
+static const char * const location_button_drag_mime_types[] =
 {
-    { CAJA_ICON_DND_MATE_ICON_LIST_TYPE, 0, CAJA_ICON_DND_MATE_ICON_LIST },
-    { CAJA_ICON_DND_URI_LIST_TYPE, 0, CAJA_ICON_DND_URI_LIST },
+    CAJA_ICON_DND_MATE_ICON_LIST_TYPE,
+    CAJA_ICON_DND_URI_LIST_TYPE,
+    CAJA_ICON_DND_TEXT_TYPE,
+    "text/plain",
 };
 
 G_DEFINE_TYPE_WITH_PRIVATE (CajaSpatialWindow, caja_spatial_window, CAJA_TYPE_WINDOW)
@@ -702,25 +706,71 @@ get_dnd_icon_size (CajaSpatialWindow *window)
     }
 }
 
+static void get_data_binder (CajaDragEachSelectedItemDataGet iteratee,
+                             gpointer                            iterator_context,
+                             gpointer                            data);
+
+/* GTK4: GtkDragSource "prepare" signal; builds the drag payload
+ * (the window's location as a mate-icon-list/uri-list/text provider)
+ * via caja_drag_content_provider_new(). */
+static GdkContentProvider *
+location_button_drag_prepare (GtkDragSource *source,
+                              double         x,
+                              double         y,
+                              gpointer       user_data)
+{
+    static GdkContentFormats *formats = NULL;
+    CajaSpatialWindow *window;
+
+    window = CAJA_SPATIAL_WINDOW (user_data);
+
+    if (formats == NULL)
+    {
+        formats = gdk_content_formats_new
+                  (location_button_drag_mime_types,
+                   G_N_ELEMENTS (location_button_drag_mime_types));
+    }
+
+    return caja_drag_content_provider_new (formats, window, get_data_binder);
+}
+
+/* GTK4: GtkDragSource "drag-begin" signal replaces the widget
+ * "drag_begin"/gtk_drag_set_icon_surface() path. */
 static void
-location_button_drag_begin_callback (GtkWidget             *widget,
-                                     GdkDragContext        *context,
+location_button_drag_begin_callback (GtkDragSource      *source,
+                                     GdkDrag            *drag,
                                      CajaSpatialWindow *window)
 {
     CajaWindowSlot *slot;
     cairo_surface_t *surface;
+    GdkPixbuf *pixbuf;
+    GdkTexture *texture;
 
     slot = CAJA_WINDOW (window)->details->active_pane->active_slot;
 
     surface = caja_file_get_icon_surface (slot->viewed_file,
                                           get_dnd_icon_size (window),
                                           FALSE,
-                                          gtk_widget_get_scale_factor (widget),
+                                          gtk_widget_get_scale_factor (window->details->location_button),
                                           CAJA_FILE_ICON_FLAGS_IGNORE_VISITING | CAJA_FILE_ICON_FLAGS_FOR_DRAG_ACCEPT);
 
-    gtk_drag_set_icon_surface (context, surface);
-
+    /* GTK4: GtkDragIcon takes a GdkPaintable; convert the cairo
+     * surface to a pixbuf and then to a texture. */
+    pixbuf = gdk_pixbuf_get_from_surface (surface, 0, 0,
+                                          cairo_image_surface_get_width (surface),
+                                          cairo_image_surface_get_height (surface));
     cairo_surface_destroy (surface);
+
+    if (pixbuf == NULL)
+    {
+        return;
+    }
+
+    texture = gdk_texture_new_for_pixbuf (pixbuf);
+    g_object_unref (pixbuf);
+
+    gtk_drag_icon_set_from_paintable (drag, (GdkPaintable *) texture, 0, 0);
+    g_object_unref (texture);
 }
 
 /* build MATE icon list, which only contains the window's URI.
@@ -753,9 +803,6 @@ get_data_binder (CajaDragEachSelectedItemDataGet iteratee,
 
     g_free (location);
 }
-
-/* drag_data_get callback removed for GTK4; see note at the signal
- * connection site. */
 
 void
 caja_spatial_window_set_location_button  (CajaSpatialWindow *window,
@@ -900,7 +947,6 @@ caja_spatial_window_init (CajaSpatialWindow *window)
     GtkWidget *statusbar_box;
     GtkActionGroup *action_group;
     GtkUIManager *ui_manager;
-    GtkTargetList *targets;
     const char *ui;
     CajaWindow *win;
     CajaWindowPane *pane;
@@ -963,19 +1009,26 @@ caja_spatial_window_init (CajaSpatialWindow *window)
     gtk_box_pack_start (GTK_BOX (hbox), arrow, FALSE, FALSE, 0);
     gtk_widget_show (arrow);
 
-    gtk_drag_source_set (window->details->location_button,
-                         GDK_BUTTON1_MASK | GDK_BUTTON2_MASK, location_button_drag_types,
-                         G_N_ELEMENTS (location_button_drag_types),
-                         GDK_ACTION_MOVE | GDK_ACTION_COPY | GDK_ACTION_LINK | GDK_ACTION_ASK);
-    g_signal_connect (window->details->location_button,
-                      "drag_begin",
-                      G_CALLBACK (location_button_drag_begin_callback),
-                      window);
-    /* TODO(GTK4): drag_data_get is gone; use GtkDragSource with a
-     * GdkContentProvider (caja_drag_content_provider_new). */
+    /* GTK4: GtkDragSource replaces gtk_drag_source_set() +
+     * drag_data_get; the payload comes from
+     * caja_drag_content_provider_new().  GtkDragSource only supports
+     * a single start button (default: button 1); the GTK3 code also
+     * allowed button 2. */
+    {
+        GtkDragSource *drag_source;
 
-    targets = gtk_drag_source_get_target_list (window->details->location_button);
-    gtk_target_list_add_text_targets (targets, CAJA_ICON_DND_TEXT);
+        drag_source = gtk_drag_source_new ();
+        gtk_drag_source_set_actions (drag_source,
+                                     GDK_ACTION_MOVE | GDK_ACTION_COPY |
+                                     GDK_ACTION_LINK | GDK_ACTION_ASK);
+        g_signal_connect (drag_source, "prepare",
+                          G_CALLBACK (location_button_drag_prepare), window);
+        g_signal_connect (drag_source, "drag-begin",
+                          G_CALLBACK (location_button_drag_begin_callback),
+                          window);
+        gtk_widget_add_controller (window->details->location_button,
+                                   GTK_EVENT_CONTROLLER (drag_source));
+    }
 
     gtk_widget_set_sensitive (window->details->location_button, FALSE);
     g_signal_connect (window->details->location_button,

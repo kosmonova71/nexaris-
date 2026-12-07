@@ -625,6 +625,22 @@ matekbd_indicator_xevt_thread (gpointer user_data G_GNUC_UNUSED)
 }
 #endif /* GDK_WINDOWING_X11 */
 
+#ifdef GDK_WINDOWING_WAYLAND
+        if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ())) {
+                /* Wayland: keyboard visuals are X11-only; no Wayland backend yet.
+                 * Disable engine initialization and warn the user. */
+                g_warning
+                    ("libmatekbd: keyboard visuals are X11-only; disabled on Wayland");
+        }
+#endif
+
+#ifndef GDK_WINDOWING_X11
+#ifndef GDK_WINDOWING_WAYLAND
+        /* Fallback: no specific windowing system detected */
+        /* engine will remain NULL */
+#endif
+#endif
+
 /* Should be called once for all widgets */
 static void
 matekbd_indicator_start_listen (void)

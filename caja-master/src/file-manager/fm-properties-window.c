@@ -50,6 +50,7 @@
 #include <libcaja-private/caja-file-attributes.h>
 #include <libcaja-private/caja-file-operations.h>
 #include <libcaja-private/caja-desktop-icon-file.h>
+#include <libcaja-private/caja-dnd.h>
 #include <libcaja-private/caja-global-preferences.h>
 #include <libcaja-private/caja-emblem-utils.h>
 #include <libcaja-private/caja-link.h>
@@ -173,16 +174,18 @@ typedef struct {
 
 /* drag and drop definitions */
 
-enum {
+/* GTK4: drop-target MIME types (previously GtkTargetEntry). */
+typedef enum {
 	TARGET_URI_LIST,
 	TARGET_MATE_URI_LIST,
-	TARGET_RESET_BACKGROUND
-};
+	TARGET_RESET_BACKGROUND,
+	TARGET_NONE = -1
+} PropertiesDropTarget;
 
-static const GtkTargetEntry target_table[] = {
-	{ "text/uri-list",  0, TARGET_URI_LIST },
-	{ "x-special/mate-icon-list",  0, TARGET_MATE_URI_LIST },
-	{ "x-special/mate-reset-background", 0, TARGET_RESET_BACKGROUND }
+static const char *target_mime_types[] = {
+	CAJA_ICON_DND_URI_LIST_TYPE,
+	CAJA_ICON_DND_MATE_ICON_LIST_TYPE,
+	"x-special/mate-reset-background"
 };
 
 #define DIRECTORY_CONTENTS_UPDATE_INTERVAL	200 /* milliseconds */
@@ -509,27 +512,28 @@ reset_icon (FMPropertiesWindow *properties_window)
 	}
 }
 
+/* GTK4: shared body of the drop handlers; @data is the raw payload
+ * (not necessarily NUL-terminated). */
 static void
-fm_properties_window_drag_data_received (GtkWidget *widget, GdkDragContext *context,
-					 int x, int y,
-					 GtkSelectionData *selection_data,
-					 guint info, guint time)
+fm_properties_window_handle_drop (GtkWidget           *widget,
+                                  PropertiesDropTarget target,
+                                  const guint8        *data,
+                                  gsize                length)
 {
-	char **uris;
+	char *payload, **uris;
 	gboolean exactly_one;
-	GtkImage *image;
- 	GtkWindow *window;
+	GtkWindow *window;
 
-	image = GTK_IMAGE (widget);
- 	window = GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (image)));
+	window = GTK_WINDOW (gtk_widget_get_toplevel (widget));
 
-	if (info == TARGET_RESET_BACKGROUND) {
+	if (target == TARGET_RESET_BACKGROUND) {
 		reset_icon (FM_PROPERTIES_WINDOW (window));
-
 		return;
 	}
 
-	uris = g_strsplit (gtk_selection_data_get_data (selection_data), "\r\n", 0);
+	payload = g_strndup ((const char *) data, length);
+	uris = g_strsplit (payload, "\r\n", 0);
+	g_free (payload);
 	exactly_one = uris[0] != NULL && (uris[1] == NULL || uris[1][0] == '\0');
 
 	if (!exactly_one) {
@@ -562,6 +566,122 @@ fm_properties_window_drag_data_received (GtkWidget *widget, GdkDragContext *cont
 	g_strfreev (uris);
 }
 
+/* GTK4: GtkDropTargetAsync "drop" plumbing; the payload is read
+ * asynchronously then dispatched to
+ * fm_properties_window_handle_drop(). */
+typedef struct
+{
+	GtkWidget *widget;
+	GdkDrop *drop;
+	PropertiesDropTarget target;
+} PropertiesWindowDropRead;
+
+static void
+fm_properties_window_drop_read_cb (GObject      *source_object,
+                                   GAsyncResult *result,
+                                   gpointer      user_data)
+{
+	PropertiesWindowDropRead *read = user_data;
+	GError *error = NULL;
+	const GValue *value;
+	const guint8 *data = NULL;
+	gsize length = 0;
+	GdkDragAction action;
+
+	value = gdk_drop_read_value_finish (read->drop, result, &error);
+	if (error != NULL)
+	{
+		g_warning ("drop data read failed: %s", error->message);
+		g_error_free (error);
+	}
+
+	if (value != NULL && G_VALUE_HOLDS (value, G_TYPE_BYTES))
+	{
+		GBytes *bytes = g_value_get_boxed (value);
+		if (bytes != NULL)
+		{
+			data = g_bytes_get_data (bytes, &length);
+		}
+	}
+	else if (value != NULL && G_VALUE_HOLDS_STRING (value))
+	{
+		data = (const guint8 *) g_value_get_string (value);
+		length = data != NULL ? strlen ((const char *) data) : 0;
+	}
+
+	fm_properties_window_handle_drop (read->widget, read->target,
+	                                  data, length);
+
+	/* GTK4 has no negotiated "selected action"; prefer a concrete one. */
+	action = gdk_drop_get_actions (read->drop);
+	if (action != GDK_ACTION_ASK)
+	{
+		if (action & GDK_ACTION_COPY)
+			action = GDK_ACTION_COPY;
+		else if (action & GDK_ACTION_MOVE)
+			action = GDK_ACTION_MOVE;
+		else if (action & GDK_ACTION_LINK)
+			action = GDK_ACTION_LINK;
+		else
+			action = GDK_ACTION_COPY;
+	}
+
+	gdk_drop_finish (read->drop, action);
+	g_object_unref (read->drop);
+	g_free (read);
+}
+
+static gboolean
+fm_properties_window_drop_cb (GtkDropTargetAsync *drop_target,
+                              GdkDrop             *drop,
+                              gdouble              x,
+                              gdouble              y,
+                              gpointer             user_data)
+{
+	GtkWidget *widget = user_data;
+	PropertiesWindowDropRead *read;
+	GdkContentFormats *formats;
+	int i;
+
+	formats = gdk_drop_get_formats (drop);
+
+	read = g_new0 (PropertiesWindowDropRead, 1);
+	read->widget = widget;
+	read->drop = g_object_ref (drop);
+	read->target = TARGET_NONE;
+
+	for (i = 0; i < G_N_ELEMENTS (target_mime_types); i++)
+	{
+		if (gdk_content_formats_contain_mime_type (formats, target_mime_types[i]))
+		{
+			read->target = (PropertiesDropTarget) i;
+			break;
+		}
+	}
+	gdk_content_formats_unref (formats);
+
+	if (read->target == TARGET_NONE)
+	{
+		gdk_drop_finish (drop, GDK_ACTION_COPY);
+		g_free (read);
+		return TRUE;
+	}
+
+	if (read->target == TARGET_RESET_BACKGROUND)
+	{
+		fm_properties_window_handle_drop (widget, read->target, NULL, 0);
+		gdk_drop_finish (drop, GDK_ACTION_COPY);
+		g_object_unref (read->drop);
+		g_free (read);
+		return TRUE;
+	}
+
+	gdk_drop_read_value_async (drop, G_TYPE_BYTES, G_PRIORITY_DEFAULT,
+	                           NULL, fm_properties_window_drop_read_cb, read);
+
+	return TRUE;
+}
+
 static GtkWidget *
 create_image_widget (FMPropertiesWindow *window,
 		     gboolean is_customizable)
@@ -581,14 +701,21 @@ create_image_widget (FMPropertiesWindow *window,
 		gtk_widget_set_tooltip_text (button, _("Change associated icon"));
 		gtk_button_set_image (GTK_BUTTON (button), image);
 
-		/* prepare the image to receive dropped objects to assign custom images */
-		gtk_drag_dest_set (GTK_WIDGET (image),
-				   GTK_DEST_DEFAULT_MOTION | GTK_DEST_DEFAULT_HIGHLIGHT | GTK_DEST_DEFAULT_DROP,
-				   target_table, G_N_ELEMENTS (target_table),
-				   GDK_ACTION_COPY | GDK_ACTION_MOVE);
+		/* prepare the image to receive dropped objects to assign custom images
+		 * (GTK4: GtkDropTargetAsync). */
+		{
+			GdkContentFormats *formats;
+			GtkDropTargetAsync *drop_target;
 
-		g_signal_connect (image, "drag_data_received",
-				  G_CALLBACK (fm_properties_window_drag_data_received), NULL);
+			formats = gdk_content_formats_new (target_mime_types,
+			                                   G_N_ELEMENTS (target_mime_types));
+			drop_target = gtk_drop_target_async_new (formats,
+			                                       GDK_ACTION_COPY | GDK_ACTION_MOVE);
+			g_signal_connect (drop_target, "drop",
+			                  G_CALLBACK (fm_properties_window_drop_cb), image);
+			gtk_widget_add_controller (GTK_WIDGET (image),
+			                           GTK_EVENT_CONTROLLER (drop_target));
+		}
 		g_signal_connect (button, "clicked",
 				  G_CALLBACK (select_image_button_callback), window);
 	}

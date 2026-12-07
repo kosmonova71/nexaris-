@@ -75,23 +75,25 @@ static void caja_emblem_sidebar_iface_init        (CajaSidebarIface         *ifa
 static void sidebar_provider_iface_init           (CajaSidebarProviderIface *iface);
 static GType caja_emblem_sidebar_provider_get_type (void);
 
-static const GtkTargetEntry drag_types[] =
-{
-    {"property/keyword", 0, 0 }
-};
-
-enum
+typedef enum
 {
     TARGET_URI_LIST,
     TARGET_URI,
-    TARGET_NETSCAPE_URL
-};
+    TARGET_NETSCAPE_URL,
+    TARGET_NONE = -1
+} EmblemDropTarget;
 
-static const GtkTargetEntry dest_types[] =
+static void caja_emblem_sidebar_handle_drop_data   (CajaEmblemSidebar        *emblem_sidebar,
+                                                    EmblemDropTarget          target,
+                                                    const guint8             *data_data,
+                                                    gsize                     data_length);
+
+/* GTK4: drop-target MIME types (previously GtkTargetEntry). */
+static const char *dest_mime_types[] =
 {
-    {"text/uri-list", 0, TARGET_URI_LIST},
-    {"text/plain", 0, TARGET_URI},
-    {"_NETSCAPE_URL", 0, TARGET_NETSCAPE_URL}
+    "text/uri-list",
+    "text/plain",
+    "_NETSCAPE_URL"
 };
 
 typedef struct _Emblem
@@ -120,23 +122,43 @@ G_DEFINE_TYPE_WITH_CODE (CajaEmblemSidebarProvider, caja_emblem_sidebar_provider
                          G_IMPLEMENT_INTERFACE (CAJA_TYPE_SIDEBAR_PROVIDER,
                                  sidebar_provider_iface_init));
 
-static void
-caja_emblem_sidebar_drag_data_get_cb (GtkWidget *widget,
-                                      GdkDragContext *context,
-                                      GtkSelectionData *data,
-                                      guint info,
-                                      guint time,
-                                      CajaEmblemSidebar *emblem_sidebar)
+/* GTK4: GtkDragSource "prepare" signal; the drag payload is the
+ * emblem's keyword offered as "property/keyword". */
+static GdkContentProvider *
+caja_emblem_sidebar_drag_prepare (GtkDragSource *source,
+                                  double         x,
+                                  double         y,
+                                  GtkWidget     *event_box)
 {
-    char *keyword;
+    const char *keyword;
+    GBytes *bytes;
 
-    keyword = g_object_get_data (G_OBJECT (widget), "emblem-keyword");
+    keyword = g_object_get_data (G_OBJECT (event_box), "emblem-keyword");
 
-    g_return_if_fail (keyword != NULL);
+    g_return_val_if_fail (keyword != NULL, NULL);
 
-    gtk_selection_data_set (data, gtk_selection_data_get_target (data), 8,
-                            keyword,
-                            strlen (keyword));
+    bytes = g_bytes_new (keyword, strlen (keyword));
+
+    return gdk_content_provider_new_for_bytes ("property/keyword", bytes);
+}
+
+/* GTK4: GtkDragSource "drag-begin" signal; shows the emblem pixbuf
+ * as the drag icon (was gtk_drag_source_set_icon_pixbuf()). */
+static void
+caja_emblem_sidebar_drag_begin (GtkDragSource *source,
+                                GdkDrag        *drag,
+                                GtkWidget      *event_box)
+{
+    GdkPixbuf *pixbuf;
+    GdkTexture *texture;
+
+    pixbuf = g_object_get_data (G_OBJECT (event_box), "original-pixbuf");
+    if (pixbuf == NULL)
+        return;
+
+    texture = gdk_texture_new_for_pixbuf (pixbuf);
+    gtk_drag_icon_set_from_paintable (drag, GDK_PAINTABLE (texture), 0, 0);
+    g_object_unref (texture);
 }
 
 static void
@@ -410,18 +432,26 @@ create_emblem_widget_with_pixbuf (CajaEmblemSidebar *emblem_sidebar,
 
     prelight_pixbuf = eel_create_spotlight_pixbuf (pixbuf);
 
-    gtk_drag_source_set (event_box, GDK_BUTTON1_MASK, drag_types,
-                         G_N_ELEMENTS (drag_types),
-                         GDK_ACTION_COPY | GDK_ACTION_MOVE);
-
-    gtk_drag_source_set_icon_pixbuf (event_box, pixbuf);
-
     caja_compat_connect_button_press (event_box,
                                       G_CALLBACK (caja_emblem_sidebar_button_press_cb),
                                       emblem_sidebar);
-    g_signal_connect (event_box, "drag-data-get",
-                      G_CALLBACK (caja_emblem_sidebar_drag_data_get_cb),
-                      emblem_sidebar);
+
+    /* GTK4: GtkDragSource replaces gtk_drag_source_set() +
+     * drag-data-get; the payload is the emblem keyword. */
+    {
+        GtkDragSource *drag_source = gtk_drag_source_new ();
+
+        gtk_drag_source_set_actions (drag_source,
+                                     GDK_ACTION_COPY | GDK_ACTION_MOVE);
+        g_signal_connect (drag_source, "prepare",
+                          G_CALLBACK (caja_emblem_sidebar_drag_prepare),
+                          event_box);
+        g_signal_connect (drag_source, "drag-begin",
+                          G_CALLBACK (caja_emblem_sidebar_drag_begin),
+                          event_box);
+        gtk_widget_add_controller (event_box,
+                                   GTK_EVENT_CONTROLLER (drag_source));
+    }
     caja_compat_connect_enter_notify_dash (event_box,
                                            G_CALLBACK (caja_emblem_sidebar_enter_notify_cb),
                                            emblem_sidebar);
@@ -739,15 +769,125 @@ show_add_emblems_dialog (CajaEmblemSidebar *emblem_sidebar,
     gtk_window_present (GTK_WINDOW (dialog));
 }
 
+/* GTK4: GtkDropTargetAsync "drop" plumbing.  The payload is read
+ * asynchronously; once it arrives it is dispatched to
+ * caja_emblem_sidebar_handle_drop_data(). */
+typedef struct
+{
+    CajaEmblemSidebar *emblem_sidebar;
+    GdkDrop *drop;
+    EmblemDropTarget target;
+} CajaEmblemSidebarDropRead;
+
 static void
-caja_emblem_sidebar_drag_received_cb (GtkWidget *widget,
-                                      GdkDragContext *drag_context,
-                                      gint x,
-                                      gint y,
-                                      GtkSelectionData *data,
-                                      guint info,
-                                      guint time,
-                                      CajaEmblemSidebar *emblem_sidebar)
+caja_emblem_sidebar_drop_read_cb (GObject      *source_object,
+                                  GAsyncResult *result,
+                                  gpointer      user_data)
+{
+    CajaEmblemSidebarDropRead *read = user_data;
+    GError *error = NULL;
+    const GValue *value;
+    const guint8 *data_data = NULL;
+    gsize data_length = 0;
+    GdkDragAction action;
+
+    value = gdk_drop_read_value_finish (read->drop, result, &error);
+    if (error != NULL)
+    {
+        g_warning ("drop data read failed: %s", error->message);
+        g_error_free (error);
+    }
+
+    if (value != NULL && G_VALUE_HOLDS_STRING (value))
+    {
+        data_data = (const guint8 *) g_value_get_string (value);
+        data_length = data_data != NULL ? strlen ((const char *) data_data) : 0;
+    }
+    else if (value != NULL && G_VALUE_HOLDS (value, G_TYPE_BYTES))
+    {
+        GBytes *bytes = g_value_get_boxed (value);
+        if (bytes != NULL)
+        {
+            data_data = g_bytes_get_data (bytes, &data_length);
+        }
+    }
+
+    caja_emblem_sidebar_handle_drop_data (read->emblem_sidebar,
+                                          read->target,
+                                          data_data, data_length);
+
+    /* GTK4 has no negotiated "selected action"; prefer a concrete one. */
+    action = gdk_drop_get_actions (read->drop);
+    if (action != GDK_ACTION_ASK)
+    {
+        if (action & GDK_ACTION_COPY)
+            action = GDK_ACTION_COPY;
+        else if (action & GDK_ACTION_MOVE)
+            action = GDK_ACTION_MOVE;
+        else if (action & GDK_ACTION_LINK)
+            action = GDK_ACTION_LINK;
+        else
+            action = GDK_ACTION_COPY;
+    }
+
+    gdk_drop_finish (read->drop, action);
+    g_object_unref (read->drop);
+    g_free (read);
+}
+
+static gboolean
+caja_emblem_sidebar_drop_cb (GtkDropTargetAsync *drop_target,
+                             GdkDrop             *drop,
+                             gdouble              x,
+                             gdouble              y,
+                             gpointer             user_data)
+{
+    CajaEmblemSidebar *emblem_sidebar = user_data;
+    CajaEmblemSidebarDropRead *read;
+    GdkContentFormats *formats;
+    int i;
+    GType read_type;
+
+    formats = gdk_drop_get_formats (drop);
+
+    read = g_new0 (CajaEmblemSidebarDropRead, 1);
+    read->emblem_sidebar = emblem_sidebar;
+    read->drop = g_object_ref (drop);
+    read->target = TARGET_NONE;
+
+    for (i = 0; i < G_N_ELEMENTS (dest_mime_types); i++)
+    {
+        if (gdk_content_formats_contain_mime_type (formats, dest_mime_types[i]))
+        {
+            read->target = (EmblemDropTarget) i;
+            break;
+        }
+    }
+    gdk_content_formats_unref (formats);
+
+    if (read->target == TARGET_NONE)
+    {
+        gdk_drop_finish (drop, GDK_ACTION_COPY);
+        g_free (read);
+        return TRUE;
+    }
+
+    /* text/uri-list is delivered as a string; the rest are read as
+     * raw bytes. */
+    read_type = (read->target == TARGET_URI_LIST) ?
+                G_TYPE_STRING : G_TYPE_BYTES;
+
+    gdk_drop_read_value_async (drop, read_type, G_PRIORITY_DEFAULT,
+                               NULL, caja_emblem_sidebar_drop_read_cb, read);
+
+    return TRUE;
+}
+
+static void
+caja_emblem_sidebar_handle_drop_data (CajaEmblemSidebar *emblem_sidebar,
+                                      EmblemDropTarget   target,
+                                      const guint8      *data_data,
+                                      gsize              data_length)
 {
     GSList *emblems;
     Emblem *emblem;
@@ -757,27 +897,20 @@ caja_emblem_sidebar_drag_received_cb (GtkWidget *widget,
     GFile *f;
     int i;
     gboolean had_failure;
-    gint data_format, data_length;
-    const guchar *data_data;
 
     had_failure = FALSE;
     emblems = NULL;
-    data_format = gtk_selection_data_get_format (data);
-    data_length = gtk_selection_data_get_length (data);
-    data_data = gtk_selection_data_get_data (data);
 
-    switch (info)
+    switch (target)
     {
     case TARGET_URI_LIST:
-        if (data_format != 8 ||
-                data_length == 0)
+        if (data_data == NULL || data_length == 0)
         {
-            g_message ("URI list had wrong format (%d) or length (%d)\n",
-                       data_format, data_length);
+            g_message ("URI list had wrong format or length\n");
             return;
         }
 
-        uris = g_uri_list_extract_uris (data_data);
+        uris = g_uri_list_extract_uris ((const char *) data_data);
         if (uris == NULL)
         {
             break;
@@ -829,15 +962,13 @@ caja_emblem_sidebar_drag_received_cb (GtkWidget *widget,
         break;
 
     case TARGET_URI:
-        if (data_format != 8 ||
-                data_length == 0)
+        if (data_data == NULL || data_length == 0)
         {
-            g_warning ("URI had wrong format (%d) or length (%d)\n",
-                       data_format, data_length);
+            g_warning ("URI had wrong format or length\n");
             return;
         }
 
-        uri = g_strndup (data_data, data_length);
+        uri = g_strndup ((const char *) data_data, data_length);
 
         f = g_file_new_for_uri (uri);
         pixbuf = caja_emblem_load_pixbuf_for_emblem (f);
@@ -879,11 +1010,9 @@ caja_emblem_sidebar_drag_received_cb (GtkWidget *widget,
         break;
 
     case TARGET_NETSCAPE_URL:
-        if (data_format != 8 ||
-                data_length == 0)
+        if (data_data == NULL || data_length == 0)
         {
-            g_message ("URI had wrong format (%d) or length (%d)\n",
-                       data_format, data_length);
+            g_message ("URI had wrong format or length\n");
             return;
         }
 
@@ -891,7 +1020,12 @@ caja_emblem_sidebar_drag_received_cb (GtkWidget *widget,
          * of identical URIs?  Regardless, this seems to work...
          */
 
-        uris = g_uri_list_extract_uris (data_data);
+        {
+            char *terminated = g_strndup ((const char *) data_data, data_length);
+
+            uris = g_uri_list_extract_uris (terminated);
+            g_free (terminated);
+        }
         if (uris == NULL)
         {
             break;
@@ -945,15 +1079,21 @@ caja_emblem_sidebar_create_container (CajaEmblemSidebar *emblem_sidebar)
 
     gtk_container_set_border_width (GTK_CONTAINER (emblems_table), 8);
 
-    /* set up dnd for adding emblems */
-    gtk_drag_dest_set (scroller,
-                       GTK_DEST_DEFAULT_ALL,
-                       dest_types, G_N_ELEMENTS (dest_types),
-                       GDK_ACTION_COPY | GDK_ACTION_MOVE);
+    /* set up dnd for adding emblems (GTK4: GtkDropTargetAsync) */
+    {
+        GdkContentFormats *formats = gdk_content_formats_new (dest_mime_types,
+                                                               G_N_ELEMENTS (dest_mime_types));
+        GtkDropTargetAsync *drop_target;
 
-    g_signal_connect (scroller, "drag-data-received",
-                      G_CALLBACK (caja_emblem_sidebar_drag_received_cb),
-                      emblem_sidebar);
+        /* gtk_drop_target_async_new() takes ownership of @formats. */
+        drop_target = gtk_drop_target_async_new (formats,
+                                                 GDK_ACTION_COPY | GDK_ACTION_MOVE);
+        g_signal_connect (drop_target, "drop",
+                          G_CALLBACK (caja_emblem_sidebar_drop_cb),
+                          emblem_sidebar);
+        gtk_widget_add_controller (scroller,
+                                   GTK_EVENT_CONTROLLER (drop_target));
+    }
 
     gtk_widget_show (scroller);
 

@@ -1240,15 +1240,6 @@ button_event_cb (GtkWidget *button,
 	return retval;
 }
 
-static void
-button_drag_begin_cb (GtkWidget *widget,
-		      GdkDragContext *drag_context,
-		      gpointer user_data)
-{
-	g_object_set_data (G_OBJECT (widget), "handle-button-release",
-			   GINT_TO_POINTER (FALSE));
-}
-
 static CajaIconInfo *
 get_type_icon_info (ButtonData *button_data)
 {
@@ -1552,67 +1543,73 @@ setup_button_type (ButtonData       *button_data,
     }
 }
 
-static void
-button_drag_data_get_cb (GtkWidget          *widget,
-                         GdkDragContext     *context,
-                         GtkSelectionData   *selection_data,
-                         guint               info,
-                         guint               time_,
-                         gpointer            user_data)
+/* GTK4: GtkDragSource "prepare" signal; the payload is the button's
+ * path URI offered as both x-special/mate-icon-list and
+ * text/uri-list (both use the "uri\r\n" line format). */
+static GdkContentProvider *
+button_drag_prepare (GtkDragSource *source,
+                     double         x,
+                     double         y,
+                     gpointer       user_data)
 {
     ButtonData *button_data;
-    char *uri_list[2];
+    char *uri;
+    char *payload;
+    GBytes *bytes;
+    GdkContentProvider *providers[2];
+    GdkContentProvider *provider;
 
     button_data = user_data;
 
-    uri_list[0] = g_file_get_uri (button_data->path);
-    uri_list[1] = NULL;
+    uri = g_file_get_uri (button_data->path);
+    payload = g_strdup_printf ("%s\r\n", uri);
+    g_free (uri);
 
-    if (info == CAJA_ICON_DND_MATE_ICON_LIST)
+    bytes = g_bytes_new (payload, strlen (payload));
+    g_free (payload);
+
+    providers[0] = gdk_content_provider_new_for_bytes
+                   (CAJA_ICON_DND_MATE_ICON_LIST_TYPE, bytes);
+    providers[1] = gdk_content_provider_new_for_bytes
+                   (CAJA_ICON_DND_URI_LIST_TYPE, bytes);
+    g_bytes_unref (bytes);
+
+    if (providers[0] == NULL)
     {
-        char *tmp;
-
-        tmp = g_strdup_printf ("%s\r\n", uri_list[0]);
-        gtk_selection_data_set (selection_data, gtk_selection_data_get_target (selection_data),
-                                8, tmp, strlen (tmp));
-        g_free (tmp);
+        g_clear_object (&providers[1]);
+        return NULL;
     }
-    else if (info == CAJA_ICON_DND_URI_LIST)
+    if (providers[1] == NULL)
     {
-        /* GTK4 compat: gtk_selection_data_set_uris() takes a GList. */
-        GList *uris = g_list_append (NULL, uri_list[0]);
-        gtk_selection_data_set_uris (selection_data, uris);
-        g_list_free (uris);
+        g_clear_object (&providers[0]);
+        return NULL;
     }
 
-    g_free (uri_list[0]);
+    provider = gdk_content_provider_new_union (providers, 2);
+
+    return provider;
 }
 
 static void
 setup_button_drag_source (ButtonData *button_data)
 {
-    const GtkTargetEntry targets[] =
-    {
-        { CAJA_ICON_DND_MATE_ICON_LIST_TYPE, 0, CAJA_ICON_DND_MATE_ICON_LIST }
-    };
+    GtkDragSource *drag_source;
 
-    gtk_drag_source_set (button_data->button,
-                         GDK_BUTTON1_MASK |
-                         GDK_BUTTON2_MASK,
-                         NULL, 0,
-                         GDK_ACTION_MOVE |
-                         GDK_ACTION_COPY |
-                         GDK_ACTION_LINK |
-                         GDK_ACTION_ASK);
+    /* GTK4: GtkDragSource replaces gtk_drag_source_set() +
+     * drag-data-get.  It only supports a single start button
+     * (default: button 1); the GTK3 code allowed buttons 1 and 2. */
+    drag_source = gtk_drag_source_new ();
+    gtk_drag_source_set_actions (drag_source,
+                                 GDK_ACTION_MOVE |
+                                 GDK_ACTION_COPY |
+                                 GDK_ACTION_LINK |
+                                 GDK_ACTION_ASK);
 
-    /* GTK4 TODO: gtk_target_list_add_uri_targets()/
-     * gtk_drag_source_set_target_list() are gone; the real port needs a
-     * GtkDragSource with a GdkContentProvider. */
-    (void) targets;
-
-    g_signal_connect (button_data->button, "drag-data-get",
-                      G_CALLBACK (button_drag_data_get_cb),
+    g_signal_connect (drag_source, "prepare",
+                      G_CALLBACK (button_drag_prepare),
                       button_data);
+    gtk_widget_add_controller (button_data->button,
+                               GTK_EVENT_CONTROLLER (drag_source));
 }
 
 static void
@@ -1825,7 +1822,9 @@ make_directory_button (CajaPathBar  *path_bar,
     g_signal_connect (button_data->button, "clicked", G_CALLBACK (button_clicked_cb), button_data);
     caja_compat_connect_button_press_dash (button_data->button, G_CALLBACK (button_event_cb), button_data);
     caja_compat_connect_button_release_dash (button_data->button, G_CALLBACK (button_event_cb), button_data);
-    g_signal_connect (button_data->button, "drag-begin", G_CALLBACK (button_drag_begin_cb), button_data);
+    /* GTK4: the widget "drag-begin" signal is gone; GtkDragSource
+     * claims the gesture so the button-release event never reaches
+     * button_event_cb() after a drag. */
     g_object_weak_ref (G_OBJECT (button_data->button), (GWeakNotify) button_data_free, button_data);
 
     setup_button_drag_source (button_data);
