@@ -854,14 +854,27 @@ gste_slideshow_real_show (GtkWidget *widget)
 	show->priv->timer = g_timer_new ();
 }
 
-static gboolean
-gste_slideshow_real_draw (GtkWidget *widget,
-                          cairo_t   *cr)
+static void
+gste_slideshow_snapshot (GtkWidget   *widget,
+                         GtkSnapshot *snapshot)
 {
 	GSTESlideshow *show = GSTE_SLIDESHOW (widget);
+	graphene_rect_t bounds;
+	cairo_t       *cr;
 
-	if (GTK_WIDGET_CLASS (parent_class)->draw) {
-		GTK_WIDGET_CLASS (parent_class)->draw (widget, cr);
+	if (GTK_WIDGET_CLASS (parent_class)->snapshot) {
+		GTK_WIDGET_CLASS (parent_class)->snapshot (widget, snapshot);
+	}
+
+	bounds.origin.x = 0;
+	bounds.origin.y = 0;
+	bounds.size.width = gtk_widget_get_width (widget);
+	bounds.size.height = gtk_widget_get_height (widget);
+
+	cr = gtk_snapshot_append_cairo (snapshot, &bounds);
+	if (cr == NULL)
+	{
+		return;
 	}
 
 	cairo_set_source_surface (cr, show->priv->surf, 0, 0);
@@ -870,16 +883,16 @@ gste_slideshow_real_draw (GtkWidget *widget,
 	cairo_paint (cr);
 	gs_theme_engine_profile_end ("paint surface to window");
 
-	return TRUE;
+	cairo_destroy (cr);
 }
 
-static gboolean
-gste_slideshow_real_configure (GtkWidget         *widget,
-                               GdkEventConfigure *event)
+static void
+gste_slideshow_size_allocate (GtkWidget *widget,
+                              int        width,
+                              int        height,
+                              int        baseline)
 {
 	GSTESlideshow *show = GSTE_SLIDESHOW (widget);
-	gboolean       handled = FALSE;
-	cairo_t       *cr;
 
 	/* resize */
 	gs_theme_engine_get_window_size (GS_THEME_ENGINE (show),
@@ -895,22 +908,17 @@ gste_slideshow_real_configure (GtkWidget         *widget,
 		cairo_surface_destroy (show->priv->surf);
 	}
 
-	cr = gdk_cairo_create (gtk_widget_get_window (widget));
-	show->priv->surf = cairo_surface_create_similar (cairo_get_target (cr),
-	                   CAIRO_CONTENT_COLOR,
+	show->priv->surf = cairo_image_surface_create (CAIRO_FORMAT_ARGB32,
 	                   show->priv->window_width,
 	                   show->priv->window_height);
-	cairo_destroy (cr);
 
 	/* schedule a redraw */
 	gtk_widget_queue_draw (widget);
 
-	if (GTK_WIDGET_CLASS (parent_class)->configure_event)
+	if (GTK_WIDGET_CLASS (parent_class)->size_allocate)
 	{
-		handled = GTK_WIDGET_CLASS (parent_class)->configure_event (widget, event);
+		GTK_WIDGET_CLASS (parent_class)->size_allocate (widget, width, height, baseline);
 	}
-
-	return handled;
 }
 
 static void
@@ -926,8 +934,8 @@ gste_slideshow_class_init (GSTESlideshowClass *klass)
 	object_class->set_property = gste_slideshow_set_property;
 
 	widget_class->show = gste_slideshow_real_show;
-	widget_class->draw = gste_slideshow_real_draw;
-	widget_class->configure_event = gste_slideshow_real_configure;
+	widget_class->snapshot = gste_slideshow_snapshot;
+	widget_class->size_allocate = gste_slideshow_size_allocate;
 
 	g_object_class_install_property (object_class,
 	                                 PROP_IMAGES_LOCATION,
@@ -960,22 +968,6 @@ gste_slideshow_class_init (GSTESlideshowClass *klass)
 }
 
 static void
-set_visual (GtkWidget *widget)
-{
-	GdkScreen *screen;
-	GdkVisual *visual;
-
-	screen = gtk_widget_get_screen (widget);
-	visual = gdk_screen_get_rgba_visual (screen);
-	if (visual == NULL)
-	{
-		visual = gdk_screen_get_system_visual (screen);
-	}
-
-	gtk_widget_set_visual (widget, visual);
-}
-
-static void
 gste_slideshow_init (GSTESlideshow *show)
 {
 	show->priv = gste_slideshow_get_instance_private (show);
@@ -986,8 +978,6 @@ gste_slideshow_init (GSTESlideshow *show)
 	show->priv->results_q = g_async_queue_new ();
 
 	g_thread_new ("loadthread", (GThreadFunc)load_threadfunc, show->priv->op_q);
-
-	set_visual (GTK_WIDGET (show));
 }
 
 static void

@@ -32,7 +32,6 @@
 #include <sys/types.h>          /* For uid_t, gid_t */
 
 #include <glib/gi18n.h>
-#include <gdk/gdkx.h>
 #include <gtk/gtk.h>
 
 #include <gio/gio.h>
@@ -65,33 +64,12 @@
 
 #define GPM_COMMAND "mate-power-preferences"
 
-enum
-{
-    NAME_COLUMN = 0,
-    ID_COLUMN,
-    N_COLUMNS
-};
-
-/* Drag and drop info */
-enum
-{
-    TARGET_URI_LIST,
-    TARGET_NS_URL
-};
-
-static GtkTargetEntry drop_types [] =
-{
-	{ "text/uri-list", 0, TARGET_URI_LIST },
-	{ "_NETSCAPE_URL", 0, TARGET_NS_URL }
-};
-
 static GtkBuilder     *builder = NULL;
 static GSThemeManager *theme_manager = NULL;
 static GSJob          *job = NULL;
 static GSettings      *screensaver_settings = NULL;
 static GSettings      *session_settings = NULL;
 static GSettings      *lockdown_settings = NULL;
-static MateDesktopThumbnailFactory *thumb_factory = NULL;
 
 static gdouble
 config_get_activate_delay (gboolean *is_writable)
@@ -342,19 +320,21 @@ job_set_theme (const char *theme)
 	}
 }
 
-static gboolean
-preview_on_draw (GtkWidget *widget,
-                 cairo_t   *cr,
-                 gpointer   data)
+static void
+preview_on_snapshot (GtkWidget   *widget,
+                     GtkSnapshot *snapshot,
+                     gpointer     data)
 {
 	if (job == NULL || !gs_job_is_running (job))
 	{
-		cairo_set_operator (cr, CAIRO_OPERATOR_OVER);
-		cairo_set_source_rgb (cr, 0, 0, 0);
-		cairo_paint (cr);
-	}
+		GdkRGBA         black = { 0.0, 0.0, 0.0, 1.0 };
+		graphene_rect_t bounds;
 
-	return FALSE;
+		bounds = GRAPHENE_RECT_INIT (0, 0,
+		                             gtk_widget_get_width (widget),
+		                             gtk_widget_get_height (widget));
+		gtk_snapshot_append_color (snapshot, &black, &bounds);
+	}
 }
 
 static void
@@ -431,6 +411,36 @@ help_display (void)
 }
 
 static void
+activate_delay_value_changed_cb (GtkRange *range,
+                                 gpointer  user_data)
+{
+	gdouble value;
+
+	value = gtk_range_get_value (range);
+	config_set_activate_delay ((gint32)value);
+}
+
+static void
+lock_delay_value_changed_cb (GtkRange *range,
+                             gpointer  user_data)
+{
+	gdouble value;
+
+	value = gtk_range_get_value (range);
+	config_set_lock_delay ((gint32)value);
+}
+
+static void
+dialog_button_clicked_cb (GtkButton *button,
+                          gpointer   response_id)
+{
+	GtkWidget *dialog;
+
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "prefs_dialog"));
+	gtk_dialog_response (GTK_DIALOG (dialog), GPOINTER_TO_INT (response_id));
+}
+
+static void
 response_cb (GtkWidget *widget,
              int        response_id)
 {
@@ -466,149 +476,6 @@ static GSList *
 get_theme_info_list (void)
 {
 	return gs_theme_manager_get_info_list (theme_manager);
-}
-
-static void
-populate_model (GtkTreeStore *store)
-{
-	GtkTreeIter iter;
-	GSList     *themes        = NULL;
-	GSList     *l;
-
-	gtk_tree_store_append (store, &iter, NULL);
-	gtk_tree_store_set (store, &iter,
-	                    NAME_COLUMN, _("Blank screen"),
-	                    ID_COLUMN, "__blank-only",
-	                    -1);
-
-	gtk_tree_store_append (store, &iter, NULL);
-	gtk_tree_store_set (store, &iter,
-	                    NAME_COLUMN, _("Random"),
-	                    ID_COLUMN, "__random",
-	                    -1);
-
-	gtk_tree_store_append (store, &iter, NULL);
-	gtk_tree_store_set (store, &iter,
-	                    NAME_COLUMN, NULL,
-	                    ID_COLUMN, "__separator",
-	                    -1);
-
-	themes = get_theme_info_list ();
-
-	if (themes == NULL)
-	{
-		return;
-	}
-
-	for (l = themes; l; l = l->next)
-	{
-		const char  *name;
-		const char  *id;
-		GSThemeInfo *info = l->data;
-
-		if (info == NULL)
-		{
-			continue;
-		}
-
-		name = gs_theme_info_get_name (info);
-		id = gs_theme_info_get_id (info);
-
-		gtk_tree_store_append (store, &iter, NULL);
-		gtk_tree_store_set (store, &iter,
-		                    NAME_COLUMN, name,
-		                    ID_COLUMN, id,
-		                    -1);
-
-		gs_theme_info_unref (info);
-	}
-
-	g_slist_free (themes);
-}
-
-static void
-tree_selection_previous (GtkTreeSelection *selection)
-{
-	GtkTreeIter   iter;
-	GtkTreeModel *model;
-	GtkTreePath  *path;
-
-	if (! gtk_tree_selection_get_selected (selection, &model, &iter))
-	{
-		return;
-	}
-
-	path = gtk_tree_model_get_path (model, &iter);
-	if (gtk_tree_path_prev (path))
-	{
-		gtk_tree_selection_select_path (selection, path);
-	}
-}
-
-static void
-tree_selection_next (GtkTreeSelection *selection)
-{
-	GtkTreeIter   iter;
-	GtkTreeModel *model;
-	GtkTreePath  *path;
-
-	if (! gtk_tree_selection_get_selected (selection, &model, &iter))
-	{
-		return;
-	}
-
-	path = gtk_tree_model_get_path (model, &iter);
-	gtk_tree_path_next (path);
-	gtk_tree_selection_select_path (selection, path);
-}
-
-static void
-tree_selection_changed_cb (GtkTreeSelection *selection,
-                           GtkWidget        *preview)
-{
-	GtkTreeIter   iter;
-	GtkTreeModel *model;
-	char         *theme;
-	char         *name;
-
-	if (! gtk_tree_selection_get_selected (selection, &model, &iter))
-	{
-		return;
-	}
-
-	gtk_tree_model_get (model, &iter, ID_COLUMN, &theme, NAME_COLUMN, &name, -1);
-
-	if (theme == NULL)
-	{
-		g_free (name);
-		return;
-	}
-
-	preview_set_theme (preview, theme, name);
-	config_set_theme (theme);
-
-	g_free (theme);
-	g_free (name);
-}
-
-static void
-activate_delay_value_changed_cb (GtkRange *range,
-                                 gpointer  user_data)
-{
-	gdouble value;
-
-	value = gtk_range_get_value (range);
-	config_set_activate_delay ((gint32)value);
-}
-
-static void
-lock_delay_value_changed_cb (GtkRange *range,
-                             gpointer  user_data)
-{
-	gdouble value;
-
-	value = gtk_range_get_value (range);
-	config_set_lock_delay ((gint32)value);
 }
 
 static int
@@ -664,176 +531,258 @@ compare_theme_names (char *name_a,
 	return g_utf8_collate (name_a, name_b);
 }
 
-static int
-compare_theme  (GtkTreeModel *model,
-                GtkTreeIter  *a,
-                GtkTreeIter  *b,
-                gpointer      user_data)
+typedef struct
 {
-	char *name_a;
-	char *name_b;
-	char *id_a;
-	char *id_b;
-	int   result;
+	char *name;
+	char *id;
+} SaverEntry;
 
-	gtk_tree_model_get (model, a, NAME_COLUMN, &name_a, -1);
-	gtk_tree_model_get (model, b, NAME_COLUMN, &name_b, -1);
-	gtk_tree_model_get (model, a, ID_COLUMN, &id_a, -1);
-	gtk_tree_model_get (model, b, ID_COLUMN, &id_b, -1);
+static int
+compare_saver_entries (gconstpointer a,
+                       gconstpointer b)
+{
+	const SaverEntry *ea = (const SaverEntry *) a;
+	const SaverEntry *eb = (const SaverEntry *) b;
 
-	result = compare_theme_names (name_a, name_b, id_a, id_b);
-
-	g_free (name_a);
-	g_free (name_b);
-	g_free (id_a);
-	g_free (id_b);
-
-	return result;
+	return compare_theme_names (ea->name, eb->name, ea->id, eb->id);
 }
 
-static gboolean
-separator_func (GtkTreeModel *model,
-                GtkTreeIter  *iter,
-                gpointer      data)
+static GtkWidget *
+saver_row_new (const char *name,
+               const char *id)
 {
-	int       column = GPOINTER_TO_INT (data);
-	gboolean  res = FALSE;
-	char     *text;
+	GtkWidget *row;
 
-	gtk_tree_model_get (model, iter, column, &text, -1);
+	row = gtk_list_box_row_new ();
 
-	if (text != NULL && strcmp (text, "__separator") == 0)
+	if (id != NULL && strcmp (id, "__separator") == 0)
 	{
-		res = TRUE;
+		GtkWidget *separator;
+
+		separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+		gtk_widget_set_margin_top (separator, 6);
+		gtk_widget_set_margin_bottom (separator, 6);
+		gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), separator);
+		gtk_list_box_row_set_selectable (GTK_LIST_BOX_ROW (row), FALSE);
+		return row;
 	}
 
-	g_free (text);
+	{
+		GtkWidget *label = gtk_label_new (name != NULL ? name : "");
 
-	return res;
+		gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+		gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
+		gtk_widget_set_margin_start (label, 10);
+		gtk_widget_set_margin_end (label, 10);
+		gtk_widget_set_margin_top (label, 4);
+		gtk_widget_set_margin_bottom (label, 4);
+		gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), label);
+	}
+
+	if (id != NULL)
+	{
+		g_object_set_data_full (G_OBJECT (row), "saver-id",
+		                        g_strdup (id), g_free);
+		g_object_set_data_full (G_OBJECT (row), "saver-name",
+		                        name != NULL ? g_strdup (name) : NULL,
+		                        g_free);
+	}
+	else
+	{
+		gtk_list_box_row_set_selectable (GTK_LIST_BOX_ROW (row), FALSE);
+	}
+
+	return row;
 }
 
 static void
-setup_treeview (GtkWidget *tree,
-                GtkWidget *preview)
+populate_listbox (GtkWidget *list)
 {
-	GtkTreeStore      *store;
-	GtkTreeViewColumn *column;
-	GtkCellRenderer   *renderer;
-	GtkTreeSelection  *select;
+	GSList  *themes = NULL;
+	GSList  *l;
+	GList   *entries = NULL;
+	GList   *le;
 
-	store = gtk_tree_store_new (N_COLUMNS,
-	                            G_TYPE_STRING,
-	                            G_TYPE_STRING);
-	populate_model (store);
+	gtk_list_box_insert (GTK_LIST_BOX (list),
+	                     saver_row_new (_("Blank screen"), "__blank-only"),
+	                     -1);
+	gtk_list_box_insert (GTK_LIST_BOX (list),
+	                     saver_row_new (_("Random"), "__random"),
+	                     -1);
+	gtk_list_box_insert (GTK_LIST_BOX (list),
+	                     saver_row_new (NULL, "__separator"),
+	                     -1);
 
-	gtk_tree_view_set_model (GTK_TREE_VIEW (tree),
-	                         GTK_TREE_MODEL (store));
+	themes = get_theme_info_list ();
 
-	g_object_unref (store);
+	for (l = themes; l; l = l->next)
+	{
+		GSThemeInfo *info = l->data;
+		SaverEntry   *entry;
 
-	g_object_set (tree, "show-expanders", FALSE, NULL);
+		if (info == NULL)
+		{
+			continue;
+		}
 
-	renderer = gtk_cell_renderer_text_new ();
-	column = gtk_tree_view_column_new_with_attributes ("Name", renderer,
-	         "text", NAME_COLUMN,
-	         NULL);
-	gtk_tree_view_append_column (GTK_TREE_VIEW (tree), column);
+		entry = g_new0 (SaverEntry, 1);
+		entry->name = g_strdup (gs_theme_info_get_name (info));
+		entry->id = g_strdup (gs_theme_info_get_id (info));
+		entries = g_list_prepend (entries, entry);
 
-	gtk_tree_view_column_set_sort_column_id (column, NAME_COLUMN);
-	gtk_tree_sortable_set_sort_func (GTK_TREE_SORTABLE (store),
-	                                 NAME_COLUMN,
-	                                 compare_theme,
-	                                 NULL, NULL);
-	gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE (store),
-	                                      NAME_COLUMN,
-	                                      GTK_SORT_ASCENDING);
+		gs_theme_info_unref (info);
+	}
 
-	gtk_tree_view_set_row_separator_func (GTK_TREE_VIEW (tree),
-	                                      separator_func,
-	                                      GINT_TO_POINTER (ID_COLUMN),
-	                                      NULL);
+	g_slist_free (themes);
 
-	select = gtk_tree_view_get_selection (GTK_TREE_VIEW (tree));
-	gtk_tree_selection_set_mode (select, GTK_SELECTION_SINGLE);
-	g_signal_connect (select, "changed",
-	                  G_CALLBACK (tree_selection_changed_cb),
+	entries = g_list_sort (entries, compare_saver_entries);
+
+	for (le = entries; le != NULL; le = le->next)
+	{
+		SaverEntry *entry = le->data;
+
+		gtk_list_box_insert (GTK_LIST_BOX (list),
+		                     saver_row_new (entry->name, entry->id),
+		                     -1);
+		g_free (entry->name);
+		g_free (entry->id);
+		g_free (entry);
+	}
+
+	g_list_free (entries);
+}
+
+static void
+listbox_row_selected_cb (GtkListBox    *box,
+                         GtkListBoxRow *row,
+                         gpointer       user_data)
+{
+	const char *id;
+	const char *name;
+
+	if (row == NULL)
+	{
+		return;
+	}
+
+	id = g_object_get_data (G_OBJECT (row), "saver-id");
+	if (id == NULL)
+	{
+		return;
+	}
+
+	name = g_object_get_data (G_OBJECT (row), "saver-name");
+
+	preview_set_theme ((GtkWidget *) user_data, id,
+	                   name != NULL ? name : "");
+	config_set_theme (id);
+}
+
+static void
+listbox_select_adjacent (GtkWidget *list, int delta)
+{
+	GtkListBox    *box = GTK_LIST_BOX (list);
+	GtkListBoxRow *row;
+	int            count = 0;
+	int            i;
+
+	while (gtk_list_box_get_row_at_index (box, count) != NULL)
+	{
+		count++;
+	}
+
+	row = gtk_list_box_get_selected_row (box);
+	i = row != NULL ? gtk_list_box_row_get_index (row) + delta
+	                : (delta > 0 ? 0 : count - 1);
+
+	for (; i >= 0 && i < count; i += delta)
+	{
+		GtkListBoxRow *candidate;
+
+		candidate = gtk_list_box_get_row_at_index (box, i);
+		if (candidate != NULL &&
+		    gtk_list_box_row_get_selectable (candidate))
+		{
+			gtk_list_box_select_row (box, candidate);
+			return;
+		}
+	}
+}
+
+static void
+setup_listbox (GtkWidget *list,
+               GtkWidget *preview)
+{
+	populate_listbox (list);
+
+	g_signal_connect (list, "row-selected",
+	                  G_CALLBACK (listbox_row_selected_cb),
 	                  preview);
-
 }
 
 static void
-setup_treeview_selection (GtkWidget *tree)
+setup_listbox_selection (GtkWidget *list)
 {
-	char         *theme;
-	GtkTreeModel *model;
-	GtkTreeIter   iter;
-	GtkTreePath  *path = NULL;
-	gboolean      is_writable;
+	char          *theme;
+	gboolean       is_writable;
+	GtkListBoxRow *match = NULL;
+	guint          i;
 
 	theme = config_get_theme (&is_writable);
 
 	if (! is_writable)
 	{
-		gtk_widget_set_sensitive (tree, FALSE);
+		gtk_widget_set_sensitive (list, FALSE);
 	}
 
-	model = gtk_tree_view_get_model (GTK_TREE_VIEW (tree));
-
-	if (theme && gtk_tree_model_get_iter_first (model, &iter))
+	if (theme != NULL)
 	{
-
-		do
+		for (i = 0; ; i++)
 		{
-			char *id;
-			gboolean found;
+			GtkListBoxRow *row;
+			const char    *id;
 
-			gtk_tree_model_get (model, &iter,
-			                    ID_COLUMN, &id, -1);
-			found = (id && strcmp (id, theme) == 0);
-			g_free (id);
-
-			if (found)
+			row = gtk_list_box_get_row_at_index (GTK_LIST_BOX (list), i);
+			if (row == NULL)
 			{
-				path = gtk_tree_model_get_path (model, &iter);
 				break;
 			}
 
+			id = g_object_get_data (G_OBJECT (row), "saver-id");
+			if (id != NULL && strcmp (id, theme) == 0)
+			{
+				match = row;
+				break;
+			}
 		}
-		while (gtk_tree_model_iter_next (model, &iter));
 	}
 
-	if (path)
-	{
-		gtk_tree_view_set_cursor (GTK_TREE_VIEW (tree),
-		                          path,
-		                          NULL,
-		                          FALSE);
-
-		gtk_tree_path_free (path);
-	}
+	gtk_list_box_select_row (GTK_LIST_BOX (list), match);
 
 	g_free (theme);
 }
 
 static void
-reload_themes (void)
+reload_listbox (void)
 {
-	GtkWidget    *treeview;
-	GtkTreeModel *model;
+	GtkWidget     *listbox;
+	GtkListBoxRow *row;
 
-	treeview = GTK_WIDGET (gtk_builder_get_object (builder, "savers_treeview"));
-	model = gtk_tree_view_get_model (GTK_TREE_VIEW (treeview));
-	gtk_tree_store_clear (GTK_TREE_STORE (model));
-	populate_model (GTK_TREE_STORE (model));
+	listbox = GTK_WIDGET (gtk_builder_get_object (builder, "savers_treeview"));
 
-	gtk_tree_view_set_model (GTK_TREE_VIEW (treeview),
-	                         GTK_TREE_MODEL (model));
+	while ((row = gtk_list_box_get_row_at_index (GTK_LIST_BOX (listbox), 0)) != NULL)
+	{
+		gtk_list_box_remove (GTK_LIST_BOX (listbox), GTK_WIDGET (row));
+	}
+
+	populate_listbox (listbox);
+	setup_listbox_selection (listbox);
 }
 
 static void
 theme_copy_complete_cb (GtkWidget *dialog, gpointer user_data)
 {
-	reload_themes ();
+	reload_listbox ();
 	gtk_widget_destroy (dialog);
 }
 
@@ -856,113 +805,48 @@ theme_installer_run (GtkWidget *prefs_dialog, GList *files)
 	copy_theme_dialog_begin (COPY_THEME_DIALOG (copy_dialog));
 }
 
-/* Callback issued during drag movements */
 static gboolean
-drag_motion_cb (GtkWidget      *widget,
-                GdkDragContext *context,
-                int             x,
-                int             y,
-                guint           time,
-                gpointer        data)
+drag_drop_cb (GtkDropTarget *target,
+              const GValue  *value,
+              double         x,
+              double         y,
+              gpointer       data)
 {
-	return FALSE;
-}
+	GdkFileList *file_list;
+	GSList     *files;
+	GSList     *f;
+	GList      *refs = NULL;
+	GtkWidget  *prefs_dialog;
 
-/* Callback issued during drag leaves */
-static void
-drag_leave_cb (GtkWidget      *widget,
-               GdkDragContext *context,
-               guint           time,
-               gpointer        data)
-{
-	gtk_widget_queue_draw (widget);
-}
-
-/* GIO has no version of mate_vfs_uri_list_parse(), so copy from MateVFS
- * and re-work to create GFiles.
-**/
-static GList *
-uri_list_parse (const gchar *uri_list)
-{
-	const gchar *p, *q;
-	gchar *retval;
-	GFile *file;
-	GList *result = NULL;
-
-	g_return_val_if_fail (uri_list != NULL, NULL);
-
-	p = uri_list;
-
-	/* We don't actually try to validate the URI according to RFC
-	 * 2396, or even check for allowed characters - we just ignore
-	 * comments and trim whitespace off the ends.  We also
-	 * allow LF delimination as well as the specified CRLF.
-	 */
-	while (p != NULL)
+	if (!G_VALUE_HOLDS_BOXED (value))
 	{
-		if (*p != '#')
-		{
-			while (g_ascii_isspace (*p))
-				p++;
-
-			q = p;
-			while ((*q != '\0')
-			        && (*q != '\n')
-			        && (*q != '\r'))
-				q++;
-
-			if (q > p)
-			{
-				q--;
-				while (q > p
-				        && g_ascii_isspace (*q))
-					q--;
-
-				retval = g_malloc (q - p + 2);
-				strncpy (retval, p, q - p + 1);
-				retval[q - p + 1] = '\0';
-
-				file = g_file_new_for_uri (retval);
-
-				g_free (retval);
-
-				if (file != NULL)
-					result = g_list_prepend (result, file);
-			}
-		}
-		p = strchr (p, '\n');
-		if (p != NULL)
-			p++;
+		return FALSE;
 	}
 
-	return g_list_reverse (result);
-}
-
-/* Callback issued on actual drops. Attempts to load the file dropped. */
-static void
-drag_data_received_cb (GtkWidget        *widget,
-                       GdkDragContext   *context,
-                       int               x,
-                       int               y,
-                       GtkSelectionData *selection_data,
-                       guint             info,
-                       guint             time,
-                       gpointer          data)
-{
-	GList     *files;
-
-	if (!(info == TARGET_URI_LIST || info == TARGET_NS_URL))
-		return;
-
-	files = uri_list_parse ((char *) gtk_selection_data_get_data (selection_data));
-	if (files != NULL)
+	file_list = g_value_get_boxed (value);
+	if (file_list == NULL)
 	{
-		GtkWidget *prefs_dialog;
-
-		prefs_dialog = GTK_WIDGET (gtk_builder_get_object (builder, "prefs_dialog"));
-		theme_installer_run (prefs_dialog, files);
+		return FALSE;
 	}
+
+	files = gdk_file_list_get_files (file_list);
+	for (f = files; f != NULL; f = f->next)
+	{
+		refs = g_list_prepend (refs, g_object_ref (f->data));
+	}
+	refs = g_list_reverse (refs);
+
+	if (refs == NULL)
+	{
+		return FALSE;
+	}
+
+	prefs_dialog = GTK_WIDGET (gtk_builder_get_object (builder, "prefs_dialog"));
+	theme_installer_run (prefs_dialog, refs);
+
+	return TRUE;
 }
+
 
 /* Adapted from totem_time_to_string_text */
 static char *
@@ -1103,15 +987,73 @@ enabled_checkbox_toggled (GtkToggleButton *button, gpointer user_data)
 	config_set_enabled (gtk_toggle_button_get_active (button));
 }
 
-static void
-picture_filename_changed (GtkFileChooserButton *button, gpointer user_data)
-{
-	char *picture_filename;
+static GtkFileDialog *picture_file_dialog = NULL;
 
-	picture_filename = gtk_file_chooser_get_filename (GTK_FILE_CHOOSER (button));
-	g_settings_set_string (screensaver_settings, "picture-filename", picture_filename);
-	g_free (picture_filename);
+static void
+picture_filename_update_label (const char *path)
+{
+	GtkWidget *button;
+	const char *label;
+
+	button = GTK_WIDGET (gtk_builder_get_object (builder, "picture_filename"));
+	label = (path != NULL && path[0] != '\0') ? path : _("(None)");
+	gtk_button_set_label (GTK_BUTTON (button), label);
 }
+
+static void
+picture_file_dialog_open_cb (GObject      *source,
+                             GAsyncResult *result,
+                             gpointer      user_data)
+{
+	GFile *file;
+
+	file = gtk_file_dialog_open_finish (GTK_FILE_DIALOG (source),
+	                                    result, NULL);
+	if (file != NULL)
+	{
+		char *path = g_file_get_path (file);
+
+		if (path != NULL)
+		{
+			g_settings_set_string (screensaver_settings,
+			                       "picture-filename", path);
+			picture_filename_update_label (path);
+			g_free (path);
+		}
+
+		g_object_unref (file);
+	}
+}
+
+static void
+picture_filename_clicked_cb (GtkButton *button,
+                             gpointer   user_data)
+{
+	GtkWidget *prefs_dialog;
+
+	if (picture_file_dialog == NULL)
+	{
+		GtkFileFilter *filter;
+
+		picture_file_dialog = gtk_file_dialog_new ();
+		gtk_file_dialog_set_title (picture_file_dialog,
+		                           _("Select Background Image"));
+		gtk_file_dialog_set_accept_label (picture_file_dialog, _("Open"));
+
+		filter = GTK_FILE_FILTER (gtk_builder_get_object (builder,
+		                                                "picture_filefilter"));
+		gtk_file_dialog_set_default_filter (picture_file_dialog, filter);
+	}
+
+	prefs_dialog = GTK_WIDGET (gtk_builder_get_object (builder,
+	                                                   "prefs_dialog"));
+	gtk_file_dialog_open (picture_file_dialog,
+	                      GTK_WINDOW (prefs_dialog),
+	                      NULL,
+	                      picture_file_dialog_open_cb,
+	                      NULL);
+}
+
 
 static void
 ui_disable_lock (gboolean disable)
@@ -1209,10 +1151,10 @@ key_changed_cb (GSettings *settings, const gchar *key, gpointer data)
 	}
 	else if (strcmp (key, KEY_THEMES) == 0)
 	{
-		        GtkWidget *treeview;
+		        GtkWidget *listbox;
 
-			treeview = GTK_WIDGET (gtk_builder_get_object (builder, "savers_treeview"));
-			setup_treeview_selection (treeview);
+			listbox = GTK_WIDGET (gtk_builder_get_object (builder, "savers_treeview"));
+			setup_listbox_selection (listbox);
 	}
 	else if (strcmp (key, KEY_IDLE_DELAY) == 0)
 	{
@@ -1238,24 +1180,20 @@ static void
 fullscreen_preview_previous_cb (GtkWidget *fullscreen_preview_window,
                                 gpointer   user_data)
 {
-	GtkWidget        *treeview;
-	GtkTreeSelection *selection;
+	GtkWidget *listbox;
 
-	treeview = GTK_WIDGET (gtk_builder_get_object (builder, "savers_treeview"));
-	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (treeview));
-	tree_selection_previous (selection);
+	listbox = GTK_WIDGET (gtk_builder_get_object (builder, "savers_treeview"));
+	listbox_select_adjacent (listbox, -1);
 }
 
 static void
 fullscreen_preview_next_cb (GtkWidget *fullscreen_preview_window,
                             gpointer   user_data)
 {
-	GtkWidget        *treeview;
-	GtkTreeSelection *selection;
+	GtkWidget *listbox;
 
-	treeview = GTK_WIDGET (gtk_builder_get_object (builder, "savers_treeview"));
-	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (treeview));
-	tree_selection_next (selection);
+	listbox = GTK_WIDGET (gtk_builder_get_object (builder, "savers_treeview"));
+	listbox_select_adjacent (listbox, 1);
 }
 
 static void
@@ -1314,8 +1252,30 @@ constrain_list_size (GtkWidget      *widget,
 	GtkRequisition req;
 	int            max_height;
 
-	/* constrain height to be the tree height up to a max */
-	max_height = (HeightOfScreen (gdk_x11_screen_get_xscreen (gtk_widget_get_screen (widget)))) / 4;
+	/* constrain height to be the list height up to a max */
+	{
+		GdkDisplay  *display;
+		GListModel  *monitors;
+		GdkMonitor  *monitor = NULL;
+		GdkRectangle geometry;
+
+		display = gtk_widget_get_display (widget);
+		monitors = gdk_display_get_monitors (display);
+		if (monitors != NULL && g_list_model_get_n_items (monitors) > 0)
+		{
+			monitor = g_list_model_get_item (monitors, 0);
+		}
+		if (monitor != NULL)
+		{
+			gdk_monitor_get_geometry (monitor, &geometry);
+			max_height = geometry.height / 4;
+			g_object_unref (monitor);
+		}
+		else
+		{
+			max_height = allocation->height;
+		}
+	}
 
 	gtk_widget_get_preferred_size (to_size, &req, NULL);
 	allocation->height = MIN (req.height, max_height);
@@ -1371,161 +1331,18 @@ setup_for_root_user (void)
 	gtk_widget_show (label);
 }
 
-/* copied from gs-window-x11.c */
-#ifndef _GNU_SOURCE
-extern char **environ;
-#endif
-
-static gchar **
-spawn_make_environment_for_display (GdkDisplay *display,
-                                    gchar     **envp)
-{
-	gchar **retval = NULL;
-	const gchar *display_name;
-	gint    display_index = -1;
-	gint    i, env_len;
-
-	g_return_val_if_fail (GDK_IS_DISPLAY (display), NULL);
-
-	if (envp == NULL)
-		envp = environ;
-
-	for (env_len = 0; envp[env_len]; env_len++)
-		if (strncmp (envp[env_len], "DISPLAY", strlen ("DISPLAY")) == 0)
-			display_index = env_len;
-
-	retval = g_new (char *, env_len + 1);
-	retval[env_len] = NULL;
-
-	display_name = gdk_display_get_name (display);
-
-	for (i = 0; i < env_len; i++)
-		if (i == display_index)
-			retval[i] = g_strconcat ("DISPLAY=", display_name, NULL);
-		else
-			retval[i] = g_strdup (envp[i]);
-
-	g_assert (i == env_len);
-
-	return retval;
-}
-
 static gboolean
-spawn_command_line_on_display_sync (GdkDisplay  *display,
-                                    const gchar  *command_line,
-                                    char        **standard_output,
-                                    char        **standard_error,
-                                    int          *exit_status,
-                                    GError      **error)
-{
-	char     **argv = NULL;
-	char     **envp = NULL;
-	gboolean   retval;
-
-	g_return_val_if_fail (command_line != NULL, FALSE);
-
-	if (! g_shell_parse_argv (command_line, NULL, &argv, error))
-	{
-		return FALSE;
-	}
-
-	envp = spawn_make_environment_for_display (display, NULL);
-
-	retval = g_spawn_sync (NULL,
-	                       argv,
-	                       envp,
-	                       G_SPAWN_SEARCH_PATH,
-	                       NULL,
-	                       NULL,
-	                       standard_output,
-	                       standard_error,
-	                       exit_status,
-	                       error);
-
-	g_strfreev (argv);
-	g_strfreev (envp);
-
-	return retval;
-}
-
-static GdkVisual *
-get_best_visual_for_display (GdkDisplay *display)
-{
-	GdkScreen    *screen;
-	char         *std_output;
-	int           exit_status;
-	GError       *error;
-	unsigned long v;
-	char          c;
-	GdkVisual    *visual;
-	gboolean      res;
-
-	visual = NULL;
-	screen = gdk_display_get_default_screen (display);
-
-	error = NULL;
-	std_output = NULL;
-	res = spawn_command_line_on_display_sync (display,
-	        MATE_SCREENSAVER_GL_HELPER_PATH,
-	        &std_output,
-	        NULL,
-	        &exit_status,
-	        &error);
-	if (! res)
-	{
-		gs_debug ("Could not run command '%s': %s",
-		          MATE_SCREENSAVER_GL_HELPER_PATH, error->message);
-		g_error_free (error);
-		goto out;
-	}
-
-	if (1 == sscanf (std_output, "0x%lx %c", &v, &c))
-	{
-		if (v != 0)
-		{
-			VisualID      visual_id;
-
-			visual_id = (VisualID) v;
-			visual = gdk_x11_screen_lookup_visual (screen, visual_id);
-
-			gs_debug ("Found best GL visual for display %s: 0x%x",
-			          gdk_display_get_name (display),
-			          (unsigned int) visual_id);
-		}
-	}
-out:
-	g_free (std_output);
-
-	return visual;
-}
-
-static void
-widget_set_best_visual (GtkWidget *widget)
-{
-	GdkVisual *visual;
-
-	g_return_if_fail (widget != NULL);
-
-	visual = get_best_visual_for_display (gtk_widget_get_display (widget));
-	if (visual != NULL)
-	{
-		gtk_widget_set_visual (widget, visual);
-		g_object_unref (visual);
-	}
-}
-
-static gboolean
-setup_treeview_idle (gpointer data)
+setup_listbox_idle (gpointer data)
 {
 	(void)data;			/* remove warning unused parameter ‘data’ */
 	GtkWidget *preview;
-	GtkWidget *treeview;
+	GtkWidget *listbox;
 
 	preview  = GTK_WIDGET (gtk_builder_get_object (builder, "preview_area"));
-	treeview = GTK_WIDGET (gtk_builder_get_object (builder, "savers_treeview"));
+	listbox  = GTK_WIDGET (gtk_builder_get_object (builder, "savers_treeview"));
 
-	setup_treeview (treeview, preview);
-	setup_treeview_selection (treeview);
+	setup_listbox (listbox, preview);
+	setup_listbox_selection (listbox);
 
 	return FALSE;
 }
@@ -1546,75 +1363,6 @@ is_program_in_path (const char *program)
 }
 
 static void
-update_picture_filename_preview (GtkFileChooser *file_chooser,
-                                 gpointer        data)
-{
-	GtkWidget *preview;
-	char *uri;
-	gboolean have_preview = FALSE;
-
-	preview = GTK_WIDGET (data);
-	uri = gtk_file_chooser_get_preview_uri (file_chooser);
-	if (uri) {
-		GFile     *file;
-		GFileInfo *file_info;
-		time_t     mtime;
-		guint64    mtime_aux;
-		char      *thumb_path;
-
-		file = g_file_new_for_uri (uri);
-		file_info = g_file_query_info (file,
-		                               G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE","G_FILE_ATTRIBUTE_TIME_MODIFIED,
-		                               G_FILE_QUERY_INFO_NONE,
-		                               NULL, NULL);
-		g_object_unref (file);
-
-		if (file_info == NULL)
-			goto no_file_info;
-
-		mtime_aux = g_file_info_get_attribute_uint64 (file_info,
-		                                              G_FILE_ATTRIBUTE_TIME_MODIFIED);
-		mtime = (time_t)mtime_aux;
-		if ((thumb_path = mate_desktop_thumbnail_factory_lookup (thumb_factory, uri, mtime)) != NULL) {
-			/* try to load thumbnail from cache */
-			gtk_image_set_from_file (GTK_IMAGE (preview), thumb_path);
-			have_preview = TRUE;
-			g_free (thumb_path);
-		} else {
-			/* try to generate thumbnail from wallpaper & store to cache */
-			const char *content_type = g_file_info_get_content_type (file_info);
-			if (content_type != NULL) {
-				char *mime_type = g_content_type_get_mime_type (content_type);
-				if (mime_type != NULL) {
-					/* can generate thumbnail and did not fail previously */
-					if (mate_desktop_thumbnail_factory_can_thumbnail (thumb_factory, uri, mime_type, mtime)) {
-						GdkPixbuf *pixbuf;
-						pixbuf =  mate_desktop_thumbnail_factory_generate_thumbnail (thumb_factory,
-				                                                                             uri, mime_type);
-						if (pixbuf != NULL) {
-							gtk_image_set_from_pixbuf (GTK_IMAGE (preview), pixbuf);
-							mate_desktop_thumbnail_factory_save_thumbnail (thumb_factory,
-							                                               pixbuf, uri, mtime);
-							have_preview = TRUE;
-							g_object_unref (pixbuf);
-						} else {
-							mate_desktop_thumbnail_factory_create_failed_thumbnail (thumb_factory,
-							                                                        uri, mtime);
-						}
-					}
-					g_free (mime_type);
-				}
-			}
-		}
-		g_object_unref (file_info);
-
-no_file_info:
-		g_free (uri);
-	}
-	gtk_file_chooser_set_preview_widget_active (file_chooser, have_preview);
-}
-
-static void
 init_capplet (void)
 {
 	GtkWidget *dialog;
@@ -1628,13 +1376,14 @@ init_capplet (void)
 	GtkWidget *root_warning_label;
 	GtkWidget *preview_button;
 	GtkWidget *gpm_button;
+	GtkWidget *help_button;
+	GtkWidget *close_button;
 	GtkWidget *fullscreen_preview_window;
 	GtkWidget *fullscreen_preview_area;
 	GtkWidget *fullscreen_preview_previous;
 	GtkWidget *fullscreen_preview_next;
 	GtkWidget *fullscreen_preview_close;
 	GtkWidget *picture_filename;
-	GtkWidget *picture_filename_preview;
 	gdouble    activate_delay;
 	gboolean   enabled;
 	gboolean   is_writable;
@@ -1676,6 +1425,8 @@ init_capplet (void)
 	root_warning_label = GTK_WIDGET (gtk_builder_get_object (builder, "root_warning_label"));
 	preview_button     = GTK_WIDGET (gtk_builder_get_object (builder, "preview_button"));
 	gpm_button         = GTK_WIDGET (gtk_builder_get_object (builder, "gpm_button"));
+	help_button        = GTK_WIDGET (gtk_builder_get_object (builder, "helpbutton1"));
+	close_button       = GTK_WIDGET (gtk_builder_get_object (builder, "button1"));
 	fullscreen_preview_window = GTK_WIDGET (gtk_builder_get_object (builder, "fullscreen_preview_window"));
 	fullscreen_preview_area = GTK_WIDGET (gtk_builder_get_object (builder, "fullscreen_preview_area"));
 	fullscreen_preview_close = GTK_WIDGET (gtk_builder_get_object (builder, "fullscreen_preview_close"));
@@ -1684,7 +1435,6 @@ init_capplet (void)
 	picture_filename = GTK_WIDGET (gtk_builder_get_object (builder, "picture_filename"));
 
 	gtk_widget_set_no_show_all (root_warning_label, TRUE);
-	widget_set_best_visual (preview);
 
 	if (! is_program_in_path (GPM_COMMAND))
 	{
@@ -1737,16 +1487,11 @@ init_capplet (void)
 	                  G_CALLBACK (lock_checkbox_toggled), NULL);
 
 	char *path = g_settings_get_string (screensaver_settings, "picture-filename");
-	gtk_file_chooser_set_filename (GTK_FILE_CHOOSER (picture_filename), path);
+	picture_filename_update_label (path);
 	g_free (path);
 	gtk_file_filter_add_pixbuf_formats (GTK_FILE_FILTER (gtk_builder_get_object (builder, "picture_filefilter")));
-	picture_filename_preview = gtk_image_new ();
-	gtk_file_chooser_set_preview_widget (GTK_FILE_CHOOSER (picture_filename), picture_filename_preview);
-	thumb_factory = mate_desktop_thumbnail_factory_new (MATE_DESKTOP_THUMBNAIL_SIZE_LARGE);
-	g_signal_connect (picture_filename, "update-preview",
-	                  G_CALLBACK (update_picture_filename_preview), picture_filename_preview);
-	g_signal_connect (picture_filename, "selection-changed",
-	                  G_CALLBACK (picture_filename_changed), NULL);
+	g_signal_connect (picture_filename, "clicked",
+	                  G_CALLBACK (picture_filename_clicked_cb), NULL);
 
 	enabled = config_get_enabled (&is_writable);
 	ui_set_enabled (enabled);
@@ -1763,19 +1508,19 @@ init_capplet (void)
 	gtk_window_set_icon_name (GTK_WINDOW (fullscreen_preview_window), "screensaver");
 
 	g_signal_connect (fullscreen_preview_area,
-	                  "draw", G_CALLBACK (preview_on_draw),
+	                  "snapshot", G_CALLBACK (preview_on_snapshot),
 	                  NULL);
 
-	gtk_drag_dest_set (dialog, GTK_DEST_DEFAULT_ALL,
-	                   drop_types, G_N_ELEMENTS (drop_types),
-	                   GDK_ACTION_COPY | GDK_ACTION_LINK | GDK_ACTION_MOVE);
+	{
+		GtkDropTarget *drop_target;
 
-	g_signal_connect (dialog, "drag-motion",
-	                  G_CALLBACK (drag_motion_cb), NULL);
-	g_signal_connect (dialog, "drag-leave",
-	                  G_CALLBACK (drag_leave_cb), NULL);
-	g_signal_connect (dialog, "drag-data-received",
-	                  G_CALLBACK (drag_data_received_cb), NULL);
+		drop_target = gtk_drop_target_new (GDK_TYPE_FILE_LIST,
+		                                   GDK_ACTION_COPY);
+		g_signal_connect (drop_target, "drop",
+		                  G_CALLBACK (drag_drop_cb), NULL);
+		gtk_widget_add_controller (dialog,
+		                           GTK_EVENT_CONTROLLER (drop_target));
+	}
 
 	gtk_widget_show_all (dialog);
 
@@ -1788,7 +1533,7 @@ init_capplet (void)
 		g_strfreev (list);
 	}
 
-	g_signal_connect (preview, "draw", G_CALLBACK (preview_on_draw), NULL);
+	g_signal_connect (preview, "snapshot", G_CALLBACK (preview_on_snapshot), NULL);
 	gs_job_set_widget (job, preview);
 
 	if (check_is_root_user ())
@@ -1809,6 +1554,16 @@ init_capplet (void)
 	                  G_CALLBACK (fullscreen_preview_start_cb),
 	                  treeview);
 
+	g_signal_connect (help_button, "clicked",
+	                  G_CALLBACK (dialog_button_clicked_cb),
+	                  GINT_TO_POINTER (GTK_RESPONSE_HELP));
+	g_signal_connect (gpm_button, "clicked",
+	                  G_CALLBACK (dialog_button_clicked_cb),
+	                  GINT_TO_POINTER (GTK_RESPONSE_REJECT));
+	g_signal_connect (close_button, "clicked",
+	                  G_CALLBACK (dialog_button_clicked_cb),
+	                  GINT_TO_POINTER (GTK_RESPONSE_CLOSE));
+
 	g_signal_connect (fullscreen_preview_close, "clicked",
 	                  G_CALLBACK (fullscreen_preview_cancelled_cb), NULL);
 	g_signal_connect (fullscreen_preview_previous, "clicked",
@@ -1816,7 +1571,7 @@ init_capplet (void)
 	g_signal_connect (fullscreen_preview_next, "clicked",
 	                  G_CALLBACK (fullscreen_preview_next_cb), NULL);
 
-	g_idle_add (setup_treeview_idle, NULL);
+	g_idle_add (setup_listbox_idle, NULL);
 }
 
 static void
@@ -1825,7 +1580,6 @@ finalize_capplet (void)
 	g_object_unref (screensaver_settings);
 	g_object_unref (session_settings);
 	g_object_unref (lockdown_settings);
-	g_object_unref (thumb_factory);
 }
 
 int

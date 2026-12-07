@@ -104,15 +104,27 @@ gs_theme_engine_get_property (GObject            *object,
 	}
 }
 
-static gboolean
-gs_theme_engine_real_draw (GtkWidget *widget,
-                           cairo_t   *cr)
+static void
+gs_theme_engine_snapshot (GtkWidget   *widget,
+                          GtkSnapshot *snapshot)
 {
+	graphene_rect_t bounds;
+	cairo_t        *cr;
+
+	bounds.origin.x = 0;
+	bounds.origin.y = 0;
+	bounds.size.width = gtk_widget_get_width (widget);
+	bounds.size.height = gtk_widget_get_height (widget);
+
+	cr = gtk_snapshot_append_cairo (snapshot, &bounds);
+	if (cr == NULL)
+		return;
+
 	cairo_set_operator (cr, CAIRO_OPERATOR_OVER);
 	cairo_set_source_rgb (cr, 0, 0, 0);
 	cairo_paint (cr);
 
-	return FALSE;
+	cairo_destroy (cr);
 }
 
 static void
@@ -127,7 +139,7 @@ gs_theme_engine_class_init (GSThemeEngineClass *klass)
 	object_class->get_property = gs_theme_engine_get_property;
 	object_class->set_property = gs_theme_engine_set_property;
 
-	widget_class->draw = gs_theme_engine_real_draw;
+	widget_class->snapshot = gs_theme_engine_snapshot;
 }
 
 static void
@@ -172,17 +184,28 @@ gs_theme_engine_get_window_size (GSThemeEngine *engine,
 		return;
 	}
 
-	gdk_window_get_geometry (gtk_widget_get_window (GTK_WIDGET (engine)),
-	                         NULL,
-	                         NULL,
-	                         width,
-	                         height);
+	if (width != NULL)
+	{
+		*width = gtk_widget_get_width (GTK_WIDGET (engine));
+	}
+	if (height != NULL)
+	{
+		*height = gtk_widget_get_height (GTK_WIDGET (engine));
+	}
 }
 
-GdkWindow *
+GdkSurface *
 gs_theme_engine_get_window (GSThemeEngine *engine)
 {
+	GtkNative *native;
+
 	g_return_val_if_fail (GS_IS_THEME_ENGINE (engine), NULL);
 
-	return gtk_widget_get_window (GTK_WIDGET (engine));
+	native = gtk_widget_get_native (GTK_WIDGET (engine));
+	if (native == NULL)
+	{
+		return NULL;
+	}
+
+	return gtk_native_get_surface (native);
 }

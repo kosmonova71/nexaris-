@@ -16,8 +16,8 @@
  * PURPOSE.  See the GNU Lesser General Public License for more
  * details.
  *
- * You should have received a copy of the GNU Lesser General
- * Public License along with this program; if not, write to the
+ * You should have received a copy of the GNU Lesser
+ * General Public License along with this program; if not, write to the
  * Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
  * Boston, MA 02110-1301, USA.
  *
@@ -33,48 +33,66 @@
 #include <glib-object.h>
 #include <glib/gi18n.h>
 
-#include <gdk/gdkx.h>
+#include <gdk/gdk.h>
 #include <gtk/gtk.h>
+
+#ifdef HAVE_GTK4_LAYER_SHELL
+#include <gtk4-layer-shell.h>
+#endif
 
 #include "gs-theme-window.h"
 
 static void gs_theme_window_finalize     (GObject *object);
-static void gs_theme_window_real_realize (GtkWidget *widget);
 
 static GObjectClass   *parent_class = NULL;
 
 G_DEFINE_TYPE (GSThemeWindow, gs_theme_window, GTK_TYPE_WINDOW)
 
-#define MIN_SIZE 10
-
 static void
 gs_theme_window_class_init (GSThemeWindowClass *klass)
 {
-	GObjectClass   *object_class;
-	GtkWidgetClass *widget_class;
+	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS (klass);
-	widget_class = GTK_WIDGET_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->finalize = gs_theme_window_finalize;
-
-	widget_class->realize = gs_theme_window_real_realize;
 }
 
 static void
 gs_theme_window_init (GSThemeWindow *window)
 {
-	gtk_widget_set_app_paintable (GTK_WIDGET (window), TRUE);
+	gtk_window_set_decorated (GTK_WINDOW (window), FALSE);
+	gtk_window_set_resizable (GTK_WINDOW (window), FALSE);
+	gtk_window_set_skip_taskbar_hint (GTK_WINDOW (window), TRUE);
+	gtk_window_set_skip_pager_hint (GTK_WINDOW (window), TRUE);
+
+#ifdef HAVE_GTK4_LAYER_SHELL
+	if (gtk_layer_is_supported ())
+	{
+		gtk_layer_init_for_window (GTK_WINDOW (window));
+		gtk_layer_set_namespace (GTK_WINDOW (window), "mate-screensaver");
+		gtk_layer_set_layer (GTK_WINDOW (window), GTK_LAYER_SHELL_LAYER_OVERLAY);
+		gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_TOP, TRUE);
+		gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
+		gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
+		gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
+		gtk_layer_set_exclusive_zone (GTK_WINDOW (window), -1);
+		gtk_layer_set_keyboard_mode (GTK_WINDOW (window),
+		                             GTK_LAYER_SHELL_KEYBOARD_MODE_NONE);
+	}
+	else
+#endif
+	{
+		gtk_window_fullscreen (GTK_WINDOW (window));
+	}
 }
 
 static void
 gs_theme_window_finalize (GObject *object)
 {
-	GObjectClass  *parent_class;
-
-	GS_THEME_WINDOW (object);
+	GObjectClass *parent_class;
 
 	parent_class = G_OBJECT_CLASS (gs_theme_window_parent_class);
 
@@ -82,102 +100,12 @@ gs_theme_window_finalize (GObject *object)
 		parent_class->finalize (object);
 }
 
-static void
-gs_theme_window_real_realize (GtkWidget *widget)
-{
-	GdkWindow     *window;
-	Window         remote_xwindow;
-	GtkRequisition requisition;
-	GtkAllocation  allocation;
-	const char    *preview_xid;
-	int            x;
-	int            y;
-	int            width;
-	int            height;
-	int            event_mask;
-
-	event_mask = 0;
-	window = NULL;
-	preview_xid = g_getenv ("XSCREENSAVER_WINDOW");
-
-	if (preview_xid != NULL)
-	{
-		char *end;
-
-		remote_xwindow = (Window) strtoul (preview_xid, &end, 0);
-
-		if ((remote_xwindow != 0) && (end != NULL) &&
-		        ((*end == ' ') || (*end == '\0')) &&
-		        ((remote_xwindow < G_MAXULONG) || (errno != ERANGE)))
-		{
-			window = gdk_x11_window_foreign_new_for_display (gdk_display_get_default (), remote_xwindow);
-			if (window != NULL)
-			{
-				/* This is a kludge; we need to set the same
-				 * flags gs-window-x11.c does, to ensure they
-				 * don't get unset by gtk_window_map() later.
-				 */
-				gtk_window_set_decorated (GTK_WINDOW (widget), FALSE);
-
-				gtk_window_set_skip_taskbar_hint (GTK_WINDOW (widget), TRUE);
-				gtk_window_set_skip_pager_hint (GTK_WINDOW (widget), TRUE);
-
-				gtk_window_set_keep_above (GTK_WINDOW (widget), TRUE);
-
-				gtk_window_fullscreen (GTK_WINDOW (widget));
-
-				event_mask = GDK_EXPOSURE_MASK | GDK_STRUCTURE_MASK;
-				gtk_widget_set_events (widget, gtk_widget_get_events (widget) | event_mask);
-			}
-		}
-	}
-
-	if (window == NULL)
-	{
-		GtkWidgetClass *parent_class;
-
-		parent_class = GTK_WIDGET_CLASS (gs_theme_window_parent_class);
-
-		if (parent_class->realize != NULL)
-			parent_class->realize (widget);
-
-		return;
-	}
-
-	gtk_style_context_set_background (gtk_widget_get_style_context (widget),
-	                                  window);
-	gdk_window_set_decorations (window, (GdkWMDecoration) 0);
-	gdk_window_set_events (window, gdk_window_get_events (window) | event_mask);
-
-	gtk_widget_set_window (widget, window);
-	gdk_window_set_user_data (window, widget);
-	gtk_widget_set_realized (widget, TRUE);
-
-	gdk_window_get_geometry (window, &x, &y, &width, &height);
-
-	if (width < MIN_SIZE || height < MIN_SIZE)
-	{
-		g_critical ("This window is way too small to use");
-		exit (1);
-	}
-
-	gtk_widget_get_preferred_size (widget, &requisition, NULL);
-	allocation.x = x;
-	allocation.y = y;
-	allocation.width = width;
-	allocation.height = height;
-	gtk_widget_size_allocate (widget, &allocation);
-	gtk_window_resize (GTK_WINDOW (widget), width, height);
-}
-
 GtkWidget *
 gs_theme_window_new (void)
 {
 	GSThemeWindow *window;
 
-	window = g_object_new (GS_TYPE_THEME_WINDOW,
-	                       "type", GTK_WINDOW_TOPLEVEL,
-	                       NULL);
+	window = g_object_new (GS_TYPE_THEME_WINDOW, NULL);
 
 	return GTK_WIDGET (window);
 }

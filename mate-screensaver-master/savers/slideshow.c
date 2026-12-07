@@ -76,11 +76,14 @@ main (int argc, char **argv)
 
 	error = NULL;
 
-	ret = gtk_init_with_args (&argc, &argv,
-	                          NULL,
-	                          entries,
-	                          NULL,
-	                          &error);
+	GOptionContext *context;
+
+	context = g_option_context_new (NULL);
+	g_option_context_add_main_entries (context, entries, NULL);
+	g_option_context_add_group (context, gtk_get_option_group (FALSE));
+
+	ret = g_option_context_parse (context, &argc, &argv, &error);
+	g_option_context_free (context);
 	if (! ret)
 	{
 		g_message ("%s", error->message);
@@ -88,12 +91,14 @@ main (int argc, char **argv)
 		exit (1);
 	}
 
+	gtk_init ();
+
 	g_chdir (g_get_home_dir ());
 
 	g_set_prgname ("slideshow");
 
 	window = gs_theme_window_new ();
-	g_signal_connect (window, "delete-event",
+	g_signal_connect (window, "close-request",
 	                  G_CALLBACK (gtk_main_quit),
 	                  NULL);
 

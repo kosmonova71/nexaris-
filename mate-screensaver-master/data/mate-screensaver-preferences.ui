@@ -23,10 +23,8 @@
   </object>
   <object class="GtkWindow" id="fullscreen_preview_window">
     <property name="can_focus">True</property>
-    <property name="has_focus">True</property>
     <property name="title" translatable="yes">Screensaver Preview</property>
     <property name="modal">True</property>
-    <property name="window_position">center</property>
     <property name="destroy_with_parent">True</property>
     <property name="skip_taskbar_hint">True</property>
     <property name="skip_pager_hint">True</property>
@@ -49,7 +47,7 @@
                 <property name="can_focus">False</property>
                 <property name="margin_left">5</property>
                 <property name="margin_right">5</property>
-                <property name="stock">gtk-dialog-warning</property>
+                <property name="icon-name">dialog-warning-symbolic</property>
               </object>
               <packing>
                 <property name="expand">False</property>
@@ -89,12 +87,11 @@
               <object class="GtkButton" id="fullscreen_preview_previous_button">
                 <property name="visible">True</property>
                 <property name="can_focus">True</property>
-                <property name="receives_default">False</property>
                 <child>
                   <object class="GtkImage" id="image5">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="stock">gtk-go-back</property>
+                    <property name="icon-name">go-previous-symbolic</property>
                   </object>
                 </child>
               </object>
@@ -108,12 +105,11 @@
               <object class="GtkButton" id="fullscreen_preview_next_button">
                 <property name="visible">True</property>
                 <property name="can_focus">True</property>
-                <property name="receives_default">False</property>
                 <child>
                   <object class="GtkImage" id="image4">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="stock">gtk-go-forward</property>
+                    <property name="icon-name">go-next-symbolic</property>
                   </object>
                 </child>
               </object>
@@ -125,11 +121,9 @@
             </child>
             <child>
               <object class="GtkButton" id="fullscreen_preview_close">
-                <property name="label">gtk-leave-fullscreen</property>
+                <property name="label" translatable="yes">Leave Fullscreen</property>
                 <property name="visible">True</property>
                 <property name="can_focus">True</property>
-                <property name="receives_default">False</property>
-                <property name="use_stock">True</property>
               </object>
               <packing>
                 <property name="expand">False</property>
@@ -147,7 +141,6 @@
         <child>
           <object class="GtkDrawingArea" id="fullscreen_preview_area">
             <property name="visible">True</property>
-            <property name="app_paintable">True</property>
             <property name="can_focus">False</property>
           </object>
           <packing>
@@ -160,14 +153,6 @@
     </child>
   </object>
   <object class="GtkFileFilter" id="picture_filefilter"/>
-  <object class="GtkImage" id="power_image">
-    <property name="can_focus">False</property>
-    <property name="stock">gtk-jump-to</property>
-  </object>
-  <object class="GtkImage" id="preview_image">
-    <property name="can_focus">False</property>
-    <property name="stock">gtk-fullscreen</property>
-  </object>
   <object class="GtkDialog" id="prefs_dialog">
     <property name="visible">True</property>
     <property name="can_focus">False</property>
@@ -179,25 +164,23 @@
     <child type="titlebar">
       <placeholder/>
     </child>
-    <child internal-child="vbox">
+    <child>
       <object class="GtkBox" id="dialog-vbox1">
         <property name="visible">True</property>
         <property name="can_focus">False</property>
         <property name="orientation">vertical</property>
         <property name="spacing">2</property>
-        <child internal-child="action_area">
+        <child>
           <object class="GtkButtonBox" id="dialog-action_area1">
             <property name="visible">True</property>
             <property name="can_focus">False</property>
             <property name="layout_style">end</property>
             <child>
               <object class="GtkButton" id="helpbutton1">
-                <property name="label">gtk-help</property>
+                <property name="label" translatable="yes">_Help</property>
                 <property name="visible">True</property>
                 <property name="can_focus">True</property>
-                <property name="can_default">True</property>
-                <property name="receives_default">False</property>
-                <property name="use_stock">True</property>
+                <property name="use-underline">True</property>
               </object>
               <packing>
                 <property name="expand">False</property>
@@ -210,9 +193,6 @@
                 <property name="label" translatable="yes">Power _Management</property>
                 <property name="visible">True</property>
                 <property name="can_focus">True</property>
-                <property name="can_default">True</property>
-                <property name="receives_default">False</property>
-                <property name="image">power_image</property>
                 <property name="use_underline">True</property>
               </object>
               <packing>
@@ -226,9 +206,6 @@
                 <property name="label" translatable="yes">_Preview</property>
                 <property name="visible">True</property>
                 <property name="can_focus">True</property>
-                <property name="can_default">True</property>
-                <property name="receives_default">False</property>
-                <property name="image">preview_image</property>
                 <property name="use_underline">True</property>
               </object>
               <packing>
@@ -239,12 +216,10 @@
             </child>
             <child>
               <object class="GtkButton" id="button1">
-                <property name="label">gtk-close</property>
+                <property name="label" translatable="yes">_Close</property>
                 <property name="visible">True</property>
                 <property name="can_focus">True</property>
-                <property name="can_default">True</property>
-                <property name="receives_default">False</property>
-                <property name="use_stock">True</property>
+                <property name="use-underline">True</property>
               </object>
               <packing>
                 <property name="expand">False</property>
@@ -312,13 +287,10 @@
                                 <property name="hscrollbar_policy">never</property>
                                 <property name="shadow_type">in</property>
                                 <child>
-                                  <object class="GtkTreeView" id="savers_treeview">
+                                  <object class="GtkListBox" id="savers_treeview">
                                     <property name="visible">True</property>
                                     <property name="can_focus">True</property>
-                                    <property name="headers_visible">False</property>
-                                    <child internal-child="selection">
-                                      <object class="GtkTreeSelection"/>
-                                    </child>
+                                    <property name="selection-mode">single</property>
                                     <accessibility>
                                       <relation type="label-for" target="savers_treeview"/>
                                     </accessibility>
@@ -332,8 +304,7 @@
                             </child>
                             <child>
                               <object class="GtkDrawingArea" id="preview_area">
-                                <property name="app_paintable">True</property>
-                                <property name="can_focus">False</property>
+                                    <property name="can_focus">False</property>
                                 <property name="hexpand">True</property>
                               </object>
                               <packing>
@@ -483,8 +454,7 @@
                                     <property name="label" translatable="yes">_Activate screensaver when computer is idle</property>
                                     <property name="visible">True</property>
                                     <property name="can_focus">True</property>
-                                    <property name="receives_default">False</property>
-                                    <property name="use_underline">True</property>
+                                                        <property name="use_underline">True</property>
                                     <property name="draw_indicator">True</property>
                                   </object>
                                   <packing>
@@ -498,8 +468,7 @@
                                     <property name="label" translatable="yes">_Lock screen when screensaver is active</property>
                                     <property name="visible">True</property>
                                     <property name="can_focus">True</property>
-                                    <property name="receives_default">False</property>
-                                    <property name="use_underline">True</property>
+                                                        <property name="use_underline">True</property>
                                     <property name="draw_indicator">True</property>
                                   </object>
                                   <packing>
@@ -533,12 +502,11 @@
                                         <property name="can_focus">False</property>
                                         <property name="spacing">6</property>
                                         <child>
-                                          <object class="GtkFileChooserButton" id="picture_filename">
+                                          <object class="GtkButton" id="picture_filename">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">False</property>
-                                            <property name="create_folders">False</property>
-                                            <property name="filter">picture_filefilter</property>
-                                            <property name="title" translatable="yes">Select Background Image</property>
+                                            <property name="can_focus">True</property>
+                                            <property name="halign">start</property>
+                                            <property name="label" translatable="yes">Select…</property>
                                           </object>
                                           <packing>
                                             <property name="expand">True</property>

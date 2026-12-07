@@ -27,7 +27,6 @@
 
 #include "config.h"
 
-#define _GNU_SOURCE
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -39,6 +38,7 @@
 #include <fcntl.h>
 
 #include <glib.h>
+#include <glib-unix.h>
 #include <glib/gi18n.h>
 
 #include <wayland-client.h>
@@ -428,15 +428,8 @@ lock_surface_configure (void *data,
 	}
 }
 
-static void
-lock_surface_done (void *data,
-                   struct ext_session_lock_surface_v1 *lock_surface)
-{
-}
-
 static const struct ext_session_lock_surface_v1_listener lock_surface_listener = {
 	.configure = lock_surface_configure,
-	.done = lock_surface_done,
 };
 
 static void
@@ -521,10 +514,7 @@ lock_surface_for_output (struct wl_output *output, uint32_t name)
 	wl_surface_set_opaque_region (ls->surface, NULL);
 
 	ls->lock_surface =
-		ext_session_lock_manager_v1_get_lock_surface (lock_manager,
-												 ls->surface,
-												 output,
-												 ls->lock_surface);
+		ext_session_lock_v1_get_lock_surface (lock, ls->surface, output);
 
 	ext_session_lock_surface_v1_add_listener (ls->lock_surface,
 										 &lock_surface_listener,
@@ -1134,7 +1124,7 @@ main (int argc, char **argv)
 	g_timeout_add_seconds (1, redraw_tick, NULL);
 
 	fd = wl_display_get_fd (display);
-	source = g_unix_fd_add (fd, G_IO_IN | G_IO_PRI, G_IO_FUNC (wayland_dispatch), NULL);
+	source = g_unix_fd_add (fd, G_IO_IN | G_IO_PRI, wayland_dispatch, NULL);
 
 	loop = g_main_loop_new (NULL, FALSE);
 	g_main_loop_run (loop);

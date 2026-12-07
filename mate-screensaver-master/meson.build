@@ -23,8 +23,8 @@ cc = meson.get_compiler('c')
 # Check for Wayland support
 have_wayland = dependency('wayland-client', '1.19.0', required: false)
 have_wayland_protocols = dependency('wayland-protocols', '1.25', required: false)
-have_gtk4 = dependency('gtk4', '4.10', required: false)
-have_gtk_layer_shell = dependency('gtk4-layer-shell', '0.1', required: false)
+have_gtk4 = dependency('gtk4', '4.10', required: true)
+have_gtk_layer_shell = dependency('gtk4-layer-shell-0', '1.0', required: false)
 
 config_h = configuration_data()
 config_h.set_quoted('PACKAGE', package_name)
@@ -71,8 +71,8 @@ config_h.set('HAVE_UNISTD_H', 1)
 
 # Wayland and GTK4 features
 config_h.set('HAVE_WAYLAND', have_wayland.found() ? 1 : 0)
-config_h.set('HAVE_GTK4', have_gtk4.found() ? 1 : 0)
-config_h.set('HAVE_GTK_LAYER_SHELl', have_gtk_layer_shell.found() ? 1 : 0)
+config_h.set('HAVE_GTK4', 1)
+config_h.set('HAVE_GTK4_LAYER_SHELL', have_gtk_layer_shell.found() ? 1 : 0)
 
 if have_wayland.found()
   config_h.set('ENABLE_WAYLAND', 'yes')
@@ -101,7 +101,11 @@ configure_file(
 add_project_arguments(
   '-include', 'config.h',
   '-I' + meson.project_build_root(),
+  '-I' + meson.project_source_root(),
   language: 'c')
+
+# GTK4 port: force-include the GTK3->GTK4 compat shim for every C file.
+add_project_arguments('-include', 'mate-screensaver-gtk4-compat.h', language: 'c')
 
 # wayland protocol codegen
 if have_wayland.found()

@@ -67,7 +67,12 @@ int main(int argc, char **argv)
 		textdomain(GETTEXT_PACKAGE);
 	#endif
 
-	if (!gtk_init_with_args(&argc, &argv, NULL, entries, NULL, &error))
+	GOptionContext *context;
+
+	context = g_option_context_new (NULL);
+	g_option_context_add_main_entries (context, entries, GETTEXT_PACKAGE);
+	g_option_context_add_group (context, gtk_get_option_group (FALSE));
+	if (!g_option_context_parse (context, &argc, &argv, &error))
 	{
 		if (error)
 		{
@@ -79,8 +84,12 @@ int main(int argc, char **argv)
 			g_warning("Unable to initialize GTK+");
 		}
 
+		g_option_context_free (context);
 		exit(1);
 	}
+	g_option_context_free (context);
+
+	gtk_init ();
 
 	if (show_version)
 	{

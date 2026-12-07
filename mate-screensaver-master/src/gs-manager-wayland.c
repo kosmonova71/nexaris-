@@ -223,7 +223,7 @@ manager_maybe_stop_job (GSManager *manager)
  * Lock client (mate-screensaver-lock) management.
  */
 
-static void lock_client_finished (GSubprocess *process,
+static void lock_client_finished (GObject *object,
                                   GAsyncResult *result,
                                   gpointer      data);
 
@@ -245,7 +245,7 @@ manager_start_lock_client (GSManager *manager)
 	manager_maybe_stop_job (manager);
 
 	manager->priv->lock_process =
-		g_subprocess_new (G_SUBPROCESS_FLAGS_SEARCH_PATH | G_SUBPROCESS_FLAGS_STDERR_SILENCE,
+		g_subprocess_new (G_SUBPROCESS_FLAGS_SEARCH_PATH_FROM_ENVP | G_SUBPROCESS_FLAGS_STDERR_SILENCE,
 		                  &error,
 		                  GS_LOCK_CLIENT,
 		                  NULL);
@@ -279,11 +279,12 @@ manager_stop_lock_client (GSManager *manager)
 }
 
 static void
-lock_client_finished (GSubprocess *process,
+lock_client_finished (GObject *object,
                       GAsyncResult *result,
                       gpointer      data)
 {
 	GSManager *manager = data;
+	GSubprocess *process = G_SUBPROCESS (object);
 	gint       status = 1;
 
 	g_subprocess_wait_finish (process, result, NULL);

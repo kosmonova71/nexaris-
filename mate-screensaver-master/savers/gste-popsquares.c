@@ -62,9 +62,9 @@ static void
 hsv_to_rgb (int     h,
             double  s,
             double  v,
-            double *r,
-            double *g,
-            double *b)
+            float  *r,
+            float  *g,
+            float  *b)
 {
 	double H, S, V, R, G, B;
 	double p1, p2, p3;
@@ -134,9 +134,9 @@ hsv_to_rgb (int     h,
 		B = p2;
 	}
 
-	*r = R;
-	*g = G;
-	*b = B;
+	*r = (float) R;
+	*g = (float) G;
+	*b = (float) B;
 }
 
 static void
@@ -292,28 +292,14 @@ set_colors (GtkWidget *widget,
             GdkRGBA   *fg,
             GdkRGBA   *bg)
 {
-	GtkStyleContext  *style;
+	/* GTK4: no style-context background query; the saver draws on a
+	 * black background, so use the widget foreground color and black. */
+	gtk_widget_get_color (widget, fg);
 
-	style = gtk_widget_get_style_context (widget);
-
-	gtk_style_context_save (style);
-	gtk_style_context_set_state (style, GTK_STATE_FLAG_SELECTED);
-	gtk_style_context_get_background_color (style,
-	                                        gtk_style_context_get_state (style),
-	                                        bg);
-	if (bg->alpha == 0.0)
-	{
-		gtk_style_context_add_class (style, GTK_STYLE_CLASS_VIEW);
-		gtk_style_context_get_background_color (style,
-		                                        gtk_style_context_get_state (style),
-		                                        bg);
-	}
-	gtk_style_context_restore (style);
-
-	fg->red   = bg->red * 0.7;
-	fg->green = bg->green * 0.7;
-	fg->blue  = bg->blue * 0.7;
-	fg->alpha = bg->alpha;
+	bg->red   = 0.0;
+	bg->green = 0.0;
+	bg->blue  = 0.0;
+	bg->alpha = 1.0;
 }
 
 static void
@@ -447,41 +433,53 @@ gste_popsquares_real_show (GtkWidget *widget)
 	}
 }
 
-static gboolean
-gste_popsquares_real_draw (GtkWidget *widget,
-                           cairo_t   *cr)
+static void
+gste_popsquares_snapshot (GtkWidget   *widget,
+                          GtkSnapshot *snapshot)
 {
-	if (GTK_WIDGET_CLASS (parent_class)->draw) {
-		GTK_WIDGET_CLASS (parent_class)->draw (widget, cr);
+	graphene_rect_t bounds;
+	cairo_t        *cr;
+
+	if (GTK_WIDGET_CLASS (parent_class)->snapshot)
+	{
+		GTK_WIDGET_CLASS (parent_class)->snapshot (widget, snapshot);
+	}
+
+	bounds.origin.x = 0;
+	bounds.origin.y = 0;
+	bounds.size.width = gtk_widget_get_width (widget);
+	bounds.size.height = gtk_widget_get_height (widget);
+
+	cr = gtk_snapshot_append_cairo (snapshot, &bounds);
+	if (cr == NULL)
+	{
+		return;
 	}
 
 	draw_frame (GSTE_POPSQUARES (widget), cr);
 
-	return TRUE;
+	cairo_destroy (cr);
 }
 
-static gboolean
-gste_popsquares_real_configure (GtkWidget         *widget,
-                                GdkEventConfigure *event)
+static void
+gste_popsquares_size_allocate (GtkWidget *widget,
+                               int        width,
+                               int        height,
+                               int        baseline)
 {
 	GSTEPopsquares *pop = GSTE_POPSQUARES (widget);
-	gboolean        handled = FALSE;
 
-	/* resize */
-
-	/* just reset everything */
+	/* resize: just reset everything */
 	setup_squares (pop);
 	setup_colors (pop);
 
 	/* schedule a redraw */
 	gtk_widget_queue_draw (widget);
 
-	if (GTK_WIDGET_CLASS (parent_class)->configure_event)
+	if (GTK_WIDGET_CLASS (parent_class)->size_allocate)
 	{
-		handled = GTK_WIDGET_CLASS (parent_class)->configure_event (widget, event);
+		GTK_WIDGET_CLASS (parent_class)->size_allocate (widget, width, height, baseline);
 	}
-
-	return handled;
 }
 
 static void
@@ -497,8 +495,8 @@ gste_popsquares_class_init (GSTEPopsquaresClass *klass)
 	object_class->set_property = gste_popsquares_set_property;
 
 	widget_class->show = gste_popsquares_real_show;
-	widget_class->draw = gste_popsquares_real_draw;
-	widget_class->configure_event = gste_popsquares_real_configure;
+	widget_class->snapshot = gste_popsquares_snapshot;
+	widget_class->size_allocate = gste_popsquares_size_allocate;
 }
 
 static void

@@ -39,22 +39,29 @@ main (int argc, char **argv)
 	GtkWidget     *window;
 	GError        *error;
 
+	GOptionContext *context;
+
 	bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 	textdomain (GETTEXT_PACKAGE);
 
 	error = NULL;
 
-	if (!gtk_init_with_args (&argc, &argv, NULL, NULL, NULL, &error))
+	context = g_option_context_new (NULL);
+	g_option_context_add_group (context, gtk_get_option_group (FALSE));
+	if (!g_option_context_parse (context, &argc, &argv, &error))
 	{
 		g_printerr (_("%s. See --help for usage information.\n"),
 		            error->message);
 		g_error_free (error);
 		exit (1);
 	}
+	g_option_context_free (context);
+
+	gtk_init ();
 
 	window = gs_theme_window_new ();
-	g_signal_connect (window, "delete-event",
+	g_signal_connect (window, "close-request",
 	                  G_CALLBACK (gtk_main_quit),
 	                  NULL);
 

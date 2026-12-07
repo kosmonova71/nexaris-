@@ -2607,18 +2607,36 @@ Full audit of the workspace after the GTK3/X11 tree removal:
 - **`mate-calc-master` deleted** — was the last GTK3-only app left on
   disk (`gtk+-3.0` in configure.ac, not in `install.sh`, undocumented).
 - **`mate-screensaver-master` — GTK4/Wayland port IN PROGRESS
-  (skeleton only)**. Root `meson.build` exists and detects
-  gtk4/gtk4-layer-shell/wayland, and Wayland source files are present
-  (`gs-manager-wayland.c`, `gs-grab-wayland.c`, `gs-fade-wayland.c`,
-  `gs-watcher-wayland.c`, `gs-window-wayland.c`), but `src/meson.build`
-  and `savers/meson.build` do not exist, so the project does not
-  configure. `configure.ac` is still the GTK3 autotools build.
-  Completing it requires a real meson port: PAM auth helper
-  (`gs-auth-pam`), D-Bus listener (`gs-listener-dbus`), wayland
-  protocol codegen, lock plug, dialog, and ~8 saver modules.
-  Fixed a bug in the skeleton: `have_dep()` is not a meson builtin —
-  replaced with `dependency(..., required: false)`. NOT in
-  `install.sh`; do not add until `meson setup` succeeds.
+  (builds, not runtime-verified)**. Meson port is now functional:
+  `src/meson.build` + `savers/meson.build` exist and the project
+  configures and compiles cleanly. Built targets: `mate-screensaver`
+  daemon (`gs-manager-wayland`, `gs-grab-wayland`, `gs-fade-wayland`,
+  `gs-watcher-wayland`, `gs-listener-dbus`, `gs-theme-manager`,
+  `gs-prefs`, `gs-job`, `gs-monitor`), `mate-screensaver-lock`
+  (ext-session-lock-v1 lock client with PAM auth via `gs-auth-pwent`),
+  `mate-screensaver-command`, and savers `floaters`, `popsquares`,
+  `slideshow`, `starfield` (+ `libgs-theme-engine`). Savers were ported
+  to GTK4 snapshot drawing; `gs-theme-window` uses undecorated
+  fullscreen + gtk4-layer-shell overlay. A `mate-screensaver-gtk4-compat.h`
+  shim (same pattern as caja/matecc) is force-included. Wayland protocol
+  codegen for ext-session-lock-v1/ext-idle-notify-v1 is wired up.
+  `mate-screensaver-preferences` + `copy-theme-dialog` are now also
+  ported and compile: the savers GtkTreeView was replaced with a
+  GtkListBox (same sort order/separator row), the GtkFileChooserButton
+  with a GtkFileDialog-backed GtkButton (thumbnail preview dropped —
+  GtkFileDialog has no preview widget), drag-and-drop with a
+  GtkDropTarget/GdkFileList, `draw` signals with `snapshot`, and the
+  X11 GL-visual helper path removed. The `.ui` file was updated
+  (GtkListBox, plain dialog children — GtkDialog internal-child
+  vbox/action_area do not exist in GTK4, stock images/use_stock
+  removed). NOT built yet: X11 backend files, `gs-lock-plug`,
+  `mate-screensaver-dialog` (superseded on Wayland by
+  mate-screensaver-lock), `gl-helper` (X11 GL visual probe),
+  `gs-window-wayland.c` (dead code — Wayland daemon uses no
+  per-monitor windows), PAM variant (`gs-auth-pam`; `pam-devel` not
+  installed). `configure.ac` remains the GTK3 autotools build. NOT in
+  `install.sh`; runtime verification on a live Wayland session is
+  still needed before adding it.
 - **`install.sh`/`AGENTS.md` corrected**: `--with-gtk3` is now
   documented as a no-op compatibility flag (`gtk3_projects` is empty);
   AGENTS.md no longer implies GTK3 sources remain in-tree.

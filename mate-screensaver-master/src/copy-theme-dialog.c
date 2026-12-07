@@ -467,20 +467,23 @@ copy_theme_dialog_response (GtkDialog *dialog, gint response_id)
 static void
 eel_gtk_label_make_bold (GtkLabel *label)
 {
-	PangoFontDescription *font_desc;
+	static gboolean css_loaded = FALSE;
+	GtkCssProvider *provider;
 
-	font_desc = pango_font_description_new ();
+	if (!css_loaded)
+	{
+		provider = gtk_css_provider_new ();
+		gtk_css_provider_load_from_string (provider,
+		                                   ".bold { font-weight: bold; }");
+		gtk_style_context_add_provider_for_display (
+			gdk_display_get_default (),
+			GTK_STYLE_PROVIDER (provider),
+			GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+		g_object_unref (provider);
+		css_loaded = TRUE;
+	}
 
-	pango_font_description_set_weight (font_desc,
-	                                   PANGO_WEIGHT_BOLD);
-
-	/* This will only affect the weight of the font, the rest is
-	 * from the current state of the widget, which comes from the
-	 * theme or user prefs, since the font desc only has the
-	 * weight flag turned on.
-	 */
-	gtk_widget_override_font (GTK_WIDGET (label), font_desc);
-	pango_font_description_free (font_desc);
+	gtk_widget_add_css_class (GTK_WIDGET (label), "bold");
 }
 
 /* from caja */

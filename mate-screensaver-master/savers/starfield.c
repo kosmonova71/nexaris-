@@ -75,11 +75,14 @@ main (int argc, char **argv)
 
 	error = NULL;
 
-	ret = gtk_init_with_args (&argc, &argv,
-	                          NULL,
-	                          entries,
-	                          NULL,
-	                          &error);
+	GOptionContext *context;
+
+	context = g_option_context_new (NULL);
+	g_option_context_add_main_entries (context, entries, NULL);
+	g_option_context_add_group (context, gtk_get_option_group (FALSE));
+
+	ret = g_option_context_parse (context, &argc, &argv, &error);
+	g_option_context_free (context);
 	if (!ret)
 	{
 		g_printerr (_("%s. See --help for usage information.\n"),
@@ -88,8 +91,10 @@ main (int argc, char **argv)
 		exit (1);
 	}
 
+	gtk_init ();
+
 	window = gs_theme_window_new ();
-	g_signal_connect (window, "delete-event",
+	g_signal_connect (window, "close-request",
 	                  G_CALLBACK (gtk_main_quit),
 	                  NULL);
 

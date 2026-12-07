@@ -30,6 +30,7 @@
 
 #include <glib.h>
 #include <glib-object.h>
+#include <glib-unix.h>
 
 #include <wayland-client.h>
 #include "ext-idle-notify-v1-client-protocol.h"
@@ -79,8 +80,7 @@ static void gs_watcher_finalize (GObject *object);
 
 static void
 notification_idled (void *data,
-                    struct ext_idle_notification_v1 *notification,
-                    uint32_t id)
+                    struct ext_idle_notification_v1 *notification)
 {
 	GSWatcher *watcher = data;
 	GSWatcherPrivate *priv = gs_watcher_get_instance_private (watcher);
@@ -96,8 +96,7 @@ notification_idled (void *data,
 
 static void
 notification_resumed (void *data,
-                      struct ext_idle_notification_v1 *notification,
-                      uint32_t id)
+                      struct ext_idle_notification_v1 *notification)
 {
 	GSWatcher *watcher = data;
 	GSWatcherPrivate *priv = gs_watcher_get_instance_private (watcher);
@@ -131,8 +130,8 @@ watcher_update_notification (GSWatcher *watcher)
 	{
 		priv->notification =
 			ext_idle_notifier_v1_get_idle_notification (priv->notifier,
-												  priv->seat,
-												  DEFAULT_IDLE_TIMEOUT);
+											  DEFAULT_IDLE_TIMEOUT,
+											  priv->seat);
 		ext_idle_notification_v1_add_listener (priv->notification,
 										   &notification_listener,
 										   watcher);
@@ -288,8 +287,6 @@ gs_watcher_class_init (GSWatcherClass *klass)
 	                                                       "Enabled",
 									   "Whether the watcher is enabled",
 	                                                       TRUE,
-	                                                       FALSE,
-	                                                       TRUE,
 	                                                       G_PARAM_READWRITE |
 	                                                       G_PARAM_STATIC_STRINGS));
 
@@ -298,8 +295,6 @@ gs_watcher_class_init (GSWatcherClass *klass)
 	                                 g_param_spec_boolean ("active",
 	                                                       "Active",
 									   "Whether the watcher is active",
-	                                                       TRUE,
-	                                                       FALSE,
 	                                                       FALSE,
 	                                                       G_PARAM_READWRITE |
 	                                                       G_PARAM_STATIC_STRINGS));
@@ -309,7 +304,6 @@ gs_watcher_class_init (GSWatcherClass *klass)
 	                                 g_param_spec_string ("status-message",
 	                                                      "Status Message",
 									      "Status message",
-	                                                      NULL,
 	                                                      NULL,
 	                                                      G_PARAM_READABLE |
 	                                                      G_PARAM_STATIC_STRINGS));

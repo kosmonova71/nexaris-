@@ -239,7 +239,17 @@ static gdouble screen_saver_get_image_cache_usage (ScreenSaver *screen_saver);
 static void screen_saver_create_floaters (ScreenSaver *screen_saver);
 static void screen_saver_destroy_floaters (ScreenSaver *screen_saver);
 static void screen_saver_on_size_allocate (ScreenSaver   *screen_saver,
-        GtkAllocation *allocation);
+        int            width,
+        int            height);
+static void screen_saver_on_resize (GtkDrawingArea *area,
+        int             width,
+        int             height,
+        gpointer        user_data);
+static void screen_saver_on_draw_cb (GtkDrawingArea *area,
+        cairo_t        *context,
+        int             width,
+        int             height,
+        gpointer        user_data);
 static void screen_saver_on_draw (ScreenSaver    *screen_saver,
         cairo_t *context);
 static gboolean do_print_screen_saver_stats (ScreenSaver *screen_saver);
@@ -807,13 +817,13 @@ screen_saver_new (GtkWidget       *drawing_area,
 	    g_hash_table_new_full (NULL, NULL, NULL,
 	                           (GDestroyNotify) cached_source_free);
 
-	g_signal_connect_swapped (drawing_area, "size-allocate",
-	                          G_CALLBACK (screen_saver_on_size_allocate),
-	                          screen_saver);
+	g_signal_connect (drawing_area, "resize",
+	                  G_CALLBACK (screen_saver_on_resize),
+	                  screen_saver);
 
-	g_signal_connect_swapped (drawing_area, "draw",
-	                          G_CALLBACK (screen_saver_on_draw),
-	                          screen_saver);
+	gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (drawing_area),
+	                                screen_saver_on_draw_cb,
+	                                screen_saver, NULL);
 
 	screen_saver->first_update_time = 0.0;
 	screen_saver->current_calculated_stats_time = 0.0;
@@ -933,17 +943,37 @@ screen_saver_destroy_floaters (ScreenSaver *screen_saver)
 
 static void
 screen_saver_on_size_allocate (ScreenSaver   *screen_saver,
-                               GtkAllocation *allocation)
+                               int            width,
+                               int            height)
 {
 	Rectangle canvas_rectangle;
 
-	canvas_rectangle.top_left_point.x = allocation->x - .1 * allocation->width;
-	canvas_rectangle.top_left_point.y = allocation->y - .1 * allocation->height;
+	canvas_rectangle.top_left_point.x = -0.1 * width;
+	canvas_rectangle.top_left_point.y = -0.1 * height;
 
-	canvas_rectangle.bottom_right_point.x = allocation->x + (1.1 * allocation->width);
-	canvas_rectangle.bottom_right_point.y = allocation->y + (1.1 * allocation->height);
+	canvas_rectangle.bottom_right_point.x = 1.1 * width;
+	canvas_rectangle.bottom_right_point.y = 1.1 * height;
 
 	screen_saver->canvas_rectangle = canvas_rectangle;
+}
+
+static void
+screen_saver_on_resize (GtkDrawingArea *area,
+                        int             width,
+                        int             height,
+                        gpointer        user_data)
+{
+	screen_saver_on_size_allocate (user_data, width, height);
+}
+
+static void
+screen_saver_on_draw_cb (GtkDrawingArea *area,
+                         cairo_t        *context,
+                         int             width,
+                         int             height,
+                         gpointer        user_data)
+{
+	screen_saver_on_draw (user_data, context);
 }
 
 static gint
@@ -1125,7 +1155,6 @@ main (int   argc,
 	gboolean         should_do_rotations = FALSE;
 	gboolean         should_print_stats = FALSE;
 	gint             max_floater_count = FLOATER_DEFAULT_COUNT;
-	gchar           *geometry = NULL;
 	gchar          **filenames = NULL;
 	GError          *error = NULL;
 
@@ -1138,8 +1167,6 @@ main (int   argc,
 		  N_("Print out frame rate and other statistics"), NULL },
 		{ "number-of-images", 'n', 0, G_OPTION_ARG_INT, &max_floater_count,
 		  N_("The maximum number of images to keep on screen"), N_("MAX_IMAGES") },
-		{ "geometry", 0, 0, G_OPTION_ARG_STRING, &geometry,
-		  N_("The initial size and position of window"), N_("WIDTHxHEIGHT+X+Y") },
 		{ G_OPTION_REMAINING, 0, 0, G_OPTION_ARG_FILENAME_ARRAY, &filenames,
 		  N_("The source image to use"), NULL },
 		{ NULL, 0, 0, G_OPTION_ARG_NONE, NULL, NULL, NULL }
@@ -1149,20 +1176,27 @@ main (int   argc,
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 	textdomain (GETTEXT_PACKAGE);
 
-	gtk_init_with_args (&argc, &argv,
-	                    /* translators: the word "image" here
-	                     * represents a command line argument
-	                     */
-	                    _("image - floats images around the screen"),
-	                    options, GETTEXT_PACKAGE, &error);
+	GOptionContext *context;
 
-	if (error != NULL)
+	context = g_option_context_new (
+	        /* translators: the word "image" here
+	         * represents a command line argument
+	         */
+	        _("image - floats images around the screen"));
+	g_option_context_add_main_entries (context, options, GETTEXT_PACKAGE);
+	g_option_context_add_group (context, gtk_get_option_group (FALSE));
+
+	if (!g_option_context_parse (context, &argc, &argv, &error))
 	{
 		g_printerr (_("%s. See --help for usage information.\n"),
 		            _(error->message));
 		g_error_free (error);
+		g_option_context_free (context);
 		return EX_SOFTWARE;
 	}
+	g_option_context_free (context);
+
+	gtk_init ();
 
 	if ((filenames == NULL) || (filenames[0] == NULL) ||
 	        (filenames[1] != NULL))
@@ -1174,7 +1208,7 @@ main (int   argc,
 
 	window = gs_theme_window_new ();
 
-	g_signal_connect (window, "delete-event",
+	g_signal_connect (window, "close-request",
 	                  G_CALLBACK (gtk_main_quit),
 	                  NULL);
 
@@ -1193,9 +1227,7 @@ main (int   argc,
 		               (GSourceFunc) do_print_screen_saver_stats,
 		               screen_saver);
 
-	if ((geometry == NULL)
-	        || !gtk_window_parse_geometry (GTK_WINDOW (window), geometry))
-		gtk_window_set_default_size (GTK_WINDOW (window), 640, 480);
+	gtk_window_set_default_size (GTK_WINDOW (window), 640, 480);
 
 	gtk_widget_show (window);
 

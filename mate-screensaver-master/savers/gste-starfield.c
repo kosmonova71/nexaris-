@@ -225,40 +225,52 @@ gste_starfield_real_show (GtkWidget *widget)
 	}
 }
 
-static gboolean
-gste_starfield_real_draw (GtkWidget *widget,
-                          cairo_t   *cr)
+static void
+gste_starfield_snapshot (GtkWidget   *widget,
+                         GtkSnapshot *snapshot)
 {
-	if (GTK_WIDGET_CLASS (parent_class)->draw) {
-		GTK_WIDGET_CLASS (parent_class)->draw (widget, cr);
+	graphene_rect_t bounds;
+	cairo_t        *cr;
+
+	if (GTK_WIDGET_CLASS (parent_class)->snapshot)
+	{
+		GTK_WIDGET_CLASS (parent_class)->snapshot (widget, snapshot);
+	}
+
+	bounds.origin.x = 0;
+	bounds.origin.y = 0;
+	bounds.size.width = gtk_widget_get_width (widget);
+	bounds.size.height = gtk_widget_get_height (widget);
+
+	cr = gtk_snapshot_append_cairo (snapshot, &bounds);
+	if (cr == NULL)
+	{
+		return;
 	}
 
 	draw_frame (GSTE_STARFIELD (widget), cr);
 
-	return TRUE;
+	cairo_destroy (cr);
 }
 
-static gboolean
-gste_starfield_real_configure (GtkWidget         *widget,
-                               GdkEventConfigure *event)
+static void
+gste_starfield_size_allocate (GtkWidget *widget,
+                              int        width,
+                              int        height,
+                              int        baseline)
 {
 	GSTEStarfield *sf = GSTE_STARFIELD (widget);
-	gboolean       handled = FALSE;
 
-	/* resize */
-
-	/* just reset everything */
+	/* resize: just reset everything */
 	setup_stars (sf);
 
 	/* schedule a redraw */
 	gtk_widget_queue_draw (widget);
 
-	if (GTK_WIDGET_CLASS (parent_class)->configure_event)
+	if (GTK_WIDGET_CLASS (parent_class)->size_allocate)
 	{
-		handled = GTK_WIDGET_CLASS (parent_class)->configure_event (widget, event);
+		GTK_WIDGET_CLASS (parent_class)->size_allocate (widget, width, height, baseline);
 	}
-
-	return handled;
 }
 
 static void
@@ -274,8 +286,8 @@ gste_starfield_class_init (GSTEStarfieldClass *klass)
 	object_class->set_property = gste_starfield_set_property;
 
 	widget_class->show = gste_starfield_real_show;
-	widget_class->draw = gste_starfield_real_draw;
-	widget_class->configure_event = gste_starfield_real_configure;
+	widget_class->snapshot = gste_starfield_snapshot;
+	widget_class->size_allocate = gste_starfield_size_allocate;
 
 	g_object_class_install_property (object_class,
 	                                 PROP_COUNT,
