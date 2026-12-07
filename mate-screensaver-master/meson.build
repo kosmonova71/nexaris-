@@ -21,10 +21,10 @@ package_version = meson.project_version()
 cc = meson.get_compiler('c')
 
 # Check for Wayland support
-have_wayland = have_dep('wayland-client', '1.19.0')
-have_wayland_protocols = have_dep('wayland-protocols', '1.25')
-have_gtk4 = have_dep('gtk4', '4.10')
-have_gtk_layer_shell = have_dep('gtk4-layer-shell', '0.1')
+have_wayland = dependency('wayland-client', '1.19.0', required: false)
+have_wayland_protocols = dependency('wayland-protocols', '1.25', required: false)
+have_gtk4 = dependency('gtk4', '4.10', required: false)
+have_gtk_layer_shell = dependency('gtk4-layer-shell', '0.1', required: false)
 
 config_h = configuration_data()
 config_h.set_quoted('PACKAGE', package_name)

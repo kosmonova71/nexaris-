@@ -32,11 +32,10 @@ Options:
   --only PROJECT         Build only PROJECT (repeatable). Projects are still
                          processed in dependency order, but unlisted projects
                          are skipped entirely — their deps must already be
-                         installed for the build to succeed. GTK3-only
-                         projects may be named explicitly.
-  --with-gtk3            Also build components that are still GTK3 (not yet
-                         ported). Off by default so a full run does not
-                         install GTK3 binaries into the GTK4 stage.
+                         installed for the build to succeed.
+  --with-gtk3            Accepted for compatibility; currently a no-op.
+                         All GTK3-only component sources have been removed
+                         from this workspace.
   --dry-run              Print commands without building or installing
   -h, --help             Show this help
 
@@ -408,17 +407,12 @@ projects=(
     "python-caja-master"
 )
 
-# Components still on GTK3 (not yet ported). Excluded from default builds
-# so `install.sh` does not silently install GTK3 binaries into the GTK4
-# stage; build them with --with-gtk3 or by naming them via --only.
-gtk3_projects=(
-    "mate-sensors-applet-master"
-    "caja-extensions-master"
-    "eom-master"
-    "mate-media-master"
-    "mate-power-manager-master"
-    "caja-actions-master"
-)
+# GTK3-only components have been removed from this workspace as part of the
+# MATE GTK4 porting effort. These components previously required --with-gtk3
+# to be built and were excluded by default to avoid installing GTK3 binaries
+# into a GTK4 stage. See https://github.com/mate-desktop for the original
+# projects if GTK3 support is needed.
+gtk3_projects=()
 
 all_projects=("${projects[@]}" "${gtk3_projects[@]}")
 
@@ -442,9 +436,10 @@ if ((${#ONLY_PROJECTS[@]})); then
     done
     projects=("${filtered_projects[@]}")
 elif [[ "$WITH_GTK3" == true ]]; then
+    log "--with-gtk3 given, but gtk3_projects is empty (no GTK3 sources in workspace)"
     projects+=("${gtk3_projects[@]}")
 else
-    log "Skipping GTK3-only components (use --with-gtk3 to include): ${gtk3_projects[*]}"
+    log "No GTK3-only components in this workspace (all sources removed)"
 fi
 
 log "Configuring and building ${#projects[@]} local projects"

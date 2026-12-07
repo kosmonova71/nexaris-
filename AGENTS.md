@@ -277,8 +277,10 @@ Component directories at the repo root (verified status in
 
 - **caja-master** — file manager, GTK4 port in progress (autotools
   build links; window maps on X11/Wayland; widget *_event signals
-  bridged via compat event-controller shims; DnD/UI-manager layers
-  still stubbed — see GTK4_Porting_Status.md)
+  bridged via compat event-controller shims; DnD target handling being
+  ported to GTK4's GdkContentFormats/GtkDropTarget API (in tree,
+  pending verification); GtkUIManager partially ported — see
+  GTK4_Porting_Status.md)
 - **mate-terminal-master** — terminal, GTK4 port done and
   runtime-verified on Wayland (see GTK4_Porting_Status.md)
 - **mate-control-center-master** — settings UI, GTK4 port done:
@@ -294,14 +296,16 @@ verified: **mate-applets**, **mate-notification-daemon** (daemon +
 themes; panel applet disabled), **mate-polkit**, **libmatemixer** (no
 GTK dep), **caja-dropbox**, **mate-user-share**, **mozo**,
 **python-caja** (C extension; examples still GTK2-era docs-only).
-Still GTK3 — excluded from default `install.sh` runs, built only
-with `--with-gtk3` or `--only <name>`: caja-extensions,
-mate-sensors-applet, mate-media, mate-power-manager, caja-actions,
-eom, remaining mate-control-center capplets, mate-rr,
-python-caja examples. Hard-blocked: mate-indicator-
-applet (GTK3-only indicator libs), mate-system-monitor (no gtkmm
-packaged), mate-netbook (X11-only libfakekey/libwnck). Full per-
-component notes: `GTK4_Porting_Status.md` → "Workspace-wide GTK4
+**mate-screensaver** has an in-progress GTK4/Wayland port (meson
+skeleton + Wayland sources present, but `src/`/`savers/` meson files
+missing — does not configure; not in `install.sh`).
+All GTK3-only and X11-only project directories have been removed from this workspace.
+To rebuild GTK3/X11 support, restore the project sources from the upstream
+MATE repositories (github.com/mate-desktop) — `--with-gtk3` is accepted by
+`install.sh` but is currently a no-op since `gtk3_projects` is empty.
+Hard-blocked: None (all previously
+hard-blocked X11-only projects have been removed from the workspace).
+Full per-component notes: `GTK4_Porting_Status.md` → "Workspace-wide GTK4
 port pass".
 
 ### Out of Scope (Do Not Port)

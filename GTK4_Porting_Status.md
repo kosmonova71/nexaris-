@@ -158,7 +158,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | libmatekbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | keyboard visuals/layout X11-only; consumer plugin gated off |
 | mate-terminal | ✅ links | ✅ verified | ✅ | known regressions: geometry hints, window-move restore |
 | mate-settings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | 8 X11-only plugins gated `X11Only`; wlrandr/clipboard/background ported |
-| caja | ✅ builds (`make` clean) | ✅ window maps, 0 criticals | ✅ partial | DnD + GtkUIManager edge cases stubbed — see caja sections |
+| caja | ✅ builds (`make` clean) | ✅ window maps, 0 criticals | ✅ partial | DnD target handling being ported (GtkDropTargetAsync/GdkContentFormats); GtkUIManager edge cases stubbed — see caja sections |
 | mate-control-center | ✅ links | ✅ capplets + shell launch | ✅ wlrandr path | 5 capplets + keybindings + shell; 7 capplet dirs unported |
 | **marco** | ❌ removed from workspace | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction; staged binaries remain |
 | mate-polkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; AppIndicator disabled (GTK3-only lib) |
@@ -1080,6 +1080,9 @@ test (present/map/close/re-present, activate callbacks) clean;
   must respect.
 - `caja-freedesktop-generated.{c,h}` needs `gdbus-codegen` at build
   time (already in Makefile.am rules).
+- Emblem-sidebar drop targets and shortcuts/places-sidebar drag source
+  reworked onto GTK4's GdkContentFormats/GtkDropTarget/GdkDrop API —
+  present in the working tree, not yet verified.
 
 ### Current-tree verification (2026-11-29)
 
@@ -2596,3 +2599,32 @@ them compositor-configured.
   standalone test of `msd_wayfire_ipc_call`/
   `msd_wayfire_set_config_options` against a live wayfire socket
   returns ok and the option value changes.
+
+## Workspace audit + cleanup pass (2026-12-07)
+
+Full audit of the workspace after the GTK3/X11 tree removal:
+
+- **`mate-calc-master` deleted** — was the last GTK3-only app left on
+  disk (`gtk+-3.0` in configure.ac, not in `install.sh`, undocumented).
+- **`mate-screensaver-master` — GTK4/Wayland port IN PROGRESS
+  (skeleton only)**. Root `meson.build` exists and detects
+  gtk4/gtk4-layer-shell/wayland, and Wayland source files are present
+  (`gs-manager-wayland.c`, `gs-grab-wayland.c`, `gs-fade-wayland.c`,
+  `gs-watcher-wayland.c`, `gs-window-wayland.c`), but `src/meson.build`
+  and `savers/meson.build` do not exist, so the project does not
+  configure. `configure.ac` is still the GTK3 autotools build.
+  Completing it requires a real meson port: PAM auth helper
+  (`gs-auth-pam`), D-Bus listener (`gs-listener-dbus`), wayland
+  protocol codegen, lock plug, dialog, and ~8 saver modules.
+  Fixed a bug in the skeleton: `have_dep()` is not a meson builtin —
+  replaced with `dependency(..., required: false)`. NOT in
+  `install.sh`; do not add until `meson setup` succeeds.
+- **`install.sh`/`AGENTS.md` corrected**: `--with-gtk3` is now
+  documented as a no-op compatibility flag (`gtk3_projects` is empty);
+  AGENTS.md no longer implies GTK3 sources remain in-tree.
+- **`./install.sh --dry-run` verified**: all 17 projects produce sane
+  meson/autotools commands in dependency order.
+- **Known leftovers**: `stage/usr/bin/` still contains stale
+  `marco`/`mate-wm`/`startmatewayland` binaries (harmless; stage is
+  generated). ~4,500 file deletions from the GTK3 removal are still
+  uncommitted in git.
