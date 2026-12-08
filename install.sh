@@ -361,6 +361,7 @@ packages=(
     meson
     ninja-build
     pkgconf-pkg-config
+    pam-devel
     polkit-devel
     pulseaudio-libs-devel
     python3

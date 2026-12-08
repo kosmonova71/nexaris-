@@ -2633,9 +2633,37 @@ Full audit of the workspace after the GTK3/X11 tree removal:
   `mate-screensaver-dialog` (superseded on Wayland by
   mate-screensaver-lock), `gl-helper` (X11 GL visual probe),
   `gs-window-wayland.c` (dead code — Wayland daemon uses no
-  per-monitor windows), PAM variant (`gs-auth-pam`; `pam-devel` not
-  installed). `configure.ac` remains the GTK3 autotools build.
-  Runtime-verified on the staged headless wayfire session
+  per-monitor windows). `configure.ac` remains the GTK3 autotools
+  build. **Freeze fix (2026-12-08)**: a real-session freeze was
+  traced to the lock path — the build linked `gs-auth-pwent`, which
+  reads `/etc/shadow` via `getspnam()` and can never succeed as an
+  unprivileged user (`gs_auth_priv_init()` was also never called),
+  so once `ext-session-lock-v1` engaged (GNOME/mutter and wayfire
+  ≥0.10's session-lock plugin both support it) the lock screen
+  could never be unlocked → permanent lock → reboot. Fixed by
+  building `gs-auth-pam` instead: meson detects libpam
+  (`dependency('pam')` or `-lpam` fallback), defines
+  `PAM_STRERROR_TWO_ARGS`, links the lock client against it, and
+  installs `data/mate-screensaver` to `sysconfdir/pam.d`. pam-devel
+  was not installed system-wide; a local overlay was unpacked into
+  `local-rpms/usr` (headers + `libpam.so` symlink + `pam.pc`) and
+  `pam-devel` was added to `install.sh`'s dnf package list for
+  real installs. PAM auth verified end-to-end with a test harness
+  (`pam_start`/`pam_authenticate`/conversation all work; wrong
+  password correctly rejected). Also fixed: the meson build
+  previously installed **no data files at all** — added
+  `data/meson.build` covering saver `.desktop` files
+  (`datadir/applications/screensavers`), `mate-screensavers.menu`
+  (`sysconfdir/xdg/menus`), `.directory`, preferences `.desktop`,
+  gsettings schema + `glib-compile-schemas` install script, D-Bus
+  session service, `mate-screensaver.pc`, man pages, pixmaps,
+  cosmos slideshow images + wallpaper metadata, the autostart
+  entry (`sysconfdir/xdg/autostart`), and the PAM service file.
+  `sysconfdir`-relative installs use the absolute sysconfdir (NOT
+  prefix-joined) so real `/usr` installs land in `/etc/xdg` and
+  `/etc/pam.d`; staged builds should pass
+  `-Dsysconfdir=$PREFIX/etc`. Runtime-verified on the staged
+  headless wayfire session
   (2026-12): daemon answers D-Bus (`-q`/`-a`/`-d`), theme
   resolution via mate-screensavers.menu works when
   `XDG_CURRENT_DESKTOP=MATE`, `starfield`/`popsquares`/`slideshow`
@@ -2651,10 +2679,14 @@ Full audit of the workspace after the GTK3/X11 tree removal:
   `size-allocate` hack → `GtkScrolledWindow:max-content-height`,
   snapshot connects → `gtk_drawing_area_set_draw_func`). Known
   limitations: locking requires compositor `ext-session-lock-v1`
-  (wayfire lacks it — `mate-screensaver-lock` exits cleanly and the
-  daemon continues unlocked), saver visuals could not be screenshotted
-  on the headless backend, `floaters` requires an image argument by
-  design. Now included in `install.sh`.
+  (wayfire ≥0.10's session-lock plugin and mutter ≥48 support it —
+  verified the lock client engages and stays running; compositors
+  without it degrade gracefully to an unlocked saver), saver
+  visuals could not be screenshotted on the headless backend,
+  `floaters` requires an image argument by design, and the staged
+  PAM service file lives under the staged `etc/pam.d` so PAM auth
+  in the test session reports failure until a real install puts it
+  in `/etc/pam.d`. Now included in `install.sh`.
 - **`install.sh`/`AGENTS.md` corrected**: `--with-gtk3` is now
   documented as a no-op compatibility flag (`gtk3_projects` is empty);
   AGENTS.md no longer implies GTK3 sources remain in-tree.

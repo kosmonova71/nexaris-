@@ -86,11 +86,21 @@ else
   config_h.set('ENABLE_GTK4', 'no')
 endif
 
-# PAM_STRERROR_TWO_ARGS / PAM_REFRESH_CRED etc. are handled via
-# configure checks; Fedora's libpam uses two-arg pam_strerror.
+# PAM support for the lock client. dependency('pam') needs pam.pc
+# (pam-devel); fall back to a raw -lpam + header check.
 pam_dep = dependency('pam', required: false)
+if not pam_dep.found()
+  if cc.has_header('security/pam_appl.h')
+    pam_lib = cc.find_library('pam', required: false)
+    if pam_lib.found()
+      pam_dep = declare_dependency(dependencies: pam_lib)
+    endif
+  endif
+endif
 if pam_dep.found()
   config_h.set('HAVE_PAM', 1)
+  # Fedora's libpam uses the two-argument pam_strerror().
+  config_h.set('PAM_STRERROR_TWO_ARGS', 1)
 endif
 
 configure_file(
@@ -116,3 +126,4 @@ endif
 
 subdir('src')
 subdir('savers')
+subdir('data')

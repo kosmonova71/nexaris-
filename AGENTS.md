@@ -298,11 +298,15 @@ GTK dep), **caja-dropbox**, **mate-user-share**, **mozo**,
 **python-caja** (C extension; examples still GTK2-era docs-only).
 **mate-screensaver** has a GTK4/Wayland port (meson build compiles:
 daemon + lock client + command + preferences + copy-theme-dialog +
-5 savers; X11 backend, auth dialog, and gl-helper unported).
+6 savers; X11 backend, auth dialog, and gl-helper unported).
 Runtime smoke-tested on the headless wayfire session: saver
 activate/deactivate cycles work, preferences UI loads; screen
 locking requires compositor `ext-session-lock-v1` support (wayfire
-lacks it — saver runs unlocked). In `install.sh`.
+≥0.10's session-lock plugin supports it; compositors without it
+degrade to an unlocked saver). Lock auth uses PAM
+(`gs-auth-pam` + `pam-devel`, both now required — pwent auth could
+never succeed unprivileged and caused a lockout freeze). In
+`install.sh`.
 All GTK3-only and X11-only project directories have been removed from this workspace.
 To rebuild GTK3/X11 support, restore the project sources from the upstream
 MATE repositories (github.com/mate-desktop) — `--with-gtk3` is accepted by

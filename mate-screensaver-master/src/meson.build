@@ -79,7 +79,17 @@ endforeach
 # Shared non-GTK sources used by several binaries
 # ---------------------------------------------------------------------------
 
-auth_sources = files('gs-auth-pwent.c')
+# PAM (gs-auth-pam) is the only auth backend that works for an
+# unprivileged lock client: it delegates the privileged password check
+# to pam_unix/unix_chkpwd. gs-auth-pwent reads /etc/shadow directly
+# and can never succeed as a normal user.
+if pam_dep.found()
+  auth_sources = files('gs-auth-pam.c')
+  auth_deps = [pam_dep]
+else
+  auth_sources = files('gs-auth-pwent.c')
+  auth_deps = []
+endif
 util_sources = files(
   'gs-debug.c',
   'subprocs.c',
@@ -129,7 +139,7 @@ mate_screensaver_lock = executable(
   'mate-screensaver-lock.c',
   auth_sources + util_sources + wayland_protocols,
   include_directories: src_inc,
-  dependencies: core_deps,
+  dependencies: core_deps + auth_deps,
   c_args: ['-D_GNU_SOURCE', '-DPAM_SERVICE_NAME="mate-screensaver"'],
   install: true,
   install_dir: join_paths(get_option('libexecdir'), 'mate-screensaver'),
