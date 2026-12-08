@@ -1,8 +1,8 @@
 # Core mate-screensaver sources (GTK4/Wayland port)
 #
-# Wayland-only build: the X11 backend files (gs-window-x11, gs-grab-x11,
-# gs-watcher-x11, gs-fade, gs-manager, gs-lock-plug, mate-screensaver-dialog,
-# mate-screensaver-preferences, gl-helper) are not built yet. Locking is
+# Wayland-only build. X11 backend files (gs-window-x11, gs-grab-x11,
+# gs-watcher-x11, gs-lock-plug, mate-screensaver-dialog,
+# mate-screensaver-gl-helper, gs-visual-gl) have been removed. Locking is
 # delegated to the mate-screensaver-lock client via ext-session-lock-v1.
 
 glib_genmarshal = find_program('glib-genmarshal')
@@ -124,7 +124,6 @@ mate_screensaver = executable(
     '-DLIBEXECDIR="' + get_option('prefix') / get_option('libexecdir') + '"',
     '-DPKGLIBEXECDIR="' + get_option('prefix') / get_option('libexecdir') / 'mate-screensaver' + '"',
     '-DSAVERDIR="' + get_option('prefix') / get_option('libexecdir') / 'mate-screensaver' + '"',
-    '-DMATE_SCREENSAVER_GL_HELPER_PATH="' + get_option('prefix') / get_option('libexecdir') / 'mate-screensaver-gl-helper' + '"',
   ],
   link_args: ['-export-dynamic'],
   install: true,
@@ -219,7 +218,6 @@ mate_screensaver_preferences = executable(
     '-DLIBEXECDIR="' + get_option('prefix') / get_option('libexecdir') + '"',
     '-DPKGLIBEXECDIR="' + get_option('prefix') / get_option('libexecdir') / 'mate-screensaver' + '"',
     '-DSAVERDIR="' + get_option('prefix') / get_option('libexecdir') / 'mate-screensaver' + '"',
-    '-DMATE_SCREENSAVER_GL_HELPER_PATH="' + get_option('prefix') / get_option('libexecdir') / 'mate-screensaver-gl-helper' + '"',
   ],
   install: true,
 )

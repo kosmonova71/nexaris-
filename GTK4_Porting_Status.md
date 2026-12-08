@@ -2629,11 +2629,11 @@ Full audit of the workspace after the GTK3/X11 tree removal:
   X11 GL-visual helper path removed. The `.ui` file was updated
   (GtkListBox, plain dialog children — GtkDialog internal-child
   vbox/action_area do not exist in GTK4, stock images/use_stock
-  removed). NOT built yet: X11 backend files, `gs-lock-plug`,
-  `mate-screensaver-dialog` (superseded on Wayland by
-  mate-screensaver-lock), `gl-helper` (X11 GL visual probe),
-  `gs-window-wayland.c` (dead code — Wayland daemon uses no
-  per-monitor windows). `configure.ac` remains the GTK3 autotools
+  removed). NOT built: `gs-window-wayland.c` (dead code — Wayland
+  daemon uses no per-monitor windows). All X11 backend files
+  (`gs-window-x11`, `gs-grab-x11`, `gs-watcher-x11`, `gs-lock-plug`,
+  `mate-screensaver-dialog`, `mate-screensaver-gl-helper`,
+  `gs-visual-gl`) have been removed from the tree. `configure.ac` remains the GTK3 autotools
   build. **Freeze fix (2026-12-08)**: a real-session freeze was
   traced to the lock path — the build linked `gs-auth-pwent`, which
   reads `/etc/shadow` via `getspnam()` and can never succeed as an

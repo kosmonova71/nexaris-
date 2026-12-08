@@ -25,7 +25,6 @@ AM_CPPFLAGS =							\
 	-DSAVERDIR=\""$(saverdir)"\"				\
 	-DTHEMESDIR=\""$(themesdir)"\"				\
 	-DGTKBUILDERDIR=\"$(pkgdatadir)\"			\
-	-DMATE_SCREENSAVER_GL_HELPER_PATH=\""$(libexecdir)/mate-screensaver-gl-helper"\" \
 	-DPAM_SERVICE_NAME=\""mate-screensaver"\"		\
 	$(WARN_CFLAGS)						\
 	$(AUTH_CFLAGS)						\
@@ -48,8 +47,6 @@ bin_SCRIPTS = \
 	$(NULL)
 
 libexec_PROGRAMS = \
-	mate-screensaver-dialog	\
-	mate-screensaver-gl-helper	\
 	$(NULL)
 
 noinst_PROGRAMS = 	\
@@ -145,41 +142,6 @@ test_window_LDADD =			\
 	$(SAVER_LIBS)			\
 	$(NULL)
 
-mate_screensaver_dialog_SOURCES = 	\
-	mate-screensaver-dialog.c	\
-	gs-lock-plug.c			\
-	gs-lock-plug.h			\
-	gs-debug.c			\
-	gs-debug.h			\
-	setuid.c			\
-	setuid.h			\
-	subprocs.c			\
-	subprocs.h			\
-	$(AUTH_SOURCES)			\
-	$(NULL)
-
-EXTRA_mate_screensaver_dialog_SOURCES = \
-	gs-auth-pam.c		\
-	gs-auth-helper.c	\
-	gs-auth-pwent.c		\
-	gs-auth-bsdauth.c	\
-	$(NULL)
-
-mate_screensaver_dialog_LDADD =	\
-	$(MATE_SCREENSAVER_DIALOG_LIBS)\
-	$(SAVER_LIBS)			\
-	$(AUTH_LIBS)			\
-	$(LIBMATEKBDUI_LIBS)		\
-	$(LIBNOTIFY_LIBS)		\
-	$(NULL)
-
-if HAVE_PASSWD_HELPER
-mate_screensaver_dialog_LDADD +=	\
-	../helper/libhelper-proto.a
-../helper/libhelper-proto.a:
-	$(MAKE) -C ../helper
-endif
-
 BUILT_SOURCES = 		\
 	gs-marshal.c 		\
 	gs-marshal.h		\
@@ -197,13 +159,11 @@ mate_screensaver_SOURCES =	\
 	mate-screensaver.h	\
 	gs-monitor.c		\
 	gs-monitor.h		\
-	gs-watcher-x11.c	\
 	gs-watcher.h		\
 	gs-listener-dbus.c	\
 	gs-listener-dbus.h	\
 	gs-manager.c		\
 	gs-manager.h		\
-	gs-window-x11.c		\
 	gs-window.h		\
 	gs-prefs.c		\
 	gs-prefs.h		\
@@ -215,22 +175,10 @@ mate_screensaver_SOURCES =	\
 	gs-debug.h		\
 	subprocs.c		\
 	subprocs.h		\
-	gs-grab-x11.c		\
 	gs-grab.h		\
 	gs-fade.c		\
 	gs-fade.h		\
 	$(BUILT_SOURCES)	\
-	$(NULL)
-
-mate_screensaver_gl_helper_LDADD =	\
-	$(MATE_SCREENSAVER_LIBS)	\
-	$(GL_LIBS)			\
-	$(NULL)
-
-mate_screensaver_gl_helper_SOURCES =	\
-	mate-screensaver-gl-helper.c	\
-	gs-visual-gl.c			\
-	gs-visual-gl.h			\
 	$(NULL)
 
 mate_screensaver_LDADD =		\
@@ -284,26 +232,5 @@ CLEANFILES = 				\
 MAINTAINERCLEANFILES =			\
 	*~				\
 	Makefile.in
-
-install-exec-hook:
-	@if [ "x@NEED_SETUID@" = "xyes" ]; then \
-	    echo "***" ; \
-	    echo "***  Warning: mate-screensaver has been compiled with support for" ; \
-	    if [ "x@AUTH_SCHEME@" = "xbsdauth" ]; then \
-		echo "***           bsd_auth(3) and must be installed as a setuid root" ; \
-	    else \
-	        echo "***           shadow passwords. If your system actually uses shadow" ; \
-	        echo "***           passwords then it must be installed as a setuid root" ; \
-	    fi; \
-	    echo "***           program in order for locking to work. To do this, you" ; \
-	    echo "***           must run:" ; \
-	    echo "***" ; \
-	    echo "***           chown root $(DESTDIR)$(libexecdir)/mate-screensaver-dialog" ; \
-	    echo "***           chmod +s $(DESTDIR)$(libexecdir)/mate-screensaver-dialog" ; \
-	    echo "***" ; \
-	    echo "***           For now, it will be installed non-setuid, which" ; \
-	    echo "***           means that locking might not work." ; \
-	    echo "***" ; \
-	fi
 
 -include $(top_srcdir)/git.mk
