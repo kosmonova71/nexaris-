@@ -1748,12 +1748,21 @@ gs_manager_create_windows (GSManager *manager)
 	g_assert (manager->priv->windows == NULL);
 
 	display = gdk_display_get_default ();
-	g_signal_connect (display, "monitor-added",
-	                  G_CALLBACK (on_display_monitor_added),
-	                  manager);
-	g_signal_connect (display, "monitor-removed",
-	                  G_CALLBACK (on_display_monitor_removed),
-	                  manager);
+	/* GTK4: GdkWaylandDisplay has no monitor-added/monitor-removed
+	 * signals; those are X11-only. Connecting them unconditionally on a
+	 * Wayland display raises a GLib-GObject-CRITICAL ("signal ... is
+	 * invalid for instance ... of type GdkWaylandDisplay"). Guard so we
+	 * only listen on X11, matching panel-multimonitor.c and daemon.c
+	 * which use the monitors GListModel "items-changed" instead.
+	 */
+	if (GDK_IS_X11_DISPLAY (display)) {
+		g_signal_connect (display, "monitor-added",
+		                  G_CALLBACK (on_display_monitor_added),
+		                  manager);
+		g_signal_connect (display, "monitor-removed",
+		                  G_CALLBACK (on_display_monitor_removed),
+		                  manager);
+	}
 
 	gs_manager_create_windows_for_display (manager, display);
 }

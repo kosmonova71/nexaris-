@@ -799,9 +799,12 @@ libmatekbdui_la-matekbd-indicator.lo: matekbd-indicator.c \
  /usr/include/gtk-4.0/gtk/gtkwindowgroup.h \
  /usr/include/gtk-4.0/gtk/gtkwindowhandle.h \
  /usr/include/gtk-4.0/gdk/x11/gdkx.h /usr/include/X11/Xlib.h \
- /usr/include/X11/X.h /usr/include/X11/Xfuncproto.h \
- /usr/include/X11/Xosdefs.h /usr/include/X11/Xutil.h \
- /usr/include/X11/keysym.h /usr/include/X11/keysymdef.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/X.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/Xfuncproto.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/Xosdefs.h \
+ /usr/include/X11/Xutil.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/keysym.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/keysymdef.h \
  /usr/include/gtk-4.0/gdk/x11/gdkx11applaunchcontext.h \
  /usr/include/gtk-4.0/gdk/x11/gdkx11device.h \
  /usr/include/gtk-4.0/gdk/x11/gdkx11device-xi2.h \
@@ -1734,12 +1737,12 @@ libmatekbdui_la-matekbd-indicator.lo: matekbd-indicator.c \
 /usr/include/gtk-4.0/gtk/gtkwindowhandle.h:
 /usr/include/gtk-4.0/gdk/x11/gdkx.h:
 /usr/include/X11/Xlib.h:
-/usr/include/X11/X.h:
-/usr/include/X11/Xfuncproto.h:
-/usr/include/X11/Xosdefs.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/X.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/Xfuncproto.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/Xosdefs.h:
 /usr/include/X11/Xutil.h:
-/usr/include/X11/keysym.h:
-/usr/include/X11/keysymdef.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/keysym.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/keysymdef.h:
 /usr/include/gtk-4.0/gdk/x11/gdkx11applaunchcontext.h:
 /usr/include/gtk-4.0/gdk/x11/gdkx11device.h:
 /usr/include/gtk-4.0/gdk/x11/gdkx11device-xi2.h:

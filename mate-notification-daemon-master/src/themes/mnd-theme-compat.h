@@ -294,6 +294,57 @@ mnd_widget_get_allocation_rel (GtkWidget *widget, GtkWidget *base,
 #define gtk_widget_queue_draw_area(w, x, y, ww, hh) gtk_widget_queue_draw (w)
 #define gtk_container_set_border_width(c, w) ((void) 0)
 
+/* GTK4 removed the GtkWidget "draw" signal.  GtkDrawingArea is the
+ * only stock widget with a cairo draw hook; bridge legacy
+ * (widget, cairo_t *, data) paint callbacks through
+ * gtk_drawing_area_set_draw_func(). */
+typedef struct
+{
+	GtkWidget *widget;
+	GCallback  callback;
+	gpointer   data;
+} MndDrawHook;
+
+static inline void
+mnd_draw_area_draw (GtkDrawingArea *area,
+		    cairo_t        *cr,
+		    int             width,
+		    int             height,
+		    gpointer        user_data)
+{
+	MndDrawHook *hook = user_data;
+
+	(void) area;
+	(void) width;
+	(void) height;
+
+	((gboolean (*) (GtkWidget *, cairo_t *, gpointer)) hook->callback)
+		(hook->widget, cr, hook->data);
+}
+
+static inline void
+mnd_theme_connect_draw (GtkWidget *widget, GCallback callback, gpointer data)
+{
+	MndDrawHook *hook;
+
+	if (!GTK_IS_DRAWING_AREA (widget))
+	{
+		g_warning_once ("mnd-theme-compat: cannot bridge 'draw' on non-GtkDrawingArea %p",
+				widget);
+		return;
+	}
+
+	hook = g_new0 (MndDrawHook, 1);
+	hook->widget = widget;
+	hook->callback = callback;
+	hook->data = data;
+
+	gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (widget),
+					mnd_draw_area_draw, hook, g_free);
+}
+
+#define g_signal_connect_draw mnd_theme_connect_draw
+
 #endif /* MND_THEME_COMPAT_H */
 
 #define gtk_widget_shape_combine_region(w, r) ((void) 0)

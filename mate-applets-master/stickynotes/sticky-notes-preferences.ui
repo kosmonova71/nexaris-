@@ -28,71 +28,21 @@
   </object>
   <object class="GtkDialog" id="preferences_dialog">
     <property name="can_focus">False</property>
-    <property name="border_width">5</property>
     <property name="title" translatable="yes">Sticky Notes Preferences</property>
     <property name="resizable">False</property>
-    <property name="type_hint">dialog</property>
     <child>
       <placeholder/>
     </child>
-    <child internal-child="vbox">
+    <child internal-child="content_area">
       <object class="GtkBox" id="dialog-box">
         <property name="visible">True</property>
         <property name="can_focus">False</property>
         <property name="orientation">vertical</property>
         <property name="spacing">2</property>
-        <child internal-child="action_area">
-          <object class="GtkButtonBox" id="dialog-action_area">
-            <property name="visible">True</property>
-            <property name="can_focus">False</property>
-            <property name="layout_style">end</property>
-            <child>
-              <object class="GtkButton" id="helpbutton1">
-                <property name="label" translatable="yes">_Help</property>
-                <property name="visible">True</property>
-                <property name="can_focus">True</property>
-                <property name="can_default">True</property>
-                <property name="receives_default">False</property>
-                <property name="image">image_help</property>
-                <property name="use_underline">True</property>
-                <property name="always_show_image">True</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">False</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkButton" id="closebutton1">
-                <property name="label" translatable="yes">_Close</property>
-                <property name="visible">True</property>
-                <property name="can_focus">True</property>
-                <property name="can_default">True</property>
-                <property name="receives_default">False</property>
-                <property name="image">image_close</property>
-                <property name="use_underline">True</property>
-                <property name="always_show_image">True</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">False</property>
-                <property name="position">1</property>
-              </packing>
-            </child>
-          </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-            <property name="pack_type">end</property>
-            <property name="position">0</property>
-          </packing>
-        </child>
         <child>
           <object class="GtkBox" id="vbox1">
             <property name="visible">True</property>
             <property name="can_focus">False</property>
-            <property name="border_width">5</property>
             <property name="orientation">vertical</property>
             <property name="spacing">18</property>
             <child>
@@ -111,17 +61,12 @@
                       <attribute name="weight" value="bold"/>
                     </attributes>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">0</property>
-                  </packing>
-                </child>
+</child>
                 <child>
                   <object class="GtkGrid" id="grid1">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="margin_left">12</property>
+                    <property name="margin-start">12</property>
                     <property name="row_spacing">6</property>
                     <property name="column_spacing">12</property>
                     <child>
@@ -133,11 +78,7 @@
                         <property name="mnemonic-widget">width_spin</property>
                         <property name="xalign">0</property>
                       </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">0</property>
-                      </packing>
-                    </child>
+</child>
                     <child>
                       <object class="GtkLabel" id="height_label">
                         <property name="visible">True</property>
@@ -147,11 +88,7 @@
                         <property name="mnemonic-widget">height_spin</property>
                         <property name="xalign">0</property>
                       </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">1</property>
-                      </packing>
-                    </child>
+</child>
                     <child>
                       <object class="GtkSpinButton" id="width_spin">
                         <property name="visible">True</property>
@@ -162,11 +99,7 @@
                         <property name="climb_rate">1</property>
                         <property name="numeric">True</property>
                       </object>
-                      <packing>
-                        <property name="left_attach">1</property>
-                        <property name="top_attach">0</property>
-                      </packing>
-                    </child>
+</child>
                     <child>
                       <object class="GtkSpinButton" id="height_spin">
                         <property name="visible">True</property>
@@ -177,11 +110,7 @@
                         <property name="climb_rate">1</property>
                         <property name="numeric">True</property>
                       </object>
-                      <packing>
-                        <property name="left_attach">1</property>
-                        <property name="top_attach">1</property>
-                      </packing>
-                    </child>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="sys_color_check">
                         <property name="label" translatable="yes">Use co_lor from the system theme</property>
@@ -190,14 +119,8 @@
                         <property name="receives_default">False</property>
                         <property name="halign">start</property>
                         <property name="use_underline">True</property>
-                        <property name="draw_indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">2</property>
-                        <property name="width">2</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                     <child>
                       <object class="GtkLabel" id="prefs_font_color_label">
                         <property name="visible">True</property>
@@ -207,11 +130,7 @@
                         <property name="mnemonic-widget">prefs_font_color</property>
                         <property name="xalign">0</property>
                       </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">3</property>
-                      </packing>
-                    </child>
+</child>
                     <child>
                       <object class="GtkLabel" id="prefs_color_label">
                         <property name="visible">True</property>
@@ -221,11 +140,7 @@
                         <property name="mnemonic-widget">default_color</property>
                         <property name="xalign">0</property>
                       </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">4</property>
-                      </packing>
-                    </child>
+</child>
                     <child>
                       <object class="GtkColorButton" id="prefs_font_color">
                         <property name="visible">True</property>
@@ -234,11 +149,7 @@
                         <property name="tooltip_text" translatable="yes">Choose a font color to use for all sticky notes</property>
                         <property name="title" translatable="yes">Pick a default font color</property>
                       </object>
-                      <packing>
-                        <property name="left_attach">1</property>
-                        <property name="top_attach">3</property>
-                      </packing>
-                    </child>
+</child>
                     <child>
                       <object class="GtkColorButton" id="default_color">
                         <property name="visible">True</property>
@@ -247,11 +158,7 @@
                         <property name="tooltip_text" translatable="yes">Choose a base color to use for all sticky notes</property>
                         <property name="title" translatable="yes">Pick a default sticky note color</property>
                       </object>
-                      <packing>
-                        <property name="left_attach">1</property>
-                        <property name="top_attach">4</property>
-                      </packing>
-                    </child>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="sys_font_check">
                         <property name="label" translatable="yes">Use fo_nt from the system theme</property>
@@ -260,14 +167,8 @@
                         <property name="receives_default">False</property>
                         <property name="halign">start</property>
                         <property name="use_underline">True</property>
-                        <property name="draw_indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">5</property>
-                        <property name="width">2</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                     <child>
                       <object class="GtkLabel" id="prefs_font_label">
                         <property name="visible">True</property>
@@ -277,39 +178,20 @@
                         <property name="mnemonic-widget">default_font</property>
                         <property name="xalign">0</property>
                       </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">6</property>
-                      </packing>
-                    </child>
+</child>
                     <child>
                       <object class="GtkFontDialogButton" id="default_font">
                         <property name="visible">True</property>
                         <property name="can_focus">True</property>
                         <property name="receives_default">False</property>
                         <property name="tooltip_text" translatable="yes">Choose a font to use for all sticky notes</property>
-                        <property name="font">Sans 12</property>
-                        <property name="title" translatable="yes">Pick a default sticky note font</property>
-                      </object>
-                      <packing>
-                        <property name="left_attach">1</property>
-                        <property name="top_attach">6</property>
-                      </packing>
-                    </child>
+                        <property name="font-desc">Sans 12</property>
+</object>
+</child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">1</property>
-                  </packing>
-                </child>
+</child>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">False</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
+</child>
             <child>
               <object class="GtkBox" id="vbox3">
                 <property name="visible">True</property>
@@ -326,17 +208,12 @@
                       <attribute name="weight" value="bold"/>
                     </attributes>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">0</property>
-                  </packing>
-                </child>
+</child>
                 <child>
                   <object class="GtkGrid" id="grid2">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="margin_left">12</property>
+                    <property name="margin-start">12</property>
                     <property name="row_spacing">6</property>
                     <property name="column_spacing">12</property>
                     <child>
@@ -348,14 +225,8 @@
                         <property name="tooltip_text" translatable="yes">Choose if notes are visible on all workspaces</property>
                         <property name="halign">start</property>
                         <property name="use_underline">True</property>
-                        <property name="draw_indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">0</property>
-                        <property name="width">2</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="force_default_check">
                         <property name="label" translatable="yes">Force _default color and font on notes</property>
@@ -365,14 +236,8 @@
                         <property name="tooltip_text" translatable="yes">Choose if the default style is forced on all notes</property>
                         <property name="halign">start</property>
                         <property name="use_underline">True</property>
-                        <property name="draw_indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">1</property>
-                        <property name="width">2</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="desktop_hide_check">
                         <property name="label" translatable="yes">Hide notes when the des_ktop is clicked on</property>
@@ -382,14 +247,8 @@
                         <property name="tooltip_text" translatable="yes">Choose whether to hide all notes when selecting on the desktop</property>
                         <property name="halign">start</property>
                         <property name="use_underline">True</property>
-                        <property name="draw_indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">2</property>
-                        <property name="width">2</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="fixed_size_check">
                         <property name="label" translatable="yes">Force fixed size notes</property>
@@ -399,35 +258,41 @@
                         <property name="tooltip_text" translatable="yes">Choose whether to restrict notes resizing</property>
                         <property name="halign">start</property>
                         <property name="use_underline">True</property>
-                        <property name="draw_indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">3</property>
-                        <property name="width">2</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">1</property>
-                  </packing>
-                </child>
+</child>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">False</property>
-                <property name="position">1</property>
-              </packing>
-            </child>
+</child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-            <property name="position">1</property>
-          </packing>
-        </child>
+</child>
+        <child>
+          <object class="GtkBox" id="dialog-action_area">
+            <property name="visible">True</property>
+            <property name="can_focus">False</property>
+            <child>
+              <object class="GtkButton" id="helpbutton1">
+                <property name="label" translatable="yes">_Help</property>
+                <property name="visible">True</property>
+                <property name="can_focus">True</property>
+                <property name="receives_default">False</property>
+                <property name="icon-name">help-browser</property>
+                <property name="use_underline">True</property>
+                </object>
+</child>
+            <child>
+              <object class="GtkButton" id="closebutton1">
+                <property name="label" translatable="yes">_Close</property>
+                <property name="visible">True</property>
+                <property name="can_focus">True</property>
+                <property name="receives_default">False</property>
+                <property name="icon-name">window-close</property>
+                <property name="use_underline">True</property>
+                </object>
+</child>
+          </object>
+</child>
+
       </object>
     </child>
     <action-widgets>

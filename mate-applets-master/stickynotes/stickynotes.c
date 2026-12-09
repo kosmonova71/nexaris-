@@ -170,8 +170,9 @@ stickynote_new_aux (GdkScreen *screen,
 
     note->w_menu = GTK_WIDGET (gtk_builder_get_object (builder,
                                                        "stickynote_menu"));
+    gtk_widget_set_parent (note->w_menu, note->w_window);
     note->w_lock_toggle_item =
-        GTK_CHECK_MENU_ITEM (gtk_builder_get_object (builder,
+        GTK_CHECK_BUTTON (gtk_builder_get_object (builder,
                                                      "popup_toggle_lock"));
 
     note->w_properties =
@@ -330,11 +331,11 @@ stickynote_new_aux (GdkScreen *screen,
                       G_CALLBACK (stickynote_delete_cb),
                       note);
 
-    g_signal_connect (gtk_builder_get_object (builder, "popup_create"), "activate",
+    g_signal_connect (gtk_builder_get_object (builder, "popup_create"), "clicked",
                       G_CALLBACK (popup_create_cb),
                       note);
 
-    g_signal_connect (gtk_builder_get_object (builder, "popup_destroy"), "activate",
+    g_signal_connect (gtk_builder_get_object (builder, "popup_destroy"), "clicked",
                       G_CALLBACK (popup_destroy_cb),
                       note);
 
@@ -342,7 +343,7 @@ stickynote_new_aux (GdkScreen *screen,
                       G_CALLBACK (popup_toggle_lock_cb),
                       note);
 
-    g_signal_connect (gtk_builder_get_object (builder, "popup_properties"), "activate",
+    g_signal_connect (gtk_builder_get_object (builder, "popup_properties"), "clicked",
                       G_CALLBACK (popup_properties_cb),
                       note);
 
@@ -725,7 +726,7 @@ stickynote_set_locked (StickyNote *note,
     gtk_image_set_pixel_size (note->img_lock,
                               STICKYNOTES_ICON_SIZE);
 
-    gtk_check_menu_item_set_active (note->w_lock_toggle_item,
+    gtk_toggle_button_set_active (note->w_lock_toggle_item,
                                     locked);
 
     stickynotes_applet_update_menus ();

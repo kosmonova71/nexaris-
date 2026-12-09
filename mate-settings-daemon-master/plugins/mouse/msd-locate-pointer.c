@@ -267,8 +267,10 @@ msd_locate_pointer_data_new (void)
   gtk_widget_set_vexpand (data->drawing, TRUE);
   gtk_window_set_child (data->widget, data->drawing);
 
-  g_signal_connect (data->drawing, "draw",
-		    G_CALLBACK (locate_pointer_draw_cb), data);
+  /* GTK4 removed the "draw" signal; use the drawing area's draw func. */
+  gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (data->drawing),
+                                  (GtkDrawingAreaDrawFunc) locate_pointer_draw_cb,
+                                  data, NULL);
   g_signal_connect (data->widget, "map",
 		    G_CALLBACK (position_locate_pointer_window), data);
 

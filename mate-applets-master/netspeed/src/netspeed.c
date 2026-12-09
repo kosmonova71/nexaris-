@@ -1096,14 +1096,14 @@ settings_cb (GtkAction      *action,
     gtk_widget_show_all (netspeed->preferences);
 }
 
-static gboolean
-da_draw (GtkWidget      *widget,
-         cairo_t        *cr,
-         NetspeedApplet *netspeed)
+static void
+da_draw (GtkDrawingArea *area,
+         cairo_t         *cr,
+         int              width,
+         int              height,
+         NetspeedApplet  *netspeed)
 {
     redraw_graph (netspeed, cr);
-
-    return FALSE;
 }
 
 static void
@@ -1223,8 +1223,9 @@ showinfo_cb (GtkAction      *action,
     /* GTK4: GtkBuilder dropped automatic signal connection. */
     g_signal_connect (netspeed->details, "response",
                       G_CALLBACK (info_response_cb), netspeed);
-    g_signal_connect (netspeed->drawingarea, "draw",
-                      G_CALLBACK (da_draw), netspeed);
+    gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (netspeed->drawingarea),
+                                    (GtkDrawingAreaDrawFunc) da_draw,
+                                    netspeed, NULL);
     g_signal_connect (gtk_builder_get_object (builder, "incolor_sel"), "color-set",
                       G_CALLBACK (incolor_changed_cb), netspeed);
     g_signal_connect (gtk_builder_get_object (builder, "outcolor_sel"), "color-set",

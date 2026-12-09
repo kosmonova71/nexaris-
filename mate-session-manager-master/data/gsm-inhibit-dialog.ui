@@ -14,19 +14,13 @@
         <property name="use_markup">True</property>
         <property name="wrap">True</property>
       </object>
-      <packing>
-        <property name="expand">False</property>
-        <property name="fill">False</property>
-        <property name="position">0</property>
-      </packing>
-    </child>
+</child>
     <child>
       <object class="GtkScrolledWindow" id="scrolledwindow1">
         <property name="visible">True</property>
         <property name="can_focus">True</property>
         <property name="hscrollbar_policy">automatic</property>
         <property name="vscrollbar_policy">automatic</property>
-        <property name="shadow_type">in</property>
         <child>
           <object class="GtkTreeView" id="inhibitors-treeview">
             <property name="visible">True</property>
@@ -37,12 +31,7 @@
           </object>
         </child>
       </object>
-      <packing>
-        <property name="expand">False</property>
-        <property name="fill">False</property>
-        <property name="position">1</property>
-      </packing>
-    </child>
+</child>
     <child>
       <object class="GtkLabel" id="description-label">
         <property name="visible">True</property>
@@ -51,9 +40,6 @@
         <property name="label" translatable="yes">Waiting for the program to finish.  Interrupting the program may cause you to lose work.</property>
         <property name="wrap">True</property>
       </object>
-      <packing>
-        <property name="position">2</property>
-      </packing>
-    </child>
+</child>
   </object>
 </interface>

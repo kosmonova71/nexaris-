@@ -52,7 +52,7 @@ stickynote_show_popup_menu (GtkWidget      *widget,
 gboolean
 stickynote_keypress_cb (GtkWidget      *widget,
                         GdkEventKey    *event,
-                        GtkMenu        *popup_menu);
+                        GtkWidget      *popup_menu);
 
 /* Callbacks for the sticky notes popup menu */
 void
@@ -62,7 +62,7 @@ void
 popup_destroy_cb (GtkWidget  *widget,
                   StickyNote *note);
 void
-popup_toggle_lock_cb (GtkCheckMenuItem *item,
+popup_toggle_lock_cb (GtkToggleButton *item,
                       StickyNote       *note);
 void
 popup_properties_cb (GtkWidget  *widget,

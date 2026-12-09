@@ -267,6 +267,11 @@ find_info_for_id (MateMenuTree  *tree,
 	MateMenuTreeIter *iter;
 	MateMenuTreeItemType type;
 
+	if (tree == NULL)
+	{
+		return NULL;
+	}
+
 	root = matemenu_tree_get_root_directory (tree);
 	if (root == NULL)
 	{
@@ -352,6 +357,11 @@ gs_theme_manager_get_info_list (GSThemeManager *theme_manager)
 
 	g_return_val_if_fail (GS_IS_THEME_MANAGER (theme_manager), NULL);
 
+	if (theme_manager->priv->menu_tree == NULL)
+	{
+		return NULL;
+	}
+
 	root = matemenu_tree_get_root_directory (theme_manager->priv->menu_tree);
 
 	if (root != NULL)
@@ -409,9 +419,12 @@ gs_theme_manager_init (GSThemeManager *theme_manager)
 	theme_manager->priv = gs_theme_manager_get_instance_private (theme_manager);
 
 	theme_manager->priv->menu_tree = get_themes_tree ();
-	g_signal_connect (theme_manager->priv->menu_tree, "changed",
-	                  G_CALLBACK (on_applications_changed),
-	                  NULL);
+	if (theme_manager->priv->menu_tree != NULL)
+	{
+		g_signal_connect (theme_manager->priv->menu_tree, "changed",
+		                  G_CALLBACK (on_applications_changed),
+		                  NULL);
+	}
 }
 
 static void

@@ -799,9 +799,12 @@ libmatekbdui_la-matekbd-keyboard-drawing.lo: matekbd-keyboard-drawing.c \
  /usr/include/gtk-4.0/gtk/gtkwindowgroup.h \
  /usr/include/gtk-4.0/gtk/gtkwindowhandle.h \
  /usr/include/gtk-4.0/gdk/x11/gdkx.h /usr/include/X11/Xlib.h \
- /usr/include/X11/X.h /usr/include/X11/Xfuncproto.h \
- /usr/include/X11/Xosdefs.h /usr/include/X11/Xutil.h \
- /usr/include/X11/keysym.h /usr/include/X11/keysymdef.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/X.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/Xfuncproto.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/Xosdefs.h \
+ /usr/include/X11/Xutil.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/keysym.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/keysymdef.h \
  /usr/include/gtk-4.0/gdk/x11/gdkx11applaunchcontext.h \
  /usr/include/gtk-4.0/gdk/x11/gdkx11device.h \
  /usr/include/gtk-4.0/gdk/x11/gdkx11device-xi2.h \
@@ -817,10 +820,12 @@ libmatekbdui_la-matekbd-keyboard-drawing.lo: matekbd-keyboard-drawing.c \
  /usr/include/gtk-4.0/gdk/x11/gdkx11utils.h \
  /usr/include/gtk-4.0/gdk/x11/gdkx11surface.h \
  /usr/include/gtk-4.0/gdk/x11/gdkx-autocleanups.h \
- /usr/include/X11/XKBlib.h /usr/include/X11/extensions/XKBstr.h \
- /usr/include/X11/extensions/XKB.h /usr/include/X11/extensions/XKBgeom.h \
- /usr/include/memory.h /usr/include/glib-2.0/glib/gi18n-lib.h \
- /usr/include/libintl.h /usr/include/locale.h /usr/include/bits/locale.h \
+ /usr/include/X11/XKBlib.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/extensions/XKBstr.h \
+ /home/shadowyfigure/MATE/local-rpms/usr/include/X11/extensions/XKB.h \
+ /usr/include/X11/extensions/XKBgeom.h /usr/include/memory.h \
+ /usr/include/glib-2.0/glib/gi18n-lib.h /usr/include/libintl.h \
+ /usr/include/locale.h /usr/include/bits/locale.h \
  /usr/include/libxklavier/xklavier.h \
  /usr/include/libxklavier/xkl_engine.h \
  /usr/include/libxklavier/xkl_config_rec.h \
@@ -1734,12 +1739,12 @@ libmatekbdui_la-matekbd-keyboard-drawing.lo: matekbd-keyboard-drawing.c \
 /usr/include/gtk-4.0/gtk/gtkwindowhandle.h:
 /usr/include/gtk-4.0/gdk/x11/gdkx.h:
 /usr/include/X11/Xlib.h:
-/usr/include/X11/X.h:
-/usr/include/X11/Xfuncproto.h:
-/usr/include/X11/Xosdefs.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/X.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/Xfuncproto.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/Xosdefs.h:
 /usr/include/X11/Xutil.h:
-/usr/include/X11/keysym.h:
-/usr/include/X11/keysymdef.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/keysym.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/keysymdef.h:
 /usr/include/gtk-4.0/gdk/x11/gdkx11applaunchcontext.h:
 /usr/include/gtk-4.0/gdk/x11/gdkx11device.h:
 /usr/include/gtk-4.0/gdk/x11/gdkx11device-xi2.h:
@@ -1756,8 +1761,8 @@ libmatekbdui_la-matekbd-keyboard-drawing.lo: matekbd-keyboard-drawing.c \
 /usr/include/gtk-4.0/gdk/x11/gdkx11surface.h:
 /usr/include/gtk-4.0/gdk/x11/gdkx-autocleanups.h:
 /usr/include/X11/XKBlib.h:
-/usr/include/X11/extensions/XKBstr.h:
-/usr/include/X11/extensions/XKB.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/extensions/XKBstr.h:
+/home/shadowyfigure/MATE/local-rpms/usr/include/X11/extensions/XKB.h:
 /usr/include/X11/extensions/XKBgeom.h:
 /usr/include/memory.h:
 /usr/include/glib-2.0/glib/gi18n-lib.h:

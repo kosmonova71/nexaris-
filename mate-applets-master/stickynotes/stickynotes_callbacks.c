@@ -122,8 +122,7 @@ stickynote_show_popup_menu (GtkWidget      *widget,
                             GtkWidget      *popup_menu)
 {
     if (event->type == GDK_BUTTON_PRESS && event->button == 3) {
-        gtk_menu_popup_at_pointer (GTK_MENU (popup_menu),
-                                   (const GdkEvent*) event);
+        gtk_popover_popup (GTK_POPOVER (popup_menu));
     }
 
     return FALSE;
@@ -134,7 +133,7 @@ stickynote_show_popup_menu (GtkWidget      *widget,
 gboolean
 stickynote_keypress_cb (GtkWidget    *widget,
                         GdkEventKey  *event,
-                        GtkMenu      *popup_menu)
+                        GtkWidget    *popup_menu)
 {
     GdkModifierType state = event->state & gtk_accelerator_get_default_mod_mask ();
 
@@ -160,10 +159,7 @@ stickynote_keypress_cb (GtkWidget    *widget,
         if (! focus_widget)
             focus_widget = widget;
 
-        gtk_menu_popup_at_widget (popup_menu, focus_widget,
-                                  GDK_GRAVITY_SOUTH_WEST,
-                                  GDK_GRAVITY_NORTH_WEST,
-                                  (const GdkEvent*) event);
+        gtk_popover_popup (GTK_POPOVER (popup_menu));
         return TRUE;
     }
 
@@ -187,11 +183,11 @@ popup_destroy_cb (GtkWidget  *widget,
 
 /* Popup Menu Callback : Lock/Unlock selected sticky note */
 void
-popup_toggle_lock_cb (GtkCheckMenuItem *item,
+popup_toggle_lock_cb (GtkToggleButton *item,
                       StickyNote       *note)
 {
     stickynote_set_locked (note,
-                           gtk_check_menu_item_get_active (item));
+                           gtk_toggle_button_get_active (item));
 }
 
 /* Popup Menu Callback : Change sticky note properties */

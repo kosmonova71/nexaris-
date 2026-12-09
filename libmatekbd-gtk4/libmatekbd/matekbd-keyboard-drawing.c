@@ -2392,24 +2392,6 @@ xkb_evt_unregister_drawing (MatekbdKeyboardDrawing *drawing)
 	g_mutex_unlock (&xkb_evt_mutex);
 }
 #endif /* GDK_WINDOWING_X11 */
-#endif /* GDK_WINDOWING_X11 */
-
-#ifdef GDK_WINDOWING_WAYLAND
-        if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ())) {
-                /* Wayland: keyboard visuals are X11-only; no Wayland backend yet.
-                 * Disable keyboard drawing and warn the user. */
-                drawing->display = NULL;
-                g_warning
-                    ("libmatekbd: keyboard visuals are X11-only; disabled on Wayland");
-        }
-#endif
-
-#ifndef GDK_WINDOWING_X11
-#ifndef GDK_WINDOWING_WAYLAND
-        /* Fallback: no specific windowing system detected */
-        drawing->display = NULL;
-#endif
-#endif
 
 static void
 matekbd_keyboard_drawing_init (MatekbdKeyboardDrawing * drawing)

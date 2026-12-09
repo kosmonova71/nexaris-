@@ -20,3 +20,12 @@ export XDG_DATA_DIRS="$_STAGE/share:$_STAGE_LOCAL/share:$_RPMS/share:$_TOOLS/sha
 export XDG_CONFIG_DIRS="$_STAGE/etc/xdg:$_STAGE_LOCAL/etc/xdg:$_RPMS/etc/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 export GSETTINGS_SCHEMA_DIR="$_STAGE/share/glib-2.0/schemas:$_STAGE_LOCAL/share/glib-2.0/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
 export GI_TYPELIB_PATH="$_STAGE/lib64/girepository-1.0:$_STAGE/lib/girepository-1.0:$_STAGE_LOCAL/lib64/girepository-1.0:$_STAGE_LOCAL/lib/girepository-1.0:$_RPMS/lib64/girepository-1.0:$_RPMS/lib/girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+# mate-panel's applets dir is a compile-time path (/usr/share/mate-panel/
+# applets); override it so a staged install finds its own applet factories.
+export MATE_PANEL_APPLETS_DIR="$_STAGE/share/mate-panel/applets${MATE_PANEL_APPLETS_DIR:+:$MATE_PANEL_APPLETS_DIR}"
+# Staged python modules (mozo's Mozo package, python-caja, ...) live under
+# <prefix>/lib/pythonX.Y/site-packages which is not on sys.path by default.
+for _pydir in "$_STAGE"/lib/python*/site-packages "$_STAGE_LOCAL"/lib/python*/site-packages "$_RPMS"/lib/python*/site-packages; do
+    [ -d "$_pydir" ] && export PYTHONPATH="$_pydir${PYTHONPATH:+:$PYTHONPATH}"
+done
+unset _pydir

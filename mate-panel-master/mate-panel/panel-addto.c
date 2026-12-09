@@ -1402,6 +1402,7 @@ panel_addto_present (GtkWidget *item,
 	PanelData     *pd;
 	GdkDisplay *display;
 	GdkMonitor *monitor;
+	GListModel *monitors;
 	GdkRectangle monitor_geom;
 	gint height;
 
@@ -1416,8 +1417,17 @@ panel_addto_present (GtkWidget *item,
 				     panel_addto_dialog_quark);
 
 	display = gtk_widget_get_display (GTK_WIDGET (toplevel));
-	monitor = gdk_display_get_monitor_at_surface
-		(display, gtk_native_get_surface (GTK_NATIVE (toplevel)));
+	monitors = gdk_display_get_monitors (display);
+	if (gtk_widget_get_realized (GTK_WIDGET (toplevel)))
+		monitor = gdk_display_get_monitor_at_surface
+			(display, gtk_native_get_surface (GTK_NATIVE (toplevel)));
+	else
+		monitor = NULL;
+	if (!monitor)
+		monitor = g_list_model_get_item (monitors, 0);
+	g_object_unref (monitors);
+	if (!monitor)
+		g_error ("panel_addto_present: no monitor available");
 	gdk_monitor_get_geometry (monitor, &monitor_geom);
 	height = MIN (MAX_ADDTOPANEL_HEIGHT, 3 * (monitor_geom.height / 4));
 

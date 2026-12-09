@@ -14,77 +14,24 @@
   </object>
   <template class="NetspeedPreferences" parent="GtkDialog">
     <property name="can-focus">False</property>
-    <property name="border-width">12</property>
     <property name="title" translatable="yes">MATE Netspeed Preferences</property>
     <property name="destroy-with-parent">True</property>
     <property name="icon-name">mate-netspeed-applet</property>
-    <property name="type-hint">dialog</property>
-    <child internal-child="vbox">
+    <child internal-child="content_area">
       <object class="GtkBox">
         <property name="can-focus">False</property>
         <property name="orientation">vertical</property>
         <property name="spacing">2</property>
-        <child internal-child="action_area">
-          <object class="GtkButtonBox">
-            <property name="can-focus">False</property>
-            <property name="layout-style">end</property>
-            <child>
-              <object class="GtkButton" id="button1">
-                <property name="label" translatable="yes">_Help</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image1</property>
-                <property name="use-underline">True</property>
-                <property name="always-show-image">True</property>
-              </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkButton" id="button2">
-                <property name="label" translatable="yes">_Close</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="can-default">True</property>
-                <property name="has-default">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image2</property>
-                <property name="use-underline">True</property>
-                <property name="always-show-image">True</property>
-              </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">1</property>
-              </packing>
-            </child>
-          </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-            <property name="position">0</property>
-          </packing>
-        </child>
         <child>
           <object class="GtkFrame">
             <property name="visible">True</property>
             <property name="can-focus">False</property>
             <property name="label-xalign">0</property>
-            <property name="shadow-type">none</property>
             <child>
-              <object class="GtkAlignment">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="left-padding">12</property>
-                <child>
-                  <object class="GtkBox">
+              <object class="GtkBox">
+
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="border-width">5</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">6</property>
                     <child>
@@ -101,31 +48,16 @@
                             <property name="use-underline">True</property>
                             <property name="mnemonic-widget">network_device_combo</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
+</child>
                         <child>
                           <object class="GtkComboBoxText" id="network_device_combo">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <signal name="changed" handler="on_network_device_combo_changed" swapped="no"/>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
+</child>
                       </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">0</property>
-                      </packing>
-                    </child>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="show_sum_checkbutton">
                         <property name="label" translatable="yes">Show _sum instead of in &amp; out</property>
@@ -134,14 +66,8 @@
                         <property name="receives-default">False</property>
                         <property name="halign">start</property>
                         <property name="use-underline">True</property>
-                        <property name="draw-indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="show_bits_checkbutton">
                         <property name="label" translatable="yes">Show _bits instead of bytes</property>
@@ -150,14 +76,8 @@
                         <property name="receives-default">False</property>
                         <property name="halign">start</property>
                         <property name="use-underline">True</property>
-                        <property name="draw-indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">2</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="change_icon_checkbutton">
                         <property name="label" translatable="yes">_Change icon according to the selected device</property>
@@ -166,14 +86,8 @@
                         <property name="receives-default">False</property>
                         <property name="halign">start</property>
                         <property name="use-underline">True</property>
-                        <property name="draw-indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">3</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="show_icon_checkbutton">
                         <property name="label" translatable="yes">Show _icon</property>
@@ -182,14 +96,8 @@
                         <property name="receives-default">False</property>
                         <property name="halign">start</property>
                         <property name="use-underline">True</property>
-                        <property name="draw-indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">4</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="show_quality_icon_checkbutton">
                         <property name="label" translatable="yes">Show signal _quality icon for wireless devices</property>
@@ -198,14 +106,8 @@
                         <property name="receives-default">False</property>
                         <property name="halign">start</property>
                         <property name="use-underline">True</property>
-                        <property name="draw-indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">5</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                     <child>
                       <object class="GtkCheckButton" id="show_all_addresses_checkbutton">
                         <property name="label" translatable="yes">Show all _IP addresses on tooltip</property>
@@ -214,17 +116,9 @@
                         <property name="receives-default">False</property>
                         <property name="halign">start</property>
                         <property name="use-underline">True</property>
-                        <property name="draw-indicator">True</property>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">6</property>
-                      </packing>
-                    </child>
+                        </object>
+</child>
                   </object>
-                </child>
-              </object>
             </child>
             <child type="label">
               <object class="GtkLabel">
@@ -238,12 +132,33 @@
               </object>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">1</property>
-          </packing>
-        </child>
+</child>
+        <child>
+          <object class="GtkBox">
+            <property name="can-focus">False</property>
+            <child>
+              <object class="GtkButton" id="button1">
+                <property name="label" translatable="yes">_Help</property>
+                <property name="visible">True</property>
+                <property name="can-focus">True</property>
+                <property name="receives-default">True</property>
+                <property name="icon-name">help-browser</property>
+                <property name="use-underline">True</property>
+                </object>
+</child>
+            <child>
+              <object class="GtkButton" id="button2">
+                <property name="label" translatable="yes">_Close</property>
+                <property name="visible">True</property>
+                <property name="can-focus">True</property>
+                <property name="receives-default">True</property>
+                <property name="icon-name">window-close</property>
+                <property name="use-underline">True</property>
+                </object>
+</child>
+          </object>
+</child>
+
       </object>
     </child>
     <action-widgets>

@@ -340,7 +340,7 @@ GtkWindow* create_notification(UrlClickedCb url_clicked)
 		gtk_overlay_set_child (GTK_OVERLAY (overlay), main_vbox);
 		gtk_overlay_add_overlay (GTK_OVERLAY (overlay), draw_area);
 		gtk_window_set_child (GTK_WINDOW (win), overlay);
-		g_signal_connect (G_OBJECT (draw_area), "draw", G_CALLBACK (on_draw), windata);
+		mnd_theme_connect_draw (draw_area, G_CALLBACK (on_draw), windata);
 	}
 	gtk_widget_set_margin_start (main_vbox, 12); gtk_widget_set_margin_end (main_vbox, 12); gtk_widget_set_margin_top (main_vbox, 12); gtk_widget_set_margin_bottom (main_vbox, 12);
 
@@ -740,7 +740,7 @@ static void create_pie_countdown(WindowData* windata)
 
 	gtk_box_pack_end (GTK_BOX (windata->actions_box), windata->pie_countdown, FALSE, TRUE, 0);
 	gtk_widget_set_size_request(windata->pie_countdown, PIE_WIDTH, PIE_HEIGHT);
-	g_signal_connect(G_OBJECT(windata->pie_countdown), "draw", G_CALLBACK(on_countdown_draw), windata);
+	mnd_theme_connect_draw (windata->pie_countdown, G_CALLBACK (on_countdown_draw), windata);
 }
 
 static void on_action_clicked(GtkWidget *w, ActionInvokedCb action_cb)

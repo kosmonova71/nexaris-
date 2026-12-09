@@ -396,9 +396,11 @@ panel_multimonitor_reinit_idle (gpointer data)
 }
 
 static void
-panel_multimonitor_handle_monitor_changed (GdkDisplay *display,
-					   GdkMonitor *monitor,
-					   gpointer    user_data)
+panel_multimonitor_handle_monitors_changed (GListModel *model,
+					    guint       position,
+					    guint       removed,
+					    guint       added,
+					    gpointer    user_data)
 {
 	if (reinit_id)
 		return;
@@ -468,11 +470,13 @@ panel_multimonitor_init (void)
 #endif /* HAVE_RANDR */
 #endif /* HAVE_X11 */
 
-	g_signal_handlers_disconnect_by_func (display, panel_multimonitor_handle_monitor_changed, NULL);
-	g_signal_connect (display, "monitor-added",
-			  G_CALLBACK (panel_multimonitor_handle_monitor_changed), NULL);
-	g_signal_connect (display, "monitor-removed",
-			  G_CALLBACK (panel_multimonitor_handle_monitor_changed), NULL);
+	/* GTK4: GdkDisplay has no monitor-added/monitor-removed signals; the
+	 * monitor list is a GListModel that emits items-changed instead.
+	 */
+	g_signal_handlers_disconnect_by_func (gdk_display_get_monitors (display),
+					      panel_multimonitor_handle_monitors_changed, NULL);
+	g_signal_connect (gdk_display_get_monitors (display), "items-changed",
+			  G_CALLBACK (panel_multimonitor_handle_monitors_changed), NULL);
 
 	{
 		GListModel *monitors = gdk_display_get_monitors (display);

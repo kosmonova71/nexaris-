@@ -49,6 +49,38 @@ libwnck-gtk4/
 mate-control-center-master/
 **/mate-submodules/
 
+# libmatekbd-gtk4 autotools build artifacts (in-tree)
+libmatekbd-gtk4/Makefile
+libmatekbd-gtk4/Makefile.in
+libmatekbd-gtk4/configure
+libmatekbd-gtk4/config.h
+libmatekbd-gtk4/config.h.in
+libmatekbd-gtk4/config.log
+libmatekbd-gtk4/config.status
+libmatekbd-gtk4/libtool
+libmatekbd-gtk4/stamp-h1
+libmatekbd-gtk4/aclocal.m4
+libmatekbd-gtk4/autom4te.cache/
+libmatekbd-gtk4/ltmain.sh
+libmatekbd-gtk4/libmatekbd.pc
+libmatekbd-gtk4/libmatekbdui.pc
+libmatekbd-gtk4/depcomp
+libmatekbd-gtk4/install-sh
+libmatekbd-gtk4/missing
+libmatekbd-gtk4/compile
+libmatekbd-gtk4/config.guess
+libmatekbd-gtk4/config.sub
+libmatekbd-gtk4/libmatekbd/Makefile
+libmatekbd-gtk4/libmatekbd/Makefile.in
+libmatekbd-gtk4/libmatekbd/*.o
+libmatekbd-gtk4/libmatekbd/*.lo
+libmatekbd-gtk4/libmatekbd/*.la
+libmatekbd-gtk4/libmatekbd/.deps/
+libmatekbd-gtk4/libmatekbd/.libs/
+libmatekbd-gtk4/po/Makefile
+libmatekbd-gtk4/po/Makefile.in
+libmatekbd-gtk4/test/Makefile
+
 # Editor / OS noise
 .vscode/
 *.swp

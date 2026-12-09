@@ -492,6 +492,14 @@ static void on_monitors_changed(GdkDisplay* display, GdkMonitor* monitor, Notify
 	}
 }
 
+/* GTK4: GdkDisplay has no monitor-added/monitor-removed signals; the
+ * monitor list is a GListModel emitting items-changed instead.
+ */
+static void on_monitors_list_changed(GListModel *model, guint position, guint removed, guint added, NotifyDaemon* daemon)
+{
+	on_monitors_changed(gdk_display_get_default(), NULL, daemon);
+}
+
 static void create_stacks_for_display(NotifyDaemon* daemon, GdkDisplay *display)
 {
 	NotifyScreen* nscreen;
@@ -537,8 +545,8 @@ static void create_screen(NotifyDaemon* daemon)
 
 	display = gdk_display_get_default();
 
-	g_signal_connect(display, "monitor-added", G_CALLBACK(on_monitors_changed), daemon);
-	g_signal_connect(display, "monitor-removed", G_CALLBACK(on_monitors_changed), daemon);
+	g_signal_connect(gdk_display_get_monitors(display), "items-changed",
+				 G_CALLBACK(on_monitors_list_changed), daemon);
 
 	daemon->screen = g_new0(NotifyScreen, 1);
 
@@ -641,8 +649,8 @@ static void destroy_screen(NotifyDaemon* daemon)
 
 	display = gdk_display_get_default();
 
-	g_signal_handlers_disconnect_by_func (display,
-										  G_CALLBACK (on_monitors_changed),
+	g_signal_handlers_disconnect_by_func (gdk_display_get_monitors (display),
+										  G_CALLBACK (on_monitors_list_changed),
 										  daemon);
 
 #ifdef HAVE_X11

@@ -4769,74 +4769,71 @@ mssc_compat_connect_popup_menu_dash (gpointer     widget,
     return mssc_compat_connect_popup_menu (widget, callback, data);
 }
 
-/* ---- draw -> snapshot + append_cairo (GtkDrawingArea et al.) ---- */
+/* ---- draw -> GtkDrawingArea draw func ---------------------------------
+ * GTK4 removed the GtkWidget "draw" signal entirely ("snapshot" is a
+ * vfunc, not a signal).  GtkDrawingArea is the only stock widget with a
+ * cairo draw hook, so bridge legacy (widget, cairo_t *, data) paint
+ * callbacks through gtk_drawing_area_set_draw_func(). */
 
 typedef struct
 {
     GtkWidget *widget;
     GCallback  callback;
     gpointer   data;
-} CajaCompatDrawHook;
+} MsscCompatDrawHook;
 
 static inline void
-mssc_compat_draw_hook_free (gpointer  data,
-                            GClosure *closure)
+mssc_compat_draw_area_draw (GtkDrawingArea *area,
+                           cairo_t        *cr,
+                           int             width,
+                           int             height,
+                           gpointer        user_data)
 {
-    (void) closure;
-    g_free (data);
-}
+    MsscCompatDrawHook *hook = user_data;
 
-static inline void
-mssc_compat_draw_snapshot_cb (gpointer     widget,
-                              GtkSnapshot *snapshot,
-                              gpointer     user_data)
-{
-    /* GTK4: gtk_snapshot_append_cairo() returns a cairo_t the caller
-     * draws into (transfer full). */
-    CajaCompatDrawHook *hook = user_data;
-    graphene_rect_t bounds;
-    cairo_t *cr;
+    (void) area;
+    (void) width;
+    (void) height;
 
-    bounds.origin.x = 0;
-    bounds.origin.y = 0;
-    bounds.size.width = gtk_widget_get_width (widget);
-    bounds.size.height = gtk_widget_get_height (widget);
-
-    cr = gtk_snapshot_append_cairo (snapshot, &bounds);
-    if (cr == NULL)
-        return;
-
-    ((void (*) (GtkWidget *, cairo_t *, gpointer))
-        hook->callback) (hook->widget, cr, hook->data);
-
-    cairo_destroy (cr);
+    ((gboolean (*) (GtkWidget *, cairo_t *, gpointer)) hook->callback)
+        (hook->widget, cr, hook->data);
 }
 
 static inline gulong
 mssc_compat_connect_draw (gpointer     widget,
-                          GCallback    callback,
-                          gpointer     data)
+                      GCallback    callback,
+                      gpointer     data)
 {
-    /* GTK4: the GtkWidget "draw" signal was replaced by "snapshot",
-     * which hands out a GtkSnapshot instead of a cairo_t.  Bridge it
-     * with gtk_snapshot_append_cairo so legacy (widget, cairo_t *,
-     * data) paint callbacks keep working. */
-    CajaCompatDrawHook *hook = g_new0 (CajaCompatDrawHook, 1);
+    if (GTK_IS_DRAWING_AREA (widget))
+    {
+        MsscCompatDrawHook *hook = g_new0 (MsscCompatDrawHook, 1);
 
-    hook->widget = (GtkWidget *) widget;
-    hook->callback = callback;
-    hook->data = data;
+        hook->widget = (GtkWidget *) widget;
+        hook->callback = callback;
+        hook->data = data;
 
-    return g_signal_connect_data (widget, "snapshot",
-                                  G_CALLBACK (mssc_compat_draw_snapshot_cb),
-                                  hook, (GClosureNotify) mssc_compat_draw_hook_free,
-                                  0);
+        gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (widget),
+                                        mssc_compat_draw_area_draw,
+                                        hook, g_free);
+        return 1;
+    }
+
+    {
+        static GHashTable *warned;
+
+        if (warned == NULL)
+            warned = g_hash_table_new (g_str_hash, g_str_equal);
+        if (g_hash_table_add (warned, widget))
+            g_warning ("mssc-gtk4-compat: cannot bridge 'draw' callback on "
+                       "non-GtkDrawingArea widget %p", widget);
+    }
+    return 0;
 }
 
 static inline gulong
 mssc_compat_connect_draw_dash (gpointer     widget,
-                               GCallback    callback,
-                               gpointer     data)
+                           GCallback    callback,
+                           gpointer     data)
 {
     return mssc_compat_connect_draw (widget, callback, data);
 }

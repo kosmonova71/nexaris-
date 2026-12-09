@@ -21,42 +21,13 @@
   </object>
   <object class="GtkDialog" id="preferences_dialog">
     <property name="can_focus">False</property>
-    <property name="border_width">12</property>
     <property name="title" translatable="yes">Command Applet Preferences</property>
     <property name="icon_name">utilities-terminal</property>
-    <property name="type_hint">dialog</property>
-    <child internal-child="vbox">
+    <child internal-child="content_area">
       <object class="GtkBox">
         <property name="can_focus">False</property>
         <property name="orientation">vertical</property>
         <property name="spacing">2</property>
-        <child internal-child="action_area">
-          <object class="GtkButtonBox">
-            <property name="can_focus">False</property>
-            <property name="layout_style">end</property>
-            <child>
-              <object class="GtkButton" id="button1">
-                <property name="label" translatable="yes">_Close</property>
-                <property name="visible">True</property>
-                <property name="can_focus">True</property>
-                <property name="receives_default">True</property>
-                <property name="image">image1</property>
-                <property name="use_underline">True</property>
-                <property name="always_show_image">True</property>
-              </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
-          </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-            <property name="position">0</property>
-          </packing>
-        </child>
         <child>
           <object class="GtkBox">
             <property name="visible">True</property>
@@ -78,11 +49,7 @@
                     <property name="use_underline">True</property>
                     <property name="mnemonic_widget">command_entry</property>
                   </object>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="top_attach">0</property>
-                  </packing>
-                </child>
+</child>
                 <child>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
@@ -92,11 +59,7 @@
                     <property name="use_underline">True</property>
                     <property name="mnemonic_widget">interval_spinbutton</property>
                   </object>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="top_attach">1</property>
-                  </packing>
-                </child>
+</child>
                 <child>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
@@ -106,56 +69,32 @@
                     <property name="use_underline">True</property>
                     <property name="mnemonic_widget">width_spinbutton</property>
                   </object>
-                  <packing>
-                    <property name="left_attach">0</property>
-                    <property name="top_attach">2</property>
-                  </packing>
-                </child>
+</child>
                 <child>
                   <object class="GtkEntry" id="command_entry">
                     <property name="visible">True</property>
                     <property name="can_focus">True</property>
                     <property name="hexpand">True</property>
-                    <signal name="focus-out-event" handler="on_command_entry_focus_out_event" swapped="no"/>
                   </object>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="top_attach">0</property>
-                  </packing>
-                </child>
+</child>
                 <child>
                   <object class="GtkSpinButton" id="interval_spinbutton">
                     <property name="visible">True</property>
                     <property name="can_focus">True</property>
                     <property name="hexpand">True</property>
                     <property name="adjustment">interval_adjustment</property>
-                    <signal name="value-changed" handler="on_interval_spinbutton_value_changed" swapped="no"/>
                   </object>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="top_attach">1</property>
-                  </packing>
-                </child>
+</child>
                 <child>
                   <object class="GtkSpinButton" id="width_spinbutton">
                     <property name="visible">True</property>
                     <property name="can_focus">True</property>
                     <property name="hexpand">True</property>
                     <property name="adjustment">width_adjustment</property>
-                    <signal name="value-changed" handler="on_width_spinbutton_value_changed" swapped="no"/>
                   </object>
-                  <packing>
-                    <property name="left_attach">1</property>
-                    <property name="top_attach">2</property>
-                  </packing>
-                </child>
+</child>
               </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
+</child>
             <child>
               <object class="GtkCheckButton" id="show_icon_check">
                 <property name="label" translatable="yes">_Show icon</property>
@@ -164,21 +103,26 @@
                 <property name="receives_default">False</property>
                 <property name="halign">start</property>
                 <property name="use_underline">True</property>
-                <property name="draw_indicator">True</property>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="position">1</property>
-              </packing>
-            </child>
+                </object>
+</child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">1</property>
-          </packing>
-        </child>
+</child>
+        <child>
+          <object class="GtkBox">
+            <property name="can_focus">False</property>
+            <child>
+              <object class="GtkButton" id="button1">
+                <property name="label" translatable="yes">_Close</property>
+                <property name="visible">True</property>
+                <property name="can_focus">True</property>
+                <property name="receives_default">True</property>
+                <property name="icon-name">window-close</property>
+                <property name="use_underline">True</property>
+                </object>
+</child>
+          </object>
+</child>
+
       </object>
     </child>
     <action-widgets>
