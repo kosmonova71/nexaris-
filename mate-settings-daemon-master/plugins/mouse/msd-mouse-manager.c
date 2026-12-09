@@ -49,8 +49,8 @@
 
 #include "mate-settings-profile.h"
 #include "msd-mouse-manager.h"
+#include "msd-mouse-wayfire.h"
 #include "msd-input-helper.h"
-#include "../common/msd-wayfire-ipc.h"
 
 /* Keys with same names for both touchpad and mouse */
 #define KEY_LEFT_HANDED                  "left-handed"          /*  a boolean for mouse, an enum for touchpad */
@@ -143,32 +143,6 @@ display_is_x11 (void)
 #else
         return FALSE;
 #endif /* GDK_WINDOWING_X11 */
-}
-
-/* MATE accel values are in the range 1.0-10.0 (-1 = system default);
- * map them to libinput/Wayfire accel speed in [-1, 1] the same way
- * set_motion_libinput() does for the X11 "libinput Accel Speed"
- * property. */
-static gfloat
-mate_accel_to_wayfire (gdouble motion_acceleration)
-{
-        if (motion_acceleration == -1.0)
-                return 0.0f;
-        return (gfloat) ((motion_acceleration - 1.0) * 2.0 / 9.0 - 1);
-}
-
-static const gchar *
-accel_profile_to_wayfire (gint profile)
-{
-        switch (profile) {
-        case ACCEL_PROFILE_ADAPTIVE:
-                return "adaptive";
-        case ACCEL_PROFILE_FLAT:
-                return "flat";
-        case ACCEL_PROFILE_DEFAULT:
-        default:
-                return "default";
-        }
 }
 
 static void
@@ -1833,94 +1807,6 @@ set_mousetweaks_daemon (MsdMouseManager *manager,
 }
 #endif  /* set_mousetweaks_daemon */
 
-/* Wayland: pointer acceleration, button orientation, tap/scroll
- * behaviour and natural scrolling are owned by the compositor.
- * Push the MATE GSettings values to Wayfire over its JSON IPC.
- * Options that have no Wayfire equivalent (locate-pointer,
- * tap-button-*, touchpad-enabled, cursor-theme, double-click,
- * drag-threshold, motion-threshold) are skipped. */
-static void
-apply_wayfire_mouse_settings (MsdMouseManager *manager)
-{
-        GSettings *mouse     = manager->priv->settings_mouse;
-        GSettings *touchpad  = manager->priv->settings_touchpad;
-        GString   *opts      = g_string_new ("{");
-        gboolean   mouse_lh, tp_lh;
-        gint       tp_handedness, tp_two_fg, tp_three_fg;
-        gint       tp_v_edge, tp_h_edge, tp_v_2fg, tp_h_2fg;
-        const char *scroll_method, *click_method;
-
-        if (mouse == NULL || touchpad == NULL)
-                return;
-
-        /* Button orientation: Wayfire has a single left_handed_mode
-         * applied to every libinput device.  Combine the mouse boolean
-         * with the touchpad enum (left forces on, right forces the
-         * shared value, mouse follows the mouse setting). */
-        mouse_lh = g_settings_get_boolean (mouse, KEY_LEFT_HANDED);
-        tp_handedness = g_settings_get_enum (touchpad, KEY_LEFT_HANDED);
-        tp_lh = (tp_handedness == TOUCHPAD_HANDEDNESS_LEFT) ||
-                (tp_handedness == TOUCHPAD_HANDEDNESS_MOUSE && mouse_lh);
-
-        g_string_append_printf (opts, "\"input/left_handed_mode\":\"%s\",",
-                                (mouse_lh || tp_lh) ? "true" : "false");
-        g_string_append_printf (opts, "\"input/middle_emulation\":\"%s\",",
-                                g_settings_get_boolean (mouse, KEY_MIDDLE_BUTTON_EMULATION) ? "true" : "false");
-        g_string_append_printf (opts, "\"input/mouse_natural_scroll\":\"%s\",",
-                                g_settings_get_boolean (mouse, KEY_MOUSE_NATURAL_SCROLL) ? "true" : "false");
-        g_string_append_printf (opts, "\"input/natural_scroll\":\"%s\",",
-                                g_settings_get_boolean (touchpad, KEY_TOUCHPAD_NATURAL_SCROLL) ? "true" : "false");
-
-        g_string_append_printf (opts, "\"input/mouse_cursor_speed\":\"%.3f\",",
-                                mate_accel_to_wayfire (g_settings_get_double (mouse, KEY_MOTION_ACCELERATION)));
-        g_string_append_printf (opts, "\"input/touchpad_cursor_speed\":\"%.3f\",",
-                                mate_accel_to_wayfire (g_settings_get_double (touchpad, KEY_MOTION_ACCELERATION)));
-        g_string_append_printf (opts, "\"input/mouse_accel_profile\":\"%s\",",
-                                accel_profile_to_wayfire (g_settings_get_enum (mouse, KEY_ACCEL_PROFILE)));
-        g_string_append_printf (opts, "\"input/touchpad_accel_profile\":\"%s\",",
-                                accel_profile_to_wayfire (g_settings_get_enum (touchpad, KEY_ACCEL_PROFILE)));
-
-        g_string_append_printf (opts, "\"input/disable_touchpad_while_typing\":\"%s\",",
-                                g_settings_get_boolean (touchpad, KEY_TOUCHPAD_DISABLE_W_TYPING) ? "true" : "false");
-        g_string_append_printf (opts, "\"input/tap_to_click\":\"%s\",",
-                                g_settings_get_boolean (touchpad, KEY_TOUCHPAD_TAP_TO_CLICK) ? "true" : "false");
-        g_string_append_printf (opts, "\"input/cursor_size\":\"%d\",",
-                                g_settings_get_int (mouse, "cursor-size"));
-
-        /* Wayfire exposes a single scroll method per touchpad:
-         * two-finger beats edge (matching the X11 libinput logic). */
-        tp_v_2fg = g_settings_get_boolean (touchpad, KEY_VERT_TWO_FINGER_SCROLL);
-        tp_h_2fg = g_settings_get_boolean (touchpad, KEY_HORIZ_TWO_FINGER_SCROLL);
-        tp_v_edge = g_settings_get_boolean (touchpad, KEY_VERT_EDGE_SCROLL);
-        tp_h_edge = g_settings_get_boolean (touchpad, KEY_HORIZ_EDGE_SCROLL);
-
-        if (tp_v_2fg || tp_h_2fg)
-                scroll_method = "two-finger";
-        else if (tp_v_edge || tp_h_edge)
-                scroll_method = "edge";
-        else
-                scroll_method = "none";
-
-        g_string_append_printf (opts, "\"input/scroll_method\":\"%s\",",
-                                scroll_method);
-
-        /* MATE maps finger counts to buttons; Wayfire only toggles
-         * libinput's clickfinger method, so any enabled finger-click
-         * emulation maps to clickfinger. */
-        tp_two_fg   = g_settings_get_int (touchpad, KEY_TOUCHPAD_TWO_FINGER_CLICK);
-        tp_three_fg = g_settings_get_int (touchpad, KEY_TOUCHPAD_THREE_FINGER_CLICK);
-        click_method = (tp_two_fg > 0 || tp_three_fg > 0) ? "clickfinger" : "default";
-
-        g_string_append_printf (opts, "\"input/click_method\":\"%s\"",
-                                click_method);
-        g_string_append_c (opts, '}');
-
-        if (!msd_wayfire_set_config_options (opts->str))
-                g_debug ("mouse: failed to push settings to wayfire IPC");
-
-        g_string_free (opts, TRUE);
-}
-
 static void
 set_mouse_settings (MsdMouseManager *manager)
 {
@@ -1948,7 +1834,8 @@ mouse_callback (GSettings          *settings,
                 MsdMouseManager    *manager)
 {
         if (!display_is_x11 ()) {
-                apply_wayfire_mouse_settings (manager);
+                msd_mouse_wayfire_apply_settings (manager->priv->settings_mouse,
+                                                  manager->priv->settings_touchpad);
                 return;
         }
 
@@ -1987,7 +1874,8 @@ touchpad_callback (GSettings          *settings,
                    MsdMouseManager    *manager)
 {
         if (!display_is_x11 ()) {
-                apply_wayfire_mouse_settings (manager);
+                msd_mouse_wayfire_apply_settings (manager->priv->settings_mouse,
+                                                  manager->priv->settings_touchpad);
                 return;
         }
 
@@ -2052,7 +1940,8 @@ msd_mouse_manager_idle_cb (MsdMouseManager *manager)
                 /* Wayland: push all settings to the compositor once;
                  * subsequent changes arrive via the GSettings
                  * callbacks below. */
-                apply_wayfire_mouse_settings (manager);
+                msd_mouse_wayfire_apply_settings (manager->priv->settings_mouse,
+                                                  manager->priv->settings_touchpad);
         }
 
 #if 0   /* FIXME need to fork (?) mousetweaks for this to work */

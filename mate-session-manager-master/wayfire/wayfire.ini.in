@@ -109,8 +109,11 @@ always_binding_launcher =
 release_binding_launcher =
 repeatable_binding_launcher =
 
-# Lock the screen (mate-screensaver is not part of this build; this
-# binding only works if mate-screensaver-command is installed separately)
+# Lock the screen. mate-screensaver-command talks to the mate-screensaver
+# daemon (autostarted by mate-session), which engages the
+# mate-screensaver-lock client through ext-session-lock-v1; locking only
+# works on compositors that implement that protocol (wayfire's
+# session-lock plugin does).
 binding_lock = <super> KEY_L
 command_lock = mate-screensaver-command --lock
 always_binding_lock =
@@ -126,8 +129,8 @@ release_binding_logout =
 repeatable_binding_logout =
 
 # Take a screenshot (mate-screenshot is not part of this build; grim is
-# the vendored wlroots screenshot tool under local-rpms/, so this only
-# works when that directory is on PATH, e.g. via mate-env.sh)
+# the wlroots screenshot tool — install the 'grim' package for this
+# binding to work)
 binding_screenshot = KEY_PRINT
 command_screenshot = grim /tmp/mate-screenshot.png
 always_binding_screenshot =

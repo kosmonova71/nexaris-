@@ -1,0 +1,103 @@
+# GTK4 Porting Template for caja-extensions Modules
+
+## Porting Pattern (from mate-panel successful GTK4 port)
+
+### 1. meson.build Dependency Change
+
+**Before (GTK3):**
+```meson
+gtk_dep = dependency('gtk+-3.0', version: '>= 3.22.0')
+```
+
+**After (GTK4):**
+```meson
+# GTK4 is the only supported GTK version
+gtk_dep = dependency('gtk4', version: '>= 4.0.0')
+```
+
+### 2. meson_options.txt Configuration
+
+**Pattern from mate-panel (lines 55-59):**
+```meson
+option('enable-deprecation-flags', type: 'boolean', value: false, description: 'use *_DISABLE_DEPRECATED flags')
+option('enable-eds', type: 'feature', value: 'auto', description: 'Enable Evolution Data Server calendar integration')
+option('enable-x11', type: 'feature', value: 'auto', description: 'Explicitly enable or disable X11 support')
+option('enable-wayland', type: 'feature', value: 'auto', description: 'Explicitly enable or disable Wayland support')
+option('in-process-applets', type: 'array', value: ['none'], description: 'list of applets to compile in-process')
+option('introspection', type: 'feature', value: 'auto', description: 'Enable introspection for this build')
+option('gtk-doc', type: 'feature', value: 'auto', description: 'use gtk-doc to build documentation')
+option('help', type: 'feature', value: 'auto', description: 'build the user help documentation')
+option('enable-debug', type: 'feature', value: 'disabled', description: 'turn on debugging')
+option('compile-warnings', type: 'combo', value: 'yes', choices: ['no', 'minimum', 'yes', 'maximum', 'error'], description: 'Turn on compiler warnings')
+```
+
+### 3. Source Code API Porting Patterns (from mate-panel: 110+ sites)
+
+**Deprecation cleanup complete** (2026-11-29): full rebuild produces zero warnings.
+
+**API Change Patterns:**
+
+a) `gtk_widget_show()`/`gtk_widget_hide()` → `gtk_widget_set_visible()`
+   - Across mate-panel + clock applet (110 sites; exists in GTK 3.24 too, so dual-stack safe)
+   - Signal-callback uses got small wrappers
+
+b) `gtk_show_uri()`/`gtk_show_uri_full()` → `g_app_info_launch_default_for_uri()`
+   - This also revives the previously dead error-dialog paths (old calls passed `NULL` for `GError **`)
+
+c) `gtk_css_provider_load_from_data()` → `gtk_css_provider_load_from_string()`
+
+d) `GtkTreeView`/`GtkListStore`/`GtkTreeModelFilter` → `GtkListView` + `GListStore` + `GtkFilterListModel`/`GtkCustomFilter` + `GtkSignalListItemFactory` rows
+   - Done for clock cities list, run-dialog program list, add-to-panel app/application lists
+
+e) `GtkComboBox`/`GtkComboBoxText` → `GtkDropDown` + `GListStore`
+   - Done for clock prefs, properties dialog, ditem editor
+   - And a `GtkEntry` + history `GtkPopover`/`GtkListView` for the run dialog
+
+f) `GtkEntryCompletion` (fully removed from GTK4) → small inline completer driven by existing list
+   - In panel-run-dialog.c driven by the existing `completion_items` list
+
+g) `GtkFileChooserNative`/`GtkFileChooser` → `GtkFileDialog` async
+   - Done for ditem editor, properties dialog, run dialog
+
+h) `GtkMessageDialog`/`GtkDialog` → `PanelDialog`/`PanelMessageDialog` helpers
+   - In libpanel-util (core) and new `mate_panel_dialog_*` helpers in libmate-panel-applet
+   - Applets: fish, wncklet, clock
+
+i) `GtkCellRenderer*` columns → custom list-item factory rows
+   - Accel column rendered via `gtk_accelerator_get_label()`
+
+j) `gdk_x11_*` → wrapped in `libmate-panel-applet/mate-panel-compat.h`
+   - (`panel_*` wrappers, deprecation warnings suppressed locally)
+
+k) Hierarchical add-to-panel tree flattened to a single-level list
+   - With depth indentation (expand/collapse UI dropped; all add/drag/search behavior preserved)
+
+### 4. Build and Verify
+
+**Expected outcome after porting all 11 modules to GTK4:**
+- Each module will build and link against GTK4
+- Zero deprecation warnings with `-Denable-deprecation-flags=true`
+- Runtime compatibility on Wayland (via xfw-lite shim) or X11
+
+**Build commands per module:**
+```bash
+meson setup builddir_gtk4 --prefix=/usr -Denable-deprecation-flags=true
+meson compile -C builddir_gtk4
+meson test -C builddir_gtk4
+```
+
+### 5. Expected Outcome
+
+After porting all 11 caja-extensions modules to GTK4:
+- caja-extensions will build and link against GTK4
+- Zero critical runtime errors
+- Modules will work in both GTK3 and GTK4 dual-stack environments
+- libAdapta theming support enabled for GTK4 compatibility on non-GNOME desktops
+
+### 6. Key Success Factors (from 5-phase migration plan)
+
+1. **libAdapta theming support** - Enabled across all GTK4 components, essential for compatibility on non-GNOME desktops
+2. **Optional dependencies** - dconf, iso-codes, gobject-introspection, mate-desktop all made optional with graceful fallbacks
+3. **Incremental migration** - Port component by component, not all-at-once (following the 5-phase roadmap)
+4. **Codebase analysis first** - Search of 1194 files identified what needed changing vs what was already GTK4-compatible
+5. **Monitor developer availability** - The current core team is small, so pacing is important

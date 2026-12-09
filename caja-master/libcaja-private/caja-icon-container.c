@@ -6276,7 +6276,6 @@ caja_icon_container_class_init (CajaIconContainerClass *class)
 {
     GtkWidgetClass *widget_class;
     EelCanvasClass *canvas_class;
-    GtkBindingSet *binding_set;
 
     G_OBJECT_CLASS (class)->constructor = caja_icon_container_constructor;
     G_OBJECT_CLASS (class)->finalize = finalize;
@@ -6634,10 +6633,9 @@ caja_icon_container_class_init (CajaIconContainerClass *class)
     /* GtkWidget class.  */
 
     widget_class = GTK_WIDGET_CLASS (class);
-    /* GTK4: event vfuncs (button_press_event etc.) were replaced by
-     * GtkEventController* widgets and must be wired up by hand; the
-     * GTK3 handlers above are kept for reference but unassigned.
-     * TODO: port event handling to GtkEventController API. */
+    /* GTK4: the widget *_event vfuncs are gone; input reaches the
+     * GTK3-style handlers through the EelCanvas "event" signal
+     * (canvas_event_cb, connected in caja_icon_container_init). */
     widget_class->size_allocate = size_allocate;
     widget_class->get_request_mode = get_request_mode;
     widget_class->measure = measure;
@@ -6678,9 +6676,6 @@ caja_icon_container_class_init (CajaIconContainerClass *class)
                                   FALSE,
                                   G_PARAM_READABLE));
 
-    /* GTK4: GtkBindingSet was removed; keybindings must be ported to
-     * GtkShortcutController/GtkShortcut.  TODO. */
-    (void) binding_set;
 }
 
 static void
@@ -6857,6 +6852,33 @@ caja_icon_container_init (CajaIconContainer *container)
         g_signal_connect (focus_controller, "leave",
                           G_CALLBACK (handle_focus_out_event), NULL);
         gtk_widget_add_controller (GTK_WIDGET (container), focus_controller);
+    }
+
+    /* GTK4: the GtkBindingSet Ctrl+F / Ctrl+Shift+F binding for
+     * "start_interactive_search" becomes GtkShortcuts emitting the
+     * same signal through GtkSignalAction. */
+    {
+        GtkEventController *shortcut_controller;
+        GtkShortcutAction *action;
+        guint keyvals[2] = { GDK_KEY_f, GDK_KEY_F };
+        gsize i;
+
+        action = gtk_signal_action_new ("start_interactive_search");
+        shortcut_controller = gtk_shortcut_controller_new ();
+        for (i = 0; i < G_N_ELEMENTS (keyvals); i++)
+        {
+            GtkShortcutTrigger *trigger;
+            GtkShortcut *shortcut;
+
+            trigger = gtk_keyval_trigger_new (keyvals[i], GDK_CONTROL_MASK);
+            shortcut = gtk_shortcut_new (trigger, action);
+            gtk_shortcut_controller_add_shortcut (GTK_SHORTCUT_CONTROLLER (shortcut_controller),
+                                                  shortcut);
+            g_object_unref (shortcut);
+            g_object_unref (trigger);
+        }
+        g_object_unref (action);
+        gtk_widget_add_controller (GTK_WIDGET (container), shortcut_controller);
     }
 
     /* Input events that no canvas item consumed arrive through the
@@ -9727,9 +9749,16 @@ void
 caja_icon_container_widget_to_file_operation_position (CajaIconContainer *container,
                                                        GdkPoint          *position)
 {
-    /* TODO: GTK4 port - translate the widget position into canvas/file
-     * operation coordinates once the icon view is reimplemented.  For now
-     * leave the position unchanged (it is already in view coordinates). */
+    double world_x, world_y;
+
     g_return_if_fail (CAJA_IS_ICON_CONTAINER (container));
     g_return_if_fail (position != NULL);
+
+    /* Drop/paste coordinates arrive in widget coordinates; file
+     * operations interpret them in canvas world coordinates. */
+    eel_canvas_window_to_world (EEL_CANVAS (container),
+                                position->x, position->y,
+                                &world_x, &world_y);
+    position->x = world_x;
+    position->y = world_y;
 }

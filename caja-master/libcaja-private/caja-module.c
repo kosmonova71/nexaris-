@@ -262,20 +262,54 @@ caja_module_setup (void)
     if (!initialized)
     {
         const gchar *caja_extension_dirs = g_getenv ("CAJA_EXTENSION_DIRS");
+        GPtrArray *dirs;
+        guint i;
 
         initialized = TRUE;
+
+        /* Collect CAJA_EXTENSION_DIRS entries plus the compiled-in
+         * default, skipping duplicates: loading the same directory
+         * twice registers every extension's GTypes a second time and
+         * GLib rejects them ("two different plugins tried to
+         * register"). */
+        dirs = g_ptr_array_new ();
 
         if (caja_extension_dirs)
         {
             gchar **dir_vector = g_strsplit (caja_extension_dirs, G_SEARCHPATH_SEPARATOR_S, 0);
 
             for (gchar **dir = dir_vector; *dir != NULL; ++ dir)
-                load_module_dir (*dir);
+            {
+                if (*dir[0] != '\0')
+                    g_ptr_array_add (dirs, g_strdup (*dir));
+            }
 
-            g_strfreev(dir_vector);
+            g_strfreev (dir_vector);
         }
 
-        load_module_dir (CAJA_EXTENSIONDIR);
+        g_ptr_array_add (dirs, g_strdup (CAJA_EXTENSIONDIR));
+
+        for (i = 0; i < dirs->len; i++)
+        {
+            const gchar *dir = g_ptr_array_index (dirs, i);
+            guint j;
+            gboolean seen = FALSE;
+
+            for (j = 0; j < i; j++)
+            {
+                if (g_strcmp0 (dir, g_ptr_array_index (dirs, j)) == 0)
+                {
+                    seen = TRUE;
+                    break;
+                }
+            }
+
+            if (!seen)
+                load_module_dir (dir);
+        }
+
+        g_ptr_array_set_free_func (dirs, g_free);
+        g_ptr_array_free (dirs, TRUE);
 
         eel_debug_call_at_shutdown (free_module_objects);
     }

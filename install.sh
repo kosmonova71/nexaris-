@@ -12,7 +12,6 @@ NO_INSTALL=false
 KEEP_GOING=false
 DRY_RUN=false
 WITH_DOCUMENTATION=false
-WITH_GTK3=false
 declare -a ONLY_PROJECTS=()
 
 usage() {
@@ -33,9 +32,6 @@ Options:
                          processed in dependency order, but unlisted projects
                          are skipped entirely — their deps must already be
                          installed for the build to succeed.
-  --with-gtk3            Accepted for compatibility; currently a no-op.
-                         All GTK3-only component sources have been removed
-                         from this workspace.
   --dry-run              Print commands without building or installing
   -h, --help             Show this help
 
@@ -87,10 +83,6 @@ while (($#)); do
             ;;
         --with-documentation)
             WITH_DOCUMENTATION=true
-            shift
-            ;;
-        --with-gtk3)
-            WITH_GTK3=true
             shift
             ;;
         --no-tests)
@@ -367,6 +359,7 @@ packages=(
     python3
     redhat-rpm-config
     vte291-gtk4-devel
+    wayfire
     wayland-devel
     wayland-protocols-devel
     xorg-x11-proto-devel
@@ -399,6 +392,7 @@ projects=(
     "mate-session-manager-master"
     "mate-settings-daemon-master"
     "caja-master"
+    "caja-extensions-master"
     "mate-terminal-master"
     "mate-control-center-master"
     "mate-polkit-master"
@@ -409,14 +403,7 @@ projects=(
     "mate-screensaver-master"
 )
 
-# GTK3-only components have been removed from this workspace as part of the
-# MATE GTK4 porting effort. These components previously required --with-gtk3
-# to be built and were excluded by default to avoid installing GTK3 binaries
-# into a GTK4 stage. See https://github.com/mate-desktop for the original
-# projects if GTK3 support is needed.
-gtk3_projects=()
-
-all_projects=("${projects[@]}" "${gtk3_projects[@]}")
+all_projects=("${projects[@]}")
 
 if ((${#ONLY_PROJECTS[@]})); then
     declare -A wanted=()
@@ -424,24 +411,19 @@ if ((${#ONLY_PROJECTS[@]})); then
         wanted["$name"]=1
     done
     filtered_projects=()
-    for project in "${all_projects[@]}"; do
+    for project in "${projects[@]}"; do
         if [[ -v wanted["$project"] ]]; then
             filtered_projects+=("$project")
         fi
     done
     for name in "${ONLY_PROJECTS[@]}"; do
         found=false
-        for project in "${all_projects[@]}"; do
+        for project in "${projects[@]}"; do
             [[ "$project" == "$name" ]] && found=true && break
         done
         [[ "$found" == true ]] || fail "Unknown project: $name (valid: ${all_projects[*]})"
     done
     projects=("${filtered_projects[@]}")
-elif [[ "$WITH_GTK3" == true ]]; then
-    log "--with-gtk3 given, but gtk3_projects is empty (no GTK3 sources in workspace)"
-    projects+=("${gtk3_projects[@]}")
-else
-    log "No GTK3-only components in this workspace (all sources removed)"
 fi
 
 log "Configuring and building ${#projects[@]} local projects"

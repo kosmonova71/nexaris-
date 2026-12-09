@@ -4,7 +4,14 @@ libmouse_la_SOURCES = 		\
 	msd-mouse-plugin.h	\
 	msd-mouse-plugin.c	\
 	msd-mouse-manager.h	\
-	msd-mouse-manager.c
+	msd-mouse-wayfire.h	\
+	msd-mouse-wayfire.c
+
+if GTK4_X11
+libmouse_la_SOURCES += msd-mouse-manager.c
+else
+libmouse_la_SOURCES += msd-mouse-manager-wayland.c
+endif
 
 libmouse_la_CPPFLAGS = \
 	-I$(top_srcdir)/mate-settings-daemon		\
@@ -23,14 +30,17 @@ libmouse_la_LDFLAGS = 		\
 
 libmouse_la_LIBADD  =							\
 	$(top_builddir)/plugins/common/libcommon.la			\
-	$(SETTINGS_PLUGIN_LIBS)						\
-	$(X11_LIBS)							\
-	$(XINPUT_LIBS)
+	$(SETTINGS_PLUGIN_LIBS)
+
+if GTK4_X11
+libmouse_la_LIBADD += $(X11_LIBS) $(XINPUT_LIBS)
+endif
 
 plugin_in_files = mouse.mate-settings-plugin.desktop.in
 
 plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
 
+if GTK4_X11
 libexec_PROGRAMS = msd-locate-pointer
 
 msd_locate_pointer_SOURCES = 	\
@@ -49,6 +59,7 @@ msd_locate_pointer_LDADD  = 		\
 	$(X11_LIBS)			\
 	-lXfixes			\
 	-lm
+endif
 
 EXTRA_DIST = $(plugin_in_files)
 CLEANFILES = $(plugin_DATA)

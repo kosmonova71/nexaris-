@@ -124,10 +124,12 @@ libgtop_dep = dependency('libgtop-2.0', required: false)
 # gucharmap_get_unicode_name() from gucharmap-unicode-info.h, which is
 # glib-only.  Link the library directly instead.
 gucharmap_libdir = meson.project_source_root() / '..' / 'local-rpms' / 'usr' / 'lib64'
-gucharmap_dep = declare_dependency(
-  link_args: ['-L' + gucharmap_libdir, '-lgucharmap_2_90'],
-)
-config_h.set('HAVE_GUCHARMAP', 1)
+gucharmap_dep = cc.find_library('gucharmap_2_90', dirs: [gucharmap_libdir], required: false)
+if not gucharmap_dep.found()
+  gucharmap_dep = dependency('', required: false)
+else
+  config_h.set('HAVE_GUCHARMAP', 1)
+endif
 
 upower_dep = dependency('upower-glib', required: false)
 if upower_dep.found()
@@ -210,7 +212,9 @@ subdir('command')
 subdir('geyes')
 subdir('trashapplet')
 subdir('drivemount')
-subdir('charpick')
+if gucharmap_dep.found()
+  subdir('charpick')
+endif
 subdir('accessx-status')
 subdir('stickynotes')
 subdir('invest-applet')

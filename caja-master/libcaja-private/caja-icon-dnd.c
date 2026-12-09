@@ -2004,11 +2004,10 @@ xds_raw_read_finished (GObject      *source_object,
     if (stream == NULL)
     {
         g_clear_error (&error);
-        /* GTK4 TODO: finish the drop as failed so the drag source is
-         * not left hanging. */
+        /* Finish the drop as failed so the drag source is not left
+         * hanging; passing a 0 action reports a failed drop. */
         if (dnd_info->current_drop != NULL)
         {
-            /* GTK4: passing a 0 action reports a failed drop. */
             gdk_drop_finish (dnd_info->current_drop, (GdkDragAction) 0);
         }
         return;

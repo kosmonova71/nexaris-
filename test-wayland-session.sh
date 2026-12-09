@@ -47,6 +47,11 @@ fi
 # Private config dir so we don't touch the user's real config.
 TEST_HOME="$(mktemp -d /tmp/mate-wayland-test.XXXXXX)"
 trap 'rm -rf "$TEST_HOME"' EXIT
+# Sweep test homes leaked by runs killed with SIGKILL/SIGTERM before the
+# signal-handling below existed (or by crashes). Anything older than 2h
+# cannot belong to a live run — sessions are smoke tests, not daemons.
+find /tmp -maxdepth 1 -type d -name 'mate-wayland-test.*' -mmin +120 \
+    -exec rm -rf {} + 2>/dev/null || true
 export HOME="$TEST_HOME"
 export XDG_CONFIG_HOME="$TEST_HOME/.config"
 export XDG_CACHE_HOME="$TEST_HOME/.cache"
@@ -91,10 +96,20 @@ echo "Press Ctrl-C to end. Logs: $TEST_HOME/wayfire.log"
 # no systemd --user instance, so dbus activation of org.a11y.Bus fails
 # with "Failed to execute program org.a11y.Bus: Permission denied".
 # Not exec'd so the EXIT trap can clean up TEST_HOME afterwards.
-dbus-run-session -- bash -c '
+# setsid puts the session in its own process group so the signal traps
+# below can kill wayfire and everything it spawned (mate-session,
+# mate-panel, applets) — a bare `timeout` TERM would otherwise orphan
+# them and leak TEST_HOME.
+setsid dbus-run-session -- bash -c '
     for p in /usr/libexec/at-spi-bus-launcher /usr/lib/at-spi-bus-launcher; do
         if [ -x "$p" ]; then "$p" & break; fi
     done
     exec wayfire -c "$1"
 ' _ "$XDG_CONFIG_HOME/mate/wayfire/wayfire.ini" \
-    >"$TEST_HOME/wayfire.log" 2>&1
+    >"$TEST_HOME/wayfire.log" 2>&1 &
+SESSION_PID=$!
+
+# Forward termination to the session's process group, then let the EXIT
+# trap remove TEST_HOME. `timeout` sends TERM to this script only.
+trap 'kill -TERM -- -"$SESSION_PID" 2>/dev/null; exit 130' INT TERM HUP
+wait "$SESSION_PID" 2>/dev/null || true

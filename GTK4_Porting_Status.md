@@ -155,11 +155,11 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | libwnck-gtk4 | ✅ links | n/a (lib) | ❌ X11-only | unused on Wayland (xfw-lite instead) |
 | mate-menus | ✅ links | ✅ session | ✅ | |
 | libmateweather-gtk4 | ✅ links, zero warnings | ✅ widgets verified | ✅ | per-locale `Locations.<lang>.xml` not generated |
-| libmatekbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | keyboard visuals/layout X11-only; consumer plugin gated off |
+| libmatekbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | keyboard indicator/layout UI is X11-only; Wayland settings bridge bypasses this library |
 | mate-terminal | ✅ links | ✅ verified | ✅ | known regressions: geometry hints, window-move restore |
-| mate-settings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | 8 X11-only plugins gated `X11Only`; wlrandr/clipboard/background ported |
-| caja | ✅ builds (`make` clean) | ✅ window maps, 0 criticals | ✅ partial | DnD target handling being ported (GtkDropTargetAsync/GdkContentFormats); GtkUIManager edge cases stubbed — see caja sections |
-| mate-control-center | ✅ links | ✅ capplets + shell launch | ✅ wlrandr path | 5 capplets + keybindings + shell; 7 capplet dirs unported |
+| mate-settings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11-specific plugins gated; keyboard/mouse settings and wlrandr/clipboard/background have Wayland paths |
+| caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination is implemented; interactive DnD source paths ported (icon-container world-coord drop position, Ctrl+F search shortcut); GtkUIManager edge cases and other workflows still need verification |
+| mate-control-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr path | GTK4 build skips Marco-only window-theme previews when Marco is unavailable; 7 capplet dirs unported |
 | **marco** | ❌ removed from workspace | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction; staged binaries remain |
 | mate-polkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; AppIndicator disabled (GTK3-only lib) |
 | libmatemixer | ✅ builds | n/a (lib) | n/a | no GTK dep; built for mate-media |
@@ -169,8 +169,8 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | mate-applets | ✅ links | ✅ session | ✅ | GTK4 port 2026-12-06; in-process applets (see applets section) |
 | mate-notification-daemon | ✅ GTK4, installed | partial | ✅ | daemon + 4 theme engines + properties ported; panel applet not ported (`--disable-applet` default) |
 | mozo | ✅ GTK4, launches | ✅ Xvfb smoke | ✅ | menu editor rewritten to GTK4 (`Gtk.Popover`/`DragSource`); `MateMenu-2.0` typelib via mate-menus introspection |
-| mate-sensors-applet | ❌ GTK3, never built | — | — | gated behind `install.sh --with-gtk3` |
-| caja-extensions | ❌ GTK3, never built | — | — | 11 modules need per-module `gtk+-3.0`→`gtk4` |
+| mate-sensors-applet | ❌ GTK3, never built | — | — | gated behind `install.sh --with-gtk3`; GTK4 porting in progress |
+| caja-extensions | ✅ all 9 modules build+load | ✅ extension init verified under cage | ✅ | share, sendto (gio plugins), gksu, and audio-video-properties ported to GTK4; all extension .so + .caja-extension desktop files staged; runtime load verified — `caja_module_setup` now dedupes CAJA_EXTENSION_DIRS vs compiled-in dir (was double-loading every extension); sendto upnp/pidgin/gajim providers disabled (missing gupnp/dbus-glib at build) |
 | eom | ❌ GTK3, never built | — | — | blocked on GTK3-only `libpeas-gtk` + `gtk+-unix-print` |
 | mate-media | ❌ GTK3, never built | — | — | `gtk+-3.0`; tray icon needs SNI path |
 | mate-power-manager | ❌ GTK3, never built | — | — | `gtk+-3.0`; policykit agent + tray pieces |
@@ -803,12 +803,13 @@ etc.) are found — note the path must end in `/xdg`.
 
 Verified stable (~60 s+): `wayfire`, `mate-session`, `mate-panel`,
 `mate-settings-daemon`, caja (desktop instance exits early, as
-before), gvfs/portal/keyring/evolution-data-server spawn.
+observed in that session run), gvfs/portal/keyring/evolution-data-server
+spawn. A later standalone Caja window smoke test is recorded below.
 
 Still needed for a *usable* session: real DRM seat or keep using the
-cage-nested path, and finishing caja's GTK4 interactions (see the
-caja section — it now gets through UI-manager/menu setup but still
-dies in view construction).
+cage-nested path, and finishing caja's GTK4 interactions. A later
+standalone smoke test no longer reproduced the earlier view-construction
+crash; full desktop and file-operation workflows are not yet verified.
 
 Done: build files (gtk4/vte-2.91-gtk4, optional itstool/help),
 TerminalInfoBar reimplemented as GtkBox (GtkInfoBar removed), close
@@ -1108,6 +1109,10 @@ targets without GTK4 cflags (glib-only unit tests).
 
 **Builds, installs, and launches cleanly** (verified 8s runs, only
 benign GTK3-theme CSS warnings):
+
+The GTK4 staged build does not require `libmarco-private`.
+Marco-dependent titlebar previews are omitted when that library is
+unavailable; other appearance previews continue to build.
 
 - `mate-appearance-properties` — themes, background, fonts, desktop
   icons. `theme-thumbnail.c` fully rewritten: `GtkOffscreenWindow` /
@@ -1788,8 +1793,12 @@ Known limitations of this pass:
 Verified: `make -j` clean, `make check` passes (check-eel/check-caja),
 `caja /tmp` 20s run stable on host Wayland.
 
-**Still stubbed in caja**: places-sidebar drop destination
-(`gtk_drag_dest_set`/`drag_data_received`), XDS direct-save,
+The places-sidebar drop destination is now implemented with GTK4
+`GtkDropTargetAsync` and asynchronous payload reads in
+`caja-places-sidebar.c`; the current source builds and `make check`
+passes. Interactive drag/drop remains unverified.
+
+**Still stubbed in caja**: XDS direct-save,
 `_NET_WORKAREA`/`gtk_widget_style_get` metrics, `GtkMenuToolButton`
 ui-manager proxies, remaining dead `*_event` connects on a few widgets
 (button_release/canvas leftovers), icon-view rubber-band selection
@@ -2090,11 +2099,11 @@ default linker path; pre-existing env quirk). `caja --check` self-tests
 run clean headless aside from the known no-display icon-theme
 critical.
 
-Still open from the audit: the no-op DnD/binding-set stubs in
-`caja-gtk4-compat.h` (places-sidebar drop target dead, empty
-`GdkContentFormats` on tree-view drag sources), ~10 GTK4 TODOs in
-`caja-icon-dnd.c` (XDS unimplemented), and the unrelated uncommitted
-mate-settings-daemon changes still need their own commit.
+At the time of this audit, the no-op DnD/binding-set stubs in
+`caja-gtk4-compat.h` included a dead places-sidebar drop target and empty
+`GdkContentFormats` on tree-view drag sources. The sidebar destination was
+later implemented with `GtkDropTargetAsync` (see above); ~10 GTK4 TODOs in
+`caja-icon-dnd.c` (including XDS) and other interaction gaps remain.
 
 ## Workspace audit fixes (2026-12-04, this pass)
 
@@ -2462,14 +2471,12 @@ against the staged prefix.
   (installed via pip --user).
 - `pygobject-3.0.pc` + `pygobject-3.0/*.h` extracted from the Fedora
   `python3-gobject-devel` RPM into `local-rpms/usr` for python-caja.
-
 ### Still GTK3 — not yet ported
 
 | Component | Size | Blockers / notes |
 |-----------|------|------------------|
 | mate-notification-daemon | ✅ GTK4 daemon+themes+properties, installed | Wayland-only (`gtk4-layer-shell-0` vendored; X11/libwnck dropped). `GdkScreen`→`GdkDisplay`/`GdkListModel` monitors; `gtk_main`→`GMainLoop`; event signals→`GtkGestureClick`/`EventControllerMotion`; icon loading via new `mnd-gtk4-compat` (paintable→pixbuf rasterizer). All 4 theme engines ported via shared `src/themes/mnd-theme-compat.h` (box-pack/container/show_all/allocation shims; window draw→`GtkOverlay`+`GtkDrawingArea` keeping cairo code; `configure_event`→`resize`, `map_event`→`map`; style-context bg color→fixed MATE-ish colors since GTK4 can't query computed bg). `mate-notification-properties.ui` rewritten to GTK4 (GtkDialog→GtkWindow, ButtonBox→Box, Alignment→Box, action-widgets→clicked handlers). **Panel applet (`mate-notification-applet`, GtkUIManager-based) NOT ported — disabled by default via new `--disable-applet`/`--enable-applet` configure flag.** Known losses: window shaping (`shape_combine_region` no-op), exact theme bg colors, ATK descriptions, `gtk_window_move` (layer-shell handles positioning). |
 | mate-sensors-applet | ~8.5k C | GtkTreeView/GtkTreeStore settings dialog + applet; needs full list-view port. libgtop/libupower headers already vendored in `local-rpms`. |
-| caja-extensions | ~9.1k C across 11 modules | per-module `gtk+-3.0`→`gtk4` in configure.ac; modules: image-converter, open-terminal, sendto (pidgin/gajim/upnp/removable-devices), gksu, wallpaper, audio-video-properties (totem — likely disable), xattr-tags, share. |
 | eom | ~35.6k C | Uses `libpeas-gtk-1.0` (GTK3-only — plugins can't port without a GTK4 libpeas-gtk), `gtk+-unix-print-3.0` (removed in GTK4 — printing gone), GtkTreeView thumbnail browser. Largest port; plugin architecture is the hard blocker. |
 | mate-media | ~14.7k C | mate-volume-control applet; `libcanberra-gtk3`→drop to `libcanberra`, `gdk-wayland-3.0` dep gone in GTK4, `GtkStatusIcon` usage, libmatemixer now built. |
 | mate-power-manager | ~22.6k C | meson `gtk+-3.0`; also has policykit agent + tray icon pieces. |
@@ -2573,8 +2580,11 @@ them compositor-configured.
   XKB/numlock X11 code is now gated on `GDK_WINDOWING_X11` +
   `HAVE_X11_EXTENSIONS_XKB_H`; the plugin compiles and runs on
   Wayland-only GTK4 builds (moved to unconditional `enabled_plugins`).
-- **mouse plugin**: `X11Only` removed (still `GTK4_X11`-gated at
-  build for its XInput sources). On Wayland it maps
+- **mouse plugin**: `X11Only` removed and the plugin is now built
+  without GTK4's X11 backend. Its X11 manager and locate-pointer helper
+  are selected only for X11-capable builds; a separate Wayland manager
+  reads the same mouse/touchpad GSettings and uses the shared mapping
+  helper. On Wayland it maps
   peripherals-mouse/touchpad GSettings onto wayfire `input/*`
   options: left-handed/middle-emulation, natural scroll
   (`mouse_natural_scroll`/`natural_scroll`), accel speed
@@ -2696,3 +2706,158 @@ Full audit of the workspace after the GTK3/X11 tree removal:
   `marco`/`mate-wm`/`startmatewayland` binaries (harmless; stage is
   generated). ~4,500 file deletions from the GTK3 removal are still
   uncommitted in git.
+
+## Caja standalone Wayland runtime smoke test (2026-12-08)
+
+Ran the staged `caja /tmp` in a headless Cage compositor for 40 seconds
+using `WLR_BACKENDS=headless` and `WLR_RENDERER=pixman`. Caja stayed alive
+until the intentional timeout and emitted no Caja crash or GTK critical.
+This resolves the earlier conflicting claim that Caja still dies during
+view construction for this standalone window path; it does not verify
+desktop icons or full file-manager interactions.
+
+The run produced non-fatal environment warnings from the portal,
+accessibility bus, and Mesa/Vulkan surface probing. Full interaction
+coverage and a real DRM session remain unverified.
+
+## Headless Wayland session recheck (2026-12-08)
+
+Ran `./test-wayland-session.sh --headless` with a 90-second timeout. At
+the 50-second process check, `wayfire`, `mate-session`, `mate-panel`,
+`mate-settings-daemon`, and Caja were all still running. The compositor
+continued until the intentional timeout; no crash or GTK critical appeared
+in the sampled log. The run is a headless startup/stability check, not a
+visible nested-session or hardware test.
+
+Expected environment noise included unavailable `systemd --user`
+activation, headless output-mode/adaptive-sync warnings, XKB keymap
+warnings, and Mesa/Xwayland diagnostics. Staged login assets
+(`mate-wayland.desktop`, `startmatewayland`, and `wayfire.ini`) are present;
+a clean real installation and display-manager login have not been tested.
+
+## Caja extension GTK4 progress (2026-12-08)
+
+- Fixed `configure.ac` so sendto-related Automake conditionals are defined
+  when sendto is disabled.
+- Ported the `open-terminal` configuration UI to GTK4. Its module builds
+  with `GTK_DISABLE_DEPRECATED`, installs under `stage/`, has no unresolved
+  shared-library dependencies, and its schema is in the staged schema cache.
+- `wallpaper` and `xattr-tags` needed no GTK3 API changes; both also build
+  with GTK deprecations disabled and are installed under `stage/`.
+- Ported image-converter's resize, rotate, error, and progress windows to
+  GTK4; replaced synchronous dialog responses with button callbacks and fixed
+  its GTK4 configure dependency/option check. Its module builds with
+  `GTK_DISABLE_DEPRECATED`, installs under `stage/`, and has no unresolved
+  dependencies (`ldd -r`); its linked GTK library is GTK4.
+- `mate-env.sh` includes staged Caja extension directories in
+  `CAJA_EXTENSION_DIRS`. Caja startup was observed in headless Wayfire, but
+  actual extension loading and menu/UI behavior are not verified.
+- Still to port: share, sendto, gksu, and audio/video properties. Caja module
+  loading and interactive menu behavior remain to be verified.
+
+## Caja DnD audit + fixes (2026-12-09)
+
+Audited the remaining "press-drag does not start a drag" claim — it is
+stale. All DnD paths are already on GTK4 primitives:
+
+- Icon view: `EelCanvas` "event" signal → `canvas_event_cb` → GTK3-style
+  handlers; press-drag-move starts `caja_icon_dnd_begin_drag()` →
+  `gdk_drag_begin()` with a `GdkContentProvider`. `gtk_drag_check_threshold`
+  is still real GTK4 API (`gtkdragsource.h`), not a stub.
+- List view: `gtk_tree_view_enable_model_drag_source` +
+  `EggTreeMultiDragSource` iface (real GTK4 signature).
+- Drops: `GtkDropTargetAsync` in `caja-icon-dnd.c`,
+  `caja-tree-view-drag-dest.c`, places sidebar, emblem sidebar,
+  information panel, location bar.
+- The `gtk_drag_begin*`/`gtk_drag_source_set`/`gtk_drag_dest_set` compat
+  stubs in `caja-gtk4-compat.h` have **no remaining callers** — dead
+  code, harmless.
+
+Fixes made this pass:
+
+- `caja_icon_container_widget_to_file_operation_position()` was a
+  passthrough TODO; now converts widget coords to canvas world coords
+  via `eel_canvas_window_to_world()` (the GTK3 behaviour). Dropped
+  text/raw files and move/copy operations now land at the actual drop
+  position instead of being offset by scroll position.
+- Ported the GTK3 `GtkBindingSet` Ctrl+F / Ctrl+Shift+F binding to a
+  `GtkShortcutController` + `GtkKeyvalTrigger` + `GtkSignalAction`
+  emitting `start_interactive_search` (added in
+  `caja_icon_container_init`; dead `binding_set` var removed).
+- Corrected stale comments claiming icon-container event handlers were
+  "unassigned" (they are wired through the canvas "event" signal) and
+  the icon-dnd "finish drop as failed" TODO (already implemented).
+
+Verified: `make -j12` clean (pre-existing deprecation noise only),
+`make check` PASS (check-eel + check-caja), `make install` refreshed
+`stage/usr/bin/caja`, 45s `caja /tmp` run under headless cage — no
+crash, no GTK criticals, no DnD warnings.
+
+Remaining DnD gaps (all low-risk): XDS (XdndDirectSave) TODOs are
+X11-only and unreachable on Wayland; the drag highlight frame uses a
+hardcoded colour instead of the removed "dnd" style class; interactive
+human drag/drop still unverified (no synthetic input in headless tests).
+
+## Screen-lock path verification (2026-12-09)
+
+Verified the lock chain end-to-end on the headless Wayfire session:
+
+- `wayfire.ini` enables the `session-lock` plugin; vendored
+  `libsession-lock.so` present; wayfire log shows
+  `session-lock.xml` config loaded.
+- `mate-screensaver` daemon autostarts via
+  `etc/xdg/autostart/mate-screensaver.desktop` (OnlyShowIn=MATE;
+  `XDG_CURRENT_DESKTOP=MATE` is set by both startmatewayland and the
+  test script).
+- `mate-screensaver-command --lock` returns 0 and spawns
+  `libexec/mate-screensaver/mate-screensaver-lock`, which engages
+  `ext-session-lock-v1`. `--deactivate` cleanly ends the cycle; lock
+  clients exit when the compositor goes away (no orphans observed).
+- Fixed stale `wayfire.ini.in` comments claiming mate-screensaver was
+  "not part of this build" and pointing screenshot at the vendored
+  local-rpms grim; regenerated + reinstalled to `stage/usr`.
+
+Still unverified: actual unlock (PAM password prompt needs a real
+session + credentials), saver visuals on a visible output, and
+`ext-session-lock-v1` on compositors other than wayfire.
+
+## Caja extensions completed + login-path verification (2026-12-09)
+
+Completed the remaining extension ports and verified loading at runtime:
+
+- **share**: `share-dialog.ui` rewritten to GTK4 (GtkBox rows, async
+  confirm dialog replacing `gtk_dialog_run`, CSS classes,
+  `GtkEditable` API).
+- **sendto**: `caja-sendto.ui` → `GtkDropDown`/`GtkBox`; upnp/pidgin/
+  gajim/caja-burn/removable-devices plugins ported to GObject models +
+  `GtkDropDown`. upnp and pidgin/gajim providers are disabled at build
+  (gupnp/dbus-glib headers absent); emailclient/caja-burn/
+  removable-devices build and install.
+- **gksu**: 3 error dialogs ported; needed `MATELOCALEDIR` -D define.
+- **audio-video-properties**: UI rewritten GtkGrid→GtkBox rows, dialogs
+  → callbacks.
+- All 9 extension `.so` + `.caja-extension` desktop files install under
+  `stage/usr/lib/caja/extensions-2.0`; `install.sh` now builds
+  `caja-extensions-master` after `caja-master` with extension dir
+  `stage/usr/lib/caja/extensions-2.0`.
+
+Runtime fix: every extension previously logged "Two different plugins
+tried to register" because `CAJA_EXTENSION_DIRS` (mate-env.sh) contains
+the same directory as the compiled-in `CAJA_EXTENSIONDIR`, so
+`caja_module_setup()` loaded every module twice. `caja-module.c` now
+collects env dirs + the default into a list, dedupes, then loads each
+directory once. Verified under cage: all extensions initialize, zero
+registration criticals.
+
+**Login/session path verified headless**: ran the actual DM entry point
+(`stage/usr/bin/startmatewayland`, the `Exec=` of
+`share/wayland-sessions/mate-wayland.desktop`) under
+`WLR_BACKENDS=headless` + a private dbus session. It resolved the
+compositor via `org.mate.session compositor` (default `wayfire`),
+copied `wayfire.ini` to `$XDG_CONFIG_HOME/mate/wayfire/`, and exec'd
+`wayfire -c <config>`; wayfire's `[autostart]` then ran
+`mate-session; killall wayfire`, bringing up mate-panel. Killing
+mate-session triggered `killall wayfire`, tearing down the compositor —
+the exact liveness contract a display manager relies on to return to
+the greeter. Only remaining untested link is a real DM (gdm/lightdm)
+on real GPU/DRM hardware.

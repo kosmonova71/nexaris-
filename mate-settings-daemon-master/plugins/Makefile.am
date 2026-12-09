@@ -25,21 +25,15 @@ x11_plugins =		\
 	xsettings	\
 	$(NULL)
 
-# Wayland-capable plugins that still require the GTK4 X11 backend at
-# build time for their X11 code paths.
-build_x11_plugins =	\
-	mouse		\
-	$(NULL)
-
 disabled_plugins = $(NULL)
 
 if GTK4_X11
 enabled_plugins += $(x11_plugins)
-enabled_plugins += $(build_x11_plugins)
 else
 disabled_plugins += $(x11_plugins)
-disabled_plugins += $(build_x11_plugins)
 endif
+
+enabled_plugins += mouse
 
 # Clipboard sync works on X11 and on Wayland via wlr-data-control.
 if GTK4_X11

@@ -1,0 +1,906 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the caja-extensions package.
+# Stefano Karapetsas <stefano@karapetsas.com>, 2023
+# 48c2de07903ce5a77a8e90265f95c4c2_8909374 <837c8d0ab97b27e737893c19f79bd4de_348476>, 2023
+# Cédric Valmary <cvalmary@yahoo.fr>, 2023
+# Quentin PAGÈS, 2024
+# Quentin PAGÈS <quentinantonin@free.fr>, 2026.
+#
+# Translators:
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: caja-extensions 1.27.0\n"
+"Report-Msgid-Bugs-To: https://github.com/mate-desktop/caja-extensions\n"
+"POT-Creation-Date: 2023-08-31 19:45+0200\n"
+"PO-Revision-Date: 2026-11-19 21:20+0000\n"
+"Last-Translator: Quentin PAGÈS <quentinantonin@free.fr>\n"
+"Language-Team: Occitan <https://translate.fedoraproject.org/projects/mate-"
+"desktop/applications/caja-extensions/oc/>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: oc\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#: audio-video-properties/bacon-video-widget-properties.c:104
+msgctxt "Title"
+msgid "Unknown"
+msgstr "Desconegut"
+
+#: audio-video-properties/bacon-video-widget-properties.c:106
+msgctxt "Artist"
+msgid "Unknown"
+msgstr "Desconegut"
+
+#: audio-video-properties/bacon-video-widget-properties.c:108
+msgctxt "Album"
+msgid "Unknown"
+msgstr "Desconegut"
+
+#: audio-video-properties/bacon-video-widget-properties.c:110
+msgctxt "Year"
+msgid "Unknown"
+msgstr "Desconegut"
+
+#: audio-video-properties/bacon-video-widget-properties.c:116
+msgctxt "Media container"
+msgid "Unknown"
+msgstr "Desconegut"
+
+#: audio-video-properties/bacon-video-widget-properties.c:119
+msgctxt "Dimensions"
+msgid "N/A"
+msgstr "N/D"
+
+#: audio-video-properties/bacon-video-widget-properties.c:121
+msgctxt "Video codec"
+msgid "N/A"
+msgstr "N/D"
+
+#: audio-video-properties/bacon-video-widget-properties.c:124
+msgctxt "Video bit rate"
+msgid "N/A"
+msgstr "N/D"
+
+#: audio-video-properties/bacon-video-widget-properties.c:127
+#: audio-video-properties/bacon-video-widget-properties.c:235
+msgctxt "Frame rate"
+msgid "N/A"
+msgstr "N/D"
+
+#: audio-video-properties/bacon-video-widget-properties.c:131
+msgctxt "Audio bit rate"
+msgid "N/A"
+msgstr "N/D"
+
+#: audio-video-properties/bacon-video-widget-properties.c:133
+msgctxt "Audio codec"
+msgid "N/A"
+msgstr "N/D"
+
+#: audio-video-properties/bacon-video-widget-properties.c:135
+msgid "0 Hz"
+msgstr "0 Hz"
+
+#: audio-video-properties/bacon-video-widget-properties.c:137
+msgid "0 Channels"
+msgstr "0 canal"
+
+#: audio-video-properties/bacon-video-widget-properties.c:153
+#, c-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d ora"
+msgstr[1] "%d oras"
+
+#: audio-video-properties/bacon-video-widget-properties.c:155
+#, c-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minuta"
+msgstr[1] "%d minutas"
+
+#: audio-video-properties/bacon-video-widget-properties.c:158
+#, c-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d segonda"
+msgstr[1] "%d segondas"
+
+#: audio-video-properties/bacon-video-widget-properties.c:164
+#, c-format
+msgctxt "time"
+msgid "%s %s %s"
+msgstr "%s %s %s"
+
+#: audio-video-properties/bacon-video-widget-properties.c:167
+#, c-format
+msgctxt "time"
+msgid "%s %s"
+msgstr "%s %s"
+
+#: audio-video-properties/bacon-video-widget-properties.c:173
+msgid "0 seconds"
+msgstr "0 segondas"
+
+#: audio-video-properties/bacon-video-widget-properties.c:233
+#, c-format
+msgid "%0.2f frame per second"
+msgid_plural "%0.2f frames per second"
+msgstr[0] "%0.2f imatge per segonda"
+msgstr[1] "%0.2f imatges per segonda"
+
+#: audio-video-properties/libcaja-av.caja-extension.desktop.in.in:5
+msgid "Audio/Video Properties"
+msgstr "Proprietats Àudio/Vidèo"
+
+#: audio-video-properties/libcaja-av.caja-extension.desktop.in.in:6
+msgid "Display audio/video properties"
+msgstr "Afichar las proprietats àudio/vidèo"
+
+#: audio-video-properties/libcaja-av.caja-extension.desktop.in.in:8
+msgid ""
+"Copyright (C) 2005 Bastien Nocera\n"
+"Copyright (C) 2005-2019 Totem Media Player developers\n"
+"Copyright (C) 2019-2021 Nautilus developers\n"
+"Copyright (C) 2021 MATE developers"
+msgstr ""
+"Copyright (C) 2005 Bastien Nocera\n"
+"Copyright (C) 2005-2019 los desvolopaires de Totem Media Player\n"
+"Copyright (C) 2019-2021 los desvolopaires de Nautilus\n"
+"Copyright (C) 2021 los desvolopaires de MATE"
+
+#: audio-video-properties/totem-properties-main.c:118
+#: audio-video-properties/totem-properties-view.c:275
+msgid "Audio/Video"
+msgstr "Àudio/Vidèo"
+
+#: audio-video-properties/totem-properties-view.c:133
+msgid "N/A"
+msgstr "N/D"
+
+#: audio-video-properties/totem-properties-view.c:162
+msgctxt "Stream bit rate"
+msgid "N/A"
+msgstr "N/D"
+
+#: audio-video-properties/totem-properties-view.c:165
+#, c-format
+msgid "%d kbps"
+msgstr "%d kbps"
+
+#: audio-video-properties/totem-properties-view.c:182
+#, c-format
+msgid "%d × %d"
+msgstr "%d × %d"
+
+#: audio-video-properties/totem-properties-view.c:214
+#, c-format
+msgid "%d Hz"
+msgstr "%d Hz"
+
+#: audio-video-properties/totem-properties-view.c:222
+msgctxt "Sample rate"
+msgid "N/A"
+msgstr "N/D"
+
+#: audio-video-properties/totem-properties-view.c:230
+msgid "Surround"
+msgstr "Surround"
+
+#: audio-video-properties/totem-properties-view.c:232
+msgid "Mono"
+msgstr "Mono"
+
+#: audio-video-properties/totem-properties-view.c:234
+msgid "Stereo"
+msgstr "Esterèo"
+
+#: audio-video-properties/totem-properties-view.c:245
+msgctxt "Number of audio channels"
+msgid "N/A"
+msgstr "N/D"
+
+#: audio-video-properties/totem-properties-view.c:277
+msgid "Audio"
+msgstr "Audio"
+
+#: audio-video-properties/totem-properties-view.c:279
+msgid "Video"
+msgstr "Vidèo"
+
+#: gksu/libcaja-gksu.c:133
+msgid "Open as administrator"
+msgstr "Dobrir coma administrator"
+
+#: gksu/libcaja-gksu.c:134
+msgid "Opens the file with administrator privileges"
+msgstr "Dobrís lo fichièr amb los privilègis administrator"
+
+#: gksu/libcaja-gksu.c:191
+msgid ""
+"<big><b>Unable to determine the program to run.</b></big>\n"
+"\n"
+"The item you selected cannot be open with administrator powers because the correct application cannot be determined."
+msgstr ""
+"<big><b>Impossible de determinar lo logicial d’executar.</b></big>\n"
+"\n"
+"L’element qu’avètz seleccionat se pòt pas dobrir amb los privilègis administrator perque l’aplicacion corrècta se pòt pas determinar."
+
+#: gksu/libcaja-gksu.c:227
+msgid ""
+"<big><b>Unable to determine the graphical wrapper for su</b></big>\n"
+"\n"
+"The item you selected cannot be open with administrator powers because the graphical wrapper for su cannot be determined, such as gtksu or beesu."
+msgstr ""
+"<big><b>Impossible de determinar l’interfàcia grafica per su</b></big>\n"
+"\n"
+"L’element qu’avètz seleccionat se pas dobrir amb los privilègis administrator perque se pòt pas determinar l’interfàcia grafica per su, coma per exemple gtksu o beesu."
+
+#: gksu/libcaja-gksu.c:254
+#, c-format
+msgid "Error: %s"
+msgstr "Error : %s"
+
+#: gksu/libcaja-gksu.caja-extension.desktop.in.in:5
+msgid "Gksu"
+msgstr "Gksu"
+
+#: gksu/libcaja-gksu.caja-extension.desktop.in.in:6
+msgid "Privilege granting extension"
+msgstr "Extension d’acòrd de privilègis"
+
+#: gksu/libcaja-gksu.caja-extension.desktop.in.in:8
+msgid ""
+"Copyright (C) 2002-2005 Gustavo Noronha Silva\n"
+"Copyright (C) 2013-2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 MATE developers"
+msgstr ""
+"Copyright (C) 2002-2005 Gustavo Noronha Silva\n"
+"Copyright (C) 2013-2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 Los desvolopaires de MATE"
+
+#: image-converter/caja-image-converter.c:121
+msgid "_Resize Images..."
+msgstr "_Retalhar imatges..."
+
+#: image-converter/caja-image-converter.c:122
+msgid "Resize each selected image"
+msgstr "Redimensionar cada imatge seleccionat"
+
+#: image-converter/caja-image-converter.c:131
+msgid "Ro_tate Images..."
+msgstr "Ro_tacion imatge..."
+
+#: image-converter/caja-image-converter.c:132
+msgid "Rotate each selected image"
+msgstr "Virar cada imatge seleccionat"
+
+#: image-converter/caja-image-resize.ui:33
+msgid "Resize Images"
+msgstr "Retalhar imatges"
+
+#: image-converter/caja-image-resize.ui:53
+#: image-converter/caja-image-rotate.ui:39 sendto/caja-sendto.ui:38
+#: share/share-dialog.ui:249
+msgid "_Cancel"
+msgstr "_Anullar"
+
+#: image-converter/caja-image-resize.ui:69
+msgid "_Resize"
+msgstr "_Redimensionar"
+
+#: image-converter/caja-image-resize.ui:119
+msgid "Select a size:"
+msgstr "Seleccionar una talha :"
+
+#: image-converter/caja-image-resize.ui:165
+#: image-converter/caja-image-resize.ui:307
+msgid "pixels"
+msgstr "pixèls"
+
+#: image-converter/caja-image-resize.ui:187
+msgid "Scale:"
+msgstr "Escala :"
+
+#: image-converter/caja-image-resize.ui:218
+msgid "percent"
+msgstr "percentatge"
+
+#: image-converter/caja-image-resize.ui:240
+msgid "Custom size:"
+msgstr "Talha personalizada :"
+
+#: image-converter/caja-image-resize.ui:259
+msgid "Width:"
+msgstr "Largor :"
+
+#: image-converter/caja-image-resize.ui:283
+msgid "Height:"
+msgstr "Nautor :"
+
+#: image-converter/caja-image-resize.ui:330
+msgid "Image Size"
+msgstr "Talha de l’imatge"
+
+#: image-converter/caja-image-resize.ui:368
+#: image-converter/caja-image-rotate.ui:242
+msgid "Append"
+msgstr "Ajustar"
+
+#: image-converter/caja-image-resize.ui:386
+msgid ".resized"
+msgstr ".retalhat"
+
+#: image-converter/caja-image-resize.ui:398
+#: image-converter/caja-image-rotate.ui:273
+msgid "to file title"
+msgstr "al títol del fichièr"
+
+#: image-converter/caja-image-resize.ui:415
+msgid "Resize in place"
+msgstr "Retalhar a la plaça"
+
+#: image-converter/caja-image-resize.ui:438
+#: image-converter/caja-image-rotate.ui:313
+msgid "Filename"
+msgstr "Nom de fichièr"
+
+#: image-converter/caja-image-resizer.c:287
+#, c-format
+msgid "Resizing image: %d of %d"
+msgstr "Redimencion de l’imatge : %d sus %d"
+
+#: image-converter/caja-image-resizer.c:294
+#, c-format
+msgid "<i>Resizing \"%s\"</i>"
+msgstr "<i>Redimencion de « %s »</i>"
+
+#: image-converter/caja-image-resizer.c:314
+#: image-converter/caja-image-rotator.c:306
+msgid "Please enter a valid filename suffix!"
+msgstr "Mercés de picar un sufixe de nom de fichièr valid !"
+
+#: image-converter/caja-image-rotate.ui:19
+msgid "Rotate Images"
+msgstr "Pivotar los imatges"
+
+#: image-converter/caja-image-rotate.ui:54
+msgid "_Rotate"
+msgstr "_Pivotar"
+
+#: image-converter/caja-image-rotate.ui:104
+msgid "Select an angle:"
+msgstr "Seleccionar un angle :"
+
+#: image-converter/caja-image-rotate.ui:124
+msgid "90° clockwise"
+msgstr "Rotacion 90° sens orari"
+
+#: image-converter/caja-image-rotate.ui:125
+msgid "90° counter-clockwise"
+msgstr "Rotacion 90° sens anti-orari"
+
+#: image-converter/caja-image-rotate.ui:126
+msgid "180°"
+msgstr "180°"
+
+#: image-converter/caja-image-rotate.ui:149
+msgid "Custom angle:"
+msgstr "Angle personalizat :"
+
+#: image-converter/caja-image-rotate.ui:181
+msgid "degrees clockwise"
+msgstr "gras dins lo sens de las agulhas d'un relòtge"
+
+#: image-converter/caja-image-rotate.ui:204
+msgid "Image Rotation"
+msgstr "Rotacion d'imatge"
+
+#: image-converter/caja-image-rotate.ui:260
+msgid ".rotated"
+msgstr ".virat"
+
+#: image-converter/caja-image-rotate.ui:290
+msgid "Rotate in place"
+msgstr "Pivotar sus plaça"
+
+#: image-converter/caja-image-rotator.c:284
+#, c-format
+msgid "Rotating image: %d of %d"
+msgstr "Redimencion de l’imatge : %d sus %d"
+
+#: image-converter/caja-image-rotator.c:289
+#, c-format
+msgid "<i>Rotating \"%s\"</i>"
+msgstr "<i>Rotacion de « %s »</i>"
+
+#: image-converter/libcaja-image-converter.caja-extension.desktop.in.in:5
+msgid "Image Converter"
+msgstr "Convertidor d'imatges"
+
+#: image-converter/libcaja-image-converter.caja-extension.desktop.in.in:6
+msgid "Rotate and resize images"
+msgstr "Pivotar e retalhar los imatges"
+
+#: image-converter/libcaja-image-converter.caja-extension.desktop.in.in:8
+msgid ""
+"Copyright (C) 2004-2005 Jürg Billeter\n"
+"Copyright (C) 2013-2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 MATE developers"
+msgstr ""
+"Copyright (C) 2004-2005 Jürg Billeter\n"
+"Copyright (C) 2013-2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 Los desvolopaires de MATE"
+
+#: open-terminal/caja-open-terminal.c:459
+#: open-terminal/caja-open-terminal.c:472
+msgid "Open in _Terminal"
+msgstr "Dobrir dins un _Terminal"
+
+#: open-terminal/caja-open-terminal.c:461
+msgid "Open the currently selected folder in a terminal"
+msgstr "Dobrir lo repertòri seleccionat dins un terminal"
+
+#: open-terminal/caja-open-terminal.c:463
+#: open-terminal/caja-open-terminal.c:473
+msgid "Open the currently open folder in a terminal"
+msgstr "Dobrir lo repertòri dobèrt dins un terminal"
+
+#: open-terminal/caja-open-terminal.c:469
+msgid "Open _Terminal"
+msgstr "Dobrir un _terminal"
+
+#: open-terminal/caja-open-terminal.c:470
+msgid "Open a terminal"
+msgstr "Dobrir un terminal"
+
+#: open-terminal/caja-open-terminal.c:563
+msgid "Open at Home if trying to open on desktop"
+msgstr "Dobrir lo Repertòri personal s’òm ensaja de dobrir lo burèu"
+
+#: open-terminal/caja-open-terminal.c:566
+msgid "Terminal application:"
+msgstr "Aplicacion de terminal :"
+
+#: open-terminal/caja-open-terminal.c:586
+msgid "Close"
+msgstr "Tampar"
+
+#: open-terminal/caja-open-terminal.c:592
+msgid "open-terminal Configuration"
+msgstr "Configuracion de dobrir dins un terminal"
+
+#: open-terminal/libcaja-open-terminal.caja-extension.desktop.in.in:5
+msgid "Open terminal"
+msgstr "Dobrir un terminal"
+
+#: open-terminal/libcaja-open-terminal.caja-extension.desktop.in.in:6
+msgid "Open terminals from folders"
+msgstr "Dobrir lo terminal dels dossièrs estant"
+
+#: open-terminal/libcaja-open-terminal.caja-extension.desktop.in.in:8
+msgid ""
+"Copyright (C) 2004-2005 Free Software Foundation, Inc.\n"
+"Copyright (C) 2013-2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 MATE developers"
+msgstr ""
+"Copyright (C) 2004-2005 Free Software Foundation, Inc.\n"
+"Copyright (C) 2013-2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 Los desvolopaires de MATE"
+
+#: open-terminal/org.mate.caja-open-terminal.gschema.xml.in:5
+msgid ""
+"Whether opening a terminal on the desktop opens a terminal in the home "
+"directory"
+msgstr ""
+"Indica se la dobertura d’un terminal sul burèu dorbís un terminal dins lo "
+"repertòri personal"
+
+#: open-terminal/org.mate.caja-open-terminal.gschema.xml.in:6
+msgid ""
+"If set to true, then opening a terminal on the desktop will open a terminal "
+"in the home directory. Otherwise, it will be opened in the desktop "
+"directory. Note that this key is irrelevant if the desktop directory is "
+"identical to the home directory."
+msgstr ""
+"Se definit a true, alara la dobertura de terminals sul burèu dobrirà un "
+"terminal dins lo repertòri personal. Autrament, se dobrirà sul repertòri del"
+" burèu. Notatz qu’aquesta clau es impertinenta se lo repertòri del burèu es "
+"identic al repertòri personal."
+
+#: sendto/caja-nste.c:79 sendto/caja-nste.c:84
+msgid "Send to..."
+msgstr "Mandar a..."
+
+#: sendto/caja-nste.c:80
+msgid "Send file by mail, instant message..."
+msgstr "Enviar lo fichièr per corrièl, messatge instantanèu..."
+
+#: sendto/caja-nste.c:85
+msgid "Send files by mail, instant message..."
+msgstr "Enviar los fichièrs per corriel, messatge instantanèu..."
+
+#: sendto/caja-sendto-command.c:574
+msgid "Files"
+msgstr "Fichièrs"
+
+#: sendto/caja-sendto-command.c:794
+msgid "Expects URIs or filenames to be passed as options\n"
+msgstr "Las opcions esperadas son d'URI o de noms de fichièrs\n"
+
+#: sendto/caja-sendto-command.c:816
+#, c-format
+msgid "Could not parse command-line options: %s\n"
+msgstr "Impossible d'analizar las opcions de la linha de comandas : %s\n"
+
+#: sendto/caja-sendto-command.c:831
+msgid "Could not load any plugins."
+msgstr "Impossible de cargar d'ajuston."
+
+#: sendto/caja-sendto-command.c:834
+msgid "Please verify your installation"
+msgstr "Verificatz vòstra installacion"
+
+#: sendto/libcaja-sendto.caja-extension.desktop.in.in:5
+msgid "Send To"
+msgstr "Mandar a"
+
+#: sendto/libcaja-sendto.caja-extension.desktop.in.in:6
+msgid "Integrates email clients and Pidgin"
+msgstr "Intègra los clients email e Pidgin"
+
+#: sendto/libcaja-sendto.caja-extension.desktop.in.in:8
+msgid ""
+"Copyright (C) 2004 Roberto Majadas\n"
+"Copyright (C) 2013-2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 MATE developers"
+msgstr ""
+"Copyright (C) 2004 Roberto Majadas\n"
+"Copyright (C) 2013-2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 Los desvolopaires de MATE"
+
+#: sendto/org.mate.Caja.Sendto.gschema.xml.in:6
+msgid "Last plugin used to send"
+msgstr "Darrièra extension utilizada per enviar"
+
+#: sendto/org.mate.Caja.Sendto.gschema.xml.in:7
+msgid ""
+"Used to store which plugin was used the last time files were sent using "
+"caja-sendto."
+msgstr ""
+"Utilizat per gardar quin empeuton foguèt utilizat lo darrièr còp que de "
+"fichièrs se mandèron en utilizant caja-sendto."
+
+#: sendto/org.mate.Caja.Sendto.gschema.xml.in:14
+msgid "Last type of archive used"
+msgstr "Darrièr tipe d’archiu utilizat"
+
+#: sendto/org.mate.Caja.Sendto.gschema.xml.in:15
+msgid ""
+"Used to store which type of archive was used the last time (0: zip, 1: "
+"tar.gz, 2: tar.bz2)."
+msgstr ""
+"Utilizat per gardar quin tipe d’archiu foguèt utilizat lo darrièr còp (0 : "
+"zip, 1 : tar.gz, 2 : tar.bz2)."
+
+#: sendto/caja-sendto.ui:17
+msgid "Send To..."
+msgstr "Mandar a..."
+
+#: sendto/caja-sendto.ui:54
+msgid "Send"
+msgstr "Mandar"
+
+#: sendto/caja-sendto.ui:116
+msgid "Send _as:"
+msgstr "Enviar _coma :"
+
+#: sendto/caja-sendto.ui:130
+msgid "Send t_o:"
+msgstr "Mandar _a :"
+
+#: sendto/caja-sendto.ui:160
+msgid "Destination"
+msgstr "Destinacion"
+
+#: sendto/caja-sendto.ui:193
+msgid "Send _packed in:"
+msgstr "Mandar una còpia _compressada dins :"
+
+#: sendto/caja-sendto.ui:258
+msgid "Compression"
+msgstr "Compression"
+
+#: sendto/caja-sendto.ui:300
+msgid "label"
+msgstr "etiqueta"
+
+#: sendto/plugins/emailclient/emailclient.c:272
+msgid "Email"
+msgstr "Adreça electronica"
+
+#: sendto/plugins/gajim/gajim.c:422
+msgid "Unable to send file"
+msgstr "Impossible d'enviar lo fichièr"
+
+#: sendto/plugins/gajim/gajim.c:423
+msgid "There is no connection to gajim remote service."
+msgstr "I a pas de connexion al servici distant gajim."
+
+#: sendto/plugins/gajim/gajim.c:447 sendto/plugins/gajim/gajim.c:487
+msgid "Sending file failed"
+msgstr "Lo mandadís de fichièr a pas capitat"
+
+#: sendto/plugins/gajim/gajim.c:448
+msgid "Recipient is missing."
+msgstr "Manca lo destinatari."
+
+#: sendto/plugins/gajim/gajim.c:487
+msgid "Unknown recipient."
+msgstr "Destinatari desconegut."
+
+#: sendto/plugins/gajim/gajim.c:510
+msgid "Instant Message (Gajim)"
+msgstr "Messatge instantanèu (Gajim)"
+
+#: sendto/plugins/caja-burn/caja-burn.c:98
+msgid "New CD/DVD"
+msgstr "CD/DVD novèl"
+
+#: sendto/plugins/caja-burn/caja-burn.c:105
+msgid "Existing CD/DVD"
+msgstr "CD/DVD existent"
+
+#: sendto/plugins/caja-burn/caja-burn.c:183
+msgid "CD/DVD Creator"
+msgstr "Creator de CD/DVD"
+
+#: sendto/plugins/pidgin/pidgin.c:466
+msgid "Instant Message (Pidgin)"
+msgstr "Messatge instantanèu (Pidgin)"
+
+#: sendto/plugins/removable-devices/removable-devices.c:254
+msgid "Removable disks and shares"
+msgstr "Partiments e disques amovibles"
+
+#: sendto/plugins/upnp/upnp.c:318
+msgid "UPnP Media Server"
+msgstr "Servidor mèdia UPnP"
+
+#: share/libcaja-share.caja-extension.desktop.in.in:5 share/caja-share.c:1053
+msgid "Share"
+msgstr "Partejar"
+
+#: share/libcaja-share.caja-extension.desktop.in.in:6
+msgid "Allows to quickly share a folder"
+msgstr "Permet de partejar un repertòri rapidament"
+
+#: share/libcaja-share.caja-extension.desktop.in.in:8
+msgid ""
+"Copyright (C) 2005 Ethium, Inc.\n"
+"Copyright (C) 2013-2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 MATE developers"
+msgstr ""
+"Copyright (C) 2005 Ethium, Inc.\n"
+"Copyright (C) 2013-2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 Los desvolopaires de MATE"
+
+#: share/caja-share.c:121
+#, c-format
+msgid ""
+"Caja needs to add some permissions to your folder \"%s\" in order to share "
+"it"
+msgstr ""
+"Caja requerís unas permissions sus dossièr « %s » per poder lo partejar"
+
+#: share/caja-share.c:129
+#, c-format
+msgid ""
+"The folder \"%s\" needs the following extra permissions for sharing to work:\n"
+"%s%s%sDo you want Caja to add these permissions to the folder automatically?"
+msgstr ""
+"Lo dossièr « %s » requerís las permissions suplementàrias per que lo "
+"partiment foncione :\n"
+"%s%s%s Volètz que Caja ajuste aquestas permissions al dossièr automaticament "
+"?"
+
+#: share/caja-share.c:133
+msgid "  - read permission by others\n"
+msgstr "  - permission de lectura pels autres\n"
+
+#: share/caja-share.c:134
+msgid "  - write permission by others\n"
+msgstr "  - permission d’escritura pels autres\n"
+
+#: share/caja-share.c:135
+msgid "  - execute permission by others\n"
+msgstr "  - permission d’execucion pels autres\n"
+
+#: share/caja-share.c:139
+msgid "Add the permissions automatically"
+msgstr "Apondre las permissions automaticament"
+
+#: share/caja-share.c:165
+#, c-format
+msgid "Could not change the permissions of folder \"%s\""
+msgstr "Impossible de modificar las autorizacion del repertòri « %s »"
+
+#: share/caja-share.c:448
+msgid "Share name is too long"
+msgstr "Lo nom del partatge es tròp long"
+
+#: share/caja-share.c:490
+msgid "The share name cannot be empty"
+msgstr "Lo nom del partatge pòt pas èsser void"
+
+#: share/caja-share.c:503
+#, c-format
+msgid "Error while getting share information: %s"
+msgstr "Error en obtenent las informacions del partiment : %s"
+
+#: share/caja-share.c:513
+msgid "Another share has the same name"
+msgstr "Un autre partiment a lo meteis nom"
+
+#: share/caja-share.c:556 share/caja-share.c:791
+msgid "Modify _Share"
+msgstr "Modificar _un partatge"
+
+#: share/caja-share.c:556 share/caja-share.c:793
+msgid "Create _Share"
+msgstr "Crear un _partatge"
+
+#: share/caja-share.c:684
+msgid "There was an error while getting the sharing information"
+msgstr "Una error s’es producha en obtenent las informacions de partiment"
+
+#: share/caja-share.c:1113 share/share-dialog.ui:48
+msgid "Folder Sharing"
+msgstr "Partatge de repertòris"
+
+#: share/caja-share.c:1154
+msgid "Sharing Options"
+msgstr "Opcions de partatge"
+
+#: share/caja-share.c:1155
+msgid "Share this Folder"
+msgstr "Partejar aqueste repertòri"
+
+#: share/share-dialog.ui:85
+msgid "Share this _folder"
+msgstr "Partejar aqueste _repertòri"
+
+#: share/share-dialog.ui:119
+msgid "Share _name:"
+msgstr "No_m de partatge :"
+
+#: share/share-dialog.ui:133
+msgid "Co_mment:"
+msgstr "Co_mentari :"
+
+#: share/share-dialog.ui:173
+msgid "_Allow others to create and delete files in this folder"
+msgstr ""
+"_Permetre als autres de crear e suprimir de fichièrs dins aqueste dossièr"
+
+#: share/share-dialog.ui:189
+msgid "_Guest access (for people without a user account)"
+msgstr "_Accès convidat (pel monde sens compte utilizaire)"
+
+#: share/share-dialog.ui:264
+msgid "_Save"
+msgstr "_Enregistrar"
+
+#: share/shares.c:126
+#, c-format
+msgid "%s %s %s returned with signal %d"
+msgstr "%s %s %s a tornat lo senhal %d"
+
+#: share/shares.c:135
+#, c-format
+msgid "%s %s %s failed for an unknown reason"
+msgstr "%s %s %s a pas capitat per una rason desconeguda"
+
+#: share/shares.c:155
+#, c-format
+msgid "'net usershare' returned error %d: %s"
+msgstr "« net usershare » a tornat l’error %d : %s"
+
+#: share/shares.c:157
+#, c-format
+msgid "'net usershare' returned error %d"
+msgstr "« ret userhsare » a tornat l’error %d"
+
+#: share/shares.c:188
+msgid "the output of 'net usershare' is not in valid UTF-8 encoding"
+msgstr "la sortida de « net usershare » es pas un encodatge UTF-8 valid"
+
+#: share/shares.c:441 share/shares.c:615
+msgid "Failed"
+msgstr "fracassat"
+
+#: share/shares.c:549
+#, c-format
+msgid "Samba's testparm returned with signal %d"
+msgstr "Lo testparm de Samba a tornat lo senhal %d"
+
+#: share/shares.c:555
+msgid "Samba's testparm failed for an unknown reason"
+msgstr "Lo testparm de Samba a pas capitat per una rason desconeguda"
+
+#: share/shares.c:570
+#, c-format
+msgid "Samba's testparm returned error %d: %s"
+msgstr "Lo testparm de Samba a tornat l’error %d : %s"
+
+#: share/shares.c:572
+#, c-format
+msgid "Samba's testparm returned error %d"
+msgstr "Lo testparm de Samba a tornat l’error %d"
+
+#: share/shares.c:683
+#, c-format
+msgid "Cannot remove the share for path %s: that path is not shared"
+msgstr ""
+"Supression impossibla del partiment per l’emplaçament %s : aqueste "
+"emplaçament es pas partejat"
+
+#: share/shares.c:729
+msgid ""
+"Cannot change the path of an existing share; please remove the old share "
+"first and add a new one"
+msgstr ""
+"Modificacion impossibla d’un emplaçament d’un partiment existissent ; "
+"volgatz levar l’ancian partiment d’en primièr puèi apondètz lo novèl"
+
+#: wallpaper/caja-wallpaper-extension.c:109
+msgid "Set as wallpaper"
+msgstr "Definir coma rèireplan"
+
+#: wallpaper/caja-wallpaper-extension.c:110
+msgid "Set image as the current wallpaper"
+msgstr "Definir coma rèireplan actual"
+
+#: wallpaper/libcaja-wallpaper.caja-extension.desktop.in.in:5
+msgid "Wallpaper"
+msgstr "Rèireplan"
+
+#: wallpaper/libcaja-wallpaper.caja-extension.desktop.in.in:6
+msgid "Allows to quickly set wallpaper"
+msgstr "Permetre de definir rapidament un rèireplan"
+
+#: wallpaper/libcaja-wallpaper.caja-extension.desktop.in.in:8
+msgid ""
+"Copyright (C) 2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 MATE developers"
+msgstr ""
+"Copyright (C) 2014 Stefano Karapetsas\n"
+"Copyright (C) 2015-2021 Los desvolopaires de MATE"
+
+#: xattr-tags/caja-xattr-tags-extension.c:205
+msgid "Tags"
+msgstr "Etiquetas"
+
+#: xattr-tags/caja-xattr-tags-extension.c:206
+msgid "Tags stored in extended attributes"
+msgstr "Etiquetas gardadas dins los atributs espandits"
+
+#: xattr-tags/libcaja-xattr-tags.caja-extension.desktop.in.in:5
+msgid "xattr Tags"
+msgstr "Etiquetas xattr"
+
+#: xattr-tags/libcaja-xattr-tags.caja-extension.desktop.in.in:6
+msgid "View tags stored in extended attributes"
+msgstr "Veire las etiquetas gardadas dins los atributs espandits"
+
+#: xattr-tags/libcaja-xattr-tags.caja-extension.desktop.in.in:8
+msgid ""
+"Copyright (C) 2016 Felipe Barriga Richards\n"
+"Copyright (C) 2017-2021 MATE developers"
+msgstr ""
+"Copyright (C) 2016 Felipe Barriga Richards\n"
+"Copyright (C) 2017-2021 Los desvolopaires de MATE"
