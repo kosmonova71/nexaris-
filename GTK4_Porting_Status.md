@@ -129,10 +129,10 @@ feature gaps.
 - **libmatekbd-gtk4 keyboard visuals are X11-only**: XKB event
   handling and the status/indicator widgets use a private X
   connection under `#ifdef GDK_WINDOWING_X11`; no Wayland backend.
-- **mate-control-center capplets**: only appearance, display,
-  keybindings, keyboard, mouse (+ common lib) are built; about-me,
-  accessibility, default-applications, network, system-info,
-  time-admin, windows, typing-break remain unported GTK3-era source.
+- **mate-control-center capplets**: appearance, display,
+  keybindings, keyboard, mouse, time-admin (+ common lib) are built;
+  about-me, accessibility, default-applications, network,
+  system-info, windows, typing-break remain unported GTK3-era source.
 - **caja spatial windows**: geometry autosave and window-state
   tracking TODOs (`configure_event`/`window_state_event` vfuncs were
   removed in GTK4); DnD highlight uses a hardcoded color.
@@ -159,7 +159,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | mate-terminal | ✅ links | ✅ verified | ✅ | known regressions: geometry hints, window-move restore |
 | mate-settings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11-specific plugins gated; keyboard/mouse settings and wlrandr/clipboard/background have Wayland paths |
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination is implemented; interactive DnD source paths ported (icon-container world-coord drop position, Ctrl+F search shortcut); GtkUIManager edge cases and other workflows still need verification |
-| mate-control-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr path | GTK4 build skips Marco-only window-theme previews when Marco is unavailable; 7 capplet dirs unported |
+| mate-control-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr path | GTK4 build skips Marco-only window-theme previews when Marco is unavailable; 6 capplet dirs unported |
 | **marco** | ❌ removed from workspace | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction; staged binaries remain |
 | mate-polkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; AppIndicator disabled (GTK3-only lib) |
 | libmatemixer | ✅ builds | n/a (lib) | n/a | no GTK dep; built for mate-media |
@@ -1139,8 +1139,9 @@ unavailable; other appearance previews continue to build.
 
 - `font-viewer/` — separate GNOME-descendants app, not a capplet.
 - `about-me`, `accessibility`, `default-applications`, `network`,
-  `system-info`, `time-admin`, `windows` — excluded earlier for
+  `system-info`, `windows` — excluded earlier for
   missing deps (gtop, udisks2, accountsservice, xscrnsaver).
+  (`time-admin` was ported and added to the build 2026-12-09.)
 
 **UI-file fixes applied** to the built capplets' `.ui` files:
 `internal-child="vbox"/"action_area"` → plain children,
@@ -2861,3 +2862,43 @@ mate-session triggered `killall wayfire`, tearing down the compositor —
 the exact liveness contract a display manager relies on to return to
 the greeter. Only remaining untested link is a real DM (gdm/lightdm)
 on real GPU/DRM hardware.
+
+## mate-control-center time-admin capplet GTK4 port (2026-12-09)
+
+Ported `capplets/time-admin` (previously excluded from the build) and
+wired `subdir('time-admin')` into `capplets/meson.build`.
+
+- **time-map.c** (TimezoneMap custom widget): `get_preferred_width/height`
+  → `measure` vfunc; `draw` → `snapshot` vfunc via
+  `gtk_snapshot_append_cairo`; `realize`/GdkWindow child removed (GTK4
+  widgets have no own window); `button-press-event` → `GtkGestureClick`
+  "pressed"; `gtk_widget_get_allocation` → `gtk_widget_get_width/height`;
+  cursor via `gtk_widget_set_cursor` + `gdk_cursor_new_from_name`.
+- **time-tool.c**: `gtk_calendar_get_date` GTK4 returns `GDateTime *`
+  (was 3 out-params); `select_month`/`select_day(guint)` →
+  `gtk_calendar_select_day(GDateTime *)`; seconds spin was wrongly
+  treated as `GtkEntry` (spinbuttons aren't entries) — now uses
+  `gtk_spin_button_*` API. `ChangeSpinBttonState` exported and now sets
+  sensitivity for all manual-edit widgets (polkit auth && !NTP), fixing
+  the GTK3 .ui `bind-source` bindings which were nonstandard.
+- **time-zone.c**: `gtk_widget_hide_on_delete` → `set_visible(FALSE)` +
+  `gtk_window_set_hide_on_close`; dialog hidden at creation (GTK4
+  widgets default visible); `gtk_search_bar_connect_entry` takes
+  `GtkEditable *`; `gtk_image_new_from_icon_name` GTK4 takes 1 arg.
+  GtkEntryCompletion/GtkDialog/GtkMessageDialog kept — deprecated but
+  still present in GTK4 and functional.
+- **main.c**: added missing `main()` (capplet pattern: `capplet_init` +
+  `gtk_main`); `gtk_builder_connect_signals`/`add_callback_symbols`
+  removed (gone in GTK4) — signals wired manually with `g_signal_connect`;
+  `.ui` `<signal>` elements removed; undefined `translate()` call
+  replaced by the zone string directly; quit path uses `gtk_main_quit`.
+- **time-admin.ui**: GTK4 cleanup — removed `can-focus`/`visible`/
+  `receives-default`/`use-underline`/`homogeneous`/`label_xalign`/
+  calendar `year`/`month`/`day` props and the titlebar placeholder;
+  `version="4.0"`. GtkCalendar/GtkLockButton kept (present in GTK4).
+
+Verified: `meson compile` clean, `meson test` 2/2 pass, installed to
+`stage/usr`; 10s run under cage shows the window with no criticals
+(only benign GtkImage baseline warnings from GTK 4.24 itself). The
+timezone-picker dialog (map click, city search) still needs
+interactive verification.
