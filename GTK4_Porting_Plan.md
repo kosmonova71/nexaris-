@@ -1,18 +1,18 @@
-# MATE Desktop GTK4 Porting Plan
+# Nexaris Desktop GTK4 Porting Plan
 
 > **⚠️ SUPERSEDED — read `GTK4_Porting_Status.md` for the accurate state.**
 > This plan predates the actual porting work: Phase 1 (libmate-desktop),
-> mate-session-manager, mate-panel, libwnck-gtk4, and mate-menus now all
+> nexaris-session-manager, nexaris-panel, libwnck-gtk4, and nexaris-menus now all
 > build and link under GTK4. Kept for historical reference only.
 
 ## Executive Summary
-This plan outlines the steps to port MATE Desktop from GTK3 to GTK4, following the 5-phase roadmap from the existing MATE Desktop GTK4 Migration Plan. The foundation library `libmate-desktop` is the first component to be ported.
+This plan outlines the steps to port Nexaris Desktop from GTK3 to GTK4, following the 5-phase roadmap from the existing Nexaris Desktop GTK4 Migration Plan. The foundation library `libmate-desktop` is the first component to be ported.
 
 ## Current State
 
 ### ✅ Already Configured
-- `mate-desktop-master/meson_options.txt`: `gtk4=true`, `libadapta-theme=true`, `enable-deprecation-flags=true`
-- `mate-desktop-master/meson.build`: Conditional GTK4 support already implemented (lines 100-104)
+- `nexaris-desktop-master/meson_options.txt`: `gtk4=true`, `libadapta-theme=true`, `enable-deprecation-flags=true`
+- `nexaris-desktop-master/meson.build`: Conditional GTK4 support already implemented (lines 100-104)
 - GTK dependency switches from `gtk+-3.0` to `gtk-4.0` based on `gtk4` option
 
 ### 📊 Codebase Analysis (from search of 1194 files)
@@ -72,7 +72,7 @@ int main(int argc, char *argv[]) {
 
 // GTK4 requires GApplication
 int main(int argc, char *argv[]) {
-    GApplication *app = gtk_application_new("org.mate.desktop", G_APPLICATION_DEFAULT);
+    GApplication *app = gtk_application_new("org.nexaris.desktop", G_APPLICATION_DEFAULT);
     g_signal_connect(app, "activate", G_CALLBACK(activate), NULL);
     int status = g_application_run(G_APPLICATION(app), argc, argv);
     g_object_unref(app);
@@ -86,7 +86,7 @@ int main(int argc, char *argv[]) {
 **Pattern**: `gtk_widget_get_style()` → `gtk_widget_get_style_context()`
 
 #### D. Replace gtk_stock with modern alternatives
-**Files affected**: mate-settings-daemon plugins
+**Files affected**: nexaris-settings-daemon plugins
 **Pattern**: `gtk_stock_add()` → `gtk_dialog_add_button()` with named responses
 **Example**:
 ```c
@@ -99,7 +99,7 @@ gtk_dialog_add_buttons(GTK_DIALOG(dialog),
 ```
 
 #### E. Replace gtk_fixed with gtk_layout
-**Files affected**: mate-panel/panel-widget.c line 2637
+**Files affected**: nexaris-panel/panel-widget.c line 2637
 **Pattern**: `GtkFixed` + `gtk_fixed_put()` → `GtkLayout`
 **Example**:
 ```c
@@ -123,14 +123,14 @@ gtk_container_add(container, GTK_WIDGET(layout));
 
 ### 1.5 Testing the GTK4 Build
 ```bash
-# From mate-desktop-master directory
+# From nexaris-desktop-master directory
 meson setup builddir_gtk4 --prefix=/usr -Dgtk4=true -Dintrospection=true -Dgtk-doc=true -Denable-deprecation-flags=true
 meson compile -C builddir_gtk4
 ```
 
 ## Phase 2-5: Subsequent Components
 
-### Phase 2: mate-session-manager
+### Phase 2: nexaris-session-manager
 - Port session management to GTK4
 - Update dialog creation patterns
 - Replace any GdkColor usage
@@ -140,7 +140,7 @@ meson compile -C builddir_gtk4
 - Wayland support via Wayfire path
 - Replace GdkColor with GdkRGBA
 
-### Phase 4: mate-panel + 6 essential applets
+### Phase 4: nexaris-panel + 6 essential applets
 - Main menu applet
 - Window list / tasklist applet (wncklet)
 - Workspace switcher applet
@@ -151,7 +151,7 @@ meson compile -C builddir_gtk4
 
 ### Phase 5: Key Applications
 - **Caja** (file manager) - large but high value
-- **mate-terminal** - if resources allow
+- **nexaris-terminal** - if resources allow
 
 ### Phase 6: Integration & Polish
 - Full libAdapta theming support
@@ -163,7 +163,7 @@ meson compile -C builddir_gtk4
 
 ### Build GTK4 version of libmate-desktop:
 ```bash
-cd /home/shadowyfigure/MATE/mate-desktop-master
+cd /home/shadowyfigure/Nexaris/nexaris-desktop-master
 meson setup builddir_gtk4 --prefix=/usr \
     -Dgtk4=true \
     -Dintrospection=true \
@@ -181,12 +181,12 @@ meson install -C builddir_gtk4
 ## Priority Order for Porting
 
 1. **libmate-desktop** - Foundation library used everywhere
-2. **mate-session-manager** - Session management critical
-3. **mate-settings-daemon** - Control center backend
+2. **nexaris-session-manager** - Session management critical
+3. **nexaris-settings-daemon** - Control center backend
 4. **marco** - Window manager (X11 first, then Wayland)
-5. **mate-panel + 6 applets** - Core shell
+5. **nexaris-panel + 6 applets** - Core shell
 6. **Caja** - File manager (large but high value)
-7. **mate-terminal** - Terminal emulator (if resources allow)
+7. **nexaris-terminal** - Terminal emulator (if resources allow)
 
 ## Timeline Estimate
 - **Phase 1 (libmate-desktop)**: 2-3 months
@@ -199,4 +199,4 @@ meson install -C builddir_gtk4
 2. Fix GdkColor → GdkRGBA replacements
 3. Fix gtk_init → gtk_init_with_app where needed
 4. Verify libAdapta theme support works
-5. Progress to mate-session-manager
+5. Progress to nexaris-session-manager

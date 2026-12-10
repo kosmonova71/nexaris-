@@ -1,8 +1,8 @@
-# mate-control-center Capplet Porting Improvements
+# nexaris-control-center Capplet Porting Improvements
 
 ## Summary of Improvements
 
-This document summarizes the GTK4 porting improvements for the mate-control-center capplets.
+This document summarizes the GTK4 porting improvements for the nexaris-control-center capplets.
 
 ### Porting Status
 
@@ -33,8 +33,8 @@ This document summarizes the GTK4 porting improvements for the mate-control-cent
 - Proper GObject memory management
 
 #### 3. Porting Plan Documented
-- Created mate-control-center-capplet-porting-plan.md with detailed analysis
-- Created mate-control-center-capplet-improvements.md with summary
+- Created nexaris-control-center-capplet-porting-plan.md with detailed analysis
+- Created nexaris-control-center-capplet-improvements.md with summary
 - Identified priority order for porting remaining caplets
 - Documented common GTK3→GTK4 patterns needed
 
@@ -98,8 +98,8 @@ This document summarizes the GTK4 porting improvements for the mate-control-cent
 - ✅ All 12 capplets runtime-verified in headless wayfire session
 - ✅ No GDK/X11-only code without `#ifdef` guards
 - ✅ All `.ui` files GTK4-compatible (no GTK3-only properties)
-- ✅ `meson test` passes for mate-control-center
-- ✅ Schema generation works (`org.mate.control-center.gschema.xml`)
+- ✅ `meson test` passes for nexaris-control-center
+- ✅ Schema generation works (`org.nexaris.control-center.gschema.xml`)
 
 ### Next Steps
 
@@ -112,4 +112,4 @@ This document summarizes the GTK4 porting improvements for the mate-control-cent
 7. Port windows capplet (GtkListView + GSignalListItemFactory migration)
 8. Run full `meson compile` with deprecation flags to verify zero warnings
 9. Test all capplets in headless wayfire session
-10. Update mate-control-center NEWS with porting summary
+10. Update nexaris-control-center NEWS with porting summary

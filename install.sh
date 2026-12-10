@@ -38,7 +38,7 @@ Options:
 Examples:
   sudo ./install.sh
   sudo ./install.sh --prefix=/opt/mate-gtk4 --buildtype=debugoptimized
-  ./install.sh --no-install --only mate-panel-master   # build+test one component
+  ./install.sh --no-install --only nexaris-panel-master   # build+test one component
   ./install.sh --keep-going                            # build everything, report all failures
 EOF
 }
@@ -168,9 +168,9 @@ meson_options() {
                 -Dinstall_tools=false
             )
             ;;
-        libmateweather-gtk4)
+        libmateweather-gtk4|nexaris-weather-gtk4)
             ;;
-        mate-desktop-master)
+        mate-desktop-master|Nexaris-desktop-master)
             options+=(
                 -Dgtk-doc="$WITH_DOCUMENTATION"
                 -Dintrospection=false
@@ -180,7 +180,7 @@ meson_options() {
                 -Dsystemd=enabled
             )
             ;;
-        mate-menus)
+        mate-menus|nexaris-menus)
             options+=(
                 -Dintrospection=true
                 -Dvapi=false
@@ -188,7 +188,7 @@ meson_options() {
                 -Dtests=true
             )
             ;;
-        mate-panel-master)
+        mate-panel-master|nexaris-panel-master)
             options+=(
                 -Dgtk-doc="$gtk_doc_opt"
                 -Dhelp=disabled
@@ -202,20 +202,20 @@ meson_options() {
                 -Din-process-applets=all
             )
             ;;
-        mate-session-manager-master)
+        mate-session-manager-master|nexaris-session-manager-master)
             options+=(
                 -Denable-deprecation-flags=true
                 -Dstartup-notification=enabled
                 -Dsystemd=enabled
             )
             ;;
-        mate-terminal-master)
+        mate-terminal-master|nexaris-terminal-master)
             options+=(
                 -Dskey=false
                 -Dsm=true
             )
             ;;
-        mate-control-center-master)
+        mate-control-center-master|nexaris-control-center-master)
             # Matches the verified builddir_gtk4 configuration: the
             # wayland option gates mate-wayland-protocols (not installed),
             # accountsservice is an optional extra.
@@ -224,7 +224,7 @@ meson_options() {
                 -Dwayland=disabled
             )
             ;;
-        mate-applets-master)
+        mate-applets-master|nexaris-applets-master)
             # GTK4 port; deps come from the staged tree plus system
             # libgtop/upower/json-glib/soup development packages.
             ;;
@@ -383,24 +383,46 @@ require_command pkg-config
 # classic source tree has not yet been ported.
 projects=(
     "libwnck-gtk4"
-    "libmateweather-gtk4"
-    "libmatekbd-gtk4"
-    "mate-desktop-master"
-    "mate-menus"
-    "mate-panel-master"
-    "mate-applets-master"
-    "mate-session-manager-master"
-    "mate-settings-daemon-master"
-    "caja-master"
-    "caja-extensions-master"
-    "mate-terminal-master"
-    "mate-control-center-master"
-    "mate-polkit-master"
-    "libmatemixer-master"
-    "mate-notification-daemon-master"
+    "nexaris-weather-gtk4"
+    "nexaris-kbd-gtk4"
+    "Nexaris-desktop-master"
+    "nexaris-menus"
+    "nexaris-panel-master"
+    "nexaris-applets-master"
+    "nexaris-session-manager-master"
+    "nexaris-libmatemixer"
+    "nexaris-settings-daemon-master"
+    "nexaris-master"
+    "nexaris-extensions-master"
+    "nexaris-terminal-master"
+    "nexaris-control-center-master"
+    "nexaris-polkit-master"
+    "nexaris-notification-daemon-master"
     "mozo-master"
     "python-caja-master"
-    "mate-screensaver-master"
+    "nexaris-screensaver-master"
+)
+
+# Legacy pre-rename names accepted for --only (directories were renamed
+# mate-* -> nexaris-*; the old spellings remain convenient in scripts/docs).
+declare -A project_aliases=(
+    [libmateweather-gtk4]="nexaris-weather-gtk4"
+    [caja-master]="nexaris-master"
+    [caja-extensions-master]="nexaris-extensions-master"
+    [libmatekbd-gtk4]="nexaris-kbd-gtk4"
+    [mate-desktop-master]="Nexaris-desktop-master"
+    [nexaris-desktop-master]="Nexaris-desktop-master"
+    [mate-menus]="nexaris-menus"
+    [mate-panel-master]="nexaris-panel-master"
+    [mate-applets-master]="nexaris-applets-master"
+    [mate-session-manager-master]="nexaris-session-manager-master"
+    [mate-settings-daemon-master]="nexaris-settings-daemon-master"
+    [mate-terminal-master]="nexaris-terminal-master"
+    [mate-control-center-master]="nexaris-control-center-master"
+    [mate-polkit-master]="nexaris-polkit-master"
+    [libmatemixer-master]="nexaris-libmatemixer"
+    [mate-notification-daemon-master]="nexaris-notification-daemon-master"
+    [mate-screensaver-master]="nexaris-screensaver-master"
 )
 
 all_projects=("${projects[@]}")
@@ -408,6 +430,9 @@ all_projects=("${projects[@]}")
 if ((${#ONLY_PROJECTS[@]})); then
     declare -A wanted=()
     for name in "${ONLY_PROJECTS[@]}"; do
+        if [[ -v project_aliases["$name"] ]]; then
+            name="${project_aliases["$name"]}"
+        fi
         wanted["$name"]=1
     done
     filtered_projects=()
@@ -417,6 +442,9 @@ if ((${#ONLY_PROJECTS[@]})); then
         fi
     done
     for name in "${ONLY_PROJECTS[@]}"; do
+        if [[ -v project_aliases["$name"] ]]; then
+            name="${project_aliases["$name"]}"
+        fi
         found=false
         for project in "${projects[@]}"; do
             [[ "$project" == "$name" ]] && found=true && break
@@ -459,6 +487,26 @@ fi
 if command -v gtk-update-icon-cache >/dev/null 2>&1 &&
    [[ -d "$PREFIX/share/icons/hicolor" ]]; then
     run gtk-update-icon-cache -f -t "$PREFIX/share/icons/hicolor"
+fi
+
+# Ensure the Wayland session launcher and desktop file are on the install
+# prefix so the display manager can list the Nexaris session. meson install
+# already places these under $PREFIX; this is a belt-and-suspenders copy in
+# case the launcher was built into a separate staging tree.
+if [[ -x "$PREFIX/bin/startmatewayland" ]]; then
+    :
+elif [[ -x "$SCRIPT_DIR/nexaris-session-manager-master/builddir_installer/wayfire/startmatewayland" ]]; then
+    run install -m 0755 "$SCRIPT_DIR/nexaris-session-manager-master/builddir_installer/wayfire/startmatewayland" "$PREFIX/bin/startmatewayland"
+fi
+
+# When installing to the system prefix as root, restart GDM so the greeter
+# rescans the wayland-sessions directory and the Nexaris session appears at
+# the login screen. (Restarting GDM ends the current graphical session.)
+if [[ "$(id -u)" -eq 0 ]] && [[ "$PREFIX" == /usr ]] && command -v systemctl >/dev/null 2>&1; then
+    if systemctl is-active --quiet gdm 2>/dev/null; then
+        log "Restarting GDM to refresh the session list"
+        run systemctl restart gdm
+    fi
 fi
 
 log "Installation complete"

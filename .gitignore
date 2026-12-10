@@ -6,6 +6,7 @@ builddir_installer/
 
 # Staged / packaged artifacts
 stage/
+xvfb-rpms/
 local-rpms/
 local-tools/
 local-pkgconfig/
@@ -44,44 +45,46 @@ __pycache__/
 *.egg-info/
 
 # Nested git checkouts (versioned independently)
-mate-menus/
+nexaris-menus/
 libwnck-gtk4/
-mate-control-center-master/
+nexaris-control-center-master/
+nexaris-repos/
 **/mate-submodules/
 
-# libmatekbd-gtk4 autotools build artifacts (in-tree)
-libmatekbd-gtk4/Makefile
-libmatekbd-gtk4/Makefile.in
-libmatekbd-gtk4/configure
-libmatekbd-gtk4/config.h
-libmatekbd-gtk4/config.h.in
-libmatekbd-gtk4/config.log
-libmatekbd-gtk4/config.status
-libmatekbd-gtk4/libtool
-libmatekbd-gtk4/stamp-h1
-libmatekbd-gtk4/aclocal.m4
-libmatekbd-gtk4/autom4te.cache/
-libmatekbd-gtk4/ltmain.sh
-libmatekbd-gtk4/libmatekbd.pc
-libmatekbd-gtk4/libmatekbdui.pc
-libmatekbd-gtk4/depcomp
-libmatekbd-gtk4/install-sh
-libmatekbd-gtk4/missing
-libmatekbd-gtk4/compile
-libmatekbd-gtk4/config.guess
-libmatekbd-gtk4/config.sub
-libmatekbd-gtk4/libmatekbd/Makefile
-libmatekbd-gtk4/libmatekbd/Makefile.in
-libmatekbd-gtk4/libmatekbd/*.o
-libmatekbd-gtk4/libmatekbd/*.lo
-libmatekbd-gtk4/libmatekbd/*.la
-libmatekbd-gtk4/libmatekbd/.deps/
-libmatekbd-gtk4/libmatekbd/.libs/
-libmatekbd-gtk4/po/Makefile
-libmatekbd-gtk4/po/Makefile.in
-libmatekbd-gtk4/test/Makefile
+# nexaris-kbd-gtk4 autotools build artifacts (in-tree)
+nexaris-kbd-gtk4/Makefile
+nexaris-kbd-gtk4/Makefile.in
+nexaris-kbd-gtk4/configure
+nexaris-kbd-gtk4/config.h
+nexaris-kbd-gtk4/config.h.in
+nexaris-kbd-gtk4/config.log
+nexaris-kbd-gtk4/config.status
+nexaris-kbd-gtk4/libtool
+nexaris-kbd-gtk4/stamp-h1
+nexaris-kbd-gtk4/aclocal.m4
+nexaris-kbd-gtk4/autom4te.cache/
+nexaris-kbd-gtk4/ltmain.sh
+nexaris-kbd-gtk4/libmatekbd.pc
+nexaris-kbd-gtk4/libmatekbdui.pc
+nexaris-kbd-gtk4/depcomp
+nexaris-kbd-gtk4/install-sh
+nexaris-kbd-gtk4/missing
+nexaris-kbd-gtk4/compile
+nexaris-kbd-gtk4/config.guess
+nexaris-kbd-gtk4/config.sub
+nexaris-kbd-gtk4/libmatekbd/Makefile
+nexaris-kbd-gtk4/libmatekbd/Makefile.in
+nexaris-kbd-gtk4/libmatekbd/*.o
+nexaris-kbd-gtk4/libmatekbd/*.lo
+nexaris-kbd-gtk4/libmatekbd/*.la
+nexaris-kbd-gtk4/libmatekbd/.deps/
+nexaris-kbd-gtk4/libmatekbd/.libs/
+nexaris-kbd-gtk4/po/Makefile
+nexaris-kbd-gtk4/po/Makefile.in
+nexaris-kbd-gtk4/test/Makefile
 
 # Editor / OS noise
+.devin/
 .vscode/
 *.swp
 *~

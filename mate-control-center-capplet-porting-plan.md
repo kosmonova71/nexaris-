@@ -1,7 +1,7 @@
-# mate-control-center Capplet Porting Plan
+# nexaris-control-center Capplet Porting Plan
 
 ## Overview
-Porting the 7 remaining GTK3-era capplets from mate-control-center to GTK4.
+Porting the 7 remaining GTK3-era capplets from nexaris-control-center to GTK4.
 Current status: 5/12 capplets ported (appearance, display, keybindings, keyboard, mouse + shell).
 Target: Port all 7 remaining capplets to GTK4.
 
@@ -35,7 +35,7 @@ Target: Port all 7 remaining capplets to GTK4.
 
 ### 7. windows
 - GTK3→GTK4: GtkTreeView→GtkListView, GtkCellRenderer→list-item factory, .ui migration
-- Key changes: Same patterns as mate-panel port (GtkListView + GSignalListItemFactory)
+- Key changes: Same patterns as nexaris-panel port (GtkListView + GSignalListItemFactory)
 
 ## Common Patterns Across All Caplets
 
@@ -55,7 +55,7 @@ Target: Port all 7 remaining capplets to GTK4.
 - gdk_screen_get_* → gdk_display_get_monitor_* + GdkMonitor
 
 ### GtkStatusIcon → MsdStatusIcon Pattern
-- Already implemented in mate-settings-daemon wlrandr plugin
+- Already implemented in nexaris-settings-daemon wlrandr plugin
 - Use MsdStatusIcon as StatusNotifierItem + dbusmenu implementation
 
 ### GtkDialog → PanelDialog/PanelMessageDialog
@@ -86,4 +86,4 @@ Target: Port all 7 remaining capplets to GTK4.
 - All 7 capplets runtime-verified in headless wayfire session
 - No GDK/X11-only code without #ifdef guards
 - All .ui files GTK4-compatible
-- meson test passes for mate-control-center
+- meson test passes for nexaris-control-center

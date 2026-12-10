@@ -1,0 +1,43 @@
+#!/bin/sh
+# The self checks need several org.mate.* GSettings schemas. Prefer a
+# compiled schema dir (e.g. the staged install at ../../stage); otherwise
+# compile the schemas shipped in this source tree into a temp dir.
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROOT_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/../.." && pwd)
+
+SCHEMA_DIR=""
+for candidate in \
+    "$ROOT_DIR/stage/usr/share/glib-2.0/schemas" \
+    "$ROOT_DIR/stage/usr/local/share/glib-2.0/schemas"; do
+    # A staged dir only qualifies if it actually provides the schemas
+    # the self-check opens; a stale dir from an older install (e.g.
+    # with renamed schema ids) must not shadow the source-tree ones.
+    if [ -f "$candidate/gschemas.compiled" ] && \
+       gsettings --schemadir "$candidate" list-schemas 2>/dev/null | \
+           grep -qx 'org.mate.caja.preferences'; then
+        SCHEMA_DIR="$candidate"
+        break
+    fi
+done
+
+if [ -z "$SCHEMA_DIR" ]; then
+    SCHEMA_DIR=$(mktemp -d)
+    trap 'rm -rf "$SCHEMA_DIR"' EXIT HUP INT TERM
+    # Start from the staged schemas (covers schemas generated from
+    # .gschema.xml.in templates, e.g. org.mate.background), then let
+    # source-tree schemas override staged copies by basename (a stale
+    # staged org.mate.caja.gschema.xml must not shadow this tree's).
+    for candidate in \
+        "$ROOT_DIR/stage/usr/share/glib-2.0/schemas" \
+        "$ROOT_DIR/stage/usr/local/share/glib-2.0/schemas"; do
+        cp "$candidate"/*.gschema.xml "$SCHEMA_DIR"/ 2>/dev/null || true
+    done
+    find "$ROOT_DIR" -name '*.gschema.xml' \
+        -not -path '*/stage/*' -not -path '*/local-rpms/*' \
+        -not -path '*/local-tools/*' -not -path '*/builddir*/*' \
+        -exec cp {} "$SCHEMA_DIR"/ \;
+    glib-compile-schemas --allow-any-name "$SCHEMA_DIR" || exit 1
+fi
+
+export GSETTINGS_SCHEMA_DIR="$SCHEMA_DIR"
+./caja --check --g-fatal-warnings

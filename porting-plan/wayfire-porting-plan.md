@@ -1,15 +1,15 @@
-# MATE GTK4 to Wayfire Porting Plan
+# Nexaris GTK4 to Wayfire Porting Plan
 
 ## Overview
 
-This plan outlines steps to port MATE's X11-dependent components to work with Wayfire as the Wayland compositor.
+This plan outlines steps to port Nexaris's X11-dependent components to work with Wayfire as the Wayland compositor.
 
 ## Current State
 
 ### What's Already Working
-- mate-session-manager supports wayfire as default compositor
-- startmatewayland.in launches wayfire for MATE Wayland sessions
-- wayfire.ini.template with MATE-specific configuration
+- nexaris-session-manager supports wayfire as default compositor
+- startmatewayland.in launches wayfire for Nexaris Wayland sessions
+- wayfire.ini.template with Nexaris-specific configuration
 - xfw-lite shim provides libxfce4windowing API for wncklet applets over zwlr-foreign-toplevel-management
 
 ### What Needs Porting
@@ -62,7 +62,7 @@ Many components have X11-specific code gated by GDK_WINDOWING_X11 or HAVE_X11.
   `HAVE_X11 && GDK_WINDOWING_X11`.
 
 ### stickynotes/ — N/A for the Wayland session
-- Lives in mate-applets-master, still GTK3; not part of the GTK4
+- Lives in nexaris-applets-master, still GTK3; not part of the GTK4
   panel build. Its `GDK_IS_X11_DISPLAY` early-return is correct until
   the applets package itself is ported.
 
@@ -103,14 +103,14 @@ Many components have X11-specific code gated by GDK_WINDOWING_X11 or HAVE_X11.
   prefixed JSON IPC (`wayfire/get-config-option`,
   `wayfire/set-config-options` — flat option map, verified live).
 - **keyboard** plugin no longer `X11Only`: on non-X11 displays it
-  pushes `org.mate.peripherals-keyboard` (repeat/rate/delay,
-  numlock default state) plus `org.mate.peripherals-keyboard-xkb.kbd`
+  pushes `org.nexaris.peripherals-keyboard` (repeat/rate/delay,
+  numlock default state) plus `org.nexaris.peripherals-keyboard-xkb.kbd`
   (layouts/options/model → `input/xkb_*`) to wayfire `input/*`
   options on start and on every GSettings change. X11 path
   unchanged. Builds without the GTK4 X11 backend.
 - **mouse** plugin no longer `X11Only` (still needs `GTK4_X11` at
   build time for its XInput code): on Wayland it maps
-  `org.mate.peripherals-mouse`/`touchpad` onto wayfire `input/*`
+  `org.nexaris.peripherals-mouse`/`touchpad` onto wayfire `input/*`
   options — left-handed/middle-emulation, mouse/touchpad natural
   scroll, accel speed (`motion-acceleration` 1–10 → libinput
   [-1,1], same formula as the X11 path), accel profile, tap-to-click,
@@ -143,7 +143,7 @@ Many components have X11-specific code gated by GDK_WINDOWING_X11 or HAVE_X11.
 - X11 selection/atom code is compiled out; Wayland equivalents in
   place.
 
-### mate-system-monitor — still GTK3 (not an X11-port issue)
+### nexaris-system-monitor — still GTK3 (not an X11-port issue)
 - libwnck-gtk4 exists but is X11-only; system-monitor itself remains
   GTK3-era source. Porting it is a GTK4 port task, tracked in
   GTK4_Porting_Status.md, not this plan.
@@ -158,7 +158,7 @@ Many components have X11-specific code gated by GDK_WINDOWING_X11 or HAVE_X11.
 ### libAdapta integration — PARTIAL
 - GTK4 apps theme via libadapta-1.5 theme dirs when present; falls
   back to Adwaita. `preferred_decoration_mode = client` means GTK
-  headerbars/CSD are used — verify MATE prefers traditional
+  headerbars/CSD are used — verify Nexaris prefers traditional
   titlebars where apps support it.
 
 ### xrandr capplet — covered by wlrandr (Phase 4)
@@ -193,7 +193,7 @@ Many components have X11-specific code gated by GDK_WINDOWING_X11 or HAVE_X11.
 3. libinput - For input device management
 4. libseat - For session management (optional, systemd logind alternative)
 5. wlr-layer-shell-ng - For dialog windows (if not using gtk-layer-shell)
-6. gtk-layer-shell - Preferred for MATE dialogs
+6. gtk-layer-shell - Preferred for Nexaris dialogs
 
 ## Risks and Mitigations
 

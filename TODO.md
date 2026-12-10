@@ -1,4 +1,4 @@
-# MATE Wayland Desktop TODO
+# Nexaris Wayland Desktop TODO
 
 Prioritized follow-up work for making the GTK4/Wayland desktop dependable for
 regular use. See [GTK4_Porting_Status.md](./GTK4_Porting_Status.md) for the
@@ -10,7 +10,7 @@ verified component status and known limitations.
   authentication succeeds for the logged-in user, incorrect passwords are
   rejected, and the session reliably unlocks. Do not rely on locking until
   this passes.
-- [ ] **Test on a real DRM seat.** Boot the Wayfire/MATE session on hardware
+- [ ] **Test on a real DRM seat.** Boot the Wayfire/Nexaris session on hardware
   and verify display output, graphics, keyboard, mouse, suspend/resume, logout,
   and reboot. Keep a working recovery path (TTY or SSH) and test with a
   non-critical account before relying on the session.
@@ -30,7 +30,7 @@ verified component status and known limitations.
   - [x] Current Caja sources build; `make check` passes. A GTK4 async drop
     destination exists in the places sidebar, but interactive drag-and-drop
     still needs a live test.
-- [ ] **Investigate mate-terminal Wayland regressions:** verify grid-size
+- [ ] **Investigate nexaris-terminal Wayland regressions:** verify grid-size
   handling, menus, accelerators, tabs, and drag-and-drop. Window placement
   restore is compositor-controlled on Wayland; document it as a limitation
   unless a supported compositor integration is available.
@@ -55,12 +55,12 @@ verified component status and known limitations.
   - [ ] Verify the extension menu items and behavior in Caja; port the
     remaining GTK UI modules incrementally.
 - [ ] **Verify installation and login integration:** confirm a clean install
-  offers the MATE Wayland session and starts the expected services. The staged
+  offers the Nexaris Wayland session and starts the expected services. The staged
   session entry, launcher, and Wayfire config exist; clean-install and
   display-manager login remain unverified. The staged launcher is generated
   with the staged prefix; test real installs with the configured install
   prefix, not by relocating staged files.
-- [x] **Repeat the headless Wayland session smoke test.** Wayfire, the MATE
+- [x] **Repeat the headless Wayland session smoke test.** Wayfire, the Nexaris
   session, panel, settings daemon, and Caja remained running through the
   90-second test; see [GTK4_Porting_Status.md](./GTK4_Porting_Status.md).
 - [ ] **Repeat the visible nested Wayland smoke test** after core changes and
