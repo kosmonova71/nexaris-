@@ -1,0 +1,6 @@
+option('compile-warnings',
+  type: 'combo',
+  value: 'yes',
+  choices: ['no', 'minimum', 'yes', 'maximum', 'error'],
+  description: 'Turn on compiler warnings'
+)

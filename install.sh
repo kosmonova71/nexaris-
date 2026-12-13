@@ -7,8 +7,9 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ORIG_ARGS=("$@")
 PREFIX="/usr"
 BUILD_TYPE="release"
-NO_TESTS=false
+SKIP_UNAVAILABLE=false
 NO_INSTALL=false
+NO_TESTS=false
 KEEP_GOING=false
 DRY_RUN=false
 WITH_DOCUMENTATION=false
@@ -18,7 +19,7 @@ usage() {
     cat <<'EOF'
 Usage: ./install.sh [options]
 
-Builds and installs the local MATE desktop projects in dependency order.
+Builds and installs the local Nexaris desktop projects in dependency order.
 
 Options:
   --prefix PATH          Installation prefix (default: /usr)
@@ -28,6 +29,7 @@ Options:
   --no-tests             Skip Meson test suites after each build
   --no-install           Build and test only; do not install or refresh caches
   --keep-going           Continue building remaining projects after a failure
+   --skip-unavailable    Skip unavailable packages and continue building
   --only PROJECT         Build only PROJECT (repeatable). Projects are still
                          processed in dependency order, but unlisted projects
                          are skipped entirely — their deps must already be
@@ -37,7 +39,7 @@ Options:
 
 Examples:
   sudo ./install.sh
-  sudo ./install.sh --prefix=/opt/mate-gtk4 --buildtype=debugoptimized
+  sudo ./install.sh --prefix=/opt/nexaris-gtk4 --buildtype=debugoptimized
   ./install.sh --no-install --only nexaris-panel-master   # build+test one component
   ./install.sh --keep-going                            # build everything, report all failures
 EOF
@@ -95,6 +97,10 @@ while (($#)); do
             ;;
         --keep-going)
             KEEP_GOING=true
+            shift
+            ;;
+        --skip-unavailable)
+            SKIP_UNAVAILABLE=true
             shift
             ;;
         --only)
@@ -168,9 +174,9 @@ meson_options() {
                 -Dinstall_tools=false
             )
             ;;
-        libmateweather-gtk4|nexaris-weather-gtk4)
+        libnexarisweather-gtk4|nexaris-weather-gtk4)
             ;;
-        mate-desktop-master|Nexaris-desktop-master)
+        nexaris-desktop-master|nexaris-desktop-master)
             options+=(
                 -Dgtk-doc="$WITH_DOCUMENTATION"
                 -Dintrospection=false
@@ -180,7 +186,7 @@ meson_options() {
                 -Dsystemd=enabled
             )
             ;;
-        mate-menus|nexaris-menus)
+        nexaris-menus|nexaris-menus)
             options+=(
                 -Dintrospection=true
                 -Dvapi=false
@@ -188,7 +194,7 @@ meson_options() {
                 -Dtests=true
             )
             ;;
-        mate-panel-master|nexaris-panel-master)
+        nexaris-panel-master|nexaris-panel-master)
             options+=(
                 -Dgtk-doc="$gtk_doc_opt"
                 -Dhelp=disabled
@@ -202,29 +208,29 @@ meson_options() {
                 -Din-process-applets=all
             )
             ;;
-        mate-session-manager-master|nexaris-session-manager-master)
+        nexaris-session-manager-master|nexaris-session-manager-master)
             options+=(
                 -Denable-deprecation-flags=true
                 -Dstartup-notification=enabled
                 -Dsystemd=enabled
             )
             ;;
-        mate-terminal-master|nexaris-terminal-master)
+        nexaris-terminal-master|nexaris-terminal-master)
             options+=(
                 -Dskey=false
                 -Dsm=true
             )
             ;;
-        mate-control-center-master|nexaris-control-center-master)
+        nexaris-control-center-master|nexaris-control-center-master)
             # Matches the verified builddir_gtk4 configuration: the
-            # wayland option gates mate-wayland-protocols (not installed),
+            # wayland option gates nexaris-wayland-protocols (not installed),
             # accountsservice is an optional extra.
             options+=(
                 -Daccountsservice=disabled
                 -Dwayland=disabled
             )
             ;;
-        mate-applets-master|nexaris-applets-master)
+        nexaris-applets-master|nexaris-applets-master)
             # GTK4 port; deps come from the staged tree plus system
             # libgtop/upower/json-glib/soup development packages.
             ;;
@@ -275,6 +281,10 @@ build_autotools_project() {
             exit 1
         fi
         run ./autogen.sh "--prefix=$PREFIX" "$@" || exit 1
+        # Remove stale build artifacts (in particular libtool .la files whose
+        # recorded libdir/rpath may belong to a previous prefix) so the link
+        # step regenerates them against the current configure values.
+        run make clean || exit 1
         run make -j"$(nproc)" || exit 1
         if [[ "$NO_TESTS" == false ]]; then
             run make check || exit 1
@@ -318,14 +328,16 @@ if [[ -d "$SCRIPT_DIR/local-tools/lib64/pkgconfig" ]]; then
     export PKG_CONFIG_PATH="$SCRIPT_DIR/local-tools/lib64/pkgconfig:$SCRIPT_DIR/local-tools/share/pkgconfig:$PKG_CONFIG_PATH"
 fi
 
-log "Installing build tools and MATE dependencies with dnf"
+log "Installing build tools and Nexaris dependencies with dnf"
 # shellcheck disable=SC2206
 packages=(
     autoconf-archive
     automake
     cairo-gobject-devel
     dconf-devel
+    dbus-glib-devel
     desktop-file-utils
+    expat-devel
     gcc
     gcc-c++
     git
@@ -334,13 +346,15 @@ packages=(
     gtk4-devel
     iso-codes-devel
     itstool
+    json-glib-devel
     libSM-devel
     libcanberra-devel
     libexif-devel
-    libmatemixer-devel
+    #libnexarismixer-devel
     libnotify-devel
     libsecret-devel
     libselinux-devel
+    libsoup3-devel
     startup-notification-devel
     libX11-devel
     libXdamage-devel
@@ -349,7 +363,7 @@ packages=(
     libXrandr-devel
     libXtst-devel
     make
-    mate-common
+   # nexaris-common
     meson
     ninja-build
     pkgconf-pkg-config
@@ -357,6 +371,7 @@ packages=(
     polkit-devel
     pulseaudio-libs-devel
     python3
+    python3-gobject-devel
     redhat-rpm-config
     vte291-gtk4-devel
     wayfire
@@ -385,13 +400,14 @@ projects=(
     "libwnck-gtk4"
     "nexaris-weather-gtk4"
     "nexaris-kbd-gtk4"
-    "Nexaris-desktop-master"
+    "nexaris-desktop-master"
     "nexaris-menus"
     "nexaris-panel-master"
     "nexaris-applets-master"
     "nexaris-session-manager-master"
     "nexaris-libmatemixer"
     "nexaris-settings-daemon-master"
+    "nexaris-accessibility-master"
     "nexaris-master"
     "nexaris-extensions-master"
     "nexaris-terminal-master"
@@ -404,25 +420,25 @@ projects=(
 )
 
 # Legacy pre-rename names accepted for --only (directories were renamed
-# mate-* -> nexaris-*; the old spellings remain convenient in scripts/docs).
+# nexaris-* -> nexaris-*; the old spellings remain convenient in scripts/docs).
 declare -A project_aliases=(
-    [libmateweather-gtk4]="nexaris-weather-gtk4"
+    [libnexarisweather-gtk4]="nexaris-weather-gtk4"
     [caja-master]="nexaris-master"
     [caja-extensions-master]="nexaris-extensions-master"
-    [libmatekbd-gtk4]="nexaris-kbd-gtk4"
-    [mate-desktop-master]="Nexaris-desktop-master"
-    [nexaris-desktop-master]="Nexaris-desktop-master"
-    [mate-menus]="nexaris-menus"
-    [mate-panel-master]="nexaris-panel-master"
-    [mate-applets-master]="nexaris-applets-master"
-    [mate-session-manager-master]="nexaris-session-manager-master"
-    [mate-settings-daemon-master]="nexaris-settings-daemon-master"
-    [mate-terminal-master]="nexaris-terminal-master"
-    [mate-control-center-master]="nexaris-control-center-master"
-    [mate-polkit-master]="nexaris-polkit-master"
-    [libmatemixer-master]="nexaris-libmatemixer"
-    [mate-notification-daemon-master]="nexaris-notification-daemon-master"
-    [mate-screensaver-master]="nexaris-screensaver-master"
+    [libnexariskbd-gtk4]="nexaris-kbd-gtk4"
+    [nexaris-desktop-master]="nexaris-desktop-master"
+    [nexaris-desktop-master]="nexaris-desktop-master"
+    [nexaris-menus]="nexaris-menus"
+    [nexaris-panel-master]="nexaris-panel-master"
+    [nexaris-applets-master]="nexaris-applets-master"
+    [nexaris-session-manager-master]="nexaris-session-manager-master"
+    [nexaris-settings-daemon-master]="nexaris-settings-daemon-master"
+    [nexaris-terminal-master]="nexaris-terminal-master"
+    [nexaris-control-center-master]="nexaris-control-center-master"
+    [nexaris-polkit-master]="nexaris-polkit-master"
+    [libnexarismixer-master]="nexaris-libmatemixer"
+    [nexaris-notification-daemon-master]="nexaris-notification-daemon-master"
+    [nexaris-screensaver-master]="nexaris-screensaver-master"
 )
 
 all_projects=("${projects[@]}")
@@ -459,7 +475,12 @@ failed_projects=()
 for project in "${projects[@]}"; do
     directory="$SCRIPT_DIR/$project"
     log "Preparing $project"
-    if [[ "$KEEP_GOING" == true ]]; then
+    if [[ "$SKIP_UNAVAILABLE" == true ]]; then
+        if ! build_project "$directory"; then
+            log "SKIPPED: $project (unavailable)"
+            continue
+        fi
+    elif [[ "$KEEP_GOING" == true ]]; then
         if ! build_project "$directory"; then
             failed_projects+=("$project")
             log "FAILED: $project (continuing)"
@@ -493,10 +514,10 @@ fi
 # prefix so the display manager can list the Nexaris session. meson install
 # already places these under $PREFIX; this is a belt-and-suspenders copy in
 # case the launcher was built into a separate staging tree.
-if [[ -x "$PREFIX/bin/startmatewayland" ]]; then
+if [[ -x "$PREFIX/bin/startnexariswayland" ]]; then
     :
-elif [[ -x "$SCRIPT_DIR/nexaris-session-manager-master/builddir_installer/wayfire/startmatewayland" ]]; then
-    run install -m 0755 "$SCRIPT_DIR/nexaris-session-manager-master/builddir_installer/wayfire/startmatewayland" "$PREFIX/bin/startmatewayland"
+elif [[ -x "$SCRIPT_DIR/nexaris-session-manager-master/builddir_installer/wayfire/startnexariswayland" ]]; then
+    run install -m 0755 "$SCRIPT_DIR/nexaris-session-manager-master/builddir_installer/wayfire/startnexariswayland" "$PREFIX/bin/startnexariswayland"
 fi
 
 # When installing to the system prefix as root, restart GDM so the greeter
@@ -511,7 +532,7 @@ fi
 
 log "Installation complete"
 cat <<EOF
-MATE components were installed under $PREFIX.
-To use the locally built session, select the MATE session at the display
+Nexaris components were installed under $PREFIX.
+To use the locally built session, select the Nexaris session at the display
 manager or start it with your preferred session launcher.
 EOF

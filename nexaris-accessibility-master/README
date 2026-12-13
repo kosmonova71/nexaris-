@@ -1,0 +1,53 @@
+Nexaris Accessibility
+=====================
+
+A GTK4-native, Wayland-integrated accessibility subsystem for the Nexaris
+desktop. Independent of GNOME Shell and MATE desktop infrastructure.
+
+Components
+----------
+nexaris-accessibility-manager
+    Central accessibility service exposing org.nexaris.Accessibility on the
+    session D-Bus. Backed by GSettings (org.Nexaris.accessibility) as the
+    single source of truth for all accessibility settings.
+
+nexaris-accessibility
+    GTK4-native settings dialog (Nexaris System Settings -> Accessibility).
+
+Settings
+--------
+org.Nexaris.accessibility (path /org/Nexaris/desktop/accessibility/)
+
+Vision:       enable, high-contrast, screen-magnifier, magnifier-factor,
+              color-filters, color-filter-type, text-scaling
+Hearing:      visual-alerts, speech-notifications
+Keyboard:     on-screen-keyboard, sticky-keys, slow-keys, bounce-keys
+ScreenReader: screen-reader, screen-reader-engine
+Profiles:     active-profile (default, vision, hearing, keyboard,
+              screen-reader, all)
+
+D-Bus interface org.nexaris.Accessibility
+    Properties: HighContrast, ScreenMagnifier, ColorFilters, ColorFilterType,
+    TextScaling, VisualAlerts, SpeechNotifications, OnScreenKeyboard,
+    StickyKeys, SlowKeys, BounceKeys, ScreenReader, ScreenReaderEngine,
+    MagnifierFactor, ActiveProfile
+    Methods:    SetProfile, GetProfile, ListProfiles, ApplyProfile
+    Signals:    SettingsChanged
+
+AT-SPI2
+-------
+The standard AT-SPI2 D-Bus infrastructure (org.a11y.Bus) is preserved so
+existing assistive technology (e.g. Orca) continues to work with GTK4
+applications that expose GtkAccessible widgets and states.
+
+Roadmap
+-------
+Phase 1: Accessibility manager and configuration  (this release)
+Phase 2: AT-SPI2 and GTK4 integration
+Phase 3: Keyboard accessibility
+Phase 4: Nexaris on-screen keyboard integration
+Phase 5: Screen magnifier
+Phase 6: Orca and speech integration
+Phase 7: Visual accessibility and contrast
+Phase 8: Wayfire compositor integration
+Phase 9: Automated accessibility testing

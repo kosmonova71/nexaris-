@@ -1,0 +1,4 @@
+nexaris-accessibility 1.0.0
+
+- Initial accessibility subsystem: central manager service, GSettings schema,
+  GTK4-native settings dialog, D-Bus interface org.nexaris.Accessibility.

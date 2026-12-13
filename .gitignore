@@ -43,13 +43,14 @@ autom4te.cache/
 *.pyc
 __pycache__/
 *.egg-info/
+gschemas.compiled
 
 # Nested git checkouts (versioned independently)
 nexaris-menus/
 libwnck-gtk4/
 nexaris-control-center-master/
 nexaris-repos/
-**/mate-submodules/
+**/nexaris--submodules/
 
 # nexaris-kbd-gtk4 autotools build artifacts (in-tree)
 nexaris-kbd-gtk4/Makefile
@@ -64,21 +65,21 @@ nexaris-kbd-gtk4/stamp-h1
 nexaris-kbd-gtk4/aclocal.m4
 nexaris-kbd-gtk4/autom4te.cache/
 nexaris-kbd-gtk4/ltmain.sh
-nexaris-kbd-gtk4/libmatekbd.pc
-nexaris-kbd-gtk4/libmatekbdui.pc
+nexaris-kbd-gtk4/libnexaris-kbd.pc
+nexaris-kbd-gtk4/libnexaris-kbdui.pc
 nexaris-kbd-gtk4/depcomp
 nexaris-kbd-gtk4/install-sh
 nexaris-kbd-gtk4/missing
 nexaris-kbd-gtk4/compile
 nexaris-kbd-gtk4/config.guess
 nexaris-kbd-gtk4/config.sub
-nexaris-kbd-gtk4/libmatekbd/Makefile
-nexaris-kbd-gtk4/libmatekbd/Makefile.in
-nexaris-kbd-gtk4/libmatekbd/*.o
-nexaris-kbd-gtk4/libmatekbd/*.lo
-nexaris-kbd-gtk4/libmatekbd/*.la
-nexaris-kbd-gtk4/libmatekbd/.deps/
-nexaris-kbd-gtk4/libmatekbd/.libs/
+nexaris-kbd-gtk4/libnexaris-kbd/Makefile
+nexaris-kbd-gtk4/libnexaris-kbd/Makefile.in
+nexaris-kbd-gtk4/libnexaris-kbd/*.o
+nexaris-kbd-gtk4/libnexaris-kbd/*.lo
+nexaris-kbd-gtk4/libnexaris-kbd/*.la
+nexaris-kbd-gtk4/libnexaris-kbd/.deps/
+nexaris-kbd-gtk4/libnexaris-kbd/.libs/
 nexaris-kbd-gtk4/po/Makefile
 nexaris-kbd-gtk4/po/Makefile.in
 nexaris-kbd-gtk4/test/Makefile

@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.nexaris.Accessibility
+Exec=nexaris-accessibility-manager
