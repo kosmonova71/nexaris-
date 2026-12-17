@@ -466,8 +466,7 @@ eel_editable_label_init (EelEditableLabel *label)
     gtk_widget_set_can_focus (GTK_WIDGET (label), TRUE);
 
     /* GTK4: GTK_STYLE_CLASS_ENTRY is gone; classes are plain strings. */
-    gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (label)),
-                                 "entry");
+    gtk_widget_add_css_class (GTK_WIDGET (label), "entry");
 
     /* This object is completely private. No external entity can gain a reference
     * to it; so we create it here and destroy it in finalize().
@@ -1316,12 +1315,9 @@ static void
 eel_editable_label_get_selection_color (GtkStyleContext *context,
                                         GdkRGBA         *color)
 {
-    /* GTK4 TODO: find the proper "selected" CSS color name used by the
-     * current theme; these are the usual GTK4 named colors. */
-    if (gtk_style_context_lookup_color (context, "accent_bg_color", color) ||
-        gtk_style_context_lookup_color (context, "theme_selected_bg_color", color))
-        return;
-
+    /* GTK4 has no named style-color lookup; use the standard
+     * selection color. */
+    (void) context;
     color->red = 0.60;
     color->green = 0.70;
     color->blue = 0.90;
@@ -1374,7 +1370,7 @@ eel_editable_label_draw_cursor (EelEditableLabel  *label,
             GdkRGBA color;
             cairo_region_t *clip;
 
-            gtk_style_context_get_color (context, &fg_color);
+            gdk_rgba_parse (&fg_color, "#2e3436");
 
             cairo_save (cr);
             gdk_cairo_set_source_rgba (cr, &fg_color);
@@ -1435,10 +1431,6 @@ eel_editable_label_snapshot (GtkWidget   *widget,
                         gtk_widget_get_height (widget));
     cr = gtk_snapshot_append_cairo (snapshot, &bounds);
 
-    gtk_render_background (style, cr,
-                           0, 0,
-                           gtk_widget_get_width (widget),
-                           gtk_widget_get_height (widget));
 
     eel_editable_label_ensure_layout (label, TRUE);
 
@@ -1447,16 +1439,16 @@ eel_editable_label_snapshot (GtkWidget   *widget,
     {
         get_layout_location (label, &x, &y);
 
-        gtk_render_layout (style,
-                           cr,
-                           x, y,
-                           label->layout);
+        cairo_set_source_rgba (cr, 0.180, 0.204, 0.212, 1.0);
+        cairo_save (cr);
+        cairo_translate (cr, x, y);
+        pango_cairo_show_layout (cr, label->layout);
+        cairo_restore (cr);
 
         if (label->selection_anchor != label->selection_end)
         {
             gint range[2];
             cairo_region_t *clip;
-            GtkStateFlags state;
 
             GdkRGBA background_color;
 
@@ -1490,21 +1482,16 @@ eel_editable_label_snapshot (GtkWidget   *widget,
             gdk_cairo_region (cr, clip);
             cairo_clip (cr);
 
-            state = gtk_widget_get_state_flags (widget);
-            state |= GTK_STATE_FLAG_SELECTED;
-
-            eel_editable_label_get_selection_color (style, &background_color);
+            eel_editable_label_get_selection_color (NULL, &background_color);
 
             gdk_cairo_set_source_rgba (cr, &background_color);
             cairo_paint (cr);
 
-            gtk_style_context_save (style);
-            gtk_style_context_set_state (style, state);
-
-            gtk_render_layout (style, cr,
-                               x, y, label->layout);
-
-            gtk_style_context_restore (style);
+            cairo_set_source_rgba (cr, 0.180, 0.204, 0.212, 1.0);
+        cairo_save (cr);
+        cairo_translate (cr, x, y);
+        pango_cairo_show_layout (cr, label->layout);
+        cairo_restore (cr);
 
             cairo_restore (cr);
 
@@ -1516,15 +1503,13 @@ eel_editable_label_snapshot (GtkWidget   *widget,
 
         if (label->draw_outline)
         {
-            gtk_style_context_save (style);
-            gtk_style_context_set_state (style, gtk_widget_get_state_flags (widget));
-
-            gtk_render_frame (style, cr,
-                              0, 0,
-                              gtk_widget_get_width (widget),
-                              gtk_widget_get_height (widget));
-
-            gtk_style_context_restore (style);
+            cairo_save (cr);
+            cairo_set_source_rgba (cr, 0.180, 0.204, 0.212, 0.5);
+            cairo_rectangle (cr, 0.5, 0.5,
+                             gtk_widget_get_width (widget) - 1,
+                             gtk_widget_get_height (widget) - 1);
+            cairo_stroke (cr);
+            cairo_restore (cr);
         }
     }
 
