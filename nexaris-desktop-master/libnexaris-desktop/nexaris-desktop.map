@@ -1,0 +1,7 @@
+{
+global:
+	mate_*;
+	nexaris_*;
+local:
+  *;
+};

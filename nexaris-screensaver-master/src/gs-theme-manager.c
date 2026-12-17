@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2006 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -32,7 +32,11 @@
 #endif /* HAVE_UNISTD_H */
 
 #include <glib-object.h>
-#include <matemenu-tree.h>
+
+#ifndef NEXARIS_MENU_I_KNOW_THIS_IS_UNSTABLE
+#define NEXARIS_MENU_I_KNOW_THIS_IS_UNSTABLE
+#endif
+#include <nexarismenu-tree.h>
 
 #include "gs-theme-manager.h"
 #include "gs-debug.h"
@@ -49,7 +53,7 @@ struct _GSThemeInfo
 
 struct GSThemeManagerPrivate
 {
-	MateMenuTree *menu_tree;
+	NexarisMenuTree *menu_tree;
 };
 
 G_DEFINE_TYPE_WITH_PRIVATE (GSThemeManager, gs_theme_manager, G_TYPE_OBJECT)
@@ -229,7 +233,7 @@ gs_theme_info_get_exec (GSThemeInfo *info)
 }
 
 static GSThemeInfo *
-gs_theme_info_new_from_matemenu_tree_entry (MateMenuTreeEntry *entry)
+gs_theme_info_new_from_nexarismenu_tree_entry (NexarisMenuTreeEntry *entry)
 {
 	GSThemeInfo *info;
 	const char     *str;
@@ -237,14 +241,14 @@ gs_theme_info_new_from_matemenu_tree_entry (MateMenuTreeEntry *entry)
 	GDesktopAppInfo *ginfo;
 
 	info = g_new0 (GSThemeInfo, 1);
-	ginfo = matemenu_tree_entry_get_app_info (entry);
+	ginfo = nexarismenu_tree_entry_get_app_info (entry);
 
 	info->refcount = 1;
 	info->name     = g_strdup (g_app_info_get_name(G_APP_INFO(ginfo)));
 	info->exec     = g_strdup (g_app_info_get_commandline(G_APP_INFO(ginfo)));
 
 	/* remove the .desktop suffix */
-	str = matemenu_tree_entry_get_desktop_file_id (entry);
+	str = nexarismenu_tree_entry_get_desktop_file_id (entry);
 	pos = g_strrstr (str, ".desktop");
 	if (pos)
 	{
@@ -259,43 +263,43 @@ gs_theme_info_new_from_matemenu_tree_entry (MateMenuTreeEntry *entry)
 }
 
 static GSThemeInfo *
-find_info_for_id (MateMenuTree  *tree,
+find_info_for_id (NexarisMenuTree  *tree,
                   const char *id)
 {
 	GSThemeInfo     *info;
-	MateMenuTreeDirectory *root;
-	MateMenuTreeIter *iter;
-	MateMenuTreeItemType type;
+	NexarisMenuTreeDirectory *root;
+	NexarisMenuTreeIter *iter;
+	NexarisMenuTreeItemType type;
 
 	if (tree == NULL)
 	{
 		return NULL;
 	}
 
-	root = matemenu_tree_get_root_directory (tree);
+	root = nexarismenu_tree_get_root_directory (tree);
 	if (root == NULL)
 	{
 		return NULL;
 	}
 
 	info = NULL;
-	iter = matemenu_tree_directory_iter (root);
-	while ((type = matemenu_tree_iter_next (iter)) != MATEMENU_TREE_ITEM_INVALID) {
-		if (info == NULL && type == MATEMENU_TREE_ITEM_ENTRY) {
-			MateMenuTreeEntry *entry;
+	iter = nexarismenu_tree_directory_iter (root);
+	while ((type = nexarismenu_tree_iter_next (iter)) != NEXARIS_MENU_TREE_ITEM_INVALID) {
+		if (info == NULL && type == NEXARIS_MENU_TREE_ITEM_ENTRY) {
+			NexarisMenuTreeEntry *entry;
 			const char     *file_id;
 
-			entry = matemenu_tree_iter_get_entry(iter);
-			file_id = matemenu_tree_entry_get_desktop_file_id (entry);
+			entry = nexarismenu_tree_iter_get_entry(iter);
+			file_id = nexarismenu_tree_entry_get_desktop_file_id (entry);
 			if (file_id && id && strcmp (file_id, id) == 0)
 			{
-				info = gs_theme_info_new_from_matemenu_tree_entry (entry);
+				info = gs_theme_info_new_from_nexarismenu_tree_entry (entry);
 			}
-			matemenu_tree_item_unref (entry);
+			nexarismenu_tree_item_unref (entry);
 		}
 	}
-	matemenu_tree_iter_unref (iter);
-	matemenu_tree_item_unref (root);
+	nexarismenu_tree_iter_unref (iter);
+	nexarismenu_tree_item_unref (root);
 	return info;
 }
 
@@ -318,34 +322,34 @@ gs_theme_manager_lookup_theme_info (GSThemeManager *theme_manager,
 
 static void
 theme_prepend_entry (GSList         **parent_list,
-                     MateMenuTreeEntry  *entry,
+                     NexarisMenuTreeEntry  *entry,
                      const char      *filename)
 {
 	GSThemeInfo *info;
 
-	info = gs_theme_info_new_from_matemenu_tree_entry (entry);
+	info = gs_theme_info_new_from_nexarismenu_tree_entry (entry);
 
 	*parent_list = g_slist_prepend (*parent_list, info);
 }
 
 static void
 make_theme_list (GSList             **parent_list,
-                 MateMenuTreeDirectory  *directory,
+                 NexarisMenuTreeDirectory  *directory,
                  const char          *filename)
 {
-	MateMenuTreeIter *iter;
-	MateMenuTreeItemType type;
+	NexarisMenuTreeIter *iter;
+	NexarisMenuTreeItemType type;
 
-	iter = matemenu_tree_directory_iter (directory);
-	while ((type = matemenu_tree_iter_next (iter)) != MATEMENU_TREE_ITEM_INVALID) {
-		if (type == MATEMENU_TREE_ITEM_ENTRY) {
-			MateMenuTreeEntry *item;
-			item = matemenu_tree_iter_get_entry (iter);
-			theme_prepend_entry (parent_list, (MateMenuTreeEntry*)item, filename);
-			matemenu_tree_item_unref (item);
+	iter = nexarismenu_tree_directory_iter (directory);
+	while ((type = nexarismenu_tree_iter_next (iter)) != NEXARIS_MENU_TREE_ITEM_INVALID) {
+		if (type == NEXARIS_MENU_TREE_ITEM_ENTRY) {
+			NexarisMenuTreeEntry *item;
+			item = nexarismenu_tree_iter_get_entry (iter);
+			theme_prepend_entry (parent_list, (NexarisMenuTreeEntry*)item, filename);
+			nexarismenu_tree_item_unref (item);
 		}
 	}
-	matemenu_tree_iter_unref (iter);
+	nexarismenu_tree_iter_unref (iter);
 	*parent_list = g_slist_reverse (*parent_list);
 }
 
@@ -353,7 +357,7 @@ GSList *
 gs_theme_manager_get_info_list (GSThemeManager *theme_manager)
 {
 	GSList             *l = NULL;
-	MateMenuTreeDirectory *root;
+	NexarisMenuTreeDirectory *root;
 
 	g_return_val_if_fail (GS_IS_THEME_MANAGER (theme_manager), NULL);
 
@@ -362,12 +366,12 @@ gs_theme_manager_get_info_list (GSThemeManager *theme_manager)
 		return NULL;
 	}
 
-	root = matemenu_tree_get_root_directory (theme_manager->priv->menu_tree);
+	root = nexarismenu_tree_get_root_directory (theme_manager->priv->menu_tree);
 
 	if (root != NULL)
 	{
-		make_theme_list (&l, root, "mate-screensavers.menu");
-		matemenu_tree_item_unref (root);
+		make_theme_list (&l, root, "nexaris-screensavers.menu");
+		nexarismenu_tree_item_unref (root);
 	}
 
 	return l;
@@ -381,19 +385,19 @@ gs_theme_manager_class_init (GSThemeManagerClass *klass)
 	object_class->finalize = gs_theme_manager_finalize;
 }
 
-static MateMenuTree *
+static NexarisMenuTree *
 get_themes_tree (void)
 {
-	MateMenuTree *themes_tree = NULL;
+	NexarisMenuTree *themes_tree = NULL;
 	GError *error = NULL;
 
 	/* we only need to add the locations to the path once
 	   and since this is only run once we'll do it here */
 	add_known_engine_locations_to_path ();
 
-	themes_tree = matemenu_tree_new ("mate-screensavers.menu", MATEMENU_TREE_FLAGS_NONE);
-	if (!matemenu_tree_load_sync (themes_tree, &error)) {
-		g_debug("Load matemenu tree got error: %s\n", error->message);
+	themes_tree = nexarismenu_tree_new ("nexaris-screensavers.menu", NEXARIS_MENU_TREE_FLAGS_NONE);
+	if (!nexarismenu_tree_load_sync (themes_tree, &error)) {
+		g_debug("Load nexarismenu tree got error: %s\n", error->message);
 		g_error_free(error);
 		g_object_unref(themes_tree);
 		return NULL;
@@ -403,12 +407,12 @@ get_themes_tree (void)
 }
 
 static void
-on_applications_changed (MateMenuTree *menu_tree)
+on_applications_changed (NexarisMenuTree *menu_tree)
 {
 	GError *error = NULL;
 
-	if (!matemenu_tree_load_sync (menu_tree, &error)) {
-		g_debug ("Load matemenu tree got error: %s\n", error->message);
+	if (!nexarismenu_tree_load_sync (menu_tree, &error)) {
+		g_debug ("Load nexarismenu tree got error: %s\n", error->message);
 		g_error_free (error);
 	}
 }

@@ -1,15 +1,15 @@
 project(
-  'libmateweather-gtk4',
+  'libnexaris-weather-gtk4',
   'c',
   version: '1.29.1',
   license: 'LGPL-2.1',
   default_options: ['warning_level=1', 'buildtype=debugoptimized'],
 )
 
-# GTK4 port of libmateweather.
+# GTK4 port of libnexaris-weather.
 #
-# Sources are vendored from upstream mate-desktop/libmateweather. The
-# GTK-facing widgets (location-entry, timezone-menu, mateweather-xml)
+# Sources are vendored from upstream nexaris-desktop/libnexaris-weather. The
+# GTK-facing widgets (location-entry, timezone-menu, nexarisweather-xml)
 # still use the GtkTreeModel/GtkComboBox/GtkEntryCompletion APIs, which
 # GTK4 continues to ship in its deprecated API layer, so the port is
 # mostly mechanical. The weather-data core (METAR/IWIN/MET/BOM parsing,
@@ -26,51 +26,51 @@ math_dep = meson.get_compiler('c').find_library('m')
 
 # config.h equivalents of the autotools AC_DEFINEs / Makefile variables
 conf = configuration_data()
-conf.set_quoted('GETTEXT_PACKAGE', 'mateweather')
+conf.set_quoted('GETTEXT_PACKAGE', 'nexarisweather')
 zoneinfo_dir = run_command('sh', '-c', 'echo "${TZDIR:-/usr/share/zoneinfo}"',
                            check: true).stdout().strip()
 conf.set_quoted('ZONEINFO_DIR', zoneinfo_dir)
-conf.set_quoted('MATELOCALEDIR',
+conf.set_quoted('NexarisLOCALEDIR',
                 join_paths(get_option('prefix'), get_option('datadir'), 'locale'))
-conf.set_quoted('MATEWEATHER_XML_LOCATION_DIR',
-                join_paths(get_option('prefix'), get_option('datadir'), 'libmateweather'))
+conf.set_quoted('NexarisWEATHER_XML_LOCATION_DIR',
+                join_paths(get_option('prefix'), get_option('datadir'), 'libnexaris-weather'))
 conf.set('HAVE_VALUES_H', 1)
 conf.set('HAVE_BIND_TEXTDOMAIN_CODESET', 1)
 conf.set('HAVE_TM_TM_GMOFF', 1)
 conf.set('HAVE_TIMEZONE', 1)
 config_h = configure_file(output: 'config.h', configuration: conf)
 
-# mateweather-enum-types.{c,h} via glib-mkenums (as in the autotools build)
+# nexarisweather-enum-types.{c,h} via glib-mkenums (as in the autotools build)
 glib_mkenums = find_program('glib-mkenums')
 
-mateweather_enum_headers = [
-  'include/libmateweather/mateweather-location.h',
-  'include/libmateweather/location-entry.h',
-  'include/libmateweather/mateweather-timezone.h',
-  'include/libmateweather/timezone-menu.h',
+nexarisweather_enum_headers = [
+  'include/libnexaris-weather/nexarisweather-location.h',
+  'include/libnexaris-weather/location-entry.h',
+  'include/libnexaris-weather/nexarisweather-timezone.h',
+  'include/libnexaris-weather/timezone-menu.h',
 ]
 
-mateweather_enum_types_h = custom_target(
-  'mateweather-enum-types.h',
-  input: mateweather_enum_headers,
-  output: 'mateweather-enum-types.h',
+nexarisweather_enum_types_h = custom_target(
+  'nexarisweather-enum-types.h',
+  input: nexarisweather_enum_headers,
+  output: 'nexarisweather-enum-types.h',
   command: [
     glib_mkenums,
-    '--template', meson.current_source_dir() / 'src/mateweather-enum-types.h.tmpl',
+    '--template', meson.current_source_dir() / 'src/nexarisweather-enum-types.h.tmpl',
     '--output', '@OUTPUT@',
     '@INPUT@',
   ],
   install: true,
-  install_dir: get_option('includedir') / 'libmateweather',
+  install_dir: get_option('includedir') / 'libnexaris-weather',
 )
 
-mateweather_enum_types_c = custom_target(
-  'mateweather-enum-types.c',
-  input: mateweather_enum_headers,
-  output: 'mateweather-enum-types.c',
+nexarisweather_enum_types_c = custom_target(
+  'nexarisweather-enum-types.c',
+  input: nexarisweather_enum_headers,
+  output: 'nexarisweather-enum-types.c',
   command: [
     glib_mkenums,
-    '--template', meson.current_source_dir() / 'src/mateweather-enum-types.c.tmpl',
+    '--template', meson.current_source_dir() / 'src/nexarisweather-enum-types.c.tmpl',
     '--output', '@OUTPUT@',
     '@INPUT@',
   ],
@@ -92,11 +92,11 @@ locations_xml = custom_target(
     '@INPUT@',
   ],
   install: true,
-  install_dir: get_option('datadir') / 'libmateweather',
+  install_dir: get_option('datadir') / 'libnexaris-weather',
 )
 
-libmateweather = library(
-  'mateweather',
+libnexarisweather = library(
+  'nexarisweather',
   [
     'src/weather.c',
     'src/weather-metar.c',
@@ -106,19 +106,19 @@ libmateweather = library(
     'src/weather-wx.c',
     'src/weather-sun.c',
     'src/weather-moon.c',
-    'src/mateweather-prefs.c',
-    'src/mateweather-xml.c',
-    'src/mateweather-location.c',
-    'src/mateweather-timezone.c',
+    'src/nexarisweather-prefs.c',
+    'src/nexarisweather-xml.c',
+    'src/nexarisweather-location.c',
+    'src/nexarisweather-timezone.c',
     'src/location-entry.c',
     'src/timezone-menu.c',
     'src/parser.c',
-    mateweather_enum_types_c,
-    mateweather_enum_types_h,
+    nexarisweather_enum_types_c,
+    nexarisweather_enum_types_h,
   ],
   include_directories: [
     include_directories('include'),
-    include_directories('include/libmateweather'),
+    include_directories('include/libnexaris-weather'),
     include_directories('src'),
   ],
   dependencies: [
@@ -135,47 +135,47 @@ libmateweather = library(
 )
 
 install_headers(
-  'include/libmateweather/weather.h',
-  'include/libmateweather/mateweather-prefs.h',
-  'include/libmateweather/mateweather-xml.h',
-  'include/libmateweather/mateweather-location.h',
-  'include/libmateweather/location-entry.h',
-  'include/libmateweather/mateweather-timezone.h',
-  'include/libmateweather/timezone-menu.h',
-  subdir: 'libmateweather',
+  'include/libnexaris-weather/weather.h',
+  'include/libnexaris-weather/nexarisweather-prefs.h',
+  'include/libnexaris-weather/nexarisweather-xml.h',
+  'include/libnexaris-weather/nexarisweather-location.h',
+  'include/libnexaris-weather/location-entry.h',
+  'include/libnexaris-weather/nexarisweather-timezone.h',
+  'include/libnexaris-weather/timezone-menu.h',
+  subdir: 'libnexaris-weather',
 )
 
 install_data(
   'data/locations.dtd',
-  install_dir: get_option('datadir') / 'libmateweather',
+  install_dir: get_option('datadir') / 'libnexaris-weather',
 )
 
-test_libmateweather = executable(
-  'test_libmateweather',
-  'src/test_libmateweather.c',
+test_libnexarisweather = executable(
+  'test_libnexaris-weather',
+  'src/test_libnexaris-weather.c',
   c_args: ['-DHAVE_CONFIG_H'],
   include_directories: [
     include_directories('include'),
-    include_directories('include/libmateweather'),
+    include_directories('include/libnexaris-weather'),
     include_directories('src'),
   ],
   dependencies: [glib_dep, gobject_dep, gdk_pixbuf_dep],
-  link_with: libmateweather,
+    link_with: libnexarisweather,
 )
 
 test(
-  'libmateweather',
-  test_libmateweather,
-  env: {'MATEWEATHER_XML_LOCATION_DIR': meson.current_build_dir()},
+  'libnexaris-weather',
+  test_libnexarisweather,
+  env: {'NexarisWEATHER_XML_LOCATION_DIR': meson.current_build_dir()},
 )
 
 pkg = import('pkgconfig')
 pkg.generate(
-  libraries: libmateweather,
+  libraries: libnexarisweather,
   version: meson.project_version(),
-  name: 'mateweather',
+  name: 'nexarisweather',
   description: 'Weather information library (GTK4 port)',
-  filebase: 'mateweather',
+  filebase: 'nexarisweather',
   requires: [
     'gtk4',
     'gdk-pixbuf-2.0',
