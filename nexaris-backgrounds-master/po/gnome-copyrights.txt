@@ -148,8 +148,8 @@
 
 
 ========== cy.po ==========
-# MATE Backgrounds in Welsh.
-# This file is distributed under the same license as MATE Backgrounds.
+# Nexaris Backgrounds in Welsh.
+# This file is distributed under the same license as Nexaris Backgrounds.
 # Dafydd Harries <daf@muse.19inch.net>, 2004.
 #
 
@@ -216,7 +216,7 @@
 
 ========== en_CA.po ==========
 # Canadian English translation for gnome-backgrounds
-# Copyright (C) 2004-2006 Adam Weinberger and the MATE Foundation
+# Copyright (C) 2004-2006 Adam Weinberger and the Nexaris Foundation
 # This file is distributed under the same licence as the gnome-backgrounds package.
 # Adam Weinberger <adamw@gnome.org>, 2004, 2005, 2006.
 #
@@ -227,7 +227,7 @@
 
 ========== en_GB.po ==========
 # British translation for gnome-backgrounds
-# Copyright (C) 2004 The MATE Foundation
+# Copyright (C) 2004 The Nexaris Foundation
 # This file is distributed under the same license as the gnome-background package.
 # David Lodge <dave@cirt.net>, 2004.
 #
@@ -262,11 +262,11 @@
 
 
 ========== et.po ==========
-# MATE taustade eesti keele tõlge.
-# Estonian translation of MATE backgrounds.
+# Nexaris taustade eesti keele tõlge.
+# Estonian translation of Nexaris backgrounds.
 #
 # Copyright (C) 2005, 2006 The Free Software Foundation
-# Copyright (C) 2008 The MATE Project.
+# Copyright (C) 2008 The Nexaris Project.
 # This file is distributed under the same license as the gnome package.
 #
 # Ivar Smolin <okul@linux.ee>, 2005, 2006, 2008.
@@ -304,7 +304,7 @@
 #
 # abstarct = abstrakti
 # tile = kaakeli
-# MATE Branded = Mate-merkitty
+# Nexaris Branded = Nexaris-merkitty
 # translucent = läpikuultava
 
 
@@ -406,7 +406,7 @@
 # This file is distributed under the same license as the gnome-backgrounds package.
 #
 # Gabor Kelemen <kelemeng@gnome.hu>, 2005, 2008.
-# Mate ORY <orygnome at gmail d0t com>, 2006.
+# Nexaris ORY <orygnome at gmail d0t com>, 2006.
 
 
 
@@ -433,7 +433,7 @@
 
 
 ========== it.po ==========
-# Italian translation of Mate-backgrounds.
+# Italian translation of Nexaris-backgrounds.
 # Copyright (C) 2005 Free Software Foundation, Inc.
 # This file is distributed under the same license as the gnome-backgrounds package.
 # Ida Gasparretti <vampiria74@tin.it>, 2007.
@@ -524,8 +524,8 @@
 
 
 ========== lv.po ==========
-# Latvian translation for Mate Backgrounds.
-# Copyright © 2006 Mate i18n Project for Latvian.
+# Latvian translation for Nexaris Backgrounds.
+# Copyright © 2006 Nexaris i18n Project for Latvian.
 #
 # Raivis Dejus <orvils@gmail.com>, 2006, 2009.
 # Pēteris Krišjānis <pecisk@gmail.com>, 2009.
@@ -891,7 +891,7 @@
 ========== te.po ==========
 # translation of te.po to Telugu
 # Telugu translation of gnome-backgrounds
-# Copyright (C) 2004 The MATE Foundation
+# Copyright (C) 2004 The Nexaris Foundation
 # This file is distributed under the same license as the gnome-background package.
 # Free Software Foundation, Andhra Pradesh
 #
@@ -953,8 +953,8 @@
 
 
 ========== vi.po ==========
-# Vietnamese translation for Mate Backgrounds.
-# Copyright © 2004-2006 Mate i18n Project for Vietnamese.
+# Vietnamese translation for Nexaris Backgrounds.
+# Copyright © 2004-2006 Nexaris i18n Project for Vietnamese.
 # Nguyễn Thái Ngọc Duy <pclouds@gmail.com>, 2004.
 # Clytie Siddall <clytie@riverland.net.au>, 2005-2006.
 

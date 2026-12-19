@@ -1,0 +1,139 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-backgrounds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nexaris-backgrounds 1.28.0\n"
+"Report-Msgid-Bugs-To: http://www.nexaris-desktop.org\n"
+"POT-Creation-Date: 2021-03-06 20:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. From http://code.google.com/p/gnome-colors/
+#: abstract/nexaris-abstract.xml.in.in:6
+msgid "Arc"
+msgstr ""
+
+#: abstract/nexaris-abstract.xml.in.in:15
+msgid "Flow"
+msgstr ""
+
+#: abstract/nexaris-abstract.xml.in.in:25
+msgid "Gulp"
+msgstr ""
+
+#: abstract/nexaris-abstract.xml.in.in:34
+msgid "Silk"
+msgstr ""
+
+#: abstract/nexaris-abstract.xml.in.in:43
+msgid "Spring"
+msgstr ""
+
+#: abstract/nexaris-abstract.xml.in.in:52
+msgid "Waves"
+msgstr ""
+
+#: abstract/nexaris-abstract.xml.in.in:61 abstract/nexaris-abstract.xml.in.in:70
+#: abstract/nexaris-abstract.xml.in.in:79
+msgid "Something slowly gets clear"
+msgstr ""
+
+#: desktop/nexaris-desktop.xml.in.in:5
+msgid "No Desktop Background"
+msgstr ""
+
+#: desktop/nexaris-desktop.xml.in.in:13
+msgid "Float into nexaris"
+msgstr ""
+
+#: desktop/nexaris-desktop.xml.in.in:19
+msgid "Green Traditional"
+msgstr ""
+
+#: desktop/nexaris-desktop.xml.in.in:25
+msgid "Stripes"
+msgstr ""
+
+#: desktop/nexaris-desktop.xml.in.in:34
+msgid "nexaris Stripes Dark"
+msgstr ""
+
+#: desktop/nexaris-desktop.xml.in.in:43
+msgid "nexaris Stripes Light"
+msgstr ""
+
+#: desktop/nexaris-desktop.xml.in.in:52
+msgid "Ubuntu nexaris Cold"
+msgstr ""
+
+#: desktop/nexaris-desktop.xml.in.in:58
+msgid "Ubuntu nexaris Dark"
+msgstr ""
+
+#: desktop/nexaris-desktop.xml.in.in:64
+msgid "Ubuntu nexaris Radioactive"
+msgstr ""
+
+#: desktop/nexaris-desktop.xml.in.in:70
+msgid "Ubuntu nexaris Warm"
+msgstr ""
+
+#. Translators: This is the name of a desktop background image that shows an orange/red flower.
+#. You might want to translate it into the equivalent words of your language
+#: nature/nexaris-nature.xml.in.in:7
+msgid "Fresh Flower"
+msgstr ""
+
+#. Translators: This is the name of a desktop background image that shows a green meadow.
+#. You might want to translate it into the equivalent words of your language
+#: nature/nexaris-nature.xml.in.in:15
+msgid "Green Meadow"
+msgstr ""
+
+#: nature/nexaris-nature.xml.in.in:21
+msgid "Aqua"
+msgstr ""
+
+#: nature/nexaris-nature.xml.in.in:27
+msgid "Dune"
+msgstr ""
+
+#: nature/nexaris-nature.xml.in.in:33
+msgid "Storm"
+msgstr ""
+
+#: nature/nexaris-nature.xml.in.in:39
+msgid "Two Wings"
+msgstr ""
+
+#: nature/nexaris-nature.xml.in.in:45
+msgid "Lady Bird"
+msgstr ""
+
+#: nature/nexaris-nature.xml.in.in:51
+msgid "Blinds"
+msgstr ""
+
+#: nature/nexaris-nature.xml.in.in:57
+msgid "Rain Drops"
+msgstr ""
+
+#: nature/nexaris-nature.xml.in.in:63
+msgid "Yellow Flower"
+msgstr ""
+
+#: nature/nexaris-nature.xml.in.in:69
+msgid "Garden"
+msgstr ""
+
+#: nature/nexaris-nature.xml.in.in:75
+msgid "Wood"
+msgstr ""

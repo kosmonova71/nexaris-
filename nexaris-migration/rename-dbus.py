@@ -11,7 +11,7 @@ import sys
 import os
 
 def rename_dbus_services(filepath):
-    """Rename D-Bus service names from org.mate to org.nexaris."""
+    """Rename D-Bus service names from org.nexaris  to org.nexaris."""
     try:
         with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
             content = f.read()
@@ -22,12 +22,12 @@ def rename_dbus_services(filepath):
     changes = 0
     
     # Pattern 1: D-Bus service names like "org.nexaris.SessionManager"
-    content, count = re.subn(r'org\.mate\.([A-Z][a-zA-Z0-9]*)', r'org.nexaris.\1', content)
+    content, count = re.subn(r'org\.nexaris \.([A-Z][a-zA-Z0-9]*)', r'org.nexaris.\1', content)
     changes += count
     
     # Pattern 2: D-Bus activation service files
     # Format: <bus_name>=<exec_path>
-    content, count = re.subn(r'org\.mate\.', 'org.nexaris.', content)
+    content, count = re.subn(r'org\.nexaris \.', 'org.nexaris.', content)
     changes += count
     
     # Pattern 3: D-Bus object paths starting with /org/nexaris/

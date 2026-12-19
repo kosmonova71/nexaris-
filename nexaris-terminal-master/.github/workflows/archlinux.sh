@@ -17,7 +17,7 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-terminal
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris-terminal
 requires+=(
 	autoconf-archive
 	gcc
@@ -27,8 +27,8 @@ requires+=(
 	itstool
 	libsm
 	make
-	mate-common
-	mate-desktop
+	nexaris-common
+	nexaris-desktop
 	perl
 	python
 	vte3

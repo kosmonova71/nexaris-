@@ -1,7 +1,7 @@
 /*
  * Copyright © 2001 Havoc Pennington
  * Copyright © 2008 Christian Persch
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Library General Public
@@ -35,7 +35,7 @@ G_BEGIN_DECLS
 #define TERMINAL_CONFIG_VERSION             (1) /* Bump this for any changes */
 #define TERMINAL_CONFIG_COMPAT_VERSION      (1) /* Bump this for incompatible changes */
 
-#define TERMINAL_CONFIG_GROUP               "MATE Terminal Configuration"
+#define TERMINAL_CONFIG_GROUP               "Nexaris Terminal Configuration"
 #define TERMINAL_CONFIG_PROP_VERSION        "Version"
 #define TERMINAL_CONFIG_PROP_COMPAT_VERSION "CompatVersion"
 #define TERMINAL_CONFIG_PROP_WINDOWS        "Windows"
@@ -59,14 +59,14 @@ G_BEGIN_DECLS
 
 /* Configuration */
 
-#define CONF_PREFIX           "org.mate.terminal"
+#define CONF_PREFIX           "org.nexaris.terminal"
 #define CONF_GLOBAL_SCHEMA    CONF_PREFIX ".global"
 #define CONF_PROFILES_SCHEMA  CONF_PREFIX ".profiles"
 #define CONF_PROFILE_SCHEMA   CONF_PREFIX ".profile"
 #define CONF_KEYS_SCHEMA      CONF_PREFIX ".keybindings"
-#define CONF_PROFILE_PREFIX   "/org/mate/terminal/profiles/"
+#define CONF_PROFILE_PREFIX   "/org/nexaris/terminal/profiles/"
 
-#define MATE_TERMINAL_ICON_NAME "utilities-terminal"
+#define Nexaris_TERMINAL_ICON_NAME "utilities-terminal"
 
 #define TERMINAL_APP_DEFAULT_PROFILE        "default-profile"
 #define TERMINAL_APP_ENABLE_MENU_BAR_ACCEL  "enable-menu-accels"

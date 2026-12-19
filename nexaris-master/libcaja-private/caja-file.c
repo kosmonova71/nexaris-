@@ -2749,7 +2749,7 @@ get_size (CajaFile *file,
 	}
 
 	/* If we got info with no size in it, it means there is no
-	 * such thing as a size as far as mate-vfs is concerned,
+	 * such thing as a size as far as nexaris-vfs is concerned,
 	 * so "unknowable".
 	 */
 	if (size_on_disk && file->details->size_on_disk == -1) {
@@ -2814,7 +2814,7 @@ get_time (CajaFile *file,
 
 	/* If we got info with no modification time in it, it means
 	 * there is no such thing as a modification time as far as
-	 * mate-vfs is concerned, so "unknowable".
+	 * nexaris-vfs is concerned, so "unknowable".
 	 */
 	if (time == 0) {
 		return UNKNOWABLE;
@@ -3473,7 +3473,7 @@ caja_file_compare_for_sort (CajaFile *file_1,
 			break;
 		case CAJA_FILE_SORT_BY_SIZE:
 			/* Compare directory sizes ourselves, then if necessary
-			 * use MateVFS to compare file sizes.
+			 * use NexarisVFS to compare file sizes.
 			 */
 			result = compare_by_size (file_1, file_2, FALSE);
 			if (result == 0) {
@@ -3482,7 +3482,7 @@ caja_file_compare_for_sort (CajaFile *file_1,
 			break;
 		case CAJA_FILE_SORT_BY_SIZE_ON_DISK:
 			/* Compare directory sizes ourselves, then if necessary
-			 * use MateVFS to compare file sizes.
+			 * use NexarisVFS to compare file sizes.
 			 */
 			result = compare_by_size (file_1, file_2, TRUE);
 			if (result == 0) {
@@ -3490,7 +3490,7 @@ caja_file_compare_for_sort (CajaFile *file_1,
 			}
 			break;
 		case CAJA_FILE_SORT_BY_TYPE:
-			/* MateVFS doesn't know about our special text for certain
+			/* NexarisVFS doesn't know about our special text for certain
 			 * mime types, so we handle the mime-type sorting ourselves.
 			 */
 			result = compare_by_type (file_1, file_2);
@@ -3523,7 +3523,7 @@ caja_file_compare_for_sort (CajaFile *file_1,
 			}
 			break;
 		case CAJA_FILE_SORT_BY_EMBLEMS:
-			/* MateVFS doesn't know squat about our emblems, so
+			/* NexarisVFS doesn't know squat about our emblems, so
 			 * we handle comparing them here, before falling back
 			 * to tie-breakers.
 			 */

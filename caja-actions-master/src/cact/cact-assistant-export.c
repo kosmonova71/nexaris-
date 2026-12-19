@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -737,7 +737,7 @@ assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, Gt
 }
 
 /*
- * As of 1.11, cact_mateconf_writer doesn't return any error message.
+ * As of 1.11, cact_nexarismconf_writer doesn't return any error message.
  * An error is simply indicated by returning a null filename.
  * So we provide a general error message.
  */

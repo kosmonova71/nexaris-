@@ -1,0 +1,320 @@
+<SECTION>
+<INCLUDE>nexaris -bg.h</INCLUDE>
+<FILE>nexaris -bg</FILE>
+<TITLE>nexaris BG</TITLE>
+nexaris BG
+nexaris BGColorType
+nexaris BGPlacement
+nexaris _BG_KEY_DIR
+nexaris _bg_new
+nexaris _bg_load_from_preferences
+nexaris _bg_save_to_preferences
+nexaris _bg_set_filename
+nexaris _bg_set_placement
+nexaris _bg_set_color
+nexaris _bg_get_filename
+nexaris _bg_get_placement
+nexaris _bg_get_color
+nexaris _bg_draw
+nexaris _bg_create_pixmap
+nexaris _bg_get_image_size
+nexaris _bg_create_thumbnail
+nexaris _bg_is_dark
+nexaris _bg_changes_with_size
+nexaris _bg_set_pixmap_as_root
+<SUBSECTION Private>
+nexaris _bg_get_type
+<SUBSECTION Standard>
+nexaris _BG
+nexaris _IS_BG
+nexaris _TYPE_BG
+nexaris _BG_CLASS
+nexaris _IS_BG_CLASS
+nexaris _BG_GET_CLASS
+nexaris BGClass
+</SECTION>
+
+<SECTION>
+<INCLUDE>nexaris -rr.h</INCLUDE>
+<FILE>nexaris -rr-screen</FILE>
+<TITLE></TITLE>
+nexaris RRScreen
+nexaris RRScreenChanged
+nexaris _rr_screen_new
+nexaris _rr_screen_destroy
+nexaris _rr_screen_refresh
+nexaris _rr_screen_list_outputs
+nexaris _rr_screen_list_crtcs
+nexaris _rr_screen_list_modes
+nexaris _rr_screen_list_clone_modes
+nexaris _rr_screen_set_size
+nexaris _rr_screen_get_output_by_id
+nexaris _rr_screen_get_output_by_name
+nexaris _rr_screen_get_crtc_by_id
+nexaris _rr_screen_get_ranges
+</SECTION>
+
+<SECTION>
+<INCLUDE>nexaris -rr.h</INCLUDE>
+<FILE>nexaris -rr-output</FILE>
+<TITLE></TITLE>
+nexaris RROutput
+nexaris _rr_output_get_id
+nexaris _rr_output_get_name
+nexaris _rr_output_is_connected
+nexaris _rr_output_get_size_inches
+nexaris _rr_output_get_width_mm
+nexaris _rr_output_get_height_mm
+nexaris _rr_output_get_edid_data
+nexaris _rr_output_get_possible_crtcs
+nexaris _rr_output_list_modes
+nexaris _rr_output_get_current_mode
+nexaris _rr_output_get_preferred_mode
+nexaris _rr_output_supports_mode
+nexaris _rr_output_get_crtc
+nexaris _rr_output_get_position
+nexaris _rr_output_can_clone
+</SECTION>
+
+<SECTION>
+<INCLUDE>nexaris -rr.h</INCLUDE>
+<FILE>nexaris -rr-crtc</FILE>
+<TITLE></TITLE>
+nexaris RRCrtc
+nexaris RRRotation
+nexaris _rr_crtc_get_id
+nexaris _rr_crtc_set_config
+nexaris _rr_crtc_can_drive_output
+nexaris _rr_crtc_get_current_mode
+nexaris _rr_crtc_get_position
+nexaris _rr_crtc_supports_rotation
+nexaris _rr_crtc_get_current_rotation
+nexaris _rr_crtc_get_rotations
+</SECTION>
+
+<SECTION>
+<INCLUDE>nexaris -rr.h</INCLUDE>
+<FILE>nexaris -rr-mode</FILE>
+<TITLE></TITLE>
+nexaris RRMode
+nexaris _rr_mode_get_id
+nexaris _rr_mode_get_width
+nexaris _rr_mode_get_height
+nexaris _rr_mode_get_freq
+</SECTION>
+
+<SECTION>
+<INCLUDE>nexaris -rr-config.h</INCLUDE>
+<FILE>nexaris -rr-config</FILE>
+<TITLE></TITLE>
+nexaris OutputInfo
+nexaris RRConfig
+nexaris _rr_config_new_current
+nexaris _rr_config_new_stored
+nexaris _rr_config_free
+nexaris _rr_config_match
+nexaris _rr_config_equal
+nexaris _rr_config_save
+nexaris _rr_config_sanitize
+nexaris _rr_config_apply
+nexaris _rr_config_apply_stored
+nexaris _rr_config_applicable
+</SECTION>
+
+<SECTION>
+<INCLUDE>nexaris -rr-labeler.h</INCLUDE>
+<FILE>nexaris -rr-labeler</FILE>
+<TITLE>nexaris RRLabeler</TITLE>
+nexaris RRLabeler
+nexaris _rr_labeler_new
+nexaris _rr_labeler_hide
+nexaris _rr_labeler_get_color_for_output
+<SUBSECTION Private>
+nexaris _rr_labeler_get_type
+<SUBSECTION Standard>
+nexaris _RR_LABELER
+nexaris _IS_RR_LABELER
+nexaris _TYPE_RR_LABELER
+nexaris _RR_LABELER_CLASS
+nexaris _IS_RR_LABELER_CLASS
+nexaris _RR_LABELER_GET_CLASS
+nexaris RRLabelerClass
+</SECTION>
+
+<SECTION>
+<INCLUDE>nexaris -desktop-item.h</INCLUDE>
+<FILE>nexaris -desktop-item</FILE>
+<TITLE>nexaris DesktopItem</TITLE>
+nexaris DesktopItemType
+nexaris DesktopItemStatus
+nexaris DesktopItem
+nexaris _DESKTOP_ITEM_ENCODING
+nexaris _DESKTOP_ITEM_VERSION
+nexaris _DESKTOP_ITEM_NAME
+nexaris _DESKTOP_ITEM_GENERIC_NAME
+nexaris _DESKTOP_ITEM_TYPE
+nexaris _DESKTOP_ITEM_FILE_PATTERN
+nexaris _DESKTOP_ITEM_TRY_EXEC
+nexaris _DESKTOP_ITEM_NO_DISPLAY
+nexaris _DESKTOP_ITEM_COMMENT
+nexaris _DESKTOP_ITEM_EXEC
+nexaris _DESKTOP_ITEM_ACTIONS
+nexaris _DESKTOP_ITEM_ICON
+nexaris _DESKTOP_ITEM_MINI_ICON
+nexaris _DESKTOP_ITEM_HIDDEN
+nexaris _DESKTOP_ITEM_PATH
+nexaris _DESKTOP_ITEM_TERMINAL
+nexaris _DESKTOP_ITEM_TERMINAL_OPTIONS
+nexaris _DESKTOP_ITEM_SWALLOW_TITLE
+nexaris _DESKTOP_ITEM_SWALLOW_EXEC
+nexaris _DESKTOP_ITEM_MIME_TYPE
+nexaris _DESKTOP_ITEM_PATTERNS
+nexaris _DESKTOP_ITEM_DEFAULT_APP
+nexaris _DESKTOP_ITEM_DEV
+nexaris _DESKTOP_ITEM_FS_TYPE
+nexaris _DESKTOP_ITEM_MOUNT_POINT
+nexaris _DESKTOP_ITEM_READ_ONLY
+nexaris _DESKTOP_ITEM_UNMOUNT_ICON
+nexaris _DESKTOP_ITEM_SORT_ORDER
+nexaris _DESKTOP_ITEM_URL
+nexaris _DESKTOP_ITEM_DOC_PATH
+nexaris _DESKTOP_ITEM_CATEGORIES
+nexaris _DESKTOP_ITEM_ONLY_SHOW_IN
+nexaris DesktopItemLoadFlags
+nexaris DesktopItemLaunchFlags
+nexaris DesktopItemIconFlags
+nexaris DesktopItemError
+nexaris _DESKTOP_ITEM_ERROR
+nexaris _desktop_item_new
+nexaris _desktop_item_new_from_file
+nexaris _desktop_item_new_from_uri
+nexaris _desktop_item_new_from_string
+nexaris _desktop_item_new_from_basename
+nexaris _desktop_item_copy
+nexaris _desktop_item_save
+nexaris _desktop_item_ref
+nexaris _desktop_item_unref
+nexaris _desktop_item_launch
+nexaris _desktop_item_launch_with_env
+nexaris _desktop_item_launch_on_screen
+nexaris _desktop_item_drop_uri_list
+nexaris _desktop_item_drop_uri_list_with_env
+nexaris _desktop_item_exists
+nexaris _desktop_item_get_entry_type
+nexaris _desktop_item_set_entry_type
+nexaris _desktop_item_get_location
+nexaris _desktop_item_set_location
+nexaris _desktop_item_set_location_file
+nexaris _desktop_item_get_file_status
+nexaris _desktop_item_get_icon
+nexaris _desktop_item_find_icon
+nexaris _desktop_item_attr_exists
+nexaris _desktop_item_get_string
+nexaris _desktop_item_set_string
+nexaris _desktop_item_get_attr_locale
+nexaris _desktop_item_get_localestring
+nexaris _desktop_item_get_localestring_lang
+nexaris _desktop_item_get_languages
+nexaris _desktop_item_set_localestring
+nexaris _desktop_item_set_localestring_lang
+nexaris _desktop_item_clear_localestring
+nexaris _desktop_item_get_strings
+nexaris _desktop_item_set_strings
+nexaris _desktop_item_get_boolean
+nexaris _desktop_item_set_boolean
+nexaris _desktop_item_set_launch_time
+nexaris _desktop_item_clear_attr
+nexaris _desktop_item_clear_section
+<SUBSECTION Standard>
+nexaris _TYPE_DESKTOP_ITEM
+nexaris _desktop_item_get_type
+<SUBSECTION Private>
+nexaris _desktop_item_error_quark
+</SECTION>
+
+<SECTION>
+<INCLUDE>nexaris -thumbnail.h</INCLUDE>
+<FILE>nexaris -desktop-thumbnail</FILE>
+<TITLE>Miscellaneous Thumbnail Functions</TITLE>
+nexaris _desktop_thumbnail_has_uri
+nexaris _desktop_thumbnail_is_valid
+nexaris _desktop_thumbnail_path_for_uri
+</SECTION>
+
+<SECTION>
+<INCLUDE>nexaris -thumbnail.h</INCLUDE>
+<FILE>nexaris -desktop-thumbnail-factory</FILE>
+<TITLE>nexaris DesktopThumbnailFactory</TITLE>
+nexaris DesktopThumbnailFactory
+nexaris DesktopThumbnailSize
+nexaris _desktop_thumbnail_factory_new
+nexaris _desktop_thumbnail_factory_lookup
+nexaris _desktop_thumbnail_factory_has_valid_failed_thumbnail
+nexaris _desktop_thumbnail_factory_can_thumbnail
+nexaris _desktop_thumbnail_factory_generate_thumbnail
+nexaris _desktop_thumbnail_factory_save_thumbnail
+nexaris _desktop_thumbnail_factory_create_failed_thumbnail
+<SUBSECTION Private>
+nexaris DesktopThumbnailFactoryPrivate
+nexaris _desktop_thumbnail_factory_get_type
+<SUBSECTION Standard>
+nexaris _DESKTOP_THUMBNAIL_FACTORY
+nexaris _DESKTOP_IS_THUMBNAIL_FACTORY
+nexaris _DESKTOP_TYPE_THUMBNAIL_FACTORY
+nexaris _DESKTOP_THUMBNAIL_FACTORY_CLASS
+nexaris _DESKTOP_IS_THUMBNAIL_FACTORY_CLASS
+nexaris DesktopThumbnailFactoryClass
+</SECTION>
+
+<SECTION>
+<FILE>nexaris -languages</FILE>
+<TITLE>Language Utilities</TITLE>
+nexaris _get_all_locales
+nexaris _get_country_from_code
+nexaris _get_country_from_locale
+nexaris _get_language_from_code
+nexaris _get_language_from_locale
+nexaris _normalize_locale
+nexaris _parse_locale
+nexaris _language_has_translations
+</SECTION>
+
+<SECTION>
+<FILE>nexaris -image-menu-item</FILE>
+<TITLE>nexaris ImageMenuItem</TITLE>
+nexaris _image_menu_item_new
+nexaris _image_menu_item_new_with_label
+nexaris _image_menu_item_new_with_mnemonic
+nexaris _image_menu_item_set_image
+nexaris _image_menu_item_get_image
+</SECTION>
+
+<SECTION>
+<INCLUDE>nexaris -desktop-utils.h</INCLUDE>
+<FILE>nexaris -desktop-utils</FILE>
+<TITLE>Miscellaneous Functions</TITLE>
+nexaris _desktop_prepend_terminal_to_vector
+</SECTION>
+
+<SECTION>
+<FILE>nexaris -hsv</FILE>
+<TITLE>nexaris HSV</TITLE>
+nexaris HSV
+nexaris _hsv_new
+nexaris _hsv_set_color
+nexaris _hsv_get_color
+nexaris _hsv_set_metrics
+nexaris _hsv_get_metrics
+nexaris _hsv_is_adjusting
+<SUBSECTION Standard>
+nexaris _TYPE_HSV
+nexaris _HSV
+nexaris _HSV_CLASS
+nexaris _IS_HSV
+nexaris _IS_HSV_CLASS
+nexaris _HSV_GET_CLASS
+<SUBSECTION Private>
+nexaris HSVPrivate
+nexaris _hsv_get_type
+</SECTION>
+

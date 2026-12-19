@@ -4,18 +4,18 @@
 
    Copyright (C) 2004 Novell, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the column COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the column COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -276,7 +276,7 @@ add_tree_view (CajaColumnChooser *chooser)
     chooser->details->view = GTK_TREE_VIEW (view);
     chooser->details->store = store;
 
-    gtk_widget_show (view);
+    gtk_widget_set_visible (view, TRUE);
 
     scrolled = gtk_scrolled_window_new ();
     /* GTK4: GTK_SHADOW_IN is gone; a frame is the closest equivalent. */
@@ -286,7 +286,7 @@ add_tree_view (CajaColumnChooser *chooser)
                                     GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_overlay_scrolling (GTK_SCROLLED_WINDOW (scrolled), FALSE);
 
-    gtk_widget_show (GTK_WIDGET (scrolled));
+    gtk_widget_set_visible (GTK_WIDGET (scrolled), TRUE);
 
     gtk_container_add (GTK_CONTAINER (scrolled), view);
     gtk_box_pack_start (GTK_BOX (chooser), scrolled, TRUE, TRUE, 0);
@@ -376,14 +376,14 @@ add_buttons (CajaColumnChooser *chooser)
     GtkWidget *separator;
 
     box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 8);
-    gtk_widget_show (box);
+    gtk_widget_set_visible (box, TRUE);
 
     chooser->details->move_up_button = button_new_with_mnemonic ("go-up",
                                        _("Move _Up"));
     g_signal_connect (chooser->details->move_up_button,
                       "clicked",  G_CALLBACK (move_up_clicked_callback),
                       chooser);
-    gtk_widget_show_all (chooser->details->move_up_button);
+    gtk_widget_set_visible (chooser->details->move_up_button, TRUE);
     gtk_widget_set_sensitive (chooser->details->move_up_button, FALSE);
     gtk_box_pack_start (GTK_BOX (box), chooser->details->move_up_button,
                         FALSE, FALSE, 0);
@@ -393,20 +393,20 @@ add_buttons (CajaColumnChooser *chooser)
     g_signal_connect (chooser->details->move_down_button,
                       "clicked",  G_CALLBACK (move_down_clicked_callback),
                       chooser);
-    gtk_widget_show_all (chooser->details->move_down_button);
+    gtk_widget_set_visible (chooser->details->move_down_button, TRUE);
     gtk_widget_set_sensitive (chooser->details->move_down_button, FALSE);
     gtk_box_pack_start (GTK_BOX (box), chooser->details->move_down_button,
                         FALSE, FALSE, 0);
 
     separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
-    gtk_widget_show (separator);
+    gtk_widget_set_visible (separator, TRUE);
     gtk_box_pack_start (GTK_BOX (box), separator, FALSE, FALSE, 0);
 
     chooser->details->use_default_button = gtk_button_new_with_mnemonic (_("Use De_fault"));
     g_signal_connect (chooser->details->use_default_button,
                       "clicked",  G_CALLBACK (use_default_clicked_callback),
                       chooser);
-    gtk_widget_show (chooser->details->use_default_button);
+    gtk_widget_set_visible (chooser->details->use_default_button, TRUE);
     gtk_box_pack_start (GTK_BOX (box), chooser->details->use_default_button,
                         FALSE, FALSE, 0);
 

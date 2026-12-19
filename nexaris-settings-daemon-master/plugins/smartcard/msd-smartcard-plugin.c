@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2010 Red Hat, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -28,7 +28,7 @@
 #include <glib-object.h>
 #include <gio/gio.h>
 
-#include "mate-settings-plugin.h"
+#include "nexaris-settings-plugin.h"
 #include "msd-smartcard-plugin.h"
 #include "msd-smartcard-manager.h"
 
@@ -45,19 +45,19 @@ typedef enum
     MSD_SMARTCARD_REMOVE_ACTION_FORCE_LOGOUT,
 } MsdSmartcardRemoveAction;
 
-#define SCREENSAVER_DBUS_NAME      "org.mate.ScreenSaver"
+#define SCREENSAVER_DBUS_NAME      "org.nexaris.ScreenSaver"
 #define SCREENSAVER_DBUS_PATH      "/"
-#define SCREENSAVER_DBUS_INTERFACE "org.mate.ScreenSaver"
+#define SCREENSAVER_DBUS_INTERFACE "org.nexaris.ScreenSaver"
 
 #define SM_DBUS_NAME      "org.gnome.SessionManager"
 #define SM_DBUS_PATH      "/org/gnome/SessionManager"
 #define SM_DBUS_INTERFACE "org.gnome.SessionManager"
 #define SM_LOGOUT_MODE_FORCE 2
 
-#define MSD_SMARTCARD_SCHEMA "org.mate.peripherals-smartcard"
+#define MSD_SMARTCARD_SCHEMA "org.nexaris.peripherals-smartcard"
 #define KEY_REMOVE_ACTION "removal-action"
 
-MATE_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MsdSmartcardPlugin, msd_smartcard_plugin);
+Nexaris_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MsdSmartcardPlugin, msd_smartcard_plugin);
 
 static void
 simulate_user_activity (MsdSmartcardPlugin *plugin)
@@ -266,7 +266,7 @@ smartcard_removed_cb (MsdSmartcardManager *card_monitor G_GNUC_UNUSED,
 }
 
 static void
-impl_activate (MateSettingsPlugin *plugin)
+impl_activate (NexarisSettingsPlugin *plugin)
 {
         GError *error;
         MsdSmartcardPlugin *smartcard_plugin = MSD_SMARTCARD_PLUGIN (plugin);
@@ -325,7 +325,7 @@ impl_activate (MateSettingsPlugin *plugin)
 }
 
 static void
-impl_deactivate (MateSettingsPlugin *plugin)
+impl_deactivate (NexarisSettingsPlugin *plugin)
 {
         MsdSmartcardPlugin *smartcard_plugin = MSD_SMARTCARD_PLUGIN (plugin);
 
@@ -353,7 +353,7 @@ static void
 msd_smartcard_plugin_class_init (MsdSmartcardPluginClass *klass)
 {
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
-        MateSettingsPluginClass *plugin_class = MATE_SETTINGS_PLUGIN_CLASS (klass);
+        NexarisSettingsPluginClass *plugin_class = Nexaris_SETTINGS_PLUGIN_CLASS (klass);
 
         object_class->finalize = msd_smartcard_plugin_finalize;
 

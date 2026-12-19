@@ -2,7 +2,7 @@
  *  Caja xattr tags extension
  *
  *  Copyright (C) 2016 Felipe Barriga Richards
- *  Copyright (C) 2016-2021 MATE developers.
+ *  Copyright (C) 2016-2021 Nexaris developers.
  *
  *  This program is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -285,7 +285,7 @@ caja_module_initialize (GTypeModule  *module)
     g_print ("Initializing caja-xattr-tags extension\n");
     caja_xattr_tags_register_type (module);
 #ifdef ENABLE_NLS
-    bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+    bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
     bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 #endif /* ENABLE_NLS */
 }

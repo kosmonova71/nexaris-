@@ -2,8 +2,8 @@ NULL =
 
 AM_CPPFLAGS = \
 	-I$(srcdir) \
-	-DMULTILOAD_RESOURCE_PATH=\""/org/mate/mate-applets/multiload/"\" \
-	$(MATE_APPLETS4_CFLAGS) \
+	-DMULTILOAD_RESOURCE_PATH=\""/org/nexaris/nexaris-applets/multiload/"\" \
+	$(Nexaris_APPLETS4_CFLAGS) \
 	$(GTOP_APPLETS_CFLAGS) \
 	$(GIO_CFLAGS) \
 	${WARN_CFLAGS}
@@ -26,24 +26,24 @@ APPLET_SOURCES = \
 	$(NULL)
 
 APPLET_LIBS = \
-	$(MATE_APPLETS4_LIBS) \
+	$(Nexaris_APPLETS4_LIBS) \
 	$(GTOP_APPLETS_LIBS) \
 	$(GIO_LIBS) \
 	-lm
 
 if ENABLE_IN_PROCESS
-pkglib_LTLIBRARIES = libmate-multiload-applet.la
-nodist_libmate_multiload_applet_la_SOURCES = $(BUILT_SOURCES)
-libmate_multiload_applet_la_SOURCES = $(APPLET_SOURCES)
-libmate_multiload_applet_la_CFLAGS = $(AM_CFLAGS)
-libmate_multiload_applet_la_LDFLAGS = -module -avoid-version
-libmate_multiload_applet_la_LIBADD = $(APPLET_LIBS)
+pkglib_LTLIBRARIES = libnexaris-multiload-applet.la
+nodist_libnexaris_multiload_applet_la_SOURCES = $(BUILT_SOURCES)
+libnexaris_multiload_applet_la_SOURCES = $(APPLET_SOURCES)
+libnexaris_multiload_applet_la_CFLAGS = $(AM_CFLAGS)
+libnexaris_multiload_applet_la_LDFLAGS = -module -avoid-version
+libnexaris_multiload_applet_la_LIBADD = $(APPLET_LIBS)
 else !ENABLE_IN_PROCESS
-libexec_PROGRAMS = mate-multiload-applet
-nodist_mate_multiload_applet_SOURCES = $(BUILT_SOURCES)
-mate_multiload_applet_SOURCES = $(APPLET_SOURCES)
-mate_multiload_applet_CFLAGS = $(AM_CFLAGS)
-mate_multiload_applet_LDADD = $(APPLET_LIBS)
+libexec_PROGRAMS = nexaris-multiload-applet
+nodist_nexaris_multiload_applet_SOURCES = $(BUILT_SOURCES)
+nexaris_multiload_applet_SOURCES = $(APPLET_SOURCES)
+nexaris_multiload_applet_CFLAGS = $(AM_CFLAGS)
+nexaris_multiload_applet_LDADD = $(APPLET_LIBS)
 endif !ENABLE_IN_PROCESS
 
 multiload-resources.c: $(srcdir)/../data/multiload-resources.gresource.xml $(shell $(GLIB_COMPILE_RESOURCES) --sourcedir=$(srcdir)/../data --generate-dependencies $(srcdir)/../data/multiload-resources.gresource.xml)

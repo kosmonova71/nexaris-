@@ -31,7 +31,7 @@ Caja-Actions components.
          into account the current Caja selection via a DBus call to the
          libcaja-actions-tracker plugin;
     b) installed in PKGLIBEXECDIR:
-       . na-print-schemas prints the full MateConf schemas on stdout;
+       . na-print-schemas prints the full NexarisConf schemas on stdout;
        . na-delete-xmltree deletes a tree from a XML file;
 
 Caja-Actions plugins.

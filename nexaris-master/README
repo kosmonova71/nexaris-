@@ -1,15 +1,15 @@
-[![Build Status](https://github.com/mate-desktop/caja/actions/workflows/builds.yml/badge.svg?branch=master)](https://github.com/mate-desktop/caja/actions/workflows/builds.yml)
-[![Release](https://img.shields.io/github/v/release/mate-desktop/caja)](https://github.com/mate-desktop/caja/releases)
-[![IRC Network](https://img.shields.io/badge/irc-freenode-blue.svg "IRC Freenode")](https://webchat.freenode.net/?channels=mate)
+[![Build Status](https://github.com/nexaris-desktop/caja/actions/workflows/builds.yml/badge.svg?branch=master)](https://github.com/nexaris-desktop/caja/actions/workflows/builds.yml)
+[![Release](https://img.shields.io/github/v/release/nexaris-desktop/caja)](https://github.com/nexaris-desktop/caja/releases)
+[![IRC Network](https://img.shields.io/badge/irc-freenode-blue.svg "IRC Freenode")](https://webchat.freenode.net/?channels=nexaris)
 
 <h1 align="center">
-  <img src="https://github.com/mate-desktop/mate-icon-theme/raw/master/mate/256x256/apps/system-file-manager.png"  alt="Caja" width="128" height="128">
+  <img src="https://github.com/nexaris-desktop/nexaris-icon-theme/raw/master/nexaris/256x256/apps/system-file-manager.png"  alt="Caja" width="128" height="128">
   <br />
   Caja
 </h1>
 
-<p align="center"><b>The file manager for the MATE desktop</b></p>
-<div align="center"><img src="https://mate-desktop.org/gallery/1.24/english/007.png" alt="Caja Screenshot"></div>
+<p align="center"><b>The file manager for the Nexaris desktop</b></p>
+<div align="center"><img src="https://nexaris-desktop.org/gallery/1.24/english/007.png" alt="Caja Screenshot"></div>
 
 ## Installation
 
@@ -36,13 +36,13 @@ You'll need the following dependencies:
   * `libnotify`
   * `libexif`
   * `gvfs`
-  * `mate-common`
-  * `mate-desktop`
+  * `nexaris-common`
+  * `nexaris-desktop`
 
 ### Building
 
 ```bash
-git clone --recurse-submodules https://github.com/mate-desktop/caja.git
+git clone --recurse-submodules https://github.com/nexaris-desktop/caja.git
 cd caja
 ./autogen.sh --prefix=/usr
 make
@@ -57,9 +57,9 @@ Please see the HACKING file for information about hacking on caja.
 
 Bugs should be reported in GitHub
 
-https://github.com/mate-desktop/caja/issues
+https://github.com/nexaris-desktop/caja/issues
 
-We are using transifex for translations. https://www.transifex.com/mate/MATE/dashboard/
+We are using transifex for translations. https://www.transifex.com/nexaris/Nexaris/dashboard/
 
 Please create an account, become a member of your language team and fix it there.
 

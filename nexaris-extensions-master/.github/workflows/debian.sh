@@ -15,7 +15,7 @@ requires=(
 	ccache # Use ccache to speed up build
 )
 
-# https://salsa.debian.org/debian-mate-team/caja-extensions
+# https://salsa.debian.org/debian-nexaris-team/caja-extensions
 requires+=(
 	autoconf-archive
 	autopoint
@@ -27,11 +27,11 @@ requires+=(
 	libdconf-dev
 	libgtk-3-dev
 	libgupnp-1.6-dev
-	libmate-desktop-dev
+	libnexaris-desktop-dev
 	libstartup-notification0-dev
 	libxml2-utils
 	make
-	mate-common
+	nexaris-common
 	pkg-config
 	libgstreamer-plugins-base1.0-dev
 )

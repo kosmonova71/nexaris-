@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2004-2006 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -51,9 +51,9 @@ static DBusHandlerResult gs_listener_message_handler    (DBusConnection  *connec
         DBusMessage     *message,
         void            *user_data);
 
-#define GS_LISTENER_SERVICE   "org.mate.ScreenSaver"
-#define GS_LISTENER_PATH      "/org/mate/ScreenSaver"
-#define GS_LISTENER_INTERFACE "org.mate.ScreenSaver"
+#define GS_LISTENER_SERVICE   "org.nexaris.ScreenSaver"
+#define GS_LISTENER_PATH      "/org/nexaris/ScreenSaver"
+#define GS_LISTENER_INTERFACE "org.nexaris.ScreenSaver"
 
 #define GS_FDO_LISTENER_SERVICE   "org.freedesktop.ScreenSaver"
 #define GS_FDO_LISTENER_PATH      "/org/freedesktop/ScreenSaver"
@@ -778,7 +778,7 @@ listener_add_ref_entry (GSListener         *listener,
 
 	if (entry_type == REF_ENTRY_TYPE_INHIBIT)
 	{
-		/* proxy inhibit over to mate session */
+		/* proxy inhibit over to nexaris session */
 		add_session_inhibit (listener, entry);
 	}
 
@@ -812,7 +812,7 @@ listener_remove_ref_entry (GSListener *listener,
 
 	if (entry_type == REF_ENTRY_TYPE_INHIBIT)
 	{
-		/* remove inhibit from mate session */
+		/* remove inhibit from nexaris session */
 		remove_session_inhibit (listener, entry);
 	}
 
@@ -1079,7 +1079,7 @@ listener_ref_entry_remove_for_connection (GSListener  *listener,
 
 			if (entry->entry_type == REF_ENTRY_TYPE_INHIBIT)
 			{
-				/* remove inhibit from mate session */
+				/* remove inhibit from nexaris session */
 				remove_session_inhibit (listener, entry);
 			}
 
@@ -1444,7 +1444,7 @@ do_introspect (DBusConnection *connection,
 	path = dbus_message_get_path (message);
 	/* using the message's destination is a bit of a hack, but as our service and
 	 * interface have the same name, it works, and allows discriminating between
-	 * FDO and MATE interfaces */
+	 * FDO and Nexaris interfaces */
 	interface = dbus_message_get_destination (message);
 
 	/* standard header */
@@ -1858,7 +1858,7 @@ listener_dbus_handle_system_message (DBusConnection *connection,
 		/* NB that `ActiveChanged' refers to the active
 		 * session in ConsoleKit terminology - ie which
 		 * session is currently displayed on the screen.
-		 * mate-screensaver uses `active' to mean `is the
+		 * nexaris-screensaver uses `active' to mean `is the
 		 * screensaver active' (ie, is the screen locked) but
 		 * that's not what we're referring to here.
 		 */

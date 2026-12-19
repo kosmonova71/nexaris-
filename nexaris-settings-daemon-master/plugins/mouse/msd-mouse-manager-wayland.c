@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2026 MATE Developers
+ * Copyright (C) 2026 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,12 +21,12 @@
 
 #include <gio/gio.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-mouse-manager.h"
 #include "msd-mouse-wayfire.h"
 
-#define MATE_MOUSE_SCHEMA "org.mate.peripherals-mouse"
-#define MATE_TOUCHPAD_SCHEMA "org.mate.peripherals-touchpad"
+#define Nexaris_MOUSE_SCHEMA "org.nexaris.peripherals-mouse"
+#define Nexaris_TOUCHPAD_SCHEMA "org.nexaris.peripherals-touchpad"
 
 struct MsdMouseManagerPrivate
 {
@@ -54,10 +54,10 @@ msd_mouse_manager_idle_cb (gpointer user_data)
         MsdMouseManager *manager = MSD_MOUSE_MANAGER (user_data);
 
         manager->priv->idle_id = 0;
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
-        manager->priv->settings_mouse = g_settings_new (MATE_MOUSE_SCHEMA);
-        manager->priv->settings_touchpad = g_settings_new (MATE_TOUCHPAD_SCHEMA);
+        manager->priv->settings_mouse = g_settings_new (Nexaris_MOUSE_SCHEMA);
+        manager->priv->settings_touchpad = g_settings_new (Nexaris_TOUCHPAD_SCHEMA);
 
         g_signal_connect (manager->priv->settings_mouse, "changed",
                           G_CALLBACK (settings_changed), manager);
@@ -67,7 +67,7 @@ msd_mouse_manager_idle_cb (gpointer user_data)
         msd_mouse_wayfire_apply_settings (manager->priv->settings_mouse,
                                          manager->priv->settings_touchpad);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
         return G_SOURCE_REMOVE;
 }
 
@@ -100,12 +100,12 @@ gboolean
 msd_mouse_manager_start (MsdMouseManager *manager,
                          GError         **error G_GNUC_UNUSED)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
         if (manager->priv->idle_id == 0 &&
             manager->priv->settings_mouse == NULL)
                 manager->priv->idle_id = g_idle_add (msd_mouse_manager_idle_cb,
                                                      manager);
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
         return TRUE;
 }
 

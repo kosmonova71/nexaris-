@@ -1,6 +1,6 @@
 # GTK4 Porting Template for caja-extensions Modules
 
-## Porting Pattern (from mate-panel successful GTK4 port)
+## Porting Pattern (from nexaris--panel successful GTK4 port)
 
 ### 1. meson.build Dependency Change
 
@@ -17,7 +17,7 @@ gtk_dep = dependency('gtk4', version: '>= 4.0.0')
 
 ### 2. meson_options.txt Configuration
 
-**Pattern from mate-panel (lines 55-59):**
+**Pattern from nexaris--panel (lines 55-59):**
 ```meson
 option('enable-deprecation-flags', type: 'boolean', value: false, description: 'use *_DISABLE_DEPRECATED flags')
 option('enable-eds', type: 'feature', value: 'auto', description: 'Enable Evolution Data Server calendar integration')
@@ -31,14 +31,14 @@ option('enable-debug', type: 'feature', value: 'disabled', description: 'turn on
 option('compile-warnings', type: 'combo', value: 'yes', choices: ['no', 'minimum', 'yes', 'maximum', 'error'], description: 'Turn on compiler warnings')
 ```
 
-### 3. Source Code API Porting Patterns (from mate-panel: 110+ sites)
+### 3. Source Code API Porting Patterns (from nexaris--panel: 110+ sites)
 
 **Deprecation cleanup complete** (2026-11-29): full rebuild produces zero warnings.
 
 **API Change Patterns:**
 
 a) `gtk_widget_show()`/`gtk_widget_hide()` → `gtk_widget_set_visible()`
-   - Across mate-panel + clock applet (110 sites; exists in GTK 3.24 too, so dual-stack safe)
+   - Across nexaris--panel + clock applet (110 sites; exists in GTK 3.24 too, so dual-stack safe)
    - Signal-callback uses got small wrappers
 
 b) `gtk_show_uri()`/`gtk_show_uri_full()` → `g_app_info_launch_default_for_uri()`
@@ -60,13 +60,13 @@ g) `GtkFileChooserNative`/`GtkFileChooser` → `GtkFileDialog` async
    - Done for ditem editor, properties dialog, run dialog
 
 h) `GtkMessageDialog`/`GtkDialog` → `PanelDialog`/`PanelMessageDialog` helpers
-   - In libpanel-util (core) and new `mate_panel_dialog_*` helpers in libmate-panel-applet
+   - In libpanel-util (core) and new `nexaris-_panel_dialog_*` helpers in libnexaris--panel-applet
    - Applets: fish, wncklet, clock
 
 i) `GtkCellRenderer*` columns → custom list-item factory rows
    - Accel column rendered via `gtk_accelerator_get_label()`
 
-j) `gdk_x11_*` → wrapped in `libmate-panel-applet/mate-panel-compat.h`
+j) `gdk_x11_*` → wrapped in `libnexaris--panel-applet/nexaris--panel-compat.h`
    - (`panel_*` wrappers, deprecation warnings suppressed locally)
 
 k) Hierarchical add-to-panel tree flattened to a single-level list
@@ -97,7 +97,7 @@ After porting all 11 caja-extensions modules to GTK4:
 ### 6. Key Success Factors (from 5-phase migration plan)
 
 1. **libAdapta theming support** - Enabled across all GTK4 components, essential for compatibility on non-GNOME desktops
-2. **Optional dependencies** - dconf, iso-codes, gobject-introspection, mate-desktop all made optional with graceful fallbacks
+2. **Optional dependencies** - dconf, iso-codes, gobject-introspection, nexaris--desktop all made optional with graceful fallbacks
 3. **Incremental migration** - Port component by component, not all-at-once (following the 5-phase roadmap)
 4. **Codebase analysis first** - Search of 1194 files identified what needed changing vs what was already GTK4-compatible
 5. **Monitor developer availability** - The current core team is small, so pacing is important

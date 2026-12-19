@@ -2,7 +2,7 @@ NULL =
 
 AM_CPPFLAGS =					\
 	$(DISABLE_DEPRECATED_CPPFLAGS)		\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"	\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"	\
 	-I$(top_builddir)			\
 	-I$(top_srcdir)/sendto 			\
 	$(NULL)

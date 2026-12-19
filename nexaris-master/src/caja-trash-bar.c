@@ -183,14 +183,14 @@ caja_trash_bar_init (CajaTrashBar *bar)
     hbox = GTK_WIDGET (bar);
 
     label = gtk_label_new (_("Trash"));
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     gtk_orientable_set_orientation (GTK_ORIENTABLE (bar), GTK_ORIENTATION_HORIZONTAL);
 
     gtk_box_pack_start (GTK_BOX (bar), label, FALSE, FALSE, 0);
 
     bar->priv->empty_button = gtk_button_new_with_mnemonic (_("Empty _Trash"));
-    gtk_widget_show (bar->priv->empty_button);
+    gtk_widget_set_visible (bar->priv->empty_button, TRUE);
     gtk_box_pack_end (GTK_BOX (hbox), bar->priv->empty_button, FALSE, FALSE, 0);
 
     gtk_widget_set_sensitive (bar->priv->empty_button,
@@ -204,7 +204,7 @@ caja_trash_bar_init (CajaTrashBar *bar)
                       bar);
 
     bar->priv->restore_button = gtk_button_new_with_mnemonic (_("Restore Selected Items"));
-    gtk_widget_show (bar->priv->restore_button);
+    gtk_widget_set_visible (bar->priv->restore_button, TRUE);
     gtk_box_pack_end (GTK_BOX (hbox), bar->priv->restore_button, FALSE, FALSE, 6);
 
     gtk_widget_set_sensitive (bar->priv->restore_button, FALSE);

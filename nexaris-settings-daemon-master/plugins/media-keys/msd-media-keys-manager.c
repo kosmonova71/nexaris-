@@ -3,7 +3,7 @@
  * Copyright (C) 2001-2003 Bastien Nocera <hadess@hadess.net>
  * Copyright (C) 2006-2007 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2014 Michal Ratajsky <michal.ratajsky@gmail.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -32,15 +32,22 @@
 #include <gtk/gtk.h>
 #include <gio/gio.h>
 
-#ifdef HAVE_LIBMATEMIXER
-#include <libmatemixer/matemixer.h>
+/* Wayland-only build (configure --enable-x11 is off by default):
+ * compile out the X11 code paths.  They are all guarded by
+ * GDK_WINDOWING_X11 and already unreachable on Wayland displays. */
+#ifndef ENABLE_X11
+#undef GDK_WINDOWING_X11
+#endif
+
+#ifdef HAVE_LIBNexarisMIXER
+#include <libnexaris-mixer/nexarismixer.h>
 #endif
 
 #ifdef HAVE_LIBCANBERRA
 #include <canberra-gtk.h>
 #endif
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-marshal.h"
 #include "msd-media-keys-manager.h"
 
@@ -49,20 +56,20 @@
 #include "msd-media-keys-window.h"
 #include "msd-input-helper.h"
 
-#define MSD_DBUS_PATH "/org/mate/SettingsDaemon"
-#define MSD_DBUS_NAME "org.mate.SettingsDaemon"
+#define MSD_DBUS_PATH "/org/nexaris/SettingsDaemon"
+#define MSD_DBUS_NAME "org.nexaris.SettingsDaemon"
 #define MSD_MEDIA_KEYS_DBUS_PATH MSD_DBUS_PATH "/MediaKeys"
 #define MSD_MEDIA_KEYS_DBUS_NAME MSD_DBUS_NAME ".MediaKeys"
 
-#define TOUCHPAD_SCHEMA "org.mate.peripherals-touchpad"
+#define TOUCHPAD_SCHEMA "org.nexaris.peripherals-touchpad"
 #define TOUCHPAD_ENABLED_KEY "touchpad-enabled"
 
-#define SOUND_SCHEMA "org.mate.sound"
+#define SOUND_SCHEMA "org.nexaris.sound"
 #define VOLUME_OVERAMPLIFIABLE_KEY "volume-overamplifiable"
 
 static const gchar introspection_xml[] =
-"<node name='/org/mate/SettingsDaemon/MediaKeys'>"
-"  <interface name='org.mate.SettingsDaemon.MediaKeys'>"
+"<node name='/org/nexaris/SettingsDaemon/MediaKeys'>"
+"  <interface name='org.nexaris.SettingsDaemon.MediaKeys'>"
 "    <method name='GrabMediaPlayerKeys'>"
 "      <arg name='application' direction='in' type='s'/>"
 "      <arg name='time' direction='in' type='u'/>"
@@ -83,13 +90,13 @@ typedef struct {
 
 struct _MsdMediaKeysManagerPrivate
 {
-#ifdef HAVE_LIBMATEMIXER
+#ifdef HAVE_LIBNexarisMIXER
         /* Volume bits */
-        MateMixerContext       *context;
-        MateMixerStream        *stream;
-        MateMixerStream        *source_stream;
-        MateMixerStreamControl *control;
-        MateMixerStreamControl *source_control;
+        NexarisMixerContext       *context;
+        NexarisMixerStream        *stream;
+        NexarisMixerStream        *source_stream;
+        NexarisMixerStreamControl *control;
+        NexarisMixerStreamControl *source_control;
 #endif
         GtkWidget        *dialog;
         GSettings        *settings;
@@ -155,14 +162,14 @@ get_term_command (MsdMediaKeysManager *manager)
 	char *cmd = NULL;
 	GSettings *settings;
 
-	settings = g_settings_new ("org.mate.applications-terminal");
+	settings = g_settings_new ("org.nexaris.applications-terminal");
 	cmd_term = g_settings_get_string (settings, "exec");
 	cmd_args = g_settings_get_string (settings, "exec-arg");
 
 	if (cmd_term[0] != '\0') {
 		cmd = g_strdup_printf ("%s %s -e", cmd_term, cmd_args);
 	} else {
-		cmd = g_strdup_printf ("mate-terminal -e");
+		cmd = g_strdup_printf ("nexaris-terminal -e");
 	}
 
 	g_free (cmd_args);
@@ -338,7 +345,7 @@ static void init_kbd(MsdMediaKeysManager* manager)
 	GdkDisplay *dpy;
 	gboolean need_flush = FALSE;
 
-	mate_settings_profile_start(NULL);
+	nexaris_settings_profile_start(NULL);
 
 	dpy = gdk_display_get_default ();
 
@@ -391,7 +398,7 @@ static void init_kbd(MsdMediaKeysManager* manager)
 		gdk_display_flush (dpy);
 	}
 
-	mate_settings_profile_end(NULL);
+	nexaris_settings_profile_end(NULL);
 #else /* !GDK_WINDOWING_X11 */
 	(void) manager;
 #endif /* GDK_WINDOWING_X11 */
@@ -606,7 +613,7 @@ do_calculator_action (MsdMediaKeysManager *manager)
         GSettings *settings;
         char *calc;
 
-        settings = g_settings_new ("org.mate.applications-calculator");
+        settings = g_settings_new ("org.nexaris.applications-calculator");
         calc = g_settings_get_string (settings, "exec");
 
         if (calc)
@@ -622,7 +629,7 @@ do_messenger_action (MsdMediaKeysManager *manager)
         GSettings *settings;
         char *messenger;
 
-        settings = g_settings_new ("org.mate.applications-messenger");
+        settings = g_settings_new ("org.nexaris.applications-messenger");
         messenger = g_settings_get_string (settings, "exec");
 
         if (messenger)
@@ -635,13 +642,13 @@ do_messenger_action (MsdMediaKeysManager *manager)
 static void
 do_shutdown_action (MsdMediaKeysManager *manager)
 {
-        execute (manager, "mate-session-save --shutdown-dialog", FALSE, FALSE);
+        execute (manager, "nexaris-session-save --shutdown-dialog", FALSE, FALSE);
 }
 
 static void
 do_logout_action (MsdMediaKeysManager *manager)
 {
-        execute (manager, "mate-session-save --logout-dialog", FALSE, FALSE);
+        execute (manager, "nexaris-session-save --logout-dialog", FALSE, FALSE);
 }
 
 static void
@@ -736,7 +743,7 @@ do_touchpad_action (MsdMediaKeysManager *manager)
         g_object_unref (settings);
 }
 
-#ifdef HAVE_LIBMATEMIXER
+#ifdef HAVE_LIBNexarisMIXER
 static void
 update_dialog (MsdMediaKeysManager *manager,
                guint                volume,
@@ -771,7 +778,7 @@ update_dialog (MsdMediaKeysManager *manager,
                                         CA_PROP_EVENT_DESCRIPTION, "Volume changed through key press",
                                         CA_PROP_APPLICATION_NAME, PACKAGE_NAME,
                                         CA_PROP_APPLICATION_VERSION, PACKAGE_VERSION,
-                                        CA_PROP_APPLICATION_ID, "org.mate.SettingsDaemon",
+                                        CA_PROP_APPLICATION_ID, "org.nexaris.SettingsDaemon",
                                         NULL);
 #endif
 }
@@ -789,7 +796,7 @@ do_sound_action (MsdMediaKeysManager *manager,
         gint     volume_step;
         guint    volume_step_scaled;
         guint    volume_last;
-        MateMixerStreamControl *control;
+        NexarisMixerStreamControl *control;
 
         gboolean is_input_control =
                 type == MIC_MUTE_KEY ? TRUE : FALSE;
@@ -802,11 +809,11 @@ do_sound_action (MsdMediaKeysManager *manager,
 
         /* Theoretically the volume limits might be different for different
          * streams, also the minimum might not always start at 0 */
-        volume_min = mate_mixer_stream_control_get_min_volume (control);
+        volume_min = nexaris_mixer_stream_control_get_min_volume (control);
         if (g_settings_get_boolean (manager->priv->sound_settings, VOLUME_OVERAMPLIFIABLE_KEY))
-                volume_max = mate_mixer_stream_control_get_max_volume (control);
+                volume_max = nexaris_mixer_stream_control_get_max_volume (control);
         else
-                volume_max = mate_mixer_stream_control_get_normal_volume (control);
+                volume_max = nexaris_mixer_stream_control_get_normal_volume (control);
 
         volume_step = g_settings_get_int (manager->priv->settings, "volume-step");
         if (volume_step <= 0 || volume_step > 100) {
@@ -820,9 +827,9 @@ do_sound_action (MsdMediaKeysManager *manager,
         volume_step_scaled = (volume_max - volume_min) * (guint) volume_step / 100;
 
         volume = volume_last =
-                mate_mixer_stream_control_get_volume (control);
+                nexaris_mixer_stream_control_get_volume (control);
         muted = muted_last =
-                mate_mixer_stream_control_get_mute (control);
+                nexaris_mixer_stream_control_get_mute (control);
 
         switch (type) {
         case MUTE_KEY:
@@ -851,14 +858,14 @@ do_sound_action (MsdMediaKeysManager *manager,
         }
 
         if (muted != muted_last) {
-                if (mate_mixer_stream_control_set_mute (control, muted))
+                if (nexaris_mixer_stream_control_set_mute (control, muted))
                         sound_changed = TRUE;
                 else
                         muted = muted_last;
         }
 
-        if (volume != mate_mixer_stream_control_get_volume (control)) {
-                if (mate_mixer_stream_control_set_volume (control, volume))
+        if (volume != nexaris_mixer_stream_control_get_volume (control)) {
+                if (nexaris_mixer_stream_control_set_volume (control, volume))
                         sound_changed = TRUE;
                 else
                         volume = volume_last;
@@ -875,12 +882,12 @@ do_sound_action (MsdMediaKeysManager *manager,
 static void
 update_default_output (MsdMediaKeysManager *manager)
 {
-        MateMixerStream        *stream;
-        MateMixerStreamControl *control = NULL;
+        NexarisMixerStream        *stream;
+        NexarisMixerStreamControl *control = NULL;
 
-        stream = mate_mixer_context_get_default_output_stream (manager->priv->context);
+        stream = nexaris_mixer_context_get_default_output_stream (manager->priv->context);
         if (stream != NULL)
-                control = mate_mixer_stream_get_default_control (stream);
+                control = nexaris_mixer_stream_get_default_control (stream);
 
         if (stream == manager->priv->stream)
                 return;
@@ -889,18 +896,18 @@ update_default_output (MsdMediaKeysManager *manager)
         g_clear_object (&manager->priv->control);
 
         if (control != NULL) {
-                MateMixerStreamControlFlags flags = mate_mixer_stream_control_get_flags (control);
+                NexarisMixerStreamControlFlags flags = nexaris_mixer_stream_control_get_flags (control);
 
                 /* Do not use the stream if it is not possible to mute it or
                  * change the volume */
-                if (!(flags & MATE_MIXER_STREAM_CONTROL_MUTE_WRITABLE) &&
-                    !(flags & MATE_MIXER_STREAM_CONTROL_VOLUME_WRITABLE))
+                if (!(flags & Nexaris_MIXER_STREAM_CONTROL_MUTE_WRITABLE) &&
+                    !(flags & Nexaris_MIXER_STREAM_CONTROL_VOLUME_WRITABLE))
                         return;
 
                 manager->priv->stream  = g_object_ref (stream);
                 manager->priv->control = g_object_ref (control);
                 g_debug ("Default output stream updated to %s",
-                         mate_mixer_stream_get_name (stream));
+                         nexaris_mixer_stream_get_name (stream));
         } else
                 g_debug ("Default output stream unset");
 }
@@ -908,12 +915,12 @@ update_default_output (MsdMediaKeysManager *manager)
 static void
 update_default_input (MsdMediaKeysManager *manager)
 {
-        MateMixerStream        *stream;
-        MateMixerStreamControl *control = NULL;
+        NexarisMixerStream        *stream;
+        NexarisMixerStreamControl *control = NULL;
 
-        stream = mate_mixer_context_get_default_input_stream (manager->priv->context);
+        stream = nexaris_mixer_context_get_default_input_stream (manager->priv->context);
         if (stream != NULL)
-                control = mate_mixer_stream_get_default_control (stream);
+                control = nexaris_mixer_stream_get_default_control (stream);
 
         if (stream == manager->priv->source_stream)
                 return;
@@ -922,23 +929,23 @@ update_default_input (MsdMediaKeysManager *manager)
         g_clear_object (&manager->priv->source_control);
 
         if (control != NULL) {
-                MateMixerStreamControlFlags flags = mate_mixer_stream_control_get_flags (control);
+                NexarisMixerStreamControlFlags flags = nexaris_mixer_stream_control_get_flags (control);
 
                 /* Do not use the stream if it is not possible to mute it or
                  * change the volume */
-                if (!(flags & MATE_MIXER_STREAM_CONTROL_MUTE_WRITABLE))
+                if (!(flags & Nexaris_MIXER_STREAM_CONTROL_MUTE_WRITABLE))
                         return;
 
                 manager->priv->source_stream  = g_object_ref (stream);
                 manager->priv->source_control = g_object_ref (control);
                 g_debug ("Default input stream updated to %s",
-                         mate_mixer_stream_get_name (stream));
+                         nexaris_mixer_stream_get_name (stream));
         } else
                 g_debug ("Default input stream unset");
 }
 
 static void
-on_context_state_notify (MateMixerContext    *context G_GNUC_UNUSED,
+on_context_state_notify (NexarisMixerContext    *context G_GNUC_UNUSED,
                          GParamSpec          *pspec G_GNUC_UNUSED,
                          MsdMediaKeysManager *manager)
 {
@@ -947,7 +954,7 @@ on_context_state_notify (MateMixerContext    *context G_GNUC_UNUSED,
 }
 
 static void
-on_context_default_output_notify (MateMixerContext    *context G_GNUC_UNUSED,
+on_context_default_output_notify (NexarisMixerContext    *context G_GNUC_UNUSED,
                                   GParamSpec          *pspec G_GNUC_UNUSED,
                                   MsdMediaKeysManager *manager)
 {
@@ -955,7 +962,7 @@ on_context_default_output_notify (MateMixerContext    *context G_GNUC_UNUSED,
 }
 
 static void
-on_context_default_input_notify (MateMixerContext    *context G_GNUC_UNUSED,
+on_context_default_input_notify (NexarisMixerContext    *context G_GNUC_UNUSED,
                                  GParamSpec          *pspec G_GNUC_UNUSED,
                                  MsdMediaKeysManager *manager)
 {
@@ -963,13 +970,13 @@ on_context_default_input_notify (MateMixerContext    *context G_GNUC_UNUSED,
 }
 
 static void
-on_context_stream_removed (MateMixerContext    *context G_GNUC_UNUSED,
+on_context_stream_removed (NexarisMixerContext    *context G_GNUC_UNUSED,
                            const gchar         *name,
                            MsdMediaKeysManager *manager)
 {
         if (manager->priv->stream != NULL) {
-                MateMixerStream *stream =
-                        mate_mixer_context_get_stream (manager->priv->context, name);
+                NexarisMixerStream *stream =
+                        nexaris_mixer_context_get_stream (manager->priv->context, name);
 
                 if (stream == manager->priv->stream) {
                         g_clear_object (&manager->priv->stream);
@@ -977,8 +984,8 @@ on_context_stream_removed (MateMixerContext    *context G_GNUC_UNUSED,
                 }
         }
         if (manager->priv->source_stream != NULL) {
-                MateMixerStream *stream =
-                        mate_mixer_context_get_stream (manager->priv->context, name);
+                NexarisMixerStream *stream =
+                        nexaris_mixer_context_get_stream (manager->priv->context, name);
 
                 if (stream == manager->priv->source_stream) {
                         g_clear_object (&manager->priv->source_stream);
@@ -986,7 +993,7 @@ on_context_stream_removed (MateMixerContext    *context G_GNUC_UNUSED,
                 }
         }
 }
-#endif /* HAVE_LIBMATEMIXER */
+#endif /* HAVE_LIBNexarisMIXER */
 
 static gboolean
 get_rfkill_property (MsdMediaKeysManager *manager,
@@ -1091,7 +1098,7 @@ do_rfkill_action (MsdMediaKeysManager *manager,
         g_dbus_proxy_call (manager->priv->rfkill_proxy,
                            "org.freedesktop.DBus.Properties.Set",
                            g_variant_new ("(ssv)",
-                                          "org.mate.SettingsDaemon.Rfkill",
+                                          "org.nexaris.SettingsDaemon.Rfkill",
                                           data->property,
                                           g_variant_new_boolean (new_state)),
                            G_DBUS_CALL_FLAGS_NONE, -1,
@@ -1386,22 +1393,22 @@ do_action (MsdMediaKeysManager *manager,
         case VOLUME_DOWN_KEY:
         case VOLUME_UP_KEY:
         case MIC_MUTE_KEY:
-#ifdef HAVE_LIBMATEMIXER
+#ifdef HAVE_LIBNexarisMIXER
                 do_sound_action (manager, type, FALSE);
 #endif
                 break;
         case MUTE_QUIET_KEY:
-#ifdef HAVE_LIBMATEMIXER
+#ifdef HAVE_LIBNexarisMIXER
                 do_sound_action (manager, MUTE_KEY, TRUE);
 #endif
                 break;
         case VOLUME_DOWN_QUIET_KEY:
-#ifdef HAVE_LIBMATEMIXER
+#ifdef HAVE_LIBNexarisMIXER
                 do_sound_action (manager, VOLUME_DOWN_KEY, TRUE);
 #endif
                 break;
         case VOLUME_UP_QUIET_KEY:
-#ifdef HAVE_LIBMATEMIXER
+#ifdef HAVE_LIBNexarisMIXER
                 do_sound_action (manager, VOLUME_UP_KEY, TRUE);
 #endif
                 break;
@@ -1428,7 +1435,7 @@ do_action (MsdMediaKeysManager *manager,
                 } else if ((cmd = g_find_program_in_path ("tracker-search-tool"))) {
                         execute (manager, "tracker-search-tool", FALSE, FALSE);
                 } else {
-                        execute (manager, "mate-search-tool", FALSE, FALSE);
+                        execute (manager, "nexaris-search-tool", FALSE, FALSE);
                 }
                 g_free (cmd);
                 break;
@@ -1436,14 +1443,14 @@ do_action (MsdMediaKeysManager *manager,
                 do_url_action (manager, "mailto");
                 break;
         case CONTROL_CENTER_KEY:
-                if ((cmd = g_find_program_in_path ("mate-control-center")))
-                        execute (manager, "mate-control-center", FALSE, FALSE);
+                if ((cmd = g_find_program_in_path ("nexaris-control-center")))
+                        execute (manager, "nexaris-control-center", FALSE, FALSE);
 
                 g_free (cmd);
                 break;
         case SCREENSAVER_KEY:
-                if ((cmd = g_find_program_in_path ("mate-screensaver-command"))) {
-                        execute (manager, "mate-screensaver-command --lock", FALSE, FALSE);
+                if ((cmd = g_find_program_in_path ("nexaris-screensaver-command"))) {
+                        execute (manager, "nexaris-screensaver-command --lock", FALSE, FALSE);
                 } else {
                         execute (manager, "xscreensaver-command -lock", FALSE, FALSE);
                 }
@@ -1619,9 +1626,9 @@ rfkill_appeared_cb (GDBusConnection *connection,
 
         g_dbus_proxy_new_for_bus (G_BUS_TYPE_SESSION,
                                   0, NULL,
-                                  "org.mate.SettingsDaemon",
-                                  "/org/mate/SettingsDaemon/Rfkill",
-                                  "org.mate.SettingsDaemon.Rfkill",
+                                  "org.nexaris.SettingsDaemon",
+                                  "/org/nexaris/SettingsDaemon/Rfkill",
+                                  "org.nexaris.SettingsDaemon.Rfkill",
                                   manager->priv->rfkill_cancellable,
                                   on_rfkill_proxy_ready, manager);
 }
@@ -1635,7 +1642,7 @@ start_media_keys_idle_cb (MsdMediaKeysManager *manager)
 #endif /* GDK_WINDOWING_X11 */
 
         g_debug ("Starting media_keys manager");
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         dpy = gdk_display_get_default ();
 
@@ -1671,13 +1678,13 @@ start_media_keys_idle_cb (MsdMediaKeysManager *manager)
         init_kbd (manager);
 
         manager->priv->rfkill_watch_id = g_bus_watch_name (G_BUS_TYPE_SESSION,
-                                                           "org.mate.SettingsDaemon.Rfkill",
+                                                           "org.nexaris.SettingsDaemon.Rfkill",
                                                            G_BUS_NAME_WATCHER_FLAGS_NONE,
                                                            rfkill_appeared_cb,
                                                            NULL,
                                                            manager, NULL);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         manager->priv->start_idle_id = 0;
 
@@ -1687,27 +1694,27 @@ start_media_keys_idle_cb (MsdMediaKeysManager *manager)
 gboolean
 msd_media_keys_manager_start (MsdMediaKeysManager *manager, GError **error)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
 #ifdef GDK_WINDOWING_X11
         if (!GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
                 g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
                              "X11 display is required for the media_keys plugin");
-                mate_settings_profile_end (NULL);
+                nexaris_settings_profile_end (NULL);
                 return FALSE;
         }
 #else
         g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
                      "The media_keys plugin was built without X11 support");
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
         return FALSE;
 #endif /* GDK_WINDOWING_X11 */
 
-#ifdef HAVE_LIBMATEMIXER
-        if (G_LIKELY (mate_mixer_is_initialized ())) {
-                mate_settings_profile_start ("mate_mixer_context_new");
+#ifdef HAVE_LIBNexarisMIXER
+        if (G_LIKELY (nexaris_mixer_is_initialized ())) {
+                nexaris_settings_profile_start ("nexaris_mixer_context_new");
 
-                manager->priv->context = mate_mixer_context_new ();
+                manager->priv->context = nexaris_mixer_context_new ();
 
                 g_signal_connect (manager->priv->context,
                                   "notify::state",
@@ -1726,15 +1733,15 @@ msd_media_keys_manager_start (MsdMediaKeysManager *manager, GError **error)
                                   G_CALLBACK (on_context_stream_removed),
                                   manager);
 
-                mate_mixer_context_open (manager->priv->context);
+                nexaris_mixer_context_open (manager->priv->context);
 
-                mate_settings_profile_end ("mate_mixer_context_new");
+                nexaris_settings_profile_end ("nexaris_mixer_context_new");
         }
 #endif
         manager->priv->start_idle_id = g_idle_add ((GSourceFunc) start_media_keys_idle_cb, manager);
-        g_source_set_name_by_id (manager->priv->start_idle_id, "[mate-settings-daemon] start_media_keys_idle_cb");
+        g_source_set_name_by_id (manager->priv->start_idle_id, "[nexaris-settings-daemon] start_media_keys_idle_cb");
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }
@@ -1824,7 +1831,7 @@ msd_media_keys_manager_stop (MsdMediaKeysManager *manager)
                 g_clear_object (&priv->rfkill_cancellable);
         }
 
-#ifdef HAVE_LIBMATEMIXER
+#ifdef HAVE_LIBNexarisMIXER
         g_clear_object (&priv->stream);
         g_clear_object (&priv->source_stream);
         g_clear_object (&priv->control);
@@ -1905,7 +1912,7 @@ on_bus_gotten (GObject             *source_object,
                                            NULL);
 
         manager->priv->owner_id = g_bus_own_name_on_connection (manager->priv->connection,
-                                                                "org.mate.SettingsDaemon",
+                                                                "org.nexaris.SettingsDaemon",
                                                                 G_BUS_NAME_OWNER_FLAGS_ALLOW_REPLACEMENT,
                                                                 NULL, NULL, NULL, NULL);
 }

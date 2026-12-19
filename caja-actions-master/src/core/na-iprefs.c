@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -114,7 +114,7 @@ na_iprefs_get_order_mode_by_label( const gchar *label )
  * na_iprefs_set_order_mode:
  * @mode: the new value to be written.
  *
- * Writes the current status of 'alphabetical order' to the MateConf
+ * Writes the current status of 'alphabetical order' to the NexarisConf
  * preference system.
  */
 void
@@ -170,7 +170,7 @@ na_iprefs_set_tabs_pos( guint position )
  *  if not %NULL, the #GSList must have been initialized by the
  *  caller.
  *
- * Rewrite the level-zero items in MateConf preferences.
+ * Rewrite the level-zero items in NexarisConf preferences.
  *
  * Returns: %TRUE if successfully written (i.e. writable, not locked,
  * and so on), %FALSE else.

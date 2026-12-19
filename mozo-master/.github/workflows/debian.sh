@@ -21,9 +21,9 @@ requires+=(
 	gettext
 	git
 	intltool
-	libmate-menu-dev
+	libnexaris -menu-dev
 	make
-	mate-common
+	nexaris -common
 	python-gi-dev
 	python3
 )

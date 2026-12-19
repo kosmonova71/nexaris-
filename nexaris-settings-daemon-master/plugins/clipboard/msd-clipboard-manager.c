@@ -4,7 +4,7 @@
  * Copyright (C) 2007 Anders Carlsson
  * Copyright (C) 2007 Rodrigo Moya
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -50,7 +50,14 @@
 #include "list.h"
 #endif /* GDK_WINDOWING_X11 */
 
-#include "mate-settings-profile.h"
+/* Wayland-only build (configure --enable-x11 is off by default):
+ * compile out the X11 code paths.  They are all guarded by
+ * GDK_WINDOWING_X11 and already unreachable on Wayland displays. */
+#ifndef ENABLE_X11
+#undef GDK_WINDOWING_X11
+#endif
+
+#include "nexaris-settings-profile.h"
 #include "msd-clipboard-manager.h"
 #ifdef HAVE_WAYLAND
 #include "msd-clipboard-manager-wayland.h"
@@ -909,7 +916,7 @@ start_clipboard_idle_cb (MsdClipboardManager *manager)
 {
         XClientMessageEvent xev;
 
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         init_atoms (manager->priv->display);
 
@@ -975,7 +982,7 @@ start_clipboard_idle_cb (MsdClipboardManager *manager)
 
         clipboard_events_start (manager);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return FALSE;
 }
@@ -985,13 +992,13 @@ gboolean
  msd_clipboard_manager_start (MsdClipboardManager *manager,
                              GError             **error)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
 #ifdef GDK_WINDOWING_X11
         if (GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
                 g_idle_add ((GSourceFunc) start_clipboard_idle_cb, manager);
 
-                mate_settings_profile_end (NULL);
+                nexaris_settings_profile_end (NULL);
 
                 return TRUE;
         }
@@ -1001,11 +1008,11 @@ gboolean
         if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ())) {
                 manager->priv->wayland = msd_clipboard_manager_wayland_new (error);
                 if (manager->priv->wayland == NULL) {
-                        mate_settings_profile_end (NULL);
+                        nexaris_settings_profile_end (NULL);
                         return FALSE;
                 }
 
-                mate_settings_profile_end (NULL);
+                nexaris_settings_profile_end (NULL);
 
                 return TRUE;
         }
@@ -1013,7 +1020,7 @@ gboolean
 
         g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
                      "The clipboard plugin requires an X11 or a Wayland display with the wlr-data-control protocol");
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return FALSE;
 }

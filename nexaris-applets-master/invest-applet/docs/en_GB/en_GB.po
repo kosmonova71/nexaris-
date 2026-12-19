@@ -1,9 +1,9 @@
-# English (British) translation of mate-applets-invest
+# English (British) translation of nexaris--applets-invest
 # Copyright (C) 2009 Philip Withnall
 # Philip Withnall <philip@tecnocode.co.uk>, 2009.
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-applets-invest\n"
+"Project-Id-Version: nexaris--applets-invest\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2009-03-06 07:24+0000\n"
 "PO-Revision-Date: 2009-03-06 07:32+0000\n"
@@ -39,8 +39,8 @@ msgid "Terrence Hall"
 msgstr "Terrence Hall"
 
 #: ../C/invest-applet.xml:49(publishername)
-msgid "MATE Documentation Project"
-msgstr "MATE Documentation Project"
+msgid "nexaris- Documentation Project"
+msgstr "nexaris- Documentation Project"
 
 #: ../C/invest-applet.xml:2(para)
 msgid ""
@@ -60,12 +60,12 @@ msgstr ""
 
 #: ../C/invest-applet.xml:12(para)
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in "
 "section 6 of the license."
 msgstr ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the licence to the manual, as described in "
 "section 6 of the licence."
@@ -73,14 +73,14 @@ msgstr ""
 #: ../C/invest-applet.xml:19(para)
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 
@@ -145,8 +145,8 @@ msgstr ""
 "<placeholder-1/>"
 
 #: ../C/invest-applet.xml:61(surname)
-msgid "MATE Documentation Team"
-msgstr "MATE Documentation Team"
+msgid "nexaris- Documentation Team"
+msgstr "nexaris- Documentation Team"
 
 #: ../C/invest-applet.xml:64(firstname)
 msgid "Terrence"
@@ -175,12 +175,12 @@ msgstr "Feedback"
 #: ../C/invest-applet.xml:100(para)
 msgid ""
 "To report a bug or make a suggestion regarding the Invest application or "
-"this manual, follow the directions in the <ulink url=\"help:mate-feedback"
-"\" type=\"help\">MATE Feedback Page</ulink>."
+"this manual, follow the directions in the <ulink url=\"help:nexaris--feedback"
+"\" type=\"help\">nexaris- Feedback Page</ulink>."
 msgstr ""
 "To report a bug or make a suggestion regarding the <application>Invest</"
 "application> application or this manual, follow the directions in the <ulink "
-"url=\"help:mate-feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"url=\"help:nexaris--feedback\" type=\"help\">nexaris- Feedback Page</ulink>."
 
 #: ../C/invest-applet.xml:109(para)
 msgid "User manual for Invest"
@@ -200,10 +200,10 @@ msgstr "Introduction"
 
 #: ../C/invest-applet.xml:128(para)
 msgid ""
-"The <application>Invest</application> MATE panel applet downloads current "
+"The <application>Invest</application> nexaris- panel applet downloads current "
 "stock quotes from Yahoo! Finance and displays the quotes in a drop-down list."
 msgstr ""
-"The <application>Invest</application> MATE panel applet downloads current "
+"The <application>Invest</application> nexaris- panel applet downloads current "
 "stock quotes from Yahoo! Finance and displays the quotes in a drop-down list."
 
 #: ../C/invest-applet.xml:131(para)
@@ -248,13 +248,13 @@ msgstr "Add Invest to a Panel"
 
 #: ../C/invest-applet.xml:182(para)
 msgid ""
-"To add <application>Invest</application> to a MATE panel, right-click on "
+"To add <application>Invest</application> to a nexaris- panel, right-click on "
 "the panel, then choose <guilabel>Add to Panel</guilabel>. Select "
 "<application>Invest</application> in the <guilabel>Add to Panel</guilabel> "
 "dialog, then click <guilabel>OK</guilabel>. Click <guilabel>Close</guilabel> "
 "when finished."
 msgstr ""
-"To add <application>Invest</application> to a MATE panel, right-click on "
+"To add <application>Invest</application> to a nexaris- panel, right-click on "
 "the panel, then choose <guimenuitem>Add to Panel</guimenuitem>. Select "
 "<application>Invest</application> in the <guilabel>Add to Panel</guilabel> "
 "dialogue, then click <guibutton>OK</guibutton>. Click <guibutton>Close</"
@@ -266,10 +266,10 @@ msgstr "Remove Invest from a Panel"
 
 #: ../C/invest-applet.xml:186(para)
 msgid ""
-"To remove <application>Invest</application> from a MATE panel, right-click "
+"To remove <application>Invest</application> from a nexaris- panel, right-click "
 "on the icon, then choose <guilabel>Remove From Panel</guilabel>."
 msgstr ""
-"To remove <application>Invest</application> from a MATE panel, right-click "
+"To remove <application>Invest</application> from a nexaris- panel, right-click "
 "on the icon, then choose <guimenuitem>Remove From Panel</guimenuitem>."
 
 #: ../C/invest-applet.xml:189(title)
@@ -278,11 +278,11 @@ msgstr "More Information"
 
 #: ../C/invest-applet.xml:190(para)
 msgid ""
-"More information about the MATE panel can be found in the <ulink url="
-"\"help:user-guide?panels\" type=\"help\">MATE Panel documentation</ulink>."
+"More information about the nexaris- panel can be found in the <ulink url="
+"\"help:user-guide?panels\" type=\"help\">nexaris- Panel documentation</ulink>."
 msgstr ""
-"More information about the MATE panel can be found in the <ulink url="
-"\"help:user-guide?panels\" type=\"help\">MATE Panel documentation</ulink>."
+"More information about the nexaris- panel can be found in the <ulink url="
+"\"help:user-guide?panels\" type=\"help\">nexaris- Panel documentation</ulink>."
 
 #: ../C/invest-applet.xml:199(title)
 msgid "Using Invest"

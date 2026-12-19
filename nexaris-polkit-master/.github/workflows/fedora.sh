@@ -16,7 +16,7 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://src.fedoraproject.org/cgit/rpms/mate-polkit.git
+# https://src.fedoraproject.org/cgit/rpms/nexaris-polkit.git
 requires+=(
 	autoconf-archive
 	gcc
@@ -24,7 +24,7 @@ requires+=(
 	gtk3-devel
 	libappindicator-gtk3-devel
 	make
-	mate-common
+	nexaris-common
 	polkit-devel
 	redhat-rpm-config
 )

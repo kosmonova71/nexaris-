@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2025 MATE Developers
+ * Copyright (C) 2025 Nexaris Developers
  *
  * GTK4 StatusNotifierItem implementation used in place of the removed
  * GtkStatusIcon.  Publishes org.kde.StatusNotifierItem on the session
@@ -168,7 +168,7 @@ pixbuf_to_icon_pixmap (GdkPixbuf *pixbuf)
                 return g_variant_builder_end (&builder);
 
         if (!gdk_pixbuf_save_to_buffer (pixbuf, &png_data, &png_size,
-                                        "png", NULL))
+                                        "png", NULL, NULL))
                 return g_variant_builder_end (&builder);
 
         width = gdk_pixbuf_get_width (pixbuf);
@@ -217,7 +217,7 @@ get_property_value (MsdStatusIcon *icon, const char *property_name)
         if (g_strcmp0 (property_name, "Category") == 0)
                 return g_variant_new_string ("ApplicationStatus");
         if (g_strcmp0 (property_name, "Id") == 0)
-                return g_variant_new_string (icon->name ? icon->name : "mate-settings-daemon");
+                return g_variant_new_string (icon->name ? icon->name : "nexaris-settings-daemon");
         if (g_strcmp0 (property_name, "Title") == 0)
                 return g_variant_new_string (icon->title ? icon->title : "");
         if (g_strcmp0 (property_name, "Status") == 0)

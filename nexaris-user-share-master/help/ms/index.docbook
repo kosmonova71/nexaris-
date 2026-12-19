@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
 <!ENTITY appversion "2.26">
-<!ENTITY app "mate-user-share">
+<!ENTITY app "nexaris-user-share">
 ]>
 <article id="index" lang="ms">
   <articleinfo>
 	 <title>Panduan Perkongsian Fail Peribadi</title>
-     <copyright><year>2015-2020</year> <holder>Pojek Dokumentasi MATE</holder></copyright>
+     <copyright><year>2015-2020</year> <holder>Pojek Dokumentasi Nexaris</holder></copyright>
 	 <copyright><year>2009</year> <holder>Red Hat, Inc.</holder></copyright>
 
 	 <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="legal.xml"/>
@@ -21,33 +21,33 @@
 			 <para role="author">Matthias Clasen <email>mclasen@redhat.com</email></para>
 		  </revdescription></revision>
 	 </revhistory>
-	 <releaseinfo>Panduan ini menerangkan versi 2.26 bagi mate-user-share.</releaseinfo>
+	 <releaseinfo>Panduan ini menerangkan versi 2.26 bagi nexaris-user-share.</releaseinfo>
 	 <legalnotice>
 		<title>Maklumbalas</title>
-		<para>Untuk melaporkan pepijat atau membuat saranan berkenaan aplikasi mate-user-share atau panduan ini, ikuti arahan di dalam <ulink url="help:mate-user-guide/feedback" type="help">Halaman Maklumbalas MATE</ulink>.</para>
+		<para>Untuk melaporkan pepijat atau membuat saranan berkenaan aplikasi nexaris-user-share atau panduan ini, ikuti arahan di dalam <ulink url="help:nexaris-user-guide/feedback" type="help">Halaman Maklumbalas Nexaris</ulink>.</para>
 	 </legalnotice>
     <abstract role="description">
-      <para>mate-user-share ialah sebuah perkhidmatan sesi yang membolehkan perkongsian mudah fail-fail antara beberapa komputer.</para>
+      <para>nexaris-user-share ialah sebuah perkhidmatan sesi yang membolehkan perkongsian mudah fail-fail antara beberapa komputer.</para>
     </abstract>
   </articleinfo>
-  <indexterm><primary>mate-user-share</primary></indexterm>
+  <indexterm><primary>nexaris-user-share</primary></indexterm>
   <indexterm><primary>perkongsian fail</primary></indexterm>
   <indexterm><primary>perkongsian</primary></indexterm>
 
-  <sect1 id="mate-user-share-intro">
+  <sect1 id="nexaris-user-share-intro">
 	 <title>Pengenalan</title>
-	 <para>mate-user-share ialah satu perkhidmatan sesi yang mengeksport kandungan folder <filename>Awam</filename> di dalam direktori rumah anda, supaya ia boleh dicapai daripada komputer lain tetapi dalam rangkaian setempat yang sama. Pada komputer lain, folder dikongsi akan muncul dengan nama seperti 'fail kongsi <replaceable>pengguna</replaceable>' di dalam  tetingkap Rangkaian <application>caja</application>, yang mana <replaceable>pengguna</replaceable> akan digantikan dengan nama pengguna anda.</para>
-	 <para>mate-user-share menggunakan pelayan WebDAV untuk berkongsi folder <filename>Awam</filename>, dan iklankan perkongsian dalam rangkaian setempat menggunakan mDNS.</para>
-         <para>Selain itu, mate-user-share boleh jadikan fail dikongsi tersedia dengan ObexFTP melalui Bluetooth, dan terima fail yang dihantar ke dalam komputer anda dengan Bluetooth melalui ObexPush.</para>
+	 <para>nexaris-user-share ialah satu perkhidmatan sesi yang mengeksport kandungan folder <filename>Awam</filename> di dalam direktori rumah anda, supaya ia boleh dicapai daripada komputer lain tetapi dalam rangkaian setempat yang sama. Pada komputer lain, folder dikongsi akan muncul dengan nama seperti 'fail kongsi <replaceable>pengguna</replaceable>' di dalam  tetingkap Rangkaian <application>caja</application>, yang mana <replaceable>pengguna</replaceable> akan digantikan dengan nama pengguna anda.</para>
+	 <para>nexaris-user-share menggunakan pelayan WebDAV untuk berkongsi folder <filename>Awam</filename>, dan iklankan perkongsian dalam rangkaian setempat menggunakan mDNS.</para>
+         <para>Selain itu, nexaris-user-share boleh jadikan fail dikongsi tersedia dengan ObexFTP melalui Bluetooth, dan terima fail yang dihantar ke dalam komputer anda dengan Bluetooth melalui ObexPush.</para>
   </sect1>
 
-  <sect1 id="mate-user-share-getting-started">
+  <sect1 id="nexaris-user-share-getting-started">
     <title>Membiasakan diri</title>
 
-    <sect2 id="mate-user-share-start">
-       <title>Memulakan mate-user-share</title>
+    <sect2 id="nexaris-user-share-start">
+       <title>Memulakan nexaris-user-share</title>
 
-       <para>Perkhidmatan mate-user-share biasanya bermula dengan <application>mate-session</application> ketika anda mendaftar masuk. Anda boleh mengubahnya dengan membuka <menuchoice><guimenu>Keutamaan</guimenu><guimenu>Aplikasi Permulaan</guimenu></menuchoice> di dalam menu <guimenu>Sistem</guimenu>, dan ubah suai masukan 'Perkongsian Pengguna' dalam senarai program permulaan.</para>
+       <para>Perkhidmatan nexaris-user-share biasanya bermula dengan <application>nexaris-session</application> ketika anda mendaftar masuk. Anda boleh mengubahnya dengan membuka <menuchoice><guimenu>Keutamaan</guimenu><guimenu>Aplikasi Permulaan</guimenu></menuchoice> di dalam menu <guimenu>Sistem</guimenu>, dan ubah suai masukan 'Perkongsian Pengguna' dalam senarai program permulaan.</para>
 
        <para>Untuk mengkonfigur pelbagai aspek perkongsian fail, pergi ke Keutamaan Fail, boleh ditemui dalam menu <guimenu>Sistem</guimenu> di bawah <menuchoice><guimenu>Keutamaan</guimenu><guimenu>Perkongsian Fail Peribadi</guimenu></menuchoice>.</para>
        <figure id="file-sharing-preferences">
@@ -62,7 +62,7 @@
        </figure>
 
      </sect2>
-     <sect2 id="mate-user-share-enabling-sharing">
+     <sect2 id="nexaris-user-share-enabling-sharing">
        <title>Membenarkan perkongsian fail melalui rangkaian</title>
        <para>Buka Keutamaan Perkongsian Fail melalui <menuchoice><guimenu>Keutamaan</guimenu><guimenu>Perkongsian Fail Peribadi</guimenu></menuchoice> di dalam menu <guimenu>Sistem</guimenu>.</para>
        <figure id="sharing-over-the-network">
@@ -88,7 +88,7 @@
          </itemizedlist><note><para>Bila anda tetapkan satu kata laluan, anda perlu berikan kata laluan tersebut kepada pengguna yang diberikan capaian kepada fail terkongsi tersebut. Oleh itu, anda perlu berikan satu kata laluan yang berlainan daripada kata laluan yang anda biasa gunakan.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-enabling-bluetooth">
+     <sect2 id="nexaris-user-share-enabling-bluetooth">
        <title>Membenarkan perkongsian fail melalui Bluetooth</title>
        <para>Buka Keutamaan Perkongsian Fail melalui <menuchoice><guimenu>Keutamaan</guimenu><guimenu>Perkongsian Fail Peribadi</guimenu></menuchoice> di dalam menu <guimenu>Sistem</guimenu>.</para>
        <figure id="sharing-over-bluetooth">
@@ -104,7 +104,7 @@
        <para>Untuk membenarkan perkongsian fail menerusi Bluetooth, gunakan kotak tanda <guilabel>Kongsi fail awam melalui Bluetooth</guilabel>. Supaya peranti jauh Bluetooth dapat memadam fail dalam folder terkongsi anda, gunakan kotak tanda <guilabel>Benarkan peranti jauh memadam fail</guilabel>. Untuk membolehkan peranti jauh Bluetooth mencapai fail terkongsi anda walaupun ia tidak terpaut dengan komputer anda, gunakan kotak tanda <guilabel>Perlukan peranti jauh berpasangan dengan komputer ini</guilabel>. <note><para>Bila anda membenarkan peranti-peranti jauh tanpa batas mencapai fail terkongsi anda, sesiapa sahaja yang ada telefon bimbit didayakan-Bluetooth dalam jangkauan komputer anda dapat mencapai dan juga mungkin dapat mengubahsuai fail terkongsi anda.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-bluetooth-receiving">
+     <sect2 id="nexaris-user-share-bluetooth-receiving">
        <title>Menerima Fail melalui Bluetooth</title>
        <para>Buka Keutamaan Perkongsian Fail melalui <menuchoice><guimenu>Keutamaan</guimenu><guimenu>Perkongsian Fail Peribadi</guimenu></menuchoice> di dalam menu <guimenu>Sistem</guimenu>.</para>
        <figure id="receiving-over-bluetooth">

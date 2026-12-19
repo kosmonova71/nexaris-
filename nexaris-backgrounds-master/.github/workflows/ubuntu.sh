@@ -16,13 +16,13 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://git.launchpad.net/ubuntu/+source/mate-backgrounds/tree/debian/control
+# https://git.launchpad.net/ubuntu/+source/nexaris-backgrounds/tree/debian/control
 requires+=(
 	autopoint
 	git
 	libglib2.0-dev
 	make
-	mate-common
+	nexaris-common
 )
 
 infobegin "Update system"

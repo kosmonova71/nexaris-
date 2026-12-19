@@ -10,8 +10,8 @@ libsmartcard_la_SOURCES = \
 	msd-smartcard-manager.c
 
 libsmartcard_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon \
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-I$(top_srcdir)/nexaris-settings-daemon \
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	-DSYSCONFDIR=\""$(sysconfdir)"\" \
 	-DLIBDIR=\""$(libdir)"\" \
 	-DMSD_SMARTCARD_MANAGER_NSS_DB=\""$(NSS_DATABASE)"\" \
@@ -19,7 +19,7 @@ libsmartcard_la_CPPFLAGS = \
 
 libsmartcard_la_CFLAGS = \
 	$(SETTINGS_PLUGIN_CFLAGS)	\
-	$(MATE_CFLAGS)			\
+	$(Nexaris_CFLAGS)			\
 	$(NSS_CFLAGS)			\
 	$(AM_CFLAGS)			\
 	$(WARN_CFLAGS)
@@ -32,9 +32,9 @@ libsmartcard_la_LIBADD = \
 	$(NSS_LIBS)
 
 plugin_in_files = \
-	smartcard.mate-settings-plugin.desktop.in
+	smartcard.nexaris-settings-plugin.desktop.in
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 $(plugin_DATA): $(plugin_in_files)
 	$(AM_V_GEN) $(MSGFMT) --desktop --template $< -d $(top_srcdir)/po -o $@

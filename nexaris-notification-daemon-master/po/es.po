@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-notification-daemon package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-notification-daemon package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -14,47 +14,47 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-notification-daemon 1.27.1\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"Project-Id-Version: nexaris-notification-daemon 1.27.1\n"
+"Report-Msgid-Bugs-To: https://nexaris-desktop.org\n"
 "POT-Creation-Date: 2023-09-02 17:27+0200\n"
 "PO-Revision-Date: 2018-03-11 19:46+0000\n"
 "Last-Translator: Toni Estévez <toni.estevez@gmail.com>, 2021\n"
-"Language-Team: Spanish (https://app.transifex.com/mate/teams/13566/es/)\n"
+"Language-Team: Spanish (https://app.transifex.com/nexaris/teams/13566/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: es\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: data/mate-notification-properties.desktop.in:3
+#: data/nexaris-notification-properties.desktop.in:3
 msgid "Popup Notifications"
 msgstr "Notificaciones emergentes"
 
-#: data/mate-notification-properties.desktop.in:4
+#: data/nexaris-notification-properties.desktop.in:4
 msgid "Set your popup notification preferences"
 msgstr "Configurar las preferencias de las notificaciones emergentes"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate-notification-properties.desktop.in:14
-msgid "MATE;Notification;Theme;"
-msgstr "MATE;notificaciones;tema;"
+#: data/nexaris-notification-properties.desktop.in:14
+msgid "Nexaris;Notification;Theme;"
+msgstr "Nexaris;notificaciones;tema;"
 
-#: data/org.mate.applets.MateNotificationApplet.desktop.in.in:6
-msgid "Mate Notification Applet Factory"
-msgstr "Fábrica de la miniaplicación Notificaciones de MATE"
+#: data/org.nexaris.applets.NexarisNotificationApplet.desktop.in.in:6
+msgid "Nexaris Notification Applet Factory"
+msgstr "Fábrica de la miniaplicación Notificaciones de Nexaris"
 
-#: data/org.mate.applets.MateNotificationApplet.desktop.in.in:10
-#: src/capplet/mate-notification-applet.c:177
-#: src/capplet/mate-notification-applet.c:196
+#: data/org.nexaris.applets.NexarisNotificationApplet.desktop.in.in:10
+#: src/capplet/nexaris-notification-applet.c:177
+#: src/capplet/nexaris-notification-applet.c:196
 msgid "Do Not Disturb"
 msgstr "No molestar"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:5
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:5
 msgid "Popup location"
 msgstr "Ubicación de la ventana emergente"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:6
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:6
 msgid ""
 "Default popup location on the workspace for stack notifications. Allowed "
 "values: \"top_left\",\"top_right\",\"bottom_left\" and \"bottom_right\""
@@ -63,20 +63,20 @@ msgstr ""
 "notificaciones. Los valores permitidos son: «top_left», «top_right», "
 "«bottom_left» y «bottom_right»"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:10
-#: src/capplet/mate-notification-properties.ui:186
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:10
+#: src/capplet/nexaris-notification-properties.ui:186
 msgid "Use Active Monitor"
 msgstr "Usar el monitor activo"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:11
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:11
 msgid "Display the notification on the active monitor."
 msgstr "Mostrar la notificación en el monitor activo."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:15
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:15
 msgid "Monitor"
 msgstr "Monitor"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:16
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:16
 msgid ""
 "Monitor to display the notification. Allowed values: -1 (display on active "
 "monitor) and 0 to n - 1 where n is the number of monitors."
@@ -85,51 +85,51 @@ msgstr ""
 "(mostrar en el monitor activo) y de 0 a n - 1, donde n es el número de "
 "monitores."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:20
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:20
 msgid "Current theme"
 msgstr "Tema actual"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:21
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:21
 msgid "The theme used when displaying notifications."
 msgstr "El tema que se usará al mostrar las notificaciones."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:25
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:25
 msgid "Sound Enabled"
 msgstr "Sonido activado"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:26
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:26
 msgid "Turns on and off sound support for notifications."
 msgstr "Activar o desactivar el sonido de las notificaciones."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:30
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:30
 msgid "Do not disturb"
 msgstr "No molestar"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:31
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:31
 msgid "When enabled, notifications are not shown."
 msgstr "Cuando se activa, no se muestran las notificaciones."
 
-#: src/capplet/mate-notification-applet.c:52
+#: src/capplet/nexaris-notification-applet.c:52
 msgid "_Preferences"
 msgstr "_Preferencias"
 
-#: src/capplet/mate-notification-applet.c:54
+#: src/capplet/nexaris-notification-applet.c:54
 msgid "_About"
 msgstr "_Acerca de"
 
-#: src/capplet/mate-notification-applet.c:105
+#: src/capplet/nexaris-notification-applet.c:105
 msgid "About Do Not Disturb"
 msgstr "Acerca de No molestar"
 
-#: src/capplet/mate-notification-applet.c:107
-msgid "Copyright © 2021 MATE developers"
-msgstr "Copyright © 2021 Los desarrolladores de MATE "
+#: src/capplet/nexaris-notification-applet.c:107
+msgid "Copyright © 2021 Nexaris developers"
+msgstr "Copyright © 2021 Los desarrolladores de Nexaris "
 
-#: src/capplet/mate-notification-applet.c:108
+#: src/capplet/nexaris-notification-applet.c:108
 msgid "Activate the do not disturb mode quickly."
 msgstr "Activar el modo no molestar rápidamente."
 
-#: src/capplet/mate-notification-applet.c:110
+#: src/capplet/nexaris-notification-applet.c:110
 msgid "translator-credits"
 msgstr ""
 "Toni Estevez <toni.estevez@gmail.com>, 2020-2021\n"
@@ -138,101 +138,101 @@ msgstr ""
 "Francisco Javier F. Serrador <serrador@cvs.gnome.org>, 2003-2006\n"
 "Pablo Gonzalo del Campo <pablodc@bigfoot.com>, 2002-2003"
 
-#: src/capplet/mate-notification-applet.c:197
+#: src/capplet/nexaris-notification-applet.c:197
 msgid "Notifications Enabled"
 msgstr "Notificaciones activadas"
 
-#: src/capplet/mate-notification-applet.c:218
+#: src/capplet/nexaris-notification-applet.c:218
 msgid "_Do not disturb"
 msgstr "_No molestar"
 
-#: src/capplet/mate-notification-applet.c:219
+#: src/capplet/nexaris-notification-applet.c:219
 msgid "Enable/Disable do-not-disturb mode."
 msgstr "Activar/desactivar el modo no molestar."
 
-#: src/capplet/mate-notification-properties.c:327
+#: src/capplet/nexaris-notification-properties.c:327
 msgid "Coco"
 msgstr "Coco"
 
-#: src/capplet/mate-notification-properties.c:331
+#: src/capplet/nexaris-notification-properties.c:331
 msgid "Nodoka"
 msgstr "Nodoka"
 
-#: src/capplet/mate-notification-properties.c:335
+#: src/capplet/nexaris-notification-properties.c:335
 msgid "Slider"
 msgstr "Control deslizante"
 
-#: src/capplet/mate-notification-properties.c:339
+#: src/capplet/nexaris-notification-properties.c:339
 msgid "Standard theme"
 msgstr "Tema estándar"
 
-#: src/capplet/mate-notification-properties.c:402
-msgid "Error initializing libmatenotify"
-msgstr "Se ha producido un error al iniciar libmatenotify"
+#: src/capplet/nexaris-notification-properties.c:402
+msgid "Error initializing libnexaris-notify"
+msgstr "Se ha producido un error al iniciar libnexaris-notify"
 
-#: src/capplet/mate-notification-properties.c:415
+#: src/capplet/nexaris-notification-properties.c:415
 msgid "Notification Test"
 msgstr "Notificación de prueba"
 
-#: src/capplet/mate-notification-properties.c:415
+#: src/capplet/nexaris-notification-properties.c:415
 msgid "Just a test"
 msgstr "Simplemente una prueba"
 
-#: src/capplet/mate-notification-properties.c:419
+#: src/capplet/nexaris-notification-properties.c:419
 #, c-format
 msgid "Error while displaying notification: %s"
 msgstr "Se ha producido un error al mostrar la notificación: %s"
 
-#: src/capplet/mate-notification-properties.c:459
+#: src/capplet/nexaris-notification-properties.c:459
 #, c-format
 msgid "Could not load user interface: %s"
 msgstr "No se ha podido cargar la interfaz de usuario: %s"
 
-#: src/capplet/mate-notification-properties.ui:18
+#: src/capplet/nexaris-notification-properties.ui:18
 msgid "Notification Settings"
 msgstr "Ajustes de las notificaciones"
 
-#: src/capplet/mate-notification-properties.ui:36
+#: src/capplet/nexaris-notification-properties.ui:36
 msgid "_Preview"
 msgstr "Vista _previa"
 
-#: src/capplet/mate-notification-properties.ui:52
+#: src/capplet/nexaris-notification-properties.ui:52
 msgid "_Close"
 msgstr "_Cerrar"
 
-#: src/capplet/mate-notification-properties.ui:101
+#: src/capplet/nexaris-notification-properties.ui:101
 msgid "_Theme:"
 msgstr "_Tema:"
 
-#: src/capplet/mate-notification-properties.ui:115
+#: src/capplet/nexaris-notification-properties.ui:115
 msgid "P_osition:"
 msgstr "P_osición:"
 
-#: src/capplet/mate-notification-properties.ui:129
+#: src/capplet/nexaris-notification-properties.ui:129
 msgid "_Monitor:"
 msgstr "_Monitor:"
 
-#: src/capplet/mate-notification-properties.ui:155
+#: src/capplet/nexaris-notification-properties.ui:155
 msgid "Top Left"
 msgstr "Arriba a la izquierda"
 
-#: src/capplet/mate-notification-properties.ui:156
+#: src/capplet/nexaris-notification-properties.ui:156
 msgid "Top Right"
 msgstr "Arriba a la derecha"
 
-#: src/capplet/mate-notification-properties.ui:157
+#: src/capplet/nexaris-notification-properties.ui:157
 msgid "Bottom Left"
 msgstr "Abajo a la izquierda"
 
-#: src/capplet/mate-notification-properties.ui:158
+#: src/capplet/nexaris-notification-properties.ui:158
 msgid "Bottom Right"
 msgstr "Abajo a la derecha"
 
-#: src/capplet/mate-notification-properties.ui:201
+#: src/capplet/nexaris-notification-properties.ui:201
 msgid "Enable Do Not Disturb"
 msgstr "Activar la opción de no molestar"
 
-#: src/capplet/mate-notification-properties.ui:222
+#: src/capplet/nexaris-notification-properties.ui:222
 msgid "General Options"
 msgstr "Opciones generales"
 

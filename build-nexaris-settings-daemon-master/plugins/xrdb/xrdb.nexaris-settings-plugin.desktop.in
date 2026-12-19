@@ -1,0 +1,9 @@
+[Nexaris Settings Plugin]
+Module=xrdb
+IAge=0
+X11Only=true
+Name=X Resource Database
+Description=Manage the X resource database
+Authors=Ross Burton
+Copyright=Copyright © 2007 Ross Burton
+Website=

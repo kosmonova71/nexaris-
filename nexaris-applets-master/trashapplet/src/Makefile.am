@@ -1,7 +1,7 @@
 AM_CPPFLAGS = -I$(top_srcdir)	\
-	$(MATE_APPLETS4_CFLAGS)	\
+	$(nexaris-_APPLETS4_CFLAGS)	\
 	$(GIO_CFLAGS)		\
-	-DGRESOURCE=\""/org/mate/mate-applets/trash/\"" \
+	-DGRESOURCE=\""/org/nexaris-/nexaris--applets/trash/\"" \
 	${WARN_CFLAGS}
 
 BUILT_SOURCES =			\
@@ -15,17 +15,17 @@ APPLET_SOURCES =	\
 	$(NULL)
 
 APPLET_LIBS = 			\
-	$(MATE_APPLETS4_LIBS)	\
+	$(nexaris-_APPLETS4_LIBS)	\
 	$(GIO_LIBS)		\
 	-lX11
 
 if ENABLE_IN_PROCESS
-pkglib_LTLIBRARIES = libmate-trash-applet.la
-nodist_libmate_trash_applet_la_SOURCES = $(BUILT_SOURCES)
-libmate_trash_applet_la_SOURCES = $(APPLET_SOURCES)
-libmate_trash_applet_la_CFLAGS = $(AM_CFLAGS)
-libmate_trash_applet_la_LDFLAGS = -module -avoid-version
-libmate_trash_applet_la_LIBADD = $(APPLET_LIBS)
+pkglib_LTLIBRARIES = libnexaris--trash-applet.la
+nodist_libnexaris-_trash_applet_la_SOURCES = $(BUILT_SOURCES)
+libnexaris-_trash_applet_la_SOURCES = $(APPLET_SOURCES)
+libnexaris-_trash_applet_la_CFLAGS = $(AM_CFLAGS)
+libnexaris-_trash_applet_la_LDFLAGS = -module -avoid-version
+libnexaris-_trash_applet_la_LIBADD = $(APPLET_LIBS)
 else !ENABLE_IN_PROCESS
 libexec_PROGRAMS = trashapplet
 nodist_trashapplet_SOURCES = $(BUILT_SOURCES)

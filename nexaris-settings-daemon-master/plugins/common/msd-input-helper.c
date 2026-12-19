@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2010 Bastien Nocera <hadess@hadess.net>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -30,6 +30,13 @@
 #ifdef GDK_WINDOWING_X11
 #include <X11/Xatom.h>
 #endif /* GDK_WINDOWING_X11 */
+
+/* Wayland-only build (configure --enable-x11 is off by default):
+ * compile out the X11 code paths.  They are all guarded by
+ * GDK_WINDOWING_X11 and already unreachable on Wayland displays. */
+#ifndef ENABLE_X11
+#undef GDK_WINDOWING_X11
+#endif
 
 #include "msd-input-helper.h"
 

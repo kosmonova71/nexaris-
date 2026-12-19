@@ -2,7 +2,7 @@
  * Copyright (C) 2005 Ray Strode <rstrode@redhat.com>,
  *                    Matthias Clasen <mclasen@redhat.com>,
  *                    Søren Sandmann <sandmann@redhat.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public License as
@@ -39,6 +39,43 @@
 #include <gtk/gtk.h>
 
 #include "gs-theme-window.h"
+
+static cairo_surface_t *
+nexaris_pixbuf_to_cairo_surface (const GdkPixbuf *pixbuf)
+{
+    cairo_surface_t *surface;
+    const guchar *src;
+    guchar *dst;
+    int sw, sh, src_stride, dst_stride, row, col;
+    gboolean has_alpha;
+
+    if (pixbuf == NULL)
+        return NULL;
+    sw = gdk_pixbuf_get_width (pixbuf);
+    sh = gdk_pixbuf_get_height (pixbuf);
+    if (sw <= 0 || sh <= 0)
+        return NULL;
+    surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32, sw, sh);
+    dst = cairo_image_surface_get_data (surface);
+    dst_stride = cairo_image_surface_get_stride (surface);
+    src = gdk_pixbuf_get_pixels (pixbuf);
+    src_stride = gdk_pixbuf_get_rowstride (pixbuf);
+    has_alpha = gdk_pixbuf_get_has_alpha (pixbuf);
+    for (row = 0; row < sh; row++)
+    {
+        const guchar *sp = src + row * src_stride;
+        guint32 *dp = (guint32 *) (dst + row * dst_stride);
+        for (col = 0; col < sw; col++)
+        {
+            const guchar *px = sp + col * gdk_pixbuf_get_n_channels (pixbuf);
+            guint a = has_alpha ? px[3] : 255;
+            dp[col] = (a << 24) | (((guint) px[0] * a / 255) << 16) |
+                      (((guint) px[1] * a / 255) << 8) | ((guint) px[2] * a / 255);
+        }
+    }
+    cairo_surface_mark_dirty (surface);
+    return surface;
+}
 
 #ifndef trunc
 #define trunc(x) (((x) > 0.0) ? floor((x)) : -floor(-(x)))
@@ -688,7 +725,7 @@ screen_saver_floater_do_draw (ScreenSaver        *screen_saver,
 		if (gdk_pixbuf_get_has_alpha (pixbuf))
 			gamma_correct (pixbuf);
 
-		gdk_cairo_set_source_pixbuf (context, pixbuf, 0.0, 0.0);
+		{ cairo_surface_t *nexaris_src = nexaris_pixbuf_to_cairo_surface (pixbuf); cairo_set_source_surface (context, nexaris_src, 0.0, 0.0); cairo_surface_destroy (nexaris_src); }
 
 		source = cached_source_new (cairo_get_source (context),
 		                            gdk_pixbuf_get_width (pixbuf),
@@ -1172,7 +1209,7 @@ main (int   argc,
 		{ NULL, 0, 0, G_OPTION_ARG_NONE, NULL, NULL, NULL }
 	};
 
-	bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+	bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 	textdomain (GETTEXT_PACKAGE);
 
@@ -1212,10 +1249,10 @@ main (int   argc,
 	                  G_CALLBACK (gtk_main_quit),
 	                  NULL);
 
-	drawing_area = GTK_WIDGET (gtk_drawing_area_new ());
+  drawing_area = GTK_WIDGET (gtk_drawing_area_new ());
 
-	gtk_widget_show (drawing_area);
-	gtk_container_add (GTK_CONTAINER (window), drawing_area);
+  gtk_widget_set_visible (drawing_area, TRUE);
+  gtk_container_add (GTK_CONTAINER (window), drawing_area);
 
 	screen_saver = screen_saver_new (drawing_area,
 	                                 filenames[0], max_floater_count,
@@ -1227,11 +1264,11 @@ main (int   argc,
 		               (GSourceFunc) do_print_screen_saver_stats,
 		               screen_saver);
 
-	gtk_window_set_default_size (GTK_WINDOW (window), 640, 480);
+  gtk_window_set_default_size (GTK_WINDOW (window), 640, 480);
 
-	gtk_widget_show (window);
+  gtk_widget_set_visible (window, TRUE);
 
-	gtk_main ();
+  gtk_main ();
 
 	screen_saver_free (screen_saver);
 

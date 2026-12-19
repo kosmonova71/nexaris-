@@ -1,5 +1,5 @@
 /*
- * MATE CPUFreq Applet
+ * Nexaris CPUFreq Applet
  * Copyright (C) 2008 Carlos Garcia Campos <carlosgc@gnome.org>
  *
  *  This library is free software; you can redistribute it and/or
@@ -128,9 +128,9 @@ cpufreq_selector_create_proxy (CPUFreqSelector  *selector,
     selector->proxy = g_dbus_proxy_new_sync (selector->system_bus,
                                              G_DBUS_PROXY_FLAGS_NONE,
                                              NULL,
-                                             "org.mate.CPUFreqSelector",
-                                             "/org/mate/cpufreq_selector/selector",
-                                             "org.mate.CPUFreqSelector",
+                                             "org.nexaris.CPUFreqSelector",
+                                             "/org/nexaris/cpufreq_selector/selector",
+                                             "org.nexaris.CPUFreqSelector",
                                              NULL,
                                              error);
 

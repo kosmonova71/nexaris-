@@ -1,11 +1,11 @@
-/* charpick.c  This is a mate panel applet that allow users to select
+/* charpick.c  This is a Nexaris panel applet that allow users to select
  * accented (and other) characters to be pasted into other apps.
  */
 
 #include <config.h>
 #include <string.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 #ifdef HAVE_GUCHARMAP
 /* Only the unicode-name lookup is needed; the gucharmap umbrella
  * header pulls in GTK3 widget headers, so declare it directly. */
@@ -289,7 +289,7 @@ populate_menu (charpick_data *curr_data)
         gchar *string = list->data;
         menuitem = gtk_radio_menu_item_new_with_label (group, string);
         group = gtk_radio_menu_item_get_group (GTK_RADIO_MENU_ITEM (menuitem));
-        gtk_widget_show (menuitem);
+        gtk_widget_set_visible (menuitem, TRUE);
         g_object_set_data (G_OBJECT (menuitem), "string", string);
         g_signal_connect (menuitem, "activate",
                           G_CALLBACK (menuitem_activated),
@@ -305,10 +305,8 @@ populate_menu (charpick_data *curr_data)
      * visuals no longer exist (ARGB is always available). */
     GtkWidget *toplevel = gtk_widget_get_toplevel (GTK_WIDGET (menu));
     /* Set menu and it's toplevel window to follow panel theme */
-    GtkStyleContext *context;
-    context = gtk_widget_get_style_context (GTK_WIDGET (toplevel));
-    gtk_style_context_add_class (context, "gnome-panel-menu-bar");
-    gtk_style_context_add_class (context, "mate-panel-menu-bar");
+    gtk_widget_add_css_class (GTK_WIDGET (toplevel), "gnome-panel-menu-bar");
+    gtk_widget_add_css_class (GTK_WIDGET (toplevel), "nexaris-panel-menu-bar");
 }
 
 static void
@@ -339,18 +337,16 @@ static inline void force_no_button_padding (GtkWidget *widget)
 
     provider = gtk_css_provider_new ();
 
-    gtk_css_provider_load_from_data (provider,
-                                     "#charpick-applet-button {\n"
-                                     "border-width: 0px;\n"
-                                     "padding: 0px;\n"
-                                     "margin: 0px;\n"
-                                     "}",
-                                     -1,
-                                     NULL);
+    gtk_css_provider_load_from_string (provider,
+                                       "#charpick-applet-button {\n"
+                                       "border-width: 0px;\n"
+                                       "padding: 0px;\n"
+                                       "margin: 0px;\n"
+                                       "}");
 
-    gtk_style_context_add_provider (gtk_widget_get_style_context (widget),
-                                    GTK_STYLE_PROVIDER (provider),
-                                    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+    gtk_style_context_add_provider_for_display (gdk_display_get_default (),
+                                                GTK_STYLE_PROVIDER (provider),
+                                                GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 
     g_object_unref (provider);
 
@@ -381,7 +377,7 @@ build_table (charpick_data *p_curr_data)
     else
         box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 
-    gtk_widget_show (box);
+    gtk_widget_set_visible (box, TRUE);
     p_curr_data->box = box;
 
     button = gtk_button_new ();
@@ -389,20 +385,20 @@ build_table (charpick_data *p_curr_data)
     {
         gtk_widget_set_tooltip_text (button, _("Available palettes"));
 
-        switch (mate_panel_applet_get_orient (MATE_PANEL_APPLET (p_curr_data->applet))) {
-            case MATE_PANEL_APPLET_ORIENT_DOWN:
+        switch (nexaris_panel_applet_get_orient (Nexaris_PANEL_APPLET (p_curr_data->applet))) {
+            case Nexaris_PANEL_APPLET_ORIENT_DOWN:
                 arrow = gtk_image_new_from_icon_name ("pan-down-symbolic",
                                                       GTK_ICON_SIZE_MENU);
                 break;
-            case MATE_PANEL_APPLET_ORIENT_UP:
+            case Nexaris_PANEL_APPLET_ORIENT_UP:
                 arrow = gtk_image_new_from_icon_name ("pan-up-symbolic",
                                                       GTK_ICON_SIZE_MENU);
                 break;
-            case MATE_PANEL_APPLET_ORIENT_LEFT:
+            case Nexaris_PANEL_APPLET_ORIENT_LEFT:
                 arrow = gtk_image_new_from_icon_name ("pan-start-symbolic",
                                                       GTK_ICON_SIZE_MENU);
                 break;
-            case MATE_PANEL_APPLET_ORIENT_RIGHT:
+            case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
                 arrow = gtk_image_new_from_icon_name ("pan-end-symbolic",
                                                       GTK_ICON_SIZE_MENU);
                 break;
@@ -451,7 +447,7 @@ build_table (charpick_data *p_curr_data)
 
         set_atk_name_description (toggle_button[i], NULL, atk_desc);
         g_free (atk_desc);
-        gtk_widget_show (toggle_button[i]);
+        gtk_widget_set_visible (toggle_button[i], TRUE);
         gtk_button_set_relief (GTK_BUTTON (toggle_button[i]), GTK_RELIEF_NONE);
 
         /* FIXME : evil hack (see force_no_button_padding) */
@@ -519,7 +515,7 @@ build_table (charpick_data *p_curr_data)
     g_free (row_box);
 
     gtk_container_add (GTK_CONTAINER (p_curr_data->applet), box);
-    gtk_widget_show_all (p_curr_data->box);
+    gtk_widget_set_visible (p_curr_data->box, TRUE);
 
     p_curr_data->last_index = NO_LAST_INDEX;
     p_curr_data->last_toggle_button = NULL;
@@ -549,7 +545,7 @@ queue_rebuild (charpick_data *curr_data)
 }
 
 static void
-applet_size_allocate (MatePanelApplet *applet,
+applet_size_allocate (NexarisPanelApplet *applet,
                       GtkAllocation   *allocation,
                       gpointer         data)
 {
@@ -569,13 +565,13 @@ applet_size_allocate (MatePanelApplet *applet,
 }
 
 static void
-applet_change_orient (MatePanelApplet      *applet,
-                      MatePanelAppletOrient o,
+applet_change_orient (NexarisPanelApplet      *applet,
+                      NexarisPanelAppletOrient o,
                       gpointer              data)
 {
     charpick_data *curr_data = data;
-    if (o == MATE_PANEL_APPLET_ORIENT_UP ||
-        o == MATE_PANEL_APPLET_ORIENT_DOWN)
+    if (o == Nexaris_PANEL_APPLET_ORIENT_UP ||
+        o == Nexaris_PANEL_APPLET_ORIENT_DOWN)
         curr_data->panel_vertical = FALSE;
     else
         curr_data->panel_vertical = TRUE;
@@ -597,7 +593,7 @@ about (GtkAction     *action,
     static const gchar* documenters[] = {
             "Dan Mueth <d-mueth@uchicago.edu>",
             N_("Sun GNOME Documentation Team <gdocteam@sun.com>"),
-            N_("MATE Documentation Team"),
+            N_("Nexaris Documentation Team"),
             NULL
     };
 
@@ -612,8 +608,8 @@ about (GtkAction     *action,
                            "title",              _("About Character Palette"),
                            "version",            VERSION,
                            "copyright",          _("Copyright \xc2\xa9 1998, 2004-2005 GNOME Applets Maintainers and others\n"
-                                                   "Copyright \xc2\xa9 2012-2021 MATE developers"),
-                           "comments",           _("MATE Panel applet for selecting strange "
+                                                   "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
+                           "comments",           _("Nexaris Panel applet for selecting strange "
                                                    "characters that are not on the keyboard. "
                                                    "Released under GNU General Public Licence."),
                            "authors",            authors,
@@ -624,7 +620,7 @@ about (GtkAction     *action,
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 static void
@@ -634,7 +630,7 @@ help_cb (GtkAction     *action,
     GError *error = NULL;
 
     gtk_show_uri_on_window (NULL,
-                            "help:mate-char-palette",
+                            "help:nexaris-char-palette",
                             gtk_get_current_event_time (),
                             &error);
 
@@ -676,7 +672,7 @@ applet_destroy (GtkWidget *widget,
 void
 save_chartable (charpick_data *curr_data)
 {
-    mate_panel_applet_settings_set_glist (curr_data->settings,
+    nexaris_panel_applet_settings_set_glist (curr_data->settings,
                                           "chartable",
                                           curr_data->chartable);
 }
@@ -687,7 +683,7 @@ get_chartable (charpick_data *curr_data)
     gint i, n;
     GList *value = NULL;
 
-    value = mate_panel_applet_settings_get_glist (curr_data->settings, "chartable");
+    value = nexaris_panel_applet_settings_get_glist (curr_data->settings, "chartable");
     if (value) {
         curr_data->chartable = value;
     }
@@ -739,9 +735,9 @@ make_applet_accessible (GtkWidget *applet)
 }
 
 static gboolean
-charpicker_applet_fill (MatePanelApplet *applet)
+charpicker_applet_fill (NexarisPanelApplet *applet)
 {
-    MatePanelAppletOrient orientation;
+    NexarisPanelAppletOrient orientation;
     charpick_data *curr_data;
     gchar *string;
     GtkActionGroup *action_group;
@@ -751,15 +747,15 @@ charpicker_applet_fill (MatePanelApplet *applet)
     gtk_window_set_default_icon_name ("accessories-character-map");
 #endif
 
-    mate_panel_applet_set_flags (applet, MATE_PANEL_APPLET_EXPAND_MINOR);
+    nexaris_panel_applet_set_flags (applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
     curr_data = g_new0 (charpick_data, 1);
     curr_data->last_index = NO_LAST_INDEX;
     curr_data->applet = GTK_WIDGET (applet);
     curr_data->about_dialog = NULL;
     curr_data->add_edit_dialog = NULL;
-    curr_data->settings = mate_panel_applet_settings_new (applet,
-                                                          "org.mate.panel.applet.charpick");
+    curr_data->settings = nexaris_panel_applet_settings_new (applet,
+                                                          "org.nexaris.panel.applet.charpick");
     curr_data->rebuild_id = 0;
 
     get_chartable (curr_data);
@@ -772,11 +768,11 @@ charpicker_applet_fill (MatePanelApplet *applet)
     }
     g_free (string);
 
-    curr_data->panel_size = mate_panel_applet_get_size (applet);
+    curr_data->panel_size = nexaris_panel_applet_get_size (applet);
 
-    orientation = mate_panel_applet_get_orient (applet);
-    curr_data->panel_vertical = (orientation == MATE_PANEL_APPLET_ORIENT_LEFT)
-                             || (orientation == MATE_PANEL_APPLET_ORIENT_RIGHT);
+    orientation = nexaris_panel_applet_get_orient (applet);
+    curr_data->panel_vertical = (orientation == Nexaris_PANEL_APPLET_ORIENT_LEFT)
+                             || (orientation == Nexaris_PANEL_APPLET_ORIENT_RIGHT);
     build_table (curr_data);
 
     g_signal_connect (curr_data->applet, "key-press-event",
@@ -797,7 +793,7 @@ charpicker_applet_fill (MatePanelApplet *applet)
     g_signal_connect (applet, "destroy",
                       G_CALLBACK (applet_destroy), curr_data);
 
-    gtk_widget_show_all (GTK_WIDGET (applet));
+    gtk_widget_set_visible (GTK_WIDGET (applet), TRUE);
 
     action_group = gtk_action_group_new ("Charpicker Applet Actions");
     gtk_action_group_set_translation_domain (action_group, GETTEXT_PACKAGE);
@@ -806,11 +802,11 @@ charpicker_applet_fill (MatePanelApplet *applet)
                                   G_N_ELEMENTS (charpick_applet_menu_actions),
                                   curr_data);
 
-    mateapplets_panel_setup_menu_from_resource (MATE_PANEL_APPLET (applet),
+    nexarisapplets_panel_setup_menu_from_resource (Nexaris_PANEL_APPLET (applet),
                                                 CHARPICK_RESOURCE_PATH "charpick-applet-menu.xml",
                                                 action_group);
 
-    if (mate_panel_applet_get_locked_down (MATE_PANEL_APPLET (applet))) {
+    if (nexaris_panel_applet_get_locked_down (Nexaris_PANEL_APPLET (applet))) {
         GtkAction *action;
 
         action = gtk_action_group_get_action (action_group, "Preferences");
@@ -825,7 +821,7 @@ charpicker_applet_fill (MatePanelApplet *applet)
 }
 
 static gboolean
-charpicker_applet_factory (MatePanelApplet *applet,
+charpicker_applet_factory (NexarisPanelApplet *applet,
                            const gchar     *iid,
                            gpointer         data)
 {

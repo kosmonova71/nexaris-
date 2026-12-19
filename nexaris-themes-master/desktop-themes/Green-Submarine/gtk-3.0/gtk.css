@@ -1,3 +1,4 @@
+@import url("nexaris-lightdm.css");
 /* Default color scheme */
 @define-color bg_color #CBD9D4;
 @define-color fg_color #101010;
@@ -298,5 +299,5 @@
 @import url("sidebar.css");
 @import url("gnome-applications.css");
 @import url("other-applications.css");
-@import url("mate-applications.css");
+@import url("nexaris-applications.css");
 

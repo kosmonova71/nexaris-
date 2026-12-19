@@ -1,4 +1,4 @@
-/* battstat        A MATE battery meter for laptops.
+/* battstat        A Nexaris battery meter for laptops.
  * Copyright (C) 2000 by Jörgen Pehrson <jp@spektr.eu.org>
  * Copyright (C) 2002 Free Software Foundation
  *
@@ -37,8 +37,8 @@
 
 #include <gtk/gtk.h>
 
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 
 #ifdef HAVE_LIBNOTIFY
 #include <libnotify/notify.h>
@@ -47,7 +47,7 @@
 #include "battstat.h"
 #include "battstat-preferences.h"
 
-#define BATTSTAT_SCHEMA "org.mate.panel.applet.battstat"
+#define BATTSTAT_SCHEMA "org.nexaris.panel.applet.battstat"
 
 static gboolean check_for_updates (gpointer data);
 
@@ -157,7 +157,7 @@ battstat_error_dialog (GtkWidget  *applet,
                               G_CALLBACK (gtk_widget_destroy),
                               G_OBJECT (dialog));
 
-    gtk_widget_show_all (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 }
 
 /* Format a string describing how much time is left to fully (dis)charge
@@ -311,7 +311,7 @@ battery_full_dialog (GtkWidget *applet)
     gtk_window_stick (GTK_WINDOW (dialog));
     gtk_window_set_skip_pager_hint (GTK_WINDOW (dialog), TRUE);
     gtk_window_set_focus_on_map (GTK_WINDOW (dialog), FALSE);
-    gtk_widget_show_all (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 }
 
 /* Destroy the low battery notification dialog and mark it as such.
@@ -483,7 +483,7 @@ battery_low_dialog (ProgressData  *battery,
 
     gtk_window_set_position (GTK_WINDOW (battery->battery_low_dialog),
                              GTK_WIN_POS_CENTER);
-    gtk_widget_show_all (battery->battery_low_dialog);
+    gtk_widget_set_visible (battery->battery_low_dialog, TRUE);
 }
 
 /* Update the text of the tooltip from the provided info.
@@ -600,9 +600,9 @@ possibly_update_status_icon (ProgressData  *battstat,
         icon_name = "battery-full";
     }
 
-    theme = gtk_icon_theme_get_for_screen (gtk_widget_get_screen (GTK_WIDGET (battstat->applet)));
+    theme = gtk_icon_theme_get_for_display (gtk_widget_get_display (GTK_WIDGET (battstat->applet)));
 
-    icon_size = mate_panel_applet_get_size (MATE_PANEL_APPLET (battstat->applet));
+    icon_size = nexaris_panel_applet_get_size (Nexaris_PANEL_APPLET (battstat->applet));
     icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (battstat->applet));
 
     surface = gtk_icon_theme_load_surface (theme, icon_name,
@@ -778,9 +778,9 @@ battstat_show_help (ProgressData *battstat,
     char *uri;
 
     if (section)
-        uri = g_strdup_printf ("help:mate-battstat/%s", section);
+        uri = g_strdup_printf ("help:nexaris-battstat/%s", section);
     else
-        uri = g_strdup ("help:mate-battstat");
+        uri = g_strdup ("help:nexaris-battstat");
 
     gtk_show_uri_on_window (NULL,
                             uri,
@@ -829,7 +829,7 @@ about_cb (GtkAction *action, ProgressData *battstat)
         "J\xC3\xB6rgen Pehrson <jp@spektr.eu.org>",
         "Trevor Curtis <tcurtis@somaradio.ca>",
         "Davyd Madeley <davyd@madeley.id.au>",
-        N_("MATE Documentation Team"),
+        N_("Nexaris Documentation Team"),
         NULL
     };
 
@@ -851,7 +851,7 @@ about_cb (GtkAction *action, ProgressData *battstat)
                            "version",            VERSION,
                            "copyright",          _("Copyright \xc2\xa9 2000 The Gnulix Society\n"
                                                    "Copyright \xc2\xa9 2002-2005 Free Software Foundation and others\n"
-                                                   "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                                                   "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
                            "comments",           comments,
                            "authors",            authors,
                            "documenters",        documenters,
@@ -861,7 +861,7 @@ about_cb (GtkAction *action, ProgressData *battstat)
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
     g_free (comments);
 }
 
@@ -872,9 +872,9 @@ about_cb (GtkAction *action, ProgressData *battstat)
 static void
 setup_text_orientation (ProgressData *battstat)
 {
-    if (battstat->orienttype == MATE_PANEL_APPLET_ORIENT_RIGHT)
+    if (battstat->orienttype == Nexaris_PANEL_APPLET_ORIENT_RIGHT)
         gtk_label_set_angle (GTK_LABEL (battstat->percent), 90);
-    else if (battstat->orienttype == MATE_PANEL_APPLET_ORIENT_LEFT)
+    else if (battstat->orienttype == Nexaris_PANEL_APPLET_ORIENT_LEFT)
         gtk_label_set_angle (GTK_LABEL (battstat->percent), 270);
     else
         gtk_label_set_angle (GTK_LABEL (battstat->percent), 0);
@@ -886,8 +886,8 @@ setup_text_orientation (ProgressData *battstat)
    has changed orientation.
 */
 static void
-change_orient (MatePanelApplet       *applet,
-               MatePanelAppletOrient  orient,
+change_orient (NexarisPanelApplet       *applet,
+               NexarisPanelAppletOrient  orient,
                ProgressData          *battstat)
 {
     if (DEBUG) g_print ("change_orient ()\n");
@@ -909,7 +909,7 @@ change_orient (MatePanelApplet       *applet,
    is just created or if the size of the panel has changed.
 */
 static void
-size_allocate (MatePanelApplet *applet,
+size_allocate (NexarisPanelApplet *applet,
                GtkAllocation   *allocation,
                ProgressData    *battstat)
 {
@@ -1015,16 +1015,16 @@ reconfigure_layout (ProgressData *battstat)
 
     switch (battstat->orienttype)
     {
-      case MATE_PANEL_APPLET_ORIENT_UP:
-      case MATE_PANEL_APPLET_ORIENT_DOWN:
+      case Nexaris_PANEL_APPLET_ORIENT_UP:
+      case Nexaris_PANEL_APPLET_ORIENT_DOWN:
           /* Stack horizontally for top and bottom panels. */
           c.status = LAYOUT_LEFT;
           if (battstat->showtext)
               c.text = LAYOUT_RIGHT;
           break;
 
-      case MATE_PANEL_APPLET_ORIENT_LEFT:
-      case MATE_PANEL_APPLET_ORIENT_RIGHT:
+      case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+      case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
           /* Stack vertically for left and right panels. */
           c.status = LAYOUT_TOP;
           if (battstat->showtext)
@@ -1050,7 +1050,7 @@ reconfigure_layout (ProgressData *battstat)
         grid_layout_attach (GTK_GRID (battstat->grid),
                             c.text, battstat->percent);
 
-        gtk_widget_show_all (battstat->applet);
+        gtk_widget_set_visible (battstat->applet, TRUE);
     }
 
     battstat->layout = c;
@@ -1095,7 +1095,7 @@ create_layout (ProgressData *battstat)
     gtk_widget_set_halign (battstat->grid, GTK_ALIGN_CENTER);
     gtk_widget_set_valign (battstat->grid, GTK_ALIGN_CENTER);
     gtk_container_add (GTK_CONTAINER (battstat->applet), battstat->grid);
-    gtk_widget_show_all (battstat->applet);
+    gtk_widget_set_visible (battstat->applet, TRUE);
 
     /* Attach all sorts of signals to the applet. */
     g_signal_connect (battstat->applet, "destroy",
@@ -1123,14 +1123,14 @@ prop_cb (GtkAction    *action,
         gtk_window_present (GTK_WINDOW (battstat->prop_win));
     } else {
         battstat->prop_win = battstat_preferences_new (battstat);
-        gtk_widget_show_all (GTK_WIDGET (battstat->prop_win));
+        gtk_widget_set_visible (GTK_WIDGET (battstat->prop_win), TRUE);
     }
 }
 
 /* Called by the factory to fill in the fields for the applet.
  */
 static gboolean
-battstat_applet_fill (MatePanelApplet *applet)
+battstat_applet_fill (NexarisPanelApplet *applet)
 {
     ProgressData *battstat;
     AtkObject *atk_widget;
@@ -1144,11 +1144,11 @@ battstat_applet_fill (MatePanelApplet *applet)
     gtk_window_set_default_icon_name ("battery");
 #endif
 
-    mate_panel_applet_set_flags (applet,
-                                 MATE_PANEL_APPLET_EXPAND_MINOR);
+    nexaris_panel_applet_set_flags (applet,
+                                 Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
     battstat = g_new0 (ProgressData, 1);
-    battstat->settings = mate_panel_applet_settings_new (applet,
+    battstat->settings = nexaris_panel_applet_settings_new (applet,
                                                          BATTSTAT_SCHEMA);
 
     /* Some starting values... */
@@ -1157,7 +1157,7 @@ battstat_applet_fill (MatePanelApplet *applet)
     battstat->last_batt_life = 1000;
     battstat->last_acline_status = POWER_STATUS_UNKNOWN;
     battstat->last_charging = POWER_STATUS_UNKNOWN;
-    battstat->orienttype = mate_panel_applet_get_orient (applet);
+    battstat->orienttype = nexaris_panel_applet_get_orient (applet);
     battstat->battery_low_dialog = NULL;
     battstat->battery_low_label = NULL;
     battstat->timeout = -1;
@@ -1179,11 +1179,11 @@ battstat_applet_fill (MatePanelApplet *applet)
                                   G_N_ELEMENTS (battstat_menu_actions),
                                   battstat);
 
-    mateapplets_panel_setup_menu_from_resource (MATE_PANEL_APPLET (battstat->applet),
+    nexarisapplets_panel_setup_menu_from_resource (Nexaris_PANEL_APPLET (battstat->applet),
                                                 BATTSTAT_RESOURCE_PATH "battstat-applet-menu.xml",
                                                 action_group);
 
-    if (mate_panel_applet_get_locked_down (MATE_PANEL_APPLET (battstat->applet))) {
+    if (nexaris_panel_applet_get_locked_down (Nexaris_PANEL_APPLET (battstat->applet))) {
         GtkAction *action;
 
         action = gtk_action_group_get_action (action_group,
@@ -1208,7 +1208,7 @@ battstat_applet_fill (MatePanelApplet *applet)
 
 /* Boilerplate... */
 static gboolean
-battstat_applet_factory (MatePanelApplet *applet,
+battstat_applet_factory (NexarisPanelApplet *applet,
                          const gchar     *iid,
                          gpointer         data)
 {

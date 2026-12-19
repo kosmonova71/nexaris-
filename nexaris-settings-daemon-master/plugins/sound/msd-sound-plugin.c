@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2008 Lennart Poettering <lennart@poettering.net>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@
 #include <glib/gi18n-lib.h>
 #include <gmodule.h>
 
-#include "mate-settings-plugin.h"
+#include "nexaris-settings-plugin.h"
 #include "msd-sound-plugin.h"
 #include "msd-sound-manager.h"
 
@@ -32,7 +32,7 @@ struct MsdSoundPluginPrivate {
         MsdSoundManager *manager;
 };
 
-MATE_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MsdSoundPlugin, msd_sound_plugin)
+Nexaris_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MsdSoundPlugin, msd_sound_plugin)
 
 static void
 msd_sound_plugin_init (MsdSoundPlugin *plugin)
@@ -65,7 +65,7 @@ msd_sound_plugin_finalize (GObject *object)
 }
 
 static void
-impl_activate (MateSettingsPlugin *plugin)
+impl_activate (NexarisSettingsPlugin *plugin)
 {
         GError *error = NULL;
 
@@ -78,7 +78,7 @@ impl_activate (MateSettingsPlugin *plugin)
 }
 
 static void
-impl_deactivate (MateSettingsPlugin *plugin)
+impl_deactivate (NexarisSettingsPlugin *plugin)
 {
         g_debug ("Deactivating sound plugin");
         msd_sound_manager_stop (MSD_SOUND_PLUGIN (plugin)->priv->manager);
@@ -88,7 +88,7 @@ static void
 msd_sound_plugin_class_init (MsdSoundPluginClass *klass)
 {
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
-        MateSettingsPluginClass *plugin_class = MATE_SETTINGS_PLUGIN_CLASS (klass);
+        NexarisSettingsPluginClass *plugin_class = Nexaris_SETTINGS_PLUGIN_CLASS (klass);
 
         object_class->finalize = msd_sound_plugin_finalize;
 

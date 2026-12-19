@@ -6,7 +6,7 @@ if ENABLE_SKEY
 SUBDIRS += skey
 endif
 
-bin_PROGRAMS = mate-terminal
+bin_PROGRAMS = nexaris-terminal
 
 BUILT_SOURCES = \
 	terminal-marshal.c \
@@ -17,7 +17,7 @@ BUILT_SOURCES = \
 	terminal-type-builtins.h \
 	$(NULL)
 
-mate_terminal_SOURCES= \
+nexaris_terminal_SOURCES= \
 	eggshell.c \
 	eggshell.h \
 	profile-editor.c \
@@ -58,18 +58,18 @@ mate_terminal_SOURCES= \
 	$(NULL)
 
 if ENABLE_SKEY
-mate_terminal_SOURCES += \
+nexaris_terminal_SOURCES += \
 	skey-popup.c \
 	skey-popup.h \
 	$(NULL)
 endif
 
-nodist_mate_terminal_SOURCES= $(BUILT_SOURCES)
+nodist_nexaris_terminal_SOURCES= $(BUILT_SOURCES)
 
-mate_terminal_CPPFLAGS = \
-	-I$(top_srcdir)/subprojects/mate-submodules/libegg \
+nexaris_terminal_CPPFLAGS = \
+	-I$(top_srcdir)/subprojects/nexaris-submodules/libegg \
 	-DTERMINAL_COMPILATION \
-	-DTERMINAL_RESOURCES_PATH_PREFIX="\"/org/mate/terminal\"" \
+	-DTERMINAL_RESOURCES_PATH_PREFIX="\"/org/nexaris/terminal\"" \
 	-DTERM_DATADIR="\"$(datadir)\"" \
 	-DTERM_LOCALEDIR="\"$(datadir)/locale\"" \
 	-DTERM_PKGDATADIR="\"$(pkgdatadir)\"" \
@@ -85,16 +85,16 @@ mate_terminal_CPPFLAGS = \
 	$(DISABLE_DEPRECATED) \
 	$(AM_CPPFLAGS)
 
-mate_terminal_CFLAGS = \
+nexaris_terminal_CFLAGS = \
 	$(TERM_CFLAGS) \
 	$(WARN_CFLAGS) \
 	$(AM_CFLAGS)
 
-mate_terminal_LDADD = \
+nexaris_terminal_LDADD = \
 	$(TERM_LIBS)
 
 if ENABLE_SKEY
-mate_terminal_LDADD += \
+nexaris_terminal_LDADD += \
 	skey/libskey.la
 endif
 
@@ -106,15 +106,15 @@ noinst_LTLIBRARIES = libegg.la
 # build.  Sources come from the meson wrap checkout so there is a
 # single GTK4-ported copy of libegg.
 libegg_la_SOURCES = \
-	$(top_srcdir)/subprojects/mate-submodules/libegg/eggdesktopfile.c \
-	$(top_srcdir)/subprojects/mate-submodules/libegg/eggdesktopfile.h \
-	$(top_srcdir)/subprojects/mate-submodules/libegg/eggsmclient.c \
-	$(top_srcdir)/subprojects/mate-submodules/libegg/eggsmclient.h \
-	$(top_srcdir)/subprojects/mate-submodules/libegg/eggsmclient-private.h \
-	$(top_srcdir)/subprojects/mate-submodules/libegg/eggsmclient-xsmp.c
+	$(top_srcdir)/subprojects/nexaris-submodules/libegg/eggdesktopfile.c \
+	$(top_srcdir)/subprojects/nexaris-submodules/libegg/eggdesktopfile.h \
+	$(top_srcdir)/subprojects/nexaris-submodules/libegg/eggsmclient.c \
+	$(top_srcdir)/subprojects/nexaris-submodules/libegg/eggsmclient.h \
+	$(top_srcdir)/subprojects/nexaris-submodules/libegg/eggsmclient-private.h \
+	$(top_srcdir)/subprojects/nexaris-submodules/libegg/eggsmclient-xsmp.c
 
 libegg_la_CPPFLAGS = \
-	-I$(top_srcdir)/subprojects/mate-submodules/libegg \
+	-I$(top_srcdir)/subprojects/nexaris-submodules/libegg \
 	-DEGG_SM_CLIENT_BACKEND_XSMP \
 	-DG_LOG_DOMAIN='"EggSMClient"' \
 	$(LIBEGG_CFLAGS) \
@@ -123,7 +123,7 @@ libegg_la_CPPFLAGS = \
 libegg_la_CFLAGS = $(WARN_CFLAGS) $(AM_CFLAGS)
 libegg_la_LIBADD = $(LIBEGG_LIBS)
 
-mate_terminal_LDADD += libegg.la
+nexaris_terminal_LDADD += libegg.la
 endif
 
 TYPES_H_FILES = \
@@ -162,13 +162,13 @@ terminal-marshal.c: $(srcdir)/terminal-marshal.list
 terminal-resources.h terminal-resources.c: terminal.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(srcdir) $(srcdir)/terminal.gresource.xml)
 	$(AM_V_GEN) XMLLINT=$(XMLLINT) $(GLIB_COMPILE_RESOURCES) --target $@ --sourcedir $(srcdir) --generate --c-name terminal $<
 
-gsettingsschema_in_files = org.mate.terminal.gschema.xml.in
+gsettingsschema_in_files = org.nexaris.terminal.gschema.xml.in
 gsettings_SCHEMAS = $(gsettingsschema_in_files:.xml.in=.xml)
 .PRECIOUS: $(gsettings_SCHEMAS)
 
 CLEANFILES = \
 	stamp-terminal-type-builtins.h \
-	mate-terminal.schemas \
+	nexaris-terminal.schemas \
 	$(gsettings_SCHEMAS) \
 	stamp-terminal-type-builtins.h \
 	$(BUILT_SOURCES)

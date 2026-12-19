@@ -14,9 +14,9 @@ libmouse_la_SOURCES += msd-mouse-manager-wayland.c
 endif
 
 libmouse_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon		\
+	-I$(top_srcdir)/nexaris-settings-daemon		\
 	-I$(top_srcdir)/plugins/common/			\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	-DLIBEXECDIR=\""$(libexecdir)"\" \
 	$(AM_CPPFLAGS)
 
@@ -36,9 +36,9 @@ if GTK4_X11
 libmouse_la_LIBADD += $(X11_LIBS) $(XINPUT_LIBS)
 endif
 
-plugin_in_files = mouse.mate-settings-plugin.desktop.in
+plugin_in_files = mouse.nexaris-settings-plugin.desktop.in
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 if GTK4_X11
 libexec_PROGRAMS = msd-locate-pointer

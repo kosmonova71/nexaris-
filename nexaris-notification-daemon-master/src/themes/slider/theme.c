@@ -2,7 +2,7 @@
  * Copyright (C) 2006-2007 Christian Hammond <chipx86@chipx86.com>
  * Copyright (C) 2009 Red Hat, Inc.
  * Copyright (C) 2011 Perberos <perberos@gmail.com>
- * Copyright (C) 2012-2025 MATE Developers
+ * Copyright (C) 2012-2025 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -156,7 +156,7 @@ static void fill_background(GtkWidget* widget, WindowData* windata, cairo_t* cr)
 	gtk_style_context_set_state (context, GTK_STATE_FLAG_NORMAL);
 
 	get_background_color (context, GTK_STATE_FLAG_NORMAL, &bg);
-	gtk_style_context_get_color (context, GTK_STATE_FLAG_NORMAL, &fg);
+	gdk_rgba_parse (&fg, "#2e3436");
 
 	gtk_style_context_restore (context);
 
@@ -265,11 +265,11 @@ static void update_content_hbox_visibility(WindowData* windata)
 {
 	if (gtk_widget_get_visible(windata->icon) || gtk_widget_get_visible(windata->body_label) || gtk_widget_get_visible(windata->actions_box))
 	{
-		gtk_widget_show(windata->content_hbox);
+		gtk_widget_set_visible (windata->content_hbox, TRUE);
 	}
 	else
 	{
-		gtk_widget_hide(windata->content_hbox);
+		gtk_widget_set_visible (windata->content_hbox, FALSE);
 	}
 }
 
@@ -331,7 +331,7 @@ GtkWindow* create_notification(UrlClickedCb url_clicked)
 	g_signal_connect(G_OBJECT(win), "resize", G_CALLBACK(on_configure_event), windata);
 
 	main_vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-	gtk_widget_show(main_vbox);
+	gtk_widget_set_visible (main_vbox, TRUE);
 	{
 		GtkWidget *overlay = gtk_overlay_new ();
 		GtkWidget *draw_area = gtk_drawing_area_new ();
@@ -348,12 +348,12 @@ GtkWindow* create_notification(UrlClickedCb url_clicked)
 		gtk_widget_add_css_class (main_vbox, "notification-box");
 		gtk_widget_add_css_class (main_vbox, "slider-theme");
 	#else
-		gtk_style_context_add_class (gtk_widget_get_style_context (main_vbox), "notification-box");
-		gtk_style_context_add_class (gtk_widget_get_style_context (main_vbox), "slider-theme");
+		gtk_widget_add_css_class (main_vbox, "notification-box");
+		gtk_widget_add_css_class (main_vbox, "slider-theme");
 	#endif
 
 	windata->main_hbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
-	gtk_widget_show(windata->main_hbox);
+	gtk_widget_set_visible (windata->main_hbox, TRUE);
 	gtk_box_pack_start(GTK_BOX(main_vbox), windata->main_hbox, FALSE, FALSE, 0);
 
 	/* Add icon */
@@ -361,19 +361,19 @@ GtkWindow* create_notification(UrlClickedCb url_clicked)
 	gtk_widget_set_valign (windata->icon, GTK_ALIGN_START);
 	gtk_widget_set_margin_top (windata->icon, 5);
 	gtk_widget_set_size_request (windata->icon, BODY_X_OFFSET, -1);
-	gtk_widget_show(windata->icon);
+	gtk_widget_set_visible (windata->icon, TRUE);
 	gtk_box_pack_start (GTK_BOX(windata->main_hbox), windata->icon, FALSE, FALSE, 0);
 
 	/* Add vbox */
 	vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
-	gtk_widget_show(vbox);
+	gtk_widget_set_visible (vbox, TRUE);
 	gtk_box_pack_start(GTK_BOX(windata->main_hbox), vbox, TRUE, TRUE, 0);
 	gtk_widget_set_margin_start (vbox, 10); gtk_widget_set_margin_end (vbox, 10); gtk_widget_set_margin_top (vbox, 10); gtk_widget_set_margin_bottom (vbox, 10);
 
 	/* Add the close button */
 	close_button = gtk_button_new();
 	gtk_widget_set_valign (close_button, GTK_ALIGN_START);
-	gtk_widget_show(close_button);
+	gtk_widget_set_visible (close_button, TRUE);
 
 	windata->close_button = close_button;
 	gtk_box_pack_start (GTK_BOX (windata->main_hbox),
@@ -386,12 +386,12 @@ GtkWindow* create_notification(UrlClickedCb url_clicked)
 
 
 	image = gtk_image_new_from_icon_name ("window-close", GTK_ICON_SIZE_MENU);
-	gtk_widget_show(image);
+	gtk_widget_set_visible (image, TRUE);
 	gtk_container_add(GTK_CONTAINER(close_button), image);
 
 	/* center vbox */
 	windata->summary_label = gtk_label_new(NULL);
-	gtk_widget_show(windata->summary_label);
+	gtk_widget_set_visible (windata->summary_label, TRUE);
 	gtk_box_pack_start(GTK_BOX(vbox), windata->summary_label, TRUE, TRUE, 0);
 	gtk_label_set_xalign (GTK_LABEL (windata->summary_label), 0.0);
 	gtk_label_set_yalign (GTK_LABEL (windata->summary_label), 0.0);
@@ -400,15 +400,15 @@ GtkWindow* create_notification(UrlClickedCb url_clicked)
 
 
 	windata->content_hbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
-	gtk_widget_show(windata->content_hbox);
+	gtk_widget_set_visible (windata->content_hbox, TRUE);
 	gtk_box_pack_start(GTK_BOX(vbox), windata->content_hbox, FALSE, FALSE, 0);
 
 	vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
-	gtk_widget_show(vbox);
+	gtk_widget_set_visible (vbox, TRUE);
 	gtk_box_pack_start(GTK_BOX(windata->content_hbox), vbox, TRUE, TRUE, 0);
 
 	windata->body_label = gtk_label_new(NULL);
-	gtk_widget_show(windata->body_label);
+	gtk_widget_set_visible (windata->body_label, TRUE);
 	gtk_box_pack_start(GTK_BOX(vbox), windata->body_label, TRUE, TRUE, 0);
 	gtk_label_set_xalign (GTK_LABEL (windata->body_label), 0.0);
 	gtk_label_set_yalign (GTK_LABEL (windata->body_label), 0.0);
@@ -424,10 +424,10 @@ GtkWindow* create_notification(UrlClickedCb url_clicked)
 	#if GTK_CHECK_VERSION (4,0,0)
 		gtk_widget_add_css_class (windata->actions_box, "actions-box");
 	#else
-		gtk_style_context_add_class (gtk_widget_get_style_context (windata->actions_box), "actions-box");
+		gtk_widget_add_css_class (windata->actions_box, "actions-box");
 	#endif
 
-	gtk_widget_show(windata->actions_box);
+	gtk_widget_set_visible (windata->actions_box, TRUE);
 	gtk_box_pack_start (GTK_BOX (vbox), windata->actions_box, FALSE, TRUE, 0);
 
 	return GTK_WINDOW(win);
@@ -470,14 +470,14 @@ void set_notification_timeout(GtkWindow *nw, glong timeout)
 	/* Check if we should show countdown for all timed notifications */
 	if (timeout > 0)
 	{
-		GSettings *gsettings = g_settings_new ("org.mate.NotificationDaemon");
+		GSettings *gsettings = g_settings_new ("org.nexaris.NotificationDaemon");
 		gboolean show_countdown = g_settings_get_boolean (gsettings, "show-countdown");
 		g_object_unref (gsettings);
 
 		if (show_countdown)
 		{
 			/* Ensure actions_box is visible for countdown */
-			gtk_widget_show(windata->actions_box);
+			gtk_widget_set_visible (windata->actions_box, TRUE);
 			update_content_hbox_visibility(windata);
 			create_pie_countdown(windata);
 		}
@@ -571,9 +571,9 @@ render_ok:
 	xmlCleanupParser ();
 
 	if (body == NULL || *body == '\0')
-		gtk_widget_hide(windata->body_label);
+		gtk_widget_set_visible (windata->body_label, FALSE);
 	else
-		gtk_widget_show(windata->body_label);
+		gtk_widget_set_visible (windata->body_label, TRUE);
 
 	update_content_hbox_visibility(windata);
 
@@ -649,13 +649,13 @@ void set_notification_icon(GtkWindow* nw, GdkPixbuf* pixbuf)
 	{
 		int pixbuf_width = gdk_pixbuf_get_width(scaled);
 
-		gtk_widget_show(windata->icon);
+		gtk_widget_set_visible (windata->icon, TRUE);
 		gtk_widget_set_size_request(windata->icon, MAX(BODY_X_OFFSET, pixbuf_width), -1);
 		g_object_unref(scaled);
 	}
 	else
 	{
-		gtk_widget_hide(windata->icon);
+		gtk_widget_set_visible (windata->icon, FALSE);
 
 		gtk_widget_set_size_request(windata->icon, BODY_X_OFFSET, -1);
 	}
@@ -730,12 +730,12 @@ static void create_pie_countdown(WindowData* windata)
 	windata->pie_countdown = gtk_drawing_area_new();
 	gtk_widget_set_halign (windata->pie_countdown, GTK_ALIGN_END);
 	gtk_widget_set_valign (windata->pie_countdown, GTK_ALIGN_CENTER);
-	gtk_widget_show(windata->pie_countdown);
+	gtk_widget_set_visible (windata->pie_countdown, TRUE);
 
 	#if GTK_CHECK_VERSION (4,0,0)
 		gtk_widget_add_css_class (windata->pie_countdown, "countdown");
 	#else
-		gtk_style_context_add_class (gtk_widget_get_style_context (windata->pie_countdown), "countdown");
+		gtk_widget_add_css_class (windata->pie_countdown, "countdown");
 	#endif
 
 	gtk_box_pack_end (GTK_BOX (windata->actions_box), windata->pie_countdown, FALSE, TRUE, 0);
@@ -766,7 +766,7 @@ void add_notification_action(GtkWindow* nw, const char* text, const char* key, A
 
 	if (gtk_widget_get_visible(windata->actions_box))
 	{
-		gtk_widget_show(windata->actions_box);
+		gtk_widget_set_visible (windata->actions_box, TRUE);
 		update_content_hbox_visibility(windata);
 		create_pie_countdown(windata);
 	}
@@ -777,10 +777,10 @@ void add_notification_action(GtkWindow* nw, const char* text, const char* key, A
 	}
 
 	button = gtk_button_new();
-	gtk_widget_show(button);
+	gtk_widget_set_visible (button, TRUE);
 
 	hbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
-	gtk_widget_show(hbox);
+	gtk_widget_set_visible (hbox, TRUE);
 	gtk_container_add(GTK_CONTAINER(button), hbox);
 
 	/* Try to be smart and find a suitable icon. */
@@ -791,14 +791,14 @@ void add_notification_action(GtkWindow* nw, const char* text, const char* key, A
 	if (pixbuf != NULL)
 	{
 		GtkWidget* image = gtk_image_new_from_pixbuf(pixbuf);
-		gtk_widget_show(image);
+		gtk_widget_set_visible (image, TRUE);
 		gtk_box_pack_start(GTK_BOX(hbox), image, FALSE, FALSE, 0);
 		gtk_widget_set_halign (image, GTK_ALIGN_CENTER);
 		gtk_widget_set_valign (image, GTK_ALIGN_CENTER);
 	}
 
 	label = gtk_label_new(NULL);
-	gtk_widget_show(label);
+	gtk_widget_set_visible (label, TRUE);
 	gtk_box_pack_start(GTK_BOX(hbox), label, FALSE, FALSE, 0);
 	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
 	gtk_label_set_yalign (GTK_LABEL (label), 0.5);
@@ -815,7 +815,7 @@ add_button:
 	g_object_set_data_full(G_OBJECT(button), "_action_key", g_strdup(key), g_free);
 	g_signal_connect(G_OBJECT(button), "clicked", G_CALLBACK(on_action_clicked), cb);
 
-	gtk_widget_show_all(windata->actions_box);
+	gtk_widget_set_visible (windata->actions_box, TRUE);
 }
 
 void clear_notification_actions(GtkWindow* nw)
@@ -824,7 +824,7 @@ void clear_notification_actions(GtkWindow* nw)
 
 	windata->pie_countdown = NULL;
 
-	gtk_widget_hide(windata->actions_box);
+	gtk_widget_set_visible (windata->actions_box, FALSE);
 	mnd_container_clear_children (windata->actions_box);
 }
 

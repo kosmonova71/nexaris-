@@ -66,10 +66,8 @@ caja_desktop_window_init (CajaDesktopWindow *window)
 {
     window->details = caja_desktop_window_get_instance_private (window);
 
-    GtkStyleContext *context;
 
-    context = gtk_widget_get_style_context (GTK_WIDGET (window));
-    gtk_style_context_add_class (context, "caja-desktop-window");
+    gtk_widget_add_css_class (GTK_WIDGET (window), "caja-desktop-window");
 
     /* shouldn't really be needed given our semantic type
      * of _NET_WM_TYPE_DESKTOP, but why not
@@ -80,8 +78,8 @@ caja_desktop_window_init (CajaDesktopWindow *window)
     g_object_set_data (G_OBJECT (window), "is_desktop_window",
                        GINT_TO_POINTER (1));
 
-    gtk_widget_hide (CAJA_WINDOW (window)->details->statusbar);
-    gtk_widget_hide (CAJA_WINDOW (window)->details->menubar);
+    gtk_widget_set_visible (CAJA_WINDOW (window)->details->statusbar, FALSE);
+    gtk_widget_set_visible (CAJA_WINDOW (window)->details->menubar, FALSE);
 
     /* TODO: GTK4 - GtkActionGroup/gtk_action_group_get_action() are gone.
      * The "don't allow close" logic needs porting to GtkAction/GAction
@@ -588,7 +586,7 @@ caja_desktop_window_new (CajaApplication *application,
         gtk_widget_realize (GTK_WIDGET (window));
     else
 #endif /* GDK_WINDOWING_X11 */
-        gtk_widget_show (GTK_WIDGET (window));
+        gtk_widget_set_visible (GTK_WIDGET (window), TRUE);
 
 #ifdef GDK_WINDOWING_X11
     {

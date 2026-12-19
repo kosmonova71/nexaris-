@@ -16,12 +16,12 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://src.fedoraproject.org/cgit/rpms/mate-backgrounds.git
+# https://src.fedoraproject.org/cgit/rpms/nexaris-backgrounds.git
 requires+=(
 	gcc
 	git
 	make
-	mate-common
+	nexaris-common
 	redhat-rpm-config
 )
 

@@ -13,7 +13,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2018-09-27 15:23+0000\n"
 "Last-Translator: Transifex Bot <>, 2026\n"
-"Language-Team: Hungarian (https://app.transifex.com/mate/teams/13566/hu/)\n"
+"Language-Team: Hungarian (https://app.transifex.com/nexaris/teams/13566/hu/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -47,7 +47,7 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
 msgstr ""
 
 #. (itstool) path: articleinfo/copyright
@@ -68,8 +68,8 @@ msgstr ""
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:53 C/index.docbook:118
-msgid "MATE Documentation Project"
-msgstr "MATE dokumentációs projekt"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris dokumentációs projekt"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -81,11 +81,11 @@ msgstr "GNOME dokumentációs projekt"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:63
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>Nexaris Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Desktop</orgname> </affiliation>"
 msgstr ""
-"<firstname>MATE Documentation Team "
-"</firstname><surname/><affiliation><orgname>MATE "
+"<firstname>Nexaris Documentation Team "
+"</firstname><surname/><affiliation><orgname>Nexaris "
 "Desktop</orgname></affiliation>"
 
 #. (itstool) path: authorgroup/author
@@ -114,8 +114,8 @@ msgstr "1"
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:117
-msgid "MATE Documentation Team"
-msgstr "MATE dokumentációs csapat"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris dokumentációs csapat"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:113
@@ -186,8 +186,8 @@ msgstr "Visszajelzés"
 #: C/index.docbook:165
 msgid ""
 "To report a bug or make a suggestion regarding the System Monitor applet or "
-"this manual, follow the directions in the <ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"this manual, follow the directions in the <ulink url=\"help:nexaris-user-"
+"guide/feedback\" type=\"help\">Nexaris Feedback Page</ulink>."
 msgstr ""
 
 #. (itstool) path: article/indexterm
@@ -818,12 +818,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Ez a kézikönyv része a GFDL alatt megjelenő MATE dokumentációk "
+"Ez a kézikönyv része a GFDL alatt megjelenő Nexaris dokumentációk "
 "gyűjteményének. A kézikönyv a gyűjteménytől függetlenül szabadon "
 "terjeszthető, a licenc másolatát mellékelve a 6. szakaszban leírtaknak "
 "megfelelően."
@@ -832,14 +832,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "A cégek különböző, védjegy alá tartozó elnevezéseket használnak termékeik és"
 " szolgáltatásuk megkülönböztetéséhez. Ahol ezek a nevek megjelennek "
-"bármelyik MATE dokumentációban és a MATE dokumentációs projekt tagjainak "
+"bármelyik Nexaris dokumentációban és a Nexaris dokumentációs projekt tagjainak "
 "tudomásuk van a védjegyről, abban az esetben ezek az elnevezések teljes "
 "egészében vagy kezdőbetűik nagybetűsek."
 

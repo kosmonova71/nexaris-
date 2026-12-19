@@ -12,8 +12,8 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2026-06-11 16:01+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
-"Language-Team: Ukrainian <https://translate.fedoraproject.org/projects/mate-"
-"desktop/mate-applets-battstat/uk/>\n"
+"Language-Team: Ukrainian <https://translate.fedoraproject.org/projects/nexaris--"
+"desktop/nexaris--applets-battstat/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -48,8 +48,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>Проект документування MATE</holder>"
+msgid "<year>2015-2021</year> <holder>nexaris- Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Проект документування nexaris-</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -79,8 +79,8 @@ msgstr "<year>1999</year> <year>2000</year> <holder>Йорген Пхорсон<
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:62 C/index.docbook:133
-msgid "MATE Documentation Project"
-msgstr "Проєкт документування MATE"
+msgid "nexaris- Documentation Project"
+msgstr "Проєкт документування nexaris-"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -91,8 +91,8 @@ msgstr "Проєкт документування GNOME"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:71
-msgid "<firstname>MATE Documentation Team</firstname> <surname/>"
-msgstr "<firstname>Команда документування MATE</firstname> <surname/>"
+msgid "<firstname>nexaris- Documentation Team</firstname> <surname/>"
+msgstr "<firstname>Команда документування nexaris-</firstname> <surname/>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:75
@@ -145,8 +145,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:132
-msgid "MATE Documentation Team"
-msgstr "Команда документування MATE"
+msgid "nexaris- Documentation Team"
+msgstr "Команда документування nexaris-"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:128
@@ -241,13 +241,13 @@ msgstr "Зворотній зв'язок"
 #: C/index.docbook:186
 msgid ""
 "To report a bug or make a suggestion regarding the Battery Charge Monitor "
-"applet or this manual, follow the directions in the <ulink url=\"help:mate-"
-"user-guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"applet or this manual, follow the directions in the <ulink url=\"help:nexaris--"
+"user-guide/feedback\" type=\"help\">nexaris- Feedback Page</ulink>."
 msgstr ""
 "Щоб повідомити про помилку чи внести пропозицію стосовно аплета індикатора "
 "стану батареї або цього керівництва, дотримуйтесь вказівок на <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">сторінці зворотнього "
-"зв'язку MATE</ulink>."
+"url=\"help:nexaris--user-guide/feedback\" type=\"help\">сторінці зворотнього "
+"зв'язку nexaris-</ulink>."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:194
@@ -300,7 +300,7 @@ msgid ""
 "The <application>Battery Charge Monitor</application> shows the status of "
 "any batteries in your laptop computer. The monitor can tell you the capacity"
 " remaining both visually and as a percentage, as well as offer you an "
-"estimate of the time remaining based off the current usage rate."
+"estinexaris- of the time remaining based off the current usage rate."
 msgstr ""
 "<application>Індикатор стану батареї</application> показує стан акумуляторів"
 " вашого ноутбука. Він може як показувати рівень лишку заряду візуально й у "
@@ -401,11 +401,11 @@ msgstr "<xref linkend=\"battstat-troubleshooting\"/>;"
 #. (itstool) path: listitem/para
 #: C/index.docbook:294
 msgid ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE mailing "
+"<ulink url=\"http://ml.nexaris--desktop.org/listinfo/\">nexaris- mailing "
 "lists</ulink>"
 msgstr ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">Переліки поштової "
-"розсилки MATE</ulink>"
+"<ulink url=\"http://ml.nexaris--desktop.org/listinfo/\">Переліки поштової "
+"розсилки nexaris-</ulink>"
 
 #. (itstool) path: sect1/title
 #: C/index.docbook:306
@@ -520,8 +520,8 @@ msgstr ""
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:361
-msgid "The compact view is the default view for the monitor as of MATE 2.12."
-msgstr "Компактний вигляд використовується типово, починаючи з MATE 2.12."
+msgid "The compact view is the default view for the monitor as of nexaris- 2.12."
+msgstr "Компактний вигляд використовується типово, починаючи з nexaris- 2.12."
 
 #. (itstool) path: varlistentry/term
 #: C/index.docbook:367
@@ -561,11 +561,11 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/index.docbook:368
 msgid ""
-"The expanded view is old look from previous versions of MATE. It has the "
+"The expanded view is old look from previous versions of nexaris-. It has the "
 "larger graphic for the battery as well as a separate graphic to indicate "
 "what state the battery is in. <_:figure-1/>"
 msgstr ""
-"Розширений вид використовувався у попередніх версіях MATE. Тут показується "
+"Розширений вид використовувався у попередніх версіях nexaris-. Тут показується "
 "більша діяграмма заряду, так і окремий значок, що показує стан батареї. "
 "<_:figure-1/>"
 
@@ -656,14 +656,14 @@ msgid ""
 "The following information may be useful for troubleshooting what is wrong "
 "with your battery monitor. It is by no means exhaustive. If you find a bug "
 "with the Battery Charge Monitor (that is not caused by bad information being"
-" reported by ACPI), please <ulink url=\"http://bugzilla.mate.org/\">report "
+" reported by ACPI), please <ulink url=\"http://bugzilla.nexaris-.org/\">report "
 "it</ulink>."
 msgstr ""
 "Наступні відомости можуть бути корисними для вирішення проблем з індикатором"
 " стану батареї. Їх ні в якому разі не потрібно вважати вичерпними. Якщо ви "
 "виявили помилку в індикаторі стану батареї (не викликану отриманням "
 "помилкової інформації від ACPI), будь ласка, <ulink "
-"url=\"http://bugzilla.mate.org/\">повідомте про неї</ulink>."
+"url=\"http://bugzilla.nexaris-.org/\">повідомте про неї</ulink>."
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:452
@@ -838,7 +838,7 @@ msgid ""
 "Select <guimenuitem>Configuration Editor</guimenuitem> from the "
 "<guimenu>Applications</guimenu> menu, under <guisubmenu>System "
 "Tools</guisubmenu>. Search for the key value "
-"<prompt>OAFIID:MATE_BattstatApplet</prompt> which should be located in the "
+"<prompt>OAFIID:nexaris-_BattstatApplet</prompt> which should be located in the "
 "path <filename>/apps/panel/applets</filename>."
 msgstr ""
 
@@ -878,12 +878,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Цей посібник є частиною збірки документації MATE, яка розповсюджується на "
+"Цей посібник є частиною збірки документації nexaris-, яка розповсюджується на "
 "умовах ліцензії GFDL. Якщо ви бажаєте розповсюджувати цей посібник окремо "
 "від збірки, можете це зробити додавши до нього копію ліцензії, як описано в "
 "пункті 6 ліцензії."
@@ -892,14 +892,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Деякі назви, які використовуються компаніями для розповсюдження своїх "
 "продуктів та послуг є торговими марками. Якщо такі назви зустрічаються в "
-"документації MATE і учасникам проєкту документування MATE відомо, що вони є "
+"документації nexaris- і учасникам проєкту документування nexaris- відомо, що вони є "
 "торговими марками, тоді ці назви виділяться великими літерами або "
 "починаються з великої літери."
 

@@ -4,7 +4,7 @@
 #include <string.h>
 #include <time.h>
 
-#define MATEWEATHER_I_KNOW_THIS_IS_UNSTABLE
+#define NexarisWEATHER_I_KNOW_THIS_IS_UNSTABLE
 #include "weather-priv.h"
 
 int
@@ -33,7 +33,7 @@ main (int argc, char **argv)
     memset(&location, 0, sizeof(WeatherLocation));
     memset(&info, 0, sizeof(WeatherInfo));
 
-    context = g_option_context_new ("- test libmateweather sun/moon calculations");
+    context = g_option_context_new ("- test libnexaris-weather sun/moon calculations");
     g_option_context_add_main_entries (context, entries, NULL);
     g_option_context_parse (context, &argc, &argv, &error);
 

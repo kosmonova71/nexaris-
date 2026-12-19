@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2004-2008 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,12 +25,14 @@
 
 #include <time.h>
 #include <gdk/gdk.h>
+#if defined(GDK_WINDOWING_X11)
 #include <gdk/gdkx.h>
+#endif
 
 #include <gio/gio.h>
 
-#define MATE_DESKTOP_USE_UNSTABLE_API
-#include <libmate-desktop/mate-bg.h>
+#define Nexaris_DESKTOP_USE_UNSTABLE_API
+#include <libnexaris-desktop/nexaris-bg.h>
 
 #include "gs-prefs.h"        /* for GSSaverMode */
 
@@ -50,7 +52,7 @@ struct GSManagerPrivate
 	GHashTable  *jobs;
 
 	GSThemeManager *theme_manager;
-	MateBG        *bg;
+	NexarisBG        *bg;
 
 	/* Policy */
 	glong        lock_timeout;
@@ -1025,7 +1027,7 @@ gs_manager_class_init (GSManagerClass *klass)
 }
 
 static void
-on_bg_changed (MateBG   *bg,
+on_bg_changed (NexarisBG   *bg,
                GSManager *manager)
 {
 	gs_debug ("background changed");
@@ -1040,18 +1042,18 @@ gs_manager_init (GSManager *manager)
 	manager->priv->grab = gs_grab_new ();
 	manager->priv->theme_manager = gs_theme_manager_new ();
 
-	manager->priv->bg = mate_bg_new ();
+	manager->priv->bg = nexaris_bg_new ();
 
 	g_signal_connect (manager->priv->bg,
 					  "changed",
 					  G_CALLBACK (on_bg_changed),
 					  manager);
 
-	mate_bg_load_from_preferences (manager->priv->bg);
-	GSettings *settings = g_settings_new ("org.mate.screensaver");
+	nexaris_bg_load_from_preferences (manager->priv->bg);
+	GSettings *settings = g_settings_new ("org.nexaris.screensaver");
 	char *filename= g_settings_get_string (settings, "picture-filename");
 	if (g_file_test (filename, G_FILE_TEST_EXISTS)) {
-		mate_bg_set_filename (manager->priv->bg, filename);
+		nexaris_bg_set_filename (manager->priv->bg, filename);
 	}
 	g_free (filename);
 	g_object_unref (settings);
@@ -1273,13 +1275,13 @@ apply_background_to_window (GSManager *manager,
 	int              width;
 	int              height;
 
-	mate_bg_load_from_preferences(manager->priv->bg);
+	nexaris_bg_load_from_preferences(manager->priv->bg);
 
-	settings = g_settings_new ("org.mate.screensaver");
+	settings = g_settings_new ("org.nexaris.screensaver");
 	filename = g_settings_get_string (settings, "picture-filename");
 
 	if (g_file_test (filename, G_FILE_TEST_EXISTS)) {
-		mate_bg_set_filename (manager->priv->bg, filename);
+		nexaris_bg_set_filename (manager->priv->bg, filename);
 	}
 	g_free (filename);
 	g_object_unref (settings);
@@ -1293,7 +1295,7 @@ apply_background_to_window (GSManager *manager,
 	gtk_widget_get_preferred_width (GTK_WIDGET (window), &width, NULL);
 	gtk_widget_get_preferred_height (GTK_WIDGET (window), &height, NULL);
 	gs_debug ("Creating background w:%d h:%d", width, height);
-	surface = mate_bg_create_surface (manager->priv->bg,
+	surface = nexaris_bg_create_surface (manager->priv->bg,
 	                                  gs_window_get_gdk_window (window),
 	                                  width,
 	                                  height,
@@ -1557,12 +1559,12 @@ gs_manager_create_window_for_monitor (GSManager  *manager,
 
 	connect_window_signals (manager, window);
 
-	manager->priv->windows = g_slist_append (manager->priv->windows, window);
+ 	manager->priv->windows = g_slist_append (manager->priv->windows, window);
 
-	if (manager->priv->active && !manager->priv->fading)
-	{
-		gtk_widget_show (GTK_WIDGET (window));
-	}
+ 	if (manager->priv->active && !manager->priv->fading)
+ 	{
+ 		gtk_widget_set_visible (GTK_WIDGET (window), TRUE);
+ 	}
 }
 
 static void
@@ -1605,34 +1607,38 @@ on_display_monitor_removed (GdkDisplay *display,
 
 	n_monitors = gdk_display_get_n_monitors (display);
 
-	gs_debug ("Monitor removed on display %s, now there are %d",
-	          gdk_display_get_name (display), n_monitors);
+ 	gs_debug ("Monitor removed on display %s, now there are %d",
+ 	          gdk_display_get_name (display), n_monitors);
 
-	gdk_x11_grab_server ();
+ #if defined(GDK_WINDOWING_X11)
+ 	gdk_x11_grab_server ();
+ #endif
 
-	/* remove the now extra window */
-	l = manager->priv->windows;
-	while (l != NULL)
-	{
-		GdkDisplay *this_display;
-		GdkMonitor *this_monitor;
-		GSList     *next = l->next;
+ 	/* remove the now extra window */
+ 	l = manager->priv->windows;
+ 	while (l != NULL)
+ 	{
+ 		GdkDisplay *this_display;
+ 		GdkMonitor *this_monitor;
+ 		GSList     *next = l->next;
 
-		this_display = gs_window_get_display (GS_WINDOW (l->data));
-		this_monitor = gs_window_get_monitor (GS_WINDOW (l->data));
-		if (this_display == display && this_monitor == monitor)
-		{
-			manager_maybe_stop_job_for_window (manager,
-			                                   GS_WINDOW (l->data));
-			g_hash_table_remove (manager->priv->jobs, l->data);
-			gs_window_destroy (GS_WINDOW (l->data));
-			manager->priv->windows = g_slist_delete_link (manager->priv->windows, l);
-		}
-		l = next;
-	}
+ 		this_display = gs_window_get_display (GS_WINDOW (l->data));
+ 		this_monitor = gs_window_get_monitor (GS_WINDOW (l->data));
+ 		if (this_display == display && this_monitor == monitor)
+ 		{
+ 			manager_maybe_stop_job_for_window (manager,
+ 			                                   GS_WINDOW (l->data));
+ 			g_hash_table_remove (manager->priv->jobs, l->data);
+ 			gs_window_destroy (GS_WINDOW (l->data));
+ 			manager->priv->windows = g_slist_delete_link (manager->priv->windows, l);
+ 		}
+ 		l = next;
+ 	}
 
-	gdk_display_flush (display);
-	gdk_x11_ungrab_server ();
+ 	gdk_display_flush (display);
+ #if defined(GDK_WINDOWING_X11)
+ 	gdk_x11_ungrab_server ();
+ #endif
 }
 
 static void
@@ -1784,7 +1790,7 @@ show_windows (GSList *windows)
 
 	for (l = windows; l; l = l->next)
 	{
-		gtk_widget_show (GTK_WIDGET (l->data));
+		gtk_widget_set_visible (GTK_WIDGET (l->data), TRUE);
 	}
 }
 
@@ -1855,7 +1861,7 @@ gs_manager_activate (GSManager *manager)
 
 		while (manager->priv->fading)
 		{
-			gtk_main_iteration ();
+			g_main_context_iteration (NULL, TRUE);
 		}
 	}
 	else

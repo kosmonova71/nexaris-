@@ -1,0 +1,74 @@
+@define-color theme_bg_color #241a13;
+@define-color theme_fg_color #f5e9dc;
+@define-color theme_base_color #1c130d;
+@define-color theme_text_color #f5e9dc;
+@define-color theme_selected_bg_color #d64516;
+@define-color theme_selected_fg_color #fff4e6;
+@define-color theme_border_color #4d3a29;
+@define-color theme_accent_color #ff8a3c;
+
+window,
+.background {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+
+* {
+  caret-color: @theme_fg_color;
+  outline-color: alpha(@theme_fg_color, 0.3);
+}
+
+button {
+  background-image: none;
+  background-color: #3a2a1e;
+  color: @theme_fg_color;
+  border: 1px solid @theme_border_color;
+  border-radius: 6px;
+  padding: 4px 12px;
+}
+
+button:hover {
+  background-color: #4a3524;
+}
+
+button:active,
+button.suggested-action {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+entry,
+textview text,
+spinbutton text {
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+  border: 1px solid @theme_border_color;
+  border-radius: 4px;
+}
+
+entry:focus,
+textview text:focus {
+  border-color: @theme_accent_color;
+}
+
+menu {
+  background-color: #2e2118;
+  color: @theme_fg_color;
+  border: 1px solid @theme_border_color;
+}
+
+menuitem:hover {
+  background-color: #4a3524;
+}
+
+row:selected,
+.view:selected {
+  background-color: alpha(@theme_selected_bg_color, 0.55);
+  color: @theme_selected_fg_color;
+}
+
+headerbar {
+  background-color: #2e2118;
+  color: @theme_fg_color;
+  border-bottom: 1px solid @theme_border_color;
+}

@@ -1,3 +1,4 @@
+@import url("nexaris-lightdm.css");
 /*************** core colors * */
 /* Core colors are only used in the current file, as bases for other color declarations. */
 /* Core color for blue widgets in TraditionalOK. */
@@ -2247,19 +2248,19 @@ normal-button:disabled { color: #a9a5a2; border-color: #bdbab8; background-image
 /*********** Evolution * */
 assistant.background scrolledwindow .vertical checkbutton { margin-left: 1px; }
 
-/*********** Mate * */
-/************** Mate-Panel * */
+/*********** Nexaris * */
+/************** Nexaris-Panel * */
 /* the panel bar itself */
-#PanelPlug, .mate-panel-menu-bar, PanelToplevel.background { background-color: #edeceb; background-image: none; color: #000000; text-shadow: none; }
+#PanelPlug, .nexaris-panel-menu-bar, PanelToplevel.background { background-color: #edeceb; background-image: none; color: #000000; text-shadow: none; }
 
-#PanelPlug menu, .mate-panel-menu-bar menu, PanelToplevel.background menu { border-radius: 2px; padding: 4px 0px; }
+#PanelPlug menu, .nexaris-panel-menu-bar menu, PanelToplevel.background menu { border-radius: 2px; padding: 4px 0px; }
 
-.csd #PanelPlug menu, .csd .mate-panel-menu-bar menu, .csd PanelToplevel.background menu { border: none; border-radius: 2px; }
+.csd #PanelPlug menu, .csd .nexaris-panel-menu-bar menu, .csd PanelToplevel.background menu { border: none; border-radius: 2px; }
 
 #PanelPlug menubar { box-shadow: none; }
 
 /* workaround to avoid unwanted black frames behind menus if switching compositor on/off */
-.mate-panel-menu-bar .window-frame.csd.popup { box-shadow: none; }
+.nexaris-panel-menu-bar .window-frame.csd.popup { box-shadow: none; }
 
 menubar > menuitem menu:dir(rtl), menubar > menuitem menu:dir(ltr), .menubar > menuitem menu:dir(rtl), .menubar > menuitem menu:dir(ltr) { border-radius: 2px; }
 
@@ -2273,47 +2274,47 @@ PanelToplevel > widget > button { border-image: none; background-image: none; ba
 PanelWidget > PanelSeparator { border-width: 0; background-color: transparent; color: #a29e9b; }
 
 /* the grid left from wnckpager and wncktasklist */
-MatePanelAppletFrameDBus > MatePanelAppletFrameDBus { background-image: none; background-color: transparent; background-repeat: no-repeat; background-position: left; }
+NexarisPanelAppletFrameDBus > NexarisPanelAppletFrameDBus { background-image: none; background-color: transparent; background-repeat: no-repeat; background-position: left; }
 
 /* this makes text readable with all kind of wallpapers if using a transparent panel */
-#PanelApplet label, .mate-panel-menu-bar menubar > menuitem { color: #000000; text-shadow: none; }
+#PanelApplet label, .nexaris-panel-menu-bar menubar > menuitem { color: #000000; text-shadow: none; }
 
-#PanelApplet label:hover, .mate-panel-menu-bar menubar > menuitem:hover { color: #000000; background-image: linear-gradient(to bottom, #cbc9c6, #d6d4d2 3px, #d9d7d5 4px, #cdcbc9 50%, #c9c6c4 50%, #c0bdba); }
+#PanelApplet label:hover, .nexaris-panel-menu-bar menubar > menuitem:hover { color: #000000; background-image: linear-gradient(to bottom, #cbc9c6, #d6d4d2 3px, #d9d7d5 4px, #cdcbc9 50%, #c9c6c4 50%, #c0bdba); }
 
 /* outlines */
-window.background, .mate-panel-menu-bar menubar, .mate-panel-menu-bar button, .mate-panel-menu-bar PanelApplet { outline-style: solid; outline-offset: -2px; outline-color: #a29e9b; }
+window.background, .nexaris-panel-menu-bar menubar, .nexaris-panel-menu-bar button, .nexaris-panel-menu-bar PanelApplet { outline-style: solid; outline-offset: -2px; outline-color: #a29e9b; }
 
 PanelApplet.wnck-applet .wnck-pager { outline-style: solid; outline-offset: -1px; outline-color: #a29e9b; }
 
 /* main menu */
 /* set normal menubar menuitem */
-.mate-panel-menu-bar menubar > menuitem { background-image: none; box-shadow: none; }
+.nexaris-panel-menu-bar menubar > menuitem { background-image: none; box-shadow: none; }
 
 /* set selected menubar menuitem */
-.mate-panel-menu-bar menubar > menuitem:hover { background-color: transparent; background-clip: border-box; background-image: image(#f7f6f6); }
+.nexaris-panel-menu-bar menubar > menuitem:hover { background-color: transparent; background-clip: border-box; background-image: image(#f7f6f6); }
 
 /* set normal menubar menu menuitem */
-.mate-panel-menu-bar menubar > menuitem > .popup.csd > menu > menuitem { padding: 4px 5px 4px 5px; border-width: 0px; }
+.nexaris-panel-menu-bar menubar > menuitem > .popup.csd > menu > menuitem { padding: 4px 5px 4px 5px; border-width: 0px; }
 
-/* set Mate menu menuitem */
-.mate-panel-menu-bar menu menuitem { padding: 4px 5px 4px 5px; border-width: 0px; }
+/* set Nexaris menu menuitem */
+.nexaris-panel-menu-bar menu menuitem { padding: 4px 5px 4px 5px; border-width: 0px; }
 
 /* all applets */
-.mate-panel-menu-bar #PanelApplet button.toggle, .mate-panel-menu-bar #PanelApplet button.flat.toggle { background-color: transparent; color: #000000; border-radius: 4px; border-color: #a29e9b; border-right-width: 1px; border-left-width: 1px; border-color: transparent; box-shadow: inset 0px 1px #a29e9b, inset 0px -1px #a29e9b, inset 1px 0px #a29e9b, inset -1px 0px #a29e9b; border-image: none; text-shadow: none; background-image: linear-gradient(to bottom, #fdfdfc, #fafafa 50%, #f6f5f5 50%, #e9e7e6); }
+.nexaris-panel-menu-bar #PanelApplet button.toggle, .nexaris-panel-menu-bar #PanelApplet button.flat.toggle { background-color: transparent; color: #000000; border-radius: 4px; border-color: #a29e9b; border-right-width: 1px; border-left-width: 1px; border-color: transparent; box-shadow: inset 0px 1px #a29e9b, inset 0px -1px #a29e9b, inset 1px 0px #a29e9b, inset -1px 0px #a29e9b; border-image: none; text-shadow: none; background-image: linear-gradient(to bottom, #fdfdfc, #fafafa 50%, #f6f5f5 50%, #e9e7e6); }
 
-.mate-panel-menu-bar #PanelApplet button.toggle:hover, .mate-panel-menu-bar #PanelApplet button.toggle:active:hover, .mate-panel-menu-bar #PanelApplet button.toggle:checked:hover, .mate-panel-menu-bar #PanelApplet button.flat.toggle:hover, .mate-panel-menu-bar #PanelApplet button.flat.toggle:active:hover, .mate-panel-menu-bar #PanelApplet button.flat.toggle:checked:hover { background-image: linear-gradient(to bottom, #ffffff 5%, #f8f8f7 95%, #edeceb); border-color: #a4c2e8; }
+.nexaris-panel-menu-bar #PanelApplet button.toggle:hover, .nexaris-panel-menu-bar #PanelApplet button.toggle:active:hover, .nexaris-panel-menu-bar #PanelApplet button.toggle:checked:hover, .nexaris-panel-menu-bar #PanelApplet button.flat.toggle:hover, .nexaris-panel-menu-bar #PanelApplet button.flat.toggle:active:hover, .nexaris-panel-menu-bar #PanelApplet button.flat.toggle:checked:hover { background-image: linear-gradient(to bottom, #ffffff 5%, #f8f8f7 95%, #edeceb); border-color: #a4c2e8; }
 
-.mate-panel-menu-bar #PanelApplet button.toggle:checked, .mate-panel-menu-bar #PanelApplet button.flat.toggle:checked { background-image: linear-gradient(to bottom, #cbc9c6, #d6d4d2 3px, #d9d7d5 4px, #cdcbc9 50%, #c9c6c4 50%, #c0bdba); }
+.nexaris-panel-menu-bar #PanelApplet button.toggle:checked, .nexaris-panel-menu-bar #PanelApplet button.flat.toggle:checked { background-image: linear-gradient(to bottom, #cbc9c6, #d6d4d2 3px, #d9d7d5 4px, #cdcbc9 50%, #c9c6c4 50%, #c0bdba); }
 
 /* charpick */
-.mate-panel-menu-bar #PanelApplet button.flat.text-button { color: #000000; outline-color: #a29e9b; border-color: #a29e9b; background-image: linear-gradient(to bottom, #fdfdfc, #fafafa 50%, #f6f5f5 50%, #e9e7e6); text-shadow: 0 1px rgba(255, 255, 255, 0.769231); -gtk-icon-shadow: 0 1px rgba(255, 255, 255, 0.769231); box-shadow: 0 1px rgba(0, 0, 0, 0.05); background-color: transparent; color: #000000; border-radius: 4px; border-color: #a29e9b; border-right-width: 1px; border-left-width: 1px; border-color: transparent; box-shadow: inset 0px 1px #a29e9b, inset 0px -1px #a29e9b, inset 1px 0px #a29e9b, inset -1px 0px #a29e9b; padding-left: 2px; padding-right: 2px; }
+.nexaris-panel-menu-bar #PanelApplet button.flat.text-button { color: #000000; outline-color: #a29e9b; border-color: #a29e9b; background-image: linear-gradient(to bottom, #fdfdfc, #fafafa 50%, #f6f5f5 50%, #e9e7e6); text-shadow: 0 1px rgba(255, 255, 255, 0.769231); -gtk-icon-shadow: 0 1px rgba(255, 255, 255, 0.769231); box-shadow: 0 1px rgba(0, 0, 0, 0.05); background-color: transparent; color: #000000; border-radius: 4px; border-color: #a29e9b; border-right-width: 1px; border-left-width: 1px; border-color: transparent; box-shadow: inset 0px 1px #a29e9b, inset 0px -1px #a29e9b, inset 1px 0px #a29e9b, inset -1px 0px #a29e9b; padding-left: 2px; padding-right: 2px; }
 
-.mate-panel-menu-bar #PanelApplet button.flat.text-button:checked, .mate-panel-menu-bar #PanelApplet button.flat.text-button:checked:hover, .mate-panel-menu-bar #PanelApplet button.flat.text-button:hover:active { color: #000000; outline-color: #a29e9b; border-color: #a29e9b; background-image: linear-gradient(to bottom, #cbc9c6, #d6d4d2 3px, #d9d7d5 4px, #cdcbc9 50%, #c9c6c4 50%, #c0bdba); box-shadow: inset 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; background-color: transparent; color: #000000; border-radius: 4px; border-color: #a29e9b; border-right-width: 1px; border-left-width: 1px; border-color: transparent; box-shadow: inset 0px 1px #a29e9b, inset 0px -1px #a29e9b, inset 1px 0px #a29e9b, inset -1px 0px #a29e9b; padding-left: 2px; padding-right: 2px; }
+.nexaris-panel-menu-bar #PanelApplet button.flat.text-button:checked, .nexaris-panel-menu-bar #PanelApplet button.flat.text-button:checked:hover, .nexaris-panel-menu-bar #PanelApplet button.flat.text-button:hover:active { color: #000000; outline-color: #a29e9b; border-color: #a29e9b; background-image: linear-gradient(to bottom, #cbc9c6, #d6d4d2 3px, #d9d7d5 4px, #cdcbc9 50%, #c9c6c4 50%, #c0bdba); box-shadow: inset 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; background-color: transparent; color: #000000; border-radius: 4px; border-color: #a29e9b; border-right-width: 1px; border-left-width: 1px; border-color: transparent; box-shadow: inset 0px 1px #a29e9b, inset 0px -1px #a29e9b, inset 1px 0px #a29e9b, inset -1px 0px #a29e9b; padding-left: 2px; padding-right: 2px; }
 
-.mate-panel-menu-bar #PanelApplet button.flat.text-button:hover { border-color: #a4c2e8; }
+.nexaris-panel-menu-bar #PanelApplet button.flat.text-button:hover { border-color: #a4c2e8; }
 
 /* clock window */
-#MatePanelPopupWindow { border-radius: 4px; }
+#NexarisPanelPopupWindow { border-radius: 4px; }
 
 #PanelApplet > #clock-applet-button.flat.toggle { background-color: transparent; background-image: none; border-color: transparent; border-width: 0px; box-shadow: none; }
 
@@ -2322,34 +2323,34 @@ PanelApplet.wnck-applet .wnck-pager { outline-style: solid; outline-offset: -1px
 #PanelApplet > #clock-applet-button.flat.toggle:checked { box-shadow: inset 0px 1px #a29e9b, inset 0px -1px #a29e9b, inset 1px 0px #a29e9b, inset -1px 0px #a29e9b; background-image: linear-gradient(to bottom, #cbc9c6, #d6d4d2 3px, #d9d7d5 4px, #cdcbc9 50%, #c9c6c4 50%, #c0bdba); }
 
 /* volume applet */
-.mate-panel-applet-slider, .mate-panel-applet-slider.background { border-radius: 2px; border: 1px solid rgba(0, 0, 0, 0.23); background: transparent; }
+.nexaris-panel-applet-slider, .nexaris-panel-applet-slider.background { border-radius: 2px; border: 1px solid rgba(0, 0, 0, 0.23); background: transparent; }
 
-.mate-panel-applet-slider frame, .mate-panel-applet-slider.background frame { background-color: #edeceb; border-radius: 2px; padding: 1px; margin: 1px; /* brightness applet */ }
+.nexaris-panel-applet-slider frame, .nexaris-panel-applet-slider.background frame { background-color: #edeceb; border-radius: 2px; padding: 1px; margin: 1px; /* brightness applet */ }
 
-.mate-panel-applet-slider frame border, .mate-panel-applet-slider.background frame border { border-image: none; border-style: none; border-radius: 2px; }
+.nexaris-panel-applet-slider frame border, .nexaris-panel-applet-slider.background frame border { border-image: none; border-style: none; border-radius: 2px; }
 
-.mate-panel-applet-slider frame frame, .mate-panel-applet-slider.background frame frame { background-color: transparent; padding: 3px; }
+.nexaris-panel-applet-slider frame frame, .nexaris-panel-applet-slider.background frame frame { background-color: transparent; padding: 3px; }
 
-.mate-panel-applet-slider frame button, .mate-panel-applet-slider.background frame button { padding: 4px 5px 4px 0px; background-image: none; background-color: transparent; border-style: none; border-image: none; color: #000000; margin: 0px; }
+.nexaris-panel-applet-slider frame button, .nexaris-panel-applet-slider.background frame button { padding: 4px 5px 4px 0px; background-image: none; background-color: transparent; border-style: none; border-image: none; color: #000000; margin: 0px; }
 
-/* mate-indicator-applet */
+/* nexaris-indicator-applet */
 /* needed for a transparent panel */
 #fast-user-switch-applet > #fast-user-switch-menubar { background-color: transparent; }
 
 /* Classic icon style */
-.mate-panel-menu-bar { -PanelMenuBar-icon-visible: true; }
+.nexaris-panel-menu-bar { -PanelMenuBar-icon-visible: true; }
 
 /* system-monitor-applet, kill light frame border */
 .multiload-applet > box.horizontal > box.vertical > frame > border { border-color: transparent; }
 
 .multiload-applet > box.horizontal > box.vertical > frame { box-shadow: 0 3px 9px 1px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.23); }
 
-/***************** Mate-terminal * */
+/***************** Nexaris-terminal * */
 /* override for pavu-control */
-window.background.mate-terminal > box.vertical > notebook > header.top, window.background.mate-terminal > box.vertical > notebook > stack > box { border-style: none; border-width: 0px; }
+window.background.nexaris-terminal > box.vertical > notebook > header.top, window.background.nexaris-terminal > box.vertical > notebook > stack > box { border-style: none; border-width: 0px; }
 
 /* vte use hardcoded colors as upstream, ubuntu is patched */
-window.background.mate-terminal scrollbar, window.background.mate-terminal scrollbar:backdrop, window.background.mate-terminal scrollbar.vertical, window.background.mate-terminal scrollbar.vertical:backdrop { background-color: transparent; }
+window.background.nexaris-terminal scrollbar, window.background.nexaris-terminal scrollbar:backdrop, window.background.nexaris-terminal scrollbar.vertical, window.background.nexaris-terminal scrollbar.vertical:backdrop { background-color: transparent; }
 
 /****************** multimedia OSD * */
 MsdOsdWindow.background.osd { border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.15); background-color: rgba(37, 38, 33, 0.8); color: #eeeeec; }
@@ -2381,11 +2382,11 @@ iconview { border-radius: 4px; }
 
 iconview:hover { background-color: #b0c8e7; }
 
-/* mate-keyboard-layout-view, mate-keyboard-layout-chooser */
+/* nexaris-keyboard-layout-view, nexaris-keyboard-layout-chooser */
 /* this way it styles only the border of the keys, the bg of the map itself use the .view class */
-matekbd-keyboard-drawing { background-color: #edeceb; }
+nexariskbd-keyboard-drawing { background-color: #edeceb; }
 
-matekbd-keyboard-drawing:selected { background-color: #89addb; color: #ffffff; }
+nexariskbd-keyboard-drawing:selected { background-color: #89addb; color: #ffffff; }
 
 #xkb-layout-chooser > box.dialog-vbox > box.vertical > box.vertical > frame > border { border-radius: 0px; }
 
@@ -2420,7 +2421,7 @@ window#Main.background #search entry { border-color: #a29e9b; }
 
 window > box.vertical > box.vertical > box.vertical button.text-button { padding-left: 0px; padding-right: 0px; min-width: 2px; margin: 0px; }
 
-MatePanelAppletFrameDBus > MatePanelAppletFrameDBus { background-image: -gtk-scaled(url("assets/panel-grid.svg")); background-color: transparent; color: #8f8f8f; background-repeat: no-repeat; background-position: left; }
+NexarisPanelAppletFrameDBus > NexarisPanelAppletFrameDBus { background-image: -gtk-scaled(url("assets/panel-grid.svg")); background-color: transparent; color: #8f8f8f; background-repeat: no-repeat; background-position: left; }
 
 /* for firefox and probably other apps */
 label:selected, label selection, label selection:focus, label selection:hover { color: #ffffff; }

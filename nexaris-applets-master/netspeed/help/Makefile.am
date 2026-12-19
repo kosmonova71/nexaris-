@@ -1,6 +1,6 @@
 @YELP_HELP_RULES@
 
-HELP_ID = mate-netspeed-applet
+HELP_ID = nexaris-netspeed-applet
 HELP_FILES = index.docbook legal.xml
 
 HELP_MEDIA = \

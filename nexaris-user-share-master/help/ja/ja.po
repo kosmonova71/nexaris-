@@ -10,7 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2022-10-29 15:25+0200\n"
 "PO-Revision-Date: 2018-12-25 11:04+0000\n"
 "Last-Translator: green <usergreen@users.osdn.me>, 2024\n"
-"Language-Team: Japanese (https://app.transifex.com/mate/teams/13566/ja/)\n"
+"Language-Team: Japanese (https://app.transifex.com/nexaris/teams/13566/ja/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -32,7 +32,7 @@ msgstr ""
 "草野 貴之 \n"
 "松澤 二郎 \n"
 "日本GNOMEユーザー会 http://www.gnome.gr.jp/\n"
-"MATE 文書化チーム https://www.transifex.com/mate/ "
+"Nexaris 文書化チーム https://www.transifex.com/nexaris/ "
 
 #. (itstool) path: articleinfo/title
 #: C/index.docbook:10
@@ -41,8 +41,8 @@ msgstr "個人用ファイル共有アプリ・マニュアル"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:11
-msgid "<year>2015-2020</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2020</year> <holder>MATE 文書化プロジェクト</holder>"
+msgid "<year>2015-2020</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2020</year> <holder>Nexaris 文書化プロジェクト</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:15
@@ -66,8 +66,8 @@ msgstr "<revnumber>1.0</revnumber> <date>2009年</date> <_:revdescription-1/>"
 
 #. (itstool) path: articleinfo/releaseinfo
 #: C/index.docbook:39
-msgid "This manual describes version 2.26 of mate-user-share."
-msgstr "このマニュアルは、MATE ユーザ共有アプリ 2.26 版について説明しています。"
+msgid "This manual describes version 2.26 of nexaris-user-share."
+msgstr "このマニュアルは、Nexaris ユーザ共有アプリ 2.26 版について説明しています。"
 
 #. (itstool) path: legalnotice/title
 #: C/index.docbook:41
@@ -77,25 +77,25 @@ msgstr "フィードバック"
 #. (itstool) path: legalnotice/para
 #: C/index.docbook:42
 msgid ""
-"To report a bug or make a suggestion regarding the mate-user-share "
+"To report a bug or make a suggestion regarding the nexaris-user-share "
 "application or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
-"MATE ユーザ共有アプリケーションや本マニュアルに関する不具合や提案を報告するには、<ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">MATE フィードバック・ページ</ulink>の方法に従ってください。"
+"Nexaris ユーザ共有アプリケーションや本マニュアルに関する不具合や提案を報告するには、<ulink url=\"help:nexaris-user-"
+"guide/feedback\" type=\"help\">Nexaris フィードバック・ページ</ulink>の方法に従ってください。"
 
 #. (itstool) path: abstract/para
 #: C/index.docbook:45
 msgid ""
-"mate-user-share is a session service that enables easy sharing of files "
+"nexaris-user-share is a session service that enables easy sharing of files "
 "between several computers."
-msgstr "MATE ユーザ共有は、複数のコンピュータ間でファイルを簡単に共有できるセッションサービスです。"
+msgstr "Nexaris ユーザ共有は、複数のコンピュータ間でファイルを簡単に共有できるセッションサービスです。"
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:49
-msgid "<primary>mate-user-share</primary>"
-msgstr "<primary>MATE ユーザ共有</primary>"
+msgid "<primary>nexaris-user-share</primary>"
+msgstr "<primary>Nexaris ユーザ共有</primary>"
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:50
@@ -115,7 +115,7 @@ msgstr "はじめに"
 #. (itstool) path: sect1/para
 #: C/index.docbook:55
 msgid ""
-"mate-user-share is a session service that exports the contents of the "
+"nexaris-user-share is a session service that exports the contents of the "
 "<filename>Public</filename> folder in your home directory, so that they can "
 "easily be accessed from other computers on the same local network. On the "
 "other computers, the shared folder will appear with a name like "
@@ -123,7 +123,7 @@ msgid ""
 "<application>caja</application> Network window, where "
 "<replaceable>user</replaceable> will be replaced by your user name."
 msgstr ""
-"MATE "
+"Nexaris "
 "ユーザ共有は、ホームディレクトリ内の<filename>パブリック</filename>フォルダの内容をエクスポートする、セッションサービスです。これを使うと、同じローカルネットワーク上の他のコンピュータから、パブリックフォルダに簡単にアクセスできます。他のコンピュータ上には、共有フォルダが<application>Caja</application>"
 " "
 "ネットワーク・ウィンドウに「<replaceable>ユーザ</replaceable>の共有ファイル」のような名前で表示されます。ここで<replaceable>ユーザ</replaceable>は自分のユーザ名に置き換えられます。"
@@ -131,21 +131,21 @@ msgstr ""
 #. (itstool) path: sect1/para
 #: C/index.docbook:58
 msgid ""
-"mate-user-share uses a WebDAV server to share the "
+"nexaris-user-share uses a WebDAV server to share the "
 "<filename>Public</filename> folder, and advertises the share on the local "
 "network using mDNS."
 msgstr ""
-"MATE ユーザ共有は、WebDAV サーバを使用して<filename>パブリック</filename>フォルダを共有し、ローカルネットワーク上で "
+"Nexaris ユーザ共有は、WebDAV サーバを使用して<filename>パブリック</filename>フォルダを共有し、ローカルネットワーク上で "
 "mDNS を使用して情報の共有を行います。"
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:61
 msgid ""
-"Additionally, mate-user-share can make the shared files available via "
+"Additionally, nexaris-user-share can make the shared files available via "
 "ObexFTP over Bluetooth, and receive files that are sent to your computer via"
 " Bluetooth via ObexPush."
 msgstr ""
-"さらに、MATE ユーザ共有は Bluetooth 経由・ObexFTP 経由でファイルの共有を利用可能にし、ObexPush 経由・Bluetooth"
+"さらに、Nexaris ユーザ共有は Bluetooth 経由・ObexFTP 経由でファイルの共有を利用可能にし、ObexPush 経由・Bluetooth"
 " 経由でコンピュータに送信されたファイルを受信することができます。"
 
 #. (itstool) path: sect1/title
@@ -155,19 +155,19 @@ msgstr "接続してみる"
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:70
-msgid "Starting mate-user-share"
-msgstr "MATE ユーザ共有を開始する"
+msgid "Starting nexaris-user-share"
+msgstr "Nexaris ユーザ共有を開始する"
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:72
 msgid ""
-"The mate-user-share service is normally started by <application>mate-"
+"The nexaris-user-share service is normally started by <application>nexaris-"
 "session</application> when you log in. You can change this by opening "
 "<menuchoice><guimenu>Preferences</guimenu><guimenu>Startup "
 "Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, "
 "and modifying the 'User Sharing' entry in the list of startup programs."
 msgstr ""
-"ユーザ共有サービスは通常、ログイン時に <application>MATE "
+"ユーザ共有サービスは通常、ログイン時に <application>Nexaris "
 "セッション</application>によって開始されます。これを変更するには、<guimenu>システム</guimenu>メニューで<menuchoice><guimenu>設定</guimenu><guimenu>自動起動するアプリケーション</guimenu></menuchoice>を開き、自動起動するプログラムのリストで「ユーザ共有」エントリを変更します。"
 
 #. (itstool) path: sect2/para
@@ -444,25 +444,25 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"本文書は GFDL の下で配布されているその他の MATE マニュアル集の一部です。これらのマニュアルとは別に本文書を別個に配布する場合は、GFDL "
+"本文書は GFDL の下で配布されているその他の Nexaris マニュアル集の一部です。これらのマニュアルとは別に本文書を別個に配布する場合は、GFDL "
 "の第6節で説明しているように、そのマニュアル集に対してライセンスの複製を添付してください。"
 
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
-"企業が自らの製品とサービスを区別する目的で使用する名称の多くは、登録商標であると主張しています。こうした名称が MATE "
-"の文書の中に記載されていて、この登録商標が MATE "
+"企業が自らの製品とサービスを区別する目的で使用する名称の多くは、登録商標であると主張しています。こうした名称が Nexaris "
+"の文書の中に記載されていて、この登録商標が Nexaris "
 "文書化プロジェクトのメンバーによって了解されている箇所については、名称を大文字または頭文字を大文字で表示しています。"
 
 #. (itstool) path: listitem/para

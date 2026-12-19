@@ -24,7 +24,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MATEWEATHER_I_KNOW_THIS_IS_UNSTABLE
+#define NexarisWEATHER_I_KNOW_THIS_IS_UNSTABLE
 #include "weather.h"
 #include "weather-priv.h"
 
@@ -114,7 +114,7 @@ met_reprocess (char *x, int len)
 
 /*
  * Parse the metoffice forecast info.
- * For mate 3.0 we want to just embed an HTML matecomponent component and
+ * For nexaris 3.0 we want to just embed an HTML nexarismcomponent component and
  * be done with this ;)
  */
 

@@ -9,7 +9,7 @@ msgstr ""
 "POT-Creation-Date: 2022-10-29 15:25+0200\n"
 "PO-Revision-Date: 2018-12-25 11:04+0000\n"
 "Last-Translator: abuyop <abuyop@gmail.com>, 2020\n"
-"Language-Team: Malay (https://app.transifex.com/mate/teams/13566/ms/)\n"
+"Language-Team: Malay (https://app.transifex.com/nexaris/teams/13566/ms/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -28,8 +28,8 @@ msgstr "Panduan Perkongsian Fail Peribadi"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:11
-msgid "<year>2015-2020</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2020</year> <holder>Pojek Dokumentasi MATE</holder>"
+msgid "<year>2015-2020</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2020</year> <holder>Pojek Dokumentasi Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:15
@@ -53,8 +53,8 @@ msgstr "<revnumber>1.0</revnumber> <date>2009</date> <_:revdescription-1/>"
 
 #. (itstool) path: articleinfo/releaseinfo
 #: C/index.docbook:39
-msgid "This manual describes version 2.26 of mate-user-share."
-msgstr "Panduan ini menerangkan versi 2.26 bagi mate-user-share."
+msgid "This manual describes version 2.26 of nexaris-user-share."
+msgstr "Panduan ini menerangkan versi 2.26 bagi nexaris-user-share."
 
 #. (itstool) path: legalnotice/title
 #: C/index.docbook:41
@@ -64,28 +64,28 @@ msgstr "Maklumbalas"
 #. (itstool) path: legalnotice/para
 #: C/index.docbook:42
 msgid ""
-"To report a bug or make a suggestion regarding the mate-user-share "
+"To report a bug or make a suggestion regarding the nexaris-user-share "
 "application or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
-"Untuk melaporkan pepijat atau membuat saranan berkenaan aplikasi mate-user-"
-"share atau panduan ini, ikuti arahan di dalam <ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">Halaman Maklumbalas MATE</ulink>."
+"Untuk melaporkan pepijat atau membuat saranan berkenaan aplikasi nexaris-user-"
+"share atau panduan ini, ikuti arahan di dalam <ulink url=\"help:nexaris-user-"
+"guide/feedback\" type=\"help\">Halaman Maklumbalas Nexaris</ulink>."
 
 #. (itstool) path: abstract/para
 #: C/index.docbook:45
 msgid ""
-"mate-user-share is a session service that enables easy sharing of files "
+"nexaris-user-share is a session service that enables easy sharing of files "
 "between several computers."
 msgstr ""
-"mate-user-share ialah sebuah perkhidmatan sesi yang membolehkan perkongsian "
+"nexaris-user-share ialah sebuah perkhidmatan sesi yang membolehkan perkongsian "
 "mudah fail-fail antara beberapa komputer."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:49
-msgid "<primary>mate-user-share</primary>"
-msgstr "<primary>mate-user-share</primary>"
+msgid "<primary>nexaris-user-share</primary>"
+msgstr "<primary>nexaris-user-share</primary>"
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:50
@@ -105,7 +105,7 @@ msgstr "Pengenalan"
 #. (itstool) path: sect1/para
 #: C/index.docbook:55
 msgid ""
-"mate-user-share is a session service that exports the contents of the "
+"nexaris-user-share is a session service that exports the contents of the "
 "<filename>Public</filename> folder in your home directory, so that they can "
 "easily be accessed from other computers on the same local network. On the "
 "other computers, the shared folder will appear with a name like "
@@ -113,7 +113,7 @@ msgid ""
 "<application>caja</application> Network window, where "
 "<replaceable>user</replaceable> will be replaced by your user name."
 msgstr ""
-"mate-user-share ialah satu perkhidmatan sesi yang mengeksport kandungan "
+"nexaris-user-share ialah satu perkhidmatan sesi yang mengeksport kandungan "
 "folder <filename>Awam</filename> di dalam direktori rumah anda, supaya ia "
 "boleh dicapai daripada komputer lain tetapi dalam rangkaian setempat yang "
 "sama. Pada komputer lain, folder dikongsi akan muncul dengan nama seperti "
@@ -125,22 +125,22 @@ msgstr ""
 #. (itstool) path: sect1/para
 #: C/index.docbook:58
 msgid ""
-"mate-user-share uses a WebDAV server to share the "
+"nexaris-user-share uses a WebDAV server to share the "
 "<filename>Public</filename> folder, and advertises the share on the local "
 "network using mDNS."
 msgstr ""
-"mate-user-share menggunakan pelayan WebDAV untuk berkongsi folder "
+"nexaris-user-share menggunakan pelayan WebDAV untuk berkongsi folder "
 "<filename>Awam</filename>, dan iklankan perkongsian dalam rangkaian setempat"
 " menggunakan mDNS."
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:61
 msgid ""
-"Additionally, mate-user-share can make the shared files available via "
+"Additionally, nexaris-user-share can make the shared files available via "
 "ObexFTP over Bluetooth, and receive files that are sent to your computer via"
 " Bluetooth via ObexPush."
 msgstr ""
-"Selain itu, mate-user-share boleh jadikan fail dikongsi tersedia dengan "
+"Selain itu, nexaris-user-share boleh jadikan fail dikongsi tersedia dengan "
 "ObexFTP melalui Bluetooth, dan terima fail yang dihantar ke dalam komputer "
 "anda dengan Bluetooth melalui ObexPush."
 
@@ -151,19 +151,19 @@ msgstr "Membiasakan diri"
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:70
-msgid "Starting mate-user-share"
-msgstr "Memulakan mate-user-share"
+msgid "Starting nexaris-user-share"
+msgstr "Memulakan nexaris-user-share"
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:72
 msgid ""
-"The mate-user-share service is normally started by <application>mate-"
+"The nexaris-user-share service is normally started by <application>nexaris-"
 "session</application> when you log in. You can change this by opening "
 "<menuchoice><guimenu>Preferences</guimenu><guimenu>Startup "
 "Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, "
 "and modifying the 'User Sharing' entry in the list of startup programs."
 msgstr ""
-"Perkhidmatan mate-user-share biasanya bermula dengan <application>mate-"
+"Perkhidmatan nexaris-user-share biasanya bermula dengan <application>nexaris-"
 "session</application> ketika anda mendaftar masuk. Anda boleh mengubahnya "
 "dengan membuka <menuchoice><guimenu>Keutamaan</guimenu><guimenu>Aplikasi "
 "Permulaan</guimenu></menuchoice> di dalam menu <guimenu>Sistem</guimenu>, "
@@ -483,12 +483,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Panduan ini adalah sebahagian dari koleksi panduan MATE yang diedar bawah "
+"Panduan ini adalah sebahagian dari koleksi panduan Nexaris yang diedar bawah "
 "GFDL. Jika anda mahu edar panduan ini secara berasingan dari koleksi "
 "asalnya, anda boleh membuat sedemikian dengan menambah satu salinan lesen ke"
 " dalam panduan sepertimana yang dijelaskan dalam seksyen 6 lesen tersebut."
@@ -497,14 +497,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Kebanyakan nama digunakan oleh syarikat untuk membezakan produk dan "
 "perkhidmatan mereka dituntut sebagai tanda dagangan. Jika nama tersebut ada "
-"di dalam dokumentasi MATE, dan ahli-ahli Projek Dokumentasi MATE sedar akan "
+"di dalam dokumentasi Nexaris, dan ahli-ahli Projek Dokumentasi Nexaris sedar akan "
 "tanda dagangan tersebut, kerana nama-nama tersebut telah di huruf besarkan "
 "atau huruf awalnya telah dihuruf besarkan."
 

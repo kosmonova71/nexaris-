@@ -58,6 +58,7 @@ struct _CajaConnectServerDialogPrivate
     GtkWidget *info_bar_content;
 
     GtkWidget *type_combo;
+    GArray *type_method_indices;
     GtkWidget *server_entry;
     GtkWidget *share_entry;
     GtkWidget *folder_entry;
@@ -91,12 +92,6 @@ static void iconized_entry_changed_cb (GtkEditable *entry,
 enum
 {
     RESPONSE_CONNECT
-};
-
-enum {
-    COL_TYPE_COMBO_INDEX = 0,
-    COL_TYPE_COMBO_DESCRIPTION,
-    COL_TYPE_COMBO_NUM
 };
 
 struct MethodInfo
@@ -183,13 +178,13 @@ connect_dialog_set_connecting (CajaConnectServerDialog *dialog)
 	gint width, height;
 
 	connect_dialog_restore_info_bar (dialog, GTK_MESSAGE_INFO);
-	gtk_widget_show (dialog->details->info_bar);
+	gtk_widget_set_visible (dialog->details->info_bar, TRUE);
 
 	content_area = gtk_info_bar_get_content_area (GTK_INFO_BAR (dialog->details->info_bar));
 
 	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
 	gtk_container_add (GTK_CONTAINER (content_area), hbox);
-	gtk_widget_show (hbox);
+	gtk_widget_set_visible (hbox, TRUE);
 
 	dialog->details->info_bar_content = hbox;
 
@@ -198,11 +193,11 @@ connect_dialog_set_connecting (CajaConnectServerDialog *dialog)
 	gtk_widget_set_size_request (widget, width, height);
 	gtk_spinner_start (GTK_SPINNER (widget));
 	gtk_box_pack_start (GTK_BOX (hbox), widget, FALSE, FALSE, 6);
-	gtk_widget_show (widget);
+	gtk_widget_set_visible (widget, TRUE);
 
 	widget = gtk_label_new (_("Connecting..."));
 	gtk_box_pack_start (GTK_BOX (hbox), widget, FALSE, FALSE, 6);
-	gtk_widget_show (widget);
+	gtk_widget_set_visible (widget, TRUE);
 
 	gtk_widget_set_sensitive (dialog->details->connect_button, FALSE);
 }
@@ -218,21 +213,21 @@ connect_dialog_gvfs_error (CajaConnectServerDialog *dialog)
 
 	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
 	gtk_container_add (GTK_CONTAINER (content_area), hbox);
-	gtk_widget_show (hbox);
+	gtk_widget_set_visible (hbox, TRUE);
 
 	image = gtk_image_new_from_icon_name ("dialog-error");
 	gtk_box_pack_start (GTK_BOX (hbox), image, FALSE, FALSE, 6);
-	gtk_widget_show (image);
+	gtk_widget_set_visible (image, TRUE);
 
 	label = gtk_label_new (_("Can't load the supported server method list.\n"
 				 "Please check your GVfs installation."));
 	gtk_box_pack_start (GTK_BOX (hbox), label, FALSE, FALSE, 6);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	gtk_widget_set_sensitive (dialog->details->connect_button, FALSE);
 	gtk_widget_set_sensitive (dialog->details->primary_grid, FALSE);
 
-	gtk_widget_show (dialog->details->info_bar);
+	gtk_widget_set_visible (dialog->details->info_bar, TRUE);
 }
 
 static void
@@ -326,18 +321,18 @@ connect_dialog_set_info_bar_error (CajaConnectServerDialog *dialog,
 	}
 
 	gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
-	gtk_widget_show (dialog->details->info_bar);
+	gtk_widget_set_visible (dialog->details->info_bar, TRUE);
 
 	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
 	gtk_box_pack_start (GTK_BOX (content_area), hbox, FALSE, FALSE, 6);
-	gtk_widget_show (hbox);
+	gtk_widget_set_visible (hbox, TRUE);
 
 	icon = gtk_image_new_from_icon_name ("dialog-warning");
 	gtk_box_pack_start (GTK_BOX (hbox), icon, FALSE, FALSE, 6);
-	gtk_widget_show (icon);
+	gtk_widget_set_visible (icon, TRUE);
 
 	gtk_box_pack_start (GTK_BOX (hbox), label, FALSE, FALSE, 6);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	if (entry != NULL) {
 		iconize_entry (dialog, entry);
@@ -404,15 +399,15 @@ connect_dialog_request_additional_details (CajaConnectServerDialog *self,
 
 	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
 	gtk_box_pack_start (GTK_BOX (content_area), hbox, FALSE, FALSE, 6);
-	gtk_widget_show (hbox);
+	gtk_widget_set_visible (hbox, TRUE);
 
 	icon = gtk_image_new_from_icon_name ("dialog-warning");
 	gtk_box_pack_start (GTK_BOX (hbox), icon, FALSE, FALSE, 6);
-	gtk_widget_show (icon);
+	gtk_widget_set_visible (icon, TRUE);
 
 	label = gtk_label_new (_("Please verify your user details."));
 	gtk_box_pack_start (GTK_BOX (hbox), label, FALSE, FALSE, 6);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	if (flags & G_ASK_PASSWORD_NEED_PASSWORD) {
 		iconize_entry (self, self->details->password_entry);
@@ -528,15 +523,15 @@ connect_dialog_connect_to_server (CajaConnectServerDialog *dialog)
     struct MethodInfo *meth;
     GFile *location;
     int index;
-    GtkTreeIter iter;
+    guint selected;
     char *user, *initial_path, *server, *folder, *domain, *port_str;
     char *t, *join, *uri;
     double port;
 
     /* Get our method info */
-    gtk_combo_box_get_active_iter (GTK_COMBO_BOX (dialog->details->type_combo), &iter);
-    gtk_tree_model_get (gtk_combo_box_get_model (GTK_COMBO_BOX (dialog->details->type_combo)),
-                        &iter, 0, &index, -1);
+    selected = gtk_drop_down_get_selected (GTK_DROP_DOWN (dialog->details->type_combo));
+    g_assert (selected != GTK_INVALID_LIST_POSITION && selected < dialog->details->type_method_indices->len);
+    index = g_array_index (dialog->details->type_method_indices, gint, selected);
     g_assert (index >= 0 && ((gsize) index) < G_N_ELEMENTS (methods));
     meth = &(methods[index]);
 
@@ -715,7 +710,7 @@ connect_dialog_response_cb (CajaConnectServerDialog *dialog,
     case GTK_RESPONSE_HELP :
         error = NULL;
         gtk_show_uri_on_window (GTK_WINDOW (dialog),
-                                "help:mate-user-guide/caja-server-connect",
+                                "help:nexaris-user-guide/caja-server-connect",
                                 gtk_get_current_event_time (), &error);
         if (error)
         {
@@ -733,7 +728,7 @@ static void
 connect_dialog_cleanup (CajaConnectServerDialog *dialog)
 {
 	/* hide the infobar */
-	gtk_widget_hide (dialog->details->info_bar);
+	gtk_widget_set_visible (dialog->details->info_bar, FALSE);
 
 	/* set the connect button label back to 'Connect' */
 	gtk_button_set_label (GTK_BUTTON (dialog->details->connect_button),
@@ -766,13 +761,14 @@ connect_dialog_setup_for_type (CajaConnectServerDialog *dialog)
 {
     struct MethodInfo *meth;
     int index;
-    GtkTreeIter iter;
+    guint selected;
 
 	connect_dialog_cleanup (dialog);
 
 	/* get our method info */
-	if (!gtk_combo_box_get_active_iter (GTK_COMBO_BOX (dialog->details->type_combo),
-					    &iter)) {
+	selected = gtk_drop_down_get_selected (GTK_DROP_DOWN (dialog->details->type_combo));
+	if (selected == GTK_INVALID_LIST_POSITION ||
+	    selected >= dialog->details->type_method_indices->len) {
 		/* there are no entries in the combo, something is wrong
 		 * with our GVfs installation.
 		 */
@@ -781,8 +777,7 @@ connect_dialog_setup_for_type (CajaConnectServerDialog *dialog)
 		return;
 	}
 
-    gtk_tree_model_get (gtk_combo_box_get_model (GTK_COMBO_BOX (dialog->details->type_combo)),
-                        &iter, 0, &index, -1);
+    index = g_array_index (dialog->details->type_method_indices, gint, selected);
     g_assert (index >= 0 && ((gsize) index) < G_N_ELEMENTS (methods));
     meth = &(methods[index]);
 
@@ -843,16 +838,24 @@ bind_visibility (CajaConnectServerDialog *dialog,
 }
 
 static void
+connect_dialog_type_changed_cb (GtkDropDown *dropdown,
+				GParamSpec *pspec,
+				CajaConnectServerDialog *dialog)
+{
+	connect_dialog_setup_for_type (dialog);
+}
+
+static void
 caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
 {
     GtkWidget *label;
     GtkWidget *content_area;
     GtkWidget *combo, *grid;
     GtkWidget *vbox, *hbox, *connect_button, *checkbox;
-    GtkListStore *store;
-    GtkCellRenderer *renderer;
+    GtkStringList *type_list;
     gchar *str;
     gsize i;
+    guint type_count;
 
     dialog->details = caja_connect_server_dialog_get_instance_private (dialog);
 
@@ -878,7 +881,7 @@ caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
     g_free (str);
     gtk_label_set_xalign (GTK_LABEL (label), 0);
     gtk_box_pack_start (GTK_BOX (content_area), label, FALSE, FALSE, 6);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     grid = gtk_grid_new ();
     gtk_orientable_set_orientation (GTK_ORIENTABLE (grid), GTK_ORIENTATION_VERTICAL);
@@ -887,7 +890,7 @@ caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
     gtk_widget_set_halign (grid, GTK_ALIGN_START);
     gtk_widget_set_valign (grid, GTK_ALIGN_START);
     gtk_widget_set_margin_start (grid, 12);
-    gtk_widget_show (grid);
+    gtk_widget_set_visible (grid, TRUE);
     gtk_box_pack_start (GTK_BOX (content_area), grid, TRUE, TRUE, 0);
 
     dialog->details->primary_grid = grid;
@@ -896,10 +899,10 @@ caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
     label = gtk_label_new_with_mnemonic (_("_Server:"));
     gtk_label_set_xalign (GTK_LABEL (label), 0);
     gtk_container_add (GTK_CONTAINER (grid), label);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_widget_show (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
     gtk_grid_attach_next_to (GTK_GRID (grid), hbox, label,
                              GTK_POS_RIGHT,
                              1, 1);
@@ -908,13 +911,13 @@ caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
     gtk_entry_set_activates_default (GTK_ENTRY (dialog->details->server_entry), TRUE);
     gtk_box_pack_start (GTK_BOX (hbox), dialog->details->server_entry, FALSE, FALSE, 0);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), dialog->details->server_entry);
-    gtk_widget_show (dialog->details->server_entry);
+    gtk_widget_set_visible (dialog->details->server_entry, TRUE);
 
     /* port */
     label = gtk_label_new_with_mnemonic (_("_Port:"));
     gtk_label_set_xalign (GTK_LABEL (label), 0);
     gtk_box_pack_start (GTK_BOX (hbox), label, FALSE, FALSE, 0);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     dialog->details->port_spinbutton =
     	gtk_spin_button_new_with_range (0.0, 65535.0, 1.0);
@@ -926,31 +929,26 @@ caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
     gtk_box_pack_start (GTK_BOX (hbox), dialog->details->port_spinbutton,
     		    FALSE, FALSE, 0);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), dialog->details->port_spinbutton);
-    gtk_widget_show (dialog->details->port_spinbutton);
+    gtk_widget_set_visible (dialog->details->port_spinbutton, TRUE);
 
     /* second row: type combobox */
     label = gtk_label_new (_("Type:"));
     gtk_label_set_xalign (GTK_LABEL (label), 0);
     gtk_container_add (GTK_CONTAINER (grid), label);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
-    dialog->details->type_combo = combo = gtk_combo_box_new ();
+    dialog->details->type_combo = combo = gtk_drop_down_new (NULL, NULL);
+    dialog->details->type_method_indices = g_array_new (FALSE, FALSE, sizeof (gint));
 
-    /* each row contains: method index, textual description */
-    store = gtk_list_store_new (COL_TYPE_COMBO_NUM,
-                                G_TYPE_INT,      /* COL_TYPE_COMBO_INDEX */
-                                G_TYPE_STRING);  /* COL_TYPE_COMBO_DESCRIPTION */
-    gtk_combo_box_set_model (GTK_COMBO_BOX (combo), GTK_TREE_MODEL (store));
-    g_object_unref (store);
+    /* each entry contains: textual description; the parallel
+     * type_method_indices array holds the methods[] index */
+    type_list = gtk_string_list_new (NULL);
+    gtk_drop_down_set_model (GTK_DROP_DOWN (combo), G_LIST_MODEL (type_list));
+    g_object_unref (type_list);
 
-    renderer = gtk_cell_renderer_text_new ();
-    gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (combo), renderer, TRUE);
-    gtk_cell_layout_add_attribute (GTK_CELL_LAYOUT (combo), renderer, "text",
-                                   COL_TYPE_COMBO_DESCRIPTION);
-
+    type_count = 0;
     for (i = 0; i < G_N_ELEMENTS (methods); i++)
     {
-        GtkTreeIter iter;
         const gchar * const *supported;
 
 		/* skip methods that don't have corresponding gvfs uri schemes */
@@ -977,31 +975,32 @@ caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
             }
         }
 
-        gtk_list_store_append (store, &iter);
-        gtk_list_store_set (store, &iter,
-                            COL_TYPE_COMBO_INDEX, (int) i,
-                            COL_TYPE_COMBO_DESCRIPTION, get_method_description (&(methods[i])),
-                            -1);
+        gtk_string_list_append (type_list, get_method_description (&(methods[i])));
+        {
+            gint method_index = (gint) i;
+            g_array_append_val (dialog->details->type_method_indices, method_index);
+        }
 
         if (methods[i].flags & DEFAULT_METHOD)
         {
-            gtk_combo_box_set_active_iter (GTK_COMBO_BOX (combo), &iter);
+            gtk_drop_down_set_selected (GTK_DROP_DOWN (combo), type_count);
         }
+        type_count++;
     }
 
-    if (gtk_combo_box_get_active (GTK_COMBO_BOX (combo)) < 0)
+    if (gtk_drop_down_get_selected (GTK_DROP_DOWN (combo)) == GTK_INVALID_LIST_POSITION && type_count > 0)
     {
         /* default method not available, use any other */
-        gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 0);
+        gtk_drop_down_set_selected (GTK_DROP_DOWN (combo), 0);
     }
 
-    gtk_widget_show (combo);
+    gtk_widget_set_visible (combo, TRUE);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), combo);
     gtk_grid_attach_next_to (GTK_GRID (grid), combo, label,
                              GTK_POS_RIGHT, 1, 1);
-    g_signal_connect_swapped (combo, "changed",
-				  G_CALLBACK (connect_dialog_setup_for_type),
-    			  dialog);
+    g_signal_connect (combo, "notify::selected",
+			  G_CALLBACK (connect_dialog_type_changed_cb),
+			  dialog);
 
     /* third row: share entry */
     label = gtk_label_new (_("Share:"));
@@ -1019,13 +1018,13 @@ caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
     label = gtk_label_new (_("Folder:"));
     gtk_label_set_xalign (GTK_LABEL (label), 0);
     gtk_container_add (GTK_CONTAINER (grid), label);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
     dialog->details->folder_entry = gtk_entry_new ();
     gtk_entry_set_text (GTK_ENTRY (dialog->details->folder_entry), "/");
     gtk_entry_set_activates_default (GTK_ENTRY (dialog->details->folder_entry), TRUE);
     gtk_grid_attach_next_to (GTK_GRID (grid), dialog->details->folder_entry, label,
                              GTK_POS_RIGHT, 1, 1);
-    gtk_widget_show (dialog->details->folder_entry);
+    gtk_widget_set_visible (dialog->details->folder_entry, TRUE);
 
     /* user details label */
     label = gtk_label_new (NULL);
@@ -1042,7 +1041,7 @@ caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
     gtk_widget_set_halign (grid, GTK_ALIGN_START);
     gtk_widget_set_valign (grid, GTK_ALIGN_START);
     gtk_widget_set_margin_start (grid, 12);
-    gtk_widget_show (grid);
+    gtk_widget_set_visible (grid, TRUE);
     gtk_box_pack_start (GTK_BOX (content_area), grid, TRUE, TRUE, 0);
 
     bind_visibility (dialog, grid, label);
@@ -1099,7 +1098,7 @@ caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
 
     dialog->details->bookmark_checkbox = gtk_check_button_new_with_mnemonic (_("Add _bookmark"));
     gtk_box_pack_start (GTK_BOX (vbox), dialog->details->bookmark_checkbox, TRUE, TRUE, 0);
-    gtk_widget_show (dialog->details->bookmark_checkbox);
+    gtk_widget_set_visible (dialog->details->bookmark_checkbox, TRUE);
 
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
     gtk_box_pack_start (GTK_BOX (vbox), hbox, TRUE, TRUE, 0);
@@ -1110,7 +1109,7 @@ caja_connect_server_dialog_init (CajaConnectServerDialog *dialog)
     dialog->details->name_entry = gtk_entry_new ();
     gtk_box_pack_start (GTK_BOX (hbox), dialog->details->name_entry, TRUE, TRUE, 0);
 
-    gtk_widget_show_all (vbox);
+    gtk_widget_set_visible (vbox, TRUE);
 
     g_object_bind_property (dialog->details->bookmark_checkbox, "active",
                             dialog->details->name_entry, "sensitive",
@@ -1159,6 +1158,11 @@ caja_connect_server_dialog_finalize (GObject *object)
 	if (dialog->details->iconized_entries != NULL) {
 		g_list_free (dialog->details->iconized_entries);
 		dialog->details->iconized_entries = NULL;
+	}
+
+	if (dialog->details->type_method_indices != NULL) {
+		g_array_free (dialog->details->type_method_indices, TRUE);
+		dialog->details->type_method_indices = NULL;
 	}
 
 	G_OBJECT_CLASS (caja_connect_server_dialog_parent_class)->finalize (object);

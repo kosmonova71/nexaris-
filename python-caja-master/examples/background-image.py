@@ -1,5 +1,5 @@
 SUPPORTED_FORMATS = 'image/jpeg', 'image/png'
-BACKGROUND_SCHEMA = 'org.mate.background'
+BACKGROUND_SCHEMA = 'org.nexaris-.background'
 BACKGROUND_KEY = 'picture-filename'
 
 from gi.repository import Caja, GObject, Gio
@@ -26,7 +26,7 @@ class BackgroundImageExtension(GObject.GObject, Caja.MenuProvider):
         if not file.get_mime_type() in SUPPORTED_FORMATS:
             return
 
-        # Mate can only handle file:
+        # nexaris- can only handle file:
         # In the future we might want to copy the file locally
         if file.get_uri_scheme() != 'file':
             return

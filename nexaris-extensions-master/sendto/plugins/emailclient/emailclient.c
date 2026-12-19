@@ -3,7 +3,7 @@
 /*
  * Copyright (C) 2004 Roberto Majadas <roberto.majadas@openshine.com>
  * Copyright (C) 2012 Stefano Karapetsas <stefano@karapetsas.com>
- * Copyright (C) 2012-2021 MATE developers.
+ * Copyright (C) 2012-2021 Nexaris developers.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -67,7 +67,7 @@ init (NstPlugin *plugin)
 	g_print ("Init email client plugin\n");
 
 #ifdef ENABLE_NLS
-	bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+	bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 #endif /* ENABLE_NLS */
 

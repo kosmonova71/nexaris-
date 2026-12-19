@@ -1,17 +1,17 @@
 /*
  * terminal-close-button.c
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * Copyright © 2010 - Paolo Borelli
  * Copyright © 2011 - Ignacio Casal Quinteiro
  * Copyright © 2016 - Wolfgang Ulbrich
  *
- * Mate-terminal is free software; you can redistribute it and/or modify
+ * Nexaris-terminal is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 3 of the License, or
  * (at your option) any later version.
  *
- * Mate-terminal is distributed in the hope that it will be useful,
+ * Nexaris-terminal is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -35,7 +35,7 @@ static void
 terminal_close_button_class_init (TerminalCloseButtonClass *klass)
 {
 	static const gchar button_style[] =
-		"#mate-terminal-tab-close-button {\n"
+		"#nexaris-terminal-tab-close-button {\n"
 		  "padding: 0;\n"
 		"}";
 
@@ -50,7 +50,7 @@ terminal_close_button_init (TerminalCloseButton *button)
 {
 	GtkWidget *image;
 
-	gtk_widget_set_name (GTK_WIDGET (button), "mate-terminal-tab-close-button");
+	gtk_widget_set_name (GTK_WIDGET (button), "nexaris-terminal-tab-close-button");
 	gtk_widget_set_focusable (GTK_WIDGET (button), FALSE);
 
 	image = gtk_image_new_from_icon_name ("window-close");

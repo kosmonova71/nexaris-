@@ -5,7 +5,7 @@
 # Copyright (C) 2006-2008 Frederic Ruaudel and others (see AUTHORS)
 # Copyright (C) 2009-2012 Pierre Wieser and others (see AUTHORS)
 # Copyright (C) 2012-2020 Wolfgang Ulbrich and others (see AUTHORS)
-# Copyright (C) 2021 MATE Developers
+# Copyright (C) 2021 Nexaris Developers
 #
 # Caja-Actions is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General  Public  License  as
@@ -48,14 +48,14 @@ AC_STDC_HEADERS
 AM_DISABLE_STATIC
 
 # define specific warning flags
-MATE_COMPILE_WARNINGS
+nexaris_COMPILE_WARNINGS
 
 # other traditional tools
 AC_PROG_INSTALL
 AC_PROG_MAKE_SET
 
-# Mate stuff
-MATE_COMMON_INIT
+# Nexaris stuff
+Nexaris_COMMON_INIT
 NA_MAINTAINER_CHECK_MODE
 
 # libtool

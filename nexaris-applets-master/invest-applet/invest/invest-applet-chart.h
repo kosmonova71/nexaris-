@@ -1,6 +1,6 @@
 /*
- * MATE Invest Applet - Chart functionality header
- * Copyright (C) 2025 MATE developers
+ * Nexaris Invest Applet - Chart functionality header
+ * Copyright (C) 2025 Nexaris developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

@@ -5,18 +5,18 @@
 
    Copyright (C) 2000 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -33,13 +33,13 @@
 
 /* Drag & Drop target mime type names.  In GTK4 the old GtkTargetEntry
  * "target" strings are plain mime type strings. */
-#define CAJA_ICON_DND_MATE_ICON_LIST_TYPE	"x-special/mate-icon-list"
+#define CAJA_ICON_DND_Nexaris_ICON_LIST_TYPE	"x-special/nexaris-icon-list"
 #define CAJA_ICON_DND_URI_LIST_TYPE		"text/uri-list"
 #define CAJA_ICON_DND_NETSCAPE_URL_TYPE	"_NETSCAPE_URL"
 #define CAJA_ICON_DND_COLOR_TYPE		"application/x-color"
 #define CAJA_ICON_DND_BGIMAGE_TYPE		"property/bgimage"
 #define CAJA_ICON_DND_KEYWORD_TYPE		"property/keyword"
-#define CAJA_ICON_DND_RESET_BACKGROUND_TYPE "x-special/mate-reset-background"
+#define CAJA_ICON_DND_RESET_BACKGROUND_TYPE "x-special/nexaris-reset-background"
 #define CAJA_ICON_DND_ROOTWINDOW_DROP_TYPE	"application/x-rootwindow-drop"
 #define CAJA_ICON_DND_XDNDDIRECTSAVE_TYPE	"XdndDirectSave0" /* XDS Protocol Type */
 #define CAJA_ICON_DND_RAW_TYPE	"application/octet-stream"
@@ -57,7 +57,7 @@ typedef struct
 /* Standard Drag & Drop types. */
 typedef enum
 {
-    CAJA_ICON_DND_MATE_ICON_LIST,
+    CAJA_ICON_DND_Nexaris_ICON_LIST,
     CAJA_ICON_DND_URI_LIST,
     CAJA_ICON_DND_NETSCAPE_URL,
     CAJA_ICON_DND_COLOR,

@@ -25,7 +25,7 @@ requires+=(
 	libcaja-extension-dev
 	libglib2.0-dev
 	make
-	mate-common
+	nexaris--common
 	python3-docutils
 	python3-gi
 )

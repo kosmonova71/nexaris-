@@ -1,6 +1,6 @@
 @YELP_HELP_RULES@
 
-HELP_ID = mate-user-share
+HELP_ID = nexaris-user-share
 HELP_FILES = index.docbook legal.xml
 HELP_MEDIA = figures/file-sharing-preferences.png \
 	figures/sharing-over-the-network.png \

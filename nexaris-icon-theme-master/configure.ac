@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 AC_PREREQ(2.59)
 
-AC_INIT([mate-icon-theme], [1.28.0], [https://mate-desktop.org])
+AC_INIT([nexaris-icon-theme], [1.28.0], [https://nexaris-desktop.org])
 AC_CONFIG_SRCDIR([index.theme.in.in])
 AM_EXTRA_RECURSIVE_TARGETS([clean-png-icons build-png-icons])
 
@@ -23,11 +23,11 @@ AC_SUBST(localedir)
 AC_SUBST(ACLOCAL_AMFLAGS, "-I m4 \${ACLOCAL_FLAGS}")
 
 # Define the toplevel path here
-AC_SUBST(themedir, "\${datadir}/icons/mate")
+AC_SUBST(themedir, "\${datadir}/icons/nexaris")
 
 # Input and Output dirs for the rendering
 AC_SUBST(SVGSRCDIR, "src")
-AC_SUBST(SVGOUTDIR, "mate")
+AC_SUBST(SVGOUTDIR, "nexaris")
 
 # Icon sizes we want to install
 AC_SUBST([render_sizes], ["8x8 16x16 22x22 24x24 32x32 48x48 256x256"])
@@ -53,7 +53,7 @@ if test "x$enable_mapping" != "xno"; then
    else
       AC_MSG_RESULT([no])
       AC_MSG_ERROR([icon-naming-utils >= $UTILS_REQUIRED is required to build
-                    and install mate-icon-theme])
+                    and install nexaris-icon-theme])
    fi
 else
    ICONMAP="false"
@@ -66,69 +66,69 @@ Makefile
 po/Makefile.in
 src/Makefile
 menta/Makefile
-mate/Makefile
-mate/8x8/Makefile
-mate/8x8/emblems/Makefile
-mate/16x16/Makefile
-mate/16x16/actions/Makefile
-mate/16x16/apps/Makefile
-mate/16x16/categories/Makefile
-mate/16x16/devices/Makefile
-mate/16x16/emblems/Makefile
-mate/16x16/mimetypes/Makefile
-mate/16x16/places/Makefile
-mate/16x16/status/Makefile
-mate/22x22/Makefile
-mate/22x22/actions/Makefile
-mate/22x22/apps/Makefile
-mate/22x22/categories/Makefile
-mate/22x22/devices/Makefile
-mate/22x22/emblems/Makefile
-mate/22x22/mimetypes/Makefile
-mate/22x22/places/Makefile
-mate/22x22/status/Makefile
-mate/24x24/Makefile
-mate/24x24/actions/Makefile
-mate/24x24/apps/Makefile
-mate/24x24/categories/Makefile
-mate/24x24/devices/Makefile
-mate/24x24/emblems/Makefile
-mate/24x24/mimetypes/Makefile
-mate/24x24/places/Makefile
-mate/24x24/status/Makefile
-mate/32x32/Makefile
-mate/32x32/actions/Makefile
-mate/32x32/apps/Makefile
-mate/32x32/categories/Makefile
-mate/32x32/devices/Makefile
-mate/32x32/emblems/Makefile
-mate/32x32/mimetypes/Makefile
-mate/32x32/places/Makefile
-mate/32x32/status/Makefile
-mate/48x48/Makefile
-mate/48x48/actions/Makefile
-mate/48x48/apps/Makefile
-mate/48x48/categories/Makefile
-mate/48x48/devices/Makefile
-mate/48x48/emblems/Makefile
-mate/48x48/mimetypes/Makefile
-mate/48x48/places/Makefile
-mate/48x48/status/Makefile
-mate/64x64/Makefile
-mate/64x64/status/Makefile
-mate/96x96/Makefile
-mate/96x96/status/Makefile
-mate/256x256/Makefile
-mate/256x256/actions/Makefile
-mate/256x256/apps/Makefile
-mate/256x256/categories/Makefile
-mate/256x256/devices/Makefile
-mate/256x256/emblems/Makefile
-mate/256x256/mimetypes/Makefile
-mate/256x256/places/Makefile
-mate/256x256/status/Makefile
-mate/scalable/Makefile
-mate/scalable-up-to-32/Makefile
+nexaris/Makefile
+nexaris/8x8/Makefile
+nexaris/8x8/emblems/Makefile
+nexaris/16x16/Makefile
+nexaris/16x16/actions/Makefile
+nexaris/16x16/apps/Makefile
+nexaris/16x16/categories/Makefile
+nexaris/16x16/devices/Makefile
+nexaris/16x16/emblems/Makefile
+nexaris/16x16/mimetypes/Makefile
+nexaris/16x16/places/Makefile
+nexaris/16x16/status/Makefile
+nexaris/22x22/Makefile
+nexaris/22x22/actions/Makefile
+nexaris/22x22/apps/Makefile
+nexaris/22x22/categories/Makefile
+nexaris/22x22/devices/Makefile
+nexaris/22x22/emblems/Makefile
+nexaris/22x22/mimetypes/Makefile
+nexaris/22x22/places/Makefile
+nexaris/22x22/status/Makefile
+nexaris/24x24/Makefile
+nexaris/24x24/actions/Makefile
+nexaris/24x24/apps/Makefile
+nexaris/24x24/categories/Makefile
+nexaris/24x24/devices/Makefile
+nexaris/24x24/emblems/Makefile
+nexaris/24x24/mimetypes/Makefile
+nexaris/24x24/places/Makefile
+nexaris/24x24/status/Makefile
+nexaris/32x32/Makefile
+nexaris/32x32/actions/Makefile
+nexaris/32x32/apps/Makefile
+nexaris/32x32/categories/Makefile
+nexaris/32x32/devices/Makefile
+nexaris/32x32/emblems/Makefile
+nexaris/32x32/mimetypes/Makefile
+nexaris/32x32/places/Makefile
+nexaris/32x32/status/Makefile
+nexaris/48x48/Makefile
+nexaris/48x48/actions/Makefile
+nexaris/48x48/apps/Makefile
+nexaris/48x48/categories/Makefile
+nexaris/48x48/devices/Makefile
+nexaris/48x48/emblems/Makefile
+nexaris/48x48/mimetypes/Makefile
+nexaris/48x48/places/Makefile
+nexaris/48x48/status/Makefile
+nexaris/64x64/Makefile
+nexaris/64x64/status/Makefile
+nexaris/96x96/Makefile
+nexaris/96x96/status/Makefile
+nexaris/256x256/Makefile
+nexaris/256x256/actions/Makefile
+nexaris/256x256/apps/Makefile
+nexaris/256x256/categories/Makefile
+nexaris/256x256/devices/Makefile
+nexaris/256x256/emblems/Makefile
+nexaris/256x256/mimetypes/Makefile
+nexaris/256x256/places/Makefile
+nexaris/256x256/status/Makefile
+nexaris/scalable/Makefile
+nexaris/scalable-up-to-32/Makefile
 ])
 
 AC_OUTPUT

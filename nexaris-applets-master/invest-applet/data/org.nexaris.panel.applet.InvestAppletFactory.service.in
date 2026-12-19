@@ -1,3 +1,3 @@
 [D-BUS Service]
-Name=org.mate.panel.applet.InvestAppletFactory
+Name=org.nexaris.panel.applet.InvestAppletFactory
 Exec=@APPLET_LOCATION@

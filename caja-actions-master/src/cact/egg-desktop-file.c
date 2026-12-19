@@ -1,7 +1,7 @@
 /* eggdesktopfile.c - Freedesktop.Org Desktop Files
  * Copyright (C) 2007 Novell, Inc.
  *
- * Based on nexaris-desktop-item.c
+ * Based on Nexarisdesktop-item.c
  * Copyright (C) 1999, 2000 Red Hat Inc.
  * Copyright (C) 2001 George Lebl
  *

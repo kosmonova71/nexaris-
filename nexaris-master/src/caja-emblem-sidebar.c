@@ -336,7 +336,7 @@ create_rename_emblem_dialog (CajaEmblemSidebar *emblem_sidebar,
                        entry);
 
     label = gtk_label_new (_("Enter a new name for the displayed emblem:"));
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
     gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), label,
                         FALSE, FALSE, 8);
 
@@ -346,7 +346,7 @@ create_rename_emblem_dialog (CajaEmblemSidebar *emblem_sidebar,
     gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
 
     gtk_box_pack_start (GTK_BOX (hbox), entry, TRUE, FALSE, 8);
-    gtk_widget_show_all (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
 
     /* it would be nice to have the text selected, ready to be overwritten
      * by the user, but that doesn't seem possible.
@@ -373,7 +373,7 @@ caja_emblem_sidebar_rename_cb (GtkWidget *menu_item,
     g_signal_connect (dialog, "response",
                       G_CALLBACK (rename_dialog_response_cb),
                       emblem_sidebar);
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 }
 
 static void
@@ -395,7 +395,7 @@ create_popup_menu (CajaEmblemSidebar *emblem_sidebar)
     g_signal_connect (menu_item, "activate",
                       G_CALLBACK (caja_emblem_sidebar_rename_cb),
                       emblem_sidebar);
-    gtk_widget_show (menu_item);
+    gtk_widget_set_visible (menu_item, TRUE);
     gtk_menu_shell_append (GTK_MENU_SHELL (popup), menu_item);
     emblem_sidebar->details->popup_rename = menu_item;
 
@@ -405,7 +405,7 @@ create_popup_menu (CajaEmblemSidebar *emblem_sidebar)
     g_signal_connect (menu_item, "activate",
                       G_CALLBACK (caja_emblem_sidebar_delete_cb),
                       emblem_sidebar);
-    gtk_widget_show (menu_item);
+    gtk_widget_set_visible (menu_item, TRUE);
     gtk_menu_shell_append (GTK_MENU_SHELL (popup), menu_item);
     emblem_sidebar->details->popup_remove = menu_item;
 
@@ -607,7 +607,7 @@ create_add_emblems_dialog (CajaEmblemSidebar *emblem_sidebar,
     gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
     gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
                         label, FALSE, FALSE, 8);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     scroller = eel_scrolled_wrap_table_new (TRUE, GTK_SHADOW_NONE, &table);
     eel_wrap_table_set_x_spacing (EEL_WRAP_TABLE (table), 8);
@@ -649,7 +649,7 @@ create_add_emblems_dialog (CajaEmblemSidebar *emblem_sidebar,
     gtk_container_set_border_width (GTK_CONTAINER (dialog), 8);
     gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
                         scroller, TRUE, TRUE, 8);
-    gtk_widget_show_all (scroller);
+    gtk_widget_set_visible (scroller, TRUE);
 
     gtk_widget_grab_focus (first_entry);
 
@@ -863,7 +863,6 @@ caja_emblem_sidebar_drop_cb (GtkDropTargetAsync *drop_target,
             break;
         }
     }
-    gdk_content_formats_unref (formats);
 
     if (read->target == TARGET_NONE)
     {
@@ -1095,7 +1094,7 @@ caja_emblem_sidebar_create_container (CajaEmblemSidebar *emblem_sidebar)
                                    GTK_EVENT_CONTROLLER (drop_target));
     }
 
-    gtk_widget_show (scroller);
+    gtk_widget_set_visible (scroller, TRUE);
 
     emblem_sidebar->details->emblems_table = emblems_table;
 
@@ -1177,7 +1176,7 @@ caja_emblem_sidebar_populate (CajaEmblemSidebar *emblem_sidebar)
     }
     g_list_free (widgets);
 
-    gtk_widget_show_all (emblem_sidebar->details->emblems_table);
+    gtk_widget_set_visible (emblem_sidebar->details->emblems_table, TRUE);
 }
 
 static void

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
+<!ENTITY appversion "2.26">
+<!ENTITY app "mate-user-share">
+]>
+<article id="index" lang="sr">
+  <articleinfo>
+	 <title>Упутство делења личних датотека</title>
+     <copyright><year>2015-2020</year> <holder>Пројекат Мејтове документације</holder></copyright>
+	 <copyright><year>2009</year> <holder>Red Hat, Inc.</holder></copyright>
+
+	 <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+	 <authorgroup>
+           <author role="maintainer"><firstname>Матијас</firstname> <surname>Класен</surname></author>
+	 </authorgroup>
+
+<!-- According to GNU FDL, revision history is mandatory if you are -->
+<!-- modifying/reusing someone else's document.  If not, you can omit it. -->
+	 <revhistory>
+		<revision><revnumber>1.0</revnumber> <date>2009</date> <revdescription>
+			 <para role="author">Матијас Класен <email>mclasen@redhat.com</email></para>
+		  </revdescription></revision>
+	 </revhistory>
+	 <releaseinfo>Ово упуство је написано за мејтово корисничко дељење 2.26.</releaseinfo>
+	 <legalnotice>
+		<title>Примедбе</title>
+		<para>Да пријавите грешку или да дате предлог у вези програма мејтовог корисничког дељења или овог упутства, пратите смернице на <ulink url="help:mate-user-guide/feedback" type="help">Мејтовој страни за примедбе</ulink>.</para>
+	 </legalnotice>
+    <abstract role="description">
+      <para>Мејтово корисничко дељење је услуга сесије која омогућује лако дељење датотека између неколико рачунара.</para>
+    </abstract>
+  </articleinfo>
+  <indexterm><primary>мејтово-корисничко-дељење</primary></indexterm>
+  <indexterm><primary>дељење датотека</primary></indexterm>
+  <indexterm><primary>дељење</primary></indexterm>
+
+  <sect1 id="mate-user-share-intro">
+	 <title>Увод</title>
+	 <para>мејтово-корисничко-дељење је услуга сесије која извози садржај фасцикле <filename>Јавно</filename> у вашу личну фасциклу, тако да им се може лако приступити са других рачунара у истој локалној мрежи. На осталим рачунарима, дељена фасцикла ће се појавити са називом попут „<replaceable>корисничке</replaceable> дељене датотеке“ у <application>цајином</application> прозору мреже, где ће <replaceable>корисник</replaceable> бити замењен вашим корисничким именом.</para>
+	 <para>мејтово-корисничко-дељење користи ВебДАВ сервер за дељење <filename>Јавне</filename> фасцикле, и упозорава о дељењу на локалној мрежи користећи мДНС.</para>
+         <para>Уз то, мејтово-корисничко-дељење може да учини дељене датотеке доступним путем ОбексФТП-а преко Блутута, и да прими датотеке које су послате ка вашем рачунару путем Блутута путем ОбексГурања.</para>
+  </sect1>
+
+  <sect1 id="mate-user-share-getting-started">
+    <title>Први кораци</title>
+
+    <sect2 id="mate-user-share-start">
+       <title>Покретање мејтовог-корисничког-дељења</title>
+
+       <para>Услуга мејтовог-корисничког-дељења се обично покреће  <application>мејтовом сесијом</application> када се пријавите. Ово можете да измените отваривши <menuchoice><guimenu>Поставке</guimenu><guimenu>Почетни програми</guimenu></menuchoice> у изборнику <guimenu>Систем</guimenu>, и изменивши унос „Корисничко дељење“ на списку почетних програма.</para>
+
+       <para>Да подесите разна дејства дељења датотека, користите поставке дељења датотека, које можете наћи у изборнику <guimenu>Систем</guimenu> затим <menuchoice><guimenu>Поставке</guimenu><guimenu>Дељење личних датотека</guimenu></menuchoice>.</para>
+       <figure id="file-sharing-preferences">
+         <title>Поставке дељења датотека</title>
+         <screenshot>
+           <mediaobject>
+             <imageobject>
+               <imagedata fileref="figures/file-sharing-preferences.png" format="PNG"/>
+             </imageobject>
+           </mediaobject>
+         </screenshot>
+       </figure>
+
+     </sect2>
+     <sect2 id="mate-user-share-enabling-sharing">
+       <title>Омогућавање дељења датотека преко мреже</title>
+       <para>Отворите поставке дељења датотека користећи <menuchoice><guimenu>Поставке</guimenu><guimenu>Дељење личних датотека</guimenu></menuchoice> у изборнику <guimenu>Систем</guimenu>.</para>
+       <figure id="sharing-over-the-network">
+         <title>Делите датотеке преко мреже</title>
+         <screenshot>
+           <mediaobject>
+             <imageobject>
+               <imagedata fileref="figures/sharing-over-the-network.png" format="PNG"/>
+             </imageobject>
+           </mediaobject>
+         </screenshot>
+       </figure>
+       <para>Да омогућите дељење датотека путем ВебДАВ-а, користите поље за потврду <guilabel>Дели јавне датотеке на мрежи</guilabel>. Када је дељење датотека омогућено, контроле за заштиту лозинком омогућавају постављање лозинке која треба да буде наведена пре него што се кориснику на другом рачунару одобри приступ дељеним датотекама. <note><para>Нека подешавања мрежне баријере на локалном рачунару могу довести до проблема са упозорењем, као и са приступом дељеним датотекама. Посаветујте се са администратором система за више детаља.</para></note> <itemizedlist>
+           <listitem>
+              <para>Изаберите <guilabel>Никад</guilabel> да дозволите свакоме да слободно чита или записује датотеке у дељеној фасцикли.</para>
+           </listitem>
+           <listitem>
+              <para>Изаберите <guilabel>Увек</guilabel> да захтевате лозинку за читање или записивање датотека у дељеној фасцикли.</para>
+           </listitem>
+           <listitem>
+              <para>Изаберите <guilabel>Приликом писања датотека</guilabel> да дозволите свакоме да слободно чита датотеке у дељеној фасцикли, али да захтевате лозинку приликом писања датотека.</para>
+           </listitem>
+         </itemizedlist> <note><para>Када поставите лозинку, треба да дате лозинку свим корисницима за које желите да имају приступ дељеним датотекама. Исто тако, треба да користите лозинку која се разликује од других лозинки које користите.</para></note></para>
+     </sect2>
+
+     <sect2 id="mate-user-share-enabling-bluetooth">
+       <title>Омогућавање дељења датотека преко Блутута</title>
+       <para>Отворите поставке дељења датотека користећи <menuchoice><guimenu>Поставке</guimenu><guimenu>Дељење личних датотека</guimenu></menuchoice> у изборнику <guimenu>Систем</guimenu>.</para>
+       <figure id="sharing-over-bluetooth">
+         <title>Делите датотеке преко Блутута</title>
+         <screenshot>
+           <mediaobject>
+             <imageobject>
+               <imagedata fileref="figures/sharing-over-bluetooth.png" format="PNG"/>
+             </imageobject>
+           </mediaobject>
+         </screenshot>
+       </figure>
+       <para>Да омогућите дељење датотека путем Блутута, користите поље за избор <guilabel>Дели јавне датотеке путем Блутута</guilabel>. Да дозволите удаљеним Блутут уређајима да бришу датотеке у вашој дељеној фасцикли, користите поље за избор <guilabel>Дозволи удаљеним уређајима да бришу датотеке</guilabel>. Да омогућите удаљеним Блутут уређајима приступ дељеним датотекама чак и када нису повезани са рачунаром, користите поље за избор <guilabel>Захтевај да се удаљени уређаји упарују са овим рачунаром</guilabel>. <note><para>Када дозволите несвезаним удаљеним уређајима да приступе вашим дељеним датотекама, свако ко има Блутут мобилни телефон у близини вашег рачунара може приступити и чак и да изменити ваше дељене датотеке.</para></note></para>
+     </sect2>
+
+     <sect2 id="mate-user-share-bluetooth-receiving">
+       <title>Пријем датотека преко Блутута</title>
+       <para>Отворите поставке дељења датотека користећи <menuchoice><guimenu>Поставке</guimenu><guimenu>Дељење личних датотека</guimenu></menuchoice> у изборнику <guimenu>Систем</guimenu>.</para>
+       <figure id="receiving-over-bluetooth">
+         <title>Примајте датотека преко Блутута</title>
+         <screenshot>
+           <mediaobject>
+             <imageobject>
+               <imagedata fileref="figures/receiving-over-bluetooth.png" format="PNG"/>
+             </imageobject>
+           </mediaobject>
+         </screenshot>
+       </figure>
+       <para>Да дозволите удаљеним Блутут уређајима да шаљу датотеке на ваш рачунар, користите поље за избор <guilabel>Прими датотеке у фасциклу преузимања преко Блутута</guilabel>. Примљене датотеке ће се чувати у фасцикли <filename>Преузимања</filename> у вашој личној фасцикли. Када је примање датотека омогућено, избор <guilabel>Прихвати датотеке</guilabel> вам омогућава да одредите којим удаљеним уређајима је дозвољено слање датотека. <itemizedlist>
+            <listitem>
+              <para>Изаберите <guilabel>Увек</guilabel> да дозволите сваком удаљеном уређају да шаље датотеке.</para>
+            </listitem>
+            <listitem>
+              <para>Изаберите <guilabel>Само за свезане уређаје</guilabel> да прихватите датотеке само са свезаних уређаја. <note><para>Свезани уређаји су они који су повезани на ваш уређај, и треба да унесу ПИН код за повезивање.</para></note></para>
+            </listitem>
+            <listitem>
+              <para>Изаберите <guilabel>Само за свезане и поверљиве уређаје</guilabel> да прихватите датотеке само са свезаних уређаја. <note><para>Уређаји могу бити означени као поверљиви у <application>блутут-својстава</application> одељку <guilabel>Познати уређај</guilabel>.</para></note></para>
+            </listitem>
+          </itemizedlist></para>
+        <para>Користите кућицу за избор <guilabel>Обавести о примљеним датотекама</guilabel> да изаберете да ли желите да будете обавештени кад год датотека буде примљена путем Блутута.</para>
+     </sect2>
+  </sect1>
+
+</article>

@@ -49,8 +49,8 @@
 #define KEY_SHOW_TASKS           "show-tasks"
 #define KEY_EXPAND_CALENDAR_EVENTS "expand-calendar-events"
 #define KEY_EXPAND_TASKS           "expand-tasks"
-#define SCHEMA_CALENDAR_APP      "org.mate.desktop.default-applications.office.calendar"
-#define SCHEMA_TASKS_APP         "org.mate.desktop.default-applications.office.tasks"
+#define SCHEMA_CALENDAR_APP      "org.nexaris.desktop.default-applications.office.calendar"
+#define SCHEMA_TASKS_APP         "org.nexaris.desktop.default-applications.office.tasks"
 #endif
 
 enum {

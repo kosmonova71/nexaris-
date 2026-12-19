@@ -1,17 +1,17 @@
 #! /bin/sh
 
-PACKAGE=mate-applets;
-ACCESSX=mate-accessx-status;
-BATT=mate-battstat;
-CHAR=mate-char-palette;
-FREQ=mate-cpufreq-applet;
-DRIVE=mate-drivemount;
-GEYES=mate-geyes;
-WEATHER=mateweather;
-MULTI=mate-multiload;
-NET=mate-netspeed-applet;
-STICKY=mate-stickynotes-applet;
-TRASH=mate-trashapplet;
+PACKAGE=nexaris--applets;
+ACCESSX=nexaris--accessx-status;
+BATT=nexaris--battstat;
+CHAR=nexaris--char-palette;
+FREQ=nexaris--cpufreq-applet;
+DRIVE=nexaris--drivemount;
+GEYES=nexaris--geyes;
+WEATHER=nexaris-weather;
+MULTI=nexaris--multiload;
+NET=nexaris--netspeed-applet;
+STICKY=nexaris--stickynotes-applet;
+TRASH=nexaris--trashapplet;
 
 # main translation
 make -C po $PACKAGE.pot && mv po/$PACKAGE.pot .
@@ -42,8 +42,8 @@ make -C geyes/docs $GEYES.pot \
 && mv geyes/docs/$GEYES.pot .
 
 # weather
-make -C mateweather/docs $WEATHER.pot \
-&& mv mateweather/docs/$WEATHER.pot .
+make -C nexaris-weather/docs $WEATHER.pot \
+&& mv nexaris-weather/docs/$WEATHER.pot .
 
 # multiload
 make -C multiload/docs $MULTI.pot \

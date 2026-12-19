@@ -43,8 +43,8 @@ libclipboard_la_SOURCES += \
 endif
 
 libclipboard_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon		\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-I$(top_srcdir)/nexaris-settings-daemon		\
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	$(WAYLAND_CLIENT_CFLAGS) \
 	$(AM_CPPFLAGS)
 
@@ -74,10 +74,10 @@ wlr-data-control-unstable-v1-client.c: $(WAYLAND_PROTOCOL_XML)
 	$(AM_V_GEN)$(WAYLAND_SCANNER) private-code $(WAYLAND_PROTOCOL_XML) $@
 
 plugin_in_files = 		\
-	clipboard.mate-settings-plugin.desktop.in	\
+	clipboard.nexaris-settings-plugin.desktop.in	\
 	$(NULL)
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = 			\
 	$(plugin_in_files)	\

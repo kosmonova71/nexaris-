@@ -12,7 +12,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2018-09-27 15:08+0000\n"
 "Last-Translator: Alessandro Volturno <alelvb@inwind.it>, 2022\n"
-"Language-Team: Italian (https://app.transifex.com/mate/teams/13566/it/)\n"
+"Language-Team: Italian (https://app.transifex.com/nexaris/teams/13566/it/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -40,9 +40,9 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:24
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
 msgstr ""
-"<year>2015-2021</year> <holder>Progetto Documentazione di MATE</holder>"
+"<year>2015-2021</year> <holder>Progetto Documentazione di Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:28
@@ -57,8 +57,8 @@ msgstr "<year>2003</year> <holder>Sun Microsystems</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:46 C/index.docbook:98
-msgid "MATE Documentation Project"
-msgstr "Progetto documentazione di  MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Progetto documentazione di  Nexaris"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -69,8 +69,8 @@ msgstr "Progetto Documentazione di GNOME"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:55
-msgid "<firstname>MATE Documentation Project</firstname> <surname/>"
-msgstr "Progetto Documentazione di MATE"
+msgid "<firstname>Nexaris Documentation Project</firstname> <surname/>"
+msgstr "Progetto Documentazione di Nexaris"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:59
@@ -97,8 +97,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:96
-msgid "MATE Documentation Team"
-msgstr "Team Documentazione di MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Team Documentazione di Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:92
@@ -169,12 +169,12 @@ msgstr "Commenti"
 msgid ""
 "To report a bug or make a suggestion regarding the Keyboard Accessibility "
 "Monitor applet or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 "Per segnalare un bug o dare un suggerimento riguardante l'applet Keyboard "
-"Accessibility Monitor, seguire le istruzioni nella <ulink url=\"help:mate-"
-"user-guide/feedback\" type=\"help\">pagina feedback di MATE</ulink>."
+"Accessibility Monitor, seguire le istruzioni nella <ulink url=\"help:nexaris-"
+"user-guide/feedback\" type=\"help\">pagina feedback di Nexaris</ulink>."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:139
@@ -235,10 +235,10 @@ msgstr ""
 #: C/index.docbook:163
 msgid ""
 "For more on using keyboard accessibility features, see the <ulink "
-"url=\"help:mate-access-guide\">Desktop Accessibility Guide</ulink>."
+"url=\"help:nexaris-access-guide\">Desktop Accessibility Guide</ulink>."
 msgstr ""
 "Per maggior informazioni sulle funzionalità di accessibilità, si veda la "
-"<ulink url=\"help:mate-access-guide\">Guida di accessibilità del "
+"<ulink url=\"help:nexaris-access-guide\">Guida di accessibilità del "
 "Desktop</ulink>."
 
 #. (itstool) path: sect2/title
@@ -570,12 +570,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Questo manuale fa parte di una raccolta di manuali di MATE distribuita in "
+"Questo manuale fa parte di una raccolta di manuali di Nexaris distribuita in "
 "conformità con la GFDL. Per poter distribuire questo manuale separatamente, "
 "è necessario inserirvi una copia della licenza, come descritto nella sezione"
 " 6 della licenza."
@@ -584,14 +584,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Molti dei nomi usati dalle aziende per distinguere i propri prodotti e "
 "servizi sono rivendicati come marchi registrati. Quando questi nomi "
-"compaiono nella documentazione di MATE, e i partecipanti al MATE "
+"compaiono nella documentazione di Nexaris, e i partecipanti al Nexaris "
 "Documentation Project sono consapevoli del loro utilizzo, essi vengono "
 "scritti in lettere maiuscole o con l'iniziale maiuscola."
 
@@ -648,7 +648,7 @@ msgstr ""
 "PERDITA DI AVVIAMENTO, INTERRUZIONE DEL LAVORO, GUASTO O MALFUNZIONAMENTO "
 "DEL COMPUTER O QUALUNQUE ALTRO DANNO O PERDITA DERIVANTE O CORRELATA ALL'USO"
 " DEL DOCUMENTO O DI UNA SUA VERSIONE MODIFICATA, ANCHE QUALORA LE PERSONE "
-"CITATE FOSSERO STATE INFORMATE DELLA POSSIBILITÀ DI TALI DANNI."
+"CITATE FOSSERO STATE INFORNexaris DELLA POSSIBILITÀ DI TALI DANNI."
 
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:28

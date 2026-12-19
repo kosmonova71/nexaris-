@@ -1,0 +1,40 @@
+/* GTK3 LightDM GTK greeter styling. */
+#login_window.background {
+  color: @theme_fg_color;
+  background-color: @theme_bg_color;
+  border: 1px solid @theme_fg_color;
+  border-radius: 6px;
+}
+
+#login_window.background #user_image_border {
+  border: 2px solid @theme_fg_color;
+}
+
+#login_window.background #prompt_entry {
+  color: @theme_text_color;
+  background-color: @theme_base_color;
+  border: 1px solid @theme_fg_color;
+  border-radius: 4px;
+}
+
+#login_window.background #prompt_entry:focus {
+  border-color: @theme_selected_bg_color;
+  border-width: 2px;
+}
+
+#login_window.background button {
+  color: @theme_fg_color;
+  background-color: @theme_bg_color;
+  border-radius: 4px;
+}
+
+#login_window.background button:hover {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+
+#login_window.background.high-contrast {
+  color: @theme_text_color;
+  background-color: @theme_base_color;
+  border: 2px solid @theme_text_color;
+}

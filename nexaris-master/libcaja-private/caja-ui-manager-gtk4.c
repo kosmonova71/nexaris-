@@ -47,6 +47,7 @@ struct _UiNode
 };
 
 static void action_sync_gaction (GtkAction *action);
+static void gtk_action_populate_menu (GtkAction *action, GMenu *menu);
 
 static UiNode *ui_node_new (UiNodeType type, const gchar *name,
                             const gchar *action, guint merge_id)
@@ -140,22 +141,6 @@ struct _GtkActionGroup
     GtkUIManager *manager;
 };
 
-struct _GtkUIManager
-{
-    GObject       parent_instance;
-    UiNode       *root;
-    GList        *groups;
-    GHashTable   *widgets;      /* path -> GtkWidget* */
-    GHashTable   *gactions;     /* sanitized name -> GtkAction* */
-    GSimpleActionGroup *win_actions;
-    guint         merge_id_counter;
-    GList        *accels;       /* accel strings needing registration */
-    GSList       *pending_action_sync; /* GtkAction* needing gaction sync */
-    GSList       *shortcut_tuples; /* ShortcutTuple: window+model bindings */
-    guint         sync_idle;
-    gboolean      dirty;
-};
-
 /* Binds a GtkWindow's GtkShortcutController (created from a GListModel)
  * to this UI manager so accelerators stay live as action groups and
  * actions come and go. */
@@ -222,6 +207,15 @@ gtk_action_real_activate (GtkAction *action)
 {
     if (action->callback)
         ((void (*) (GtkAction *, gpointer)) action->callback) (action, action->user_data);
+}
+
+static void
+gtk_action_populate_menu (GtkAction *action, GMenu *menu)
+{
+    /* Default implementation does nothing. Subclasses can override to
+     * dynamically populate the menu. */
+    (void) action;
+    (void) menu;
 }
 
 enum {
@@ -354,6 +348,9 @@ gtk_action_get_property (GObject    *object,
 }
 
 static void
+gtk_action_populate_menu (GtkAction *action, GMenu *menu);
+
+static void
 gtk_action_class_init (GtkActionClass *klass)
 {
     GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
@@ -363,6 +360,7 @@ gtk_action_class_init (GtkActionClass *klass)
     klass->connect_proxy = gtk_action_real_connect_proxy;
     klass->disconnect_proxy = gtk_action_real_disconnect_proxy;
     klass->activate = gtk_action_real_activate;
+    klass->populate_menu = gtk_action_populate_menu;
 
     g_object_class_install_property (gobject_class, ACTION_PROP_NAME,
         g_param_spec_string ("name", NULL, NULL, NULL,
@@ -1456,6 +1454,41 @@ toolbar_forget_child (GtkWidget *child)
         action->proxies = g_list_remove (action->proxies, child);
 }
 
+/* Callback for when a submenu popover becomes visible - dynamically populate menu */
+static void
+submenu_popover_notify_visible (GObject *popover, GParamSpec *pspec, gpointer user_data)
+{
+    GtkWidget *menu_button = user_data;
+    GtkPopover *pop = gtk_menu_button_get_popover (GTK_MENU_BUTTON (menu_button));
+    gboolean visible;
+
+    if (!GTK_IS_POPOVER_MENU (pop))
+        return;
+
+    g_object_get (pop, "visible", &visible, NULL);
+    if (!visible)
+        return;
+
+    /* Get the action and menu_node stored on the menu button */
+    GtkAction *action = g_object_get_data (G_OBJECT (menu_button), "caja-ui-action");
+    UiNode *menu_node = g_object_get_data (G_OBJECT (menu_button), "caja-ui-menu-node");
+    GtkUIManager *manager = g_object_get_data (G_OBJECT (menu_button), "caja-ui-manager");
+    if (!action || !menu_node || !manager)
+        return;
+
+    /* Create a new GMenu and populate it */
+    GMenu *menu = g_menu_new ();
+    gmenu_fill (manager, menu, menu_node);
+    
+    /* Call the action's populate_menu virtual function */
+    G_TYPE_INSTANCE_GET_CLASS (action, GTK_TYPE_ACTION, GtkActionClass)->populate_menu (action, menu);
+
+    /* Set the new menu model on the popover */
+    gtk_popover_menu_set_menu_model (GTK_POPOVER_MENU (pop), G_MENU_MODEL (menu));
+    g_object_unref (menu);
+}
+
+/* Store the manager on the menu button so we can access it in the callback */
 static void
 toolbar_add_toolitem (GtkUIManager *manager, GtkWidget *box, UiNode *node)
 {
@@ -1489,6 +1522,16 @@ toolbar_add_toolitem (GtkUIManager *manager, GtkWidget *box, UiNode *node)
                 gtk_menu_button_set_label (GTK_MENU_BUTTON (mb),
                                            ui_action_label (manager, node->action));
             gtk_widget_set_sensitive (mb, action->sensitive);
+            
+            /* Store action and menu_node for dynamic menu population */
+            g_object_set_data (G_OBJECT (mb), "caja-ui-action", action);
+            g_object_set_data (G_OBJECT (mb), "caja-ui-menu-node", menu_child);
+            g_object_set_data (G_OBJECT (mb), "caja-ui-manager", manager);
+            
+            /* Connect to popover's notify::visible for dynamic menu population */
+            g_signal_connect (pop, "notify::visible",
+                              G_CALLBACK (submenu_popover_notify_visible), mb);
+            
             action->proxies = g_list_append (action->proxies, mb);
             toolbar_mark_managed (mb, action);
             gtk_box_append (GTK_BOX (box), mb);

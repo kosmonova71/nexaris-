@@ -5,7 +5,7 @@
 # Copyright (C) 2006-2008 Frederic Ruaudel and others (see AUTHORS)
 # Copyright (C) 2009-2012 Pierre Wieser and others (see AUTHORS)
 # Copyright (C) 2012-2020 Wolfgang Ulbrich and others (see AUTHORS)
-# Copyright (C) 2021 MATE Developers
+# Copyright (C) 2021 Nexaris Developers
 #
 # Caja-Actions is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General  Public  License  as
@@ -46,7 +46,7 @@ pkglibexec_PROGRAMS = \
 AM_CPPFLAGS += \
 	-I $(top_srcdir)				\
 	-I $(top_srcdir)/src				\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"		\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"		\
 	-DG_LOG_DOMAIN=\"${NA_LOGDOMAIN_UTILS}\"	\
 	$(CAJA_ACTIONS_CFLAGS)				\
 	$(WARN_CFLAGS)					\

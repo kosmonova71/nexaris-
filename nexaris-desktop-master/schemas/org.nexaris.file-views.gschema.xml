@@ -1,0 +1,9 @@
+<schemalist gettext-domain="Nexaris-desktop">
+  <schema id="org.nexaris.file-views" path="/org/nexaris/desktop/file-views/">
+    <key name="icon-theme" type="s">
+      <default>'crux_teal'</default>
+      <summary>File Icon Theme</summary>
+      <description>Theme used for displaying file icons.</description>
+    </key>
+  </schema>
+</schemalist>

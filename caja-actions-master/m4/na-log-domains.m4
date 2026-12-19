@@ -5,7 +5,7 @@
 # Copyright (C) 2006-2008 Frederic Ruaudel and others (see AUTHORS)
 # Copyright (C) 2009-2012 Pierre Wieser and others (see AUTHORS)
 # Copyright (C) 2012-2020 Wolfgang Ulbrich and others (see AUTHORS)
-# Copyright (C) 2021 MATE Developers
+# Copyright (C) 2021 Nexaris Developers
 #
 # Caja-Actions is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General  Public  License  as
@@ -37,8 +37,8 @@ AC_DEFUN([NA_LOG_DOMAINS],[
 	AC_SUBST([NA_LOGDOMAIN_IO_DESKTOP],[NA-io-desktop])
 	AC_DEFINE_UNQUOTED([NA_LOGDOMAIN_IO_DESKTOP],["NA-io-desktop"],[Log domain of desktop I/O Provider])
 
-	AC_SUBST([NA_LOGDOMAIN_IO_MATECONF],[NA-io-mateconf])
-	AC_DEFINE_UNQUOTED([NA_LOGDOMAIN_IO_MATECONF],["NA-io-mateconf"],[Log domain of MateConf I/O Provider])
+	AC_SUBST([NA_LOGDOMAIN_IO_NEXARISCONF],[NA-io-nexarismconf])
+	AC_DEFINE_UNQUOTED([NA_LOGDOMAIN_IO_NEXARISCONF],["NA-io-nexarismconf"],[Log domain of NexarisConf I/O Provider])
 
 	AC_SUBST([NA_LOGDOMAIN_IO_XML],[NA-io-xml])
 	AC_DEFINE_UNQUOTED([NA_LOGDOMAIN_IO_XML],["NA-io-xml"],[Log domain of XML I/O])

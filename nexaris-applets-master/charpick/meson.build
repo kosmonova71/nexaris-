@@ -6,7 +6,7 @@ charpick_resources = gnome.compile_resources(
   c_name: 'charpick',
 )
 
-executable('mate-charpick-applet',
+executable('nexaris-charpick-applet',
   ['charpick.c', 'properties.c', charpick_resources],
   dependencies: [
     dependency('atk'),
@@ -14,13 +14,13 @@ executable('mate-charpick-applet',
     gucharmap_dep,
   ],
   include_directories: compat_inc,
-  c_args: ['-DCHARPICK_RESOURCE_PATH="/org/mate/mate-applets/charpick/"'],
+  c_args: ['-DCHARPICK_RESOURCE_PATH="/org/nexaris/nexaris-applets/charpick/"'],
   link_args: '-lm',
   install: true,
-  install_dir: mate_applets_libexecdir,
+  install_dir: nexaris_applets_libexecdir,
 )
 
-shared_library('mate-charpick-applet',
+shared_library('nexaris-charpick-applet',
   ['charpick.c', 'properties.c', charpick_resources],
   dependencies: [
     dependency('atk'),
@@ -28,42 +28,42 @@ shared_library('mate-charpick-applet',
     gucharmap_dep,
   ],
   include_directories: compat_inc,
-  c_args: ['-DENABLE_IN_PROCESS', '-DCHARPICK_RESOURCE_PATH="/org/mate/mate-applets/charpick/"'],
+  c_args: ['-DENABLE_IN_PROCESS', '-DCHARPICK_RESOURCE_PATH="/org/nexaris/nexaris-applets/charpick/"'],
   link_args: '-lm',
   install: true,
-  install_dir: mate_applets_pkglibdir,
+  install_dir: nexaris_applets_pkglibdir,
 )
 
-appletsdir = join_paths(mate_applets_datadir, 'mate-panel', 'applets')
-servicedir = join_paths(mate_applets_datadir, 'dbus-1', 'services')
-applet_location = join_paths(mate_applets_pkglibdir, 'libmate-charpick-applet.so')
+appletsdir = join_paths(nexaris_applets_datadir, 'nexaris-panel', 'applets')
+servicedir = join_paths(nexaris_applets_datadir, 'dbus-1', 'services')
+applet_location = join_paths(nexaris_applets_pkglibdir, 'libnexaris-charpick-applet.so')
 conf = {
   'APPLET_LOCATION': applet_location,
   'APPLET_IN_PROCESS': 'true',
-  'GETTEXT_PACKAGE': 'mate-applets',
+  'GETTEXT_PACKAGE': 'nexaris-applets',
 }
 
 install_data(
   configure_file(
-    input: 'org.mate.applets.CharpickerApplet.mate-panel-applet.desktop.in.in',
-    output: 'org.mate.applets.CharpickerApplet.mate-panel-applet',
+    input: 'org.nexaris.applets.CharpickerApplet.nexaris-panel-applet.desktop.in.in',
+    output: 'org.nexaris.applets.CharpickerApplet.nexaris-panel-applet',
     configuration: conf,
   ),
   install_dir: appletsdir,
 )
 install_data(
   configure_file(
-    input: 'org.mate.panel.applet.CharpickerAppletFactory.service.in',
-    output: 'org.mate.panel.applet.CharpickerAppletFactory.service',
+    input: 'org.nexaris.panel.applet.CharpickerAppletFactory.service.in',
+    output: 'org.nexaris.panel.applet.CharpickerAppletFactory.service',
     configuration: conf,
   ),
   install_dir: servicedir,
 )
 install_data(
   configure_file(
-    input: 'org.mate.panel.applet.charpick.gschema.xml.in',
-    output: 'org.mate.panel.applet.charpick.gschema.xml',
-    configuration: {'GETTEXT_PACKAGE': 'mate-applets'},
+    input: 'org.nexaris.panel.applet.charpick.gschema.xml.in',
+    output: 'org.nexaris.panel.applet.charpick.gschema.xml',
+    configuration: {'GETTEXT_PACKAGE': 'nexaris-applets'},
   ),
-  install_dir: mate_applets_schemadir,
+  install_dir: nexaris_applets_schemadir,
 )

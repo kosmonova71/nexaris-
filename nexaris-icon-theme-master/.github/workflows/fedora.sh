@@ -15,7 +15,7 @@ requires=(
 	ccache # Use ccache to speed up build
 )
 
-# https://src.fedoraproject.org/cgit/rpms/mate-icon-theme.git
+# https://src.fedoraproject.org/cgit/rpms/nexaris-icon-theme.git
 requires+=(
 	gcc
 	git
@@ -23,7 +23,7 @@ requires+=(
 	ImageMagick
 	inkscape
 	make
-	mate-common
+	nexaris-common
 	redhat-rpm-config
 )
 

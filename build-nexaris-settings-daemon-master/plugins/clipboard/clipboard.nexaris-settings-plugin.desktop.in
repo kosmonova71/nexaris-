@@ -1,0 +1,8 @@
+[Nexaris Settings Plugin]
+Module=clipboard
+IAge=0
+Name=Clipboard
+Description=Clipboard plugin
+Authors=Matthias Clasen
+Copyright=Copyright © 2007 Matthias Clasen
+Website=

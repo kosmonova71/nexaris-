@@ -1,17 +1,17 @@
-Hacking on mate-session
+Hacking on nexaris -session
 ========================
 
  + The development occurs in git:
 
-     https://github.com/mate-desktop/mate-session-manager
+     https://github.com/nexaris -desktop/nexaris -session-manager
 
-   For information on how to access MATE git please read:
+   For information on how to access nexaris  git please read:
 
-     http://wiki.mate-desktop.org/
+     http://wiki.nexaris -desktop.org/
 
  + Please send patches as pull requests on GitHub:
 
-     https://github.com/mate-desktop/mate-session-manager/pulls
+     https://github.com/nexaris -desktop/nexaris -session-manager/pulls
 
  + Please try and send a patch against a recent version of this package.
    Patches against git master are most preferable.

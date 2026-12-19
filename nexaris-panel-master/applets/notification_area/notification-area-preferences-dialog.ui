@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated with glade 3.22.1
 
-mate-panel - panel-properties-dialog
-Copyright (C) Mate Developer
+nexaris-panel - panel-properties-dialog
+Copyright (C) Nexaris Developer
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -24,9 +24,9 @@ Author: Wolfgang Ulbrich
 <interface>
   <requires lib="gtk+" version="4.0"/>
   <!-- interface-license-type gplv2 -->
-  <!-- interface-name mate-panel -->
+  <!-- interface-name nexaris-panel -->
   <!-- interface-description panel-properties-dialog -->
-  <!-- interface-copyright Mate Developer -->
+  <!-- interface-copyright Nexaris Developer -->
   <!-- interface-authors Wolfgang Ulbrich -->
   <object class="GtkAdjustment" id="adjustment1">
     <property name="lower">7</property>

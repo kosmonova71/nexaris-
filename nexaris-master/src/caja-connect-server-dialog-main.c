@@ -111,7 +111,7 @@ main (int argc, char *argv[])
     GError *error;
 
 #ifdef ENABLE_NLS
-    bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+    bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
     bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
     textdomain (GETTEXT_PACKAGE);
 #endif /* ENABLE_NLS */
@@ -146,7 +146,7 @@ main (int argc, char *argv[])
     g_object_weak_ref (G_OBJECT (dialog),
                        main_dialog_destroyed, NULL);
 
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 
     gtk_main ();
 

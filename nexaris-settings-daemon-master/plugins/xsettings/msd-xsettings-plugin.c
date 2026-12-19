@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,37 +24,37 @@
 #include <glib/gi18n-lib.h>
 #include <gmodule.h>
 
-#include "mate-settings-plugin.h"
+#include "nexaris-settings-plugin.h"
 #include "msd-xsettings-plugin.h"
 #include "msd-xsettings-manager.h"
 
-struct MateXSettingsPluginPrivate {
-        MateXSettingsManager *manager;
+struct NexarisXSettingsPluginPrivate {
+        NexarisXSettingsManager *manager;
 };
 
-MATE_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MateXSettingsPlugin, mate_xsettings_plugin)
+Nexaris_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (NexarisXSettingsPlugin, nexaris_xsettings_plugin)
 
 static void
-mate_xsettings_plugin_init (MateXSettingsPlugin *plugin)
+nexaris_xsettings_plugin_init (NexarisXSettingsPlugin *plugin)
 {
-        plugin->priv = mate_xsettings_plugin_get_instance_private (plugin);
+        plugin->priv = nexaris_xsettings_plugin_get_instance_private (plugin);
 
-        g_debug ("MateXSettingsPlugin initializing");
+        g_debug ("NexarisXSettingsPlugin initializing");
 
-        plugin->priv->manager = mate_xsettings_manager_new ();
+        plugin->priv->manager = nexaris_xsettings_manager_new ();
 }
 
 static void
-mate_xsettings_plugin_finalize (GObject *object)
+nexaris_xsettings_plugin_finalize (GObject *object)
 {
-        MateXSettingsPlugin *plugin;
+        NexarisXSettingsPlugin *plugin;
 
         g_return_if_fail (object != NULL);
-        g_return_if_fail (MATE_IS_XSETTINGS_PLUGIN (object));
+        g_return_if_fail (Nexaris_IS_XSETTINGS_PLUGIN (object));
 
-        g_debug ("MateXSettingsPlugin finalizing");
+        g_debug ("NexarisXSettingsPlugin finalizing");
 
-        plugin = MATE_XSETTINGS_PLUGIN (object);
+        plugin = Nexaris_XSETTINGS_PLUGIN (object);
 
         g_return_if_fail (plugin->priv != NULL);
 
@@ -62,11 +62,11 @@ mate_xsettings_plugin_finalize (GObject *object)
                 g_object_unref (plugin->priv->manager);
         }
 
-        G_OBJECT_CLASS (mate_xsettings_plugin_parent_class)->finalize (object);
+        G_OBJECT_CLASS (nexaris_xsettings_plugin_parent_class)->finalize (object);
 }
 
 static void
-impl_activate (MateSettingsPlugin *plugin)
+impl_activate (NexarisSettingsPlugin *plugin)
 {
         gboolean res;
         GError  *error;
@@ -74,7 +74,7 @@ impl_activate (MateSettingsPlugin *plugin)
         g_debug ("Activating xsettings plugin");
 
         error = NULL;
-        res = mate_xsettings_manager_start (MATE_XSETTINGS_PLUGIN (plugin)->priv->manager, &error);
+        res = nexaris_xsettings_manager_start (Nexaris_XSETTINGS_PLUGIN (plugin)->priv->manager, &error);
         if (! res) {
                 g_warning ("Unable to start xsettings manager: %s", error->message);
                 g_error_free (error);
@@ -82,25 +82,25 @@ impl_activate (MateSettingsPlugin *plugin)
 }
 
 static void
-impl_deactivate (MateSettingsPlugin *plugin)
+impl_deactivate (NexarisSettingsPlugin *plugin)
 {
         g_debug ("Deactivating xsettings plugin");
-        mate_xsettings_manager_stop (MATE_XSETTINGS_PLUGIN (plugin)->priv->manager);
+        nexaris_xsettings_manager_stop (Nexaris_XSETTINGS_PLUGIN (plugin)->priv->manager);
 }
 
 static void
-mate_xsettings_plugin_class_init (MateXSettingsPluginClass *klass)
+nexaris_xsettings_plugin_class_init (NexarisXSettingsPluginClass *klass)
 {
         GObjectClass             *object_class = G_OBJECT_CLASS (klass);
-        MateSettingsPluginClass *plugin_class = MATE_SETTINGS_PLUGIN_CLASS (klass);
+        NexarisSettingsPluginClass *plugin_class = Nexaris_SETTINGS_PLUGIN_CLASS (klass);
 
-        object_class->finalize = mate_xsettings_plugin_finalize;
+        object_class->finalize = nexaris_xsettings_plugin_finalize;
 
         plugin_class->activate = impl_activate;
         plugin_class->deactivate = impl_deactivate;
 }
 
 static void
-mate_xsettings_plugin_class_finalize (MateXSettingsPluginClass *klass)
+nexaris_xsettings_plugin_class_finalize (NexarisXSettingsPluginClass *klass)
 {
 }

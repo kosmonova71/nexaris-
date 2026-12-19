@@ -2,7 +2,7 @@
  *
  * Copyright (C) 2014 Stefano Karapetsas
  *
- * This file is part of MATE Applets.
+ * This file is part of Nexaris Applets.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -31,15 +31,15 @@
 
 #include <libnotify/notify.h>
 
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 
 /* Applet constants */
-#define APPLET_ICON  "mate-panel-clock"
+#define APPLET_ICON  "nexaris-panel-clock"
 #define STEP         100
 
 /* GSettings constants */
-#define TIMER_SCHEMA            "org.mate.panel.applet.timer"
+#define TIMER_SCHEMA            "org.nexaris.panel.applet.timer"
 #define NAME_KEY                "name"
 #define DURATION_KEY            "duration"
 #define SHOW_NOTIFICATION_KEY   "show-notification"
@@ -51,7 +51,7 @@
 
 typedef struct
 {
-    MatePanelApplet   *applet;
+    NexarisPanelApplet   *applet;
 
     GSettings         *settings;
 
@@ -96,7 +96,7 @@ static char *ui = "<menuitem name='Item 1' action='Start' />"
                   "<menuitem name='Item 6' action='About' />";
 
 static void
-timer_applet_destroy (MatePanelApplet *applet_widget, TimerApplet *applet)
+timer_applet_destroy (NexarisPanelApplet *applet_widget, TimerApplet *applet)
 {
     g_assert (applet);
 
@@ -138,7 +138,7 @@ timer_callback (TimerApplet *applet)
 
         gtk_label_set_text (applet->label, name);
         gtk_widget_set_tooltip_text (GTK_WIDGET (applet->label), "");
-        gtk_widget_hide (GTK_WIDGET (applet->pause_image));
+        gtk_widget_set_visible (GTK_WIDGET (applet->pause_image), FALSE);
         atk_object_set_name (atk_obj, name);
     }
     else
@@ -159,7 +159,7 @@ timer_callback (TimerApplet *applet)
             label = g_strdup_printf (_("Finished %s"), name);
             gtk_label_set_text (applet->label, label);
             gtk_widget_set_tooltip_text (GTK_WIDGET (applet->label), name);
-            gtk_widget_hide (GTK_WIDGET (applet->pause_image));
+            gtk_widget_set_visible (GTK_WIDGET (applet->pause_image), FALSE);
             atk_object_set_name (atk_obj, label);
             atk_object_set_description (atk_obj, "");
 
@@ -287,7 +287,7 @@ timer_about_callback (GtkAction *action, TimerApplet *applet)
                           "title", _("About Timer Applet"),
                           "version", VERSION,
                           "copyright", _("Copyright \xc2\xa9 2014 Stefano Karapetsas\n"
-                                         "Copyright \xc2\xa9 2015-2021 MATE developers"),
+                                         "Copyright \xc2\xa9 2015-2021 Nexaris developers"),
                           "authors", authors,
                           "comments", _("Start a timer and receive a notification when it is finished"),
                           "translator-credits", _("translator-credits"),
@@ -296,7 +296,7 @@ timer_about_callback (GtkAction *action, TimerApplet *applet)
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 /* calculate duration and save in GSettings */
@@ -323,7 +323,7 @@ timer_preferences_callback (GtkAction *action, TimerApplet *applet)
     builder = gtk_builder_new ();
     gtk_builder_set_translation_domain (builder, GETTEXT_PACKAGE);
     gtk_builder_add_from_resource (builder,
-                                   "/org/mate/mate-applets/timerapplet/timerapplet-preferences.ui",
+                                   "/org/nexaris/nexaris-applets/timerapplet/timerapplet-preferences.ui",
                                    NULL);
 
     dialog = GET_DIALOG ("preferences_dialog");
@@ -358,7 +358,7 @@ timer_preferences_callback (GtkAction *action, TimerApplet *applet)
 
     g_object_unref (builder);
 
-    gtk_widget_show_all (GTK_WIDGET (dialog));
+    gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 }
 
 static gboolean
@@ -385,7 +385,7 @@ timer_settings_changed (GSettings *settings, gchar *key, TimerApplet *applet)
 }
 
 static gboolean
-timer_applet_fill (MatePanelApplet* applet_widget)
+timer_applet_fill (NexarisPanelApplet* applet_widget)
 {
     TimerApplet *applet;
     AtkObject   *atk_obj;
@@ -398,11 +398,11 @@ timer_applet_fill (MatePanelApplet* applet_widget)
     if (!notify_is_initted ())
         notify_init ("timer-applet");
 
-    mate_panel_applet_set_flags (applet_widget, MATE_PANEL_APPLET_EXPAND_MINOR);
+    nexaris_panel_applet_set_flags (applet_widget, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
     applet = g_malloc0(sizeof(TimerApplet));
     applet->applet = applet_widget;
-    applet->settings = mate_panel_applet_settings_new (applet_widget,TIMER_SCHEMA);
+    applet->settings = nexaris_panel_applet_settings_new (applet_widget,TIMER_SCHEMA);
     applet->timeout_id = 0;
     applet->active = FALSE;
     applet->pause = FALSE;
@@ -431,8 +431,8 @@ timer_applet_fill (MatePanelApplet* applet_widget)
     gtk_container_add (GTK_CONTAINER (applet_widget),
                        GTK_WIDGET (applet->box));
 
-    gtk_widget_show_all (GTK_WIDGET (applet->applet));
-    gtk_widget_hide (GTK_WIDGET (applet->pause_image));
+    gtk_widget_set_visible (GTK_WIDGET (applet->applet), TRUE);
+    gtk_widget_set_visible (GTK_WIDGET (applet->pause_image), FALSE);
 
     g_signal_connect (applet->applet, "destroy",
                       G_CALLBACK (timer_applet_destroy),
@@ -447,7 +447,7 @@ timer_applet_fill (MatePanelApplet* applet_widget)
     gtk_action_group_set_translation_domain (applet->action_group, GETTEXT_PACKAGE);
     gtk_action_group_add_actions (applet->action_group, applet_menu_actions,
                                   G_N_ELEMENTS (applet_menu_actions), applet);
-    mateapplets_panel_setup_menu (applet->applet, ui, applet->action_group);
+    nexarisapplets_panel_setup_menu (applet->applet, ui, applet->action_group);
 
     /* execute callback to set actions sensitiveness */
     timer_callback (applet);
@@ -460,9 +460,9 @@ timer_applet_fill (MatePanelApplet* applet_widget)
     return TRUE;
 }
 
-/* this function, called by mate-panel, will create the applet */
+/* this function, called by nexaris-panel, will create the applet */
 static gboolean
-timer_factory (MatePanelApplet* applet, const char* iid, gpointer data)
+timer_factory (NexarisPanelApplet* applet, const char* iid, gpointer data)
 {
     gboolean retval = FALSE;
 
@@ -472,7 +472,7 @@ timer_factory (MatePanelApplet* applet, const char* iid, gpointer data)
     return retval;
 }
 
-/* needed by mate-panel applet library */
+/* needed by nexaris-panel applet library */
 PANEL_APPLET_FACTORY ("TimerAppletFactory",
                       PANEL_TYPE_APPLET,
                       "Timer applet",

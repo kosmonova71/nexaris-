@@ -14,7 +14,7 @@
   * build: remove generated file: INSTALL
   * Remove g_type_init()
   * Bump glib 2.66 because of g_uri_split
-  * Drop NAMateVFSURI
+  * Drop NANexarisVFSURI
   * ci: drop -Wunused-parameter compiler cflag from debian build
   * na-about: Fix website
   * na-about: remove unnecessary getters
@@ -45,7 +45,7 @@
   * Help: improve selecting of linguas
   * build: migrate intltool to gettext
   * i18: allow translator to be in translator-credits
-  * build: Use MATE_COMPILE_WARNINGS from nexaris-common
+  * build: Use Nexaris_COMPILE_WARNINGS from nexaris-common
   * add makepot script
   * rename cact dir to help
   * Update Copyright

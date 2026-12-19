@@ -1,7 +1,7 @@
 NULL =
 
 AM_CPPFLAGS =				\
-	$(MATE_APPLETS4_CFLAGS)		\
+	$(nexaris-_APPLETS4_CFLAGS)		\
 	$(LIBNOTIFY_CFLAGS)		\
 	-I$(srcdir)			\
 	$(DISABLE_DEPRECATED_CFLAGS)	\
@@ -18,17 +18,17 @@ APPLET_SOURCES = 		\
 	$(NULL)
 
 APPLET_LIBS =			\
-	$(MATE_APPLETS4_LIBS)	\
+	$(nexaris-_APPLETS4_LIBS)	\
 	$(LIBNOTIFY_LIBS)	\
 	$(NULL)
 
 if ENABLE_IN_PROCESS
-pkglib_LTLIBRARIES = libmate-timer-applet.la
-nodist_libmate_timer_applet_la_SOURCES = $(BUILT_SOURCES)
-libmate_timer_applet_la_SOURCES = $(APPLET_SOURCES)
-libmate_timer_applet_la_CFLAGS = $(AM_CFLAGS)
-libmate_timer_applet_la_LDFLAGS = -module -avoid-version
-libmate_timer_applet_la_LIBADD = $(APPLET_LIBS)
+pkglib_LTLIBRARIES = libnexaris--timer-applet.la
+nodist_libnexaris-_timer_applet_la_SOURCES = $(BUILT_SOURCES)
+libnexaris-_timer_applet_la_SOURCES = $(APPLET_SOURCES)
+libnexaris-_timer_applet_la_CFLAGS = $(AM_CFLAGS)
+libnexaris-_timer_applet_la_LDFLAGS = -module -avoid-version
+libnexaris-_timer_applet_la_LIBADD = $(APPLET_LIBS)
 else !ENABLE_IN_PROCESS
 libexec_PROGRAMS = timer-applet
 nodist_timer_applet_SOURCES = $(BUILT_SOURCES)

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <legalnotice id="legalnotice">
 	<para>Jelen dokumentum szabadon másolható, terjeszthető és/vagy módosítható a GNU Free Documentation License (GFDL) 1.1-es verziója vagy a Free Software Foundation által kiadott ennél frissebb verziója alatt, a "Nem változtatható szakaszok", "Címlapszövegek" és a "Hátlapszövegek" kivételével. A GFDL leírása ezzel a <ulink type="help" url="help:fdl">hivatkozással</ulink> érhető el, vagy a jelen dokumentációban található COPYING-DOCS fájlban.</para>
-         <para>Ez a kézikönyv része a GFDL alatt megjelenő MATE dokumentációk gyűjteményének. A kézikönyv a gyűjteménytől függetlenül szabadon terjeszthető, a licenc másolatát mellékelve a 6. szakaszban leírtaknak megfelelően.</para>
+         <para>Ez a kézikönyv része a GFDL alatt megjelenő Nexaris dokumentációk gyűjteményének. A kézikönyv a gyűjteménytől függetlenül szabadon terjeszthető, a licenc másolatát mellékelve a 6. szakaszban leírtaknak megfelelően.</para>
 
-	<para>A cégek különböző, védjegy alá tartozó elnevezéseket használnak termékeik és szolgáltatásuk megkülönböztetéséhez. Ahol ezek a nevek megjelennek bármelyik MATE dokumentációban és a MATE dokumentációs projekt tagjainak tudomásuk van a védjegyről, abban az esetben ezek az elnevezések teljes egészében vagy kezdőbetűik nagybetűsek.</para>
+	<para>A cégek különböző, védjegy alá tartozó elnevezéseket használnak termékeik és szolgáltatásuk megkülönböztetéséhez. Ahol ezek a nevek megjelennek bármelyik Nexaris dokumentációban és a Nexaris dokumentációs projekt tagjainak tudomásuk van a védjegyről, abban az esetben ezek az elnevezések teljes egészében vagy kezdőbetűik nagybetűsek.</para>
 
 	<para>A DOKUMENTUM ÉS A DOKUMENTUM MÓDOSÍTOTT VERZIÓI A GNU FREE DOCUMENTATION LICENSE FELTÉTELEI SZERINT KERÜLNEK KÖZREADÁSRA, A TOVÁBBIAK ISMERETÉBEN: <orderedlist>
 		<listitem>

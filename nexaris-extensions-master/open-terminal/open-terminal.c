@@ -41,7 +41,7 @@ caja_module_initialize (GTypeModule *module)
 	caja_open_terminal_register_type (module);
 	type_list[0] = CAJA_TYPE_OPEN_TERMINAL;
 #ifdef ENABLE_NLS
-	bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+	bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 #endif /* ENABLE_NLS */
 }

@@ -19,8 +19,8 @@ msgstr ""
 "PO-Revision-Date: 2026-07-04 07:17+0000\n"
 "Last-Translator: Marek Adamski "
 "<maradam@users.noreply.translate.fedoraproject.org>\n"
-"Language-Team: Polish <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets-trash/pl/>\n"
+"Language-Team: Polish <https://translate.fedoraproject.org/projects/nexaris--"
+"desktop/applications/nexaris--applets-trash/pl/>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -34,7 +34,7 @@ msgstr ""
 msgctxt "_"
 msgid "translator-credits"
 msgstr ""
-"Tłumacze środowiska MATE, 2013-2014, 2016-2018\n"
+"Tłumacze środowiska nexaris-, 2013-2014, 2016-2018\n"
 "\n"
 "Tomasz Bielecki, 2005\n"
 "Paweł Marciniak, 2007"
@@ -52,8 +52,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:18
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>dokumentacja projektu MATE</holder>"
+msgid "<year>2015-2021</year> <holder>nexaris- Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>dokumentacja projektu nexaris-</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:22
@@ -73,8 +73,8 @@ msgstr "<year>2004</year> <holder>Michiel Sikkes</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:46 C/index.docbook:99
-msgid "MATE Documentation Project"
-msgstr "Projekt dokumentacji MATE"
+msgid "nexaris- Documentation Project"
+msgstr "Projekt dokumentacji nexaris-"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -85,11 +85,11 @@ msgstr "Projekt dokumentacji GNOME"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:55
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>nexaris- Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>nexaris- Desktop</orgname> </affiliation>"
 msgstr ""
-"<firstname>Projekt dokumentacji MATE</firstname> <surname/> <affiliation> "
-"<orgname>Środowisko MATE</orgname> </affiliation>"
+"<firstname>Projekt dokumentacji nexaris-</firstname> <surname/> <affiliation> "
+"<orgname>Środowisko nexaris-</orgname> </affiliation>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:62
@@ -115,8 +115,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:98
-msgid "MATE Documentation Team"
-msgstr "Zespół dokumentacji MATE"
+msgid "nexaris- Documentation Team"
+msgstr "Zespół dokumentacji nexaris-"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:94
@@ -169,12 +169,12 @@ msgstr "Opinia"
 #: C/index.docbook:123
 msgid ""
 "To report a bug or make a suggestion regarding the Panel Trash applet or "
-"this manual, follow the directions in the <ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"this manual, follow the directions in the <ulink url=\"help:nexaris--user-"
+"guide/feedback\" type=\"help\">nexaris- Feedback Page</ulink>."
 msgstr ""
 "Aby zgłosić błędy lub sugestie związane z Apletem kosza albo tym "
 "podręcznikiem, postępuj zgodnie z zaleceniami ze strony <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE – Zgłaszanie "
+"url=\"help:nexaris--user-guide/feedback\" type=\"help\">nexaris- – Zgłaszanie "
 "Uwag</ulink>."
 
 #. (itstool) path: article/indexterm
@@ -249,10 +249,10 @@ msgstr "Kliknij <guibutton>Dodaj</guibutton>"
 #: C/index.docbook:165
 msgid ""
 "For more information on working with the panel, see the <ulink type=\"help\""
-" url=\"help:mate-user-guide/panels\">Desktop User Guide</ulink>."
+" url=\"help:nexaris--user-guide/panels\">Desktop User Guide</ulink>."
 msgstr ""
 "Więcej informacji na temat pracy z panelem znajdziesz w <ulink type=\"help\""
-" url=\"help:mate-user-guide/panels\">Podręczniku Użytkownika</ulink>."
+" url=\"help:nexaris--user-guide/panels\">Podręczniku Użytkownika</ulink>."
 
 #. (itstool) path: sect1/title
 #: C/index.docbook:171
@@ -350,12 +350,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Ten podręcznik jest częścią zestawu podręczników MATE rozpowszechnianych na "
+"Ten podręcznik jest częścią zestawu podręczników nexaris- rozpowszechnianych na "
 "licencji GFDL. Jeżeli chcesz rozpowszechnić tą instrukcję osobno od zestawu,"
 " możesz to zrobić dodając kopię licencji do podręcznika, jak opisano w "
 "dziale 6 tej licencji."
@@ -364,14 +364,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Wiele nazw używanych przez firmy do rozróżnienia ich produktów i usług jest "
 "zgłoszonych jako znaki towarowe. W przypadku pojawienia się tych nazw w "
-"dowolnej dokumentacji MATE, a członkowie Projektu Dokumentacji MATE są "
+"dowolnej dokumentacji nexaris-, a członkowie Projektu Dokumentacji nexaris- są "
 "świadomi tych znaków towarowych, wówczas nazwy są pisane wielkimi literami "
 "lub pierwszymi wielkimi literami."
 

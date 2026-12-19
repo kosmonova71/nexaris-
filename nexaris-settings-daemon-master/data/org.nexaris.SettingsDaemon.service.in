@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.nexaris.SettingsDaemon
+Exec=@libexecdir@/nexaris-settings-daemon

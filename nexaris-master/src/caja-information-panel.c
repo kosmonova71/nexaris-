@@ -120,7 +120,7 @@ enum
     TARGET_BGIMAGE,
     TARGET_KEYWORD,
     TARGET_BACKGROUND_RESET,
-    TARGET_MATE_URI_LIST
+    TARGET_Nexaris_URI_LIST
 };
 
 static const char *target_mime_types[] =
@@ -129,8 +129,8 @@ static const char *target_mime_types[] =
     "application/x-color",
     "property/bgimage",
     "property/keyword",
-    "x-special/mate-reset-background",
-    "x-special/mate-icon-list"
+    "x-special/nexaris-reset-background",
+    "x-special/nexaris-icon-list"
 };
 
 typedef enum
@@ -239,7 +239,7 @@ make_button_box (CajaInformationPanel *information_panel)
 
     information_panel->details->button_box = caja_keep_last_vertical_box_new (4);
     gtk_container_set_border_width (GTK_CONTAINER (information_panel->details->button_box), 8);
-    gtk_widget_show (information_panel->details->button_box);
+    gtk_widget_set_visible (information_panel->details->button_box, TRUE);
     gtk_box_pack_start (GTK_BOX (information_panel->details->button_box_centerer),
                         information_panel->details->button_box,
                         TRUE, TRUE, 0);
@@ -262,13 +262,13 @@ caja_information_panel_init (CajaInformationPanel *information_panel)
     /* create the container box */
     information_panel->details->container = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     gtk_container_set_border_width (GTK_CONTAINER (information_panel->details->container), 0);
-    gtk_widget_show (information_panel->details->container);
+    gtk_widget_set_visible (information_panel->details->container, TRUE);
     gtk_container_add (GTK_CONTAINER (GTK_WIDGET (information_panel)),
                        information_panel->details->container);
 
     /* allocate and install the index title widget */
     information_panel->details->title = CAJA_SIDEBAR_TITLE (caja_sidebar_title_new ());
-    gtk_widget_show (GTK_WIDGET (information_panel->details->title));
+    gtk_widget_set_visible (GTK_WIDGET (information_panel->details->title), TRUE);
     gtk_box_pack_start (GTK_BOX (information_panel->details->container),
                         GTK_WIDGET (information_panel->details->title),
                         FALSE, FALSE, 8);
@@ -409,8 +409,8 @@ caja_information_panel_create_context_menu (CajaInformationPanel *information_pa
                              G_CALLBACK (gtk_popover_popdown),
                              popover, 0);
     gtk_box_append (GTK_BOX (box), button);
-    gtk_widget_show (button);
-    gtk_widget_show (box);
+    gtk_widget_set_visible (button, TRUE);
+    gtk_widget_set_visible (box, TRUE);
 
     return popover;
 }
@@ -755,7 +755,7 @@ caja_information_panel_drop_read_cb (GObject      *source_object,
 
         switch (read->target)
         {
-        case TARGET_MATE_URI_LIST:
+        case TARGET_Nexaris_URI_LIST:
         case TARGET_URI_LIST:
             receive_dropped_uri_list (information_panel, action,
                                       read->x, read->y, data);
@@ -869,7 +869,6 @@ caja_information_panel_drop_cb (GtkDropTargetAsync *drop_target,
             break;
         }
     }
-    gdk_content_formats_unref (formats);
 
     if (read->target < 0)
     {
@@ -881,7 +880,7 @@ caja_information_panel_drop_cb (GtkDropTargetAsync *drop_target,
     /* text/uri-list is delivered as a string; the remaining formats are
      * read as bytes and decoded by the receivers. */
     read->read_type = (read->target == TARGET_URI_LIST ||
-                       read->target == TARGET_MATE_URI_LIST) ?
+                       read->target == TARGET_Nexaris_URI_LIST) ?
                       G_TYPE_STRING : G_TYPE_BYTES;
 
     if (read->target == TARGET_BACKGROUND_RESET)
@@ -994,7 +993,7 @@ add_command_button (CajaInformationPanel *information_panel, GAppInfo *applicati
 
     g_object_set_data (G_OBJECT (temp_button), "user_data", information_panel);
 
-    gtk_widget_show (temp_button);
+    gtk_widget_set_visible (temp_button, TRUE);
 }
 
 /* utility to construct command buttons for the information_panel from the passed in metadata string */
@@ -1050,7 +1049,7 @@ add_buttons_from_metadata (CajaInformationPanel *information_panel, const char *
 
                     g_object_set_data (G_OBJECT (temp_button), "user_data", information_panel);
 
-                    gtk_widget_show (temp_button);
+                    gtk_widget_set_visible (temp_button, TRUE);
                 }
             }
         }
@@ -1100,7 +1099,7 @@ caja_information_panel_update_buttons (CajaInformationPanel *information_panel)
         g_object_unref (default_app);
     }
 
-    gtk_widget_show (information_panel->details->button_box_centerer);
+    gtk_widget_set_visible (information_panel->details->button_box_centerer, TRUE);
 }
 
 static void

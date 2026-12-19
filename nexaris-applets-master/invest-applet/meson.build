@@ -1,14 +1,3 @@
-# The extracted json-glib-devel RPM lives under ../local-rpms; its .pc
-# still has prefix=/usr, so point at the real include/lib dirs here.
-local_rpms = meson.project_source_root() / '..' / 'local-rpms' / 'usr'
-invest_c_args = [
-  '-I' + join_paths(local_rpms, 'include', 'json-glib-1.0'),
-]
-invest_link_args = [
-  '-L' + join_paths(local_rpms, 'lib64'),
-  '-L' + join_paths(local_rpms, 'lib'),
-]
-
 executable('invest-applet',
   ['invest/invest-applet.c', 'invest/invest-applet-chart.c'],
   dependencies: [
@@ -16,10 +5,8 @@ executable('invest-applet',
     json_glib_dep, soup_dep,
   ],
   include_directories: compat_inc,
-  c_args: invest_c_args,
-  link_args: invest_link_args,
   install: true,
-  install_dir: mate_applets_libexecdir,
+  install_dir: nexaris_applets_libexecdir,
 )
 
 shared_library('invest-applet',
@@ -29,43 +16,42 @@ shared_library('invest-applet',
     json_glib_dep, soup_dep,
   ],
   include_directories: compat_inc,
-  c_args: invest_c_args + ['-DENABLE_IN_PROCESS'],
-  link_args: invest_link_args,
+  c_args: ['-DENABLE_IN_PROCESS'],
   install: true,
-  install_dir: mate_applets_pkglibdir,
+  install_dir: nexaris_applets_pkglibdir,
 )
 
-appletsdir = join_paths(mate_applets_datadir, 'mate-panel', 'applets')
-servicedir = join_paths(mate_applets_datadir, 'dbus-1', 'services')
-applet_location = join_paths(mate_applets_pkglibdir, 'libinvest-applet.so')
+appletsdir = join_paths(nexaris_applets_datadir, 'nexaris-panel', 'applets')
+servicedir = join_paths(nexaris_applets_datadir, 'dbus-1', 'services')
+applet_location = join_paths(nexaris_applets_pkglibdir, 'libinvest-applet.so')
 conf = {
   'APPLET_LOCATION': applet_location,
   'APPLET_IN_PROCESS': 'true',
-  'GETTEXT_PACKAGE': 'mate-applets',
+  'GETTEXT_PACKAGE': 'nexaris-applets',
   'VERSION': meson.project_version(),
 }
 
 install_data(
   configure_file(
-    input: 'data/org.mate.applets.InvestApplet.mate-panel-applet.in.in',
-    output: 'org.mate.applets.InvestApplet.mate-panel-applet',
+    input: 'data/org.nexaris.applets.InvestApplet.nexaris-panel-applet.in.in',
+    output: 'org.nexaris.applets.InvestApplet.nexaris-panel-applet',
     configuration: conf,
   ),
   install_dir: appletsdir,
 )
 install_data(
   configure_file(
-    input: 'data/org.mate.panel.applet.InvestAppletFactory.service.in',
-    output: 'org.mate.panel.applet.InvestAppletFactory.service',
+    input: 'data/org.nexaris.panel.applet.InvestAppletFactory.service.in',
+    output: 'org.nexaris.panel.applet.InvestAppletFactory.service',
     configuration: conf,
   ),
   install_dir: servicedir,
 )
 install_data(
   configure_file(
-    input: 'data/org.mate.panel.applet.invest.gschema.xml.in',
-    output: 'org.mate.panel.applet.invest.gschema.xml',
-    configuration: {'GETTEXT_PACKAGE': 'mate-applets'},
+    input: 'data/org.nexaris.panel.applet.invest.gschema.xml.in',
+    output: 'org.nexaris.panel.applet.invest.gschema.xml',
+    configuration: {'GETTEXT_PACKAGE': 'nexaris-applets'},
   ),
-  install_dir: mate_applets_schemadir,
+  install_dir: nexaris_applets_schemadir,
 )

@@ -1,14 +1,14 @@
-applet_in_files = org.mate.applets.TrashApplet.mate-panel-applet.desktop.in
-service_in_files = org.mate.panel.applet.TrashAppletFactory.service.in
+applet_in_files = org.nexaris-.applets.TrashApplet.nexaris--panel-applet.desktop.in
+service_in_files = org.nexaris-.panel.applet.TrashAppletFactory.service.in
 
 if ENABLE_IN_PROCESS
-APPLET_LOCATION = $(pkglibdir)/libmate-trash-applet.so
+APPLET_LOCATION = $(pkglibdir)/libnexaris--trash-applet.so
 else !ENABLE_IN_PROCESS
 APPLET_LOCATION = $(libexecdir)/trashapplet
 endif !ENABLE_IN_PROCESS
 
-appletdir       = $(datadir)/mate-panel/applets
-applet_DATA     = $(applet_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletdir       = $(datadir)/nexaris--panel/applets
+applet_DATA     = $(applet_in_files:.nexaris--panel-applet.desktop.in=.nexaris--panel-applet)
 
 $(applet_in_files): $(applet_in_files).in Makefile
 	$(AM_V_GEN)sed \

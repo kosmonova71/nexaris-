@@ -1,7 +1,7 @@
 #!/usr/bin/env xdg-open
 [Desktop Entry]
 Name=Caja Dropbox
-GenericName=File Synchronizer For Mate
+GenericName=File Synchronizer For Nexaris
 Comment=Installs and launches proprietary Dropbox cloud software
 Exec=caja-dropbox start -i
 Terminal=false

@@ -1,5 +1,5 @@
 /*
- * MATE CPUFreq Applet
+ * Nexaris CPUFreq Applet
  * Copyright (C) 2004 Carlos Garcia Campos <carlosgc@gnome.org>
  *
  *  This library is free software; you can redistribute it and/or
@@ -16,7 +16,7 @@
  *  License along with this library; if not, write to the Free
  *  Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
  *
- * Authors : Carlos García Campos <carlosgc@gnome.org>
+ * Authors : Carlos Garcï¿½a Campos <carlosgc@gnome.org>
  */
 
 #ifdef HAVE_CONFIG_H
@@ -71,9 +71,9 @@ cpufreq_selector_set_values_dbus (void)
     }
 
     proxy = dbus_g_proxy_new_for_name (connection,
-                                       "org.mate.CPUFreqSelector",
-                                       "/org/mate/cpufreq_selector/selector",
-                                       "org.mate.CPUFreqSelector");
+                                       "org.nexaris.CPUFreqSelector",
+                                       "/org/nexaris/cpufreq_selector/selector",
+                                       "org.nexaris.CPUFreqSelector");
     if (!proxy) {
         g_printerr ("Could not construct proxy object\n");
 

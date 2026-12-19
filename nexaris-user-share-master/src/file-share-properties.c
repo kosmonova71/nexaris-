@@ -2,7 +2,7 @@
 
 /*
  *  Copyright (C) 2004 Red Hat, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  *  Caja is free software; you can redistribute it and/or
  *  modify it under the terms of the GNU General Public License as
@@ -35,7 +35,7 @@
 
 #define REALM "Please log in as the user guest"
 #define USER "guest"
-#define GSETTINGS_SCHEMA "org.mate.FileSharing"
+#define GSETTINGS_SCHEMA "org.nexaris.FileSharing"
 #define GSETTINGS_KEY_FILE_SHARING_ENABLED "enabled"
 #define GSETTINGS_KEY_FILE_SHARING_BLUETOOTH_ENABLED "bluetooth-enabled"
 #define GSETTINGS_KEY_FILE_SHARING_REQUIRE_PASSWORD "require-password"
@@ -264,7 +264,7 @@ static void
 launch_share (void)
 {
 	if (!g_spawn_command_line_async (USER_SHARE_PROGRAM, NULL))
-		g_warning ("Unable to start mate-user-share program");
+		g_warning ("Unable to start nexaris-user-share program");
 }
 
 #ifdef HAVE_BLUETOOTH
@@ -439,7 +439,7 @@ help_button_clicked (GtkButton *button, GtkWidget *window)
 {
 	GError *error = NULL;
 
-	if (gtk_show_uri_on_window (GTK_WINDOW (window), "help:mate-user-share", gtk_get_current_event_time (), &error) == FALSE) {
+	if (gtk_show_uri_on_window (GTK_WINDOW (window), "help:nexaris-user-share", gtk_get_current_event_time (), &error) == FALSE) {
 		GtkWidget *dialog;
 
 		dialog = error_dialog (_("Could not display the help contents."), error->message, GTK_WINDOW (window));
@@ -637,11 +637,11 @@ main (int argc, char *argv[])
     GtkApplication *app;
     gint status;
 
-    bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+    bindtextdomain (GETTEXT_PACKAGE, NexarisLOCALEDIR);
     bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
     textdomain (GETTEXT_PACKAGE);
 
-    app = gtk_application_new ("org.mate.user-share.properties",
+    app = gtk_application_new ("org.nexaris.user-share.properties",
                                G_APPLICATION_FLAGS_NONE);
     g_signal_connect (app, "activate", G_CALLBACK (activate), NULL);
 

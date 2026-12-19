@@ -5,18 +5,18 @@
 
    Copyright (C) 2000 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -38,7 +38,7 @@
 #include <gio-unix-2.0/gio/gdesktopappinfo.h>
 #include <gdk/gdk.h>
 
-#include <eel/eel-mate-extensions.h>
+#include <eel/eel-nexaris-extensions.h>
 #include <eel/eel-stock-dialogs.h>
 
 #include "caja-program-choosing.h"
@@ -284,7 +284,7 @@ caja_launch_application_by_uri (GAppInfo *application,
         {
 #ifdef NEW_MIME_COMPLETE
             caja_program_chooser_show_invalid_message
-            (MATE_VFS_MIME_ACTION_TYPE_APPLICATION, file, parent_window);
+            (Nexaris_VFS_MIME_ACTION_TYPE_APPLICATION, file, parent_window);
 #else
             g_warning ("Cannot open app: %s\n", error->message);
 #endif
@@ -346,7 +346,7 @@ caja_launch_application_from_command (GdkScreen  *screen,
 
     if (use_terminal)
     {
-        eel_mate_open_terminal_on_screen (full_command, screen);
+        eel_nexaris_open_terminal_on_screen (full_command, screen);
     }
     else
     {
@@ -412,7 +412,7 @@ caja_launch_application_from_command_array (GdkScreen  *screen,
 
     if (use_terminal)
     {
-        eel_mate_open_terminal_on_screen (full_command, screen);
+        eel_nexaris_open_terminal_on_screen (full_command, screen);
     }
     else
     {

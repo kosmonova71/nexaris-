@@ -2,7 +2,7 @@
  *
  * Copyright © 2001 Ximian, Inc.
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -40,6 +40,13 @@
 #include <gdk/x11/gdkx.h>
 #endif /* GDK_WINDOWING_X11 */
 
+/* Wayland-only build (configure --enable-x11 is off by default):
+ * compile out the X11 code paths.  They are all guarded by
+ * GDK_WINDOWING_X11 and already unreachable on Wayland displays. */
+#ifndef ENABLE_X11
+#undef GDK_WINDOWING_X11
+#endif
+
 #ifdef HAVE_X11_EXTENSIONS_XKB_H
 #include <X11/XKBlib.h>
 #include <X11/keysym.h>
@@ -52,7 +59,7 @@
 #define MSD_KEYBOARD_X11_XKB 1
 #endif
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-keyboard-manager.h"
 #include "../common/msd-wayfire-ipc.h"
 
@@ -60,8 +67,8 @@
 #include "msd-keyboard-xkb.h"
 #endif
 
-#define MSD_KEYBOARD_SCHEMA "org.mate.peripherals-keyboard"
-#define MSD_KEYBOARD_XKB_SCHEMA "org.mate.peripherals-keyboard-xkb.kbd"
+#define MSD_KEYBOARD_SCHEMA "org.nexaris.peripherals-keyboard"
+#define MSD_KEYBOARD_XKB_SCHEMA "org.nexaris.peripherals-keyboard-xkb.kbd"
 
 #define KEY_REPEAT         "repeat"
 #define KEY_CLICK          "click"
@@ -302,7 +309,7 @@ numlock_install_xkb_callback (MsdKeyboardManager *manager)
 #endif /* MSD_KEYBOARD_X11_XKB */
 
 /* Wayland: key repeat, LED default state and the XKB layout are owned
- * by the compositor.  Push the MATE GSettings values to Wayfire over
+ * by the compositor.  Push the Nexaris GSettings values to Wayfire over
  * its JSON IPC.  Bell/click-volume settings have no Wayfire
  * equivalent and are ignored. */
 static void
@@ -316,7 +323,7 @@ apply_wayfire_keyboard_settings (GSettings *settings,
         int        rate, delay, numlock_state;
 
         /* input/kb_repeat_rate is in chars/sec, 0 disables repeat;
-         * input/kb_repeat_delay is in ms.  MATE rate is also
+         * input/kb_repeat_delay is in ms.  Nexaris rate is also
          * chars/sec and delay is ms. */
         repeat = g_settings_get_boolean (settings, KEY_REPEAT);
         rate   = g_settings_get_int    (settings, KEY_RATE);
@@ -343,8 +350,8 @@ apply_wayfire_keyboard_settings (GSettings *settings,
                  * by wayfire but avoid emitting one */
         }
 
-        /* XKB layout/model/options from libmatekbd's GSettings schema
-         * (org.mate.peripherals-keyboard-xkb.kbd), when present. */
+        /* XKB layout/model/options from libnexaris-kbd's GSettings schema
+         * (org.nexaris.peripherals-keyboard-xkb.kbd), when present. */
         {
                 GSettingsSchemaSource *source = g_settings_schema_source_get_default ();
                 GSettingsSchema       *schema;
@@ -499,7 +506,7 @@ msd_keyboard_manager_apply_settings (MsdKeyboardManager *manager)
 static gboolean
 start_keyboard_idle_cb (MsdKeyboardManager *manager)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         g_debug ("Starting keyboard manager");
 
@@ -536,7 +543,7 @@ start_keyboard_idle_cb (MsdKeyboardManager *manager)
         numlock_install_xkb_callback (manager);
 #endif /* MSD_KEYBOARD_X11_XKB */
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return FALSE;
 }
@@ -545,13 +552,13 @@ gboolean
 msd_keyboard_manager_start (MsdKeyboardManager *manager,
                             GError            **error)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         /* Works on both X11 (XKB/XInput) and Wayland (compositor IPC);
          * there is no display requirement at start time. */
         g_idle_add ((GSourceFunc) start_keyboard_idle_cb, manager);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }

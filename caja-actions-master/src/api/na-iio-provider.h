@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -150,8 +150,8 @@
  *          <entry>2009-12-16</entry>
  *        </row>
  *        <row>
- *          <entry><literal>na-mateconf</literal></entry>
- *          <entry>NA MateConf I/O Provider</entry>
+ *          <entry><literal>na-nexarismconf</literal></entry>
+ *          <entry>NA NexarisConf I/O Provider</entry>
  *          <entry>&prodname;</entry>
  *          <entry>2009-12-16</entry>
  *        </row>

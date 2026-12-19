@@ -28,7 +28,7 @@
 
 #include <glib/gi18n-lib.h>
 #include <gtk/gtk.h>
-#include <mate-panel-applet.h>
+#include <nexaris-panel-applet.h>
 
 #include "drive-list.h"
 
@@ -36,19 +36,19 @@ static const char drivemount_iid[] = "DriveMountApplet";
 static const char factory_iid[] = "DriveMountAppletFactory";
 
 static void
-change_orient (MatePanelApplet *applet,
-               MatePanelAppletOrient o,
+change_orient (NexarisPanelApplet *applet,
+               NexarisPanelAppletOrient o,
                DriveList *drive_list)
 {
     GtkOrientation orientation;
 
     switch (o) {
-        case MATE_PANEL_APPLET_ORIENT_LEFT:
-        case MATE_PANEL_APPLET_ORIENT_RIGHT:
+        case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+        case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
             orientation = GTK_ORIENTATION_VERTICAL;
             break;
-        case MATE_PANEL_APPLET_ORIENT_UP:
-        case MATE_PANEL_APPLET_ORIENT_DOWN:
+        case Nexaris_PANEL_APPLET_ORIENT_UP:
+        case Nexaris_PANEL_APPLET_ORIENT_DOWN:
         default:
             orientation = GTK_ORIENTATION_HORIZONTAL;
     }
@@ -56,19 +56,19 @@ change_orient (MatePanelApplet *applet,
 }
 
 static void
-size_allocate (MatePanelApplet *applet,
+size_allocate (NexarisPanelApplet *applet,
                GdkRectangle    *allocation,
                DriveList       *drive_list)
 {
     int size;
 
-    switch (mate_panel_applet_get_orient (applet)) {
-        case MATE_PANEL_APPLET_ORIENT_LEFT:
-        case MATE_PANEL_APPLET_ORIENT_RIGHT:
+    switch (nexaris_panel_applet_get_orient (applet)) {
+        case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+        case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
             size = allocation->width;
             break;
-        case MATE_PANEL_APPLET_ORIENT_UP:
-        case MATE_PANEL_APPLET_ORIENT_DOWN:
+        case Nexaris_PANEL_APPLET_ORIENT_UP:
+        case Nexaris_PANEL_APPLET_ORIENT_DOWN:
         default:
             size = allocation->height;
     }
@@ -76,8 +76,8 @@ size_allocate (MatePanelApplet *applet,
 }
 
 static void
-change_background (MatePanelApplet               *applet,
-                   MatePanelAppletBackgroundType  type,
+change_background (NexarisPanelApplet               *applet,
+                   NexarisPanelAppletBackgroundType  type,
                    GdkColor                      *colour,
                    cairo_pattern_t               *pattern,
                    DriveList                     *drivelist)
@@ -104,7 +104,7 @@ display_about_dialog (GtkAction *action,
     const gchar *documenters[] = {
         "Dan Mueth <muet@alumni.uchicago.edu>",
         "John Fleck <jfleck@inkstain.net>",
-        N_("MATE Documentation Team"),
+        N_("Nexaris Documentation Team"),
         NULL
     };
 
@@ -119,7 +119,7 @@ display_about_dialog (GtkAction *action,
                            "title",              _("About Disk Mounter"),
                            "version",            VERSION,
                            "copyright",          _("Copyright \xC2\xA9 2004 Canonical Ltd\n"
-                                                   "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                                                   "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
                            "comments",           _("Applet for mounting and unmounting block volumes."),
                            "authors",            authors,
                            "documenters",        documenters,
@@ -129,7 +129,7 @@ display_about_dialog (GtkAction *action,
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 static void
@@ -142,7 +142,7 @@ display_help (GtkAction *action,
     screen = gtk_widget_get_screen (GTK_WIDGET (drive_list));
 
     gtk_show_uri_on_window (NULL,
-                            "help:mate-drivemount",
+                            "help:nexaris-drivemount",
                             gtk_get_current_event_time (),
                             &error);
 
@@ -159,7 +159,7 @@ display_help (GtkAction *action,
                           G_CALLBACK (gtk_widget_destroy), NULL);
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
         gtk_window_set_screen (GTK_WINDOW (dialog), screen);
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
         g_error_free (error);
     }
 }
@@ -174,7 +174,7 @@ static const GtkActionEntry applet_menu_actions[] = {
 };
 
 static gboolean
-applet_factory (MatePanelApplet *applet,
+applet_factory (NexarisPanelApplet *applet,
                 const char      *iid,
                 gpointer         user_data)
 {
@@ -189,7 +189,7 @@ applet_factory (MatePanelApplet *applet,
         gtk_window_set_default_icon_name ("media-floppy");
 #endif
 
-        mate_panel_applet_set_flags (applet, MATE_PANEL_APPLET_EXPAND_MINOR);
+        nexaris_panel_applet_set_flags (applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
         drive_list = drive_list_new ();
 
@@ -204,7 +204,7 @@ applet_factory (MatePanelApplet *applet,
 
         /* set initial state */
         change_orient (applet,
-                       mate_panel_applet_get_orient (applet),
+                       nexaris_panel_applet_get_orient (applet),
                        DRIVE_LIST (drive_list));
 
         action_group = gtk_action_group_new ("DriveMount Applet Actions");
@@ -213,7 +213,7 @@ applet_factory (MatePanelApplet *applet,
                                       applet_menu_actions,
                                       G_N_ELEMENTS (applet_menu_actions),
                                       drive_list);
-        mateapplets_panel_setup_menu_from_resource (applet,
+        nexarisapplets_panel_setup_menu_from_resource (applet,
                                                     DRIVEMOUNT_RESOURCE_PATH "drivemount-applet-menu.xml",
                                                     action_group);
         g_object_unref (action_group);
@@ -221,7 +221,7 @@ applet_factory (MatePanelApplet *applet,
         ao = gtk_widget_get_accessible (GTK_WIDGET (applet));
         atk_object_set_name (ao, _("Disk Mounter"));
 
-        gtk_widget_show_all (GTK_WIDGET (applet));
+        gtk_widget_set_visible (GTK_WIDGET (applet), TRUE);
 
         ret = TRUE;
     }

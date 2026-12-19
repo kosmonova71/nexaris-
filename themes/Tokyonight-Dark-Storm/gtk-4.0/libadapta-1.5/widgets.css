@@ -1,0 +1,156 @@
+/* widgets.css - libAdapta additional widget styles for GTK4 */
+
+/* Check button */
+.check {
+  color: #f8f8f2;
+}
+
+/* Check button active */
+.check.active {
+  color: #f0a030;
+}
+
+/* Radio button */
+.radio {
+  color: #f8f8f2;
+}
+
+/* Radio button active */
+.radio.active {
+  color: #f0a030;
+}
+
+/* Spin button */
+.spinbutton {
+  background-color: #2c323a;
+  color: #f8f8f2;
+  border: 1px solid #3e4451;
+}
+
+/* Spin button stepper */
+.spinbutton .spin-plus,
+.spinbutton .spin-minus {
+  background-color: #24282c;
+  color: #f8f8f2;
+}
+
+/* Scale */
+.scale {
+  background-color: #24282c;
+}
+
+/* Scale trough */
+.scale.trough {
+  background-color: #3e4451;
+}
+
+/* Slider */
+.slider {
+  background-color: #f0a030;
+}
+
+/* Progress bar */
+.progressbar {
+  background-color: #2c323a;
+  color: #f0a030;
+}
+
+/* Progress bar success */
+.progressbar.success {
+  color: #50a050;
+}
+
+/* Progress bar error */
+.progressbar.error {
+  color: #f05050;
+}
+
+/* Toggle button */
+.toggle {
+  background-color: #24282c;
+  color: #f8f8f2;
+}
+
+/* Toggle button active */
+.toggle.active {
+  background-color: #3e4451;
+}
+
+/* Entry completions */
+.completion {
+  background-color: #2c323a;
+  color: #f8f8f2;
+  border: 1px solid #3e4451;
+}
+
+/* Entry completion item */
+.completion-item {
+  background-color: transparent;
+  color: #f8f8f2;
+  padding: 3px 8px;
+}
+
+/* Entry completion item selected */
+.completion-item.selected {
+  background-color: #3e4451;
+  color: #f8f8f2;
+}
+
+/* List box */
+.list {
+  background-color: #2c323a;
+  color: #f8f8f2;
+}
+
+/* List item */
+.list-item {
+  background-color: transparent;
+  color: #f8f8f2;
+  padding: 3px 8px;
+}
+
+/* List item selected */
+.list-item.selected {
+  background-color: #3e4451;
+  color: #f8f8f2;
+}
+
+/* Tree view */
+.tree {
+  background-color: #2c323a;
+  color: #f8f8f2;
+}
+
+/* Tree selection */
+.tree.selection {
+  background-color: #3e4451;
+  color: #f8f8f2;
+}
+
+/* Tree header */
+.tree.header {
+  background-color: #24282c;
+  color: #f8f8f2;
+}
+
+/* Combo box */
+.combo {
+  background-color: #2c323a;
+  color: #f8f8f2;
+  border: 1px solid #3e4451;
+}
+
+/* Combo box arrow */
+.combo.arrow {
+  color: #709080;
+}
+
+/* Spin button + up */
+.spinbutton.up {
+  border-top: 1px solid #3e4451;
+}
+
+/* Spin button + down */
+.spinbutton.down {
+  border-bottom: 1px solid #3e4451;
+}

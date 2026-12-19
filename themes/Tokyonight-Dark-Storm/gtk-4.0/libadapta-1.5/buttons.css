@@ -1,0 +1,58 @@
+/* buttons.css - libAdapta button styles for GTK4 */
+
+/* Close button - normal state */
+.button.close {
+  -gtk-icon-effect: none;
+}
+
+/* Close button - hover state */
+.button.close:hover {
+  -gtk-icon-effect: none;
+  color: #ff5555;
+}
+
+/* Close button - pressed state */
+.button.close:pressed {
+  -gtk-icon-effect: none;
+  color: #ff0000;
+}
+
+/* Minimize button - normal state */
+.button.minimize {
+  -gtk-icon-effect: none;
+}
+
+/* Minimize button - hover state */
+.button.minimize:hover {
+  -gtk-icon-effect: none;
+  color: #f0a500;
+}
+
+/* Minimize button - pressed state */
+.button.minimize:pressed {
+  -gtk-icon-effect: none;
+  color: #e08d00;
+}
+
+/* Maximize button - normal state */
+.button.maximize {
+  -gtk-icon-effect: none;
+}
+
+/* Maximize button - hover state */
+.button.maximize:hover {
+  -gtk-icon-effect: none;
+  color: #5050f0;
+}
+
+/* Maximize button - pressed state */
+.button.maximize:pressed {
+  -gtk-icon-effect: none;
+  color: #3040d0;
+}
+
+/* All buttons - focus outline */
+.button:focus {
+  outline: 1px dashed #f0f0f0;
+  outline-offset: 2px;
+}

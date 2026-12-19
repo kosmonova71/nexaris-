@@ -24,9 +24,9 @@ requires+=(
 	libdconf-dev
 	libglib2.0-dev
 	libgtk-3-dev
-	libmate-desktop-dev
-	libmate-menu-dev
-	libmatekbd-dev
+	libnexaris-desktop-dev
+	libnexaris-menu-dev
+	libnexaris-kbd-dev
 	libnotify-dev
 	libpam0g-dev
 	libstartup-notification0-dev
@@ -37,7 +37,7 @@ requires+=(
 	libxt-dev
 	libxxf86vm-dev
 	make
-	mate-common
+	nexaris-common
 	x11proto-scrnsaver-dev
 	x11proto-xext-dev
 	x11proto-xf86vidmode-dev

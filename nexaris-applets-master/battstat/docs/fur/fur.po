@@ -9,7 +9,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2018-09-27 15:09+0000\n"
 "Last-Translator: Transifex Bot <>, 2026\n"
-"Language-Team: Friulian (https://app.transifex.com/mate/teams/13566/fur/)\n"
+"Language-Team: Friulian (https://app.transifex.com/nexaris/teams/13566/fur/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -37,9 +37,9 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
 msgstr ""
-"<year>2015-2021</year> <holder>Progjet pe documentazion di MATE</holder>"
+"<year>2015-2021</year> <holder>Progjet pe documentazion di Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -69,8 +69,8 @@ msgstr "<year>1999</year> <year>2000</year> <holder>Jorgen Pehrson</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:62 C/index.docbook:133
-msgid "MATE Documentation Project"
-msgstr "Progjet pe documentazion di MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Progjet pe documentazion di Nexaris"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -81,8 +81,8 @@ msgstr "Progjet pe documentazion di GNOME"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:71
-msgid "<firstname>MATE Documentation Team</firstname> <surname/>"
-msgstr "<firstname>Scuadre pe documentazion di MATE</firstname> <surname/>"
+msgid "<firstname>Nexaris Documentation Team</firstname> <surname/>"
+msgstr "<firstname>Scuadre pe documentazion di Nexaris</firstname> <surname/>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:75
@@ -136,8 +136,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:132
-msgid "MATE Documentation Team"
-msgstr "Scuadre pe documentazion di MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Scuadre pe documentazion di Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:128
@@ -233,13 +233,13 @@ msgstr "Coment"
 #: C/index.docbook:186
 msgid ""
 "To report a bug or make a suggestion regarding the Battery Charge Monitor "
-"applet or this manual, follow the directions in the <ulink url=\"help:mate-"
-"user-guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"applet or this manual, follow the directions in the <ulink url=\"help:nexaris-"
+"user-guide/feedback\" type=\"help\">Nexaris Feedback Page</ulink>."
 msgstr ""
 "Par segnalâ un erôr o dâ sugjeriments in merit ae applet pal Monitor di "
 "cjarie de batarie o par chest manuâl, va daûr des direzion te <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">Pagjine des opinions di "
-"MATE</ulink>."
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Pagjine des opinions di "
+"Nexaris</ulink>."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:194
@@ -392,7 +392,7 @@ msgstr "<xref linkend=\"battstat-troubleshooting\"/>;"
 #. (itstool) path: listitem/para
 #: C/index.docbook:294
 msgid ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE mailing "
+"<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">Nexaris mailing "
 "lists</ulink>"
 msgstr ""
 
@@ -491,10 +491,10 @@ msgstr ""
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:361
-msgid "The compact view is the default view for the monitor as of MATE 2.12."
+msgid "The compact view is the default view for the monitor as of Nexaris 2.12."
 msgstr ""
 "La viodude compate e je la viodude predefinide pal monitor de version di "
-"MATE 2.12."
+"Nexaris 2.12."
 
 #. (itstool) path: varlistentry/term
 #: C/index.docbook:367
@@ -529,11 +529,11 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/index.docbook:368
 msgid ""
-"The expanded view is old look from previous versions of MATE. It has the "
+"The expanded view is old look from previous versions of Nexaris. It has the "
 "larger graphic for the battery as well as a separate graphic to indicate "
 "what state the battery is in. <_:figure-1/>"
 msgstr ""
-"La viodude slargjade e à l'aspiet vecjo des versions vecjis di MATE. E à une"
+"La viodude slargjade e à l'aspiet vecjo des versions vecjis di Nexaris. E à une"
 " imagjin plui grande pe batarie e une imagjin in bande par indicâ il stât de"
 " batarie. <_:figure-1/>"
 
@@ -607,7 +607,7 @@ msgid ""
 "The following information may be useful for troubleshooting what is wrong "
 "with your battery monitor. It is by no means exhaustive. If you find a bug "
 "with the Battery Charge Monitor (that is not caused by bad information being"
-" reported by ACPI), please <ulink url=\"http://bugzilla.mate.org/\">report "
+" reported by ACPI), please <ulink url=\"http://bugzilla.nexaris.org/\">report "
 "it</ulink>."
 msgstr ""
 
@@ -736,7 +736,7 @@ msgid ""
 "Select <guimenuitem>Configuration Editor</guimenuitem> from the "
 "<guimenu>Applications</guimenu> menu, under <guisubmenu>System "
 "Tools</guisubmenu>. Search for the key value "
-"<prompt>OAFIID:MATE_BattstatApplet</prompt> which should be located in the "
+"<prompt>OAFIID:Nexaris_BattstatApplet</prompt> which should be located in the "
 "path <filename>/apps/panel/applets</filename>."
 msgstr ""
 
@@ -776,12 +776,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Chest manuâl al fâs part di une racuelte di manuâi di MATE distribuîts sot "
+"Chest manuâl al fâs part di une racuelte di manuâi di Nexaris distribuîts sot "
 "de GFDL. Se tu desideris distribuî chest manuâl cence la sô racuelte, tu "
 "puedis fâlu zontant une copie de licence dal manuâl, come che al è descrit "
 "te sezion 6 de licence."
@@ -790,14 +790,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Tancj nons doprâts da lis aziendis par diferenziâ i propris prodots e "
 "servizis a son rivendicâts come marchis. Là che chei nons a vegnin fûr tes "
-"varis documentazions di MATE e i membris dal Progjet di Documentazion MATE "
+"varis documentazions di Nexaris e i membris dal Progjet di Documentazion Nexaris "
 "lu san, i nons a son par maiuscul o cu la iniziâl maiuscule."
 
 #. (itstool) path: listitem/para

@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR nexaris- Desktop Environment team
 # This file is distributed under the same license as the python-caja package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: python-caja 1.28.0\n"
-"Report-Msgid-Bugs-To: https://github.com/mate-desktop/python-caja/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/nexaris--desktop/python-caja/issues\n"
 "POT-Creation-Date: 2026-04-17 11:29+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"

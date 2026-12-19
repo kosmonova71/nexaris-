@@ -6,7 +6,7 @@
 #include <glib.h>
 #include <string.h>
 #include <stdio.h>
-#define MATEWEATHER_I_KNOW_THIS_IS_UNSTABLE
+#define NexarisWEATHER_I_KNOW_THIS_IS_UNSTABLE
 #include "weather-priv.h"
 
 #ifndef BUFLEN
@@ -29,7 +29,7 @@ main (int argc, char **argv)
     int len;
     WeatherInfo info;
 
-    context = g_option_context_new ("- test libmateweather metar parser");
+    context = g_option_context_new ("- test libnexaris-weather metar parser");
     g_option_context_add_main_entries (context, entries, NULL);
     g_option_context_parse (context, &argc, &argv, &error);
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #   Mozo Menu Editor - Simple fd.o Compliant Menu Editor
 #   Copyright (C) 2006  Travis Watkins
-#   Copyright (C) 2012-2021 MATE Developers
+#   Copyright (C) 2012-2021 nexaris- Developers
 #
 #   This library is free software; you can redistribute it and/or
 #   modify it under the terms of the GNU Library General Public
@@ -25,10 +25,10 @@ gi.require_version('Gtk', '4.0')
 gi.require_version('Gdk', '4.0')
 gi.require_version('Gsk', '4.0')
 gi.require_version('Graphene', '1.0')
-gi.require_version('MateMenu', '2.0')
+gi.require_version('NexarisMenu', '2.0')
 from collections.abc import Sequence
 from gi.repository import GLib, Gtk, Gdk, GdkPixbuf, Gio, Gsk, Graphene
-from gi.repository import MateMenu
+from gi.repository import NexarisMenu
 
 DESKTOP_GROUP = GLib.KEY_FILE_DESKTOP_GROUP
 KEY_FILE_FLAGS = GLib.KeyFileFlags.KEEP_COMMENTS | GLib.KeyFileFlags.KEEP_TRANSLATIONS
@@ -114,6 +114,10 @@ def getUserItemPath():
 
 def getDirectoryPath(file_id):
     for path in GLib.get_system_data_dirs():
+        for subdir in ('nexaris', 'mate'):
+            file_path = os.path.join(path, subdir, 'desktop-directories', file_id)
+            if os.path.isfile(file_path):
+                return file_path
         file_path = os.path.join(path, 'desktop-directories', file_id)
         if os.path.isfile(file_path):
             return file_path
@@ -211,9 +215,9 @@ def _load_icon_paintable(icon_name, gicon, size=24):
 def getIcon(item):
     iconName = None
     gicon = None
-    if isinstance(item, MateMenu.TreeDirectory):
+    if isinstance(item, NexarisMenu.TreeDirectory):
         gicon = item.get_icon()
-    elif isinstance(item, MateMenu.TreeEntry):
+    elif isinstance(item, NexarisMenu.TreeEntry):
         app_info = Gio.DesktopAppInfo.new(item.get_desktop_file_id())
         gicon = app_info.get_icon() if app_info else None
     elif isinstance(item, str):

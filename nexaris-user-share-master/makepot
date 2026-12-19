@@ -1,6 +1,6 @@
 #! /bin/sh
 
-PACKAGE=mate-user-share;
+PACKAGE=nexaris-user-share;
 
 # normal translations
 make -C po $PACKAGE.pot && mv po/$PACKAGE.pot .

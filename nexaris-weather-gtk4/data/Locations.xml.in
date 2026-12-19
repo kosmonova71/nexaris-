@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE mateweather SYSTEM "locations.dtd">
-<mateweather format="1.0">
+<!DOCTYPE nexarisweather SYSTEM "locations.dtd">
+<nexarisweather format="1.0">
   <region>
     <name>Africa</name>
     <country>
@@ -65588,4 +65588,4 @@
      EQBP EQBR EQCB EQTK EQYB EQYC EQYG EQYK EQYL EQYN EQYR EQYS KBJN
      KGSM KS58 KSRN MASA PAER PAHZ UOHH UOII YTEF YTNK YTRE YWGT YWHA
   -->
-</mateweather>
+</nexarisweather>

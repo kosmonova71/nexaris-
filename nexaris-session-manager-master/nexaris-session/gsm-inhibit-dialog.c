@@ -45,6 +45,9 @@
 #include "eggdesktopfile.h"
 #include "gsm-util.h"
 
+#define Nexaris_DESKTOP_USE_UNSTABLE_API
+#include <libnexaris-desktop/nexaris-desktop-utils.h>
+
 #define GTKBUILDER_FILE "gsm-inhibit-dialog.ui"
 
 #ifndef DEFAULT_ICON_SIZE
@@ -177,123 +180,6 @@ find_inhibitor (GsmInhibitDialog *dialog,
         return found_item;
 }
 
-/* copied from nexaris-panel panel-util.c */
-static char *
-_util_icon_remove_extension (const char *icon)
-{
-        char *icon_no_extension;
-        char *p;
-
-        icon_no_extension = g_strdup (icon);
-        p = strrchr (icon_no_extension, '.');
-        if (p &&
-            (strcmp (p, ".png") == 0 ||
-             strcmp (p, ".xpm") == 0 ||
-             strcmp (p, ".svg") == 0)) {
-            *p = 0;
-        }
-
-        return icon_no_extension;
-}
-
-/* copied from nexaris-panel panel-util.c */
-static char *
-_find_icon (GtkIconTheme  *icon_theme,
-            const char    *icon_name,
-            gint           size)
-{
-        GtkIconPaintable *paintable;
-        char             *retval;
-        char             *icon_no_extension;
-
-        if (icon_name == NULL || strcmp (icon_name, "") == 0)
-                return NULL;
-
-        if (g_path_is_absolute (icon_name)) {
-                if (g_file_test (icon_name, G_FILE_TEST_EXISTS)) {
-                        return g_strdup (icon_name);
-                } else {
-                        char *basename;
-
-                        basename = g_path_get_basename (icon_name);
-                        retval = _find_icon (icon_theme, basename,
-                                             size);
-                        g_free (basename);
-
-                        return retval;
-                }
-        }
-
-        /* This is needed because some .desktop files have an icon name *and*
-         * an extension as icon */
-        icon_no_extension = _util_icon_remove_extension (icon_name);
-
-        paintable = gtk_icon_theme_lookup_icon (icon_theme, icon_no_extension,
-                                                NULL, size, 1,
-                                                GTK_TEXT_DIR_NONE, 0);
-
-        g_free (icon_no_extension);
-
-        retval = NULL;
-        if (paintable) {
-                GFile *file;
-
-                file = gtk_icon_paintable_get_file (paintable);
-                if (file != NULL) {
-                        char *path;
-
-                        path = g_file_get_path (file);
-                        if (path != NULL) {
-                                retval = g_strdup (path);
-                                g_free (path);
-                        }
-                }
-                g_object_unref (paintable);
-        }
-
-        return retval;
-}
-
-/* copied from nexaris-panel panel-util.c */
-static GdkPixbuf *
-_load_icon (GtkIconTheme  *icon_theme,
-            const char    *icon_name,
-            int            size,
-            int            desired_width,
-            int            desired_height,
-            char         **error_msg)
-{
-        GdkPixbuf *retval;
-        char      *file;
-        GError    *error;
-
-        g_return_val_if_fail (error_msg == NULL || *error_msg == NULL, NULL);
-
-        file = _find_icon (icon_theme, icon_name, size);
-        if (!file) {
-                if (error_msg)
-                        *error_msg = g_strdup_printf (_("Icon '%s' not found"),
-                                                      icon_name);
-
-                return NULL;
-        }
-
-        error = NULL;
-        retval = gdk_pixbuf_new_from_file_at_size (file,
-                                                   desired_width,
-                                                   desired_height,
-                                                   &error);
-        if (error) {
-                if (error_msg)
-                        *error_msg = g_strdup (error->message);
-                g_error_free (error);
-        }
-
-        g_free (file);
-
-        return retval;
-}
-
 static GdkPixbuf *
 scale_pixbuf (GdkPixbuf *pixbuf,
               int        max_width,
@@ -370,21 +256,25 @@ get_pixmap_for_window (Display *display,
                        int *widthp,
                        int *heightp)
 {
-        cairo_surface_t *surface = gdk_window_get_surface(window);
-        cairo_t *cr = cairo_create(surface);
-        
-        int width = cairo_image_surface_get_width(cairo_get_target(surface));
-        int height = cairo_image_surface_get_height(cairo_get_target(surface));
-        
-        cairo_rectangle(cr, 0, 0, width, height);
-        cairo_fill(cr);
-        
-        cairo_destroy(cr);
-                *widthp = width;
-        }
-        if (heightp != NULL) {
-                *heightp = height;
-        }
+        Pixmap pixmap;
+        XWindowAttributes attrs;
+        GC gc;
+
+        if (!XGetWindowAttributes (display, window, &attrs))
+                return None;
+
+        pixmap = XCreatePixmap (display, window, attrs.width, attrs.height, attrs.depth);
+        if (pixmap == None)
+                return None;
+
+        gc = XCreateGC (display, pixmap, 0, NULL);
+        XCopyArea (display, window, pixmap, gc, 0, 0, attrs.width, attrs.height, 0, 0);
+        XFreeGC (display, gc);
+
+        if (widthp != NULL)
+                *widthp = attrs.width;
+        if (heightp != NULL)
+                *heightp = attrs.height;
 
         return pixmap;
 }
@@ -398,6 +288,7 @@ get_pixbuf_for_window (GdkDisplay *gdkdisplay,
                        int thumb_height)
 {
         GdkPixbuf *pixbuf = NULL;
+
 #if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER) && GTK_MAJOR_VERSION < 4
         Display   *display;
         Window     xwindow;
@@ -421,35 +312,27 @@ get_pixbuf_for_window (GdkDisplay *gdkdisplay,
         pixbuf = pixbuf_get_from_pixmap (display, xpixmap, width, height);
 
         if (xpixmap != None) {
-        g_debug("GsmInhibitDialog: using Wayland/cairo for window snapshot");
-        
-        GdkDisplay *display = gdk_display_get_default();
-        cairo_surface_t *surface = gdk_window_get_surface(
-            gdk_display_get_default_root_window(display));
-        cairo_t *cr = cairo_create(surface);
-        
-        int width = cairo_image_surface_get_width(cairo_get_target(surface));
-        int height = cairo_image_surface_get_height(cairo_get_target(surface));
-        
-        cairo_rectangle(cr, 0, 0, width, height);
-        cairo_fill(cr);
-        
-        cairo_surface_flush(surface);
-        cairo_destroy(cr);
                 gdk_display_sync (gdkdisplay);
                 gdk_x11_display_error_trap_pop_ignored (gdkdisplay);
         }
+#elif GTK_MAJOR_VERSION >= 4
+        /* Wayland: Use the screencast portal (xdg-desktop-portal) for window snapshots.
+         * This requires async handling via the xdg-desktop-portal API.
+         * For now, return NULL to indicate not implemented. */
+        g_debug ("GsmInhibitDialog: Wayland window snapshot not yet implemented (need screencast portal)");
+        return NULL;
+#else
+        g_debug ("GsmInhibitDialog: no support for getting window snapshot");
+#endif
 
         if (pixbuf != NULL) {
                 GdkPixbuf *scaled;
-                g_debug ("GsmInhibitDialog: scaling pixbuf to w=%d h=%d", width, height);
+                g_debug ("GsmInhibitDialog: scaling pixbuf to w=%d h=%d", thumb_width, thumb_height);
                 scaled = scale_pixbuf (pixbuf, thumb_width, thumb_height, TRUE);
                 g_object_unref (pixbuf);
                 pixbuf = scaled;
         }
-#else
-        g_debug ("GsmInhibitDialog: no support for getting window snapshot");
-#endif
+
         return pixbuf;
 }
 
@@ -561,13 +444,13 @@ add_inhibitor (GsmInhibitDialog *dialog,
                         name = egg_desktop_file_get_name (desktop_file);
                         icon_name = egg_desktop_file_get_icon (desktop_file);
 
-                        if (pixbuf == NULL) {
-                                pixbuf = _load_icon (gtk_icon_theme_get_for_display (gdkdisplay),
-                                                     icon_name,
-                                                     DEFAULT_ICON_SIZE,
-                                                     DEFAULT_ICON_SIZE,
-                                                     DEFAULT_ICON_SIZE,
-                                                     NULL);
+if (pixbuf == NULL) {
+                                pixbuf = nexaris_desktop_load_icon (gtk_icon_theme_get_for_display (gdkdisplay),
+																  icon_name,
+																  DEFAULT_ICON_SIZE,
+																  DEFAULT_ICON_SIZE,
+																  DEFAULT_ICON_SIZE,
+																  NULL);
                         }
                 }
         }
@@ -594,13 +477,13 @@ add_inhibitor (GsmInhibitDialog *dialog,
                 }
         }
 
-        if (pixbuf == NULL) {
-                pixbuf = _load_icon (gtk_icon_theme_get_for_display (gdkdisplay),
-                                     "nexaris-windows",
-                                     DEFAULT_ICON_SIZE,
-                                     DEFAULT_ICON_SIZE,
-                                     DEFAULT_ICON_SIZE,
-                                     NULL);
+if (pixbuf == NULL) {
+                pixbuf = nexaris_desktop_load_icon (gtk_icon_theme_get_for_display (gdkdisplay),
+												  "nexaris-windows",
+												  DEFAULT_ICON_SIZE,
+												  DEFAULT_ICON_SIZE,
+												  DEFAULT_ICON_SIZE,
+												  NULL);
         }
 
         gtk_list_store_insert_with_values (dialog->list_store,
@@ -958,34 +841,32 @@ gsm_inhibit_dialog_constructor (GType                  type,
                                 guint                  n_construct_properties,
                                 GObjectConstructParam *construct_properties)
 {
-        GsmInhibitDialog *dialog;
+GsmInhibitDialog *dialog;
 #if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER)
-        GdkDisplay *gdkdisplay;
+	GdkDisplay *gdkdisplay;
 #endif /* HAVE_XRENDER */
-        dialog = GSM_INHIBIT_DIALOG (G_OBJECT_CLASS (gsm_inhibit_dialog_parent_class)->constructor (type,
+	dialog = GSM_INHIBIT_DIALOG (G_OBJECT_CLASS (gsm_inhibit_dialog_parent_class)->constructor (type,
                                                                                                     n_construct_properties,
                                                                                                     construct_properties));
 
 #if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER)
-        gdkdisplay = gdk_display_get_default ();
-        if (GDK_IS_X11_DISPLAY (gdkdisplay)) {
-                gdk_x11_display_error_trap_push (gdkdisplay);
-        /* Wayland: XRender extension not needed */
-        dialog->have_xrender = FALSE;
-        
-        /* FIXME: turn this on when it is ready */
-        dialog->have_xrender = FALSE;
-        }
+	gdkdisplay = gdk_display_get_default ();
+	if (GDK_IS_X11_DISPLAY (gdkdisplay)) {
+		gdk_x11_display_error_trap_push (gdkdisplay);
+		/* Wayland: XRender extension not needed */
+		dialog->have_xrender = FALSE;
+	} else {
+		dialog->have_xrender = FALSE;
+	}
+#else
+	dialog->have_xrender = FALSE;
 #endif /* HAVE_XRENDER */
 
-        /* FIXME: turn this on when it is ready */
-        dialog->have_xrender = FALSE;
+	setup_dialog (dialog);
 
-        setup_dialog (dialog);
+	gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 
-        gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
-
-        return G_OBJECT (dialog);
+	return G_OBJECT (dialog);
 }
 
 static void

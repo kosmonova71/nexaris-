@@ -1,6 +1,6 @@
 AM_CPPFLAGS = $(THEME_CFLAGS)
 
-enginedir = $(libdir)/mate-notification-daemon/engines
+enginedir = $(libdir)/nexaris-notification-daemon/engines
 engine_LTLIBRARIES = libnodoka.la
 
 libnodoka_la_SOURCES = nodoka-theme.c

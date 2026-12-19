@@ -1,6 +1,6 @@
 man_MANS = \
-	mate-panel.1 \
-	mate-desktop-item-edit.1
+	nexaris-panel.1 \
+	nexaris-desktop-item-edit.1
 
 EXTRA_DIST = $(man_MANS)
 

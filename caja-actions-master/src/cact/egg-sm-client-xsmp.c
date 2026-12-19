@@ -2,7 +2,7 @@
  * Copyright (C) 2007 Novell, Inc.
  *
  * Inspired by various other pieces of code including GsmClient (C)
- * 2001 Havoc Pennington, MateClient (C) 1998 Carsten Schaar, and twm
+ * 2001 Havoc Pennington, NexarisClient (C) 1998 Carsten Schaar, and twm
  * session code (C) 1998 The Open Group.
  *
  * This library is free software; you can redistribute it and/or
@@ -524,7 +524,7 @@ sm_client_xsmp_end_session (EggSMClient         *client,
     }
 
   /* xfce4-session will do the wrong thing if we pass SmSaveGlobal and
-   * the user chooses to save the session. But nexaris-session will do
+   * the user chooses to save the session. But Nexarissession will do
    * the wrong thing if we pass SmSaveBoth and the user chooses NOT to
    * save the session... Sigh.
    */
@@ -1261,7 +1261,7 @@ card8_prop (const char *name, unsigned char value)
  * libICE.)
  *
  * When this moves to gtk, it will need to be cleverer, to avoid
- * tripping over old apps that use MateClient or that use libSM
+ * tripping over old apps that use NexarisClient or that use libSM
  * directly.
  */
 

@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.nexaris.panel.applet.OSKAppletFactory
+Exec=@LOCATION@
+SystemdService=nexaris-session.target

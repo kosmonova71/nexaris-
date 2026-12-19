@@ -7,7 +7,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2018-09-27 15:08+0000\n"
 "Last-Translator: Jill Abarte <keiaa.07.05.00@gmail.com>, 2024\n"
-"Language-Team: Filipino (https://app.transifex.com/mate/teams/13566/fil/)\n"
+"Language-Team: Filipino (https://app.transifex.com/nexaris/teams/13566/fil/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -35,8 +35,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:24
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "2015-2021 Proyekto sa Dokumentasyon ng MATE"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "2015-2021 Proyekto sa Dokumentasyon ng Nexaris"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:28
@@ -51,8 +51,8 @@ msgstr "2003 Sun Microsystems"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:46 C/index.docbook:98
-msgid "MATE Documentation Project"
-msgstr "Proyekto sa Dokumentasyon ng MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Proyekto sa Dokumentasyon ng Nexaris"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -63,8 +63,8 @@ msgstr "Proyekto sa Dokumentasyon ng GNOME"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:55
-msgid "<firstname>MATE Documentation Project</firstname> <surname/>"
-msgstr "Proyekto sa Dokumentasyon ng MATE"
+msgid "<firstname>Nexaris Documentation Project</firstname> <surname/>"
+msgstr "Proyekto sa Dokumentasyon ng Nexaris"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:59
@@ -87,8 +87,8 @@ msgstr "Sun GNOME Documentation Team Sun Microsystems"
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:96
-msgid "MATE Documentation Team"
-msgstr "Pangkat sa Dokumentasyon ng MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Pangkat sa Dokumentasyon ng Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:92
@@ -113,7 +113,7 @@ msgstr ""
 #. (itstool) path: revdescription/para
 #: C/index.docbook:114
 msgid "Sun GNOME Documentation Team"
-msgstr "Pangkat ng Sun sa Dokumentasyon ng MATE"
+msgstr "Pangkat ng Sun sa Dokumentasyon ng Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:110
@@ -153,12 +153,12 @@ msgstr "Mga tugon"
 msgid ""
 "To report a bug or make a suggestion regarding the Keyboard Accessibility "
 "Monitor applet or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 "Upang magreport ng bug o magbigay ng suhestiyon tungkol sa applet ng "
 "Keyboard Accessibility monitor o sa manual na ito, mangyari lang na sundin "
-"ang mga panuto sa Pahinang Pampuna ng MATE."
+"ang mga panuto sa Pahinang Pampuna ng Nexaris."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:139
@@ -218,7 +218,7 @@ msgstr ""
 #: C/index.docbook:163
 msgid ""
 "For more on using keyboard accessibility features, see the <ulink "
-"url=\"help:mate-access-guide\">Desktop Accessibility Guide</ulink>."
+"url=\"help:nexaris-access-guide\">Desktop Accessibility Guide</ulink>."
 msgstr ""
 "Para malaman ang higit pa sa paggamit ng keyboard accessibility features, "
 "mangyaring tignan ang Gabay sa Desktop Accessibility."
@@ -551,12 +551,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Ang manual na ito ay bahagi ng koleksyon ng mga MATE manuals na ibinabahagi "
+"Ang manual na ito ay bahagi ng koleksyon ng mga Nexaris manuals na ibinabahagi "
 "sa ilalim ng GFDL. Kung nais mong ipamahagi ang manual na ito nang hiwalay "
 "mula sa koleksyon, maaari kang maglagay ng kopya ng license sa manual, na "
 "siyang tinatalakay ng ika-6 na seksyon ng license."
@@ -565,14 +565,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Marami sa mga pangalan na ginagamit ng mga kompanya upang makilala o ibukod "
 "ang kanilang mga produkto at serbisyo ay mga trademarks. Kung makikita ito "
-"sa alinmang dokumentasyon ng MATE at batid ng mga miyembro ng proyekto ang "
+"sa alinmang dokumentasyon ng Nexaris at batid ng mga miyembro ng proyekto ang "
 "mga trademark na iyon, nakasulat nang ALL-CAPS ang pangalan o Titlecase."
 
 #. (itstool) path: listitem/para

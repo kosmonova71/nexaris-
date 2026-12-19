@@ -1,0 +1,39 @@
+/* Nexaris GTK4/libAdapta borders. */
+#login_window.background {
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 6px;
+  border-color: @theme_fg_color;
+}
+
+#login_window.background #user_image_border {
+  border-style: solid;
+  border-width: 2px;
+  border-color: @theme_fg_color;
+}
+
+#login_window.background #prompt_entry {
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 4px;
+  border-color: @theme_fg_color;
+}
+
+#login_window.background #buttonbox_frame {
+  border-style: none;
+}
+
+#login_window.background #prompt_entry:focus {
+  border-color: @theme_selected_bg_color;
+  border-width: 2px;
+}
+
+#login_window.background.high-contrast {
+  border-color: @theme_text_color;
+  border-width: 2px;
+}
+
+#login_window.background .selected {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}

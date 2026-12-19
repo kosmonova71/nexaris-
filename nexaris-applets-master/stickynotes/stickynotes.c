@@ -251,10 +251,10 @@ stickynote_new_aux (GdkScreen *screen,
     gtk_image_set_pixel_size (note->img_resize_sw,
                               STICKYNOTES_ICON_SIZE);
 
-    gtk_widget_show (note->w_lock);
-    gtk_widget_show (note->w_close);
-    gtk_widget_show (GTK_WIDGET (gtk_builder_get_object (builder,
-                                                         "resize_bar")));
+    gtk_widget_set_visible (note->w_lock, TRUE);
+    gtk_widget_set_visible (note->w_close, TRUE);
+    gtk_widget_set_visible (GTK_WIDGET (gtk_builder_get_object (builder,
+                                                         "resize_bar")), TRUE);
 
     /* Customize the title and colors, hide and unlock */
     stickynote_set_title (note, NULL);
@@ -327,7 +327,7 @@ stickynote_new_aux (GdkScreen *screen,
                       G_CALLBACK (stickynote_configure_cb),
                       note);
 
-    mateapplets_compat_connect_delete_event (note->w_window,
+    nexarisapplets_compat_connect_delete_event (note->w_window,
                       G_CALLBACK (stickynote_delete_cb),
                       note);
 
@@ -375,7 +375,7 @@ stickynote_new_aux (GdkScreen *screen,
                       G_CALLBACK (properties_activate_cb),
                       note);
 
-    mateapplets_compat_connect_delete_event (note->w_properties,
+    nexarisapplets_compat_connect_delete_event (note->w_properties,
                       G_CALLBACK (gtk_widget_hide_on_delete),
                       note);
 
@@ -464,7 +464,7 @@ void stickynote_change_properties (StickyNote *note)
         gtk_font_button_set_font_name (GTK_FONT_BUTTON (note->w_font),
                                        note->font);
 
-    gtk_widget_show (note->w_properties);
+    gtk_widget_set_visible (note->w_properties, TRUE);
 
     stickynotes_save ();
 }
@@ -475,11 +475,11 @@ response_cb (GtkWidget *dialog,
 {
     if (id == GTK_RESPONSE_HELP)
         gtk_show_uri_on_window (GTK_WINDOW (dialog),
-                                "help:mate-stickynotes-applet/stickynotes-settings-individual",
+                                "help:nexaris-stickynotes-applet/stickynotes-settings-individual",
                                 gtk_get_current_event_time (),
                                 NULL);
     else if (id == GTK_RESPONSE_CLOSE)
-        gtk_widget_hide (dialog);
+        gtk_widget_set_visible (dialog, FALSE);
 }
 
 /* Check if a sticky note is empty */
@@ -978,11 +978,11 @@ stickynotes_save_now (void)
         g_free (body);
     }
 
-    /* The XML file is $HOME/.config/mate/stickynotes-applet,
+    /* The XML file is $HOME/.config/Nexaris/stickynotes-applet,
        most probably */
     {
         gchar* path = g_build_filename (g_get_user_config_dir (),
-                                        "mate", NULL);
+                                        "nexaris", NULL);
         gchar* file = g_build_filename (path, "stickynotes-applet.xml",
                                         NULL);
         g_mkdir_with_parents (path, S_IRWXU);
@@ -1024,9 +1024,9 @@ stickynotes_load (GdkScreen *screen)
     GdkDisplay *display = gdk_screen_get_display (gdk_screen_get_default());
 #endif
 
-    /* The XML file is $HOME/.config/mate/stickynotes-applet, most probably */
+    /* The XML file is $HOME/.config/Nexaris/stickynotes-applet, most probably */
     gchar* file = g_build_filename (g_get_user_config_dir (),
-                                    "mate", "stickynotes-applet.xml", NULL);
+                                    "nexaris", "stickynotes-applet.xml", NULL);
 
     if (g_file_test (file, G_FILE_TEST_EXISTS)) {
         /* load file */
@@ -1036,7 +1036,7 @@ stickynotes_load (GdkScreen *screen)
         g_free (file);
 
         file = g_build_filename (g_get_home_dir (),
-                                 ".mate2", "stickynotes_applet", NULL);
+                                 ".Nexaris2", "stickynotes_applet", NULL);
 
         if (g_file_test (file, G_FILE_TEST_EXISTS)) {
             /* load file */

@@ -411,7 +411,7 @@ caja_notes_viewer_init (CajaNotesViewer *sidebar)
                       G_CALLBACK (on_text_field_focus_leave_cb), sidebar);
     gtk_widget_add_controller (details->note_text_field, focus_controller);
 
-    gtk_widget_show (GTK_WIDGET (sidebar));
+    gtk_widget_set_visible (GTK_WIDGET (sidebar), TRUE);
 }
 
 static void

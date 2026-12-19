@@ -2,7 +2,7 @@ NULL =
 
 AM_CPPFLAGS =					\
 	$(DISABLE_DEPRECATED_CPPFLAGS)		\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"	\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"	\
 	-I$(top_builddir)			\
 	$(NULL)
 
@@ -32,7 +32,7 @@ libcaja_open_terminal_la_CFLAGS =		\
 libcaja_open_terminal_la_LDFLAGS = -module -avoid-version
 libcaja_open_terminal_la_LIBADD  = $(CAJA_LIBS) $(OPENTERMINAL_LIBS)
 
-gsettings_schemas_in_files = org.mate.caja-open-terminal.gschema.xml.in
+gsettings_schemas_in_files = org.nexaris.caja-open-terminal.gschema.xml.in
 gsettings_SCHEMAS = $(gsettings_schemas_in_files:.xml.in=.xml)
 @GSETTINGS_RULES@
 
@@ -47,7 +47,7 @@ else
 endif
 
 DISTCLEANFILES = \
-	org.mate.caja-open-terminal.gschema.xml
+	org.nexaris.caja-open-terminal.gschema.xml
 
 CLEANFILES = \
 	$(extension_DATA) \

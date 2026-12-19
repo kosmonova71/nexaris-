@@ -1,10 +1,10 @@
 /* -*- Mode: C; indent-tabs-mode: nil; c-basic-offset: 8; tab-width: 8 -*-
  *
- * On-screen-display (OSD) window for mate-settings-daemon's plugins
+ * On-screen-display (OSD) window for nexaris-settings-daemon's plugins
  *
  * Copyright (C) 2006 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2009 Novell, Inc
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * Authors:
  *   William Jon McCann <mccann@jhu.edu>

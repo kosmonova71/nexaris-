@@ -5,11 +5,11 @@ endif
 SUBDIRS = $(selector_SUBDIR)
 
 AM_CPPFLAGS = \
-	-DCPUFREQ_RESOURCE_PATH=\""/org/mate/mate-applets/cpufreq/"\" \
+	-DCPUFREQ_RESOURCE_PATH=\""/org/nexaris/nexaris-applets/cpufreq/"\" \
 	$(NULL)
 
 AM_CFLAGS =				\
-	$(MATE_APPLETS4_CFLAGS)		\
+	$(Nexaris_APPLETS4_CFLAGS)		\
 	$(GIO_CFLAGS) \
 	$(WARN_CFLAGS) \
 	$(NULL)
@@ -50,24 +50,24 @@ APPLET_SOURCES +=			\
 endif
 
 APPLET_LIBS = \
-	$(MATE_APPLETS4_LIBS)		\
+	$(Nexaris_APPLETS4_LIBS)		\
 	$(LIBCPUFREQ_LIBS) \
 	$(NULL)
 
 
 if ENABLE_IN_PROCESS
-pkglib_LTLIBRARIES = libmate-cpufreq-applet.la
-nodist_libmate_cpufreq_applet_la_SOURCES = $(BUILT_SOURCES)
-libmate_cpufreq_applet_la_SOURCES = $(APPLET_SOURCES)
-libmate_cpufreq_applet_la_CFLAGS = $(AM_CFLAGS)
-libmate_cpufreq_applet_la_LDFLAGS = -module -avoid-version
-libmate_cpufreq_applet_la_LIBADD = $(APPLET_LIBS)
+pkglib_LTLIBRARIES = libnexaris-cpufreq-applet.la
+nodist_libnexaris_cpufreq_applet_la_SOURCES = $(BUILT_SOURCES)
+libnexaris_cpufreq_applet_la_SOURCES = $(APPLET_SOURCES)
+libnexaris_cpufreq_applet_la_CFLAGS = $(AM_CFLAGS)
+libnexaris_cpufreq_applet_la_LDFLAGS = -module -avoid-version
+libnexaris_cpufreq_applet_la_LIBADD = $(APPLET_LIBS)
 else !ENABLE_IN_PROCESS
-libexec_PROGRAMS = mate-cpufreq-applet
-nodist_mate_cpufreq_applet_SOURCES = $(BUILT_SOURCES)
-mate_cpufreq_applet_SOURCES = $(APPLET_SOURCES)
-mate_cpufreq_applet_CFLAGS = $(AM_CFLAGS)
-mate_cpufreq_applet_LDADD = $(APPLET_LIBS)
+libexec_PROGRAMS = nexaris-cpufreq-applet
+nodist_nexaris_cpufreq_applet_SOURCES = $(BUILT_SOURCES)
+nexaris_cpufreq_applet_SOURCES = $(APPLET_SOURCES)
+nexaris_cpufreq_applet_CFLAGS = $(AM_CFLAGS)
+nexaris_cpufreq_applet_LDADD = $(APPLET_LIBS)
 endif !ENABLE_IN_PROCESS
 
 cpufreq-resources.c: $(top_srcdir)/cpufreq/data/cpufreq-resources.gresource.xml $(shell $(GLIB_COMPILE_RESOURCES) --sourcedir=$(top_srcdir)/cpufreq/data --generate-dependencies $(top_srcdir)/cpufreq/data/cpufreq-resources.gresource.xml)

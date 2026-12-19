@@ -1,7 +1,7 @@
 NULL =
 AM_CPPFLAGS =						\
 	$(DISABLE_DEPRECATED_CPPFLAGS)			\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"		\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"		\
 	-I$(top_srcdir)					\
 	-I$(top_builddir)				\
 	$(NULL)
@@ -15,7 +15,7 @@ caja_extensiondir=$(CAJA_EXTENSION_DIR)
 caja_extension_LTLIBRARIES=libcaja-image-converter.la
 
 resources_built_sources = caja-image-converter-resources.h caja-image-converter-resources.c
-$(resources_built_sources): org.mate.caja.extensions.imageconverter.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(srcdir) $(srcdir)/org.mate.caja.extensions.imageconverter.gresource.xml)
+$(resources_built_sources): org.nexaris.caja.extensions.imageconverter.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(srcdir) $(srcdir)/org.nexaris.caja.extensions.imageconverter.gresource.xml)
 	$(AM_V_GEN) XMLLINT=$(XMLLINT) $(GLIB_COMPILE_RESOURCES) --target $@ --sourcedir $(srcdir) --generate --c-name imageconverter $<
 
 libcaja_image_converter_la_SOURCES =			\
@@ -57,7 +57,7 @@ EXTRA_DIST =						\
 	caja-image-resize.ui				\
 	caja-image-rotate.ui				\
 	error-dialog.ui					\
-	org.mate.caja.extensions.imageconverter.gresource.xml \
+	org.nexaris.caja.extensions.imageconverter.gresource.xml \
 	$(NULL)
 
 CLEANFILES =						\

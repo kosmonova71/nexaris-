@@ -1,4 +1,4 @@
-# Examples: https://github.com/mate-desktop/python-caja/tree/master/examples
+# Examples: https://github.com/nexaris--desktop/python-caja/tree/master/examples
 #
 # This script adds a new menu's to Caja file browser:
 # - Shred: when right-mouse clicking on one or more selected files

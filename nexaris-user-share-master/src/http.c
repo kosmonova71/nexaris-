@@ -2,7 +2,7 @@
 
 /*
  *  Copyright (C) 2004-2008 Red Hat, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  *  Caja is free software; you can redistribute it and/or
  *  modify it under the terms of the GNU General Public License as
@@ -51,7 +51,7 @@
 /* From avahi-common/domain.h */
 #define AVAHI_LABEL_MAX 64
 
-#define GSETTINGS_SCHEMA "org.mate.FileSharing"
+#define GSETTINGS_SCHEMA "org.nexaris.FileSharing"
 
 static pid_t httpd_pid = 0;
 

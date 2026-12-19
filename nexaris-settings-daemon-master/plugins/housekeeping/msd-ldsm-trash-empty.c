@@ -3,7 +3,7 @@
  * msd-ldsm-trash-empty.c
  * Copyright (C) Chris Coulson 2009 <chrisccoulson@googlemail.com>
  *	     (C) Ryan Lortie 2008
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * msd-ldsm-trash-empty.c is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -24,12 +24,12 @@
 
 #include "msd-ldsm-trash-empty.h"
 
-#define CAJA_PREFS_SCHEMA "org.mate.caja.preferences"
+#define CAJA_PREFS_SCHEMA "org.nexaris.caja.preferences"
 #define CAJA_CONFIRM_TRASH_KEY "confirm-trash"
 
 /* Some of this code has been borrowed from the trash-applet, courtesy of Ryan Lortie */
 
-static GtkWidget *trash_empty_confirm_dialog = NULL;
+static GtkAlertDialog *trash_empty_confirm_dialog = NULL;
 static GtkWidget *trash_empty_dialog = NULL;
 static GtkWidget *trash_empty_from_label = NULL;
 static GtkWidget *location_label;
@@ -46,8 +46,10 @@ static gboolean trash_empty_actually_deleting;
 static gboolean
 trash_empty_done (gpointer data)
 {
-        gtk_window_destroy (GTK_WINDOW (trash_empty_dialog));
-        trash_empty_dialog = NULL;
+        if (trash_empty_dialog != NULL) {
+                gtk_window_destroy (GTK_WINDOW (trash_empty_dialog));
+                trash_empty_dialog = NULL;
+        }
         if (timer) {
                 g_timer_destroy (timer);
                 timer = NULL;
@@ -139,10 +141,9 @@ out:
 /* Worker thread begin */
 
 static void
-trash_empty_maybe_schedule_update (GIOSchedulerJob *job,
-                                   GFile           *file,
-                                   gsize            deleted,
-                                   gboolean         actually_deleting)
+trash_empty_maybe_schedule_update (GFile    *file,
+                                   gsize     deleted,
+                                   gboolean  actually_deleting)
 {
         if (!trash_empty_update_pending) {
                 g_assert (trash_empty_current_file == NULL);
@@ -152,15 +153,12 @@ trash_empty_maybe_schedule_update (GIOSchedulerJob *job,
                 trash_empty_actually_deleting = actually_deleting;
 
                 trash_empty_update_pending = TRUE;
-                g_io_scheduler_job_send_to_mainloop_async (job,
-                                                           trash_empty_update_dialog,
-                                                           NULL, NULL);
+                g_idle_add (trash_empty_update_dialog, NULL);
         }
 }
 
 static void
-trash_empty_delete_contents (GIOSchedulerJob *job,
-                             GCancellable *cancellable,
+trash_empty_delete_contents (GCancellable *cancellable,
                              GFile *file,
                              gboolean actually_delete,
                              gsize *deleted)
@@ -184,10 +182,10 @@ trash_empty_delete_contents (GIOSchedulerJob *job,
                         child = g_file_get_child (file, g_file_info_get_name (info));
 
                         if (g_file_info_get_file_type (info) == G_FILE_TYPE_DIRECTORY)
-                                trash_empty_delete_contents (job, cancellable, child,
+                                trash_empty_delete_contents (cancellable, child,
                                                              actually_delete, deleted);
 
-                        trash_empty_maybe_schedule_update (job, child, *deleted, actually_delete);
+                        trash_empty_maybe_schedule_update (child, *deleted, actually_delete);
                         if (actually_delete)
                                 g_file_delete (child, cancellable, NULL);
 
@@ -204,11 +202,10 @@ trash_empty_delete_contents (GIOSchedulerJob *job,
         }
 }
 
-static gboolean
-trash_empty_job (GIOSchedulerJob *job,
-                 GCancellable *cancellable,
-                 gpointer user_data)
+static gpointer
+trash_empty_thread_main (gpointer user_data)
 {
+        GCancellable *cancellable = G_CANCELLABLE (user_data);
         gsize deleted;
         GFile *trash;
 
@@ -216,19 +213,27 @@ trash_empty_job (GIOSchedulerJob *job,
 
         /* first do a dry run to count the number of files */
         deleted = 0;
-        trash_empty_delete_contents (job, cancellable, trash, FALSE, &deleted);
+        trash_empty_delete_contents (cancellable, trash, FALSE, &deleted);
         trash_empty_total_files = deleted;
 
         /* now do the real thing */
         deleted = 0;
-        trash_empty_delete_contents (job, cancellable, trash, TRUE, &deleted);
+        trash_empty_delete_contents (cancellable, trash, TRUE, &deleted);
 
         /* done */
         g_object_unref (trash);
-        g_io_scheduler_job_send_to_mainloop_async (job,
-                                                   trash_empty_done,
-                                                   NULL, NULL);
+        g_idle_add (trash_empty_done, NULL);
 
+        g_object_unref (cancellable);
+        return NULL;
+}
+
+static gboolean
+trash_empty_close_request_cb (GtkWindow    *window,
+                              GCancellable *cancellable)
+{
+        g_cancellable_cancel (cancellable);
+        trash_empty_dialog = NULL;
         return FALSE;
 }
 
@@ -238,11 +243,11 @@ static void
 trash_empty_start (void)
 {
         GtkWidget *vbox1, *vbox2, *hbox;
-        GtkWidget *label1, *label3;
+        GtkWidget *label1, *label3, *cancel_button;
         gchar *markup;
         GCancellable *cancellable;
 
-        trash_empty_dialog = gtk_dialog_new ();
+        trash_empty_dialog = gtk_window_new ();
         gtk_window_set_default_size (GTK_WINDOW (trash_empty_dialog), 400, -1);
         gtk_window_set_icon_name (GTK_WINDOW (trash_empty_dialog), "user-trash");
         gtk_window_set_title (GTK_WINDOW (trash_empty_dialog),
@@ -262,7 +267,7 @@ trash_empty_start (void)
         gtk_label_set_wrap (GTK_LABEL (label3), TRUE);
         gtk_label_set_xalign (GTK_LABEL (label3), 0.0);
         gtk_label_set_yalign (GTK_LABEL (label3), 0.5);
-        gtk_widget_hide (label3);
+        gtk_widget_set_visible (label3, FALSE);
 
         location_label = gtk_label_new (NULL);
         gtk_label_set_wrap (GTK_LABEL (location_label), TRUE);
@@ -307,9 +312,15 @@ trash_empty_start (void)
         gtk_widget_set_margin_top (vbox1, 6);
         gtk_widget_set_margin_bottom (vbox1, 6);
 
-        gtk_dialog_add_button (GTK_DIALOG (trash_empty_dialog),
-                               _("Cancel"),
-                               GTK_RESPONSE_CANCEL);
+        {
+                GtkWidget *action_box;
+
+                cancel_button = gtk_button_new_with_mnemonic (_("_Cancel"));
+                action_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+                gtk_widget_set_halign (action_box, GTK_ALIGN_END);
+                gtk_box_append (GTK_BOX (action_box), cancel_button);
+                gtk_box_append (GTK_BOX (vbox1), action_box);
+        }
 
         markup = g_markup_printf_escaped ("<big><b>%s</b></big>", _("Emptying the trash"));
         gtk_label_set_markup (GTK_LABEL (label1), markup);
@@ -317,27 +328,35 @@ trash_empty_start (void)
         gtk_label_set_text (GTK_LABEL (label3), _("From: "));
 
         cancellable = g_cancellable_new ();
-        g_signal_connect_object (trash_empty_dialog, "response",
+        g_signal_connect_object (cancel_button, "clicked",
                                  G_CALLBACK (g_cancellable_cancel),
                                  cancellable, G_CONNECT_SWAPPED);
-        g_io_scheduler_push_job (trash_empty_job, NULL, NULL, 0, cancellable);
+        g_signal_connect (trash_empty_dialog, "close-request",
+                          G_CALLBACK (trash_empty_close_request_cb), cancellable);
+        g_thread_unref (g_thread_new ("trash-empty", trash_empty_thread_main,
+                                      g_object_ref (cancellable)));
 
-        gtk_widget_show (trash_empty_dialog);
+        gtk_widget_set_visible (trash_empty_dialog, TRUE);
 
         g_free (markup);
         g_object_unref (cancellable);
 }
 
 static void
-trash_empty_confirmation_response (GtkDialog *dialog,
-                                   gint       response_id,
-                                   gpointer   user_data G_GNUC_UNUSED)
+trash_empty_confirmation_response (GObject      *source,
+                                   GAsyncResult *res,
+                                   gpointer      user_data G_GNUC_UNUSED)
 {
-        if (response_id == GTK_RESPONSE_YES)
-                trash_empty_start ();
+        GtkAlertDialog *alert = GTK_ALERT_DIALOG (source);
+        GError *error = NULL;
+        gint button;
 
-        gtk_window_destroy (GTK_WINDOW (dialog));
         trash_empty_confirm_dialog = NULL;
+        button = gtk_alert_dialog_choose_finish (alert, res, &error);
+        if (button == 1 && error == NULL)
+                trash_empty_start ();
+        else if (error != NULL)
+                g_error_free (error);
 }
 
 static gboolean
@@ -356,48 +375,30 @@ trash_empty_require_confirmation (void)
 static void
 trash_empty_show_confirmation_dialog (void)
 {
-        GtkWidget *button;
 
         if (!trash_empty_require_confirmation ()) {
                 trash_empty_start ();
                 return;
         }
 
-        trash_empty_confirm_dialog = gtk_message_dialog_new (NULL, 0,
-                                                             GTK_MESSAGE_WARNING,
-                                                             GTK_BUTTONS_NONE,
-                                                             _("Empty all of the items from the trash?"));
-
-        gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (trash_empty_confirm_dialog),
-                                                  _("If you choose to empty the trash, all items in "
-                                                  "it will be permanently lost. Please note that "
-                                                  "you can also delete them separately."));
-
-        gtk_dialog_add_button (GTK_DIALOG (trash_empty_confirm_dialog), _("Cancel"),
-                               GTK_RESPONSE_CANCEL);
-
-        button = gtk_button_new_with_mnemonic (_("_Empty Trash"));
-
-        gtk_dialog_add_action_widget (GTK_DIALOG (trash_empty_confirm_dialog),
-                                      button, GTK_RESPONSE_YES);
-
-        gtk_dialog_set_default_response (GTK_DIALOG (trash_empty_confirm_dialog),
-                                         GTK_RESPONSE_YES);
-
-        gtk_window_set_icon_name (GTK_WINDOW (trash_empty_confirm_dialog),
-                                  "user-trash");
-
-        gtk_widget_show (trash_empty_confirm_dialog);
-
-        g_signal_connect (trash_empty_confirm_dialog, "response",
-                          G_CALLBACK (trash_empty_confirmation_response), NULL);
+        trash_empty_confirm_dialog = GTK_ALERT_DIALOG (gtk_alert_dialog_new (_("Empty all of the items from the trash?")));
+        gtk_alert_dialog_set_detail (trash_empty_confirm_dialog,
+                                     _("If you choose to empty the trash, all items in "
+                                       "it will be permanently lost. Please note that "
+                                       "you can also delete them separately."));
+        gtk_alert_dialog_set_buttons (trash_empty_confirm_dialog,
+                                      (const char * const []) { _("_Cancel"), _("_Empty Trash"), NULL });
+        gtk_alert_dialog_set_default_button (trash_empty_confirm_dialog, 1);
+        gtk_alert_dialog_set_cancel_button (trash_empty_confirm_dialog, 0);
+        gtk_alert_dialog_choose (trash_empty_confirm_dialog, NULL, NULL,
+                                 trash_empty_confirmation_response, NULL);
 }
 
 void
 msd_ldsm_trash_empty (void)
 {
         if (trash_empty_confirm_dialog)
-                gtk_window_present (GTK_WINDOW (trash_empty_confirm_dialog));
+                return;
         else if (trash_empty_dialog)
                 gtk_window_present (GTK_WINDOW (trash_empty_dialog));
         else

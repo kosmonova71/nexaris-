@@ -28,7 +28,7 @@
   * ci: Bump dpl branches for Ruby 3 support
   * wayland: ensure windows can be moved if compositor is using CSD (#1787)
   * build: remove configure dependency on perl (#1789)
-  * wayland background: use mate-appearance-properties if we can (#1771)
+  * wayland background: use nexaris-appearance-properties if we can (#1771)
 
 ### caja 1.29.0
 
@@ -66,7 +66,7 @@
   * caja-file: fix future informal date bug
   * caja-file: fix yesterday/today informal date bug
   * directory: Include hidden files in properties window
-  * Fix handling of invalid x-special/mate-icon-list drops
+  * Fix handling of invalid x-special/nexaris-icon-list drops
   * icon view: Fix positioning overflowing icons on the desktop
   * Make CajaIconData type less confusing
   * Remove dead assignment
@@ -148,7 +148,7 @@
   * caja-pathbar: Fix cppcheck warning nullPointerRedundantCheck
   * caja-application: Use PACKAGE in notify_init instead of GETTEXT_PACKAGE
   * cppcheck warning: Local variable 'combo_box' shadows outer argument
-  * Rename wallpaper pattern name from MATE to GNOME
+  * Rename wallpaper pattern name from Nexaris to GNOME
   * caja-window: Fix cppcheck warning unusedAllocatedMemory
   * caja-file-management-properties: Do not cast the instance to GObject when connecting a signal
   * caja-file-management-properties: use gtk_builder_new_from_file
@@ -225,7 +225,7 @@
   * Replace GtkStateType (GTK2 enum) with GtkStateFlags (GTK3 enum)
   * caja-file: remove warning GTimeVal is deprecated
   * update README
-  * mate-submodules: use git submodule for libegg
+  * nexaris-submodules: use git submodule for libegg
   * Remove the warning: the address of ‘iter’ will never be NULL
   * support an explicit --select command line option
   * tx: pull slowak translation from server
@@ -233,7 +233,7 @@
   * Fix -Wmissing-prototypes build warnings
   * Remove warnings about function declaration isn’t a prototype
   * caja-window-menus: website-label, consistency with other about-dialog
-  * use MATE_COMPILE_WARNINGS from mate-common
+  * use Nexaris_COMPILE_WARNINGS from nexaris-common
   * fix runtime warning from newly unused code
   * Confirm before deleting during an undo operation
   * Updating the link of caja
@@ -255,7 +255,7 @@
 ### caja 1.23.3
 
   * update translations
-  * fm-properties: Remove use of mate-desktop-thumbnail helper
+  * fm-properties: Remove use of nexaris-desktop-thumbnail helper
   * Update copyright to 2020
   * Make device ejection notifications translatable
   * Keep path same when opening new window from an existing one
@@ -377,7 +377,7 @@
   * [ci] use clang analyzer
   * configure.ac: fix portability issue with test
   * eel: remove g_str_list_copy
-  * Remove USE_MATE2_MACROS from autogen.sh (legacy)
+  * Remove USE_Nexaris2_MACROS from autogen.sh (legacy)
   * eel: remove g_list_free_deep_custom
   * avoid variables set but not used
   * eel-canvas: Fix warning: Undefined or garbage value returned to caller
@@ -546,7 +546,7 @@
   * fm-tree-view.c: drop unused variable
   * modify code error: end the statement with a semicolon
   * fm-tree-view.c: avoid deprecated GtkImageMenuItem
-  * rename 'mate_image_menu_item...' to 'eel_image_menu_item_new_from_icon'
+  * rename 'nexaris_image_menu_item...' to 'eel_image_menu_item_new_from_icon'
   * eel-editable-label.c: avoid 'append_action_signal' with stock ids
 
 ### caja 1.21.0
@@ -558,7 +558,7 @@
   * avoid gtk_dialog_add_buttons with stock ids
   * caja-file-management-properties.ui: avoid deprecated GtkVBox and GtkHBox
   * caja-bookmarks-window.ui: avoid deprecated:
-  * rename mate_dialog_add_button to eel_dialog_add_button
+  * rename nexaris_dialog_add_button to eel_dialog_add_button
   * use development version
   * avoid eel_create_question_dialog with stock ids
   * avoid eel_run_simple_dialog with stock ids
@@ -652,7 +652,7 @@
   * update copyright year to 2017
   * use atk_component_get_extents instead of atk_component_get_position
   * don't parse .hidden files manually - GIO does it since 2.36
-  * don't check nonexistent MATE22_USER_DIR env var
+  * don't check nonexistent Nexaris22_USER_DIR env var
   * don't check nonexistent ~/.mate2 directory
   * eel-accessibility: remove unused code and outdated comments
   * show correct right-click menu after making selection
@@ -672,7 +672,7 @@
 
   * NEWS: use consistent, project wide, markdown-like formatting to make
     generating release announcements easier
-  * Build: require libmate-desktop >= 1.17.3
+  * Build: require libnexaris-desktop >= 1.17.3
   * Move to GTK+3 (require GTK+ >= 3.14), drop GTK+2 code and --with-gtk
     build option
   * Port from libunique to GtkApplication
@@ -721,7 +721,7 @@
 
 ### caja 1.16.0
 
-  * Use GtkAboutDialog instead of MateAboutDialog
+  * Use GtkAboutDialog instead of NexarisAboutDialog
   * Pathbar: always show right arrow button
   * Fix changing taskbar icon when switching between tabs with different icons
   * Fix lots of warnings when building docs for libcaja-extension
@@ -745,7 +745,7 @@
 
 ### caja 1.14.0
 
-  * Drop MateConf migration script
+  * Drop NexarisConf migration script
   * Allow closing tabs on middle-click
   * List Python extensions separately in extensions list
   * GTK+3: add several style classes to simplify theming
@@ -823,7 +823,7 @@
 
   * Do not automount USB flash drives and CD/DVD drives while session is locked
   * Reverted dropping of files to Bookmarks sidebar
-    * See https://github.com/mate-desktop/caja/issues/423
+    * See https://github.com/nexaris-desktop/caja/issues/423
   * UI bugfixes
 
 ### caja 1.10.0
@@ -840,7 +840,7 @@
 
 ### caja 1.6.0
 
-  * Replace mateconf with gsettings (much code taken from Nautilus 3.0 patches by Alexander Larsson)
+  * Replace nexarismconf with gsettings (much code taken from Nautilus 3.0 patches by Alexander Larsson)
   * "Show backup files" option merged in "Show hidden files"
   * Add support for freedesktop.org File Manager DBus Interface (https://www.freedesktop.org/wiki/Specifications/file-manager-interface)
   * Allow to open files, if passed as arguments

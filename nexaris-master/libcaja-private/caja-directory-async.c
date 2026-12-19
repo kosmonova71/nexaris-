@@ -1423,7 +1423,7 @@ caja_directory_call_when_ready_internal (CajaDirectory *directory,
     }
 
     /* Add the new callback to the list. */
-    node = g_list_prepend (node, g_memdup (&callback, sizeof (callback)));
+    node = g_list_prepend (node, g_memdup2 (&callback, sizeof (callback)));
     g_hash_table_replace (directory->details->call_when_ready_hash.unsatisfied, callback.file, node);
     request_counter_add_request (directory->details->call_when_ready_counters,
                                  callback.request);

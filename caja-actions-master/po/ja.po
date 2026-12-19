@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja-actions package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
@@ -19,7 +19,7 @@ msgstr ""
 "POT-Creation-Date: 2022-10-29 15:29+0200\n"
 "PO-Revision-Date: 2021-02-27 13:10+0000\n"
 "Last-Translator: green <usergreen@users.osdn.me>, 2026\n"
-"Language-Team: Japanese (https://app.transifex.com/mate/teams/13566/ja/)\n"
+"Language-Team: Japanese (https://app.transifex.com/nexaris/teams/13566/ja/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -94,11 +94,11 @@ msgstr "Caja アクションを作成および編集するための、グラフ�
 msgid ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 The MATE developers"
+"Copyright © 2021 The Nexaris developers"
 msgstr ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 MATE 開発者"
+"Copyright © 2021 Nexaris 開発者"
 
 #: src/core/na-about.c:99
 msgid "Caja-Actions"
@@ -119,11 +119,11 @@ msgstr ""
 "松澤 二郎 \n"
 "Green, alias usergreen\n"
 "日本GNOMEユーザー会 http://www.gnome.gr.jp/\n"
-"MATE 文書化チーム https://www.transifex.com/mate/ "
+"Nexaris 文書化チーム https://www.transifex.com/nexaris/ "
 
 #: src/core/na-desktop-environment.c:39
-msgid "MATE desktop"
-msgstr "MATE デスクトップ"
+msgid "Nexaris desktop"
+msgstr "Nexaris デスクトップ"
 
 #: src/core/na-desktop-environment.c:40
 msgid "KDE desktop"
@@ -748,8 +748,8 @@ msgid "Write error in I/O provider."
 msgstr "I/O プロバイダでの書き込みエラー。"
 
 #: src/core/na-io-provider.c:1436
-msgid "Unable to delete MateConf schemas."
-msgstr "MateConf スキーマを削除できません。"
+msgid "Unable to delete NexarisConf schemas."
+msgstr "NexarisConf スキーマを削除できません。"
 
 #: src/core/na-io-provider.c:1440
 msgid "Unable to delete configuration."
@@ -1688,9 +1688,9 @@ msgstr "Caja のコンテキストメニューに追加するアイテムを設�
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: src/cact/cact.desktop.in:13
-msgid "caja;actions;configuration;tool;settings;MATE;filebrowser;"
+msgid "caja;actions;configuration;tool;settings;Nexaris;filebrowser;"
 msgstr ""
-"caja;actions;アクション;configuration;設定;tool;ツール;settings;MATE;filebrowser;ファイルブラウザ;"
+"caja;actions;アクション;configuration;設定;tool;ツール;settings;Nexaris;filebrowser;ファイルブラウザ;"
 
 #. Translators: The action <label> is about to be exported
 #: src/cact/cact-export-ask.c:401
@@ -3727,12 +3727,12 @@ msgid "Output the menu schemas"
 msgstr "メニュー・スキーマを出力する"
 
 #: src/utils/na-print-schemas.c:136
-msgid "Output the Caja-Actions MateConf schemas on stdout."
+msgid "Output the Caja-Actions NexarisConf schemas on stdout."
 msgstr ""
 
 #: src/utils/na-print-schemas.c:140
 msgid ""
-"As of version 3.1.0, MateConf as an I/O provider is deprecated.\n"
+"As of version 3.1.0, NexarisConf as an I/O provider is deprecated.\n"
 "This program is no more maintained."
 msgstr ""
 

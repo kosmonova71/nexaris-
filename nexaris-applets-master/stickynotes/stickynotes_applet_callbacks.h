@@ -43,15 +43,15 @@ applet_focus_cb (GtkWidget         *widget,
 void
 install_check_click_on_desktop (GdkScreen *screen);
 void
-applet_change_orient_cb (MatePanelApplet       *mate_panel_applet,
-                         MatePanelAppletOrient  orient,
+applet_change_orient_cb (NexarisPanelApplet       *nexaris_panel_applet,
+                         NexarisPanelAppletOrient  orient,
                          StickyNotesApplet     *applet);
 void
 applet_size_allocate_cb (GtkWidget         *widget,
                          GtkAllocation     *allocation,
                          StickyNotesApplet *applet);
 void
-applet_destroy_cb (MatePanelApplet   *mate_panel_applet,
+applet_destroy_cb (NexarisPanelApplet   *nexaris_panel_applet,
                    StickyNotesApplet *applet);
 
 /* Callbacks for sticky notes applet menu */

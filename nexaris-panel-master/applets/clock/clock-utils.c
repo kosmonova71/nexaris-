@@ -33,7 +33,7 @@
 #include <glib/gi18n.h>
 
 #include <gtk/gtk.h>
-#include <mate-panel-dialog.h>
+#include <nexaris-panel-dialog.h>
 
 #include "clock.h"
 
@@ -91,13 +91,13 @@ clock_utils_display_help (GtkWidget  *widget,
 		primary = g_markup_printf_escaped (
 				_("Could not display help document '%s'"),
 				doc_id);
-		dialog = mate_panel_message_dialog_new (
+		dialog = nexaris_panel_message_dialog_new (
 				parent ? GTK_WINDOW (parent) : NULL,
 				GTK_MESSAGE_ERROR,
 				primary);
 
-		mate_panel_message_dialog_set_secondary_text (dialog, error->message);
-		mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+		nexaris_panel_message_dialog_set_secondary_text (dialog, error->message);
+		nexaris_panel_dialog_add_button (Nexaris_PANEL_DIALOG (dialog),
 					      _("_Close"), "window-close",
 					      GTK_RESPONSE_CLOSE);
 

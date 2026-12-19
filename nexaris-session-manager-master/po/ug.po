@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-session-manager package.
+# Copyright (C) YEAR nexaris- Desktop Environment team
+# This file is distributed under the same license as the nexaris--session-manager package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -8,12 +8,12 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-session-manager 1.27.0\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org/\n"
+"Project-Id-Version: nexaris--session-manager 1.27.0\n"
+"Report-Msgid-Bugs-To: https://nexaris--desktop.org/\n"
 "POT-Creation-Date: 2023-09-04 20:19+0200\n"
 "PO-Revision-Date: 2018-03-12 08:06+0000\n"
 "Last-Translator: Stefano Karapetsas <stefano@karapetsas.com>, 2019\n"
-"Language-Team: Uyghur (https://app.transifex.com/mate/teams/13566/ug/)\n"
+"Language-Team: Uyghur (https://app.transifex.com/nexaris-/teams/13566/ug/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -32,8 +32,8 @@ msgstr ""
 msgid "seconds"
 msgstr "سېكۇنت"
 
-#: capplet/gsm-app-dialog.c:218 mate-session/gsm-logout-dialog.c:453
-#: mate-session/gsm-logout-dialog.c:486
+#: capplet/gsm-app-dialog.c:218 nexaris--session/gsm-logout-dialog.c:453
+#: nexaris--session/gsm-logout-dialog.c:486
 msgid "_Cancel"
 msgstr ""
 
@@ -93,7 +93,7 @@ msgstr "نامسىز"
 msgid "No description"
 msgstr "چۈشەندۈرۈش يوق"
 
-#: capplet/main.c:36 mate-session/main.c:614
+#: capplet/main.c:36 nexaris--session/main.c:614
 msgid "Version of this application"
 msgstr "بۇ پروگراممىنىڭ نەشرى"
 
@@ -102,97 +102,97 @@ msgid "Could not display help document"
 msgstr "ياردەم پۈتۈكىنى كۆرسەتكىلى بولمىدى"
 
 #: capplet/main.c:80
-msgid "- MATE Session Properties"
+msgid "- nexaris- Session Properties"
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:5
+#: data/org.nexaris-.session.gschema.xml.in:5
 msgid "Current session start time"
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:6
+#: data/org.nexaris-.session.gschema.xml.in:6
 msgid "Unix time of the start of the current session."
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:10
+#: data/org.nexaris-.session.gschema.xml.in:10
 msgid "Save sessions"
 msgstr "ئەڭگىمە ساقلا"
 
-#: data/org.mate.session.gschema.xml.in:11
-msgid "If enabled, mate-session will save the session automatically."
-msgstr "ئەگەر قوزغىتىلسا، mate-session ئەڭگىمەنى ئۆزلۈكىدىن ساقلايدۇ"
+#: data/org.nexaris-.session.gschema.xml.in:11
+msgid "If enabled, nexaris--session will save the session automatically."
+msgstr "ئەگەر قوزغىتىلسا، nexaris--session ئەڭگىمەنى ئۆزلۈكىدىن ساقلايدۇ"
 
-#: data/org.mate.session.gschema.xml.in:15
+#: data/org.nexaris-.session.gschema.xml.in:15
 msgid "Show hidden autostart applications"
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:16
+#: data/org.nexaris-.session.gschema.xml.in:16
 msgid ""
-"If enabled, mate-session-properties will show hidden autostart applications."
+"If enabled, nexaris--session-properties will show hidden autostart applications."
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:20
+#: data/org.nexaris-.session.gschema.xml.in:20
 msgid "Logout prompt"
 msgstr "تىزىمدىن چىقىش ئەسكەرتىشى"
 
-#: data/org.mate.session.gschema.xml.in:21
-msgid "If enabled, mate-session will prompt the user before ending a session."
+#: data/org.nexaris-.session.gschema.xml.in:21
+msgid "If enabled, nexaris--session will prompt the user before ending a session."
 msgstr ""
-"ئەگەر قوزغىتىلسا، mate-session ئەڭگىمە ئاخىرلىشىشتىن ئىلگىرى ئەسكەرتىدۇ."
+"ئەگەر قوزغىتىلسا، nexaris--session ئەڭگىمە ئاخىرلىشىشتىن ئىلگىرى ئەسكەرتىدۇ."
 
-#: data/org.mate.session.gschema.xml.in:26
+#: data/org.nexaris-.session.gschema.xml.in:26
 msgid "Logout timeout"
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:27
+#: data/org.nexaris-.session.gschema.xml.in:27
 msgid ""
 "If logout prompt is enabled, this set the timeout in seconds before logout "
 "automatically. If 0, automatic logout is disabled."
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:31
+#: data/org.nexaris-.session.gschema.xml.in:31
 msgid "Time before session is considered idle"
 msgstr "ئەڭگىمە بوش دەپ قارىلىشتىن ئىلگىرىكى كۈتۈش ۋاقتى"
 
-#: data/org.mate.session.gschema.xml.in:32
+#: data/org.nexaris-.session.gschema.xml.in:32
 msgid ""
 "The number of minutes of inactivity before the session is considered idle."
 msgstr "ئەڭگىمە بوش دەپ قارىلىشتىن ئىلگىرىكى ھەرىكەتسىز ھالىتىنىڭ مىنۇت سانى."
 
-#: data/org.mate.session.gschema.xml.in:36
+#: data/org.nexaris-.session.gschema.xml.in:36
 msgid "Default session"
 msgstr "كۆڭۈلدىكى ئەڭگىمە"
 
-#: data/org.mate.session.gschema.xml.in:37
+#: data/org.nexaris-.session.gschema.xml.in:37
 msgid "List of applications that are part of the default session."
 msgstr "كۆڭۈلدىكى ئەڭگىمەدىكى پروگرامما تىزىملىكى."
 
-#: data/org.mate.session.gschema.xml.in:41
+#: data/org.nexaris-.session.gschema.xml.in:41
 msgid "Required session components"
 msgstr "زۆرۈر ئەڭگىمە بۆلەكلىرى"
 
-#: data/org.mate.session.gschema.xml.in:42
+#: data/org.nexaris-.session.gschema.xml.in:42
 msgid ""
 "List of components that are required as part of the session. (Each element "
-"names a key under \"/org/mate/desktop/session/required_components\"). The "
+"names a key under \"/org/nexaris-/desktop/session/required_components\"). The "
 "Startup Applications preferences tool will not normally allow users to "
 "remove a required component from the session, and the session manager will "
 "automatically add the required components back to the session at login time "
 "if they do get removed."
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:46
+#: data/org.nexaris-.session.gschema.xml.in:46
 msgid "Control gnome compatibility component startup"
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:47
+#: data/org.nexaris-.session.gschema.xml.in:47
 msgid "Control which compatibility components to start."
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:54 data/mate-wm.desktop.in:4
+#: data/org.nexaris-.session.gschema.xml.in:54 data/nexaris--wm.desktop.in:4
 msgid "Window Manager"
 msgstr "كۆزنەك باشقۇرغۇ"
 
-#: data/org.mate.session.gschema.xml.in:55
+#: data/org.nexaris-.session.gschema.xml.in:55
 msgid ""
 "The window manager is the program that draws the title bar and borders "
 "around windows, and allows you to move and resize windows."
@@ -200,11 +200,11 @@ msgstr ""
 "كۆزنەك باشقۇرغۇ — كۆزنەك ماۋزۇسى ، كۆزنەك گىرۋىكىنى سىزىدىغان پروگرامما "
 "بولۇپ،كۆزنەكنى يۆتكەش ۋە چوڭلۇقىنى ئۆزگەرتىش قاتارلىق ئىشلارنىمۇ قىلىدۇ."
 
-#: data/org.mate.session.gschema.xml.in:59
+#: data/org.nexaris-.session.gschema.xml.in:59
 msgid "Panel"
 msgstr "تاختا"
 
-#: data/org.mate.session.gschema.xml.in:60
+#: data/org.nexaris-.session.gschema.xml.in:60
 msgid ""
 "The panel provides the bar at the top or bottom of the screen containing "
 "menus, the window list, status icons, the clock, etc."
@@ -212,11 +212,11 @@ msgstr ""
 "تاختا ئېكران ئۈستى ياكى ئاستىدىكى تىزىملىك ئىستونى، كۆزنەك تىزىملىك، ھالەت "
 "سىنبەلگىسى، سائەت قاتارلىقلارنى ھازىرلايدۇ."
 
-#: data/org.mate.session.gschema.xml.in:64
+#: data/org.nexaris-.session.gschema.xml.in:64
 msgid "File Manager"
 msgstr "ھۆججەت باشقۇرغۇ"
 
-#: data/org.mate.session.gschema.xml.in:65
+#: data/org.nexaris-.session.gschema.xml.in:65
 msgid ""
 "The file manager provides the desktop icons and allows you to interact with "
 "your saved files."
@@ -224,58 +224,58 @@ msgstr ""
 "ھۆججەت باشقۇرغۇ ئۈستەليۈزى سىنبەلگىسى بىلەن تەمىنلەيدۇ،  ساقلانغان ھۆججەت "
 "بىلەن سۆزلىشىشكە يول قويىدۇ."
 
-#: data/org.mate.session.gschema.xml.in:69
+#: data/org.nexaris-.session.gschema.xml.in:69
 msgid "Dock"
 msgstr ""
 
-#: data/org.mate.session.gschema.xml.in:70
+#: data/org.nexaris-.session.gschema.xml.in:70
 msgid ""
 "A dock provides a dockable area, similar to a panel, for launching and "
 "switching applications."
 msgstr ""
 
-#: data/mate.desktop.in:3
-msgid "MATE"
-msgstr "MATE"
+#: data/nexaris-.desktop.in:3
+msgid "nexaris-"
+msgstr "nexaris-"
 
-#: data/mate.desktop.in:4
-msgid "This session logs you into MATE"
-msgstr "بۇ ئەڭگىمە سىزنى MATE غا ئەكىرىدۇ."
+#: data/nexaris-.desktop.in:4
+msgid "This session logs you into nexaris-"
+msgstr "بۇ ئەڭگىمە سىزنى nexaris- غا ئەكىرىدۇ."
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate.desktop.in:11
-msgid "launch;MATE;desktop;session;"
+#: data/nexaris-.desktop.in:11
+msgid "launch;nexaris-;desktop;session;"
 msgstr ""
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate-wm.desktop.in:7
-msgid "MATE;window;manager;launch;MDM;"
+#: data/nexaris--wm.desktop.in:7
+msgid "nexaris-;window;manager;launch;MDM;"
 msgstr ""
 
 #: data/gsm-inhibit-dialog.ui:14
 msgid "<b>Some programs are still running:</b>"
 msgstr "<b>بەزى پروگراممىلار يەنىلا ئىجرا قىلىنىۋاتىدۇ:</b>"
 
-#: data/gsm-inhibit-dialog.ui:52 mate-session/gsm-inhibit-dialog.c:643
+#: data/gsm-inhibit-dialog.ui:52 nexaris--session/gsm-inhibit-dialog.c:643
 msgid ""
 "Waiting for the program to finish.  Interrupting the program may cause you "
 "to lose work."
 msgstr ""
 
-#: data/mate-session-properties.desktop.in:3
+#: data/nexaris--session-properties.desktop.in:3
 msgid "Startup Applications"
 msgstr "قوزغىتىش(باشلانغاندا ئىجرا بولىدىغان) پروگراممىلىرى"
 
-#: data/mate-session-properties.desktop.in:4
+#: data/nexaris--session-properties.desktop.in:4
 msgid "Choose what applications to start when you log in"
 msgstr "تىزىمغا كىرگەندىن كېيىن قوزغىتىدىغان پروگراممىنى تاللاڭ"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate-session-properties.desktop.in:13
-msgid "MATE;session;properties;applications;login;start;"
+#: data/nexaris--session-properties.desktop.in:13
+msgid "nexaris-;session;properties;applications;login;start;"
 msgstr ""
 
 #: data/session-properties.ui:35
@@ -335,83 +335,83 @@ msgstr "نامى(_N):"
 msgid "_Delay:"
 msgstr "كېچىكتۈر(_D):"
 
-#: mate-submodules/libegg/eggdesktopfile.c:169
+#: nexaris--submodules/libegg/eggdesktopfile.c:169
 msgid "File is not a valid .desktop file"
 msgstr "ھۆججەت ئىناۋەتلىك .desktop ھۆججىتى ئەمەس."
 
-#: mate-submodules/libegg/eggdesktopfile.c:194
+#: nexaris--submodules/libegg/eggdesktopfile.c:194
 #, c-format
 msgid "Unrecognized desktop file Version '%s'"
 msgstr "ئىناۋەتسىز ئۈستەل ئۈستى ھۆججەت نەشرى '%s'"
 
-#: mate-submodules/libegg/eggdesktopfile.c:984
+#: nexaris--submodules/libegg/eggdesktopfile.c:984
 #, c-format
 msgid "Starting %s"
 msgstr "%s قوزغىلىۋاتىدۇ"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1126
+#: nexaris--submodules/libegg/eggdesktopfile.c:1126
 msgid "Application does not accept documents on command line"
 msgstr "قوللىنىشچان پروگرامما بۇيرۇق قۇرىدا پۈتۈككە يول قويمايدۇ"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1194
+#: nexaris--submodules/libegg/eggdesktopfile.c:1194
 #, c-format
 msgid "Unrecognized launch option: %d"
 msgstr "تونۇمايدىغان ئىجرا تاللانمىسى: %d"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1410
+#: nexaris--submodules/libegg/eggdesktopfile.c:1410
 msgid "Can't pass document URIs to a 'Type=Link' desktop entry"
 msgstr "پۈتۈك URI نى 'Type=Link' ئۈستەليۈزى تۈرىگە يوللىيالمىدى."
 
-#: mate-submodules/libegg/eggdesktopfile.c:1431
+#: nexaris--submodules/libegg/eggdesktopfile.c:1431
 msgid "Not a launchable item"
 msgstr "ئىجراچان تۈر ئەمەس"
 
-#: mate-submodules/libegg/eggsmclient.c:234
+#: nexaris--submodules/libegg/eggsmclient.c:234
 msgid "Disable connection to session manager"
 msgstr "ئەڭگىمە باشقۇرغۇچقا ئۇلىنىشنى چەكلە"
 
-#: mate-submodules/libegg/eggsmclient.c:239
+#: nexaris--submodules/libegg/eggsmclient.c:239
 msgid "Specify file containing saved configuration"
 msgstr "بەلگىلەنگەن سەپلىمە ساقلانغان ھۆججەت"
 
-#: mate-submodules/libegg/eggsmclient.c:239
+#: nexaris--submodules/libegg/eggsmclient.c:239
 msgid "FILE"
 msgstr "ھۆججەت"
 
-#: mate-submodules/libegg/eggsmclient.c:244
+#: nexaris--submodules/libegg/eggsmclient.c:244
 msgid "Specify session management ID"
 msgstr "ئەڭگىمە باشقۇرغۇچ كىملىكىنى بەلگىلە"
 
-#: mate-submodules/libegg/eggsmclient.c:244
+#: nexaris--submodules/libegg/eggsmclient.c:244
 msgid "ID"
 msgstr "ID"
 
-#: mate-submodules/libegg/eggsmclient.c:270
+#: nexaris--submodules/libegg/eggsmclient.c:270
 msgid "Session management options:"
 msgstr "ئەڭگىمە باشقۇرغۇچ تاللانمىلىرى:"
 
-#: mate-submodules/libegg/eggsmclient.c:271
+#: nexaris--submodules/libegg/eggsmclient.c:271
 msgid "Show session management options"
 msgstr "ئەڭگىمە باشقۇرغۇچ تاللانمىلىرىنى كۆرسەت"
 
-#: mate-session/gsm-inhibit-dialog.c:262
+#: nexaris--session/gsm-inhibit-dialog.c:262
 #, c-format
 msgid "Icon '%s' not found"
 msgstr "سىنبەلگە '%s' تېپىلمىدى"
 
-#: mate-session/gsm-inhibit-dialog.c:591
+#: nexaris--session/gsm-inhibit-dialog.c:591
 msgid "Unknown"
 msgstr "نامەلۇم"
 
-#: mate-session/gsm-inhibit-dialog.c:642
+#: nexaris--session/gsm-inhibit-dialog.c:642
 msgid "A program is still running:"
 msgstr "پروگرامما يەنىلا ئىجرا قىلىنىۋاتىدۇ:"
 
-#: mate-session/gsm-inhibit-dialog.c:646
+#: nexaris--session/gsm-inhibit-dialog.c:646
 msgid "Some programs are still running:"
 msgstr "بەزى پروگراممىلار يەنىلا ئىجرا قىلىنىۋاتىدۇ:"
 
-#: mate-session/gsm-inhibit-dialog.c:647
+#: nexaris--session/gsm-inhibit-dialog.c:647
 msgid ""
 "Waiting for programs to finish.  Interrupting these programs may cause you "
 "to lose work."
@@ -419,141 +419,141 @@ msgstr ""
 "پروگراممىنىڭ تاماملىنىشىنى ساقلاۋاتىدۇ. ئەگەر مەجبۇرى توختىتىۋېتىلسە بىر "
 "قىسىم خىزمەتلەر يوق بولۇپ كېتىشى مۇمكىن."
 
-#: mate-session/gsm-inhibit-dialog.c:876
+#: nexaris--session/gsm-inhibit-dialog.c:876
 msgid "Switch User Anyway"
 msgstr "ئىشلەتكۈچىنى مەجبۇرىي ئالماشتۇر"
 
-#: mate-session/gsm-inhibit-dialog.c:879
+#: nexaris--session/gsm-inhibit-dialog.c:879
 msgid "Log Out Anyway"
 msgstr ""
 
-#: mate-session/gsm-inhibit-dialog.c:882
+#: nexaris--session/gsm-inhibit-dialog.c:882
 msgid "Suspend Anyway"
 msgstr "مەجبۇرىي ئېسىپ قوي"
 
-#: mate-session/gsm-inhibit-dialog.c:885
+#: nexaris--session/gsm-inhibit-dialog.c:885
 msgid "Hibernate Anyway"
 msgstr "مەجبۇرىي ئۇخلات"
 
-#: mate-session/gsm-inhibit-dialog.c:888
+#: nexaris--session/gsm-inhibit-dialog.c:888
 msgid "Shut Down Anyway"
 msgstr ""
 
-#: mate-session/gsm-inhibit-dialog.c:891
+#: nexaris--session/gsm-inhibit-dialog.c:891
 msgid "Reboot Anyway"
 msgstr "مەجبۇرىي قايتا قوزغات"
 
-#: mate-session/gsm-inhibit-dialog.c:899
+#: nexaris--session/gsm-inhibit-dialog.c:899
 msgid "Lock Screen"
 msgstr "ئېكراننى قۇلۇپلا"
 
-#: mate-session/gsm-inhibit-dialog.c:902
+#: nexaris--session/gsm-inhibit-dialog.c:902
 msgid "Cancel"
 msgstr "ۋاز كەچ"
 
-#: mate-session/gsm-logout-dialog.c:308
+#: nexaris--session/gsm-logout-dialog.c:308
 #, c-format
 msgid "You will be automatically logged out in %d second"
 msgid_plural "You will be automatically logged out in %d seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mate-session/gsm-logout-dialog.c:316
+#: nexaris--session/gsm-logout-dialog.c:316
 #, c-format
 msgid "This system will be automatically shut down in %d second"
 msgid_plural "This system will be automatically shut down in %d seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mate-session/gsm-logout-dialog.c:362
+#: nexaris--session/gsm-logout-dialog.c:362
 #, c-format
 msgid "You are currently logged in as \"%s\"."
 msgstr "نۆۋەتتە \"%s\" سۈپىتىدە تىزىمغا كىردىڭىز."
 
-#: mate-session/gsm-logout-dialog.c:442
+#: nexaris--session/gsm-logout-dialog.c:442
 msgid "Log out of this system now?"
 msgstr "سىستېمىدىن ھازىرلا چىقسۇنمۇ؟"
 
-#: mate-session/gsm-logout-dialog.c:448
+#: nexaris--session/gsm-logout-dialog.c:448
 msgid "_Switch User"
 msgstr "ئىشلەتكۈچى ئالماشتۇر(_S)"
 
-#: mate-session/gsm-logout-dialog.c:457
+#: nexaris--session/gsm-logout-dialog.c:457
 msgid "_Log Out"
 msgstr "تىزىمدىن چىق(_L)"
 
-#: mate-session/gsm-logout-dialog.c:463
+#: nexaris--session/gsm-logout-dialog.c:463
 msgid "Shut down this system now?"
 msgstr ""
 
-#: mate-session/gsm-logout-dialog.c:469
+#: nexaris--session/gsm-logout-dialog.c:469
 msgid "S_uspend"
 msgstr "ئېسىپ قوي(_U)"
 
-#: mate-session/gsm-logout-dialog.c:475
+#: nexaris--session/gsm-logout-dialog.c:475
 msgid "_Hibernate"
 msgstr "تۆشەككە كىر(_N)"
 
-#: mate-session/gsm-logout-dialog.c:481
+#: nexaris--session/gsm-logout-dialog.c:481
 msgid "_Restart"
 msgstr "قايتا قوزغات(_R)"
 
-#: mate-session/gsm-logout-dialog.c:491
+#: nexaris--session/gsm-logout-dialog.c:491
 msgid "_Shut Down"
 msgstr "توكىنى ئۈز(_S)"
 
-#: mate-session/gsm-manager.c:1525 mate-session/gsm-manager.c:2349
+#: nexaris--session/gsm-manager.c:1525 nexaris--session/gsm-manager.c:2349
 msgid "Not responding"
 msgstr "ئىنكاس يوق"
 
 #. It'd be really surprising to reach this code: if we're here,
 #. * then the XSMP client already has set several XSMP
 #. * properties. But it could still be that SmProgram is not set.
-#: mate-session/gsm-xsmp-client.c:593
+#: nexaris--session/gsm-xsmp-client.c:593
 msgid "Remembered Application"
 msgstr ""
 
-#: mate-session/gsm-xsmp-client.c:1258
+#: nexaris--session/gsm-xsmp-client.c:1258
 msgid "This program is blocking logout."
 msgstr ""
 
-#: mate-session/gsm-xsmp-server.c:323
+#: nexaris--session/gsm-xsmp-server.c:323
 msgid ""
 "Refusing new client connection because the session is currently being shut "
 "down\n"
 msgstr "يېڭى ئىشلەتكۈچىنىڭ باغلىنىشى رەت قىلىندى،  چۈنكى ئەڭگىمە ئېتىلىۋاتىدۇ\n"
 
-#: mate-session/gsm-xsmp-server.c:584
+#: nexaris--session/gsm-xsmp-server.c:584
 #, c-format
 msgid "Could not create ICE listening socket: %s"
 msgstr "ICE تىڭشاش روزېتكىسى قۇرالمىدى: %s"
 
 #. Oh well, no X for you!
-#: mate-session/gsm-util.c:382
+#: nexaris--session/gsm-util.c:382
 msgid "Unable to start login session (and unable to connect to the X server)"
 msgstr "كىرىش ئەڭگىمەسىنى قوزغىتالمىدى (X مۇلازىمېتىرىغا ئۇلىنالمىدى)"
 
-#: mate-session/main.c:611
+#: nexaris--session/main.c:611
 msgid "Override standard autostart directories"
 msgstr "كۆڭۈلدىكى ئۆزلۈكىدىن قوزغىلىش مۇندەرىجىسىنىڭ ئورنىنى ئىگىلىيەلمىدى"
 
-#: mate-session/main.c:612
+#: nexaris--session/main.c:612
 msgid "Enable debugging code"
 msgstr "سازلاش كودىنى قوزغات"
 
-#: mate-session/main.c:613
+#: nexaris--session/main.c:613
 msgid "Do not load user-specified applications"
 msgstr "ئىشلەتكۈچى بەلگىلىگەن پروگراممىنى يۈكلىمە"
 
-#: mate-session/main.c:615
+#: nexaris--session/main.c:615
 msgid "Disable hardware acceleration check"
 msgstr ""
 
-#: mate-session/main.c:637
-msgid " - the MATE session manager"
-msgstr " - MATE ئەڭگىمە باشقۇرغۇ"
+#: nexaris--session/main.c:637
+msgid " - the nexaris- session manager"
+msgstr " - nexaris- ئەڭگىمە باشقۇرغۇ"
 
-#: tools/mate-session-inhibit.c:118
+#: tools/nexaris--session-inhibit.c:118
 #, c-format
 msgid ""
 "%s [OPTION...] COMMAND\n"
@@ -571,59 +571,59 @@ msgid ""
 "If no --inhibit option is specified, idle is assumed.\n"
 msgstr ""
 
-#: tools/mate-session-inhibit.c:174 tools/mate-session-inhibit.c:184
-#: tools/mate-session-inhibit.c:194
+#: tools/nexaris--session-inhibit.c:174 tools/nexaris--session-inhibit.c:184
+#: tools/nexaris--session-inhibit.c:194
 #, c-format
 msgid "%s requires an argument\n"
 msgstr ""
 
-#: tools/mate-session-inhibit.c:230
+#: tools/nexaris--session-inhibit.c:230
 #, c-format
 msgid "Failed to execute %s\n"
 msgstr ""
 
-#: tools/mate-session-save.c:67
+#: tools/nexaris--session-save.c:67
 msgid "Log out"
 msgstr "تىزىمدىن چىق"
 
-#: tools/mate-session-save.c:68
+#: tools/nexaris--session-save.c:68
 msgid "Log out, ignoring any existing inhibitors"
 msgstr "تىزىمدىن چىق، نۆۋەتتىكى چەكلىمە ئامىللىرىغا پەرۋا قىلما"
 
-#: tools/mate-session-save.c:69
+#: tools/nexaris--session-save.c:69
 msgid "Show logout dialog"
 msgstr "تىزىمدىن چىقىش كۆزنىكىنى كۆرسەت"
 
-#: tools/mate-session-save.c:70
+#: tools/nexaris--session-save.c:70
 msgid "Show shutdown dialog"
 msgstr "توكنى ئۇز كۆزنىكىنى كۆرسەت"
 
-#: tools/mate-session-save.c:71
+#: tools/nexaris--session-save.c:71
 msgid "Use dialog boxes for errors"
 msgstr "خاتالىق يۈز بەرگەندە سۆزلەشكۈنى ئىشلەت"
 
 #. deprecated options
-#: tools/mate-session-save.c:73
+#: tools/nexaris--session-save.c:73
 msgid "Set the current session name"
 msgstr "نۆۋەتتىكى ئەڭگىمە ئاتىنى بەلگىلە"
 
-#: tools/mate-session-save.c:73
+#: tools/nexaris--session-save.c:73
 msgid "NAME"
 msgstr "ئاتى"
 
-#: tools/mate-session-save.c:74
+#: tools/nexaris--session-save.c:74
 msgid "Kill session"
 msgstr "ئەڭگىمەنى ئاخىرلاشتۇر"
 
-#: tools/mate-session-save.c:75
+#: tools/nexaris--session-save.c:75
 msgid "Do not require confirmation"
 msgstr "جەزملەشنى تەلەپ قىلما"
 
 #. Okay, it wasn't the upgrade case, so now we can give up.
-#: tools/mate-session-save.c:127
+#: tools/nexaris--session-save.c:127
 msgid "Could not connect to the session manager"
 msgstr "ئەڭگىمە  باشقۇرغۇغا باغلىنالمىدى"
 
-#: tools/mate-session-save.c:254
+#: tools/nexaris--session-save.c:254
 msgid "Program called with conflicting options"
 msgstr "چاقىرغان پروگراممىنىڭ تاللانمىسى ئۆز ئارا توقۇنۇشىدۇ"

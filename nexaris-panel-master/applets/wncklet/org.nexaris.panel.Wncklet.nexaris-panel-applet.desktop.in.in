@@ -1,0 +1,58 @@
+[Applet Factory]
+Id=WnckletFactory
+InProcess=@IN_PROCESS@
+Location=@LOCATION@
+Name=Window Navigation Applet Factory
+Description=Factory for the window navigation related applets
+
+[WindowMenuApplet]
+Name=Window Selector
+Description=Switch between open windows using a menu
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=nexaris-panel-window-menu
+NexarisComponentId=OAFIID:Nexaris_WindowMenuApplet;
+Platforms=X11;Wayland;
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-panel
+X-Nexaris-Bugzilla-Component=window selector
+X-Nexaris-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-OtherBinaries=wnck-applet
+
+[WorkspaceSwitcherApplet]
+Name=Workspace Switcher
+Description=Switch between workspaces
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=nexaris-panel-workspace-switcher
+NexarisComponentId=OAFIID:Nexaris_WorkspaceSwitcherApplet;OAFIID:Nexaris_PagerApplet;
+Platforms=X11;Wayland;
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-panel
+X-Nexaris-Bugzilla-Component=workspace switcher
+X-Nexaris-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-OtherBinaries=wnck-applet
+
+[WindowListApplet]
+Name=Window List
+Description=Switch between open windows using buttons
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=nexaris-panel-window-list
+NexarisComponentId=OAFIID:Nexaris_TasklistApplet;OAFIID:Nexaris_WindowListApplet;
+Platforms=X11;Wayland;
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-panel
+X-Nexaris-Bugzilla-Component=window list
+X-Nexaris-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-OtherBinaries=wnck-applet
+
+[ShowDesktopApplet]
+Name=Show Desktop
+Description=Hide application windows and show the desktop
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=user-desktop
+NexarisComponentId=OAFIID:Nexaris_ShowDesktopApplet;
+Platforms=X11;Wayland;
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-panel
+X-Nexaris-Bugzilla-Component=Show Desktop Button
+X-Nexaris-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-OtherBinaries=wnck-applet

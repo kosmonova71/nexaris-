@@ -8,7 +8,7 @@ msgstr ""
 "POT-Creation-Date: 2022-10-29 15:29+0200\n"
 "PO-Revision-Date: 2021-02-27 13:12+0000\n"
 "Last-Translator: Fabio Tomat <f.t.public@gmail.com>, 2026\n"
-"Language-Team: Friulian (https://app.transifex.com/mate/teams/13566/fur/)\n"
+"Language-Team: Friulian (https://app.transifex.com/nexaris/teams/13566/fur/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -881,8 +881,8 @@ msgstr "Progjet pe documentazion di GNOME"
 
 #. (itstool) path: publisher/publishername
 #: C/articleinfo.xml:40
-msgid "MATE Documentation Project"
-msgstr "Progjet pe documentazion di MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Progjet pe documentazion di Nexaris"
 
 #. (itstool) path: author/firstname
 #: C/articleinfo.xml:45
@@ -4212,7 +4212,7 @@ msgstr ""
 #. (itstool) path: para/productname
 #. (itstool) path: phrase/productname
 #: C/cact-starting.xml:413 C/cact-starting.xml:417 C/cact-starting.xml:678
-msgid "MateDialog"
+msgid "NexarisDialog"
 msgstr ""
 
 #. (itstool) path: formalpara/para
@@ -4905,7 +4905,7 @@ msgid ""
 "written by Frederic Ruaudel (<email>grumz@grumz.net</email>) and Rodrigo "
 "Moya (<email>rodrigo@gnome-db.org</email>). It has been thoroughly improved "
 "by Pierre Wieser (<email>pwieser@trychlos.org</email>) and Wolfgang Ulbrich "
-"(<email>mate@raveit.de</email>). It is currently maintained by MATE "
+"(<email>mate@raveit.de</email>). It is currently maintained by Nexaris "
 "developers."
 msgstr ""
 
@@ -4924,7 +4924,7 @@ msgid ""
 "To report a bug or make a suggestion regarding <productname>Caja-"
 "Actions</productname>, the <application>Caja-Actions Configuration "
 "Tool</application> or this manual, follow the directions in the <ulink "
-"url=\"help:nexaris-user-guide#feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide#feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>, or you may prefer, at your convenience, directly open a bug or"
 " a request for enhancement in <ulink url=\"https://github.com/nexaris-"
 "desktop/caja-actions/issues\" type=\"http\">Bugzilla website</ulink>."
@@ -4949,12 +4949,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:17
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Chest manuâl al fâs part di une racuelte di manuâi di MATE distribuîts sot "
+"Chest manuâl al fâs part di une racuelte di manuâi di Nexaris distribuîts sot "
 "de GFDL. Se tu desideris distribuî chest manuâl cence la sô racuelte, tu "
 "puedis fâlu zontant une copie de licence dal manuâl, come che al è descrit "
 "te sezion 6 de licence."
@@ -4963,14 +4963,14 @@ msgstr ""
 #: C/legalnotice.xml:24
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Tancj nons doprâts da lis aziendis par diferenziâ i propris prodots e "
 "servizis a son rivendicâts come marchis. Là che chei nons a vegnin fûr tes "
-"varis documentazions di MATE e i membris dal Progjet di Documentazion MATE "
+"varis documentazions di Nexaris e i membris dal Progjet di Documentazion Nexaris "
 "lu san, i nons a son par maiuscul o cu la iniziâl maiuscule."
 
 #. (itstool) path: listitem/para

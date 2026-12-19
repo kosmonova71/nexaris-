@@ -26,8 +26,8 @@ requires=(
 	libnotify
 	libsm
 	make
-	mate-common
-	mate-desktop
+	nexaris-common
+	nexaris-desktop
 	which
 	xorgproto
 )

@@ -13,6 +13,7 @@
 #include <gtk/gtk.h>
 #include <gdk/wayland/gdkwayland.h>
 #include <gio/gdesktopappinfo.h>
+#include <gio/gio.h>
 #include <libxfce4windowing/libxfce4windowing.h>
 
 #include "wlr-foreign-toplevel-management-unstable-v1-client-protocol.h"
@@ -565,6 +566,9 @@ json_arr_len (Json *arr)
 
 typedef struct {
 	int fd;
+	GMutex io_mutex; /* serializes fd I/O so concurrent worker-thread
+	                  * queries on the same connection keep request/
+	                  * response framing intact */
 	GIOChannel *channel;
 	GString *rx;
 	guint watch_id;
@@ -736,10 +740,14 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 
 	if (!conn || !conn->path)
 		return NULL;
+	g_mutex_lock (&conn->io_mutex);
 	/* lazily reopen a connection that died (e.g. wayfire restarted);
 	 * callers only see NULL until the socket is back */
 	if (conn->fd < 0 && !ipc_conn_open (conn, conn->path))
+	{
+		g_mutex_unlock (&conn->io_mutex);
 		return NULL;
+	}
 
 	req = g_strdup_printf ("{\"method\":\"%s\",\"data\":%s}",
 	                       method, params ? params : "{}");
@@ -747,6 +755,7 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 	if (!ipc_conn_send (conn, req, len))
 	{
 		ipc_conn_close (conn);
+		g_mutex_unlock (&conn->io_mutex);
 		return NULL;
 	}
 
@@ -763,6 +772,7 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 			 * desync the next query, so drop the connection */
 			ipc_conn_close (conn);
 			g_free (buf);
+			g_mutex_unlock (&conn->io_mutex);
 			return NULL;
 		}
 		r = recv (conn->fd, buf + have, 4 - have, 0);
@@ -770,6 +780,7 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 		{
 			ipc_conn_close (conn);
 			g_free (buf);
+			g_mutex_unlock (&conn->io_mutex);
 			return NULL;
 		}
 		have += (gsize) r;
@@ -785,6 +796,7 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 			 * drop the connection so the next query starts clean */
 			ipc_conn_close (conn);
 			g_free (buf);
+			g_mutex_unlock (&conn->io_mutex);
 			return NULL;
 		}
 		want = payload_len;
@@ -802,6 +814,7 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 		{
 			ipc_conn_close (conn);
 			g_free (buf);
+			g_mutex_unlock (&conn->io_mutex);
 			return NULL;
 		}
 		r = recv (conn->fd, buf + have, want - have, 0);
@@ -809,6 +822,7 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 		{
 			ipc_conn_close (conn);
 			g_free (buf);
+			g_mutex_unlock (&conn->io_mutex);
 			return NULL;
 		}
 		have += (gsize) r;
@@ -816,7 +830,150 @@ ipc_conn_query (XfwIpcConn *conn, const char *method, const char *params)
 
 	resp = json_parse ((const char *) buf, want);
 	g_free (buf);
+	g_mutex_unlock (&conn->io_mutex);
 	return resp;
+}
+
+/* ------------------------------------------------------------------ */
+/* asynchronous wayfire IPC                                            */
+/*                                                                     */
+/* Blocking poll()/recv() runs in a GLib worker thread so the GTK main
+ * loop is never stalled.  The result (a parsed Json or an error) is
+ * delivered back to the main loop through a GAsyncReadyCallback.       */
+/* ------------------------------------------------------------------ */
+
+/* asynchronous wayfire IPC (worker thread, result on main loop) */
+typedef struct {
+	XfwIpcConn *conn;
+	gchar *method;
+	gchar *params;
+	Json *result;   /* owned, transferred to the finish caller */
+	GError *error;
+
+	/* Carried by xfw_screen_set_show_desktop_async so its finish can
+	 * update screen->show_desktop on success (toggle is stateless). */
+	gboolean set_show_desktop;
+	gboolean show_desktop;
+} XfwIpcQueryData;
+
+static void
+xfw_ipc_query_data_free (XfwIpcQueryData *data)
+{
+	g_free (data->method);
+	g_free (data->params);
+	if (data->result)
+		json_free (data->result);
+	g_clear_error (&data->error);
+	g_free (data);
+}
+
+static void
+xfw_ipc_query_run_in_thread (GTask *task, gpointer source_object,
+                             gpointer task_data, GCancellable *cancellable)
+{
+	XfwIpcQueryData *data = task_data;
+
+	(void) source_object;
+	(void) cancellable;
+	data->result = ipc_conn_query (data->conn, data->method, data->params);
+	if (!data->result)
+		g_set_error_literal (&data->error, G_IO_ERROR, G_IO_ERROR_FAILED,
+		                     "wayfire IPC request failed");
+	g_task_return_boolean (task, data->result != NULL);
+}
+
+static void
+xfw_ipc_query_async (XfwIpcConn *conn, const char *method, const char *params,
+                     XfwIpcQueryData *data, GObject *source_object,
+                     GCancellable *cancellable, GAsyncReadyCallback callback,
+                     gpointer user_data)
+{
+	GTask *task;
+
+	if (!data)
+	{
+		data = g_new0 (XfwIpcQueryData, 1);
+		data->conn = conn;
+		data->method = g_strdup (method);
+		data->params = params ? g_strdup (params) : NULL;
+	}
+	else
+	{
+		g_free (data->method);
+		data->method = g_strdup (method);
+		g_free (data->params);
+		data->params = params ? g_strdup (params) : NULL;
+		data->conn = conn;
+		data->result = NULL;
+		g_clear_error (&data->error);
+	}
+
+	task = g_task_new (source_object, cancellable, callback, user_data);
+	g_task_set_task_data (task, data, (GDestroyNotify) xfw_ipc_query_data_free);
+	g_task_run_in_thread (task, xfw_ipc_query_run_in_thread);
+	g_object_unref (task);
+}
+
+static Json *
+xfw_ipc_query_async_finish (GAsyncResult *res, GError **error)
+{
+	GTask *task = G_TASK (res);
+	XfwIpcQueryData *data = g_task_get_task_data (task);
+	Json *result = NULL;
+
+	if (!g_task_propagate_boolean (task, error))
+		return NULL;
+	if (data)
+	{
+		result = data->result;
+		data->result = NULL; /* ownership transferred to the caller */
+	}
+	return result;
+}
+
+/* Finish helper for calls whose only meaningful result is success/failure
+ * plus an optional {"error": ...} payload from wayfire. */
+static gboolean
+xfw_ipc_call_async_finish (GAsyncResult *res, GError **error)
+{
+	GTask *task = G_TASK (res);
+	XfwIpcQueryData *data = g_task_get_task_data (task);
+	Json *result;
+
+	if (!g_task_propagate_boolean (task, error))
+		return FALSE;
+	if (!data || !data->result)
+		return TRUE;
+	result = data->result;
+	data->result = NULL;
+	if (json_obj_get (result, "error"))
+	{
+		const char *msg = json_get_str (json_obj_get (result, "error"), "message",
+			json_get_str (result, "error", "unknown error"));
+		g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_FAILED, msg);
+		json_free (result);
+		return FALSE;
+	}
+	json_free (result);
+	return TRUE;
+}
+
+static void
+complete_success_idle (GObject *source, GAsyncReadyCallback callback,
+                       gpointer user_data)
+{
+	GTask *task = g_task_new (source, NULL, callback, user_data);
+	g_task_return_boolean (task, TRUE);
+	g_object_unref (task);
+}
+
+static void
+complete_error_idle (GObject *source, GAsyncReadyCallback callback,
+                     gpointer user_data, GError *error)
+{
+	GTask *task = g_task_new (source, NULL, callback, user_data);
+	g_task_return_error (task, error);
+	g_object_unref (task);
 }
 
 static gboolean
@@ -831,7 +988,6 @@ ipc_conn_send_watch (XfwIpcConn *conn)
 }
 
 static void xfw_screen_ipc_event (XfwScreen *screen, Json *event);
-static void xfw_screen_ipc_refresh (XfwScreen *screen);
 
 /* process all complete frames currently buffered; keeps conn->rx
  * for partial frames */
@@ -909,15 +1065,67 @@ static void xfw_screen_add_window (XfwScreen *screen, XfwWindow *window);
 static void xfw_screen_remove_window (XfwScreen *screen, XfwWindow *window);
 static void xfw_screen_set_window_app_id (XfwScreen *screen, XfwWindow *window, const char *app_id);
 static void xfw_screen_update_active (XfwScreen *screen);
-static void xfw_screen_sync_views (XfwScreen *screen);
 static void xfw_screen_ipc_schedule_refresh (XfwScreen *screen);
 static void xfw_screen_ipc_schedule_sync (XfwScreen *screen);
-static Json *xfw_window_ipc_query (XfwWindow *window, const char *method,
-                                   const char *params);
 static int xfw_ws_grid_x (XfwWorkspace *ws);
 static int xfw_ws_grid_y (XfwWorkspace *ws);
 static int xfw_ws_group_index (XfwWorkspaceGroup *group);
 static GdkPixbuf *xfw_gicon_to_pixbuf (GIcon *icon, int size);
+
+static void xfw_ipc_query_async (XfwIpcConn *conn, const char *method,
+                                 const char *params, XfwIpcQueryData *data,
+                                 GObject *source_object,
+                                 GCancellable *cancellable,
+                                 GAsyncReadyCallback callback,
+                                 gpointer user_data);
+static Json *xfw_ipc_query_async_finish (GAsyncResult *res, GError **error);
+static gboolean xfw_ipc_call_async_finish (GAsyncResult *res, GError **error);
+
+static void xfw_window_ipc_call_async (XfwWindow *window, const char *method,
+                                       const char *params,
+                                       GCancellable *cancellable,
+                                       GAsyncReadyCallback callback,
+                                       gpointer user_data);
+
+void xfw_workspace_activate_async (XfwWorkspace *ws,
+                                   GCancellable *cancellable,
+                                   GAsyncReadyCallback callback,
+                                   gpointer user_data);
+gboolean xfw_workspace_activate_async_finish (GAsyncResult *res,
+                                              GError **error);
+
+void xfw_screen_set_show_desktop_async (XfwScreen *screen,
+                                        gboolean show,
+                                        GCancellable *cancellable,
+                                        GAsyncReadyCallback callback,
+                                        gpointer user_data);
+gboolean xfw_screen_set_show_desktop_async_finish (GAsyncResult *res,
+                                                   GError **error);
+
+void xfw_window_move_to_workspace_async (XfwWindow *window,
+                                         XfwWorkspace *workspace,
+                                         GCancellable *cancellable,
+                                         GAsyncReadyCallback callback,
+                                         gpointer user_data);
+gboolean xfw_window_move_to_workspace_async_finish (GAsyncResult *res,
+                                                    GError **error);
+
+void xfw_window_set_pinned_async (XfwWindow *window, gboolean is_pinned,
+                                  GCancellable *cancellable,
+                                  GAsyncReadyCallback callback,
+                                  gpointer user_data);
+gboolean xfw_window_set_pinned_async_finish (GAsyncResult *res,
+                                             GError **error);
+
+static void xfw_screen_sync_views_async_finish (GObject *source,
+                                                GAsyncResult *res,
+                                                gpointer user_data);
+static void xfw_screen_ipc_refresh_async_finish (GObject *source,
+                                                 GAsyncResult *res,
+                                                 gpointer user_data);
+static void xfw_screen_sync_views_async (XfwScreen *screen);
+static void xfw_screen_ipc_refresh_async (XfwScreen *screen);
+
 static void xfw_window_finalize (GObject *object);
 static void xfw_application_finalize (GObject *object);
 static void xfw_workspace_finalize (GObject *object);
@@ -2026,55 +2234,42 @@ xfw_manager_sync (XfwWorkspaceManager *manager, Json *wsets)
 	g_ptr_array_unref (desired);
 }
 
-gboolean
-xfw_workspace_activate (XfwWorkspace *ws, GError **error)
+void
+xfw_workspace_activate_async (XfwWorkspace *ws,
+                              GCancellable *cancellable,
+                              GAsyncReadyCallback callback,
+                              gpointer user_data)
 {
 	XfwWorkspaceGroup *group = ws->group;
-	XfwWorkspaceManager *manager;
+	XfwWorkspaceManager *manager = group ? group->manager : NULL;
+	XfwIpcConn *conn = manager ? manager->ipc : NULL;
 	g_autofree char *params = NULL;
-	Json *resp;
-	Json *err;
-	const char *errmsg;
 
-	if (!group || !group->manager || !group->manager->ipc)
+	if (!group || !manager || !conn)
 	{
-		if (error)
-			g_set_error (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
-			             "No workspace IPC available");
-		return FALSE;
+		complete_error_idle (ws ? G_OBJECT (ws) : NULL, callback, user_data,
+			g_error_new (G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+			             "No workspace IPC available"));
+		return;
 	}
-	manager = group->manager;
 	if (group->output_id < 0)
 	{
-		if (error)
-			g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-			             "Workspace is not attached to an output");
-		return FALSE;
+		complete_error_idle (G_OBJECT (ws), callback, user_data,
+			g_error_new (G_IO_ERROR, G_IO_ERROR_FAILED,
+			             "Workspace is not attached to an output"));
+		return;
 	}
 
 	params = g_strdup_printf ("{\"x\":%d,\"y\":%d,\"output-id\":%d}",
 	                          ws->x, ws->y, group->output_id);
-	resp = ipc_conn_query (manager->ipc, "vswitch/set-workspace", params);
-	if (!resp)
-	{
-		if (error)
-			g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-			             "wayfire IPC request failed");
-		return FALSE;
-	}
-	err = json_obj_get (resp, "error");
-	if (err)
-	{
-		errmsg = json_get_str (err, "message",
-		                        json_get_str (resp, "error", "unknown"));
-		if (error)
-			g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-			             "%s", errmsg);
-		json_free (resp);
-		return FALSE;
-	}
-	json_free (resp);
-	return TRUE;
+	xfw_ipc_query_async (conn, "vswitch/set-workspace", params, NULL,
+	                     G_OBJECT (ws), cancellable, callback, user_data);
+}
+
+gboolean
+xfw_workspace_activate_async_finish (GAsyncResult *res, GError **error)
+{
+	return xfw_ipc_call_async_finish (res, error);
 }
 
 /* ------------------------------------------------------------------ */
@@ -2342,6 +2537,8 @@ xfw_screen_init (XfwScreen *screen)
 	                                      NULL, g_object_unref);
 	screen->ipc_query.fd = -1;
 	screen->ipc_events.fd = -1;
+	g_mutex_init (&screen->ipc_query.io_mutex);
+	g_mutex_init (&screen->ipc_events.io_mutex);
 }
 
 static void
@@ -2357,6 +2554,8 @@ xfw_screen_finalize (GObject *object)
 	ipc_conn_close (&screen->ipc_query);
 	g_free (screen->ipc_events.path);
 	g_free (screen->ipc_query.path);
+	g_mutex_clear (&screen->ipc_events.io_mutex);
+	g_mutex_clear (&screen->ipc_query.io_mutex);
 
 	g_list_free_full (screen->windows, g_object_unref);
 	g_hash_table_destroy (screen->apps);
@@ -2383,7 +2582,7 @@ xfw_screen_ipc_refresh_idle (gpointer data)
 	XfwScreen *screen = data;
 
 	screen->ipc_refresh_idle = 0;
-	xfw_screen_ipc_refresh (screen);
+	xfw_screen_ipc_refresh_async (screen);
 	return G_SOURCE_REMOVE;
 }
 
@@ -2393,7 +2592,7 @@ xfw_screen_ipc_sync_idle (gpointer data)
 	XfwScreen *screen = data;
 
 	screen->ipc_sync_idle = 0;
-	xfw_screen_sync_views (screen);
+	xfw_screen_sync_views_async (screen);
 	return G_SOURCE_REMOVE;
 }
 
@@ -2416,22 +2615,35 @@ xfw_screen_ipc_schedule_sync (XfwScreen *screen)
 }
 
 /* refresh workspace groups from window-rules/list-wsets, then
- * re-sync window->view mapping */
+ * re-sync window->view mapping.  The IPC round-trip runs in a worker
+ * thread; the main loop is not blocked. */
 static void
-xfw_screen_ipc_refresh (XfwScreen *screen)
+xfw_screen_ipc_refresh_async (XfwScreen *screen)
 {
-	Json *resp;
-
 	if (!screen->ipc_up || !screen->workspace_manager)
 		return;
-	resp = ipc_conn_query (&screen->ipc_query, "window-rules/list-wsets",
-	                       NULL);
+	xfw_ipc_query_async (&screen->ipc_query, "window-rules/list-wsets",
+	                     NULL, NULL, G_OBJECT (screen), NULL,
+	                     xfw_screen_ipc_refresh_async_finish, screen);
+}
+
+static void
+xfw_screen_ipc_refresh_async_finish (GObject *source, GAsyncResult *res,
+                                     gpointer user_data)
+{
+	XfwScreen *screen = XFW_SCREEN (user_data);
+	GError *error = NULL;
+	Json *resp = xfw_ipc_query_async_finish (res, &error);
+
+	(void) source;
+	if (error)
+		g_clear_error (&error);
 	if (resp)
 	{
 		xfw_manager_sync (screen->workspace_manager, resp);
 		json_free (resp);
 	}
-	xfw_screen_sync_views (screen);
+	xfw_screen_sync_views_async (screen);
 }
 
 /* wayfire reports "nil" for missing app-ids; normalize to NULL */
@@ -2482,17 +2694,32 @@ xfw_screen_find_window_for_view (XfwScreen *screen, gint64 view_id,
  * that per-window workspace coords, sticky and stacking flags are
  * known for IPC calls (vswitch/send-view, wm-actions/) */
 static void
-xfw_screen_sync_views (XfwScreen *screen)
+xfw_screen_sync_views_async (XfwScreen *screen)
 {
-	Json *views;
+	if (!screen->ipc_up)
+		return;
+	xfw_ipc_query_async (&screen->ipc_query, "window-rules/list-views",
+	                     NULL, NULL, G_OBJECT (screen), NULL,
+	                     xfw_screen_sync_views_async_finish, screen);
+}
+
+static void
+xfw_screen_sync_views_async_finish (GObject *source, GAsyncResult *res,
+                                    gpointer user_data)
+{
+	XfwScreen *screen = XFW_SCREEN (user_data);
+	GError *error = NULL;
+	Json *views = xfw_ipc_query_async_finish (res, &error);
 	GHashTable *seen; /* gint64 view ids present in the list */
 	GList *l;
 	gsize i;
 
-	if (!screen->ipc_up)
+	(void) source;
+	if (error)
+	{
+		g_clear_error (&error);
 		return;
-	views = ipc_conn_query (&screen->ipc_query, "window-rules/list-views",
-	                        NULL);
+	}
 	if (!views || views->type != JSON_ARR)
 	{
 		json_free (views);
@@ -2557,7 +2784,7 @@ xfw_screen_sync_views (XfwScreen *screen)
 		XfwWindow *w = l->data;
 		if (w->view_id >= 0 &&
 		    !g_hash_table_contains (seen,
-		        GINT_TO_POINTER ((gint) w->view_id)))
+		            GINT_TO_POINTER ((gint) w->view_id)))
 			w->view_id = -1;
 	}
 
@@ -2656,7 +2883,7 @@ xfw_screen_ipc_init (XfwScreen *screen)
 	screen->workspace_manager->ipc = &screen->ipc_query;
 	screen->ipc_up = TRUE;
 
-	xfw_screen_ipc_refresh (screen);
+	xfw_screen_ipc_refresh_async (screen);
 }
 
 /* fallback for compositors without wayfire IPC: a single
@@ -2776,32 +3003,37 @@ xfw_screen_get_show_desktop (XfwScreen *screen)
 	return screen->show_desktop;
 }
 
-gboolean
-xfw_screen_set_show_desktop (XfwScreen *screen, gboolean show)
+void
+xfw_screen_set_show_desktop_async (XfwScreen *screen, gboolean show,
+                                   GCancellable *cancellable,
+                                   GAsyncReadyCallback callback,
+                                   gpointer user_data)
 {
-	Json *resp;
-
 	if (!screen->ipc_up)
-		return FALSE;
-	if (show == screen->show_desktop)
-		return TRUE;
-
-	/* wm-actions/toggle_showdesktop is a plain toggle; only call it
-	 * when the desired state differs from the tracked one */
-	resp = ipc_conn_query (&screen->ipc_query,
-	                       "wm-actions/toggle_showdesktop", NULL);
-	if (!resp)
-		return FALSE;
-	if (json_obj_get (resp, "error"))
 	{
-		json_free (resp);
-		return FALSE;
+		complete_error_idle (G_OBJECT (screen), callback, user_data,
+			g_error_new (G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+			             "No wayfire IPC available"));
+		return;
 	}
-	json_free (resp);
+	if (show == screen->show_desktop)
+	{
+		complete_success_idle (G_OBJECT (screen), callback, user_data);
+		return;
+	}
 
 	screen->show_desktop = show;
 	g_object_notify (G_OBJECT (screen), "show-desktop");
-	return TRUE;
+	xfw_ipc_query_async (&screen->ipc_query,
+	                     "wm-actions/toggle_showdesktop", NULL,
+	                     NULL, G_OBJECT (screen),
+	                     cancellable, callback, user_data);
+}
+
+gboolean
+	xfw_screen_set_show_desktop_async_finish (GAsyncResult *res, GError **error)
+{
+	return xfw_ipc_call_async_finish (res, error);
 }
 
 gboolean
@@ -2843,158 +3075,151 @@ xfw_ws_group_index (XfwWorkspaceGroup *group)
 	return group ? group->index : -1;
 }
 
-static Json *
-xfw_window_ipc_query (XfwWindow *window, const char *method,
-                      const char *params)
+/* run an IPC call on a window's wayfire connection; the round-trip
+ * happens in a worker thread, never on the GTK main loop */
+static void
+xfw_window_ipc_call_async (XfwWindow *window, const char *method,
+                           const char *params, GCancellable *cancellable,
+                           GAsyncReadyCallback callback, gpointer user_data)
 {
-	XfwWorkspaceManager *manager;
+	XfwIpcConn *conn = NULL;
 
-	if (!window->screen || !window->screen->workspace_manager)
-		return NULL;
-	manager = window->screen->workspace_manager;
-	if (!manager->ipc)
-		return NULL;
-	return ipc_conn_query (manager->ipc, method, params);
+	if (window->screen && window->screen->workspace_manager)
+		conn = window->screen->workspace_manager->ipc;
+	xfw_ipc_query_async (conn, method, params, NULL,
+	                     window ? G_OBJECT (window) : NULL,
+	                     cancellable, callback, user_data);
 }
 
-/* run an IPC call that may fail with {"error": ...}; returns TRUE on
- * success, fills error otherwise */
-static gboolean
-xfw_window_ipc_call (XfwWindow *window, const char *method,
-                     const char *params, GError **error)
-{
-	Json *resp;
-	Json *err;
-	const char *msg;
-
-	resp = xfw_window_ipc_query (window, method, params);
-	if (!resp)
-	{
-		if (error)
-			g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-			             "wayfire IPC request failed");
-		return FALSE;
-	}
-	err = json_obj_get (resp, "error");
-	if (err)
-	{
-		Json *inner = json_obj_get (err, "message");
-		msg = (inner && inner->type == JSON_STR) ? inner->str
-		    : json_get_str (resp, "error", "unknown error");
-		if (error)
-			g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-			             "%s", msg);
-		json_free (resp);
-		return FALSE;
-	}
-	json_free (resp);
-	return TRUE;
-}
-
-gboolean
-xfw_window_move_to_workspace (XfwWindow *window, XfwWorkspace *workspace,
-                              GError **error)
+void
+xfw_window_move_to_workspace_async (XfwWindow *window,
+                                    XfwWorkspace *workspace,
+                                    GCancellable *cancellable,
+                                    GAsyncReadyCallback callback,
+                                    gpointer user_data)
 {
 	XfwWorkspaceGroup *group;
 	g_autofree char *params = NULL;
 
-	if (!window || !workspace)
-		return FALSE;
-	group = xfw_workspace_get_workspace_group (workspace);
-	if (!group)
+	if (!window || !workspace ||
+	    !(group = xfw_workspace_get_workspace_group (workspace)))
 	{
-		if (error)
-			g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
-			             "Workspace has no group");
-		return FALSE;
+		complete_error_idle (window ? G_OBJECT (window) : NULL,
+		                     callback, user_data,
+		                     g_error_new (G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+		                                  "Invalid window or workspace"));
+		return;
 	}
 
-	/* resolve the wayfire view id if not matched yet */
-	if (window->view_id < 0 && window->screen && window->screen->ipc_up)
-		xfw_screen_sync_views (window->screen);
-	if (window->view_id < 0)
-	{
-		if (error)
-			g_set_error (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
-			             "Window is not known to the compositor");
-		return FALSE;
-	}
+	/* Optimistic update (mirrors the old synchronous behaviour); the
+	 * view-workspace-changed event confirms or corrects it.  The IPC
+	 * round-trip itself runs in a worker thread. */
+	window->ws_x = xfw_ws_grid_x (workspace);
+	window->ws_y = xfw_ws_grid_y (workspace);
+	window->ws_wset = xfw_ws_group_index (group);
 
 	params = g_strdup_printf ("{\"x\":%d,\"y\":%d,\"view-id\":%lld}",
 	                          xfw_ws_grid_x (workspace),
 	                          xfw_ws_grid_y (workspace),
 	                          (long long) window->view_id);
-	if (!xfw_window_ipc_call (window, "vswitch/send-view", params, error))
-		return FALSE;
-
-	/* optimistic update; view-workspace-changed confirms */
-	window->ws_x = xfw_ws_grid_x (workspace);
-	window->ws_y = xfw_ws_grid_y (workspace);
-	window->ws_wset = xfw_ws_group_index (group);
-	return TRUE;
+	/* view_id may still be -1 if the view hasn't been matched yet;
+	 * wayfire rejects unknown view-ids gracefully and the idle view
+	 * sync populates it shortly, so the action self-heals. */
+	xfw_window_ipc_call_async (window, "vswitch/send-view", params,
+	                           cancellable, callback, user_data);
 }
 
 gboolean
-xfw_window_set_pinned (XfwWindow *window, gboolean is_pinned, GError **error)
+xfw_window_move_to_workspace_async_finish (GAsyncResult *res, GError **error)
+{
+	return xfw_ipc_call_async_finish (res, error);
+}
+
+void
+xfw_window_set_pinned_async (XfwWindow *window, gboolean is_pinned,
+                             GCancellable *cancellable,
+                             GAsyncReadyCallback callback,
+                             gpointer user_data)
 {
 	g_autofree char *params = NULL;
 
-	if (window->view_id < 0 && window->screen && window->screen->ipc_up)
-		xfw_screen_sync_views (window->screen);
-	if (window->view_id < 0)
+	if (!window)
 	{
-		if (error)
-			g_set_error (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
-			             "Window is not known to the compositor");
-		return FALSE;
+		complete_error_idle (NULL, callback, user_data,
+		                     g_error_new (G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+		                                  "Invalid window"));
+		return;
 	}
+	window->sticky = is_pinned;
 	params = g_strdup_printf ("{\"view-id\":%lld,\"state\":%s}",
 	                          (long long) window->view_id,
 	                          is_pinned ? "true" : "false");
-	if (!xfw_window_ipc_call (window, "wm-actions/set-sticky", params,
-	                          error))
-		return FALSE;
-	window->sticky = is_pinned;
-	return TRUE;
+	xfw_window_ipc_call_async (window, "wm-actions/set-sticky", params,
+	                           cancellable, callback, user_data);
 }
 
-static gboolean
-xfw_window_set_above_below (XfwWindow *window, const char *method,
-                            gboolean state, gboolean *flag, GError **error)
+gboolean
+xfw_window_set_pinned_async_finish (GAsyncResult *res, GError **error)
+{
+	return xfw_ipc_call_async_finish (res, error);
+}
+
+void
+xfw_window_set_above_async (XfwWindow *window, gboolean is_above,
+                            GCancellable *cancellable,
+                            GAsyncReadyCallback callback,
+                            gpointer user_data)
 {
 	g_autofree char *params = NULL;
 
-	if (window->view_id < 0 && window->screen && window->screen->ipc_up)
-		xfw_screen_sync_views (window->screen);
-	if (window->view_id < 0)
+	if (!window)
 	{
-		if (error)
-			g_set_error (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
-			             "Window is not known to the compositor");
-		return FALSE;
+		complete_error_idle (NULL, callback, user_data,
+		                     g_error_new (G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+		                                  "Invalid window"));
+		return;
 	}
+	window->above = is_above;
 	params = g_strdup_printf ("{\"view-id\":%lld,\"state\":%s}",
 	                          (long long) window->view_id,
-	                          state ? "true" : "false");
-	if (!xfw_window_ipc_call (window, method, params, error))
-		return FALSE;
-	*flag = state;
-	return TRUE;
+	                          is_above ? "true" : "false");
+	xfw_window_ipc_call_async (window, "wm-actions/set-always-on-top",
+	                           params, cancellable, callback, user_data);
 }
 
 gboolean
-xfw_window_set_above (XfwWindow *window, gboolean is_above, GError **error)
+xfw_window_set_above_async_finish (GAsyncResult *res, GError **error)
 {
-	return xfw_window_set_above_below (window, "wm-actions/set-always-on-top",
-	                                   is_above, &window->above, error);
+	return xfw_ipc_call_async_finish (res, error);
+}
+
+void
+xfw_window_set_below_async (XfwWindow *window, gboolean is_below,
+                            GCancellable *cancellable,
+                            GAsyncReadyCallback callback,
+                            gpointer user_data)
+{
+	g_autofree char *params = NULL;
+
+	if (!window)
+	{
+		complete_error_idle (NULL, callback, user_data,
+		                     g_error_new (G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+		                                  "Invalid window"));
+		return;
+	}
+	window->below = is_below;
+	params = g_strdup_printf ("{\"view-id\":%lld,\"state\":%s}",
+	                          (long long) window->view_id,
+	                          is_below ? "true" : "false");
+	xfw_window_ipc_call_async (window, "wm-actions/set-always-on-bottom",
+	                           params, cancellable, callback, user_data);
 }
 
 gboolean
-xfw_window_set_below (XfwWindow *window, gboolean is_below, GError **error)
+xfw_window_set_below_async_finish (GAsyncResult *res, GError **error)
 {
-	return xfw_window_set_above_below (window,
-	                                   "wm-actions/set-always-on-bottom",
-	                                   is_below, &window->below, error);
+	return xfw_ipc_call_async_finish (res, error);
 }
 
 XfwWorkspace *

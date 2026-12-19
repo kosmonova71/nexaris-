@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk+" version="4.0"/>
+  <object class="GtkPopover" id="quick-settings-popover">
+    <property name="title" translatable="true">Quick Settings</property>
+    <property name="size-horizontal">false</property>
+    <property name="size-vertical">false</property>
+    <child>
+      <object class="GtkGrid" id="quick-settings-grid">
+        <property name="row-spacing">6</property>
+        <property name="column-spacing">8</property>
+        <property name="margin-start">12</property>
+        <property name="margin-end">12</property>
+        <property name="margin-top">8</property>
+        <property name="margin-bottom">8</property>
+        <child>
+          <object class="GtkLabel" id="wifi-label">
+            <property name="label" translatable="true">_Wi-Fi</property>
+            <property name="use-underline">true</property>
+          </object>
+          <property name="left">0</property>
+          <property name="top">0</property>
+        </child>
+        <child>
+          <object class="GtkSwitch" id="wifi-switch">
+            <property name="active">True</property>
+          </object>
+          <property name="left">1</property>
+          <property name="top">0</property>
+        </child>
+        <child>
+          <object class="GtkLabel" id="bluetooth-label">
+            <property name="label" translatable="true">_Bluetooth</property>
+            <property name="use-underline">true</property>
+          </object>
+          <property name="left">0</property>
+          <property name="top">1</property>
+        </child>
+        <child>
+          <object class="GtkSwitch" id="bluetooth-switch">
+            <property name="active">True</property>
+          </object>
+          <property name="left">1</property>
+          <property name="top">1</property>
+        </child>
+        <child>
+          <object class="GtkSeparator" id="separator1"/>
+          <property name="left">0</property>
+          <property name="top">2</property>
+          <property name="width">2</property>
+        </child>
+        <child>
+          <object class="GtkLabel" id="volume-label">
+            <property name="label" translatable="true">_Volume</property>
+            <property name="use-underline">true</property>
+          </object>
+          <property name="left">0</property>
+          <property name="top">3</property>
+        </child>
+        <child>
+          <object class="GtkScale" id="volume-scale">
+            <property name="min-value">0.0</property>
+            <property name="max-value">1.0</property>
+            <property name="value">0.7</property>
+            <property name="increments">0.1,0.1</property>
+          </object>
+          <property name="left">1</property>
+          <property name="top">3</property>
+        </child>
+        <child>
+          <object class="GtkLabel" id="brightness-label">
+            <property name="label" translatable="true">_Brightness</property>
+            <property name="use-underline">true</property>
+          </object>
+          <property name="left">0</property>
+          <property name="top">4</property>
+        </child>
+        <child>
+          <object class="GtkScale" id="brightness-scale">
+            <property name="min-value">0.0</property>
+            <property name="max-value">1.0</property>
+            <property name="value">0.8</property>
+            <property name="increments">0.1,0.1</property>
+          </object>
+          <property name="left">1</property>
+          <property name="top">4</property>
+        </child>
+        <child>
+          <object class="GtkSeparator" id="separator2"/>
+          <property name="left">0</property>
+          <property name="top">5</property>
+          <property name="width">2</property>
+        </child>
+        <child>
+          <object class="GtkLabel" id="profile-label">
+            <property name="label" translatable="true">_Power Profile</property>
+            <property name="use-underline">true</property>
+          </object>
+          <property name="left">0</property>
+          <property name="top">6</property>
+        </child>
+        <child>
+          <object class="GtkDropDown" id="profile-dropdown">
+          </object>
+          <property name="left">1</property>
+          <property name="top">6</property>
+        </child>
+        <child>
+          <object class="GtkSwitch" id="night-light-switch">
+            <property name="active">False</property>
+          </object>
+          <property name="left">1</property>
+          <property name="top">7</property>
+        </child>
+        <child>
+          <object class="GtkLabel" id="night-light-label">
+            <property name="label" translatable="true">_Night Light</property>
+            <property name="use-underline">true</property>
+          </object>
+          <property name="left">0</property>
+          <property name="top">7</property>
+        </child>
+        <child>
+          <object class="GtkSwitch" id="dnd-switch">
+            <property name="active">False</property>
+          </object>
+          <property name="left">1</property>
+          <property name="top">8</property>
+        </child>
+        <child>
+          <object class="GtkLabel" id="dnd-label">
+            <property name="label" translatable="true">_Do Not Disturb</property>
+            <property name="use-underline">true</property>
+          </object>
+          <property name="left">0</property>
+          <property name="top">8</property>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

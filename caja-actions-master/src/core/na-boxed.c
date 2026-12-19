@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -443,7 +443,7 @@ get_boxed_def( guint type )
  * converts a string to an array of strings
  * accepts both:
  * - a semi-comma-separated list of strings (the last separator, if any, is not counted)
- * - a comma-separated list of strings between square brackets (à la MateConf)
+ * - a comma-separated list of strings between square brackets (à la NexarisConf)
  *
  */
 static gchar **
@@ -457,7 +457,7 @@ string_to_array( const gchar *string )
 	if( string && strlen( string )){
 		sdup = g_strstrip( g_strdup( string ));
 
-		/* MateConf-style string list [value,value]
+		/* NexarisConf-style string list [value,value]
 		 */
 		if( sdup[0] == '[' && sdup[strlen(sdup)-1] == ']' ){
 			sdup[0] = ' ';
@@ -1159,7 +1159,7 @@ string_list_free( NABoxed *boxed )
 /*
  * accept string list both:
  * - as a semi-comma-separated list of strings
- * - as a comma-separated list of string, between two square brackets (à la MateConf)
+ * - as a comma-separated list of string, between two square brackets (à la NexarisConf)
  */
 static void
 string_list_from_string( NABoxed *boxed, const gchar *string )

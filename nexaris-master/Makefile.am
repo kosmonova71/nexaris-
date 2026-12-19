@@ -8,7 +8,7 @@ SUBDIRS = \
 	$(PO_SUBDIR) \
 	eel \
 	libcaja-extension \
-	mate-submodules \
+	nexaris-submodules \
 	libcaja-private \
 	src \
 	test \

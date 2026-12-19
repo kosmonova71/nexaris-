@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-panel package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-panel package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -21,12 +21,12 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-panel 1.27.2\n"
-"Report-Msgid-Bugs-To: https://github.com/mate-desktop/mate-panel/issues\n"
+"Project-Id-Version: nexaris-panel 1.27.2\n"
+"Report-Msgid-Bugs-To: https://github.com/nexaris-desktop/nexaris-panel/issues\n"
 "POT-Creation-Date: 2023-09-02 19:26+0200\n"
 "PO-Revision-Date: 2018-03-11 19:58+0000\n"
 "Last-Translator: Wolfgang Ulbrich <mate@raveit.de>, 2023\n"
-"Language-Team: Portuguese (https://app.transifex.com/mate/teams/13566/pt/)\n"
+"Language-Team: Portuguese (https://app.transifex.com/nexaris/teams/13566/pt/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -178,12 +178,12 @@ msgstr "_Preferências"
 #: applets/notification_area/main.c:293 applets/wncklet/showdesktop.c:239
 #: applets/wncklet/window-list.c:559 applets/wncklet/window-list.ui:37
 #: applets/wncklet/window-menu.c:105 applets/wncklet/workspace-switcher.c:476
-#: applets/wncklet/workspace-switcher.ui:46 mate-panel/drawer.c:558
-#: mate-panel/panel-action-button.c:730 mate-panel/panel-addto.c:1267
-#: mate-panel/panel-context-menu.c:320
-#: mate-panel/panel-ditem-editor-dialog.ui:45 mate-panel/panel-menu-bar.c:355
-#: mate-panel/panel-menu-button.c:699 mate-panel/panel-properties-dialog.ui:78
-#: mate-panel/panel-properties-dialog.ui:724 mate-panel/panel-run-dialog.ui:39
+#: applets/wncklet/workspace-switcher.ui:46 nexaris-panel/drawer.c:558
+#: nexaris-panel/panel-action-button.c:730 nexaris-panel/panel-addto.c:1267
+#: nexaris-panel/panel-context-menu.c:320
+#: nexaris-panel/panel-ditem-editor-dialog.ui:45 nexaris-panel/panel-menu-bar.c:355
+#: nexaris-panel/panel-menu-button.c:699 nexaris-panel/panel-properties-dialog.ui:78
+#: nexaris-panel/panel-properties-dialog.ui:724 nexaris-panel/panel-run-dialog.ui:39
 msgid "_Help"
 msgstr "A_juda"
 
@@ -223,7 +223,7 @@ msgid "City Time Zone"
 msgstr "Fuso-Horário da Cidade"
 
 #: applets/clock/clock.c:3581
-#: applets/clock/org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in:10
+#: applets/clock/org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Clock"
 msgstr "Relógio"
 
@@ -238,16 +238,16 @@ msgstr "O Relógio apresenta a data e hora atuais"
 #: applets/clock/clock.c:3585
 msgid ""
 "Copyright © 1998-2004 Free Software Foundation, Inc.\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 1998-2004 Free Software Foundation, Inc.\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 
 #: applets/clock/clock.c:3589 applets/fish/fish.c:562
 #: applets/notification_area/main.c:284 applets/wncklet/showdesktop.c:531
 #: applets/wncklet/window-list.c:1052 applets/wncklet/window-menu.c:95
 #: applets/wncklet/workspace-switcher.c:735
-#: mate-panel/panel-context-menu.c:125
+#: nexaris-panel/panel-context-menu.c:125
 msgid "translator-credits"
 msgstr "Hugo Carvalho <hugokarvalho@gmail.com>"
 
@@ -256,12 +256,12 @@ msgid "Time & Date"
 msgstr "Hora e Data"
 
 #: applets/clock/clock.ui:46 applets/clock/clock.ui:952
-#: mate-panel/libpanel-util/panel-gtk.c:137
-#: mate-panel/panel-context-menu.c:214
-#: mate-panel/panel-ditem-editor-dialog.ui:92
-#: mate-panel/panel-force-quit.c:241 mate-panel/panel-recent.c:154
-#: mate-panel/panel-run-dialog.ui:55 mate-panel/panel.c:688
-#: mate-panel/panel.c:1491
+#: nexaris-panel/libpanel-util/panel-gtk.c:137
+#: nexaris-panel/panel-context-menu.c:214
+#: nexaris-panel/panel-ditem-editor-dialog.ui:92
+#: nexaris-panel/panel-force-quit.c:241 nexaris-panel/panel-recent.c:154
+#: nexaris-panel/panel-run-dialog.ui:55 nexaris-panel/panel.c:688
+#: nexaris-panel/panel.c:1491
 msgid "_Cancel"
 msgstr "_Cancelar"
 
@@ -288,10 +288,10 @@ msgstr "_Definições de Hora"
 #: applets/clock/clock.ui:343 applets/fish/fish.c:849 applets/fish/fish.ui:62
 #: applets/notification_area/notification-area-preferences-dialog.ui:65
 #: applets/wncklet/window-list.ui:53 applets/wncklet/workspace-switcher.ui:62
-#: mate-panel/panel-addto.c:1278 mate-panel/panel-ditem-editor-dialog.ui:76
-#: mate-panel/panel-properties-dialog.ui:94
-#: mate-panel/panel-properties-dialog.ui:740
-#: mate-panel/panel-test-applets.ui:52
+#: nexaris-panel/panel-addto.c:1278 nexaris-panel/panel-ditem-editor-dialog.ui:76
+#: nexaris-panel/panel-properties-dialog.ui:94
+#: nexaris-panel/panel-properties-dialog.ui:740
+#: nexaris-panel/panel-test-applets.ui:52
 msgid "_Close"
 msgstr "Fe_char"
 
@@ -332,11 +332,11 @@ msgid "Show _temperature"
 msgstr "Mostrar a _temperatura"
 
 #: applets/clock/clock.ui:587 applets/fish/fish.ui:102
-#: mate-panel/panel-properties-dialog.ui:384
+#: nexaris-panel/panel-properties-dialog.ui:384
 msgid "General"
 msgstr "Geral"
 
-#: applets/clock/clock.ui:639 mate-panel/panel-addto.c:1274
+#: applets/clock/clock.ui:639 nexaris-panel/panel-addto.c:1274
 msgid "_Add"
 msgstr "_Adicionar"
 
@@ -388,8 +388,8 @@ msgstr "Norte"
 msgid "South"
 msgstr "Sul"
 
-#: applets/clock/clock.ui:968 mate-panel/libpanel-util/panel-gtk.c:141
-#: mate-panel/panel-applet-frame.c:959
+#: applets/clock/clock.ui:968 nexaris-panel/libpanel-util/panel-gtk.c:141
+#: nexaris-panel/panel-applet-frame.c:959
 msgid "_OK"
 msgstr "_OK"
 
@@ -492,7 +492,7 @@ msgstr "Nascer do sol: %s / Pôr do sol: %s"
 
 #: applets/clock/clock-utils.c:92 applets/fish/fish.c:168
 #: applets/notification_area/main.c:236 applets/wncklet/wncklet.c:74
-#: mate-panel/libpanel-util/panel-show.c:235
+#: nexaris-panel/libpanel-util/panel-show.c:235
 #, c-format
 msgid "Could not display help document '%s'"
 msgstr "Incapaz de apresentar o documento de ajuda '%s'"
@@ -502,11 +502,11 @@ msgstr "Incapaz de apresentar o documento de ajuda '%s'"
 msgid "Error displaying help document"
 msgstr "Erro ao mostrar o documento de ajuda"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:29
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:29
 msgid "Hour format"
 msgstr "Formato de hora"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:30
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:30
 msgid ""
 "This key specifies the hour format used by the clock applet. Possible values"
 " are \"12-hour\", \"24-hour\", \"internet\", \"unix\" and \"custom\". If set"
@@ -527,11 +527,11 @@ msgstr ""
 "relógio apresentará as horas de acordo com o formato especificado na chave "
 "custom_format."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:34
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:34
 msgid "Custom format of the clock"
 msgstr "Formato personalizado do relógio"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:35
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:35
 msgid ""
 "This key specifies the format used by the clock applet when the format key "
 "is set to \"custom\". You can use conversion specifiers understood by "
@@ -543,99 +543,99 @@ msgstr ""
 "especificadores de conversão válidos para o strftime() para obter um formato"
 " específico. Consulte o manual do strftime() para mais informações."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:39
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:39
 msgid "Show time with seconds"
 msgstr "Mostrar hora com segundos"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:40
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:40
 msgid "If true, display seconds in time."
 msgstr "Se verdadeiro, mostrar os segundos nas horas."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:44
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:44
 msgid "Show date in clock"
 msgstr "Mostrar data no relógio"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:45
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:45
 msgid "If true, display date in the clock, in addition to time."
 msgstr "Se verdadeiro, além da hora apresentar a data no relógio."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:49
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:49
 msgid "Show date in tooltip"
 msgstr "Apresentar data na dica de contexto"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:50
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:50
 msgid "If true, show date in a tooltip when the pointer is over the clock."
 msgstr ""
 "Se verdadeiro, apresentar a data numa dica de contexto quando o ponteiro do "
 "rato está sobre o relógio."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:54
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:54
 msgid "Show weather in clock"
 msgstr "Apresentar a meteorologia no relógio"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:55
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:55
 msgid "If true, display a weather icon."
 msgstr "Se verdadeiro, apresentar um ícone de meteorologia."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:59
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:59
 msgid "Show temperature in clock"
 msgstr "Mostrar a temperatura no relógio"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:60
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:60
 msgid "If true, show the temperature next to the weather icon."
 msgstr ""
 "Se verdadeiro, apresentar a temperatura ao lado do ícone de meteorologia."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:64
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:64
 msgid "Show week numbers in calendar"
 msgstr "Apresentar os números das semanas no calendário"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:65
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:65
 msgid "If true, show week numbers in the calendar."
 msgstr "Se verdadeiro, mostrar os números das semanas no calendário."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:69
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:69
 msgid "Expand list of locations"
 msgstr "Expandir a lista de localizações"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:70
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:70
 msgid "If true, expand the list of locations in the calendar window."
 msgstr ""
 "Se verdadeiro, expandir a lista de localizações na janela de calendário."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:74
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:74
 msgid "List of locations"
 msgstr "Lista de localizações"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:75
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:75
 msgid "A list of locations to display in the calendar window."
 msgstr "Uma lista de localizações a mostrar na janela de calendário."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:79
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:79
 msgid "Temperature unit"
 msgstr "Unidade de temperatura"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:80
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:80
 msgid "The unit to use when showing temperatures."
 msgstr "A unidade a utilizar ao apresentar a temperatura."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:84
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:84
 msgid "Speed unit"
 msgstr "Unidade de velocidade"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:85
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:85
 msgid "The unit to use when showing wind speed."
 msgstr "A unidade a utilizar ao apresentar a velocidade do vento."
 
-#: applets/clock/org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in:6
+#: applets/clock/org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "Clock Applet Factory"
 msgstr "Fábrica da Applet Relógio"
 
-#: applets/clock/org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in:7
+#: applets/clock/org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Factory for clock applet"
 msgstr "Fábrica da applet do relógio"
 
-#: applets/clock/org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in:11
+#: applets/clock/org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Get the current time and date"
 msgstr "Obter a data e horas atuais"
 
@@ -678,7 +678,7 @@ msgid "(with minor help from George)"
 msgstr "(com uma pequena ajuda do George)"
 
 #: applets/fish/fish.c:553
-#: applets/fish/org.mate.panel.FishApplet.mate-panel-applet.desktop.in.in:10
+#: applets/fish/org.nexaris.panel.FishApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Fish"
 msgstr "Peixe"
 
@@ -690,11 +690,11 @@ msgstr "Sobre o Peixe"
 msgid ""
 "Copyright © 1998-2002 Free Software Foundation, Inc.\n"
 "Copyright © 2002-2005 Vincent Untz\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 1998-2002 Free Software Foundation, Inc.\n"
 "Copyright © 2002-2005 Vincent Untz\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 
 #: applets/fish/fish.c:574
 #, c-format
@@ -781,8 +781,8 @@ msgstr "Co_mando a executar quando clicado:"
 msgid "Animation"
 msgstr "Animação"
 
-#: applets/fish/fish.ui:266 mate-panel/panel-properties-dialog.ui:482
-#: mate-panel/panel-properties-dialog.ui:635
+#: applets/fish/fish.ui:266 nexaris-panel/panel-properties-dialog.ui:482
+#: nexaris-panel/panel-properties-dialog.ui:635
 msgid "    "
 msgstr "    "
 
@@ -814,11 +814,11 @@ msgstr "segundos"
 msgid "_Rotate on vertical panels"
 msgstr "_Rodar em painéis verticais"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:5
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:5
 msgid "The fish's name"
 msgstr "O nome do peixe"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:6
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:6
 msgid ""
 "A fish without a name is a pretty dull fish. Bring your fish to life by "
 "naming him."
@@ -826,11 +826,11 @@ msgstr ""
 "Um peixe sem nome é um peixe muito monótono. Reanime o seu peixe dando-lhe "
 "um nome."
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:10
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:10
 msgid "The fish's animation pixmap"
 msgstr "A imagem de animação do peixe"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:11
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:11
 msgid ""
 "This key specifies the filename of the pixmap which will be used for the "
 "animation displayed in the fish applet relative to the pixmap directory."
@@ -839,22 +839,22 @@ msgstr ""
 " animação apresentada na applet de peixe, relativamente ao diretório de "
 "imagens."
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:15
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:15
 msgid "Command to execute on click"
 msgstr "Comando a executar ao clicar"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:16
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:16
 msgid ""
 "This key specifies the command that will be tried to execute when the fish "
 "is clicked."
 msgstr ""
 "Esta chave especifica o comando que se tentará executar ao clicar no peixe."
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:20
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:20
 msgid "Frames in fish's animation"
 msgstr "Imagens na animação do peixe"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:21
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:21
 msgid ""
 "This key specifies the number of frames that will be displayed in the fish's"
 " animation."
@@ -862,40 +862,40 @@ msgstr ""
 "Esta chave especifica o número de imagens que serão apresentadas na animação"
 " do peixe."
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:25
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:25
 msgid "Pause per frame"
 msgstr "Pausa por imagem"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:26
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:26
 msgid "This key specifies the number of seconds each frame will be displayed."
 msgstr ""
 "Esta chave especifica o número de segundos que cada imagem será apresentada."
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:30
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:30
 msgid "Rotate on vertical panels"
 msgstr "Rodar em painéis verticais"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:31
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:31
 msgid ""
 "If true, the fish's animation will be displayed rotated on vertical panels."
 msgstr ""
 "Se verdadeiro, a animação do peixe será apresentada rodada em painéis "
 "verticais."
 
-#: applets/fish/org.mate.panel.FishApplet.mate-panel-applet.desktop.in.in:6
+#: applets/fish/org.nexaris.panel.FishApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "Wanda Factory"
 msgstr "Fábrica Wanda"
 
-#: applets/fish/org.mate.panel.FishApplet.mate-panel-applet.desktop.in.in:7
+#: applets/fish/org.nexaris.panel.FishApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "From Whence That Stupid Fish Came"
 msgstr "De Onde Esse Peixe Idiota Veio"
 
-#: applets/fish/org.mate.panel.FishApplet.mate-panel-applet.desktop.in.in:11
+#: applets/fish/org.nexaris.panel.FishApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Display a swimming fish or another animated creature"
 msgstr "Mostrar um peixe a nadar ou outra criatura animada"
 
 #: applets/notification_area/main.c:274
-#: applets/notification_area/org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in.in:10
+#: applets/notification_area/org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Notification Area"
 msgstr "Área de Notificação"
 
@@ -908,12 +908,12 @@ msgid ""
 "Copyright © 2002 Red Hat, Inc.\n"
 "Copyright © 2003-2006 Vincent Untz\n"
 "Copyright © 2011 Perberos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2002 Red Hat, Inc.\n"
 "Copyright © 2003-2006 Vincent Untz\n"
 "Copyright © 2011 Perberos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 
 #: applets/notification_area/main.c:482
 msgid "Panel Notification Area"
@@ -932,35 +932,35 @@ msgid "26"
 msgstr "26"
 
 #: applets/notification_area/notification-area-preferences-dialog.ui:139
-#: mate-panel/panel-properties-dialog.ui:221
+#: nexaris-panel/panel-properties-dialog.ui:221
 msgid "pixels"
 msgstr "pixeis"
 
-#: applets/notification_area/org.mate.panel.applet.notification-area.gschema.xml.in:5
+#: applets/notification_area/org.nexaris.panel.applet.notification-area.gschema.xml.in:5
 msgid "Minimum icon size"
 msgstr "Tamanho mínimo do ícone"
 
-#: applets/notification_area/org.mate.panel.applet.notification-area.gschema.xml.in:6
+#: applets/notification_area/org.nexaris.panel.applet.notification-area.gschema.xml.in:6
 msgid "The minimum size an icon can have."
 msgstr "O tamanho mínimo que um ícone pode ter."
 
-#: applets/notification_area/org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in.in:6
+#: applets/notification_area/org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "Notification Area Factory"
 msgstr "Fábrica da Área de Notificação"
 
-#: applets/notification_area/org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in.in:7
+#: applets/notification_area/org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Factory for notification area"
 msgstr "Fábrica da área de notificação"
 
-#: applets/notification_area/org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in.in:11
+#: applets/notification_area/org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Area where notification icons appear"
 msgstr "Área onde os ícones de notificação aparecem"
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:10
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:10
 msgid "Show windows from all workspaces"
 msgstr "Mostrar janelas de todas as áreas"
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:11
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:11
 msgid ""
 "If true, the window list will show windows from all workspaces. Otherwise it"
 " will only display windows from the current workspace."
@@ -968,11 +968,11 @@ msgstr ""
 "Se verdadeiro, a lista de janelas apresentará janelas de todas as áreas de "
 "trabalho. Caso contrário, apenas mostrará janelas da área de trabalho atual."
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:15
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:15
 msgid "When to group windows"
 msgstr "Quando agrupar janelas"
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:16
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:16
 msgid ""
 "Decides when to group windows from the same application on the window list. "
 "Possible values are \"never\", \"auto\" and \"always\"."
@@ -980,11 +980,11 @@ msgstr ""
 "Decide quando agrupar janelas da mesma aplicação na lista de janelas. "
 "Valores válidos são \"never\", \"auto\" e \"always\"."
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:20
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:20
 msgid "Move windows to current workspace when unminimized"
 msgstr "Mover janelas para a área de trabalho atual, ao restaurar"
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:21
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:21
 msgid ""
 "If true, then when unminimizing a window, move it to the current workspace. "
 "Otherwise, switch to the workspace of the window."
@@ -992,11 +992,11 @@ msgstr ""
 "Se verdadeiro, ao restaurar uma janela, será trazida para a área de trabalho"
 " atual. Caso contrário, irá para a área de trabalho da janela."
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:25
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:25
 msgid "Whether to enable mouse scrolling in the switch window list"
 msgstr "Ativar ou não o rolar com o rato na lista de janelas"
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:26
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:26
 msgid ""
 "If true, enable mouse scrolling in window list, otherwise disable mouse "
 "scrolling in window list."
@@ -1004,21 +1004,21 @@ msgstr ""
 "Se sim, ativar o rolar com o rato na lista de janelas; no caso contrário, "
 "desativar."
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:30
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:30
 msgid "Close window on middle mouse click"
 msgstr ""
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:31
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:31
 msgid ""
 "If true, then clicking the middle mouse button over a taskbar item will "
 "close the window."
 msgstr ""
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:5
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:5
 msgid "Display workspace names"
 msgstr "Mostrar nomes das áreas de trabalho"
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:6
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:6
 msgid ""
 "If true, the workspaces in the workspace switcher will display the names of "
 "the workspaces. Otherwise they will display the windows on the workspace. "
@@ -1028,11 +1028,11 @@ msgstr ""
 "seus nomes. Caso contrário, apresentarão as janelas na área. Esta definição "
 "apenas funciona quando o gestor de janelas é o Marco."
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:10
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:10
 msgid "Display all workspaces"
 msgstr "Mostrar todas as áreas de trabalho"
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:11
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:11
 msgid ""
 "If true, the workspace switcher will show all workspaces. Otherwise it will "
 "only show the current workspace."
@@ -1040,11 +1040,11 @@ msgstr ""
 "Se verdadeiro, o alternador de áreas apresentará todas as áreas de trabalho."
 " Caso contrário, apenas mostrará a área de trabalho atual."
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:15
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:15
 msgid "Rows in workspace switcher"
 msgstr "Linhas no alternador de áreas de trabalho"
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:16
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:16
 msgid ""
 "This key specifies how many rows (for horizontal layout) or columns (for "
 "vertical layout) the workspace switcher shows the workspaces in. This key is"
@@ -1054,11 +1054,11 @@ msgstr ""
 "colunas (para disposição vertical) o alternador de áreas os apresenta. Esta "
 "chave apenas é relevante se a chave display_all_workspaces for verdadeira."
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:20
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:20
 msgid "Wrap around on scroll"
 msgstr "Dar a volta ao rolar"
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:21
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:21
 msgid ""
 "If true, the workspace switcher will allow wrap-around, which means "
 "switching from the first to the last workspace and vice versa via scrolling."
@@ -1067,46 +1067,46 @@ msgstr ""
 "o que significa alternar do primeiro espaço de trabalho para o último, e "
 "vice versa, através do rolamento."
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:6
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:6
 msgid "Window Navigation Applet Factory"
 msgstr "Fábrica da Applet de Navegação na Janela"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:7
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:7
 msgid "Factory for the window navigation related applets"
 msgstr "Fábrica das applets relacionadas com a navegação de janelas"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:10
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:10
 #: applets/wncklet/window-menu.c:83 applets/wncklet/window-menu.c:235
 msgid "Window Selector"
 msgstr "Seletor de Janela"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:11
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:11
 msgid "Switch between open windows using a menu"
 msgstr "Alternar entre janelas abertas usando um menu"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:23
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:23
 #: applets/wncklet/workspace-switcher.c:725
 msgid "Workspace Switcher"
 msgstr "Alternador de áreas de trabalho"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:24
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:24
 msgid "Switch between workspaces"
 msgstr "Alternar entre áreas de trabalho"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:36
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:36
 #: applets/wncklet/window-list.c:1042
 msgid "Window List"
 msgstr "Lista de janelas"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:37
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:37
 msgid "Switch between open windows using buttons"
 msgstr "Mover entre janelas abertas utilizando botões"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:49
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:49
 msgid "Show Desktop"
 msgstr "Mostrar Área de Trabalho"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:50
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:50
 msgid "Hide application windows and show the desktop"
 msgstr "Ocultar janelas da aplicação e mostrar o ambiente de trabalho"
 
@@ -1146,11 +1146,11 @@ msgstr ""
 msgid ""
 "Copyright © 2002 Red Hat, Inc.\n"
 "Copyright © 2011 Perberos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2002 Red Hat, Inc.\n"
 "Copyright © 2011 Perberos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 
 #: applets/wncklet/showdesktop.c:571
 msgid ""
@@ -1289,13 +1289,13 @@ msgid ""
 "Copyright © 2001 Free Software Foundation, Inc.\n"
 "Copyright © 2003 Sun Microsystems, Inc.\n"
 "Copyright © 2011 Perberos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2000 Helix Code, Inc.\n"
 "Copyright © 2001 Free Software Foundation, Inc.\n"
 "Copyright © 2003 Sun Microsystems, Inc.\n"
 "Copyright © 2011 Perberos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 
 #: applets/wncklet/workspace-switcher.c:294
 #: applets/wncklet/workspace-switcher.c:1061
@@ -1356,21 +1356,21 @@ msgstr "Mostrar _nomes das áreas no alternador"
 msgid "Allow workspace _wrap around in switcher"
 msgstr "Permitir _dar a volta ao espaço de trabalho no alternador"
 
-#: data/org.mate.panel.gschema.xml.in:5
+#: data/org.nexaris.panel.gschema.xml.in:5
 msgid "Default panel layout"
 msgstr "Disposição do painel predefinido"
 
-#: data/org.mate.panel.gschema.xml.in:6
+#: data/org.nexaris.panel.gschema.xml.in:6
 msgid "The default panels layout to use when panels are created or resetted."
 msgstr ""
 "A disposição dos painéis predefinidos a utilizar quando os painéis são "
 "criados ou reiniciados."
 
-#: data/org.mate.panel.gschema.xml.in:10
+#: data/org.nexaris.panel.gschema.xml.in:10
 msgid "Enable program list in \"Run Application\" dialog"
 msgstr "Ativar a lista de programas no diálogo \"Executar Aplicação\""
 
-#: data/org.mate.panel.gschema.xml.in:11
+#: data/org.nexaris.panel.gschema.xml.in:11
 msgid ""
 "If true, the \"Known Applications\" listing in the \"Run Application\" "
 "dialog is made available. Whether or not the listing is expanded when the "
@@ -1380,11 +1380,11 @@ msgstr ""
 "diálogo de \"Executar Aplicação\". Se a lista é ou não expandida quando o "
 "diálogo é apresentado é controlado pela chave show_program_list."
 
-#: data/org.mate.panel.gschema.xml.in:15
+#: data/org.nexaris.panel.gschema.xml.in:15
 msgid "Expand program list in \"Run Application\" dialog"
 msgstr "Expandir a lista de programas no diálogo \"Executar Aplicação\""
 
-#: data/org.mate.panel.gschema.xml.in:16
+#: data/org.nexaris.panel.gschema.xml.in:16
 msgid ""
 "If true, the \"Known Applications\" listing in the \"Run Application\" "
 "dialog is expanded when the dialog is opened. This key is only relevant if "
@@ -1394,22 +1394,22 @@ msgstr ""
 " Aplicação\" é expandida ao abrir o diálogo. Esta chave apenas é relevante "
 "se a chave enable_program_list for verdadeira."
 
-#: data/org.mate.panel.gschema.xml.in:20
+#: data/org.nexaris.panel.gschema.xml.in:20
 msgid "Enable autocompletion in \"Run Application\" dialog"
 msgstr "Ativar o completar automaticamente no diálogo \"Executar Aplicação\""
 
-#: data/org.mate.panel.gschema.xml.in:21
+#: data/org.nexaris.panel.gschema.xml.in:21
 msgid ""
 "If true, autocompletion in the \"Run Application\" dialog is made available."
 msgstr ""
 "Se verdadeiro, estará disponível o completar automaticamente no diálogo de "
 "\"Executar Aplicação\"."
 
-#: data/org.mate.panel.gschema.xml.in:25
+#: data/org.nexaris.panel.gschema.xml.in:25
 msgid "History for \"Run Application\" dialog"
 msgstr "Histórico do diálogo \"Executar Aplicação\""
 
-#: data/org.mate.panel.gschema.xml.in:26
+#: data/org.nexaris.panel.gschema.xml.in:26
 msgid ""
 "This is the list of commands used in \"Run Application\" dialog. The "
 "commands are sorted descendingly by recency (e.g., most recent command comes"
@@ -1419,11 +1419,11 @@ msgstr ""
 "aplicação\". Os comandos estão por ordem descendente dos mais recentes (o "
 "mais recente aparece primeiro)."
 
-#: data/org.mate.panel.gschema.xml.in:30
+#: data/org.nexaris.panel.gschema.xml.in:30
 msgid "Maximum history size for \"Run Application\" dialog"
 msgstr "Tamanho máximo do histórico na caixa de diálogo \"Executar aplicação\""
 
-#: data/org.mate.panel.gschema.xml.in:31
+#: data/org.nexaris.panel.gschema.xml.in:31
 msgid ""
 "Controls the maximum size of the history of the \"Run Application\" dialog. "
 "A value of 0 will disable the history."
@@ -1431,11 +1431,11 @@ msgstr ""
 "Controla o tamanho do histórico da caixa de diálogo \"Executar aplicação\". "
 "O valor 0 desativa o histórico."
 
-#: data/org.mate.panel.gschema.xml.in:35
+#: data/org.nexaris.panel.gschema.xml.in:35
 msgid "Reverse the history of the \"Run Application\" dialog"
 msgstr "Inverter o histórico da caixa de diálogo \"Executar aplicação\""
 
-#: data/org.mate.panel.gschema.xml.in:36
+#: data/org.nexaris.panel.gschema.xml.in:36
 msgid ""
 "Displays the history in reverse. Provides a consistent view for terminal "
 "users as the up key will select the most recent entry."
@@ -1444,11 +1444,11 @@ msgstr ""
 "aos utilizadores de terminal, pois a tecla ↑ (para cima) seleciona a entrada"
 " mais recente."
 
-#: data/org.mate.panel.gschema.xml.in:40
+#: data/org.nexaris.panel.gschema.xml.in:40
 msgid "Panel ID list"
 msgstr "Lista de ID de painel"
 
-#: data/org.mate.panel.gschema.xml.in:41
+#: data/org.nexaris.panel.gschema.xml.in:41
 msgid ""
 "A list of panel IDs. Each ID identifies an individual toplevel panel. The "
 "settings for each of these panels are stored in /apps/panel/toplevels/$(id)."
@@ -1457,11 +1457,11 @@ msgstr ""
 " de topo. As definições de cada um destes painéis estão armazenadas em "
 "/apps/panel/toplevels/$(id)."
 
-#: data/org.mate.panel.gschema.xml.in:45
+#: data/org.nexaris.panel.gschema.xml.in:45
 msgid "Panel object ID list"
 msgstr "Lista de ID de objetos de painel"
 
-#: data/org.mate.panel.gschema.xml.in:46
+#: data/org.nexaris.panel.gschema.xml.in:46
 msgid ""
 "A list of panel object IDs. Each ID identifies an individual panel object "
 "(e.g. a launcher, action button or menu button/bar). The settings for each "
@@ -1472,26 +1472,26 @@ msgstr ""
 "menu). As definições de cada um destes objetos estão armazenadas em "
 "/apps/panel/objects/$(id)."
 
-#: data/org.mate.panel.gschema.xml.in:50
+#: data/org.nexaris.panel.gschema.xml.in:50
 msgid "Enable tooltips"
 msgstr "Ativar dicas de contexto"
 
-#: data/org.mate.panel.gschema.xml.in:51
+#: data/org.nexaris.panel.gschema.xml.in:51
 msgid "If true, tooltips are shown for objects in panels."
 msgstr ""
 "Se verdadeiro, são apresentadas as dicas de contexto para objetos em "
 "painéis."
 
-#: data/org.mate.panel.gschema.xml.in:55
-#: data/org.mate.panel.toplevel.gschema.xml.in:70
+#: data/org.nexaris.panel.gschema.xml.in:55
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:70
 msgid "Enable animations"
 msgstr "Ativar animações"
 
-#: data/org.mate.panel.gschema.xml.in:59
+#: data/org.nexaris.panel.gschema.xml.in:59
 msgid "Autoclose drawer"
 msgstr "Fechar a gaveta automaticamente"
 
-#: data/org.mate.panel.gschema.xml.in:60
+#: data/org.nexaris.panel.gschema.xml.in:60
 msgid ""
 "If true, a drawer will automatically be closed when the user clicks a "
 "launcher in it."
@@ -1499,11 +1499,11 @@ msgstr ""
 "Se verdadeiro, uma gaveta fechar-se-á automaticamente quando o utilizador "
 "clicar num iniciador contido nesta."
 
-#: data/org.mate.panel.gschema.xml.in:64
+#: data/org.nexaris.panel.gschema.xml.in:64
 msgid "Confirm panel removal"
 msgstr "Confirmar a remoção de painel"
 
-#: data/org.mate.panel.gschema.xml.in:65
+#: data/org.nexaris.panel.gschema.xml.in:65
 msgid ""
 "If true, a dialog is shown asking for confirmation if the user wants to "
 "remove a panel."
@@ -1511,22 +1511,22 @@ msgstr ""
 "Se verdadeiro, é apresentado um diálogo a pedir a confirmação do utilizador "
 "para remover um painel."
 
-#: data/org.mate.panel.gschema.xml.in:69
+#: data/org.nexaris.panel.gschema.xml.in:69
 msgid "Highlight launchers on mouseover"
 msgstr "Realçar iniciadores quando rato estiver sobre estes"
 
-#: data/org.mate.panel.gschema.xml.in:70
+#: data/org.nexaris.panel.gschema.xml.in:70
 msgid ""
 "If true, a launcher is highlighted when the user moves the pointer over it."
 msgstr ""
 "Se verdadeiro, um iniciador é realçado quando o utilizador move o ponteiro "
 "do rato sobre este."
 
-#: data/org.mate.panel.gschema.xml.in:74
+#: data/org.nexaris.panel.gschema.xml.in:74
 msgid "Complete panel lockdown"
 msgstr "Trancar completamente o painel"
 
-#: data/org.mate.panel.gschema.xml.in:75
+#: data/org.nexaris.panel.gschema.xml.in:75
 msgid ""
 "If true, the panel will not allow any changes to the configuration of the "
 "panel. Individual applets may need to be locked down separately however. The"
@@ -1537,28 +1537,28 @@ msgstr ""
 "separadamente. O painel terá de ser reiniciado para que esta alteração tenha"
 " efeito."
 
-#: data/org.mate.panel.gschema.xml.in:79
+#: data/org.nexaris.panel.gschema.xml.in:79
 msgid "Applet IIDs to disable from loading"
 msgstr "IIDs de applets a desativar a leitura"
 
-#: data/org.mate.panel.gschema.xml.in:80
+#: data/org.nexaris.panel.gschema.xml.in:80
 msgid ""
 "A list of applet IIDs that the panel will ignore. This way you can disable "
 "certain applets from loading or showing up in the menu. For example to "
-"disable the mini-commander applet add 'OAFIID:MATE_MiniCommanderApplet' to "
+"disable the mini-commander applet add 'OAFIID:Nexaris_MiniCommanderApplet' to "
 "this list. The panel must be restarted for this to take effect."
 msgstr ""
 "Uma lista de IIDs de applet que o painel irá ignorar. Desta forma poderá "
 "desativar a leitura de certas applets ou a apresentação de menus. Por "
 "exemplo, para desativar a applet mini-commander, adicione "
-"'OAFIID:MATE_MiniCommanderApplet' a esta lista. O painel terá de ser "
+"'OAFIID:Nexaris_MiniCommanderApplet' a esta lista. O painel terá de ser "
 "reiniciado para que esta alteração tenha efeito."
 
-#: data/org.mate.panel.gschema.xml.in:84
+#: data/org.nexaris.panel.gschema.xml.in:84
 msgid "Disable Force Quit"
 msgstr "Desativar a Saída Forçada"
 
-#: data/org.mate.panel.gschema.xml.in:85
+#: data/org.nexaris.panel.gschema.xml.in:85
 msgid ""
 "If true, the panel will not allow a user to force an application to quit by "
 "removing access to the force quit button."
@@ -1566,60 +1566,60 @@ msgstr ""
 "Se verdadeiro, o painel não permitirá que um utilizador force uma aplicação "
 "a terminar removendo o acesso ao botão de forçar a saída."
 
-#: data/org.mate.panel.gschema.xml.in:89
+#: data/org.nexaris.panel.gschema.xml.in:89
 msgid "Enable SNI support"
 msgstr "Ativar suporte SNI"
 
-#: data/org.mate.panel.gschema.xml.in:90
+#: data/org.nexaris.panel.gschema.xml.in:90
 msgid "If true, the panel provides support for SNI."
 msgstr "Se verdadeiro, o painel suporta SNI."
 
-#: data/org.mate.panel.menubar.gschema.xml.in:15
+#: data/org.nexaris.panel.menubar.gschema.xml.in:15
 msgid "Show applications menu"
 msgstr "Mostrar menu das aplicações"
 
-#: data/org.mate.panel.menubar.gschema.xml.in:16
+#: data/org.nexaris.panel.menubar.gschema.xml.in:16
 msgid "If true, show applications item in menu bar."
 msgstr "Se verdadeiro, mostrar o item de aplicações na barra do menu."
 
-#: data/org.mate.panel.menubar.gschema.xml.in:20
+#: data/org.nexaris.panel.menubar.gschema.xml.in:20
 msgid "Show places menu"
 msgstr "Mostrar menu de localizações"
 
-#: data/org.mate.panel.menubar.gschema.xml.in:21
+#: data/org.nexaris.panel.menubar.gschema.xml.in:21
 msgid "If true, show places item in menu bar."
 msgstr "Se verdadeiro, mostrar o item de localizações na barra do menu."
 
-#: data/org.mate.panel.menubar.gschema.xml.in:25
+#: data/org.nexaris.panel.menubar.gschema.xml.in:25
 msgid "Show desktop menu"
 msgstr "Mostrar menu da área de trabalho"
 
-#: data/org.mate.panel.menubar.gschema.xml.in:26
+#: data/org.nexaris.panel.menubar.gschema.xml.in:26
 msgid "If true, show desktop item in menu bar."
 msgstr ""
 "Se verdadeiro, mostrar o item de ambiente de trabalho na barra do menu."
 
-#: data/org.mate.panel.menubar.gschema.xml.in:30
+#: data/org.nexaris.panel.menubar.gschema.xml.in:30
 msgid "Show icon"
 msgstr "Mostrar ícone"
 
-#: data/org.mate.panel.menubar.gschema.xml.in:31
+#: data/org.nexaris.panel.menubar.gschema.xml.in:31
 msgid "If true, show icon in menu bar."
 msgstr "Se verdadeiro, mostrar o ícone na barra do menu."
 
-#: data/org.mate.panel.menubar.gschema.xml.in:35
+#: data/org.nexaris.panel.menubar.gschema.xml.in:35
 msgid "Icon to show in menu bar"
 msgstr "Ícone a mostrar na barra de menu"
 
-#: data/org.mate.panel.menubar.gschema.xml.in:36
+#: data/org.nexaris.panel.menubar.gschema.xml.in:36
 msgid "Set the theme icon name to use in menu bar."
 msgstr "Definir o ícone do tema a utilizar na barra do menu."
 
-#: data/org.mate.panel.menubar.gschema.xml.in:40
+#: data/org.nexaris.panel.menubar.gschema.xml.in:40
 msgid "Menu bar icon size"
 msgstr "Tamanho do ícone da barra do menu"
 
-#: data/org.mate.panel.menubar.gschema.xml.in:41
+#: data/org.nexaris.panel.menubar.gschema.xml.in:41
 msgid ""
 "Set the size of an icon used in menu bar. The panel must be restarted for "
 "this to take effect."
@@ -1627,11 +1627,11 @@ msgstr ""
 "Definir o tamanho de um ícone usado na barra de menus. O painel tem que ser "
 "reiniciado para que a ação tenha efeito."
 
-#: data/org.mate.panel.menubar.gschema.xml.in:45
+#: data/org.nexaris.panel.menubar.gschema.xml.in:45
 msgid "Menu items icon size"
 msgstr "Tamanho do ícone de itens do menu"
 
-#: data/org.mate.panel.menubar.gschema.xml.in:46
+#: data/org.nexaris.panel.menubar.gschema.xml.in:46
 msgid ""
 "Set the size of icons used in the menu. The panel must be restarted for this"
 " to take effect."
@@ -1639,11 +1639,11 @@ msgstr ""
 "Definir o tamanho dos ícones usados na barra de menus. O painel tem que ser "
 "reiniciado para que a ação tenha efeito."
 
-#: data/org.mate.panel.menubar.gschema.xml.in:50
+#: data/org.nexaris.panel.menubar.gschema.xml.in:50
 msgid "Threshold of menu items before submenu is created"
 msgstr "Limite dos itens de menu antes de ser criado o submenu"
 
-#: data/org.mate.panel.menubar.gschema.xml.in:51
+#: data/org.nexaris.panel.menubar.gschema.xml.in:51
 msgid ""
 "Maximum number of menu items (i.e. bookmarks) that are displayed without "
 "being put in a submenu."
@@ -1651,11 +1651,11 @@ msgstr ""
 "Número máximo de itens de menu (p. ex. marcadores) que são exibidos sem "
 "serem postos num sub-menu."
 
-#: data/org.mate.panel.menubar.gschema.xml.in:56
+#: data/org.nexaris.panel.menubar.gschema.xml.in:56
 msgid "Maximum number of recent documents displayed in the Places menu"
 msgstr "Número máximo de documentos recentes mostrados no menu Localizações"
 
-#: data/org.mate.panel.menubar.gschema.xml.in:57
+#: data/org.nexaris.panel.menubar.gschema.xml.in:57
 msgid ""
 "Maximum number of recent documents that are displayed in the Places menu at "
 "a time. If this is set to -1, all known recent documents will be displayed."
@@ -1664,27 +1664,27 @@ msgstr ""
 "Localizações. Se definido para -1, serão mostrados todos os documentos "
 "recentes detectados."
 
-#: data/org.mate.panel.object.gschema.xml.in:5
+#: data/org.nexaris.panel.object.gschema.xml.in:5
 msgid "Panel object type"
 msgstr "Tipo de objeto do painel"
 
-#: data/org.mate.panel.object.gschema.xml.in:6
+#: data/org.nexaris.panel.object.gschema.xml.in:6
 msgid "The type of this panel object."
 msgstr "O tipo deste objeto de painel."
 
-#: data/org.mate.panel.object.gschema.xml.in:10
+#: data/org.nexaris.panel.object.gschema.xml.in:10
 msgid "Toplevel panel containing object"
 msgstr "Painel de nível de topo que contém objeto"
 
-#: data/org.mate.panel.object.gschema.xml.in:11
+#: data/org.nexaris.panel.object.gschema.xml.in:11
 msgid "The identifier of the toplevel panel which contains this object."
 msgstr "O identificador do painel de nível de topo que contém este objeto."
 
-#: data/org.mate.panel.object.gschema.xml.in:15
+#: data/org.nexaris.panel.object.gschema.xml.in:15
 msgid "Object's position on the panel"
 msgstr "A posição do objeto no painel"
 
-#: data/org.mate.panel.object.gschema.xml.in:16
+#: data/org.nexaris.panel.object.gschema.xml.in:16
 msgid ""
 "The position of this panel object. The position is specified by the number "
 "of pixels from the left (or top if vertical) panel edge."
@@ -1692,11 +1692,11 @@ msgstr ""
 "A posição deste objeto de painel. A posição é especificada pelo número de "
 "pixels a partir da margem esquerda (ou superior, se vertical) do painel."
 
-#: data/org.mate.panel.object.gschema.xml.in:20
+#: data/org.nexaris.panel.object.gschema.xml.in:20
 msgid "Interpret position relative to bottom/right edge (DEPRECATED)"
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:21
+#: data/org.nexaris.panel.object.gschema.xml.in:21
 msgid ""
 "If true, the position of the object is interpreted relative to the right (or"
 " bottom if vertical) edge of the panel. This key is provided only for "
@@ -1704,13 +1704,13 @@ msgid ""
 "edge\" property instead."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:25
+#: data/org.nexaris.panel.object.gschema.xml.in:25
 msgid ""
 "Whether to interpret the value of the \"position\" key relative to the "
 "start, center or end of the panel"
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:26
+#: data/org.nexaris.panel.object.gschema.xml.in:26
 msgid ""
 "The position of the object is interpreted relative to one edge of the panel."
 " The value of this key determines whether the object is positioned relative "
@@ -1718,11 +1718,11 @@ msgid ""
 "panel. Valid values for this key are 'start', 'center', and 'end'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:30
+#: data/org.nexaris.panel.object.gschema.xml.in:30
 msgid "Lock the object to the panel"
 msgstr "Trancar o objeto no painel"
 
-#: data/org.mate.panel.object.gschema.xml.in:31
+#: data/org.nexaris.panel.object.gschema.xml.in:31
 msgid ""
 "If true, the user may not move the applet without first unlocking the object"
 " using the \"Unlock\" menuitem."
@@ -1730,85 +1730,85 @@ msgstr ""
 "Se verdadeiro, o utilizador não poderá mover a applet sem primeiro "
 "destrancar o objeto utilizando o item de menu \"Destrancar\"."
 
-#: data/org.mate.panel.object.gschema.xml.in:35
+#: data/org.nexaris.panel.object.gschema.xml.in:35
 msgid "Applet IID"
 msgstr "IID da Applet"
 
-#: data/org.mate.panel.object.gschema.xml.in:36
+#: data/org.nexaris.panel.object.gschema.xml.in:36
 msgid ""
 "The implementation ID of the applet - e.g. "
 "\"ClockAppletFactory::ClockApplet\". This key is only relevant if the "
 "object-type key is 'applet'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:40
+#: data/org.nexaris.panel.object.gschema.xml.in:40
 msgid "Panel attached to drawer"
 msgstr "Painel anexo à gaveta"
 
-#: data/org.mate.panel.object.gschema.xml.in:41
+#: data/org.nexaris.panel.object.gschema.xml.in:41
 msgid ""
 "The identifier of the panel attached to this drawer. This key is only "
 "relevant if the object-type key is 'drawer'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:45
+#: data/org.nexaris.panel.object.gschema.xml.in:45
 msgid "Tooltip displayed for drawer or menu"
 msgstr "Dica de contexto mostrada para a gaveta ou menu"
 
-#: data/org.mate.panel.object.gschema.xml.in:46
+#: data/org.nexaris.panel.object.gschema.xml.in:46
 msgid ""
 "The text to display in a tooltip for this drawer or this menu. This key is "
 "only relevant if the object-type key is 'drawer' or 'menu'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:50
+#: data/org.nexaris.panel.object.gschema.xml.in:50
 msgid "Use custom icon for object's button"
 msgstr "Utilizar ícone personalizado para botão de objeto"
 
-#: data/org.mate.panel.object.gschema.xml.in:51
+#: data/org.nexaris.panel.object.gschema.xml.in:51
 msgid ""
 "If true, the custom_icon key is used as a custom icon for the button. If "
 "false, the custom-icon key is ignored. This key is only relevant if the "
 "object-type key is 'menu' or 'drawer-object'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:55
+#: data/org.nexaris.panel.object.gschema.xml.in:55
 msgid "Icon used for object's button"
 msgstr "Ícone utilizado para o botão de objeto"
 
-#: data/org.mate.panel.object.gschema.xml.in:56
+#: data/org.nexaris.panel.object.gschema.xml.in:56
 msgid ""
 "The location of the image file used as the icon for the object's button. "
 "This key is only relevant if the object-type key is 'drawer' or 'menu' and "
 "the use-custom-icon key is true."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:60
+#: data/org.nexaris.panel.object.gschema.xml.in:60
 msgid "Use custom path for menu contents"
 msgstr "Utilizar caminho personalizado para o conteúdo dos menus"
 
-#: data/org.mate.panel.object.gschema.xml.in:61
+#: data/org.nexaris.panel.object.gschema.xml.in:61
 msgid ""
 "If true, the menu_path key is used as the path from which the menu contents "
 "should be constructed. If false, the menu-path key is ignored. This key is "
 "only relevant if the object-type key is 'menu'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:65
+#: data/org.nexaris.panel.object.gschema.xml.in:65
 msgid "Menu content path"
 msgstr "Caminho do conteúdo de menu"
 
-#: data/org.mate.panel.object.gschema.xml.in:66
+#: data/org.nexaris.panel.object.gschema.xml.in:66
 msgid ""
 "The path from which the menu contents is contructed. This key is only "
 "relevant if the use-menu-path key is true and the object-type key is 'menu'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:70
+#: data/org.nexaris.panel.object.gschema.xml.in:70
 msgid "Draw arrow in menu button"
 msgstr "Desenhar seta no botão de menu"
 
-#: data/org.mate.panel.object.gschema.xml.in:71
+#: data/org.nexaris.panel.object.gschema.xml.in:71
 msgid ""
 "If true, an arrow is drawn over the menu button icon. If false, menu button "
 "has only the icon."
@@ -1816,32 +1816,32 @@ msgstr ""
 "Se verdadeiro, desenha-se uma seta sobre o ícon do botão de menu. Se falso, "
 "o botão de menu só tem o ícone."
 
-#: data/org.mate.panel.object.gschema.xml.in:75
+#: data/org.nexaris.panel.object.gschema.xml.in:75
 msgid "Launcher location"
 msgstr "Localização do iniciador"
 
-#: data/org.mate.panel.object.gschema.xml.in:76
+#: data/org.nexaris.panel.object.gschema.xml.in:76
 msgid ""
 "The location of the .desktop file describing the launcher. This key is only "
 "relevant if the object-type key is 'launcher'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:80
+#: data/org.nexaris.panel.object.gschema.xml.in:80
 msgid "Action button type"
 msgstr "Tipo de botão de ação"
 
-#: data/org.mate.panel.object.gschema.xml.in:81
+#: data/org.nexaris.panel.object.gschema.xml.in:81
 msgid ""
 "The action type this button represents. Possible values are 'none', 'lock', "
 "'logout', 'run', 'search', 'force-quit', 'connect-server' and 'shutdown'. "
 "This key is only relevant if the object-type key is 'action'."
 msgstr ""
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:5
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:5
 msgid "Name to identify panel"
 msgstr "Nome para identificar o painel"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:6
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:6
 msgid ""
 "This is a human readable name which you can use to identify a panel. Its "
 "main purpose is to serve as the panel's window title which is useful when "
@@ -1851,11 +1851,11 @@ msgstr ""
 "propósito principal é o de servir como o título de janela do painel que é "
 "util ao navegar entre painéis."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:10
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:10
 msgid "X screen where the panel is displayed"
 msgstr "O ecrã X em que o painel se encontra"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:11
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:11
 msgid ""
 "With a multi-screen setup, you may have panels on each individual screen. "
 "This key identifies the current screen the panel is displayed on."
@@ -1864,11 +1864,11 @@ msgstr ""
 "individual. Esta chave identifica o ecrã atual em que o painel é "
 "apresentado."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:15
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:15
 msgid "Xinerama monitor where the panel is displayed"
 msgstr "O monitor Xinerama em que o painel se encontra"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:16
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:16
 msgid ""
 "In a Xinerama setup, you may have panels on each individual monitor. This "
 "key identifies the current monitor the panel is displayed on."
@@ -1876,11 +1876,11 @@ msgstr ""
 "Numa configuração Xinerama, poderá ter painéis em cada monitor individual. "
 "Esta chave identifica o monitor atual em que o painel é apresentado."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:20
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:20
 msgid "Expand to occupy entire screen width"
 msgstr "Expandir para ocupar a largura completa do ecrã"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:21
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:21
 msgid ""
 "If true, the panel will occupy the entire screen width (height if this is a "
 "vertical panel). In this mode the panel can only be placed at a screen edge."
@@ -1892,11 +1892,11 @@ msgstr ""
 " ecrã. Se falso, o painel apenas será largo o suficiente para acomodar as "
 "applets, iniciadores e botões."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:25
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:25
 msgid "Panel orientation"
 msgstr "Orientação do painel"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:26
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:26
 msgid ""
 "The orientation of the panel. Possible values are \"top\", \"bottom\", "
 "\"left\", \"right\". In expanded mode the key specifies which screen edge "
@@ -1916,11 +1916,11 @@ msgstr ""
 "irá apresentar o seu menu abaixo do painel, e num painel \"bottom\" o menu "
 "será apresentado acima do painel."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:30
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:30
 msgid "Panel size"
 msgstr "Tamanho do painel"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:31
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:31
 msgid ""
 "The height (width for a vertical panel) of the panel. The panel will "
 "determine at runtime a minimum size based on the font size and other "
@@ -1932,11 +1932,11 @@ msgstr ""
 "indicadores. O tamanho máximo é fixado a um quarto da altura (ou largura) do"
 " ecrã."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:35
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:35
 msgid "X co-ordinate of panel"
 msgstr "A coordenada X do painel"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:36
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:36
 msgid ""
 "The location of the panel along the x-axis. This key is only relevant in un-"
 "expanded mode. In expanded mode this key is ignored and the panel is placed "
@@ -1946,11 +1946,11 @@ msgstr ""
 " modo não-expandido. Em modo expandido esta chave é ignorada e o painel é "
 "colocado na margem do ecrã especificada pela chave de orientação."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:40
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:40
 msgid "Y co-ordinate of panel"
 msgstr "A coordenada Y do painel"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:41
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:41
 msgid ""
 "The location of the panel along the y-axis. This key is only relevant in un-"
 "expanded mode. In expanded mode this key is ignored and the panel is placed "
@@ -1960,11 +1960,11 @@ msgstr ""
 " modo não-expandido. Em modo expandido esta chave é ignorada e o painel é "
 "colocado na margem do ecrã indicada pela chave de orientação."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:45
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:45
 msgid "X co-ordinate of panel, starting from the right of the screen"
 msgstr "A coordenada x do painel, a começar do lado direito do ecrã"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:46
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:46
 msgid ""
 "The location of the panel along the x-axis, starting from the right of the "
 "screen. If set to -1, the value is ignored and the value of the x key is "
@@ -1980,11 +1980,11 @@ msgstr ""
 "expandido esta chave é ignorada e o painel é colocado na margem do ecrã "
 "especificada pela chave de orientação."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:50
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:50
 msgid "Y co-ordinate of panel, starting from the bottom of the screen"
 msgstr "A coordenada y do painel, a começar do fundo do ecrã"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:51
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:51
 msgid ""
 "The location of the panel along the y-axis, starting from the bottom of the "
 "screen. If set to -1, the value is ignored and the value of the y key is "
@@ -2000,11 +2000,11 @@ msgstr ""
 " é ignorada e o painel é colocado na margem do ecrã indicada pela chave de "
 "orientação."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:55
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:55
 msgid "Center panel on x-axis"
 msgstr "Centrar o painel no eixo-x"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:56
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:56
 msgid ""
 "If true, the x and x_right keys are ignored and the panel is placed at the "
 "center of the x-axis of the screen. If the panel is resized it will remain "
@@ -2016,11 +2016,11 @@ msgstr ""
 "posição - isto é, o painel irá crescer para ambos os lados. Se falso, as "
 "chaves x e x_right determinam a localização do painel."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:60
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:60
 msgid "Center panel on y-axis"
 msgstr "Centrar o painel no eixo-y"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:61
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:61
 msgid ""
 "If true, the y and y_bottom keys are ignored and the panel is placed at the "
 "center of the y-axis of the screen. If the panel is resized it will remain "
@@ -2032,11 +2032,11 @@ msgstr ""
 " posição - isto é, o painel irá crescer para ambos os lados. Se falso, as "
 "chaves y e y_bottom determinam a localização do painel."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:65
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:65
 msgid "Automatically hide panel into corner"
 msgstr "Esconder automaticamente o painel no canto"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:66
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:66
 msgid ""
 "If true, the panel is automatically hidden into a corner of the screen when "
 "the pointer leaves the panel area. Moving the pointer to that corner again "
@@ -2046,7 +2046,7 @@ msgstr ""
 "automaticamente num canto do ecrã. Mover o ponteiro para esse canto irá "
 "fazer com que o painel reapareça."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:71
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:71
 msgid ""
 "If true, hiding and un-hiding of this panel will be animated rather than "
 "happening instantly."
@@ -2054,11 +2054,11 @@ msgstr ""
 "Se verdadeiro, esconder e apresentar este painel será animado em vez de "
 "acontecer instantaneamente."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:75
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:75
 msgid "Enable hide buttons"
 msgstr "Ativar botões de esconder"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:76
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:76
 msgid ""
 "If true, buttons will be placed on each side of the panel which may be used "
 "to move the panel to edge of the screen, leaving only a button showing."
@@ -2067,11 +2067,11 @@ msgstr ""
 "utilizados para mover o painel para a margem do ecrã, deixando apenas o "
 "botão visível."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:80
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:80
 msgid "Enable arrows on hide buttons"
 msgstr "Ativar setas nos botões de esconder"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:81
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:81
 msgid ""
 "If true, arrows will be placed on the hide buttons. This key is only "
 "relevant if the enable_buttons key is true."
@@ -2079,11 +2079,11 @@ msgstr ""
 "Se verdadeiro, serão colocadas setas nos botões de esconder. Esta chave "
 "apenas é relevante se a chave enable_buttons for verdadeira."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:85
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:85
 msgid "Panel autohide delay"
 msgstr "Atraso ao esconder automaticamente"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:86
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:86
 msgid ""
 "Specifies the number of milliseconds delay after the pointer leaves the "
 "panel area before the panel is automatically hidden. This key is only "
@@ -2093,11 +2093,11 @@ msgstr ""
 "do painel antes de este se esconder automaticamente. Esta chave apenas é "
 "relevante se a chave auto_hide for verdadeira."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:90
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:90
 msgid "Panel autounhide delay"
 msgstr "Atraso ao apresentar automaticamente"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:91
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:91
 msgid ""
 "Specifies the number of milliseconds delay after the pointer enters the "
 "panel area before the panel is automatically re-shown. This key is only "
@@ -2107,11 +2107,11 @@ msgstr ""
 " do painel antes de este reaparecer automaticamente. Esta chave apenas é "
 "relevante se a chave auto_hide for verdadeira."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:95
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:95
 msgid "Visible pixels when hidden"
 msgstr "Pixels visíveis quando escondido"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:96
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:96
 msgid ""
 "Specifies the number of pixels visible when the panel is automatically "
 "hidden into a corner. This key is only relevant if the auto_hide key is "
@@ -2121,11 +2121,11 @@ msgstr ""
 "escondido num canto. Esta chave apenas é relevante se a chave auto_hide for "
 "verdadeira."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:100
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:100
 msgid "Animation speed"
 msgstr "Velocidade da animação"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:101
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:101
 msgid ""
 "The speed in which panel animations should occur. Possible values are "
 "\"slow\", \"medium\" and \"fast\". This key is only relevant if the "
@@ -2135,11 +2135,11 @@ msgstr ""
 "são \"slow\", \"medium\" e \"fast\". Esta chave apenas é relevante se a "
 "chave enable_animations for verdadeira."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:108
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:108
 msgid "Background type"
 msgstr "Tipo de fundo"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:109
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:109
 msgid ""
 "Which type of background should be used for this panel. Possible values are "
 "\"none\" - the default GTK+ widget background will be used, \"color\" - the "
@@ -2151,19 +2151,19 @@ msgstr ""
 "chave de cor será utilizada como cor de fundo, ou \"image\" - a imagem "
 "especificada pela chave de imagem será utilizada como fundo."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:113
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:113
 msgid "Background color"
 msgstr "Cor de fundo"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:114
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:114
 msgid "Specifies the background color for the panel in #RGB format."
 msgstr "Especifica a cor de fundo do painel no formato #RGB."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:118
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:118
 msgid "Background color opacity"
 msgstr "Opacidade da cor do fundo"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:119
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:119
 msgid ""
 "Specifies the opacity of the background color format. If the color is not "
 "completely opaque (a value of less than 65535), the color will be composited"
@@ -2173,11 +2173,11 @@ msgstr ""
 "completamente opaca (um valor menor do que 65535), a cor será composta sobre"
 " a imagem de fundo do ambiente."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:123
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:123
 msgid "Background image"
 msgstr "Imagem de fundo"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:124
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:124
 msgid ""
 "Specifies the file to be used for the background image. If the image "
 "contains an alpha channel it will be composited onto the desktop background "
@@ -2186,11 +2186,11 @@ msgstr ""
 "Especifica o ficheiro a ser utilizado para a imagem de fundo. Se a imagem "
 "contiver um canal alfa será composta sobre a imagem de fundo do ambiente."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:128
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:128
 msgid "Fit image to panel"
 msgstr "Ajustar a imagem ao painel"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:129
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:129
 msgid ""
 "If true, the image will be scaled (retaining the aspect ratio of the image) "
 "to the panel height (if horizontal)."
@@ -2198,11 +2198,11 @@ msgstr ""
 "Se verdadeiro, a imagem será dimensionada (mantendo o rácio de aspeto da "
 "imagem) à altura do painel (se horizontal)."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:133
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:133
 msgid "Stretch image to panel"
 msgstr "Esticar a imagem para o painel"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:134
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:134
 msgid ""
 "If true, the image will be scaled to the panel dimensions. The aspect ratio "
 "of the image will not be maintained."
@@ -2210,11 +2210,11 @@ msgstr ""
 "Se verdadeiro, a imagem será dimensionada para o painel. O rácio de aspeto "
 "da imagem não será mantido."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:138
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:138
 msgid "Rotate image on vertical panels"
 msgstr "Rodar a imagem em painéis verticais"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:139
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:139
 msgid ""
 "If true, the background image will be rotated when the panel is oriented "
 "vertically."
@@ -2222,164 +2222,164 @@ msgstr ""
 "Se verdadeiro, a imagem de fundo será rodada quando o painel tem orientação "
 "vertical."
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:169
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:169
 msgid "File is not a valid .desktop file"
 msgstr "O ficheiro não é um ficheiro .desktop válido"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:194
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:194
 #, c-format
 msgid "Unrecognized desktop file Version '%s'"
 msgstr "Versão de ficheiro .desktop \"%s\" não reconhecida"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:984
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:984
 #, c-format
 msgid "Starting %s"
 msgstr "A iniciar %s"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:1126
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:1126
 msgid "Application does not accept documents on command line"
 msgstr "A aplicação não aceita documentos na linha de comando"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:1194
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:1194
 #, c-format
 msgid "Unrecognized launch option: %d"
 msgstr "Opção de arranque desconhecida: %d"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:1410
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:1410
 msgid "Can't pass document URIs to a 'Type=Link' desktop entry"
 msgstr ""
 "Não pode enviar URIs de documento para uma entrada da área de trabalho "
 "'Tipo=Hiperligação'"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:1431
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:1431
 msgid "Not a launchable item"
 msgstr "Não é um item de iniciação"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:234
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:234
 msgid "Disable connection to session manager"
 msgstr "Desativar a ligação ao gestor de sessões"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:239
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:239
 msgid "Specify file containing saved configuration"
 msgstr "Especifique o ficheiro que contém a configuração guardada"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:239
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:239
 msgid "FILE"
 msgstr "FICHEIRO"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:244
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:244
 msgid "Specify session management ID"
 msgstr "Especifique a ID de gestão de sessão"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:244
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:244
 msgid "ID"
 msgstr "ID."
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:270
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:270
 msgid "Session management options:"
 msgstr "Opções do gestor de sessão:"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:271
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:271
 msgid "Show session management options"
 msgstr "Mostrar as opções de gestão de sessões"
 
-#: mate-panel/libpanel-util/panel-gtk.c:139
+#: nexaris-panel/libpanel-util/panel-gtk.c:139
 msgid "_Open"
 msgstr "_Abrir"
 
-#: mate-panel/libpanel-util/panel-error.c:77
-#: mate-panel/panel-applet-frame.c:797 mate-panel/panel-applet-frame.c:985
+#: nexaris-panel/libpanel-util/panel-error.c:77
+#: nexaris-panel/panel-applet-frame.c:797 nexaris-panel/panel-applet-frame.c:985
 msgid "Error"
 msgstr "Erro"
 
-#: mate-panel/libpanel-util/panel-icon-chooser.c:366
+#: nexaris-panel/libpanel-util/panel-icon-chooser.c:366
 msgid "Choose an icon"
 msgstr "Selecione um ícone"
 
-#: mate-panel/libpanel-util/panel-launch.c:46
+#: nexaris-panel/libpanel-util/panel-launch.c:46
 #, c-format
 msgid "Could not launch '%s'"
 msgstr "Incapaz de iniciar '%s'"
 
-#: mate-panel/libpanel-util/panel-launch.c:49 mate-panel/launcher.c:163
+#: nexaris-panel/libpanel-util/panel-launch.c:49 nexaris-panel/launcher.c:163
 msgid "Could not launch application"
 msgstr "Incapaz de iniciar a aplicação"
 
-#: mate-panel/libpanel-util/panel-show.c:45
+#: nexaris-panel/libpanel-util/panel-show.c:45
 #, c-format
 msgid "Could not open location '%s'"
 msgstr "Incapaz de abrir a localização '%s'"
 
-#: mate-panel/libpanel-util/panel-show.c:159
+#: nexaris-panel/libpanel-util/panel-show.c:159
 msgid "No application to handle search folders is installed."
 msgstr ""
 "Não está instalada nenhuma aplicação para manipular pastas de procura."
 
-#: mate-panel/applet.c:466
+#: nexaris-panel/applet.c:466
 msgid "???"
 msgstr "???"
 
-#: mate-panel/applet.c:546 libmate-panel-applet/mate-panel-applet.c:140
+#: nexaris-panel/applet.c:546 libnexaris-panel-applet/nexaris-panel-applet.c:140
 msgid "_Remove From Panel"
 msgstr "_Remover Do Painel"
 
-#: mate-panel/applet.c:554 libmate-panel-applet/mate-panel-applet.c:143
+#: nexaris-panel/applet.c:554 libnexaris-panel-applet/nexaris-panel-applet.c:143
 msgid "_Move"
 msgstr "_Mover"
 
-#: mate-panel/applet.c:572 libmate-panel-applet/mate-panel-applet.c:149
+#: nexaris-panel/applet.c:572 libnexaris-panel-applet/nexaris-panel-applet.c:149
 msgid "Loc_k To Panel"
 msgstr "_Trancar No Painel"
 
-#: mate-panel/applet.c:1321
+#: nexaris-panel/applet.c:1321
 msgid "Cannot find an empty spot"
 msgstr "Incapaz de encontrar um espaço vazio"
 
-#: mate-panel/drawer.c:441 mate-panel/panel-addto.c:190
-#: mate-panel/panel-toplevel.c:1640
+#: nexaris-panel/drawer.c:441 nexaris-panel/panel-addto.c:190
+#: nexaris-panel/panel-toplevel.c:1640
 msgid "Drawer"
 msgstr "Gaveta"
 
-#: mate-panel/drawer.c:546
+#: nexaris-panel/drawer.c:546
 msgid "_Add to Drawer..."
 msgstr "_Adicionar à Gaveta..."
 
-#: mate-panel/drawer.c:552 mate-panel/launcher.c:607
-#: mate-panel/panel-action-button.c:173 mate-panel/panel-context-menu.c:248
+#: nexaris-panel/drawer.c:552 nexaris-panel/launcher.c:607
+#: nexaris-panel/panel-action-button.c:173 nexaris-panel/panel-context-menu.c:248
 msgid "_Properties"
 msgstr "_Propriedades"
 
-#: mate-panel/mate-desktop-item-edit.c:27
+#: nexaris-panel/nexaris-desktop-item-edit.c:27
 msgid "Create new file in the given directory"
 msgstr "Criar um novo ficheiro no diretório indicado"
 
-#: mate-panel/mate-desktop-item-edit.c:28
+#: nexaris-panel/nexaris-desktop-item-edit.c:28
 msgid "[FILE...]"
 msgstr "[FICHEIRO...]"
 
-#: mate-panel/mate-desktop-item-edit.c:106
+#: nexaris-panel/nexaris-desktop-item-edit.c:106
 msgid "- Edit .desktop files"
 msgstr "- Editar ficheiros .desktop"
 
-#: mate-panel/mate-desktop-item-edit.c:144
-#: mate-panel/mate-desktop-item-edit.c:198 mate-panel/launcher.c:1001
+#: nexaris-panel/nexaris-desktop-item-edit.c:144
+#: nexaris-panel/nexaris-desktop-item-edit.c:198 nexaris-panel/launcher.c:1001
 msgid "Create Launcher"
 msgstr "Criar Iniciador"
 
-#: mate-panel/mate-desktop-item-edit.c:169
-#: mate-panel/mate-desktop-item-edit.c:192
+#: nexaris-panel/nexaris-desktop-item-edit.c:169
+#: nexaris-panel/nexaris-desktop-item-edit.c:192
 msgid "Directory Properties"
 msgstr "Propriedades do Diretório"
 
-#: mate-panel/mate-desktop-item-edit.c:175 mate-panel/launcher.c:811
+#: nexaris-panel/nexaris-desktop-item-edit.c:175 nexaris-panel/launcher.c:811
 msgid "Launcher Properties"
 msgstr "Propriedades do Iniciador"
 
-#: mate-panel/mate-panel.desktop.in:4 mate-panel/main.c:167
+#: nexaris-panel/nexaris-panel.desktop.in:4 nexaris-panel/main.c:167
 msgid "Panel"
 msgstr "Painel"
 
-#: mate-panel/mate-panel.desktop.in:5
+#: nexaris-panel/nexaris-panel.desktop.in:5
 msgid ""
 "Launch other applications and provide various utilities to manage windows, "
 "show the time, etc."
@@ -2387,239 +2387,239 @@ msgstr ""
 "Inicia outras aplicações e disponibiliza vários utilitários para gerir "
 "janelas, apresentar as horas, etc."
 
-#: mate-panel/launcher.c:121
+#: nexaris-panel/launcher.c:121
 msgid "Could not show this URL"
 msgstr "Incapaz de apresentar este URL"
 
-#: mate-panel/launcher.c:122
+#: nexaris-panel/launcher.c:122
 msgid "No URL was specified."
 msgstr "Não foi especificado nenhum URL."
 
-#: mate-panel/launcher.c:218
+#: nexaris-panel/launcher.c:218
 msgid "Could not use dropped item"
 msgstr "Incapaz de utilizar o item largado"
 
-#: mate-panel/launcher.c:451
+#: nexaris-panel/launcher.c:451
 msgid "No URI provided for panel launcher desktop file\n"
 msgstr "Nenhum URI indicado para o ficheiro de área do iniciador de painel\n"
 
-#: mate-panel/launcher.c:490
+#: nexaris-panel/launcher.c:490
 #, c-format
 msgid "Unable to open desktop file %s for panel launcher%s%s\n"
 msgstr ""
 "Incapaz de abrir ficheiro de área de trabalho %s para o iniciador de "
 "painel%s%s\n"
 
-#: mate-panel/launcher.c:599
+#: nexaris-panel/launcher.c:599
 msgid "_Launch"
 msgstr "_Iniciar"
 
-#: mate-panel/launcher.c:937
+#: nexaris-panel/launcher.c:937
 #, c-format
 msgid "Key %s is not set, cannot load launcher\n"
 msgstr "Chave %s não está definida, incapaz de ler iniciador\n"
 
-#: mate-panel/launcher.c:1072 mate-panel/panel-ditem-editor.c:1177
-#: mate-panel/panel-ditem-editor.c:1211 mate-panel/panel-ditem-editor.c:1241
+#: nexaris-panel/launcher.c:1072 nexaris-panel/panel-ditem-editor.c:1177
+#: nexaris-panel/panel-ditem-editor.c:1211 nexaris-panel/panel-ditem-editor.c:1241
 msgid "Could not save launcher"
 msgstr "Incapaz de gravar o iniciador"
 
-#: mate-panel/main.c:55
+#: nexaris-panel/main.c:55
 msgid "Replace a currently running panel"
 msgstr "Substituir um painel atualmente em execução"
 
-#: mate-panel/main.c:57
+#: nexaris-panel/main.c:57
 msgid "Reset the panel configuration to default"
 msgstr "Restaurar a configuração original"
 
-#: mate-panel/main.c:59
+#: nexaris-panel/main.c:59
 msgid "Execute the run dialog"
 msgstr "Lançar o diálogo de execução"
 
-#: mate-panel/main.c:61
+#: nexaris-panel/main.c:61
 msgid "Set the default panel layout"
 msgstr "Definir disposição do painel predefinido"
 
-#: mate-panel/menu.c:500
+#: nexaris-panel/menu.c:500
 msgid "Add this launcher to _panel"
 msgstr "Adicionar este iniciador ao _painel"
 
-#: mate-panel/menu.c:507
+#: nexaris-panel/menu.c:507
 msgid "Add this launcher to _desktop"
 msgstr "Adicionar este iniciador à área de _trabalho"
 
-#: mate-panel/menu.c:518
+#: nexaris-panel/menu.c:518
 msgid "_Entire menu"
 msgstr "Menu _completo"
 
-#: mate-panel/menu.c:523
+#: nexaris-panel/menu.c:523
 msgid "Add this as _drawer to panel"
 msgstr "Adicionar ao painel como _gaveta"
 
-#: mate-panel/menu.c:530
+#: nexaris-panel/menu.c:530
 msgid "Add this as _menu to panel"
 msgstr "Adicionar ao painel como _menu"
 
-#: mate-panel/panel-action-button.c:161
+#: nexaris-panel/panel-action-button.c:161
 msgid "_Activate Screensaver"
 msgstr "_Ativar Protetor de Ecrã"
 
-#: mate-panel/panel-action-button.c:167
+#: nexaris-panel/panel-action-button.c:167
 msgid "_Lock Screen"
 msgstr "_Trancar Ecrã"
 
-#: mate-panel/panel-action-button.c:311
+#: nexaris-panel/panel-action-button.c:311
 msgid "Could not connect to server"
 msgstr "Incapaz de se ligar ao servidor"
 
-#: mate-panel/panel-action-button.c:342
+#: nexaris-panel/panel-action-button.c:342
 msgid "Lock Screen"
 msgstr "Bloquear ecrã"
 
-#: mate-panel/panel-action-button.c:343
+#: nexaris-panel/panel-action-button.c:343
 msgid "Protect your computer from unauthorized use"
 msgstr "Proteja o seu computador de utilizações não autorizadas"
 
-#: mate-panel/panel-action-button.c:357
+#: nexaris-panel/panel-action-button.c:357
 msgid "Log Out..."
 msgstr "Terminar Sessão..."
 
-#: mate-panel/panel-action-button.c:358
+#: nexaris-panel/panel-action-button.c:358
 msgid "Log out of this session to log in as a different user"
 msgstr "Terminar esta sessão para iniciar outra com um utilizador diferente"
 
-#: mate-panel/panel-action-button.c:367
+#: nexaris-panel/panel-action-button.c:367
 msgid "Run Application..."
 msgstr "Executar Aplicação..."
 
-#: mate-panel/panel-action-button.c:368
+#: nexaris-panel/panel-action-button.c:368
 msgid "Run an application by typing a command or choosing from a list"
 msgstr ""
 "Executar uma aplicação introduzindo um comando ou selecionando de uma lista"
 
-#: mate-panel/panel-action-button.c:377
+#: nexaris-panel/panel-action-button.c:377
 msgid "Search for Files..."
 msgstr "Procurar Ficheiros..."
 
-#: mate-panel/panel-action-button.c:378
+#: nexaris-panel/panel-action-button.c:378
 msgid "Locate documents and folders on this computer by name or content"
 msgstr "Localizar documentos e pastas neste computador por nome ou conteúdo"
 
-#: mate-panel/panel-action-button.c:386 mate-panel/panel-force-quit.c:251
+#: nexaris-panel/panel-action-button.c:386 nexaris-panel/panel-force-quit.c:251
 msgid "Force Quit"
 msgstr "Forçar a Saída"
 
-#: mate-panel/panel-action-button.c:387
+#: nexaris-panel/panel-action-button.c:387
 msgid "Force a misbehaving application to quit"
 msgstr "Forçar uma aplicação problemática a terminar"
 
-#: mate-panel/panel-action-button.c:396
+#: nexaris-panel/panel-action-button.c:396
 msgid "Connect to Server..."
 msgstr "Ligar ao Servidor..."
 
-#: mate-panel/panel-action-button.c:397
+#: nexaris-panel/panel-action-button.c:397
 msgid "Connect to a remote computer or shared disk"
 msgstr "Ligar a um computador remoto ou um disco partilhado"
 
-#: mate-panel/panel-action-button.c:405
+#: nexaris-panel/panel-action-button.c:405
 msgid "Shut Down..."
 msgstr "Desligar..."
 
-#: mate-panel/panel-action-button.c:406
+#: nexaris-panel/panel-action-button.c:406
 msgid "Shut down the computer"
 msgstr "Desligar o computador"
 
-#: mate-panel/panel-addto.c:126
+#: nexaris-panel/panel-addto.c:126
 msgid "Custom Application Launcher"
 msgstr "Iniciador Personalizado de Aplicação"
 
-#: mate-panel/panel-addto.c:127
+#: nexaris-panel/panel-addto.c:127
 msgid "Create a new launcher"
 msgstr "Criar um novo iniciador"
 
-#: mate-panel/panel-addto.c:138
+#: nexaris-panel/panel-addto.c:138
 msgid "Application Launcher..."
 msgstr "Iniciador de Aplicação..."
 
-#: mate-panel/panel-addto.c:139
+#: nexaris-panel/panel-addto.c:139
 msgid "Copy a launcher from the applications menu"
 msgstr "Copiar um iniciador do menu de aplicações"
 
-#: mate-panel/panel-addto.c:154
+#: nexaris-panel/panel-addto.c:154
 msgid "Compact Menu"
 msgstr "Menu Compacto"
 
-#: mate-panel/panel-addto.c:155
+#: nexaris-panel/panel-addto.c:155
 msgid "A compact menu"
 msgstr "Um menu compacto"
 
-#: mate-panel/panel-addto.c:166
+#: nexaris-panel/panel-addto.c:166
 msgid "Classic Menu"
 msgstr "Menu Clássico"
 
-#: mate-panel/panel-addto.c:167
+#: nexaris-panel/panel-addto.c:167
 msgid "The classic Applications, Places and System menu bar"
 msgstr "A barra clássica de menu, com Aplicações, Locais e Sistema"
 
-#: mate-panel/panel-addto.c:178
+#: nexaris-panel/panel-addto.c:178
 msgid "Separator"
 msgstr "Separador"
 
-#: mate-panel/panel-addto.c:179
+#: nexaris-panel/panel-addto.c:179
 msgid "A separator to organize the panel items"
 msgstr "Um separador para organizer os itens no painel"
 
-#: mate-panel/panel-addto.c:191
+#: nexaris-panel/panel-addto.c:191
 msgid "A pop out drawer to store other items in"
 msgstr "Uma gaveta onde armazenar outros itens"
 
-#: mate-panel/panel-addto.c:276
+#: nexaris-panel/panel-addto.c:276
 msgid "(empty)"
 msgstr "(vazio)"
 
-#: mate-panel/panel-addto.c:421
+#: nexaris-panel/panel-addto.c:421
 msgid "Not compatible with X11"
 msgstr "Incompatível com X11"
 
-#: mate-panel/panel-addto.c:428
+#: nexaris-panel/panel-addto.c:428
 msgid "Not compatible with Wayland"
 msgstr "Incompatível com Wayland"
 
-#: mate-panel/panel-addto.c:1011
+#: nexaris-panel/panel-addto.c:1011
 #, c-format
 msgid "Find an _item to add to \"%s\":"
 msgstr "Procurar um _item para adicionar a \"%s\":"
 
-#: mate-panel/panel-addto.c:1015
+#: nexaris-panel/panel-addto.c:1015
 msgid "Add to Drawer"
 msgstr "Adicionar à Gaveta"
 
-#: mate-panel/panel-addto.c:1017
+#: nexaris-panel/panel-addto.c:1017
 msgid "Find an _item to add to the drawer:"
 msgstr "Procurar um _item para adicionar à gaveta:"
 
-#: mate-panel/panel-addto.c:1019
+#: nexaris-panel/panel-addto.c:1019
 msgid "Add to Panel"
 msgstr "Adicionar ao Painel"
 
-#: mate-panel/panel-addto.c:1021
+#: nexaris-panel/panel-addto.c:1021
 msgid "Find an _item to add to the panel:"
 msgstr "Procurar um _item para adicionar ao painel:"
 
-#: mate-panel/panel-addto.c:1270
+#: nexaris-panel/panel-addto.c:1270
 msgid "_Back"
 msgstr "_Retroceder"
 
-#: mate-panel/panel-applet-frame.c:758
+#: nexaris-panel/panel-applet-frame.c:758
 #, c-format
 msgid "\"%s\" has quit unexpectedly"
 msgstr "\"%s\" terminou inesperadamente"
 
-#: mate-panel/panel-applet-frame.c:760
+#: nexaris-panel/panel-applet-frame.c:760
 msgid "Panel object has quit unexpectedly"
 msgstr "Objeto de painel terminou inesperadamente"
 
-#: mate-panel/panel-applet-frame.c:767
+#: nexaris-panel/panel-applet-frame.c:767
 msgid ""
 "If you reload a panel object, it will automatically be added back to the "
 "panel."
@@ -2627,50 +2627,50 @@ msgstr ""
 "Se reler um objeto de painel, será imediatamente adicionado novamente ao "
 "painel."
 
-#: mate-panel/panel-applet-frame.c:774
+#: nexaris-panel/panel-applet-frame.c:774
 msgid "D_elete"
 msgstr "E_liminar"
 
-#: mate-panel/panel-applet-frame.c:775 mate-panel/panel-applet-frame.c:780
+#: nexaris-panel/panel-applet-frame.c:775 nexaris-panel/panel-applet-frame.c:780
 msgid "_Don't Reload"
 msgstr "_Não Reler"
 
-#: mate-panel/panel-applet-frame.c:776 mate-panel/panel-applet-frame.c:781
+#: nexaris-panel/panel-applet-frame.c:776 nexaris-panel/panel-applet-frame.c:781
 msgid "_Reload"
 msgstr "_Recarregar"
 
-#: mate-panel/panel-applet-frame.c:947
+#: nexaris-panel/panel-applet-frame.c:947
 #, c-format
 msgid "The panel encountered a problem while loading \"%s\"."
 msgstr "O painel encontrou um problema ao ler \"%s\"."
 
-#: mate-panel/panel-applet-frame.c:962
+#: nexaris-panel/panel-applet-frame.c:962
 msgid "Do you want to delete the applet from your configuration?"
 msgstr "Deseja remover a applet da sua configuração?"
 
-#: mate-panel/panel-applet-frame.c:969 mate-panel/panel.c:1495
+#: nexaris-panel/panel-applet-frame.c:969 nexaris-panel/panel.c:1495
 msgid "_Delete"
 msgstr "_Apagar"
 
-#: mate-panel/panel-context-menu.c:92
+#: nexaris-panel/panel-context-menu.c:92
 msgid "And many, many others…"
 msgstr "E muitos outros..."
 
-#: mate-panel/panel-context-menu.c:115
-msgid "The MATE Panel"
-msgstr "O MATE Panel"
+#: nexaris-panel/panel-context-menu.c:115
+msgid "The Nexaris Panel"
+msgstr "O Nexaris Panel"
 
-#: mate-panel/panel-context-menu.c:117
+#: nexaris-panel/panel-context-menu.c:117
 msgid ""
 "Copyright © 1997-2003 Free Software Foundation, Inc.\n"
 "Copyright © 2004 Vincent Untz\n"
-"Copyright © 2011-2021 MATE developers"
+"Copyright © 2011-2021 Nexaris developers"
 msgstr ""
 "Copyright © 1997-2003 Free Software Foundation, Inc.\n"
 "Copyright © 2004 Vincent Untz\n"
-"Copyright © 2011-2021 MATE developers"
+"Copyright © 2011-2021 Nexaris developers"
 
-#: mate-panel/panel-context-menu.c:120
+#: nexaris-panel/panel-context-menu.c:120
 msgid ""
 "This program is responsible for launching other applications and provides "
 "useful utilities."
@@ -2678,23 +2678,23 @@ msgstr ""
 "Esta aplicação é responsável por iniciar outras aplicações e disponibiliza "
 "utilitários úteis."
 
-#: mate-panel/panel-context-menu.c:124
-msgid "About the MATE Panel"
-msgstr "Sobre o MATE Panel"
+#: nexaris-panel/panel-context-menu.c:124
+msgid "About the Nexaris Panel"
+msgstr "Sobre o Nexaris Panel"
 
-#: mate-panel/panel-context-menu.c:155
+#: nexaris-panel/panel-context-menu.c:155
 msgid "Cannot delete this panel"
 msgstr "Incapaz de remover este painel"
 
-#: mate-panel/panel-context-menu.c:156
+#: nexaris-panel/panel-context-menu.c:156
 msgid "You must always have at least one panel."
 msgstr "Tem de possuir sempre pelo menos um painel."
 
-#: mate-panel/panel-context-menu.c:200
+#: nexaris-panel/panel-context-menu.c:200
 msgid "Reset all panels?"
 msgstr "Restabelecer todos os painéis?"
 
-#: mate-panel/panel-context-menu.c:201
+#: nexaris-panel/panel-context-menu.c:201
 msgid ""
 "When the panels are reset, all \n"
 "custom settings are lost."
@@ -2702,119 +2702,119 @@ msgstr ""
 "Quando os paineis são restabelecidos,\n"
 "todas as definições personalizadas são perdidas."
 
-#: mate-panel/panel-context-menu.c:215
+#: nexaris-panel/panel-context-menu.c:215
 msgid "_Reset Panels"
 msgstr "_Restabelecer Painéis"
 
-#: mate-panel/panel-context-menu.c:237
+#: nexaris-panel/panel-context-menu.c:237
 msgid "_Add to Panel…"
 msgstr "_Adicionar ao Painel..."
 
-#: mate-panel/panel-context-menu.c:258
+#: nexaris-panel/panel-context-menu.c:258
 msgid "_Reset All Panels"
 msgstr "_Restabelecer todos os Painéis"
 
-#: mate-panel/panel-context-menu.c:265
+#: nexaris-panel/panel-context-menu.c:265
 msgid "_Delete This Panel"
 msgstr "_Remover Este Painel"
 
-#: mate-panel/panel-context-menu.c:278
+#: nexaris-panel/panel-context-menu.c:278
 msgid "_New Panel"
 msgstr "_Novo Painel"
 
-#: mate-panel/panel-context-menu.c:327
+#: nexaris-panel/panel-context-menu.c:327
 msgid "A_bout Panels"
 msgstr "So_bre os Painéis"
 
-#: mate-panel/panel-ditem-editor.c:117
+#: nexaris-panel/panel-ditem-editor.c:117
 msgid "Application"
 msgstr "Aplicação"
 
-#: mate-panel/panel-ditem-editor.c:119
+#: nexaris-panel/panel-ditem-editor.c:119
 msgid "Application in Terminal"
 msgstr "Aplicação na Consola"
 
-#: mate-panel/panel-ditem-editor.c:121
+#: nexaris-panel/panel-ditem-editor.c:121
 msgid "Location"
 msgstr "Local"
 
-#: mate-panel/panel-ditem-editor.c:847
+#: nexaris-panel/panel-ditem-editor.c:847
 msgid "Choose an application..."
 msgstr "Escolha uma aplicação..."
 
-#: mate-panel/panel-ditem-editor.c:851
+#: nexaris-panel/panel-ditem-editor.c:851
 msgid "Choose a file..."
 msgstr "Escolha um ficheiro..."
 
-#: mate-panel/panel-ditem-editor.c:1003 mate-panel/panel-ditem-editor.c:1012
-#: mate-panel/panel-ditem-editor-dialog.ui:197
+#: nexaris-panel/panel-ditem-editor.c:1003 nexaris-panel/panel-ditem-editor.c:1012
+#: nexaris-panel/panel-ditem-editor-dialog.ui:197
 msgid "Comm_and:"
 msgstr "Com_ando:"
 
-#: mate-panel/panel-ditem-editor.c:1021
+#: nexaris-panel/panel-ditem-editor.c:1021
 msgid "_Location:"
 msgstr "_Localização:"
 
-#: mate-panel/panel-ditem-editor.c:1178
+#: nexaris-panel/panel-ditem-editor.c:1178
 msgid "The name of the launcher is not set."
 msgstr "O nome do iniciador não está definido."
 
-#: mate-panel/panel-ditem-editor.c:1182
+#: nexaris-panel/panel-ditem-editor.c:1182
 msgid "Could not save directory properties"
 msgstr "Incapaz de gravar as propriedades do diretório"
 
-#: mate-panel/panel-ditem-editor.c:1183
+#: nexaris-panel/panel-ditem-editor.c:1183
 msgid "The name of the directory is not set."
 msgstr "O nome do diretório não está definido."
 
-#: mate-panel/panel-ditem-editor.c:1199
+#: nexaris-panel/panel-ditem-editor.c:1199
 msgid "The command of the launcher is not set."
 msgstr "O comando do iniciador não está definido."
 
-#: mate-panel/panel-ditem-editor.c:1202
+#: nexaris-panel/panel-ditem-editor.c:1202
 msgid "The location of the launcher is not set."
 msgstr "A localização do iniciador não está definida."
 
-#: mate-panel/panel-ditem-editor.c:1278
+#: nexaris-panel/panel-ditem-editor.c:1278
 msgid "Could not display help document"
 msgstr "Não foi possível mostrar o documento da ajuda"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:60
+#: nexaris-panel/panel-ditem-editor-dialog.ui:60
 msgid "_Revert"
 msgstr "_Reverter"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:108
+#: nexaris-panel/panel-ditem-editor-dialog.ui:108
 msgid "_Ok"
 msgstr "_Aceitar"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:163
+#: nexaris-panel/panel-ditem-editor-dialog.ui:163
 msgid "_Type:"
 msgstr "_Tipo:"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:180
+#: nexaris-panel/panel-ditem-editor-dialog.ui:180
 msgid "_Name:"
 msgstr "_Nome:"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:214
+#: nexaris-panel/panel-ditem-editor-dialog.ui:214
 msgid "Co_mment:"
 msgstr "Co_mentário:"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:269
+#: nexaris-panel/panel-ditem-editor-dialog.ui:269
 msgid "_Browse..."
 msgstr "_Procurar..."
 
-#: mate-panel/panel-force-quit.c:87
+#: nexaris-panel/panel-force-quit.c:87
 msgid ""
 "Click on a window to force the application to quit. To cancel press <ESC>."
 msgstr ""
 "Clique numa janela para forçar a aplicação a terminar. Para cancelar prima "
 "<ESC>."
 
-#: mate-panel/panel-force-quit.c:233
+#: nexaris-panel/panel-force-quit.c:233
 msgid "Force this application to exit?"
 msgstr "Forçar esta aplicação a terminar?"
 
-#: mate-panel/panel-force-quit.c:236
+#: nexaris-panel/panel-force-quit.c:236
 msgid ""
 "If you choose to force an application to exit, unsaved changes in any open "
 "documents in it might get lost."
@@ -2822,274 +2822,274 @@ msgstr ""
 "Se decidir forçar uma aplicação a terminar, alterações por gravar em "
 "quaisquer os documentos nela abertos poderão ser perdidas."
 
-#: mate-panel/panel-menu-bar.c:98
+#: nexaris-panel/panel-menu-bar.c:98
 msgid "Browse and run installed applications"
 msgstr "Consultar e iniciar aplicações instaladas"
 
-#: mate-panel/panel-menu-bar.c:99
+#: nexaris-panel/panel-menu-bar.c:99
 msgid "Access documents, folders and network places"
 msgstr "Aceder a documentos, pastas e locais na rede"
 
-#: mate-panel/panel-menu-bar.c:100
+#: nexaris-panel/panel-menu-bar.c:100
 msgid "Change desktop appearance and behavior, get help, or log out"
 msgstr ""
 "Alterar a aparência do ambiente de trabalho e comportamento, obter ajuda ou "
 "terminar a sessão"
 
-#: mate-panel/panel-menu-bar.c:170
+#: nexaris-panel/panel-menu-bar.c:170
 msgid "Applications"
 msgstr "Aplicações"
 
-#: mate-panel/panel-menu-bar.c:360 mate-panel/panel-menu-button.c:705
+#: nexaris-panel/panel-menu-bar.c:360 nexaris-panel/panel-menu-button.c:705
 msgid "_Edit Menus"
 msgstr "_Editar Menus"
 
-#: mate-panel/panel-menu-button.c:1123
+#: nexaris-panel/panel-menu-button.c:1123
 msgid "Main Menu"
 msgstr "Menu principal"
 
-#: mate-panel/panel-menu-items.c:464
+#: nexaris-panel/panel-menu-items.c:464
 msgid "Bookmarks"
 msgstr "Marcadores"
 
 #. Translators: %s is a URI
-#: mate-panel/panel-menu-items.c:487 mate-panel/panel.c:571
+#: nexaris-panel/panel-menu-items.c:487 nexaris-panel/panel.c:571
 #, c-format
 msgid "Open '%s'"
 msgstr "Abrir \"%s\""
 
-#: mate-panel/panel-menu-items.c:558
+#: nexaris-panel/panel-menu-items.c:558
 #, c-format
 msgid "Unable to scan %s for media changes"
 msgstr "Incapaz de analisar %s para procurar alterações de media"
 
-#: mate-panel/panel-menu-items.c:602
+#: nexaris-panel/panel-menu-items.c:602
 #, c-format
 msgid "Rescan %s"
 msgstr "Reanalisar %s"
 
-#: mate-panel/panel-menu-items.c:640
+#: nexaris-panel/panel-menu-items.c:640
 #, c-format
 msgid "Unable to mount %s"
 msgstr "Incapaz de montar %s"
 
-#: mate-panel/panel-menu-items.c:703
+#: nexaris-panel/panel-menu-items.c:703
 #, c-format
 msgid "Mount %s"
 msgstr "Montar %s"
 
-#: mate-panel/panel-menu-items.c:912
+#: nexaris-panel/panel-menu-items.c:912
 msgid "Removable Media"
 msgstr "Media Removível"
 
-#: mate-panel/panel-menu-items.c:998
+#: nexaris-panel/panel-menu-items.c:998
 msgid "Network Places"
 msgstr "Locais na Rede"
 
-#: mate-panel/panel-menu-items.c:1037
+#: nexaris-panel/panel-menu-items.c:1037
 msgid "Open your personal folder"
 msgstr "Abrir a sua pasta pessoal"
 
 #. Translators: Desktop is used here as in
 #. * "Desktop Folder" (this is not the Desktop
 #. * environment).
-#: mate-panel/panel-menu-items.c:1056
+#: nexaris-panel/panel-menu-items.c:1056
 msgctxt "Desktop Folder"
 msgid "Desktop"
 msgstr "Área de Trabalho"
 
-#: mate-panel/panel-menu-items.c:1057
+#: nexaris-panel/panel-menu-items.c:1057
 msgid "Open the contents of your desktop in a folder"
 msgstr "Abrir o conteúdo da sua área de trabalho numa pasta"
 
-#: mate-panel/panel-menu-items.c:1074
+#: nexaris-panel/panel-menu-items.c:1074
 msgid "Computer"
 msgstr "Computador"
 
-#: mate-panel/panel-menu-items.c:1080
+#: nexaris-panel/panel-menu-items.c:1080
 msgid ""
 "Browse all local and remote disks and folders accessible from this computer"
 msgstr ""
 "Explorar todos os discos e pastas acessíveis, locais e remotos, a partir "
 "deste computador"
 
-#: mate-panel/panel-menu-items.c:1093
+#: nexaris-panel/panel-menu-items.c:1093
 msgid "Network"
 msgstr "Rede"
 
-#: mate-panel/panel-menu-items.c:1094
+#: nexaris-panel/panel-menu-items.c:1094
 msgid "Browse bookmarked and local network locations"
 msgstr "Navegar nas localizações marcadas ou na rede local"
 
-#: mate-panel/panel-menu-items.c:1457
+#: nexaris-panel/panel-menu-items.c:1457
 msgid "Places"
 msgstr "Localizações"
 
-#: mate-panel/panel-menu-items.c:1485
+#: nexaris-panel/panel-menu-items.c:1485
 msgid "System"
 msgstr "Sistema"
 
 #. Translators: translate "1" (msgctxt: "panel:showusername") to anything
 #. * but "1" if "Log Out %s" doesn't make any sense in your
 #. * language (where %s is a username).
-#: mate-panel/panel-menu-items.c:1570
+#: nexaris-panel/panel-menu-items.c:1570
 msgctxt "panel:showusername"
 msgid "1"
 msgstr "1"
 
 #. Translators: this string is used ONLY if you translated
 #. * "1" (msgctxt: "panel:showusername") to "1"
-#: mate-panel/panel-menu-items.c:1582
+#: nexaris-panel/panel-menu-items.c:1582
 #, c-format
 msgid "Log Out %s..."
 msgstr "Terminar a Sessão de %s..."
 
 #. Translators: this string is used ONLY if you translated
 #. * "1" (msgctxt: "panel:showusername") to "1"
-#: mate-panel/panel-menu-items.c:1586
+#: nexaris-panel/panel-menu-items.c:1586
 #, c-format
 msgid "Log out %s of this session to log in as a different user"
 msgstr ""
 "Terminar a sessão de %s para iniciar outra com um utilizador diferente"
 
-#: mate-panel/panel-properties-dialog.c:120 mate-panel/panel-test-applets.c:59
+#: nexaris-panel/panel-properties-dialog.c:120 nexaris-panel/panel-test-applets.c:59
 msgctxt "Orientation"
 msgid "Top"
 msgstr "Superior"
 
-#: mate-panel/panel-properties-dialog.c:121 mate-panel/panel-test-applets.c:60
+#: nexaris-panel/panel-properties-dialog.c:121 nexaris-panel/panel-test-applets.c:60
 msgctxt "Orientation"
 msgid "Bottom"
 msgstr "Inferior"
 
-#: mate-panel/panel-properties-dialog.c:122 mate-panel/panel-test-applets.c:61
+#: nexaris-panel/panel-properties-dialog.c:122 nexaris-panel/panel-test-applets.c:61
 msgctxt "Orientation"
 msgid "Left"
 msgstr "Esquerda"
 
-#: mate-panel/panel-properties-dialog.c:123 mate-panel/panel-test-applets.c:62
+#: nexaris-panel/panel-properties-dialog.c:123 nexaris-panel/panel-test-applets.c:62
 msgctxt "Orientation"
 msgid "Right"
 msgstr "Direita"
 
-#: mate-panel/panel-properties-dialog.c:827
+#: nexaris-panel/panel-properties-dialog.c:827
 msgid "Drawer Properties"
 msgstr "Propriedades da Gaveta"
 
-#: mate-panel/panel-properties-dialog.ui:62
+#: nexaris-panel/panel-properties-dialog.ui:62
 msgid "Panel Properties"
 msgstr "Propriedades do Painel"
 
-#: mate-panel/panel-properties-dialog.ui:148
-#: mate-panel/panel-properties-dialog.ui:416
+#: nexaris-panel/panel-properties-dialog.ui:148
+#: nexaris-panel/panel-properties-dialog.ui:416
 msgid "Some of these properties are locked down"
 msgstr "Algumas destas propriedades estão trancadas"
 
-#: mate-panel/panel-properties-dialog.ui:189
+#: nexaris-panel/panel-properties-dialog.ui:189
 msgid "_Icon:"
 msgstr "Ícon_e:"
 
-#: mate-panel/panel-properties-dialog.ui:249
-#: mate-panel/panel-test-applets.ui:116
+#: nexaris-panel/panel-properties-dialog.ui:249
+#: nexaris-panel/panel-test-applets.ui:116
 msgid "_Orientation:"
 msgstr "_Orientação:"
 
-#: mate-panel/panel-properties-dialog.ui:263
-#: mate-panel/panel-test-applets.ui:86
+#: nexaris-panel/panel-properties-dialog.ui:263
+#: nexaris-panel/panel-test-applets.ui:86
 msgid "_Size:"
 msgstr "_Tamanho:"
 
-#: mate-panel/panel-properties-dialog.ui:281
+#: nexaris-panel/panel-properties-dialog.ui:281
 msgid "E_xpand"
 msgstr "E_xpandir"
 
-#: mate-panel/panel-properties-dialog.ui:296
+#: nexaris-panel/panel-properties-dialog.ui:296
 msgid "_Autohide"
 msgstr "Esconder _Automaticamente"
 
-#: mate-panel/panel-properties-dialog.ui:317
+#: nexaris-panel/panel-properties-dialog.ui:317
 msgid "Show hide _buttons"
 msgstr "Apresentar _botões de esconder"
 
-#: mate-panel/panel-properties-dialog.ui:348
+#: nexaris-panel/panel-properties-dialog.ui:348
 msgid "Arro_ws on hide buttons"
 msgstr "Se_tas nos botões de esconder"
 
-#: mate-panel/panel-properties-dialog.ui:433
+#: nexaris-panel/panel-properties-dialog.ui:433
 msgid "_None (use system theme)"
 msgstr "_Nenhum (utilizar tema de sistema)"
 
-#: mate-panel/panel-properties-dialog.ui:453
+#: nexaris-panel/panel-properties-dialog.ui:453
 msgid "Solid c_olor"
 msgstr "C_or sólida"
 
-#: mate-panel/panel-properties-dialog.ui:501
+#: nexaris-panel/panel-properties-dialog.ui:501
 msgid "Pick a color"
 msgstr "Escolha uma cor"
 
-#: mate-panel/panel-properties-dialog.ui:531
+#: nexaris-panel/panel-properties-dialog.ui:531
 msgid "<small>Transparent</small>"
 msgstr "<small>Transparente</small>"
 
-#: mate-panel/panel-properties-dialog.ui:545
+#: nexaris-panel/panel-properties-dialog.ui:545
 msgid "<small>Opaque</small>"
 msgstr "<small>Opaco</small>"
 
-#: mate-panel/panel-properties-dialog.ui:566
+#: nexaris-panel/panel-properties-dialog.ui:566
 msgid "Co_lor:"
 msgstr "C_or:"
 
-#: mate-panel/panel-properties-dialog.ui:579
+#: nexaris-panel/panel-properties-dialog.ui:579
 msgid "S_tyle:"
 msgstr "Es_tilo:"
 
-#: mate-panel/panel-properties-dialog.ui:613
+#: nexaris-panel/panel-properties-dialog.ui:613
 msgid "Background _image:"
 msgstr "_Imagem de fundo:"
 
-#: mate-panel/panel-properties-dialog.ui:647
+#: nexaris-panel/panel-properties-dialog.ui:647
 msgid "Select background"
 msgstr "Selecione o fundo"
 
-#: mate-panel/panel-properties-dialog.ui:678
+#: nexaris-panel/panel-properties-dialog.ui:678
 msgid "Background"
 msgstr "Fundo"
 
-#: mate-panel/panel-properties-dialog.ui:710
+#: nexaris-panel/panel-properties-dialog.ui:710
 msgid "Image Background Details"
 msgstr "Detalhes da Imagem de Fundo"
 
-#: mate-panel/panel-properties-dialog.ui:780
+#: nexaris-panel/panel-properties-dialog.ui:780
 msgid "_Tile"
 msgstr "_Mosaico"
 
-#: mate-panel/panel-properties-dialog.ui:795
+#: nexaris-panel/panel-properties-dialog.ui:795
 msgid "_Scale"
 msgstr "E_scala"
 
-#: mate-panel/panel-properties-dialog.ui:811
+#: nexaris-panel/panel-properties-dialog.ui:811
 msgid "St_retch"
 msgstr "Estica_r"
 
-#: mate-panel/panel-properties-dialog.ui:834
+#: nexaris-panel/panel-properties-dialog.ui:834
 msgid "Rotate image when panel is _vertical"
 msgstr "Rodar imagem se painel for _vertical"
 
-#: mate-panel/panel-recent.c:78 mate-panel/panel-recent.c:88
+#: nexaris-panel/panel-recent.c:78 nexaris-panel/panel-recent.c:88
 #, c-format
 msgid "Could not open recently used document \"%s\""
 msgstr "Incapaz de abrir o documento utilizado recentemente \"%s\""
 
-#: mate-panel/panel-recent.c:90
+#: nexaris-panel/panel-recent.c:90
 #, c-format
 msgid "An unknown error occurred while trying to open \"%s\"."
 msgstr "Ocorreu um erro desconhecido ao tentar abrir \"%s\"."
 
-#: mate-panel/panel-recent.c:147
+#: nexaris-panel/panel-recent.c:147
 msgid "Clear the Recent Documents list?"
 msgstr "Limpar a lista de Documentos Recentes?"
 
-#: mate-panel/panel-recent.c:149
+#: nexaris-panel/panel-recent.c:149
 msgid ""
 "If you clear the Recent Documents list, you clear the following:\n"
 "• All items from the Places → Recent Documents menu item.\n"
@@ -3099,61 +3099,61 @@ msgstr ""
 "• Todos os itens do item de menu Locais → Documentos Recentes.\n"
 "• Todos os itens da lista de documentos recentes em todas as aplicações."
 
-#: mate-panel/panel-recent.c:164
+#: nexaris-panel/panel-recent.c:164
 msgid "Clear Recent Documents"
 msgstr "Limpar os Documentos Recentes"
 
-#: mate-panel/panel-recent.c:200
+#: nexaris-panel/panel-recent.c:200
 msgid "Recent Documents"
 msgstr "Documentos Recentes"
 
-#: mate-panel/panel-recent.c:242
+#: nexaris-panel/panel-recent.c:242
 msgid "Clear Recent Documents..."
 msgstr "Limpar os Documentos Recentes..."
 
-#: mate-panel/panel-recent.c:244
+#: nexaris-panel/panel-recent.c:244
 msgid "Clear all items from the recent documents list"
 msgstr "Limpar todos os itens da lista de documentos recentes"
 
-#: mate-panel/panel-run-dialog.c:469
+#: nexaris-panel/panel-run-dialog.c:469
 #, c-format
 msgid "Could not run command '%s'"
 msgstr "Incapaz de executar o comando '%s'"
 
-#: mate-panel/panel-run-dialog.c:510
+#: nexaris-panel/panel-run-dialog.c:510
 #, c-format
 msgid "Could not convert '%s' from UTF-8"
 msgstr "Incapaz de converter '%s' de UTF-8"
 
-#: mate-panel/panel-run-dialog.c:1335
+#: nexaris-panel/panel-run-dialog.c:1335
 msgid "Choose a file to append to the command..."
 msgstr "Escolha um ficheiro a acrescentar ao comando..."
 
-#: mate-panel/panel-run-dialog.c:1689 mate-panel/panel-run-dialog.ui:272
+#: nexaris-panel/panel-run-dialog.c:1689 nexaris-panel/panel-run-dialog.ui:272
 msgid "Select an application to view its description."
 msgstr "Selecione uma aplicação para ver a sua descrição."
 
-#: mate-panel/panel-run-dialog.c:1746
+#: nexaris-panel/panel-run-dialog.c:1746
 #, c-format
 msgid "Will run command: '%s'"
 msgstr "Irá executar comando: '%s'"
 
-#: mate-panel/panel-run-dialog.c:1779
+#: nexaris-panel/panel-run-dialog.c:1779
 #, c-format
 msgid "URI list dropped on run dialog had wrong format (%d) or length (%d)\n"
 msgstr ""
 "URI largado no diálogo de execução possui um formato (%d) ou comprimento "
 "(%d) inválido\n"
 
-#: mate-panel/panel-run-dialog.ui:23
+#: nexaris-panel/panel-run-dialog.ui:23
 msgid "Run Application"
 msgstr "Executar Aplicação"
 
-#: mate-panel/panel-run-dialog.ui:71 mate-panel/panel-stock-icons.c:97
+#: nexaris-panel/panel-run-dialog.ui:71 nexaris-panel/panel-stock-icons.c:97
 msgid "_Run"
 msgstr "Executa_r"
 
-#: mate-panel/panel-run-dialog.ui:81
+#: nexaris-panel/panel-run-dialog.ui:81
 msgid ""
 "Click this button to run the selected application or the command in the "
 "command entry field."
@@ -3161,27 +3161,27 @@ msgstr ""
 "Clique neste botão para executar a aplicação selecionada ou o comando no "
 "campo de introdução de comando."
 
-#: mate-panel/panel-run-dialog.ui:125
+#: nexaris-panel/panel-run-dialog.ui:125
 msgid "Command icon"
 msgstr "Ícone de comando"
 
-#: mate-panel/panel-run-dialog.ui:126
+#: nexaris-panel/panel-run-dialog.ui:126
 msgid "The icon of the command to be run."
 msgstr "O ícone do comando a executar."
 
-#: mate-panel/panel-run-dialog.ui:170
+#: nexaris-panel/panel-run-dialog.ui:170
 msgid "Run in _terminal"
 msgstr "Execu_tar na consola"
 
-#: mate-panel/panel-run-dialog.ui:178
+#: nexaris-panel/panel-run-dialog.ui:178
 msgid "Select this box to run the command in a terminal window."
 msgstr "Selecione esta caixa para executar o comando numa janela de consola."
 
-#: mate-panel/panel-run-dialog.ui:190
+#: nexaris-panel/panel-run-dialog.ui:190
 msgid "Run with _file..."
 msgstr "Executar com _ficheiro..."
 
-#: mate-panel/panel-run-dialog.ui:197
+#: nexaris-panel/panel-run-dialog.ui:197
 msgid ""
 "Click this button to browse for a file whose name to append to the command "
 "string."
@@ -3189,151 +3189,151 @@ msgstr ""
 "Clique neste botão para procurar um ficheiro cujo nome será adicionado à "
 "expressão de comando."
 
-#: mate-panel/panel-run-dialog.ui:256
+#: nexaris-panel/panel-run-dialog.ui:256
 msgid "List of known applications"
 msgstr "Lista de aplicações conhecidas"
 
-#: mate-panel/panel-run-dialog.ui:290
+#: nexaris-panel/panel-run-dialog.ui:290
 msgid "Show list of known _applications"
 msgstr "Apresentar lista de _aplicações conhecidas"
 
-#: mate-panel/panel-stock-icons.c:98
+#: nexaris-panel/panel-stock-icons.c:98
 msgid "_Force quit"
 msgstr "_Forçar saída"
 
-#: mate-panel/panel-stock-icons.c:99
+#: nexaris-panel/panel-stock-icons.c:99
 msgid "C_lear"
 msgstr "_Limpar"
 
-#: mate-panel/panel-stock-icons.c:100
+#: nexaris-panel/panel-stock-icons.c:100
 msgid "D_on't Delete"
 msgstr "Nã_o Apagar"
 
-#: mate-panel/panel-test-applets.c:40
+#: nexaris-panel/panel-test-applets.c:40
 msgid "Specify an applet IID to load"
 msgstr "Especificar um IID de applet a ler"
 
-#: mate-panel/panel-test-applets.c:41
+#: nexaris-panel/panel-test-applets.c:41
 msgid ""
 "Specify a gsettings path in which the applet preferences should be stored"
 msgstr ""
 "Especificar um caminho \"gsettings\" em que devem ser guardadas as "
 "preferências da applet"
 
-#: mate-panel/panel-test-applets.c:42
+#: nexaris-panel/panel-test-applets.c:42
 msgid "Specify the initial size of the applet (xx-small, medium, large etc.)"
 msgstr ""
 "Especificar o tamanho inicial da applet (extra-pequeno, médio, grande, etc.)"
 
-#: mate-panel/panel-test-applets.c:43
+#: nexaris-panel/panel-test-applets.c:43
 msgid ""
 "Specify the initial orientation of the applet (top, bottom, left or right)"
 msgstr ""
 "Especificar a orientação inicial da applet (superior, inferior, esquerda, "
 "direita)"
 
-#: mate-panel/panel-test-applets.c:66
+#: nexaris-panel/panel-test-applets.c:66
 msgctxt "Size"
 msgid "XX Small"
 msgstr "Extra-extra Pequeno"
 
-#: mate-panel/panel-test-applets.c:67
+#: nexaris-panel/panel-test-applets.c:67
 msgctxt "Size"
 msgid "X Small"
 msgstr "Extra Pequeno"
 
-#: mate-panel/panel-test-applets.c:68
+#: nexaris-panel/panel-test-applets.c:68
 msgctxt "Size"
 msgid "Small"
 msgstr "Pequeno"
 
-#: mate-panel/panel-test-applets.c:69
+#: nexaris-panel/panel-test-applets.c:69
 msgctxt "Size"
 msgid "Medium"
 msgstr "Médio"
 
-#: mate-panel/panel-test-applets.c:70
+#: nexaris-panel/panel-test-applets.c:70
 msgctxt "Size"
 msgid "Large"
 msgstr "Grande"
 
-#: mate-panel/panel-test-applets.c:71
+#: nexaris-panel/panel-test-applets.c:71
 msgctxt "Size"
 msgid "X Large"
 msgstr "Extra Grande"
 
-#: mate-panel/panel-test-applets.c:72
+#: nexaris-panel/panel-test-applets.c:72
 msgctxt "Size"
 msgid "XX Large"
 msgstr "Extra-extra Grande"
 
-#: mate-panel/panel-test-applets.c:130
+#: nexaris-panel/panel-test-applets.c:130
 #, c-format
 msgid "Failed to load applet %s"
 msgstr "Falha ao ler a applet %s"
 
 #. This is an utility to easily test various applets
-#: mate-panel/panel-test-applets.ui:18
+#: nexaris-panel/panel-test-applets.ui:18
 msgid "Test applet utility"
 msgstr "Utilitário de teste de applet"
 
-#: mate-panel/panel-test-applets.ui:35
+#: nexaris-panel/panel-test-applets.ui:35
 msgid "_Execute"
 msgstr "_Executar"
 
-#: mate-panel/panel-test-applets.ui:101
+#: nexaris-panel/panel-test-applets.ui:101
 msgid "_Applet:"
 msgstr "_Applet:"
 
-#: mate-panel/panel-test-applets.ui:131
+#: nexaris-panel/panel-test-applets.ui:131
 msgid "_Prefs Path:"
 msgstr "Caminho de _Prefs:"
 
-#: mate-panel/panel-toplevel.c:1207
+#: nexaris-panel/panel-toplevel.c:1207
 msgid "Hide Panel"
 msgstr "Esconder Painel"
 
-#: mate-panel/panel-toplevel.c:1646 mate-panel/panel-toplevel.c:1656
+#: nexaris-panel/panel-toplevel.c:1646 nexaris-panel/panel-toplevel.c:1656
 msgid "Top Panel"
 msgstr "Painel superior"
 
-#: mate-panel/panel-toplevel.c:1648
+#: nexaris-panel/panel-toplevel.c:1648
 msgid "Bottom Panel"
 msgstr "Painel inferior"
 
-#: mate-panel/panel-toplevel.c:1650
+#: nexaris-panel/panel-toplevel.c:1650
 msgid "Left Panel"
 msgstr "Painel esquerdo"
 
-#: mate-panel/panel-toplevel.c:1652
+#: nexaris-panel/panel-toplevel.c:1652
 msgid "Right Panel"
 msgstr "Painel direito"
 
-#: mate-panel/panel-util.c:351
+#: nexaris-panel/panel-util.c:351
 #, c-format
 msgid "Icon '%s' not found"
 msgstr "Ícone %s não encontrado"
 
-#: mate-panel/panel-util.c:475
+#: nexaris-panel/panel-util.c:475
 #, c-format
 msgid "Could not execute '%s'"
 msgstr "Incapaz de executar '%s'"
 
-#: mate-panel/panel-util.c:702
+#: nexaris-panel/panel-util.c:702
 msgid "file"
 msgstr "ficheiro"
 
-#: mate-panel/panel-util.c:870
+#: nexaris-panel/panel-util.c:870
 msgid "Home Folder"
 msgstr "Pasta Pessoal"
 
 #. Translators: this is the same string as the one found in
 #. * caja
-#: mate-panel/panel-util.c:882
+#: nexaris-panel/panel-util.c:882
 msgid "File System"
 msgstr "Sistema de Ficheiros"
 
-#: mate-panel/panel-util.c:1045
+#: nexaris-panel/panel-util.c:1045
 msgid "Search"
 msgstr "Pesquisar"
 
@@ -3341,47 +3341,47 @@ msgstr "Pesquisar"
 #. * method, and the second string is a path. For
 #. * example, "Trash: some-directory". It means that the
 #. * directory called "some-directory" is in the trash.
-#: mate-panel/panel-util.c:1091
+#: nexaris-panel/panel-util.c:1091
 #, c-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: mate-panel/panel.c:504
+#: nexaris-panel/panel.c:504
 #, c-format
 msgid "Open URL: %s"
 msgstr "Abrir URL: %s"
 
-#: mate-panel/panel.c:670
+#: nexaris-panel/panel.c:670
 msgid "You dropped an image on the panel, what do you want to do?"
 msgstr "Foi movida uma imagem para o painel; qual é a acção a efectuar?"
 
-#: mate-panel/panel.c:672
+#: nexaris-panel/panel.c:672
 #, c-format
 msgid "You dropped the image \"%s\" on the panel."
 msgstr "A imagem  \"%s\" foi movida para o painel."
 
-#: mate-panel/panel.c:675
+#: nexaris-panel/panel.c:675
 msgid ""
 "Do you want to create a launcher for it or use it as the panel's background?"
 msgstr "É para criar um lançador ou é para usar como fundo do painel?"
 
-#: mate-panel/panel.c:678
+#: nexaris-panel/panel.c:678
 msgid "Do you want to use it as the panel's background?"
 msgstr "Usar como fundo do painel?"
 
-#: mate-panel/panel.c:692
+#: nexaris-panel/panel.c:692
 msgid "Create _Launcher"
 msgstr "Criar um _Lançador"
 
-#: mate-panel/panel.c:696
+#: nexaris-panel/panel.c:696
 msgid "Set _Background Image"
 msgstr "Definir como _Fundo"
 
-#: mate-panel/panel.c:1471
+#: nexaris-panel/panel.c:1471
 msgid "Delete this drawer?"
 msgstr "Remover esta gaveta?"
 
-#: mate-panel/panel.c:1472
+#: nexaris-panel/panel.c:1472
 msgid ""
 "When a drawer is deleted, the drawer and its\n"
 "settings are lost."
@@ -3389,11 +3389,11 @@ msgstr ""
 "Quando uma gaveta é removida, a gaveta e as suas\n"
 "configurações são perdidas."
 
-#: mate-panel/panel.c:1475
+#: nexaris-panel/panel.c:1475
 msgid "Delete this panel?"
 msgstr "Remover este painel?"
 
-#: mate-panel/panel.c:1476
+#: nexaris-panel/panel.c:1476
 msgid ""
 "When a panel is deleted, the panel and its\n"
 "settings are lost."
@@ -3401,18 +3401,18 @@ msgstr ""
 "Quando um painel é eliminado, o painel e as suas\n"
 "definições estão perdidos."
 
-#: libmate-panel-applet/org.mate.panel.TestApplet.mate-panel-applet.desktop.in:5
+#: libnexaris-panel-applet/org.nexaris.panel.TestApplet.nexaris-panel-applet.desktop.in:5
 msgid "Test DBus Applet Factory"
 msgstr "Fábrica de Applets Test DBus"
 
-#: libmate-panel-applet/org.mate.panel.TestApplet.mate-panel-applet.desktop.in:6
+#: libnexaris-panel-applet/org.nexaris.panel.TestApplet.nexaris-panel-applet.desktop.in:6
 msgid "Factory for Test DBus Applet"
 msgstr "Fábrica de Applets Test DBus"
 
-#: libmate-panel-applet/org.mate.panel.TestApplet.mate-panel-applet.desktop.in:9
+#: libnexaris-panel-applet/org.nexaris.panel.TestApplet.nexaris-panel-applet.desktop.in:9
 msgid "Test DBus Applet"
 msgstr "Applet 'Test DBus'"
 
-#: libmate-panel-applet/org.mate.panel.TestApplet.mate-panel-applet.desktop.in:10
-msgid "A simple applet for testing the MATE panel"
-msgstr "Applet simples para testar o Painel do MATE"
+#: libnexaris-panel-applet/org.nexaris.panel.TestApplet.nexaris-panel-applet.desktop.in:10
+msgid "A simple applet for testing the Nexaris panel"
+msgstr "Applet simples para testar o Painel do Nexaris"

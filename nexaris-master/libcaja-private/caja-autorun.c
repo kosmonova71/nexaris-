@@ -442,7 +442,7 @@ combo_box_changed (GtkComboBox *combo_box,
                           G_CALLBACK (dialog_response_cb), data);
         g_signal_connect (dialog, "destroy",
                           G_CALLBACK (dialog_destroy_cb), data);
-        gtk_widget_show (GTK_WIDGET (dialog));
+        gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 
         break;
     }
@@ -580,7 +580,7 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
                                                0,
                                                NULL);
 
-        /* TODO: integrate with PackageKit-mate to find applications */
+        /* TODO: integrate with PackageKit-nexaris to find applications */
 
         gtk_list_store_set (list_store, &iter,
                             COLUMN_AUTORUN_SURFACE, surface,
@@ -1237,7 +1237,7 @@ show_dialog:
     gtk_button_box_set_child_secondary (GTK_BUTTON_BOX (action_area), eject_button, TRUE);
 
     /* show the dialog */
-    gtk_widget_show_all (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 
     g_signal_connect (G_OBJECT (dialog),
                       "response",

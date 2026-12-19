@@ -2,7 +2,7 @@
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2010 Red Hat, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@
 #include <glib/gi18n-lib.h>
 #include <gmodule.h>
 
-#include "mate-settings-plugin.h"
+#include "nexaris-settings-plugin.h"
 #include "msd-rfkill-manager.h"
 #include "msd-rfkill-plugin.h"
 
@@ -34,7 +34,7 @@ struct _MsdRfkillPluginPrivate
         MsdRfkillManager *manager;
 };
 
-MATE_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MsdRfkillPlugin, msd_rfkill_plugin)
+Nexaris_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MsdRfkillPlugin, msd_rfkill_plugin)
 
 static void
 msd_rfkill_plugin_init (MsdRfkillPlugin *plugin)
@@ -68,7 +68,7 @@ msd_rfkill_plugin_finalize (GObject *object)
 }
 
 static void
-impl_activate (MateSettingsPlugin *plugin)
+impl_activate (NexarisSettingsPlugin *plugin)
 {
         gboolean res;
         GError  *error;
@@ -84,7 +84,7 @@ impl_activate (MateSettingsPlugin *plugin)
 }
 
 static void
-impl_deactivate (MateSettingsPlugin *plugin)
+impl_deactivate (NexarisSettingsPlugin *plugin)
 {
         g_debug ("Deactivating rfkill plugin");
         msd_rfkill_manager_stop (MSD_RFKILL_PLUGIN (plugin)->priv->manager);
@@ -94,7 +94,7 @@ static void
 msd_rfkill_plugin_class_init (MsdRfkillPluginClass *klass)
 {
         GObjectClass           *object_class = G_OBJECT_CLASS (klass);
-        MateSettingsPluginClass *plugin_class = MATE_SETTINGS_PLUGIN_CLASS (klass);
+        NexarisSettingsPluginClass *plugin_class = Nexaris_SETTINGS_PLUGIN_CLASS (klass);
 
         object_class->finalize = msd_rfkill_plugin_finalize;
 

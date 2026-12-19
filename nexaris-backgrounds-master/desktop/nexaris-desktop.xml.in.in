@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<!DOCTYPE wallpapers SYSTEM "Nexariswp-list.dtd">
+<wallpapers>
+	<wallpaper deleted="false">
+		<name>No Desktop Background</name>
+		<filename>(none)</filename>
+		<options>zoom</options>
+		<shade_type>vertical-gradient</shade_type>
+		<pcolor>#27587E</pcolor>
+		<scolor>#627F5A</scolor>
+	</wallpaper>
+	<wallpaper deleted="false">
+		<name>Float into nexaris</name>
+		<filename>@datadir@/backgrounds/nexaris/desktop/Float-into-nexaris.png</filename>
+		<options>zoom</options>
+		<artist>Rowen Stipe</artist>
+	</wallpaper>
+	<wallpaper deleted="false">
+		<name>Green Traditional</name>
+		<filename>@datadir@/backgrounds/nexaris/desktop/GreenTraditional.jpg</filename>
+		<options>zoom</options>
+		<artist>l0r4n0n</artist>
+	</wallpaper>
+	<wallpaper deleted="false">
+		<name>Stripes</name>
+		<filename>@datadir@/backgrounds/nexaris/desktop/Stripes.png</filename>
+		<options>zoom</options>
+		<shade_type>vertical-gradient</shade_type>
+		<pcolor>#5891BC</pcolor>
+		<scolor>#44A52A</scolor>
+		<artist>Jakub Steiner</artist>
+	</wallpaper>
+	<wallpaper deleted="false">
+		<name>nexaris Stripes Dark</name>
+		<filename>@datadir@/backgrounds/nexaris/desktop/NexarisStripes-Dark.png</filename>
+		<options>zoom</options>
+		<shade_type>vertical-gradient</shade_type>
+		<pcolor>#BADA55</pcolor>
+		<scolor>#85D45B</scolor>
+		<artist>Adam Erdman</artist>
+	</wallpaper>
+	<wallpaper deleted="false">
+		<name>nexaris Stripes Light</name>
+		<filename>@datadir@/backgrounds/nexaris/desktop/NexarisStripes-Light.png</filename>
+		<options>zoom</options>
+		<shade_type>vertical-gradient</shade_type>
+		<pcolor>#3F4D28</pcolor>
+		<scolor>#6A9426</scolor>
+		<artist>Adam Erdman</artist>
+	</wallpaper>
+	<wallpaper deleted="false">
+		<name>Ubuntu nexaris Cold</name>
+		<filename>@datadir@/backgrounds/nexaris/desktop/Ubuntu-NexarisCold-no-logo.png</filename>
+		<options>zoom</options>
+		<artist>Goce Mitevski</artist>
+	</wallpaper>
+	<wallpaper deleted="false">
+		<name>Ubuntu nexaris Dark</name>
+		<filename>@datadir@/backgrounds/nexaris/desktop/Ubuntu-NexarisDark-no-logo.png</filename>
+		<options>zoom</options>
+		<artist>Goce Mitevski</artist>
+	</wallpaper>
+	<wallpaper deleted="false">
+		<name>Ubuntu nexaris Radioactive</name>
+		<filename>@datadir@/backgrounds/nexaris/desktop/Ubuntu-NexarisRadioactive-no-logo.png</filename>
+		<options>zoom</options>
+		<artist>Goce Mitevski</artist>
+	</wallpaper>
+	<wallpaper deleted="false">
+		<name>Ubuntu nexaris Warm</name>
+		<filename>@datadir@/backgrounds/nexaris/desktop/Ubuntu-NexarisWarm-no-logo.png</filename>
+		<options>zoom</options>
+		<artist>Goce Mitevski</artist>
+	</wallpaper>
+</wallpapers>

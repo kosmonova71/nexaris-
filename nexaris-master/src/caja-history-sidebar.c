@@ -258,7 +258,7 @@ caja_history_sidebar_init (CajaHistorySidebar *sidebar)
     tree_view = GTK_TREE_VIEW (gtk_tree_view_new ());
     caja_compat_tree_view_avoid_css_assert (GTK_WIDGET (tree_view));
     gtk_tree_view_set_headers_visible (tree_view, FALSE);
-    gtk_widget_show (GTK_WIDGET (tree_view));
+    gtk_widget_set_visible (GTK_WIDGET (tree_view), TRUE);
 
     col = GTK_TREE_VIEW_COLUMN (gtk_tree_view_column_new ());
 
@@ -300,7 +300,7 @@ caja_history_sidebar_init (CajaHistorySidebar *sidebar)
     gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (sidebar->scrolled_window),
                                    GTK_WIDGET (tree_view));
     gtk_widget_set_parent (sidebar->scrolled_window, GTK_WIDGET (sidebar));
-    gtk_widget_show (GTK_WIDGET (sidebar));
+    gtk_widget_set_visible (GTK_WIDGET (sidebar), TRUE);
 
     sidebar->tree_view = tree_view;
 

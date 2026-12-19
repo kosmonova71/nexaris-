@@ -33,7 +33,7 @@
 #include <gdk/gdkkeysyms.h>
 
 #include <eel/eel-gtk-extensions.h>
-#include <eel/eel-mate-extensions.h>
+#include <eel/eel-nexaris-extensions.h>
 
 #include <libcaja-private/caja-global-preferences.h>
 
@@ -151,7 +151,7 @@ caja_bookmarks_window_response_callback (GtkDialog *dialog,
         GError *error = NULL;
 
         gtk_show_uri_on_window (GTK_WINDOW (dialog),
-                                "help:mate-user-guide/goscaja-36",
+                                "help:nexaris-user-guide/goscaja-36",
                                 gtk_get_current_event_time (), &error);
 
         if (error)
@@ -168,13 +168,13 @@ caja_bookmarks_window_response_callback (GtkDialog *dialog,
                               "response", G_CALLBACK (gtk_widget_destroy),
                               NULL);
             gtk_window_set_resizable (GTK_WINDOW (err_dialog), FALSE);
-            gtk_widget_show (err_dialog);
+            gtk_widget_set_visible (err_dialog, TRUE);
             g_error_free (error);
         }
     }
     else if (response_id == GTK_RESPONSE_CLOSE)
     {
-        gtk_widget_hide (GTK_WIDGET (dialog));
+        gtk_widget_set_visible (GTK_WIDGET (dialog), FALSE);
     }
 }
 
@@ -265,7 +265,7 @@ create_bookmarks_window (CajaBookmarkList *list, CajaWindow *window_source)
 
     bookmarks = list;
 
-    builder = gtk_builder_new_from_resource ("/org/mate/caja/caja-bookmarks-window.ui");
+    builder = gtk_builder_new_from_resource ("/org/nexaris/caja/caja-bookmarks-window.ui");
 
     window = (GtkWidget *)gtk_builder_get_object (builder, "bookmarks_dialog");
     bookmark_list_widget = (GtkTreeView *)gtk_builder_get_object (builder, "bookmark_tree_view");
@@ -329,7 +329,7 @@ create_bookmarks_window (CajaBookmarkList *list, CajaWindow *window_source)
 
     name_field = caja_entry_new ();
 
-    gtk_widget_show (name_field);
+    gtk_widget_set_visible (name_field, TRUE);
     gtk_box_pack_start (GTK_BOX (gtk_builder_get_object (builder, "bookmark_name_placeholder")),
                         name_field, TRUE, TRUE, 0);
 
@@ -338,7 +338,7 @@ create_bookmarks_window (CajaBookmarkList *list, CajaWindow *window_source)
         name_field);
 
     uri_field = caja_entry_new ();
-    gtk_widget_show (uri_field);
+    gtk_widget_set_visible (uri_field, TRUE);
     gtk_box_pack_start (GTK_BOX (gtk_builder_get_object (builder, "bookmark_location_placeholder")),
                         uri_field, TRUE, TRUE, 0);
 
@@ -936,7 +936,7 @@ on_window_delete_event (GtkWidget *widget,
                         GdkEvent *event,
                         gpointer user_data)
 {
-    gtk_widget_hide (widget);
+    gtk_widget_set_visible (widget, FALSE);
     return TRUE;
 }
 
@@ -1083,7 +1083,7 @@ handle_close_accelerator (GtkWindow *window,
     g_assert (user_data == NULL);
 
 	if (event->state & GDK_CONTROL_MASK && event->keyval == GDK_KEY_w) {
-        gtk_widget_hide (GTK_WIDGET (window));
+        gtk_widget_set_visible (GTK_WIDGET (window), FALSE);
         return TRUE;
     }
 

@@ -58,18 +58,18 @@ libwlrandr_la_SOURCES = 		\
 	$(generated_protocol_sources)
 
 libwlrandr_la_CPPFLAGS =						\
-	-I$(top_srcdir)/mate-settings-daemon			\
+	-I$(top_srcdir)/nexaris-settings-daemon			\
 	-I$(top_srcdir)/plugins/common				\
 	-I$(builddir)						\
 	-DBINDIR=\"$(bindir)\"					\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\"	\
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\"	\
 	$(AM_CPPFLAGS)
 
 libwlrandr_la_CFLAGS =			\
 	$(SETTINGS_PLUGIN_CFLAGS)	\
 	$(WAYLAND_CLIENT_CFLAGS)	\
 	$(LIBNOTIFY_CFLAGS)		\
-	$(MATE_DESKTOP_CFLAGS)		\
+	$(Nexaris_DESKTOP_CFLAGS)		\
 	$(AM_CFLAGS)			\
 	$(WARN_CFLAGS)
 
@@ -81,7 +81,7 @@ libwlrandr_la_LIBADD  =			\
 	$(SETTINGS_PLUGIN_LIBS)		\
 	$(WAYLAND_CLIENT_LIBS)		\
 	$(LIBNOTIFY_LIBS)		\
-	$(MATE_DESKTOP_LIBS)		\
+	$(Nexaris_DESKTOP_LIBS)		\
 	$(NULL)
 
 BUILT_SOURCES = $(generated_protocol_sources)
@@ -95,9 +95,9 @@ wlr-output-management-unstable-v1-protocol.c: $(protocol_src)
 	$(AM_V_GEN) $(WAYLAND_SCANNER) private-code $< $@
 
 plugin_in_files =			\
-	wlrandr.mate-settings-plugin.desktop.in
+	wlrandr.nexaris-settings-plugin.desktop.in
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = $(plugin_in_files) $(ICON_FILES) $(protocol_src)
 DISTCLEANFILES = $(plugin_DATA)

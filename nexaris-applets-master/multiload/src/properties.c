@@ -1,4 +1,4 @@
-/* MATE cpuload/memload panel applet
+/* Nexaris cpuload/memload panel applet
  * (C) 2002 The Free Software Foundation
  *
  * Authors:
@@ -16,8 +16,8 @@
 #include <gtk/gtk.h>
 
 #include <gio/gio.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 
 #include "global.h"
 
@@ -71,7 +71,7 @@ on_properties_dialog_response (GtkWidget       *widget,
         case GTK_RESPONSE_HELP:
 
             gtk_show_uri_on_window (NULL,
-                                    "help:mate-multiload/multiload-prefs",
+                                    "help:nexaris-multiload/multiload-prefs",
                                     gtk_get_current_event_time (),
                                     &error);
 
@@ -422,11 +422,11 @@ graph_set_active (MultiloadApplet *ma,
 
         for (i = 0; i < graph_n; i++)
             soft_set_sensitive(ma->check_boxes[i], TRUE);
-        gtk_widget_show_all (graph->main_widget);
+        gtk_widget_set_visible (graph->main_widget, TRUE);
         load_graph_start (graph);
     } else {
 	load_graph_stop (graph);
-        gtk_widget_hide (graph->main_widget);
+        gtk_widget_set_visible (graph->main_widget, FALSE);
         properties_set_insensitive (ma);
     }
 }
@@ -545,7 +545,7 @@ multiload_properties_cb (GtkAction       *action,
     GtkWidget  *dialog = NULL;
     GtkWidget  *graph_size_spin_button_label;
     const char *graph_size_spin_button_label_txt;
-    MatePanelAppletOrient orient;
+    NexarisPanelAppletOrient orient;
 
     if (ma->prop_dialog) {
         dialog = ma->prop_dialog;
@@ -595,10 +595,10 @@ multiload_properties_cb (GtkAction       *action,
     read_color_button (GET_WIDGET ("swapload_used_color_button"), ma->settings, KEY_SWAPLOAD_USED_COLOR);
 
     graph_size_spin_button_label = GET_WIDGET ("graph_size_spin_button_label");
-    orient = mate_panel_applet_get_orient(ma->applet);
+    orient = nexaris_panel_applet_get_orient(ma->applet);
     switch (orient) {
-        case MATE_PANEL_APPLET_ORIENT_UP:
-        case MATE_PANEL_APPLET_ORIENT_DOWN:
+        case Nexaris_PANEL_APPLET_ORIENT_UP:
+        case Nexaris_PANEL_APPLET_ORIENT_DOWN:
             graph_size_spin_button_label_txt = _("System m_onitor width:");
             break;
         default:
@@ -717,7 +717,7 @@ multiload_properties_cb (GtkAction       *action,
     gtk_window_set_screen (GTK_WINDOW (ma->prop_dialog),
                            gtk_widget_get_screen (GTK_WIDGET (ma->applet)));
 
-    gtk_widget_show_all (ma->prop_dialog);
+    gtk_widget_set_visible (ma->prop_dialog, TRUE);
 
     gtk_notebook_set_current_page (GTK_NOTEBOOK (ma->notebook),
                                    ma->last_clicked);

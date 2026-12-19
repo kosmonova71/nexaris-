@@ -31,18 +31,18 @@
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
 #include <gio/gio.h>
-#include <mate-panel-applet.h>
+#include <nexaris-panel-applet.h>
 
 #include "trash-empty.h"
 
 #define TRASH_TYPE_APPLET (trash_applet_get_type ())
 
 G_DECLARE_FINAL_TYPE (TrashApplet, trash_applet,
-                      TRASH, APPLET, MatePanelApplet)
+                      TRASH, APPLET, NexarisPanelApplet)
 
 struct _TrashApplet
 {
-  MatePanelApplet applet;
+  NexarisPanelApplet applet;
 
   GFileMonitor *trash_monitor;
   GFile *trash;
@@ -192,15 +192,15 @@ trash_applet_size_allocate (GtkWidget *widget,
   GTK_WIDGET_CLASS (trash_applet_parent_class)
     ->size_allocate (widget, width, height, baseline);
 
-  switch (mate_panel_applet_get_orient (MATE_PANEL_APPLET (applet)))
+  switch (nexaris_panel_applet_get_orient (Nexaris_PANEL_APPLET (applet)))
   {
-    case MATE_PANEL_APPLET_ORIENT_LEFT:
-    case MATE_PANEL_APPLET_ORIENT_RIGHT:
+    case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+    case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
       trash_applet_set_icon_size (applet, width);
       break;
 
-    case MATE_PANEL_APPLET_ORIENT_UP:
-    case MATE_PANEL_APPLET_ORIENT_DOWN:
+    case Nexaris_PANEL_APPLET_ORIENT_UP:
+    case Nexaris_PANEL_APPLET_ORIENT_DOWN:
       trash_applet_set_icon_size (applet, height);
       break;
   }
@@ -237,14 +237,14 @@ trash_applet_init (TrashApplet *applet)
   GtkDropTarget *drop_target;
 
   /* needed to clamp ourselves to the panel size */
-  mate_panel_applet_set_flags (MATE_PANEL_APPLET (applet), MATE_PANEL_APPLET_EXPAND_MINOR);
+  nexaris_panel_applet_set_flags (Nexaris_PANEL_APPLET (applet), Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
   /* GTK4 removed the widget *_event class vfuncs; install the
    * equivalent event controllers instead. */
-  mateapplets_compat_connect_button_press ((gpointer) applet,
+  nexarisapplets_compat_connect_button_press ((gpointer) applet,
                                            G_CALLBACK (trash_applet_button_release),
                                            NULL);
-  mateapplets_compat_connect_key_press ((gpointer) applet,
+  nexarisapplets_compat_connect_key_press ((gpointer) applet,
                                         G_CALLBACK (trash_applet_key_press),
                                         NULL);
 
@@ -261,7 +261,7 @@ trash_applet_init (TrashApplet *applet)
   applet->image = g_object_ref_sink (GTK_IMAGE (gtk_image_new ()));
   gtk_container_add (GTK_CONTAINER (applet),
                      GTK_WIDGET (applet->image));
-  gtk_widget_show (GTK_WIDGET (applet->image));
+  gtk_widget_set_visible (GTK_WIDGET (applet->image), TRUE);
 
   /* setup the trash backend */
   applet->trash = g_file_new_for_uri ("trash:/");
@@ -274,7 +274,7 @@ trash_applet_init (TrashApplet *applet)
   trash_applet_monitor_changed (applet);
 }
 
-#define PANEL_SCHEMA "org.mate.panel"
+#define PANEL_SCHEMA "org.nexaris.panel"
 #define PANEL_ENABLE_ANIMATIONS "enable-animations"
 static gboolean
 trash_applet_button_release (GtkWidget      *widget,
@@ -426,7 +426,7 @@ error_dialog (TrashApplet *applet, const gchar *error, ...)
   gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
   gtk_window_set_screen (GTK_WINDOW(dialog),
                          gtk_widget_get_screen (GTK_WIDGET (applet)));
-  gtk_widget_show (dialog);
+  gtk_widget_set_visible (dialog, TRUE);
 
   g_free (error_string);
 }
@@ -465,7 +465,7 @@ trash_applet_show_help (GtkAction   *action,
 
   /* FIXME - Actually, we need a user guide */
   gtk_show_uri_on_window (NULL,
-                          "help:mate-trashapplet",
+                          "help:nexaris-trashapplet",
                           gtk_get_current_event_time (),
                           &err);
 
@@ -493,7 +493,7 @@ trash_applet_show_about (GtkAction   *action,
 
   static const char *documenters[] = {
     "Michiel Sikkes <michiel@eyesopened.nl>",
-    N_("MATE Documentation Team"),
+    N_("Nexaris Documentation Team"),
     NULL
   };
 
@@ -509,8 +509,8 @@ trash_applet_show_about (GtkAction   *action,
                          "version", VERSION,
                          "copyright", _("Copyright \xc2\xa9 2004 Michiel Sikkes\n"
                                         "Copyright \xc2\xa9 2008 Ryan Lortie\n"
-                                        "Copyright \xc2\xa9 2012-2021 MATE developers"),
-                         "comments", _("A MATE trash bin that lives in your panel. "
+                                        "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
+                         "comments", _("A Nexaris trash bin that lives in your panel. "
                                        "You can use it to view the trash or drag "
                                        "and drop items into the trash."),
                          "authors", authors,
@@ -521,7 +521,7 @@ trash_applet_show_about (GtkAction   *action,
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 static gboolean
@@ -549,7 +549,7 @@ confirm_delete_immediately (GtkWidget *parent_view,
 
   hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
   gtk_container_set_border_width (GTK_CONTAINER (hbox), 5);
-  gtk_widget_show (hbox);
+  gtk_widget_set_visible (hbox, TRUE);
   gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), hbox,
                       FALSE, FALSE, 0);
 
@@ -557,12 +557,12 @@ confirm_delete_immediately (GtkWidget *parent_view,
                                         GTK_ICON_SIZE_DIALOG);
   gtk_widget_set_halign (image, GTK_ALIGN_CENTER);
   gtk_widget_set_valign (image, GTK_ALIGN_START);
-  gtk_widget_show (image);
+  gtk_widget_set_visible (image, TRUE);
   gtk_box_pack_start (GTK_BOX (hbox), image, FALSE, FALSE, 0);
 
   vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
   gtk_box_pack_start (GTK_BOX (hbox), vbox, TRUE, TRUE, 0);
-  gtk_widget_show (vbox);
+  gtk_widget_set_visible (vbox, TRUE);
 
   if (all)
     {
@@ -583,7 +583,7 @@ confirm_delete_immediately (GtkWidget *parent_view,
   gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
   gtk_label_set_xalign (GTK_LABEL (label), 0.0);
   gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
-  gtk_widget_show (label);
+  gtk_widget_set_visible (label, TRUE);
   g_free (str);
 
   label = gtk_label_new (detail);
@@ -591,7 +591,7 @@ confirm_delete_immediately (GtkWidget *parent_view,
   gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
   gtk_label_set_xalign (GTK_LABEL (label), 0.0);
   gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
-  gtk_widget_show (label);
+  gtk_widget_set_visible (label, TRUE);
   g_free (detail);
 
   gtk_dialog_add_button (GTK_DIALOG (dialog), "gtk-cancel",
@@ -621,7 +621,7 @@ trash_applet_class_init (TrashAppletClass *class)
 }
 
 static gboolean
-trash_applet_factory (MatePanelApplet *applet,
+trash_applet_factory (NexarisPanelApplet *applet,
                       const gchar *iid,
                       gpointer     data)
 {
@@ -644,7 +644,7 @@ trash_applet_factory (MatePanelApplet *applet,
 				    trash_applet_menu_actions,
 				    G_N_ELEMENTS (trash_applet_menu_actions),
 				    applet);
-      mateapplets_panel_setup_menu_from_resource (applet,
+      nexarisapplets_panel_setup_menu_from_resource (applet,
                                                   GRESOURCE "trashapplet-menu.xml",
                                                   action_group);
       g_object_unref (action_group);
@@ -655,7 +655,7 @@ trash_applet_factory (MatePanelApplet *applet,
           atk_object_set_name (atk_obj, _("Trash Applet"));
       }
 
-      gtk_widget_show (GTK_WIDGET (applet));
+      gtk_widget_set_visible (GTK_WIDGET (applet), TRUE);
 
       retval = TRUE;
   }

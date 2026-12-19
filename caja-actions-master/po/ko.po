@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja-actions package.
 # Stefano Karapetsas <stefano@karapetsas.com>, 2021
 # 1763f4a4329a2376c933c5e919a36cbc_341ca53 <1f851310383599d03339229d772e1290_119292>, 2021
@@ -95,11 +95,11 @@ msgstr "Caja 동작을 생성하고 편집하는 그래픽 연결장치."
 msgid ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 The MATE developers"
+"Copyright © 2021 The Nexaris developers"
 msgstr ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 MATE 개발자"
+"Copyright © 2021 Nexaris 개발자"
 
 #: src/core/na-about.c:99
 msgid "Caja-Actions"
@@ -110,8 +110,8 @@ msgid "translator-credits"
 msgstr "김인수 <simmon@nplob.com>"
 
 #: src/core/na-desktop-environment.c:39
-msgid "MATE desktop"
-msgstr "MATE 데스크탑"
+msgid "Nexaris desktop"
+msgstr "Nexaris 데스크탑"
 
 #: src/core/na-desktop-environment.c:40
 msgid "KDE desktop"
@@ -645,7 +645,7 @@ msgid "Write error in I/O provider."
 msgstr ""
 
 #: src/core/na-io-provider.c:1436
-msgid "Unable to delete MateConf schemas."
+msgid "Unable to delete NexarisConf schemas."
 msgstr ""
 
 #: src/core/na-io-provider.c:1440
@@ -1484,7 +1484,7 @@ msgstr ""
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: src/cact/cact.desktop.in:13
-msgid "caja;actions;configuration;tool;settings;MATE;filebrowser;"
+msgid "caja;actions;configuration;tool;settings;Nexaris;filebrowser;"
 msgstr ""
 
 #. Translators: The action <label> is about to be exported
@@ -3442,12 +3442,12 @@ msgid "Output the menu schemas"
 msgstr ""
 
 #: src/utils/na-print-schemas.c:136
-msgid "Output the Caja-Actions MateConf schemas on stdout."
+msgid "Output the Caja-Actions NexarisConf schemas on stdout."
 msgstr ""
 
 #: src/utils/na-print-schemas.c:140
 msgid ""
-"As of version 3.1.0, MateConf as an I/O provider is deprecated.\n"
+"As of version 3.1.0, NexarisConf as an I/O provider is deprecated.\n"
 "This program is no more maintained."
 msgstr ""
 

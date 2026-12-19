@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -200,7 +200,7 @@ cadp_iio_provider_write_item( const NAIIOProvider *provider, const NAObjectItem 
  * we do not need to enumerate each and every elementary data
  *
  * As we want keep comments between through multiple updates, we cannot
- * just delete the .desktop file and recreate it as we are doing for MateConf.
+ * just delete the .desktop file and recreate it as we are doing for NexarisConf.
  * Instead of that, we delete at end groups that have not been walked through
  * -> as a side effect, we lose comments inside of these groups :(
  */

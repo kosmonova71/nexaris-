@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-applets package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-applets package.
 # Martin Wimpress <code@flexion.org>, 2018
 # Stefano Karapetsas <stefano@karapetsas.com>, 2020
 # Baurzhan Muftakhidinov <baurthefirst@gmail.com>, 2023, 2026.
@@ -9,13 +9,13 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-applets 1.27.1\n"
-"Report-Msgid-Bugs-To: https://www.transifex.com/mate/MATE/\n"
+"Project-Id-Version: nexaris-applets 1.27.1\n"
+"Report-Msgid-Bugs-To: https://www.transifex.com/nexaris/Nexaris/\n"
 "POT-Creation-Date: 2023-09-02 16:40+0200\n"
 "PO-Revision-Date: 2026-08-23 17:20+0000\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
-"Language-Team: Kazakh <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets/kk/>\n"
+"Language-Team: Kazakh <https://translate.fedoraproject.org/projects/nexaris-"
+"desktop/applications/nexaris-applets/kk/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -23,25 +23,25 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.8.1\n"
 
-#: accessx-status/data/org.mate.applets.AccessxStatusApplet.mate-panel-applet.desktop.in.in:6
+#: accessx-status/data/org.nexaris.applets.AccessxStatusApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "AccessX Status Applet Factory"
 msgstr "AccessX қалып-күй апплеті фабрикасы"
 
-#: accessx-status/data/org.mate.applets.AccessxStatusApplet.mate-panel-applet.desktop.in.in:7
+#: accessx-status/data/org.nexaris.applets.AccessxStatusApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Keyboard Accessibility Status Applet Factory"
 msgstr "Пернетақтаның арнайы мүмкіндіктер қалып-күйі апплетінің фабрикасы"
 
-#: accessx-status/data/org.mate.applets.AccessxStatusApplet.mate-panel-applet.desktop.in.in:10
+#: accessx-status/data/org.nexaris.applets.AccessxStatusApplet.nexaris-panel-applet.desktop.in.in:10
 #: accessx-status/src/applet.c:1671
 msgid "Keyboard Accessibility Status"
 msgstr "Пернетақтаның арнайы мүмкіндіктер қалып-күйі"
 
-#: accessx-status/data/org.mate.applets.AccessxStatusApplet.mate-panel-applet.desktop.in.in:11
+#: accessx-status/data/org.nexaris.applets.AccessxStatusApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Shows the status of keyboard accessibility features"
 msgstr "Пернетақтаның арнайы мүмкіндіктерінің қалып-күйін көрсетеді"
 
 #: accessx-status/src/applet.c:100 charpick/charpick.c:620
-#: geyes/src/geyes.c:191 mateweather/src/mateweather-about.c:41
+#: geyes/src/geyes.c:191 nexarisweather/src/nexarisweather-about.c:41
 #: multiload/src/main.c:48 stickynotes/stickynotes_applet_callbacks.c:432
 msgid "Sun GNOME Documentation Team <gdocteam@sun.com>"
 msgstr "Sun GNOME құжаттама тобы <gdocteam@sun.com>"
@@ -49,11 +49,11 @@ msgstr "Sun GNOME құжаттама тобы <gdocteam@sun.com>"
 #: accessx-status/src/applet.c:101 battstat/battstat_applet.c:827
 #: charpick/charpick.c:621 cpufreq/src/cpufreq-applet.c:463
 #: drivemount/src/drivemount.c:107 geyes/src/geyes.c:192
-#: mateweather/src/mateweather-about.c:43 multiload/src/main.c:49
+#: nexarisweather/src/nexarisweather-about.c:43 multiload/src/main.c:49
 #: stickynotes/stickynotes_applet_callbacks.c:433
 #: trashapplet/src/trashapplet.c:417
-msgid "MATE Documentation Team"
-msgstr "MATE құжаттама тобы"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris құжаттама тобы"
 
 #: accessx-status/src/applet.c:112
 msgid "About AccessX Status"
@@ -68,15 +68,15 @@ msgstr ""
 #: accessx-status/src/applet.c:115
 msgid ""
 "Copyright © 2003 Sun Microsystems\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2003 Sun Microsystems\n"
-"Copyright © 2012-2021 MATE әзірлеушілері"
+"Copyright © 2012-2021 Nexaris әзірлеушілері"
 
 #: accessx-status/src/applet.c:119 battstat/battstat_applet.c:852
 #: charpick/charpick.c:641 command/src/command.c:167
 #: cpufreq/src/cpufreq-applet.c:487 drivemount/src/drivemount.c:125
-#: geyes/src/geyes.c:211 mateweather/src/mateweather-about.c:61
+#: geyes/src/geyes.c:211 nexarisweather/src/nexarisweather-about.c:61
 #: multiload/src/main.c:69 netspeed/src/netspeed.c:1058
 #: stickynotes/stickynotes_applet_callbacks.c:453
 #: timerapplet/src/timerapplet.c:293 trashapplet/src/trashapplet.c:438
@@ -106,7 +106,7 @@ msgstr "_Пернетақтаның арнайы мүмкіндіктер бап
 #: battstat/battstat-preferences.ui:37 charpick/charpick.c:727
 #: cpufreq/data/cpufreq-preferences.ui:31 cpufreq/src/cpufreq-applet.c:119
 #: drivemount/src/drivemount.c:163 geyes/data/themes.ui:35
-#: geyes/src/geyes.c:380 mateweather/src/mateweather-applet.c:118
+#: geyes/src/geyes.c:380 nexarisweather/src/nexarisweather-applet.c:118
 #: multiload/data/properties.ui:67 multiload/src/main.c:469
 #: netspeed/data/netspeed-details.ui:31
 #: netspeed/data/netspeed-preferences.ui:33
@@ -119,7 +119,7 @@ msgstr "Көм_ек"
 #: accessx-status/src/applet.c:221 battstat/battstat_applet.c:65
 #: charpick/charpick.c:730 command/src/command.c:87
 #: cpufreq/src/cpufreq-applet.c:122 drivemount/src/drivemount.c:166
-#: geyes/src/geyes.c:382 mateweather/src/mateweather-applet.c:121
+#: geyes/src/geyes.c:382 nexarisweather/src/nexarisweather-applet.c:121
 #: multiload/src/main.c:472 stickynotes/stickynotes_applet.c:49
 #: timerapplet/src/timerapplet.c:89 trashapplet/src/trashapplet.c:77
 msgid "_About"
@@ -158,7 +158,7 @@ msgstr "Пернетақтаның арнайы мүмкіндіктерінің
 
 #: battstat/battstat_applet.c:59 charpick/charpick.c:724
 #: command/src/command.c:86 cpufreq/src/cpufreq-applet.c:116
-#: geyes/src/geyes.c:378 mateweather/src/mateweather-applet.c:115
+#: geyes/src/geyes.c:378 nexarisweather/src/nexarisweather-applet.c:115
 #: multiload/src/main.c:463 stickynotes/stickynotes_applet.c:43
 #: timerapplet/src/timerapplet.c:88
 msgid "_Preferences"
@@ -303,8 +303,8 @@ msgstr "Анықталмаған"
 
 #: battstat/battstat_applet.c:791 drivemount/src/drivemount.c:151
 #: geyes/src/geyes.c:364 geyes/src/themes.c:226
-#: mateweather/src/mateweather-applet.c:63
-#: mateweather/src/mateweather-pref.c:774
+#: nexarisweather/src/nexarisweather-applet.c:63
+#: nexarisweather/src/nexarisweather-pref.c:774
 #: stickynotes/stickynotes_applet_callbacks.c:404
 #: stickynotes/stickynotes_applet_callbacks.c:640
 #: trashapplet/src/trashapplet.c:396
@@ -332,19 +332,19 @@ msgstr "Батарея зарядының мониторы туралы"
 msgid ""
 "Copyright © 2000 The Gnulix Society\n"
 "Copyright © 2002-2005 Free Software Foundation and others\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2000 The Gnulix Society\n"
 "Copyright © 2002-2005 Free Software Foundation және басқалар\n"
-"Copyright © 2012-2021 MATE әзірлеушілері"
+"Copyright © 2012-2021 Nexaris әзірлеушілері"
 
 #: battstat/battstat_applet.c:1134 battstat/battstat_applet.c:1190
-#: battstat/org.mate.applets.BattstatApplet.mate-panel-applet.desktop.in.in:10
+#: battstat/org.nexaris.applets.BattstatApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Battery Charge Monitor"
 msgstr "Батарея зарядының мониторы"
 
 #: battstat/battstat_applet.c:1192
-#: battstat/org.mate.applets.BattstatApplet.mate-panel-applet.desktop.in.in:11
+#: battstat/org.nexaris.applets.BattstatApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Monitor a laptop's remaining power"
 msgstr "Ноутбуктің қалған қуатын бақылау"
 
@@ -354,7 +354,7 @@ msgstr "Батарея заряды мониторының баптаулары"
 
 #: battstat/battstat-preferences.ui:53 command/data/command-preferences.ui:39
 #: cpufreq/data/cpufreq-preferences.ui:47 geyes/data/themes.ui:51
-#: mateweather/data/mateweather-dialog.ui:45 multiload/data/properties.ui:83
+#: nexarisweather/data/nexarisweather-dialog.ui:45 multiload/data/properties.ui:83
 #: netspeed/data/netspeed-details.ui:47
 #: netspeed/data/netspeed-preferences.ui:49
 #: stickynotes/sticky-notes-preferences.ui:68
@@ -399,16 +399,16 @@ msgstr "Батарея толық зарядталғанда хабар_ланд
 msgid "Notifications"
 msgstr "Хабарламалар"
 
-#: battstat/org.mate.applets.BattstatApplet.mate-panel-applet.desktop.in.in:6
-#: battstat/org.mate.applets.BattstatApplet.mate-panel-applet.desktop.in.in:7
+#: battstat/org.nexaris.applets.BattstatApplet.nexaris-panel-applet.desktop.in.in:6
+#: battstat/org.nexaris.applets.BattstatApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Battstat Factory"
 msgstr "Battstat фабрикасы"
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:5
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:5
 msgid "Red value level"
 msgstr "Қызыл мән деңгейі"
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:6
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:6
 msgid ""
 "The battery level below which the battery is displayed as red. Also the "
 "value at which the low battery warning is displayed."
@@ -416,11 +416,11 @@ msgstr ""
 "Батарея қызыл түспен көрсетілетін деңгейдің төменгі шегі. Сондай-ақ, "
 "батареяның аз қалғаны туралы ескерту көрсетілетін мән."
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:10
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:10
 msgid "Warn on low time rather than low percentage"
 msgstr "Төмен пайыз орнына аз уақыт қалғанда ескерту"
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:11
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:11
 msgid ""
 "Use the value defined in red_value as a time remaining to show the warning "
 "dialog rather than a percentage."
@@ -428,47 +428,47 @@ msgstr ""
 "Ескерту сұхбат терезесін көрсету үшін пайыздың орнына red_value ішінде "
 "анықталған мәнді қалған уақыт ретінде пайдалану."
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:15
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:15
 msgid "Low Battery Notification"
 msgstr "Батарея заряды төмен хабарландыруы"
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:16
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:16
 msgid "Notify user when the battery is low."
 msgstr "Батарея заряды аз болған кезде пайдаланушыға хабарлау."
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:20
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:20
 msgid "Full Battery Notification"
 msgstr "Батарея толық заряды туралы хабарландыру"
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:21
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:21
 msgid "Notify user when the battery is full."
 msgstr "Батарея толық зарядталған кезде пайдаланушыға хабарлау."
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:25
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:25
 msgid "Beep for warnings"
 msgstr "Ескертулер кезінде дыбыстық сигнал беру"
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:26
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:26
 msgid "Beep when displaying a warning."
 msgstr "Ескертуді көрсету кезінде дыбыстық сигнал беру."
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:30
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:30
 msgid "Show the time/percent label"
 msgstr "Уақыт/пайыз жапсырмасын көрсету"
 
-#: battstat/org.mate.panel.applet.battstat.gschema.xml.in:31
+#: battstat/org.nexaris.panel.applet.battstat.gschema.xml.in:31
 msgid "0 for no label, 1 for percentage and 2 for time remaining."
 msgstr "0 - жапсырма жоқ, 1 - пайыз және 2 - қалған уақыт үшін."
 
-#: battstat/sounds/mate-battstat_applet.soundlist.desktop.in:3
+#: battstat/sounds/nexaris-battstat_applet.soundlist.desktop.in:3
 msgid "Battery Status Utility"
 msgstr "Батарея қалып-күйі утилитасы"
 
-#: battstat/sounds/mate-battstat_applet.soundlist.desktop.in:7
+#: battstat/sounds/nexaris-battstat_applet.soundlist.desktop.in:7
 msgid "Battery power low"
 msgstr "Батарея қуаты төмен"
 
-#: battstat/sounds/mate-battstat_applet.soundlist.desktop.in:11
+#: battstat/sounds/nexaris-battstat_applet.soundlist.desktop.in:11
 msgid "Battery fully re-charged"
 msgstr "Батарея толық зарядталды"
 
@@ -497,40 +497,40 @@ msgstr "Таңбалар палитрасы туралы"
 #: charpick/charpick.c:634
 msgid ""
 "Copyright © 1998, 2004-2005 GNOME Applets Maintainers and others\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 1998, 2004-2005 GNOME Applets Maintainers және басқалар\n"
-"Copyright © 2012-2021 MATE әзірлеушілері"
+"Copyright © 2012-2021 Nexaris әзірлеушілері"
 
 #: charpick/charpick.c:636
 msgid ""
-"MATE Panel applet for selecting strange characters that are not on the "
+"Nexaris Panel applet for selecting strange characters that are not on the "
 "keyboard. Released under GNU General Public Licence."
 msgstr ""
-"Пернетақтада жоқ ерекше таңбаларды таңдауға арналған MATE панелінің апплеті. "
+"Пернетақтада жоқ ерекше таңбаларды таңдауға арналған Nexaris панелінің апплеті. "
 "GNU General Public License аясында шығарылған."
 
 #: charpick/charpick.c:754 charpick/charpick.c:768
-#: charpick/org.mate.applets.CharpickerApplet.mate-panel-applet.desktop.in.in:10
+#: charpick/org.nexaris.applets.CharpickerApplet.nexaris-panel-applet.desktop.in.in:10
 #: charpick/properties.c:452
 msgid "Character Palette"
 msgstr "Таңбалар палитрасы"
 
 #: charpick/charpick.c:754
-#: charpick/org.mate.applets.CharpickerApplet.mate-panel-applet.desktop.in.in:11
+#: charpick/org.nexaris.applets.CharpickerApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Insert characters"
 msgstr "Таңбаларды кірістіру"
 
-#: charpick/org.mate.applets.CharpickerApplet.mate-panel-applet.desktop.in.in:6
-#: charpick/org.mate.applets.CharpickerApplet.mate-panel-applet.desktop.in.in:7
+#: charpick/org.nexaris.applets.CharpickerApplet.nexaris-panel-applet.desktop.in.in:6
+#: charpick/org.nexaris.applets.CharpickerApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Charpicker Applet Factory"
 msgstr "Charpicker апплеті фабрикасы"
 
-#: charpick/org.mate.panel.applet.charpick.gschema.xml.in:5
+#: charpick/org.nexaris.panel.applet.charpick.gschema.xml.in:5
 msgid "Characters shown on applet startup"
 msgstr "Апплет іске қосылғанда көрсетілетін таңбалар"
 
-#: charpick/org.mate.panel.applet.charpick.gschema.xml.in:6
+#: charpick/org.nexaris.panel.applet.charpick.gschema.xml.in:6
 msgid ""
 "The string that the user had selected when the applet was last used. This "
 "string will be displayed when the user starts the applet."
@@ -538,12 +538,12 @@ msgstr ""
 "Апплет соңғы рет пайдаланылған кезде пайдаланушы таңдаған жол. Бұл жол "
 "пайдаланушы апплетті іске қосқан кезде көрсетіледі."
 
-#: charpick/org.mate.panel.applet.charpick.gschema.xml.in:10
+#: charpick/org.nexaris.panel.applet.charpick.gschema.xml.in:10
 #: charpick/properties.c:370
 msgid "List of available palettes"
 msgstr "Қолжетімді палитралар тізімі"
 
-#: charpick/org.mate.panel.applet.charpick.gschema.xml.in:11
+#: charpick/org.nexaris.panel.applet.charpick.gschema.xml.in:11
 msgid "List of strings containing the available palettes."
 msgstr "Қолжетімді палитраларды қамтитын жолдар тізімі."
 
@@ -627,50 +627,50 @@ msgstr "Максимум _ені (таңба):"
 msgid "_Show icon"
 msgstr "Таңба_шаны көрсету"
 
-#: command/data/org.mate.applets.CommandApplet.mate-panel-applet.desktop.in.in:6
-#: command/data/org.mate.applets.CommandApplet.mate-panel-applet.desktop.in.in:7
+#: command/data/org.nexaris.applets.CommandApplet.nexaris-panel-applet.desktop.in.in:6
+#: command/data/org.nexaris.applets.CommandApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Command Factory"
 msgstr "Command фабрикасы"
 
-#: command/data/org.mate.applets.CommandApplet.mate-panel-applet.desktop.in.in:10
+#: command/data/org.nexaris.applets.CommandApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Command"
 msgstr "Команда"
 
-#: command/data/org.mate.applets.CommandApplet.mate-panel-applet.desktop.in.in:11
+#: command/data/org.nexaris.applets.CommandApplet.nexaris-panel-applet.desktop.in.in:11
 #: command/src/command.c:166 command/src/command.c:485
 msgid "Shows the output of a command"
 msgstr "Команданың шығысын көрсетеді"
 
-#: command/data/org.mate.panel.applet.command.gschema.xml.in:5
+#: command/data/org.nexaris.panel.applet.command.gschema.xml.in:5
 msgid "Command to execute"
 msgstr "Орындалатын команда"
 
-#: command/data/org.mate.panel.applet.command.gschema.xml.in:6
+#: command/data/org.nexaris.panel.applet.command.gschema.xml.in:6
 msgid "Command/script to execute to get the output"
 msgstr "Шығысты алу үшін орындалатын команда/скрипт"
 
-#: command/data/org.mate.panel.applet.command.gschema.xml.in:10
+#: command/data/org.nexaris.panel.applet.command.gschema.xml.in:10
 msgid "Interval for the command"
 msgstr "Команда аралығы"
 
-#: command/data/org.mate.panel.applet.command.gschema.xml.in:11
+#: command/data/org.nexaris.panel.applet.command.gschema.xml.in:11
 msgid "Interval to execute the command (in seconds)"
 msgstr "Команданы орындау аралығы (секундпен)"
 
-#: command/data/org.mate.panel.applet.command.gschema.xml.in:15
+#: command/data/org.nexaris.panel.applet.command.gschema.xml.in:15
 msgid "Width of output"
 msgstr "Шығыс ені"
 
-#: command/data/org.mate.panel.applet.command.gschema.xml.in:16
+#: command/data/org.nexaris.panel.applet.command.gschema.xml.in:16
 msgid "Number of characters to display"
 msgstr "Көрсетілетін таңбалар саны"
 
-#: command/data/org.mate.panel.applet.command.gschema.xml.in:20
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:25
+#: command/data/org.nexaris.panel.applet.command.gschema.xml.in:20
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:25
 msgid "Show icon"
 msgstr "Таңбашасын көрсету"
 
-#: command/data/org.mate.panel.applet.command.gschema.xml.in:21
+#: command/data/org.nexaris.panel.applet.command.gschema.xml.in:21
 msgid "If applet icon is shown or not"
 msgstr "Апплет таңбашасы көрсетілетіні не көрсетілмейтіні"
 
@@ -681,10 +681,10 @@ msgstr "Команда апплеті туралы"
 #: command/src/command.c:163
 msgid ""
 "Copyright © 2013-2014 Stefano Karapetsas\n"
-"Copyright © 2015-2021 MATE developers"
+"Copyright © 2015-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2013-2014 Stefano Karapetsas\n"
-"Copyright © 2015-2021 MATE әзірлеушілері"
+"Copyright © 2015-2021 Nexaris әзірлеушілері"
 
 #: command/src/command.c:422
 msgid "Command Applet"
@@ -726,22 +726,22 @@ msgstr "Процессор жиілігін _пайыз ретінде көрс�
 msgid "Display Settings"
 msgstr "Экран баптаулары"
 
-#: cpufreq/data/org.mate.applets.CPUFreqApplet.mate-panel-applet.desktop.in.in:6
-#: cpufreq/data/org.mate.applets.CPUFreqApplet.mate-panel-applet.desktop.in.in:10
+#: cpufreq/data/org.nexaris.applets.CPUFreqApplet.nexaris-panel-applet.desktop.in.in:6
+#: cpufreq/data/org.nexaris.applets.CPUFreqApplet.nexaris-panel-applet.desktop.in.in:10
 #: cpufreq/src/cpufreq-applet.c:791 cpufreq/src/cpufreq-applet.c:847
 msgid "CPU Frequency Scaling Monitor"
 msgstr "Процессор жиілігін масштабтау мониторы"
 
-#: cpufreq/data/org.mate.applets.CPUFreqApplet.mate-panel-applet.desktop.in.in:7
-#: cpufreq/data/org.mate.applets.CPUFreqApplet.mate-panel-applet.desktop.in.in:11
+#: cpufreq/data/org.nexaris.applets.CPUFreqApplet.nexaris-panel-applet.desktop.in.in:7
+#: cpufreq/data/org.nexaris.applets.CPUFreqApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Monitor the CPU Frequency Scaling"
 msgstr "Процессор жиілігін масштабтауды бақылау"
 
-#: cpufreq/data/org.mate.panel.applet.cpufreq.gschema.xml.in:6
+#: cpufreq/data/org.nexaris.panel.applet.cpufreq.gschema.xml.in:6
 msgid "CPU to Monitor"
 msgstr "Бақыланатын процессор"
 
-#: cpufreq/data/org.mate.panel.applet.cpufreq.gschema.xml.in:7
+#: cpufreq/data/org.nexaris.panel.applet.cpufreq.gschema.xml.in:7
 msgid ""
 "Set the CPU to monitor. In a single processor system you don't have to "
 "change it."
@@ -749,11 +749,11 @@ msgstr ""
 "Бақыланатын процессорды орнатыңыз. Бір процессорлы жүйеде оны өзгертудің "
 "қажеті жоқ."
 
-#: cpufreq/data/org.mate.panel.applet.cpufreq.gschema.xml.in:11
+#: cpufreq/data/org.nexaris.panel.applet.cpufreq.gschema.xml.in:11
 msgid "Mode to show CPU usage"
 msgstr "Процессордың пайдаланылуын көрсету режимі"
 
-#: cpufreq/data/org.mate.panel.applet.cpufreq.gschema.xml.in:12
+#: cpufreq/data/org.nexaris.panel.applet.cpufreq.gschema.xml.in:12
 msgid ""
 "A 0 value means to show the applet in graphic mode (pixmap only), 1 to show "
 "the applet in text mode (not to show the pixmap) and 2 to show the applet in"
@@ -763,11 +763,11 @@ msgstr ""
 "режимде (пиксмап көрсетілмейді) және 2 мәні апплетті графикалық және "
 "мәтіндік режимде көрсетуді білдіреді."
 
-#: cpufreq/data/org.mate.panel.applet.cpufreq.gschema.xml.in:16
+#: cpufreq/data/org.nexaris.panel.applet.cpufreq.gschema.xml.in:16
 msgid "The type of text to display (if the text is enabled)."
 msgstr "Көрсетілетін мәтіннің түрі (егер мәтін іске қосылған болса)."
 
-#: cpufreq/data/org.mate.panel.applet.cpufreq.gschema.xml.in:17
+#: cpufreq/data/org.nexaris.panel.applet.cpufreq.gschema.xml.in:17
 msgid ""
 "A 0 value means to show CPU frequency, 1 to show frequency and units, and 2 "
 "to show percentage instead of frequency."
@@ -786,10 +786,10 @@ msgstr "Процессор жиілігін масштабтау монитор�
 #: cpufreq/src/cpufreq-applet.c:480
 msgid ""
 "Copyright © 2004 Carlos Garcia Campos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2004 Carlos Garcia Campos\n"
-"Copyright © 2012-2021 MATE әзірлеушілері"
+"Copyright © 2012-2021 Nexaris әзірлеушілері"
 
 #: cpufreq/src/cpufreq-applet.c:482
 msgid "This utility shows the current CPU Frequency Scaling."
@@ -828,28 +828,28 @@ msgstr ""
 "болуы мүмкін немесе онда процессор жиілігін масштабтауға аппараттық қолдау "
 "жоқ болуы мүмкін."
 
-#: cpufreq/src/cpufreq-selector/org.mate.cpufreqselector.policy.in:14
+#: cpufreq/src/cpufreq-selector/org.nexaris.cpufreqselector.policy.in:14
 msgid "Change CPU Frequency scaling"
 msgstr "Процессор жиілігін масштабтауды өзгерту"
 
-#: cpufreq/src/cpufreq-selector/org.mate.cpufreqselector.policy.in:15
+#: cpufreq/src/cpufreq-selector/org.nexaris.cpufreqselector.policy.in:15
 msgid "Privileges are required to change the CPU Frequency scaling."
 msgstr "Процессор жиілігін масштабтауды өзгерту үшін артықшылықтар қажет."
 
-#: drivemount/data/org.mate.applets.DriveMountApplet.mate-panel-applet.desktop.in.in:6
+#: drivemount/data/org.nexaris.applets.DriveMountApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "Drive Mount Applet Factory"
 msgstr "Диск құрылғыларын тіркеу апплетінің фабрикасы"
 
-#: drivemount/data/org.mate.applets.DriveMountApplet.mate-panel-applet.desktop.in.in:7
+#: drivemount/data/org.nexaris.applets.DriveMountApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Factory for drive mount applet"
 msgstr "Диск құрылғыларын тіркеу апплетінің фабрикасы"
 
-#: drivemount/data/org.mate.applets.DriveMountApplet.mate-panel-applet.desktop.in.in:10
+#: drivemount/data/org.nexaris.applets.DriveMountApplet.nexaris-panel-applet.desktop.in.in:10
 #: drivemount/src/drivemount.c:183 drivemount/src/drivemount.c:218
 msgid "Disk Mounter"
 msgstr "Дискілерді тіркеуші"
 
-#: drivemount/data/org.mate.applets.DriveMountApplet.mate-panel-applet.desktop.in.in:11
+#: drivemount/data/org.nexaris.applets.DriveMountApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Mount local disks and devices"
 msgstr "Жергілікті дискілер мен құрылғыларды тіркеу"
 
@@ -904,31 +904,31 @@ msgstr "Дискілерді тіркеуші туралы"
 #: drivemount/src/drivemount.c:120
 msgid ""
 "Copyright © 2004 Canonical Ltd\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2004 Canonical Ltd\n"
-"Copyright © 2012-2021 MATE әзірлеушілері"
+"Copyright © 2012-2021 Nexaris әзірлеушілері"
 
 #: drivemount/src/drivemount.c:122
 msgid "Applet for mounting and unmounting block volumes."
 msgstr "Блоктық томдарды тіркеуге және тіркеуден шығаруға арналған апплет."
 
-#: geyes/data/org.mate.applets.GeyesApplet.mate-panel-applet.desktop.in.in:6
-#: geyes/data/org.mate.applets.GeyesApplet.mate-panel-applet.desktop.in.in:7
+#: geyes/data/org.nexaris.applets.GeyesApplet.nexaris-panel-applet.desktop.in.in:6
+#: geyes/data/org.nexaris.applets.GeyesApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Eyes Applet Factory"
 msgstr "Eyes апплеті фабрикасы"
 
-#: geyes/data/org.mate.applets.GeyesApplet.mate-panel-applet.desktop.in.in:10
+#: geyes/data/org.nexaris.applets.GeyesApplet.nexaris-panel-applet.desktop.in.in:10
 #: geyes/src/geyes.c:411 geyes/src/geyes.c:441 geyes/src/geyes.c:443
 msgid "Eyes"
 msgstr "Көздер"
 
-#: geyes/data/org.mate.applets.GeyesApplet.mate-panel-applet.desktop.in.in:11
+#: geyes/data/org.nexaris.applets.GeyesApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "A set of eyeballs for your panel"
 msgstr "Панеліңізге арналған көздер жиынтығы"
 
-#: geyes/data/org.mate.panel.applet.geyes.gschema.xml.in:5
-#: geyes/data/org.mate.panel.applet.geyes.gschema.xml.in:6
+#: geyes/data/org.nexaris.panel.applet.geyes.gschema.xml.in:5
+#: geyes/data/org.nexaris.panel.applet.geyes.gschema.xml.in:6
 msgid "Directory in which the theme is located"
 msgstr "Тема орналасқан бума"
 
@@ -949,18 +949,18 @@ msgid "About Eyes"
 msgstr "Көздер туралы"
 
 #: geyes/src/geyes.c:205
-msgid "A goofy set of eyes for the MATE panel. They follow your mouse."
+msgid "A goofy set of eyes for the Nexaris panel. They follow your mouse."
 msgstr ""
-"MATE панеліне арналған күлкілі көздер жиынтығы. Олар тышқаныңыздың ізімен "
+"Nexaris панеліне арналған күлкілі көздер жиынтығы. Олар тышқаныңыздың ізімен "
 "жүреді."
 
 #: geyes/src/geyes.c:207
 msgid ""
 "Copyright © 1999 Dave Camp\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 1999 Dave Camp\n"
-"Copyright © 2012-2021 MATE әзірлеушілері"
+"Copyright © 2012-2021 Nexaris әзірлеушілері"
 
 #: geyes/src/geyes.c:444
 msgid "The eyes look in the direction of the mouse pointer"
@@ -974,150 +974,150 @@ msgstr "Eyes апплетін іске қосу мүмкін емес."
 msgid "There was a fatal error while trying to load the theme."
 msgstr "Теманы жүктеу кезінде фаталды қате орын алды."
 
-#: mateweather/data/mateweather-dialog.ui:13
+#: nexarisweather/data/nexarisweather-dialog.ui:13
 msgid "Details"
 msgstr "Көбірек білу"
 
-#: mateweather/data/mateweather-dialog.ui:30
-#: mateweather/src/mateweather-applet.c:112
+#: nexarisweather/data/nexarisweather-dialog.ui:30
+#: nexarisweather/src/nexarisweather-applet.c:112
 msgid "_Update"
 msgstr "_Жаңарту"
 
-#: mateweather/data/mateweather-dialog.ui:88
+#: nexarisweather/data/nexarisweather-dialog.ui:88
 msgid "City:"
 msgstr "Қала:"
 
-#: mateweather/data/mateweather-dialog.ui:101
+#: nexarisweather/data/nexarisweather-dialog.ui:101
 msgid "Last update:"
 msgstr "Соңғы жаңарту:"
 
-#: mateweather/data/mateweather-dialog.ui:114
+#: nexarisweather/data/nexarisweather-dialog.ui:114
 msgid "Conditions:"
 msgstr "Шарттар:"
 
-#: mateweather/data/mateweather-dialog.ui:127
+#: nexarisweather/data/nexarisweather-dialog.ui:127
 msgid "Sky:"
 msgstr "Аспан:"
 
-#: mateweather/data/mateweather-dialog.ui:140
+#: nexarisweather/data/nexarisweather-dialog.ui:140
 msgid "Temperature:"
 msgstr "Температура:"
 
-#: mateweather/data/mateweather-dialog.ui:153
+#: nexarisweather/data/nexarisweather-dialog.ui:153
 msgid "Feels like:"
 msgstr "Сезілуі:"
 
-#: mateweather/data/mateweather-dialog.ui:166
+#: nexarisweather/data/nexarisweather-dialog.ui:166
 msgid "Dew point:"
 msgstr "Шық нүктесі:"
 
-#: mateweather/data/mateweather-dialog.ui:179
+#: nexarisweather/data/nexarisweather-dialog.ui:179
 msgid "Relative humidity:"
 msgstr "Салыстырмалы ылғалдылық:"
 
-#: mateweather/data/mateweather-dialog.ui:192
+#: nexarisweather/data/nexarisweather-dialog.ui:192
 msgid "Wind:"
 msgstr "Жел:"
 
-#: mateweather/data/mateweather-dialog.ui:205
+#: nexarisweather/data/nexarisweather-dialog.ui:205
 msgid "Pressure:"
 msgstr "Қысым:"
 
-#: mateweather/data/mateweather-dialog.ui:218
+#: nexarisweather/data/nexarisweather-dialog.ui:218
 msgid "Visibility:"
 msgstr "Көрінуі:"
 
-#: mateweather/data/mateweather-dialog.ui:231
+#: nexarisweather/data/nexarisweather-dialog.ui:231
 msgid "Sunrise:"
 msgstr "Күннің шығуы:"
 
-#: mateweather/data/mateweather-dialog.ui:244
+#: nexarisweather/data/nexarisweather-dialog.ui:244
 msgid "Sunset:"
 msgstr "Күннің батуы:"
 
-#: mateweather/data/mateweather-dialog.ui:422
+#: nexarisweather/data/nexarisweather-dialog.ui:422
 msgid "Current Conditions"
 msgstr "Ағымдағы шарттар"
 
-#: mateweather/data/mateweather-dialog.ui:447
+#: nexarisweather/data/nexarisweather-dialog.ui:447
 msgid "Forecast Report"
 msgstr "Ауа райы болжамының есебі"
 
-#: mateweather/data/mateweather-dialog.ui:448
+#: nexarisweather/data/nexarisweather-dialog.ui:448
 msgid "See the ForeCast Details"
 msgstr "Болжамның толық ақпаратын қарау"
 
-#: mateweather/data/mateweather-dialog.ui:469
+#: nexarisweather/data/nexarisweather-dialog.ui:469
 msgid "Forecast"
 msgstr "Ауа райы болжамы"
 
-#: mateweather/data/mateweather-dialog.ui:510
+#: nexarisweather/data/nexarisweather-dialog.ui:510
 msgid "_Visit Weather.com"
 msgstr "Weather.com сайтына _өту"
 
-#: mateweather/data/mateweather-dialog.ui:518
+#: nexarisweather/data/nexarisweather-dialog.ui:518
 msgid "Visit Weather.com"
 msgstr "Weather.com сайтына өту"
 
-#: mateweather/data/mateweather-dialog.ui:519
+#: nexarisweather/data/nexarisweather-dialog.ui:519
 msgid "Click to Enter Weather.com"
 msgstr "Weather.com сайтына кіру үшін шертіңіз"
 
-#: mateweather/data/mateweather-dialog.ui:538
+#: nexarisweather/data/nexarisweather-dialog.ui:538
 msgid "Radar Map"
 msgstr "Радар картасы"
 
-#: mateweather/data/org.mate.applets.MateWeatherApplet.mate-panel-applet.desktop.in.in:6
+#: nexarisweather/data/org.nexaris.applets.NexarisWeatherApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "Mateweather Applet Factory"
 msgstr "Mateweather апплеті фабрикасы"
 
-#: mateweather/data/org.mate.applets.MateWeatherApplet.mate-panel-applet.desktop.in.in:7
+#: nexarisweather/data/org.nexaris.applets.NexarisWeatherApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Factory for creating the weather applet."
 msgstr "Ауа райы апплетін жасауға арналған фабрика."
 
-#: mateweather/data/org.mate.applets.MateWeatherApplet.mate-panel-applet.desktop.in.in:10
-#: mateweather/src/mateweather-applet.c:345
+#: nexarisweather/data/org.nexaris.applets.NexarisWeatherApplet.nexaris-panel-applet.desktop.in.in:10
+#: nexarisweather/src/nexarisweather-applet.c:345
 msgid "Weather Report"
 msgstr "Ауа райы есебі"
 
-#: mateweather/data/org.mate.applets.MateWeatherApplet.mate-panel-applet.desktop.in.in:11
+#: nexarisweather/data/org.nexaris.applets.NexarisWeatherApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Monitor the current weather conditions, and forecasts"
 msgstr "Ағымдағы ауа райы шарттары мен болжамдарды бақылау"
 
-#: mateweather/src/mateweather-about.c:54
+#: nexarisweather/src/nexarisweather-about.c:54
 msgid "About Weather Report"
 msgstr "Ауа райы есебі туралы"
 
-#: mateweather/src/mateweather-about.c:56
+#: nexarisweather/src/nexarisweather-about.c:56
 msgid ""
 "Copyright © 1999-2005 by S. Papadimitriou and others\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 1999-2005 by S. Papadimitriou және басқалар\n"
-"Copyright © 2012-2021 MATE әзірлеушілері"
+"Copyright © 2012-2021 Nexaris әзірлеушілері"
 
-#: mateweather/src/mateweather-about.c:58
+#: nexarisweather/src/nexarisweather-about.c:58
 msgid "A panel application for monitoring local weather conditions."
 msgstr "Жергілікті ауа райы шарттарын бақылауға арналған панель қолданбасы."
 
-#: mateweather/src/mateweather-applet.c:109
+#: nexarisweather/src/nexarisweather-applet.c:109
 msgid "_Details"
 msgstr "Кө_бірек"
 
-#: mateweather/src/mateweather-applet.c:164
+#: nexarisweather/src/nexarisweather-applet.c:164
 msgid "?"
 msgstr "?"
 
-#: mateweather/src/mateweather-applet.c:370
-#: mateweather/src/mateweather-applet.c:374
-msgid "MATE Weather"
-msgstr "MATE Weather"
+#: nexarisweather/src/nexarisweather-applet.c:370
+#: nexarisweather/src/nexarisweather-applet.c:374
+msgid "Nexaris Weather"
+msgstr "Nexaris Weather"
 
-#: mateweather/src/mateweather-applet.c:467
+#: nexarisweather/src/nexarisweather-applet.c:467
 msgid "Weather Forecast"
 msgstr "Ауа райы болжамы"
 
-#: mateweather/src/mateweather-applet.c:478
+#: nexarisweather/src/nexarisweather-applet.c:478
 #, c-format
 msgid ""
 "City: %s\n"
@@ -1128,236 +1128,236 @@ msgstr ""
 "Аспан: %s\n"
 "Температура: %s"
 
-#: mateweather/src/mateweather-applet.c:531
+#: nexarisweather/src/nexarisweather-applet.c:531
 msgid "Updating..."
 msgstr "Жаңарту..."
 
-#: mateweather/src/mateweather-dialog.c:231
+#: nexarisweather/src/nexarisweather-dialog.c:231
 msgid "Forecast not currently available for this location."
 msgstr "Бұл орналасу үшін болжам ағымдағы уақытта қолжетімсіз."
 
-#: mateweather/src/mateweather-pref.c:157
+#: nexarisweather/src/nexarisweather-pref.c:157
 msgid "Location view"
 msgstr "Орналасу көрінісі"
 
-#: mateweather/src/mateweather-pref.c:157
+#: nexarisweather/src/nexarisweather-pref.c:157
 msgid "Select Location from the list"
 msgstr "Тізімнен орналасуды таңдау"
 
-#: mateweather/src/mateweather-pref.c:158
+#: nexarisweather/src/nexarisweather-pref.c:158
 msgid "Update spin button"
 msgstr "Жаңарту айналдыру батырмасы"
 
-#: mateweather/src/mateweather-pref.c:158
+#: nexarisweather/src/nexarisweather-pref.c:158
 msgid "Spinbutton for updating"
 msgstr "Жаңартуға арналған айналдыру батырмасы"
 
-#: mateweather/src/mateweather-pref.c:159
+#: nexarisweather/src/nexarisweather-pref.c:159
 msgid "Address Entry"
 msgstr "Адрес өрісі"
 
-#: mateweather/src/mateweather-pref.c:159
+#: nexarisweather/src/nexarisweather-pref.c:159
 msgid "Enter the URL"
 msgstr "URL енгізіңіз"
 
-#: mateweather/src/mateweather-pref.c:285
+#: nexarisweather/src/nexarisweather-pref.c:285
 msgid ""
 "Failed to load the Locations XML database.  Please report this as a bug."
 msgstr ""
 "Locations XML дерекқорын жүктеу сәтсіз аяқталды. Бұл туралы қате ретінде "
 "хабарлаңыз."
 
-#: mateweather/src/mateweather-pref.c:837
+#: nexarisweather/src/nexarisweather-pref.c:837
 msgid "Weather Preferences"
 msgstr "Ауа райы баптаулары"
 
-#: mateweather/src/mateweather-pref.c:861
-#: mateweather/src/mateweather-pref.c:1052
+#: nexarisweather/src/nexarisweather-pref.c:861
+#: nexarisweather/src/nexarisweather-pref.c:1052
 msgid "_Automatically update every:"
 msgstr "Әрқашан _автоматты түрде жаңарту аралығы:"
 
-#: mateweather/src/mateweather-pref.c:876
+#: nexarisweather/src/nexarisweather-pref.c:876
 msgid "_Temperature unit:"
 msgstr "_Температураның өлшем бірлігі:"
 
-#: mateweather/src/mateweather-pref.c:886
+#: nexarisweather/src/nexarisweather-pref.c:886
 msgid "Kelvin"
 msgstr "Кельвин"
 
-#: mateweather/src/mateweather-pref.c:888
+#: nexarisweather/src/nexarisweather-pref.c:888
 msgid "Celsius"
 msgstr "Цельсий"
 
-#: mateweather/src/mateweather-pref.c:889
+#: nexarisweather/src/nexarisweather-pref.c:889
 msgid "Fahrenheit"
 msgstr "Фаренгейт"
 
-#: mateweather/src/mateweather-pref.c:898
+#: nexarisweather/src/nexarisweather-pref.c:898
 msgid "_Wind speed unit:"
 msgstr "_Жел жылдамдығының өлшем бірлігі:"
 
-#: mateweather/src/mateweather-pref.c:909
+#: nexarisweather/src/nexarisweather-pref.c:909
 msgid "m/s"
 msgstr "м/с"
 
-#: mateweather/src/mateweather-pref.c:911
+#: nexarisweather/src/nexarisweather-pref.c:911
 msgid "km/h"
 msgstr "км/сағ"
 
-#: mateweather/src/mateweather-pref.c:913
+#: nexarisweather/src/nexarisweather-pref.c:913
 msgid "mph"
 msgstr "миля/сағ"
 
-#: mateweather/src/mateweather-pref.c:915
+#: nexarisweather/src/nexarisweather-pref.c:915
 msgid "knots"
 msgstr "кнот"
 
-#: mateweather/src/mateweather-pref.c:916
+#: nexarisweather/src/nexarisweather-pref.c:916
 msgid "Beaufort scale"
 msgstr "Бофорт шкаласы"
 
-#: mateweather/src/mateweather-pref.c:925
+#: nexarisweather/src/nexarisweather-pref.c:925
 msgid "_Pressure unit:"
 msgstr "Қ_ысымның өлшем бірлігі:"
 
-#: mateweather/src/mateweather-pref.c:936
+#: nexarisweather/src/nexarisweather-pref.c:936
 msgid "kPa"
 msgstr "кПа"
 
-#: mateweather/src/mateweather-pref.c:938
+#: nexarisweather/src/nexarisweather-pref.c:938
 msgid "hPa"
 msgstr "гПа"
 
-#: mateweather/src/mateweather-pref.c:940
+#: nexarisweather/src/nexarisweather-pref.c:940
 msgid "mb"
 msgstr "мб"
 
-#: mateweather/src/mateweather-pref.c:942
+#: nexarisweather/src/nexarisweather-pref.c:942
 msgid "mmHg"
 msgstr "мм сын. бағ"
 
-#: mateweather/src/mateweather-pref.c:944
+#: nexarisweather/src/nexarisweather-pref.c:944
 msgid "inHg"
 msgstr "дюйм сын. бағ"
 
-#: mateweather/src/mateweather-pref.c:946
+#: nexarisweather/src/nexarisweather-pref.c:946
 msgid "atm"
 msgstr "атм"
 
-#: mateweather/src/mateweather-pref.c:955
+#: nexarisweather/src/nexarisweather-pref.c:955
 msgid "_Visibility unit:"
 msgstr "Кө_рінудің өлшем бірлігі:"
 
-#: mateweather/src/mateweather-pref.c:966
+#: nexarisweather/src/nexarisweather-pref.c:966
 msgid "meters"
 msgstr "метр"
 
-#: mateweather/src/mateweather-pref.c:968
+#: nexarisweather/src/nexarisweather-pref.c:968
 msgid "km"
 msgstr "км"
 
-#: mateweather/src/mateweather-pref.c:970
+#: nexarisweather/src/nexarisweather-pref.c:970
 msgid "miles"
 msgstr "миля"
 
-#: mateweather/src/mateweather-pref.c:994
+#: nexarisweather/src/nexarisweather-pref.c:994
 msgid "Enable _radar map"
 msgstr "_Радар картасын іске қосу"
 
-#: mateweather/src/mateweather-pref.c:1009
+#: nexarisweather/src/nexarisweather-pref.c:1009
 msgid "Use _custom address for radar map"
 msgstr "Радар картасы үшін _пайдаланушылық адресті қолдану"
 
-#: mateweather/src/mateweather-pref.c:1025
+#: nexarisweather/src/nexarisweather-pref.c:1025
 msgid "A_ddress:"
 msgstr "А_дрес:"
 
-#: mateweather/src/mateweather-pref.c:1040
+#: nexarisweather/src/nexarisweather-pref.c:1040
 msgid "Show _notifications"
 msgstr "Хабарла_ндыруларды көрсету"
 
-#: mateweather/src/mateweather-pref.c:1048
+#: nexarisweather/src/nexarisweather-pref.c:1048
 msgid "Update"
 msgstr "Жаңарту"
 
-#: mateweather/src/mateweather-pref.c:1064
+#: nexarisweather/src/nexarisweather-pref.c:1064
 msgid "minutes"
 msgstr "минут"
 
-#: mateweather/src/mateweather-pref.c:1082
+#: nexarisweather/src/nexarisweather-pref.c:1082
 msgid "Display"
 msgstr "Көрсету"
 
-#: mateweather/src/mateweather-pref.c:1101
+#: nexarisweather/src/nexarisweather-pref.c:1101
 msgid "General"
 msgstr "Жалпы"
 
-#: mateweather/src/mateweather-pref.c:1112
+#: nexarisweather/src/nexarisweather-pref.c:1112
 msgid "_Select a location:"
 msgstr "Орнала_суды таңдау:"
 
-#: mateweather/src/mateweather-pref.c:1133
+#: nexarisweather/src/nexarisweather-pref.c:1133
 msgid "_Find:"
 msgstr "_Табу:"
 
-#: mateweather/src/mateweather-pref.c:1139
+#: nexarisweather/src/nexarisweather-pref.c:1139
 msgid "Find _Next"
 msgstr "Кел_есіні табу"
 
-#: mateweather/src/mateweather-pref.c:1157
+#: nexarisweather/src/nexarisweather-pref.c:1157
 msgid "Location"
 msgstr "Орналасуы"
 
-#: multiload/data/org.mate.applets.MultiLoadApplet.mate-panel-applet.desktop.in.in:6
+#: multiload/data/org.nexaris.applets.MultiLoadApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "MultiLoad Applet Factory"
 msgstr "MultiLoad апплеті фабрикасы"
 
-#: multiload/data/org.mate.applets.MultiLoadApplet.mate-panel-applet.desktop.in.in:7
+#: multiload/data/org.nexaris.applets.MultiLoadApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Factory for creating the load applet."
 msgstr "Жүктеме апплетін жасауға арналған фабрика."
 
-#: multiload/data/org.mate.applets.MultiLoadApplet.mate-panel-applet.desktop.in.in:10
+#: multiload/data/org.nexaris.applets.MultiLoadApplet.nexaris-panel-applet.desktop.in.in:10
 #: multiload/src/main.c:499 multiload/src/main.c:552
 msgid "System Monitor"
 msgstr "Жүйелік бақылаушы"
 
-#: multiload/data/org.mate.applets.MultiLoadApplet.mate-panel-applet.desktop.in.in:11
+#: multiload/data/org.nexaris.applets.MultiLoadApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "A system load indicator"
 msgstr "Жүйе жүктемесінің индикаторы"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:5
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:5
 msgid "Enable CPU load graph"
 msgstr "Процессор жүктемесінің графигін іске қосу"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:9
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:9
 msgid "Enable memory load graph"
 msgstr "Жады жүктемесінің графигін іске қосу"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:13
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:13
 msgid "Enable network load graph"
 msgstr "Желі жүктемесінің графигін іске қосу"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:17
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:17
 msgid "Enable swap load graph"
 msgstr "Своп жүктемесінің графигін іске қосу"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:21
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:21
 msgid "Enable load average graph"
 msgstr "Орташа жүктеме графигін іске қосу"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:25
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:25
 msgid "Enable disk load graph"
 msgstr "Диск жүктемесінің графигін іске қосу"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:30
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:30
 msgid "Applet refresh rate in milliseconds"
 msgstr "Апплеттің жаңарту жиілігі (миллисекундпен)"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:35
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:35
 msgid "Graph size"
 msgstr "График өлшемі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:36
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:36
 msgid ""
 "For horizontal panels, the width of the graphs in pixels. For vertical "
 "panels, this is the height of the graphs."
@@ -1365,116 +1365,116 @@ msgstr ""
 "Горизонталды панельдер үшін графиктердің пиксельдегі ені. Вертикалды "
 "панельдер үшін бұл графиктердің биіктігі."
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:40
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:40
 msgid "Graph color for user-related CPU activity"
 msgstr "Пайдаланушыға байланысты процессор белсенділігінің график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:44
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:44
 msgid "Graph color for system-related CPU activity"
 msgstr "Жүйеге байланысты процессор белсенділігінің график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:48
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:48
 msgid "Graph color for nice-related CPU activity"
 msgstr "Nice-қа байланысты процессор белсенділігінің график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:52
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:52
 msgid "Graph color for iowait related CPU activity"
 msgstr "Iowait-ке байланысты процессор белсенділігінің график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:56
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:56
 msgid "CPU graph background color"
 msgstr "Процессор графигінің фон түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:60
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:60
 msgid "Graph color for user-related memory usage"
 msgstr "Пайдаланушыға байланысты жадыны пайдаланудың график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:64
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:64
 msgid "Graph color for shared memory"
 msgstr "Ортақ жадының график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:68
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:68
 msgid "Graph color for buffer memory"
 msgstr "Буферлік жадының график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:72
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:72
 msgid "Graph color for cached memory"
 msgstr "Кэштелген жадының график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:76
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:76
 msgid "Memory graph background color"
 msgstr "Жады графигінің фон түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:80
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:80
 msgid "Graph color for input network activity"
 msgstr "Желінің кіріс белсенділігінің график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:84
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:84
 msgid "Graph color for output network activity"
 msgstr "Желінің шығыс белсенділігінің график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:88
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:88
 msgid "Graph color for loopback network usage"
 msgstr "Loopback желісін пайдаланудың график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:92
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:92
 msgid "Network graph background color"
 msgstr "Желі графигінің фон түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:96
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:135
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:96
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:135
 msgid "Grid line color"
 msgstr "Тор сызығының түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:100
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:100
 msgid "Indicator color"
 msgstr "Индикатор түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:105
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:105
 msgid "Network threshold 1 in bytes"
 msgstr "1-желі шегі (байтпен)"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:110
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:110
 msgid "Network threshold 2 in bytes"
 msgstr "2-желі шегі (байтпен)"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:115
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:115
 msgid "Network threshold 3 in bytes"
 msgstr "3-желі шегі (байтпен)"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:119
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:119
 msgid "Graph color for user-related swap usage"
 msgstr "Пайдаланушыға байланысты свопты пайдаланудың график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:123
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:123
 msgid "Swap graph background color"
 msgstr "Своп графигінің фон түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:127
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:127
 msgid "Graph color for load average"
 msgstr "Орташа жүктеменің график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:131
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:131
 msgid "Load graph background color"
 msgstr "Жүктеме графигінің фон түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:139
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:139
 msgid "Graph color for disk read"
 msgstr "Дискіні оқудың график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:143
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:143
 msgid "Graph color for disk write"
 msgstr "Дискіге жазудың график түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:147
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:147
 msgid "Background color for disk load graph"
 msgstr "Диск жүктемесі графигінің фон түсі"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:151
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:151
 msgid "Uses /proc/diskstats to determine NVMe disk load"
 msgstr "NVMe дискісінің жүктемесін анықтау үшін /proc/diskstats пайдаланады"
 
-#: multiload/data/org.mate.panel.applet.multiload.gschema.xml.in:155
+#: multiload/data/org.nexaris.panel.applet.multiload.gschema.xml.in:155
 msgid "The desktop description file to execute as the system monitor"
 msgstr "Жүйелік монитор ретінде орындалатын жұмыс үстелі сипаттама файлы"
 
@@ -1671,10 +1671,10 @@ msgstr "Жүйелік монитор туралы"
 #: multiload/src/main.c:62
 msgid ""
 "Copyright © 1999-2005 Free Software Foundation and others\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 1999-2005 Free Software Foundation және басқалар\n"
-"Copyright © 2012-2021 MATE әзірлеушілері"
+"Copyright © 2012-2021 Nexaris әзірлеушілері"
 
 #: multiload/src/main.c:64 multiload/src/main.c:554
 msgid ""
@@ -1835,8 +1835,8 @@ msgid "Connected Time:"
 msgstr "Қосылу уақыты:"
 
 #: netspeed/data/netspeed-preferences.ui:18
-msgid "MATE Netspeed Preferences"
-msgstr "MATE Netspeed баптаулары"
+msgid "Nexaris Netspeed Preferences"
+msgstr "Nexaris Netspeed баптаулары"
 
 #: netspeed/data/netspeed-preferences.ui:100
 msgid "Network _device:"
@@ -1870,113 +1870,113 @@ msgstr "Қалқымалы кеңесте барлық _IP адрестерін 
 msgid "General Settings"
 msgstr "Жалпы баптаулар"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:5
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:5
 msgid "Device to monitor"
 msgstr "Бақыланатын құрылғы"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:6
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:6
 msgid "The name of the device to monitor"
 msgstr "Бақыланатын құрылғының атауы"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:10
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:10
 msgid "Show sum speed"
 msgstr "Жалпы жылдамдықты көрсету"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:11
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:11
 msgid "If true, show sum of inbound/outbound speed instead of separated ones."
 msgstr ""
 "Егер ақиқат болса, бөлек жылдамдықтар орнына кіріс/шығыс жылдамдықтарының "
 "қосындысын көрсетеді."
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:15
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:15
 msgid "Show bits"
 msgstr "Биттерді көрсету"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:16
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:16
 msgid "If true, show speed in bits instead of bytes."
 msgstr "Егер ақиқат болса, жылдамдықты байт орнына битпен көрсетеді."
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:20
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:20
 msgid "Show IPv4 and IPv6 addresses on tooltip"
 msgstr "Қалқымалы кеңесте IPv4 және IPv6 адрестерін көрсету"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:21
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:21
 msgid "If true, show both IP addresses if enabled."
 msgstr ""
 "Егер ақиқат болса, егер іске қосылған болса, екі IP адресін де көрсетеді."
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:26
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:26
 msgid "If true, show main icon."
 msgstr "Егер ақиқат болса, негізгі таңбашаны көрсетеді."
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:30
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:30
 msgid "Change icon"
 msgstr "Таңбашаны өзгерту"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:31
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:31
 msgid "If true, change the icon due to selected device."
 msgstr "Егер ақиқат болса, таңдалған құрылғыға байланысты таңбашаны өзгертеді."
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:35
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:35
 msgid "Auto change device"
 msgstr "Құрылғыны автоөзгерту"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:36
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:36
 msgid "If true, change automatically the selected device."
 msgstr "Егер ақиқат болса, таңдалған құрылғыны автоматты түрде өзгертеді."
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:40
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:40
 msgid "In color"
 msgstr "Кіріс түсі"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:41
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:41
 msgid "The color of the graph of the inbound traffic"
 msgstr "Кіріс трафик графигінің түсі"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:45
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:45
 msgid "Out color"
 msgstr "Шығыс түсі"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:46
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:46
 msgid "The color of the graph of the outbound traffic"
 msgstr "Шығыс трафик графигінің түсі"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:50
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:50
 msgid "Up command"
 msgstr "Іске қосу командасы"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:51
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:51
 msgid "Command to execute to activate the device"
 msgstr "Құрылғыны белсендіру үшін орындалатын команда"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:55
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:55
 msgid "Down command"
 msgstr "Сөндіру командасы"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:56
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:56
 msgid "Command to execute to shut down the device"
 msgstr "Құрылғыны сөндіру үшін орындалатын команда"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:60
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:60
 msgid "Show signal quality icon"
 msgstr "Сигнал сапасының таңбашасын көрсету"
 
-#: netspeed/data/org.mate.panel.applet.netspeed.gschema.xml.in:61
+#: netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml.in:61
 msgid "If true, show signal quality icon for wireless devices."
 msgstr ""
 "Егер ақиқат болса, сымсыз құрылғылар үшін сигнал сапасының таңбашасын "
 "көрсетеді."
 
-#: netspeed/data/org.mate.applets.NetspeedApplet.mate-panel-applet.desktop.in.in:6
+#: netspeed/data/org.nexaris.applets.NetspeedApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "Netspeed Applet Factory"
 msgstr "Netspeed апплеті фабрикасы"
 
-#: netspeed/data/org.mate.applets.NetspeedApplet.mate-panel-applet.desktop.in.in:7
-#: netspeed/data/org.mate.applets.NetspeedApplet.mate-panel-applet.desktop.in.in:11
+#: netspeed/data/org.nexaris.applets.NetspeedApplet.nexaris-panel-applet.desktop.in.in:7
+#: netspeed/data/org.nexaris.applets.NetspeedApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Netspeed Applet"
 msgstr "Netspeed апплеті"
 
-#: netspeed/data/org.mate.applets.NetspeedApplet.mate-panel-applet.desktop.in.in:10
+#: netspeed/data/org.nexaris.applets.NetspeedApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Network Monitor"
 msgstr "Желі мониторы"
 
@@ -2204,18 +2204,18 @@ msgstr ""
 "%s"
 
 #: netspeed/src/netspeed.c:1050
-msgid "About MATE Netspeed"
-msgstr "MATE Netspeed туралы"
+msgid "About Nexaris Netspeed"
+msgstr "Nexaris Netspeed туралы"
 
 #: netspeed/src/netspeed.c:1052
 msgid ""
 "Copyright © 2002-2003 Jörgen Scheibengruber\n"
 "Copyright © 2011-2014 Stefano Karapetsas\n"
-"Copyright © 2015-2021 MATE developers"
+"Copyright © 2015-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2002-2003 Jörgen Scheibengruber\n"
 "Copyright © 2011-2014 Stefano Karapetsas\n"
-"Copyright © 2015-2021 MATE әзірлеушілері"
+"Copyright © 2015-2021 Nexaris әзірлеушілері"
 
 #: netspeed/src/netspeed.c:1055 netspeed/src/netspeed.c:1758
 msgid ""
@@ -2319,20 +2319,20 @@ msgstr ""
 "Деңгейі: %d %%"
 
 #: netspeed/src/netspeed.c:1579 netspeed/src/netspeed.c:1756
-msgid "MATE Netspeed"
-msgstr "MATE Netspeed"
+msgid "Nexaris Netspeed"
+msgstr "Nexaris Netspeed"
 
-#: stickynotes/org.mate.applets.StickyNotesApplet.mate-panel-applet.desktop.in.in:6
-#: stickynotes/org.mate.applets.StickyNotesApplet.mate-panel-applet.desktop.in.in:7
+#: stickynotes/org.nexaris.applets.StickyNotesApplet.nexaris-panel-applet.desktop.in.in:6
+#: stickynotes/org.nexaris.applets.StickyNotesApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Sticky Notes Applet Factory"
 msgstr "Жабысқақ ескертпелер апплетінің фабрикасы"
 
-#: stickynotes/org.mate.applets.StickyNotesApplet.mate-panel-applet.desktop.in.in:10
+#: stickynotes/org.nexaris.applets.StickyNotesApplet.nexaris-panel-applet.desktop.in.in:10
 #: stickynotes/stickynotes_applet.c:182 stickynotes/stickynotes_applet.c:439
 msgid "Sticky Notes"
 msgstr "Жабысқақ ескертпелер"
 
-#: stickynotes/org.mate.applets.StickyNotesApplet.mate-panel-applet.desktop.in.in:11
+#: stickynotes/org.nexaris.applets.StickyNotesApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Create, view, and manage sticky notes on the desktop"
 msgstr "Жұмыс үстелінде жабысқақ ескертпелерді жасау, қарау және басқару"
 
@@ -2564,27 +2564,27 @@ msgstr "Ескертпе үшін қаріпті таңдаңыз"
 msgid "Pick a font for the sticky note"
 msgstr "Жабысқақ ескертпе үшін қаріпті таңдау"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:5
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:5
 msgid "Default width for new notes"
 msgstr "Жаңа ескертпелер үшін бастапқы ені"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:6
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:6
 msgid "Default width for new sticky notes in pixels."
 msgstr "Жаңа жабысқақ ескертпелер үшін бастапқы ені (пиксельмен)."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:10
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:10
 msgid "Default height for new notes"
 msgstr "Жаңа ескертпелер үшін бастапқы биіктігі"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:11
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:11
 msgid "Default height for new sticky notes in pixels."
 msgstr "Жаңа жабысқақ ескертпелер үшін бастапқы биіктігі (пиксельмен)."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:15
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:15
 msgid "Default color for new notes"
 msgstr "Жаңа ескертпелер үшін бастапқы түс"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:16
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:16
 msgid ""
 "Default color for new sticky notes. This should be in html hex "
 "specification, for example \"#30FF50\"."
@@ -2592,11 +2592,11 @@ msgstr ""
 "Жаңа жабысқақ ескертпелер үшін бастапқы түс. Бұл HTML hex спецификациясында "
 "болуы керек, мысалы \"#30FF50\"."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:20
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:20
 msgid "Default color for font"
 msgstr "Қаріп үшін бастапқы түс"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:21
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:21
 msgid ""
 "Default font color for new sticky notes. This should be in html hex "
 "specification, for example \"#000000\"."
@@ -2604,11 +2604,11 @@ msgstr ""
 "Жаңа жабысқақ ескертпелер үшін бастапқы қаріп түсі. Бұл HTML hex "
 "спецификациясында болуы керек, мысалы \"#000000\"."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:25
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:25
 msgid "Default font for new notes"
 msgstr "Жаңа ескертпелер үшін бастапқы қаріп"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:26
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:26
 msgid ""
 "Default font for new sticky notes. This should be a Pango Font Name, for "
 "example \"Sans Italic 10\"."
@@ -2616,11 +2616,11 @@ msgstr ""
 "Жаңа жабысқақ ескертпелер үшін бастапқы қаріп. Бұл Pango қаріп атауы болуы "
 "керек, мысалы \"Sans Italic 10\"."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:30
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:30
 msgid "Sticky notes' workspace stickyness"
 msgstr "Жабысқақ ескертпелердің жұмыс кеңістігіне бекітілуі"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:31
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:31
 msgid ""
 "Specifies whether the sticky notes are visible on ALL workspaces on the "
 "desktop, or not."
@@ -2628,21 +2628,21 @@ msgstr ""
 "Жабысқақ ескертпелердің жұмыс үстелінің БАРЛЫҚ жұмыс кеңістіктерінде "
 "көрінетінін не көрінбейтінін көрсетеді."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:35
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:35
 msgid "Sticky notes' locked state"
 msgstr "Жабысқақ ескертпелердің құлыпталған күйі"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:36
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:36
 msgid "Specifies whether the sticky notes are locked (non-editable) or not."
 msgstr ""
 "Жабысқақ ескертпелердің құлыпталғанын (түзетуге болмайтынын) не болмайтынын "
 "көрсетеді."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:40
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:40
 msgid "Date format of note's title"
 msgstr "Ескертпе атауының күн пішімі"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:41
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:41
 msgid ""
 "By default, sticky notes are given the current date as the title when they "
 "are created. This format is used; anything that can be parsed by strftime() "
@@ -2652,11 +2652,11 @@ msgstr ""
 "ағымдағы күн беріледі. Осы пішім қолданылады; strftime() талдай алатын кез "
 "келген нәрсе жарамды."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:45
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:45
 msgid "Whether to use the default system color"
 msgstr "Жүйенің бастапқы түсін пайдалану керек пе"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:46
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:46
 msgid ""
 "If this option is disabled, a custom color can be used as the default color "
 "for all sticky notes."
@@ -2664,11 +2664,11 @@ msgstr ""
 "Егер бұл опция сөндірілген болса, барлық жабысқақ ескертпелер үшін бастапқы "
 "түс ретінде пайдаланушылық түс қолданылуы мүмкін."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:50
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:50
 msgid "Whether to use the default system font"
 msgstr "Жүйенің бастапқы қарпін пайдалану керек пе"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:51
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:51
 msgid ""
 "If this option is disabled, a custom font can be used as the default font "
 "for all sticky notes."
@@ -2676,11 +2676,11 @@ msgstr ""
 "Егер бұл опция сөндірілген болса, барлық жабысқақ ескертпелер үшін бастапқы "
 "қаріп ретінде пайдаланушылық қаріп қолданылуы мүмкін."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:55
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:55
 msgid "Whether to force the default color and font on all notes"
 msgstr "Барлық ескертпелерге бастапқы түс пен қаріпті мәжбүрлеу керек пе"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:56
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:56
 msgid ""
 "If this option is enabled, the custom colors and fonts that have been "
 "assigned to individual notes will be ignored."
@@ -2688,11 +2688,11 @@ msgstr ""
 "Егер бұл опция іске қосылған болса, жеке ескертпелерге тағайындалған "
 "пайдаланушылық түстер мен қаріптер еленбейді."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:60
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:60
 msgid "Whether to hide all notes when the desktop is selected"
 msgstr "Жұмыс үстелі таңдалған кезде барлық ескертпелерді жасыру керек пе"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:61
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:61
 msgid ""
 "If this option is enabled, selecting the desktop in any way will "
 "automatically hide all the open notes."
@@ -2700,19 +2700,19 @@ msgstr ""
 "Егер бұл опция іске қосылған болса, жұмыс үстелін кез келген тәсілмен таңдау "
 "барлық ашық ескертпелерді автоматты түрде жасырады."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:65
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:65
 msgid "Whether to ask for confirmation when deleting a note"
 msgstr "Ескертпені өшіру кезінде растауды сұрау керек пе"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:66
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:66
 msgid "Empty notes are always deleted without confirmation."
 msgstr "Бос ескертпелер әрқашан растаусыз өшіріледі."
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:70
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:70
 msgid "Whether to hide all notes when click the icon"
 msgstr "Таңбашаны шерткенде барлық ескертпелерді жасыру керек пе"
 
-#: stickynotes/org.mate.stickynotes.gschema.xml.in:71
+#: stickynotes/org.nexaris.stickynotes.gschema.xml.in:71
 msgid ""
 "If this option is disabled, the note is not hidden when the icon is clicked."
 msgstr ""
@@ -2750,43 +2750,43 @@ msgstr "Жабысқақ ескертпелер туралы"
 msgid ""
 "Copyright © 2002-2003 Loban A Rahman\n"
 "Copyright © 2005 Davyd Madeley\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2002-2003 Loban A Rahman\n"
 "Copyright © 2005 Davyd Madeley\n"
-"Copyright © 2012-2021 MATE әзірлеушілері"
+"Copyright © 2012-2021 Nexaris әзірлеушілері"
 
 #: stickynotes/stickynotes_applet_callbacks.c:449
-msgid "Sticky Notes for the MATE Desktop Environment"
-msgstr "MATE жұмыс үстелі ортасына арналған жабысқақ ескертпелер"
+msgid "Sticky Notes for the Nexaris Desktop Environment"
+msgstr "Nexaris жұмыс үстелі ортасына арналған жабысқақ ескертпелер"
 
-#: timerapplet/data/org.mate.applets.TimerApplet.mate-panel-applet.desktop.in.in:6
-#: timerapplet/data/org.mate.applets.TimerApplet.mate-panel-applet.desktop.in.in:7
+#: timerapplet/data/org.nexaris.applets.TimerApplet.nexaris-panel-applet.desktop.in.in:6
+#: timerapplet/data/org.nexaris.applets.TimerApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Timer Factory"
 msgstr "Timer фабрикасы"
 
-#: timerapplet/data/org.mate.applets.TimerApplet.mate-panel-applet.desktop.in.in:10
+#: timerapplet/data/org.nexaris.applets.TimerApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Timer"
 msgstr "Таймер"
 
-#: timerapplet/data/org.mate.applets.TimerApplet.mate-panel-applet.desktop.in.in:11
+#: timerapplet/data/org.nexaris.applets.TimerApplet.nexaris-panel-applet.desktop.in.in:11
 #: timerapplet/src/timerapplet.c:292 timerapplet/src/timerapplet.c:410
 msgid "Start a timer and receive a notification when it is finished"
 msgstr "Таймерді іске қосып, ол аяқталған кезде хабарландыру алу"
 
-#: timerapplet/data/org.mate.panel.applet.timer.gschema.xml.in:5
+#: timerapplet/data/org.nexaris.panel.applet.timer.gschema.xml.in:5
 msgid "Name of timer"
 msgstr "Таймердің аты"
 
-#: timerapplet/data/org.mate.panel.applet.timer.gschema.xml.in:9
+#: timerapplet/data/org.nexaris.panel.applet.timer.gschema.xml.in:9
 msgid "Duration of timer in seconds"
 msgstr "Таймер ұзақтығы (секундпен)"
 
-#: timerapplet/data/org.mate.panel.applet.timer.gschema.xml.in:13
+#: timerapplet/data/org.nexaris.panel.applet.timer.gschema.xml.in:13
 msgid "Show notification popup when timer finish"
 msgstr "Таймер аяқталған кезде қалқымалы хабарландыруды көрсету"
 
-#: timerapplet/data/org.mate.panel.applet.timer.gschema.xml.in:17
+#: timerapplet/data/org.nexaris.panel.applet.timer.gschema.xml.in:17
 msgid "Show dialog window when timer finish"
 msgstr "Таймер аяқталған кезде сұхбат терезесін көрсету"
 
@@ -2851,25 +2851,25 @@ msgstr "Таймер апплеті туралы"
 #: timerapplet/src/timerapplet.c:289
 msgid ""
 "Copyright © 2014 Stefano Karapetsas\n"
-"Copyright © 2015-2021 MATE developers"
+"Copyright © 2015-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2014 Stefano Karapetsas\n"
-"Copyright © 2015-2021 MATE әзірлеушілері"
+"Copyright © 2015-2021 Nexaris әзірлеушілері"
 
 #: timerapplet/src/timerapplet.c:386 timerapplet/src/timerapplet.c:409
 msgid "Timer Applet"
 msgstr "Таймер апплеті"
 
-#: trashapplet/data/org.mate.applets.TrashApplet.mate-panel-applet.desktop.in.in:6
-#: trashapplet/data/org.mate.applets.TrashApplet.mate-panel-applet.desktop.in.in:7
+#: trashapplet/data/org.nexaris.applets.TrashApplet.nexaris-panel-applet.desktop.in.in:6
+#: trashapplet/data/org.nexaris.applets.TrashApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Trash Applet Factory"
 msgstr "Қоқыс шелегі апплетінің фабрикасы"
 
-#: trashapplet/data/org.mate.applets.TrashApplet.mate-panel-applet.desktop.in.in:10
+#: trashapplet/data/org.nexaris.applets.TrashApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Trash"
 msgstr "Қоқыс шелегі"
 
-#: trashapplet/data/org.mate.applets.TrashApplet.mate-panel-applet.desktop.in.in:11
+#: trashapplet/data/org.nexaris.applets.TrashApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Go to Trash"
 msgstr "Қоқыс шелегіне өту"
 
@@ -2918,18 +2918,18 @@ msgstr "Қоқыс шелегі апплеті туралы"
 msgid ""
 "Copyright © 2004 Michiel Sikkes\n"
 "Copyright © 2008 Ryan Lortie\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 "Copyright © 2004 Michiel Sikkes\n"
 "Copyright © 2008 Ryan Lortie\n"
-"Copyright © 2012-2021 MATE әзірлеушілері"
+"Copyright © 2012-2021 Nexaris әзірлеушілері"
 
 #: trashapplet/src/trashapplet.c:433
 msgid ""
-"A MATE trash bin that lives in your panel. You can use it to view the trash "
+"A Nexaris trash bin that lives in your panel. You can use it to view the trash "
 "or drag and drop items into the trash."
 msgstr ""
-"Панеліңізде орналасқан MATE қоқыс шелегі. Оны қоқыс шелегін қарау немесе "
+"Панеліңізде орналасқан Nexaris қоқыс шелегі. Оны қоқыс шелегін қарау немесе "
 "элементтерді қоқыс шелегіне сүйреп апару үшін пайдалана аласыз."
 
 #: trashapplet/src/trashapplet.c:458

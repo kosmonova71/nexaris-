@@ -30,8 +30,8 @@ requires=(
 	libselinux-devel
 	libxml2-devel
 	make
-	mate-common
-	mate-desktop-devel
+	nexaris-common
+	nexaris-desktop-devel
 	pango-devel
 	python3-lxml
 	redhat-rpm-config

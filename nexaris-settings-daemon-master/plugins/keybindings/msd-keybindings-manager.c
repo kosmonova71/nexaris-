@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -42,15 +42,15 @@
 #include <gio/gio.h>
 #include <dconf.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-keybindings-manager.h"
 #include "dconf-util.h"
 
 #include "msd-keygrab.h"
 #include "eggaccelerators.h"
 
-#define GSETTINGS_KEYBINDINGS_DIR "/org/mate/desktop/keybindings/"
-#define CUSTOM_KEYBINDING_SCHEMA "org.mate.control-center.keybinding"
+#define GSETTINGS_KEYBINDINGS_DIR "/org/nexaris/desktop/keybindings/"
+#define CUSTOM_KEYBINDING_SCHEMA "org.nexaris.control-center.keybinding"
 
 typedef struct {
         char *binding_str;
@@ -374,7 +374,7 @@ extern char **environ;
  * %NULL on error. Use g_strfreev() to free it.
  *
  * mainly ripped from egg_screen_exec_display_string in
- * mate-panel/egg-screen-exec.c
+ * nexaris-panel/egg-screen-exec.c
  **/
 static char **
 get_exec_environment (XEvent *xevent G_GNUC_UNUSED)
@@ -520,7 +520,7 @@ msd_keybindings_manager_start (MsdKeybindingsManager *manager,
         XWindowAttributes atts;
 
         g_debug ("Starting keybindings manager");
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         dpy = gdk_display_get_default ();
 
@@ -565,7 +565,7 @@ msd_keybindings_manager_start (MsdKeybindingsManager *manager,
         dconf_client_watch_fast (manager->priv->client, GSETTINGS_KEYBINDINGS_DIR);
         g_signal_connect (manager->priv->client, "changed", G_CALLBACK (bindings_callback), manager);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 #else /* !GDK_WINDOWING_X11 */

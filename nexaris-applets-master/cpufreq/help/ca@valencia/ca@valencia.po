@@ -11,7 +11,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2018-09-27 15:10+0000\n"
 "Last-Translator: Empar Montoro <emontra2018@gmail.com>, 2018\n"
-"Language-Team: Catalan (Valencian) (https://app.transifex.com/mate/teams/13566/ca@valencia/)\n"
+"Language-Team: Catalan (Valencian) (https://app.transifex.com/nexaris/teams/13566/ca@valencia/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -43,7 +43,7 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:24
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
 msgstr ""
 
 #. (itstool) path: articleinfo/copyright
@@ -59,8 +59,8 @@ msgstr ""
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:45 C/index.docbook:99
-msgid "MATE Documentation Project"
-msgstr "Projecte de documentació del MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Projecte de documentació del Nexaris"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -71,8 +71,8 @@ msgstr "Projecte de documentació de GNOME"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:54
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>Nexaris Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Desktop</orgname> </affiliation>"
 msgstr ""
 
 #. (itstool) path: authorgroup/author
@@ -93,8 +93,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:98
-msgid "MATE Documentation Team"
-msgstr "Equip de documentació del MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Equip de documentació del Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:94
@@ -149,7 +149,7 @@ msgstr "Comentaris"
 msgid ""
 "To report a bug or make a suggestion regarding the CPU Frequency Scaling "
 "Monitor applet or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 
@@ -390,7 +390,7 @@ msgstr ""
 #. (itstool) path: warning/para
 #: C/index.docbook:275
 msgid ""
-"The Frequency Selector functionality may not be available on your MATE "
+"The Frequency Selector functionality may not be available on your Nexaris "
 "Desktop by default. Please consult your system administrator, vendor "
 "documentation, or the documentation that came with this software."
 msgstr ""
@@ -599,7 +599,7 @@ msgstr ""
 #: C/index.docbook:388
 msgid ""
 "This option allows you to choose how much information is shown in the "
-"frequency selector dropdown (see <xref linkend=\"mate-cpufreq-selector\"/>)."
+"frequency selector dropdown (see <xref linkend=\"nexaris-cpufreq-selector\"/>)."
 " You can select to display <guilabel>Frequencies</guilabel>, "
 "<guilabel>Governors</guilabel> or both <guilabel>Frequencies and "
 "Governors</guilabel>. <_:figure-1/>"
@@ -630,12 +630,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Aquest manual forma part d'una col·lecció de manuals del MATE que estan "
+"Aquest manual forma part d'una col·lecció de manuals del Nexaris que estan "
 "distribuïts sota la GFDL. Si voleu distribuir aquest manual per separat de "
 "la col·lecció, podeu fer-ho afegint una còpia de la llicència al manual, tal"
 " com es descriu a la secció 6 de la llicència."
@@ -644,15 +644,15 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Molts dels noms utilitzats per les empreses per a distingir els seus "
 "productes i serveis es consideren marques comercials. Quan aquests noms "
-"apareixen en qualsevol documentació del MATE, i els membres del projecte de "
-"documentació del MATE en són conscients, els noms tenen lletres majúscules o"
+"apareixen en qualsevol documentació del Nexaris, i els membres del projecte de "
+"documentació del Nexaris en són conscients, els noms tenen lletres majúscules o"
 " bé comencen amb majúscula."
 
 #. (itstool) path: listitem/para

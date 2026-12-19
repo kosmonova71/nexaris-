@@ -1,20 +1,20 @@
 NULL =
 
-applet_in_files = org.mate.applets.CPUFreqApplet.mate-panel-applet.desktop.in
-service_in_files = org.mate.panel.applet.CPUFreqAppletFactory.service.in
-gschema_in_files = org.mate.panel.applet.cpufreq.gschema.xml.in
+applet_in_files = org.nexaris.applets.CPUFreqApplet.nexaris-panel-applet.desktop.in
+service_in_files = org.nexaris.panel.applet.CPUFreqAppletFactory.service.in
+gschema_in_files = org.nexaris.panel.applet.cpufreq.gschema.xml.in
 
 gsettings_SCHEMAS = $(gschema_in_files:.xml.in=.xml)
 @GSETTINGS_RULES@
 
 if ENABLE_IN_PROCESS
-APPLET_LOCATION = $(pkglibdir)/libmate-cpufreq-applet.so
+APPLET_LOCATION = $(pkglibdir)/libnexaris-cpufreq-applet.so
 else !ENABLE_IN_PROCESS
-APPLET_LOCATION = $(libexecdir)/mate-cpufreq-applet
+APPLET_LOCATION = $(libexecdir)/nexaris-cpufreq-applet
 endif !ENABLE_IN_PROCESS
 
-appletdir       = $(datadir)/mate-panel/applets
-applet_DATA     = $(applet_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletdir       = $(datadir)/nexaris-panel/applets
+applet_DATA     = $(applet_in_files:.nexaris-panel-applet.desktop.in=.nexaris-panel-applet)
 
 $(applet_in_files): $(applet_in_files).in Makefile
 	$(AM_V_GEN)sed \

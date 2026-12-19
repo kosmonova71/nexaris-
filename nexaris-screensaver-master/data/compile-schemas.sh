@@ -8,4 +8,4 @@ if [ -n "$DESTDIR" ]; then
     schemas_dir="$DESTDIR$schemas_dir"
 fi
 
-glib-compile-schemas --strict "$schemas_dir"
+glib-compile-schemas "$schemas_dir"

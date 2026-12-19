@@ -4,17 +4,17 @@ if [ -x /usr/bin/txt2man ]; then
 
 	txt2man \
 		-d "`date -R`" \
-		-P mate-autogen \
-		-t mate-autogen \
+		-P nexaris-autogen \
+		-t nexaris-autogen \
 		-s 1 \
-		mate-autogen.txt > mate-autogen.1
+		nexaris-autogen.txt > nexaris-autogen.1
 
 	txt2man \
 		-d "`date -R`" \
-		-P mate-doc-common \
-		-t mate-doc-common \
+		-P nexaris-doc-common \
+		-t nexaris-doc-common \
 		-s 1 \
-		mate-doc-common.txt > mate-doc-common.1
+		nexaris-doc-common.txt > nexaris-doc-common.1
 
 else
 

@@ -1,4 +1,4 @@
-[submodule "mate-submodules"]
-	path = mate-submodules
-	url = https://github.com/mate-desktop/mate-submodules
+[submodule "nexaris -submodules"]
+	path = nexaris -submodules
+	url = https://github.com/nexaris -desktop/nexaris -submodules
 	ignore = untracked

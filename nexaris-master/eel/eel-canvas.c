@@ -3,20 +3,20 @@
  * Copyright (C) 1997, 1998, 1999, 2000 Free Software Foundation
  * All rights reserved.
  *
- * This file is part of the Mate Library.
+ * This file is part of the Nexaris Library.
  *
- * The Mate Library is free software; you can redistribute it and/or
+ * The Nexaris Library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Library General Public License as
  * published by the Free Software Foundation; either version 2 of the
  * License, or (at your option) any later version.
  *
- * The Mate Library is distributed in the hope that it will be useful,
+ * The Nexaris Library is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
  * Library General Public License for more details.
  *
  * You should have received a copy of the GNU Library General Public
- * License along with the Mate Library; see the file COPYING.LIB.  If not,
+ * License along with the Nexaris Library; see the file COPYING.LIB.  If not,
  * write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
  * Boston, MA 02110-1301, USA.
  */
@@ -24,7 +24,7 @@
   @NOTATION@
  */
 /*
- * EelCanvas widget - Tk-like canvas widget for Mate
+ * EelCanvas widget - Tk-like canvas widget for Nexaris
  *
  * EelCanvas is basically a port of the Tk toolkit's most excellent canvas widget.  Tk is
  * copyrighted by the Regents of the University of California, Sun Microsystems, and other parties.
@@ -2386,7 +2386,7 @@ scroll_to (EelCanvas *canvas, int cx, int cy)
     gdouble adjustment_value;
     guint width, height;
 
-    gtk_widget_get_allocation (GTK_WIDGET (canvas), &allocation);
+    allocation.width = gtk_widget_get_width (GTK_WIDGET (canvas)); allocation.height = gtk_widget_get_height (GTK_WIDGET (canvas)); allocation.x = 0; allocation.y = 0;
     canvas_width = allocation.width;
     canvas_height = allocation.height;
 
@@ -3274,7 +3274,6 @@ eel_canvas_draw_background (EelCanvas *canvas,
 {
     cairo_rectangle_list_t *list;
     double x0, y0, x1, y1;
-    GtkStyleContext *style_context;
     GdkRGBA color;
     gboolean have_color;
     int i;
@@ -3303,12 +3302,9 @@ eel_canvas_draw_background (EelCanvas *canvas,
 
     cairo_save (cr);
 
-    /* By default, we use the widget color (GTK4: the old
-     * BACKGROUND_COLOR style property lookup no longer exists; the
-     * deprecated gtk_style_context_get_color() resolves the widget's
-     * CSS color). */
-    style_context = gtk_widget_get_style_context (GTK_WIDGET (canvas));
-    gtk_style_context_get_color (style_context, &color);
+    /* GTK4 has no style-context color query; fill with the standard
+     * view background color. */
+    gdk_rgba_parse (&color, "#f6f5f4");
     have_color = TRUE;
 
     if (have_color)
@@ -3535,7 +3531,7 @@ eel_canvas_set_pixels_per_unit (EelCanvas *canvas, double n)
 
     widget = GTK_WIDGET (canvas);
 
-    gtk_widget_get_allocation (widget, &allocation);
+    allocation.width = gtk_widget_get_width (widget); allocation.height = gtk_widget_get_height (widget); allocation.x = 0; allocation.y = 0;
     center_x = allocation.width / 2;
     center_y = allocation.height / 2;
 

@@ -8,13 +8,13 @@ libsound_la_SOURCES = \
 	msd-sound-manager.c
 
 libsound_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon \
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-I$(top_srcdir)/nexaris-settings-daemon \
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	$(AM_CPPFLAGS)
 
 libsound_la_CFLAGS = \
 	$(SETTINGS_PLUGIN_CFLAGS) \
-	$(MATE_CFLAGS) \
+	$(Nexaris_CFLAGS) \
 	$(PULSE_CFLAGS) \
 	$(AM_CFLAGS) \
 	$(WARN_CFLAGS)
@@ -27,9 +27,9 @@ libsound_la_LIBADD = \
 	$(PULSE_LIBS)
 
 plugin_in_files = \
-	sound.mate-settings-plugin.desktop.in
+	sound.nexaris-settings-plugin.desktop.in
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = \
 	$(plugin_in_files)

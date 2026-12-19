@@ -46,21 +46,21 @@ endif
 
 CLOCK_CPPFLAGS =						\
 	$(AM_CPPFLAGS)						\
-	$(LIBMATE_PANEL_APPLET_CFLAGS)				\
+	$(LIBNexaris_PANEL_APPLET_CFLAGS)				\
 	$(CLOCK_CFLAGS)						\
-	-I$(srcdir)/../../libmate-panel-applet			\
-	-I$(top_builddir)/libmate-panel-applet			\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"	\
-	-DMATEWEATHER_I_KNOW_THIS_IS_UNSTABLE
+	-I$(srcdir)/../../libnexaris-panel-applet			\
+	-I$(top_builddir)/libnexaris-panel-applet			\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"	\
+	-DNEXARISWEATHER_I_KNOW_THIS_IS_UNSTABLE
 
 if HAVE_EDS
 CLOCK_CPPFLAGS += $(EDS_CFLAGS)
 endif
 
 CLOCK_LDADD =						\
-	../../libmate-panel-applet/libmate-panel-applet-4.la	\
+	../../libnexaris-panel-applet/libnexaris-panel-applet-4.la	\
 	$(CLOCK_LIBS)					\
-	$(LIBMATE_PANEL_APPLET_LIBS)				\
+	$(LIBNexaris_PANEL_APPLET_LIBS)				\
 	libsystem-timezone.la				\
 	-lm
 
@@ -149,9 +149,9 @@ BUILT_SOURCES =					\
 	clock-typebuiltins.c			\
 	clock-typebuiltins.h
 
-appletdir       = $(datadir)/mate-panel/applets
-applet_in_files = org.mate.panel.ClockApplet.mate-panel-applet.desktop.in
-applet_DATA     = $(applet_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletdir       = $(datadir)/nexaris-panel/applets
+applet_in_files = org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in
+applet_DATA     = $(applet_in_files:.nexaris-panel-applet.desktop.in=.nexaris-panel-applet)
 
 $(applet_in_files): $(applet_in_files).in Makefile
 	$(AM_V_GEN)sed \
@@ -163,12 +163,12 @@ $(applet_in_files): $(applet_in_files).in Makefile
 $(applet_DATA): $(applet_in_files)
 	$(AM_V_GEN) $(MSGFMT) --desktop --keyword= --keyword=Name --keyword=Description --template $< -d $(top_srcdir)/po -o $@
 
-service_in_files = org.mate.panel.applet.ClockAppletFactory.service.in
+service_in_files = org.nexaris.panel.applet.ClockAppletFactory.service.in
 if !CLOCK_INPROCESS
 servicedir       = $(datadir)/dbus-1/services
 service_DATA     = $(service_in_files:.service.in=.service)
 
-org.mate.panel.applet.ClockAppletFactory.service: $(service_in_files)
+org.nexaris.panel.applet.ClockAppletFactory.service: $(service_in_files)
 	$(AM_V_GEN)sed \
 		-e "s|\@LOCATION\@|$(APPLET_LOCATION)|" \
 		$< > $@
@@ -184,13 +184,13 @@ clock-resources.c: clock.gresource.xml $(shell $(GLIB_COMPILE_RESOURCES) --sourc
 clock-resources.h: clock.gresource.xml $(shell $(GLIB_COMPILE_RESOURCES) --sourcedir=$(srcdir) --generate-dependencies $(srcdir)/clock.gresource.xml)
 	$(AM_V_GEN)$(GLIB_COMPILE_RESOURCES) --target=$@ --sourcedir=$(srcdir) --generate --c-name clock $<
 
-clock_gschemas_in = org.mate.panel.applet.clock.gschema.xml.in
+clock_gschemas_in = org.nexaris.panel.applet.clock.gschema.xml.in
 gsettings_SCHEMAS = $(clock_gschemas_in:.xml.in=.xml)
 
 @GSETTINGS_RULES@
 
 EXTRA_DIST =						\
-	org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in	\
+	org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in.in	\
 	$(clock_gschemas_in)				\
 	$(ui_FILES)					\
 	clock.gresource.xml				\

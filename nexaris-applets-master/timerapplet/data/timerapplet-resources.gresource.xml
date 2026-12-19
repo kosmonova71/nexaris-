@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/org/mate/mate-applets/timerapplet">
+  <gresource prefix="/org/Nexaris/Nexaris-applets/timerapplet">
     <file compressed="true">timerapplet-preferences.ui</file>
   </gresource>
 </gresources>

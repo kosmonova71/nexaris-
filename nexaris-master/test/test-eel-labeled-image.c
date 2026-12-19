@@ -51,7 +51,7 @@ labeled_image_button_window_new (const char *title,
 		g_signal_connect (button, "clicked", G_CALLBACK (button_callback), "clicked");
 	}
 
-	gtk_widget_show_all (vbox);
+	gtk_widget_set_visible (vbox, TRUE);
 
 	return window;
 }
@@ -74,8 +74,8 @@ main (int argc, char* argv[])
 
 	eel_gdk_pixbuf_unref_if_not_null (pixbuf);
 
-	if (labeled_image_window) gtk_widget_show (labeled_image_window);
-	if (labeled_image_button_window) gtk_widget_show (labeled_image_button_window);
+	if (labeled_image_window) gtk_widget_set_visible (labeled_image_window, TRUE);
+	if (labeled_image_button_window) gtk_widget_set_visible (labeled_image_button_window, TRUE);
 
 	gtk_main ();
 

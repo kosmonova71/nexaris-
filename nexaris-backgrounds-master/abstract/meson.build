@@ -1,5 +1,5 @@
 # replace @datadir@ and translate
-metadata = 'mate-abstract.xml'
+metadata = 'nexaris-abstract.xml'
 i18n.merge_file(
   input: configure_file(
     input: metadata + '.in.in',

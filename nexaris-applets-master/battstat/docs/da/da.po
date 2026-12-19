@@ -9,7 +9,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2018-09-27 15:09+0000\n"
 "Last-Translator: Joe Hansen <joedalton2@yahoo.dk>, 2021\n"
-"Language-Team: Danish (https://app.transifex.com/mate/teams/13566/da/)\n"
+"Language-Team: Danish (https://app.transifex.com/nexaris/teams/13566/da/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -41,8 +41,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>MATE-dokumentationsprojektet</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Nexaris-dokumentationsprojektet</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -72,8 +72,8 @@ msgstr "<year>1999</year> <year>2000</year> <holder>Jorgen Pehrson</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:62 C/index.docbook:133
-msgid "MATE Documentation Project"
-msgstr "MATE-dokumentationsprojektet"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris-dokumentationsprojektet"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -84,8 +84,8 @@ msgstr "GNOME-dokumentationsprojektet"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:71
-msgid "<firstname>MATE Documentation Team</firstname> <surname/>"
-msgstr "<firstname>MATE-dokumentationsholdet</firstname> <surname/>"
+msgid "<firstname>Nexaris Documentation Team</firstname> <surname/>"
+msgstr "<firstname>Nexaris-dokumentationsholdet</firstname> <surname/>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:75
@@ -138,8 +138,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:132
-msgid "MATE Documentation Team"
-msgstr "MATE-dokumentationsholdet"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris-dokumentationsholdet"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:128
@@ -234,12 +234,12 @@ msgstr "Tilbagemeldinger"
 #: C/index.docbook:186
 msgid ""
 "To report a bug or make a suggestion regarding the Battery Charge Monitor "
-"applet or this manual, follow the directions in the <ulink url=\"help:mate-"
-"user-guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"applet or this manual, follow the directions in the <ulink url=\"help:nexaris-"
+"user-guide/feedback\" type=\"help\">Nexaris Feedback Page</ulink>."
 msgstr ""
 "For at rapportere en fejl eller komme med et forslag jævnfør panelprogrammet"
 " Batteriovervåger eller denne manual, så følg retningslinjerne i <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE's side for "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris's side for "
 "tilbagemeldinger</ulink>."
 
 #. (itstool) path: article/indexterm
@@ -407,10 +407,10 @@ msgstr "<xref linkend=\"battstat-troubleshooting\"/>;"
 #. (itstool) path: listitem/para
 #: C/index.docbook:294
 msgid ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE mailing "
+"<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">Nexaris mailing "
 "lists</ulink>"
 msgstr ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE-postlister</ulink>"
+"<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">Nexaris-postlister</ulink>"
 
 #. (itstool) path: sect1/title
 #: C/index.docbook:306
@@ -525,9 +525,9 @@ msgstr ""
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:361
-msgid "The compact view is the default view for the monitor as of MATE 2.12."
+msgid "The compact view is the default view for the monitor as of Nexaris 2.12."
 msgstr ""
-"Den kompakte visning er standardvisningen for overvågeren fra og med MATE "
+"Den kompakte visning er standardvisningen for overvågeren fra og med Nexaris "
 "2.12."
 
 #. (itstool) path: varlistentry/term
@@ -568,11 +568,11 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/index.docbook:368
 msgid ""
-"The expanded view is old look from previous versions of MATE. It has the "
+"The expanded view is old look from previous versions of Nexaris. It has the "
 "larger graphic for the battery as well as a separate graphic to indicate "
 "what state the battery is in. <_:figure-1/>"
 msgstr ""
-"Den udvidede visning er et gammelt udseende fra tidligere versioner af MATE."
+"Den udvidede visning er et gammelt udseende fra tidligere versioner af Nexaris."
 " Den har større grafik for batteriet samt en separat grafik til at indikere "
 "hvilken tilstand batteriet er i. <_:figure-1/>"
 
@@ -665,14 +665,14 @@ msgid ""
 "The following information may be useful for troubleshooting what is wrong "
 "with your battery monitor. It is by no means exhaustive. If you find a bug "
 "with the Battery Charge Monitor (that is not caused by bad information being"
-" reported by ACPI), please <ulink url=\"http://bugzilla.mate.org/\">report "
+" reported by ACPI), please <ulink url=\"http://bugzilla.nexaris.org/\">report "
 "it</ulink>."
 msgstr ""
 "Den følgende information kan være nyttig til problemløsning af hvad der er "
 "galt med din batteriovervåger. Den er på ingen måde fuldstændig. Hvis du "
 "finder en fejl med batteriovervågeren (som ikke er udløst af ugyldig "
 "information rapporteret af ACPI) så <ulink "
-"url=\"http://bugzilla.mate.org/\">rapporter den venligst</ulink>."
+"url=\"http://bugzilla.nexaris.org/\">rapporter den venligst</ulink>."
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:452
@@ -847,13 +847,13 @@ msgid ""
 "Select <guimenuitem>Configuration Editor</guimenuitem> from the "
 "<guimenu>Applications</guimenu> menu, under <guisubmenu>System "
 "Tools</guisubmenu>. Search for the key value "
-"<prompt>OAFIID:MATE_BattstatApplet</prompt> which should be located in the "
+"<prompt>OAFIID:Nexaris_BattstatApplet</prompt> which should be located in the "
 "path <filename>/apps/panel/applets</filename>."
 msgstr ""
 "Vælg <guimenuitem>Konfigurationsredigeringsprogram</guimenuitem> fra menuen "
 "<guimenu>Programmer</guimenu>, under "
 "<guisubmenu>Systemværktøjer</guisubmenu>. Søg efter nøgleværdien "
-"<prompt>OAFIID:MATE_BattstatApplet</prompt> som bør befinde sig i stien "
+"<prompt>OAFIID:Nexaris_BattstatApplet</prompt> som bør befinde sig i stien "
 "<filename>/apps/panel/applets</filename>."
 
 #. (itstool) path: sect2/para
@@ -898,12 +898,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Denne manual er en del af en samling af MATE-manualer distribueret under "
+"Denne manual er en del af en samling af Nexaris-manualer distribueret under "
 "GFDL'en. Hvis du ønsker at distribuere denne manual separat fra samlingen, "
 "du kan gøre dette ved at tilføje en kopi af manualens licens, som beskrevet "
 "i afsnit 6 af denne licens."
@@ -912,14 +912,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "En stor del af de navne som anvendes af firmaer til at identificere deres "
 "produkter og tjenester hævdes som værende varemærker. Hvor disse navne "
-"fremgår i en hvilken som helst MATE-dokumentation, og medlemmerne af  MATE-"
+"fremgår i en hvilken som helst Nexaris-dokumentation, og medlemmerne af  Nexaris-"
 "dokumentationsprojeket er gjort opmærksom på disse varemærker, så er disse "
 "navne vist med store bogstaver eller stort begyndelsesbogstav."
 

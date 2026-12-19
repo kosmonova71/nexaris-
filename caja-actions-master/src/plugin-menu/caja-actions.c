@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -693,7 +693,7 @@ expand_tokens_item( const NAObjectItem *src, NATokens *tokens )
 
 		for( it = subitems ; it ; it = it->next ){
 
-			/* desktop Exec key = MateConf path+parameters
+			/* desktop Exec key = NexarisConf path+parameters
 			 * do not touch them here
 			 */
 			old = na_object_get_working_dir( it->data );

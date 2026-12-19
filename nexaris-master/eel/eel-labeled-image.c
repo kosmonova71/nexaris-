@@ -4,18 +4,18 @@
 
    Copyright (C) 2000 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -1230,7 +1230,7 @@ labeled_image_ensure_label (EelLabeledImage *labeled_image)
 
     labeled_image->details->label = gtk_label_new (NULL);
     gtk_widget_set_parent (labeled_image->details->label, GTK_WIDGET (labeled_image));
-    gtk_widget_show (labeled_image->details->label);
+    gtk_widget_set_visible (labeled_image->details->label, TRUE);
 }
 
 static void
@@ -1245,7 +1245,7 @@ labeled_image_ensure_image (EelLabeledImage *labeled_image)
 
     labeled_image->details->image = gtk_image_new ();
     gtk_widget_set_parent (labeled_image->details->image, GTK_WIDGET (labeled_image));
-    gtk_widget_show (labeled_image->details->image);
+    gtk_widget_set_visible (labeled_image->details->image, TRUE);
 }
 
 static gboolean
@@ -1409,11 +1409,11 @@ eel_labeled_image_set_show_label (EelLabeledImage *labeled_image,
     {
         if (labeled_image->details->show_label)
         {
-            gtk_widget_show (labeled_image->details->label);
+            gtk_widget_set_visible (labeled_image->details->label, TRUE);
         }
         else
         {
-            gtk_widget_hide (labeled_image->details->label);
+            gtk_widget_set_visible (labeled_image->details->label, FALSE);
         }
     }
 
@@ -1462,11 +1462,11 @@ eel_labeled_image_set_show_image (EelLabeledImage *labeled_image,
     {
         if (labeled_image->details->show_image)
         {
-            gtk_widget_show (labeled_image->details->image);
+            gtk_widget_set_visible (labeled_image->details->image, TRUE);
         }
         else
         {
-            gtk_widget_hide (labeled_image->details->image);
+            gtk_widget_set_visible (labeled_image->details->image, FALSE);
         }
     }
 
@@ -1858,7 +1858,7 @@ eel_labeled_image_button_new (const char *text,
     labeled_image = eel_labeled_image_new (text, pixbuf);
     labeled_image_set_button_child (button, labeled_image);
     eel_labled_set_mnemonic_widget (labeled_image, button);
-    gtk_widget_show (labeled_image);
+    gtk_widget_set_visible (labeled_image, TRUE);
 
     return button;
 }
@@ -1884,7 +1884,7 @@ eel_labeled_image_button_new_from_file_name (const char *text,
     labeled_image = eel_labeled_image_new_from_file_name (text, pixbuf_file_name);
     labeled_image_set_button_child (button, labeled_image);
     eel_labled_set_mnemonic_widget (labeled_image, button);
-    gtk_widget_show (labeled_image);
+    gtk_widget_set_visible (labeled_image, TRUE);
 
     return button;
 }
@@ -1908,7 +1908,7 @@ eel_labeled_image_toggle_button_new (const char *text,
     labeled_image = eel_labeled_image_new (text, pixbuf);
     labeled_image_set_button_child (toggle_button, labeled_image);
     eel_labled_set_mnemonic_widget (labeled_image, toggle_button);
-    gtk_widget_show (labeled_image);
+    gtk_widget_set_visible (labeled_image, TRUE);
 
     return toggle_button;
 }
@@ -1934,7 +1934,7 @@ eel_labeled_image_toggle_button_new_from_file_name (const char *text,
     labeled_image = eel_labeled_image_new_from_file_name (text, pixbuf_file_name);
     labeled_image_set_button_child (toggle_button, labeled_image);
     eel_labled_set_mnemonic_widget (labeled_image, toggle_button);
-    gtk_widget_show (labeled_image);
+    gtk_widget_set_visible (labeled_image, TRUE);
 
     return toggle_button;
 }
@@ -1959,7 +1959,7 @@ eel_labeled_image_radio_button_new (const char *text,
     labeled_image = eel_labeled_image_new (text, pixbuf);
     labeled_image_set_button_child (radio_button, labeled_image);
     eel_labled_set_mnemonic_widget (labeled_image, radio_button);
-    gtk_widget_show (labeled_image);
+    gtk_widget_set_visible (labeled_image, TRUE);
 
     return radio_button;
 }
@@ -1986,7 +1986,7 @@ eel_labeled_image_radio_button_new_from_file_name (const char *text,
     labeled_image = eel_labeled_image_new_from_file_name (text, pixbuf_file_name);
     labeled_image_set_button_child (radio_button, labeled_image);
     eel_labled_set_mnemonic_widget (labeled_image, radio_button);
-    gtk_widget_show (labeled_image);
+    gtk_widget_set_visible (labeled_image, TRUE);
 
     return radio_button;
 }
@@ -2072,7 +2072,7 @@ eel_labeled_image_check_button_new (const char *text,
     labeled_image = eel_labeled_image_new (text, pixbuf);
     labeled_image_set_button_child (check_button, labeled_image);
     eel_labled_set_mnemonic_widget (labeled_image, check_button);
-    gtk_widget_show (labeled_image);
+    gtk_widget_set_visible (labeled_image, TRUE);
 
     /*
      * Workaround some bugs in GtkCheckButton where the widget
@@ -2104,7 +2104,7 @@ eel_labeled_image_check_button_new_from_file_name (const char *text,
     labeled_image = eel_labeled_image_new_from_file_name (text, pixbuf_file_name);
     labeled_image_set_button_child (check_button, labeled_image);
     eel_labled_set_mnemonic_widget (labeled_image, check_button);
-    gtk_widget_show (labeled_image);
+    gtk_widget_set_visible (labeled_image, TRUE);
 
     /* See eel_labeled_image_check_button_new() for the redraw workaround. */
     labeled_image_check_button_add_redraw_workaround (check_button);

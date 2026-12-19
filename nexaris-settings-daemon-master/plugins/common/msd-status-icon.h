@@ -1,11 +1,11 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2025 MATE Developers
+ * Copyright (C) 2025 Nexaris Developers
  *
  * GTK4 has no GtkStatusIcon.  This is a minimal StatusNotifierItem
  * implementation (org.kde.StatusNotifierItem over D-Bus) with a
  * dbusmenu-backed popup menu, API-compatible with the subset of
- * GtkStatusIcon used by mate-settings-daemon plugins.
+ * GtkStatusIcon used by nexaris-settings-daemon plugins.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

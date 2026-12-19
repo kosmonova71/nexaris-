@@ -107,7 +107,7 @@ trash_empty_update_dialog (gpointer user_data)
       g_free (tmp);
 
       /* unhide the labels */
-      gtk_widget_show_all (GTK_WIDGET (trash_empty_dialog));
+      gtk_widget_set_visible (GTK_WIDGET (trash_empty_dialog), TRUE);
     }
 
   trash_empty_current_file = NULL;
@@ -274,7 +274,7 @@ trash_empty_start (GtkWidget *parent)
 
   gtk_window_set_screen (GTK_WINDOW (trash_empty_dialog),
                          gtk_widget_get_screen (parent));
-  gtk_widget_show (GTK_WIDGET (trash_empty_dialog));
+  gtk_widget_set_visible (GTK_WIDGET (trash_empty_dialog), TRUE);
 }
 
 static gboolean
@@ -282,7 +282,7 @@ trash_empty_require_confirmation (void)
 {
   gboolean confirm_trash;
   GSettings *settings;
-  settings = g_settings_new ("org.mate.caja.preferences");
+  settings = g_settings_new ("org.nexaris.caja.preferences");
   confirm_trash = g_settings_get_boolean (settings, "confirm-trash");
   g_object_unref (settings);
   return confirm_trash;
@@ -344,7 +344,7 @@ trash_empty_show_confirmation_dialog (GtkWidget *parent)
                          GTK_RESPONSE_CANCEL);
 
   button = gtk_button_new_with_mnemonic (_("_Empty Trash"));
-  gtk_widget_show (button);
+  gtk_widget_set_visible (button, TRUE);
   gtk_widget_set_can_default (button, TRUE);
 
   gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button,
@@ -353,7 +353,7 @@ trash_empty_show_confirmation_dialog (GtkWidget *parent)
   gtk_dialog_set_default_response (GTK_DIALOG (dialog),
                                    GTK_RESPONSE_YES);
 
-  gtk_widget_show (dialog);
+  gtk_widget_set_visible (dialog, TRUE);
 
   g_signal_connect (dialog, "response",
                     G_CALLBACK (trash_empty_confirmation_response), NULL);

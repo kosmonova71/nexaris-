@@ -2,10 +2,10 @@ if USE_NLS
 PO_SUBDIR = po
 endif
 
-SUBDIRS = $(PO_SUBDIR) mate-user-guide
+SUBDIRS = $(PO_SUBDIR) nexaris-user-guide
 
 desktopdir = $(datadir)/applications
-desktop_in_files = mate-user-guide.desktop.in
+desktop_in_files = nexaris-user-guide.desktop.in
 desktop_DATA = $(desktop_in_files:.desktop.in=.desktop)
 
 $(desktop_DATA): $(desktop_in_files)

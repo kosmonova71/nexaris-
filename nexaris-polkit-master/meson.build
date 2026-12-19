@@ -1,11 +1,11 @@
-project('mate-polkit', 'c',
+project('nexaris-polkit', 'c',
   license : 'GPL2+',
   version : '1.28.1',
   meson_version : '>=0.43'
 )
 
 glib_version = '>=2.50'
-gtk_version = '>=3.22'
+gtk_version = '>=4.0'
 agent_version = '>=0.97'
 gobject_version = '>=0.97'
 
@@ -17,7 +17,7 @@ datadir = join_paths(prefix, get_option('datadir'))
 sysconfdir = join_paths(prefix, get_option('sysconfdir'))
 libexecdir = join_paths(prefix, get_option('libexecdir'))
 # GTK4 port: force-include the GTK3->GTK4 compat shim for every C file.
-add_project_arguments('-include', 'matepolkit-gtk4-compat.h', language: 'c')
+add_project_arguments('-include', 'polkitnexaris-gtk4-compat.h', language: 'c')
 
 # Dependencies
 
@@ -65,13 +65,12 @@ endif
 
 config_data = configuration_data()
 config_data.set_quoted('GETTEXT_PACKAGE', gettext_package)
-config_data.set_quoted('MATELOCALEDIR', join_paths(prefix, get_option('localedir')))
+config_data.set_quoted('NEXARISLOCALEDIR', join_paths(prefix, get_option('localedir')))
 config_data.set_quoted('PACKAGE_NAME', meson.project_name())
 config_data.set_quoted('PACKAGE_VERSION', meson.project_version())
 config_data.set_quoted('VERSION', meson.project_version())
 config_data.set_quoted('PKG_DATA_DIR', join_paths(prefix, get_option('datadir'), meson.project_name()))
-config_data.set_quoted('ENGRAMPA_RESOURCE_UI_PATH', '/org/mate/Engrampa/ui')
-config_data.set_quoted('PACKAGE_URL', 'https://mate-desktop.org')
+config_data.set_quoted('PACKAGE_URL', 'https://nexarisdesktop.org')
 if build_accountsservice
   config_data.set('HAVE_ACCOUNTSSERVICE', 1)
 endif

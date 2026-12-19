@@ -24,9 +24,9 @@
 #include <gdk/gdk.h>
 #include <gtk/gtk.h>
 #include <gio/gio.h>
-#include <mate-panel-applet.h>
+#include <nexaris-panel-applet.h>
 
-#define STICKYNOTES_SCHEMA            "org.mate.stickynotes"
+#define STICKYNOTES_SCHEMA            "org.nexaris.stickynotes"
 
 #define STICKYNOTES_STOCK_LOCKED      "stickynotes-stock-locked"
 #define STICKYNOTES_STOCK_UNLOCKED    "stickynotes-stock-unlocked"
@@ -78,7 +78,7 @@ typedef struct
     gboolean prelighted;    /* Whether applet is prelighted */
 
     gint panel_size;
-    MatePanelAppletOrient panel_orient;
+    NexarisPanelAppletOrient panel_orient;
 
     GtkActionGroup *action_group;
     GtkWidget *menu_tip;
@@ -94,10 +94,10 @@ typedef enum
 
 extern StickyNotes *stickynotes;
 
-void stickynotes_applet_init (MatePanelApplet *mate_panel_applet);
+void stickynotes_applet_init (NexarisPanelApplet *nexaris_panel_applet);
 void stickynotes_applet_init_prefs (void);
 
-StickyNotesApplet * stickynotes_applet_new (MatePanelApplet *mate_panel_applet);
+StickyNotesApplet * stickynotes_applet_new (NexarisPanelApplet *nexaris_panel_applet);
 
 void stickynotes_applet_update_icon (StickyNotesApplet *applet);
 void stickynotes_applet_update_prefs (void);

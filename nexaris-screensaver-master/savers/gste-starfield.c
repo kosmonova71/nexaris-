@@ -1,7 +1,7 @@
 /* -*- Mode: C; indent-tabs-mode: nil; c-basic-offset: 8; tab-width: 8 -*-
  *
  * Copyright (C) 2025 Kane Scipioni <k.scipioni@gmail.com>
- * Copyright (C) 2012-2025 MATE Developers
+ * Copyright (C) 2012-2025 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as

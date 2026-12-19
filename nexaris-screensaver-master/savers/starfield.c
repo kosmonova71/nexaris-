@@ -1,7 +1,7 @@
 /* -*- Mode: C; indent-tabs-mode: nil; c-basic-offset: 8; tab-width: 8 -*-
  *
  * Copyright (C) 2025 Kane Scipioni <k.scipioni@gmail.com>
- * Copyright (C) 2012-2025 MATE Developers
+ * Copyright (C) 2012-2025 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -69,7 +69,7 @@ main (int argc, char **argv)
 		{ NULL, 0, 0, G_OPTION_ARG_NONE, NULL, NULL, NULL }
 	};
 
-	bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+	bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 	textdomain (GETTEXT_PACKAGE);
 
@@ -127,12 +127,12 @@ main (int argc, char **argv)
 		g_object_set (engine, "size", size, NULL);
 	}
 
-	gtk_container_add (GTK_CONTAINER (window), GTK_WIDGET (engine));
+  gtk_container_add (GTK_CONTAINER (window), GTK_WIDGET (engine));
 
-	gtk_widget_show (GTK_WIDGET (engine));
+  gtk_widget_set_visible (GTK_WIDGET (engine), TRUE);
 
-	gtk_window_set_default_size (GTK_WINDOW (window), 640, 480);
-	gtk_widget_show (window);
+  gtk_window_set_default_size (GTK_WINDOW (window), 640, 480);
+  gtk_widget_set_visible (window, TRUE);
 
 	gtk_main ();
 

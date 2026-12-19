@@ -1,4 +1,4 @@
-AC_INIT([caja-extensions], 1.28.0, [https://github.com/mate-desktop/caja-extensions], [caja-extensions], [https://mate-desktop.org])
+AC_INIT([caja-extensions], 1.28.0, [https://github.com/nexaris-desktop/caja-extensions], [caja-extensions], [https://nexaris-desktop.org])
 
 AM_INIT_AUTOMAKE([1.9 no-dist-gzip dist-xz tar-ustar check-news])
 m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
@@ -12,7 +12,7 @@ AC_PROG_INSTALL
 AC_PROG_MAKE_SET
 
 CAJA_REQUIRED=1.21.3
-LIBMATE_DESKTOP_REQUIRED=1.17.0
+LIBNexaris_DESKTOP_REQUIRED=1.17.0
 GLIB_REQUIRED=2.50.0
 GTK_REQUIRED=4.0.0
 
@@ -20,8 +20,8 @@ GLIB_GSETTINGS
 
 GTK_DOC_CHECK(1.9)
 
-MATE_COMMON_INIT
-MATE_COMPILE_WARNINGS
+Nexaris_COMMON_INIT
+nexaris_COMPILE_WARNINGS
 
 # Check for pkgconfig first
 AC_CHECK_PROG(HAVE_PKGCONFIG, pkg-config, yes, no)
@@ -102,7 +102,7 @@ AC_ARG_ENABLE([open-terminal],
 if test "x$enable_open_terminal" = "xyes"; then
         PKG_CHECK_MODULES(OPENTERMINAL,
                 glib-2.0           >= $GLIB_REQUIRED
-                mate-desktop-2.0   >= $LIBMATE_DESKTOP_REQUIRED)
+                nexaris-desktop-2.0   >= $LIBNexaris_DESKTOP_REQUIRED)
         AC_SUBST(OPENTERMINAL_CFLAGS)
         AC_SUBST(OPENTERMINAL_LIBS)
 fi
@@ -357,8 +357,8 @@ AC_CONFIG_FILES([
   Makefile
   audio-video-properties/Makefile
   audio-video-properties/libcaja-av.caja-extension.desktop.in
-  sendto/org.mate.Caja.Sendto.gschema.xml
-  open-terminal/org.mate.caja-open-terminal.gschema.xml
+  sendto/org.nexaris.Caja.Sendto.gschema.xml
+  open-terminal/org.nexaris.caja-open-terminal.gschema.xml
   gksu/libcaja-gksu.caja-extension.desktop.in
   gksu/Makefile
   image-converter/libcaja-image-converter.caja-extension.desktop.in

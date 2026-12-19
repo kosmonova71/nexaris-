@@ -16,10 +16,10 @@ test_a11y_preferences_dialog_SOURCES =		\
 	$(NULL)
 
 test_a11y_preferences_dialog_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon			\
+	-I$(top_srcdir)/nexaris-settings-daemon			\
 	-DPIXMAPDIR=\""$(pkgdatadir)"\"				\
 	-DGTKBUILDERDIR=\""$(pkgdatadir)"\"			\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\"	\
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\"	\
 	$(AM_CPPFLAGS)
 
 test_a11y_preferences_dialog_CFLAGS =	\
@@ -47,9 +47,9 @@ liba11y_keyboard_la_SOURCES = 		\
 	$(NULL)
 
 liba11y_keyboard_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon		\
+	-I$(top_srcdir)/nexaris-settings-daemon		\
 	-I$(top_srcdir)/plugins/common			\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	-DGTKBUILDERDIR=\""$(gtkbuilderdir)"\" \
 	$(AM_CPPFLAGS)
 
@@ -84,10 +84,10 @@ liba11y_keyboard_la_LIBADD += \
 endif
 
 plugin_in_files = 		\
-	a11y-keyboard.mate-settings-plugin.desktop.in	\
+	a11y-keyboard.nexaris-settings-plugin.desktop.in	\
 	$(NULL)
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = 			\
 	$(plugin_in_files)	\

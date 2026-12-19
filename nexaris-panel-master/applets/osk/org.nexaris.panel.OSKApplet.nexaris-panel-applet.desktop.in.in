@@ -1,0 +1,17 @@
+[Applet Factory]
+Id=OSKAppletFactory
+InProcess=@IN_PROCESS@
+Location=@LOCATION@
+Name=On-Screen Keyboard Factory
+Description=On-Screen Keyboard Applet Factory
+
+[OSKApplet]
+Name=On-Screen Keyboard
+Description=Toggle the on-screen keyboard
+Icon=preferences-desktop-keyboard
+NexarisComponentId=OAFIID:Nexaris_OSKApplet;
+Platforms=X11;Wayland;
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-panel
+X-Nexaris-Bugzilla-Component=osk
+X-Nexaris-Bugzilla-Version=@VERSION@

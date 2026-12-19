@@ -1,5 +1,5 @@
 /*
- * MATE CPUFreq Applet
+ * Nexaris CPUFreq Applet
  * Copyright (C) 2004 Carlos Garcia Campos <carlosgc@gnome.org>
  *
  *  This library is free software; you can redistribute it and/or
@@ -26,8 +26,8 @@
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
 #include <gio/gio.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 #include <glib/gi18n-lib.h>
 #include <stdlib.h>
 #include <string.h>
@@ -40,7 +40,7 @@
 #include "cpufreq-utils.h"
 
 struct _CPUFreqApplet {
-    MatePanelApplet        base;
+    NexarisPanelApplet        base;
 
     /* Visibility */
     CPUFreqShowMode        show_mode;
@@ -52,7 +52,7 @@ struct _CPUFreqApplet {
 
     CPUFreqMonitor        *monitor;
 
-    MatePanelAppletOrient  orient;
+    NexarisPanelAppletOrient  orient;
     gint                   size;
 
     GtkWidget             *box;
@@ -70,7 +70,7 @@ struct _CPUFreqApplet {
 };
 
 struct _CPUFreqAppletClass {
-        MatePanelAppletClass parent_class;
+        NexarisPanelAppletClass parent_class;
 };
 
 static void     cpufreq_applet_preferences_cb    (GtkAction             *action,
@@ -97,19 +97,19 @@ static void     cpufreq_applet_size_allocate     (GtkWidget             *widget,
                                                   int                     width,
                                                   int                     height,
                                                   int                     baseline);
-static void     cpufreq_applet_change_orient     (MatePanelApplet       *pa,
-                                                  MatePanelAppletOrient  orient);
+static void     cpufreq_applet_change_orient     (NexarisPanelApplet       *pa,
+                                                  NexarisPanelAppletOrient  orient);
 static void     cpufreq_applet_style_updated     (GtkWidget *widget);
 static gboolean cpufreq_applet_factory           (CPUFreqApplet         *applet,
                                                   const gchar           *iid,
                                                   gpointer               gdata);
 
 static const gchar* const cpufreq_icons[] = {
-    MATE_PIXMAPSDIR "/mate-cpufreq-applet/cpufreq-25.png",
-    MATE_PIXMAPSDIR "/mate-cpufreq-applet/cpufreq-50.png",
-    MATE_PIXMAPSDIR "/mate-cpufreq-applet/cpufreq-75.png",
-    MATE_PIXMAPSDIR "/mate-cpufreq-applet/cpufreq-100.png",
-    MATE_PIXMAPSDIR "/mate-cpufreq-applet/cpufreq-na.png",
+    Nexaris_PIXMAPSDIR "/nexaris-cpufreq-applet/cpufreq-25.png",
+    Nexaris_PIXMAPSDIR "/nexaris-cpufreq-applet/cpufreq-50.png",
+    Nexaris_PIXMAPSDIR "/nexaris-cpufreq-applet/cpufreq-75.png",
+    Nexaris_PIXMAPSDIR "/nexaris-cpufreq-applet/cpufreq-100.png",
+    Nexaris_PIXMAPSDIR "/nexaris-cpufreq-applet/cpufreq-na.png",
     NULL
 };
 
@@ -178,23 +178,23 @@ cpufreq_applet_init (CPUFreqApplet *applet)
 
     applet->need_refresh = TRUE;
 
-    mate_panel_applet_set_flags (MATE_PANEL_APPLET (applet), MATE_PANEL_APPLET_EXPAND_MINOR);
+    nexaris_panel_applet_set_flags (Nexaris_PANEL_APPLET (applet), Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
-    applet->size = mate_panel_applet_get_size (MATE_PANEL_APPLET (applet));
-    applet->orient = mate_panel_applet_get_orient (MATE_PANEL_APPLET (applet));
+    applet->size = nexaris_panel_applet_get_size (Nexaris_PANEL_APPLET (applet));
+    applet->orient = nexaris_panel_applet_get_orient (Nexaris_PANEL_APPLET (applet));
 
     applet->box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
     gtk_container_add (GTK_CONTAINER (applet), applet->box);
     gtk_widget_set_valign (applet->box, GTK_ALIGN_CENTER);
-    gtk_widget_show (applet->box);
+    gtk_widget_set_visible (applet->box, TRUE);
 
     switch (applet->orient) {
-        case MATE_PANEL_APPLET_ORIENT_LEFT:
-        case MATE_PANEL_APPLET_ORIENT_RIGHT:
+        case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+        case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
             gtk_widget_set_halign (applet->box, GTK_ALIGN_CENTER);
             break;
-        case MATE_PANEL_APPLET_ORIENT_UP:
-        case MATE_PANEL_APPLET_ORIENT_DOWN:
+        case Nexaris_PANEL_APPLET_ORIENT_UP:
+        case Nexaris_PANEL_APPLET_ORIENT_DOWN:
             gtk_widget_set_halign (applet->box, GTK_ALIGN_START);
             break;
     }
@@ -204,7 +204,7 @@ cpufreq_applet_init (CPUFreqApplet *applet)
 
     applet->labels_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
     gtk_box_pack_start (GTK_BOX (applet->box), applet->labels_box, FALSE, FALSE, 0);
-    gtk_widget_show (applet->labels_box);
+    gtk_widget_set_visible (applet->labels_box, TRUE);
 
     applet->label = gtk_label_new (NULL);
     gtk_box_pack_start (GTK_BOX (applet->labels_box), applet->label,
@@ -214,8 +214,8 @@ cpufreq_applet_init (CPUFreqApplet *applet)
     gtk_box_pack_start (GTK_BOX (applet->labels_box), applet->unit_label,
                         FALSE, FALSE, 0);
 
-    mateapplets_compat_connect_button_press (applet, G_CALLBACK (cpufreq_applet_button_press), NULL);
-    mateapplets_compat_connect_key_press (applet, G_CALLBACK (cpufreq_applet_key_press), NULL);
+    nexarisapplets_compat_connect_button_press (applet, G_CALLBACK (cpufreq_applet_button_press), NULL);
+    nexarisapplets_compat_connect_key_press (applet, G_CALLBACK (cpufreq_applet_key_press), NULL);
 
     cpufreq_applet_style_updated (GTK_WIDGET (applet));
 }
@@ -223,7 +223,7 @@ cpufreq_applet_init (CPUFreqApplet *applet)
 static void
 cpufreq_applet_class_init (CPUFreqAppletClass *klass)
 {
-    MatePanelAppletClass *applet_class = MATE_PANEL_APPLET_CLASS (klass);
+    NexarisPanelAppletClass *applet_class = Nexaris_PANEL_APPLET_CLASS (klass);
     GObjectClass         *gobject_class = G_OBJECT_CLASS (klass);
     gobject_class->dispose = cpufreq_applet_dispose;
 
@@ -276,12 +276,12 @@ cpufreq_applet_size_allocate (GtkWidget *widget,
     applet = CPUFREQ_APPLET (widget);
 
     switch (applet->orient) {
-        case MATE_PANEL_APPLET_ORIENT_LEFT:
-        case MATE_PANEL_APPLET_ORIENT_RIGHT:
+        case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+        case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
             size = width;
             break;
-        case MATE_PANEL_APPLET_ORIENT_UP:
-        case MATE_PANEL_APPLET_ORIENT_DOWN:
+        case Nexaris_PANEL_APPLET_ORIENT_UP:
+        case Nexaris_PANEL_APPLET_ORIENT_DOWN:
             size = height;
             break;
     }
@@ -319,10 +319,8 @@ cpufreq_applet_menu_popup (CPUFreqApplet *applet,
     GdkVisual *visual = gdk_screen_get_rgba_visual (screen);
     gtk_widget_set_visual (GTK_WIDGET (toplevel), visual);
     /* Set menu and it's toplevel window to follow panel theme */
-    GtkStyleContext *context;
-    context = gtk_widget_get_style_context (GTK_WIDGET (toplevel));
-    gtk_style_context_add_class (context, "gnome-panel-menu-bar");
-    gtk_style_context_add_class (context, "mate-panel-menu-bar");
+    gtk_widget_add_css_class (GTK_WIDGET (toplevel), "gnome-panel-menu-bar");
+    gtk_widget_add_css_class (GTK_WIDGET (toplevel), "nexaris-panel-menu-bar");
 
     gtk_menu_popup_at_widget (GTK_MENU (menu),
                               GTK_WIDGET (applet),
@@ -380,8 +378,8 @@ cpufreq_applet_key_press (GtkWidget   *widget,
 }
 
 static void
-cpufreq_applet_change_orient (MatePanelApplet       *pa,
-                              MatePanelAppletOrient  orient)
+cpufreq_applet_change_orient (NexarisPanelApplet       *pa,
+                              NexarisPanelAppletOrient  orient)
 {
     CPUFreqApplet *applet;
     GtkAllocation  allocation;
@@ -393,8 +391,8 @@ cpufreq_applet_change_orient (MatePanelApplet       *pa,
 
     gtk_widget_get_allocation (GTK_WIDGET (applet), &allocation);
 
-    if ((orient == MATE_PANEL_APPLET_ORIENT_LEFT) ||
-        (orient == MATE_PANEL_APPLET_ORIENT_RIGHT))
+    if ((orient == Nexaris_PANEL_APPLET_ORIENT_LEFT) ||
+        (orient == Nexaris_PANEL_APPLET_ORIENT_RIGHT))
     {
         size = allocation.width;
         gtk_widget_set_halign (applet->box, GTK_ALIGN_CENTER);
@@ -438,7 +436,7 @@ cpufreq_applet_help_cb (GtkAction     *action,
     GError *error = NULL;
 
     gtk_show_uri_on_window (NULL,
-                            "help:mate-cpufreq-applet",
+                            "help:nexaris-cpufreq-applet",
                             gtk_get_current_event_time (),
                             &error);
 
@@ -460,7 +458,7 @@ cpufreq_applet_about_cb (GtkAction     *action,
     static const gchar* documenters[] = {
         "Carlos Garcia Campos <carlosgc@gnome.org>",
         "Davyd Madeley <davyd@madeley.id.au>",
-        N_("MATE Documentation Team"),
+        N_("Nexaris Documentation Team"),
         NULL
     };
     static const gchar *const artists[] = {
@@ -479,19 +477,19 @@ cpufreq_applet_about_cb (GtkAction     *action,
                            "title",              _("About CPU Frequency Scaling Monitor"),
                            "version",            VERSION,
                            "copyright",          _("Copyright \xC2\xA9 2004 Carlos Garcia Campos\n"
-                                                 "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                                                 "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
                            "comments",           _("This utility shows the current CPU "
                                                  "Frequency Scaling."),
                            "authors",            authors,
                            "documenters",        documenters,
                            "artists",            artists,
                            "translator-credits", _("translator-credits"),
-                           "logo-icon-name",     "mate-cpu-frequency-applet",
+                           "logo-icon-name",     "nexaris-cpu-frequency-applet",
                             NULL);
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 static void
@@ -722,8 +720,8 @@ cpufreq_applet_refresh (CPUFreqApplet *applet)
 
     panel_size = applet->size - 1; /* 1 pixel margin */
 
-    horizontal = ((applet->orient == MATE_PANEL_APPLET_ORIENT_UP) ||
-                  (applet->orient == MATE_PANEL_APPLET_ORIENT_DOWN));
+    horizontal = ((applet->orient == Nexaris_PANEL_APPLET_ORIENT_UP) ||
+                  (applet->orient == Nexaris_PANEL_APPLET_ORIENT_DOWN));
 
     /* We want a fixed label size, the biggest */
 
@@ -794,14 +792,14 @@ cpufreq_applet_setup (CPUFreqApplet *applet)
 
 #ifndef ENABLE_IN_PROCESS
     g_set_application_name  (_("CPU Frequency Scaling Monitor"));
-    gtk_window_set_default_icon_name ("mate-cpu-frequency-applet");
+    gtk_window_set_default_icon_name ("nexaris-cpu-frequency-applet");
 #endif
 
     /* Preferences */
     if (applet->prefs)
         g_object_unref (applet->prefs);
 
-    settings = mate_panel_applet_settings_new (MATE_PANEL_APPLET (applet), "org.mate.panel.applet.cpufreq");
+    settings = nexaris_panel_applet_settings_new (Nexaris_PANEL_APPLET (applet), "org.nexaris.panel.applet.cpufreq");
     applet->prefs = cpufreq_prefs_new (settings);
 
     g_signal_connect (applet->prefs, "notify::cpu",
@@ -833,11 +831,11 @@ cpufreq_applet_setup (CPUFreqApplet *applet)
                                   cpufreq_applet_menu_actions,
                                   G_N_ELEMENTS (cpufreq_applet_menu_actions),
                                   applet);
-    mateapplets_panel_setup_menu_from_resource (MATE_PANEL_APPLET (applet),
+    nexarisapplets_panel_setup_menu_from_resource (Nexaris_PANEL_APPLET (applet),
                                                 CPUFREQ_RESOURCE_PATH "cpufreq-applet-menu.xml",
                                                 action_group);
 
-    if (mate_panel_applet_get_locked_down (MATE_PANEL_APPLET (applet))) {
+    if (nexaris_panel_applet_get_locked_down (Nexaris_PANEL_APPLET (applet))) {
         GtkAction *action;
 
         action = gtk_action_group_get_action (action_group, "CPUFreqPreferences");
@@ -854,7 +852,7 @@ cpufreq_applet_setup (CPUFreqApplet *applet)
 
     cpufreq_applet_update_visibility (applet);
 
-    gtk_widget_show (GTK_WIDGET (applet));
+    gtk_widget_set_visible (GTK_WIDGET (applet), TRUE);
 }
 
 static gboolean
@@ -876,5 +874,5 @@ cpufreq_applet_factory (CPUFreqApplet *applet,
 PANEL_APPLET_FACTORY ("CPUFreqAppletFactory",
                       CPUFREQ_TYPE_APPLET,
                       "cpufreq-applet",
-                      (MatePanelAppletFactoryCallback) cpufreq_applet_factory,
+                      (NexarisPanelAppletFactoryCallback) cpufreq_applet_factory,
                       NULL)

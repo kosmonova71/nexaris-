@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <legalnotice id="legalnotice">
 	<para>Je povolené kopírovať, šíriť a upravovať tento dokument pod podmienkami GNU Free Documentation License(GFDL), verzie 1.1 alebo akýchkoľvek ďaľších verzí poublikovaných Free Softvare Foundation s Nemennými sekciami, bez vrchných a bez spodných textov. Kópiu GFDL môžete nájsť na na <ulink type="help" url="help:fdl">odkaz</ulink> alebo v súbore COPYING-DOCS ktorý je distribuovaný spolu s týmto manuálom.</para>
-         <para>Tento manuál je časť s kolekcie MATE manuálov ktoré sú distribuované pod GFDL. Ak chcete distribuovať tento manuál bez celej kolekcie, môžete to spraviť ak ku nemu pridáte kópiu licencie, ako je to vysvetlené v sekcií 6 v licencí.</para>
+         <para>Tento manuál je časť s kolekcie Nexaris manuálov ktoré sú distribuované pod GFDL. Ak chcete distribuovať tento manuál bez celej kolekcie, môžete to spraviť ak ku nemu pridáte kópiu licencie, ako je to vysvetlené v sekcií 6 v licencí.</para>
 
-	<para>Veľa z mien používaných spoločnosťami sú ich ochranné známky. V MATE dokumentácií sa používajú mnohé ochranné známky a členovia MATE Dokumentačného projektu ich preto odlišujú začiatočnými písmenami.</para>
+	<para>Veľa z mien používaných spoločnosťami sú ich ochranné známky. V Nexaris dokumentácií sa používajú mnohé ochranné známky a členovia Nexaris Dokumentačného projektu ich preto odlišujú začiatočnými písmenami.</para>
 
 	<para>DOKUMENT A ZMENENÉ VERZIE TOHTO DOKUMENTU SA POSKYTUJÚ ZA ĎAĽŠÍCH PODMIENOK GNU FREE DOCUMENTATION LICENSE S POCHOPENÍM TOHTO: <orderedlist>
 		<listitem>

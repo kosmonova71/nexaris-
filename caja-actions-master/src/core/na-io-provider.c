@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -160,7 +160,7 @@ class_init( NAIOProviderClass *klass )
 	spec = g_param_spec_string(
 			IO_PROVIDER_PROP_ID,
 			"I/O Provider Id",
-			"Internal identifier of the I/O provider (e.g. 'na-mateconf')", "",
+			"Internal identifier of the I/O provider (e.g. 'na-nexarismconf')", "",
 			G_PARAM_STATIC_STRINGS | G_PARAM_READWRITE );
 	g_object_class_install_property( object_class, IO_PROVIDER_PROP_ID_ID, spec );
 
@@ -1433,7 +1433,7 @@ na_io_provider_get_return_code_label( guint code )
 			break;
 
 		case NA_IIO_PROVIDER_CODE_DELETE_SCHEMAS_ERROR:
-			label = g_strdup( _( "Unable to delete MateConf schemas." ));
+			label = g_strdup( _( "Unable to delete NexarisConf schemas." ));
 			break;
 
 		case NA_IIO_PROVIDER_CODE_DELETE_CONFIG_ERROR:

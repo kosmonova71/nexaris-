@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,8 +19,8 @@
  *
  */
 
-#ifndef __MATE_XSETTINGS_MANAGER_H
-#define __MATE_XSETTINGS_MANAGER_H
+#ifndef __Nexaris_XSETTINGS_MANAGER_H
+#define __Nexaris_XSETTINGS_MANAGER_H
 
 #include <glib-object.h>
 
@@ -28,35 +28,35 @@
 extern "C" {
 #endif
 
-#define MATE_TYPE_XSETTINGS_MANAGER         (mate_xsettings_manager_get_type ())
-#define MATE_XSETTINGS_MANAGER(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), MATE_TYPE_XSETTINGS_MANAGER, MateXSettingsManager))
-#define MATE_XSETTINGS_MANAGER_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), MATE_TYPE_XSETTINGS_MANAGER, MateXSettingsManagerClass))
-#define MATE_IS_XSETTINGS_MANAGER(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), MATE_TYPE_XSETTINGS_MANAGER))
-#define MATE_IS_XSETTINGS_MANAGER_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), MATE_TYPE_XSETTINGS_MANAGER))
-#define MATE_XSETTINGS_MANAGER_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), MATE_TYPE_XSETTINGS_MANAGER, MateXSettingsManagerClass))
+#define Nexaris_TYPE_XSETTINGS_MANAGER         (nexaris_xsettings_manager_get_type ())
+#define Nexaris_XSETTINGS_MANAGER(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), Nexaris_TYPE_XSETTINGS_MANAGER, NexarisXSettingsManager))
+#define Nexaris_XSETTINGS_MANAGER_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), Nexaris_TYPE_XSETTINGS_MANAGER, NexarisXSettingsManagerClass))
+#define Nexaris_IS_XSETTINGS_MANAGER(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), Nexaris_TYPE_XSETTINGS_MANAGER))
+#define Nexaris_IS_XSETTINGS_MANAGER_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), Nexaris_TYPE_XSETTINGS_MANAGER))
+#define Nexaris_XSETTINGS_MANAGER_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), Nexaris_TYPE_XSETTINGS_MANAGER, NexarisXSettingsManagerClass))
 
-typedef struct MateXSettingsManagerPrivate MateXSettingsManagerPrivate;
+typedef struct NexarisXSettingsManagerPrivate NexarisXSettingsManagerPrivate;
 
 typedef struct
 {
         GObject                     parent;
-        MateXSettingsManagerPrivate *priv;
-} MateXSettingsManager;
+        NexarisXSettingsManagerPrivate *priv;
+} NexarisXSettingsManager;
 
 typedef struct
 {
         GObjectClass   parent_class;
-} MateXSettingsManagerClass;
+} NexarisXSettingsManagerClass;
 
-GType                   mate_xsettings_manager_get_type            (void);
+GType                   nexaris_xsettings_manager_get_type            (void);
 
-MateXSettingsManager * mate_xsettings_manager_new                 (void);
-gboolean                mate_xsettings_manager_start               (MateXSettingsManager *manager,
+NexarisXSettingsManager * nexaris_xsettings_manager_new                 (void);
+gboolean                nexaris_xsettings_manager_start               (NexarisXSettingsManager *manager,
                                                                      GError               **error);
-void                    mate_xsettings_manager_stop                (MateXSettingsManager *manager);
+void                    nexaris_xsettings_manager_stop                (NexarisXSettingsManager *manager);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* __MATE_XSETTINGS_MANAGER_H */
+#endif /* __Nexaris_XSETTINGS_MANAGER_H */

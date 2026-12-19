@@ -6,18 +6,18 @@
    Copyright (C) 2004 Novell, Inc.
    Copyright (C) 2007 Red Hat, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -483,7 +483,7 @@ browse_clicked_cb (GtkWidget *button,
         g_object_unref (folder);
     }
 
-    gtk_widget_show (chooser);
+    gtk_widget_set_visible (chooser, TRUE);
 }
 
 static void
@@ -512,18 +512,7 @@ entry_changed_cb (GtkWidget *entry,
 static cairo_surface_t *
 pixbuf_to_cairo_surface (GdkPixbuf *pixbuf)
 {
-    cairo_surface_t *surface;
-    cairo_t *cr;
-
-    surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32,
-                                          gdk_pixbuf_get_width (pixbuf),
-                                          gdk_pixbuf_get_height (pixbuf));
-    cr = cairo_create (surface);
-    gdk_cairo_set_source_pixbuf (cr, pixbuf, 0, 0);
-    cairo_paint (cr);
-    cairo_destroy (cr);
-
-    return surface;
+    return caja_compat_pixbuf_to_surface (pixbuf, 1.0, NULL);
 }
 
 #define CAJA_OPEN_WITH_DIALOG_ICON_SIZE 24
@@ -939,7 +928,7 @@ caja_open_with_dialog_init (CajaOpenWithDialog *dialog)
     gtk_label_set_line_wrap (GTK_LABEL (dialog->details->label), TRUE);
     gtk_box_pack_start (GTK_BOX (vbox2), dialog->details->label,
                         FALSE, FALSE, 0);
-    gtk_widget_show (dialog->details->label);
+    gtk_widget_set_visible (dialog->details->label, TRUE);
 
     scrolled_window = gtk_scrolled_window_new ();
     gtk_widget_set_size_request (scrolled_window, 400, 300);
@@ -981,36 +970,36 @@ caja_open_with_dialog_init (CajaOpenWithDialog *dialog)
                                          dialog, NULL);
 
     gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), vbox, TRUE, TRUE, 0);
-    gtk_widget_show_all (vbox);
+    gtk_widget_set_visible (vbox, TRUE);
 
     expander = gtk_expander_new_with_mnemonic (_("_Use a custom command"));
     gtk_box_pack_start (GTK_BOX (vbox), expander, FALSE, FALSE, 0);
     g_signal_connect_after (expander, "activate", G_CALLBACK (expander_toggled), dialog);
 
-    gtk_widget_show (expander);
+    gtk_widget_set_visible (expander, TRUE);
 
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
     gtk_container_add (GTK_CONTAINER (expander), hbox);
-    gtk_widget_show (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
 
     dialog->details->entry = gtk_entry_new ();
     gtk_entry_set_activates_default (GTK_ENTRY (dialog->details->entry), TRUE);
 
     gtk_box_pack_start (GTK_BOX (hbox), dialog->details->entry,
                         TRUE, TRUE, 0);
-    gtk_widget_show (dialog->details->entry);
+    gtk_widget_set_visible (dialog->details->entry, TRUE);
 
     dialog->details->button = gtk_button_new_with_mnemonic (_("_Browse..."));
     g_signal_connect (dialog->details->button, "clicked",
                       G_CALLBACK (browse_clicked_cb), dialog);
     gtk_box_pack_start (GTK_BOX (hbox), dialog->details->button, FALSE, FALSE, 0);
-    gtk_widget_show (dialog->details->button);
+    gtk_widget_set_visible (dialog->details->button, TRUE);
 
     /* Add remember this application checkbox - only visible in open mode */
     dialog->details->checkbox = gtk_check_button_new ();
     gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (dialog->details->checkbox), TRUE);
     gtk_button_set_use_underline (GTK_BUTTON (dialog->details->checkbox), TRUE);
-    gtk_widget_show (GTK_WIDGET (dialog->details->checkbox));
+    gtk_widget_set_visible (GTK_WIDGET (dialog->details->checkbox), TRUE);
     gtk_box_pack_start (GTK_BOX (vbox), dialog->details->checkbox, FALSE, FALSE, 0);
 
     eel_dialog_add_button (GTK_DIALOG (dialog),
@@ -1036,16 +1025,16 @@ caja_open_with_dialog_init (CajaOpenWithDialog *dialog)
                       G_CALLBACK (entry_changed_cb), dialog);
 
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
-    gtk_widget_show (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
 
     label = gtk_label_new_with_mnemonic (_("_Open"));
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), GTK_WIDGET (dialog->details->button));
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
     dialog->details->open_label = label;
 
     gtk_box_pack_start (GTK_BOX (hbox), label, TRUE, FALSE, 0);
 
-    gtk_widget_show (dialog->details->button);
+    gtk_widget_set_visible (dialog->details->button, TRUE);
     /* GTK4: gtk_widget_set_can_default() is gone; make it the window's
      * default widget instead. */
     gtk_window_set_default_widget (GTK_WINDOW (dialog), dialog->details->button);
@@ -1193,7 +1182,7 @@ set_uri_and_type (CajaOpenWithDialog *dialog,
     dialog->details->add_mode = add_mode;
     if (add_mode)
     {
-        gtk_widget_hide (dialog->details->checkbox);
+        gtk_widget_set_visible (dialog->details->checkbox, FALSE);
 
         gtk_label_set_text_with_mnemonic (GTK_LABEL (dialog->details->open_label),
                                           _("_Add"));

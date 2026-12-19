@@ -16,7 +16,7 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://src.fedoraproject.org/cgit/rpms/mate-common.git
+# https://src.fedoraproject.org/cgit/rpms/nexaris-common.git
 requires+=(
 	autoconf
 	automake

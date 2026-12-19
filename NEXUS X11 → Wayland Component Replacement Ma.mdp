@@ -1,0 +1,174 @@
+NEXUS X11 → Wayland Component Replacement MapHere is a practical, current (late 2026) list of replacements for X11-centric pieces, integrated into the NEXUS minimal-core plan. Preference order: keep/port native NEXUS/Nexaris components where they already work on Wayland → use proven external tools that preserve the traditional desktop feel → only then fall back to XWayland.1. Window Manager / Compositor (the biggest change)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Original (X11)Recommended Wayland ReplacementNotes for NEXUSMarcolabwc (primary short-term) or Polo (best long-term fidelity)labwc is already used successfully by Nexaris Wayland Desktop. Polo is specifically modelled on Marco behaviour, themes, keybindings and GSettings (org.nexaris.Marco.*). Polo recently moved under the official Nexaris GitHub.—WayfireOnly if you want Compiz-style effects; heavier than needed for classic desktop.Integration decision: Start with labwc for a working session quickly. Evaluate/track Polo as the preferred native NEXUS compositor because it aims for near-identical Marco behaviour.2. Core Shell Components
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ComponentStatus / ReplacementAction for NEXUSSession managernexaris-session-manager (already usable)Keep; Polo or labwc can talk to its D-Bus interface.Settings daemonStill often runs via XWayland in current Polo sessionsPriority port target. Disable X11-only plugins (xrandr, some input plugins) until fixed.Panel + essential appletsnexaris-panel with Wayland support (layer-shell)Keep the six core applets only. Use foreign-toplevel protocol for window list.libwnckNo direct equivalentReplace with wlr-foreign-toplevel-management + compositor-specific APIs. Tasklist must be rewritten or use a protocol-aware applet.Desktop icons / file managerCaja with layer-shell supportKeep Caja. Desktop icons already work via layer-shell in Nexaris Wayland efforts.Notification areaStatusNotifier / AppIndicatorPrefer StatusNotifierItem protocol (already works on most compositors).3. Common X11 Utility Replacements
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+X11 Tool / NeedWayland Replacement(s)Preferred for NEXUSxdotool (input simulation)wtype (virtual-keyboard protocol), ydotool/dotool (uinput), wdotoolwtype on labwc/Polo/wlroots. Use ydotool only when protocol is missing.wmctrl / xprop / xwininfoCompositor IPC (labwc commands, wlrctl, foreign-toplevel)Build thin NEXUS helpers on top of the chosen compositor’s protocol.xrandr / display managementwlr-randr, kanshi, wlopm, compositor configUse kanshi for multi-monitor profiles.Screenshotgrim + slurpStandard wlroots stack.Screen recordingwf-recorder—Wallpaperswaybg or Caja desktopKeep Caja for traditional desktop icons + wallpaper.Launcher / menuExisting nexaris-panel menu, or fuzzel / bemenu / wofiPrefer keeping the classic panel menu.Screen lockingswaylock or gtklock—ClipboardBuilt-in (wl-clipboard) + XWayland bridgeXWayland 26.1+ has improved rootful clipboard support.4. Out-of-Scope Apps (already in NEXUS skill – keep the list)Continue recommending modern GTK4 alternatives rather than porting:
+Atril → Evince / Papers
+Eye of Nexaris → Loupe
+Pluma → GNOME Text Editor / Textualadin
+Engrampa → File Roller
+Calculator / Screenshot / System Monitor → modern standalone tools
+5. Recommended Integration into NEXUS RoadmapUpdate Phase 0 – Preparation
+Document current Wayland readiness of every core component.
+Choose default compositor: labwc (immediate) + track Polo (preferred fidelity).
+Replace all libwnck and X11 property assumptions with protocol abstractions.
+Phase 1 – Hybrid Native Session
+labwc (or Polo) as compositor.
+nexaris-panel + essential applets as pure Wayland clients (layer-shell).
+Caja desktop icons via layer-shell.
+XWayland only for remaining legacy apps.
+Provide a clean nexus-wayland.desktop session file.
+Phase 2 – Hardening
+Finish settings-daemon native port.
+Full foreign-toplevel support for window list / tasklist.
+Multi-monitor + fractional scaling + NVIDIA explicit sync.
+Input tools (wtype etc.) packaged and documented.
+Phase 3 – Optional Native Compositor
+If Polo matures under Nexaris, adopt/adapt it as the official NEXUS compositor so behaviour stays as close to classic Marco as possible.
+Quick Decision Summary for NEXUS
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+PriorityComponentActionHighestWindow managerlabwc now → Polo preferred long-termHighPanel + desktop iconsKeep + enable layer-shell / foreign-toplevelHighSettings daemonNative port (currently often XWayland)MediumAutomation toolsShip wtype + thin NEXUS helpersLowExtra applets / utilsDrop or replace with modern toolsThis keeps the classic traditional desktop workflow while using the solutions that are actually shipping and working in 2026 (labwc in Nexaris Wayland Desktop, Polo as the Marco-like option).Want me to expand any section into concrete package lists, session file examples, or a more detailed Phase 0 checklist?

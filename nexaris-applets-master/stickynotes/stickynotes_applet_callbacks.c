@@ -253,8 +253,8 @@ void install_check_click_on_desktop (GdkScreen *screen)
 
 /* Applet Callback : Change the panel orientation. */
 void
-applet_change_orient_cb (MatePanelApplet       *mate_panel_applet,
-                         MatePanelAppletOrient  orient,
+applet_change_orient_cb (NexarisPanelApplet       *nexaris_panel_applet,
+                         NexarisPanelAppletOrient  orient,
                          StickyNotesApplet     *applet)
 {
     applet->panel_orient = orient;
@@ -266,8 +266,8 @@ applet_size_allocate_cb (GtkWidget         *widget,
                          GtkAllocation     *allocation,
                          StickyNotesApplet *applet)
 {
-    if ((applet->panel_orient == MATE_PANEL_APPLET_ORIENT_UP)
-        || (applet->panel_orient == MATE_PANEL_APPLET_ORIENT_DOWN)) {
+    if ((applet->panel_orient == Nexaris_PANEL_APPLET_ORIENT_UP)
+        || (applet->panel_orient == Nexaris_PANEL_APPLET_ORIENT_DOWN)) {
         if (applet->panel_size == allocation->height)
             return;
         applet->panel_size = allocation->height;
@@ -284,7 +284,7 @@ applet_size_allocate_cb (GtkWidget         *widget,
 
 /* Applet Callback : Deletes the applet. */
 void
-applet_destroy_cb (MatePanelApplet   *mate_panel_applet,
+applet_destroy_cb (NexarisPanelApplet   *nexaris_panel_applet,
                    StickyNotesApplet *applet)
 {
     GList *notes;
@@ -381,7 +381,7 @@ menu_destroy_all_cb (GtkAction         *action,
     gtk_window_set_screen (GTK_WINDOW (applet->destroy_all_dialog),
                            gtk_widget_get_screen (applet->w_applet));
 
-    gtk_widget_show_all (applet->destroy_all_dialog);
+    gtk_widget_set_visible (applet->destroy_all_dialog, TRUE);
 }
 
 /* Menu Callback: Lock/Unlock sticky notes */
@@ -414,7 +414,7 @@ menu_help_cb (GtkAction         *action,
     GError *error = NULL;
 
     gtk_show_uri_on_window (NULL,
-                            "help:mate-stickynotes-applet",
+                            "help:nexaris-stickynotes-applet",
                             gtk_get_current_event_time (),
                             &error);
 
@@ -433,7 +433,7 @@ menu_help_cb (GtkAction         *action,
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
         gtk_window_set_screen (GTK_WINDOW (dialog),
                                gtk_widget_get_screen (applet->w_applet));
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
         g_error_free (error);
     }
 }
@@ -452,7 +452,7 @@ menu_about_cb (GtkAction         *action,
     static const gchar *documenters[] = {
         "Loban A Rahman <loban@earthling.net>",
         N_("Sun GNOME Documentation Team <gdocteam@sun.com>"),
-        N_("MATE Documentation Team"),
+        N_("Nexaris Documentation Team"),
         NULL
     };
 
@@ -468,18 +468,18 @@ menu_about_cb (GtkAction         *action,
                            "version",            VERSION,
                            "copyright",          _("Copyright \xc2\xa9 2002-2003 Loban A Rahman\n"
                                                    "Copyright \xc2\xa9 2005 Davyd Madeley\n"
-                                                   "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                                                   "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
                            "comments",           _("Sticky Notes for the "
-                                                   "MATE Desktop Environment"),
+                                                   "Nexaris Desktop Environment"),
                            "authors",            authors,
                            "documenters",        documenters,
                            "translator-credits", _("translator-credits"),
-                           "logo-icon-name",     "mate-sticky-notes-applet",
+                           "logo-icon-name",     "nexaris-sticky-notes-applet",
                            NULL);
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 /* Preferences Callback : Save. */
@@ -669,7 +669,7 @@ preferences_response_cb (GtkWidget *dialog,
         GError *error = NULL;
 
         gtk_show_uri_on_window (GTK_WINDOW (dialog),
-                                "help:mate-stickynotes-applet/stickynotes-advanced-settings",
+                                "help:nexaris-stickynotes-applet/stickynotes-advanced-settings",
                                 gtk_get_current_event_time (),
                                 &error);
 
@@ -687,13 +687,13 @@ preferences_response_cb (GtkWidget *dialog,
             gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
             gtk_window_set_screen (GTK_WINDOW (dialog),
                                    gtk_widget_get_screen (GTK_WIDGET (dialog)));
-            gtk_widget_show (dialog);
+            gtk_widget_set_visible (dialog, TRUE);
             g_error_free (error);
         }
     }
 
     else if (response == GTK_RESPONSE_CLOSE)
-            gtk_widget_hide (GTK_WIDGET (dialog));
+            gtk_widget_set_visible (GTK_WIDGET (dialog), FALSE);
 }
 
 /* Preferences Callback : Delete */
@@ -702,7 +702,7 @@ preferences_delete_cb (GtkWidget *widget,
                        GdkEvent  *event,
                        gpointer   data)
 {
-    gtk_widget_hide (widget);
+    gtk_widget_set_visible (widget, FALSE);
 
     return TRUE;
 }

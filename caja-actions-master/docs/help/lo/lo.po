@@ -823,8 +823,8 @@ msgstr "ໂຄງການເອກະສານ GNOME"
 #. (itstool) path: publisher/publishername
 #: C/articleinfo.xml:40
 #: C/index.docbook:40
-msgid "MATE Documentation Project"
-msgstr "ໂຄງການເອກະສານ MATE"
+msgid "Nexaris Documentation Project"
+msgstr "ໂຄງການເອກະສານ Nexaris"
 
 #. (itstool) path: author/firstname
 #: C/articleinfo.xml:45
@@ -4462,8 +4462,8 @@ msgstr "ການກວດສອບສິ່ງທີ່ຈຳເປັນຕ້
 #: C/cact-starting.xml:413
 #: C/cact-starting.xml:417
 #: C/cact-starting.xml:678
-msgid "MateDialog"
-msgstr "MateDialog"
+msgid "NexarisDialog"
+msgstr "NexarisDialog"
 
 #. (itstool) path: formalpara/para
 #: C/cact-starting.xml:412
@@ -5439,14 +5439,14 @@ msgstr ""
 
 #. (itstool) path: formalpara/para
 #: C/index.docbook:412
-msgid "This action will require <productname>MateDialog</productname>."
-msgstr "ການກະທຳນີ້ຈະຕ້ອງໃຊ້ <productname>MateDialog</productname>."
+msgid "This action will require <productname>NexarisDialog</productname>."
+msgstr "ການກະທຳນີ້ຈະຕ້ອງໃຊ້ <productname>NexarisDialog</productname>."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:416
-msgid "<productname>MateDialog</productname> is a program which will allow you to create a graphical user interface from a command-line."
+msgid "<productname>NexarisDialog</productname> is a program which will allow you to create a graphical user interface from a command-line."
 msgstr ""
-"<productname>MateDialog</productname> ແມ່ນໂປຣແກຣມທີ່ຈະຊ່ວຍໃຫ້ທ່ານສາມາດສ້າງສ່ວນຕິດຕໍ່ຜູ້ໃຊ້ແ"
+"<productname>NexarisDialog</productname> ແມ່ນໂປຣແກຣມທີ່ຈະຊ່ວຍໃຫ້ທ່ານສາມາດສ້າງສ່ວນຕິດຕໍ່ຜູ້ໃຊ້ແ"
 "ບບກຣາບຟິກຈາກແຖວຄຳສັ່ງໄດ້."
 
 #. (itstool) path: sect2/para
@@ -5696,11 +5696,11 @@ msgstr ""
 
 #. (itstool) path: screenshot/mediaobject
 #: C/index.docbook:671
-msgid "<imageobject> <imagedata fileref=\"figures/start-matedialog-result.png\" format=\"PNG\"/> </imageobject> <textobject> <phrase> Shows the result of the execution of your first action. This is <productname>MateDialog</productname> dialog box, displaying the URI of the selected item. </phrase> </textobject>"
+msgid "<imageobject> <imagedata fileref=\"figures/start-matedialog-result.png\" format=\"PNG\"/> </imageobject> <textobject> <phrase> Shows the result of the execution of your first action. This is <productname>NexarisDialog</productname> dialog box, displaying the URI of the selected item. </phrase> </textobject>"
 msgstr ""
 "<imageobject> <imagedata fileref=\"figures/start-matedialog-result.png\" "
 "format=\"PNG\"/> </imageobject> <textobject> <phrase> ສະແດງຜົນຂອງການປະຕິບັດການກະ"
-"ທຳທຳອິດຂອງທ່ານ. ນີ້ແມ່ນກ່ອງໂຕ້ຕອບຂອງ <productname>MateDialog</productname> ເຊິ່ງສະແດງ "
+"ທຳທຳອິດຂອງທ່ານ. ນີ້ແມ່ນກ່ອງໂຕ້ຕອບຂອງ <productname>NexarisDialog</productname> ເຊິ່ງສະແດງ "
 "URI ຂອງລາຍການທີ່ຖືກເລືອກ. </phrase> </textobject>"
 
 #. (itstool) path: sect1/title
@@ -7385,13 +7385,13 @@ msgstr "ກ່ຽວກັບ <application>ເຄື່ອງມືຕັ້ງ�
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:196
-msgid "The first version of <productname>Caja-Actions</productname> was initially written by Frederic Ruaudel (<email>grumz@grumz.net</email>) and Rodrigo Moya (<email>rodrigo@gnome-db.org</email>). It has been thoroughly improved by Pierre Wieser (<email>pwieser@trychlos.org</email>) and Wolfgang Ulbrich (<email>mate@raveit.de</email>). It is currently maintained by MATE developers."
+msgid "The first version of <productname>Caja-Actions</productname> was initially written by Frederic Ruaudel (<email>grumz@grumz.net</email>) and Rodrigo Moya (<email>rodrigo@gnome-db.org</email>). It has been thoroughly improved by Pierre Wieser (<email>pwieser@trychlos.org</email>) and Wolfgang Ulbrich (<email>mate@raveit.de</email>). It is currently maintained by Nexaris developers."
 msgstr ""
 "ເວີຊັນທຳອິດຂອງ <productname>Caja-Actions</productname> ຖືກຂຽນຂຶ້ນໂດຍ Frederic "
 "Ruaudel (<email>grumz@grumz.net</email>) ແລະ Rodrigo Moya (<email>"
 "rodrigo@gnome-db.org</email>). ມັນໄດ້ຮັບການປັບປຸງຢ່າງລະອຽດໂດຍ Pierre Wieser "
 "(<email>pwieser@trychlos.org</email>) ແລະ Wolfgang Ulbrich (<email>"
-"mate@raveit.de</email>). ປັດຈຸບັນໄດ້ຮັບການເບິ່ງແຍງໂດຍນັກພັດທະນາ MATE."
+"mate@raveit.de</email>). ປັດຈຸບັນໄດ້ຮັບການເບິ່ງແຍງໂດຍນັກພັດທະນາ Nexaris."
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:205
@@ -7403,12 +7403,12 @@ msgstr ""
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:211
-msgid "To report a bug or make a suggestion regarding <productname>Caja-Actions</productname>, the <application>Caja-Actions Configuration Tool</application> or this manual, follow the directions in the <ulink url=\"help:nexaris-user-guide#feedback\" type=\"help\">MATE Feedback Page</ulink>, or you may prefer, at your convenience, directly open a bug or a request for enhancement in <ulink url=\"https://github.com/nexaris-desktop/caja-actions/issues\" type=\"http\">Bugzilla website</ulink>."
+msgid "To report a bug or make a suggestion regarding <productname>Caja-Actions</productname>, the <application>Caja-Actions Configuration Tool</application> or this manual, follow the directions in the <ulink url=\"help:nexaris-user-guide#feedback\" type=\"help\">Nexaris Feedback Page</ulink>, or you may prefer, at your convenience, directly open a bug or a request for enhancement in <ulink url=\"https://github.com/nexaris-desktop/caja-actions/issues\" type=\"http\">Bugzilla website</ulink>."
 msgstr ""
 "ເພື່ອລາຍງານຂໍ້ຜິດພາດ ຫຼື ໃຫ້ຄຳແນະນຳກ່ຽວກັບ <productname>Caja-Actions</productname>, "
 "<application>ເຄື່ອງມືຕັ້ງຄ່າ Caja-Actions</application> ຫຼື ຄູ່ມືນີ້, ໃຫ້ປະຕິບັດຕາມຄຳແນະນຳໃນ "
 "<ulink url=\"help:nexaris-user-guide#feedback\" type=\"help\">ໜ້າຄຳຄິດເຫັນຂອງ "
-"MATE</ulink>, ຫຼື ທ່ານອາດຈະເລືອກແຈ້ງຂໍ້ຜິດພາດ ຫຼື ຮ້ອງຂໍການປັບປຸງໂດຍກົງໃນ <ulink "
+"Nexaris</ulink>, ຫຼື ທ່ານອາດຈະເລືອກແຈ້ງຂໍ້ຜິດພາດ ຫຼື ຮ້ອງຂໍການປັບປຸງໂດຍກົງໃນ <ulink "
 "url=\"https://github.com/nexaris-desktop/caja-actions/issues\" type=\"http\">ເວັບ"
 "ໄຊ Bugzilla</ulink> ຕາມຄວາມສະດວກຂອງທ່ານ."
 
@@ -7476,18 +7476,18 @@ msgstr ""
 
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:17
-msgid "This manual is part of a collection of MATE manuals distributed under the GFDL. If you want to distribute this manual separately from the collection, you can do so by adding a copy of the license to the manual, as described in section 6 of the license."
+msgid "This manual is part of a collection of Nexaris manuals distributed under the GFDL. If you want to distribute this manual separately from the collection, you can do so by adding a copy of the license to the manual, as described in section 6 of the license."
 msgstr ""
-"ຄູ່ມືນີ້ເປັນສ່ວນໜຶ່ງຂອງຊຸດຄູ່ມື MATE ທີ່ແຈກຢາຍພາຍໃຕ້ GFDL. ຖ້າເຈົ້າຕ້ອງການແຈກຢາຍຄູ່ມືນີ້ແຍກຕ່າງຫາກຈາກຊຸດ"
+"ຄູ່ມືນີ້ເປັນສ່ວນໜຶ່ງຂອງຊຸດຄູ່ມື Nexaris ທີ່ແຈກຢາຍພາຍໃຕ້ GFDL. ຖ້າເຈົ້າຕ້ອງການແຈກຢາຍຄູ່ມືນີ້ແຍກຕ່າງຫາກຈາກຊຸດ"
 "ລວມ, ເຈົ້າສາມາດເຮັດໄດ້ໂດຍການເພີ່ມສຳເນົາໃບອະນຸຍາດໃສ່ໃນຄູ່ມື ຕາມທີ່ໄດ້ອະທິບາຍໄວ້ໃນພາກທີ 6 ຂອງໃບອະ"
 "ນຸຍາດ."
 
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:24
-msgid "Many of the names used by companies to distinguish their products and services are claimed as trademarks. Where those names appear in any MATE documentation, and the members of the MATE Documentation Project are made aware of those trademarks, then the names are in capital letters or initial capital letters."
+msgid "Many of the names used by companies to distinguish their products and services are claimed as trademarks. Where those names appear in any Nexaris documentation, and the members of the Nexaris Documentation Project are made aware of those trademarks, then the names are in capital letters or initial capital letters."
 msgstr ""
 "ຊື່ຫຼາຍຊື່ທີ່ບໍລິສັດໃຊ້ເພື່ອຈຳແນກຜະລິດຕະພັນ ແລະ ບໍລິການຂອງພວກເຂົາແມ່ນຖືກອ້າງສິດເປັນເຄື່ອງໝາຍການຄ້າ. ບ່ອນ"
-"ໃດທີ່ມີຊື່ເຫຼົ່ານັ້ນປະກົດຢູ່ໃນເອກະສານຂອງ MATE, ແລະ ສະມາຊິກຂອງໂຄງການເອກະສານ MATE ຮັບຮູ້ເຄື່ອງໝາຍກ"
+"ໃດທີ່ມີຊື່ເຫຼົ່ານັ້ນປະກົດຢູ່ໃນເອກະສານຂອງ Nexaris, ແລະ ສະມາຊິກຂອງໂຄງການເອກະສານ Nexaris ຮັບຮູ້ເຄື່ອງໝາຍກ"
 "ານຄ້ານັ້ນ, ຊື່ເຫຼົ່ານັ້ນຈະຖືກຂຽນເປັນຕົວອັກສອນໃຫຍ່ທັງໝົດ ຫຼື ຂຶ້ນຕົ້ນດ້ວຍຕົວອັກສອນໃຫຍ່."
 
 #. (itstool) path: listitem/para

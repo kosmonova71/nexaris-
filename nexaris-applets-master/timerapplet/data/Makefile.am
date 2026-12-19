@@ -1,17 +1,17 @@
 NULL =
 
-applets_in_files = org.mate.applets.TimerApplet.mate-panel-applet.desktop.in
-service_in_files = org.mate.panel.applet.TimerAppletFactory.service.in
-gschema_in_files = org.mate.panel.applet.timer.gschema.xml.in
+applets_in_files = org.nexaris-.applets.TimerApplet.nexaris--panel-applet.desktop.in
+service_in_files = org.nexaris-.panel.applet.TimerAppletFactory.service.in
+gschema_in_files = org.nexaris-.panel.applet.timer.gschema.xml.in
 
 if ENABLE_IN_PROCESS
-APPLET_LOCATION = $(pkglibdir)/libmate-timer-applet.so
+APPLET_LOCATION = $(pkglibdir)/libnexaris--timer-applet.so
 else !ENABLE_IN_PROCESS
 APPLET_LOCATION = $(libexecdir)/timer-applet
 endif !ENABLE_IN_PROCESS
 
-appletsdir       = $(datadir)/mate-panel/applets
-applets_DATA     = $(applets_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletsdir       = $(datadir)/nexaris--panel/applets
+applets_DATA     = $(applets_in_files:.nexaris--panel-applet.desktop.in=.nexaris--panel-applet)
 
 $(applets_in_files): $(applets_in_files).in Makefile
 	$(AM_V_GEN)sed \

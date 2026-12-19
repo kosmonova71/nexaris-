@@ -1,16 +1,16 @@
-[![Translation status](https://translate.fedoraproject.org/widget/mate-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/mate-desktop/)
+[![Translation status](https://translate.fedoraproject.org/widget/nexaris-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/nexaris-desktop/)
 
-PolicyKit-mate provides an Authentication Agent for PolicyKit that
-integrates well with the MATE desktop environment
+PolicyKit-nexaris provides an Authentication Agent for PolicyKit that
+integrates well with the Nexaris desktop environment
 
 See http://www.freedesktop.org/wiki/Software/PolicyKit for lots of
 documentation, mailing lists, etc. about PolicyKit.
 
 See also the file HACKING for notes of interest to developers working
-on PolicyKit-mate.
+on PolicyKit-nexaris.
 
-Report bugs against PolicyKit-mate at github
+Report bugs against PolicyKit-nexaris at github
 
- https://github.com/mate-desktop/mate-polkit/issues
+ https://github.com/nexaris-desktop/nexaris-polkit/issues
 
-MATE polkit is a fork of GNOME polkit.
+Nexaris polkit is a fork of GNOME polkit.

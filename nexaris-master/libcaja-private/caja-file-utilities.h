@@ -4,18 +4,18 @@
 
    Copyright (C) 1999, 2000, 2001 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -29,7 +29,7 @@
 #include <gtk/gtk.h>
 
 #define CAJA_SAVED_SEARCH_EXTENSION ".savedSearch"
-#define CAJA_SAVED_SEARCH_MIMETYPE "application/x-mate-saved-search"
+#define CAJA_SAVED_SEARCH_MIMETYPE "application/x-nexaris-saved-search"
 
 /* These functions all return something something that needs to be
  * freed with g_free, is not NULL, and is guaranteed to exist.
@@ -59,13 +59,13 @@ void     caja_create_templates_directory         (void);
 
 char *	 caja_compute_title_for_location	     (GFile *file);
 
-/* A version of mate's mate_pixmap_file that works for the caja prefix.
- * Otherwise similar to mate_pixmap_file in that it checks to see if the file
+/* A version of nexaris's nexaris_pixmap_file that works for the caja prefix.
+ * Otherwise similar to nexaris_pixmap_file in that it checks to see if the file
  * exists and returns NULL if it doesn't.
  */
 /* FIXME bugzilla.gnome.org 42425:
- * We might not need this once we get on mate-libs 2.0 which handles
- * mate_pixmap_file better, using MATE_PATH.
+ * We might not need this once we get on nexaris-libs 2.0 which handles
+ * nexaris_pixmap_file better, using Nexaris_PATH.
  */
 char *   caja_pixmap_file                        (const char *partial_path);
 
@@ -74,7 +74,7 @@ char *   caja_get_data_file_path                 (const char *partial_path);
 
 gboolean caja_is_engrampa_installed              (void);
 
-/* Inhibit/Uninhibit MATE Power Manager */
+/* Inhibit/Uninhibit Nexaris Power Manager */
 int    caja_inhibit_power_manager                (const char *message) G_GNUC_WARN_UNUSED_RESULT;
 void     caja_uninhibit_power_manager            (int cookie);
 

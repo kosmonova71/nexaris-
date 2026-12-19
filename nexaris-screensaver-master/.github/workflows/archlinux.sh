@@ -16,22 +16,22 @@ requires=(
 	clang  # Build with clang on Archlinux
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-screensaver
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris-screensaver
 requires+=(
 	autoconf-archive
 	gcc
 	gettext
 	git
 	glib2-devel
-	libmatekbd
+	libnexaris-kbd
 	libnotify
 	libxss
 	make
-	mate-common
-	mate-desktop
-	mate-menus
-	mate-panel
-	mate-session-manager
+	nexaris-common
+	nexaris-desktop
+	nexaris-menus
+	nexaris-panel
+	nexaris-session-manager
 	systemd
 	which
 )

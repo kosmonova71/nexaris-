@@ -4,14 +4,14 @@
  * Copyright © 2002 Sun Microsystems
  * Copyright © 2003 Mariano Suarez-Alvarez
  * Copyright © 2008 Christian Persch
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
- * Mate-terminal is free software; you can redistribute it and/or modify
+ * Nexaris-terminal is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 3 of the License, or
  * (at your option) any later version.
  *
- * Mate-terminal is distributed in the hope that it will be useful,
+ * Nexaris-terminal is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -49,8 +49,8 @@
 #define FALLBACK_PROFILE_ID "default"
 
 /* Settings storage works as follows:
- *   /apps/mate-terminal/global/
- *   /apps/mate-terminal/profiles/Foo/
+ *   /apps/nexaris-terminal/global/
+ *   /apps/nexaris-terminal/profiles/Foo/
  *
  * It's somewhat tricky to manage the profiles/ dir since we need to track
  * the list of profiles, but GSettings doesn't have a concept of notifying that
@@ -61,7 +61,7 @@
  * The number one rule: all stored information is EITHER per-session,
  * per-profile, or set from a command line option. THERE CAN BE NO
  * OVERLAP. The UI and implementation totally break if you overlap
- * these categories. See mate-terminal 1.x for why.
+ * these categories. See nexaris-terminal 1.x for why.
  *
  * Don't use this code as an example of how to use GSettings - it's hugely
  * overcomplicated due to the profiles stuff. Most apps should not
@@ -155,7 +155,7 @@ terminal_app_set_main_loop (GMainLoop *loop)
 	app_main_loop = loop;
 }
 
-#define MONOSPACE_FONT_SCHEMA "org.mate.interface"
+#define MONOSPACE_FONT_SCHEMA "org.nexaris.interface"
 #define MONOSPACE_FONT_KEY "monospace-font-name"
 #define DEFAULT_MONOSPACE_FONT ("Monospace 10")
 
@@ -170,7 +170,7 @@ terminal_app_set_main_loop (GMainLoop *loop)
 
 #define ENCODING_LIST_KEY "active-encodings"
 
-/* two following functions were copied from libmate-desktop to get rid
+/* two following functions were copied from libnexaris-desktop to get rid
  * of dependency on it
  *
  * FIXME: I suspect there's no need for excessive copies, we might use
@@ -1361,7 +1361,7 @@ profile_list_response_cb (GtkWidget *dialog,
 
 	if (id == GTK_RESPONSE_HELP)
 	{
-		terminal_util_show_help ("mate-terminal-manage-profiles", GTK_WINDOW (dialog));
+		terminal_util_show_help ("nexaris-terminal-manage-profiles", GTK_WINDOW (dialog));
 		return;
 	}
 
@@ -1513,7 +1513,7 @@ terminal_app_init (TerminalApp *app)
 {
 	global_app = app;
 
-	gtk_window_set_default_icon_name (MATE_TERMINAL_ICON_NAME);
+	gtk_window_set_default_icon_name (Nexaris_TERMINAL_ICON_NAME);
 
 	/* Initialise defaults */
 	app->enable_mnemonics = DEFAULT_ENABLE_MNEMONICS;

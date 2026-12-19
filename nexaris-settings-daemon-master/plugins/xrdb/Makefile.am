@@ -16,9 +16,9 @@ libxrdb_la_SOURCES = 		\
 	$(NULL)
 
 libxrdb_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon		\
+	-I$(top_srcdir)/nexaris-settings-daemon		\
 	-DSYSCONFDIR=\""$(sysconfdir)"\"	\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	$(AM_CPPFLAGS)
 
 libxrdb_la_CFLAGS =			\
@@ -36,10 +36,10 @@ libxrdb_la_LIBADD  = 		\
 	$(NULL)
 
 plugin_in_files = 		\
-	xrdb.mate-settings-plugin.desktop.in	\
+	xrdb.nexaris-settings-plugin.desktop.in	\
 	$(NULL)
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = 			\
 	$(plugin_in_files)	\

@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja-actions package.
 # Imants Liepiņš <imzzinator@gmail.com>, 2021
 # Rihards Priedītis <rprieditis@gmail.com>, 2021
@@ -97,11 +97,11 @@ msgstr "Grafiska saskarne Caja darbību izveidei un rediģēšanai."
 msgid ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 The MATE developers"
+"Copyright © 2021 The Nexaris developers"
 msgstr ""
 "Autortiesības © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Autortiesības © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Autortiesības © 2021 MATE izstrādātāji"
+"Autortiesības © 2021 Nexaris izstrādātāji"
 
 #: src/core/na-about.c:99
 msgid "Caja-Actions"
@@ -116,8 +116,8 @@ msgstr ""
 " Kristaps https://launchpad.net/~retail"
 
 #: src/core/na-desktop-environment.c:39
-msgid "MATE desktop"
-msgstr "MATE darbvirsma"
+msgid "Nexaris desktop"
+msgstr "Nexaris darbvirsma"
 
 #: src/core/na-desktop-environment.c:40
 msgid "KDE desktop"
@@ -781,8 +781,8 @@ msgid "Write error in I/O provider."
 msgstr "Rakstīšanas kļūda I/O nodrošinātājā."
 
 #: src/core/na-io-provider.c:1436
-msgid "Unable to delete MateConf schemas."
-msgstr "Neizdevās izdzēst MateConf shēmas."
+msgid "Unable to delete NexarisConf schemas."
+msgstr "Neizdevās izdzēst NexarisConf shēmas."
 
 #: src/core/na-io-provider.c:1440
 msgid "Unable to delete configuration."
@@ -1748,9 +1748,9 @@ msgstr "Konfigurēt vienumus, ko pievienot Caja konteksta izvēlnēm"
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: src/cact/cact.desktop.in:13
-msgid "caja;actions;configuration;tool;settings;MATE;filebrowser;"
+msgid "caja;actions;configuration;tool;settings;Nexaris;filebrowser;"
 msgstr ""
-"caja;darbības;konfigurācija;rīks;iestatījumi;MATE;failu "
+"caja;darbības;konfigurācija;rīks;iestatījumi;Nexaris;failu "
 "pārlūks;actions;configuration;tool;settings;filebrowser;"
 
 #. Translators: The action <label> is about to be exported
@@ -3906,15 +3906,15 @@ msgid "Output the menu schemas"
 msgstr "Izvadīt izvēlņu shēmas"
 
 #: src/utils/na-print-schemas.c:136
-msgid "Output the Caja-Actions MateConf schemas on stdout."
-msgstr "Izvadīt Caja-Actions MateConf shēmas standarta izvadā."
+msgid "Output the Caja-Actions NexarisConf schemas on stdout."
+msgstr "Izvadīt Caja-Actions NexarisConf shēmas standarta izvadā."
 
 #: src/utils/na-print-schemas.c:140
 msgid ""
-"As of version 3.1.0, MateConf as an I/O provider is deprecated.\n"
+"As of version 3.1.0, NexarisConf as an I/O provider is deprecated.\n"
 "This program is no more maintained."
 msgstr ""
-"Kopš versijas 3.1.0 MateConf kā I/O nodrošinātājs ir novecojis.\n"
+"Kopš versijas 3.1.0 NexarisConf kā I/O nodrošinātājs ir novecojis.\n"
 "Šī programma vairs netiek uzturēta."
 
 #: src/utils/na-print-schemas.c:159

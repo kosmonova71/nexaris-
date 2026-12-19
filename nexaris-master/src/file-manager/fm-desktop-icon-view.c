@@ -4,18 +4,18 @@
 
    Copyright (C) 2000, 2001 Eazel, Inc.mou
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -215,7 +215,7 @@ fm_desktop_icon_view_dispose (GObject *object)
                                           font_changed_callback,
                                           icon_view);
 
-    g_signal_handlers_disconnect_by_func (mate_lockdown_preferences,
+    g_signal_handlers_disconnect_by_func (nexaris_lockdown_preferences,
                                           fm_directory_view_update_menus,
                                           icon_view);
     g_signal_handlers_disconnect_by_func (caja_preferences,
@@ -303,7 +303,7 @@ realized_callback (GtkWidget *widget, FMDesktopIconView *desktop_icon_view)
 
     /* Ugly HACK for the problem that the views realize at the
      * wrong size and then get resized. (This is a problem with
-     * MateComponentPlug.) This was leading to problems where initial
+     * NexarisComponentPlug.) This was leading to problems where initial
      * layout was done at 60x60 stacking all desktop icons in
      * the top left corner.
      */
@@ -559,7 +559,7 @@ fm_desktop_icon_view_init (FMDesktopIconView *desktop_icon_view)
 
     fm_desktop_icon_view_update_icon_container_fonts (desktop_icon_view);
 
-    g_signal_connect_swapped (mate_lockdown_preferences,
+    g_signal_connect_swapped (nexaris_lockdown_preferences,
                               "changed::" CAJA_PREFERENCES_LOCKDOWN_COMMAND_LINE,
                               G_CALLBACK (fm_directory_view_update_menus),
                               desktop_icon_view);
@@ -576,8 +576,8 @@ action_new_launcher_callback (GtkAction *action, gpointer data)
     desktop_directory = caja_get_desktop_directory ();
 
     caja_launch_application_from_command (gtk_widget_get_screen (GTK_WIDGET (data)),
-                                          "mate-desktop-item-edit",
-                                          "mate-desktop-item-edit",
+                                          "nexaris-desktop-item-edit",
+                                          "nexaris-desktop-item-edit",
                                           FALSE,
                                           "--create-new", desktop_directory, NULL);
     g_free (desktop_directory);
@@ -593,13 +593,13 @@ action_change_background_callback (GtkAction *action,
     /*Get the new background and switch to it in wayland*/
     if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default()))
     {
-        /*We can use the appearance capplet with some versions of mate-control-center
+        /*We can use the appearance capplet with some versions of nexaris-control-center
          *in which the appearance capplet works in wayland
          *Try it first, and fall back to the standalone dialog if it fails
          */
         GError *error = NULL;
 
-        g_spawn_command_line_async ("mate-appearance-properties --show-page=background",
+        g_spawn_command_line_async ("nexaris-appearance-properties --show-page=background",
                                           &error);
         if (error != NULL)
             wayland_bg_dialog_new ();
@@ -610,7 +610,7 @@ action_change_background_callback (GtkAction *action,
     {
         caja_launch_application_from_command (gtk_widget_get_screen (GTK_WIDGET (data)),
                                               _("Background"),
-                                              "mate-appearance-properties",
+                                              "nexaris-appearance-properties",
                                               FALSE,
                                               "--show-page=background", NULL);
     }
@@ -673,7 +673,7 @@ real_update_menus (FMDirectoryView *view)
     desktop_view = FM_DESKTOP_ICON_VIEW (view);
 
     /* New Launcher */
-    disable_command_line = g_settings_get_boolean (mate_lockdown_preferences, CAJA_PREFERENCES_LOCKDOWN_COMMAND_LINE);
+    disable_command_line = g_settings_get_boolean (nexaris_lockdown_preferences, CAJA_PREFERENCES_LOCKDOWN_COMMAND_LINE);
     G_GNUC_BEGIN_IGNORE_DEPRECATIONS;
     action = gtk_action_group_get_action (desktop_view->priv->desktop_action_group,
                                           FM_ACTION_NEW_LAUNCHER_DESKTOP);

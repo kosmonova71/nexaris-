@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2008 William Jon McCann <jmccann@redhat.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -41,19 +41,19 @@
 
 #define GTKBUILDER_UI_FILE "msd-a11y-preferences-dialog.ui"
 
-#define KEY_A11Y_SCHEMA              "org.mate.accessibility-keyboard"
+#define KEY_A11Y_SCHEMA              "org.nexaris.accessibility-keyboard"
 #define KEY_STICKY_KEYS_ENABLED      "stickykeys-enable"
 #define KEY_BOUNCE_KEYS_ENABLED      "bouncekeys-enable"
 #define KEY_SLOW_KEYS_ENABLED        "slowkeys-enable"
 #define KEY_MOUSE_KEYS_ENABLED       "mousekeys-enable"
 #define KEY_CAPSLOCK_BEEP_ENABLED    "capslock-beep-enable"
 
-#define KEY_AT_SCHEMA                   "org.mate.applications-at"
+#define KEY_AT_SCHEMA                   "org.nexaris.applications-at"
 #define KEY_AT_SCREEN_KEYBOARD_ENABLED  "screen-keyboard-enabled"
 #define KEY_AT_SCREEN_MAGNIFIER_ENABLED "screen-magnifier-enabled"
 #define KEY_AT_SCREEN_READER_ENABLED    "screen-reader-enabled"
 
-#define FONT_RENDER_SCHEMA        "org.mate.font-rendering"
+#define FONT_RENDER_SCHEMA        "org.nexaris.font-rendering"
 #define KEY_FONT_DPI              "dpi"
 
 /* X servers sometimes lie about the screen's physical dimensions, so we cannot
@@ -74,12 +74,12 @@
 #define DPI_FACTOR_LARGEST 2.0
 #define DPI_DEFAULT        96
 
-#define KEY_INTERFACE_SCHEMA   "org.mate.interface"
+#define KEY_INTERFACE_SCHEMA   "org.nexaris.interface"
 #define KEY_GTK_THEME          "gtk-theme"
 #define KEY_COLOR_SCHEME       "gtk-color-scheme"
 #define KEY_ICON_THEME         "icon-theme"
 
-#define KEY_MARCO_SCHEMA    "org.mate.Marco"
+#define KEY_MARCO_SCHEMA    "org.nexaris.Marco"
 #define KEY_MARCO_THEME     "theme"
 
 #define HIGH_CONTRAST_THEME    "HighContrast"
@@ -688,7 +688,7 @@ setup_dialog (MsdA11yPreferencesDialog *dialog,
         widget = GTK_WIDGET (gtk_builder_get_object (builder,
                                                      "capslock_beep_checkbutton"));
 #ifndef HAVE_LIBATSPI
-        gtk_widget_hide (widget);
+        gtk_widget_set_visible (widget, FALSE);
         gtk_widget_set_no_show_all (widget, TRUE);
 #else
         dialog->priv->capslock_beep_checkbutton = widget;
@@ -728,10 +728,10 @@ setup_dialog (MsdA11yPreferencesDialog *dialog,
         if (! is_writable) {
                 gtk_widget_set_sensitive (widget, FALSE);
         }
-        if (config_have_at_gsettings_condition ("MATE " KEY_AT_SCHEMA " " KEY_AT_SCREEN_KEYBOARD_ENABLED)) {
+        if (config_have_at_gsettings_condition ("Nexaris " KEY_AT_SCHEMA " " KEY_AT_SCREEN_KEYBOARD_ENABLED)) {
                 gtk_widget_set_visible (widget, TRUE);
         } else {
-                gtk_widget_hide (widget);
+                gtk_widget_set_visible (widget, FALSE);
         }
 
         widget = GTK_WIDGET (gtk_builder_get_object (builder,
@@ -746,10 +746,10 @@ setup_dialog (MsdA11yPreferencesDialog *dialog,
         if (! is_writable) {
                 gtk_widget_set_sensitive (widget, FALSE);
         }
-        if (config_have_at_gsettings_condition ("MATE " KEY_AT_SCHEMA " " KEY_AT_SCREEN_READER_ENABLED)) {
+        if (config_have_at_gsettings_condition ("Nexaris " KEY_AT_SCHEMA " " KEY_AT_SCREEN_READER_ENABLED)) {
                 gtk_widget_set_visible (widget, TRUE);
         } else {
-                gtk_widget_hide (widget);
+                gtk_widget_set_visible (widget, FALSE);
         }
 
         widget = GTK_WIDGET (gtk_builder_get_object (builder,
@@ -764,10 +764,10 @@ setup_dialog (MsdA11yPreferencesDialog *dialog,
         if (! is_writable) {
                 gtk_widget_set_sensitive (widget, FALSE);
         }
-        if (config_have_at_gsettings_condition ("MATE " KEY_AT_SCHEMA " " KEY_AT_SCREEN_MAGNIFIER_ENABLED)) {
+        if (config_have_at_gsettings_condition ("Nexaris " KEY_AT_SCHEMA " " KEY_AT_SCREEN_MAGNIFIER_ENABLED)) {
                 gtk_widget_set_visible (widget, TRUE);
         } else {
-                gtk_widget_hide (widget);
+                gtk_widget_set_visible (widget, FALSE);
         }
 
         widget = GTK_WIDGET (gtk_builder_get_object (builder,

@@ -1,20 +1,20 @@
 NULL =
 
-applet_in_files = org.mate.applets.DriveMountApplet.mate-panel-applet.desktop.in
-service_in_files = org.mate.panel.applet.DriveMountAppletFactory.service.in
-gschema_in_files = org.mate.drivemount.gschema.xml.in
+applet_in_files = org.nexaris.applets.DriveMountApplet.nexaris-panel-applet.desktop.in
+service_in_files = org.nexaris.panel.applet.DriveMountAppletFactory.service.in
+gschema_in_files = org.nexaris.drivemount.gschema.xml.in
 
 if ENABLE_IN_PROCESS
-APPLET_LOCATION = $(pkglibdir)/libmate-drivemount-applet.so
+APPLET_LOCATION = $(pkglibdir)/libnexaris-drivemount-applet.so
 else !ENABLE_IN_PROCESS
-APPLET_LOCATION = $(libexecdir)/mate-drivemount-applet
+APPLET_LOCATION = $(libexecdir)/nexaris-drivemount-applet
 endif !ENABLE_IN_PROCESS
 
 gsettings_SCHEMAS = $(gschema_in_files:.xml.in=.xml)
 @GSETTINGS_RULES@
 
-appletdir       = $(datadir)/mate-panel/applets
-applet_DATA     = $(applet_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletdir       = $(datadir)/nexaris-panel/applets
+applet_DATA     = $(applet_in_files:.nexaris-panel-applet.desktop.in=.nexaris-panel-applet)
 
 $(applet_in_files): $(applet_in_files).in Makefile
 	$(AM_V_GEN)sed \

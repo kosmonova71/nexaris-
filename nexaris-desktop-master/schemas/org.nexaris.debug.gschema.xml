@@ -1,0 +1,19 @@
+<schemalist gettext-domain="nexaris-desktop">
+  <schema id="org.nexaris.debug" path="/org/nexaris/debug/">
+    <key name="caja" type="b">
+      <default>false</default>
+    </key>
+    <key name="marco" type="b">
+      <default>false</default>
+    </key>
+    <key name="nexaris-session" type="b">
+      <default>false</default>
+    </key>
+    <key name="nexaris-settings-daemon" type="b">
+      <default>false</default>
+    </key>
+    <key name="nexaris-panel" type="b">
+      <default>false</default>
+    </key>
+  </schema>
+</schemalist>

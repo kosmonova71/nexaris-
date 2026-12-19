@@ -189,7 +189,7 @@ location_bar_handle_drop_uris (GtkWidget *widget,
                                   prompt,
                                   detail,
                                   "process-stop", "gtk-ok",
-                                  NULL) != 0 /* MATE_OK */;
+                                  NULL) != 0 /* Nexaris_OK */;
 
         g_free (prompt);
         g_free (detail);
@@ -294,14 +294,13 @@ location_bar_drop_cb (GtkDropTargetAsync *drop_target,
 
     /* Only handle payloads we can turn into a URI list. */
     formats = gdk_drop_get_formats (drop);
-    if (!gdk_content_formats_contain_mime_type (formats, CAJA_DND_URI_LIST_TYPE) &&
-        !gdk_content_formats_contain_mime_type (formats, CAJA_DND_TEXT_PLAIN_TYPE))
+    if (formats == NULL ||
+        (!gdk_content_formats_contain_mime_type (formats, CAJA_DND_URI_LIST_TYPE) &&
+         !gdk_content_formats_contain_mime_type (formats, CAJA_DND_TEXT_PLAIN_TYPE)))
     {
-        gdk_content_formats_unref (formats);
         gdk_drop_finish (drop, GDK_ACTION_COPY);
         return TRUE;
     }
-    gdk_content_formats_unref (formats);
 
     read = g_new0 (LocationBarDropRead, 1);
     read->widget = widget;
@@ -622,7 +621,7 @@ caja_location_bar_init (CajaLocationBar *bar)
     bar->details->label = GTK_LABEL (label);
     bar->details->entry = CAJA_ENTRY (entry);
 
-    gtk_widget_show_all (GTK_WIDGET (bar));
+    gtk_widget_set_visible (GTK_WIDGET (bar), TRUE);
 }
 
 GtkWidget *
@@ -699,14 +698,17 @@ override_background_color (GtkWidget *widget,
 
     provider = gtk_css_provider_new ();
 
-    css = g_strdup_printf ("entry { background-color: %s;}",
+    /* GTK4: per-widget CSS providers are gone; scope the rule with a
+     * css class on the entry instead. */
+    gtk_widget_add_css_class (widget, "caja-location-bar-custom-bg");
+    css = g_strdup_printf (".caja-location-bar-custom-bg { background-color: %s; }",
                            gdk_rgba_to_string (rgba));
-    gtk_css_provider_load_from_data (provider, css, -1, NULL);
+    gtk_css_provider_load_from_string (provider, css);
     g_free (css);
 
-    gtk_style_context_add_provider (gtk_widget_get_style_context (widget),
-                                    GTK_STYLE_PROVIDER (provider),
-                                    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+    gtk_style_context_add_provider_for_display (gdk_display_get_default (),
+                                                GTK_STYLE_PROVIDER (provider),
+                                                GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
     g_object_unref (provider);
 }
 

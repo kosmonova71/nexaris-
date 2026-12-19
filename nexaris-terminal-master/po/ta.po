@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-terminal package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-terminal package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -10,48 +10,48 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-terminal 1.27.1\n"
-"Report-Msgid-Bugs-To: https://github.com/mate-desktop/mate-terminal/issues\n"
+"Project-Id-Version: nexaris-terminal 1.27.1\n"
+"Report-Msgid-Bugs-To: https://github.com/nexaris-desktop/nexaris-terminal/issues\n"
 "POT-Creation-Date: 2023-09-10 09:13+0200\n"
 "PO-Revision-Date: 2018-03-12 08:42+0000\n"
 "Last-Translator: Kamala Kannan, 2021\n"
-"Language-Team: Tamil (https://app.transifex.com/mate/teams/13566/ta/)\n"
+"Language-Team: Tamil (https://app.transifex.com/nexaris/teams/13566/ta/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: ta\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: mate-terminal.appdata.xml.in.in:7 mate-terminal.desktop.in.in:3
+#: nexaris-terminal.appdata.xml.in.in:7 nexaris-terminal.desktop.in.in:3
 #: src/terminal-options.c:189 src/terminal-window.c:4531
-msgid "MATE Terminal"
+msgid "Nexaris Terminal"
 msgstr "க்னோம் முனையம்"
 
-#: mate-terminal.appdata.xml.in.in:8
-msgid "A terminal emulator for the MATE desktop environment"
+#: nexaris-terminal.appdata.xml.in.in:8
+msgid "A terminal emulator for the Nexaris desktop environment"
 msgstr ""
 
-#: mate-terminal.appdata.xml.in.in:10
+#: nexaris-terminal.appdata.xml.in.in:10
 msgid ""
-"MATE Terminal is a terminal emulation application that you can use to access"
-" a UNIX shell in the MATE environment. MATE Terminal emulates the xterm "
+"Nexaris Terminal is a terminal emulation application that you can use to access"
+" a UNIX shell in the Nexaris environment. Nexaris Terminal emulates the xterm "
 "program developed by the X Consortium. It supports translucent backgrounds, "
 "opening multiple terminals in a single window (tabs) and clickable URLs."
 msgstr ""
 
-#: mate-terminal.appdata.xml.in.in:17
+#: nexaris-terminal.appdata.xml.in.in:17
 msgid ""
-"MATE Terminal is a fork of GNOME Terminal and part of the MATE Desktop "
-"Environment. If you would like to know more about MATE and MATE Terminal, "
+"Nexaris Terminal is a fork of GNOME Terminal and part of the Nexaris Desktop "
+"Environment. If you would like to know more about Nexaris and Nexaris Terminal, "
 "please visit the project's home page."
 msgstr ""
 
-#: mate-terminal.desktop.in.in:4 src/terminal-accels.c:351 src/terminal.c:517
+#: nexaris-terminal.desktop.in.in:4 src/terminal-accels.c:351 src/terminal.c:517
 #: src/terminal-profile.c:161 src/terminal-window.c:2287
 msgid "Terminal"
 msgstr "முனையம்"
 
-#: mate-terminal.desktop.in.in:5
+#: nexaris-terminal.desktop.in.in:5
 msgid "Use the command line"
 msgstr "கட்டளை வரியை பயன்படுத்து"
 
@@ -75,32 +75,32 @@ msgid ""
 "Closing the terminal will kill it."
 msgstr ""
 
-#: src/mate-submodules/libegg/eggsmclient.c:234
+#: src/nexaris-submodules/libegg/eggsmclient.c:234
 msgid "Disable connection to session manager"
 msgstr "அமர்வு மேலாளருக்கு இணைப்பை செயல்நீக்கு"
 
-#: src/mate-submodules/libegg/eggsmclient.c:239
+#: src/nexaris-submodules/libegg/eggsmclient.c:239
 msgid "Specify file containing saved configuration"
 msgstr "சேமிக்கப்பட்ட கட்டமைப்பை கொண்ட கோப்பினை குறிப்பிடு"
 
-#: src/mate-submodules/libegg/eggsmclient.c:239 src/terminal-options.c:962
+#: src/nexaris-submodules/libegg/eggsmclient.c:239 src/terminal-options.c:962
 #: src/terminal-options.c:971
 msgid "FILE"
 msgstr "FILE"
 
-#: src/mate-submodules/libegg/eggsmclient.c:244
+#: src/nexaris-submodules/libegg/eggsmclient.c:244
 msgid "Specify session management ID"
 msgstr "அமர்வு மேலாண்மை IDஐ குறிப்பிடு"
 
-#: src/mate-submodules/libegg/eggsmclient.c:244
+#: src/nexaris-submodules/libegg/eggsmclient.c:244
 msgid "ID"
 msgstr "எண்"
 
-#: src/mate-submodules/libegg/eggsmclient.c:270
+#: src/nexaris-submodules/libegg/eggsmclient.c:270
 msgid "Session management options:"
 msgstr "அமர்வு மேலாண்மை விருப்பங்கள்:"
 
-#: src/mate-submodules/libegg/eggsmclient.c:271
+#: src/nexaris-submodules/libegg/eggsmclient.c:271
 msgid "Show session management options"
 msgstr "அமர்வு மேலாண்மை விருப்பங்களை காட்டு"
 
@@ -319,21 +319,21 @@ msgstr "(_m) பட்டியல் குறுக்கு விசைக�
 msgid "_Shortcut keys:"
 msgstr "குறுக்கு விசைகள்: (_S)"
 
-#: src/org.mate.terminal.gschema.xml.in:49
+#: src/org.nexaris.terminal.gschema.xml.in:49
 msgid "List of profiles"
 msgstr "விவரக்குறிப்பின் பட்டியல்கள்"
 
-#: src/org.mate.terminal.gschema.xml.in:50
+#: src/org.nexaris.terminal.gschema.xml.in:50
 msgid ""
-"List of profiles known to mate-terminal. The list contains strings naming "
-"subdirectories relative to /org/mate/terminal/profiles."
+"List of profiles known to nexaris-terminal. The list contains strings naming "
+"subdirectories relative to /org/nexaris/terminal/profiles."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:54
+#: src/org.nexaris.terminal.gschema.xml.in:54
 msgid "Profile to use for new terminals"
 msgstr "புதிய முனையம் பயன்படுத்த வேண்டிய விவரம்"
 
-#: src/org.mate.terminal.gschema.xml.in:55
+#: src/org.nexaris.terminal.gschema.xml.in:55
 msgid ""
 "Profile to be used when opening a new window or tab. Must be in "
 "profile_list."
@@ -341,11 +341,11 @@ msgstr ""
 "புதிய சாளரத்தை திறக்கும் போது பயன்படுத்த வேண்டிய விவரம். விவரப்பட்டியலில் "
 "இருக்கும்"
 
-#: src/org.mate.terminal.gschema.xml.in:59
+#: src/org.nexaris.terminal.gschema.xml.in:59
 msgid "Whether the menubar has access keys"
 msgstr "மெனுபட்டியில் செயல்பாட்டி விசைகள் உள்ளதா"
 
-#: src/org.mate.terminal.gschema.xml.in:60
+#: src/org.nexaris.terminal.gschema.xml.in:60
 msgid ""
 "Whether to have Alt+letter access keys for the menubar. They may interfere "
 "with some applications run inside the terminal so it's possible to turn them"
@@ -354,11 +354,11 @@ msgstr ""
 "Alt+letter அனுமதி விசைகள் மெனுபட்டியை செயல்படுத்த தேவையா.இது சேவகனில் உள்ள "
 "சில செயல்பாடுகளில் குறுக்கிட்டு அவைகளை நிறுத்தி வைக்கும்."
 
-#: src/org.mate.terminal.gschema.xml.in:64
+#: src/org.nexaris.terminal.gschema.xml.in:64
 msgid "Whether the standard GTK+ shortcut for menubar access is enabled"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:65
+#: src/org.nexaris.terminal.gschema.xml.in:65
 msgid ""
 "Normally you can access the menubar with F10. This can also be customized "
 "via gtkrc (gtk-menu-bar-accel = \"whatever\"). This option allows the "
@@ -368,68 +368,68 @@ msgstr ""
 "bar-accel = \"whatever\") ஐ கொண்டு இதை தனிப்பயனாக்க முடியும். இந்த தேர்வு "
 "நிலையான மெனு பட்டியலை செயலிழக்கச்செய்யும்"
 
-#: src/org.mate.terminal.gschema.xml.in:68
+#: src/org.nexaris.terminal.gschema.xml.in:68
 msgctxt "active-encodings"
 msgid "[ 'UTF-8', 'current' ]"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:69
+#: src/org.nexaris.terminal.gschema.xml.in:69
 msgid "List of available encodings"
 msgstr "கிடைக்கக்கூடிய குறியீடுகளின் பட்டியல்"
 
-#: src/org.mate.terminal.gschema.xml.in:70
+#: src/org.nexaris.terminal.gschema.xml.in:70
 msgid ""
 "A subset of possible encodings are presented in the \"Encoding\" submenu. "
 "This is a list of encodings to appear there. The special encoding name "
 "\"current\" means to display the encoding of the current locale."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:74
+#: src/org.nexaris.terminal.gschema.xml.in:74
 msgid "Whether to ask for confirmation when closing terminal windows"
 msgstr "சாளரத்தை மூட உறுதிப்படுத்தல் செய்தி தேவையா"
 
-#: src/org.mate.terminal.gschema.xml.in:75
+#: src/org.nexaris.terminal.gschema.xml.in:75
 msgid ""
 "Whether to ask for confirmation when closing a terminal window which has "
 "more than one open tab or any foreground subprocesses."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:79
+#: src/org.nexaris.terminal.gschema.xml.in:79
 msgid "Close tabs with middle click"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:80
+#: src/org.nexaris.terminal.gschema.xml.in:80
 msgid "If true, it enables the ability to close tabs using middle click."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:84
+#: src/org.nexaris.terminal.gschema.xml.in:84
 msgid "Switch tabs with [Ctrl]+[Tab]"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:85
+#: src/org.nexaris.terminal.gschema.xml.in:85
 msgid ""
 "If true, it enables the ability to switch tabs using [Ctrl+Tab] and "
 "[Ctrl+Shift+Tab]."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:92
+#: src/org.nexaris.terminal.gschema.xml.in:92
 msgctxt "visible-name"
 msgid "'Default'"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:93
+#: src/org.nexaris.terminal.gschema.xml.in:93
 msgid "Human-readable name of the profile"
 msgstr "மனிதனால் படிக்ககூடிய பெயர் விவரம்"
 
-#: src/org.mate.terminal.gschema.xml.in:94
+#: src/org.nexaris.terminal.gschema.xml.in:94
 msgid "Human-readable name of the profile."
 msgstr "மனிதனால் படிக்ககூடிய பெயர் விவரம்"
 
-#: src/org.mate.terminal.gschema.xml.in:98
+#: src/org.nexaris.terminal.gschema.xml.in:98
 msgid "Whether to show menubar in new windows/tabs"
 msgstr "புதிய சாளரம் அல்லது கீற்று  இல் மெனுபட்டியை காட்ட வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:99
+#: src/org.nexaris.terminal.gschema.xml.in:99
 msgid ""
 "True if the menubar should be shown in new windows, for windows/tabs with "
 "this profile."
@@ -437,11 +437,11 @@ msgstr ""
 "உண்மை மெனுபட்டி தனி சாளரத்தில் காட்டப்பட வேண்டுமெனில், இந்த் விவரத்திற்கு "
 "windows/tabs"
 
-#: src/org.mate.terminal.gschema.xml.in:103
+#: src/org.nexaris.terminal.gschema.xml.in:103
 msgid "Default color of text in the terminal"
 msgstr "முனையத்தில் உரையில் இயல்பான வண்ணம்"
 
-#: src/org.mate.terminal.gschema.xml.in:104
+#: src/org.nexaris.terminal.gschema.xml.in:104
 msgid ""
 "Default color of text in the terminal, as a color specification (can be "
 "HTML-style hex digits, or a color name such as \"red\")."
@@ -449,11 +449,11 @@ msgstr ""
 "முனையத்தின் இயல்பான உரையில் வண்ணம், வண்ண குறிப்புகள் ( HTML- பாணிலோ அல்லது "
 "எண்ம மதிப்பாகவோ அல்லது நிறத்தின் பெயர் \"red\" ஆகவோ இருக்கலாம்"
 
-#: src/org.mate.terminal.gschema.xml.in:108
+#: src/org.nexaris.terminal.gschema.xml.in:108
 msgid "Default color of terminal background"
 msgstr "முனையத்தின் இயல்பான பின்னணி வண்ணம்"
 
-#: src/org.mate.terminal.gschema.xml.in:109
+#: src/org.nexaris.terminal.gschema.xml.in:109
 msgid ""
 "Default color of terminal background, as a color specification (can be HTML-"
 "style hex digits, or a color name such as \"red\")."
@@ -461,11 +461,11 @@ msgstr ""
 "முனையத்தின் இயல்பான பின்னணி வண்ணம், வண்ண குறிப்புகள் ( HTML- பாணிலோ அல்லது "
 "எண்ம மதிப்பாகவோ அல்லது நிறத்தின் பெயர் \"red\" ஆகவோ இருக்கலாம்)."
 
-#: src/org.mate.terminal.gschema.xml.in:113
+#: src/org.nexaris.terminal.gschema.xml.in:113
 msgid "Default color of bold text in the terminal"
 msgstr "முனையத்தில் தடித்த உரையில் இயல்பான வண்ணம்"
 
-#: src/org.mate.terminal.gschema.xml.in:114
+#: src/org.nexaris.terminal.gschema.xml.in:114
 msgid ""
 "Default color of bold text in the terminal, as a color specification (can be"
 " HTML-style hex digits, or a color name such as \"red\"). This is ignored if"
@@ -475,20 +475,20 @@ msgstr ""
 "எண்ணாகவோ  அல்லது நிறத்தின் பெயர் -\"red\" போல - ஆகவோ இருக்கலாம். "
 "bold_color_same_as_fg என்பது உண்மை என்ற பட்சத்தில் இதை உதாசீனம் செய்யலாம்."
 
-#: src/org.mate.terminal.gschema.xml.in:118
+#: src/org.nexaris.terminal.gschema.xml.in:118
 msgid "Whether bold text should use the same color as normal text"
 msgstr "சாதாரண உரையின் வண்னத்திலேயே தடிமனான உரையும் இருக்க வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:119
+#: src/org.nexaris.terminal.gschema.xml.in:119
 msgid ""
 "If true, boldface text will be rendered using the same color as normal text."
 msgstr "உண்மை எனில் தடித்த உரை சாதாரண உரையின் வண்னத்திலேயே அமைக்கப்படும்"
 
-#: src/org.mate.terminal.gschema.xml.in:123
+#: src/org.nexaris.terminal.gschema.xml.in:123
 msgid "What to do with dynamic title"
 msgstr "செயல்பாட்டு தலைப்பை கொண்டு என்ன செய்வது"
 
-#: src/org.mate.terminal.gschema.xml.in:124
+#: src/org.nexaris.terminal.gschema.xml.in:124
 msgid ""
 "If the application in the terminal sets the title (most typically people "
 "have their shell set up to do this), the dynamically-set title can erase the"
@@ -500,16 +500,16 @@ msgstr ""
 "அமைக்கப்பட்ட தலைப்பு அழிக்கப்படும். மதிப்புகள் \"மாற்று\",\"முன்\",\"பின்\" "
 "மற்றும் \"தவிர்\""
 
-#: src/org.mate.terminal.gschema.xml.in:127
+#: src/org.nexaris.terminal.gschema.xml.in:127
 msgctxt "title"
 msgid "'Terminal'"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:128
+#: src/org.nexaris.terminal.gschema.xml.in:128
 msgid "Title for terminal"
 msgstr "முனையத்தின் தலைப்பு"
 
-#: src/org.mate.terminal.gschema.xml.in:129
+#: src/org.nexaris.terminal.gschema.xml.in:129
 msgid ""
 "Title to display for the terminal window or tab. This title may be replaced "
 "by or combined with the title set by the application inside the terminal, "
@@ -518,37 +518,37 @@ msgstr ""
 "முனைய சாளரத்தில் காட்டப்பட வேண்டிய தலைப்பு. தலைப்பை நீங்களாகவோ அல்லது "
 "முனையத்தின் பயன்பாட்டை பொருத்து தானாகவோ மாற்றலாம்."
 
-#: src/org.mate.terminal.gschema.xml.in:133
+#: src/org.nexaris.terminal.gschema.xml.in:133
 msgid "Whether to allow bold text"
 msgstr "எல்லா தடித்த உரைகளையும் அனுமதிக்கவா"
 
-#: src/org.mate.terminal.gschema.xml.in:134
+#: src/org.nexaris.terminal.gschema.xml.in:134
 msgid "If true, allow applications in the terminal to make text boldface."
 msgstr "உண்மை எனில், முனையத்தில் உள்ள பயன்பாடுகளின் உரையை தடித்த எழுத்தாக்கு"
 
-#: src/org.mate.terminal.gschema.xml.in:138
+#: src/org.nexaris.terminal.gschema.xml.in:138
 msgid "Whether to silence terminal bell"
 msgstr "முனைய எச்சரிகை மணியில் ஒலிக்க வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:139
+#: src/org.nexaris.terminal.gschema.xml.in:139
 msgid ""
 "If true, don't make a noise when applications send the escape sequence for "
 "the terminal bell."
 msgstr "உண்மையெனில், முனைய எச்சரிக்கைக்கு பயன்பாடு மூலம் செய்தி அனுப்பாதே"
 
-#: src/org.mate.terminal.gschema.xml.in:143
+#: src/org.nexaris.terminal.gschema.xml.in:143
 msgid "Copy selection to clipboard"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:144
+#: src/org.nexaris.terminal.gschema.xml.in:144
 msgid "If true, selection is automatically copied to clipboard buffer."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:148
+#: src/org.nexaris.terminal.gschema.xml.in:148
 msgid "Characters that are considered \"part of a word\""
 msgstr "\"வார்த்தையின் பகுதிகளாக\" எழுத்துக்கள் ஏற்கப்பட்டன"
 
-#: src/org.mate.terminal.gschema.xml.in:149
+#: src/org.nexaris.terminal.gschema.xml.in:149
 msgid ""
 "When selecting text by word, sequences of these characters are considered "
 "single words. Ranges can be given as \"A-Z\". Literal hyphen (not expressing"
@@ -558,11 +558,11 @@ msgstr ""
 "எடுத்துக்கொள்ளப்படும்.வரம்புகள்  \"A-Z\" வரை இருக்கு,. மேல்கோள் குறி (வரம்பை"
 " குறிக்கவில்லை) ."
 
-#: src/org.mate.terminal.gschema.xml.in:153
+#: src/org.nexaris.terminal.gschema.xml.in:153
 msgid "Whether to use custom terminal size for new windows"
 msgstr "புதிய சாளரங்களுக்கு  தனிப்பயன் முனைய அளவை பயன்படுத்த வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:154
+#: src/org.nexaris.terminal.gschema.xml.in:154
 msgid ""
 "If true, newly created terminal windows will have custom size specified by "
 "default_size_columns and default_size_rows."
@@ -570,11 +570,11 @@ msgstr ""
 "உண்மை எனில் புதிதாக உருவாக்கப்பட்ட முனைய சாளரங்கள் முன்னிருப்பு பத்தி அளவு, "
 "முன்னிருப்பு வரி அளவு ஆகியவை குறிக்கும் தனிப்பயன் அளவில் இருக்கும்."
 
-#: src/org.mate.terminal.gschema.xml.in:158
+#: src/org.nexaris.terminal.gschema.xml.in:158
 msgid "Default number of columns"
 msgstr "முன்னிருப்பு நெடு வரிசைகளின் எண்"
 
-#: src/org.mate.terminal.gschema.xml.in:159
+#: src/org.nexaris.terminal.gschema.xml.in:159
 msgid ""
 "Number of columns in newly created terminal windows. Has no effect if "
 "use_custom_default_size is not enabled."
@@ -582,11 +582,11 @@ msgstr ""
 "புதிதாக உருவாக்கிய முனைய சாளரங்களில் நெடு வரிசைகளின் எண்ணிக்கை. தனிப்பயன் "
 "முன்னிருப்பு அளவை பயன்படுத்து ஐ செயலாக்கி இராவிடில் இதனால் பயனில்லை."
 
-#: src/org.mate.terminal.gschema.xml.in:163
+#: src/org.nexaris.terminal.gschema.xml.in:163
 msgid "Default number of rows"
 msgstr "முன்னிருப்பு வரிசைகளின் எண்"
 
-#: src/org.mate.terminal.gschema.xml.in:164
+#: src/org.nexaris.terminal.gschema.xml.in:164
 msgid ""
 "Number of rows in newly created terminal windows. Has no effect if "
 "use_custom_default_size is not enabled."
@@ -594,11 +594,11 @@ msgstr ""
 "புதிதாக உருவாக்கிய முனைய சாளரங்களில் வரிகளின் எண்ணிக்கை.  தனிப்பயன் "
 "முன்னிருப்பு அளவை பயன்படுத்து ஐ செயலாக்கி இராவிடில் இதனால் பயனில்லை."
 
-#: src/org.mate.terminal.gschema.xml.in:168
+#: src/org.nexaris.terminal.gschema.xml.in:168
 msgid "Position of the scrollbar"
 msgstr "உருள்பட்டியின் நிலை"
 
-#: src/org.mate.terminal.gschema.xml.in:169
+#: src/org.nexaris.terminal.gschema.xml.in:169
 msgid ""
 "Where to put the terminal scrollbar. Possibilities are \"left\", \"right\", "
 "and \"hidden\"."
@@ -606,11 +606,11 @@ msgstr ""
 "முனைய உருள்பட்டியை எங்கே அமைப்பது. மதிப்புகள் \"இடது\", \"வலது\", மற்றும் "
 "\"மறைக்கப்பட்ட\"."
 
-#: src/org.mate.terminal.gschema.xml.in:173
+#: src/org.nexaris.terminal.gschema.xml.in:173
 msgid "Number of lines to keep in scrollback"
 msgstr "உருள்பட்டியில் உள்ள வரிகளின் எண்ணிக்கை"
 
-#: src/org.mate.terminal.gschema.xml.in:174
+#: src/org.nexaris.terminal.gschema.xml.in:174
 msgid ""
 "Number of scrollback lines to keep around. You can scroll back in the "
 "terminal by this number of lines; lines that don't fit in the scrollback are"
@@ -621,11 +621,11 @@ msgstr ""
 "அடங்கா வரிகள் எறியப்படும். scrollback_unlimited தேர்வு உண்மையானால் இந்த "
 "மதிப்பு உதாசீனம் செய்யப்படும். "
 
-#: src/org.mate.terminal.gschema.xml.in:178
+#: src/org.nexaris.terminal.gschema.xml.in:178
 msgid "Whether an unlimited number of lines should be kept in scrollback"
 msgstr "உருள்பட்டியில் பின் செல்ல வரையரை இல்லா வரிகள் இருக்க வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:179
+#: src/org.nexaris.terminal.gschema.xml.in:179
 msgid ""
 "If true, scrollback lines will never be discarded. The scrollback history is"
 " stored on disk temporarily, so this may cause the system to run out of disk"
@@ -635,28 +635,28 @@ msgstr ""
 "வரலாறு வட்டில் தற்காலிகமாக சேமிக்கப்படும். ஆகவே இதனால் முனையத்தில் நிறைய "
 "வெளிப்பாடு இருப்பின் கணினி வட்டு இடத்தை முழுதும் இழக்கலாம்."
 
-#: src/org.mate.terminal.gschema.xml.in:183
+#: src/org.nexaris.terminal.gschema.xml.in:183
 msgid "Whether to scroll to the bottom when a key is pressed"
 msgstr "விசையை நகர்த்தும் போது பட்டனை சுழற்ற வேண்டுமா?"
 
-#: src/org.mate.terminal.gschema.xml.in:184
+#: src/org.nexaris.terminal.gschema.xml.in:184
 msgid "If true, pressing a key jumps the scrollbar to the bottom."
 msgstr "உண்மையெனில், கீழே உள்ள பயன்பாடு மெனுவுக்காக விசையை அழுத்தவும்"
 
-#: src/org.mate.terminal.gschema.xml.in:188
+#: src/org.nexaris.terminal.gschema.xml.in:188
 msgid "Whether to scroll to the bottom when there's new output"
 msgstr "புதிய விளைவுகள் வரும் போது பட்டனை உருட்ட வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:189
+#: src/org.nexaris.terminal.gschema.xml.in:189
 msgid ""
 "If true, whenever there's new output the terminal will scroll to the bottom."
 msgstr "உண்மையெனில், புதிய விளைவின் போது முனையம் கீழே நகரும்"
 
-#: src/org.mate.terminal.gschema.xml.in:193
+#: src/org.nexaris.terminal.gschema.xml.in:193
 msgid "What to do with the terminal when the child command exits"
 msgstr "சேய் கட்டளை இருக்கும் போது முனையத்தை கொண்டு என்ன செய்வது"
 
-#: src/org.mate.terminal.gschema.xml.in:194
+#: src/org.nexaris.terminal.gschema.xml.in:194
 msgid ""
 "Possible values are \"close\" to close the terminal, and \"restart\" to "
 "restart the command."
@@ -664,11 +664,11 @@ msgstr ""
 " \"மூடு\" எனில் முனையம் மூடப்படும், மற்றும் \"மீண்டும்\" முனையம் மீண்டும் "
 "துவங்கும்."
 
-#: src/org.mate.terminal.gschema.xml.in:198
+#: src/org.nexaris.terminal.gschema.xml.in:198
 msgid "Whether to launch the command in the terminal as a login shell"
 msgstr "முனையத்தில் நுழையும் போது சில கட்டளைகளை துவக்க வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:199
+#: src/org.nexaris.terminal.gschema.xml.in:199
 msgid ""
 "If true, the command inside the terminal will be launched as a login shell. "
 "(argv[0] will have a hyphen in front of it.)"
@@ -676,11 +676,11 @@ msgstr ""
 "உண்மையெனில், முனைய்த்தில் உள்ள கட்டளை உள்நுழை செல்லில் துவங்கும் (argv[0] "
 "யில் சிறப்பு குறி இருக்கும்)"
 
-#: src/org.mate.terminal.gschema.xml.in:203
+#: src/org.nexaris.terminal.gschema.xml.in:203
 msgid "Whether to run a custom command instead of the shell"
 msgstr "செல் கட்டளைக்கு பதில் தனி கட்டளைகளை இயக்க வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:204
+#: src/org.nexaris.terminal.gschema.xml.in:204
 msgid ""
 "If true, the value of the custom_command setting will be used in place of "
 "running a shell."
@@ -688,11 +688,11 @@ msgstr ""
 "உண்மையெனில், செல்லில் இயக்குவதற்கு பதில் தனிப்பயன்_கட்டளையில் மதிப்பு "
 "பயன்படுத்தப்படும்"
 
-#: src/org.mate.terminal.gschema.xml.in:208
+#: src/org.nexaris.terminal.gschema.xml.in:208
 msgid "Whether to blink the cursor"
 msgstr "கர்சர் சிமிட்ட வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:209
+#: src/org.nexaris.terminal.gschema.xml.in:209
 msgid ""
 "The possible values are \"system\" to use the global cursor blinking "
 "settings, or \"on\" or \"off\" to set the mode explicitly."
@@ -700,11 +700,11 @@ msgstr ""
 "முழு நிலைக்காட்டி அமைவுகள் வாய்ப்புள்ள மதிப்புகள் \"system\", அல்லது \"on\" "
 "அல்லது \"off\" முறைமையை அமைக்கிறது."
 
-#: src/org.mate.terminal.gschema.xml.in:213
+#: src/org.nexaris.terminal.gschema.xml.in:213
 msgid "The cursor appearance"
 msgstr "நிலைக்காட்டி தோற்றம்"
 
-#: src/org.mate.terminal.gschema.xml.in:214
+#: src/org.nexaris.terminal.gschema.xml.in:214
 msgid ""
 "The possible values are \"block\" to use a block cursor, \"ibeam\" to use a "
 "vertical line cursor, or \"underline\" to use an underline cursor."
@@ -713,27 +713,27 @@ msgstr ""
 "பயன்படுத்த, \"ஐபீம்\" ஒரு செங்குத்தான கோடு நிலைக்காட்டியை பயன்படுத்த, "
 "\"கீழ்கோடு\" ஒரு கீழ்கோடு நிலைக்காட்டியை பயன்படுத்த,"
 
-#: src/org.mate.terminal.gschema.xml.in:218
+#: src/org.nexaris.terminal.gschema.xml.in:218
 msgid "Custom command to use instead of the shell"
 msgstr "செல் கட்டளைக்கு பதிலாக பயன்படுத்த வேண்டிய தனி கட்டளை"
 
-#: src/org.mate.terminal.gschema.xml.in:219
+#: src/org.nexaris.terminal.gschema.xml.in:219
 msgid "Run this command in place of the shell, if use_custom_command is true."
 msgstr "use_custom_command உண்மையெனில் இந்த கட்டளையை இயக்கவும்"
 
-#: src/org.mate.terminal.gschema.xml.in:223
+#: src/org.nexaris.terminal.gschema.xml.in:223
 msgid "Icon for terminal window"
 msgstr "முனைய சாளரத்தின் சின்னம்"
 
-#: src/org.mate.terminal.gschema.xml.in:224
+#: src/org.nexaris.terminal.gschema.xml.in:224
 msgid "Icon to use for tabs/windows containing this profile."
 msgstr "தத்தல்/சாளரம் இவற்றிற்கு பயன்படும் சின்னம்"
 
-#: src/org.mate.terminal.gschema.xml.in:228
+#: src/org.nexaris.terminal.gschema.xml.in:228
 msgid "Palette for terminal applications"
 msgstr "முனைய பயன்பாடுகளுக்கான வண்ணப்பெட்டி"
 
-#: src/org.mate.terminal.gschema.xml.in:229
+#: src/org.nexaris.terminal.gschema.xml.in:229
 msgid ""
 "Terminals have a 16-color palette that applications inside the terminal can "
 "use. This is that palette, in the form of a colon-separated list of color "
@@ -743,19 +743,19 @@ msgstr ""
 "பிரிக்கப்பட்ட நிறத்தின் பெயர்களை கொண்டது. வண்ணத்தின் பெயர் எண்ம குறியீட்டில்"
 " இருக்க வேண்டும் உம் \"#FF00FF\""
 
-#: src/org.mate.terminal.gschema.xml.in:233
+#: src/org.nexaris.terminal.gschema.xml.in:233
 msgid "Font"
 msgstr "எழுத்து வகை"
 
-#: src/org.mate.terminal.gschema.xml.in:234
+#: src/org.nexaris.terminal.gschema.xml.in:234
 msgid "An Pango font name. Examples are \"Sans 12\" or \"Monospace Bold 14\"."
 msgstr "பாங்கோ எழுத்துரு பெயர். உதாரணம் \"Sans 12\" அல்லது \"Monospace Bold 14\"."
 
-#: src/org.mate.terminal.gschema.xml.in:238
+#: src/org.nexaris.terminal.gschema.xml.in:238
 msgid "Background type"
 msgstr "பின்னணியின் வகை:"
 
-#: src/org.mate.terminal.gschema.xml.in:239
+#: src/org.nexaris.terminal.gschema.xml.in:239
 msgid ""
 "Type of terminal background. May be \"solid\" for a solid color, \"image\" "
 "for an image, or \"transparent\" for either real transparency if a "
@@ -765,19 +765,19 @@ msgstr ""
 "\"transparent\" கட்டுமான சாளர மேலாளர் நடப்பில் இருப்பின் உண்மையில் ஒளி "
 "புகும் தன்மைஅல்லது போலி ஒளி புகும் தன்மை"
 
-#: src/org.mate.terminal.gschema.xml.in:243
+#: src/org.nexaris.terminal.gschema.xml.in:243
 msgid "Background image"
 msgstr "பின்னணி வகை"
 
-#: src/org.mate.terminal.gschema.xml.in:244
+#: src/org.nexaris.terminal.gschema.xml.in:244
 msgid "Filename of a background image."
 msgstr "கோப்பு பெயர் பின்னணி வண்ணம்"
 
-#: src/org.mate.terminal.gschema.xml.in:248
+#: src/org.nexaris.terminal.gschema.xml.in:248
 msgid "Whether to scroll background image"
 msgstr "பின்னணி பிம்பங்களை உருள்பட்டியுடன் நகர்த்த வேண்டுமாை"
 
-#: src/org.mate.terminal.gschema.xml.in:249
+#: src/org.nexaris.terminal.gschema.xml.in:249
 msgid ""
 "If true, scroll the background image with the foreground text; if false, "
 "keep the image in a fixed position and scroll the text above it."
@@ -785,11 +785,11 @@ msgstr ""
 "உண்மையெனில், பின்னணி வண்ணத்தை உரையோடு நகர்த்து.பொய் எனில், பின்னணி பிம்பத்தை"
 " நிலையாக வைத்து உரையை மட்டும் நகர்த்து."
 
-#: src/org.mate.terminal.gschema.xml.in:253
+#: src/org.nexaris.terminal.gschema.xml.in:253
 msgid "How much to darken the background image"
 msgstr "பின்னணி வண்ணத்தை எந்த அளவுக்கு அதிகரிக்க வேண்டும்"
 
-#: src/org.mate.terminal.gschema.xml.in:254
+#: src/org.nexaris.terminal.gschema.xml.in:254
 msgid ""
 "A value between 0.0 and 1.0 indicating how much to darken the background "
 "image. 0.0 means no darkness, 1.0 means fully dark. In the current "
@@ -801,11 +801,11 @@ msgstr ""
 "இருக்கும். தற்போதைய செயலாக்கத்தில் இந்த இரண்டு வகை வண்ண வெளிப்பாடுகளை "
 "மட்டுமே பயன்படுத்த முடியும்"
 
-#: src/org.mate.terminal.gschema.xml.in:258
+#: src/org.nexaris.terminal.gschema.xml.in:258
 msgid "Effect of the Backspace key"
 msgstr "பேக்ஸ்பேஸ் விசை விளைவுகள்"
 
-#: src/org.mate.terminal.gschema.xml.in:259
+#: src/org.nexaris.terminal.gschema.xml.in:259
 msgid ""
 "Sets what code the backspace key generates. Possible values are \"ascii-"
 "del\" for the ASCII DEL character, \"control-h\" for Control-H (AKA the "
@@ -818,11 +818,11 @@ msgstr ""
 "\"escape-sequence\" தவிர்தல் வரிக்குஅல்லது நீக்கு. \"ascii-del\" பொதுவாக "
 "பயன்படும் எழுத்து"
 
-#: src/org.mate.terminal.gschema.xml.in:263
+#: src/org.nexaris.terminal.gschema.xml.in:263
 msgid "Effect of the Delete key"
 msgstr "டெலீட் விசை விளைவுகள்"
 
-#: src/org.mate.terminal.gschema.xml.in:264
+#: src/org.nexaris.terminal.gschema.xml.in:264
 msgid ""
 "Sets what code the delete key generates. Possible values are \"ascii-del\" "
 "for the ASCII DEL character, \"control-h\" for Control-H (AKA the ASCII BS "
@@ -835,11 +835,11 @@ msgstr ""
 "sequence\" தவிர்தல் வரிக்குஅல்லது நீக்கு. \"ascii-del\" பொதுவாக பயன்படும் "
 "எழுத்து"
 
-#: src/org.mate.terminal.gschema.xml.in:268
+#: src/org.nexaris.terminal.gschema.xml.in:268
 msgid "Whether to use the colors from the theme for the terminal widget"
 msgstr "முனைய சிறுசாளரத்தில் உள்ள நிரலை பயன்படுத்த வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:269
+#: src/org.nexaris.terminal.gschema.xml.in:269
 msgid ""
 "If true, the theme color scheme used for text entry boxes will be used for "
 "the terminal, instead of colors provided by the user."
@@ -847,11 +847,11 @@ msgstr ""
 "உண்மையெனில் , பயனீட்டாளர் கொடுத்துள்ள நிறத்திற்கு பதில், உரை உள்ளிட பயன்பட்ட"
 " கருப்பொருளே பயன்படுத்தப்படும்"
 
-#: src/org.mate.terminal.gschema.xml.in:273
+#: src/org.nexaris.terminal.gschema.xml.in:273
 msgid "Whether to use the system font"
 msgstr "கணினி எழுத்துருக்களை பயன்படுத்த வேண்டுமா"
 
-#: src/org.mate.terminal.gschema.xml.in:274
+#: src/org.nexaris.terminal.gschema.xml.in:274
 msgid ""
 "If true, the terminal will use the desktop-global standard font if it's "
 "monospace (and the most similar font it can come up with otherwise)."
@@ -859,11 +859,11 @@ msgstr ""
 "உண்மையெனில் மேல் மேசையின் பொது தகுதர எழுத்துருவை பயன்படுத்தும்(அல்லது அதற்கு"
 " ஒப்பான எழுத்துருவை பயன்படுத்தும்)"
 
-#: src/org.mate.terminal.gschema.xml.in:278
+#: src/org.nexaris.terminal.gschema.xml.in:278
 msgid "Highlight S/Key challenges"
 msgstr "S/Key சவால்களை முன்னிலைப்படுத்து"
 
-#: src/org.mate.terminal.gschema.xml.in:279
+#: src/org.nexaris.terminal.gschema.xml.in:279
 msgid ""
 "Popup a dialog when an S/Key challenge response query is detected and "
 "clicked on. Typing a password into the dialog will send it to the terminal."
@@ -872,21 +872,21 @@ msgstr ""
 "பெட்டி தோன்றும். இந்த உரைடல்  கடவுச்சொல்லை தட்டச்சு செய்தால் உரையாடல் "
 "முனையத்திற்கு அனுப்பப்படும்."
 
-#: src/org.mate.terminal.gschema.xml.in:283
+#: src/org.nexaris.terminal.gschema.xml.in:283
 msgid "Highlight URLs under mouse pointer"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:284
+#: src/org.nexaris.terminal.gschema.xml.in:284
 msgid ""
 "If true, URLs under mouse pointer are highlighted and can be opened by mouse"
 " click together with control key or used in context menu."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:290
+#: src/org.nexaris.terminal.gschema.xml.in:290
 msgid "Keyboard shortcut to open a new tab"
 msgstr "புதிய கீற்று பை திறக்க பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:291
+#: src/org.nexaris.terminal.gschema.xml.in:291
 msgid ""
 "Keyboard shortcut key for opening a new tab. Expressed as a string in the "
 "same format used for GTK+ resource files. If you set the option to the "
@@ -897,11 +897,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:295
+#: src/org.nexaris.terminal.gschema.xml.in:295
 msgid "Keyboard shortcut to open a new window"
 msgstr "புதிய சாளரத்தை திறக்க பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:296
+#: src/org.nexaris.terminal.gschema.xml.in:296
 msgid ""
 "Keyboard shortcut key for opening a new window. Expressed as a string in the"
 " same format used for GTK+ resource files. If you set the option to the "
@@ -912,11 +912,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:300
+#: src/org.nexaris.terminal.gschema.xml.in:300
 msgid "Keyboard shortcut to create a new profile"
 msgstr "புதிய விவரங்களை உருவாக்க பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:301
+#: src/org.nexaris.terminal.gschema.xml.in:301
 msgid ""
 "Keyboard shortcut key for bringing up the dialog for profile creation. "
 "Expressed as a string in the same format used for GTK+ resource files. If "
@@ -928,13 +928,13 @@ msgstr ""
 "பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" என்ற தேர்வை நீங்கள் பயன்படுத்தி "
 "இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:305
+#: src/org.nexaris.terminal.gschema.xml.in:305
 msgid "Keyboard shortcut to save the current tab contents to file"
 msgstr ""
 "நடப்பு கீற்றின் உள்ளடக்கத்தை கோப்புக்கு எழுத பயன்படும் விசைப்பலகை குறுக்கு "
 "விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:306
+#: src/org.nexaris.terminal.gschema.xml.in:306
 msgid ""
 "Keyboard shortcut key to save the current tab contents to a file. Expressed "
 "as a string in the same format used for GTK+ resource files. If you set the "
@@ -946,11 +946,11 @@ msgstr ""
 "சிறப்பு சரங்களை \"செயலிழக்கச்செய்\" என்ற தேர்வை நீங்கள் பயன்படுத்தி "
 "இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:310
+#: src/org.nexaris.terminal.gschema.xml.in:310
 msgid "Keyboard shortcut to close a tab"
 msgstr "டாபை மூட பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:311
+#: src/org.nexaris.terminal.gschema.xml.in:311
 msgid ""
 "Keyboard shortcut key for closing a tab. Expressed as a string in the same "
 "format used for GTK+ resource files. If you set the option to the special "
@@ -961,11 +961,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:315
+#: src/org.nexaris.terminal.gschema.xml.in:315
 msgid "Keyboard shortcut to close a window"
 msgstr "சாளரத்தை மூட பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:316
+#: src/org.nexaris.terminal.gschema.xml.in:316
 msgid ""
 "Keyboard shortcut key for closing a window. Expressed as a string in the "
 "same format used for GTK+ resource files. If you set the option to the "
@@ -976,11 +976,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:320
+#: src/org.nexaris.terminal.gschema.xml.in:320
 msgid "Keyboard shortcut to copy text"
 msgstr "உரையை நகலெடுக்க பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:321
+#: src/org.nexaris.terminal.gschema.xml.in:321
 msgid ""
 "Keyboard shortcut key for copying selected text to the clipboard. Expressed "
 "as a string in the same format used for GTK+ resource files. If you set the "
@@ -992,11 +992,11 @@ msgstr ""
 "\"மறை\" என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் "
 "செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:325
+#: src/org.nexaris.terminal.gschema.xml.in:325
 msgid "Keyboard shortcut to paste text"
 msgstr "உரையை ஒட்ட பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:326
+#: src/org.nexaris.terminal.gschema.xml.in:326
 msgid ""
 "Keyboard shortcut key for pasting the contents of the clipboard in the "
 "terminal. Expressed as a string in the same format used for GTK+ resource "
@@ -1004,11 +1004,11 @@ msgid ""
 "will be no keyboard shortcut for this action."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:330
+#: src/org.nexaris.terminal.gschema.xml.in:330
 msgid "Keyboard shortcut to select all text"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:331
+#: src/org.nexaris.terminal.gschema.xml.in:331
 msgid ""
 "Keyboard shortcut key for selecting all the text in the terminal. Expressed "
 "as a string in the same format used for GTK+ resource files. If you set the "
@@ -1016,11 +1016,11 @@ msgid ""
 "shortcut for this action."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:335
+#: src/org.nexaris.terminal.gschema.xml.in:335
 msgid "Keyboard shortcut to show the find dialog"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:336
+#: src/org.nexaris.terminal.gschema.xml.in:336
 msgid ""
 "Keyboard shortcut key for showing the find dialog. Expressed as a string in "
 "the same format used for GTK+ resource files. If you set the option to the "
@@ -1028,11 +1028,11 @@ msgid ""
 "this action."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:340
+#: src/org.nexaris.terminal.gschema.xml.in:340
 msgid "Keyboard shortcut to find the next occurrence of the search term"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:341
+#: src/org.nexaris.terminal.gschema.xml.in:341
 msgid ""
 "Keyboard shortcut key for finding the next occurrence of the search term in "
 "the terminal. Expressed as a string in the same format used for GTK+ "
@@ -1040,11 +1040,11 @@ msgid ""
 "then there will be no keyboard shortcut for this action."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:345
+#: src/org.nexaris.terminal.gschema.xml.in:345
 msgid "Keyboard shortcut to find the previous occurrence of the search term"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:346
+#: src/org.nexaris.terminal.gschema.xml.in:346
 msgid ""
 "Keyboard shortcut key for finding the previous occurrence of the search term"
 " in the terminal. Expressed as a string in the same format used for GTK+ "
@@ -1052,11 +1052,11 @@ msgid ""
 "then there will be no keyboard shortcut for this action."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:350
+#: src/org.nexaris.terminal.gschema.xml.in:350
 msgid "Keyboard shortcut to toggle full screen mode"
 msgstr "முழு திரை காட்சிக்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:351
+#: src/org.nexaris.terminal.gschema.xml.in:351
 msgid ""
 "Keyboard shortcut key for toggling full screen mode. Expressed as a string "
 "in the same format used for GTK+ resource files. If you set the option to "
@@ -1067,11 +1067,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:355
+#: src/org.nexaris.terminal.gschema.xml.in:355
 msgid "Keyboard shortcut to toggle the visibility of the menubar"
 msgstr "மெனுபார் காட்சிக்கு குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:356
+#: src/org.nexaris.terminal.gschema.xml.in:356
 msgid ""
 "Keyboard shortcut key to toggle the visibility of the menubar. Expressed as "
 "a string in the same format used for GTK+ resource files. If you set the "
@@ -1083,11 +1083,11 @@ msgstr ""
 "\"மறை\" என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் "
 "செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:360
+#: src/org.nexaris.terminal.gschema.xml.in:360
 msgid "Keyboard shortcut to set the terminal title"
 msgstr "முனையத்தின் தலைப்பை அமைக்க உதவும் விசைப்பலகை குறுக்குவிசைகள்"
 
-#: src/org.mate.terminal.gschema.xml.in:361
+#: src/org.nexaris.terminal.gschema.xml.in:361
 msgid ""
 "Keyboard shortcut key to set the terminal title. Expressed as a string in "
 "the same format used for GTK+ resource files. If you set the option to the "
@@ -1099,11 +1099,11 @@ msgstr ""
 "\"மறை\" என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் "
 "செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:365
+#: src/org.nexaris.terminal.gschema.xml.in:365
 msgid "Keyboard shortcut to reset the terminal"
 msgstr "முனையத்தை மீட்டமைக்க பயன்படும் விசைப்பலகை குறுக்கு விசைகள்"
 
-#: src/org.mate.terminal.gschema.xml.in:366
+#: src/org.nexaris.terminal.gschema.xml.in:366
 msgid ""
 "Keyboard shortcut key to reset the terminal. Expressed as a string in the "
 "same format used for GTK+ resource files. If you set the option to the "
@@ -1115,12 +1115,12 @@ msgstr ""
 "\"மறை\" என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் "
 "செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:370
+#: src/org.nexaris.terminal.gschema.xml.in:370
 msgid "Keyboard shortcut to reset and clear the terminal"
 msgstr ""
 "முனையத்தை மீட்டமைக்க தூய்மைப்படுத்த பயன்படும் விசைப்பலகை குறுக்கு விசைகள்"
 
-#: src/org.mate.terminal.gschema.xml.in:371
+#: src/org.nexaris.terminal.gschema.xml.in:371
 msgid ""
 "Keyboard shortcut key to reset and clear the terminal. Expressed as a string"
 " in the same format used for GTK+ resource files. If you set the option to "
@@ -1131,11 +1131,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:375
+#: src/org.nexaris.terminal.gschema.xml.in:375
 msgid "Keyboard shortcut to switch to the previous tab"
 msgstr "முந்தைய கீற்றுக்கு  நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:376
+#: src/org.nexaris.terminal.gschema.xml.in:376
 msgid ""
 "Keyboard shortcut key to switch to the previous tab. Expressed as a string "
 "in the same format used for GTK+ resource files. If you set the option to "
@@ -1147,11 +1147,11 @@ msgstr ""
 "\"மறை\" என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் "
 "செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:380
+#: src/org.nexaris.terminal.gschema.xml.in:380
 msgid "Keyboard shortcut to switch to the next tab"
 msgstr "அடுத்த கீற்றுக்கு  நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:381
+#: src/org.nexaris.terminal.gschema.xml.in:381
 msgid ""
 "Keyboard shortcut key to switch to the next tab. Expressed as a string in "
 "the same format used for GTK+ resource files. If you set the option to the "
@@ -1163,11 +1163,11 @@ msgstr ""
 "\"மறை\" என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் "
 "செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:385
+#: src/org.nexaris.terminal.gschema.xml.in:385
 msgid "Keyboard shortcut to switch to the previous profile"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:386
+#: src/org.nexaris.terminal.gschema.xml.in:386
 msgid ""
 "Keyboard shortcut key to switch to the previous profile. Expressed as a "
 "string in the same format used for GTK+ resource files. If you set the "
@@ -1175,11 +1175,11 @@ msgid ""
 "shortcut for this action."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:390
+#: src/org.nexaris.terminal.gschema.xml.in:390
 msgid "Keyboard shortcut to switch to the next profile"
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:391
+#: src/org.nexaris.terminal.gschema.xml.in:391
 msgid ""
 "Keyboard shortcut key to switch to the next profile. Expressed as a string "
 "in the same format used for GTK+ resource files. If you set the option to "
@@ -1187,11 +1187,11 @@ msgid ""
 " this action."
 msgstr ""
 
-#: src/org.mate.terminal.gschema.xml.in:395
+#: src/org.nexaris.terminal.gschema.xml.in:395
 msgid "Accelerator to move the current tab to the left."
 msgstr "நடப்பு கீற்றை இடப்பக்கம் நகர்த்தும் மாற்றி."
 
-#: src/org.mate.terminal.gschema.xml.in:396
+#: src/org.nexaris.terminal.gschema.xml.in:396
 msgid ""
 "Accelerator key to move the current tab to the left. Expressed as a string "
 "in the same format used for GTK+ resource files. If you set the option to "
@@ -1203,11 +1203,11 @@ msgstr ""
 "பயன்படுத்தப்படும். சிறப்பு சரங்களை \"இயலுமை நீக்கு\" என்ற தேர்வை நீங்கள் "
 "பயன்படுத்தி இருந்தால் விசை பிணைப்பு செயல்படாது."
 
-#: src/org.mate.terminal.gschema.xml.in:400
+#: src/org.nexaris.terminal.gschema.xml.in:400
 msgid "Accelerator to move the current tab to the right."
 msgstr "நடப்பு கீற்றை வலப்பக்கம் நகர்த்தும் மாற்றி."
 
-#: src/org.mate.terminal.gschema.xml.in:401
+#: src/org.nexaris.terminal.gschema.xml.in:401
 msgid ""
 "Accelerator key to move the current tab to the right. Expressed as a string "
 "in the same format used for GTK+ resource files. If you set the option to "
@@ -1219,11 +1219,11 @@ msgstr ""
 "பயன்படுத்தப்படும். சிறப்பு சரங்களை \"இயலுமை நீக்கு\" என்ற தேர்வை நீங்கள் "
 "பயன்படுத்தி இருந்தால் விசை பிணைப்பு செயல்படாது."
 
-#: src/org.mate.terminal.gschema.xml.in:405
+#: src/org.nexaris.terminal.gschema.xml.in:405
 msgid "Accelerator to detach current tab."
 msgstr "நடப்பு கீற்றை நீக்கும் மாற்றி"
 
-#: src/org.mate.terminal.gschema.xml.in:406
+#: src/org.nexaris.terminal.gschema.xml.in:406
 msgid ""
 "Accelerator key to detach current tab. Expressed as a string in the same "
 "format used for GTK+ resource files. If you set the option to the special "
@@ -1234,11 +1234,11 @@ msgstr ""
 "\"இயலுமை நீக்கு\" என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் விசை பிணைப்பு "
 "செயல்படாது."
 
-#: src/org.mate.terminal.gschema.xml.in:410
+#: src/org.nexaris.terminal.gschema.xml.in:410
 msgid "Keyboard shortcut to switch to tab 1"
 msgstr "கீற்று 1 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:411
+#: src/org.nexaris.terminal.gschema.xml.in:411
 msgid ""
 "Keyboard shortcut key for switch to tab 1. Expressed as a string in the same"
 " format used for GTK+ resource files. If you set the option to the special "
@@ -1249,11 +1249,11 @@ msgstr ""
 " பயன்படுத்தப்பட்ட  ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\""
 " என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படா"
 
-#: src/org.mate.terminal.gschema.xml.in:415
+#: src/org.nexaris.terminal.gschema.xml.in:415
 msgid "Keyboard shortcut to switch to tab 2"
 msgstr "கீற்று 2 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:416
+#: src/org.nexaris.terminal.gschema.xml.in:416
 msgid ""
 "Keyboard shortcut key for switch to tab 2. Expressed as a string in the same"
 " format used for GTK+ resource files. If you set the option to the special "
@@ -1264,11 +1264,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:420
+#: src/org.nexaris.terminal.gschema.xml.in:420
 msgid "Keyboard shortcut to switch to tab 3"
 msgstr "கீற்று 3 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:421
+#: src/org.nexaris.terminal.gschema.xml.in:421
 msgid ""
 "Keyboard shortcut key for switch to tab 3. Expressed as a string in the same"
 " format used for GTK+ resource files. If you set the option to the special "
@@ -1279,11 +1279,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:425
+#: src/org.nexaris.terminal.gschema.xml.in:425
 msgid "Keyboard shortcut to switch to tab 4"
 msgstr "கீற்று 4 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:426
+#: src/org.nexaris.terminal.gschema.xml.in:426
 msgid ""
 "Keyboard shortcut key for switch to tab 4. Expressed as a string in the same"
 " format used for GTK+ resource files. If you set the option to the special "
@@ -1294,11 +1294,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:430
+#: src/org.nexaris.terminal.gschema.xml.in:430
 msgid "Keyboard shortcut to switch to tab 5"
 msgstr "கீற்று 5 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:431
+#: src/org.nexaris.terminal.gschema.xml.in:431
 msgid ""
 "Keyboard shortcut key for switch to tab 5. Expressed as a string in the same"
 " format used for GTK+ resource files. If you set the option to the special "
@@ -1309,11 +1309,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:435
+#: src/org.nexaris.terminal.gschema.xml.in:435
 msgid "Keyboard shortcut to switch to tab 6"
 msgstr "கீற்று 6 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:436
+#: src/org.nexaris.terminal.gschema.xml.in:436
 msgid ""
 "Keyboard shortcut key for switch to tab 6. Expressed as a string in the same"
 " format used for GTK+ resource files. If you set the option to the special "
@@ -1324,11 +1324,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:440
+#: src/org.nexaris.terminal.gschema.xml.in:440
 msgid "Keyboard shortcut to switch to tab 7"
 msgstr "கீற்று 7 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:441
+#: src/org.nexaris.terminal.gschema.xml.in:441
 msgid ""
 "Keyboard shortcut key for switch to tab 7. Expressed as a string in the same"
 " format used for GTK+ resource files. If you set the option to the special "
@@ -1339,11 +1339,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:445
+#: src/org.nexaris.terminal.gschema.xml.in:445
 msgid "Keyboard shortcut to switch to tab 8"
 msgstr "கீற்று 8 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:446
+#: src/org.nexaris.terminal.gschema.xml.in:446
 msgid ""
 "Keyboard shortcut key for switch to tab 8. Expressed as a string in the same"
 " format used for GTK+ resource files. If you set the option to the special "
@@ -1354,11 +1354,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:450
+#: src/org.nexaris.terminal.gschema.xml.in:450
 msgid "Keyboard shortcut to switch to tab 9"
 msgstr "கீற்று 9 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:451
+#: src/org.nexaris.terminal.gschema.xml.in:451
 msgid ""
 "Keyboard shortcut key for switch to tab 9. Expressed as a string in the same"
 " format used for GTK+ resource files. If you set the option to the special "
@@ -1369,11 +1369,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:455
+#: src/org.nexaris.terminal.gschema.xml.in:455
 msgid "Keyboard shortcut to switch to tab 10"
 msgstr "கீற்று 10 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:456
+#: src/org.nexaris.terminal.gschema.xml.in:456
 msgid ""
 "Keyboard shortcut key for switch to tab 10. Expressed as a string in the "
 "same format used for GTK+ resource files. If you set the option to the "
@@ -1385,11 +1385,11 @@ msgstr ""
 "\"மறை\" என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் "
 "செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:460
+#: src/org.nexaris.terminal.gschema.xml.in:460
 msgid "Keyboard shortcut to switch to tab 11"
 msgstr "கீற்று 11 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:461
+#: src/org.nexaris.terminal.gschema.xml.in:461
 msgid ""
 "Keyboard shortcut key for switch to tab 11. Expressed as a string in the "
 "same format used for GTK+ resource files. If you set the option to the "
@@ -1401,11 +1401,11 @@ msgstr ""
 "\"மறை\" என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் "
 "செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:465
+#: src/org.nexaris.terminal.gschema.xml.in:465
 msgid "Keyboard shortcut to switch to tab 12"
 msgstr "கீற்று 12 க்கு நகர குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:466
+#: src/org.nexaris.terminal.gschema.xml.in:466
 msgid ""
 "Keyboard shortcut key for switch to tab 12. Expressed as a string in the "
 "same format used for GTK+ resource files. If you set the option to the "
@@ -1416,11 +1416,11 @@ msgstr ""
 " பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:470
+#: src/org.nexaris.terminal.gschema.xml.in:470
 msgid "Keyboard shortcut to launch help"
 msgstr "உதவியை துவக்க பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:471
+#: src/org.nexaris.terminal.gschema.xml.in:471
 msgid ""
 "Keyboard shortcut key for launching help. Expressed as a string in the same "
 "format used for GTK+ resource files. If you set the option to the special "
@@ -1431,11 +1431,11 @@ msgstr ""
 "ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" என்ற தேர்வை "
 "நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:475
+#: src/org.nexaris.terminal.gschema.xml.in:475
 msgid "Keyboard shortcut to make font larger"
 msgstr "எழுத்துருவை பெரிதாக்க பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:476
+#: src/org.nexaris.terminal.gschema.xml.in:476
 msgid ""
 "Keyboard shortcut key for making font larger. Expressed as a string in the "
 "same format used for GTK+ resource files. If you set the option to the "
@@ -1446,11 +1446,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:480
+#: src/org.nexaris.terminal.gschema.xml.in:480
 msgid "Keyboard shortcut to make font smaller"
 msgstr "எழுத்துரு அளவை சிறிதாக்க பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:481
+#: src/org.nexaris.terminal.gschema.xml.in:481
 msgid ""
 "Keyboard shortcut key for making font smaller. Expressed as a string in the "
 "same format used for GTK+ resource files. If you set the option to the "
@@ -1461,11 +1461,11 @@ msgstr ""
 "பயன்படுத்தப்பட்ட ஒழுங்கில் சரம் பயன்படுத்தப்படும். சிறப்பு சரங்களை \"மறை\" "
 "என்ற தேர்வை நீங்கள் பயன்படுத்தி இருந்தால் குறுக்கு விசைகள் செயல்படாது"
 
-#: src/org.mate.terminal.gschema.xml.in:485
+#: src/org.nexaris.terminal.gschema.xml.in:485
 msgid "Keyboard shortcut to make font normal-size"
 msgstr "எழுத்துரு அளவை இயல்பாக பயன்படும் விசைப்பலகை குறுக்கு விசை"
 
-#: src/org.mate.terminal.gschema.xml.in:486
+#: src/org.nexaris.terminal.gschema.xml.in:486
 msgid ""
 "Keyboard shortcut key for making font the normal size. Expressed as a string"
 " in the same format used for GTK+ resource files. If you set the option to "
@@ -2259,7 +2259,7 @@ msgstr "தற்போதைய மொழி"
 #: src/terminal-options.c:177
 #, c-format
 msgid ""
-"Option \"%s\" is no longer supported in this version of mate-terminal; you "
+"Option \"%s\" is no longer supported in this version of nexaris-terminal; you "
 "might want to create a profile with the desired setting, and use the new '--"
 "profile' option\n"
 msgstr ""
@@ -2412,11 +2412,11 @@ msgid "ZOOM"
 msgstr "ZOOM"
 
 #: src/terminal-options.c:1364 src/terminal-options.c:1367
-msgid "MATE Terminal Emulator"
+msgid "Nexaris Terminal Emulator"
 msgstr "க்னோம் முனைய போன்றி"
 
 #: src/terminal-options.c:1368
-msgid "Show MATE Terminal options"
+msgid "Show Nexaris Terminal options"
 msgstr "க்னோம் முனைய தேர்வுகளை காட்டுக"
 
 #: src/terminal-options.c:1378
@@ -2504,7 +2504,7 @@ msgstr "“%s” முகவரியை திறக்க முடியவ�
 
 #: src/terminal-util.c:326
 msgid ""
-"MATE Terminal is free software; you can redistribute it and/or modify it "
+"Nexaris Terminal is free software; you can redistribute it and/or modify it "
 "under the terms of the GNU General Public License as published by the Free "
 "Software Foundation; either version 3 of the License, or (at your option) "
 "any later version."
@@ -2516,7 +2516,7 @@ msgstr ""
 
 #: src/terminal-util.c:330
 msgid ""
-"MATE Terminal is distributed in the hope that it will be useful, but WITHOUT"
+"Nexaris Terminal is distributed in the hope that it will be useful, but WITHOUT"
 " ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or "
 "FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for "
 "more details."
@@ -2529,7 +2529,7 @@ msgstr ""
 #: src/terminal-util.c:334
 msgid ""
 "You should have received a copy of the GNU General Public License along with"
-" MATE Terminal; if not, write to the Free Software Foundation, Inc., 51 "
+" Nexaris Terminal; if not, write to the Free Software Foundation, Inc., 51 "
 "Franklin St, Fifth Floor, Boston, MA  02110-1301 USA"
 msgstr ""
 " இத்துடன் ஜிஎன்யு பொது அனுமதிக்கான விதிகளின் பிரதி உங்களுக்கு "
@@ -2812,12 +2812,12 @@ msgstr "பங்களித்தவர்கள்:"
 #: src/terminal-window.c:4527
 #, c-format
 msgid ""
-"MATE Terminal is a terminal emulator for the MATE Desktop Environment.\n"
+"Nexaris Terminal is a terminal emulator for the Nexaris Desktop Environment.\n"
 "Powered by Virtual TErminal %d.%d.%d"
 msgstr ""
 
 #: src/terminal-window.c:4533
-msgid "About MATE Terminal"
+msgid "About Nexaris Terminal"
 msgstr ""
 
 #: src/terminal-window.c:4534
@@ -2827,7 +2827,7 @@ msgid ""
 "Copyright © 2006 Guilherme de S. Pastore\n"
 "Copyright © 2007–2010 Christian Persch\n"
 "Copyright © 2011 Perberos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 
 #: src/terminal-window.c:4546

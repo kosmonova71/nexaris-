@@ -6,13 +6,13 @@
   <!ENTITY manrevision "1.1">
   <!ENTITY date "July 2015">
   <!ENTITY app "Invest">
-  <!ENTITY panel-help SYSTEM "/usr/share/mate/help/mate-user-guide/C/gospanel.xml">
+  <!ENTITY panel-help SYSTEM "/usr/share/nexaris-/help/nexaris--user-guide/C/gospanel.xml">
 ]>
 
 <!-- 
       (Do not remove this comment block.)
-  Maintained by the MATE Documentation Project
-  http://wiki.mate-desktop.org/dev-doc:doc-team-guide
+  Maintained by the nexaris- Documentation Project
+  http://wiki.nexaris--desktop.org/dev-doc:doc-team-guide
   Template version: 2.0 beta
   Template last modified Apr 11, 2002
 -->
@@ -27,7 +27,7 @@
 
     <copyright>
       <year>2015</year>
-      <holder>MATE Documentation Project</holder>
+      <holder>nexaris- Documentation Project</holder>
     </copyright>
     <copyright>
       <year>2004</year>
@@ -53,7 +53,7 @@
    -->
 
     <publisher role="maintainer"> 
-      <publishername> MATE Documentation Project </publishername> 
+      <publishername> nexaris- Documentation Project </publishername> 
     </publisher> 
     <publisher>
       <publishername> GNOME Documentation Project </publishername>
@@ -67,7 +67,7 @@
   <authorgroup> 
     <author>
       <firstname></firstname>
-      <surname>MATE Documentation Team</surname>
+      <surname>nexaris- Documentation Team</surname>
     </author>
     <author>
       <firstname></firstname>
@@ -104,8 +104,8 @@
 	<revnumber>&app; V&manrevision;</revnumber>
 	<date>&date;</date>
 	   <revdescription>
-	      <para role="author">MATE Documentation Team</para>
-	      <para role="publisher">MATE Documentation Project</para>
+	      <para role="author">nexaris- Documentation Team</para>
+	      <para role="publisher">nexaris- Documentation Project</para>
 	   </revdescription>
       </revision> 
     </revhistory> 
@@ -117,7 +117,7 @@
       <title>Feedback</title>
       <para>
 
-        To report a bug or make a suggestion regarding the &app; application or this manual, follow the directions in the <ulink url="help:mate-user-guide/feedback" type="help">MATE Feedback Page</ulink>.
+        To report a bug or make a suggestion regarding the &app; application or this manual, follow the directions in the <ulink url="help:nexaris--user-guide/feedback" type="help">nexaris- Feedback Page</ulink>.
       </para>
 
 <!-- Translators may also add here feedback address for translations -->
@@ -144,7 +144,7 @@
     <title>Introduction</title>
 
     <para>
-      The <application>&app;</application> MATE panel applet downloads current quotes for stocks, stock indices, currencies and precious metals. Quotes are downloaded from <ulink url="http://finance.yahoo.com">Yahoo! Finance</ulink> and are displayed directly in the panel with automatic cycling through multiple stocks.
+      The <application>&app;</application> nexaris- panel applet downloads current quotes for stocks, stock indices, currencies and precious metals. Quotes are downloaded from <ulink url="http://finance.yahoo.com">Yahoo! Finance</ulink> and are displayed directly in the panel with automatic cycling through multiple stocks.
     </para>
     <para>
       <application>&app;</application> provides the following features:
@@ -196,15 +196,15 @@
 <!-- ============= To Start Invest ============================ -->
     <sect2 id="invest-applet-to-add">
       <title>Add &app; to a Panel</title>
-      <para>To add <application>&app;</application> to a MATE panel, right-click on the panel, then choose <guilabel>Add to Panel</guilabel>. Select <application>&app;</application> in the <guilabel>Add to Panel</guilabel> dialog, then click <guilabel>OK</guilabel>. Click <guilabel>Close</guilabel> when finished.</para>
+      <para>To add <application>&app;</application> to a nexaris- panel, right-click on the panel, then choose <guilabel>Add to Panel</guilabel>. Select <application>&app;</application> in the <guilabel>Add to Panel</guilabel> dialog, then click <guilabel>OK</guilabel>. Click <guilabel>Close</guilabel> when finished.</para>
     </sect2>
     <sect2 id="invest-applet-to-remove">
       <title>Remove &app; From a Panel</title>
-      <para>To remove <application>&app;</application> from a MATE panel, right-click on the icon, then choose <guilabel>Remove From Panel</guilabel>. </para>
+      <para>To remove <application>&app;</application> from a nexaris- panel, right-click on the icon, then choose <guilabel>Remove From Panel</guilabel>. </para>
     </sect2>
     <sect2 id="additional-applet-help">
       <title>More Information</title>
-      <para>More information about the MATE panel can be found in the <ulink url="help:mate-user-guide/panels" type="help">MATE Panel documentation</ulink>.</para>
+      <para>More information about the nexaris- panel can be found in the <ulink url="help:nexaris--user-guide/panels" type="help">nexaris- Panel documentation</ulink>.</para>
     </sect2>
   </sect1>
 

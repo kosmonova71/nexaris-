@@ -1,16 +1,16 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR nexaris- Desktop Environment team
 # This file is distributed under the same license as the caja-dropbox package.
 # Priit Jõerüüt <jrtkbfdr@users.noreply.translate.fedoraproject.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: caja-dropbox 1.28.0\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"Report-Msgid-Bugs-To: https://nexaris--desktop.org\n"
 "POT-Creation-Date: 2021-03-05 20:22+0100\n"
 "PO-Revision-Date: 2026-06-13 18:10+0000\n"
 "Last-Translator: Priit Jõerüüt "
 "<jrtkbfdr@users.noreply.translate.fedoraproject.org>\n"
-"Language-Team: Estonian <https://translate.fedoraproject.org/projects/mate-"
+"Language-Team: Estonian <https://translate.fedoraproject.org/projects/nexaris--"
 "desktop/caja-dropbox/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
@@ -38,7 +38,7 @@ msgid ""
 "Note: python-gpg (python-gpgme for Ubuntu 16.10 and lower) is not installed, "
 "we will not be able to verify binary signatures."
 msgstr ""
-"Märkus: kuna python-gpg (python-gpgme Ubuntu 16.10 ja varasemate versioonide "
+"Märkus: kuna python-gpg (python-gpgme Ubuntu 16.10 ja varasenexaris- versioonide "
 "puhul) pole paigaldatud, ei ole meil võimalik kontrollida binaarfailide "
 "allkirju."
 
@@ -89,8 +89,8 @@ msgid "Caja Dropbox"
 msgstr "Caja Dropbox"
 
 #: data/caja-dropbox.desktop.in:4
-msgid "File Synchronizer For Mate"
-msgstr "Failide sünkroonija Mate jaoks"
+msgid "File Synchronizer For nexaris-"
+msgstr "Failide sünkroonija nexaris- jaoks"
 
 #: data/caja-dropbox.desktop.in:5
 msgid "Installs and launches proprietary Dropbox cloud software"

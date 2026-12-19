@@ -31,10 +31,10 @@ libstatus_notifier = static_library('status-notifier',
   'sn-item-v0.c',
   'sn-item-v0.h',
   status_notifier_codegen,
-  include_directories: [include_directories('.'), include_directories('..'), libmate_panel_applet_inc],
+  include_directories: [include_directories('.'), include_directories('..'), libnexaris_panel_applet_inc],
   dependencies: notification_area_deps + [m_dep],
   c_args: [
-    '-DMATELOCALEDIR="@0@"'.format(mate_panel_localedir),
+    '-DNEXARISLOCALEDIR="@0@"'.format(nexaris_panel_localedir),
     '-DG_LOG_DOMAIN="notification-area-applet"',
   ] + disable_deprecated_flags,
 )

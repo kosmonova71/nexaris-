@@ -1,7 +1,7 @@
 i18n = import('i18n')
 
 # Session scripts and UI data (pkgdatadir)
-install_data('mate-wm', install_dir: bindir)
+install_data('nexaris-wm', install_dir: bindir, rename: 'nexaris-wm')
 
 install_data(
     [
@@ -17,8 +17,8 @@ i18n.merge_file(
     type: 'desktop',
     po_dir: '../po',
     install_dir: join_paths(datadir, 'xsessions'),
-    input: 'mate.desktop.in',
-    output: 'mate.desktop',
+    input: 'nexaris.desktop.in',
+    output: 'nexaris.desktop',
 )
 
 # Application desktop files
@@ -26,16 +26,16 @@ i18n.merge_file(
     type: 'desktop',
     po_dir: '../po',
     install_dir: join_paths(datadir, 'applications'),
-    input: 'mate-session-properties.desktop.in',
-    output: 'mate-session-properties.desktop',
+    input: 'nexaris-session-properties.desktop.in',
+    output: 'nexaris-session-properties.desktop',
 )
 
 i18n.merge_file(
     type: 'desktop',
     po_dir: '../po',
     install_dir: join_paths(datadir, 'applications'),
-    input: 'mate-wm.desktop.in',
-    output: 'mate-wm.desktop',
+    input: 'nexaris-wm.desktop.in',
+    output: 'nexaris-wm.desktop',
 )
 
 # GSettings schema
@@ -45,8 +45,8 @@ gschema_conf.set('DEFAULT_WM', get_option('default-wm'))
 gschema_conf.set('DEFAULT_COMPOSITOR', get_option('default-compositor'))
 
 gschema = configure_file(
-    input: 'org.mate.session.gschema.xml.in',
-    output: 'org.mate.session.gschema.xml',
+    input: 'org.nexaris.session.gschema.xml.in',
+    output: 'org.nexaris.session.gschema.xml',
     configuration: gschema_conf,
     install: true,
     install_dir: join_paths(datadir, 'glib-2.0', 'schemas'),
@@ -56,11 +56,13 @@ gschema = configure_file(
 hicolor = join_paths(datadir, 'icons', 'hicolor')
 foreach size : ['16x16', '22x22', '24x24', '32x32', '48x48']
     install_data(
-        'icons/' + size + '/apps/mate-session-properties.png',
+        'icons/' + size + '/apps/nexaris-session-properties.png',
         install_dir: join_paths(hicolor, size, 'apps'),
+        rename: 'nexaris-session-properties.png',
     )
 endforeach
 install_data(
-    'icons/scalable/apps/mate-session-properties.svg',
+    'icons/scalable/apps/nexaris-session-properties.svg',
     install_dir: join_paths(hicolor, 'scalable', 'apps'),
+    rename: 'nexaris-session-properties.svg',
 )

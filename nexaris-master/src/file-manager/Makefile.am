@@ -4,7 +4,8 @@ noinst_LTLIBRARIES=libcaja-file-manager.la
 
 AM_CPPFLAGS = \
 	-I$(top_srcdir) \
-	-I$(top_srcdir)/mate-submodules \
+	-I$(top_srcdir)/nexaris-submodules \
+	-I$(top_srcdir)/libcaja-private \
 	$(CORE_CFLAGS) \
 	$(WARN_CFLAGS) \
 	-DCAJA_DATADIR=\""$(datadir)/caja"\" \

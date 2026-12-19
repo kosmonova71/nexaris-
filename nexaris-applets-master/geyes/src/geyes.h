@@ -23,10 +23,10 @@
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <gtk/gtk.h>
 #include <gio/gio.h>
-#include <mate-panel-applet.h>
+#include <nexaris-panel-applet.h>
 
 #define MAX_EYES 1000
-#define GEYES_SETTINGS_SCHEMA "org.mate.panel.applet.geyes"
+#define GEYES_SETTINGS_SCHEMA "org.nexaris.panel.applet.geyes"
 #define GEYES_SETTINGS_THEME_PATH_KEY "theme-path"
 
 typedef struct
@@ -39,7 +39,7 @@ typedef struct
 typedef struct
 {
     /* Applet */
-    MatePanelApplet *applet;
+    NexarisPanelApplet *applet;
     GtkWidget       *vbox;
     GtkWidget       *hbox;
     GtkWidget      **eyes;

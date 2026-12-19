@@ -5,16 +5,16 @@ SUBDIRS = icons
 
 desktopdir = $(datadir)/applications
 desktop_DATA = $(desktop_in_files:.desktop.in=.desktop)
-desktop_in_files = mate-user-share-properties.desktop.in
+desktop_in_files = nexaris-user-share-properties.desktop.in
 
 autostartdir = $(sysconfdir)/xdg/autostart/
 autostart_DATA = $(autostart_in_files:.desktop.in=.desktop)
-autostart_in_files = mate-user-share-obexftp.desktop.in mate-user-share-obexpush.desktop.in mate-user-share-webdav.desktop.in
+autostart_in_files = nexaris-user-share-obexftp.desktop.in nexaris-user-share-obexpush.desktop.in nexaris-user-share-webdav.desktop.in
 
-appdir = $(datadir)/mate-user-share
+appdir = $(datadir)/nexaris-user-share
 app_DATA=dav_user_2.2.conf dav_user_2.4.conf dav_groupfile file-share-properties.ui
 
-gsettings_SCHEMAS = org.mate.FileSharing.gschema.xml
+gsettings_SCHEMAS = org.nexaris.FileSharing.gschema.xml
 @GSETTINGS_RULES@
 
 extensiondir = $(datadir)/caja/extensions
@@ -26,9 +26,9 @@ $(extension_DATA): $(extension_in_file)
 EXTRA_DIST = $(gsettings_SCHEMAS) \
 	$(app_DATA)		\
 	$(desktop_in_files)	\
-	mate-user-share-obexftp.desktop.in.in \
-	mate-user-share-obexpush.desktop.in.in \
-	mate-user-share-webdav.desktop.in.in \
+	nexaris-user-share-obexftp.desktop.in.in \
+	nexaris-user-share-obexpush.desktop.in.in \
+	nexaris-user-share-webdav.desktop.in.in \
 	file-share-properties.ui
 
 CLEANFILES = $(extension_DATA) $(desktop_DATA) $(autostart_DATA)

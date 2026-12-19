@@ -1,8 +1,8 @@
 /*
- * MATE Invest Applet
+ * Nexaris Invest Applet
  * Copyright (C) 2004-2005 Raphael Slinckx
  * Copyright (C) 2009-2010 Enrico Minack
- * Copyright (C) 2012-2025 MATE developers
+ * Copyright (C) 2012-2025 Nexaris developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -26,8 +26,8 @@
 #include <gtk/gtk.h>
 #include <json-glib/json-glib.h>
 #include <libsoup/soup.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 #include "invest-applet.h"
 #include "invest-applet-chart.h"
 
@@ -335,7 +335,7 @@ invest_applet_preferences_cb (GtkAction    *action,
     gtk_box_pack_start (GTK_BOX (content_area), hbox2, FALSE, FALSE, 6);
     gtk_box_pack_start (GTK_BOX (content_area), hbox3, FALSE, FALSE, 6);
 
-    gtk_widget_show_all (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 
     response = gtk_dialog_run (GTK_DIALOG (dialog));
 
@@ -408,7 +408,7 @@ invest_applet_help_cb (GtkAction    *action,
 {
     GError *error = NULL;
 
-    gtk_show_uri_on_window (NULL, "help:mate-invest-applet", gtk_get_current_event_time (), &error);
+    gtk_show_uri_on_window (NULL, "help:nexaris-invest-applet", gtk_get_current_event_time (), &error);
 
     if (error) {
         GtkWidget *dialog = gtk_message_dialog_new (NULL,
@@ -431,22 +431,22 @@ invest_applet_about_cb (GtkAction    *action,
     const gchar *authors[] = {
         "Raphael Slinckx <raphael@slinckx.net>",
         "Enrico Minack <enrico-minack@gmx.de>",
-        "MATE developers",
+        "Nexaris developers",
         NULL
     };
 
     GtkWidget *about = g_object_new (GTK_TYPE_ABOUT_DIALOG,
                            "program-name", _("Invest"),
-                           "logo-icon-name", "mate-invest-applet",
+                           "logo-icon-name", "nexaris-invest-applet",
                            "version", VERSION,
                            "comments", _("Track your invested money."),
-                           "copyright", "Copyright \xc2\xa9 2004-2005 Raphael Slinckx\nCopyright \xc2\xa9 2009-2010 Enrico Minack\nCopyright \xc2\xa9 2012-2025 MATE developers",
+                           "copyright", "Copyright \xc2\xa9 2004-2005 Raphael Slinckx\nCopyright \xc2\xa9 2009-2010 Enrico Minack\nCopyright \xc2\xa9 2012-2025 Nexaris developers",
                            "authors", authors,
                            NULL);
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 static gboolean
@@ -586,10 +586,10 @@ invest_applet_init (InvestApplet *applet)
                       "<menuitem name=\"Invest Help\" action=\"InvestHelp\" />"
                       "<menuitem name=\"Invest About\" action=\"InvestAbout\" />";
 
-    mateapplets_panel_setup_menu (MATE_PANEL_APPLET (applet), ui, action_group);
+    nexarisapplets_panel_setup_menu (Nexaris_PANEL_APPLET (applet), ui, action_group);
     g_object_unref (action_group);
 
-    gtk_widget_show_all (GTK_WIDGET (applet));
+    gtk_widget_set_visible (GTK_WIDGET (applet), TRUE);
 }
 
 static void
@@ -598,7 +598,7 @@ invest_applet_class_init (InvestAppletClass *class)
 }
 
 static gboolean
-invest_applet_factory (MatePanelApplet *applet,
+invest_applet_factory (NexarisPanelApplet *applet,
                        const gchar     *iid,
                        gpointer         data)
 {
@@ -607,14 +607,14 @@ invest_applet_factory (MatePanelApplet *applet,
 
 #ifndef ENABLE_IN_PROCESS
         g_set_application_name (_("Investment Applet"));
-        gtk_window_set_default_icon_name ("mate-invest-applet");
+        gtk_window_set_default_icon_name ("nexaris-invest-applet");
 #endif
 
         /* Set applet flags first */
-        mate_panel_applet_set_flags (applet, MATE_PANEL_APPLET_EXPAND_MINOR);
+        nexaris_panel_applet_set_flags (applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
         /* Initialize settings after applet is set up */
-        invest_applet->settings = mate_panel_applet_settings_new (applet, "org.mate.panel.applet.invest");
+        invest_applet->settings = nexaris_panel_applet_settings_new (applet, "org.nexaris.panel.applet.invest");
 
         /* Load refresh interval from settings */
         if (G_IS_SETTINGS (invest_applet->settings)) {

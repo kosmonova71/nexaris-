@@ -12,7 +12,7 @@
  */
 
 #include <gtk/gtk.h>
-#include "mate-panel-compat.h"
+#include "nexaris-panel-compat.h"
 #include <math.h>
 #include <time.h>
 

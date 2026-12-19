@@ -6,15 +6,15 @@ m4_define([msd_api_version_micro],[1])
 m4_define([msd_api_version],
 	[msd_api_version_major.msd_api_version_minor.msd_api_version_micro])
 
-AC_INIT([mate-settings-daemon],
+AC_INIT([nexaris-settings-daemon],
 	[msd_api_version_major.msd_api_version_minor.msd_api_version_micro],
-	[https://mate-desktop.org/])
+	[https://nexaris-desktop.org/])
 
-AC_CONFIG_SRCDIR([mate-settings-daemon/mate-settings-manager.c])
+AC_CONFIG_SRCDIR([nexaris-settings-daemon/nexaris-settings-manager.c])
 AC_CONFIG_MACRO_DIR([m4])
 
-MATE_DEBUG_CHECK
-MATE_COMPILE_WARNINGS
+Nexaris_DEBUG_CHECK
+nexaris_COMPILE_WARNINGS
 
 AM_INIT_AUTOMAKE([1.9 no-dist-gzip dist-xz tar-ustar check-news])
 AM_MAINTAINER_MODE([enable])
@@ -41,12 +41,12 @@ AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE, "$GETTEXT_PACKAGE", [Name of default gettext
 
 AS_AC_EXPAND(LIBEXECDIR, "$libexecdir")
 
-MSD_INTLTOOL_PLUGIN_RULE='%.mate-settings-plugin:   %.mate-settings-plugin.in   $(INTLTOOL_MERGE) $(wildcard $(top_srcdir)/po/*.po) ; LC_ALL=C $(INTLTOOL_MERGE) -d -u -c $(top_builddir)/po/.intltool-merge-cache $(top_srcdir)/po $< [$]@'
+MSD_INTLTOOL_PLUGIN_RULE='%.nexaris-settings-plugin:   %.nexaris-settings-plugin.in   $(INTLTOOL_MERGE) $(wildcard $(top_srcdir)/po/*.po) ; LC_ALL=C $(INTLTOOL_MERGE) -d -u -c $(top_builddir)/po/.intltool-merge-cache $(top_srcdir)/po $< [$]@'
 AC_SUBST([MSD_INTLTOOL_PLUGIN_RULE])
 
-dnl Unconditionally use this dir to avoid a circular dep with matecc
-MATE_KEYBINDINGS_KEYSDIR="${datadir}/mate-control-center/keybindings"
-AC_SUBST(MATE_KEYBINDINGS_KEYSDIR)
+dnl Unconditionally use this dir to avoid a circular dep with nexariscc
+Nexaris_KEYBINDINGS_KEYSDIR="${datadir}/nexaris-control-center/keybindings"
+AC_SUBST(Nexaris_KEYBINDINGS_KEYSDIR)
 
 dnl ---------------------------------------------------------------------------
 dnl - Dependencies
@@ -55,11 +55,11 @@ dnl ---------------------------------------------------------------------------
 GLIB_REQUIRED_VERSION=2.58.0
 GIO_REQUIRED_VERSION=2.50.0
 GTK_REQUIRED_VERSION=4.0.0
-MATE_DESKTOP_REQUIRED_VERSION=1.29.0
-LIBMATEKBD_REQUIRED_VERSION=1.17.0
+Nexaris_DESKTOP_REQUIRED_VERSION=1.29.0
+LIBNEXARISKBD_REQUIRED_VERSION=1.17.0
 LIBNOTIFY_REQUIRED_VERSION=0.7.0
 LIBATSPI_REQUIRED_VERSION=2.0
-LIBMATEMIXER_REQUIRED_VERSION=1.10.0
+LIBNEXARISMIXER_REQUIRED_VERSION=1.10.0
 
 PKG_CHECK_MODULES(SETTINGS_DAEMON,
 	glib-2.0 >= $GLIB_REQUIRED_VERSION
@@ -77,7 +77,7 @@ PKG_CHECK_MODULES(SETTINGS_PLUGIN,
 MSD_PLUGIN_LDFLAGS="-export_dynamic -module -avoid-version"
 case $host_os in
   darwin*)
-    MSD_PLUGIN_LDFLAGS="${MSD_PLUGIN_LDFLAGS} -Wl,-bundle_loader,\$(top_builddir)/mate-settings-daemon/mate-settings-daemon"
+    MSD_PLUGIN_LDFLAGS="${MSD_PLUGIN_LDFLAGS} -Wl,-bundle_loader,\$(top_builddir)/nexaris-settings-daemon/nexaris-settings-daemon"
     ;;
 esac
 AC_SUBST([MSD_PLUGIN_LDFLAGS])
@@ -147,6 +147,11 @@ AM_CONDITIONAL(BUILD_WAYLAND_BG, test "x${have_wayland}" = "xyes")
 
 # GDK_WINDOWING_X11 is defined by GTK4's gdkconfig.h only when GTK4 itself was
 # built with the X11 backend. X11-only plugins are disabled when it is absent.
+AC_ARG_ENABLE([x11],
+  AS_HELP_STRING([--enable-x11],
+                 [build X11-only plugins and code paths (default: no; the daemon is Wayland-only unless this is enabled)]),
+  [], [enable_x11=no])
+
 AC_MSG_CHECKING([for GTK4 X11 backend])
 save_CPPFLAGS="$CPPFLAGS"
 CPPFLAGS="$CPPFLAGS $SETTINGS_PLUGIN_CFLAGS"
@@ -161,7 +166,13 @@ AC_COMPILE_IFELSE(
 	[have_gtk4_x11=no])
 CPPFLAGS="$save_CPPFLAGS"
 AC_MSG_RESULT([$have_gtk4_x11])
+if test "x$enable_x11" != "xyes"; then
+  have_gtk4_x11=no
+fi
 AM_CONDITIONAL(GTK4_X11, test "x${have_gtk4_x11}" = "xyes")
+if test "x${have_gtk4_x11}" = "xyes"; then
+  AC_DEFINE([ENABLE_X11], 1, [build X11-only plugins and code paths])
+fi
 
 PKG_CHECK_MODULES(DCONF, dconf >= 0.13.4)
 
@@ -171,9 +182,9 @@ AC_PATH_PROG(GDBUS_CODEGEN, gdbus-codegen)
 GLIB_GSETTINGS
 
 dnl ---------------------------------------------------------------------------
-dnl - Check for mate-desktop
+dnl - Check for nexaris-desktop
 dnl ---------------------------------------------------------------------------
-PKG_CHECK_MODULES(MATE_DESKTOP, mate-desktop-2.0 >= $MATE_DESKTOP_REQUIRED_VERSION)
+PKG_CHECK_MODULES(Nexaris_DESKTOP, nexaris-desktop-2.0 >= $Nexaris_DESKTOP_REQUIRED_VERSION)
 
 dnl ---------------------------------------------------------------------------
 dnl - Check for libnotify
@@ -308,7 +319,7 @@ dnl ---------------------------------------------------------------------------
 
 AC_ARG_ENABLE([keyboard-xkb],
   AS_HELP_STRING([--enable-keyboard-xkb],
-                 [enable keyboard layout switching (requires a GTK4 port of libmatekbd)]),
+                 [enable keyboard layout switching (requires a GTK4 port of libnexaris-kbd)]),
   [], [enable_keyboard_xkb=no])
 if test "x${enable_keyboard_xkb}" = "xyes" -a "x${have_gtk4_x11}" != "xyes"; then
 	enable_keyboard_xkb=no
@@ -316,14 +327,14 @@ fi
 AM_CONDITIONAL([ENABLE_KEYBOARD_XKB], [test "x$enable_keyboard_xkb" = "xyes"])
 
 if test "x$enable_keyboard_xkb" = "xyes"; then
-  PKG_CHECK_MODULES(LIBMATEKBDUI, [libmatekbdui >= $LIBMATEKBD_REQUIRED_VERSION libmatekbd >= $LIBMATEKBD_REQUIRED_VERSION libxklavier >= 5.2])
-  AC_DEFINE([ENABLE_KEYBOARD_XKB], 1, [keyboard layout switching via libmatekbd])
+  PKG_CHECK_MODULES(LIBNEXARISKBDUI, [libnexaris-kbdui >= $LIBNEXARISKBD_REQUIRED_VERSION libnexaris-kbd >= $LIBNEXARISKBD_REQUIRED_VERSION libxklavier >= 5.2])
+  AC_DEFINE([ENABLE_KEYBOARD_XKB], 1, [keyboard layout switching via libnexaris-kbd])
 else
-  LIBMATEKBDUI_CFLAGS=""
-  LIBMATEKBDUI_LIBS=""
+  LIBNEXARISKBDUI_CFLAGS=""
+  LIBNEXARISKBDUI_LIBS=""
 fi
-AC_SUBST(LIBMATEKBDUI_CFLAGS)
-AC_SUBST(LIBMATEKBDUI_LIBS)
+AC_SUBST(LIBNEXARISKBDUI_CFLAGS)
+AC_SUBST(LIBNEXARISKBDUI_LIBS)
 
 dnl ---------------------------------------------------------------------------
 dnl - Check for sound & mixer libraries
@@ -367,21 +378,21 @@ fi
 AC_SUBST(LIBCANBERRA_CFLAGS)
 AC_SUBST(LIBCANBERRA_LIBS)
 
-have_libmatemixer=no
-AC_ARG_WITH(libmatemixer,
-    AS_HELP_STRING([--without-libmatemixer], [Disable volume event handling (default: auto)]),
-    with_libmatemixer=$withval, with_libmatemixer=auto)
+have_libnexaris-mixer=no
+AC_ARG_WITH(libnexaris-mixer,
+    AS_HELP_STRING([--without-libnexaris-mixer], [Disable volume event handling (default: auto)]),
+    with_libnexaris-mixer=$withval, with_libnexaris-mixer=auto)
 
-if test "x$with_libmatemixer" != "xno"; then
-    PKG_CHECK_MODULES(LIBMATEMIXER, libmatemixer >= $LIBMATEMIXER_REQUIRED_VERSION,
-              [AC_DEFINE(HAVE_LIBMATEMIXER, 1, [Define if libmatemixer is available])
-              have_libmatemixer=yes], have_libmatemixer=no)
-    if test "x$have_libmatemixer" = xno -a "x$with_libmatemixer" = xyes; then
-        AC_MSG_ERROR([libmatemixer support requested but library not found])
+if test "x$with_libnexaris-mixer" != "xno"; then
+    PKG_CHECK_MODULES(LIBNEXARISMIXER, libnexaris-mixer >= $LIBNEXARISMIXER_REQUIRED_VERSION,
+              [AC_DEFINE(HAVE_LIBNEXARISMIXER, 1, [Define if libnexaris-mixer is available])
+              have_libnexaris-mixer=yes], have_libnexaris-mixer=no)
+    if test "x$have_libnexaris-mixer" = xno -a "x$with_libnexaris-mixer" = xyes; then
+        AC_MSG_ERROR([libnexaris-mixer support requested but library not found])
     fi
 fi
-AC_SUBST(LIBMATEMIXER_CFLAGS)
-AC_SUBST(LIBMATEMIXER_LIBS)
+AC_SUBST(LIBNEXARISMIXER_CFLAGS)
+AC_SUBST(LIBNEXARISMIXER_LIBS)
 
 dnl ---------------------------------------------------------------------------
 dnl - Housekeeping plugin stuff
@@ -510,7 +521,7 @@ fi
 # Plugins
 # ---------------------------------------------------------------------------
 
-plugindir='$(libdir)/mate-settings-daemon'
+plugindir='$(libdir)/nexaris-settings-daemon'
 AC_SUBST([plugindir])
 
 dnl ---------------------------------------------------------------------------
@@ -519,7 +530,7 @@ dnl ---------------------------------------------------------------------------
 
 AC_CONFIG_FILES([
 Makefile
-mate-settings-daemon/Makefile
+nexaris-settings-daemon/Makefile
 plugins/Makefile
 plugins/a11y-keyboard/Makefile
 plugins/a11y-settings/Makefile
@@ -544,35 +555,35 @@ plugins/xrdb/data/Makefile
 plugins/xsettings/Makefile
 plugins/wlrandr/Makefile
 data/Makefile
-data/mate-settings-daemon.desktop.in
-data/mate-settings-daemon.pc
-data/mate-settings-daemon-uninstalled.pc
-data/org.mate.applications-at.gschema.xml
-data/org.mate.font-rendering.gschema.xml
-data/org.mate.peripherals-keyboard.gschema.xml
-data/org.mate.peripherals-mouse.gschema.xml
-data/org.mate.peripherals-smartcard.gschema.xml
-data/org.mate.peripherals-touchpad.gschema.xml
-data/org.mate.SettingsDaemon.plugins.a11y-keyboard.gschema.xml
-data/org.mate.SettingsDaemon.plugins.a11y-settings.gschema.xml
-data/org.mate.SettingsDaemon.plugins.background.gschema.xml
-data/org.mate.SettingsDaemon.plugins.clipboard.gschema.xml
-data/org.mate.SettingsDaemon.plugins.datetime.gschema.xml
-data/org.mate.SettingsDaemon.plugins.housekeeping.gschema.xml
-data/org.mate.SettingsDaemon.plugins.keybindings.gschema.xml
-data/org.mate.SettingsDaemon.plugins.keyboard.gschema.xml
-data/org.mate.SettingsDaemon.plugins.media-keys.gschema.xml
-data/org.mate.SettingsDaemon.plugins.mpris.gschema.xml
-data/org.mate.SettingsDaemon.plugins.mouse.gschema.xml
-data/org.mate.SettingsDaemon.plugins.rfkill.gschema.xml
-data/org.mate.SettingsDaemon.plugins.smartcard.gschema.xml
-data/org.mate.SettingsDaemon.plugins.sound.gschema.xml
-data/org.mate.SettingsDaemon.plugins.typing-break.gschema.xml
-data/org.mate.SettingsDaemon.plugins.xrandr.gschema.xml
-data/org.mate.SettingsDaemon.plugins.xrdb.gschema.xml
-data/org.mate.SettingsDaemon.plugins.xsettings.gschema.xml
-data/org.mate.SettingsDaemon.plugins.wlrandr.gschema.xml
-data/org.mate.SettingsDaemon.plugins.gschema.xml
+data/nexaris-settings-daemon.desktop.in
+data/nexaris-settings-daemon.pc
+data/nexaris-settings-daemon-uninstalled.pc
+data/org.nexaris.applications-at.gschema.xml
+data/org.nexaris.font-rendering.gschema.xml
+data/org.nexaris.peripherals-keyboard.gschema.xml
+data/org.nexaris.peripherals-mouse.gschema.xml
+data/org.nexaris.peripherals-smartcard.gschema.xml
+data/org.nexaris.peripherals-touchpad.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.a11y-keyboard.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.a11y-settings.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.background.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.clipboard.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.datetime.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.housekeeping.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.keybindings.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.keyboard.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.media-keys.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.mpris.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.mouse.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.rfkill.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.smartcard.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.sound.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.typing-break.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.xrandr.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.xrdb.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.xsettings.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.wlrandr.gschema.xml
+data/org.nexaris.SettingsDaemon.plugins.gschema.xml
 po/Makefile.in
 ])
 AC_OUTPUT
@@ -610,7 +621,7 @@ Configure summary:
     Libnotify support .......: ${have_libnotify}
     Libatspi support ........: ${have_libatspi}
     Libcanberra support .....: ${have_libcanberra}
-    Libmatemixer support ....: ${have_libmatemixer}
+    Libnexarismixer support ....: ${have_libnexaris-mixer}
     Smartcard support .......: ${have_smartcard_support}
     RFKill support ..........: ${enable_rfkill}
     Wayland support .........: ${have_wayland}

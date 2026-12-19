@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2010 Red Hat, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -26,7 +26,7 @@
 #include <glib-object.h>
 #include <gmodule.h>
 
-#include "mate-settings-plugin.h"
+#include "nexaris-settings-plugin.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -43,19 +43,19 @@ typedef struct MsdSmartcardPluginPrivate MsdSmartcardPluginPrivate;
 
 typedef struct
 {
-        MateSettingsPlugin parent;
+        NexarisSettingsPlugin parent;
         MsdSmartcardPluginPrivate *priv;
 } MsdSmartcardPlugin;
 
 typedef struct
 {
-        MateSettingsPluginClass parent_class;
+        NexarisSettingsPluginClass parent_class;
 } MsdSmartcardPluginClass;
 
 GType msd_smartcard_plugin_get_type (void) G_GNUC_CONST;
 
 /* All the plugins must implement this function */
-G_MODULE_EXPORT GType register_mate_settings_plugin (GTypeModule *module);
+G_MODULE_EXPORT GType register_nexaris_settings_plugin (GTypeModule *module);
 
 #ifdef __cplusplus
 }

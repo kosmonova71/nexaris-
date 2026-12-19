@@ -1,66 +1,78 @@
 
-#define MATEWEATHER_I_KNOW_THIS_IS_UNSTABLE
+#define NexarisWEATHER_I_KNOW_THIS_IS_UNSTABLE
 #include <gtk/gtk.h>
 #include "location-entry.h"
 #include "timezone-menu.h"
 
 static void
-deleted (GtkWidget *widget, GdkEvent *event, gpointer data)
+deleted (GtkWidget *widget, gpointer data)
 {
-    gtk_main_quit ();
+    g_application_quit (g_application_get_default ());
 }
 
 static void
 location_changed (GObject *object, GParamSpec *param, gpointer tzmenu)
 {
-    MateWeatherLocationEntry *entry = MATEWEATHER_LOCATION_ENTRY (object);
-    MateWeatherLocation *loc;
-    MateWeatherTimezone *zone;
+    NexarisWeatherLocationEntry *entry = NexarisWEATHER_LOCATION_ENTRY (object);
+    NexarisWeatherLocation *loc;
+    NexarisWeatherTimezone *zone;
 
-    loc = mateweather_location_entry_get_location (entry);
+    loc = nexarisweather_location_entry_get_location (entry);
     g_return_if_fail (loc != NULL);
-    zone = mateweather_location_get_timezone (loc);
+    zone = nexarisweather_location_get_timezone (loc);
     if (zone)
-	mateweather_timezone_menu_set_tzid (tzmenu, mateweather_timezone_get_tzid (zone));
+        nexarisweather_timezone_menu_set_tzid (tzmenu, nexarisweather_timezone_get_tzid (zone));
     else
-	mateweather_timezone_menu_set_tzid (tzmenu, NULL);
+        nexarisweather_timezone_menu_set_tzid (tzmenu, NULL);
     if (zone)
-	mateweather_timezone_unref (zone);
-    mateweather_location_unref (loc);
+        nexarisweather_timezone_unref (zone);
+    nexarisweather_location_unref (loc);
+}
+
+static void
+activate_cb (GtkApplication *app, gpointer data)
+{
+    NexarisWeatherLocation *loc;
+    GtkWidget *window, *vbox, *entry;
+    GtkWidget *combo;
+
+    window = gtk_application_window_new (app);
+    gtk_window_set_title (GTK_WINDOW (window), "location");
+    gtk_widget_set_margin_start (window, 8);
+    gtk_widget_set_margin_end (window, 8);
+    gtk_widget_set_margin_top (window, 8);
+    gtk_widget_set_margin_bottom (window, 8);
+    g_signal_connect (window, "close-request",
+                      G_CALLBACK (deleted), NULL);
+
+    vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 8);
+    gtk_window_set_child (GTK_WINDOW (window), vbox);
+
+    loc = nexarisweather_location_new_world (FALSE);
+    entry = nexarisweather_location_entry_new (loc);
+    gtk_widget_set_size_request (entry, 400, -1);
+    gtk_box_append (GTK_BOX (vbox), entry);
+
+    combo = nexarisweather_timezone_menu_new (loc);
+    nexarisweather_location_unref (loc);
+    gtk_box_append (GTK_BOX (vbox), combo);
+
+    g_signal_connect (entry, "notify::location",
+                      G_CALLBACK (location_changed), combo);
+
+    gtk_window_present (GTK_WINDOW (window));
 }
 
 int
 main (int argc, char **argv)
 {
-    MateWeatherLocation *loc;
-    GtkWidget *window, *vbox, *entry;
-    GtkWidget *combo;
-    gtk_init (&argc, &argv);
+    GtkApplication *app;
+    int status;
 
-    window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title (GTK_WINDOW (window), "location");
-    gtk_container_set_border_width (GTK_CONTAINER (window), 8);
-    g_signal_connect (window, "delete-event",
-		      G_CALLBACK (deleted), NULL);
+    app = gtk_application_new ("org.nexaris.weather.test_locations", G_APPLICATION_DEFAULT_FLAGS);
+    g_signal_connect (app, "activate", G_CALLBACK (activate_cb), NULL);
+    status = g_application_run (G_APPLICATION (app), argc, argv);
+    g_object_unref (app);
 
-    vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 8);
-    gtk_container_add (GTK_CONTAINER (window), vbox);
-
-    loc = mateweather_location_new_world (FALSE);
-    entry = mateweather_location_entry_new (loc);
-    gtk_widget_set_size_request (entry, 400, -1);
-    gtk_box_pack_start (GTK_BOX (vbox), entry, FALSE, TRUE, 0);
-
-    combo = mateweather_timezone_menu_new (loc);
-    mateweather_location_unref (loc);
-    gtk_box_pack_start (GTK_BOX (vbox), combo, FALSE, TRUE, 0);
-
-    g_signal_connect (entry, "notify::location",
-		      G_CALLBACK (location_changed), combo);
-
-    gtk_widget_show_all (window);
-
-    gtk_main ();
-
-    return 0;
+    return status;
 }

@@ -275,21 +275,19 @@ caja_side_pane_init (CajaSidePane *side_pane)
 
     side_pane->details = caja_side_pane_get_instance_private (side_pane);
 
-    GtkStyleContext *context;
 
-    context = gtk_widget_get_style_context (GTK_WIDGET (side_pane));
-    gtk_style_context_add_class (context, "caja-side-pane");
+    gtk_widget_add_css_class (GTK_WIDGET (side_pane), "caja-side-pane");
 
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_container_set_border_width (GTK_CONTAINER (hbox), 4);
     side_pane->details->title_hbox = hbox;
-    gtk_widget_show (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
     gtk_orientable_set_orientation (GTK_ORIENTABLE (side_pane), GTK_ORIENTATION_VERTICAL);
     gtk_box_pack_start (GTK_BOX (side_pane), hbox, FALSE, FALSE, 0);
 
     select_button = gtk_toggle_button_new ();
     gtk_button_set_relief (GTK_BUTTON (select_button), GTK_RELIEF_NONE);
-    gtk_widget_show (select_button);
+    gtk_widget_set_visible (select_button, TRUE);
 
     /* GTK4: "button_press_event"/"key_press_event" are gone; use event
      * controllers. */
@@ -308,18 +306,18 @@ caja_side_pane_init (CajaSidePane *side_pane)
     }
 
     select_hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-    gtk_widget_show (select_hbox);
+    gtk_widget_set_visible (select_hbox, TRUE);
 
     side_pane->details->title_label = gtk_label_new ("");
     eel_add_weak_pointer (&side_pane->details->title_label);
 
-    gtk_widget_show (side_pane->details->title_label);
+    gtk_widget_set_visible (side_pane->details->title_label, TRUE);
     gtk_box_pack_start (GTK_BOX (select_hbox),
                         side_pane->details->title_label,
                         FALSE, FALSE, 0);
 
     arrow = gtk_image_new_from_icon_name ("pan-down-symbolic");
-    gtk_widget_show (arrow);
+    gtk_widget_set_visible (arrow, TRUE);
     gtk_box_pack_end (GTK_BOX (select_hbox), arrow, FALSE, FALSE, 0);
 
     gtk_container_add (GTK_CONTAINER (select_button), select_hbox);
@@ -332,17 +330,17 @@ caja_side_pane_init (CajaSidePane *side_pane)
                       G_CALLBACK (close_clicked_callback),
                       side_pane);
 
-    gtk_widget_show (close_button);
+    gtk_widget_set_visible (close_button, TRUE);
 
     image = gtk_image_new_from_icon_name ("window-close");
-    gtk_widget_show (image);
+    gtk_widget_set_visible (image, TRUE);
 
     gtk_container_add (GTK_CONTAINER (close_button), image);
 
     gtk_box_pack_end (GTK_BOX (hbox), close_button, FALSE, FALSE, 0);
 
     side_pane->details->shortcut_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-    gtk_widget_show (side_pane->details->shortcut_box);
+    gtk_widget_set_visible (side_pane->details->shortcut_box, TRUE);
     gtk_box_pack_end (GTK_BOX (hbox),
                       side_pane->details->shortcut_box,
                       FALSE, FALSE, 0);
@@ -358,7 +356,7 @@ caja_side_pane_init (CajaSidePane *side_pane)
                              side_pane,
                              0);
 
-    gtk_widget_show (side_pane->details->notebook);
+    gtk_widget_set_visible (side_pane->details->notebook, TRUE);
 
     gtk_box_pack_start (GTK_BOX (side_pane), side_pane->details->notebook,
                         TRUE, TRUE, 0);
@@ -376,7 +374,7 @@ caja_side_pane_init (CajaSidePane *side_pane)
         GtkWidget *menu_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 
         gtk_popover_set_child (GTK_POPOVER (side_pane->details->menu), menu_box);
-        gtk_widget_show (menu_box);
+        gtk_widget_set_visible (menu_box, TRUE);
     }
 
     g_signal_connect (side_pane->details->menu,
@@ -449,12 +447,12 @@ caja_side_pane_add_panel (CajaSidePane *side_pane,
     panel->tooltip = g_strdup (tooltip);
     panel->widget = widget;
 
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
 
     /* GTK4: eel_image_menu_item_new_from_icon() returns a flat,
      * activatable GtkButton row. */
     panel->menu_item = eel_image_menu_item_new_from_icon (NULL, title);
-    gtk_widget_show (panel->menu_item);
+    gtk_widget_set_visible (panel->menu_item, TRUE);
     gtk_box_append (GTK_BOX (side_pane_menu_box (side_pane)),
                     panel->menu_item);
     g_object_set_data (G_OBJECT (panel->menu_item), "panel-item", panel);
@@ -559,7 +557,7 @@ create_shortcut (CajaSidePane *side_pane,
     gtk_widget_set_tooltip_text (button, panel->tooltip);
 
     image = gtk_image_new_from_pixbuf (pixbuf);
-    gtk_widget_show (image);
+    gtk_widget_set_visible (image, TRUE);
     gtk_container_add (GTK_CONTAINER (button), image);
 
     return button;
@@ -586,7 +584,7 @@ caja_side_pane_set_panel_image (CajaSidePane *side_pane,
     if (pixbuf)
     {
         image = gtk_image_new_from_pixbuf (pixbuf);
-        gtk_widget_show (image);
+        gtk_widget_set_visible (image, TRUE);
     }
     else
     {
@@ -602,7 +600,7 @@ caja_side_pane_set_panel_image (CajaSidePane *side_pane,
     if (pixbuf)
     {
         panel->shortcut = create_shortcut (side_pane, panel, pixbuf);
-        gtk_widget_show (panel->shortcut);
+        gtk_widget_set_visible (panel->shortcut, TRUE);
         gtk_box_pack_start (GTK_BOX (side_pane->details->shortcut_box),
                             panel->shortcut,
                             FALSE, FALSE, 0);

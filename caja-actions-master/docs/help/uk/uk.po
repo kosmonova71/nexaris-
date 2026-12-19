@@ -1231,8 +1231,8 @@ msgstr "Проєкт документування GNOME"
 
 #. (itstool) path: publisher/publishername
 #: C/articleinfo.xml:40
-msgid "MATE Documentation Project"
-msgstr "Проєкт документування MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Проєкт документування Nexaris"
 
 #. (itstool) path: author/firstname
 #: C/articleinfo.xml:45
@@ -5060,8 +5060,8 @@ msgstr "Перевірка передумов"
 #. (itstool) path: para/productname
 #. (itstool) path: phrase/productname
 #: C/cact-starting.xml:413 C/cact-starting.xml:417 C/cact-starting.xml:678
-msgid "MateDialog"
-msgstr "MateDialog"
+msgid "NexarisDialog"
+msgstr "NexarisDialog"
 
 #. (itstool) path: formalpara/para
 #: C/cact-starting.xml:412
@@ -5875,7 +5875,7 @@ msgid ""
 "written by Frederic Ruaudel (<email>grumz@grumz.net</email>) and Rodrigo "
 "Moya (<email>rodrigo@gnome-db.org</email>). It has been thoroughly improved "
 "by Pierre Wieser (<email>pwieser@trychlos.org</email>) and Wolfgang Ulbrich "
-"(<email>mate@raveit.de</email>). It is currently maintained by MATE "
+"(<email>mate@raveit.de</email>). It is currently maintained by Nexaris "
 "developers."
 msgstr ""
 "Перша версія <productname>Caja-Actions</productname> була спочатку написана "
@@ -5883,7 +5883,7 @@ msgstr ""
 "(<email>rodrigo@gnome-db.org</email>). Вона була ретельно вдосконалена "
 "П'єром Візером (<email>pwieser@trychlos.org</email>) та Вольфгангом "
 "Ульбріхом (<email>mate@raveit.de</email>). Наразі її підтримують розробники "
-"MATE."
+"Nexaris."
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:205
@@ -5904,7 +5904,7 @@ msgid ""
 "To report a bug or make a suggestion regarding <productname>Caja-"
 "Actions</productname>, the <application>Caja-Actions Configuration "
 "Tool</application> or this manual, follow the directions in the <ulink "
-"url=\"help:nexaris-user-guide#feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide#feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>, or you may prefer, at your convenience, directly open a bug or"
 " a request for enhancement in <ulink url=\"https://github.com/nexaris-"
 "desktop/caja-actions/issues\" type=\"http\">Bugzilla website</ulink>."
@@ -5913,7 +5913,7 @@ msgstr ""
 "Actions</productname>, <application>Інструменту налаштування Caja-"
 "Actions</application> або цього посібника, дотримуйтесь вказівок на <ulink "
 "url=\"help:nexaris-user-guide#feedback\" type=\"help\">Сторінці зворотного "
-"зв'язку MATE</ulink>, або ви можете, за вашою зручністю, безпосередньо "
+"зв'язку Nexaris</ulink>, або ви можете, за вашою зручністю, безпосередньо "
 "відкрити помилку чи запит на покращення на <ulink "
 "url=\"https://github.com/nexaris-desktop/caja-actions/issues\" "
 "type=\"http\">вебсайті Bugzilla</ulink>."
@@ -5943,12 +5943,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:17
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Цей посібник є частиною збірки документації MATE, яка розповсюджується за "
+"Цей посібник є частиною збірки документації Nexaris, яка розповсюджується за "
 "умовами ліцензії GFDL. Якщо ви бажаєте розповсюджувати цей посібник окремо "
 "від збірки, можете це зробити додавши до нього копію ліцензії, як описано в "
 "пункті 6 ліцензії."
@@ -5957,14 +5957,14 @@ msgstr ""
 #: C/legalnotice.xml:24
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Деякі назви, які використовуються компаніями для розповсюдження своїх "
 "продуктів та послуг є торговими марками. Якщо такі назви зустрічаються в "
-"документації MATE і учасникам проєкту документування MATE відомо, що вони є "
+"документації Nexaris і учасникам проєкту документування Nexaris відомо, що вони є "
 "торговими марками, тоді ці назви виділяться великими літерами або "
 "починаються з великої літери."
 

@@ -1,10 +1,10 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * On-screen-display (OSD) window for mate-settings-daemon's plugins
+ * On-screen-display (OSD) window for nexaris-settings-daemon's plugins
  *
  * Copyright (C) 2006-2007 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2009 Novell, Inc
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * Authors:
  *   William Jon McCann <mccann@jhu.edu>
@@ -231,8 +231,7 @@ msd_osd_window_constructor (GType                  type,
         object = G_OBJECT_CLASS (msd_osd_window_parent_class)->constructor (type, n_construct_properties, construct_params);
 
         GtkWidget *widget = GTK_WIDGET (object);
-        GtkStyleContext *style_context = gtk_widget_get_style_context (widget);
-        gtk_style_context_add_class (style_context, "osd");
+        gtk_widget_add_css_class (widget, "osd");
 
         return object;
 }

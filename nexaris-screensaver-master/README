@@ -1,9 +1,9 @@
-[![Translation status](https://translate.fedoraproject.org/widget/mate-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/mate-desktop/)
+[![Translation status](https://translate.fedoraproject.org/widget/nexaris-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/nexaris-desktop/)
 
-mate-screensaver
+nexaris-screensaver
 =================
 
-mate-screensaver is a screen saver and locker that aims to have
+nexaris-screensaver is a screen saver and locker that aims to have
 simple, sane, secure defaults and be well integrated with the desktop.
 It is designed to support:
 
@@ -29,9 +29,9 @@ sudo make install
 How to report bugs
 ==================
 
-Bugs should be reported to the MATE bug tracking
+Bugs should be reported to the Nexaris bug tracking
 system:
-    https://github.com/mate-desktop/mate-screensaver/issues
+    https://github.com/nexaris-desktop/nexaris-screensaver/issues
 
 You will need to create an account if you don't have one already.
 
@@ -39,8 +39,8 @@ In the bug report please include information about your system, if possible:
 
    - What operating system and version
 
-   - What version of mate-screenaver
+   - What version of nexaris-screenaver
 
-        The output of the "mate-screensaver-command --version" command.
+        The output of the "nexaris-screensaver-command --version" command.
 
  

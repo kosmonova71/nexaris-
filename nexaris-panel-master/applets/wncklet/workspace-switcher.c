@@ -14,8 +14,8 @@
 
 #include <string.h>
 
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 
 #include <stdlib.h>
 
@@ -38,7 +38,7 @@
 #include "wayland-workspace.h"
 #endif /* WNCKLET_HAVE_WAYLAND */
 
-#include <libmate-desktop/mate-gsettings.h>
+#include <libnexaris-desktop/nexaris-gsettings.h>
 
 #include "workspace-switcher.h"
 
@@ -48,19 +48,19 @@
 #define MAX_REASONABLE_ROWS 16
 #define DEFAULT_ROWS 1
 
-#define WORKSPACE_SWITCHER_SCHEMA "org.mate.panel.applet.workspace-switcher"
+#define WORKSPACE_SWITCHER_SCHEMA "org.nexaris.panel.applet.workspace-switcher"
 
 #define NEVER_SENSITIVE "never_sensitive"
-#define MARCO_GENERAL_SCHEMA "org.mate.Marco.general"
+#define MARCO_GENERAL_SCHEMA "org.nexaris.Marco.general"
 #define NUM_WORKSPACES "num-workspaces"
-#define MARCO_WORKSPACES_SCHEMA "org.mate.Marco.workspace-names"
+#define MARCO_WORKSPACES_SCHEMA "org.nexaris.Marco.workspace-names"
 #define WORKSPACE_NAME "name-1"
 
-#define WORKSPACE_SWITCHER_ICON "mate-panel-workspace-switcher"
+#define WORKSPACE_SWITCHER_ICON "nexaris-panel-workspace-switcher"
 
 /* Container for the WnckPager to work around the sizing issues we have in the
  * panel.  See
- * https://github.com/mate-desktop/mate-panel/issues/1230#issuecomment-1046235088 */
+ * https://github.com/nexaris-desktop/nexaris-panel/issues/1230#issuecomment-1046235088 */
 
 typedef struct _PagerContainer PagerContainer;
 typedef GtkWidgetClass PagerContainerClass;
@@ -439,7 +439,7 @@ static void window_manager_changed(WnckScreen* screen, PagerData* pager)
 }
 #endif /* HAVE_X11 */
 
-static void applet_realized(MatePanelApplet* applet, PagerData* pager)
+static void applet_realized(NexarisPanelApplet* applet, PagerData* pager)
 {
 #ifdef HAVE_X11
 	if (GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
@@ -459,7 +459,7 @@ static void applet_realized(MatePanelApplet* applet, PagerData* pager)
 #endif /* WNCKLET_HAVE_WAYLAND */
 }
 
-static void applet_unrealized(MatePanelApplet* applet, PagerData* pager)
+static void applet_unrealized(NexarisPanelApplet* applet, PagerData* pager)
 {
 #ifdef HAVE_X11
 	pager->screen = NULL;
@@ -467,18 +467,18 @@ static void applet_unrealized(MatePanelApplet* applet, PagerData* pager)
 	pager->wm = PAGER_WM_UNKNOWN;
 }
 
-static void applet_change_orient(MatePanelApplet* applet, MatePanelAppletOrient orient, PagerData* pager)
+static void applet_change_orient(NexarisPanelApplet* applet, NexarisPanelAppletOrient orient, PagerData* pager)
 {
 	GtkOrientation new_orient;
 
 	switch (orient)
 	{
-		case MATE_PANEL_APPLET_ORIENT_LEFT:
-		case MATE_PANEL_APPLET_ORIENT_RIGHT:
+		case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+		case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
 			new_orient = GTK_ORIENTATION_VERTICAL;
 			break;
-		case MATE_PANEL_APPLET_ORIENT_UP:
-		case MATE_PANEL_APPLET_ORIENT_DOWN:
+		case Nexaris_PANEL_APPLET_ORIENT_UP:
+		case Nexaris_PANEL_APPLET_ORIENT_DOWN:
 		default:
 			new_orient = GTK_ORIENTATION_HORIZONTAL;
 			break;
@@ -496,7 +496,7 @@ static void applet_change_orient(MatePanelApplet* applet, MatePanelAppletOrient 
 		gtk_label_set_text(GTK_LABEL(pager->label_row_col), pager->orientation == GTK_ORIENTATION_HORIZONTAL ? _("rows") : _("columns"));
 }
 
-static void applet_change_background(MatePanelApplet* applet, MatePanelAppletBackgroundType type, GdkRGBA* color, cairo_pattern_t *pattern, PagerData* pager)
+static void applet_change_background(NexarisPanelApplet* applet, NexarisPanelAppletBackgroundType type, GdkRGBA* color, cairo_pattern_t *pattern, PagerData* pager)
 {
 #ifdef HAVE_X11
 	if (WNCK_IS_PAGER(pager->pager))
@@ -595,7 +595,7 @@ static void wrap_workspaces_changed(GSettings* settings, gchar* key, PagerData* 
 
 static void setup_gsettings(PagerData* pager)
 {
-	pager->settings = mate_panel_applet_settings_new (MATE_PANEL_APPLET (pager->applet), WORKSPACE_SWITCHER_SCHEMA);
+	pager->settings = nexaris_panel_applet_settings_new (Nexaris_PANEL_APPLET (pager->applet), WORKSPACE_SWITCHER_SCHEMA);
 
 	g_signal_connect (pager->settings,
 					  "changed::num-rows",
@@ -616,7 +616,7 @@ static void setup_gsettings(PagerData* pager)
 
 }
 
-gboolean workspace_switcher_applet_fill(MatePanelApplet* applet)
+gboolean workspace_switcher_applet_fill(NexarisPanelApplet* applet)
 {
 	PagerData* pager;
 	GSimpleActionGroup *actions;
@@ -627,7 +627,7 @@ gboolean workspace_switcher_applet_fill(MatePanelApplet* applet)
 
 	pager->applet = GTK_WIDGET(applet);
 
-	mate_panel_applet_set_flags(MATE_PANEL_APPLET(pager->applet), MATE_PANEL_APPLET_EXPAND_MINOR);
+	nexaris_panel_applet_set_flags(Nexaris_PANEL_APPLET(pager->applet), Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
 	setup_gsettings(pager);
 
@@ -641,14 +641,14 @@ gboolean workspace_switcher_applet_fill(MatePanelApplet* applet)
 
 	pager->display_all = g_settings_get_boolean(pager->settings, "display-all-workspaces");
 
-	switch (mate_panel_applet_get_orient(applet))
+	switch (nexaris_panel_applet_get_orient(applet))
 	{
-		case MATE_PANEL_APPLET_ORIENT_LEFT:
-		case MATE_PANEL_APPLET_ORIENT_RIGHT:
+		case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+		case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
 			pager->orientation = GTK_ORIENTATION_VERTICAL;
 			break;
-		case MATE_PANEL_APPLET_ORIENT_UP:
-		case MATE_PANEL_APPLET_ORIENT_DOWN:
+		case Nexaris_PANEL_APPLET_ORIENT_UP:
+		case Nexaris_PANEL_APPLET_ORIENT_DOWN:
 		default:
 			pager->orientation = GTK_ORIENTATION_HORIZONTAL;
 			break;
@@ -703,7 +703,7 @@ gboolean workspace_switcher_applet_fill(MatePanelApplet* applet)
 	                  pager);
 	actions = g_simple_action_group_new ();
 
-	if (!mate_panel_applet_get_locked_down(MATE_PANEL_APPLET(pager->applet)))
+	if (!nexaris_panel_applet_get_locked_down(Nexaris_PANEL_APPLET(pager->applet)))
 	{
 		action = g_simple_action_new ("preferences", NULL);
 		g_signal_connect (action, "activate",
@@ -731,7 +731,7 @@ gboolean workspace_switcher_applet_fill(MatePanelApplet* applet)
 		g_menu_append (menu, _("_Preferences"), "pager.preferences");
 	g_menu_append (menu, _("_Help"), "pager.help");
 	g_menu_append (menu, _("_About"), "pager.about");
-	mate_panel_applet_setup_menu (MATE_PANEL_APPLET (pager->applet), G_MENU_MODEL (menu));
+	nexaris_panel_applet_setup_menu (Nexaris_PANEL_APPLET (pager->applet), G_MENU_MODEL (menu));
 	g_object_unref (menu);
 	g_object_unref (actions);
 
@@ -744,7 +744,7 @@ gboolean workspace_switcher_applet_fill(MatePanelApplet* applet)
 
 static void display_help_dialog(GSimpleAction* action, GVariant* param, PagerData* pager)
 {
-	wncklet_display_help(pager->applet, "mate-user-guide", "overview-workspaces", WORKSPACE_SWITCHER_ICON);
+	wncklet_display_help(pager->applet, "nexaris-user-guide", "overview-workspaces", WORKSPACE_SWITCHER_ICON);
 }
 
 static void display_about_dialog(GSimpleAction* action, GVariant* param, PagerData* pager)
@@ -770,7 +770,7 @@ static void display_about_dialog(GSimpleAction* action, GVariant* param, PagerDa
 		"comments", _("The Workspace Switcher shows you a small version of your workspaces that lets you manage your windows."),
 		"copyright", _("Copyright \xc2\xa9 2002 Red Hat, Inc.\n"
                                "Copyright \xc2\xa9 2011 Perberos\n"
-                               "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                               "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
 		"documenters", documenters,
 		"icon-name", WORKSPACE_SWITCHER_ICON,
 		"logo-icon-name", WORKSPACE_SWITCHER_ICON,
@@ -1071,9 +1071,9 @@ static void setup_dialog(GtkBuilder* builder, PagerData* pager)
 	GSettings *marco_general_settings = NULL;
 	GSettings *marco_workspaces_settings = NULL;
 
-	if (mate_gsettings_schema_exists(MARCO_GENERAL_SCHEMA))
+	if (nexaris_gsettings_schema_exists(MARCO_GENERAL_SCHEMA))
 		marco_general_settings = g_settings_new (MARCO_GENERAL_SCHEMA);
-	if (mate_gsettings_schema_exists(MARCO_WORKSPACES_SCHEMA))
+	if (nexaris_gsettings_schema_exists(MARCO_WORKSPACES_SCHEMA))
 		marco_workspaces_settings = g_settings_new (MARCO_WORKSPACES_SCHEMA);
 
 	pager->workspaces_frame = WID("workspaces_frame");
@@ -1206,7 +1206,7 @@ static void setup_dialog(GtkBuilder* builder, PagerData* pager)
 
 static void display_properties_help(GtkWidget* widget, PagerData* pager)
 {
-	wncklet_display_help(widget, "mate-user-guide", "overview-workspaces", WORKSPACE_SWITCHER_ICON);
+	wncklet_display_help(widget, "nexaris-user-guide", "overview-workspaces", WORKSPACE_SWITCHER_ICON);
 }
 
 static void display_properties_dialog(GSimpleAction* action, GVariant* param, PagerData* pager)

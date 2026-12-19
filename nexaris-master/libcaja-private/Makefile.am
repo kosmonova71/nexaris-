@@ -22,7 +22,7 @@ BUILT_SOURCES = \
 	$(NULL)
 
 dependency_static_libs = \
-	$(top_builddir)/mate-submodules/libegg/libegg.la \
+	$(top_builddir)/nexaris-submodules/libegg/libegg.la \
 	$(NULL)
 
 libcaja_private_la_LDFLAGS = \
@@ -216,7 +216,7 @@ caja-marshal.list: $(libcaja_private_la_SOURCES) Makefile.am
 	$(AM_V_GEN)echo "#include \"caja-marshal.h\"" > $@ && \
 	$(GLIB_GENMARSHAL) --body --prefix=$(subst -,_,$*)_marshal $< >> $*-marshal.c
 
-gsettings_SCHEMAS = org.mate.caja.gschema.xml org.mate.media-handling.gschema.xml
+gsettings_SCHEMAS = org.nexaris.caja.gschema.xml org.nexaris.media-handling.gschema.xml
 
 @GSETTINGS_RULES@
 

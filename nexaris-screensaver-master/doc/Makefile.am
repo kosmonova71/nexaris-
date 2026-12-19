@@ -1,22 +1,22 @@
 NULL =
 
 SPEC_XML_FILES =			\
-	mate-screensaver.xml		\
+	nexaris-screensaver.xml		\
 	dbus-interface.xml		\
 	$(NULL)
 
 if DOCBOOK_DOCS_ENABLED
 
 htmldocdir = $(DOCDIR)
-htmldoc_DATA = mate-screensaver.html
+htmldoc_DATA = nexaris-screensaver.html
 
-mate-screensaver.html : dbus-interface.xml
-	$(XMLTO) html-nochunks -m config.xsl mate-screensaver.xml
+nexaris-screensaver.html : dbus-interface.xml
+	$(XMLTO) html-nochunks -m config.xsl nexaris-screensaver.xml
 
 endif # DOCBOOK_DOCS_ENABLED
 
 EXTRA_DIST =				\
-	mate-screensaver.xml.in	\
+	nexaris-screensaver.xml.in	\
 	config.xsl			\
 	docbook.css			\
 	$(SPEC_XML_FILES)
@@ -24,6 +24,6 @@ EXTRA_DIST =				\
 
 clean-local:
 	rm -f *~
-	rm -f mate-screensaver.html
+	rm -f nexaris-screensaver.html
 
 -include $(top_srcdir)/git.mk

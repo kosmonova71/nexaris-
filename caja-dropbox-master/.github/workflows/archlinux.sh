@@ -23,7 +23,7 @@ requires+=(
 	git
 	glib2
 	make
-	mate-common
+	nexaris--common
 	python-docutils
 	python-gobject
 	which

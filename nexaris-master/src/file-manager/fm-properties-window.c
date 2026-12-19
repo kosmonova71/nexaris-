@@ -4,18 +4,18 @@
 
    Copyright (C) 2000 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -35,7 +35,7 @@
 #include <eel/eel-accessibility.h>
 #include <eel/eel-gdk-pixbuf-extensions.h>
 #include <eel/eel-glib-extensions.h>
-#include <eel/eel-mate-extensions.h>
+#include <eel/eel-nexaris-extensions.h>
 #include <eel/eel-gtk-extensions.h>
 #include <eel/eel-labeled-image.h>
 #include <eel/eel-stock-dialogs.h>
@@ -89,6 +89,55 @@
 #define PREVIEW_IMAGE_WIDTH 96
 
 #define ROW_PAD 6
+
+typedef struct
+{
+    GtkStringList *string_list;
+    GPtrArray *user_data;        /* For two-column case: stores the user_name for each item */
+    GPtrArray *perm_values;      /* For permission combos: stores PermissionValue (int) */
+    GPtrArray *multi_flags;      /* For permission combos: stores multi-choice flag (boolean) */
+    gint last_selected;          /* Last non-separator row selected by the user */
+    gboolean updating;           /* TRUE while snapping the selection back programmatically */
+} ComboBoxData;
+
+static void
+combo_box_data_free (ComboBoxData *data)
+{
+    if (data->string_list)
+        g_object_unref (data->string_list);
+    if (data->user_data)
+        g_ptr_array_unref (data->user_data);
+    if (data->perm_values)
+        g_ptr_array_unref (data->perm_values);
+    if (data->multi_flags)
+        g_ptr_array_unref (data->multi_flags);
+    g_free (data);
+}
+
+static gboolean
+combo_box_item_is_separator (ComboBoxData *data, guint position)
+{
+    const char *text;
+
+    if (position == GTK_INVALID_LIST_POSITION ||
+        position >= g_list_model_get_n_items (G_LIST_MODEL (data->string_list)))
+    {
+        return FALSE;
+    }
+
+    text = gtk_string_list_get_string (data->string_list, position);
+    return text != NULL && (strcmp (text, "-") == 0 || strcmp (text, "---") == 0);
+}
+
+static void
+combo_box_snap_back_selection (GtkDropDown *dropdown, ComboBoxData *data)
+{
+    guint fallback = data->last_selected >= 0 ? (guint) data->last_selected : 0;
+
+    data->updating = TRUE;
+    gtk_drop_down_set_selected (dropdown, fallback);
+    data->updating = FALSE;
+}
 
 static GHashTable *windows;
 static GHashTable *pending_lists;
@@ -177,15 +226,15 @@ typedef struct {
 /* GTK4: drop-target MIME types (previously GtkTargetEntry). */
 typedef enum {
 	TARGET_URI_LIST,
-	TARGET_MATE_URI_LIST,
+	TARGET_Nexaris_URI_LIST,
 	TARGET_RESET_BACKGROUND,
 	TARGET_NONE = -1
 } PropertiesDropTarget;
 
 static const char *target_mime_types[] = {
 	CAJA_ICON_DND_URI_LIST_TYPE,
-	CAJA_ICON_DND_MATE_ICON_LIST_TYPE,
-	"x-special/mate-reset-background"
+	CAJA_ICON_DND_Nexaris_ICON_LIST_TYPE,
+	"x-special/nexaris-reset-background"
 };
 
 #define DIRECTORY_CONTENTS_UPDATE_INTERVAL	200 /* milliseconds */
@@ -209,7 +258,7 @@ static void file_changed_callback                 (CajaFile       *file,
 static void permission_button_update              (FMPropertiesWindow *window,
 						   GtkToggleButton    *button);
 static void permission_combo_update               (FMPropertiesWindow *window,
-						   GtkComboBox        *combo);
+						   GtkDropDown        *dropdown);
 static void value_field_update                    (FMPropertiesWindow *window,
 						   GtkLabel           *field);
 static void properties_window_update              (FMPropertiesWindow *window,
@@ -351,7 +400,7 @@ add_prompt (GtkWidget *vbox, const char *prompt_text, gboolean pack_at_start)
 	prompt = gtk_label_new (prompt_text);
    	gtk_label_set_justify (GTK_LABEL (prompt), GTK_JUSTIFY_LEFT);
 	gtk_label_set_line_wrap (GTK_LABEL (prompt), TRUE);
-	gtk_widget_show (prompt);
+	gtk_widget_set_visible (prompt, TRUE);
 	if (pack_at_start) {
 		gtk_box_pack_start (GTK_BOX (vbox), prompt, FALSE, FALSE, 0);
 	} else {
@@ -368,7 +417,7 @@ add_prompt_and_separator (GtkWidget *vbox, const char *prompt_text)
 
 	separator_line = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
 
-	gtk_widget_show (separator_line);
+	gtk_widget_set_visible (separator_line, TRUE);
 	gtk_box_pack_end (GTK_BOX (vbox), separator_line, TRUE, TRUE, 2*ROW_PAD);
 }
 
@@ -658,7 +707,6 @@ fm_properties_window_drop_cb (GtkDropTargetAsync *drop_target,
 			break;
 		}
 	}
-	gdk_content_formats_unref (formats);
 
 	if (read->target == TARGET_NONE)
 	{
@@ -693,7 +741,7 @@ create_image_widget (FMPropertiesWindow *window,
 	window->details->icon_image = image;
 
 	update_properties_window_icon (window);
-	gtk_widget_show (image);
+	gtk_widget_set_visible (image, TRUE);
 
 	button = NULL;
 	if (is_customizable) {
@@ -756,7 +804,7 @@ set_name_field (FMPropertiesWindow *window,
 		} else {
 			window->details->name_field = caja_entry_new ();
 			gtk_entry_set_text (GTK_ENTRY (window->details->name_field), name);
-			gtk_widget_show (window->details->name_field);
+			gtk_widget_set_visible (window->details->name_field, TRUE);
 			gtk_grid_attach_next_to (window->details->basic_grid, window->details->name_field,
 						 GTK_WIDGET (window->details->name_label),
 						 GTK_POS_RIGHT, 1, 1);
@@ -769,7 +817,7 @@ set_name_field (FMPropertiesWindow *window,
 						 G_CALLBACK (name_field_activate), window, 0);
 		}
 
-		gtk_widget_show (window->details->name_field);
+		gtk_widget_set_visible (window->details->name_field, TRUE);
 	}
 	/* Only replace text if the file's name has changed. */
 	else if (original_name == NULL || strcmp (original_name, name) != 0) {
@@ -1338,7 +1386,7 @@ properties_window_update (FMPropertiesWindow *window,
 		}
 
 		for (l = window->details->permission_combos; l != NULL; l = l->next) {
-			permission_combo_update (window, GTK_COMBO_BOX (l->data));
+			permission_combo_update (window, GTK_DROP_DOWN (l->data));
 		}
 
 		for (l = window->details->value_fields; l != NULL; l = l->next) {
@@ -1541,7 +1589,7 @@ attach_label (GtkGrid *grid,
 	}
 
 	gtk_label_set_xalign (GTK_LABEL (label_field), 0);
-	gtk_widget_show (label_field);
+	gtk_widget_set_visible (label_field, TRUE);
 	if (ellipsize_text) {
 		gtk_widget_set_hexpand (label_field, TRUE);
 		gtk_label_set_max_width_chars (GTK_LABEL (label_field), 24);
@@ -1770,28 +1818,53 @@ unschedule_or_cancel_group_change (FMPropertiesWindow *window)
 }
 
 static void
-changed_group_callback (GtkComboBox *combo_box, CajaFile *file)
+changed_group_callback (GtkDropDown *dropdown, GParamSpec *pspec, CajaFile *file)
 {
-	char *group;
-	char *cur_group;
+    ComboBoxData *data = g_object_get_data (G_OBJECT (dropdown), "combo-box-data");
+    char *group = NULL;
+    char *cur_group;
 
-	g_assert (GTK_IS_COMBO_BOX (combo_box));
-	g_assert (CAJA_IS_FILE (file));
+    g_assert (GTK_IS_DROP_DOWN (dropdown));
+    g_assert (CAJA_IS_FILE (file));
 
-	group = gtk_combo_box_text_get_active_text (GTK_COMBO_BOX_TEXT (combo_box));
-	cur_group = caja_file_get_group_name (file);
+    if (data == NULL || data->string_list == NULL || data->updating)
+    {
+        return;
+    }
 
-	if (group != NULL && strcmp (group, cur_group) != 0) {
-		FMPropertiesWindow *window;
+    {
+        guint pos = gtk_drop_down_get_selected (dropdown);
+        if (combo_box_item_is_separator (data, pos))
+        {
+            combo_box_snap_back_selection (dropdown, data);
+            return;
+        }
+        if (pos != GTK_INVALID_LIST_POSITION)
+        {
+            data->last_selected = pos;
+        }
+    }
 
-		/* Try to change file group. If this fails, complain to user. */
-		window = FM_PROPERTIES_WINDOW (gtk_widget_get_ancestor (GTK_WIDGET (combo_box), GTK_TYPE_WINDOW));
+    {
+        guint selected = gtk_drop_down_get_selected (dropdown);
+        if (selected != GTK_INVALID_LIST_POSITION && selected < g_list_model_get_n_items (G_LIST_MODEL (data->string_list)))
+        {
+            group = g_strdup (gtk_string_list_get_string (data->string_list, selected));
+        }
+    }
+    cur_group = caja_file_get_group_name (file);
 
-		unschedule_or_cancel_group_change (window);
-		schedule_group_change (window, file, group);
-	}
-	g_free (group);
-	g_free (cur_group);
+    if (group != NULL && strcmp (group, cur_group) != 0) {
+        FMPropertiesWindow *window;
+
+        /* Try to change file group. If this fails, complain to user. */
+        window = FM_PROPERTIES_WINDOW (gtk_widget_get_ancestor (GTK_WIDGET (dropdown), GTK_TYPE_WINDOW));
+
+        unschedule_or_cancel_group_change (window);
+        schedule_group_change (window, file, group);
+    }
+    g_free (group);
+    g_free (cur_group);
 }
 
 /* checks whether the given column at the first level
@@ -1903,65 +1976,98 @@ tree_model_get_entry_index (GtkTreeModel *model,
 }
 
 static void
-synch_groups_combo_box (GtkComboBox *combo_box, CajaFile *file)
+synch_groups_combo_box (GtkDropDown *dropdown, CajaFile *file)
 {
-	GList *groups;
-	GList *node;
-	GtkTreeModel *model;
-	GtkListStore *store;
-	char *current_group_name;
-	int current_group_index;
+    GList *groups;
+    GList *node;
+    GtkStringList *string_list;
+    ComboBoxData *data;
+    char *current_group_name;
+    int current_group_index;
+    guint n_items;
+    guint i;
 
-	g_assert (GTK_IS_COMBO_BOX (combo_box));
-	g_assert (CAJA_IS_FILE (file));
+    g_assert (GTK_IS_DROP_DOWN (dropdown));
+    g_assert (CAJA_IS_FILE (file));
 
-	if (caja_file_is_gone (file)) {
-		return;
-	}
+    if (caja_file_is_gone (file)) {
+        return;
+    }
 
-	groups = caja_file_get_settable_group_names (file);
+    groups = caja_file_get_settable_group_names (file);
 
-	model = gtk_combo_box_get_model (combo_box);
-	store = GTK_LIST_STORE (model);
-	g_assert (GTK_IS_LIST_STORE (model));
+    data = g_object_get_data (G_OBJECT (dropdown), "combo-box-data");
+    string_list = data ? data->string_list : NULL;
 
-	if (!tree_model_entries_equal (model, 0, groups)) {
-		int group_index;
+    if (!string_list)
+        return;
 
-		/* Clear the contents of ComboBox in a wacky way because there
-		 * is no function to clear all items and also no function to obtain
-		 * the number of items in a combobox.
-		 */
-		gtk_list_store_clear (store);
+    /* Check if the list needs updating */
+    gboolean need_update = FALSE;
+    n_items = g_list_model_get_n_items (G_LIST_MODEL (string_list));
+    if (n_items != (guint) g_list_length (groups))
+    {
+        need_update = TRUE;
+    }
+    else
+    {
+        for (node = groups, i = 0; node != NULL; node = node->next, i++)
+        {
+            const char *group_name = (const char *)node->data;
+            const char *item_text = gtk_string_list_get_string (string_list, i);
+            if (strcmp (group_name, item_text) != 0)
+            {
+                need_update = TRUE;
+                break;
+            }
+        }
+    }
 
-		for (node = groups, group_index = 0; node != NULL; node = node->next, ++group_index) {
-			const char *group_name;
+    if (need_update)
+    {
+        gtk_string_list_splice (string_list, 0, n_items, NULL);
 
-			group_name = (const char *)node->data;
-			gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (combo_box), group_name);
-		}
-	}
+        for (node = groups; node != NULL; node = node->next)
+        {
+            const char *group_name = (const char *)node->data;
+            gtk_string_list_append (string_list, group_name);
+        }
+    }
 
-	current_group_name = caja_file_get_group_name (file);
-	current_group_index = tree_model_get_entry_index (model, 0, current_group_name);
+    current_group_name = caja_file_get_group_name (file);
+    current_group_index = -1;
 
-	/* If current group wasn't in list, we prepend it (with a separator).
-	 * This can happen if the current group is an id with no matching
-	 * group in the groups file.
-	 */
-	if (current_group_index < 0 && current_group_name != NULL) {
-		if (groups != NULL) {
-			/* add separator */
-			gtk_combo_box_text_prepend_text (GTK_COMBO_BOX_TEXT (combo_box), "-");
-		}
+    for (i = 0; i < g_list_model_get_n_items (G_LIST_MODEL (string_list)); i++)
+    {
+        const char *item_text = gtk_string_list_get_string (string_list, i);
+        if (strcmp (current_group_name, item_text) == 0)
+        {
+            current_group_index = i;
+            break;
+        }
+    }
 
-		gtk_combo_box_text_prepend_text (GTK_COMBO_BOX_TEXT (combo_box), current_group_name);
-		current_group_index = 0;
-	}
-	gtk_combo_box_set_active (combo_box, current_group_index);
+    /* If current group wasn't in list, we prepend it (with a separator).
+     * This can happen if the current group is an id with no matching
+     * group in the groups file.
+     */
+    if (current_group_index < 0 && current_group_name != NULL)
+    {
+        if (groups != NULL)
+        {
+            /* add separator */
+            const char *sep_items[] = {"-", NULL};
+            gtk_string_list_splice (string_list, 0, 0, sep_items);
+        }
 
-	g_free (current_group_name);
-    	g_list_free_full (groups, g_free);
+        const char *items[] = {current_group_name, NULL};
+        gtk_string_list_splice (string_list, 0, 0, items);
+        current_group_index = 0;
+    }
+    gtk_drop_down_set_selected (dropdown, current_group_index);
+
+    g_free (current_group_name);
+    g_list_free_full (groups, g_free);
 }
 
 static gboolean
@@ -1984,70 +2090,59 @@ combo_box_row_separator_func (GtkTreeModel *model,
 		ret = FALSE;
 	}
 
-  	g_free (text);
-  	return ret;
+    g_free (text);
+    return ret;
 }
 
-static GtkComboBox *
+static GtkDropDown *
 attach_combo_box (GtkGrid *grid,
                   GtkWidget *sibling,
                   gboolean two_columns)
 {
-	GtkWidget *combo_box;
+    GtkWidget *dropdown;
+    GtkStringList *string_list;
+    ComboBoxData *data;
 
-	if (!two_columns) {
-		combo_box = gtk_combo_box_text_new ();
-	} else {
-		GtkTreeModel *model;
-		GtkCellRenderer *renderer;
+    data = g_new0 (ComboBoxData, 1);
+    data->string_list = gtk_string_list_new (NULL);
+    string_list = data->string_list;
 
-		model = GTK_TREE_MODEL (gtk_list_store_new (2, G_TYPE_STRING, G_TYPE_STRING));
-		combo_box = gtk_combo_box_new_with_model (model);
-		g_object_unref (G_OBJECT (model));
+    dropdown = gtk_drop_down_new (G_LIST_MODEL (string_list), NULL);
+    g_object_set_data_full (G_OBJECT (dropdown), "combo-box-data", data, (GDestroyNotify) combo_box_data_free);
 
-		renderer = gtk_cell_renderer_text_new ();
-		gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (combo_box), renderer, TRUE);
-		gtk_cell_layout_add_attribute (GTK_CELL_LAYOUT (combo_box), renderer,
-					       "text", 0);
+    gtk_widget_set_halign (dropdown, GTK_ALIGN_START);
+    gtk_widget_set_visible (dropdown, TRUE);
 
-	}
+    /* Row separator function not directly supported in GtkDropDown;
+     * separators appear as "---" items in the list */
 
-	gtk_widget_set_halign (combo_box, GTK_ALIGN_START);
+    gtk_grid_attach_next_to (grid, dropdown, sibling,
+                             GTK_POS_RIGHT, 1, 1);
 
-	gtk_widget_show (combo_box);
-
-  	gtk_combo_box_set_row_separator_func (GTK_COMBO_BOX (combo_box),
-					      combo_box_row_separator_func,
-					      NULL,
-					      NULL);
-
-	gtk_grid_attach_next_to (grid, combo_box, sibling,
-				 GTK_POS_RIGHT, 1, 1);
-
-	return GTK_COMBO_BOX (combo_box);
+    return GTK_DROP_DOWN (dropdown);
 }
 
-static GtkComboBox*
+static GtkDropDown*
 attach_group_combo_box (GtkGrid *grid,
                         GtkWidget *sibling,
                         CajaFile *file)
 {
-	GtkComboBox *combo_box;
+    GtkDropDown *dropdown;
 
-	combo_box = attach_combo_box (grid, sibling, FALSE);
+    dropdown = attach_combo_box (grid, sibling, FALSE);
 
-	synch_groups_combo_box (combo_box, file);
+    synch_groups_combo_box (dropdown, file);
 
-	/* Connect to signal to update menu when file changes. */
-	g_signal_connect_object (file, "changed",
-				 G_CALLBACK (synch_groups_combo_box),
-				 combo_box, G_CONNECT_SWAPPED);
-	g_signal_connect_data (combo_box, "changed",
-			       G_CALLBACK (changed_group_callback),
-			       caja_file_ref (file),
-			       (GClosureNotify)caja_file_unref, 0);
+    /* Connect to signal to update menu when file changes. */
+    g_signal_connect_object (file, "changed",
+                             G_CALLBACK (synch_groups_combo_box),
+                             dropdown, G_CONNECT_SWAPPED);
+    g_signal_connect_data (dropdown, "notify::selected",
+                           G_CALLBACK (changed_group_callback),
+                           caja_file_ref (file),
+                           (GClosureNotify)caja_file_unref, 0);
 
-	return combo_box;
+    return dropdown;
 }
 
 static void
@@ -2184,157 +2279,200 @@ unschedule_or_cancel_owner_change (FMPropertiesWindow *window)
 }
 
 static void
-changed_owner_callback (GtkComboBox *combo_box, CajaFile* file)
+changed_owner_callback (GtkDropDown *dropdown, GParamSpec *pspec, CajaFile* file)
 {
-	char *owner_text;
-	char **name_array;
-	char *new_owner;
-	char *cur_owner;
+    guint selected = gtk_drop_down_get_selected (dropdown);
+    ComboBoxData *data = g_object_get_data (G_OBJECT (dropdown), "combo-box-data");
+    char *owner_text = NULL;
+    char **name_array;
+    char *new_owner;
+    char *cur_owner;
 
-	g_assert (GTK_IS_COMBO_BOX (combo_box));
-	g_assert (CAJA_IS_FILE (file));
+    g_assert (GTK_IS_DROP_DOWN (dropdown));
+    g_assert (CAJA_IS_FILE (file));
 
-	owner_text = combo_box_get_active_entry (combo_box, 0);
-        if (! owner_text)
-	    return;
-    	name_array = g_strsplit (owner_text, " - ", 2);
-	new_owner = name_array[0];
-	g_free (owner_text);
-	cur_owner = caja_file_get_owner_name (file);
+    if (data == NULL || data->string_list == NULL || data->updating)
+    {
+        return;
+    }
 
-	if (strcmp (new_owner, cur_owner) != 0) {
-		FMPropertiesWindow *window;
+    if (combo_box_item_is_separator (data, selected))
+    {
+        combo_box_snap_back_selection (dropdown, data);
+        return;
+    }
+    if (selected != GTK_INVALID_LIST_POSITION)
+    {
+        data->last_selected = selected;
+    }
 
-		/* Try to change file owner. If this fails, complain to user. */
-		window = FM_PROPERTIES_WINDOW (gtk_widget_get_ancestor (GTK_WIDGET (combo_box), GTK_TYPE_WINDOW));
+    if (selected < g_list_model_get_n_items (G_LIST_MODEL (data->string_list)))
+    {
+        owner_text = g_strdup (gtk_string_list_get_string (data->string_list, selected));
+    }
+    if (!owner_text)
+        return;
 
-		unschedule_or_cancel_owner_change (window);
-		schedule_owner_change (window, file, new_owner);
-	}
-	g_strfreev (name_array);
-	g_free (cur_owner);
+    name_array = g_strsplit (owner_text, " - ", 2);
+    new_owner = name_array[0];
+    g_free (owner_text);
+    cur_owner = caja_file_get_owner_name (file);
+
+    if (strcmp (new_owner, cur_owner) != 0)
+    {
+        FMPropertiesWindow *window;
+
+        /* Try to change file owner. If this fails, complain to user. */
+        window = FM_PROPERTIES_WINDOW (gtk_widget_get_ancestor (GTK_WIDGET (dropdown), GTK_TYPE_WINDOW));
+
+        unschedule_or_cancel_owner_change (window);
+        schedule_owner_change (window, file, new_owner);
+    }
+    g_strfreev (name_array);
+    g_free (cur_owner);
 }
-
 static void
-synch_user_menu (GtkComboBox *combo_box, CajaFile *file)
+synch_user_menu (GtkDropDown *dropdown, CajaFile *file)
 {
-	GList *users;
-	GList *node;
-	GtkTreeModel *model;
-	GtkListStore *store;
-	GtkTreeIter iter;
-	char *user_name;
-	char *owner_name;
-	int owner_index;
-	char **name_array;
+    GList *users;
+    GList *node;
+    GtkStringList *string_list;
+    ComboBoxData *data;
+    GPtrArray *user_data;
+    char *owner_name;
+    int owner_index = -1;
+    guint n_items;
+    guint i;
 
-	g_assert (GTK_IS_COMBO_BOX (combo_box));
-	g_assert (CAJA_IS_FILE (file));
+    g_assert (GTK_IS_DROP_DOWN (dropdown));
+    g_assert (CAJA_IS_FILE (file));
 
-	if (caja_file_is_gone (file)) {
-		return;
-	}
+    if (caja_file_is_gone (file)) {
+        return;
+    }
 
-	users = caja_get_user_names ();
+    users = caja_get_user_names ();
 
-	model = gtk_combo_box_get_model (combo_box);
-	store = GTK_LIST_STORE (model);
-	g_assert (GTK_IS_LIST_STORE (model));
+    data = g_object_get_data (G_OBJECT (dropdown), "combo-box-data");
+    string_list = data ? data->string_list : NULL;
+    user_data = data ? data->user_data : NULL;
 
-	if (!tree_model_entries_equal (model, 1, users)) {
-		int user_index;
+    if (!string_list || !user_data)
+    {
+        g_list_free_full (users, g_free);
+        return;
+    }
 
-		/* Clear the contents of ComboBox in a wacky way because there
-		 * is no function to clear all items and also no function to obtain
-		 * the number of items in a combobox.
-		 */
-		gtk_list_store_clear (store);
+    /* Check if the list needs updating */
+    gboolean need_update = FALSE;
+    n_items = g_list_model_get_n_items (G_LIST_MODEL (string_list));
+    if (n_items != (guint) g_list_length (users))
+    {
+        need_update = TRUE;
+    }
+    else
+    {
+        for (node = users, i = 0; node != NULL; node = node->next, i++)
+        {
+            char *user_name = (char *)node->data;
+            char **name_array = g_strsplit (user_name, "\n", 2);
+            char *combo_text = name_array[1] != NULL ? g_strdup_printf ("%s - %s", name_array[0], name_array[1]) : g_strdup (name_array[0]);
+            const char *item_text = gtk_string_list_get_string (string_list, i);
+            if (strcmp (combo_text, item_text) != 0)
+            {
+                need_update = TRUE;
+                g_free (combo_text);
+                g_strfreev (name_array);
+                break;
+            }
+            g_free (combo_text);
+            g_strfreev (name_array);
+        }
+    }
 
-		for (node = users, user_index = 0; node != NULL; node = node->next, ++user_index) {
-			char *combo_text;
+    if (need_update)
+    {
+        gtk_string_list_splice (string_list, 0, n_items, NULL);
+        g_ptr_array_set_size (user_data, 0);
 
-			user_name = (char *)node->data;
+        for (node = users; node != NULL; node = node->next)
+        {
+            char *user_name = (char *)node->data;
+            char **name_array = g_strsplit (user_name, "\n", 2);
+            char *combo_text = name_array[1] != NULL ? g_strdup_printf ("%s - %s", name_array[0], name_array[1]) : g_strdup (name_array[0]);
 
-			name_array = g_strsplit (user_name, "\n", 2);
-			if (name_array[1] != NULL) {
-				combo_text = g_strdup_printf ("%s - %s", name_array[0], name_array[1]);
-			} else {
-				combo_text = g_strdup (name_array[0]);
-			}
+            gtk_string_list_append (string_list, combo_text);
+            g_ptr_array_add (user_data, g_strdup (user_name));
 
-			gtk_list_store_append (store, &iter);
-			gtk_list_store_set (store, &iter,
-					    0, combo_text,
-					    1, user_name,
-					    -1);
+            g_free (combo_text);
+            g_strfreev (name_array);
+        }
+    }
 
-			g_strfreev (name_array);
-			g_free (combo_text);
-		}
-	}
+    owner_name = caja_file_get_string_attribute (file, "owner");
+    owner_index = -1;
 
-	owner_name = caja_file_get_string_attribute (file, "owner");
-	owner_index = tree_model_get_entry_index (model, 0, owner_name);
+    for (i = 0; i < g_list_model_get_n_items (G_LIST_MODEL (string_list)); i++)
+    {
+        char *stored_user_name = g_ptr_array_index (user_data, i);
+        if (stored_user_name && strcmp (owner_name, stored_user_name) == 0)
+        {
+            owner_index = i;
+            break;
+        }
+    }
 
-	/* If owner wasn't in list, we prepend it (with a separator).
-	 * This can happen if the owner is an id with no matching
-	 * identifier in the passwords file.
-	 */
-	if (owner_index < 0 && owner_name != NULL) {
-		if (users != NULL) {
-			/* add separator */
-			gtk_list_store_prepend (store, &iter);
-			gtk_list_store_set (store, &iter,
-					    0, "-",
-					    1, NULL,
-					    -1);
-		}
+    /* If owner wasn't in list, we prepend it (with a separator).
+     * This can happen if the owner is an id with no matching
+     * identifier in the passwords file.
+     */
+    if (owner_index < 0 && owner_name != NULL)
+    {
+        if (users != NULL)
+        {
+            /* add separator */
+            const char *sep_items[] = {"-", NULL};
+            gtk_string_list_splice (string_list, 0, 0, sep_items);
+            g_ptr_array_insert (user_data, 0, NULL);
+        }
 
-		name_array = g_strsplit (owner_name, " - ", 2);
-		if (name_array[1] != NULL) {
-			user_name = g_strdup_printf ("%s\n%s", name_array[0], name_array[1]);
-		} else {
-			user_name = g_strdup (name_array[0]);
-		}
-		owner_index = 0;
+        const char *items[] = {owner_name, NULL};
+        gtk_string_list_splice (string_list, 0, 0, items);
+        g_ptr_array_insert (user_data, 0, g_strdup (owner_name));
+        owner_index = 0;
+    }
 
-		gtk_list_store_prepend (store, &iter);
-		gtk_list_store_set (store, &iter,
-				    0, owner_name,
-				    1, user_name,
-				    -1);
+    gtk_drop_down_set_selected (dropdown, owner_index);
 
-		g_free (user_name);
-		g_strfreev (name_array);
-	}
-
-	gtk_combo_box_set_active (combo_box, owner_index);
-
-	g_free (owner_name);
-    	g_list_free_full (users, g_free);
+    g_free (owner_name);
+    g_list_free_full (users, g_free);
 }
 
-static GtkComboBox*
+static GtkDropDown*
 attach_owner_combo_box (GtkGrid *grid,
                         GtkWidget *sibling,
                         CajaFile *file)
 {
-	GtkComboBox *combo_box;
+    GtkDropDown *dropdown;
+    ComboBoxData *data;
 
-	combo_box = attach_combo_box (grid, sibling, TRUE);
+    dropdown = attach_combo_box (grid, sibling, TRUE);
+    data = g_object_get_data (G_OBJECT (dropdown), "combo-box-data");
+    g_assert (data != NULL);
+    data->user_data = g_ptr_array_new_with_free_func (g_free);
 
-	synch_user_menu (combo_box, file);
+    synch_user_menu (dropdown, file);
 
-	/* Connect to signal to update menu when file changes. */
-	g_signal_connect_object (file, "changed",
-				 G_CALLBACK (synch_user_menu),
-				 combo_box, G_CONNECT_SWAPPED);
-	g_signal_connect_data (combo_box, "changed",
-			       G_CALLBACK (changed_owner_callback),
-			       caja_file_ref (file),
-			       (GClosureNotify)caja_file_unref, 0);
+    /* Connect to signal to update menu when file changes. */
+    g_signal_connect_object (file, "changed",
+                             G_CALLBACK (synch_user_menu),
+                             dropdown, G_CONNECT_SWAPPED);
+    g_signal_connect_data (dropdown, "notify::selected",
+                           G_CALLBACK (changed_owner_callback),
+                           caja_file_ref (file),
+                           (GClosureNotify)caja_file_unref, 0);
 
-	return combo_box;
+    return dropdown;
 }
 
 static gboolean
@@ -2637,7 +2775,7 @@ create_page_with_hbox (GtkNotebook *notebook,
 	g_assert (title != NULL);
 
 	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-	gtk_widget_show (hbox);
+	gtk_widget_set_visible (hbox, TRUE);
 	gtk_container_set_border_width (GTK_CONTAINER (hbox), 12);
 	gtk_box_set_spacing (GTK_BOX (hbox), 12);
 	gtk_notebook_append_page (notebook, hbox, gtk_label_new (title));
@@ -2655,7 +2793,7 @@ create_page_with_vbox (GtkNotebook *notebook,
 	g_assert (title != NULL);
 
 	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
-	gtk_widget_show (vbox);
+	gtk_widget_set_visible (vbox, TRUE);
 
 	gtk_container_set_border_width (GTK_CONTAINER (vbox), 12);
 	gtk_notebook_append_page (notebook, vbox, gtk_label_new (title));
@@ -2682,7 +2820,7 @@ append_blank_slim_row (GtkGrid *grid)
 
 	w = gtk_label_new (NULL);
 	gtk_label_set_attributes (GTK_LABEL (w), attr_list);
-	gtk_widget_show (w);
+	gtk_widget_set_visible (w, TRUE);
 
 	pango_attr_list_unref (attr_list);
 
@@ -2699,7 +2837,7 @@ create_grid_with_standard_properties (void)
 	gtk_grid_set_row_spacing (GTK_GRID (grid), ROW_PAD);
 	gtk_grid_set_column_spacing (GTK_GRID (grid), 12);
 	gtk_orientable_set_orientation (GTK_ORIENTABLE (grid), GTK_ORIENTATION_VERTICAL);
-	gtk_widget_show (grid);
+	gtk_widget_set_visible (grid, TRUE);
 
 	return grid;
 }
@@ -3208,7 +3346,6 @@ create_pie_widget (FMPropertiesWindow *window)
 {
 	CajaFile		*file;
 	GtkGrid                 *grid;
-	GtkStyleContext		*style;
 
 	GtkWidget 		*pie_canvas;
 	GtkWidget 		*used_canvas;
@@ -3243,24 +3380,17 @@ create_pie_widget (FMPropertiesWindow *window)
 	grid = GTK_GRID (gtk_grid_new ());
 	gtk_container_set_border_width (GTK_CONTAINER (grid), 5);
 	gtk_grid_set_column_spacing (GTK_GRID (grid), 5);
-	style = gtk_widget_get_style_context (GTK_WIDGET (grid));
+	/* GTK4 has no named style-color lookup; use the standard
+	 * chart colors directly. */
+	window->details->used_color.red = USED_FILL_R;
+	window->details->used_color.green = USED_FILL_G;
+	window->details->used_color.blue = USED_FILL_B;
+	window->details->used_color.alpha = 1;
 
-	if (!gtk_style_context_lookup_color (style, "chart_rgba_1", &window->details->used_color)) {
-
-		window->details->used_color.red = USED_FILL_R;
-		window->details->used_color.green = USED_FILL_G;
-		window->details->used_color.blue = USED_FILL_B;
-		window->details->used_color.alpha = 1;
-
-	}
-
-	if (!gtk_style_context_lookup_color (style, "chart_rgba_2", &window->details->free_color)) {
-		window->details->free_color.red = FREE_FILL_R;
-		window->details->free_color.green = FREE_FILL_G;
-		window->details->free_color.blue = FREE_FILL_B;
-		window->details->free_color.alpha = 1;
-
-	}
+	window->details->free_color.red = FREE_FILL_R;
+	window->details->free_color.green = FREE_FILL_G;
+	window->details->free_color.blue = FREE_FILL_B;
+	window->details->free_color.alpha = 1;
 
 	_pie_style_shade (&window->details->used_color, &window->details->used_stroke_color, 0.7);
 	_pie_style_shade (&window->details->free_color, &window->details->free_stroke_color, 0.7);
@@ -3377,7 +3507,7 @@ create_volume_usage_widget (FMPropertiesWindow *window)
 
 	piewidget = create_pie_widget (window);
 
-        gtk_widget_show_all (piewidget);
+        gtk_widget_set_visible (piewidget, TRUE);
 
 	return piewidget;
 }
@@ -3398,7 +3528,7 @@ create_basic_page (FMPropertiesWindow *window)
 
 	gtk_widget_set_halign (icon_pixmap_widget, GTK_ALIGN_END);
 	gtk_widget_set_valign (icon_pixmap_widget, GTK_ALIGN_START);
-	gtk_widget_show (icon_pixmap_widget);
+	gtk_widget_set_visible (icon_pixmap_widget, TRUE);
 
 	gtk_box_pack_start (GTK_BOX (hbox), icon_pixmap_widget, FALSE, FALSE, 0);
 
@@ -3406,7 +3536,7 @@ create_basic_page (FMPropertiesWindow *window)
 
 	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 
-	gtk_widget_show (vbox);
+	gtk_widget_set_visible (vbox, TRUE);
 	gtk_container_add (GTK_CONTAINER (hbox), vbox);
 
 	grid = GTK_GRID (create_grid_with_standard_properties ());
@@ -3627,7 +3757,7 @@ create_emblems_page (FMPropertiesWindow *window)
 	/* stop GTK 3.22 builds from ballooning the properties dialog to full screen height */
 	gtk_scrolled_window_set_max_content_height (GTK_SCROLLED_WINDOW (scroller), 300);
 
-	gtk_widget_show (scroller);
+	gtk_widget_set_visible (scroller, TRUE);
 
 	gtk_notebook_append_page (window->details->notebook,
 				  scroller, gtk_label_new (_("Emblems")));
@@ -3685,7 +3815,7 @@ create_emblems_page (FMPropertiesWindow *window)
 		gtk_container_add (GTK_CONTAINER (emblems_table), button);
 	}
     	g_list_free_full (icons, g_free);
-	gtk_widget_show_all (emblems_table);
+	gtk_widget_set_visible (emblems_table, TRUE);
 }
 
 static void
@@ -4007,7 +4137,7 @@ add_permissions_checkbox_with_label (FMPropertiesWindow *window,
 	gboolean a11y_enabled;
 
 	check_button = gtk_check_button_new_with_mnemonic (label);
-	gtk_widget_show (check_button);
+	gtk_widget_set_visible (check_button, TRUE);
 	if (sibling) {
 		gtk_grid_attach_next_to (grid, check_button, sibling,
 					 GTK_POS_RIGHT, 1, 1);
@@ -4133,328 +4263,361 @@ permission_from_vfs (PermissionType type, guint32 vfs_perm)
 }
 
 static void
-permission_combo_changed (GtkWidget *combo, FMPropertiesWindow *window)
+permission_combo_changed (GtkDropDown *dropdown, GParamSpec *pspec, FMPropertiesWindow *window)
 {
-	GtkTreeIter iter;
-	GtkTreeModel *model;
-	gboolean is_folder, use_original;
-	PermissionType type;
-	int new_perm, mask;
-	guint32 vfs_new_perm, vfs_mask;
+    ComboBoxData *data;
+    guint selected;
+    int new_perm;
+    gboolean use_original;
+    guint32 vfs_new_perm, vfs_mask;
+    gboolean is_folder;
+    PermissionType type;
+    int mask;
 
-	is_folder = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (combo), "is-folder"));
-	type = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (combo), "permission-type"));
+    data = g_object_get_data (G_OBJECT (dropdown), "combo-box-data");
+    if (!data || !data->perm_values || !data->multi_flags || data->updating)
+        return;
 
-	if (is_folder) {
-		mask = PERMISSION_READ|PERMISSION_WRITE|PERMISSION_EXEC;
-	} else {
-		mask = PERMISSION_READ|PERMISSION_WRITE;
-	}
+    is_folder = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (dropdown), "is-folder"));
+    type = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (dropdown), "permission-type"));
 
-	vfs_mask = permission_to_vfs (type, mask);
+    if (is_folder) {
+        mask = PERMISSION_READ|PERMISSION_WRITE|PERMISSION_EXEC;
+    } else {
+        mask = PERMISSION_READ|PERMISSION_WRITE;
+    }
 
-	model = gtk_combo_box_get_model (GTK_COMBO_BOX (combo));
+    vfs_mask = permission_to_vfs (type, mask);
 
-	if (!gtk_combo_box_get_active_iter (GTK_COMBO_BOX (combo),  &iter)) {
-		return;
-	}
-	gtk_tree_model_get (model, &iter, 1, &new_perm, 2, &use_original, -1);
-	vfs_new_perm = permission_to_vfs (type, new_perm);
+    selected = gtk_drop_down_get_selected (dropdown);
+    if (combo_box_item_is_separator (data, selected))
+    {
+        combo_box_snap_back_selection (dropdown, data);
+        return;
+    }
+    if (selected != GTK_INVALID_LIST_POSITION)
+    {
+        data->last_selected = selected;
+    }
+    if (selected == GTK_INVALID_LIST_POSITION || selected >= data->perm_values->len)
+        return;
 
-	update_permissions (window, vfs_new_perm, vfs_mask,
-			    is_folder, FALSE, use_original);
+    new_perm = GPOINTER_TO_INT (g_ptr_array_index (data->perm_values, selected));
+    use_original = GPOINTER_TO_INT (g_ptr_array_index (data->multi_flags, selected));
+    vfs_new_perm = permission_to_vfs (type, new_perm);
+
+    update_permissions (window, vfs_new_perm, vfs_mask,
+                        is_folder, FALSE, use_original);
 }
 
 static void
-permission_combo_add_multiple_choice (GtkComboBox *combo, GtkTreeIter *iter)
+permission_combo_add_multiple_choice (GtkDropDown *dropdown, ComboBoxData *data)
 {
-	GtkTreeModel *model;
-	GtkListStore *store;
-	gboolean found;
+    GtkStringList *string_list = data->string_list;
+    GPtrArray *multi_flags = data->multi_flags;
+    gboolean found = FALSE;
+    guint n_items;
 
-	model = gtk_combo_box_get_model (combo);
-	store = GTK_LIST_STORE (model);
+    n_items = g_list_model_get_n_items (G_LIST_MODEL (string_list));
+    for (guint i = 0; i < n_items; i++)
+    {
+        gboolean multi = GPOINTER_TO_INT (g_ptr_array_index (multi_flags, i));
+        if (multi) {
+            found = TRUE;
+            break;
+        }
+    }
 
-	found = FALSE;
-	gtk_tree_model_get_iter_first (model, iter);
-	do {
-		gboolean multi;
-		gtk_tree_model_get (model, iter, 2, &multi, -1);
-
-		if (multi) {
-			found = TRUE;
-			break;
-		}
-	} while (gtk_tree_model_iter_next (model, iter));
-
-	if (!found) {
-		gtk_list_store_append (store, iter);
-		gtk_list_store_set (store, iter, 0, "---", 1, 0, 2, TRUE, -1);
-	}
+    if (!found) {
+        gtk_string_list_append (string_list, "---");
+        g_ptr_array_add (data->perm_values, GINT_TO_POINTER (0));
+        g_ptr_array_add (multi_flags, GINT_TO_POINTER (TRUE));
+    }
 }
-
 static void
 permission_combo_update (FMPropertiesWindow *window,
-			 GtkComboBox *combo)
+                         GtkDropDown *dropdown)
 {
-	PermissionType type;
-	PermissionValue perm, all_dir_perm, all_file_perm, all_perm;
-	gboolean is_folder, no_files, no_dirs, all_file_same, all_dir_same, all_same;
-	gboolean all_dir_cannot_set, all_file_cannot_set, sensitive;
-	GtkTreeIter iter;
-	int mask;
-	GtkTreeModel *model;
-	GtkListStore *store;
-	GList *l;
-	gboolean is_multi;
+    PermissionType type;
+    PermissionValue perm, all_dir_perm, all_file_perm, all_perm;
+    gboolean is_folder, no_files, no_dirs, all_file_same, all_dir_same, all_same;
+    gboolean all_dir_cannot_set, all_file_cannot_set, sensitive;
+    ComboBoxData *data;
+    GtkStringList *string_list;
+    GPtrArray *perm_values;
+    GPtrArray *multi_flags;
+    GtkTreeIter iter;
+    int mask;
+    GList *l;
+    gboolean is_multi;
 
-	model = gtk_combo_box_get_model (combo);
+    data = g_object_get_data (G_OBJECT (dropdown), "combo-box-data");
+    if (!data)
+        return;
 
-	is_folder = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (combo), "is-folder"));
-	type = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (combo), "permission-type"));
+    string_list = data->string_list;
+    perm_values = data->perm_values;
+    multi_flags = data->multi_flags;
 
-	is_multi = FALSE;
-	if (gtk_combo_box_get_active_iter (GTK_COMBO_BOX (combo),  &iter)) {
-		gtk_tree_model_get (model, &iter, 2, &is_multi, -1);
-	}
+    is_folder = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (dropdown), "is-folder"));
+    type = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (dropdown), "permission-type"));
 
-	if (is_multi && window->details->has_recursive_apply) {
-		/* Never change from an inconsistent state if we have dirs, even
-		 * if the current state is now consistent, because its a useful
-		 * state for recursive apply.
-		 */
-		return;
-	}
+    is_multi = FALSE;
+    guint selected = gtk_drop_down_get_selected (dropdown);
+    if (selected != GTK_INVALID_LIST_POSITION && selected < multi_flags->len)
+    {
+        is_multi = GPOINTER_TO_INT (g_ptr_array_index (multi_flags, selected));
+    }
 
-	no_files = TRUE;
-	no_dirs = TRUE;
-	all_dir_same = TRUE;
-	all_file_same = TRUE;
-	all_dir_perm = 0;
-	all_file_perm = 0;
-	all_dir_cannot_set = TRUE;
-	all_file_cannot_set = TRUE;
+    if (is_multi && window->details->has_recursive_apply) {
+        /* Never change from an inconsistent state if we have dirs, even
+         * if the current state is now consistent, because its a useful
+         * state for recursive apply.
+         */
+        return;
+    }
 
-	for (l = window->details->target_files; l != NULL; l = l->next) {
-		CajaFile *file;
-		guint32 file_permissions;
+    no_files = TRUE;
+    no_dirs = TRUE;
+    all_dir_same = TRUE;
+    all_file_same = TRUE;
+    all_dir_perm = 0;
+    all_file_perm = 0;
+    all_dir_cannot_set = TRUE;
+    all_file_cannot_set = TRUE;
 
-		file = CAJA_FILE (l->data);
+    for (l = window->details->target_files; l != NULL; l = l->next) {
+        CajaFile *file;
+        guint32 file_permissions;
 
-		if (!caja_file_can_get_permissions (file)) {
-			continue;
-		}
+        file = CAJA_FILE (l->data);
 
-		if (caja_file_is_directory (file)) {
-			mask = PERMISSION_READ|PERMISSION_WRITE|PERMISSION_EXEC;
-		} else {
-			mask = PERMISSION_READ|PERMISSION_WRITE;
-		}
+        if (!caja_file_can_get_permissions (file)) {
+            continue;
+        }
 
-		file_permissions = caja_file_get_permissions (file);
+        if (caja_file_is_directory (file)) {
+            mask = PERMISSION_READ|PERMISSION_WRITE|PERMISSION_EXEC;
+        } else {
+            mask = PERMISSION_READ|PERMISSION_WRITE;
+        }
 
-		perm = permission_from_vfs (type, file_permissions) & mask;
+        file_permissions = caja_file_get_permissions (file);
 
-		if (caja_file_is_directory (file)) {
-			if (no_dirs) {
-				all_dir_perm = perm;
-				no_dirs = FALSE;
-			} else if (perm != all_dir_perm) {
-				all_dir_same = FALSE;
-			}
+        perm = permission_from_vfs (type, file_permissions) & mask;
 
-			if (caja_file_can_set_permissions (file)) {
-				all_dir_cannot_set = FALSE;
-			}
-		} else {
-			if (no_files) {
-				all_file_perm = perm;
-				no_files = FALSE;
-			} else if (perm != all_file_perm) {
-				all_file_same = FALSE;
-			}
+        if (caja_file_is_directory (file)) {
+            if (no_dirs) {
+                all_dir_perm = perm;
+                no_dirs = FALSE;
+            } else if (perm != all_dir_perm) {
+                all_dir_same = FALSE;
+            }
 
-			if (caja_file_can_set_permissions (file)) {
-				all_file_cannot_set = FALSE;
-			}
-		}
-	}
+            if (caja_file_can_set_permissions (file)) {
+                all_dir_cannot_set = FALSE;
+            }
+        } else {
+            if (no_files) {
+                all_file_perm = perm;
+                no_files = FALSE;
+            } else if (perm != all_file_perm) {
+                all_file_same = FALSE;
+            }
 
-	if (is_folder) {
-		all_same = all_dir_same;
-		all_perm = all_dir_perm;
-	} else {
-		all_same = all_file_same && !no_files;
-		all_perm = all_file_perm;
-	}
+            if (caja_file_can_set_permissions (file)) {
+                all_file_cannot_set = FALSE;
+            }
+        }
+    }
 
-	store = GTK_LIST_STORE (model);
-	if (all_same) {
-		gboolean found;
+    if (is_folder) {
+        all_same = all_dir_same;
+        all_perm = all_dir_perm;
+    } else {
+        all_same = all_file_same && !no_files;
+        all_perm = all_file_perm;
+    }
 
-		found = FALSE;
-		gtk_tree_model_get_iter_first (model, &iter);
-		do {
-			int current_perm;
-			gtk_tree_model_get (model, &iter, 1, &current_perm, -1);
+    if (all_same) {
+        gboolean found = FALSE;
 
-			if (((PermissionValue) current_perm) == all_perm) {
-				found = TRUE;
-				break;
-			}
-		} while (gtk_tree_model_iter_next (model, &iter));
+        for (guint i = 0; i < g_list_model_get_n_items (G_LIST_MODEL (string_list)); i++)
+        {
+            int current_perm = GPOINTER_TO_INT (g_ptr_array_index (perm_values, i));
+            if (((PermissionValue) current_perm) == all_perm) {
+                found = TRUE;
+                selected = i;
+                break;
+            }
+        }
 
-		if (!found) {
-			GString *str;
-			str = g_string_new ("");
+        if (!found) {
+            GString *str;
+            str = g_string_new ("");
 
-			if (!(all_perm & PERMISSION_READ)) {
-				/* Translators: this gets concatenated to "no read",
-				 * "no access", etc. (see following strings)
-				 */
-				g_string_append (str, _("no "));
-			}
-			if (is_folder) {
-				g_string_append (str, _("list"));
-			} else {
-				g_string_append (str, _("read"));
-			}
+            if (!(all_perm & PERMISSION_READ)) {
+                /* Translators: this gets concatenated to "no read",
+                 * "no access", etc. (see following strings)
+                 */
+                g_string_append (str, _("no "));
+            }
+            if (is_folder) {
+                g_string_append (str, _("list"));
+            } else {
+                g_string_append (str, _("read"));
+            }
 
-			g_string_append (str, ", ");
+            g_string_append (str, ", ");
 
-			if (!(all_perm & PERMISSION_WRITE)) {
-				g_string_append (str, _("no "));
-			}
-			if (is_folder) {
-				g_string_append (str, _("create/delete"));
-			} else {
-				g_string_append (str, _("write"));
-			}
+            if (!(all_perm & PERMISSION_WRITE)) {
+                g_string_append (str, _("no "));
+            }
+            if (is_folder) {
+                g_string_append (str, _("create/delete"));
+            } else {
+                g_string_append (str, _("write"));
+            }
 
-			if (is_folder) {
-				g_string_append (str, ", ");
+            if (is_folder) {
+                g_string_append (str, ", ");
 
-				if (!(all_perm & PERMISSION_EXEC)) {
-					g_string_append (str, _("no "));
-				}
-				g_string_append (str, _("access"));
-			}
+                if (!(all_perm & PERMISSION_EXEC)) {
+                    g_string_append (str, _("no "));
+                }
+                g_string_append (str, _("access"));
+            }
 
-			gtk_list_store_append (store, &iter);
-			gtk_list_store_set (store, &iter,
-					    0, str->str,
-					    1, all_perm, -1);
+            gtk_string_list_append (string_list, str->str);
+            g_ptr_array_add (perm_values, GINT_TO_POINTER (all_perm));
+            g_ptr_array_add (multi_flags, GINT_TO_POINTER (FALSE));
+            selected = g_list_model_get_n_items (G_LIST_MODEL (string_list)) - 1;
 
-			g_string_free (str, TRUE);
-		}
-	} else {
-		permission_combo_add_multiple_choice (combo, &iter);
-	}
+            g_string_free (str, TRUE);
+        }
+    } else {
+        permission_combo_add_multiple_choice (dropdown, data);
 
-	g_signal_handlers_block_by_func (G_OBJECT (combo),
-					 G_CALLBACK (permission_combo_changed),
-					 window);
+        /* Select the "---" mixed-permissions row. */
+        for (guint i = 0; i < g_list_model_get_n_items (G_LIST_MODEL (string_list)); i++)
+        {
+            if (GPOINTER_TO_INT (g_ptr_array_index (multi_flags, i)))
+            {
+                selected = i;
+                break;
+            }
+        }
+    }
 
-	gtk_combo_box_set_active_iter (combo, &iter);
+    g_signal_handlers_block_by_func (G_OBJECT (dropdown),
+                                     G_CALLBACK (permission_combo_changed),
+                                     window);
 
-	/* Also enable if no files found (for recursive
-	   file changes when only selecting folders) */
-	if (is_folder) {
-		sensitive = !all_dir_cannot_set;
-	} else {
-		sensitive = !all_file_cannot_set ||
-			window->details->has_recursive_apply;
-	}
-	gtk_widget_set_sensitive (GTK_WIDGET (combo), sensitive);
+    gtk_drop_down_set_selected (dropdown, selected);
 
-	g_signal_handlers_unblock_by_func (G_OBJECT (combo),
-					   G_CALLBACK (permission_combo_changed),
-					   window);
+    /* Also enable if no files found (for recursive
+       file changes when only selecting folders) */
+    if (is_folder) {
+        sensitive = !all_dir_cannot_set;
+    } else {
+        sensitive = !all_file_cannot_set ||
+            window->details->has_recursive_apply;
+    }
+    gtk_widget_set_sensitive (GTK_WIDGET (dropdown), sensitive);
+
+    g_signal_handlers_unblock_by_func (G_OBJECT (dropdown),
+                                       G_CALLBACK (permission_combo_changed),
+                                       window);
 
 }
 
 static void
 add_permissions_combo_box (FMPropertiesWindow *window, GtkGrid *grid,
-			   PermissionType type, gboolean is_folder,
-			   gboolean short_label)
+                           PermissionType type, gboolean is_folder,
+                           gboolean short_label)
 {
-	GtkWidget *combo;
-	GtkLabel *label;
-	GtkListStore *store;
-	GtkCellRenderer *cell;
-	GtkTreeIter iter;
-	AtkObject *atk_object;
-	static const gchar *const descriptions[4][3] = {
-		{ N_("Access:"), N_("Folder access:"), N_("File access:") },
-		/* As the UI lacks semantic grouping, provide more context for accessibility */
-		{ N_("User access:"), N_("User folder access:"), N_("User file access:") },
-		{ N_("Group access:"), N_("Group folder access:"), N_("Group file access:") },
-		{ N_("Others access:"), N_("Others folder access:"), N_("Others file access:") }
-	};
-	const guint group = short_label ? 0 : is_folder ? 1 : 2;
+    GtkWidget *dropdown;
+    GtkLabel *label;
+    GtkStringList *string_list;
+    ComboBoxData *data;
+    AtkObject *atk_object;
+    static const gchar *const descriptions[4][3] = {
+        { N_("Access:"), N_("Folder access:"), N_("File access:") },
+        /* As the UI lacks semantic grouping, provide more context for accessibility */
+        { N_("User access:"), N_("User folder access:"), N_("User file access:") },
+        { N_("Group access:"), N_("Group folder access:"), N_("Group file access:") },
+        { N_("Others access:"), N_("Others folder access:"), N_("Others file access:") }
+    };
+    const guint group = short_label ? 0 : is_folder ? 1 : 2;
 
-	g_return_if_fail (type + 1 < G_N_ELEMENTS (descriptions));
+    g_return_if_fail (type + 1 < G_N_ELEMENTS (descriptions));
 
-	label = attach_title_field (grid, _(descriptions[0][group]));
+    label = attach_title_field (grid, _(descriptions[0][group]));
 
-	atk_object = gtk_widget_get_accessible (GTK_WIDGET (label));
-	if (GTK_IS_ACCESSIBLE (atk_object)) {
-		atk_object_set_name (atk_object, _(descriptions[type + 1][group]));
-	}
+    atk_object = gtk_widget_get_accessible (GTK_WIDGET (label));
+    if (GTK_IS_ACCESSIBLE (atk_object)) {
+        atk_object_set_name (atk_object, _(descriptions[type + 1][group]));
+    }
 
-	store = gtk_list_store_new (3, G_TYPE_STRING, G_TYPE_INT, G_TYPE_BOOLEAN);
-	combo = gtk_combo_box_new_with_model (GTK_TREE_MODEL (store));
+    data = g_new0 (ComboBoxData, 1);
+    data->string_list = gtk_string_list_new (NULL);
+    data->perm_values = g_ptr_array_new_with_free_func (g_free);
+    data->multi_flags = g_ptr_array_new_with_free_func (g_free);
+    string_list = data->string_list;
 
-	g_object_set_data (G_OBJECT (combo), "is-folder", GINT_TO_POINTER (is_folder));
-	g_object_set_data (G_OBJECT (combo), "permission-type", GINT_TO_POINTER (type));
+    dropdown = gtk_drop_down_new (G_LIST_MODEL (string_list), NULL);
+    g_object_set_data_full (G_OBJECT (dropdown), "combo-box-data", data, (GDestroyNotify) combo_box_data_free);
+    g_object_set_data (G_OBJECT (dropdown), "is-folder", GINT_TO_POINTER (is_folder));
+    g_object_set_data (G_OBJECT (dropdown), "permission-type", GINT_TO_POINTER (type));
 
-	if (is_folder) {
-		if (type != PERMISSION_USER) {
-			gtk_list_store_append (store, &iter);
-			/* Translators: this is referred to the permissions
-			 * the user has in a directory.
-			 */
-			gtk_list_store_set (store, &iter, 0, _("None"), 1, 0, -1);
-		}
-		gtk_list_store_append (store, &iter);
-		gtk_list_store_set (store, &iter, 0, _("List files only"), 1, PERMISSION_READ, -1);
-		gtk_list_store_append (store, &iter);
-		gtk_list_store_set (store, &iter, 0, _("Access files"), 1, PERMISSION_READ|PERMISSION_EXEC, -1);
-		gtk_list_store_append (store, &iter);
-		gtk_list_store_set (store, &iter, 0, _("Create and delete files"), 1, PERMISSION_READ|PERMISSION_EXEC|PERMISSION_WRITE, -1);
-	} else {
-		if (type != PERMISSION_USER) {
-			gtk_list_store_append (store, &iter);
-			gtk_list_store_set (store, &iter, 0, _("None"), 1, 0, -1);
-		}
-		gtk_list_store_append (store, &iter);
-		gtk_list_store_set (store, &iter, 0, _("Read-only"), 1, PERMISSION_READ, -1);
-		gtk_list_store_append (store, &iter);
-		gtk_list_store_set (store, &iter, 0, _("Read and write"), 1, PERMISSION_READ|PERMISSION_WRITE, -1);
-	}
-	if (window->details->has_recursive_apply) {
-		permission_combo_add_multiple_choice (GTK_COMBO_BOX (combo), &iter);
-	}
+    if (is_folder) {
+        if (type != PERMISSION_USER) {
+            gtk_string_list_append (string_list, _("None"));
+            g_ptr_array_add (data->perm_values, GINT_TO_POINTER (0));
+            g_ptr_array_add (data->multi_flags, GINT_TO_POINTER (FALSE));
+        }
+        gtk_string_list_append (string_list, _("List files only"));
+        g_ptr_array_add (data->perm_values, GINT_TO_POINTER (PERMISSION_READ));
+        g_ptr_array_add (data->multi_flags, GINT_TO_POINTER (FALSE));
 
-	g_object_unref (store);
+        gtk_string_list_append (string_list, _("Access files"));
+        g_ptr_array_add (data->perm_values, GINT_TO_POINTER (PERMISSION_READ|PERMISSION_EXEC));
+        g_ptr_array_add (data->multi_flags, GINT_TO_POINTER (FALSE));
 
-	window->details->permission_combos =
-		g_list_prepend (window->details->permission_combos,
-				combo);
+        gtk_string_list_append (string_list, _("Create and delete files"));
+        g_ptr_array_add (data->perm_values, GINT_TO_POINTER (PERMISSION_READ|PERMISSION_EXEC|PERMISSION_WRITE));
+        g_ptr_array_add (data->multi_flags, GINT_TO_POINTER (FALSE));
+    } else {
+        if (type != PERMISSION_USER) {
+            gtk_string_list_append (string_list, _("None"));
+            g_ptr_array_add (data->perm_values, GINT_TO_POINTER (0));
+            g_ptr_array_add (data->multi_flags, GINT_TO_POINTER (FALSE));
+        }
+        gtk_string_list_append (string_list, _("Read-only"));
+        g_ptr_array_add (data->perm_values, GINT_TO_POINTER (PERMISSION_READ));
+        g_ptr_array_add (data->multi_flags, GINT_TO_POINTER (FALSE));
 
-	g_signal_connect (combo, "changed", G_CALLBACK (permission_combo_changed), window);
+        gtk_string_list_append (string_list, _("Read and write"));
+        g_ptr_array_add (data->perm_values, GINT_TO_POINTER (PERMISSION_READ|PERMISSION_WRITE));
+        g_ptr_array_add (data->multi_flags, GINT_TO_POINTER (FALSE));
+    }
 
-	cell = gtk_cell_renderer_text_new ();
-	gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (combo), cell, TRUE);
-	gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (combo), cell,
-					"text", 0,
-					NULL);
+    if (window->details->has_recursive_apply) {
+        permission_combo_add_multiple_choice (GTK_DROP_DOWN (dropdown), data);
+    }
 
-	gtk_label_set_mnemonic_widget (label, combo);
-	gtk_widget_show (combo);
+    window->details->permission_combos =
+        g_list_prepend (window->details->permission_combos,
+                        dropdown);
 
-	gtk_grid_attach_next_to (grid, combo, GTK_WIDGET (label),
-				 GTK_POS_RIGHT, 1, 1);
+    g_signal_connect (dropdown, "notify::selected", G_CALLBACK (permission_combo_changed), window);
+
+    gtk_label_set_mnemonic_widget (label, dropdown);
+    gtk_widget_set_visible (dropdown, TRUE);
+    gtk_widget_set_halign (dropdown, GTK_ALIGN_START);
+
+    gtk_grid_attach_next_to (grid, dropdown, GTK_WIDGET (label),
+                             GTK_POS_RIGHT, 1, 1);
 }
 
 static GtkWidget *
@@ -4467,7 +4630,7 @@ append_special_execution_checkbox (FMPropertiesWindow *window,
 	GtkWidget *check_button;
 
 	check_button = gtk_check_button_new_with_mnemonic (label_text);
-	gtk_widget_show (check_button);
+	gtk_widget_set_visible (check_button, TRUE);
 
 	if (sibling != NULL) {
 		gtk_grid_attach_next_to (grid, check_button, sibling,
@@ -4570,7 +4733,7 @@ create_simple_permissions (FMPropertiesWindow *window, GtkGrid *page_grid)
 	has_directory = files_has_directory (window);
 
 	if (!is_multi_file_window (window) && caja_file_can_set_owner (get_target_file (window))) {
-		GtkComboBox *owner_combo_box;
+		GtkDropDown *owner_combo_box;
 
 		owner_label = attach_title_field (page_grid, _("_Owner:"));
 		/* Combo box in this case. */
@@ -4602,7 +4765,7 @@ create_simple_permissions (FMPropertiesWindow *window, GtkGrid *page_grid)
 	append_blank_slim_row (page_grid);
 
 	if (!is_multi_file_window (window) && caja_file_can_set_group (get_target_file (window))) {
-		GtkComboBox *group_combo_box;
+		GtkDropDown *group_combo_box;
 
 		group_label = attach_title_field (page_grid, _("_Group:"));
 
@@ -4675,7 +4838,7 @@ create_permission_checkboxes (FMPropertiesWindow *window,
 	other_perm_label = attach_title_field (page_grid, _("Others:"));
 
 	check_button_grid = GTK_GRID (create_grid_with_standard_properties ());
-	gtk_widget_show (GTK_WIDGET (check_button_grid));
+	gtk_widget_set_visible (GTK_WIDGET (check_button_grid), TRUE);
 
 	gtk_grid_attach_next_to (page_grid, GTK_WIDGET (check_button_grid),
 				 GTK_WIDGET (owner_perm_label),
@@ -4762,7 +4925,7 @@ create_advanced_permissions (FMPropertiesWindow *window, GtkGrid *page_grid)
 	gboolean has_directory, has_file;
 
 	if (!is_multi_file_window (window) && caja_file_can_set_owner (get_target_file (window))) {
-		GtkComboBox *owner_combo_box;
+		GtkDropDown *owner_combo_box;
 
 		owner_label  = attach_title_field (page_grid, _("_Owner:"));
 		/* Combo box in this case. */
@@ -4786,7 +4949,7 @@ create_advanced_permissions (FMPropertiesWindow *window, GtkGrid *page_grid)
 	}
 
 	if (!is_multi_file_window (window) && caja_file_can_set_group (get_target_file (window))) {
-		GtkComboBox *group_combo_box;
+		GtkDropDown *group_combo_box;
 
 		group_label = attach_title_field (page_grid, _("_Group:"));
 
@@ -4980,7 +5143,7 @@ create_permissions_page (FMPropertiesWindow *window)
 
 		page_grid = GTK_GRID (create_grid_with_standard_properties ());
 
-		gtk_widget_show (GTK_WIDGET (page_grid));
+		gtk_widget_set_visible (GTK_WIDGET (page_grid), TRUE);
 		gtk_box_pack_start (GTK_BOX (vbox),
 				    GTK_WIDGET (page_grid),
 				    TRUE, TRUE, 0);
@@ -5008,12 +5171,12 @@ create_permissions_page (FMPropertiesWindow *window)
 			GtkWidget *button, *hbox;
 
 			hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-			gtk_widget_show (hbox);
+			gtk_widget_set_visible (hbox, TRUE);
 			/* TODO(GTK4): see note above; plain add for now. */
 			gtk_container_add (GTK_CONTAINER (page_grid), hbox);
 
 			button = gtk_button_new_with_mnemonic (_("Apply Permissions to Enclosed Files"));
-			gtk_widget_show (button);
+			gtk_widget_set_visible (button, TRUE);
 			gtk_box_pack_start (GTK_BOX (hbox), button, FALSE, FALSE, 0);
 			g_signal_connect (button, "clicked",
 					  G_CALLBACK (apply_recursive_clicked),
@@ -5289,7 +5452,7 @@ create_open_with_page (FMPropertiesWindow *window)
 		vbox = caja_mime_application_chooser_new_for_multiple_files (uris, mime_type);
 	}
 
-	gtk_widget_show (vbox);
+	gtk_widget_set_visible (vbox, TRUE);
 	g_free (mime_type);
 
 	gtk_notebook_append_page (window->details->notebook,
@@ -5385,7 +5548,7 @@ create_properties_window (StartupData *startup_data)
                                        scroll_controller);
         }
 
-	gtk_widget_show (GTK_WIDGET (window->details->notebook));
+	gtk_widget_set_visible (GTK_WIDGET (window->details->notebook), TRUE);
 	gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (window))),
 			    GTK_WIDGET (window->details->notebook),
 			    TRUE, TRUE, 0);
@@ -5644,7 +5807,7 @@ real_response (GtkDialog *dialog,
 	switch (response) {
 	case GTK_RESPONSE_HELP:
 		gtk_show_uri_on_window (GTK_WINDOW (dialog),
-			                "help:mate-user-guide/goscaja-51",
+			                "help:nexaris-user-guide/goscaja-51",
 			                gtk_get_current_event_time (),
 			                &error);
 		if (error != NULL) {
@@ -5909,7 +6072,7 @@ custom_icon_file_chooser_response_cb (GtkDialog *dialog,
 		break;
 	}
 
-	gtk_widget_hide (GTK_WIDGET (dialog));
+	gtk_widget_set_visible (GTK_WIDGET (dialog), FALSE);
 }
 
 static void
@@ -6005,7 +6168,7 @@ select_image_button_callback (GtkWidget *widget,
 
 	g_signal_connect (dialog, "response",
 			  G_CALLBACK (custom_icon_file_chooser_response_cb), window);
-	gtk_widget_show (dialog);
+	gtk_widget_set_visible (dialog, TRUE);
 }
 
 static void

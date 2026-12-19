@@ -1,20 +1,20 @@
 #!/usr/bin/perl
 =pod
 
-    update-authors.pl is part of MATE Terminal.
+    update-authors.pl is part of Nexaris Terminal.
 
-    MATE Terminal is free software: you can redistribute it and/or modify
+    Nexaris Terminal is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
     the Free Software Foundation, either version 2 of the License, or
     (at your option) any later version.
 
-    MATE Terminal is distributed in the hope that it will be useful,
+    Nexaris Terminal is distributed in the hope that it will be useful,
     but WITHOUT ANY WARRANTY; without even the implied warranty of
     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with MATE Terminal.  If not, see <http://www.gnu.org/licenses/>.
+    along with Nexaris Terminal.  If not, see <http://www.gnu.org/licenses/>.
 
 =cut
 use strict;
@@ -53,7 +53,7 @@ sub GetCurrentAuthors {
 }
 
 sub GetNewAuthors {
-  my @authors = `git log --pretty="%an <%ae>" --since "2012-01-01" -- . "_.h" "_.c" | sort | uniq | sed 's/@/%/g' | sed '/^mate-i18n.*/d'`;
+  my @authors = `git log --pretty="%an <%ae>" --since "2012-01-01" -- . "_.h" "_.c" | sort | uniq | sed 's/@/%/g' | sed '/^nexaris-i18n.*/d'`;
   chomp @authors;
   return ReplaceAuthors(@authors);
 }

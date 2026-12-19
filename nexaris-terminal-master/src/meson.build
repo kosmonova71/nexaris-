@@ -10,9 +10,9 @@ version_h = configure_file(
 )
 
 cargs = [
-  '-DG_LOG_DOMAIN="marco"',
+  '-DG_LOG_DOMAIN="nexaris-terminal"',
   '-DTERMINAL_COMPILATION',
-  '-DTERMINAL_RESOURCES_PATH_PREFIX="/org/mate/terminal"',
+  '-DTERMINAL_RESOURCES_PATH_PREFIX="/org/nexaris/terminal"',
   '-DTERM_DATADIR="@0@"'.format(datadir),
   '-DTERM_LOCALEDIR="@0@/locale"'.format(datadir),
   '-DTERM_PKGDATADIR="@0@"'.format(pkgdatadir),
@@ -82,7 +82,7 @@ schemas_data = configuration_data()
 schemas_data.set('GETTEXT_PACKAGE', meson.project_name())
 
 schemas_in = [
-  'org.mate.terminal.gschema.xml',
+  'org.nexaris.terminal.gschema.xml',
 ]
 
 schemas = []
@@ -116,7 +116,7 @@ marshalers = gnome.genmarshal('terminal-marshal',
   prefix: '_terminal_marshal',
 )
 
-executable('mate-terminal',
+executable('nexaris-terminal',
   sources, source_enum, source_resources, marshalers,
   include_directories : [
     include_directories('.'),

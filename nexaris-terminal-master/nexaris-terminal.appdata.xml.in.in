@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2014 Nexaris team <nexaris-dev@ml.nexaris-desktop.org> -->
+<component type="desktop">
+ <id>nexaris-terminal.desktop</id>
+ <metadata_license>CC0-1.0</metadata_license>
+ <project_license>GPL-3.0+</project_license>
+ <name>Nexaris Terminal</name>
+ <summary>A terminal emulator for the Nexaris desktop environment</summary>
+ <description>
+  <p>
+   Nexaris Terminal is a terminal emulation application that you can use
+   to access a UNIX shell in the Nexaris environment. Nexaris Terminal emulates
+   the xterm program developed by the X Consortium. It supports translucent
+   backgrounds, opening multiple terminals in a single window (tabs) and
+   clickable URLs.
+  </p>
+  <p>
+   Nexaris Terminal is a fork of GNOME Terminal and part of the Nexaris Desktop Environment.
+   If you would like to know more about Nexaris and Nexaris Terminal, please visit the
+   project's home page.
+  </p>
+ </description>
+ <screenshots>
+  <screenshot type="default">
+   <image width="960" height="540">
+    https://alexpl.fedorapeople.org/AppData/nexaris-terminal/screens/nexaris-terminal_01.png
+   </image>
+  </screenshot>
+  <screenshot>
+   <image width="960" height="540">
+    https://alexpl.fedorapeople.org/AppData/nexaris-terminal/screens/nexaris-terminal_02.png
+   </image>
+  </screenshot>
+  <screenshot>
+   <image width="960" height="540">
+    https://alexpl.fedorapeople.org/AppData/nexaris-terminal/screens/nexaris-terminal_03.png
+   </image>
+  </screenshot>
+ </screenshots>
+ <url type="homepage">@PACKAGE_URL@</url>
+ <updatecontact>nexaris-dev@ml.nexaris-desktop.org</updatecontact>
+ <project_group>Nexaris</project_group>
+</component>

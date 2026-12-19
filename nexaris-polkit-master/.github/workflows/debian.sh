@@ -16,7 +16,7 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://salsa.debian.org/debian-mate-team/mate-polkit
+# https://salsa.debian.org/debian-nexaris-team/nexaris-polkit
 requires+=(
 	autoconf-archive
 	autopoint
@@ -27,7 +27,7 @@ requires+=(
 	libpolkit-agent-1-dev
 	libpolkit-gobject-1-dev
 	make
-	mate-common
+	nexaris-common
 )
 
 infobegin "Update system"

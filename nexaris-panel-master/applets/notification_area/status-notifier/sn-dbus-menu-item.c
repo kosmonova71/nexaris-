@@ -18,7 +18,7 @@
 #include <config.h>
 
 #include "sn-dbus-menu-item.h"
-#include "mate-panel-compat.h"
+#include "nexaris-panel-compat.h"
 
 #define SN_MENU_ICON_SIZE 16
 

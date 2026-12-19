@@ -226,7 +226,7 @@ file_list_ready_cb (GList *files,
     gtk_label_set_xalign (GTK_LABEL (label), 0.0);
     gtk_box_pack_start (GTK_BOX (details->titles_vbox),
                         label, FALSE, FALSE, 0);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     attr_list = pango_attr_list_new ();
     pango_attr_list_insert (attr_list, pango_attr_weight_new (PANGO_WEIGHT_BOLD));
@@ -242,7 +242,7 @@ file_list_ready_cb (GList *files,
     gtk_label_set_xalign (GTK_LABEL (label), 0.0);
     gtk_box_pack_start (GTK_BOX (details->titles_vbox),
                         label, FALSE, FALSE, 0);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
     g_free (primary_text);
     g_free (secondary_text);
 
@@ -256,7 +256,7 @@ file_list_ready_cb (GList *files,
     set_image_from_surface (details->dest_image, surface);
     gtk_box_pack_start (GTK_BOX (details->first_hbox),
                         details->dest_image, FALSE, FALSE, 0);
-    gtk_widget_show (details->dest_image);
+    gtk_widget_set_visible (details->dest_image, TRUE);
     cairo_surface_destroy (surface);
 
     surface = caja_file_get_icon_surface (src,
@@ -268,7 +268,7 @@ file_list_ready_cb (GList *files,
     set_image_from_surface (details->src_image, surface);
     gtk_box_pack_start (GTK_BOX (details->second_hbox),
                         details->src_image, FALSE, FALSE, 0);
-    gtk_widget_show (details->src_image);
+    gtk_widget_set_visible (details->src_image, TRUE);
     cairo_surface_destroy (surface);
 
     /* Set up labels */
@@ -304,7 +304,7 @@ file_list_ready_cb (GList *files,
                           label_text);
     gtk_box_pack_start (GTK_BOX (details->first_hbox),
                         label, FALSE, FALSE, 0);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     g_free (size);
     g_free (type);
@@ -343,7 +343,7 @@ file_list_ready_cb (GList *files,
                           label_text);
     gtk_box_pack_start (GTK_BOX (details->second_hbox),
                         label, FALSE, FALSE, 0);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     g_free (size);
     g_free (date);
@@ -365,7 +365,7 @@ file_list_ready_cb (GList *files,
     /* If meld is installed, and source and destination arent binary
      * files, show the diff button
      */
-    gtk_widget_hide (details->diff_button);
+    gtk_widget_set_visible (details->diff_button, FALSE);
     if (!source_is_dir && !dest_is_dir)
     {
         gchar *meld_found = g_find_program_in_path ("meld");
@@ -378,7 +378,7 @@ file_list_ready_cb (GList *files,
             dest_is_binary = caja_file_is_binary (details->destination);
 
             if (!src_is_binary && !dest_is_binary)
-                gtk_widget_show (details->diff_button);
+                gtk_widget_set_visible (details->diff_button, TRUE);
         }
     }
 
@@ -442,8 +442,8 @@ entry_text_changed_cb (GtkEditable *entry,
     if  (g_strcmp0 (gtk_entry_get_text (GTK_ENTRY (entry)), "") != 0 &&
             g_strcmp0 (gtk_entry_get_text (GTK_ENTRY (entry)), details->conflict_name) != 0)
     {
-        gtk_widget_hide (details->replace_button);
-        gtk_widget_show (details->rename_button);
+        gtk_widget_set_visible (details->replace_button, FALSE);
+        gtk_widget_set_visible (details->rename_button, TRUE);
 
         gtk_widget_set_sensitive (details->checkbox, FALSE);
 
@@ -452,8 +452,8 @@ entry_text_changed_cb (GtkEditable *entry,
     }
     else
     {
-        gtk_widget_hide (details->rename_button);
-        gtk_widget_show (details->replace_button);
+        gtk_widget_set_visible (details->rename_button, FALSE);
+        gtk_widget_set_visible (details->replace_button, TRUE);
 
         gtk_widget_set_sensitive (details->checkbox, TRUE);
 
@@ -505,13 +505,13 @@ checkbox_toggled_cb (GtkToggleButton *t,
             g_strcmp0 (gtk_entry_get_text (GTK_ENTRY (details->entry)),
                        details->conflict_name) != 0)
     {
-        gtk_widget_hide (details->replace_button);
-        gtk_widget_show (details->rename_button);
+        gtk_widget_set_visible (details->replace_button, FALSE);
+        gtk_widget_set_visible (details->rename_button, TRUE);
     }
     else
     {
-        gtk_widget_hide (details->rename_button);
-        gtk_widget_show (details->replace_button);
+        gtk_widget_set_visible (details->rename_button, FALSE);
+        gtk_widget_set_visible (details->replace_button, TRUE);
     }
 }
 
@@ -646,7 +646,7 @@ caja_file_conflict_dialog_init (CajaFileConflictDialog *fcd)
     g_signal_connect (widget, "clicked",
                       G_CALLBACK (reset_button_clicked_cb), dialog);
 
-    gtk_widget_show_all (vbox2);
+    gtk_widget_set_visible (vbox2, TRUE);
 
     /* Setup the diff button for text files */
     details->diff_button = gtk_button_new_with_label (_("Differences..."));
@@ -654,7 +654,7 @@ caja_file_conflict_dialog_init (CajaFileConflictDialog *fcd)
     gtk_box_pack_start (GTK_BOX (vbox), details->diff_button, FALSE, FALSE, 6);
     g_signal_connect (details->diff_button, "clicked",
                       G_CALLBACK (diff_button_clicked_cb), dialog);
-    gtk_widget_hide (details->diff_button);
+    gtk_widget_set_visible (details->diff_button, FALSE);
 
     /* Setup the checkbox to apply the action to all files */
     widget = gtk_check_button_new_with_mnemonic (_("Apply this action to all files and folders"));
@@ -679,7 +679,7 @@ caja_file_conflict_dialog_init (CajaFileConflictDialog *fcd)
         gtk_dialog_add_button (dialog,
                                _("Re_name"),
                                CONFLICT_RESPONSE_RENAME);
-    gtk_widget_hide (details->rename_button);
+    gtk_widget_set_visible (details->rename_button, FALSE);
 
     details->replace_button =
         gtk_dialog_add_button (dialog,
@@ -696,7 +696,7 @@ caja_file_conflict_dialog_init (CajaFileConflictDialog *fcd)
     gtk_box_set_spacing (GTK_BOX (gtk_dialog_get_content_area (dialog)), 14);
     gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 
-    gtk_widget_show_all (dialog_area);
+    gtk_widget_set_visible (dialog_area, TRUE);
 }
 
 static void

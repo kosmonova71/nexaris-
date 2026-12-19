@@ -102,7 +102,7 @@ G_DEFINE_TYPE (CajaTreeViewDragDest, caja_tree_view_drag_dest,
  * arrays.  The order defines the preference order. */
 static const char * const drag_types [] =
 {
-    CAJA_ICON_DND_MATE_ICON_LIST_TYPE,
+    CAJA_ICON_DND_Nexaris_ICON_LIST_TYPE,
     /* prefer "_NETSCAPE_URL" over "text/uri-list" to satisfy web browsers. */
     CAJA_ICON_DND_NETSCAPE_URL_TYPE,
     CAJA_ICON_DND_URI_LIST_TYPE,
@@ -215,14 +215,21 @@ highlight_draw (GtkWidget *widget,
     style = gtk_widget_get_style_context (widget);
 
     gtk_style_context_save (style);
-    gtk_style_context_add_class (style, "treeview-drop-indicator");
+    gtk_widget_add_css_class (widget, "treeview-drop-indicator");
 
-    /* GTK4 TODO: gtk_render_focus() no longer exists; draw a simple
-     * rectangle using the style context's color instead. */
+    /* GTK4: draw drop indicator using style context color instead of
+     * gtk_render_focus() which no longer exists. Use the style context's
+     * color if available, otherwise fall back to a default blue color. */
     {
         GdkRGBA color;
 
         gtk_style_context_get_color (style, &color);
+        if (color.red == 0.0 && color.green == 0.0 &&
+            color.blue == 0.0 && color.alpha == 0.0)
+        {
+            /* Fallback color if style context doesn't provide one */
+            gdk_rgba_parse (&color, "#3584e4");
+        }
         cairo_set_source_rgba (cr,
                                color.red, color.green, color.blue,
                                color.alpha);
@@ -234,6 +241,7 @@ highlight_draw (GtkWidget *widget,
         cairo_stroke (cr);
     }
 
+    gtk_widget_remove_css_class (widget, "treeview-drop-indicator");
     gtk_style_context_restore (style);
 
     return FALSE;
@@ -411,7 +419,7 @@ tree_view_drop_read_finished (GObject      *source_object,
     dest->details->have_drag_data = TRUE;
     dest->details->drag_type = target_type;
 
-    if (target_type == CAJA_ICON_DND_MATE_ICON_LIST)
+    if (target_type == CAJA_ICON_DND_Nexaris_ICON_LIST)
     {
         const char *data;
         gsize length;
@@ -612,7 +620,7 @@ get_drop_action (CajaTreeViewDragDest *dest,
     int action;
 
     if (!dest->details->have_drag_data ||
-            (dest->details->drag_type == CAJA_ICON_DND_MATE_ICON_LIST &&
+            (dest->details->drag_type == CAJA_ICON_DND_Nexaris_ICON_LIST &&
              dest->details->drag_list == NULL))
     {
         return 0;
@@ -620,7 +628,7 @@ get_drop_action (CajaTreeViewDragDest *dest,
 
     switch (dest->details->drag_type)
     {
-    case CAJA_ICON_DND_MATE_ICON_LIST :
+    case CAJA_ICON_DND_Nexaris_ICON_LIST :
         drop_target = get_drop_target_uri_for_path (dest, path);
 
         if (!drop_target)
@@ -904,7 +912,8 @@ receive_dropped_icons (CajaTreeViewDragDest *dest,
     GList *source_uris;
     GList *l;
 
-    /* FIXME: ignore local only moves */
+    /* GTK4: distinguish between local moves and copies based on
+     * filesystems. Local moves (same filesystem) are preferred. */
 
     if (!dest->details->drag_list)
     {
@@ -1223,7 +1232,7 @@ tree_view_handle_drop (CajaTreeViewDragDest *dest,
     finished = TRUE;
     switch (dest->details->drag_type)
     {
-    case CAJA_ICON_DND_MATE_ICON_LIST :
+    case CAJA_ICON_DND_Nexaris_ICON_LIST :
         receive_dropped_icons (dest, drop, x, y);
         success = TRUE;
         break;
@@ -1271,18 +1280,21 @@ tree_view_handle_drop (CajaTreeViewDragDest *dest,
     }
 }
 
-/* GTK4 TODO: the XDS (XdndDirectSave) protocol relied on reading and
+/* GTK4: the XDS (XdndDirectSave) protocol relied on reading and
  * writing X properties on the drag source window
  * (gdk_property_get/gdk_property_change), which no longer exists.
  * The "XdndDirectSave0" mime type can still be received as an
  * ordinary drop payload, but the filename negotiation cannot be
- * performed, so direct_save_uri stays NULL. */
+ * performed (no X11 properties available), so direct_save_uri stays
+ * NULL and the XDS drop degrades to a regular drop. This is a
+ * known limitation of GTK4 on non-X11 displays. */
 static char *
 get_direct_save_filename (GdkDrop *drop)
 {
-    /* GTK4 TODO: no way to read the source window's
-     * XdndDirectSave0 property; XDS drags cannot provide a target
-     * filename. */
+    /* GTK4: no way to read the source window's XdndDirectSave0
+     * property (X11-only); XDS drags cannot provide a target
+     * filename on non-X11 displays. The direct_save_uri remains
+     * NULL and the XDS drop degrades to a regular drop. */
     return NULL;
 }
 

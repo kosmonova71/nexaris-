@@ -42,7 +42,7 @@ noinst_PROGRAMS = \
 AM_CPPFLAGS += \
 	-I $(top_srcdir)			\
 	-I $(top_srcdir)/src			\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"	\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"	\
 	-DPKGLIBDIR=\""$(pkglibdir)"\"		\
 	-DG_LOG_DOMAIN=\"${NA_LOGDOMAIN_TEST}\"	\
 	$(CAJA_ACTIONS_CFLAGS)			\

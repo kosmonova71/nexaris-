@@ -2,7 +2,7 @@
 <!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN"
 "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
   <!ENTITY appversion "2.26">
-  <!ENTITY app "mate-user-share">
+  <!ENTITY app "nexaris-user-share">
 ]>
 
 <article id="index" lang="en">
@@ -10,7 +10,7 @@
 	 <title>Personal File Sharing Manual</title>
      <copyright>
        <year>2015-2020</year>
-       <holder>MATE Documentation Project</holder>
+       <holder>Nexaris Documentation Project</holder>
      </copyright>
 	 <copyright>
 		<year>2009</year>
@@ -39,18 +39,18 @@
 	 <releaseinfo>This manual describes version &appversion; of &app;.</releaseinfo>
 	 <legalnotice>
 		<title>Feedback</title>
-		<para>To report a bug or make a suggestion regarding the &app; application or this manual, follow the directions in the <ulink url="help:mate-user-guide/feedback" type="help">MATE Feedback Page</ulink>.</para>
+		<para>To report a bug or make a suggestion regarding the &app; application or this manual, follow the directions in the <ulink url="help:nexaris-user-guide/feedback" type="help">Nexaris Feedback Page</ulink>.</para>
 	 </legalnotice>
     <abstract role="description">
       <para>&app; is a session service that enables easy sharing of files
       between several computers.</para>
     </abstract>
   </articleinfo>
-  <indexterm><primary>mate-user-share</primary></indexterm>
+  <indexterm><primary>nexaris-user-share</primary></indexterm>
   <indexterm><primary>file sharing</primary></indexterm>
   <indexterm><primary>sharing</primary></indexterm>
 
-  <sect1 id="mate-user-share-intro">
+  <sect1 id="nexaris-user-share-intro">
 	 <title>Introduction</title>
 	 <para>
 		&app; is a session service that exports the contents of the <filename>Public</filename> folder in your home directory, so that they can easily be accessed from other computers on the same local network. On the other computers, the shared folder will appear with a name like '<replaceable>user</replaceable>'s shared files' in the <application>caja</application> Network window, where <replaceable>user</replaceable> will be replaced by your user name.
@@ -63,14 +63,14 @@
          </para>
   </sect1>
 
-  <sect1 id="mate-user-share-getting-started">
+  <sect1 id="nexaris-user-share-getting-started">
     <title>Getting started</title>
 
-    <sect2 id="mate-user-share-start">
+    <sect2 id="nexaris-user-share-start">
        <title>Starting &app;</title>
 
        <para>
-         The &app; service is normally started by <application>mate-session</application> when you log in. You can change this by opening <menuchoice><guimenu>Preferences</guimenu><guimenu>Startup Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, and modifying the 'User Sharing' entry in the list of startup programs.
+         The &app; service is normally started by <application>nexaris-session</application> when you log in. You can change this by opening <menuchoice><guimenu>Preferences</guimenu><guimenu>Startup Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, and modifying the 'User Sharing' entry in the list of startup programs.
        </para>
 
        <para>
@@ -89,7 +89,7 @@
        </figure>
 
      </sect2>
-     <sect2 id="mate-user-share-enabling-sharing">
+     <sect2 id="nexaris-user-share-enabling-sharing">
        <title>Enabling file sharing over the network</title>
        <para>
          Open the File Sharing Preferences using
@@ -133,7 +133,7 @@
        </para>
      </sect2>
 
-     <sect2 id="mate-user-share-enabling-bluetooth">
+     <sect2 id="nexaris-user-share-enabling-bluetooth">
        <title>Enabling file sharing over Bluetooth</title>
        <para>
          Open the File Sharing Preferences using
@@ -158,7 +158,7 @@
        </para>
      </sect2>
 
-     <sect2 id="mate-user-share-bluetooth-receiving">
+     <sect2 id="nexaris-user-share-bluetooth-receiving">
        <title>Receiving Files over Bluetooth</title>
        <para>
          Open the File Sharing Preferences using

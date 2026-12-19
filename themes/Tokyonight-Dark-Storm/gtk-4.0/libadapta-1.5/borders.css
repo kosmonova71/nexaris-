@@ -1,0 +1,42 @@
+/* borders.css - libAdapta window border styles for GTK4 */
+
+/* Normal window border */
+.window.border.normal {
+  border-style: solid;
+  border-width: 1px;
+  border-color: #3e4451;
+}
+
+/* Focused window border */
+.window.border.focused {
+  border-style: solid;
+  border-width: 2px;
+  border-color: #f0a030;
+}
+
+/* Active window border */
+.window.border.active {
+  border-style: solid;
+  border-width: 1px;
+  border-color: #709080;
+}
+
+/* Inactive window border */
+.window.border.inactive {
+  border-style: solid;
+  border-width: 1px;
+  border-color: #3e4451;
+  opacity: 0.7;
+}
+
+/* Shadow effect (if supported) */
+.window.shadow {
+  /* Note: GTK4 layer-shell handles shadows via compositor */
+  /* This is a fallback for X11 builds */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Rounded corners (if theme supports it) */
+.window.rounded {
+  border-radius: 4px;
+}

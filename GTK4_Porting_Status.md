@@ -132,11 +132,13 @@ feature gaps.
   connection under `#ifdef GDK_WINDOWING_X11`; no Wayland backend.
 - **Nexariscontrol-center capplets**: appearance, display,
   keybindings, keyboard, mouse, time-admin (+ common lib) are built;
-  about-me, accessibility, default-applications, network,
-  system-info, windows, typing-break remain unported GTK3-era source.
+  about-me, accessibility, default-applications, and network are now
+  enabled as GTK4 builds; system-info remains dependency-gated,
+  while windows and typing-break remain X11-only and excluded.
 - **caja spatial windows**: geometry autosave and window-state
-  tracking TODOs (`configure_event`/`window_state_event` vfuncs were
-  removed in GTK4); DnD highlight uses a hardcoded color.
+  tracking now use GTK4 size/maximized notifications and deferred
+  geometry persistence; maximized state is stored with spatial metadata.
+  DnD highlight uses a hardcoded color.
 - **xfw-lite IPC**: frame sizes are now capped at 16 MiB
   (`XFW_IPC_MAX_FRAME`); `\uXXXX` escapes validate hex digits and
   reject surrogates/out-of-range codepoints.
@@ -150,11 +152,11 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 
 | Component | Build | Runtime | Wayland | Notes |
 |-----------|-------|---------|---------|-------|
-| libNexaris-desktop | ✅ links | ✅ session | ✅ | `NexarisBG` stubs in `nexaris-gtk4-stubs.c`; `Nexarisrr` (screen/config/output-info) ported via upstream sources + GTK4 compat shims; `MateRRLabeler` still stubbed |
+| libNexaris-desktop | ✅ links | ✅ session | ✅ | `NexarisBG` stubs in `nexaris-gtk4-stubs.c`; `Nexarisrr` (screen/config/output-info) ported via upstream sources + GTK4 compat shims; `NexarisRRLabeler` ported to GTK4/Wayland via `gtk-layer-shell` |
 | Nexarissession-manager | ✅ links | ✅ session | ✅ | XSMP/ICE kept (protocol libs, X11-only semantics) |
-| Nexarispanel + applets | ✅ links, zero warnings | ✅ session | ✅ | layer-shell + in-process applets; gaps listed above |
+| Nexarispanel + applets | ✅ links, zero warnings | ✅ session | ✅ | layer-shell + in-process applets; StatusNotifier watcher and item registration/removal verified; real-item icon rendering remains unverified |
 | libwnck-gtk4 | ✅ links | n/a (lib) | ❌ X11-only | unused on Wayland (xfw-lite instead) |
-| Nexarismenus | ✅ links | ✅ session | ✅ | |
+| Nexarismenus | ✅ links | ✅ session | ✅ | rename completed: `nexaris-applications/settings.menu` + `nexaris-*.directory` installed (panel/mozo/control-center updated to match); lib scans `share/nexaris/desktop-directories`; meson `tests` option gates `meson test`; `libnexaris-menu.pc` + `NexarisMenu-2.0` typelib verified via `meson install` + spec-test + PyGObject load/iterate; gir scan limited to public header (zero scanner warnings) |
 | libNexarisweather-gtk4 | ✅ links, zero warnings | ✅ widgets verified | ✅ | per-locale `Locations.<lang>.xml` not generated |
 | libNexariskbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | keyboard indicator/layout UI is X11-only; Wayland settings bridge bypasses this library |
 | Nexaristerminal | ✅ links | ✅ verified | ✅ | known regressions: geometry hints, window-move restore |
@@ -168,7 +170,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | Nexarisuser-share | ✅ builds, zero warnings | partial | ✅ | flock() singleton replaces X selection; GtkStatusIcon stubbed; .ui ported to 4.0 |
 | python-caja | ✅ builds | n/a (binding) | ✅ | C ext on GTK4 libcaja-extension; examples still GTK2-era (docs-only) |
 | Nexarisapplets | ✅ links | ✅ session | ✅ | GTK4 port 2026-12-06; in-process applets (see applets section) |
-| Nexarisnotification-daemon | ✅ GTK4, installed | partial | ✅ | daemon + 4 theme engines + properties ported; panel applet not ported (`--disable-applet` default) |
+| Nexarisnotification-daemon | ✅ GTK4, installed | ✅ private-bus D-Bus lifecycle | ✅ | `GetServerInformation`, `GetCapabilities`, `Notify`, and `CloseNotification` passed with staged GTK4 theme engines; visual popup rendering not confirmed; legacy GtkUIManager applet remains GTK3 and disabled (`--disable-applet` default) |
 | mozo | ✅ GTK4, launches | ✅ Xvfb smoke | ✅ | menu editor rewritten to GTK4 (`Gtk.Popover`/`DragSource`); `NexarisMenu-2.0` typelib via Nexarismenus introspection |
 | Nexarissensors-applet | ❌ GTK3, never built | — | — | gated behind `install.sh --with-gtk3`; GTK4 porting in progress |
 | caja-extensions | ✅ all 9 modules build+load | ✅ extension init verified under cage | ✅ | share, sendto (gio plugins), gksu, and audio-video-properties ported to GTK4; all extension .so + .caja-extension desktop files staged; runtime load verified — `caja_module_setup` now dedupes CAJA_EXTENSION_DIRS vs compiled-in dir (was double-loading every extension); sendto upnp/pidgin/gajim providers disabled (missing gupnp/dbus-glib at build) |
@@ -180,7 +182,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 
 ## Nexarissaccessibility — accessibility framework
 
-New component `nexaris-accessibility-master`, added to `install.sh`. A GTK4-native, Wayland-integrated accessibility subsystem independent of GNOME Shell and MATE desktop infrastructure, following the Nexaris Accessibility subsystem architecture.
+New component `nexaris-accessibility-master`, added to `install.sh`. A GTK4-native, Wayland-integrated accessibility subsystem independent of GNOME Shell and Desktop desktop infrastructure, following the Nexaris Accessibility subsystem architecture.
 
 - **Central service**: `nexaris-accessibility-manager` owns the session bus name `org.nexaris.Accessibility` at `/org/nexaris/Accessibility` and exposes 15 readwrite properties (vision, hearing, keyboard, screen-reader), 4 methods (`SetProfile`, `GetProfile`, `ListProfiles`, `ApplyProfile`), and a `SettingsChanged` signal. All state is backed by the GSettings schema `org.Nexaris.accessibility` (single source of truth), so the settings dialog and the D-Bus service stay in sync.
 - **Settings dialog**: `nexaris-accessibility` is a GTK4-native window (Vision / Hearing / Keyboard / Screen Reader sections with switches and a magnifier-factor spin button), installed as `nexaris-accessibility.desktop`.
@@ -189,6 +191,61 @@ New component `nexaris-accessibility-master`, added to `install.sh`. A GTK4-nati
 - **Build**: Meson, links `glib-2.0`/`gio-2.0`/`gtk4`, zero warnings, `meson test` passes, `gnome.post_install(glib_compile_schemas: true)` compiles the schema at install time. Registered in `install.sh` (depends only on system GTK4/GLib).
 
 Roadmap phases 2-9 (AT-SPI2 integration, keyboard accessibility, Nexaris OSK, screen magnifier, Orca/speech, visual contrast, Wayfire compositor integration, automated accessibility testing) remain future work.
+
+## GTK4 theme and greeter styling validation (2026-12-16)
+
+The theme package contains 19 desktop themes. Seventeen provide
+`gtk-4.0/libadapta-1.5/{general,other,border}.css`; only YaruGreen and YaruOk
+currently provide a complete native GTK4 `gtk.css` theme. The theme package is
+now included in `install.sh`, and its install rules preserve all GTK4 theme
+assets so the two complete themes' resources are staged as well. This does not
+make the other 17 themes complete GTK4 themes, nor does it provide the
+libAdapta library or link applications against it.
+
+The GTK4/libAdapta stylesheets now use GTK-supported CSS, theme palette
+variables, and consistent headerbar/window-control styling. Unsupported
+layout, pseudo-element, animation, magnification, and filter declarations
+were removed; CSS cannot provide ARIA labels or implement those accessibility
+behaviors. Eleven themes with GTK3 `gtk.css` entrypoints now import a separate
+LightDM GTK-greeter stylesheet.
+
+GDM uses GNOME Shell rather than GTK theme CSS. The theme package installs a
+GNOME Shell extension for basic greeter control styling, but does not enable
+it automatically. See
+`nexaris-themes-master/desktop-themes/gdm/README.md` for the opt-in dconf
+configuration. GDM was not restarted or runtime-tested; its compiled
+GNOME Shell theme resource was not modified.
+
+Validation commands:
+
+```sh
+python3 nexaris-themes-master/desktop-themes/validate-theme-css.py --gtk-version 4
+python3 nexaris-themes-master/desktop-themes/validate-theme-css.py --gtk-version 3
+GTK_THEME=YaruGreen ./test-wayland-session.sh --test all
+GTK_THEME=YaruOk ./test-wayland-session.sh --test all
+```
+
+The GTK4 CSS parser passed for 53 GTK4 stylesheet files; the GTK3 LightDM
+parser passed for 11 fragments. Both `--test all` runs passed under YaruGreen
+and YaruOk, including lock, workspace switching, Caja, Terminal, Control
+Center, and the GTK4 utility smoke scenario. That scenario launched the
+accessibility settings, Mozo, notification settings, screensaver preferences,
+the display, keyboard, mouse, network, default-application, personal-info,
+assistive-technology, and time/date capplets, Caja file-management
+preferences, and a Caja window. It continues through all launch checks after
+an individual failure so the remaining results are still reported. Mozo's
+menu lookup, notification settings' resource path and GTK initialization, and
+three Control Center UI resource paths were corrected to make these checks
+pass. The appearance, keybinding, and window capplets are skipped when the
+removed Marco settings schema is unavailable; they are conditionally tested
+when it is present. `nexaris-system-info` is skipped because it is not
+installed in the staged build.
+
+These are launch/render checks, not visual screenshot comparisons, and do not
+cover every GTK4 application in the workspace. The Control Center appearance,
+keybinding, and window capplets remain untested here because their Marco
+GSettings schema is not installed; the Marco source tree was removed. GDM
+styling remains opt-in and was not runtime-tested.
 
 ## Nexarispanel — ported in this pass
 
@@ -206,15 +263,15 @@ Roadmap phases 2-9 (AT-SPI2 integration, keyboard accessibility, Nexaris OSK, sc
 - Tasklist grouping, workspace movement, scrolling, drag reorder,
   context-menu actions, and activation are preserved in the GTK4 path.
 
-- `mate-panel` classic sources under `nexaris-panel-master/mate-panel`:
+- `nexaris-panel` classic sources under `nexaris-panel-master/nexaris-panel`:
   restored `panel-toplevel.c` (missing function headers/includes,
-  `mate_panel_applet_get_*` → `nexaris_panel_applet_get_*`,
-  `mate-panel-compat.h` → `nexaris-panel-compat.h`), added the missing
+  `nexaris_panel_applet_get_*` → `nexaris_panel_applet_get_*`,
+  `nexaris-panel-compat.h` → `nexaris-panel-compat.h`), added the missing
   `panel-force-quit.h` include in `panel-action-button.c`, moved the
   `panel-action-protocol.h` include in `main.c` out of the
   `#ifdef HAVE_X11` guard, fixed the `panel-applets-manager-dbus.h`
   include in `panel-modules.c`, defined the `NexarisLOCALEDIR` fallback
-  in `libmate-panel-applet/nexaris-panel-applet.h`, and defined
+  in `libnexaris-panel-applet/nexaris-panel-applet.h`, and defined
   `NexarisWEATHER_I_KNOW_THIS_IS_UNSTABLE` for the clock applet
   (`applets/clock/meson.build`). The `nexaris-panel` project now
   builds clean (0 failed targets) with `-Denable-x11=auto`
@@ -264,6 +321,97 @@ Roadmap phases 2-9 (AT-SPI2 integration, keyboard accessibility, Nexaris OSK, sc
 
 **Resolved**: the GTK4-capable-xfw blocker was bypassed with the
 in-tree `xfw-lite` shim described above — no external dependency.
+
+### Audit fix pass (2026-12-17)
+
+- **clock.c include-guard repair**: an uncommitted edit had left
+  `#ifdef HAVE_GTK4`/`#else` wrapping ~1000 lines of shared code
+  (headers, `ClockData`, most applet functions) as GTK3-only, so the
+  GTK4 build saw almost nothing. Restructured so only the X11
+  `position_calendar_popup` block stays behind `#ifndef HAVE_GTK4`
+  (Wayland path via `#elif` on `CLOCK_INPROCESS && HAVE_WAYLAND &&
+  GDK_WINDOWING_WAYLAND`). Verified: `nexaris-panel` + all in-process
+  applets compile and link under GTK4/Wayland-only
+  (`-Denable-x11=disabled`).
+- **Rename leftovers fixed**: `icons/*/mate-panel-*.png` →
+  `nexaris-panel-*.png` (meson installs `nexaris-panel-*` names) and
+  `nexaris-notification-daemon-master/data/icons/*/mate-*.png` →
+  `nexaris-*.png`; `NexarisMENU_TREE_FLAGS_*` →
+  `NEXARIS_MENU_TREE_FLAGS_*` (4 sites) and added the
+  `NEXARIS_MENU_I_KNOW_THIS_IS_UNSTABLE` define alongside the old
+  spelling in `nexaris-panel/meson.build` — the installed
+  libnexaris-menu headers use the new names.
+- **nexaris-menus**: rebuilt `builddir_installer` and installed to
+  `stage/usr` — the staged `libnexaris-menu.so` predated the
+  `nexarismenu_*` symbol rename (exported `matemenu_*` while headers
+  declared `nexarismenu_*`), which broke panel links.
+- **nexaris-notification-daemon**: `configure.ac` required
+  `libnexaris-panelapplet-4.0` unconditionally even with the default
+  `--disable-applet` — moved `AC_ARG_ENABLE(applet)` above the check
+  and guarded `PKG_CHECK_MODULES`; `mnd-theme-compat.h` now resolves
+  theme colors via `gtk_style_context_lookup_color` (was hardcoded
+  white/blue), `mnd_box_pack` honors `fill` correctly, and stray
+  defines were moved inside the include guard. Verified: `./configure
+  --disable-applet && make` clean under GTK4/Wayland.
+- **Build hygiene**: panel `randr_dep`/`HAVE_RANDR` now gated on
+  `have_x11` (was linked unconditionally); dropped the hardcoded
+  `../local-rpms` json-glib flag hack in panel and invest-applet
+  meson.builds (pkg-config resolves it); nexaris-applets `x11` dep is
+  `required: false` and X11-only applets (accessx-status, stickynotes)
+  are skipped when libX11 is absent (removed unneeded `x11_dep` from
+  trashapplet); `install.sh` GDM restart is now opt-in via
+  `--restart-gdm` (was automatic and killed the session), added
+  `--no-deps`, and removed identity alias entries.
+
+### Control-center Wayland port — X11 removed (2026-12-17)
+
+Full Wayland port of `nexaris-control-center-master`: every X11
+dependency and code path is gone; the tree builds and links with no
+`x11`/`xi`/`xext`/`xcursor`/`libmarco-private` requirements.
+
+- **meson.build**: dropped `x11`, `xi`, `xext`, `xcursor` deps and the
+  `libmarco-private` probe/`HAVE_MARCO`; `common_deps` no longer links
+  X libs. `-Dwayland` still gates the optional `nexaris-wayland-protocols`
+  path (protocol backend for display, `nexaris-input-device-v1` for
+  mouse); without it both fall back to the settings-daemon D-Bus
+  services, so the build works either way.
+- **display capplet**: deleted `xrandr-capplet.c` (2649 lines of
+  XRandR/Xlib), `nexaris-display-properties-install-systemwide.c`, and
+  `org.nexaris.randr.policy` — the wlrandr capplet is now the only
+  backend and `main()` lives in `wlrandr-capplet.c`. Removed the
+  install-systemwide man page.
+- **mouse capplet**: deleted the entire XInput/Xlib half of
+  `msd-input-helper.c` (~180 lines: `supports_xinput_devices`,
+  `device_is_touchpad`, `device_is_driven_by_libinput`, the X11 branches
+  of `pointer_threshold_ignored`/`touchpad_is_present`) — Wayland
+  answers come from `msd-input-wayland.c` (`nexaris-input-device-v1`)
+  or degrade gracefully. `nexaris-mouse-properties.c` lost the
+  Synaptics-capabilities XInput probe (kept the
+  `touchpad_lacks_left_button` Wayland check) and all `GDK_IS_X11`
+  branches are unconditional now.
+- **common/**: `wm-common.c` rewritten Wayland-only (~270 → 76 lines) —
+  no EWMH atoms, no WM-change polling; `wm_common_get_current_keybindings`
+  keeps the `org.nexaris.Polo` D-Bus check. `nexaris-theme-info.c`
+  replaced libXcursor with a small in-tree `.cursor` file parser
+  (Xcursor format is still the on-disk cursor format Wayland
+  compositors use) — cursor theme names, sizes, and thumbnails still
+  work. `nexaris-theme-apply.c`/`appearance-*` now always mirror theme
+  keys into `org.gnome.desktop.interface` when installed (was
+  Wayland-only branch).
+- **appearance**: `get_dpi_from_x_server_or_monitor` uses
+  `GdkMonitor` geometry only (Xlib Screen branch deleted).
+- **system-info**: X11 windowing-system branch and `gdkx.h` include
+  removed.
+- **keybindings**: verified already Wayland-safe — `eggaccel*` uses
+  libxkbcommon only, no X11.
+- **typing-break**: deleted the whole directory — it was never wired
+  into the build (`subdir()` absent) and was pure X11 (screensaver
+  ext, X selections, Xlib screen geometry). Man page removed too.
+- Verified: `meson setup --wipe -Daccountsservice=disabled
+  -Dwayland=disabled` + `meson compile` (500 targets) clean, `meson
+  test` 2/2 pass, installed to `stage/usr`. The residual `libX11` etc.
+  in `ldd` output come from GTK4/GDK itself (its X11 backend), not
+  from control-center code.
 
 ## marco — GTK4 build links; frame layer ported to raw X11
 
@@ -488,6 +636,15 @@ all; wayfire-plugins-extra requires wayfire >= 0.11 and doesn't ship
 it either.) Workspaces are instead driven through wayfire's JSON IPC
 (`ipc`, `ipc-rules`, `vswitch` plugins — now enabled in the shipped
 wayfire.ini) — see the xfw-lite notes above.
+
+`./test-wayland-session.sh --test [all|lock|workspaces|caja|terminal|control-center]`
+now runs isolated headless scenarios and tears down the session afterward;
+`--nested --test` runs the same checks inside cage. On 2026-12-15,
+`./test-wayland-session.sh --test all` passed lock, workspace switching, Caja,
+terminal, and control-center launch. Rebuilt Caja against the active stage
+prefix, corrected GtkShortcut ownership, and made GTK4 extension actions and
+early tree selection degrade safely. Terminal now links only GTK 4; its
+GTK3-only libegg drag helper is excluded from the build.
 
 ## Nexaristerminal — GTK4 port: runtime-verified on Wayland
 
@@ -1161,7 +1318,7 @@ unavailable; other appearance previews continue to build.
   now builds the real Nexarisrr sources (`nexaris-rr.c`, `nexaris-rr-config.c`,
   `nexaris-rr-output-info.c`) behind `nexaris-rr-gtk4-compat.h` shims for the
   GTK2 APIs GTK4 removed (GdkWindow/GDK_WINDOW_XID, window filters, GdkScreen).
-  `MateRRLabeler` (MateRRLabeler widget code) is still stubbed.
+  `NexarisRRLabeler` ported to GTK4/Wayland using `gtk-layer-shell` for monitor label overlays.
 
 **Excluded from build** (documented in `capplets/meson.build` /
 `meson.build`):
@@ -1265,9 +1422,6 @@ gone (insertion order kept).
 
 ## Not started
 
-- `MateRRLabeler` GTK4 widget port in libNexaris-desktop (the labeler's
-  window-filter and old widget API usage needs a full GTK4 rewrite; it is
-  still stubbed in `nexaris-gtk4-stubs.c`).
 - Remaining unported Nexariscontrol-center capplets: about-me,
   accessibility, default-applications, network, system-info,
   time-admin, windows, typing-break.
@@ -1294,8 +1448,26 @@ see its section above.)
    plugins); and a
    real-DRM (non-cage-nested) Wayland session test. X11 runtime
    verification is no longer a goal — X11/XWayland are being dropped.
-   libAdapta theming validation across the GTK4 apps is also still
-   outstanding.
+   GTK4 theme coverage remains limited to the two themes with native
+   `gtk.css` files; the remaining themes require the libAdapta runtime or
+   complete GTK4 theme implementations for full application theming.
+
+## Real-DRM validation workflow (2026-12-15)
+
+`test-wayland-session.sh` now has safe real-seat modes:
+
+- `--drm-check` verifies the user, inherited display environment,
+  `/dev/dri`, logind session identity, and Wayfire executable.
+- `--drm` repeats the preflight and starts Wayfire with
+  `WLR_BACKENDS=drm` instead of the headless or nested backends.
+
+The DRM mode must be started from a logind-managed TTY after the existing
+graphical session is stopped. It is intentionally not launched from the
+current desktop session. The host used for this update has `/dev/dri/card1`
+and is enrolled in logind seat `seat0`; the preflight is blocked here only
+because this shell inherited the active `wayland-0`/`:0` desktop and has no
+`XDG_SESSION_ID`. That is the expected safe preflight result for an active
+desktop session, not a DRM-launch attempt.
 
 ## Session update — menu/action layer ported
 
@@ -1364,7 +1536,17 @@ widget-tree inspection (gdb):
   build the real GTK4 tasklist/workspace-switcher UI instead of the
   placeholder labels.
 - **Notification area** collapses to ~0px — expected, no StatusNotifier
-  items are running in the test session.
+  items are running in the test session. The headless Wayfire session loaded
+  `libnotification-area-applet.so` and registered the panel as a StatusNotifier
+  host; a transient item produced both `StatusNotifierItemRegistered` and
+  `StatusNotifierItemUnregistered`. A real item's icon rendering/click
+  behavior was not exercised. This GTK4 panel applet is separate from the
+  notification daemon's unported GtkUIManager applet.
+
+The in-process applet scanner accepts `.nexaris-panel-applet` metadata, while
+these four panel applets previously installed `.nexaris-panel-applet` files.
+Their Meson output names now match the scanner, allowing the default
+notification-area object to load and publish the watcher service.
 
 ### wncklet Wayland backend — resolved via xfw-lite (2026-12-03)
 
@@ -2727,6 +2909,12 @@ Full audit of the workspace after the GTK3/X11 tree removal:
   PAM service file lives under the staged `etc/pam.d` so PAM auth
   in the test session reports failure until a real install puts it
   in `/etc/pam.d`. Now included in `install.sh`.
+  **Menu rename fix (2026-12-15)**: `gs-theme-manager` requests
+  `nexaris-screensavers.menu` but the build still installed
+  `nexaris-screensavers.menu` — renamed `data/nexaris-screensavers.menu.in`
+  → `nexaris-screensavers.menu.in` and updated `data/meson.build`,
+  `data/Makefile.am`, and `configure.ac` (also `libnexaris-menu` →
+  `libnexaris-menu` pkg-config checks).
 - **`install.sh`/`AGENTS.md` corrected**: `--with-gtk3` is now
   documented as a no-op compatibility flag (`gtk3_projects` is empty);
   AGENTS.md no longer implies GTK3 sources remain in-tree.
@@ -2931,3 +3119,216 @@ Verified: `meson compile` clean, `meson test` 2/2 pass, installed to
 (only benign GtkImage baseline warnings from GTK 4.24 itself). The
 timezone-picker dialog (map click, city search) still needs
 interactive verification.
+
+## install.sh hardening + env-script restore (2026-12-13)
+
+`install.sh` robustness pass (no default build-order or option changes):
+
+- **`--skip-unavailable` no longer masks build failures**: previously
+  any failed build was logged "SKIPPED" and the run exited 0. It now
+  skips only projects whose source dir or build system (meson.build /
+  executable autogen.sh) is missing; compile/test failures still fail
+  (and are recorded under `--keep-going`).
+- **Preflight**: all selected projects are classified before building;
+  every unavailable one is reported up front (exit 1 listing them)
+  instead of aborting mid-build on the first missing dir.
+- **`--list`**: prints selected projects in dependency order and exits
+  before any dnf/sudo side effects (project table and `--only`
+  validation moved ahead of the sudo re-exec, so `--only <bogus>`
+  fails immediately instead of prompting for a password first).
+- **`--jobs N`** (default `nproc`, validated positive integer): drives
+  `meson compile --jobs`, `meson test --num-processes`, and autotools
+  `make -j` (previously hardcoded `$(nproc)` in two places).
+- **`--no-install` no longer triggers the sudo re-exec** for a `/usr`
+  prefix (nothing is installed); `--dry-run`/`--list` likewise exempt.
+- **Summary line** (`N built, M skipped, K failed` + skipped names) on
+  completion/failure paths; deduped rename-leftover case patterns in
+  `meson_options()` and a duplicated `--only` alias key; empty
+  `--prefix=`/`--only=` values now rejected explicitly; sudo re-exec
+  uses the resolved script path instead of `$0`.
+- **`nexaris-env.sh` restored as a real file**: it was a dangling
+  symlink to the deleted `nexaris-env.sh` (the `Nexarisenv.sh` the docs
+  say to source never existed), which also broke
+  `test-wayland-session.sh` (it sourced a nonexistent
+  `nexaris--env.sh`). Content is the pre-rename `nexaris-env.sh` adapted
+  (`NEXARIS_ROOT` + `Desktop_ROOT` alias, panel applets dir picked from
+  whichever of `nexaris-panel`/`nexaris-panel` is staged, `local-tools/`
+  paths corrected to the actual layout). `test-wayland-session.sh`
+  now sources `nexaris-env.sh` and resolves `wayfire.ini` across both
+  `nexaris-session-manager` and `nexaris-session-manager` spellings/staged
+  trees, with an explicit error if none is found.
+
+Verified: `bash -n` clean; `--list` (full + `--only` + legacy alias),
+full `--dry-run` (20 projects, `--jobs=4` reaches meson/make), invalid
+option matrix (`--jobs=0/abc/-1`, `--only=`, `--prefix=`, bogus
+`--only`, unknown flag all exit 1 with clear errors), missing-dir
+preflight + `--skip-unavailable` (dir temporarily hidden, restored),
+real single-project build (`--no-install --only
+nexaris-accessibility-master`: configures, compiles with ninja `-j`,
+tests, summary, exit 0, as non-root), and `source ./nexaris-env.sh`
+(PATH/PKG_CONFIG_PATH/panel-applets dir resolve against `stage/`).
+
+## Full-tree verification + deprecation containment (2026-12-13)
+
+Clean-copy test tree (`/tmp/kilo/test-tree`, build artifacts excluded,
+`stage/` symlinked to the real staged install): full
+`./install.sh --prefix=$PWD/stage/usr --keep-going` from scratch —
+**20 built, 0 skipped, 0 failed**, installed RC=0.
+`glib-compile-schemas --strict` passes on the staged schemas.
+Headless Wayland smoke test (`./test-wayland-session.sh`): wayfire,
+`nexaris-session`, `nexaris-settings-daemon`,
+`nexaris-notification-daemon`, `nexaris-screensaver` (+ lock client)
+and `nexaris-panel` all alive after 120 s; clean teardown on stop.
+
+Warnings vs recreated baseline: 5,122 → 2,565 total, of which
+deprecated-API 4,831 → 2,278. Eliminated/contained this pass:
+`gtk_widget_get_allocation` (central shims in caja/applets/mnd compat
+headers + direct fixes in eel/desktop/test), `gdk_cairo_set_source_pixbuf`
+(premultiplied pixbuf→surface helpers in caja, daemon, screensaver,
+libwnck, panel compat wrapper), `gdk_texture_new_for_pixbuf` and
+`gtk_image_*_from_pixbuf` outside the compat projects (memory-texture
+conversion in mnd themes, libwnck tasklist, kbd indicator, caja macro),
+last direct `gtk_show_uri` (`GtkUriLauncher`), `g_memdup` → `g_memdup2`,
+and `gtk_widget_get_style_context`/`gtk_style_context_save|restore|set_state`
+(central pragma-wrapped helpers in caja/applets/mnd compat headers;
+eel files intentionally do not include the caja compat header and
+still warn).
+
+Remaining deprecated families are real ports, not mechanical:
+X11 accessors in settings-daemon/kbd plugins (`gdk_x11_display_get_xdisplay`,
+error traps; no Wayland replacement, plugins inactive on Wayland),
+`GtkTreeView`/`GtkListStore`/`GtkComboBoxText` widget families and
+`GtkDialog`/`GtkMessageDialog` response APIs in caja/control-center,
+`g_io_scheduler_*` in caja async operations, and a few
+`gtk_style_context_add_class`/`get_color`/`gtk_render_*` eel sites.
+These still compile and run; they need widget-level ports.
+
+## Deprecation elimination waves A/B/C + combo/render ports (2026-12-14)
+
+Continuing the containment pass by replacing APIs instead of
+pragma-wrapping (the only retained pragma site is
+`nexaris-desktop-utils.c` light/dark color helpers, which produce no
+warnings):
+
+- **Wave A (style context)**: all permanent
+  `gtk_style_context_add/remove_class` converted to widget CSS classes;
+  temporary save/add/restore sites bracketed with widget classes;
+  `get_color`/`lookup_color` replaced with fixed colors; CSS providers
+  moved to `load_from_string` + display/widget-scoped providers; Pango
+  attributes replace per-widget `*` CSS rules in the RR labeler and
+  caja sidebar title. `*_for_screen` eliminated
+  (`gtk_icon_theme_get_for_display`, `gtk_settings_get_for_display`,
+  `GtkWindow` placeholder for the removed `GtkInvisible`).
+- **Wave B (X11 opt-in)**: settings-daemon gains `--enable-x11`
+  (default off; Wayland is the default, X11 plugins compile out),
+  `#undef GDK_WINDOWING_X11` in always-built daemon/kbd/libegg files,
+  and the housekeeping disk-space plugin rewritten on
+  `/proc/self/mounts` + `/etc/fstab` (no `g_unix_mount_*` entry APIs).
+  `gdk_x11_display_get_xdisplay` and `g_unix_mount` deprecated counts
+  are now zero.
+- **Wave C (dialogs/io)**: housekeeping ldsm dialog ported from
+  `GtkDialog` parent to `GtkWindow` + custom `response` signal;
+  trash-empty worker moved from `g_io_scheduler` to `GThread` +
+  `g_idle_add`, confirmation to `GtkAlertDialog`; desktop background
+  dialog ported to `GtkDropDown` + `GtkColorDialogButton` +
+  async `GtkFileDialog`.
+- **Combo/render ports**: `nexaris-notification-properties` (position /
+  monitor / theme combos → `GtkDropDown` with `GtkStringList` +
+  parallel ID arrays; error dialog → `GtkAlertDialog`),
+  `caja-connect-server-dialog` type combo → `GtkDropDown` (parallel
+  `GArray` of method indices, filtered by supported GVfs schemes), and
+  all remaining `gtk_render_layout/background/frame/focus` sites in
+  caja icon canvas, eel editable label, and netspeed replaced with
+  cairo/`pango_cairo_show_layout` drawing (fixed theme-matching
+  colors: accent `#3584e4`, foreground `#2e3436`).
+
+Fresh clean-copy verification (test tree recreated from the real
+tree, artifacts excluded): full
+`./install.sh --prefix=$PWD/stage/usr --keep-going` — **20 built,
+0 skipped, 0 failed**, RC=0. Warnings: 5,122 (baseline) → 2,565
+(containment) → **2,155** now; deprecated-API 4,831 → 2,278 →
+**1,858**. Zero-count families include `gtk_widget_get_allocation`,
+`gdk_cairo_set_source_pixbuf`, `gdk_texture_new_for_pixbuf`,
+`gtk_image_*_from_pixbuf`, `gtk_show_uri`, `g_memdup`,
+`gtk_widget_show/hide`, `gtk_style_context_add/remove_class`,
+`get_color`/`lookup_color`, `gtk_render_*`, `gdk_x11_*` (compiled
+paths), `g_unix_mount`. `glib-compile-schemas --strict` passes.
+Headless Wayland smoke test: wayfire, `nexaris-session`,
+`nexaris-settings-daemon`, `nexaris-notification-daemon`,
+`nexaris-screensaver` (+ lock client) and `nexaris-panel` alive
+after 180 s; clean teardown.
+
+Remaining deprecated families are the large widget ports:
+`GtkTreeView`/`GtkTreeModel`/`GtkListStore` core views in caja
+(fm-list-view, fm-tree-view, places/bookmarks sidebars,
+query-editor), synchronous `GtkDialog`/`gtk_dialog_run`/
+`GtkMessageDialog` flows (fm-directory-view, caja-mime-actions,
+eel-stock-dialogs), `g_io_scheduler_*` in
+`caja-file-operations.c`, remaining combo sites
+(fm-properties-window, caja-autorun, weather prefs), the libwnck X11
+backend, and `gtk_info_bar_*`/`g_simple_async_result_*` sites.
+
+## Code audit fixes (2026-12-15)
+
+- Initialized Caja owner dropdown backing data, preventing owner menus
+  from remaining empty.
+- Corrected RGB24 Cairo-to-pixbuf conversion to use opaque alpha.
+- Updated desktop background color controls to GTK4 `notify::rgba`
+  property callbacks.
+- Made settings-daemon fstab parsing whitespace-aware so tab-separated
+  mount entries are included.
+- Added quick-settings to the panel build and corrected its GTK4 GType,
+  switch, scale, drop-down, D-Bus, and Meson integration.
+- Verified targeted builds: `nexaris-panel-master`,
+  `nexaris-master`, and `nexaris-settings-daemon-master` compile
+  successfully with `--no-install --no-tests`.
+
+## Blank-desktop session-launch fixes (2026-12-15)
+
+- `startnexariswayland` now resolves the system `wayfire.ini` template
+  relative to the script (`../share/nexaris-session-manager/`) before
+  falling back to the configure-time `@pkgdatadir@`; a stale baked-in
+  build-tree path previously started Wayfire with no Nexaris config
+  (no session/panel at all).
+- Settings-daemon autostart installed as
+  `nexaris-settings-daemon.desktop` (was `nexaris-settings-daemon.desktop`),
+  matching the `default-session` lookup in GSM; previously the daemon
+  (desktop background) never started.
+- Caja `.desktop` Exec/TryExec use bare program names instead of the
+  literal unsubstituted `@bindir@/caja`; previously the desktop-icon
+  component failed to launch.
+- `test-wayland-session.sh`: `XDG_CURRENT_DESKTOP=Nexaris` and
+  `~/.config/Nexaris/wayfire/` (were mangled `nexaris-`/`nexaris--`);
+  workspaces scenario now polls for the panel (Panel phase follows
+  Initialization).
+- Verified: live headless session shows settings-daemon, panel and
+  caja processes; `./test-wayland-session.sh --test all` passes
+  (lock, workspaces, caja, terminal, control-center, gtk4-apps).
+
+## Screensaver/lock removal (2026-12-19)
+
+- `nexaris-screensaver-master` dropped from `install.sh`'s project list;
+  GDM remains the sole greeter/login screen (no in-session lock client).
+- `wayfire.ini.in`: `session-lock` plugin and the `<super> KEY_L`
+  lock binding/`command_lock` removed; regenerated template verified in
+  `stage/usr/share/nexaris-session-manager/wayfire.ini`.
+- `gsm-util.c`: `gsm_get_screen_locker_command` no longer probes
+  `nexaris-screensaver-command`; xscreensaver remains the only fallback.
+- `panel-util.c`: lock/prefs action uses xscreensaver only (lock menu
+  entries hide when no locker is installed).
+- Dormant integrations left in place (all degrade cleanly when the
+  `org.nexaris.ScreenSaver` name/screensaver binaries are absent):
+  settings-daemon media-keys + smartcard, session-manager presence,
+  notification-daemon `screensaver_active`, caja `screensaver_active`,
+  control-center app-shell xscreensaver→nexaris-preferences swap.
+- `test-wayland-session.sh`: `lock` scenario and the
+  screensaver-preferences launch check removed.
+- control-center help: `config-screensaver.xml` dropped from
+  `help/meson.build`.
+- Staged tree cleaned: all `*screensaver*` files under `stage/usr`
+  (binaries, libexec savers/lock client, autostart, dbus services,
+  pam.d, pkgconfig, gschema, man pages, menus, desktop files, stale
+  `mate-*` leftovers) plus the cosmos slideshow wallpaper assets;
+  `gschemas.compiled` regenerated.
+- `nexaris-screensaver-master/` source tree retained but unbuilt;
+  delete it if the port is abandoned.

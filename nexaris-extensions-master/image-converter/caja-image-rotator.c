@@ -248,7 +248,7 @@ show_error_dialog_message (CajaImageRotator *rotator,
 #ifdef ENABLE_NLS
 	gtk_builder_set_translation_domain (builder, GETTEXT_PACKAGE);
 #endif /* ENABLE_NLS */
-	gtk_builder_add_from_resource (builder, "/org/mate/caja/extensions/imageconverter/error-dialog.ui", NULL);
+	gtk_builder_add_from_resource (builder, "/org/nexaris/caja/extensions/imageconverter/error-dialog.ui", NULL);
 	rotator->error_dialog = GTK_WINDOW (gtk_builder_get_object (builder, "error_dialog"));
 	error_text = GTK_LABEL (gtk_builder_get_object (builder, "error_text"));
 	gtk_label_set_text (error_text, message);
@@ -473,7 +473,7 @@ caja_image_rotator_init (CajaImageRotator *rotator)
 #ifdef ENABLE_NLS
 	gtk_builder_set_translation_domain (builder, GETTEXT_PACKAGE);
 #endif /* ENABLE_NLS */
-	gtk_builder_add_from_resource (builder, "/org/mate/caja/extensions/imageconverter/caja-image-rotate.ui", NULL);
+	gtk_builder_add_from_resource (builder, "/org/nexaris/caja/extensions/imageconverter/caja-image-rotate.ui", NULL);
 
 	/* Grab some widgets */
 	rotator->rotate_dialog = GTK_WINDOW (gtk_builder_get_object (builder, "rotate_dialog"));

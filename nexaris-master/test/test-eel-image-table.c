@@ -6,7 +6,7 @@
 
 #include "test.h"
 
-static const char pixbuf_name[] = PIXBUFDIR "/mate-logo-white.svg";
+static const char pixbuf_name[] = PIXBUFDIR "/nexaris-logo-white.svg";
 
 static const char *names[] =
 {
@@ -189,7 +189,7 @@ image_table_size_allocate (GtkWidget *image_table,
 
 	/*gtk_widget_queue_resize (GTK_WIDGET (callback_data));*/
 
-	gtk_widget_get_allocation (GTK_WIDGET (image_table), &w_allocation);
+	w_allocation.width = gtk_widget_get_width (GTK_WIDGET (image_table)); w_allocation.height = gtk_widget_get_height (GTK_WIDGET (image_table)); w_allocation.x = 0; w_allocation.y = 0;
 	if (0) gtk_widget_size_allocate (GTK_WIDGET (image_table),
 					 &w_allocation, -1);
 
@@ -273,12 +273,12 @@ image_table_new_scrolled (void)
 		g_free (text);
 
 		gtk_container_add (GTK_CONTAINER (image_table), image);
-		gtk_widget_show (image);
+		gtk_widget_set_visible (image, TRUE);
 	}
 
-	gtk_widget_show (viewport);
-	gtk_widget_show (scrolled);
-	gtk_widget_show (image_table);
+	gtk_widget_set_visible (viewport, TRUE);
+	gtk_widget_set_visible (scrolled, TRUE);
+	gtk_widget_set_visible (image_table, TRUE);
 
 	return window;
 }
@@ -292,7 +292,7 @@ main (int argc, char* argv[])
 
 	window = image_table_new_scrolled ();
 
-	gtk_widget_show (window);
+	gtk_widget_set_visible (window, TRUE);
 
 	gtk_main ();
 

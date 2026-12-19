@@ -1,3 +1,4 @@
+@import url("nexaris-lightdm.css");
 /***********************************************************************
  * This section can be modified to create color variants of the theme. *
  ***********************************************************************/
@@ -509,7 +510,7 @@
 @import url("gtk-widgets-img.css");
 @import url("gtk-widgets.css");
 @import url("applications.css");
-@import url("mate-applications.css");
+@import url("nexaris-applications.css");
 @import url("other-applications.css");
 
 

@@ -4,7 +4,7 @@ Nexaris DE Migration Toolkit - Build System Renaming
 Phase 3-4: Build-system renaming
 
 Handles Meson build files, Autotools (Makefile.am), and other build infrastructure
-renaming from MATE to Nexaris identifiers.
+renaming from nexaris  to Nexaris identifiers.
 """
 
 import re
@@ -12,7 +12,7 @@ import sys
 import os
 
 def rename_meson_build(filepath):
-    """Rename Meson build file from MATE to Nexaris."""
+    """Rename Meson build file from nexaris  to Nexaris."""
     try:
         with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
             content = f.read()
@@ -23,14 +23,14 @@ def rename_meson_build(filepath):
     original = content
     
     # Pattern 1: Project name.  Meson only allows single-quoted strings;
-    # rename 'mate...' -> 'nexaris...' in place, preserving the quote
+    # rename 'nexaris ...' -> 'nexaris...' in place, preserving the quote
     # style.  (The previous version inserted project("nexaris after
     # every project( call, corrupting meson.build files.)
     content, count = re.subn(
         r"project\((\s*)(['\"])([^'\"]+)(['\"])",
         lambda m: "project({}{}{}{}".format(
             m.group(1), m.group(2),
-            m.group(3).replace('mate', 'nexaris'), m.group(4)),
+            m.group(3).replace('nexaris ', 'nexaris'), m.group(4)),
         content)
     changes += count
 
@@ -40,13 +40,13 @@ def rename_meson_build(filepath):
 
     # Pattern 3: Dependencies
     content, count = re.subn(
-        r"dependency\((['\"])mate-",
+        r"dependency\((['\"])nexaris -",
         lambda m: "dependency({}nexaris-".format(m.group(1)),
         content)
     changes += count
     
     # Pattern 4: Include directories
-    content, count = re.subn(r'includedir.*mate', 'includedir nexaris', content)
+    content, count = re.subn(r'includedir.*nexaris ', 'includedir nexaris', content)
     changes += count
     
     if content != original:
@@ -56,7 +56,7 @@ def rename_meson_build(filepath):
     return False
 
 def rename_autotools(filepath):
-    """Rename Autotools Makefile.am from MATE to Nexaris."""
+    """Rename Autotools Makefile.am from nexaris  to Nexaris."""
     try:
         with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
             content = f.read()
@@ -67,22 +67,22 @@ def rename_autotools(filepath):
     original = content
     
     # Pattern 1: Package name
-    content, count = re.subn(r'^NAME\s*=\s*mate-', 'NAME = nexaris-', content, flags=re.MULTILINE)
+    content, count = re.subn(r'^NAME\s*=\s*nexaris -', 'NAME = nexaris-', content, flags=re.MULTILINE)
     changes += count
     
-    # Pattern 2: Source files referencing mate
+    # Pattern 2: Source files referencing nexaris 
     # NOTE: the replacement must be a raw string; 'nexaris_\1' as a
     # plain string is "nexaris_" + chr(1), which destroyed variable
     # names (nexaris_<0x01>) when this script was run tree-wide.
-    content, count = re.subn(r'mate_([a-z_]+)', r'nexaris_\1', content)
+    content, count = re.subn(r'nexaris _([a-z_]+)', r'nexaris_\1', content)
     changes += count
     
-    # Pattern 3: CFLAGS/LDFLAGS referencing mate
-    content, count = re.subn(r'-lmate', '-lnexaris', content)
+    # Pattern 3: CFLAGS/LDFLAGS referencing nexaris 
+    content, count = re.subn(r'-lnexaris ', '-lnexaris', content)
     changes += count
     
     # Pattern 4: Prefix configuration
-    content, count = re.subn(r'--with-mate', '--with-nexaris', content)
+    content, count = re.subn(r'--with-nexaris ', '--with-nexaris', content)
     changes += count
     
     if content != original:

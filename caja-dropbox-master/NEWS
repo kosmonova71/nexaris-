@@ -22,10 +22,10 @@
   * caja-dropbox: reset_all_files is a static function
   * caja-dropbox.pot: use UTF-8 charset
   * Add i18n support
-  * Remove USE_MATE2_MACROS from autogen.sh (legacy)
+  * Remove USE_nexaris-2_MACROS from autogen.sh (legacy)
   * build: silent build warnings for distcheck
   * build: Silent building
-  * use MATE_COMPILE_WARNINGS from mate-common
+  * use nexaris-_COMPILE_WARNINGS from nexaris--common
 
 ### caja-dropbox 1.24.0
 
@@ -100,4 +100,4 @@
 ### caja-dropbox 1.8.0
 
   * Extension made usable by Elan Ruusamäe
-  * Switch to versioning scheme that matches with the other MATE packages.
+  * Switch to versioning scheme that matches with the other nexaris- packages.

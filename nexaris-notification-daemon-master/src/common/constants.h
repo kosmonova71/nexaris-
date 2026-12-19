@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2020 Robert Buj <robert.buj@gmail.com>
- * Copyright (C) 2020-2021 MATE Developers
+ * Copyright (C) 2020-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,7 +21,7 @@
 #ifndef _CONSTANTS_H_
 #define _CONSTANTS_H_
 
-#define GSETTINGS_SCHEMA                 "org.mate.NotificationDaemon"
+#define GSETTINGS_SCHEMA                 "org.nexaris.NotificationDaemon"
 #define GSETTINGS_KEY_THEME              "theme"
 #define GSETTINGS_KEY_DO_NOT_DISTURB     "do-not-disturb"
 #define GSETTINGS_KEY_MONITOR_NUMBER     "monitor-number"

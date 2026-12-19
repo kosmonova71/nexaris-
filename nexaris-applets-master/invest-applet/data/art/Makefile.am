@@ -1,7 +1,7 @@
 # ******************************************************************************
 # Images and icon
 # ******************************************************************************
-icons = mate-invest-applet.16.png mate-invest-applet.22.png mate-invest-applet.48.png mate-invest-applet.svg
+icons = nexaris--invest-applet.16.png nexaris--invest-applet.22.png nexaris--invest-applet.48.png nexaris--invest-applet.svg
 
 invest_icons = invest_up.svg invest_down.svg invest_neutral.svg
 

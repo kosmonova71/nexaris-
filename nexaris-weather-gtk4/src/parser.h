@@ -18,26 +18,26 @@
  * <http://www.gnu.org/licenses/>.
  */
 
-#ifndef MATEWEATHER_PARSER_H
-#define MATEWEATHER_PARSER_H 1
+#ifndef NexarisWEATHER_PARSER_H
+#define NexarisWEATHER_PARSER_H 1
 
 #include <libxml/xmlreader.h>
-#include "mateweather-timezone.h"
+#include "nexarisweather-timezone.h"
 
 typedef struct {
     xmlTextReaderPtr xml;
     const char * const *locales;
     gboolean use_regions;
     time_t year_start, year_end;
-} MateWeatherParser;
+} NexarisWeatherParser;
 
-MateWeatherParser *mateweather_parser_new                 (gboolean        use_regions);
-void            mateweather_parser_free                (MateWeatherParser *parser);
+NexarisWeatherParser *nexarisweather_parser_new                 (gboolean        use_regions);
+void            nexarisweather_parser_free                (NexarisWeatherParser *parser);
 
-char           *mateweather_parser_get_value           (MateWeatherParser *parser);
-char           *mateweather_parser_get_localized_value (MateWeatherParser *parser);
+char           *nexarisweather_parser_get_value           (NexarisWeatherParser *parser);
+char           *nexarisweather_parser_get_localized_value (NexarisWeatherParser *parser);
 
-/* from mateweather-timezone.c */
-MateWeatherTimezone **mateweather_timezones_parse_xml (MateWeatherParser *parser);
+/* from nexarisweather-timezone.c */
+NexarisWeatherTimezone **nexarisweather_timezones_parse_xml (NexarisWeatherParser *parser);
 
 #endif

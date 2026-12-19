@@ -17,7 +17,7 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-common
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris-common
 requires+=(
 	autoconf
 	autoconf-archive

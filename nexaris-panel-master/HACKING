@@ -1,17 +1,17 @@
-Hacking on mate-panel
+Hacking on nexaris-panel
 ======================
 
  + The development occurs in git:
 
-     https://github.com/mate-desktop/mate-panel
+     https://github.com/nexaris-desktop/nexaris-panel
 
-   For information on how to access MATE git please read:
+   For information on how to access Nexaris git please read:
 
-     http://wiki.mate-desktop.org
+     http://wiki.nexaris-desktop.org
 
- + Please send patches as bug reports in MATE Bugzilla:
+ + Please send patches as bug reports in Nexaris Bugzilla:
 
-     https://github.com/mate-desktop/mate-panel/issues
+     https://github.com/nexaris-desktop/nexaris-panel/issues
 
  + Please try and send a patch against a recent version of this package.
    Patches (pull requests) against git master are most preferable.

@@ -2,7 +2,7 @@
  *
  * blank.c - blank screen saver
  *
- * Copyright (C) 2025 MATE Developers
+ * Copyright (C) 2025 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -75,7 +75,7 @@ main (int argc, char **argv)
 	GtkWidget *area;
 
 #ifdef ENABLE_NLS
-	bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+	bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
 # ifdef HAVE_BIND_TEXTDOMAIN_CODESET
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 # endif
@@ -95,11 +95,11 @@ main (int argc, char **argv)
 	gtk_widget_set_hexpand (area, TRUE);
 	gtk_widget_set_vexpand (area, TRUE);
 
-	gtk_window_set_child (GTK_WINDOW (window), area);
+  gtk_window_set_child (GTK_WINDOW (window), area);
 
-	gtk_widget_show (window);
+  gtk_widget_set_visible (window, TRUE);
 
-	gtk_main ();
+  gtk_main ();
 
 	return 0;
 }

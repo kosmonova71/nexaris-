@@ -4,7 +4,7 @@ endif
 
 SUBDIRS = \
 	$(PO_SUBDIR) \
-	mate-session \
+	nexaris -session \
 	tools \
 	data \
 	wayfire \

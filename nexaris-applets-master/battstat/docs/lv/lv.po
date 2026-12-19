@@ -10,8 +10,8 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2026-11-26 13:18+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
-"Language-Team: Latvian <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets-battstat/lv/>\n"
+"Language-Team: Latvian <https://translate.fedoraproject.org/projects/nexaris-"
+"desktop/applications/nexaris-applets-battstat/lv/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -44,8 +44,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>MATE dokumentācijas projekts</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Nexaris dokumentācijas projekts</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -75,8 +75,8 @@ msgstr "<year>1999</year> <year>2000</year> <holder>Jorgen Pehrson</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:62 C/index.docbook:133
-msgid "MATE Documentation Project"
-msgstr "MATE dokumentācijas projekts"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris dokumentācijas projekts"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -87,8 +87,8 @@ msgstr "GNOME dokumentācijas projekts"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:71
-msgid "<firstname>MATE Documentation Team</firstname> <surname/>"
-msgstr "<firstname>MATE dokumentācijas komanda</firstname> <surname/>"
+msgid "<firstname>Nexaris Documentation Team</firstname> <surname/>"
+msgstr "<firstname>Nexaris dokumentācijas komanda</firstname> <surname/>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:75
@@ -141,8 +141,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:132
-msgid "MATE Documentation Team"
-msgstr "MATE dokumentācijas komanda"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris dokumentācijas komanda"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:128
@@ -237,12 +237,12 @@ msgstr "Atsauksmes"
 #: C/index.docbook:186
 msgid ""
 "To report a bug or make a suggestion regarding the Battery Charge Monitor "
-"applet or this manual, follow the directions in the <ulink url=\"help:mate-"
-"user-guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"applet or this manual, follow the directions in the <ulink url=\"help:nexaris-"
+"user-guide/feedback\" type=\"help\">Nexaris Feedback Page</ulink>."
 msgstr ""
 "Lai ziņotu par kļūdu vai ieteiktu uzlabojumu Baterijas uzlādes pārrauga "
 "sīklietotnei vai šai rokasgrāmatai, izpildiet norādījumus <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE atsauksmju lapā</"
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris atsauksmju lapā</"
 "ulink>."
 
 #. (itstool) path: article/indexterm
@@ -406,10 +406,10 @@ msgstr "<xref linkend=\"battstat-troubleshooting\"/>;"
 #. (itstool) path: listitem/para
 #: C/index.docbook:294
 msgid ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE mailing "
+"<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">Nexaris mailing "
 "lists</ulink>"
 msgstr ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE pasta saraksti</"
+"<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">Nexaris pasta saraksti</"
 "ulink>"
 
 #. (itstool) path: sect1/title
@@ -525,8 +525,8 @@ msgstr ""
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:361
-msgid "The compact view is the default view for the monitor as of MATE 2.12."
-msgstr "Kopš MATE 2.12 kompaktais skats ir pārrauga noklusējuma skats."
+msgid "The compact view is the default view for the monitor as of Nexaris 2.12."
+msgstr "Kopš Nexaris 2.12 kompaktais skats ir pārrauga noklusējuma skats."
 
 #. (itstool) path: varlistentry/term
 #: C/index.docbook:367
@@ -566,11 +566,11 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/index.docbook:368
 msgid ""
-"The expanded view is old look from previous versions of MATE. It has the "
+"The expanded view is old look from previous versions of Nexaris. It has the "
 "larger graphic for the battery as well as a separate graphic to indicate "
 "what state the battery is in. <_:figure-1/>"
 msgstr ""
-"Izvērstais skats ir iepriekšējo MATE versiju vecais izskats. Tajā ir lielāks "
+"Izvērstais skats ir iepriekšējo Nexaris versiju vecais izskats. Tajā ir lielāks "
 "baterijas attēls, kā arī atsevišķs attēls, kas rāda baterijas stāvokli. "
 "<_:figure-1/>"
 
@@ -660,13 +660,13 @@ msgid ""
 "The following information may be useful for troubleshooting what is wrong "
 "with your battery monitor. It is by no means exhaustive. If you find a bug "
 "with the Battery Charge Monitor (that is not caused by bad information being"
-" reported by ACPI), please <ulink url=\"http://bugzilla.mate.org/\">report "
+" reported by ACPI), please <ulink url=\"http://bugzilla.nexaris.org/\">report "
 "it</ulink>."
 msgstr ""
 "Šī informācija var noderēt, lai noskaidrotu, kas nav kārtībā ar baterijas "
 "pārraugu. Tā nebūt nav izsmeļoša. Ja atrodat kļūdu Baterijas uzlādes "
 "pārraugā (ko neizraisa ACPI sniegtā nepareizā informācija), lūdzu, <ulink "
-"url=\"http://bugzilla.mate.org/\">ziņojiet par to</ulink>."
+"url=\"http://bugzilla.nexaris.org/\">ziņojiet par to</ulink>."
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:452
@@ -839,12 +839,12 @@ msgid ""
 "Select <guimenuitem>Configuration Editor</guimenuitem> from the "
 "<guimenu>Applications</guimenu> menu, under <guisubmenu>System "
 "Tools</guisubmenu>. Search for the key value "
-"<prompt>OAFIID:MATE_BattstatApplet</prompt> which should be located in the "
+"<prompt>OAFIID:Nexaris_BattstatApplet</prompt> which should be located in the "
 "path <filename>/apps/panel/applets</filename>."
 msgstr ""
 "Izvēlnes <guimenu>Lietotnes</guimenu> apakšizvēlnē <guisubmenu>Sistēmas "
 "rīki</guisubmenu> izvēlieties <guimenuitem>Konfigurācijas redaktors</"
-"guimenuitem>. Meklējiet atslēgas vērtību <prompt>OAFIID:MATE_BattstatApplet</"
+"guimenuitem>. Meklējiet atslēgas vērtību <prompt>OAFIID:Nexaris_BattstatApplet</"
 "prompt>, kurai jāatrodas ceļā <filename>/apps/panel/applets</filename>."
 
 #. (itstool) path: sect2/para
@@ -889,12 +889,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Šī rokasgrāmata ir daļa no MATE rokasgrāmatu kolekcijas, kas izplatīta "
+"Šī rokasgrāmata ir daļa no Nexaris rokasgrāmatu kolekcijas, kas izplatīta "
 "saskaņā ar GFDL. Ja vēlaties izplatīt šo rokasgrāmatu atsevišķi no "
 "kolekcijas, to var izdarīt, pievienojot rokasgrāmatai licences kopiju, kā "
 "aprakstīts licences 6. sadaļā."
@@ -903,14 +903,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Daudzi nosaukumi, ko uzņēmumi lieto savu produktu un pakalpojumu "
-"atšķiršanai, ir reģistrēti kā preču zīmes. Ja šādi nosaukumi ir minēti MATE "
-"dokumentācijā un MATE dokumentācijas projekta dalībniekiem ir zināms par šīm "
+"atšķiršanai, ir reģistrēti kā preču zīmes. Ja šādi nosaukumi ir minēti Nexaris "
+"dokumentācijā un Nexaris dokumentācijas projekta dalībniekiem ir zināms par šīm "
 "preču zīmēm, nosaukumi ir rakstīti ar lielajiem burtiem vai ar lielo "
 "sākumburtu."
 

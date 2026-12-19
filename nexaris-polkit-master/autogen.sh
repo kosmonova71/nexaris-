@@ -4,7 +4,7 @@
 srcdir=`dirname $0`
 test -z "$srcdir" && srcdir=.
 
-PKG_NAME="mate-polkit"
+PKG_NAME="nexaris-polkit"
 
 (test -f $srcdir/src/Makefile.am) || {
     echo -n "**Error**: Directory "\`$srcdir\'" does not look like the"
@@ -12,12 +12,12 @@ PKG_NAME="mate-polkit"
     exit 1
 }
 
-which mate-autogen || {
-    echo "You need to install mate-common from the MATE SVN repository"
+which nexaris-autogen || {
+    echo "You need to install nexaris-common from the Nexaris SVN repository"
     exit 1
 }
 
 REQUIRED_AUTOMAKE_VERSION=1.9
 USE_COMMON_DOC_BUILD=yes
 
-. mate-autogen
+. nexaris-autogen

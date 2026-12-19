@@ -5,7 +5,7 @@ size=24
 
 [Object menu-bar]
 object-type=applet
-applet-iid=MateMenuAppletFactory::MateMenuApplet
+applet-iid=NexarisMenuAppletFactory::NexarisMenuApplet
 toplevel-id=bottom
 pack-index=0
 locked=true

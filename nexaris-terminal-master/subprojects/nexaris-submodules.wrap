@@ -1,0 +1,6 @@
+[wrap-git]
+directory =nexaris-submodules
+url=https://github.com/nexaris-desktop/nexaris-submodules.git
+push-url=ssh://git@github.com:nexaris-desktop/nexaris-submodules.git
+revision=master
+depth=1

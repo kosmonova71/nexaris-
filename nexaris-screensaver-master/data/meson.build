@@ -7,11 +7,11 @@
 
 saver_desktop_substitutions = configuration_data()
 saver_desktop_substitutions.set('SAVERDIR',
-  join_paths(get_option('prefix'), get_option('libexecdir'), 'mate-screensaver'))
+  join_paths(get_option('prefix'), get_option('libexecdir'), 'nexaris-screensaver'))
 saver_desktop_substitutions.set('SLIDESHOW_COSMOS_DIR',
   join_paths(get_option('datadir'), 'backgrounds', 'cosmos'))
 saver_desktop_substitutions.set('FLOATERS_FOOT_LOGO_IMAGE',
-  join_paths(get_option('datadir'), 'pixmaps', 'mate-logo-white.svg'))
+  join_paths(get_option('datadir'), 'pixmaps', 'nexaris-logo-white.svg'))
 saver_desktop_substitutions.set('FLOATERS_FOOT_GNOME_LOGO_IMAGE',
   join_paths(get_option('datadir'), 'pixmaps', 'gnome-logo-white.svg'))
 
@@ -38,15 +38,15 @@ endforeach
 # Desktop/database files
 # ---------------------------------------------------------------------------
 
-install_data('mate-screensavers.menu.in',
-  rename: 'mate-screensavers.menu',
+install_data('nexaris-screensavers.menu.in',
+  rename: 'nexaris-screensavers.menu',
   install_dir: join_paths(get_option('sysconfdir'), 'xdg', 'menus'))
 
-install_data('mate-screensaver.directory.desktop.in',
-  rename: 'mate-screensaver.directory',
+install_data('nexaris-screensaver.directory.desktop.in',
+  rename: 'nexaris-screensaver.directory',
   install_dir: join_paths(get_option('datadir'), 'desktop-directories'))
 
-install_data('mate-screensaver-preferences.desktop.in',
+install_data('nexaris-screensaver-preferences.desktop.in',
   install_dir: join_paths(get_option('datadir'), 'applications'))
 
 # Session autostart entry -> sysconfdir/xdg/autostart
@@ -54,17 +54,17 @@ session_autostart_conf = configuration_data()
 session_autostart_conf.set('VERSION', meson.project_version())
 
 configure_file(
-  input: '../src/mate-screensaver.desktop.in.in',
-  output: 'mate-screensaver.desktop',
+  input: '../src/nexaris-screensaver.desktop.in.in',
+  output: 'nexaris-screensaver.desktop',
   configuration: session_autostart_conf,
   install: true,
   install_dir: join_paths(get_option('sysconfdir'), 'xdg', 'autostart'),
 )
 
 install_data('lock-dialog-default.ui',
-  install_dir: join_paths(get_option('datadir'), 'mate-screensaver'))
+  install_dir: join_paths(get_option('datadir'), 'nexaris-screensaver'))
 
-install_data('images/mate-logo-white.svg',
+install_data('images/nexaris-logo-white.svg',
   'images/gnome-logo-white.svg',
   install_dir: join_paths(get_option('datadir'), 'pixmaps'))
 
@@ -81,13 +81,13 @@ dbus_service_conf.set('libexecdir', get_option('libexecdir'))
 dbus_service_conf.set('includedir', get_option('includedir'))
 dbus_service_conf.set('datarootdir', get_option('datadir'))
 dbus_service_conf.set('datadir', get_option('datadir'))
-dbus_service_conf.set('privlibexecdir', join_paths(get_option('libexecdir'), 'mate-screensaver'))
-dbus_service_conf.set('privdatadir', join_paths(get_option('datadir'), 'mate-screensaver'))
+dbus_service_conf.set('privlibexecdir', join_paths(get_option('libexecdir'), 'nexaris-screensaver'))
+dbus_service_conf.set('privdatadir', join_paths(get_option('datadir'), 'nexaris-screensaver'))
 dbus_service_conf.set('themesdir', join_paths(get_option('datadir'), 'applications', 'screensavers'))
 
 configure_file(
-  input: 'org.mate.ScreenSaver.service.in',
-  output: 'org.mate.ScreenSaver.service',
+  input: 'org.nexaris.ScreenSaver.service.in',
+  output: 'org.nexaris.ScreenSaver.service',
   configuration: dbus_service_conf,
   install: true,
   install_dir: join_paths(get_option('datadir'), 'dbus-1', 'services'),
@@ -105,14 +105,14 @@ pkgconfig_conf.set('libexecdir', get_option('libexecdir'))
 pkgconfig_conf.set('includedir', get_option('includedir'))
 pkgconfig_conf.set('datarootdir', get_option('datadir'))
 pkgconfig_conf.set('datadir', get_option('datadir'))
-pkgconfig_conf.set('privlibexecdir', join_paths(get_option('libexecdir'), 'mate-screensaver'))
-pkgconfig_conf.set('privdatadir', join_paths(get_option('datadir'), 'mate-screensaver'))
+pkgconfig_conf.set('privlibexecdir', join_paths(get_option('libexecdir'), 'nexaris-screensaver'))
+pkgconfig_conf.set('privdatadir', join_paths(get_option('datadir'), 'nexaris-screensaver'))
 pkgconfig_conf.set('themesdir', join_paths(get_option('datadir'), 'applications', 'screensavers'))
 pkgconfig_conf.set('VERSION', meson.project_version())
 
 configure_file(
-  input: 'mate-screensaver.pc.in',
-  output: 'mate-screensaver.pc',
+  input: 'nexaris-screensaver.pc.in',
+  output: 'nexaris-screensaver.pc',
   configuration: pkgconfig_conf,
   install: true,
   install_dir: join_paths(get_option('libdir'), 'pkgconfig'),
@@ -126,8 +126,8 @@ gschema_conf = configuration_data()
 gschema_conf.set('datadir', get_option('datadir'))
 
 gschema_xml = configure_file(
-  input: 'org.mate.screensaver.gschema.xml.in',
-  output: 'org.mate.screensaver.gschema.xml',
+  input: 'org.nexaris.screensaver.gschema.xml.in',
+  output: 'org.nexaris.screensaver.gschema.xml',
   configuration: gschema_conf,
 )
 
@@ -147,16 +147,16 @@ meson.add_install_script(
 # Man pages
 # ---------------------------------------------------------------------------
 
-install_man('mate-screensaver.1',
-            'mate-screensaver-command.1',
-            'mate-screensaver-preferences.1')
+install_man('nexaris-screensaver.1',
+            'nexaris-screensaver-command.1',
+            'nexaris-screensaver-preferences.1')
 
 # ---------------------------------------------------------------------------
 # PAM service file (only meaningful when built with PAM support)
 # ---------------------------------------------------------------------------
 
 if pam_dep.found()
-  install_data('mate-screensaver',
+  install_data('nexaris-screensaver',
     install_dir: join_paths(get_option('sysconfdir'), 'pam.d'))
 endif
 
@@ -196,5 +196,5 @@ configure_file(
   output: 'cosmos.xml',
   configuration: cosmos_xml_conf,
   install: true,
-  install_dir: join_paths(get_option('datadir'), 'mate-background-properties'),
+  install_dir: join_paths(get_option('datadir'), 'nexaris-background-properties'),
 )

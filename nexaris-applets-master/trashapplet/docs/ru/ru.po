@@ -16,8 +16,8 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2026-08-14 08:18+0000\n"
 "Last-Translator: \"Sergey A.\" <Ser82-png@yandex.ru>\n"
-"Language-Team: Russian <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets-trash/ru/>\n"
+"Language-Team: Russian <https://translate.fedoraproject.org/projects/nexaris--"
+"desktop/applications/nexaris--applets-trash/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -76,8 +76,8 @@ msgstr "Апплет «Корзина» позволяет управлять к
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:18
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>Проект документирования MATE</holder>"
+msgid "<year>2015-2021</year> <holder>nexaris- Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Проект документирования nexaris-</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:22
@@ -97,8 +97,8 @@ msgstr "<year>2004</year> <holder>Michiel Sikkes</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:46 C/index.docbook:99
-msgid "MATE Documentation Project"
-msgstr "Проект документирования MATE"
+msgid "nexaris- Documentation Project"
+msgstr "Проект документирования nexaris-"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -109,11 +109,11 @@ msgstr "Проект документирования GNOME"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:55
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>nexaris- Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>nexaris- Desktop</orgname> </affiliation>"
 msgstr ""
-"<firstname>Команда документирования MATE</firstname> <surname/> "
-"<affiliation> <orgname>Рабочий стол MATE</orgname> </affiliation>"
+"<firstname>Команда документирования nexaris-</firstname> <surname/> "
+"<affiliation> <orgname>Рабочий стол nexaris-</orgname> </affiliation>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:62
@@ -139,8 +139,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:98
-msgid "MATE Documentation Team"
-msgstr "Команда документирования MATE"
+msgid "nexaris- Documentation Team"
+msgstr "Команда документирования nexaris-"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:94
@@ -193,13 +193,13 @@ msgstr "Обратная связь"
 #: C/index.docbook:123
 msgid ""
 "To report a bug or make a suggestion regarding the Panel Trash applet or "
-"this manual, follow the directions in the <ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"this manual, follow the directions in the <ulink url=\"help:nexaris--user-"
+"guide/feedback\" type=\"help\">nexaris- Feedback Page</ulink>."
 msgstr ""
 "Чтобы сообщить об ошибке или внести предложение относительно апплета панели "
 "«Корзина» или этого руководства, следуйте инструкциям на <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">странице обратной связи "
-"MATE</ulink>."
+"url=\"help:nexaris--user-guide/feedback\" type=\"help\">странице обратной связи "
+"nexaris-</ulink>."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:127
@@ -272,10 +272,10 @@ msgstr "Нажмите <guibutton>«Добавить»</guibutton>."
 #: C/index.docbook:165
 msgid ""
 "For more information on working with the panel, see the <ulink type=\"help\""
-" url=\"help:mate-user-guide/panels\">Desktop User Guide</ulink>."
+" url=\"help:nexaris--user-guide/panels\">Desktop User Guide</ulink>."
 msgstr ""
 "Дополнительные сведения о работе с панелью смотрите в <ulink type=\"help\" "
-"url=\"help:mate-user-guide/panels\">Руководстве пользователя рабочего "
+"url=\"help:nexaris--user-guide/panels\">Руководстве пользователя рабочего "
 "стола</ulink>."
 
 #. (itstool) path: sect1/title
@@ -374,12 +374,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Этот документ является частью документации MATE, распространяемой на "
+"Этот документ является частью документации nexaris-, распространяемой на "
 "условиях лицензии GFDL. Если вы хотите распространять этот документ отдельно"
 " от общей документации, вы должны приложить копию лицензии к документу, как "
 "написано в части 6 лицензии."
@@ -388,14 +388,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Некоторые имена и марки используются компаниями для обозначения их продуктов"
 " и услуг и являются торговыми марками. Там, где эти имена присутствуют в "
-"документации и где участники проекта документирования MATE знают об этом, "
+"документации и где участники проекта документирования nexaris- знают об этом, "
 "имена выделяются заглавными буквами или начальной заглавной буквой."
 
 #. (itstool) path: listitem/para

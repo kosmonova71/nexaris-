@@ -37,7 +37,7 @@ requires+=(
 	libxt-dev
 	libxtst-dev
 	make
-	mate-common
+	nexaris -common
 	xmlto
 	xsltproc
 	wayland-protocols

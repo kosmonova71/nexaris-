@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2002,2003 Red Hat, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This is free software; you can redistribute it and/or modify it under
  * the terms of the GNU Library General Public License as published by
@@ -28,7 +28,7 @@ TerminalDebugFlags _terminal_debug_flags;
 void
 _terminal_debug_init(void)
 {
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
 	const GDebugKey keys[] =
 	{
 		{ "accels",    TERMINAL_DEBUG_ACCELS    },
@@ -40,8 +40,8 @@ _terminal_debug_init(void)
 		{ "profile",   TERMINAL_DEBUG_PROFILE   }
 	};
 
-	_terminal_debug_flags = g_parse_debug_string (g_getenv ("MATE_TERMINAL_DEBUG"),
+	_terminal_debug_flags = g_parse_debug_string (g_getenv ("Nexaris_TERMINAL_DEBUG"),
 	                        keys, G_N_ELEMENTS (keys));
-#endif /* MATE_ENABLE_DEBUG */
+#endif /* Nexaris_ENABLE_DEBUG */
 }
 

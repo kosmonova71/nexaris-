@@ -13,7 +13,7 @@ PKG_NAME="caja-actions"
 }
 
 which nexaris-autogen || {
-    echo "You need to install nexaris-common from the MATE desktop"
+    echo "You need to install nexaris-common from the Nexaris desktop"
     exit 1
 }
 
@@ -23,7 +23,7 @@ which yelp-build || {
 }
 
 REQUIRED_AUTOMAKE_VERSION=1.9
-USE_MATE2_MACROS=1
+USE_Nexaris2_MACROS=1
 USE_COMMON_DOC_BUILD=yes
 
 . nexaris-autogen

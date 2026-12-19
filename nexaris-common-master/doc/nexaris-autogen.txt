@@ -1,0 +1,14 @@
+NAME
+  nexaris-autogen - generates all makefiles for nexaris packages
+SYNOPSIS
+  nexaris-autogen
+DESCRIPTION
+  nexaris-autogen generates all makefiles for nexaris packages
+  
+  To make use of the common autogen script, create a stub autogen.sh
+  script in your module. Take the example in
+  autogen.sh.example file in nexaris-common documentation folder
+SEE ALSO
+  autoconf(1), automake(1), autoreconf(1), nexaris-doc-common(1)
+AUTHOR
+  Perberos <perberos@gmail.com>

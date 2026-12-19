@@ -21,6 +21,6 @@ jobs:
         run: .github/workflows/builds.sh autotools
       - name: Create github release
         run: |
-          gh release create ${{ github.ref_name }} --title ${{ github.ref_name }} --generate-notes mate-terminal-*.tar.xz
+          gh release create ${{ github.ref_name }} --title ${{ github.ref_name }} --generate-notes nexaris-terminal-*.tar.xz
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

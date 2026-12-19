@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
 <!ENTITY appversion "2.26">
-<!ENTITY app "mate-user-share">
+<!ENTITY app "nexaris-user-share">
 ]>
 <article id="index" lang="ca">
   <articleinfo>
 	 <title>Manual de compartició de fitxers personals</title>
-     <copyright><year>2015-2020</year> <holder>Projecte de documentació de MATE</holder></copyright>
+     <copyright><year>2015-2020</year> <holder>Projecte de documentació de Nexaris</holder></copyright>
 	 <copyright><year>2009</year> <holder>Red Hat, Inc.</holder></copyright>
 
 	 <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="legal.xml"/>
@@ -21,13 +21,13 @@
 			 <para role="author">Matthias Clasen <email>mclasen@redhat.com</email></para>
 		  </revdescription></revision>
 	 </revhistory>
-	 <releaseinfo>Aquest manual descriu la versió 2.26 de mate-user-share.</releaseinfo>
+	 <releaseinfo>Aquest manual descriu la versió 2.26 de nexaris-user-share.</releaseinfo>
 	 <legalnotice>
 		<title>Retroacció</title>
-		<para>Per informar d'un error o fer un suggeriment sobre l'aplicació mate-user-share o d'aquest manual, seguiu les instruccions de la <ulink url="help:mate-user-guide/feedback" type="help">pàgina de retroacció de MATE</ulink>.</para>
+		<para>Per informar d'un error o fer un suggeriment sobre l'aplicació nexaris-user-share o d'aquest manual, seguiu les instruccions de la <ulink url="help:nexaris-user-guide/feedback" type="help">pàgina de retroacció de Nexaris</ulink>.</para>
 	 </legalnotice>
     <abstract role="description">
-      <para>mate-user-share és un servei de sessió que permet compartir fitxers fàcilment entre diversos ordinadors.</para>
+      <para>nexaris-user-share és un servei de sessió que permet compartir fitxers fàcilment entre diversos ordinadors.</para>
     </abstract>
   
     <othercredit class="translator">
@@ -58,29 +58,29 @@
       <holder>Robert Antoni Buj Gelonch</holder>
     </copyright>
   </articleinfo>
-  <indexterm><primary>mate-user-share</primary></indexterm>
+  <indexterm><primary>nexaris-user-share</primary></indexterm>
   <indexterm><primary>compartició de fitxers</primary></indexterm>
   <indexterm><primary>compartició</primary></indexterm>
 
-  <sect1 id="mate-user-share-intro">
+  <sect1 id="nexaris-user-share-intro">
 	 <title>Introducció</title>
 	 <para lang="en">
-		mate-user-share is a session service that exports the contents of the <filename>Public</filename> folder in your home directory, so that they can easily be accessed from other computers on the same local network. On the other computers, the shared folder will appear with a name like '<replaceable>user</replaceable>'s shared files' in the <application>caja</application> Network window, where <replaceable>user</replaceable> will be replaced by your user name.
+		nexaris-user-share is a session service that exports the contents of the <filename>Public</filename> folder in your home directory, so that they can easily be accessed from other computers on the same local network. On the other computers, the shared folder will appear with a name like '<replaceable>user</replaceable>'s shared files' in the <application>caja</application> Network window, where <replaceable>user</replaceable> will be replaced by your user name.
 	 </para>
-	 <para>mate-user-share utilitza un servidor WebDAV per compartir la carpeta <filename>Pública</filename>, i anuncia la compartició a la xarxa local mitjançant mDNS.</para>
+	 <para>nexaris-user-share utilitza un servidor WebDAV per compartir la carpeta <filename>Pública</filename>, i anuncia la compartició a la xarxa local mitjançant mDNS.</para>
          <para lang="en">
-		Additionally, mate-user-share can make the shared files available via ObexFTP over Bluetooth, and receive files that are sent to your computer via Bluetooth via ObexPush.
+		Additionally, nexaris-user-share can make the shared files available via ObexFTP over Bluetooth, and receive files that are sent to your computer via Bluetooth via ObexPush.
          </para>
   </sect1>
 
-  <sect1 id="mate-user-share-getting-started">
+  <sect1 id="nexaris-user-share-getting-started">
     <title>Primers passos</title>
 
-    <sect2 id="mate-user-share-start">
-       <title>Iniciar mate-user-share</title>
+    <sect2 id="nexaris-user-share-start">
+       <title>Iniciar nexaris-user-share</title>
 
        <para lang="en">
-         The mate-user-share service is normally started by <application>mate-session</application> when you log in. You can change this by opening <menuchoice><guimenu>Preferences</guimenu><guimenu>Startup Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, and modifying the 'User Sharing' entry in the list of startup programs.
+         The nexaris-user-share service is normally started by <application>nexaris-session</application> when you log in. You can change this by opening <menuchoice><guimenu>Preferences</guimenu><guimenu>Startup Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, and modifying the 'User Sharing' entry in the list of startup programs.
        </para>
 
        <para lang="en">
@@ -99,7 +99,7 @@
        </figure>
 
      </sect2>
-     <sect2 id="mate-user-share-enabling-sharing">
+     <sect2 id="nexaris-user-share-enabling-sharing">
        <title>Habilitar la compartició de fitxers a través de la xarxa</title>
        <para lang="en">
          Open the File Sharing Preferences using
@@ -143,7 +143,7 @@
        </para>
      </sect2>
 
-     <sect2 id="mate-user-share-enabling-bluetooth">
+     <sect2 id="nexaris-user-share-enabling-bluetooth">
        <title>Habilitar la compartició de fitxers a través de Bluetooth</title>
        <para lang="en">
          Open the File Sharing Preferences using
@@ -168,7 +168,7 @@
        </para>
      </sect2>
 
-     <sect2 id="mate-user-share-bluetooth-receiving">
+     <sect2 id="nexaris-user-share-bluetooth-receiving">
        <title>Rebre fitxers a través de Bluetooth</title>
        <para lang="en">
          Open the File Sharing Preferences using

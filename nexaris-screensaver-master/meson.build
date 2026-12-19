@@ -1,5 +1,5 @@
 project(
-  'mate-screensaver', 'c',
+  'nexaris-screensaver', 'c',
   version: '1.28.1',
   meson_version: '>=0.60.0',
   license: 'GPL2+',
@@ -14,9 +14,9 @@ package_name = meson.project_name()
 package_version = meson.project_version()
 
 # GTK4/Wayland port: X11 code paths (gs-window-x11, gs-grab-x11,
-# gs-watcher-x11, gs-fade, gs-lock-plug, mate-screensaver-dialog,
+# gs-watcher-x11, gs-fade, gs-lock-plug, nexaris-screensaver-dialog,
 # gl-helper) can be built with --enable-wayland=auto|enabled|disabled.
-# Locking is provided by the mate-screensaver-lock client via ext-session-lock-v1.
+# Locking is provided by the nexaris-screensaver-lock client via ext-session-lock-v1.
 
 cc = meson.get_compiler('c')
 
@@ -33,7 +33,7 @@ config_h.set_quoted('PACKAGE_STRING', package_name + ' ' + package_version)
 config_h.set_quoted('PACKAGE_VERSION', package_version)
 config_h.set_quoted('VERSION', package_version)
 config_h.set_quoted('GETTEXT_PACKAGE', package_name)
-config_h.set_quoted('MATELOCALEDIR', join_paths(get_option('prefix'), get_option('datadir'), 'locale'))
+config_h.set_quoted('NEXARISLOCALEDIR', join_paths(get_option('prefix'), get_option('datadir'), 'locale'))
 config_h.set_quoted('LIBEXECDIR', join_paths(get_option('prefix'), get_option('libexecdir')))
 config_h.set_quoted('DATADIR', join_paths(get_option('prefix'), get_option('datadir')))
 config_h.set_quoted('SYSCONFDIR', get_option('sysconfdir'))
@@ -112,10 +112,13 @@ add_project_arguments(
   '-include', 'config.h',
   '-I' + meson.project_build_root(),
   '-I' + meson.project_source_root(),
+  # matemu-tree.h (pulled in by the force-included compat shim) requires
+  # this opt-in on every target, not just the ones that included it first.
+  '-DNexarisMENU_I_KNOW_THIS_IS_UNSTABLE',
   language: 'c')
 
 # GTK4 port: force-include the GTK3->GTK4 compat shim for every C file.
-add_project_arguments('-include', 'mate-screensaver-gtk4-compat.h', language: 'c')
+add_project_arguments('-include', 'nexaris-screensaver-gtk4-compat.h', language: 'c')
 
 # wayland protocol codegen
 if have_wayland.found()

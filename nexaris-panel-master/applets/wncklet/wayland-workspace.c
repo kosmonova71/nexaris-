@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MATE Desktop Team
+ * Copyright (C) 2026 Nexaris Desktop Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -110,15 +110,7 @@ on_button_toggled (GtkToggleButton *button, WaylandWorkspaceData *data)
 		index = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (button), "ws-index"));
 		XfwWorkspace *ws = get_nth_workspace (data, index);
 		if (ws)
-		{
-			GError *error = NULL;
-			if (!xfw_workspace_activate (ws, &error))
-			{
-				g_warning ("Failed to activate workspace: %s",
-					   error ? error->message : "unknown error");
-				g_clear_error (&error);
-			}
-		}
+			xfw_workspace_activate_async (ws, NULL, NULL, NULL);
 	}
 	else
 	{
@@ -369,8 +361,7 @@ wayland_workspace_new (void)
 	data->grid = gtk_grid_new ();
 	gtk_widget_set_size_request (data->grid, 48, -1);
 
-	GtkStyleContext *context = gtk_widget_get_style_context (data->grid);
-	gtk_style_context_add_class (context, "wnck-pager");
+	gtk_widget_add_css_class (data->grid, "wnck-pager");
 
 	g_object_set_data_full (G_OBJECT (data->grid),
 				"wayland_pager_data",
@@ -531,13 +522,5 @@ wayland_workspace_activate_nth (GtkWidget *pager_widget, int index)
 
 	ws = get_nth_workspace (data, index);
 	if (ws)
-	{
-		GError *error = NULL;
-		if (!xfw_workspace_activate (ws, &error))
-		{
-			g_warning ("Failed to activate workspace: %s",
-				   error ? error->message : "unknown error");
-			g_clear_error (&error);
-		}
-	}
+		xfw_workspace_activate_async (ws, NULL, NULL, NULL);
 }

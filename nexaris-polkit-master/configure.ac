@@ -1,4 +1,4 @@
-AC_INIT([polkit-mate],[1.28.1],[https://mate-desktop.org/],[mate-polkit])
+AC_INIT([polkit-nexaris],[1.28.1],[https://nexaris-desktop.org/],[nexaris-polkit])
 
 AM_INIT_AUTOMAKE([1.9 foreign dist-xz no-dist-gzip check-news])
 
@@ -22,11 +22,11 @@ AC_SUBST(LT_REVISION)
 AC_SUBST(LT_AGE)
 
 # *****
-# MATE
+# Nexaris
 # *****
 
-MATE_DEBUG_CHECK
-MATE_COMPILE_WARNINGS
+Nexaris_DEBUG_CHECK
+nexaris_COMPILE_WARNINGS
 
 AC_PROG_CC
 AC_HEADER_STDC
@@ -163,7 +163,7 @@ AM_GNU_GETTEXT_VERSION([0.19.8])
 AM_GNU_GETTEXT_REQUIRE_VERSION([0.19.8])
 AM_GNU_GETTEXT([external])
 
-GETTEXT_PACKAGE=mate-polkit
+GETTEXT_PACKAGE=nexaris-polkit
 AC_SUBST([GETTEXT_PACKAGE])
 AC_DEFINE_UNQUOTED([GETTEXT_PACKAGE],["$GETTEXT_PACKAGE"],[gettext domain])
 

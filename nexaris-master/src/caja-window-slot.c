@@ -90,7 +90,7 @@ real_update_query_editor (CajaWindowSlot *slot)
         slot->query_editor = CAJA_QUERY_EDITOR (query_editor);
 
         caja_window_slot_add_extra_location_widget (slot, query_editor);
-        gtk_widget_show (query_editor);
+        gtk_widget_set_visible (query_editor, TRUE);
         g_signal_connect_object (query_editor, "changed",
                                  G_CALLBACK (query_editor_changed_callback), slot, 0);
 
@@ -183,7 +183,7 @@ caja_window_slot_init (CajaWindowSlot *slot)
 
     content_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     slot->content_box = content_box;
-    gtk_widget_show (content_box);
+    gtk_widget_set_visible (content_box, TRUE);
     g_object_set_data (G_OBJECT (content_box), "caja-slot", slot);
 
     frame = gtk_frame_new (NULL);
@@ -194,17 +194,17 @@ caja_window_slot_init (CajaWindowSlot *slot)
     eventbox = gtk_event_box_new ();
     gtk_widget_set_name (eventbox, "caja-extra-view-widget");
     gtk_container_add (GTK_CONTAINER (frame), eventbox);
-    gtk_widget_show (eventbox);
+    gtk_widget_set_visible (eventbox, TRUE);
 
     extras_vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
     gtk_container_set_border_width (GTK_CONTAINER (extras_vbox), 6);
     slot->extra_location_widgets = extras_vbox;
     gtk_container_add (GTK_CONTAINER (eventbox), extras_vbox);
-    gtk_widget_show (extras_vbox);
+    gtk_widget_set_visible (extras_vbox, TRUE);
 
     slot->view_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     gtk_box_pack_start (GTK_BOX (content_box), slot->view_box, TRUE, TRUE, 0);
-    gtk_widget_show (slot->view_box);
+    gtk_widget_set_visible (slot->view_box, TRUE);
 
     slot->title = g_strdup (_("Loading..."));
 }
@@ -496,7 +496,7 @@ caja_window_slot_set_content_view_widget (CajaWindowSlot *slot,
         gtk_box_pack_start (GTK_BOX (slot->view_box), widget,
                             TRUE, TRUE, 0);
 
-        gtk_widget_show (widget);
+        gtk_widget_set_visible (widget, TRUE);
 
         slot->content_view = new_view;
         g_object_ref (slot->content_view);
@@ -576,7 +576,7 @@ caja_window_slot_remove_extra_location_widgets (CajaWindowSlot *slot)
     gtk_container_foreach (GTK_CONTAINER (slot->extra_location_widgets),
                            remove_all,
                            slot->extra_location_widgets);
-    gtk_widget_hide (slot->extra_location_frame);
+    gtk_widget_set_visible (slot->extra_location_frame, FALSE);
 }
 
 void
@@ -585,7 +585,7 @@ caja_window_slot_add_extra_location_widget (CajaWindowSlot *slot,
 {
     gtk_box_pack_start (GTK_BOX (slot->extra_location_widgets),
                         widget, TRUE, TRUE, 0);
-    gtk_widget_show (slot->extra_location_frame);
+    gtk_widget_set_visible (slot->extra_location_frame, TRUE);
 }
 
 void

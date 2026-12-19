@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #   Mozo Menu Editor - Simple fd.o Compliant Menu Editor
 #   Copyright (C) 2006  Travis Watkins
-#   Copyright (C) 2012-2021 MATE Developers
+#   Copyright (C) 2012-2021 nexaris- Developers
 #
 #   This library is free software; you can redistribute it and/or
 #   modify it under the terms of the GNU Library General Public
@@ -20,10 +20,10 @@
 import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Gdk', '4.0')
-gi.require_version('MateMenu', '2.0')
+gi.require_version('NexarisMenu', '2.0')
 from gi.repository import GLib, Gio
 from gi.repository import Gtk, Gdk, GdkPixbuf
-from gi.repository import MateMenu
+from gi.repository import NexarisMenu
 import html
 import os
 import gettext
@@ -150,17 +150,17 @@ class MainWindow:
         update_items = False
         update_type = None
         item_id = None
-        if iter and (isinstance(items[iter][3], MateMenu.TreeSeparator) or items[iter][3].get_desktop_file_path()):
+        if iter and (isinstance(items[iter][3], NexarisMenu.TreeSeparator) or items[iter][3].get_desktop_file_path()):
             update_items = True
-            if isinstance(items[iter][3], MateMenu.TreeDirectory):
+            if isinstance(items[iter][3], NexarisMenu.TreeDirectory):
                 item_id = os.path.split(items[iter][3].get_desktop_file_path())[1]
-                update_type = MateMenu.TreeItemType.DIRECTORY
-            elif isinstance(items[iter][3], MateMenu.TreeEntry):
+                update_type = NexarisMenu.TreeItemType.DIRECTORY
+            elif isinstance(items[iter][3], NexarisMenu.TreeEntry):
                 item_id = items[iter][3].get_desktop_file_id()
-                update_type = MateMenu.TreeItemType.ENTRY
-            elif isinstance(items[iter][3], MateMenu.TreeSeparator):
+                update_type = NexarisMenu.TreeItemType.ENTRY
+            elif isinstance(items[iter][3], NexarisMenu.TreeSeparator):
                 item_id = items.get_path(iter)
-                update_type = MateMenu.TreeItemType.SEPARATOR
+                update_type = NexarisMenu.TreeItemType.SEPARATOR
         menus, iter = menu_tree.get_selection().get_selected()
         update_menus = False
         menu_id = None
@@ -182,13 +182,13 @@ class MainWindow:
             i = 0
             for item in item_tree.get_model():
                 found = False
-                if update_type != MateMenu.TreeItemType.SEPARATOR:
-                    if isinstance (item[3], MateMenu.TreeEntry) and item[3].get_desktop_file_id() == item_id:
+                if update_type != NexarisMenu.TreeItemType.SEPARATOR:
+                    if isinstance (item[3], NexarisMenu.TreeEntry) and item[3].get_desktop_file_id() == item_id:
                         found = True
-                    if isinstance (item[3], MateMenu.TreeDirectory) and item[3].get_desktop_file_path() and update_type == MateMenu.TreeItemType.DIRECTORY:
+                    if isinstance (item[3], NexarisMenu.TreeDirectory) and item[3].get_desktop_file_path() and update_type == NexarisMenu.TreeItemType.DIRECTORY:
                         if os.path.split(item[3].get_desktop_file_path())[1] == item_id:
                             found = True
-                if isinstance(item[3], MateMenu.TreeSeparator):
+                if isinstance(item[3], NexarisMenu.TreeSeparator):
                     if not isinstance(item_id, tuple):
                         #we may not skip the increment via "continue"
                         i += 1
@@ -290,7 +290,7 @@ class MainWindow:
         items.add_controller(keys)
 
     def _cell_data_toggle_func(self, tree_column, renderer, model, treeiter, data=None):
-        if isinstance(model[treeiter][3], MateMenu.TreeSeparator):
+        if isinstance(model[treeiter][3], NexarisMenu.TreeSeparator):
             renderer.set_property('visible', False)
         else:
             renderer.set_property('visible', True)
@@ -329,12 +329,12 @@ class MainWindow:
             return False
         item = self.drag_data
         new_parent = menus[path][2]
-        if isinstance(item, MateMenu.TreeEntry):
+        if isinstance(item, NexarisMenu.TreeEntry):
             self.editor.moveItem(item, new_parent)
-        elif isinstance(item, MateMenu.TreeDirectory):
+        elif isinstance(item, NexarisMenu.TreeDirectory):
             if not self.editor.moveMenu(item, new_parent):
                 self.loadUpdates()
-        elif isinstance(item, MateMenu.TreeSeparator):
+        elif isinstance(item, NexarisMenu.TreeSeparator):
             self.editor.moveSeparator(item, new_parent)
         else:
             return False
@@ -361,7 +361,7 @@ class MainWindow:
                 path, position = drop_info
                 target_item = items[path][3]
                 # move the item to the directory, if the item was dropped into it
-                if isinstance(target_item, MateMenu.TreeDirectory) and (position in types_into):
+                if isinstance(target_item, NexarisMenu.TreeDirectory) and (position in types_into):
                     # append the selected item to the choosen menu
                     destination = target_item
                 elif position in types_before:
@@ -374,12 +374,12 @@ class MainWindow:
             else:
                 path = (len(items) - 1,)
                 after = items[path][3]
-            if isinstance(item, MateMenu.TreeEntry):
+            if isinstance(item, NexarisMenu.TreeEntry):
                 self.editor.moveItem(item, destination, before, after)
-            elif isinstance(item, MateMenu.TreeDirectory):
+            elif isinstance(item, NexarisMenu.TreeDirectory):
                 if not self.editor.moveMenu(item, destination, before, after):
                     self.loadUpdates()
-            elif isinstance(item, MateMenu.TreeSeparator):
+            elif isinstance(item, NexarisMenu.TreeSeparator):
                 self.editor.moveSeparator(item, destination, before, after)
             self.drag_data = None
             self.drag_kind = None
@@ -471,9 +471,9 @@ class MainWindow:
         self.item_store.clear()
         for item, show in self.editor.getItems(menu):
             icon = util.getIcon(item)
-            if isinstance(item, MateMenu.TreeSeparator):
+            if isinstance(item, NexarisMenu.TreeSeparator):
                 name = '---'
-            elif isinstance(item, MateMenu.TreeEntry):
+            elif isinstance(item, NexarisMenu.TreeEntry):
                 app_info = Gio.DesktopAppInfo.new(item.get_desktop_file_id())
                 display_name = app_info.get_display_name() if app_info else item.get_desktop_file_id()
                 if show:
@@ -502,7 +502,7 @@ class MainWindow:
         return new_path
 
     #this is a little timeout callback to insert new items after
-    #mate-desktop-item-edit has finished running
+    #nexaris -desktop-item-edit has finished running
     def waitForNewItemProcess(self, process, parent_id, file_path):
         if process.poll() is not None:
             if os.path.isfile(file_path):
@@ -513,7 +513,7 @@ class MainWindow:
 
     def waitForNewMenuProcess(self, process, parent_id, file_path):
         if process.poll() is not None:
-            #hack for broken mate-desktop-item-edit
+            #hack for broken nexaris -desktop-item-edit
             broken_path = os.path.join(os.path.split(file_path)[0], '.directory')
             if os.path.isfile(broken_path):
                 os.rename(broken_path, file_path)
@@ -549,7 +549,7 @@ class MainWindow:
         else:
             parent = menus[iter][2]
         file_path = os.path.join(util.getUserDirectoryPath(), util.getUniqueFileId('mozo-made', '.directory'))
-        process = subprocess.Popen(['mate-desktop-item-edit', file_path], env=os.environ)
+        process = subprocess.Popen(['nexaris -desktop-item-edit', file_path], env=os.environ)
         GLib.timeout_add(100, self.waitForNewMenuProcess, process, parent.get_menu_id(), file_path)
 
     def on_new_item_button_clicked(self, button):
@@ -562,7 +562,7 @@ class MainWindow:
         else:
             parent = menus[iter][2]
         file_path = os.path.join(util.getUserItemPath(), util.getUniqueFileId('mozo-made', '.desktop'))
-        process = subprocess.Popen(['mate-desktop-item-edit', file_path], env=os.environ)
+        process = subprocess.Popen(['nexaris -desktop-item-edit', file_path], env=os.environ)
         GLib.timeout_add(100, self.waitForNewItemProcess, process, parent.get_menu_id(), file_path)
 
     def on_new_separator_button_clicked(self, button):
@@ -583,11 +583,11 @@ class MainWindow:
         if not iter:
             return
         item = items[iter][3]
-        if isinstance(item, MateMenu.TreeEntry):
+        if isinstance(item, NexarisMenu.TreeEntry):
             self.editor.deleteItem(item)
-        elif isinstance(item, MateMenu.TreeDirectory):
+        elif isinstance(item, NexarisMenu.TreeDirectory):
             self.editor.deleteMenu(item)
-        elif isinstance(item, MateMenu.TreeSeparator):
+        elif isinstance(item, NexarisMenu.TreeSeparator):
             self.editor.deleteSeparator(item)
 
     def on_edit_revert_to_original_activate(self, menu):
@@ -596,9 +596,9 @@ class MainWindow:
         if not iter:
             return
         item = items[iter][3]
-        if isinstance(item, MateMenu.TreeEntry):
+        if isinstance(item, NexarisMenu.TreeEntry):
             self.editor.revertItem(item)
-        elif isinstance(item, MateMenu.TreeDirectory):
+        elif isinstance(item, NexarisMenu.TreeDirectory):
             self.editor.revertMenu(item)
 
     def on_edit_properties_activate(self, menu):
@@ -607,13 +607,13 @@ class MainWindow:
         if not iter:
             return
         item = items[iter][3]
-        if not isinstance(item, MateMenu.TreeEntry) and not isinstance(item, MateMenu.TreeDirectory):
+        if not isinstance(item, NexarisMenu.TreeEntry) and not isinstance(item, NexarisMenu.TreeDirectory):
             return
 
-        if isinstance(item, MateMenu.TreeEntry):
+        if isinstance(item, NexarisMenu.TreeEntry):
             file_path = os.path.join(util.getUserItemPath(), item.get_desktop_file_id())
             file_type = 'Item'
-        elif isinstance(item, MateMenu.TreeDirectory):
+        elif isinstance(item, NexarisMenu.TreeDirectory):
             file_path = os.path.join(util.getUserDirectoryPath(), os.path.split(item.get_desktop_file_path())[1])
             file_type = 'Menu'
 
@@ -627,7 +627,7 @@ class MainWindow:
         if file_path not in self.edit_pool:
             self.edit_pool.append(file_path)
             original_path = item.get_desktop_file_path() if copied else None
-            process = subprocess.Popen(['mate-desktop-item-edit', file_path], env=os.environ)
+            process = subprocess.Popen(['nexaris -desktop-item-edit', file_path], env=os.environ)
             GLib.timeout_add(100, self.waitForEditProcess, process, file_path, original_path)
 
     def on_menu_tree_cursor_changed(self, treeview):
@@ -652,7 +652,7 @@ class MainWindow:
 
     def on_item_tree_show_toggled(self, cell, path):
         item = self.item_store[path][3]
-        if isinstance(item, MateMenu.TreeSeparator):
+        if isinstance(item, NexarisMenu.TreeSeparator):
             return
         if self.item_store[path][0]:
             self.editor.setVisible(item, False)
@@ -678,7 +678,7 @@ class MainWindow:
         can_revert = self.editor.canRevert(item)
         self._popup_revert.set_sensitive(can_revert)
 
-        can_edit = not isinstance(item, MateMenu.TreeSeparator)
+        can_edit = not isinstance(item, NexarisMenu.TreeSeparator)
         self._popup_properties.set_sensitive(can_edit)
         self._popup_delete.set_sensitive(True)
         self.tree.get_object('properties_button').set_sensitive(can_edit)
@@ -737,11 +737,11 @@ class MainWindow:
             return
         item = items[path][3]
         before = items[(path.get_indices()[0] - 1,)][3]
-        if isinstance(item, MateMenu.TreeEntry):
+        if isinstance(item, NexarisMenu.TreeEntry):
             self.editor.moveItem(item, item.get_parent(), before=before)
-        elif isinstance(item, MateMenu.TreeDirectory):
+        elif isinstance(item, NexarisMenu.TreeDirectory):
             self.editor.moveMenu(item, item.get_parent(), before=before)
-        elif isinstance(item, MateMenu.TreeSeparator):
+        elif isinstance(item, NexarisMenu.TreeSeparator):
             self.editor.moveSeparator(item, item.get_parent(), before=before)
 
     def on_move_down_button_clicked(self, button):
@@ -755,11 +755,11 @@ class MainWindow:
             return
         item = items[path][3]
         after = items[path][3]
-        if isinstance(item, MateMenu.TreeEntry):
+        if isinstance(item, NexarisMenu.TreeEntry):
             self.editor.moveItem(item, item.get_parent(), after=after)
-        elif isinstance(item, MateMenu.TreeDirectory):
+        elif isinstance(item, NexarisMenu.TreeDirectory):
             self.editor.moveMenu(item, item.get_parent(), after=after)
-        elif isinstance(item, MateMenu.TreeSeparator):
+        elif isinstance(item, NexarisMenu.TreeSeparator):
             self.editor.moveSeparator(item, item.get_parent(), after=after)
 
     def on_undo_button_clicked(self, *_args):
@@ -769,7 +769,7 @@ class MainWindow:
         self.editor.redo()
 
     def on_help_button_clicked(self, *_args):
-        Gtk.UriLauncher.new('help:mate-user-guide/menu-editor').launch()
+        Gtk.UriLauncher.new('help:nexaris -user-guide/menu-editor').launch()
 
     def on_revert_button_clicked(self, button):
         dialog = self.tree.get_object('revertdialog')

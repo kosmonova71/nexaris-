@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2001 Bastien Nocera <hadess@hadess.net>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@
 
 #include "msd-keygrab.h"
 
-#define BINDING_SCHEMA "org.mate.SettingsDaemon.plugins.media-keys"
+#define BINDING_SCHEMA "org.nexaris.SettingsDaemon.plugins.media-keys"
 
 enum {
         TOUCHPAD_KEY,

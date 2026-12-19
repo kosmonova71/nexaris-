@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-panel package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-panel package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -10,12 +10,12 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-panel 1.27.2\n"
-"Report-Msgid-Bugs-To: https://github.com/mate-desktop/mate-panel/issues\n"
+"Project-Id-Version: nexaris-panel 1.27.2\n"
+"Report-Msgid-Bugs-To: https://github.com/nexaris-desktop/nexaris-panel/issues\n"
 "POT-Creation-Date: 2023-09-02 19:26+0200\n"
 "PO-Revision-Date: 2018-03-11 19:58+0000\n"
 "Last-Translator: Vaibhav S Dalvi <vaibhav.dlv@gmail.com>, 2021\n"
-"Language-Team: Marathi (https://app.transifex.com/mate/teams/13566/mr/)\n"
+"Language-Team: Marathi (https://app.transifex.com/nexaris/teams/13566/mr/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -167,12 +167,12 @@ msgstr "प्राधान्यता (_P)"
 #: applets/notification_area/main.c:293 applets/wncklet/showdesktop.c:239
 #: applets/wncklet/window-list.c:559 applets/wncklet/window-list.ui:37
 #: applets/wncklet/window-menu.c:105 applets/wncklet/workspace-switcher.c:476
-#: applets/wncklet/workspace-switcher.ui:46 mate-panel/drawer.c:558
-#: mate-panel/panel-action-button.c:730 mate-panel/panel-addto.c:1267
-#: mate-panel/panel-context-menu.c:320
-#: mate-panel/panel-ditem-editor-dialog.ui:45 mate-panel/panel-menu-bar.c:355
-#: mate-panel/panel-menu-button.c:699 mate-panel/panel-properties-dialog.ui:78
-#: mate-panel/panel-properties-dialog.ui:724 mate-panel/panel-run-dialog.ui:39
+#: applets/wncklet/workspace-switcher.ui:46 nexaris-panel/drawer.c:558
+#: nexaris-panel/panel-action-button.c:730 nexaris-panel/panel-addto.c:1267
+#: nexaris-panel/panel-context-menu.c:320
+#: nexaris-panel/panel-ditem-editor-dialog.ui:45 nexaris-panel/panel-menu-bar.c:355
+#: nexaris-panel/panel-menu-button.c:699 nexaris-panel/panel-properties-dialog.ui:78
+#: nexaris-panel/panel-properties-dialog.ui:724 nexaris-panel/panel-run-dialog.ui:39
 msgid "_Help"
 msgstr "मदत(_H)"
 
@@ -212,7 +212,7 @@ msgid "City Time Zone"
 msgstr "शहर वेळ क्षेत्र"
 
 #: applets/clock/clock.c:3581
-#: applets/clock/org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in:10
+#: applets/clock/org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Clock"
 msgstr "घड्याळ"
 
@@ -227,14 +227,14 @@ msgstr "चालू वेळ आणि दिनांक दर्शवि�
 #: applets/clock/clock.c:3585
 msgid ""
 "Copyright © 1998-2004 Free Software Foundation, Inc.\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 
 #: applets/clock/clock.c:3589 applets/fish/fish.c:562
 #: applets/notification_area/main.c:284 applets/wncklet/showdesktop.c:531
 #: applets/wncklet/window-list.c:1052 applets/wncklet/window-menu.c:95
 #: applets/wncklet/workspace-switcher.c:735
-#: mate-panel/panel-context-menu.c:125
+#: nexaris-panel/panel-context-menu.c:125
 msgid "translator-credits"
 msgstr "भाषांतराचे श्रेय Vaibhav Dalvi<vaibhav.dlv@gmail.com> 2014"
 
@@ -243,12 +243,12 @@ msgid "Time & Date"
 msgstr "वेळ & दिनांक"
 
 #: applets/clock/clock.ui:46 applets/clock/clock.ui:952
-#: mate-panel/libpanel-util/panel-gtk.c:137
-#: mate-panel/panel-context-menu.c:214
-#: mate-panel/panel-ditem-editor-dialog.ui:92
-#: mate-panel/panel-force-quit.c:241 mate-panel/panel-recent.c:154
-#: mate-panel/panel-run-dialog.ui:55 mate-panel/panel.c:688
-#: mate-panel/panel.c:1491
+#: nexaris-panel/libpanel-util/panel-gtk.c:137
+#: nexaris-panel/panel-context-menu.c:214
+#: nexaris-panel/panel-ditem-editor-dialog.ui:92
+#: nexaris-panel/panel-force-quit.c:241 nexaris-panel/panel-recent.c:154
+#: nexaris-panel/panel-run-dialog.ui:55 nexaris-panel/panel.c:688
+#: nexaris-panel/panel.c:1491
 msgid "_Cancel"
 msgstr "रद्द करा(_C)"
 
@@ -275,10 +275,10 @@ msgstr "वेळ संयोजना (_S)"
 #: applets/clock/clock.ui:343 applets/fish/fish.c:849 applets/fish/fish.ui:62
 #: applets/notification_area/notification-area-preferences-dialog.ui:65
 #: applets/wncklet/window-list.ui:53 applets/wncklet/workspace-switcher.ui:62
-#: mate-panel/panel-addto.c:1278 mate-panel/panel-ditem-editor-dialog.ui:76
-#: mate-panel/panel-properties-dialog.ui:94
-#: mate-panel/panel-properties-dialog.ui:740
-#: mate-panel/panel-test-applets.ui:52
+#: nexaris-panel/panel-addto.c:1278 nexaris-panel/panel-ditem-editor-dialog.ui:76
+#: nexaris-panel/panel-properties-dialog.ui:94
+#: nexaris-panel/panel-properties-dialog.ui:740
+#: nexaris-panel/panel-test-applets.ui:52
 msgid "_Close"
 msgstr "बंद करा (_C)"
 
@@ -319,11 +319,11 @@ msgid "Show _temperature"
 msgstr "तापमान दाखवा (_t)"
 
 #: applets/clock/clock.ui:587 applets/fish/fish.ui:102
-#: mate-panel/panel-properties-dialog.ui:384
+#: nexaris-panel/panel-properties-dialog.ui:384
 msgid "General"
 msgstr "सर्वसाधारण"
 
-#: applets/clock/clock.ui:639 mate-panel/panel-addto.c:1274
+#: applets/clock/clock.ui:639 nexaris-panel/panel-addto.c:1274
 msgid "_Add"
 msgstr "जोडा(_A)"
 
@@ -375,8 +375,8 @@ msgstr "उत्तर"
 msgid "South"
 msgstr "दक्षिण"
 
-#: applets/clock/clock.ui:968 mate-panel/libpanel-util/panel-gtk.c:141
-#: mate-panel/panel-applet-frame.c:959
+#: applets/clock/clock.ui:968 nexaris-panel/libpanel-util/panel-gtk.c:141
+#: nexaris-panel/panel-applet-frame.c:959
 msgid "_OK"
 msgstr ""
 
@@ -478,7 +478,7 @@ msgstr "सूर्योदय: %s / सूर्यास्थ: %s"
 
 #: applets/clock/clock-utils.c:92 applets/fish/fish.c:168
 #: applets/notification_area/main.c:236 applets/wncklet/wncklet.c:74
-#: mate-panel/libpanel-util/panel-show.c:235
+#: nexaris-panel/libpanel-util/panel-show.c:235
 #, c-format
 msgid "Could not display help document '%s'"
 msgstr "मदत दस्तऐवज '%s' दाखवणे अशक्य"
@@ -488,11 +488,11 @@ msgstr "मदत दस्तऐवज '%s' दाखवणे अशक्य"
 msgid "Error displaying help document"
 msgstr "मदत दस्तऐवज दर्शवितेवेळी त्रुटी आढळली"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:29
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:29
 msgid "Hour format"
 msgstr "तास पध्दती"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:30
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:30
 msgid ""
 "This key specifies the hour format used by the clock applet. Possible values"
 " are \"12-hour\", \"24-hour\", \"internet\", \"unix\" and \"custom\". If set"
@@ -512,11 +512,11 @@ msgstr ""
 "निर्धारीत केले असल्यास, घड्याळ custom_format कि अंतर्गत दर्शविलेल्या "
 "स्वरूपात वेळ दाखवेल."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:34
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:34
 msgid "Custom format of the clock"
 msgstr "घड्याळाचे स्वेच्छेनुसार स्वरूप"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:35
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:35
 msgid ""
 "This key specifies the format used by the clock applet when the format key "
 "is set to \"custom\". You can use conversion specifiers understood by "
@@ -528,96 +528,96 @@ msgstr ""
 "जाणाऱ्या परिवर्तन दर्शकांचा वापर करू शकता. अधिक माहिती करीता strftime() "
 "पुस्तिका पहा."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:39
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:39
 msgid "Show time with seconds"
 msgstr "सेकंदामध्ये वेळ दाखवा"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:40
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:40
 msgid "If true, display seconds in time."
 msgstr "जर खरे असेल , वेळेमध्ये सेकंदपण दाखवा."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:44
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:44
 msgid "Show date in clock"
 msgstr "घड्याळात दिनांक दाखवा"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:45
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:45
 msgid "If true, display date in the clock, in addition to time."
 msgstr "खरे असल्यास,वेळेबरोबर तारीख पण घड्याळात दाखवा."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:49
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:49
 msgid "Show date in tooltip"
 msgstr "टूलटिप मधील दिनांक दाखवा"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:50
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:50
 msgid "If true, show date in a tooltip when the pointer is over the clock."
 msgstr ""
 "खरे असल्यास,घड्याळावर दर्शक असताना टूल टिप मध्ये दाखवल्याप्रमाणे वेळ दाखवा."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:54
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:54
 msgid "Show weather in clock"
 msgstr "घड्याळात हवामान दाखवा"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:55
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:55
 msgid "If true, display a weather icon."
 msgstr "खरे असल्यास , हवामान चिन्ह दाखवा."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:59
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:59
 msgid "Show temperature in clock"
 msgstr "घड्याळात तापमान दाखवा"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:60
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:60
 msgid "If true, show the temperature next to the weather icon."
 msgstr "खरे असल्यास, हवामान चिन्हाच्या बाजूस तापमान दाखवा."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:64
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:64
 msgid "Show week numbers in calendar"
 msgstr "दिनदर्शिकेत आठवड्यांची संख्या दाखवा"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:65
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:65
 msgid "If true, show week numbers in the calendar."
 msgstr "खरे असल्यास, दिनदर्शिकेत आठवड्यांची संख्या दाखवा."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:69
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:69
 msgid "Expand list of locations"
 msgstr "ठिकाणांची सूची वाढवा"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:70
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:70
 msgid "If true, expand the list of locations in the calendar window."
 msgstr "खरे असल्यास, दिनदर्शिका चौकटीत ठिकाणांची सूची विस्तारीत करा."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:74
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:74
 msgid "List of locations"
 msgstr "ठिकाणांची सूची"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:75
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:75
 msgid "A list of locations to display in the calendar window."
 msgstr "दिनदर्शिका चौकट मधिल दाखवायचे त्या ठिकाणांची सूची."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:79
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:79
 msgid "Temperature unit"
 msgstr "तापमानाचे एकक"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:80
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:80
 msgid "The unit to use when showing temperatures."
 msgstr "तापमान दाखवतेवेळी वापरण्याजोगी एकक."
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:84
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:84
 msgid "Speed unit"
 msgstr "वेगाचे एकक"
 
-#: applets/clock/org.mate.panel.applet.clock.gschema.xml.in:85
+#: applets/clock/org.nexaris.panel.applet.clock.gschema.xml.in:85
 msgid "The unit to use when showing wind speed."
 msgstr "वाऱ्याचा वेग दाखवतेवेळी वापरण्याजोगी यूनीट."
 
-#: applets/clock/org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in:6
+#: applets/clock/org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "Clock Applet Factory"
 msgstr "घड्याळ एप्लेट फॅक्टरी"
 
-#: applets/clock/org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in:7
+#: applets/clock/org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Factory for clock applet"
 msgstr "घड्याळासाठी एप्लेट फॅक्टरी"
 
-#: applets/clock/org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in:11
+#: applets/clock/org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Get the current time and date"
 msgstr "चालू वेळ आणि दिनांक दर्शवा"
 
@@ -660,7 +660,7 @@ msgid "(with minor help from George)"
 msgstr "(जॉर्जच्या मदतीने)"
 
 #: applets/fish/fish.c:553
-#: applets/fish/org.mate.panel.FishApplet.mate-panel-applet.desktop.in.in:10
+#: applets/fish/org.nexaris.panel.FishApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Fish"
 msgstr "मासा"
 
@@ -672,7 +672,7 @@ msgstr ""
 msgid ""
 "Copyright © 1998-2002 Free Software Foundation, Inc.\n"
 "Copyright © 2002-2005 Vincent Untz\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 
 #: applets/fish/fish.c:574
@@ -760,8 +760,8 @@ msgstr "क्लिक केल्यावर चालविण्याज�
 msgid "Animation"
 msgstr "चित्रचलन"
 
-#: applets/fish/fish.ui:266 mate-panel/panel-properties-dialog.ui:482
-#: mate-panel/panel-properties-dialog.ui:635
+#: applets/fish/fish.ui:266 nexaris-panel/panel-properties-dialog.ui:482
+#: nexaris-panel/panel-properties-dialog.ui:635
 msgid "    "
 msgstr "    "
 
@@ -793,11 +793,11 @@ msgstr "सेकंद"
 msgid "_Rotate on vertical panels"
 msgstr "उभ्या पॅनेलवर फिरवा (_R)"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:5
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:5
 msgid "The fish's name"
 msgstr "मास्याचे नाव"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:6
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:6
 msgid ""
 "A fish without a name is a pretty dull fish. Bring your fish to life by "
 "naming him."
@@ -805,11 +805,11 @@ msgstr ""
 "नाव नसलेला मासा म्हणजे एकदम सुस्त मासा. या माश्याला एक चांगले नाव देऊनत्याला"
 " कार्यरत बनवा."
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:10
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:10
 msgid "The fish's animation pixmap"
 msgstr "मास्याचे ऍनीमेशन पिक्समॅपर"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:11
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:11
 msgid ""
 "This key specifies the filename of the pixmap which will be used for the "
 "animation displayed in the fish applet relative to the pixmap directory."
@@ -817,21 +817,21 @@ msgstr ""
 "ही कळ पिक्झमॅपची फाइल दर्शवते, जी मासा ऍपलेटमध्ये पिक्झमॅप डिरेक्ट्रीशी "
 "सापेक्ष एनिमेशन दाखवण्यासाठी वापरली जाईल."
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:15
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:15
 msgid "Command to execute on click"
 msgstr "क्लिक केल्यावर चालवण्याजोगी आदेश"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:16
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:16
 msgid ""
 "This key specifies the command that will be tried to execute when the fish "
 "is clicked."
 msgstr "माशावर क्लिक केल्यावर अमलात येणारी सूचना निश्चित करणारीही कळ आहे."
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:20
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:20
 msgid "Frames in fish's animation"
 msgstr "मास्याचे एनीमेशनातील चौकटी"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:21
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:21
 msgid ""
 "This key specifies the number of frames that will be displayed in the fish's"
 " animation."
@@ -839,37 +839,37 @@ msgstr ""
 "माशाच्या चित्रावर प्रदर्शित होणाऱ्या एकूण चौकटींची संख्या निश्चित करणारी ही "
 "कळ आहेमाशाचे चित्र."
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:25
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:25
 msgid "Pause per frame"
 msgstr "प्रत्येक पटलानंतर थांबा"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:26
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:26
 msgid "This key specifies the number of seconds each frame will be displayed."
 msgstr "ही कळ प्रत्येक चौकट किती सेकंद दाखवली जाईल हे दर्शवते."
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:30
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:30
 msgid "Rotate on vertical panels"
 msgstr "उभ्या पॅनल्सवर गोल फिरवा"
 
-#: applets/fish/org.mate.panel.applet.fish.gschema.xml.in:31
+#: applets/fish/org.nexaris.panel.applet.fish.gschema.xml.in:31
 msgid ""
 "If true, the fish's animation will be displayed rotated on vertical panels."
 msgstr "खरे असल्यास, उभ्यापट्टीवर मासोळीचे फिरते चित्र दिसून येईल."
 
-#: applets/fish/org.mate.panel.FishApplet.mate-panel-applet.desktop.in.in:6
+#: applets/fish/org.nexaris.panel.FishApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "Wanda Factory"
 msgstr "वान्डा फॅक्टरी"
 
-#: applets/fish/org.mate.panel.FishApplet.mate-panel-applet.desktop.in.in:7
+#: applets/fish/org.nexaris.panel.FishApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "From Whence That Stupid Fish Came"
 msgstr "From Whence That Stupid Fish Came"
 
-#: applets/fish/org.mate.panel.FishApplet.mate-panel-applet.desktop.in.in:11
+#: applets/fish/org.nexaris.panel.FishApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Display a swimming fish or another animated creature"
 msgstr "पोहणारा मासा किंवा आणखी काही सजीव प्राणी दाखवा"
 
 #: applets/notification_area/main.c:274
-#: applets/notification_area/org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in.in:10
+#: applets/notification_area/org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet.desktop.in.in:10
 msgid "Notification Area"
 msgstr "सूचनाप्रसार क्षेत्र"
 
@@ -882,7 +882,7 @@ msgid ""
 "Copyright © 2002 Red Hat, Inc.\n"
 "Copyright © 2003-2006 Vincent Untz\n"
 "Copyright © 2011 Perberos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 
 #: applets/notification_area/main.c:482
@@ -902,35 +902,35 @@ msgid "26"
 msgstr ""
 
 #: applets/notification_area/notification-area-preferences-dialog.ui:139
-#: mate-panel/panel-properties-dialog.ui:221
+#: nexaris-panel/panel-properties-dialog.ui:221
 msgid "pixels"
 msgstr "बिंदू"
 
-#: applets/notification_area/org.mate.panel.applet.notification-area.gschema.xml.in:5
+#: applets/notification_area/org.nexaris.panel.applet.notification-area.gschema.xml.in:5
 msgid "Minimum icon size"
 msgstr ""
 
-#: applets/notification_area/org.mate.panel.applet.notification-area.gschema.xml.in:6
+#: applets/notification_area/org.nexaris.panel.applet.notification-area.gschema.xml.in:6
 msgid "The minimum size an icon can have."
 msgstr ""
 
-#: applets/notification_area/org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in.in:6
+#: applets/notification_area/org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet.desktop.in.in:6
 msgid "Notification Area Factory"
 msgstr "सूचनाप्रसार क्षेत्र फॅक्टरी"
 
-#: applets/notification_area/org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in.in:7
+#: applets/notification_area/org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet.desktop.in.in:7
 msgid "Factory for notification area"
 msgstr "सूचनाप्रसार क्षेत्रासाठी फॅक्टरी"
 
-#: applets/notification_area/org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in.in:11
+#: applets/notification_area/org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet.desktop.in.in:11
 msgid "Area where notification icons appear"
 msgstr "सूचनाप्रसार चिन्हे दाखवायचे क्षेत्र"
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:10
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:10
 msgid "Show windows from all workspaces"
 msgstr "सर्व कार्यक्षेत्रातील पटल दाखवा"
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:11
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:11
 msgid ""
 "If true, the window list will show windows from all workspaces. Otherwise it"
 " will only display windows from the current workspace."
@@ -938,11 +938,11 @@ msgstr ""
 "खरे असल्यास, विंडोची सूची कार्यक्षेत्रातील सर्व पटल दाखवेल. अन्यथा केवळ चालू"
 " कार्यक्षेत्रातील विंडो दाखवेल."
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:15
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:15
 msgid "When to group windows"
 msgstr "चौकटींचे गट कधी करावे"
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:16
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:16
 msgid ""
 "Decides when to group windows from the same application on the window list. "
 "Possible values are \"never\", \"auto\" and \"always\"."
@@ -950,11 +950,11 @@ msgstr ""
 "विंडोतील सूचीप्रमाणे तत्सम अनूप्रयोग करणारे विंडोचे गट कधी करायचे ते ठरविते "
 "सम्भाव्य मूल्य \"never\", \"auto\" व \"always\" यानुरूप आहेत."
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:20
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:20
 msgid "Move windows to current workspace when unminimized"
 msgstr "किमान आकारामध्ये असताना पटल चालू कृतीस्थळाकडे घ्या"
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:21
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:21
 msgid ""
 "If true, then when unminimizing a window, move it to the current workspace. "
 "Otherwise, switch to the workspace of the window."
@@ -962,31 +962,31 @@ msgstr ""
 "खरे असल्यास, खिडकीचा आकार कमी करायचा नसेल तेंव्हा चालू कार्य स्थळाकडे "
 "जा.अन्यथा खिडकीतील कार्यस्थळ सुरू करा."
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:25
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:25
 msgid "Whether to enable mouse scrolling in the switch window list"
 msgstr ""
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:26
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:26
 msgid ""
 "If true, enable mouse scrolling in window list, otherwise disable mouse "
 "scrolling in window list."
 msgstr ""
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:30
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:30
 msgid "Close window on middle mouse click"
 msgstr ""
 
-#: applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in:31
+#: applets/wncklet/org.nexaris.panel.applet.window-list.gschema.xml.in:31
 msgid ""
 "If true, then clicking the middle mouse button over a taskbar item will "
 "close the window."
 msgstr ""
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:5
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:5
 msgid "Display workspace names"
 msgstr "कार्यस्थळाची नावे दाखवा"
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:6
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:6
 msgid ""
 "If true, the workspaces in the workspace switcher will display the names of "
 "the workspaces. Otherwise they will display the windows on the workspace. "
@@ -996,11 +996,11 @@ msgstr ""
 "केवळ कार्यक्षेत्रातील खिडक्या दाखवेल. ही संयोजना फक्त तेव्हाच कार्यरत राहते "
 "जेव्हा चौकट व्यवस्थापक Marco असते."
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:10
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:10
 msgid "Display all workspaces"
 msgstr "सर्व कार्यस्थळे दाखवा"
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:11
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:11
 msgid ""
 "If true, the workspace switcher will show all workspaces. Otherwise it will "
 "only show the current workspace."
@@ -1008,11 +1008,11 @@ msgstr ""
 "खरे असल्यास, कार्यक्षेत्राचे बटण सर्व कार्यक्षेत्र दाखवेल. अन्यथा केवळ चालू "
 "कार्यक्षेत्र दाखवेल."
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:15
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:15
 msgid "Rows in workspace switcher"
 msgstr "वर्कस्पेस् स्वीचरमधील ओळी"
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:16
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:16
 msgid ""
 "This key specifies how many rows (for horizontal layout) or columns (for "
 "vertical layout) the workspace switcher shows the workspaces in. This key is"
@@ -1022,11 +1022,11 @@ msgstr ""
 "कार्यक्षेत्राचे बटण किती कार्यक्षेत्र आहेत ते दाखविते. ही कळ "
 "display_all_workspaces कि खरे असल्यावरच संबंधित ठरते."
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:20
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:20
 msgid "Wrap around on scroll"
 msgstr "स्क्रोल केल्यावर घट्ट बसवा"
 
-#: applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in:21
+#: applets/wncklet/org.nexaris.panel.applet.workspace-switcher.gschema.xml.in:21
 msgid ""
 "If true, the workspace switcher will allow wrap-around, which means "
 "switching from the first to the last workspace and vice versa via scrolling."
@@ -1034,46 +1034,46 @@ msgstr ""
 "जर खरे केल्यास, कृतीस्थळ स्विचर wrap-around करू देईल, म्हणजे स्क्रोल करताना "
 "शेवटच्या कृतीस्थळापासून पहिल्याकडे आणि तसेच विरुद्ध दिशेने जाता येईल."
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:6
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:6
 msgid "Window Navigation Applet Factory"
 msgstr "Window Navigation ऍप्लेट फॅक्टरी"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:7
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:7
 msgid "Factory for the window navigation related applets"
 msgstr "window navigation शी संबंधित ऍप्लेटसाठी फॅक्टरी"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:10
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:10
 #: applets/wncklet/window-menu.c:83 applets/wncklet/window-menu.c:235
 msgid "Window Selector"
 msgstr "खिडकी निवडक"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:11
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:11
 msgid "Switch between open windows using a menu"
 msgstr "मेनू वापरून उघड्या खिडक्या बदला"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:23
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:23
 #: applets/wncklet/workspace-switcher.c:725
 msgid "Workspace Switcher"
 msgstr "कार्यक्षेत्र बदलविणारा"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:24
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:24
 msgid "Switch between workspaces"
 msgstr "कार्यक्षेत्र बदला"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:36
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:36
 #: applets/wncklet/window-list.c:1042
 msgid "Window List"
 msgstr "खिडक्यांची यादी"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:37
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:37
 msgid "Switch between open windows using buttons"
 msgstr "बटणे वापरून उघड्या खिडक्या बदला"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:49
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:49
 msgid "Show Desktop"
 msgstr "डेस्कटॉप दर्शवा"
 
-#: applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in:50
+#: applets/wncklet/org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in:50
 msgid "Hide application windows and show the desktop"
 msgstr "सर्व विंडो झाका आणि डेस्कटॉप दाखवा"
 
@@ -1111,7 +1111,7 @@ msgstr "हे बटण तुम्हाला सर्व विंडो �
 msgid ""
 "Copyright © 2002 Red Hat, Inc.\n"
 "Copyright © 2011 Perberos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 
 #: applets/wncklet/showdesktop.c:571
@@ -1249,7 +1249,7 @@ msgid ""
 "Copyright © 2001 Free Software Foundation, Inc.\n"
 "Copyright © 2003 Sun Microsystems, Inc.\n"
 "Copyright © 2011 Perberos\n"
-"Copyright © 2012-2021 MATE developers"
+"Copyright © 2012-2021 Nexaris developers"
 msgstr ""
 
 #: applets/wncklet/workspace-switcher.c:294
@@ -1311,19 +1311,19 @@ msgstr "स्विचरमधील कार्यस्थळांची �
 msgid "Allow workspace _wrap around in switcher"
 msgstr "स्विचर मध्ये workspace wrap around होऊ द्या (_W)"
 
-#: data/org.mate.panel.gschema.xml.in:5
+#: data/org.nexaris.panel.gschema.xml.in:5
 msgid "Default panel layout"
 msgstr ""
 
-#: data/org.mate.panel.gschema.xml.in:6
+#: data/org.nexaris.panel.gschema.xml.in:6
 msgid "The default panels layout to use when panels are created or resetted."
 msgstr ""
 
-#: data/org.mate.panel.gschema.xml.in:10
+#: data/org.nexaris.panel.gschema.xml.in:10
 msgid "Enable program list in \"Run Application\" dialog"
 msgstr "\"Run Application\" या संवादामध्ये कार्यक्रम सूची कार्यान्वित करा"
 
-#: data/org.mate.panel.gschema.xml.in:11
+#: data/org.nexaris.panel.gschema.xml.in:11
 msgid ""
 "If true, the \"Known Applications\" listing in the \"Run Application\" "
 "dialog is made available. Whether or not the listing is expanded when the "
@@ -1333,11 +1333,11 @@ msgstr ""
 "उपलब्ध केली जाते. संवाद दाखवल्यावर सूची विस्तारित असो वा नसो ती "
 "show_program_list किद्वारे नियंत्रित केली जाते."
 
-#: data/org.mate.panel.gschema.xml.in:15
+#: data/org.nexaris.panel.gschema.xml.in:15
 msgid "Expand program list in \"Run Application\" dialog"
 msgstr "\"Run Application\" या संवादामध्ये कार्यक्रम सूची विस्तारित करा"
 
-#: data/org.mate.panel.gschema.xml.in:16
+#: data/org.nexaris.panel.gschema.xml.in:16
 msgid ""
 "If true, the \"Known Applications\" listing in the \"Run Application\" "
 "dialog is expanded when the dialog is opened. This key is only relevant if "
@@ -1347,53 +1347,53 @@ msgstr ""
 "संवाद उघडल्यावर विस्तारित होते. ही कळ फक्त enable_program_list कळ खरी "
 "असल्यासच महत्वाची असते."
 
-#: data/org.mate.panel.gschema.xml.in:20
+#: data/org.nexaris.panel.gschema.xml.in:20
 msgid "Enable autocompletion in \"Run Application\" dialog"
 msgstr "\"Run Application\" या संवाद अंतर्गत स्वयंपूर्णता कार्यान्वित करा"
 
-#: data/org.mate.panel.gschema.xml.in:21
+#: data/org.nexaris.panel.gschema.xml.in:21
 msgid ""
 "If true, autocompletion in the \"Run Application\" dialog is made available."
 msgstr ""
 "खरे असल्यास, \"Run Application\" या संवादामध्ये स्वयंपूर्णता उपलब्ध केली "
 "जाते."
 
-#: data/org.mate.panel.gschema.xml.in:25
+#: data/org.nexaris.panel.gschema.xml.in:25
 msgid "History for \"Run Application\" dialog"
 msgstr "\"Run Application\" संवादाचा इतिहास"
 
-#: data/org.mate.panel.gschema.xml.in:26
+#: data/org.nexaris.panel.gschema.xml.in:26
 msgid ""
 "This is the list of commands used in \"Run Application\" dialog. The "
 "commands are sorted descendingly by recency (e.g., most recent command comes"
 " first)."
 msgstr ""
 
-#: data/org.mate.panel.gschema.xml.in:30
+#: data/org.nexaris.panel.gschema.xml.in:30
 msgid "Maximum history size for \"Run Application\" dialog"
 msgstr ""
 
-#: data/org.mate.panel.gschema.xml.in:31
+#: data/org.nexaris.panel.gschema.xml.in:31
 msgid ""
 "Controls the maximum size of the history of the \"Run Application\" dialog. "
 "A value of 0 will disable the history."
 msgstr ""
 
-#: data/org.mate.panel.gschema.xml.in:35
+#: data/org.nexaris.panel.gschema.xml.in:35
 msgid "Reverse the history of the \"Run Application\" dialog"
 msgstr ""
 
-#: data/org.mate.panel.gschema.xml.in:36
+#: data/org.nexaris.panel.gschema.xml.in:36
 msgid ""
 "Displays the history in reverse. Provides a consistent view for terminal "
 "users as the up key will select the most recent entry."
 msgstr ""
 
-#: data/org.mate.panel.gschema.xml.in:40
+#: data/org.nexaris.panel.gschema.xml.in:40
 msgid "Panel ID list"
 msgstr "पट्टी ID सूची"
 
-#: data/org.mate.panel.gschema.xml.in:41
+#: data/org.nexaris.panel.gschema.xml.in:41
 msgid ""
 "A list of panel IDs. Each ID identifies an individual toplevel panel. The "
 "settings for each of these panels are stored in /apps/panel/toplevels/$(id)."
@@ -1401,11 +1401,11 @@ msgstr ""
 "पटल आयडींची सूची. प्रत्येक आयडी एक स्वतंत्र उच्चस्तरीय पॅनेलला ओळख देते. या "
 "सर्व पॅनेल्सच्या रचना /apps/panel/toplevels/$(id) मध्ये संग्रहित आहेत."
 
-#: data/org.mate.panel.gschema.xml.in:45
+#: data/org.nexaris.panel.gschema.xml.in:45
 msgid "Panel object ID list"
 msgstr "पॅनेल ऑब्जेक्ट ID सूची"
 
-#: data/org.mate.panel.gschema.xml.in:46
+#: data/org.nexaris.panel.gschema.xml.in:46
 msgid ""
 "A list of panel object IDs. Each ID identifies an individual panel object "
 "(e.g. a launcher, action button or menu button/bar). The settings for each "
@@ -1415,24 +1415,24 @@ msgstr ""
 "प्रक्षेपक, क्रिया बटन किंवा मेन्यू बटन/पट्टी) ओळख देते. या सर्व "
 "ऑब्जेक्ट्सच्या रचना /apps/panel/objects/$(id) मध्ये संग्रहित आहेत."
 
-#: data/org.mate.panel.gschema.xml.in:50
+#: data/org.nexaris.panel.gschema.xml.in:50
 msgid "Enable tooltips"
 msgstr "उपकरण सूचके कार्ययोग्य करा"
 
-#: data/org.mate.panel.gschema.xml.in:51
+#: data/org.nexaris.panel.gschema.xml.in:51
 msgid "If true, tooltips are shown for objects in panels."
 msgstr "खरे असल्यास,पॅनेलमधील ऑब्जेक्ट्ससाठी उपकरणटिपा दाखवल्या जातात."
 
-#: data/org.mate.panel.gschema.xml.in:55
-#: data/org.mate.panel.toplevel.gschema.xml.in:70
+#: data/org.nexaris.panel.gschema.xml.in:55
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:70
 msgid "Enable animations"
 msgstr "एनिमेशन कार्ययोग्य करा"
 
-#: data/org.mate.panel.gschema.xml.in:59
+#: data/org.nexaris.panel.gschema.xml.in:59
 msgid "Autoclose drawer"
 msgstr "आपोआप बंद होणारे ड्रॉवर"
 
-#: data/org.mate.panel.gschema.xml.in:60
+#: data/org.nexaris.panel.gschema.xml.in:60
 msgid ""
 "If true, a drawer will automatically be closed when the user clicks a "
 "launcher in it."
@@ -1440,11 +1440,11 @@ msgstr ""
 "खरे असल्यास, उपयोक्त्याने प्रक्षेपकावर क्लिक केले असता कप्पा आपोआप बंद केला "
 "जाईल."
 
-#: data/org.mate.panel.gschema.xml.in:64
+#: data/org.nexaris.panel.gschema.xml.in:64
 msgid "Confirm panel removal"
 msgstr "पटल काढणे निश्चित करा"
 
-#: data/org.mate.panel.gschema.xml.in:65
+#: data/org.nexaris.panel.gschema.xml.in:65
 msgid ""
 "If true, a dialog is shown asking for confirmation if the user wants to "
 "remove a panel."
@@ -1452,22 +1452,22 @@ msgstr ""
 "खरे असल्यास, उपयोक्ता पटल काढून टाकू इच्छित असल्यास त्याच्या खात्रीसाठी "
 "संवाद दाखवला जातो."
 
-#: data/org.mate.panel.gschema.xml.in:69
+#: data/org.nexaris.panel.gschema.xml.in:69
 msgid "Highlight launchers on mouseover"
 msgstr "प्रक्षेपकांस माउस वरून जाताना प्रकाशमान करा"
 
-#: data/org.mate.panel.gschema.xml.in:70
+#: data/org.nexaris.panel.gschema.xml.in:70
 msgid ""
 "If true, a launcher is highlighted when the user moves the pointer over it."
 msgstr ""
 "खरे असल्यास, उपयोक्त्याने वरून माउस फिरवला असता प्रक्षेपक प्रकाशमान केला "
 "जातो."
 
-#: data/org.mate.panel.gschema.xml.in:74
+#: data/org.nexaris.panel.gschema.xml.in:74
 msgid "Complete panel lockdown"
 msgstr "संपूर्ण पटल ताळाबंद"
 
-#: data/org.mate.panel.gschema.xml.in:75
+#: data/org.nexaris.panel.gschema.xml.in:75
 msgid ""
 "If true, the panel will not allow any changes to the configuration of the "
 "panel. Individual applets may need to be locked down separately however. The"
@@ -1477,28 +1477,28 @@ msgstr ""
 "एकेक ऍपलेट मात्र वेगवेगळे ताळाबंद करावे लागू शकते. हे लागू होण्यासाठी पॅनेल "
 "पुन्हा सुरू करावेच लागेल."
 
-#: data/org.mate.panel.gschema.xml.in:79
+#: data/org.nexaris.panel.gschema.xml.in:79
 msgid "Applet IIDs to disable from loading"
 msgstr "भारित करण्यास अक्षम करायचे ऍपलेट IIDs"
 
-#: data/org.mate.panel.gschema.xml.in:80
+#: data/org.nexaris.panel.gschema.xml.in:80
 msgid ""
 "A list of applet IIDs that the panel will ignore. This way you can disable "
 "certain applets from loading or showing up in the menu. For example to "
-"disable the mini-commander applet add 'OAFIID:MATE_MiniCommanderApplet' to "
+"disable the mini-commander applet add 'OAFIID:Nexaris_MiniCommanderApplet' to "
 "this list. The panel must be restarted for this to take effect."
 msgstr ""
 "पटल जे ऍपलेट IID ला दुर्लक्ष करेल त्यांची सूची. याप्रकारे तुम्ही काहिक "
 "ऍपलेटचे दाखलन किंवा मेन्यु मध्ये दर्शविण्याकरीता अकार्यान्वीत करू शकता. "
 "उदाहरणार्थ mini-commander ऍपलेट अकार्यान्वीत करण्याकरीता "
-"'OAFIID:MATE_MiniCommanderApplet' ला सूचीस जोडा. याचा प्रभाव लगेच "
+"'OAFIID:Nexaris_MiniCommanderApplet' ला सूचीस जोडा. याचा प्रभाव लगेच "
 "होण्याकरीता पटल पुन्ह सुरू केले पाहिजे."
 
-#: data/org.mate.panel.gschema.xml.in:84
+#: data/org.nexaris.panel.gschema.xml.in:84
 msgid "Disable Force Quit"
 msgstr "जबरदस्तीने बाहेर जाणे अकार्यान्वीत करा"
 
-#: data/org.mate.panel.gschema.xml.in:85
+#: data/org.nexaris.panel.gschema.xml.in:85
 msgid ""
 "If true, the panel will not allow a user to force an application to quit by "
 "removing access to the force quit button."
@@ -1506,115 +1506,115 @@ msgstr ""
 "खरे असल्यास, पटल जबरदस्तीने बाहेरच्या बटनाची उपलब्धता काढून घेउन उपयोक्त्यास"
 " ऍप्लिकेशन जबरदस्तीने बाहेर काढण्यास प्रबंध करेल."
 
-#: data/org.mate.panel.gschema.xml.in:89
+#: data/org.nexaris.panel.gschema.xml.in:89
 msgid "Enable SNI support"
 msgstr ""
 
-#: data/org.mate.panel.gschema.xml.in:90
+#: data/org.nexaris.panel.gschema.xml.in:90
 msgid "If true, the panel provides support for SNI."
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:15
+#: data/org.nexaris.panel.menubar.gschema.xml.in:15
 msgid "Show applications menu"
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:16
+#: data/org.nexaris.panel.menubar.gschema.xml.in:16
 msgid "If true, show applications item in menu bar."
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:20
+#: data/org.nexaris.panel.menubar.gschema.xml.in:20
 msgid "Show places menu"
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:21
+#: data/org.nexaris.panel.menubar.gschema.xml.in:21
 msgid "If true, show places item in menu bar."
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:25
+#: data/org.nexaris.panel.menubar.gschema.xml.in:25
 msgid "Show desktop menu"
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:26
+#: data/org.nexaris.panel.menubar.gschema.xml.in:26
 msgid "If true, show desktop item in menu bar."
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:30
+#: data/org.nexaris.panel.menubar.gschema.xml.in:30
 msgid "Show icon"
 msgstr "चिन्ह दर्शवा"
 
-#: data/org.mate.panel.menubar.gschema.xml.in:31
+#: data/org.nexaris.panel.menubar.gschema.xml.in:31
 msgid "If true, show icon in menu bar."
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:35
+#: data/org.nexaris.panel.menubar.gschema.xml.in:35
 msgid "Icon to show in menu bar"
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:36
+#: data/org.nexaris.panel.menubar.gschema.xml.in:36
 msgid "Set the theme icon name to use in menu bar."
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:40
+#: data/org.nexaris.panel.menubar.gschema.xml.in:40
 msgid "Menu bar icon size"
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:41
+#: data/org.nexaris.panel.menubar.gschema.xml.in:41
 msgid ""
 "Set the size of an icon used in menu bar. The panel must be restarted for "
 "this to take effect."
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:45
+#: data/org.nexaris.panel.menubar.gschema.xml.in:45
 msgid "Menu items icon size"
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:46
+#: data/org.nexaris.panel.menubar.gschema.xml.in:46
 msgid ""
 "Set the size of icons used in the menu. The panel must be restarted for this"
 " to take effect."
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:50
+#: data/org.nexaris.panel.menubar.gschema.xml.in:50
 msgid "Threshold of menu items before submenu is created"
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:51
+#: data/org.nexaris.panel.menubar.gschema.xml.in:51
 msgid ""
 "Maximum number of menu items (i.e. bookmarks) that are displayed without "
 "being put in a submenu."
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:56
+#: data/org.nexaris.panel.menubar.gschema.xml.in:56
 msgid "Maximum number of recent documents displayed in the Places menu"
 msgstr ""
 
-#: data/org.mate.panel.menubar.gschema.xml.in:57
+#: data/org.nexaris.panel.menubar.gschema.xml.in:57
 msgid ""
 "Maximum number of recent documents that are displayed in the Places menu at "
 "a time. If this is set to -1, all known recent documents will be displayed."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:5
+#: data/org.nexaris.panel.object.gschema.xml.in:5
 msgid "Panel object type"
 msgstr "पॅनल घटकाचे प्रकार"
 
-#: data/org.mate.panel.object.gschema.xml.in:6
+#: data/org.nexaris.panel.object.gschema.xml.in:6
 msgid "The type of this panel object."
 msgstr "या पट्टीचा प्रकार."
 
-#: data/org.mate.panel.object.gschema.xml.in:10
+#: data/org.nexaris.panel.object.gschema.xml.in:10
 msgid "Toplevel panel containing object"
 msgstr "घटक समाविष्टीत असलेले सर्वोच्च स्थरीय पटल"
 
-#: data/org.mate.panel.object.gschema.xml.in:11
+#: data/org.nexaris.panel.object.gschema.xml.in:11
 msgid "The identifier of the toplevel panel which contains this object."
 msgstr "शिर्षस्थरीय पटलावरील ओळखकार ज्यात घटक समाविष्टीत असते."
 
-#: data/org.mate.panel.object.gschema.xml.in:15
+#: data/org.nexaris.panel.object.gschema.xml.in:15
 msgid "Object's position on the panel"
 msgstr "पटलावरील घटकाचे स्थान"
 
-#: data/org.mate.panel.object.gschema.xml.in:16
+#: data/org.nexaris.panel.object.gschema.xml.in:16
 msgid ""
 "The position of this panel object. The position is specified by the number "
 "of pixels from the left (or top if vertical) panel edge."
@@ -1622,11 +1622,11 @@ msgstr ""
 "या पटल घटकावरील स्थिती. स्थिती डावे पटलावरील रेष (किंवा वर पासून जर उभे "
 "असल्यास) पासून एकूण पिक्सेल संख्या वरून निर्धारीत केले जाते."
 
-#: data/org.mate.panel.object.gschema.xml.in:20
+#: data/org.nexaris.panel.object.gschema.xml.in:20
 msgid "Interpret position relative to bottom/right edge (DEPRECATED)"
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:21
+#: data/org.nexaris.panel.object.gschema.xml.in:21
 msgid ""
 "If true, the position of the object is interpreted relative to the right (or"
 " bottom if vertical) edge of the panel. This key is provided only for "
@@ -1634,13 +1634,13 @@ msgid ""
 "edge\" property instead."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:25
+#: data/org.nexaris.panel.object.gschema.xml.in:25
 msgid ""
 "Whether to interpret the value of the \"position\" key relative to the "
 "start, center or end of the panel"
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:26
+#: data/org.nexaris.panel.object.gschema.xml.in:26
 msgid ""
 "The position of the object is interpreted relative to one edge of the panel."
 " The value of this key determines whether the object is positioned relative "
@@ -1648,11 +1648,11 @@ msgid ""
 "panel. Valid values for this key are 'start', 'center', and 'end'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:30
+#: data/org.nexaris.panel.object.gschema.xml.in:30
 msgid "Lock the object to the panel"
 msgstr "घटकाला पटलाशी कुलूपबंद करा"
 
-#: data/org.mate.panel.object.gschema.xml.in:31
+#: data/org.nexaris.panel.object.gschema.xml.in:31
 msgid ""
 "If true, the user may not move the applet without first unlocking the object"
 " using the \"Unlock\" menuitem."
@@ -1660,85 +1660,85 @@ msgstr ""
 "खरे असल्यास, मेन्युघटकातील \"Unlock\" पर्यायचा वापर करून घटकास पहिले "
 "कुलूपबंद केल्याविना वापरकर्ता ऍपलेट हलवणार नाही."
 
-#: data/org.mate.panel.object.gschema.xml.in:35
+#: data/org.nexaris.panel.object.gschema.xml.in:35
 msgid "Applet IID"
 msgstr "ऍपलेट IID"
 
-#: data/org.mate.panel.object.gschema.xml.in:36
+#: data/org.nexaris.panel.object.gschema.xml.in:36
 msgid ""
 "The implementation ID of the applet - e.g. "
 "\"ClockAppletFactory::ClockApplet\". This key is only relevant if the "
 "object-type key is 'applet'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:40
+#: data/org.nexaris.panel.object.gschema.xml.in:40
 msgid "Panel attached to drawer"
 msgstr "ड्रॉवरला जोडलेले पटल"
 
-#: data/org.mate.panel.object.gschema.xml.in:41
+#: data/org.nexaris.panel.object.gschema.xml.in:41
 msgid ""
 "The identifier of the panel attached to this drawer. This key is only "
 "relevant if the object-type key is 'drawer'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:45
+#: data/org.nexaris.panel.object.gschema.xml.in:45
 msgid "Tooltip displayed for drawer or menu"
 msgstr "प्रदर्शक किंवा मेन्यु करीता टूलटीप दाखवले जाते"
 
-#: data/org.mate.panel.object.gschema.xml.in:46
+#: data/org.nexaris.panel.object.gschema.xml.in:46
 msgid ""
 "The text to display in a tooltip for this drawer or this menu. This key is "
 "only relevant if the object-type key is 'drawer' or 'menu'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:50
+#: data/org.nexaris.panel.object.gschema.xml.in:50
 msgid "Use custom icon for object's button"
 msgstr "घटकावरील बटण करीता इच्छिक चिन्ह वापरा"
 
-#: data/org.mate.panel.object.gschema.xml.in:51
+#: data/org.nexaris.panel.object.gschema.xml.in:51
 msgid ""
 "If true, the custom_icon key is used as a custom icon for the button. If "
 "false, the custom-icon key is ignored. This key is only relevant if the "
 "object-type key is 'menu' or 'drawer-object'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:55
+#: data/org.nexaris.panel.object.gschema.xml.in:55
 msgid "Icon used for object's button"
 msgstr "घटकाच्या बटणाकरीता वापरले गेले चिन्ह"
 
-#: data/org.mate.panel.object.gschema.xml.in:56
+#: data/org.nexaris.panel.object.gschema.xml.in:56
 msgid ""
 "The location of the image file used as the icon for the object's button. "
 "This key is only relevant if the object-type key is 'drawer' or 'menu' and "
 "the use-custom-icon key is true."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:60
+#: data/org.nexaris.panel.object.gschema.xml.in:60
 msgid "Use custom path for menu contents"
 msgstr "मेन्यु अनुक्रम करीता इच्छिक मार्ग"
 
-#: data/org.mate.panel.object.gschema.xml.in:61
+#: data/org.nexaris.panel.object.gschema.xml.in:61
 msgid ""
 "If true, the menu_path key is used as the path from which the menu contents "
 "should be constructed. If false, the menu-path key is ignored. This key is "
 "only relevant if the object-type key is 'menu'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:65
+#: data/org.nexaris.panel.object.gschema.xml.in:65
 msgid "Menu content path"
 msgstr "मेन्यू पाठ्याचे मार्ग"
 
-#: data/org.mate.panel.object.gschema.xml.in:66
+#: data/org.nexaris.panel.object.gschema.xml.in:66
 msgid ""
 "The path from which the menu contents is contructed. This key is only "
 "relevant if the use-menu-path key is true and the object-type key is 'menu'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:70
+#: data/org.nexaris.panel.object.gschema.xml.in:70
 msgid "Draw arrow in menu button"
 msgstr "मेनू बटनात बाण रेखाटा"
 
-#: data/org.mate.panel.object.gschema.xml.in:71
+#: data/org.nexaris.panel.object.gschema.xml.in:71
 msgid ""
 "If true, an arrow is drawn over the menu button icon. If false, menu button "
 "has only the icon."
@@ -1746,32 +1746,32 @@ msgstr ""
 "जर खरे बनविले, तर बाण मेनू बटनाच्या चिन्हावर रेखाटला जाईल. अथवा मेनू बटनात "
 "फक्त चिन्ह असेल."
 
-#: data/org.mate.panel.object.gschema.xml.in:75
+#: data/org.nexaris.panel.object.gschema.xml.in:75
 msgid "Launcher location"
 msgstr "प्रक्षेपकाचे स्थान"
 
-#: data/org.mate.panel.object.gschema.xml.in:76
+#: data/org.nexaris.panel.object.gschema.xml.in:76
 msgid ""
 "The location of the .desktop file describing the launcher. This key is only "
 "relevant if the object-type key is 'launcher'."
 msgstr ""
 
-#: data/org.mate.panel.object.gschema.xml.in:80
+#: data/org.nexaris.panel.object.gschema.xml.in:80
 msgid "Action button type"
 msgstr "कृती बटणाचा प्रकार"
 
-#: data/org.mate.panel.object.gschema.xml.in:81
+#: data/org.nexaris.panel.object.gschema.xml.in:81
 msgid ""
 "The action type this button represents. Possible values are 'none', 'lock', "
 "'logout', 'run', 'search', 'force-quit', 'connect-server' and 'shutdown'. "
 "This key is only relevant if the object-type key is 'action'."
 msgstr ""
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:5
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:5
 msgid "Name to identify panel"
 msgstr "पटलाला ओळखण्याकरीता नाव"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:6
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:6
 msgid ""
 "This is a human readable name which you can use to identify a panel. Its "
 "main purpose is to serve as the panel's window title which is useful when "
@@ -1780,11 +1780,11 @@ msgstr ""
 "पटल ओळखण्याकरीता हे मानवीय वाचण्याजोगी नाव आहे. याचा मुख्य वापर पटलाचे चौकट "
 "शिर्षक म्हणून कार्यरत करणे आहे जे पटल मधिल संचार करीता खूपच उपयोगी ठरू शकते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:10
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:10
 msgid "X screen where the panel is displayed"
 msgstr "X पडदा जेथे पटल दाखवले जाते"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:11
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:11
 msgid ""
 "With a multi-screen setup, you may have panels on each individual screen. "
 "This key identifies the current screen the panel is displayed on."
@@ -1792,11 +1792,11 @@ msgstr ""
 "बहु-पडदा संयोजनाने, प्रत्येकाच्या पडद्यावर पटल असू शकते. ही किल्ली पटल ज्या "
 "पडद्यावर दर्शविले गेले त्या पडद्याची ओळख पटवून देते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:15
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:15
 msgid "Xinerama monitor where the panel is displayed"
 msgstr "Xinerama मॉनीटर जेथे पटल दाखवले जाते"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:16
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:16
 msgid ""
 "In a Xinerama setup, you may have panels on each individual monitor. This "
 "key identifies the current monitor the panel is displayed on."
@@ -1805,11 +1805,11 @@ msgstr ""
 "जाईल. ही किल्ली सद्याचे मॉनीटर ज्यावर पटल दर्शविले आहे त्यास ओळखण्यास मदत "
 "करते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:20
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:20
 msgid "Expand to occupy entire screen width"
 msgstr "पूर्णतया पडदा रूंदी वापरण्याकरीता वाढवा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:21
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:21
 msgid ""
 "If true, the panel will occupy the entire screen width (height if this is a "
 "vertical panel). In this mode the panel can only be placed at a screen edge."
@@ -1820,11 +1820,11 @@ msgstr ""
 "पध्दती मध्ये पटल फक्त पडद्यावर स्थापीत केले जाईल. खोटे असल्यास, पटल ऐवढे "
 "मोठे असले पाहिजे की त्यात ऍपलेट, प्रक्षेपक व बटन समाविष्ट व्हायला पाहिजे."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:25
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:25
 msgid "Panel orientation"
 msgstr "पटलाची दिशा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:26
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:26
 msgid ""
 "The orientation of the panel. Possible values are \"top\", \"bottom\", "
 "\"left\", \"right\". In expanded mode the key specifies which screen edge "
@@ -1843,11 +1843,11 @@ msgstr ""
 "बटन पटला खाली पॉपअप दर्शविते, तसेच \"bottom\" पटलावर मेन्यु बटन पटलाच्या वर "
 "पॉपअप दर्शविते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:30
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:30
 msgid "Panel size"
 msgstr "पटलाचा आकार"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:31
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:31
 msgid ""
 "The height (width for a vertical panel) of the panel. The panel will "
 "determine at runtime a minimum size based on the font size and other "
@@ -1858,11 +1858,11 @@ msgstr ""
 "runtime वेळी पटलाचे किमान आकार निश्चित केले जाईल. कमाल आकार पड्याच्या ऊंची "
 "(किंवा रूंदी) च्या एक चौथांशी असे निश्चित केले जाते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:35
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:35
 msgid "X co-ordinate of panel"
 msgstr "पटलावरील X निबंधक"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:36
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:36
 msgid ""
 "The location of the panel along the x-axis. This key is only relevant in un-"
 "expanded mode. In expanded mode this key is ignored and the panel is placed "
@@ -1872,11 +1872,11 @@ msgstr ""
 " संबंधीत असते. विस्तारीत पध्दती मध्ये ही किल्ली दुर्लक्ष केली जाते व पटल "
 "पडद्यावर निर्देशन किल्लीनुरूप स्थापीत केले जाते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:40
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:40
 msgid "Y co-ordinate of panel"
 msgstr "पटालाचे Y निबंधक"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:41
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:41
 msgid ""
 "The location of the panel along the y-axis. This key is only relevant in un-"
 "expanded mode. In expanded mode this key is ignored and the panel is placed "
@@ -1886,11 +1886,11 @@ msgstr ""
 " संबंधीत असते. विस्तारीत पध्दती मध्ये ही किल्ली दुर्लक्ष केली जाते व पटल "
 "पडद्यावर निर्देशन किल्लीनुरूप स्थापीत केले जाते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:45
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:45
 msgid "X co-ordinate of panel, starting from the right of the screen"
 msgstr "पटलावरील X निबंधक, पडद्याच्या उजवी पासून सुरू होणारे"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:46
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:46
 msgid ""
 "The location of the panel along the x-axis, starting from the right of the "
 "screen. If set to -1, the value is ignored and the value of the x key is "
@@ -1906,11 +1906,11 @@ msgstr ""
 "पध्दती मध्ये ही किल्ली दुर्लक्ष केली जाते व पटल पडद्यावर निर्देशन "
 "किल्लीनुरूप स्थापीत केले जाते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:50
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:50
 msgid "Y co-ordinate of panel, starting from the bottom of the screen"
 msgstr "पटालाचे Y निबंधक, पडद्याच्या तळ बाजू पासून सुरू करा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:51
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:51
 msgid ""
 "The location of the panel along the y-axis, starting from the bottom of the "
 "screen. If set to -1, the value is ignored and the value of the y key is "
@@ -1926,11 +1926,11 @@ msgstr ""
 "पध्दती मध्ये ही किल्ली दुर्लक्ष केली जाते व पटल पडद्यावर निर्देशन "
 "किल्लीनुरूप स्थापीत केले जाते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:55
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:55
 msgid "Center panel on x-axis"
 msgstr "x-अक्ष वरील मध्य पटल"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:56
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:56
 msgid ""
 "If true, the x and x_right keys are ignored and the panel is placed at the "
 "center of the x-axis of the screen. If the panel is resized it will remain "
@@ -1942,11 +1942,11 @@ msgstr ""
 "ठिकाणावर स्थापीत होईल - म्हणजे पटल दोन्ही बाजूने वाढेल. खोटे असल्यास, x व "
 "x_right किल्ली पटलाचे स्थान निश्चित करते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:60
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:60
 msgid "Center panel on y-axis"
 msgstr "y-अक्ष वरील मध्य पटल"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:61
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:61
 msgid ""
 "If true, the y and y_bottom keys are ignored and the panel is placed at the "
 "center of the y-axis of the screen. If the panel is resized it will remain "
@@ -1958,11 +1958,11 @@ msgstr ""
 "ठिकाणावर स्थापीत केले जाईल - म्हणजे पटल दोन्ही बाजूने वाढेल. खोटे असल्यास, y"
 " व y_bottom किल्ली पटलाचे स्थान निश्चित करते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:65
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:65
 msgid "Automatically hide panel into corner"
 msgstr "पटलला स्वयं कोपऱ्यात लपवा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:66
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:66
 msgid ""
 "If true, the panel is automatically hidden into a corner of the screen when "
 "the pointer leaves the panel area. Moving the pointer to that corner again "
@@ -1972,7 +1972,7 @@ msgstr ""
 "कोपऱ्यास लपविले जाईल. पॉईंटरला त्या कोपऱ्यास हलविल्यास पटल पुन्हा दृश्यास "
 "पडेल."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:71
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:71
 msgid ""
 "If true, hiding and un-hiding of this panel will be animated rather than "
 "happening instantly."
@@ -1980,11 +1980,11 @@ msgstr ""
 "खरे असल्यावर, हे पटल लपविल्यास किंवा न लपविल्यास त्वरीत न दर्शविता "
 "चित्रचेतनीकरण स्वरूपात दर्शविले जाईल."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:75
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:75
 msgid "Enable hide buttons"
 msgstr "लपवण्याजोगी बटणे सुरू करा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:76
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:76
 msgid ""
 "If true, buttons will be placed on each side of the panel which may be used "
 "to move the panel to edge of the screen, leaving only a button showing."
@@ -1992,11 +1992,11 @@ msgstr ""
 "खरे असल्यास, बटन पटलाच्या प्रत्येक बाजूस स्थापीत केले जाईल ज्याचा वापर पटल "
 "पडद्या वर हलविण्याकरीता वापरले जाईल, ज्यामुळे फक्त बटन दर्शविले जाईल."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:80
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:80
 msgid "Enable arrows on hide buttons"
 msgstr "लपवण्याजोगी बटणावरील बाण सुरू करा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:81
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:81
 msgid ""
 "If true, arrows will be placed on the hide buttons. This key is only "
 "relevant if the enable_buttons key is true."
@@ -2004,11 +2004,11 @@ msgstr ""
 "खरे असल्यास, बाण लपविलेल्या बटणावर दर्शविले जाईल. ही किल्ली तेव्हाच परस्पर "
 "संबंधीत असते जेव्हा enable_buttons किल्ली खरे असते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:85
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:85
 msgid "Panel autohide delay"
 msgstr "पटल आपोआप लपवा उशीर"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:86
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:86
 msgid ""
 "Specifies the number of milliseconds delay after the pointer leaves the "
 "panel area before the panel is automatically hidden. This key is only "
@@ -2018,11 +2018,11 @@ msgstr ""
 "निर्धारीत करा. ही किल्ली तेव्हा परस्पर संबंधी असते जेव्हा auto_hide किल्ली "
 "खरे असते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:90
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:90
 msgid "Panel autounhide delay"
 msgstr "पटल आपोआप लपवू नका करीताचा उशीर"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:91
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:91
 msgid ""
 "Specifies the number of milliseconds delay after the pointer enters the "
 "panel area before the panel is automatically re-shown. This key is only "
@@ -2032,11 +2032,11 @@ msgstr ""
 "उशीर निर्धारीत करा. ही किल्ली तेव्हा परस्पर संबंधी असते जेव्हा auto_hide "
 "किल्ली खरे असते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:95
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:95
 msgid "Visible pixels when hidden"
 msgstr "लपविलेले असल्यावर पीक्सेल दाखवा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:96
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:96
 msgid ""
 "Specifies the number of pixels visible when the panel is automatically "
 "hidden into a corner. This key is only relevant if the auto_hide key is "
@@ -2046,11 +2046,11 @@ msgstr ""
 "उशीर निर्धारीत करा. ही किल्ली तेव्हा परस्पर संबंधी असते जेव्हा auto_hide "
 "किल्ली खरे असते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:100
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:100
 msgid "Animation speed"
 msgstr "एनीमेशनचा वेग"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:101
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:101
 msgid ""
 "The speed in which panel animations should occur. Possible values are "
 "\"slow\", \"medium\" and \"fast\". This key is only relevant if the "
@@ -2060,11 +2060,11 @@ msgstr ""
 "\"medium\" व \"fast\". enable_animations कि खरे अस्लावरच ही कि परस्पर "
 "संबंधित ठरते."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:108
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:108
 msgid "Background type"
 msgstr "पार्श्वभूमी प्रकार"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:109
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:109
 msgid ""
 "Which type of background should be used for this panel. Possible values are "
 "\"none\" - the default GTK+ widget background will be used, \"color\" - the "
@@ -2076,19 +2076,19 @@ msgstr ""
 "किल्ली पार्शवभूमी रंग म्हणून वापरले जाईल किंवा \"image\" - प्रतिमा किल्ली "
 "द्वारे निर्धारीत प्रतिमा पार्शवभूमी रंग म्हणून वापरले जाईल."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:113
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:113
 msgid "Background color"
 msgstr "पार्श्वभूमी रंग"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:114
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:114
 msgid "Specifies the background color for the panel in #RGB format."
 msgstr "पटलावरील #RGB स्वरूप करीता पार्श्वभूमी रंग निर्देशीत करतो."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:118
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:118
 msgid "Background color opacity"
 msgstr "पार्श्वभूमी अपारदर्शिकता"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:119
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:119
 msgid ""
 "Specifies the opacity of the background color format. If the color is not "
 "completely opaque (a value of less than 65535), the color will be composited"
@@ -2098,11 +2098,11 @@ msgstr ""
 "अपार्दशक नसेल (65535 पेक्षा कमी मुल्य असल्यास), रंग डेस्कटॉप पार्श्वभूमी "
 "प्रतिमा मध्ये एकत्रीत केले जाईल."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:123
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:123
 msgid "Background image"
 msgstr "पार्श्वभूमी प्रतिमा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:124
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:124
 msgid ""
 "Specifies the file to be used for the background image. If the image "
 "contains an alpha channel it will be composited onto the desktop background "
@@ -2112,11 +2112,11 @@ msgstr ""
 "अल्फा मार्ग समाविष्टीत असल्यास ते डेस्कटॉप पार्श्वभूमी प्रतिमा मध्ये एकत्रीत"
 " केले जाईल."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:128
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:128
 msgid "Fit image to panel"
 msgstr "प्रतिमेला पटलात बसवा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:129
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:129
 msgid ""
 "If true, the image will be scaled (retaining the aspect ratio of the image) "
 "to the panel height (if horizontal)."
@@ -2124,11 +2124,11 @@ msgstr ""
 "खरे असल्यास, प्रतिमाचे प्रमाण पटलाच्या उंचीस (आढवे असल्यास) बदलिवले जाऊ शकते"
 " (प्रतिमाचा aspect प्रमाण जपून ठेवले जाते)."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:133
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:133
 msgid "Stretch image to panel"
 msgstr "प्रतिमेला पटलाकडे ओढा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:134
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:134
 msgid ""
 "If true, the image will be scaled to the panel dimensions. The aspect ratio "
 "of the image will not be maintained."
@@ -2136,173 +2136,173 @@ msgstr ""
 "खरे असल्यास, प्रतिमाचे प्रमाण पटलाच्या प्रमाणशी सुस्थीत केले जाईल. प्रतिमाचे"
 " aspect प्रमाण नियंत्रीत केले जाणार नाही."
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:138
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:138
 msgid "Rotate image on vertical panels"
 msgstr "उभ्या पटलावर प्रतिमा गोल फिरवा"
 
-#: data/org.mate.panel.toplevel.gschema.xml.in:139
+#: data/org.nexaris.panel.toplevel.gschema.xml.in:139
 msgid ""
 "If true, the background image will be rotated when the panel is oriented "
 "vertically."
 msgstr ""
 "खरे असल्यास, पटल उभ्या दिशेत असल्यास पार्श्वभूमी प्रतिमा फिरविले जाईल."
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:169
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:169
 msgid "File is not a valid .desktop file"
 msgstr "फाइल वैध .desktop फाइल नाही"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:194
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:194
 #, c-format
 msgid "Unrecognized desktop file Version '%s'"
 msgstr "अनोळखी डेस्कटॉप फाइल आवृत्ती '%s'"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:984
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:984
 #, c-format
 msgid "Starting %s"
 msgstr "%s सुरू करत आहे"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:1126
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:1126
 msgid "Application does not accept documents on command line"
 msgstr "आदेश ओळ पासून अनुप्रयोग दस्तऐवज स्वीकारत नाही"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:1194
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:1194
 #, c-format
 msgid "Unrecognized launch option: %d"
 msgstr "अनोळखी प्रक्षेपण पर्याय: %d"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:1410
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:1410
 msgid "Can't pass document URIs to a 'Type=Link' desktop entry"
 msgstr "'Type=Link' डेस्कटॉप नोंदणी करीता दस्तऐवजातील URIs पाठवू शकत नाही"
 
-#: mate-panel/mate-submodules/libegg/eggdesktopfile.c:1431
+#: nexaris-panel/nexaris-submodules/libegg/eggdesktopfile.c:1431
 msgid "Not a launchable item"
 msgstr "प्रक्षेपण घटक नाही"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:234
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:234
 msgid "Disable connection to session manager"
 msgstr "सत्र व्यवस्थापकशी जुळवणी अकार्यान्वीत करा"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:239
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:239
 msgid "Specify file containing saved configuration"
 msgstr "साठवलेली संयोजना समाविष्टीत फाइल निश्चित करा"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:239
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:239
 msgid "FILE"
 msgstr "FILE"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:244
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:244
 msgid "Specify session management ID"
 msgstr "सत्र व्यवस्थापन ID निश्चित करा"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:244
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:244
 msgid "ID"
 msgstr "ID"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:270
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:270
 msgid "Session management options:"
 msgstr "सत्र व्यवस्थापन पर्याय:"
 
-#: mate-panel/mate-submodules/libegg/eggsmclient.c:271
+#: nexaris-panel/nexaris-submodules/libegg/eggsmclient.c:271
 msgid "Show session management options"
 msgstr "सत्र व्यवस्थापन पर्याय दाखवा"
 
-#: mate-panel/libpanel-util/panel-gtk.c:139
+#: nexaris-panel/libpanel-util/panel-gtk.c:139
 msgid "_Open"
 msgstr "उघडा (_O)"
 
-#: mate-panel/libpanel-util/panel-error.c:77
-#: mate-panel/panel-applet-frame.c:797 mate-panel/panel-applet-frame.c:985
+#: nexaris-panel/libpanel-util/panel-error.c:77
+#: nexaris-panel/panel-applet-frame.c:797 nexaris-panel/panel-applet-frame.c:985
 msgid "Error"
 msgstr "त्रुटी"
 
-#: mate-panel/libpanel-util/panel-icon-chooser.c:366
+#: nexaris-panel/libpanel-util/panel-icon-chooser.c:366
 msgid "Choose an icon"
 msgstr "चिन्ह नीवडा"
 
-#: mate-panel/libpanel-util/panel-launch.c:46
+#: nexaris-panel/libpanel-util/panel-launch.c:46
 #, c-format
 msgid "Could not launch '%s'"
 msgstr "'%s' सुरू करणे अशक्य"
 
-#: mate-panel/libpanel-util/panel-launch.c:49 mate-panel/launcher.c:163
+#: nexaris-panel/libpanel-util/panel-launch.c:49 nexaris-panel/launcher.c:163
 msgid "Could not launch application"
 msgstr "ऍप्लिकेशन सुरू करणे अशक्य"
 
-#: mate-panel/libpanel-util/panel-show.c:45
+#: nexaris-panel/libpanel-util/panel-show.c:45
 #, c-format
 msgid "Could not open location '%s'"
 msgstr "ठिकाण '%s' उघडणे अशक्य"
 
-#: mate-panel/libpanel-util/panel-show.c:159
+#: nexaris-panel/libpanel-util/panel-show.c:159
 msgid "No application to handle search folders is installed."
 msgstr ""
 "शोध फोल्डर्स् हाताळण्याकरीता प्रतिष्ठापीत केलेले योग्य ऍप्लिकेशन आढळले नाही."
 
-#: mate-panel/applet.c:466
+#: nexaris-panel/applet.c:466
 msgid "???"
 msgstr "???"
 
-#: mate-panel/applet.c:546 libmate-panel-applet/mate-panel-applet.c:140
+#: nexaris-panel/applet.c:546 libnexaris-panel-applet/nexaris-panel-applet.c:140
 msgid "_Remove From Panel"
 msgstr "पॅनेलवरूण हटवा (_R)"
 
-#: mate-panel/applet.c:554 libmate-panel-applet/mate-panel-applet.c:143
+#: nexaris-panel/applet.c:554 libnexaris-panel-applet/nexaris-panel-applet.c:143
 msgid "_Move"
 msgstr "हलवा (_M)"
 
-#: mate-panel/applet.c:572 libmate-panel-applet/mate-panel-applet.c:149
+#: nexaris-panel/applet.c:572 libnexaris-panel-applet/nexaris-panel-applet.c:149
 msgid "Loc_k To Panel"
 msgstr "पॅनेलवर ताळेबंद करा(_k)"
 
-#: mate-panel/applet.c:1321
+#: nexaris-panel/applet.c:1321
 msgid "Cannot find an empty spot"
 msgstr "रिक्त जागा आढळली नाही"
 
-#: mate-panel/drawer.c:441 mate-panel/panel-addto.c:190
-#: mate-panel/panel-toplevel.c:1640
+#: nexaris-panel/drawer.c:441 nexaris-panel/panel-addto.c:190
+#: nexaris-panel/panel-toplevel.c:1640
 msgid "Drawer"
 msgstr "ड्राव्हर"
 
-#: mate-panel/drawer.c:546
+#: nexaris-panel/drawer.c:546
 msgid "_Add to Drawer..."
 msgstr "कप्प्यात टाका(_A)..."
 
-#: mate-panel/drawer.c:552 mate-panel/launcher.c:607
-#: mate-panel/panel-action-button.c:173 mate-panel/panel-context-menu.c:248
+#: nexaris-panel/drawer.c:552 nexaris-panel/launcher.c:607
+#: nexaris-panel/panel-action-button.c:173 nexaris-panel/panel-context-menu.c:248
 msgid "_Properties"
 msgstr "गुणधर्म (_P)"
 
-#: mate-panel/mate-desktop-item-edit.c:27
+#: nexaris-panel/nexaris-desktop-item-edit.c:27
 msgid "Create new file in the given directory"
 msgstr "दिलेल्या डिरेक्ट्रीत नवीन फाइल निर्माण करा"
 
-#: mate-panel/mate-desktop-item-edit.c:28
+#: nexaris-panel/nexaris-desktop-item-edit.c:28
 msgid "[FILE...]"
 msgstr "[फाइल...]"
 
-#: mate-panel/mate-desktop-item-edit.c:106
+#: nexaris-panel/nexaris-desktop-item-edit.c:106
 msgid "- Edit .desktop files"
 msgstr "- .desktop फाइली संपादित करा"
 
-#: mate-panel/mate-desktop-item-edit.c:144
-#: mate-panel/mate-desktop-item-edit.c:198 mate-panel/launcher.c:1001
+#: nexaris-panel/nexaris-desktop-item-edit.c:144
+#: nexaris-panel/nexaris-desktop-item-edit.c:198 nexaris-panel/launcher.c:1001
 msgid "Create Launcher"
 msgstr "प्रक्षेपक बनवा"
 
-#: mate-panel/mate-desktop-item-edit.c:169
-#: mate-panel/mate-desktop-item-edit.c:192
+#: nexaris-panel/nexaris-desktop-item-edit.c:169
+#: nexaris-panel/nexaris-desktop-item-edit.c:192
 msgid "Directory Properties"
 msgstr "डिरेक्ट्रीचे गुणधर्म"
 
-#: mate-panel/mate-desktop-item-edit.c:175 mate-panel/launcher.c:811
+#: nexaris-panel/nexaris-desktop-item-edit.c:175 nexaris-panel/launcher.c:811
 msgid "Launcher Properties"
 msgstr "प्रक्षेपकाचे गुणधर्म"
 
-#: mate-panel/mate-panel.desktop.in:4 mate-panel/main.c:167
+#: nexaris-panel/nexaris-panel.desktop.in:4 nexaris-panel/main.c:167
 msgid "Panel"
 msgstr "तावदान"
 
-#: mate-panel/mate-panel.desktop.in:5
+#: nexaris-panel/nexaris-panel.desktop.in:5
 msgid ""
 "Launch other applications and provide various utilities to manage windows, "
 "show the time, etc."
@@ -2310,236 +2310,236 @@ msgstr ""
 "इतर ऍप्लिकेशन्स् सुरू करा व पटल व्यवस्थापन, वेळ दाखवण्यासाठी, इत्यादीकरीता "
 "विविध युटिलीटीज् पुरवा."
 
-#: mate-panel/launcher.c:121
+#: nexaris-panel/launcher.c:121
 msgid "Could not show this URL"
 msgstr "हे URL दाकवणे अशक्य"
 
-#: mate-panel/launcher.c:122
+#: nexaris-panel/launcher.c:122
 msgid "No URL was specified."
 msgstr "URL दर्शवला नव्हता."
 
-#: mate-panel/launcher.c:218
+#: nexaris-panel/launcher.c:218
 msgid "Could not use dropped item"
 msgstr "वगळलेली घटके वापरणे अशक्य"
 
-#: mate-panel/launcher.c:451
+#: nexaris-panel/launcher.c:451
 msgid "No URI provided for panel launcher desktop file\n"
 msgstr "डेस्कटॉप फाइलवरील पट्टी सुरू करण्यासाठी URI उपलब्ध नाही\n"
 
-#: mate-panel/launcher.c:490
+#: nexaris-panel/launcher.c:490
 #, c-format
 msgid "Unable to open desktop file %s for panel launcher%s%s\n"
 msgstr "पटल प्रक्षेपक %2$s%3$s करीता डेस्कटॉप फाइल %1$s उघडणे अशक्य\n"
 
-#: mate-panel/launcher.c:599
+#: nexaris-panel/launcher.c:599
 msgid "_Launch"
 msgstr "सुरू करा (_L)"
 
-#: mate-panel/launcher.c:937
+#: nexaris-panel/launcher.c:937
 #, c-format
 msgid "Key %s is not set, cannot load launcher\n"
 msgstr "कि %s सेट नाही , प्रक्षेपक सुरू करणे अशक्य\n"
 
-#: mate-panel/launcher.c:1072 mate-panel/panel-ditem-editor.c:1177
-#: mate-panel/panel-ditem-editor.c:1211 mate-panel/panel-ditem-editor.c:1241
+#: nexaris-panel/launcher.c:1072 nexaris-panel/panel-ditem-editor.c:1177
+#: nexaris-panel/panel-ditem-editor.c:1211 nexaris-panel/panel-ditem-editor.c:1241
 msgid "Could not save launcher"
 msgstr "प्रक्षेपक सुरक्षित करणे अशक्य"
 
-#: mate-panel/main.c:55
+#: nexaris-panel/main.c:55
 msgid "Replace a currently running panel"
 msgstr "वर्तमानक्षणी कार्यरत पटल बदलवा"
 
-#: mate-panel/main.c:57
+#: nexaris-panel/main.c:57
 msgid "Reset the panel configuration to default"
 msgstr "पट्टीचे संरचन पुन्हा मुलभूत बनवा "
 
-#: mate-panel/main.c:59
+#: nexaris-panel/main.c:59
 msgid "Execute the run dialog"
 msgstr "रन संवाद अमलात आणा"
 
-#: mate-panel/main.c:61
+#: nexaris-panel/main.c:61
 msgid "Set the default panel layout"
 msgstr ""
 
-#: mate-panel/menu.c:500
+#: nexaris-panel/menu.c:500
 msgid "Add this launcher to _panel"
 msgstr "हा प्रक्षेपक पॅनेलमध्ये जोडा (_p)"
 
-#: mate-panel/menu.c:507
+#: nexaris-panel/menu.c:507
 msgid "Add this launcher to _desktop"
 msgstr "हा प्रक्षेपक डेस्कटॉपवर जोडा (_d)"
 
-#: mate-panel/menu.c:518
+#: nexaris-panel/menu.c:518
 msgid "_Entire menu"
 msgstr "संपूर्ण मेन्यू (_E)"
 
-#: mate-panel/menu.c:523
+#: nexaris-panel/menu.c:523
 msgid "Add this as _drawer to panel"
 msgstr "यास पॅनेलवर कप्प्याप्रमाणे जोडा (_d)"
 
-#: mate-panel/menu.c:530
+#: nexaris-panel/menu.c:530
 msgid "Add this as _menu to panel"
 msgstr "यास पॅनेलवर मेन्यूप्रमाणे जोडा (_m)"
 
-#: mate-panel/panel-action-button.c:161
+#: nexaris-panel/panel-action-button.c:161
 msgid "_Activate Screensaver"
 msgstr "स्क्रिनसेवर सुरू करा (_A)"
 
-#: mate-panel/panel-action-button.c:167
+#: nexaris-panel/panel-action-button.c:167
 msgid "_Lock Screen"
 msgstr "पडदा बंद करा (_L)"
 
-#: mate-panel/panel-action-button.c:311
+#: nexaris-panel/panel-action-button.c:311
 msgid "Could not connect to server"
 msgstr "सर्व्हरशी जोडणी अशक्य आहे"
 
-#: mate-panel/panel-action-button.c:342
+#: nexaris-panel/panel-action-button.c:342
 msgid "Lock Screen"
 msgstr "पडदा कुलूपबंद करा"
 
-#: mate-panel/panel-action-button.c:343
+#: nexaris-panel/panel-action-button.c:343
 msgid "Protect your computer from unauthorized use"
 msgstr "अनधिकृतपणे उपयोग होण्यापासून तुमच्या कम्प्यूटरचे रक्षण करा"
 
-#: mate-panel/panel-action-button.c:357
+#: nexaris-panel/panel-action-button.c:357
 msgid "Log Out..."
 msgstr "बाहेर पडा..."
 
-#: mate-panel/panel-action-button.c:358
+#: nexaris-panel/panel-action-button.c:358
 msgid "Log out of this session to log in as a different user"
 msgstr "वेगळा वापरकर्ता म्हणून प्रवेश करण्यासाठी या सत्रातून बाहेर पडा"
 
-#: mate-panel/panel-action-button.c:367
+#: nexaris-panel/panel-action-button.c:367
 msgid "Run Application..."
 msgstr "ऍप्लिकेशन सुरू करा..."
 
-#: mate-panel/panel-action-button.c:368
+#: nexaris-panel/panel-action-button.c:368
 msgid "Run an application by typing a command or choosing from a list"
 msgstr "आदेश दाखल करून किंवा सूची मधून निवडून ऍप्लिकेशन चालवा"
 
-#: mate-panel/panel-action-button.c:377
+#: nexaris-panel/panel-action-button.c:377
 msgid "Search for Files..."
 msgstr "फाइलींचा शोध घ्या..."
 
-#: mate-panel/panel-action-button.c:378
+#: nexaris-panel/panel-action-button.c:378
 msgid "Locate documents and folders on this computer by name or content"
 msgstr "या संगणकावरील दस्तऐवज व फोल्डर नाव विषयसूचीनुरूप शोधा"
 
-#: mate-panel/panel-action-button.c:386 mate-panel/panel-force-quit.c:251
+#: nexaris-panel/panel-action-button.c:386 nexaris-panel/panel-force-quit.c:251
 msgid "Force Quit"
 msgstr "बळाने बाहेर काढा"
 
-#: mate-panel/panel-action-button.c:387
+#: nexaris-panel/panel-action-button.c:387
 msgid "Force a misbehaving application to quit"
 msgstr "गैरवर्तन करणाऱ्या अनुप्रयोगास जबरदस्तीने बाहेर काढा"
 
-#: mate-panel/panel-action-button.c:396
+#: nexaris-panel/panel-action-button.c:396
 msgid "Connect to Server..."
 msgstr "सर्व्हरशी जोडणी करा..."
 
-#: mate-panel/panel-action-button.c:397
+#: nexaris-panel/panel-action-button.c:397
 msgid "Connect to a remote computer or shared disk"
 msgstr "दूरस्थ संगणक किंवा सहभागीय डीस्कशी जुळवणी स्थापीत करा"
 
-#: mate-panel/panel-action-button.c:405
+#: nexaris-panel/panel-action-button.c:405
 msgid "Shut Down..."
 msgstr "बंद करा..."
 
-#: mate-panel/panel-action-button.c:406
+#: nexaris-panel/panel-action-button.c:406
 msgid "Shut down the computer"
 msgstr "संगणक बंद करा"
 
-#: mate-panel/panel-addto.c:126
+#: nexaris-panel/panel-addto.c:126
 msgid "Custom Application Launcher"
 msgstr "मनपसंत ऍप्लिकेशन प्रक्षेपक"
 
-#: mate-panel/panel-addto.c:127
+#: nexaris-panel/panel-addto.c:127
 msgid "Create a new launcher"
 msgstr "नवीन प्रक्षेपक बनवा"
 
-#: mate-panel/panel-addto.c:138
+#: nexaris-panel/panel-addto.c:138
 msgid "Application Launcher..."
 msgstr "ऍप्लिकेशन प्रक्षेपक..."
 
-#: mate-panel/panel-addto.c:139
+#: nexaris-panel/panel-addto.c:139
 msgid "Copy a launcher from the applications menu"
 msgstr "अनुप्रयोग मेन्यूमधून प्रक्षेपक मेन्यू प्रतिलिपी करा"
 
-#: mate-panel/panel-addto.c:154
+#: nexaris-panel/panel-addto.c:154
 msgid "Compact Menu"
 msgstr ""
 
-#: mate-panel/panel-addto.c:155
+#: nexaris-panel/panel-addto.c:155
 msgid "A compact menu"
 msgstr ""
 
-#: mate-panel/panel-addto.c:166
+#: nexaris-panel/panel-addto.c:166
 msgid "Classic Menu"
 msgstr ""
 
-#: mate-panel/panel-addto.c:167
+#: nexaris-panel/panel-addto.c:167
 msgid "The classic Applications, Places and System menu bar"
 msgstr ""
 
-#: mate-panel/panel-addto.c:178
+#: nexaris-panel/panel-addto.c:178
 msgid "Separator"
 msgstr "विभाजक"
 
-#: mate-panel/panel-addto.c:179
+#: nexaris-panel/panel-addto.c:179
 msgid "A separator to organize the panel items"
 msgstr "पॅनेलवरील बाबी आयोजित करण्यासाठी विलगक"
 
-#: mate-panel/panel-addto.c:191
+#: nexaris-panel/panel-addto.c:191
 msgid "A pop out drawer to store other items in"
 msgstr "इतर बाबी ठेवण्यासाठी बाहेर निघणारा कप्पा"
 
-#: mate-panel/panel-addto.c:276
+#: nexaris-panel/panel-addto.c:276
 msgid "(empty)"
 msgstr "(रिकामे)"
 
-#: mate-panel/panel-addto.c:421
+#: nexaris-panel/panel-addto.c:421
 msgid "Not compatible with X11"
 msgstr ""
 
-#: mate-panel/panel-addto.c:428
+#: nexaris-panel/panel-addto.c:428
 msgid "Not compatible with Wayland"
 msgstr ""
 
-#: mate-panel/panel-addto.c:1011
+#: nexaris-panel/panel-addto.c:1011
 #, c-format
 msgid "Find an _item to add to \"%s\":"
 msgstr "\"%s\" मध्ये जमा करण्यासाठी बाब शोधा (_i):"
 
-#: mate-panel/panel-addto.c:1015
+#: nexaris-panel/panel-addto.c:1015
 msgid "Add to Drawer"
 msgstr "ड्रॉव्हरमध्ये समाविष्ट करा"
 
-#: mate-panel/panel-addto.c:1017
+#: nexaris-panel/panel-addto.c:1017
 msgid "Find an _item to add to the drawer:"
 msgstr "कप्प्यात समाविष्ट करण्यासाठी घटक शोधा (_i):"
 
-#: mate-panel/panel-addto.c:1019
+#: nexaris-panel/panel-addto.c:1019
 msgid "Add to Panel"
 msgstr "पॅनेलवर समाविष्ट करा"
 
-#: mate-panel/panel-addto.c:1021
+#: nexaris-panel/panel-addto.c:1021
 msgid "Find an _item to add to the panel:"
 msgstr "पॅनेलवर समाविष्ट करण्यासाठी बाब शोधा(_i):"
 
-#: mate-panel/panel-addto.c:1270
+#: nexaris-panel/panel-addto.c:1270
 msgid "_Back"
 msgstr "मागे (_B)"
 
-#: mate-panel/panel-applet-frame.c:758
+#: nexaris-panel/panel-applet-frame.c:758
 #, c-format
 msgid "\"%s\" has quit unexpectedly"
 msgstr "\"%s\" अनपेक्षितरित्या बाहेर पडला"
 
-#: mate-panel/panel-applet-frame.c:760
+#: nexaris-panel/panel-applet-frame.c:760
 msgid "Panel object has quit unexpectedly"
 msgstr "पॅनेल ऑब्जेक्ट अनपेक्षितरित्या बाहेर पडला"
 
-#: mate-panel/panel-applet-frame.c:767
+#: nexaris-panel/panel-applet-frame.c:767
 msgid ""
 "If you reload a panel object, it will automatically be added back to the "
 "panel."
@@ -2547,187 +2547,187 @@ msgstr ""
 "जर तुम्ही पॅनेल ऑब्जेक्ट पुनर्भारित केला, तर तो पुन्हा पॅनेलवर आपोआप जोडला "
 "जाईल."
 
-#: mate-panel/panel-applet-frame.c:774
+#: nexaris-panel/panel-applet-frame.c:774
 msgid "D_elete"
 msgstr ""
 
-#: mate-panel/panel-applet-frame.c:775 mate-panel/panel-applet-frame.c:780
+#: nexaris-panel/panel-applet-frame.c:775 nexaris-panel/panel-applet-frame.c:780
 msgid "_Don't Reload"
 msgstr "पुनः लोड करू नका (_D) "
 
-#: mate-panel/panel-applet-frame.c:776 mate-panel/panel-applet-frame.c:781
+#: nexaris-panel/panel-applet-frame.c:776 nexaris-panel/panel-applet-frame.c:781
 msgid "_Reload"
 msgstr "पुन्हा दाखल करा (_R)"
 
-#: mate-panel/panel-applet-frame.c:947
+#: nexaris-panel/panel-applet-frame.c:947
 #, c-format
 msgid "The panel encountered a problem while loading \"%s\"."
 msgstr "\"%s\" सुरू करताना पॅनेलमध्ये समस्या निर्माण झाली."
 
-#: mate-panel/panel-applet-frame.c:962
+#: nexaris-panel/panel-applet-frame.c:962
 msgid "Do you want to delete the applet from your configuration?"
 msgstr "तुमच्या संकलनामधून हे ऍपलेट काढून टाकायचे आहे का ?"
 
-#: mate-panel/panel-applet-frame.c:969 mate-panel/panel.c:1495
+#: nexaris-panel/panel-applet-frame.c:969 nexaris-panel/panel.c:1495
 msgid "_Delete"
 msgstr "काढून टाका (_D)"
 
-#: mate-panel/panel-context-menu.c:92
+#: nexaris-panel/panel-context-menu.c:92
 msgid "And many, many others…"
 msgstr ""
 
-#: mate-panel/panel-context-menu.c:115
-msgid "The MATE Panel"
-msgstr "MATE पटल"
+#: nexaris-panel/panel-context-menu.c:115
+msgid "The Nexaris Panel"
+msgstr "Nexaris पटल"
 
-#: mate-panel/panel-context-menu.c:117
+#: nexaris-panel/panel-context-menu.c:117
 msgid ""
 "Copyright © 1997-2003 Free Software Foundation, Inc.\n"
 "Copyright © 2004 Vincent Untz\n"
-"Copyright © 2011-2021 MATE developers"
+"Copyright © 2011-2021 Nexaris developers"
 msgstr ""
 
-#: mate-panel/panel-context-menu.c:120
+#: nexaris-panel/panel-context-menu.c:120
 msgid ""
 "This program is responsible for launching other applications and provides "
 "useful utilities."
 msgstr "हा कार्यक्रम अन्य ऍप्लिकेशन्स् सुरू करतो व उपयोगी युटिलीटीज् पुरवतो."
 
-#: mate-panel/panel-context-menu.c:124
-msgid "About the MATE Panel"
-msgstr "MATE पटल विषयी"
+#: nexaris-panel/panel-context-menu.c:124
+msgid "About the Nexaris Panel"
+msgstr "Nexaris पटल विषयी"
 
-#: mate-panel/panel-context-menu.c:155
+#: nexaris-panel/panel-context-menu.c:155
 msgid "Cannot delete this panel"
 msgstr "हे पटल काढून टाकणे अशक्य"
 
-#: mate-panel/panel-context-menu.c:156
+#: nexaris-panel/panel-context-menu.c:156
 msgid "You must always have at least one panel."
 msgstr "तुमच्याकडे किमान एकतरी पटल नेहमी असावे."
 
-#: mate-panel/panel-context-menu.c:200
+#: nexaris-panel/panel-context-menu.c:200
 msgid "Reset all panels?"
 msgstr ""
 
-#: mate-panel/panel-context-menu.c:201
+#: nexaris-panel/panel-context-menu.c:201
 msgid ""
 "When the panels are reset, all \n"
 "custom settings are lost."
 msgstr ""
 
-#: mate-panel/panel-context-menu.c:215
+#: nexaris-panel/panel-context-menu.c:215
 msgid "_Reset Panels"
 msgstr ""
 
-#: mate-panel/panel-context-menu.c:237
+#: nexaris-panel/panel-context-menu.c:237
 msgid "_Add to Panel…"
 msgstr ""
 
-#: mate-panel/panel-context-menu.c:258
+#: nexaris-panel/panel-context-menu.c:258
 msgid "_Reset All Panels"
 msgstr ""
 
-#: mate-panel/panel-context-menu.c:265
+#: nexaris-panel/panel-context-menu.c:265
 msgid "_Delete This Panel"
 msgstr "ही पटल काढा (_D)"
 
-#: mate-panel/panel-context-menu.c:278
+#: nexaris-panel/panel-context-menu.c:278
 msgid "_New Panel"
 msgstr "नवी पटल (_N)"
 
-#: mate-panel/panel-context-menu.c:327
+#: nexaris-panel/panel-context-menu.c:327
 msgid "A_bout Panels"
 msgstr "पटल विषयी  (_b)"
 
-#: mate-panel/panel-ditem-editor.c:117
+#: nexaris-panel/panel-ditem-editor.c:117
 msgid "Application"
 msgstr "ऍप्लिकेशन"
 
-#: mate-panel/panel-ditem-editor.c:119
+#: nexaris-panel/panel-ditem-editor.c:119
 msgid "Application in Terminal"
 msgstr "टर्मिनलमध्ये ऍप्लिकेशन"
 
-#: mate-panel/panel-ditem-editor.c:121
+#: nexaris-panel/panel-ditem-editor.c:121
 msgid "Location"
 msgstr "स्थान"
 
-#: mate-panel/panel-ditem-editor.c:847
+#: nexaris-panel/panel-ditem-editor.c:847
 msgid "Choose an application..."
 msgstr "ऍप्लिकेशन निवडा..."
 
-#: mate-panel/panel-ditem-editor.c:851
+#: nexaris-panel/panel-ditem-editor.c:851
 msgid "Choose a file..."
 msgstr "फाइल निवडा..."
 
-#: mate-panel/panel-ditem-editor.c:1003 mate-panel/panel-ditem-editor.c:1012
-#: mate-panel/panel-ditem-editor-dialog.ui:197
+#: nexaris-panel/panel-ditem-editor.c:1003 nexaris-panel/panel-ditem-editor.c:1012
+#: nexaris-panel/panel-ditem-editor-dialog.ui:197
 msgid "Comm_and:"
 msgstr "आदेश (_a):"
 
-#: mate-panel/panel-ditem-editor.c:1021
+#: nexaris-panel/panel-ditem-editor.c:1021
 msgid "_Location:"
 msgstr "स्थान (_L):"
 
-#: mate-panel/panel-ditem-editor.c:1178
+#: nexaris-panel/panel-ditem-editor.c:1178
 msgid "The name of the launcher is not set."
 msgstr "प्रक्षेपकाचे नाव सेट केले नाही."
 
-#: mate-panel/panel-ditem-editor.c:1182
+#: nexaris-panel/panel-ditem-editor.c:1182
 msgid "Could not save directory properties"
 msgstr "डिरेक्ट्री गुणधर्म साठवणे अशक्य"
 
-#: mate-panel/panel-ditem-editor.c:1183
+#: nexaris-panel/panel-ditem-editor.c:1183
 msgid "The name of the directory is not set."
 msgstr "डिरेक्ट्रीचे नाव सेट केले नाही."
 
-#: mate-panel/panel-ditem-editor.c:1199
+#: nexaris-panel/panel-ditem-editor.c:1199
 msgid "The command of the launcher is not set."
 msgstr "प्रक्षेपकाचा आदेश सेट केले नाही."
 
-#: mate-panel/panel-ditem-editor.c:1202
+#: nexaris-panel/panel-ditem-editor.c:1202
 msgid "The location of the launcher is not set."
 msgstr "प्रक्षेपकाचे स्थान सेट केले नाही."
 
-#: mate-panel/panel-ditem-editor.c:1278
+#: nexaris-panel/panel-ditem-editor.c:1278
 msgid "Could not display help document"
 msgstr "मदत दस्तऐवज दाखवण्यास अशक्य"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:60
+#: nexaris-panel/panel-ditem-editor-dialog.ui:60
 msgid "_Revert"
 msgstr "पूर्वस्थितीत जावे (_R)"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:108
+#: nexaris-panel/panel-ditem-editor-dialog.ui:108
 msgid "_Ok"
 msgstr ""
 
-#: mate-panel/panel-ditem-editor-dialog.ui:163
+#: nexaris-panel/panel-ditem-editor-dialog.ui:163
 msgid "_Type:"
 msgstr "प्रकार (_T):"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:180
+#: nexaris-panel/panel-ditem-editor-dialog.ui:180
 msgid "_Name:"
 msgstr "नाव (_N):"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:214
+#: nexaris-panel/panel-ditem-editor-dialog.ui:214
 msgid "Co_mment:"
 msgstr "टिप्पणी (_m):"
 
-#: mate-panel/panel-ditem-editor-dialog.ui:269
+#: nexaris-panel/panel-ditem-editor-dialog.ui:269
 msgid "_Browse..."
 msgstr "संचार करा (_B)..."
 
-#: mate-panel/panel-force-quit.c:87
+#: nexaris-panel/panel-force-quit.c:87
 msgid ""
 "Click on a window to force the application to quit. To cancel press <ESC>."
 msgstr ""
 "अनुप्रयोगातून जबरदस्तीने बाहेर पडण्यासाठी खिडकीवर क्लिक करा. रद्द करण्यासाठी"
 " <ESC> दाबा."
 
-#: mate-panel/panel-force-quit.c:233
+#: nexaris-panel/panel-force-quit.c:233
 msgid "Force this application to exit?"
 msgstr "अनुप्रयोगास जबरदस्तीने बाहेर काढायचे?"
 
-#: mate-panel/panel-force-quit.c:236
+#: nexaris-panel/panel-force-quit.c:236
 msgid ""
 "If you choose to force an application to exit, unsaved changes in any open "
 "documents in it might get lost."
@@ -2735,271 +2735,271 @@ msgstr ""
 "ऍप्लिकेशनला जबरनरित्या बंद केल्यास, कोणत्याही खुल्या दस्तऐवजातील न साठवलेले "
 "बदल गमवले जातील."
 
-#: mate-panel/panel-menu-bar.c:98
+#: nexaris-panel/panel-menu-bar.c:98
 msgid "Browse and run installed applications"
 msgstr "प्रतिष्ठापित ऍप्लिकेशन्स् ब्राउज करा आणि चालवा"
 
-#: mate-panel/panel-menu-bar.c:99
+#: nexaris-panel/panel-menu-bar.c:99
 msgid "Access documents, folders and network places"
 msgstr "दस्तावेज, फोल्डर्स् व नेटवर्क स्थळांवर प्रवेश करा"
 
-#: mate-panel/panel-menu-bar.c:100
+#: nexaris-panel/panel-menu-bar.c:100
 msgid "Change desktop appearance and behavior, get help, or log out"
 msgstr "कार्यक्षेत्राचे दृश्य व वागणू, मदत मिळवा, किंवा लॉगआउट करा हे बदलवा"
 
-#: mate-panel/panel-menu-bar.c:170
+#: nexaris-panel/panel-menu-bar.c:170
 msgid "Applications"
 msgstr "उपकरणं"
 
-#: mate-panel/panel-menu-bar.c:360 mate-panel/panel-menu-button.c:705
+#: nexaris-panel/panel-menu-bar.c:360 nexaris-panel/panel-menu-button.c:705
 msgid "_Edit Menus"
 msgstr "मेन्यू संपादित करा (_E)"
 
-#: mate-panel/panel-menu-button.c:1123
+#: nexaris-panel/panel-menu-button.c:1123
 msgid "Main Menu"
 msgstr "मुख्य मेन्यु"
 
-#: mate-panel/panel-menu-items.c:464
+#: nexaris-panel/panel-menu-items.c:464
 msgid "Bookmarks"
 msgstr "वाचनखुणा"
 
 #. Translators: %s is a URI
-#: mate-panel/panel-menu-items.c:487 mate-panel/panel.c:571
+#: nexaris-panel/panel-menu-items.c:487 nexaris-panel/panel.c:571
 #, c-format
 msgid "Open '%s'"
 msgstr "'%s' उघडा"
 
-#: mate-panel/panel-menu-items.c:558
+#: nexaris-panel/panel-menu-items.c:558
 #, c-format
 msgid "Unable to scan %s for media changes"
 msgstr "मिडीयामध्ये बदलकरीता %s स्कॅन करणे अशक्य"
 
-#: mate-panel/panel-menu-items.c:602
+#: nexaris-panel/panel-menu-items.c:602
 #, c-format
 msgid "Rescan %s"
 msgstr "%s पुन्ह स्कॅन करा"
 
-#: mate-panel/panel-menu-items.c:640
+#: nexaris-panel/panel-menu-items.c:640
 #, c-format
 msgid "Unable to mount %s"
 msgstr "%s माऊंट करण्यास अपयशी"
 
-#: mate-panel/panel-menu-items.c:703
+#: nexaris-panel/panel-menu-items.c:703
 #, c-format
 msgid "Mount %s"
 msgstr "%s माऊंट करा"
 
-#: mate-panel/panel-menu-items.c:912
+#: nexaris-panel/panel-menu-items.c:912
 msgid "Removable Media"
 msgstr "काढण्याजोगी मिडीया"
 
-#: mate-panel/panel-menu-items.c:998
+#: nexaris-panel/panel-menu-items.c:998
 msgid "Network Places"
 msgstr "नेटवर्क स्थळे"
 
-#: mate-panel/panel-menu-items.c:1037
+#: nexaris-panel/panel-menu-items.c:1037
 msgid "Open your personal folder"
 msgstr "तुमची व्यक्तिगत फोल्डर उघडा"
 
 #. Translators: Desktop is used here as in
 #. * "Desktop Folder" (this is not the Desktop
 #. * environment).
-#: mate-panel/panel-menu-items.c:1056
+#: nexaris-panel/panel-menu-items.c:1056
 msgctxt "Desktop Folder"
 msgid "Desktop"
 msgstr "डेस्कटॉप"
 
-#: mate-panel/panel-menu-items.c:1057
+#: nexaris-panel/panel-menu-items.c:1057
 msgid "Open the contents of your desktop in a folder"
 msgstr "फोल्डर मध्ये तुमच्या कार्यक्षेत्रामधिल अनुक्रम उघडा"
 
-#: mate-panel/panel-menu-items.c:1074
+#: nexaris-panel/panel-menu-items.c:1074
 msgid "Computer"
 msgstr "संगणक"
 
-#: mate-panel/panel-menu-items.c:1080
+#: nexaris-panel/panel-menu-items.c:1080
 msgid ""
 "Browse all local and remote disks and folders accessible from this computer"
 msgstr ""
 "सर्व स्थानीय व दुरस्थ डीस्क व या संगणकावरील प्रवेश प्राप्तीय संचयीकांचे "
 "संचार करा"
 
-#: mate-panel/panel-menu-items.c:1093
+#: nexaris-panel/panel-menu-items.c:1093
 msgid "Network"
 msgstr "नेटवर्क"
 
-#: mate-panel/panel-menu-items.c:1094
+#: nexaris-panel/panel-menu-items.c:1094
 msgid "Browse bookmarked and local network locations"
 msgstr "संचार्ह ओळचिन्हे व स्थानिक नेटवर्क स्थळे"
 
-#: mate-panel/panel-menu-items.c:1457
+#: nexaris-panel/panel-menu-items.c:1457
 msgid "Places"
 msgstr "ठिकाण"
 
-#: mate-panel/panel-menu-items.c:1485
+#: nexaris-panel/panel-menu-items.c:1485
 msgid "System"
 msgstr "प्रणाली"
 
 #. Translators: translate "1" (msgctxt: "panel:showusername") to anything
 #. * but "1" if "Log Out %s" doesn't make any sense in your
 #. * language (where %s is a username).
-#: mate-panel/panel-menu-items.c:1570
+#: nexaris-panel/panel-menu-items.c:1570
 msgctxt "panel:showusername"
 msgid "1"
 msgstr "१"
 
 #. Translators: this string is used ONLY if you translated
 #. * "1" (msgctxt: "panel:showusername") to "1"
-#: mate-panel/panel-menu-items.c:1582
+#: nexaris-panel/panel-menu-items.c:1582
 #, c-format
 msgid "Log Out %s..."
 msgstr "%s मधून बाहेर पडा..."
 
 #. Translators: this string is used ONLY if you translated
 #. * "1" (msgctxt: "panel:showusername") to "1"
-#: mate-panel/panel-menu-items.c:1586
+#: nexaris-panel/panel-menu-items.c:1586
 #, c-format
 msgid "Log out %s of this session to log in as a different user"
 msgstr "अन्य वापरकर्ता म्हणून दाखलन करण्याकरीता या सत्रातील %s च्या बाहेर पडा"
 
-#: mate-panel/panel-properties-dialog.c:120 mate-panel/panel-test-applets.c:59
+#: nexaris-panel/panel-properties-dialog.c:120 nexaris-panel/panel-test-applets.c:59
 msgctxt "Orientation"
 msgid "Top"
 msgstr "वर"
 
-#: mate-panel/panel-properties-dialog.c:121 mate-panel/panel-test-applets.c:60
+#: nexaris-panel/panel-properties-dialog.c:121 nexaris-panel/panel-test-applets.c:60
 msgctxt "Orientation"
 msgid "Bottom"
 msgstr "खाली"
 
-#: mate-panel/panel-properties-dialog.c:122 mate-panel/panel-test-applets.c:61
+#: nexaris-panel/panel-properties-dialog.c:122 nexaris-panel/panel-test-applets.c:61
 msgctxt "Orientation"
 msgid "Left"
 msgstr "डावा"
 
-#: mate-panel/panel-properties-dialog.c:123 mate-panel/panel-test-applets.c:62
+#: nexaris-panel/panel-properties-dialog.c:123 nexaris-panel/panel-test-applets.c:62
 msgctxt "Orientation"
 msgid "Right"
 msgstr "उजवा"
 
-#: mate-panel/panel-properties-dialog.c:827
+#: nexaris-panel/panel-properties-dialog.c:827
 msgid "Drawer Properties"
 msgstr "ड्रॉव्हर गुणधर्म"
 
-#: mate-panel/panel-properties-dialog.ui:62
+#: nexaris-panel/panel-properties-dialog.ui:62
 msgid "Panel Properties"
 msgstr "पटलचे गुणधर्म"
 
-#: mate-panel/panel-properties-dialog.ui:148
-#: mate-panel/panel-properties-dialog.ui:416
+#: nexaris-panel/panel-properties-dialog.ui:148
+#: nexaris-panel/panel-properties-dialog.ui:416
 msgid "Some of these properties are locked down"
 msgstr "यामधिल काहीक गुणधर्म कुलूपबंद केले गेले"
 
-#: mate-panel/panel-properties-dialog.ui:189
+#: nexaris-panel/panel-properties-dialog.ui:189
 msgid "_Icon:"
 msgstr "चिन्ह (_I):"
 
-#: mate-panel/panel-properties-dialog.ui:249
-#: mate-panel/panel-test-applets.ui:116
+#: nexaris-panel/panel-properties-dialog.ui:249
+#: nexaris-panel/panel-test-applets.ui:116
 msgid "_Orientation:"
 msgstr "दिशा (_O):"
 
-#: mate-panel/panel-properties-dialog.ui:263
-#: mate-panel/panel-test-applets.ui:86
+#: nexaris-panel/panel-properties-dialog.ui:263
+#: nexaris-panel/panel-test-applets.ui:86
 msgid "_Size:"
 msgstr "आकार (_S):"
 
-#: mate-panel/panel-properties-dialog.ui:281
+#: nexaris-panel/panel-properties-dialog.ui:281
 msgid "E_xpand"
 msgstr "विस्तार करा (_x)"
 
-#: mate-panel/panel-properties-dialog.ui:296
+#: nexaris-panel/panel-properties-dialog.ui:296
 msgid "_Autohide"
 msgstr "आपोआप लपते (_A)"
 
-#: mate-panel/panel-properties-dialog.ui:317
+#: nexaris-panel/panel-properties-dialog.ui:317
 msgid "Show hide _buttons"
 msgstr "लपणारी बटणे दाखवा (_b)"
 
-#: mate-panel/panel-properties-dialog.ui:348
+#: nexaris-panel/panel-properties-dialog.ui:348
 msgid "Arro_ws on hide buttons"
 msgstr "छुप्या बटणांवरील बाण (_w)"
 
-#: mate-panel/panel-properties-dialog.ui:433
+#: nexaris-panel/panel-properties-dialog.ui:433
 msgid "_None (use system theme)"
 msgstr "काहीच नाही (प्रणाली सुत्रयोजना वापरा) (_N)"
 
-#: mate-panel/panel-properties-dialog.ui:453
+#: nexaris-panel/panel-properties-dialog.ui:453
 msgid "Solid c_olor"
 msgstr "पक्का रंग (_o)"
 
-#: mate-panel/panel-properties-dialog.ui:501
+#: nexaris-panel/panel-properties-dialog.ui:501
 msgid "Pick a color"
 msgstr "रंग निवडा"
 
-#: mate-panel/panel-properties-dialog.ui:531
+#: nexaris-panel/panel-properties-dialog.ui:531
 msgid "<small>Transparent</small>"
 msgstr "<small>पारदर्शी</small>"
 
-#: mate-panel/panel-properties-dialog.ui:545
+#: nexaris-panel/panel-properties-dialog.ui:545
 msgid "<small>Opaque</small>"
 msgstr "<small>अपारदर्शी</small>"
 
-#: mate-panel/panel-properties-dialog.ui:566
+#: nexaris-panel/panel-properties-dialog.ui:566
 msgid "Co_lor:"
 msgstr "रंग (_l):"
 
-#: mate-panel/panel-properties-dialog.ui:579
+#: nexaris-panel/panel-properties-dialog.ui:579
 msgid "S_tyle:"
 msgstr "शैली (_t):"
 
-#: mate-panel/panel-properties-dialog.ui:613
+#: nexaris-panel/panel-properties-dialog.ui:613
 msgid "Background _image:"
 msgstr "पार्श्वचित्र (_i):"
 
-#: mate-panel/panel-properties-dialog.ui:647
+#: nexaris-panel/panel-properties-dialog.ui:647
 msgid "Select background"
 msgstr "पार्श्वभूमी निवडा"
 
-#: mate-panel/panel-properties-dialog.ui:678
+#: nexaris-panel/panel-properties-dialog.ui:678
 msgid "Background"
 msgstr "पार्श्वभूमी"
 
-#: mate-panel/panel-properties-dialog.ui:710
+#: nexaris-panel/panel-properties-dialog.ui:710
 msgid "Image Background Details"
 msgstr "प्रतिमेच्या पार्श्वभूमीविषयीचा तपशिल"
 
-#: mate-panel/panel-properties-dialog.ui:780
+#: nexaris-panel/panel-properties-dialog.ui:780
 msgid "_Tile"
 msgstr "टाइल (_T)"
 
-#: mate-panel/panel-properties-dialog.ui:795
+#: nexaris-panel/panel-properties-dialog.ui:795
 msgid "_Scale"
 msgstr "मापन (_S)"
 
-#: mate-panel/panel-properties-dialog.ui:811
+#: nexaris-panel/panel-properties-dialog.ui:811
 msgid "St_retch"
 msgstr "ओढा (_r)"
 
-#: mate-panel/panel-properties-dialog.ui:834
+#: nexaris-panel/panel-properties-dialog.ui:834
 msgid "Rotate image when panel is _vertical"
 msgstr "सूचक पट्टी उभी असताना प्रतिमा फिरवा (_v)"
 
-#: mate-panel/panel-recent.c:78 mate-panel/panel-recent.c:88
+#: nexaris-panel/panel-recent.c:78 nexaris-panel/panel-recent.c:88
 #, c-format
 msgid "Could not open recently used document \"%s\""
 msgstr "नुकतेच वापरलेले दस्तऐवज \"%s\" वाचणे अशक्य"
 
-#: mate-panel/panel-recent.c:90
+#: nexaris-panel/panel-recent.c:90
 #, c-format
 msgid "An unknown error occurred while trying to open \"%s\"."
 msgstr "%s उघडण्याचा प्रयत्न करतेवेळी अपरिचीत त्रुटी आढळली."
 
-#: mate-panel/panel-recent.c:147
+#: nexaris-panel/panel-recent.c:147
 msgid "Clear the Recent Documents list?"
 msgstr "नुकतेच दस्तऐवज सूची नष्ट करायचे?"
 
-#: mate-panel/panel-recent.c:149
+#: nexaris-panel/panel-recent.c:149
 msgid ""
 "If you clear the Recent Documents list, you clear the following:\n"
 "• All items from the Places → Recent Documents menu item.\n"
@@ -3009,61 +3009,61 @@ msgstr ""
 "• सर्व ठिकाणातील घटक → नुकतेच दस्तऐवज मेन्यु घटके.\n"
 "• सर्व ऍप्लिकेशन्समधील नुकतेच दस्तऐवज सूचीतून सर्व घटके."
 
-#: mate-panel/panel-recent.c:164
+#: nexaris-panel/panel-recent.c:164
 msgid "Clear Recent Documents"
 msgstr "नुकतेच दस्तऐवज नष्ट करा"
 
-#: mate-panel/panel-recent.c:200
+#: nexaris-panel/panel-recent.c:200
 msgid "Recent Documents"
 msgstr "नुकतेच दस्तऐवज"
 
-#: mate-panel/panel-recent.c:242
+#: nexaris-panel/panel-recent.c:242
 msgid "Clear Recent Documents..."
 msgstr "नुकतेच दस्तऐवज नष्ट करा..."
 
-#: mate-panel/panel-recent.c:244
+#: nexaris-panel/panel-recent.c:244
 msgid "Clear all items from the recent documents list"
 msgstr "नुकतेच दस्तऐवज सूचीतून सर्व घटके नष्ट करा"
 
-#: mate-panel/panel-run-dialog.c:469
+#: nexaris-panel/panel-run-dialog.c:469
 #, c-format
 msgid "Could not run command '%s'"
 msgstr "आदेश '%s' चालवणे अशक्य"
 
-#: mate-panel/panel-run-dialog.c:510
+#: nexaris-panel/panel-run-dialog.c:510
 #, c-format
 msgid "Could not convert '%s' from UTF-8"
 msgstr "'%s' ला UTF-8 असे रूपांतर करणे अशक्य"
 
-#: mate-panel/panel-run-dialog.c:1335
+#: nexaris-panel/panel-run-dialog.c:1335
 msgid "Choose a file to append to the command..."
 msgstr "सूचनेला जोडणारी फाइल निवडा..."
 
-#: mate-panel/panel-run-dialog.c:1689 mate-panel/panel-run-dialog.ui:272
+#: nexaris-panel/panel-run-dialog.c:1689 nexaris-panel/panel-run-dialog.ui:272
 msgid "Select an application to view its description."
 msgstr "उपलब्ध सूचीमधून एक ऍप्लिकेशन निवडून त्याचे स्वरूप पहा."
 
-#: mate-panel/panel-run-dialog.c:1746
+#: nexaris-panel/panel-run-dialog.c:1746
 #, c-format
 msgid "Will run command: '%s'"
 msgstr "आदेश सुरू करेल: '%s'"
 
-#: mate-panel/panel-run-dialog.c:1779
+#: nexaris-panel/panel-run-dialog.c:1779
 #, c-format
 msgid "URI list dropped on run dialog had wrong format (%d) or length (%d)\n"
 msgstr ""
 "चालवा संवाद मध्ये चुकीचे स्वरूप (%d) किंवा लांबी (%d) असल्यामुळे URI सूची "
 "वगळण्यात आले\n"
 
-#: mate-panel/panel-run-dialog.ui:23
+#: nexaris-panel/panel-run-dialog.ui:23
 msgid "Run Application"
 msgstr "ऍप्लिकेशन सुरू करा"
 
-#: mate-panel/panel-run-dialog.ui:71 mate-panel/panel-stock-icons.c:97
+#: nexaris-panel/panel-run-dialog.ui:71 nexaris-panel/panel-stock-icons.c:97
 msgid "_Run"
 msgstr "सुरू करा (_R)"
 
-#: mate-panel/panel-run-dialog.ui:81
+#: nexaris-panel/panel-run-dialog.ui:81
 msgid ""
 "Click this button to run the selected application or the command in the "
 "command entry field."
@@ -3071,173 +3071,173 @@ msgstr ""
 "आदेश नोंदणी गुणविशेष मध्ये निवडलेले ऍप्लिकेशन किंवा आदेश चालविण्याकरीता या "
 "बटणावर क्लिक करा."
 
-#: mate-panel/panel-run-dialog.ui:125
+#: nexaris-panel/panel-run-dialog.ui:125
 msgid "Command icon"
 msgstr "आदेश चिन्ह"
 
-#: mate-panel/panel-run-dialog.ui:126
+#: nexaris-panel/panel-run-dialog.ui:126
 msgid "The icon of the command to be run."
 msgstr "सुरू करण्यासाठी लागणाऱ्या सूचनेचे चिन्ह."
 
-#: mate-panel/panel-run-dialog.ui:170
+#: nexaris-panel/panel-run-dialog.ui:170
 msgid "Run in _terminal"
 msgstr "स्थानकांमध्ये सूरू करा (_t)"
 
-#: mate-panel/panel-run-dialog.ui:178
+#: nexaris-panel/panel-run-dialog.ui:178
 msgid "Select this box to run the command in a terminal window."
 msgstr "टर्मिनल पटलमध्ये आदेश कार्यरत करण्याकरीता हे पटल नीवडा."
 
-#: mate-panel/panel-run-dialog.ui:190
+#: nexaris-panel/panel-run-dialog.ui:190
 msgid "Run with _file..."
 msgstr "फाइलसह चालवा (_f)..."
 
-#: mate-panel/panel-run-dialog.ui:197
+#: nexaris-panel/panel-run-dialog.ui:197
 msgid ""
 "Click this button to browse for a file whose name to append to the command "
 "string."
 msgstr ""
 "आदेश अक्षरमाळा करीता जोडण्याकरीता फाइल निवडण्याकरीता या बटनावर किल्क करा."
 
-#: mate-panel/panel-run-dialog.ui:256
+#: nexaris-panel/panel-run-dialog.ui:256
 msgid "List of known applications"
 msgstr "परिचीत ऍप्लिकेशन्स्ची सूची"
 
-#: mate-panel/panel-run-dialog.ui:290
+#: nexaris-panel/panel-run-dialog.ui:290
 msgid "Show list of known _applications"
 msgstr "परिचीत ऍप्लिकेशन्स्ची सूची दाखवा (_a)"
 
-#: mate-panel/panel-stock-icons.c:98
+#: nexaris-panel/panel-stock-icons.c:98
 msgid "_Force quit"
 msgstr "जबरन बाहेर जा (_F)"
 
-#: mate-panel/panel-stock-icons.c:99
+#: nexaris-panel/panel-stock-icons.c:99
 msgid "C_lear"
 msgstr "पुसून टाका (_l)"
 
-#: mate-panel/panel-stock-icons.c:100
+#: nexaris-panel/panel-stock-icons.c:100
 msgid "D_on't Delete"
 msgstr "नष्ट करू नका (_o)"
 
-#: mate-panel/panel-test-applets.c:40
+#: nexaris-panel/panel-test-applets.c:40
 msgid "Specify an applet IID to load"
 msgstr "लोडकरीता ऍपलेट IID निर्देशीत करा"
 
-#: mate-panel/panel-test-applets.c:41
+#: nexaris-panel/panel-test-applets.c:41
 msgid ""
 "Specify a gsettings path in which the applet preferences should be stored"
 msgstr "ऍपलेट प्राधान्यता ज्यात संचयीत करायचे ती gsetting वाट निर्देशीत करा"
 
-#: mate-panel/panel-test-applets.c:42
+#: nexaris-panel/panel-test-applets.c:42
 msgid "Specify the initial size of the applet (xx-small, medium, large etc.)"
 msgstr "ऍपलेटचे प्रारंभीक आकार निर्देशीत करा (xx-लहान, मध्यम, मोठे इत्सूची)"
 
-#: mate-panel/panel-test-applets.c:43
+#: nexaris-panel/panel-test-applets.c:43
 msgid ""
 "Specify the initial orientation of the applet (top, bottom, left or right)"
 msgstr "ऍपलेटची प्रारंभीक दिशा निर्देशीत करा (शिर्ष, तळ, डावे किंवा उजवे)"
 
-#: mate-panel/panel-test-applets.c:66
+#: nexaris-panel/panel-test-applets.c:66
 msgctxt "Size"
 msgid "XX Small"
 msgstr "XX लहान"
 
-#: mate-panel/panel-test-applets.c:67
+#: nexaris-panel/panel-test-applets.c:67
 msgctxt "Size"
 msgid "X Small"
 msgstr "X लहान"
 
-#: mate-panel/panel-test-applets.c:68
+#: nexaris-panel/panel-test-applets.c:68
 msgctxt "Size"
 msgid "Small"
 msgstr "लघु"
 
-#: mate-panel/panel-test-applets.c:69
+#: nexaris-panel/panel-test-applets.c:69
 msgctxt "Size"
 msgid "Medium"
 msgstr "मध्यम"
 
-#: mate-panel/panel-test-applets.c:70
+#: nexaris-panel/panel-test-applets.c:70
 msgctxt "Size"
 msgid "Large"
 msgstr "विशाल"
 
-#: mate-panel/panel-test-applets.c:71
+#: nexaris-panel/panel-test-applets.c:71
 msgctxt "Size"
 msgid "X Large"
 msgstr "X मोठे"
 
-#: mate-panel/panel-test-applets.c:72
+#: nexaris-panel/panel-test-applets.c:72
 msgctxt "Size"
 msgid "XX Large"
 msgstr "XX मोठे"
 
-#: mate-panel/panel-test-applets.c:130
+#: nexaris-panel/panel-test-applets.c:130
 #, c-format
 msgid "Failed to load applet %s"
 msgstr "ऍपलेट %s दाखल करण्यास अपयशी"
 
 #. This is an utility to easily test various applets
-#: mate-panel/panel-test-applets.ui:18
+#: nexaris-panel/panel-test-applets.ui:18
 msgid "Test applet utility"
 msgstr "ऍपलेट उपकार्यक्रमाची चाचणी करा"
 
-#: mate-panel/panel-test-applets.ui:35
+#: nexaris-panel/panel-test-applets.ui:35
 msgid "_Execute"
 msgstr ""
 
-#: mate-panel/panel-test-applets.ui:101
+#: nexaris-panel/panel-test-applets.ui:101
 msgid "_Applet:"
 msgstr "ऍपलेट (_A):"
 
-#: mate-panel/panel-test-applets.ui:131
+#: nexaris-panel/panel-test-applets.ui:131
 msgid "_Prefs Path:"
 msgstr "Prefs Path (_P):"
 
-#: mate-panel/panel-toplevel.c:1207
+#: nexaris-panel/panel-toplevel.c:1207
 msgid "Hide Panel"
 msgstr "पटल लपवा"
 
-#: mate-panel/panel-toplevel.c:1646 mate-panel/panel-toplevel.c:1656
+#: nexaris-panel/panel-toplevel.c:1646 nexaris-panel/panel-toplevel.c:1656
 msgid "Top Panel"
 msgstr ""
 
-#: mate-panel/panel-toplevel.c:1648
+#: nexaris-panel/panel-toplevel.c:1648
 msgid "Bottom Panel"
 msgstr ""
 
-#: mate-panel/panel-toplevel.c:1650
+#: nexaris-panel/panel-toplevel.c:1650
 msgid "Left Panel"
 msgstr ""
 
-#: mate-panel/panel-toplevel.c:1652
+#: nexaris-panel/panel-toplevel.c:1652
 msgid "Right Panel"
 msgstr ""
 
-#: mate-panel/panel-util.c:351
+#: nexaris-panel/panel-util.c:351
 #, c-format
 msgid "Icon '%s' not found"
 msgstr "चिन्ह '%s' आढळले नाही"
 
-#: mate-panel/panel-util.c:475
+#: nexaris-panel/panel-util.c:475
 #, c-format
 msgid "Could not execute '%s'"
 msgstr "%s चालवणे अशक्य"
 
-#: mate-panel/panel-util.c:702
+#: nexaris-panel/panel-util.c:702
 msgid "file"
 msgstr "फाइल"
 
-#: mate-panel/panel-util.c:870
+#: nexaris-panel/panel-util.c:870
 msgid "Home Folder"
 msgstr "होम फोल्डर"
 
 #. Translators: this is the same string as the one found in
 #. * caja
-#: mate-panel/panel-util.c:882
+#: nexaris-panel/panel-util.c:882
 msgid "File System"
 msgstr "फाइल प्रणाली"
 
-#: mate-panel/panel-util.c:1045
+#: nexaris-panel/panel-util.c:1045
 msgid "Search"
 msgstr "शोधा"
 
@@ -3245,47 +3245,47 @@ msgstr "शोधा"
 #. * method, and the second string is a path. For
 #. * example, "Trash: some-directory". It means that the
 #. * directory called "some-directory" is in the trash.
-#: mate-panel/panel-util.c:1091
+#: nexaris-panel/panel-util.c:1091
 #, c-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: mate-panel/panel.c:504
+#: nexaris-panel/panel.c:504
 #, c-format
 msgid "Open URL: %s"
 msgstr "URL उघडा : %s"
 
-#: mate-panel/panel.c:670
+#: nexaris-panel/panel.c:670
 msgid "You dropped an image on the panel, what do you want to do?"
 msgstr ""
 
-#: mate-panel/panel.c:672
+#: nexaris-panel/panel.c:672
 #, c-format
 msgid "You dropped the image \"%s\" on the panel."
 msgstr ""
 
-#: mate-panel/panel.c:675
+#: nexaris-panel/panel.c:675
 msgid ""
 "Do you want to create a launcher for it or use it as the panel's background?"
 msgstr ""
 
-#: mate-panel/panel.c:678
+#: nexaris-panel/panel.c:678
 msgid "Do you want to use it as the panel's background?"
 msgstr ""
 
-#: mate-panel/panel.c:692
+#: nexaris-panel/panel.c:692
 msgid "Create _Launcher"
 msgstr ""
 
-#: mate-panel/panel.c:696
+#: nexaris-panel/panel.c:696
 msgid "Set _Background Image"
 msgstr ""
 
-#: mate-panel/panel.c:1471
+#: nexaris-panel/panel.c:1471
 msgid "Delete this drawer?"
 msgstr "हे ड्रॉव्हर नष्ट करायचे?"
 
-#: mate-panel/panel.c:1472
+#: nexaris-panel/panel.c:1472
 msgid ""
 "When a drawer is deleted, the drawer and its\n"
 "settings are lost."
@@ -3293,11 +3293,11 @@ msgstr ""
 "जेव्हा ड्रॉव्हर नष्ट केले जाते, तेव्हा ड्रॉव्हर व त्याच्या\n"
 "संरचना नष्ट होतात."
 
-#: mate-panel/panel.c:1475
+#: nexaris-panel/panel.c:1475
 msgid "Delete this panel?"
 msgstr "हे पटल नष्ट करायचे?"
 
-#: mate-panel/panel.c:1476
+#: nexaris-panel/panel.c:1476
 msgid ""
 "When a panel is deleted, the panel and its\n"
 "settings are lost."
@@ -3305,18 +3305,18 @@ msgstr ""
 "जेव्हा पटल नष्ट केले जाते, तेव्हा पटल व त्याच्या\n"
 "संरचना नष्ट होतात."
 
-#: libmate-panel-applet/org.mate.panel.TestApplet.mate-panel-applet.desktop.in:5
+#: libnexaris-panel-applet/org.nexaris.panel.TestApplet.nexaris-panel-applet.desktop.in:5
 msgid "Test DBus Applet Factory"
 msgstr ""
 
-#: libmate-panel-applet/org.mate.panel.TestApplet.mate-panel-applet.desktop.in:6
+#: libnexaris-panel-applet/org.nexaris.panel.TestApplet.nexaris-panel-applet.desktop.in:6
 msgid "Factory for Test DBus Applet"
 msgstr ""
 
-#: libmate-panel-applet/org.mate.panel.TestApplet.mate-panel-applet.desktop.in:9
+#: libnexaris-panel-applet/org.nexaris.panel.TestApplet.nexaris-panel-applet.desktop.in:9
 msgid "Test DBus Applet"
 msgstr ""
 
-#: libmate-panel-applet/org.mate.panel.TestApplet.mate-panel-applet.desktop.in:10
-msgid "A simple applet for testing the MATE panel"
+#: libnexaris-panel-applet/org.nexaris.panel.TestApplet.nexaris-panel-applet.desktop.in:10
+msgid "A simple applet for testing the Nexaris panel"
 msgstr ""

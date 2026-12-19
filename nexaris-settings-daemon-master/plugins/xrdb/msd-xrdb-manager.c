@@ -2,7 +2,7 @@
  *
  * Copyright (C) 2003 Ross Burton <ross@burtonini.com>
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -38,12 +38,12 @@
 #include <gdk/x11/gdkx.h>
 #include <gtk/gtk.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-xrdb-manager.h"
 
 #define SYSTEM_AD_DIR    SYSCONFDIR "/xrdb"
 #define GENERAL_AD       SYSTEM_AD_DIR "/General.ad"
-#define USER_AD_DIR      ".config/mate/xrdb"
+#define USER_AD_DIR      ".config/nexaris/xrdb"
 #define USER_X_RESOURCES ".Xresources"
 #define USER_X_DEFAULTS  ".Xdefaults"
 
@@ -428,7 +428,7 @@ apply_settings (MsdXrdbManager *manager,
         GSList     *p;
         GError     *error;
 
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         command = "xrdb -merge -quiet";
 
@@ -470,7 +470,7 @@ apply_settings (MsdXrdbManager *manager,
         spawn_with_input (command, string->str);
         g_string_free (string, TRUE);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return;
 }
@@ -487,12 +487,12 @@ gboolean
 msd_xrdb_manager_start (MsdXrdbManager *manager,
                         GError        **error)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         /* the initialization is done here otherwise
-           mate_settings_xsettings_load would generate
+           nexaris_settings_xsettings_load would generate
            false hit as gtk-theme-name is set to Default in
-           mate_settings_xsettings_init */
+           nexaris_settings_xsettings_init */
         g_signal_connect (gtk_settings_get_default (),
                           "notify::gtk-theme-name",
                           G_CALLBACK (theme_changed),
@@ -502,7 +502,7 @@ msd_xrdb_manager_start (MsdXrdbManager *manager,
         gtk_window_set_default_size (GTK_WINDOW (manager->priv->widget), 1, 1);
         gtk_widget_realize (manager->priv->widget);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }

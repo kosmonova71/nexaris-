@@ -275,20 +275,18 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
 
     gtk_window_set_type_hint (GTK_WINDOW (widget), GDK_WINDOW_TYPE_HINT_DIALOG);
 
-    GtkStyleContext *context;
 
-    context = gtk_widget_get_style_context (GTK_WIDGET (property_browser));
-    gtk_style_context_add_class (context, "caja-property-browser");
+    gtk_widget_add_css_class (GTK_WIDGET (property_browser), "caja-property-browser");
 
     /* create the main vbox. */
     vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
     gtk_container_set_border_width (GTK_CONTAINER (vbox), 12);
-    gtk_widget_show (vbox);
+    gtk_widget_set_visible (vbox, TRUE);
     gtk_container_add (GTK_CONTAINER (property_browser), vbox);
 
     /* create the container box */
     property_browser->details->container = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_widget_show (GTK_WIDGET (property_browser->details->container));
+    gtk_widget_set_visible (GTK_WIDGET (property_browser->details->container), TRUE);
     gtk_box_pack_start (GTK_BOX (vbox),
                         property_browser->details->container,
                         TRUE, TRUE, 0);
@@ -298,12 +296,12 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
     property_browser->details->category_position = -1;
 
     viewport = gtk_viewport_new (NULL, NULL);
-    gtk_widget_show (viewport);
+    gtk_widget_set_visible (viewport, TRUE);
     gtk_viewport_set_shadow_type(GTK_VIEWPORT(viewport), GTK_SHADOW_NONE);
 
     gtk_box_pack_start (GTK_BOX (property_browser->details->container),
                         property_browser->details->category_container, FALSE, FALSE, 0);
-    gtk_widget_show (property_browser->details->category_container);
+    gtk_widget_set_visible (property_browser->details->category_container, TRUE);
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (property_browser->details->category_container),
                                     GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_overlay_scrolling (GTK_SCROLLED_WINDOW (property_browser->details->category_container),
@@ -313,11 +311,11 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
     property_browser->details->category_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
     gtk_container_add(GTK_CONTAINER(viewport), property_browser->details->category_box);
     gtk_container_add (GTK_CONTAINER (property_browser->details->category_container), viewport);
-    gtk_widget_show (GTK_WIDGET (property_browser->details->category_box));
+    gtk_widget_set_visible (GTK_WIDGET (property_browser->details->category_box), TRUE);
 
     /* make the content container vbox */
     property_browser->details->content_container = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
-    gtk_widget_show (property_browser->details->content_container);
+    gtk_widget_set_visible (property_browser->details->content_container, TRUE);
     gtk_box_pack_start (GTK_BOX (property_browser->details->container),
                         property_browser->details->content_container,
                         TRUE, TRUE, 0);
@@ -325,18 +323,18 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
     /* create the title box */
     property_browser->details->title_box = gtk_event_box_new();
 
-    gtk_widget_show(property_browser->details->title_box);
+    gtk_widget_set_visible (property_browser->details->title_box, TRUE);
     gtk_box_pack_start (GTK_BOX(property_browser->details->content_container),
                         property_browser->details->title_box,
                         FALSE, FALSE, 0);
 
     temp_frame = gtk_frame_new(NULL);
     gtk_frame_set_shadow_type(GTK_FRAME(temp_frame), GTK_SHADOW_NONE);
-    gtk_widget_show(temp_frame);
+    gtk_widget_set_visible (temp_frame, TRUE);
     gtk_container_add(GTK_CONTAINER(property_browser->details->title_box), temp_frame);
 
     temp_hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-    gtk_widget_show(temp_hbox);
+    gtk_widget_set_visible (temp_hbox, TRUE);
 
     gtk_container_add(GTK_CONTAINER(temp_frame), temp_hbox);
 
@@ -348,20 +346,20 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
     gtk_label_set_attributes (GTK_LABEL (property_browser->details->title_label), attrs);
     pango_attr_list_unref (attrs);
 
-    gtk_widget_show(property_browser->details->title_label);
+    gtk_widget_set_visible (property_browser->details->title_label, TRUE);
     gtk_box_pack_start (GTK_BOX(temp_hbox), property_browser->details->title_label, FALSE, FALSE, 0);
 
     /* add the help label */
     property_browser->details->help_label = gtk_label_new  ("");
-    gtk_widget_show(property_browser->details->help_label);
+    gtk_widget_set_visible (property_browser->details->help_label, TRUE);
     gtk_box_pack_end (GTK_BOX (temp_hbox), property_browser->details->help_label, FALSE, FALSE, 0);
 
     /* add the bottom box to hold the command buttons */
     temp_box = gtk_event_box_new();
-    gtk_widget_show(temp_box);
+    gtk_widget_set_visible (temp_box, TRUE);
 
     property_browser->details->bottom_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_widget_show (property_browser->details->bottom_box);
+    gtk_widget_set_visible (property_browser->details->bottom_box, TRUE);
 
     gtk_box_pack_end (GTK_BOX (vbox), temp_box, FALSE, FALSE, 0);
     gtk_container_add (GTK_CONTAINER (temp_box), property_browser->details->bottom_box);
@@ -370,7 +368,7 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
     temp_button = gtk_button_new_with_mnemonic (_("_Help"));
     gtk_button_set_image (GTK_BUTTON (temp_button), gtk_image_new_from_icon_name ("help-browser"));
 
-    gtk_widget_show (temp_button);
+    gtk_widget_set_visible (temp_button, TRUE);
     gtk_box_pack_start (GTK_BOX (property_browser->details->bottom_box), temp_button, FALSE, FALSE, 0);
     g_signal_connect_object (temp_button, "clicked", G_CALLBACK (help_button_callback), property_browser, 0);
 
@@ -380,7 +378,7 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
 
     gtk_widget_set_can_default (temp_button, TRUE);
 
-    gtk_widget_show (temp_button);
+    gtk_widget_set_visible (temp_button, TRUE);
     gtk_box_pack_end (GTK_BOX (property_browser->details->bottom_box), temp_button, FALSE, FALSE, 0);
     gtk_widget_grab_default (temp_button);
     gtk_widget_grab_focus (temp_button);
@@ -392,7 +390,7 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
     property_browser->details->remove_button_image = gtk_image_new_from_icon_name ("list-remove");
     gtk_button_set_image (GTK_BUTTON (property_browser->details->remove_button),
                           property_browser->details->remove_button_image);
-    gtk_widget_show_all (property_browser->details->remove_button);
+    gtk_widget_set_visible (property_browser->details->remove_button, TRUE);
 
     gtk_box_pack_end (GTK_BOX (property_browser->details->bottom_box),
                       property_browser->details->remove_button, FALSE, FALSE, 0);
@@ -406,7 +404,7 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
     property_browser->details->add_button_image = gtk_image_new_from_icon_name ("list-add");
     gtk_button_set_image (GTK_BUTTON (property_browser->details->add_button),
                           property_browser->details->add_button_image);
-    gtk_widget_show_all (property_browser->details->add_button);
+    gtk_widget_set_visible (property_browser->details->add_button, TRUE);
 
     gtk_box_pack_end (GTK_BOX(property_browser->details->bottom_box),
                       property_browser->details->add_button, FALSE, FALSE, 0);
@@ -442,7 +440,7 @@ caja_property_browser_new (GdkScreen *screen)
               (gtk_widget_new (caja_property_browser_get_type (), NULL));
 
     gtk_window_set_screen (GTK_WINDOW (browser), screen);
-    gtk_widget_show (GTK_WIDGET(browser));
+    gtk_widget_set_visible (GTK_WIDGET(browser), TRUE);
 
     return browser;
 }
@@ -473,7 +471,7 @@ caja_property_browser_delete_event_callback (GtkWidget *widget,
         gpointer   user_data)
 {
     /* Hide but don't destroy */
-    gtk_widget_hide(widget);
+    gtk_widget_set_visible (widget, FALSE);
     return TRUE;
 }
 
@@ -705,7 +703,7 @@ caja_property_browser_drag_end (GdkDrag   *drag,
 
     if (!property_browser->details->keep_around)
     {
-        gtk_widget_hide (GTK_WIDGET (property_browser));
+        gtk_widget_set_visible (GTK_WIDGET (property_browser), FALSE);
     }
 }
 
@@ -1156,7 +1154,7 @@ caja_emblem_dialog_new (CajaPropertyBrowser *property_browser)
     gtk_container_set_border_width (GTK_CONTAINER (grid), 5);
     gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
     gtk_grid_set_column_spacing (GTK_GRID (grid), 12);
-    gtk_widget_show (grid);
+    gtk_widget_set_visible (grid, TRUE);
 
     gtk_window_set_resizable (GTK_WINDOW (dialog), TRUE);
     gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -1169,13 +1167,13 @@ caja_emblem_dialog_new (CajaPropertyBrowser *property_browser)
 
     widget = gtk_label_new_with_mnemonic(_("_Keyword:"));
     gtk_label_set_xalign (GTK_LABEL (widget), 0.0);
-    gtk_widget_show(widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach(GTK_GRID(grid), widget, 0, 0, 1, 1);
 
     property_browser->details->keyword = gtk_entry_new ();
     gtk_entry_set_activates_default (GTK_ENTRY (property_browser->details->keyword), TRUE);
     gtk_entry_set_max_length (GTK_ENTRY (property_browser->details->keyword), 24);
-    gtk_widget_show(property_browser->details->keyword);
+    gtk_widget_set_visible (property_browser->details->keyword, TRUE);
     gtk_grid_attach(GTK_GRID(grid), property_browser->details->keyword, 1, 0, 1, 1);
     gtk_widget_grab_focus(property_browser->details->keyword);
     gtk_label_set_mnemonic_widget (GTK_LABEL (widget),
@@ -1188,11 +1186,11 @@ caja_emblem_dialog_new (CajaPropertyBrowser *property_browser)
     /* set up a file chooser to pick the image file */
     label = gtk_label_new_with_mnemonic (_("_Image:"));
     gtk_label_set_xalign (GTK_LABEL (label), 0.0);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
     gtk_grid_attach (GTK_GRID(grid), label, 0, 1, 1, 1);
 
     widget = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
 
     button = gtk_button_new ();
     property_browser->details->image_button = gtk_image_new_from_file (property_browser->details->image_path);
@@ -1201,7 +1199,7 @@ caja_emblem_dialog_new (CajaPropertyBrowser *property_browser)
                       property_browser);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), button);
 
-    gtk_widget_show (button);
+    gtk_widget_set_visible (button, TRUE);
     gtk_grid_attach (GTK_GRID (grid), widget, 1, 1, 1, 1);
     gtk_box_pack_start (GTK_BOX (widget), button, FALSE, FALSE, 0);
 
@@ -1233,7 +1231,7 @@ caja_color_selection_dialog_new (CajaPropertyBrowser *property_browser)
                            GTK_RESPONSE_OK);
 
     /* install the grid in the dialog */
-    gtk_widget_show (grid);
+    gtk_widget_set_visible (grid, TRUE);
     gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), grid, TRUE, TRUE, 0);
 
     gtk_dialog_set_default_response (GTK_DIALOG(dialog), GTK_RESPONSE_OK);
@@ -1241,7 +1239,7 @@ caja_color_selection_dialog_new (CajaPropertyBrowser *property_browser)
     /* make the name label and field */
 
     widget = gtk_label_new_with_mnemonic(_("Color _name:"));
-    gtk_widget_show(widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach(GTK_GRID(grid), widget, 0, 0, 1, 1);
 
     property_browser->details->color_name = gtk_entry_new ();
@@ -1249,7 +1247,7 @@ caja_color_selection_dialog_new (CajaPropertyBrowser *property_browser)
     gtk_entry_set_max_length (GTK_ENTRY (property_browser->details->color_name), 24);
     gtk_widget_grab_focus (property_browser->details->color_name);
     gtk_label_set_mnemonic_widget (GTK_LABEL (widget), property_browser->details->color_name);
-    gtk_widget_show(property_browser->details->color_name);
+    gtk_widget_set_visible (property_browser->details->color_name, TRUE);
     gtk_grid_attach(GTK_GRID(grid), property_browser->details->color_name, 1, 0, 1, 1);
     gtk_widget_grab_focus(property_browser->details->color_name);
 
@@ -1257,11 +1255,11 @@ caja_color_selection_dialog_new (CajaPropertyBrowser *property_browser)
     g_free(property_browser->details->image_path);
 
     widget = gtk_label_new_with_mnemonic(_("Color _value:"));
-    gtk_widget_show(widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach(GTK_GRID(grid), widget, 0, 1, 1, 1);
 
     property_browser->details->color_picker = gtk_color_button_new ();
-    gtk_widget_show (property_browser->details->color_picker);
+    gtk_widget_set_visible (property_browser->details->color_picker, TRUE);
     gtk_label_set_mnemonic_widget (GTK_LABEL (widget), property_browser->details->color_picker);
 
     gtk_grid_attach(GTK_GRID(grid), property_browser->details->color_picker, 1, 1, 1, 1);
@@ -1282,7 +1280,7 @@ add_pattern_to_browser (GtkDialog *dialog, gint response_id, gpointer data)
 
     if (response_id != GTK_RESPONSE_ACCEPT)
     {
-        gtk_widget_hide (GTK_WIDGET (dialog));
+        gtk_widget_set_visible (GTK_WIDGET (dialog), FALSE);
         return;
     }
 
@@ -1333,7 +1331,7 @@ add_pattern_to_browser (GtkDialog *dialog, gint response_id, gpointer data)
     /* update the property browser's contents to show the new one */
     caja_property_browser_update_contents (property_browser);
 
-    gtk_widget_hide (GTK_WIDGET (dialog));
+    gtk_widget_set_visible (GTK_WIDGET (dialog), FALSE);
 }
 
 /* here's where we initiate adding a new pattern by putting up a file selector */
@@ -1380,7 +1378,7 @@ add_new_pattern (CajaPropertyBrowser *property_browser)
                           G_CALLBACK (add_pattern_to_browser),
                           property_browser);
 
-        gtk_widget_show (GTK_WIDGET (dialog));
+        gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 
         if (property_browser->details->patterns_dialog)
             eel_add_weak_pointer (&property_browser->details->patterns_dialog);
@@ -1510,7 +1508,7 @@ show_color_selection_window (GtkWidget *widget, gpointer data)
     g_signal_connect_object (property_browser->details->colors_dialog, "response",
                              G_CALLBACK (add_color_to_browser), property_browser, 0);
     gtk_window_set_position (GTK_WINDOW (property_browser->details->colors_dialog), GTK_WIN_POS_MOUSE);
-    gtk_widget_show (GTK_WIDGET(property_browser->details->colors_dialog));
+    gtk_widget_set_visible (GTK_WIDGET(property_browser->details->colors_dialog), TRUE);
 }
 
 /* here's the routine to add a new color, by putting up a color selector */
@@ -1540,10 +1538,10 @@ add_new_color (CajaPropertyBrowser *property_browser)
                                  G_CALLBACK (show_color_selection_window), property_browser, 0);
         g_signal_connect_object (cancel_button, "clicked",
                                  G_CALLBACK (gtk_widget_destroy), color_dialog, G_CONNECT_SWAPPED);
-        gtk_widget_hide (help_button);
+        gtk_widget_set_visible (help_button, FALSE);
 
         gtk_window_set_position (GTK_WINDOW (color_dialog), GTK_WIN_POS_MOUSE);
-        gtk_widget_show (GTK_WIDGET(color_dialog));
+        gtk_widget_set_visible (GTK_WIDGET(color_dialog), TRUE);
     }
 }
 
@@ -1645,7 +1643,7 @@ add_new_emblem (CajaPropertyBrowser *property_browser)
         g_signal_connect_object (property_browser->details->emblems_dialog, "response",
                                  G_CALLBACK (emblem_dialog_clicked), property_browser, 0);
         gtk_window_set_position (GTK_WINDOW (property_browser->details->emblems_dialog), GTK_WIN_POS_MOUSE);
-        gtk_widget_show (GTK_WIDGET(property_browser->details->emblems_dialog));
+        gtk_widget_set_visible (GTK_WIDGET(property_browser->details->emblems_dialog), TRUE);
     }
 }
 
@@ -1657,7 +1655,7 @@ cancel_remove_mode (CajaPropertyBrowser *property_browser)
     {
         property_browser->details->remove_mode = FALSE;
         caja_property_browser_update_contents(property_browser);
-        gtk_widget_show (property_browser->details->help_label);
+        gtk_widget_set_visible (property_browser->details->help_label, TRUE);
     }
 }
 
@@ -1694,7 +1692,7 @@ static void
 done_button_callback (GtkWidget *widget, GtkWidget *property_browser)
 {
     cancel_remove_mode (CAJA_PROPERTY_BROWSER (property_browser));
-    gtk_widget_hide (property_browser);
+    gtk_widget_set_visible (property_browser, FALSE);
 }
 
 /* handle the "help" button */
@@ -1704,7 +1702,7 @@ help_button_callback (GtkWidget *widget, GtkWidget *property_browser)
     GError *error = NULL;
 
     gtk_show_uri_on_window (GTK_WINDOW (property_browser),
-                            "help:mate-user-guide/goscaja-50",
+                            "help:nexaris-user-guide/goscaja-50",
                             gtk_get_current_event_time (), &error);
 
     if (error)
@@ -1722,7 +1720,7 @@ help_button_callback (GtkWidget *widget, GtkWidget *property_browser)
                           "response", G_CALLBACK (gtk_widget_destroy),
                           NULL);
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
         g_error_free (error);
     }
 }
@@ -1737,7 +1735,7 @@ remove_button_callback(GtkWidget *widget, CajaPropertyBrowser *property_browser)
     }
 
     property_browser->details->remove_mode = TRUE;
-    gtk_widget_hide (property_browser->details->help_label);
+    gtk_widget_set_visible (property_browser->details->help_label, FALSE);
     caja_property_browser_update_contents(property_browser);
 }
 
@@ -1768,7 +1766,7 @@ element_clicked_callback (GtkWidget *image_table,
         caja_property_browser_remove_element (property_browser, EEL_LABELED_IMAGE (child));
         property_browser->details->remove_mode = FALSE;
         caja_property_browser_update_contents (property_browser);
-        gtk_widget_show (property_browser->details->help_label);
+        gtk_widget_set_visible (property_browser->details->help_label, TRUE);
         return;
     }
 
@@ -1778,7 +1776,7 @@ element_clicked_callback (GtkWidget *image_table,
     /* treat the reset property in the colors section specially */
     if (g_strcmp0 (element_name, RESET_IMAGE_NAME) == 0)
     {
-        mime_type = "x-special/mate-reset-background";
+        mime_type = "x-special/nexaris-reset-background";
     }
 
     caja_property_browser_set_dragged_file(property_browser, element_name);
@@ -1789,7 +1787,7 @@ element_clicked_callback (GtkWidget *image_table,
     property_browser->details->keep_around = (event->state & GDK_SHIFT_MASK) == 0;
     if (! property_browser->details->keep_around)
     {
-        gtk_widget_hide (GTK_WIDGET (property_browser));
+        gtk_widget_set_visible (GTK_WIDGET (property_browser), FALSE);
     }
 }
 
@@ -1893,7 +1891,7 @@ make_properties_from_directories (CajaPropertyBrowser *property_browser)
                                                   keyword);
 
             gtk_container_add (GTK_CONTAINER (image_table), property_image);
-            gtk_widget_show (property_image);
+            gtk_widget_set_visible (property_image, TRUE);
 
             g_free (object_name);
             g_free (object_label);
@@ -1927,7 +1925,7 @@ make_properties_from_directories (CajaPropertyBrowser *property_browser)
             property_image = labeled_image_new (object_label, object_pixbuf, object_name, PANGO_SCALE_LARGE);
 
             gtk_container_add (GTK_CONTAINER (image_table), property_image);
-            gtk_widget_show (property_image);
+            gtk_widget_set_visible (property_image, TRUE);
 
             /* Keep track of ERASE objects to place them prominently later */
             if (property_browser->details->category_type == CAJA_PROPERTY_PATTERN
@@ -1937,7 +1935,7 @@ make_properties_from_directories (CajaPropertyBrowser *property_browser)
                 reset_object = property_image;
             }
 
-            gtk_widget_show (property_image);
+            gtk_widget_set_visible (property_image, TRUE);
 
             g_free (object_name);
             g_free (object_label);
@@ -1968,7 +1966,7 @@ make_properties_from_directories (CajaPropertyBrowser *property_browser)
                                       blank,
                                       num_images - 1);
 
-        gtk_widget_show (blank);
+        gtk_widget_set_visible (blank, TRUE);
 
         object_pixbuf = NULL;
 
@@ -1982,7 +1980,7 @@ make_properties_from_directories (CajaPropertyBrowser *property_browser)
         eel_labeled_image_set_fixed_image_height (EEL_LABELED_IMAGE (property_image), MAX_EMBLEM_HEIGHT);
 
         gtk_container_add (GTK_CONTAINER (image_table), property_image);
-        gtk_widget_show (property_image);
+        gtk_widget_set_visible (property_image, TRUE);
 
         eel_wrap_table_reorder_child (EEL_WRAP_TABLE (image_table),
                                       property_image, -1);
@@ -2030,7 +2028,7 @@ add_reset_property (CajaPropertyBrowser *property_browser)
     eel_wrap_table_reorder_child (EEL_WRAP_TABLE (property_browser->details->content_table),
                                   reset_image,
                                   0);
-    gtk_widget_show (reset_image);
+    gtk_widget_set_visible (reset_image, TRUE);
 
     if (reset_pixbuf != NULL)
     {
@@ -2103,7 +2101,7 @@ make_properties_from_xml_node (CajaPropertyBrowser *property_browser,
                                               PANGO_SCALE_LARGE);
 
             gtk_container_add (GTK_CONTAINER (property_browser->details->content_table), new_property);
-            gtk_widget_show (new_property);
+            gtk_widget_set_visible (new_property, TRUE);
 
             g_object_unref (pixbuf);
             xmlFree (color);
@@ -2186,7 +2184,7 @@ make_category_link (CajaPropertyBrowser *property_browser,
     g_return_if_fail (CAJA_IS_PROPERTY_BROWSER (property_browser));
 
     button = property_browser_category_button_new (display_name, image);
-    gtk_widget_show (button);
+    gtk_widget_set_visible (button, TRUE);
 
     if (*group)
     {
@@ -2246,10 +2244,10 @@ caja_property_browser_update_contents (CajaPropertyBrowser *property_browser)
     gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (property_browser->details->content_frame),
                                          GTK_SHADOW_IN);
     viewport = gtk_viewport_new (NULL, NULL);
-    gtk_widget_show(viewport);
+    gtk_widget_set_visible (viewport, TRUE);
     gtk_viewport_set_shadow_type(GTK_VIEWPORT(viewport), GTK_SHADOW_IN);
     gtk_container_add (GTK_CONTAINER (property_browser->details->content_container), property_browser->details->content_frame);
-    gtk_widget_show (property_browser->details->content_frame);
+    gtk_widget_set_visible (property_browser->details->content_frame, TRUE);
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (property_browser->details->content_frame),
                                     GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_overlay_scrolling (GTK_SCROLLED_WINDOW (property_browser->details->content_frame),
@@ -2267,7 +2265,7 @@ caja_property_browser_update_contents (CajaPropertyBrowser *property_browser)
 
     gtk_container_add(GTK_CONTAINER(viewport), property_browser->details->content_table);
     gtk_container_add (GTK_CONTAINER (property_browser->details->content_frame), viewport);
-    gtk_widget_show (GTK_WIDGET (property_browser->details->content_table));
+    gtk_widget_set_visible (GTK_WIDGET (property_browser->details->content_table), TRUE);
 
     /* iterate through the xml file to generate the widgets */
     got_categories = property_browser->details->category_position >= 0;
@@ -2339,8 +2337,8 @@ caja_property_browser_update_contents (CajaPropertyBrowser *property_browser)
     if (property_browser->details->category == NULL)
     {
         gtk_label_set_text (GTK_LABEL (property_browser->details->title_label), _("Select a Category:"));
-        gtk_widget_hide(property_browser->details->add_button);
-        gtk_widget_hide(property_browser->details->remove_button);
+        gtk_widget_set_visible (property_browser->details->add_button, FALSE);
+        gtk_widget_set_visible (property_browser->details->remove_button, FALSE);
 
     }
     else
@@ -2384,7 +2382,7 @@ caja_property_browser_update_contents (CajaPropertyBrowser *property_browser)
             gtk_button_set_label (GTK_BUTTON (property_browser->details->add_button), text);
 
         }
-        gtk_widget_show (property_browser->details->add_button);
+        gtk_widget_set_visible (property_browser->details->add_button, TRUE);
 
         if (property_browser->details->remove_mode)
         {
@@ -2453,9 +2451,9 @@ caja_property_browser_update_contents (CajaPropertyBrowser *property_browser)
 
         if (property_browser->details->remove_mode
                 || !property_browser->details->has_local)
-            gtk_widget_hide(property_browser->details->remove_button);
+            gtk_widget_set_visible (property_browser->details->remove_button, FALSE);
         else
-            gtk_widget_show(property_browser->details->remove_button);
+            gtk_widget_set_visible (property_browser->details->remove_button, TRUE);
         if (text != NULL)
         {
             gtk_button_set_label (GTK_BUTTON (property_browser->details->remove_button), text);

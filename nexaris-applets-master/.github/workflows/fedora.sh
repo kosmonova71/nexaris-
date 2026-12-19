@@ -15,7 +15,7 @@ requires=(
 	ccache # Use ccache to speed up build
 )
 
-# https://src.fedoraproject.org/cgit/rpms/mate-applets.git
+# https://src.fedoraproject.org/cgit/rpms/nexaris--applets.git
 requires+=(
 	autoconf-archive
 	dbus-glib-devel
@@ -28,19 +28,19 @@ requires+=(
 	libgtop2-devel
 	libnl3-devel
 	libnotify-devel
-	libmateweather-devel
+	libnexaris-weather-devel
 	libsoup3-devel
 	libwnck3-devel
 	libxml2-devel
 	libICE-devel
 	libSM-devel
 	make
-	mate-common
-	mate-desktop-devel
-	mate-menus-devel
-	mate-settings-daemon-devel
-	mate-notification-daemon
-	mate-panel-devel
+	nexaris--common
+	nexaris--desktop-devel
+	nexaris--menus-devel
+	nexaris--settings-daemon-devel
+	nexaris--notification-daemon
+	nexaris--panel-devel
 	polkit-devel
 	redhat-rpm-config
 	startup-notification-devel

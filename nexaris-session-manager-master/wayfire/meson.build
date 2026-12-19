@@ -14,7 +14,7 @@ startmewayland_conf.set('pkgdatadir', pkgdatadir)
 
 configure_file(
     input: 'startmatewayland.in',
-    output: 'startmatewayland',
+    output: 'startnexariswayland',
     configuration: startmewayland_conf,
     install: true,
     install_dir: bindir,
@@ -22,8 +22,8 @@ configure_file(
 
 # Wayland session desktop file
 configure_file(
-    input: 'mate-wayland.desktop.in',
-    output: 'mate-wayland.desktop',
+    input: 'nexaris-wayland.desktop.in',
+    output: 'nexaris-wayland.desktop',
     configuration: configuration_data(),
     install: true,
     install_dir: join_paths(datadir, 'wayland-sessions'),

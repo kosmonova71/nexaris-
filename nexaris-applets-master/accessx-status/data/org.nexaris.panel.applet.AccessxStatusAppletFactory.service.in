@@ -1,3 +1,3 @@
 [D-BUS Service]
-Name=org.mate.panel.applet.AccessxStatusAppletFactory
+Name=org.nexaris.panel.applet.AccessxStatusAppletFactory
 Exec=@APPLET_LOCATION@

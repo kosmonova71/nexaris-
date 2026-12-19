@@ -1,0 +1,7 @@
+{
+  "uuid": "nexaris-gdm-theme@nexaris",
+  "name": "Nexaris GDM Greeter Styling",
+  "description": "Applies Nexaris-style controls to the GNOME Shell login screen.",
+  "shell-version": ["51"],
+  "version": 1
+}

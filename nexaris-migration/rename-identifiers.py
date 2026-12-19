@@ -4,7 +4,7 @@ Nexaris DE Migration Toolkit - Rename Identifiers
 Phase 2-5: Project identity and runtime namespace renaming
 
 This script reads the rename-map.yml and performs systematic replacement
-of MATE identifiers with Nexaris equivalents across source files.
+of nexaris  identifiers with Nexaris equivalents across source files.
 """
 
 import yaml
@@ -19,22 +19,22 @@ def load_rename_map(map_file):
         return yaml.safe_load(f)
 
 def classify_reference(line):
-    """Classify a MATE reference line into categories."""
+    """Classify a nexaris  reference line into categories."""
     line_lower = line.lower()
     
-    if 'org.mate' in line_lower:
+    if 'org.nexaris ' in line_lower:
         return 'NAMESPACE'
-    elif 'libmate' in line_lower:
+    elif 'libnexaris ' in line_lower:
         return 'LIBRARY'
     elif 'marco' in line_lower:
         return 'WINDOWMGR'
-    elif re.search(r'mate-([a-z]|$)', line_lower):
+    elif re.search(r'nexaris -([a-z]|$)', line_lower):
         return 'BRANDING'
     else:
         return 'OTHER'
 
 def rename_in_file(filepath, rename_map, category):
-    """Rename MATE references in a single file."""
+    """Rename nexaris  references in a single file."""
     try:
         with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
             content = f.read()
@@ -51,20 +51,20 @@ def rename_in_file(filepath, rename_map, category):
         
         # Apply renames based on category
         if category == 'NAMESPACE':
-            # org.mate -> org.nexaris
-            new_line = re.sub(r'org\.mate', 'org.nexaris', new_line)
+            # org.nexaris  -> org.nexaris
+            new_line = re.sub(r'org\.nexaris ', 'org.nexaris', new_line)
         elif category == 'LIBRARY':
-            # libmate -> nexaris (or keep libwnck-gtk4 as-is if GTK4)
-            new_line = re.sub(r'\blibmate\b', 'nexaris', new_line)
+            # libnexaris  -> nexaris (or keep libwnck-gtk4 as-is if GTK4)
+            new_line = re.sub(r'\blibnexaris \b', 'nexaris', new_line)
         elif category == 'WINDOWMGR':
             # marco -> Wayfire (comment out or replace)
             new_line = re.sub(r'\bmarco\b', 'Wayfire', new_line)
         elif category == 'BRANDING':
-            # mate- prefix -> nexaris-
-            new_line = re.sub(r'mate-', 'nexaris-', new_line)
+            # nexaris - prefix -> nexaris-
+            new_line = re.sub(r'nexaris -', 'nexaris-', new_line)
         elif category == 'OTHER':
-            # Generic mate -> nexaris (needs context)
-            new_line = re.sub(r'\bmate\b', 'nexaris', new_line, count=0)
+            # Generic nexaris  -> nexaris (needs context)
+            new_line = re.sub(r'\bnexaris \b', 'nexaris', new_line, count=0)
         
         if new_line != original_line:
             changes_made += 1

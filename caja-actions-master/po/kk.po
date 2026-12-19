@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja-actions package.
 # Stefano Karapetsas <stefano@karapetsas.com>, 2021
 # Baurzhan Muftakhidinov <baurthefirst@gmail.com>, 2021, 2026.
@@ -94,11 +94,11 @@ msgstr "Caja әрекеттерін жасау және түзетуге арн�
 msgid ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 The MATE developers"
+"Copyright © 2021 The Nexaris developers"
 msgstr ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 The MATE developers"
+"Copyright © 2021 The Nexaris developers"
 
 #: src/core/na-about.c:99
 msgid "Caja-Actions"
@@ -109,8 +109,8 @@ msgid "translator-credits"
 msgstr "Baurzhan Muftakhidinov <baurthefirst@gmail.com>"
 
 #: src/core/na-desktop-environment.c:39
-msgid "MATE desktop"
-msgstr "MATE жұмыс үстелі"
+msgid "Nexaris desktop"
+msgstr "Nexaris жұмыс үстелі"
 
 #: src/core/na-desktop-environment.c:40
 msgid "KDE desktop"
@@ -785,8 +785,8 @@ msgid "Write error in I/O provider."
 msgstr "Е/Ш провайдеріндегі жазу қатесі."
 
 #: src/core/na-io-provider.c:1436
-msgid "Unable to delete MateConf schemas."
-msgstr "MateConf схемаларын өшіру мүмкін емес."
+msgid "Unable to delete NexarisConf schemas."
+msgstr "NexarisConf схемаларын өшіру мүмкін емес."
 
 #: src/core/na-io-provider.c:1440
 msgid "Unable to delete configuration."
@@ -1773,9 +1773,9 @@ msgstr "Caja контекст мәзірлеріне қосылатын элем
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: src/cact/cact.desktop.in:13
-msgid "caja;actions;configuration;tool;settings;MATE;filebrowser;"
+msgid "caja;actions;configuration;tool;settings;Nexaris;filebrowser;"
 msgstr ""
-"caja;actions;configuration;tool;settings;MATE;filebrowser;әрекеттер;конфигурация;сайман;баптаулар;файлшолғыш;"
+"caja;actions;configuration;tool;settings;Nexaris;filebrowser;әрекеттер;конфигурация;сайман;баптаулар;файлшолғыш;"
 
 #. Translators: The action <label> is about to be exported
 #: src/cact/cact-export-ask.c:401
@@ -3978,15 +3978,15 @@ msgid "Output the menu schemas"
 msgstr "Мәзір схемаларын шығару"
 
 #: src/utils/na-print-schemas.c:136
-msgid "Output the Caja-Actions MateConf schemas on stdout."
-msgstr "Caja-Actions MateConf схемаларын stdout шығысына шығару."
+msgid "Output the Caja-Actions NexarisConf schemas on stdout."
+msgstr "Caja-Actions NexarisConf схемаларын stdout шығысына шығару."
 
 #: src/utils/na-print-schemas.c:140
 msgid ""
-"As of version 3.1.0, MateConf as an I/O provider is deprecated.\n"
+"As of version 3.1.0, NexarisConf as an I/O provider is deprecated.\n"
 "This program is no more maintained."
 msgstr ""
-"3.1.0 нұсқасынан бастап MateConf Е/Ш провайдері ретінде ескірген.\n"
+"3.1.0 нұсқасынан бастап NexarisConf Е/Ш провайдері ретінде ескірген.\n"
 "Бұл бағдарлама бұдан былай сүйемелденбейді."
 
 #: src/utils/na-print-schemas.c:159

@@ -1,0 +1,77 @@
+/* general.css - libAdapta general GTK4 widget styles */
+
+/* Override default GTK4 background */
+.widget > .box {
+  background-color: #1e2127;
+}
+
+/* Entry widget background */
+.entry {
+  background-color: #2c323a;
+  color: #f8f8f2;
+}
+
+/* Button base style */
+.button {
+  background-color: #24282c;
+  color: #f8f8f2;
+  border-radius: 4px;
+}
+
+/* Button hover */
+.button:hover {
+  background-color: #2c323a;
+}
+
+/* Selected state */
+.selection {
+  background-color: #3e4451;
+}
+
+/* Focus indicator */
+.widget:focus {
+  border: 1px solid #f0a030;
+  border-radius: 3px;
+}
+
+/* Scale widget */
+.scale {
+  -gtk-orientation: horizontal;
+}
+
+/* Scrollbar */
+.scrollbar {
+  min-width: 18px;
+  min-height: 18px;
+}
+
+/* Paned widget */
+.paned {
+  background-color: #24282c;
+}
+
+/* Frame widget */
+.frame {
+  background-color: #1e2127;
+  border-radius: 4px;
+}
+
+/* Group box */
+.group {
+  background-color: #1e2127;
+  border: 1px solid #3e4451;
+  border-radius: 4px;
+  margin: 6px 0;
+}
+
+/* Label widget */
+.label {
+  color: #f8f8f2;
+}
+
+/* Separator */
+.separator {
+  margin: 6px 0;
+  background-color: #3e4451;
+  min-height: 1px;
+}

@@ -27,8 +27,8 @@ requires+=(
 	gtk3-devel
 	gupnp-devel
 	make
-	mate-common
-	mate-desktop-devel
+	nexaris-common
+	nexaris-desktop-devel
 	redhat-rpm-config
 )
 

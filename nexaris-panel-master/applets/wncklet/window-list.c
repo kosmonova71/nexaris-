@@ -12,9 +12,9 @@
 
 #include <string.h>
 
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
-#include <mate-panel-compat.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
+#include <nexaris-panel-compat.h>
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
@@ -32,7 +32,6 @@
 #else
 #include <gdk/gdkwayland.h>
 #endif
-#define GDK_IS_X11_DISPLAY(object)        !(G_TYPE_CHECK_INSTANCE_TYPE ((object), GDK_TYPE_WAYLAND_DISPLAY))
 #endif
 
 #ifdef WNCKLET_HAVE_WAYLAND
@@ -44,16 +43,16 @@
 #include "wayland-backend.h"
 #endif /* WNCKLET_HAVE_WAYLAND */
 
-#define MATE_DESKTOP_USE_UNSTABLE_API
-#include <libmate-desktop/mate-desktop-utils.h>
+#define Nexaris_DESKTOP_USE_UNSTABLE_API
+#include <libnexaris-desktop/nexaris-desktop-utils.h>
 
 #include "wncklet.h"
 #include "window-list.h"
 
-#define WINDOW_LIST_ICON "mate-panel-window-list"
-#define WINDOW_LIST_SCHEMA "org.mate.panel.applet.window-list"
+#define WINDOW_LIST_ICON "nexaris-panel-window-list"
+#define WINDOW_LIST_SCHEMA "org.nexaris.panel.applet.window-list"
 
-#define WINDOW_LIST_PREVIEW_SCHEMA "org.mate.panel.applet.window-list-previews"
+#define WINDOW_LIST_PREVIEW_SCHEMA "org.nexaris.panel.applet.window-list-previews"
 
 typedef enum {
   TASKLIST_NEVER_GROUP,
@@ -244,21 +243,21 @@ static const int* tasklist_get_size_hint_list(TasklistData* tasklist, int* n_ele
 
 static void display_properties_help(GtkWidget* widget, TasklistData* tasklist)
 {
-	wncklet_display_help(widget, "mate-user-guide", "windowlist-prefs", WINDOW_LIST_ICON);
+	wncklet_display_help(widget, "nexaris-user-guide", "windowlist-prefs", WINDOW_LIST_ICON);
 }
 
-static void applet_change_orient(MatePanelApplet* applet, MatePanelAppletOrient orient, TasklistData* tasklist)
+static void applet_change_orient(NexarisPanelApplet* applet, NexarisPanelAppletOrient orient, TasklistData* tasklist)
 {
 	GtkOrientation new_orient;
 
 	switch (orient)
 	{
-		case MATE_PANEL_APPLET_ORIENT_LEFT:
-		case MATE_PANEL_APPLET_ORIENT_RIGHT:
+		case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+		case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
 			new_orient = GTK_ORIENTATION_VERTICAL;
 			break;
-		case MATE_PANEL_APPLET_ORIENT_UP:
-		case MATE_PANEL_APPLET_ORIENT_DOWN:
+		case Nexaris_PANEL_APPLET_ORIENT_UP:
+		case Nexaris_PANEL_APPLET_ORIENT_DOWN:
 		default:
 			new_orient = GTK_ORIENTATION_HORIZONTAL;
 			break;
@@ -273,7 +272,7 @@ static void applet_change_orient(MatePanelApplet* applet, MatePanelAppletOrient 
 	tasklist_update(tasklist);
 }
 
-static void applet_change_background(MatePanelApplet* applet, MatePanelAppletBackgroundType type, GdkRGBA* color, cairo_pattern_t* pattern, TasklistData* tasklist)
+static void applet_change_background(NexarisPanelApplet* applet, NexarisPanelAppletBackgroundType type, GdkRGBA* color, cairo_pattern_t* pattern, TasklistData* tasklist)
 {
 	switch (type)
 	{
@@ -474,7 +473,7 @@ preview_window_reposition (WnckTasklist    *tl,
 
 	GdkMonitor *monitor;
 	GdkRectangle monitor_geom;
-	MatePanelAppletOrient orient;
+	NexarisPanelAppletOrient orient;
 	gdouble x_pos, y_pos;
 	int x_offset, y_offset;
 
@@ -535,21 +534,21 @@ preview_window_reposition (WnckTasklist    *tl,
 	}
 
 	/* Get panel orientation */
-	orient = mate_panel_applet_get_orient (MATE_PANEL_APPLET (tasklist->applet));
+	orient = nexaris_panel_applet_get_orient (Nexaris_PANEL_APPLET (tasklist->applet));
 
 	/* Add padding to clear the panel */
 	switch (orient)
 	{
-		case MATE_PANEL_APPLET_ORIENT_LEFT:
+		case Nexaris_PANEL_APPLET_ORIENT_LEFT:
 			x_pos = monitor_geom.width + monitor_geom.x - width - tasklist->size - PREVIEW_PADDING;
 			break;
-		case MATE_PANEL_APPLET_ORIENT_RIGHT:
+		case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
 			x_pos = monitor_geom.x + tasklist->size + PREVIEW_PADDING;
 			break;
-		case MATE_PANEL_APPLET_ORIENT_UP:
+		case Nexaris_PANEL_APPLET_ORIENT_UP:
 			y_pos = monitor_geom.height + monitor_geom.y - height - tasklist->size - PREVIEW_PADDING;
 			break;
-		case MATE_PANEL_APPLET_ORIENT_DOWN:
+		case Nexaris_PANEL_APPLET_ORIENT_DOWN:
 		default:
 			y_pos = monitor_geom.y + tasklist->size + PREVIEW_PADDING;
 			break;
@@ -592,13 +591,13 @@ preview_window_reposition (WnckTasklist    *tl,
 	}
 
 	/* Center preview at the midpoint of the tasklist button */
-	if (orient == MATE_PANEL_APPLET_ORIENT_LEFT || orient == MATE_PANEL_APPLET_ORIENT_RIGHT)
+	if (orient == Nexaris_PANEL_APPLET_ORIENT_LEFT || orient == Nexaris_PANEL_APPLET_ORIENT_RIGHT)
 	{
 		/* Vertical panel */
 		y_pos = y_offset + find_offset (alloc_y_list, y_pos - y_offset) + ((int) graphene_rect_get_height (&last_alloc) - height) / 2;
 		y_pos = y_pos < PREVIEW_PADDING ? PREVIEW_PADDING : y_pos;
 	}
-	else if (orient == MATE_PANEL_APPLET_ORIENT_UP || orient == MATE_PANEL_APPLET_ORIENT_DOWN)
+	else if (orient == Nexaris_PANEL_APPLET_ORIENT_UP || orient == Nexaris_PANEL_APPLET_ORIENT_DOWN)
 	{
 		/* Horizontal panel */
 		x_pos = x_offset + find_offset (alloc_x_list, x_pos - x_offset) + ((int) graphene_rect_get_width (&last_alloc) - width) / 2;
@@ -708,7 +707,7 @@ static gboolean applet_leave_notify_event (WnckTasklist *tl, GList *wnck_windows
 }
 #endif /* HAVE_X11 */
 
-static void applet_change_pixel_size(MatePanelApplet* applet, gint size, TasklistData* tasklist)
+static void applet_change_pixel_size(NexarisPanelApplet* applet, gint size, TasklistData* tasklist)
 {
 	if (tasklist->size == size)
 		return;
@@ -721,7 +720,7 @@ static void applet_change_pixel_size(MatePanelApplet* applet, gint size, Tasklis
 /* TODO: this is sad, should be used a function to retrieve  applications from
  *  .desktop or some like that. */
 static const char* system_monitors[] = {
-	"mate-system-monitor",
+	"nexaris-system-monitor",
 	"gnome-system-monitor",
 };
 
@@ -865,14 +864,14 @@ static void middle_click_close_changed (GSettings* settings, gchar* key, Tasklis
 
 static void setup_gsettings(TasklistData* tasklist)
 {
-	tasklist->settings = mate_panel_applet_settings_new (MATE_PANEL_APPLET (tasklist->applet), WINDOW_LIST_SCHEMA);
+	tasklist->settings = nexaris_panel_applet_settings_new (Nexaris_PANEL_APPLET (tasklist->applet), WINDOW_LIST_SCHEMA);
 
 	g_signal_connect (tasklist->settings,
 					  "changed::display-all-workspaces",
 					  G_CALLBACK (display_all_workspaces_changed),
 					  tasklist);
 
-	tasklist->preview_settings = mate_panel_applet_settings_new (MATE_PANEL_APPLET (tasklist->applet), WINDOW_LIST_PREVIEW_SCHEMA);
+	tasklist->preview_settings = nexaris_panel_applet_settings_new (Nexaris_PANEL_APPLET (tasklist->applet), WINDOW_LIST_PREVIEW_SCHEMA);
 
 	g_signal_connect (tasklist->preview_settings,
 					  "changed::show-window-thumbnails",
@@ -930,7 +929,7 @@ static void update_size_hints(TasklistData *tasklist)
 
 	if (tasklist->needs_hints)
 #endif
-		mate_panel_applet_set_size_hints(MATE_PANEL_APPLET(tasklist->applet), size_hints, len, 0);
+		nexaris_panel_applet_set_size_hints(Nexaris_PANEL_APPLET(tasklist->applet), size_hints, len, 0);
 }
 
 /* GTK4 has no "size-allocate" signal; poll the applet allocation each
@@ -952,7 +951,7 @@ static gboolean applet_size_allocate_tick(GtkWidget *widget, GdkFrameClock *cloc
 	return G_SOURCE_CONTINUE;
 }
 
-gboolean window_list_applet_fill(MatePanelApplet* applet)
+gboolean window_list_applet_fill(NexarisPanelApplet* applet)
 {
 	TasklistData* tasklist;
 	GSimpleActionGroup *actions;
@@ -966,7 +965,7 @@ gboolean window_list_applet_fill(MatePanelApplet* applet)
 
 	provider = gtk_css_provider_new ();
 	gtk_css_provider_load_from_string (provider,
-										".mate-panel-menu-bar button,\n"
+										".nexaris-panel-menu-bar button,\n"
 										" #tasklist-button {\n"
 										" padding: 0px;\n"
 										" margin: 0px;\n }\n"
@@ -977,7 +976,7 @@ gboolean window_list_applet_fill(MatePanelApplet* applet)
 						     GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 	g_object_unref (provider);
 
-	mate_panel_applet_set_flags(MATE_PANEL_APPLET(tasklist->applet), MATE_PANEL_APPLET_EXPAND_MAJOR | MATE_PANEL_APPLET_EXPAND_MINOR | MATE_PANEL_APPLET_HAS_HANDLE);
+	nexaris_panel_applet_set_flags(Nexaris_PANEL_APPLET(tasklist->applet), Nexaris_PANEL_APPLET_EXPAND_MAJOR | Nexaris_PANEL_APPLET_EXPAND_MINOR | Nexaris_PANEL_APPLET_HAS_HANDLE);
 
 	setup_gsettings(tasklist);
 
@@ -995,20 +994,20 @@ gboolean window_list_applet_fill(MatePanelApplet* applet)
 
 	tasklist->middle_click_close = g_settings_get_boolean (tasklist->settings, "middle-click-close");
 
-	tasklist->size = mate_panel_applet_get_size(applet);
+	tasklist->size = nexaris_panel_applet_get_size(applet);
 
 #if !defined(WNCKLET_INPROCESS) && TRUE
 	tasklist->needs_hints = FALSE;
 #endif
 
-	switch (mate_panel_applet_get_orient(applet))
+	switch (nexaris_panel_applet_get_orient(applet))
 	{
-		case MATE_PANEL_APPLET_ORIENT_LEFT:
-		case MATE_PANEL_APPLET_ORIENT_RIGHT:
+		case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+		case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
 			tasklist->orientation = GTK_ORIENTATION_VERTICAL;
 			break;
-		case MATE_PANEL_APPLET_ORIENT_UP:
-		case MATE_PANEL_APPLET_ORIENT_DOWN:
+		case Nexaris_PANEL_APPLET_ORIENT_UP:
+		case Nexaris_PANEL_APPLET_ORIENT_DOWN:
 		default:
 			tasklist->orientation = GTK_ORIENTATION_HORIZONTAL;
 			break;
@@ -1070,7 +1069,7 @@ gboolean window_list_applet_fill(MatePanelApplet* applet)
 	actions = g_simple_action_group_new ();
 
 	/* disable the item of system monitor, if not exists.
-	 * example, mate-system-monitor, o gnome-system-monitor */
+	 * example, nexaris-system-monitor, o gnome-system-monitor */
 	{
 		char* programpath;
 		gsize i;
@@ -1097,7 +1096,7 @@ gboolean window_list_applet_fill(MatePanelApplet* applet)
 		}
 	}
 
-	if (!mate_panel_applet_get_locked_down(MATE_PANEL_APPLET(tasklist->applet)))
+	if (!nexaris_panel_applet_get_locked_down(Nexaris_PANEL_APPLET(tasklist->applet)))
 	{
 		action = g_simple_action_new ("preferences", NULL);
 		g_signal_connect (action, "activate",
@@ -1123,12 +1122,12 @@ gboolean window_list_applet_fill(MatePanelApplet* applet)
 	menu = g_menu_new ();
 	if (g_action_group_has_action (G_ACTION_GROUP (actions), "system-monitor"))
 		g_menu_append (menu, _("_System Monitor"), "tasklist.system-monitor");
-	if (!mate_panel_applet_get_locked_down(MATE_PANEL_APPLET(tasklist->applet)))
+	if (!nexaris_panel_applet_get_locked_down(Nexaris_PANEL_APPLET(tasklist->applet)))
 		g_menu_append (menu, _("_Preferences"), "tasklist.preferences");
 	g_menu_append (menu, _("_Help"), "tasklist.help");
 	g_menu_append (menu, _("_About"), "tasklist.about");
 
-	mate_panel_applet_setup_menu (MATE_PANEL_APPLET (tasklist->applet), G_MENU_MODEL (menu));
+	nexaris_panel_applet_setup_menu (Nexaris_PANEL_APPLET (tasklist->applet), G_MENU_MODEL (menu));
 	g_object_unref (menu);
 	g_object_unref (actions);
 
@@ -1151,7 +1150,7 @@ static void call_system_monitor(GSimpleAction* action, GVariant* param, Tasklist
 		{
 			g_free(programpath);
 
-			mate_gdk_spawn_command_line_on_screen(gtk_widget_get_display(tasklist->applet),
+			nexaris_gdk_spawn_command_line_on_screen(gtk_widget_get_display(tasklist->applet),
 				      system_monitors[i],
 				      NULL);
 			return;
@@ -1161,7 +1160,7 @@ static void call_system_monitor(GSimpleAction* action, GVariant* param, Tasklist
 
 static void display_help_dialog(GSimpleAction* action, GVariant* param, TasklistData* tasklist)
 {
-	wncklet_display_help(tasklist->applet, "mate-user-guide", "windowlist", WINDOW_LIST_ICON);
+	wncklet_display_help(tasklist->applet, "nexaris-user-guide", "windowlist", WINDOW_LIST_ICON);
 }
 
 static void display_about_dialog(GSimpleAction* action, GVariant* param, TasklistData* tasklist)
@@ -1186,7 +1185,7 @@ static void display_about_dialog(GSimpleAction* action, GVariant* param, Tasklis
 		"comments", _("The Window List shows a list of all windows in a set of buttons and lets you browse them."),
 		"copyright", _("Copyright \xc2\xa9 2002 Red Hat, Inc.\n"
 		               "Copyright \xc2\xa9 2011 Perberos\n"
-		               "Copyright \xc2\xa9 2012-2021 MATE developers"),
+		               "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
 		"documenters", documenters,
 		"icon-name", WINDOW_LIST_ICON,
 		"logo-icon-name", WINDOW_LIST_ICON,
@@ -1259,8 +1258,7 @@ static void setup_sensitivity(TasklistData* tasklist, GtkBuilder* builder, const
 static void setup_dialog_wayland(TasklistData* tasklist)
 {
 	/* the info label is not present in the current ui file; only show it
-	 * when the builder actually created it (avoids a gtk_widget_show
-	 * critical on NULL) */
+	 * when the builder actually created it (avoids a crash). */
 	if (tasklist->wayland_info_label != NULL)
 		gtk_widget_set_visible (tasklist->wayland_info_label, TRUE);
 

@@ -10,7 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2022-10-29 15:25+0200\n"
 "PO-Revision-Date: 2018-12-25 11:04+0000\n"
 "Last-Translator: Wolfgang Ulbrich <raveit65.sun@gmail.com>, 2023\n"
-"Language-Team: Lithuanian (https://app.transifex.com/mate/teams/13566/lt/)\n"
+"Language-Team: Lithuanian (https://app.transifex.com/nexaris/teams/13566/lt/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -40,8 +40,8 @@ msgstr "Asmeninių failų talpinimo vadovas"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:11
-msgid "<year>2015-2020</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2020</year> <holder>MATE dokumentacijos projektas</holder>"
+msgid "<year>2015-2020</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2020</year> <holder>Nexaris dokumentacijos projektas</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:15
@@ -65,8 +65,8 @@ msgstr "<revnumber>1.0</revnumber> <date>2009</date> <_:revdescription-1/>"
 
 #. (itstool) path: articleinfo/releaseinfo
 #: C/index.docbook:39
-msgid "This manual describes version 2.26 of mate-user-share."
-msgstr "Šis vadovas aprašo mate-user-share versiją 2.26."
+msgid "This manual describes version 2.26 of nexaris-user-share."
+msgstr "Šis vadovas aprašo nexaris-user-share versiją 2.26."
 
 #. (itstool) path: legalnotice/title
 #: C/index.docbook:41
@@ -76,28 +76,28 @@ msgstr "Atsiliepimai"
 #. (itstool) path: legalnotice/para
 #: C/index.docbook:42
 msgid ""
-"To report a bug or make a suggestion regarding the mate-user-share "
+"To report a bug or make a suggestion regarding the nexaris-user-share "
 "application or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
-"Pranešimui apie programos klaidą arba pasiūlymams dėl mate-user-share "
-"programos ar šio žinyno, sekite nuorodas <ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">MATE atsako puslapyje</ulink>."
+"Pranešimui apie programos klaidą arba pasiūlymams dėl nexaris-user-share "
+"programos ar šio žinyno, sekite nuorodas <ulink url=\"help:nexaris-user-"
+"guide/feedback\" type=\"help\">Nexaris atsako puslapyje</ulink>."
 
 #. (itstool) path: abstract/para
 #: C/index.docbook:45
 msgid ""
-"mate-user-share is a session service that enables easy sharing of files "
+"nexaris-user-share is a session service that enables easy sharing of files "
 "between several computers."
 msgstr ""
-"mate-user-share yra sesijų tarnyba, leidžianti lengvai dalintis failais tarp"
+"nexaris-user-share yra sesijų tarnyba, leidžianti lengvai dalintis failais tarp"
 " keleto kompiuterių."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:49
-msgid "<primary>mate-user-share</primary>"
-msgstr "<primary>mate-user-share</primary>"
+msgid "<primary>nexaris-user-share</primary>"
+msgstr "<primary>nexaris-user-share</primary>"
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:50
@@ -117,7 +117,7 @@ msgstr "Įžanga"
 #. (itstool) path: sect1/para
 #: C/index.docbook:55
 msgid ""
-"mate-user-share is a session service that exports the contents of the "
+"nexaris-user-share is a session service that exports the contents of the "
 "<filename>Public</filename> folder in your home directory, so that they can "
 "easily be accessed from other computers on the same local network. On the "
 "other computers, the shared folder will appear with a name like "
@@ -125,7 +125,7 @@ msgid ""
 "<application>caja</application> Network window, where "
 "<replaceable>user</replaceable> will be replaced by your user name."
 msgstr ""
-"mate-user-share yra sesijų tarnyba, kuri eksportuoja jūsų namų katalogo "
+"nexaris-user-share yra sesijų tarnyba, kuri eksportuoja jūsų namų katalogo "
 "aplanko <filename>Vieša</filename> turinį, todėl jis gali būti lengvai "
 "pasiekiamas iš kitų to paties tinklo kompiuterių. Kituose kompiuteriuose "
 "<application>caja</application> Tinklo lange viešas aplankas bus rodomas "
@@ -136,21 +136,21 @@ msgstr ""
 #. (itstool) path: sect1/para
 #: C/index.docbook:58
 msgid ""
-"mate-user-share uses a WebDAV server to share the "
+"nexaris-user-share uses a WebDAV server to share the "
 "<filename>Public</filename> folder, and advertises the share on the local "
 "network using mDNS."
 msgstr ""
-"mate-user-share naudoja WebDAV serverį <filename>Vieša</filename> aplanko "
+"nexaris-user-share naudoja WebDAV serverį <filename>Vieša</filename> aplanko "
 "bendrinimui ir skleidžia jo turinį vietiniame tinkle naudojant mDNS."
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:61
 msgid ""
-"Additionally, mate-user-share can make the shared files available via "
+"Additionally, nexaris-user-share can make the shared files available via "
 "ObexFTP over Bluetooth, and receive files that are sent to your computer via"
 " Bluetooth via ObexPush."
 msgstr ""
-"Taip pat mate-user-share gali bendrinti failus per „Bluetooth“ ObexFTP ir "
+"Taip pat nexaris-user-share gali bendrinti failus per „Bluetooth“ ObexFTP ir "
 "priimti per „Bluetooth“ į jūsų kompiuterį ObexPush siunčiamus failus."
 
 #. (itstool) path: sect1/title
@@ -160,19 +160,19 @@ msgstr "Darbo pradžia"
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:70
-msgid "Starting mate-user-share"
-msgstr "Paleidžiama mate-user-share"
+msgid "Starting nexaris-user-share"
+msgstr "Paleidžiama nexaris-user-share"
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:72
 msgid ""
-"The mate-user-share service is normally started by <application>mate-"
+"The nexaris-user-share service is normally started by <application>nexaris-"
 "session</application> when you log in. You can change this by opening "
 "<menuchoice><guimenu>Preferences</guimenu><guimenu>Startup "
 "Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, "
 "and modifying the 'User Sharing' entry in the list of startup programs."
 msgstr ""
-"mate-user-share tarnyba paprastai paleidžia <application>mate-"
+"nexaris-user-share tarnyba paprastai paleidžia <application>nexaris-"
 "session</application> jums prisijungus. Tą galite pakeisti atverdami "
 "<menuchoice><guimenu>Nustatymai</guimenu><guimenu>Paleidžiamos "
 "programos</guimenu></menuchoice> <guimenu>Sistemos</guimenu> meniu ir "
@@ -487,12 +487,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Šis žinynas yra MATE žinynų rinkinio, platinamo GFDL sąlygomis, dalis. Jeigu"
+"Šis žinynas yra Nexaris žinynų rinkinio, platinamo GFDL sąlygomis, dalis. Jeigu"
 " norite dalintis šiuo žinynu atskirai nuo šio rinkinio, galite tą daryti "
 "pridėdami šios licencijos kopiją, kaip nurodyta 6 šios licencijos dalyje."
 
@@ -500,13 +500,13 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Nemažai įmonių, jų produktų ir paslaugų pavadinimai laikomi prekės ženklais."
-" Kuomet šie pavadinimai pasirodo bet kur MATE dokumentacijoje, ir MATE "
+" Kuomet šie pavadinimai pasirodo bet kur Nexaris dokumentacijoje, ir Nexaris "
 "dokumentacijos projekto nariai atkreipia į juos dėmesį, šie pavadinimai "
 "radomi didžiosiomis raidėmis arba pradedami didžiąja raide."
 
@@ -531,7 +531,7 @@ msgstr ""
 " TIKRŲ TEISIŲ. VISA ŠIO DOKUMENTO  AR JO MODIFIKUOTOS VERSIJOS KOKYBĖS, "
 "TIKSLUMO IR VEIKIMO PRIKLAUSO JUMS. ESANT BET KOKIAM ŠIO DOKUMENTO AR JO "
 "MODIFIKUOTOS VERSIJOS TRŪKUMUI, JŪS (NE PIRMINIS RAŠYTOJAS, AUTORIUS AR "
-"KITAS PAGALBININKAS) PRISIIMATE REIKIAMO APTARNAVIMO, REMONTO AR TAISYMO "
+"KITAS PAGALBININKAS) PRISIINexaris REIKIAMO APTARNAVIMO, REMONTO AR TAISYMO "
 "IŠLAIDAS. ŠIS ATSAKOMYBĖS ATSISAKYMAS YRA ESMINĖ ŠIOS LICENCIJOS DALIS. "
 "TOLIAU NELEIDŽIAMAS JOKS ŠIO DOKUMENTO AR MODIFIKUOTOS VERSIJOS NAUDOJIMAS, "
 "IŠSKYRUS PAGAL ŠĮ ATSAKOMYBĖS ATSISAKYMĄ; IR"

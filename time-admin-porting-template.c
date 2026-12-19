@@ -1,6 +1,6 @@
 /* time-admin GTK4 porting template
- * From nexaris-control-center-capplet-porting-plan.md
- * Patterns: nexaris-control-center-capplet-improvements.md
+ * From Nexariscontrol-center-capplet-porting-plan.md
+ * Patterns: Nexariscontrol-center-capplet-improvements.md
  */
 
 #include <gtk/gtk.h>

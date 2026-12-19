@@ -99,7 +99,7 @@ response_callback (CajaLocationDialog *dialog,
     case GTK_RESPONSE_HELP :
         error = NULL;
         gtk_show_uri_on_window (GTK_WINDOW (dialog),
-                                "help:mate-user-guide/caja-open-location",
+                                "help:nexaris-user-guide/caja-open-location",
                                 gtk_get_current_event_time (), &error);
         if (error)
         {
@@ -166,10 +166,10 @@ caja_location_dialog_init (CajaLocationDialog *dialog)
 
     box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
     gtk_container_set_border_width (GTK_CONTAINER (box), 5);
-    gtk_widget_show (box);
+    gtk_widget_set_visible (box, TRUE);
 
     label = gtk_label_new_with_mnemonic (_("_Location:"));
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
     gtk_box_pack_start (GTK_BOX (box), label, FALSE, FALSE, 0);
 
     dialog->details->entry = caja_location_entry_new ();
@@ -179,7 +179,7 @@ caja_location_dialog_init (CajaLocationDialog *dialog)
                             G_CALLBACK (entry_activate_callback),
                             dialog);
 
-    gtk_widget_show (dialog->details->entry);
+    gtk_widget_set_visible (dialog->details->entry, TRUE);
 
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), dialog->details->entry);
 

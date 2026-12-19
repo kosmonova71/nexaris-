@@ -64,7 +64,7 @@ main (int argc, char* argv[])
 
 	window = test_window_new ("copy test", 5);
 
-	gtk_widget_show (window);
+	gtk_widget_set_visible (window, TRUE);
 
 	caja_file_operations_copy (sources,
 				       NULL /* GArray *relative_item_points */,

@@ -4,7 +4,7 @@
  * Copyright (C) 2005 John (J5) Palmieri <johnp@redhat.com>
  * Copyright (C) 2010 Red Hat, Inc.
  * Copyright (C) 2011 Perberos <perberos@gmail.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -106,7 +106,7 @@ static ThemeEngine* load_theme_engine(const char *name)
 
 	if (!engine->theme_check_init(NOTIFICATION_DAEMON_MAJOR_VERSION, NOTIFICATION_DAEMON_MINOR_VERSION, NOTIFICATION_DAEMON_MICRO_VERSION))
 	{
-		g_warning ("Theme doesn't work with this version of mate-notification-daemon");
+		g_warning ("Theme doesn't work with this version of nexaris-notification-daemon");
 		goto error;
 	}
 
@@ -245,7 +245,7 @@ void theme_show_notification(GtkWindow* nw)
 	}
 	else
 	{
-		gtk_widget_show(GTK_WIDGET(nw));
+		gtk_widget_set_visible (GTK_WIDGET(nw), TRUE);
 	}
 }
 
@@ -259,7 +259,7 @@ void theme_hide_notification(GtkWindow* nw)
 	}
 	else
 	{
-		gtk_widget_hide(GTK_WIDGET(nw));
+		gtk_widget_set_visible (GTK_WIDGET(nw), FALSE);
 	}
 }
 

@@ -17,7 +17,7 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-polkit
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris-polkit
 requires+=(
 	accountsservice
 	autoconf-archive
@@ -27,7 +27,7 @@ requires+=(
 	gobject-introspection
 	gtk3
 	make
-	mate-common
+	nexaris-common
 	polkit
 	which
 )

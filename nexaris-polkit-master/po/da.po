@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-polkit package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-polkit package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -10,12 +10,12 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-polkit 1.27.1\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org/\n"
+"Project-Id-Version: nexaris-polkit 1.27.1\n"
+"Report-Msgid-Bugs-To: https://nexaris-desktop.org/\n"
 "POT-Creation-Date: 2023-09-02 20:41+0200\n"
 "PO-Revision-Date: 2018-03-11 20:32+0000\n"
 "Last-Translator: Joe Hansen <joedalton2@yahoo.dk>, 2019\n"
-"Language-Team: Danish (https://app.transifex.com/mate/teams/13566/da/)\n"
+"Language-Team: Danish (https://app.transifex.com/nexaris/teams/13566/da/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -30,24 +30,24 @@ msgstr "Fjern alle forhøjede privilegier"
 msgid "Click the icon to drop all elevated privileges"
 msgstr "Klik på ikonet for at fjerne alle forhøjede rettigheder"
 
-#: src/polkitmateauthenticationdialog.c:276
+#: src/polkitnexarisauthenticationdialog.c:276
 msgid "Select user..."
 msgstr "Vælg bruger …"
 
-#: src/polkitmateauthenticationdialog.c:310
+#: src/polkitnexarisauthenticationdialog.c:310
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: src/polkitmateauthenticationdialog.c:663
+#: src/polkitnexarisauthenticationdialog.c:663
 msgid "_Cancel"
 msgstr "_Afbryd"
 
-#: src/polkitmateauthenticationdialog.c:668
+#: src/polkitnexarisauthenticationdialog.c:668
 msgid "_Authenticate"
 msgstr "_Autentificer"
 
-#: src/polkitmateauthenticationdialog.c:709
+#: src/polkitnexarisauthenticationdialog.c:709
 msgid ""
 "An application is attempting to perform an action that requires privileges. "
 "Authentication as one of the users below is required to perform this action."
@@ -55,7 +55,7 @@ msgstr ""
 "Et program forsøger at udføre en handling, der kræver særlige rettigheder. "
 "Godkendelse som en af brugerne nedenfor er påkrævet."
 
-#: src/polkitmateauthenticationdialog.c:717
+#: src/polkitnexarisauthenticationdialog.c:717
 msgid ""
 "An application is attempting to perform an action that requires privileges. "
 "Authentication is required to perform this action."
@@ -63,7 +63,7 @@ msgstr ""
 "Et program forsøger at udføre en handling, der kræver rettigheder. "
 "Godkendelse er påkrævet for at udføre denne handling."
 
-#: src/polkitmateauthenticationdialog.c:723
+#: src/polkitnexarisauthenticationdialog.c:723
 msgid ""
 "An application is attempting to perform an action that requires privileges. "
 "Authentication as the super user is required to perform this action."
@@ -71,53 +71,53 @@ msgstr ""
 "Et program forsøger at udføre en handling, der kræver særlige rettigheder. "
 "Godkendelse som superbruger er påkrævet for at udføre denne handling."
 
-#: src/polkitmateauthenticationdialog.c:759 src/polkitmateauthenticator.c:301
+#: src/polkitnexarisauthenticationdialog.c:759 src/polkitnexarisauthenticator.c:301
 msgid "_Password:"
 msgstr "_Adgangskode:"
 
-#: src/polkitmateauthenticationdialog.c:777
+#: src/polkitnexarisauthenticationdialog.c:777
 msgid "<small><b>_Details</b></small>"
 msgstr "<small><b>_Detaljer</b></small>"
 
-#: src/polkitmateauthenticationdialog.c:835
+#: src/polkitnexarisauthenticationdialog.c:835
 msgid "<small><b>Action:</b></small>"
 msgstr "<small><b>Handling:</b></small>"
 
-#: src/polkitmateauthenticationdialog.c:838
+#: src/polkitnexarisauthenticationdialog.c:838
 #, c-format
 msgid "Click to edit %s"
 msgstr "Klik for at redigere %s"
 
-#: src/polkitmateauthenticationdialog.c:855
+#: src/polkitnexarisauthenticationdialog.c:855
 msgid "<small><b>Vendor:</b></small>"
 msgstr "<small><b>Leverandør:</b></small>"
 
-#: src/polkitmateauthenticationdialog.c:857
+#: src/polkitnexarisauthenticationdialog.c:857
 #, c-format
 msgid "Click to open %s"
 msgstr "Klik for at åbne %s"
 
-#: src/polkitmateauthenticationdialog.c:1014
+#: src/polkitnexarisauthenticationdialog.c:1014
 msgid "Authenticate"
 msgstr "Godkend"
 
-#: src/polkitmateauthenticator.c:297
+#: src/polkitnexarisauthenticator.c:297
 #, c-format
 msgid "_Password for %s:"
 msgstr "_Adgangskode for %s:"
 
-#: src/polkitmateauthenticator.c:460
+#: src/polkitnexarisauthenticator.c:460
 msgid "Your authentication attempt was unsuccessful. Please try again."
 msgstr "Dit godkendelsesforsøg mislykkedes. Prøv igen."
 
-#: src/polkitmatelistener.c:164
+#: src/polkitnexarislistener.c:164
 msgid "Authentication dialog was dismissed by the user"
 msgstr "Godkendelsesdialog blev fjernet af brugeren"
 
-#: src/polkit-mate-authentication-agent-1.desktop.in.in:3
+#: src/polkit-nexaris-authentication-agent-1.desktop.in.in:3
 msgid "PolicyKit Authentication Agent"
 msgstr "Godkendelsesprogrammet PolicyKit"
 
-#: src/polkit-mate-authentication-agent-1.desktop.in.in:4
-msgid "PolicyKit Authentication Agent for the MATE Desktop"
-msgstr "Godkendelsesprogrammet PolicyKit for MATE-skrivebordet"
+#: src/polkit-nexaris-authentication-agent-1.desktop.in.in:4
+msgid "PolicyKit Authentication Agent for the NEXARIS Desktop"
+msgstr "Godkendelsesprogrammet PolicyKit for NEXARIS-skrivebordet"

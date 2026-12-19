@@ -3,17 +3,17 @@ size = scalable
 iconsdir = $(datadir)/icons/hicolor/$(size)/apps
 
 icons_DATA =					\
-	mate-panel-clock.svg			\
-	mate-panel-drawer.svg			\
-	mate-panel-fish.svg			\
-	mate-panel-force-quit.svg		\
-	mate-panel-launcher.svg		\
-	mate-panel-notification-area.svg	\
-	mate-panel-separator.svg		\
-	mate-panel.svg				\
-	mate-panel-window-list.svg		\
-	mate-panel-window-menu.svg		\
-	mate-panel-workspace-switcher.svg
+	nexaris-panel-clock.svg			\
+	nexaris-panel-drawer.svg			\
+	nexaris-panel-fish.svg			\
+	nexaris-panel-force-quit.svg		\
+	nexaris-panel-launcher.svg		\
+	nexaris-panel-notification-area.svg	\
+	nexaris-panel-separator.svg		\
+	nexaris-panel.svg				\
+	nexaris-panel-window-list.svg		\
+	nexaris-panel-window-menu.svg		\
+	nexaris-panel-workspace-switcher.svg
 
 gtk_update_icon_cache = gtk-update-icon-cache -f -t $(datadir)/icons/hicolor
 

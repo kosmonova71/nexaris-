@@ -1,5 +1,5 @@
-AC_INIT([mate-session-manager], [1.29.0], [https://mate-desktop.org/])
-AC_CONFIG_SRCDIR([mate-session])
+AC_INIT([nexaris--session-manager], [1.29.0], [https://nexaris--desktop.org/])
+AC_CONFIG_SRCDIR([nexaris--session])
 AC_CONFIG_HEADERS([config.h])
 
 AM_INIT_AUTOMAKE([1.9 no-dist-gzip dist-xz check-news])
@@ -8,9 +8,9 @@ AC_CONFIG_MACRO_DIR([m4])
 
 AM_MAINTAINER_MODE
 
-MATE_COMMON_INIT
-MATE_DEBUG_CHECK
-MATE_COMPILE_WARNINGS
+nexaris-_COMMON_INIT
+nexaris-_DEBUG_CHECK
+nexaris_COMPILE_WARNINGS
 
 AC_PROG_CC
 AC_STDC_HEADERS
@@ -24,7 +24,7 @@ AM_CONDITIONAL([USE_NLS], [test "x${USE_NLS}" = "xyes"])
 dnl make sure we keep ACLOCAL_FLAGS around for maintainer builds to work
 AC_SUBST(ACLOCAL_AMFLAGS, "\${ACLOCAL_FLAGS}")
 
-MATE_MAINTAINER_MODE_DEFINES
+nexaris-_MAINTAINER_MODE_DEFINES
 
 AC_ARG_ENABLE(deprecations,
               [AS_HELP_STRING([--enable-deprecations],
@@ -46,12 +46,12 @@ dnl Dependency Checks
 dnl ====================================================================
 PKG_PROG_PKG_CONFIG()
 
-PKG_CHECK_MODULES(MATE_SESSION,
+PKG_CHECK_MODULES(nexaris-_SESSION,
         glib-2.0 >= $GLIB_REQUIRED
         gio-2.0 >= $GIO_REQUIRED
         gtk4 >= $GTK_REQUIRED
         dbus-glib-1 >= $DBUS_GLIB_REQUIRED
-        mate-desktop-2.0
+        nexaris--desktop-2.0
 )
 
 PKG_CHECK_MODULES(SESSION_PROPERTIES,
@@ -120,7 +120,7 @@ AC_ARG_WITH(default-wm,
 
 DEFAULT_WM=$with_default_wm
 AC_SUBST(DEFAULT_WM)
-AM_CONDITIONAL(USE_MATE_WM, test x$with_default_wm = xmate-wm)
+AM_CONDITIONAL(USE_nexaris-_WM, test x$with_default_wm = xnexaris--wm)
 
 dnl ====================================================================
 dnl Option to set the default Wayland compositor
@@ -398,12 +398,12 @@ AC_CONFIG_FILES([
 Makefile
 doc/Makefile
 doc/dbus/Makefile
-doc/dbus/mate-session.xml
+doc/dbus/nexaris--session.xml
 doc/man/Makefile
 data/Makefile
-data/org.mate.session.gschema.xml
+data/org.nexaris-.session.gschema.xml
 data/icons/Makefile
-mate-session/Makefile
+nexaris--session/Makefile
 tools/Makefile
 wayfire/Makefile
 po/Makefile.in
@@ -415,8 +415,8 @@ dnl - Show summary
 dnl ---------------------------------------------------------------------------
 
 echo "
-              mate-session $VERSION
-              `echo mate-session $VERSION | sed "s/./=/g"`
+              nexaris--session $VERSION
+              `echo nexaris--session $VERSION | sed "s/./=/g"`
 
         prefix:                   ${prefix}
         exec_prefix:              ${exec_prefix}

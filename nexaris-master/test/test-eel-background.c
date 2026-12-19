@@ -5,7 +5,7 @@
 
 #include <eel/eel-background.h>
 
-#define PATTERNS_DIR "/mate-source/eel/data/patterns"
+#define PATTERNS_DIR "/nexaris-source/eel/data/patterns"
 
 int
 main  (int argc, char *argv[])
@@ -32,7 +32,7 @@ main  (int argc, char *argv[])
 #endif
 	g_free (image_uri);
 
-	gtk_widget_show_all (window);
+	gtk_widget_set_visible (window, TRUE);
 	gtk_main ();
 
 	return 0;

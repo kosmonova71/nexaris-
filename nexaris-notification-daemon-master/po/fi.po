@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-notification-daemon package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-notification-daemon package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -13,47 +13,47 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-notification-daemon 1.27.1\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"Project-Id-Version: nexaris-notification-daemon 1.27.1\n"
+"Report-Msgid-Bugs-To: https://nexaris-desktop.org\n"
 "POT-Creation-Date: 2023-09-02 17:27+0200\n"
 "PO-Revision-Date: 2018-03-11 19:46+0000\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>, 2026\n"
-"Language-Team: Finnish (https://app.transifex.com/mate/teams/13566/fi/)\n"
+"Language-Team: Finnish (https://app.transifex.com/nexaris/teams/13566/fi/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: fi\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: data/mate-notification-properties.desktop.in:3
+#: data/nexaris-notification-properties.desktop.in:3
 msgid "Popup Notifications"
 msgstr "Ponnahdusilmoitukset"
 
-#: data/mate-notification-properties.desktop.in:4
+#: data/nexaris-notification-properties.desktop.in:4
 msgid "Set your popup notification preferences"
 msgstr "Muuta ponnahdusikkuna-asetuksia"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate-notification-properties.desktop.in:14
-msgid "MATE;Notification;Theme;"
-msgstr "MATE;Ilmoitukset;Teema;Notification;Theme;"
+#: data/nexaris-notification-properties.desktop.in:14
+msgid "Nexaris;Notification;Theme;"
+msgstr "Nexaris;Ilmoitukset;Teema;Notification;Theme;"
 
-#: data/org.mate.applets.MateNotificationApplet.desktop.in.in:6
-msgid "Mate Notification Applet Factory"
+#: data/org.nexaris.applets.NexarisNotificationApplet.desktop.in.in:6
+msgid "Nexaris Notification Applet Factory"
 msgstr "MATEn ilmoitussovelmatehdas"
 
-#: data/org.mate.applets.MateNotificationApplet.desktop.in.in:10
-#: src/capplet/mate-notification-applet.c:177
-#: src/capplet/mate-notification-applet.c:196
+#: data/org.nexaris.applets.NexarisNotificationApplet.desktop.in.in:10
+#: src/capplet/nexaris-notification-applet.c:177
+#: src/capplet/nexaris-notification-applet.c:196
 msgid "Do Not Disturb"
 msgstr "Älä häiritse"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:5
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:5
 msgid "Popup location"
 msgstr "Ponnahdusviestien sijainti"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:6
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:6
 msgid ""
 "Default popup location on the workspace for stack notifications. Allowed "
 "values: \"top_left\",\"top_right\",\"bottom_left\" and \"bottom_right\""
@@ -61,20 +61,20 @@ msgstr ""
 "Oletus ponnahdusviestien sijainnille työpöydällä. Sallittuja arvoja ovat: "
 "\"top_left\",\"top_right\",\"bottom_left\" ja \"bottom_right\""
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:10
-#: src/capplet/mate-notification-properties.ui:186
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:10
+#: src/capplet/nexaris-notification-properties.ui:186
 msgid "Use Active Monitor"
 msgstr "Käytä aktiivista näyttöä"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:11
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:11
 msgid "Display the notification on the active monitor."
 msgstr "Näytä ilmoitus käytössä olevalla näytöllä"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:15
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:15
 msgid "Monitor"
 msgstr "Näyttö"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:16
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:16
 msgid ""
 "Monitor to display the notification. Allowed values: -1 (display on active "
 "monitor) and 0 to n - 1 where n is the number of monitors."
@@ -82,51 +82,51 @@ msgstr ""
 "Ilmoitukset esittävä näyttö. Sallitut arvot: -1 (esitä aktiivisella "
 "näytöllä) ja 0:sta n - 1:een, jossa n on näyttöjen lukumäärä."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:20
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:20
 msgid "Current theme"
 msgstr "Nykyinen teema"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:21
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:21
 msgid "The theme used when displaying notifications."
 msgstr "Ilmoitusten näytössä käytetty teema."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:25
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:25
 msgid "Sound Enabled"
 msgstr "Äänet käytössä"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:26
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:26
 msgid "Turns on and off sound support for notifications."
 msgstr "Kytkee ilmoitusten äänituen päälle ja pois."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:30
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:30
 msgid "Do not disturb"
 msgstr "Älä häiritse"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:31
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:31
 msgid "When enabled, notifications are not shown."
 msgstr "Kun asetus on käytössä, ilmoituksia ei näytetä."
 
-#: src/capplet/mate-notification-applet.c:52
+#: src/capplet/nexaris-notification-applet.c:52
 msgid "_Preferences"
 msgstr "_Asetukset"
 
-#: src/capplet/mate-notification-applet.c:54
+#: src/capplet/nexaris-notification-applet.c:54
 msgid "_About"
 msgstr "_Tietoja"
 
-#: src/capplet/mate-notification-applet.c:105
+#: src/capplet/nexaris-notification-applet.c:105
 msgid "About Do Not Disturb"
 msgstr "Tietoa älä häiritse -tilasta"
 
-#: src/capplet/mate-notification-applet.c:107
-msgid "Copyright © 2021 MATE developers"
+#: src/capplet/nexaris-notification-applet.c:107
+msgid "Copyright © 2021 Nexaris developers"
 msgstr "Tekijänoikeudet © 2021 MATEn kehittäjät"
 
-#: src/capplet/mate-notification-applet.c:108
+#: src/capplet/nexaris-notification-applet.c:108
 msgid "Activate the do not disturb mode quickly."
 msgstr "Aktivoi älä häiritse -tila nopeasti."
 
-#: src/capplet/mate-notification-applet.c:110
+#: src/capplet/nexaris-notification-applet.c:110
 msgid "translator-credits"
 msgstr ""
 "Tommi Vainikainen, 2005\n"
@@ -135,101 +135,101 @@ msgstr ""
 "Jarkko Ranta, 2003-2004\n"
 "Johanna Makkonen, 2003"
 
-#: src/capplet/mate-notification-applet.c:197
+#: src/capplet/nexaris-notification-applet.c:197
 msgid "Notifications Enabled"
 msgstr "Ilmoitukset käytössä"
 
-#: src/capplet/mate-notification-applet.c:218
+#: src/capplet/nexaris-notification-applet.c:218
 msgid "_Do not disturb"
 msgstr "_Älä häiritse"
 
-#: src/capplet/mate-notification-applet.c:219
+#: src/capplet/nexaris-notification-applet.c:219
 msgid "Enable/Disable do-not-disturb mode."
 msgstr "Ota käyttöön tai poista käytöstä älä häiritse -tila."
 
-#: src/capplet/mate-notification-properties.c:327
+#: src/capplet/nexaris-notification-properties.c:327
 msgid "Coco"
 msgstr "Coco"
 
-#: src/capplet/mate-notification-properties.c:331
+#: src/capplet/nexaris-notification-properties.c:331
 msgid "Nodoka"
 msgstr "Nodoka"
 
-#: src/capplet/mate-notification-properties.c:335
+#: src/capplet/nexaris-notification-properties.c:335
 msgid "Slider"
 msgstr "Slider"
 
-#: src/capplet/mate-notification-properties.c:339
+#: src/capplet/nexaris-notification-properties.c:339
 msgid "Standard theme"
 msgstr "Oletusteema"
 
-#: src/capplet/mate-notification-properties.c:402
-msgid "Error initializing libmatenotify"
+#: src/capplet/nexaris-notification-properties.c:402
+msgid "Error initializing libnexaris-notify"
 msgstr "Libmatenotifyn käynnistys epäonnistui"
 
-#: src/capplet/mate-notification-properties.c:415
+#: src/capplet/nexaris-notification-properties.c:415
 msgid "Notification Test"
 msgstr "Ilmoitustesti"
 
-#: src/capplet/mate-notification-properties.c:415
+#: src/capplet/nexaris-notification-properties.c:415
 msgid "Just a test"
 msgstr "Pelkkä testiajo"
 
-#: src/capplet/mate-notification-properties.c:419
+#: src/capplet/nexaris-notification-properties.c:419
 #, c-format
 msgid "Error while displaying notification: %s"
 msgstr "Virhe näytettäessä ilmoitusta: %s"
 
-#: src/capplet/mate-notification-properties.c:459
+#: src/capplet/nexaris-notification-properties.c:459
 #, c-format
 msgid "Could not load user interface: %s"
 msgstr "Käyttöliittymää ei voitu ladata: %s"
 
-#: src/capplet/mate-notification-properties.ui:18
+#: src/capplet/nexaris-notification-properties.ui:18
 msgid "Notification Settings"
 msgstr "Ilmoitusasetukset"
 
-#: src/capplet/mate-notification-properties.ui:36
+#: src/capplet/nexaris-notification-properties.ui:36
 msgid "_Preview"
 msgstr "_Esikatselu"
 
-#: src/capplet/mate-notification-properties.ui:52
+#: src/capplet/nexaris-notification-properties.ui:52
 msgid "_Close"
 msgstr "_Sulje"
 
-#: src/capplet/mate-notification-properties.ui:101
+#: src/capplet/nexaris-notification-properties.ui:101
 msgid "_Theme:"
 msgstr "_Teema"
 
-#: src/capplet/mate-notification-properties.ui:115
+#: src/capplet/nexaris-notification-properties.ui:115
 msgid "P_osition:"
 msgstr "_Sijainti"
 
-#: src/capplet/mate-notification-properties.ui:129
+#: src/capplet/nexaris-notification-properties.ui:129
 msgid "_Monitor:"
 msgstr "_Näyttö"
 
-#: src/capplet/mate-notification-properties.ui:155
+#: src/capplet/nexaris-notification-properties.ui:155
 msgid "Top Left"
 msgstr "Vasen yläreuna"
 
-#: src/capplet/mate-notification-properties.ui:156
+#: src/capplet/nexaris-notification-properties.ui:156
 msgid "Top Right"
 msgstr "Oikea yläreuna"
 
-#: src/capplet/mate-notification-properties.ui:157
+#: src/capplet/nexaris-notification-properties.ui:157
 msgid "Bottom Left"
 msgstr "Vasen alareuna"
 
-#: src/capplet/mate-notification-properties.ui:158
+#: src/capplet/nexaris-notification-properties.ui:158
 msgid "Bottom Right"
 msgstr "Oikea alareuna"
 
-#: src/capplet/mate-notification-properties.ui:201
+#: src/capplet/nexaris-notification-properties.ui:201
 msgid "Enable Do Not Disturb"
 msgstr "Älä häiritse tila käyttöön"
 
-#: src/capplet/mate-notification-properties.ui:222
+#: src/capplet/nexaris-notification-properties.ui:222
 msgid "General Options"
 msgstr "Yleiset Asetukset"
 

@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2002 Red Hat, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This is free software; you can redistribute it and/or modify it under
  * the terms of the GNU Library General Public License as published by
@@ -19,8 +19,8 @@
 
 /* The interfaces in this file are subject to change at any time. */
 
-#ifndef MATE_ENABLE_DEBUG_H
-#define MATE_ENABLE_DEBUG_H
+#ifndef Nexaris_ENABLE_DEBUG_H
+#define Nexaris_ENABLE_DEBUG_H
 
 #include <glib.h>
 
@@ -48,7 +48,7 @@ _terminal_debug_on (TerminalDebugFlags flags)
 	return (_terminal_debug_flags & flags) == flags;
 }
 
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
 #define _TERMINAL_DEBUG_IF(flags) if (G_UNLIKELY (_terminal_debug_on (flags)))
 #else
 #define _TERMINAL_DEBUG_IF(flags) if (0)
@@ -74,4 +74,4 @@ static void _terminal_debug_print (guint flags, const char *fmt, ...)
 
 G_END_DECLS
 
-#endif /* !MATE_ENABLE_DEBUG_H */
+#endif /* !Nexaris_ENABLE_DEBUG_H */

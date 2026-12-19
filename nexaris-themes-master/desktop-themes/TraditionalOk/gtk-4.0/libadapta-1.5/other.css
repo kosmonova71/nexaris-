@@ -1,0 +1,28 @@
+/* Additional Nexaris GTK4/libAdapta widget styling. */
+#login_window.background #panel_window.background,
+#login_window.background #panel_window.background menubar separator {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+  background-image: none;
+}
+
+#login_window.background entry {
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+  border-radius: 4px;
+}
+
+#login_window.background button {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+  border-radius: 4px;
+}
+
+#login_window.background button:hover {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+#login_window.background .osk-toggle {
+  margin: 4px;
+}

@@ -10,10 +10,10 @@ Name=Disk Mounter
 Description=Mount local disks and devices
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
 Icon=media-floppy
-MateComponentId=OAFIID:MATE_DriveMountApplet
+NexarisComponentId=OAFIID:Nexaris_DriveMountApplet
 Platforms=X11;Wayland;
-X-MATE-Bugzilla-Bugzilla=MATE
-X-MATE-Bugzilla-Product=mate-applets
-X-MATE-Bugzilla-Component=Disk Mounter (drivemount)
-X-MATE-Bugzilla-Version=@VERSION@
-X-MATE-Bugzilla-OtherBinaries=drivemount_applet2
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-applets
+X-Nexaris-Bugzilla-Component=Disk Mounter (drivemount)
+X-Nexaris-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-OtherBinaries=drivemount_applet2

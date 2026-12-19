@@ -6,7 +6,7 @@
 
    Copyright (C) 2000 Eazel, Inc.
    Copyright (C) 2012 Jasmine Hassan <jasmine.aura@gmail.com>
-   Copyright (C) 2012-2021 The MATE developers
+   Copyright (C) 2012-2021 The Nexaris developers
 
    This program is free software; you can redistribute it and/or
    modify it under the terms of the GNU General Public License as
@@ -84,7 +84,7 @@ caja_background_load_from_file_metadata (CajaFile      *file,
 
     eel_background_set_color (background, color);
     /* non-tiled only available for desktop, at least for now */
-    eel_bg_set_placement (background, MATE_BG_PLACEMENT_TILED);
+    eel_bg_set_placement (background, Nexaris_BG_PLACEMENT_TILED);
     eel_background_set_image_uri (background, image);
 
     /* Unblock the handler. */
@@ -318,7 +318,7 @@ desktop_background_changed_cb (EelBackground *background,
                                gpointer       user_data)
 {
     eel_bg_save_to_gsettings (background,
-                              mate_background_preferences);
+                              nexaris_background_preferences);
 }
 
 /* delayed initializor of desktop background after GSettings changes */
@@ -328,7 +328,7 @@ desktop_background_prefs_change_event_idle_cb (EelBackground *background)
     gchar *desktop_color = NULL;
 
     eel_bg_load_from_gsettings (background,
-                                mate_background_preferences);
+                                nexaris_background_preferences);
 
     desktop_color = eel_bg_get_desktop_color (background);
     eel_background_set_color (background, desktop_color);
@@ -346,7 +346,7 @@ desktop_background_reset_cb (EelBackground *background,
 {
     /* Reset to defaults, and save */
     eel_bg_load_from_system_gsettings (background,
-                                       mate_background_preferences,
+                                       nexaris_background_preferences,
                                        TRUE);
     /* Reload from saved settings */
     g_idle_add ((GSourceFunc) desktop_background_prefs_change_event_idle_cb,
@@ -375,7 +375,7 @@ static void
 desktop_background_weak_notify (gpointer data,
                                 GObject *object)
 {
-    g_signal_handlers_disconnect_by_func (mate_background_preferences,
+    g_signal_handlers_disconnect_by_func (nexaris_background_preferences,
                                           G_CALLBACK (desktop_background_prefs_change_event_cb),
                                           object);
 }
@@ -396,12 +396,12 @@ caja_connect_desktop_background_to_settings (CajaIconContainer *icon_container)
                              G_CALLBACK (desktop_background_reset_cb), NULL, 0);
 
     eel_bg_load_from_gsettings (background,
-                                mate_background_preferences);
+                                nexaris_background_preferences);
 
     /* Connect to "change-event" signal to receive *groups of changes* before
      * they are split out into multiple emissions of the "changed" signal.
      */
-    g_signal_connect (mate_background_preferences, "change-event",
+    g_signal_connect (nexaris_background_preferences, "change-event",
                       G_CALLBACK (desktop_background_prefs_change_event_cb),
                       background);
 

@@ -1,5 +1,5 @@
 /*
- * MATE CPUFreq Applet
+ * Nexaris CPUFreq Applet
  * Copyright (C) 2006 Carlos Garcia Campos <carlosgc@gnome.org>
  *
  *  This library is free software; you can redistribute it and/or
@@ -16,7 +16,7 @@
  *  License along with this library; if not, write to the Free
  *  Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
  *
- * Authors : Carlos García Campos <carlosgc@gnome.org>
+ * Authors : Carlos Garcï¿½a Campos <carlosgc@gnome.org>
  */
 
 #include <config.h>
@@ -102,7 +102,7 @@ cpufreq_utils_display_error (const gchar *message,
     g_signal_connect (dialog, "response",
                       G_CALLBACK (gtk_widget_destroy),
                       NULL);
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 }
 
 #ifdef HAVE_POLKIT
@@ -130,9 +130,9 @@ selector_is_available (void)
     proxy = g_dbus_proxy_new_sync (system_bus,
                                    G_DBUS_PROXY_FLAGS_NONE,
                                    NULL,
-                                   "org.mate.CPUFreqSelector",
-                                   "/org/mate/cpufreq_selector/selector",
-                                   "org.mate.CPUFreqSelector",
+                                   "org.nexaris.CPUFreqSelector",
+                                   "/org/nexaris/cpufreq_selector/selector",
+                                   "org.nexaris.CPUFreqSelector",
                                    NULL,
                                    &error);
 
@@ -152,7 +152,7 @@ selector_is_available (void)
                                     &error);
 
     if (!reply) {
-        g_warning ("Error calling org.mate.CPUFreqSelector.CanSet: %s", error->message);
+        g_warning ("Error calling org.nexaris.CPUFreqSelector.CanSet: %s", error->message);
         g_error_free (error);
         result = FALSE;
     } else {
@@ -212,7 +212,7 @@ cpufreq_utils_selector_is_available (void)
 
     return FALSE;
 }
-#endif /* HAVE_POLKIT_MATE */
+#endif /* HAVE_POLKIT_Nexaris */
 
 gchar *
 cpufreq_utils_get_frequency_label (guint freq)

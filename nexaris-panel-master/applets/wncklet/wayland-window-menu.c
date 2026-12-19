@@ -1,7 +1,7 @@
 /* Wayland backend for the Window Selector applet */
 
 /*
- * Copyright (C) 2026 MATE Desktop Team
+ * Copyright (C) 2026 Nexaris Desktop Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -26,7 +26,7 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <mate-panel-compat.h>
+#include <nexaris-panel-compat.h>
 #include <gdk/wayland/gdkwayland.h>
 #include <glib/gi18n.h>
 #include <libxfce4windowing/libxfce4windowing.h>
@@ -114,7 +114,7 @@ update_root_icon (WaylandWindowMenu *data)
 	else
 	{
 		gtk_image_set_from_icon_name (GTK_IMAGE (data->image),
-		                            "mate-panel-window-menu");
+		                            "nexaris-panel-window-menu");
 		gtk_image_set_pixel_size (GTK_IMAGE (data->image), 24);
 	}
 }
@@ -134,7 +134,6 @@ on_drag_begin (GtkDragSource    *source,
 {
 	GdkDrag *drag;
 	GdkPixbuf *icon;
-	gint scale;
 	GdkTexture *texture;
 
 	drag = gtk_drag_source_get_drag (source);
@@ -155,12 +154,10 @@ on_drag_begin (GtkDragSource    *source,
 static void
 set_icon_dimmed (GtkWidget *image, gboolean dimmed)
 {
-	GtkStyleContext *context = gtk_widget_get_style_context (image);
-
 	if (dimmed)
-		gtk_style_context_add_class (context, "wnck-selector-dimmed");
+		gtk_widget_add_css_class (image, "wnck-selector-dimmed");
 	else
-		gtk_style_context_remove_class (context, "wnck-selector-dimmed");
+		gtk_widget_remove_css_class (image, "wnck-selector-dimmed");
 }
 
 static void

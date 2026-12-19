@@ -2,7 +2,7 @@
  *
  * Copyright (C) 2007 Rodrigo Moya
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -45,24 +45,24 @@
 #include <gtk/gtk.h>
 #include <gio/gio.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-xsettings-manager.h"
 #include "xsettings-manager.h"
 #include "fontconfig-monitor.h"
 #include "wm-common.h"
 
-#define MOUSE_SCHEMA          "org.mate.peripherals-mouse"
-#define INTERFACE_SCHEMA      "org.mate.interface"
-#define SOUND_SCHEMA          "org.mate.sound"
+#define MOUSE_SCHEMA          "org.nexaris.peripherals-mouse"
+#define INTERFACE_SCHEMA      "org.nexaris.interface"
+#define SOUND_SCHEMA          "org.nexaris.sound"
 
 #define CURSOR_THEME_KEY      "cursor-theme"
 #define CURSOR_SIZE_KEY       "cursor-size"
 #define SCALING_FACTOR_KEY    "window-scaling-factor"
 #define SCALING_FACTOR_QT_KEY "window-scaling-factor-qt-sync"
 
-#define FONT_RENDER_SCHEMA    "org.mate.font-rendering"
+#define FONT_RENDER_SCHEMA    "org.nexaris.font-rendering"
 
-#define XSETTINGS_PLUGIN_SCHEMA "org.mate.SettingsDaemon.plugins.xsettings"
+#define XSETTINGS_PLUGIN_SCHEMA "org.nexaris.SettingsDaemon.plugins.xsettings"
 #define XSETTINGS_OVERRIDE_KEY  "overrides"
 
 #define FONT_ANTIALIASING_KEY "antialiasing"
@@ -98,7 +98,7 @@
 #define GBOOLEAN_TO_POINTER(i) (GINT_TO_POINTER ((i) ? 2 : 1))
 
 typedef struct _TranslationEntry TranslationEntry;
-typedef void (* TranslationFunc) (MateXSettingsManager  *manager,
+typedef void (* TranslationFunc) (NexarisXSettingsManager  *manager,
                                   TranslationEntry      *trans,
                                   GVariant              *value);
 
@@ -110,7 +110,7 @@ struct _TranslationEntry {
         TranslationFunc translate;
 };
 
-struct MateXSettingsManagerPrivate
+struct NexarisXSettingsManagerPrivate
 {
         XSettingsManager **managers;
         Display          *xdisplay;
@@ -127,9 +127,9 @@ enum {
         MSD_XSETTINGS_ERROR_INIT
 };
 
-static void mate_xsettings_manager_finalize (GObject *object);
+static void nexaris_xsettings_manager_finalize (GObject *object);
 
-G_DEFINE_TYPE_WITH_PRIVATE (MateXSettingsManager, mate_xsettings_manager, G_TYPE_OBJECT)
+G_DEFINE_TYPE_WITH_PRIVATE (NexarisXSettingsManager, nexaris_xsettings_manager, G_TYPE_OBJECT)
 
 static gpointer manager_object = NULL;
 
@@ -140,7 +140,7 @@ msd_xsettings_error_quark (void)
 }
 
 static void
-translate_bool_int (MateXSettingsManager  *manager,
+translate_bool_int (NexarisXSettingsManager  *manager,
                     TranslationEntry      *trans,
                     GVariant              *value)
 {
@@ -153,7 +153,7 @@ translate_bool_int (MateXSettingsManager  *manager,
 }
 
 static void
-translate_int_int (MateXSettingsManager  *manager,
+translate_int_int (NexarisXSettingsManager  *manager,
                    TranslationEntry      *trans,
                    GVariant              *value)
 {
@@ -166,7 +166,7 @@ translate_int_int (MateXSettingsManager  *manager,
 }
 
 static void
-translate_string_string (MateXSettingsManager  *manager,
+translate_string_string (NexarisXSettingsManager  *manager,
                          TranslationEntry      *trans,
                          GVariant              *value)
 {
@@ -180,7 +180,7 @@ translate_string_string (MateXSettingsManager  *manager,
 }
 
 static void
-translate_string_string_toolbar (MateXSettingsManager  *manager,
+translate_string_string_toolbar (NexarisXSettingsManager  *manager,
                                  TranslationEntry      *trans,
                                  GVariant              *value)
 {
@@ -298,7 +298,7 @@ get_window_scale_auto (void)
 }
 
 static int
-get_window_scale (MateXSettingsManager *manager)
+get_window_scale (NexarisXSettingsManager *manager)
 {
         GSettings   *gsettings;
         gint         scale;
@@ -406,7 +406,7 @@ typedef struct
         int         cursor_size;
         const char *rgba;
         const char *hintstyle;
-} MateXftSettings;
+} NexarisXftSettings;
 
 static const char *rgba_types[] = { "rgb", "bgr", "vbgr", "vrgb" };
 
@@ -414,8 +414,8 @@ static const char *rgba_types[] = { "rgb", "bgr", "vbgr", "vrgb" };
  * This probably could be done a bit more cleanly with g_settings_get_enum
  */
 static void
-xft_settings_get (MateXSettingsManager *manager,
-                  MateXftSettings *settings)
+xft_settings_get (NexarisXSettingsManager *manager,
+                  NexarisXftSettings *settings)
 {
         GSettings *mouse_gsettings;
         char      *antialiasing;
@@ -547,7 +547,7 @@ update_user_env_variable (const gchar  *variable,
 }
 
 static void
-scale_change_workarounds (MateXSettingsManager *manager, int new_scale, int unscaled_dpi)
+scale_change_workarounds (NexarisXSettingsManager *manager, int new_scale, int unscaled_dpi)
 {
         if (manager->priv->window_scale == new_scale)
                 return;
@@ -580,12 +580,12 @@ scale_change_workarounds (MateXSettingsManager *manager, int new_scale, int unsc
 }
 
 static void
-xft_settings_set_xsettings (MateXSettingsManager *manager,
-                            MateXftSettings      *settings)
+xft_settings_set_xsettings (NexarisXSettingsManager *manager,
+                            NexarisXftSettings      *settings)
 {
         int i;
 
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         for (i = 0; manager->priv->managers [i]; i++) {
                 xsettings_manager_set_int (manager->priv->managers [i], "Xft/Antialias", settings->antialias);
@@ -600,7 +600,7 @@ xft_settings_set_xsettings (MateXSettingsManager *manager,
                 xsettings_manager_set_int (manager->priv->managers [i], "Gtk/CursorThemeSize", settings->cursor_size);
                 xsettings_manager_set_string (manager->priv->managers [i], "Gtk/CursorThemeName", settings->cursor_theme);
         }
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         scale_change_workarounds (manager, settings->window_scale, settings->dpi);
 }
@@ -637,19 +637,19 @@ update_property (GString *props, const gchar* key, const gchar* value)
 }
 
 static void
-xft_settings_set_xresources (MateXftSettings *settings)
+xft_settings_set_xresources (NexarisXftSettings *settings)
 {
         GString    *add_string;
         char        dpibuf[G_ASCII_DTOSTR_BUF_SIZE];
         Display    *dpy;
 
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         /* get existing properties */
         dpy = XOpenDisplay (NULL);
         if (dpy == NULL) {
                 g_warning ("Unable to open X display for X resources");
-                mate_settings_profile_end (NULL);
+                nexaris_settings_profile_end (NULL);
                 return;
         }
         add_string = g_string_new (XResourceManagerString (dpy));
@@ -682,42 +682,42 @@ xft_settings_set_xresources (MateXftSettings *settings)
 
         g_string_free (add_string, TRUE);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 }
 
 /* We mirror the Xft properties both through XSETTINGS and through
  * X resources
  */
 static void
-update_xft_settings (MateXSettingsManager *manager)
+update_xft_settings (NexarisXSettingsManager *manager)
 {
-        MateXftSettings settings;
+        NexarisXftSettings settings;
 
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         xft_settings_get (manager, &settings);
         xft_settings_set_xsettings (manager, &settings);
         xft_settings_set_xresources (&settings);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 }
 
 static void recalculate_scale_callback (GdkDisplay *display,
-                                        MateXSettingsManager *manager);
+                                        NexarisXSettingsManager *manager);
 
 static void
 recalculate_scale_items_changed_cb (GListModel          *model G_GNUC_UNUSED,
                                     guint                position G_GNUC_UNUSED,
                                     guint                removed G_GNUC_UNUSED,
                                     guint                added G_GNUC_UNUSED,
-                                    MateXSettingsManager *manager)
+                                    NexarisXSettingsManager *manager)
 {
         recalculate_scale_callback (NULL, manager);
 }
 
 static void
 recalculate_scale_callback (GdkDisplay           *display G_GNUC_UNUSED,
-                            MateXSettingsManager *manager)
+                            NexarisXSettingsManager *manager)
 {
         int i;
         int new_scale = get_window_scale (manager);
@@ -735,7 +735,7 @@ recalculate_scale_callback (GdkDisplay           *display G_GNUC_UNUSED,
 static void
 xft_callback (GSettings            *gsettings G_GNUC_UNUSED,
               const gchar          *key G_GNUC_UNUSED,
-              MateXSettingsManager *manager)
+              NexarisXSettingsManager *manager)
 {
         int i;
 
@@ -749,7 +749,7 @@ xft_callback (GSettings            *gsettings G_GNUC_UNUSED,
 static void
 override_callback (GSettings            *settings,
                    const gchar          *key,
-                   MateXSettingsManager *manager)
+                   NexarisXSettingsManager *manager)
 {
         GVariant *value;
         int i;
@@ -767,7 +767,7 @@ override_callback (GSettings            *settings,
 static void
 plugin_callback (GSettings            *settings,
                  const char           *key,
-                 MateXSettingsManager *manager)
+                 NexarisXSettingsManager *manager)
 {
         if (g_str_equal (key, XSETTINGS_OVERRIDE_KEY)) {
                 override_callback (settings, key, manager);
@@ -776,46 +776,46 @@ plugin_callback (GSettings            *settings,
 
 static void
 fontconfig_callback (fontconfig_monitor_handle_t *handle,
-                     MateXSettingsManager       *manager)
+                     NexarisXSettingsManager       *manager)
 {
         int i;
         int timestamp = time (NULL);
 
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         for (i = 0; manager->priv->managers [i]; i++) {
                 xsettings_manager_set_int (manager->priv->managers [i], "Fontconfig/Timestamp", timestamp);
                 xsettings_manager_notify (manager->priv->managers [i]);
         }
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 }
 
 static gboolean
-start_fontconfig_monitor_idle_cb (MateXSettingsManager *manager)
+start_fontconfig_monitor_idle_cb (NexarisXSettingsManager *manager)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         manager->priv->fontconfig_handle = fontconfig_monitor_start ((GFunc) fontconfig_callback, manager);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return FALSE;
 }
 
 static void
-start_fontconfig_monitor (MateXSettingsManager  *manager)
+start_fontconfig_monitor (NexarisXSettingsManager  *manager)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         fontconfig_cache_init ();
 
         g_idle_add ((GSourceFunc) start_fontconfig_monitor_idle_cb, manager);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 }
 
 static void
-stop_fontconfig_monitor (MateXSettingsManager  *manager)
+stop_fontconfig_monitor (NexarisXSettingsManager  *manager)
 {
         if (manager->priv->fontconfig_handle) {
                 fontconfig_monitor_stop (manager->priv->fontconfig_handle);
@@ -824,7 +824,7 @@ stop_fontconfig_monitor (MateXSettingsManager  *manager)
 }
 
 static void
-process_value (MateXSettingsManager *manager,
+process_value (NexarisXSettingsManager *manager,
                TranslationEntry     *trans,
                GVariant             *value)
 {
@@ -855,7 +855,7 @@ find_translation_entry (GSettings *gsettings, const char *key)
 static void
 xsettings_callback (GSettings             *gsettings,
                     const char            *key,
-                    MateXSettingsManager  *manager)
+                    NexarisXSettingsManager  *manager)
 {
         TranslationEntry *trans;
         int               i;
@@ -882,7 +882,7 @@ xsettings_callback (GSettings             *gsettings,
         for (i = 0; manager->priv->managers [i]; i++) {
                 xsettings_manager_set_string (manager->priv->managers [i],
                                               "Net/FallbackIconTheme",
-                                              "mate");
+                                              "nexaris");
         }
 
         for (i = 0; manager->priv->managers [i]; i++) {
@@ -890,7 +890,7 @@ xsettings_callback (GSettings             *gsettings,
         }
 }
 
-extern void mate_settings_daemon_quit (void);
+extern void nexaris_settings_daemon_quit (void);
 
 static void
 terminate_cb (void *data)
@@ -903,7 +903,7 @@ terminate_cb (void *data)
 
         *terminated = TRUE;
 
-        mate_settings_daemon_quit ();
+        nexaris_settings_daemon_quit ();
 }
 
 #ifdef GDK_WINDOWING_WAYLAND
@@ -920,7 +920,7 @@ wayland_x_io_error_handler (Display *display)
 #endif /* GDK_WINDOWING_WAYLAND */
 
 static gboolean
-setup_xsettings_managers (MateXSettingsManager *manager)
+setup_xsettings_managers (NexarisXSettingsManager *manager)
 {
         Display *xdisplay;
         gboolean res;
@@ -967,7 +967,7 @@ setup_xsettings_managers (MateXSettingsManager *manager)
 }
 
 gboolean
-mate_xsettings_manager_start (MateXSettingsManager *manager,
+nexaris_xsettings_manager_start (NexarisXSettingsManager *manager,
                                GError               **error)
 {
         guint        i;
@@ -975,7 +975,7 @@ mate_xsettings_manager_start (MateXSettingsManager *manager,
         GdkDisplay  *display;
 
         g_debug ("Starting xsettings manager");
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         if (!setup_xsettings_managers (manager)) {
                 g_set_error (error, MSD_XSETTINGS_ERROR,
@@ -1045,7 +1045,7 @@ mate_xsettings_manager_start (MateXSettingsManager *manager,
         for (i = 0; manager->priv->managers [i]; i++)
                 xsettings_manager_set_string (manager->priv->managers [i],
                                               "Net/FallbackIconTheme",
-                                              "mate");
+                                              "nexaris");
 
         for (i = 0; manager->priv->managers [i]; i++) {
                 xsettings_manager_notify (manager->priv->managers [i]);
@@ -1059,15 +1059,15 @@ mate_xsettings_manager_start (MateXSettingsManager *manager,
         }
         g_variant_unref (overrides);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }
 
 void
-mate_xsettings_manager_stop (MateXSettingsManager *manager)
+nexaris_xsettings_manager_stop (NexarisXSettingsManager *manager)
 {
-        MateXSettingsManagerPrivate *p = manager->priv;
+        NexarisXSettingsManagerPrivate *p = manager->priv;
         int i;
 
         g_debug ("Stopping xsettings manager");
@@ -1105,44 +1105,44 @@ mate_xsettings_manager_stop (MateXSettingsManager *manager)
 }
 
 static void
-mate_xsettings_manager_class_init (MateXSettingsManagerClass *klass)
+nexaris_xsettings_manager_class_init (NexarisXSettingsManagerClass *klass)
 {
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-        object_class->finalize = mate_xsettings_manager_finalize;
+        object_class->finalize = nexaris_xsettings_manager_finalize;
 }
 
 static void
-mate_xsettings_manager_init (MateXSettingsManager *manager)
+nexaris_xsettings_manager_init (NexarisXSettingsManager *manager)
 {
-        manager->priv = mate_xsettings_manager_get_instance_private (manager);
+        manager->priv = nexaris_xsettings_manager_get_instance_private (manager);
 }
 
 static void
-mate_xsettings_manager_finalize (GObject *object)
+nexaris_xsettings_manager_finalize (GObject *object)
 {
-        MateXSettingsManager *xsettings_manager;
+        NexarisXSettingsManager *xsettings_manager;
 
         g_return_if_fail (object != NULL);
-        g_return_if_fail (MATE_IS_XSETTINGS_MANAGER (object));
+        g_return_if_fail (Nexaris_IS_XSETTINGS_MANAGER (object));
 
-        xsettings_manager = MATE_XSETTINGS_MANAGER (object);
+        xsettings_manager = Nexaris_XSETTINGS_MANAGER (object);
 
         g_return_if_fail (xsettings_manager->priv != NULL);
 
-        G_OBJECT_CLASS (mate_xsettings_manager_parent_class)->finalize (object);
+        G_OBJECT_CLASS (nexaris_xsettings_manager_parent_class)->finalize (object);
 }
 
-MateXSettingsManager *
-mate_xsettings_manager_new (void)
+NexarisXSettingsManager *
+nexaris_xsettings_manager_new (void)
 {
         if (manager_object != NULL) {
                 g_object_ref (manager_object);
         } else {
-                manager_object = g_object_new (MATE_TYPE_XSETTINGS_MANAGER, NULL);
+                manager_object = g_object_new (Nexaris_TYPE_XSETTINGS_MANAGER, NULL);
                 g_object_add_weak_pointer (manager_object,
                                            (gpointer *) &manager_object);
         }
 
-        return MATE_XSETTINGS_MANAGER (manager_object);
+        return Nexaris_XSETTINGS_MANAGER (manager_object);
 }

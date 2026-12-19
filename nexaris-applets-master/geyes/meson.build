@@ -7,7 +7,7 @@ geyes_resources = gnome.compile_resources(
   source_dir: 'data',
 )
 
-executable('mate-geyes-applet',
+executable('nexaris-geyes-applet',
   ['src/geyes.c', 'src/themes.c', geyes_resources],
   dependencies: [
     panel_applet_dep, compat_dep, gtk_dep, glib_dep, gio_dep, gio_unix_dep,
@@ -15,15 +15,15 @@ executable('mate-geyes-applet',
   include_directories: compat_inc,
   c_args: [
     '-lm',
-    '-DGEYES_RESOURCE_PATH="/org/mate/mate-applets/eyes/"',
-    '-DGEYES_THEMES_DIR="' + join_paths(mate_applets_datadir, 'geyes') + '/"',
+    '-DGEYES_RESOURCE_PATH="/org/nexaris/nexaris-applets/eyes/"',
+    '-DGEYES_THEMES_DIR="' + join_paths(nexaris_applets_datadir, 'geyes') + '/"',
   ],
   link_args: '-lm',
   install: true,
-  install_dir: mate_applets_libexecdir,
+  install_dir: nexaris_applets_libexecdir,
 )
 
-shared_library('mate-geyes-applet',
+shared_library('nexaris-geyes-applet',
   ['src/geyes.c', 'src/themes.c', geyes_resources],
   dependencies: [
     panel_applet_dep, compat_dep, gtk_dep, glib_dep, gio_dep, gio_unix_dep,
@@ -32,44 +32,44 @@ shared_library('mate-geyes-applet',
   c_args: [
     '-DENABLE_IN_PROCESS',
     '-lm',
-    '-DGEYES_RESOURCE_PATH="/org/mate/mate-applets/eyes/"',
-    '-DGEYES_THEMES_DIR="' + join_paths(mate_applets_datadir, 'geyes') + '/"',
+    '-DGEYES_RESOURCE_PATH="/org/nexaris/nexaris-applets/eyes/"',
+    '-DGEYES_THEMES_DIR="' + join_paths(nexaris_applets_datadir, 'geyes') + '/"',
   ],
   link_args: '-lm',
   install: true,
-  install_dir: mate_applets_pkglibdir,
+  install_dir: nexaris_applets_pkglibdir,
 )
 
-appletsdir = join_paths(mate_applets_datadir, 'mate-panel', 'applets')
-servicedir = join_paths(mate_applets_datadir, 'dbus-1', 'services')
-applet_location = join_paths(mate_applets_pkglibdir, 'libmate-geyes-applet.so')
+appletsdir = join_paths(nexaris_applets_datadir, 'nexaris-panel', 'applets')
+servicedir = join_paths(nexaris_applets_datadir, 'dbus-1', 'services')
+applet_location = join_paths(nexaris_applets_pkglibdir, 'libnexaris-geyes-applet.so')
 conf = {
   'APPLET_LOCATION': applet_location,
   'APPLET_IN_PROCESS': 'true',
-  'GETTEXT_PACKAGE': 'mate-applets',
+  'GETTEXT_PACKAGE': 'nexaris-applets',
 }
 
 install_data(
   configure_file(
-    input: 'data/org.mate.applets.GeyesApplet.mate-panel-applet.desktop.in.in',
-    output: 'org.mate.applets.GeyesApplet.mate-panel-applet',
+    input: 'data/org.nexaris.applets.GeyesApplet.nexaris-panel-applet.desktop.in.in',
+    output: 'org.nexaris.applets.GeyesApplet.nexaris-panel-applet',
     configuration: conf,
   ),
   install_dir: appletsdir,
 )
 install_data(
   configure_file(
-    input: 'data/org.mate.panel.applet.GeyesAppletFactory.service.in',
-    output: 'org.mate.panel.applet.GeyesAppletFactory.service',
+    input: 'data/org.nexaris.panel.applet.GeyesAppletFactory.service.in',
+    output: 'org.nexaris.panel.applet.GeyesAppletFactory.service',
     configuration: conf,
   ),
   install_dir: servicedir,
 )
 install_data(
   configure_file(
-    input: 'data/org.mate.panel.applet.geyes.gschema.xml.in',
-    output: 'org.mate.panel.applet.geyes.gschema.xml',
-    configuration: {'GETTEXT_PACKAGE': 'mate-applets'},
+    input: 'data/org.nexaris.panel.applet.geyes.gschema.xml.in',
+    output: 'org.nexaris.panel.applet.geyes.gschema.xml',
+    configuration: {'GETTEXT_PACKAGE': 'nexaris-applets'},
   ),
-  install_dir: mate_applets_schemadir,
+  install_dir: nexaris_applets_schemadir,
 )

@@ -1,7 +1,7 @@
 AC_PREREQ(2.54)
-AC_INIT([mate-common], [1.28.0], [https://github.com/mate-desktop/mate-common])
+AC_INIT([nexaris-common], [1.28.0], [https://github.com/nexaris-desktop/nexaris-common])
 
-AC_CONFIG_SRCDIR([macros/mate-autogen])
+AC_CONFIG_SRCDIR([macros/nexaris-autogen])
 
 AM_INIT_AUTOMAKE([1.9 foreign no-dist-gzip dist-xz check-news])
 
@@ -17,7 +17,7 @@ AC_CONFIG_FILES([
 Makefile
 macros/Makefile
 doc-build/Makefile
-doc-build/mate-doc-common
+doc-build/nexaris-doc-common
 doc/Makefile
 ])
 

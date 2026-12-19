@@ -1,6 +1,6 @@
 AC_INIT([python-caja], [1.28.0],
-	[https://github.com/mate-desktop/python-caja/issues],
-	[python-caja], [https://mate-desktop.org])
+	[https://github.com/nexaris--desktop/python-caja/issues],
+	[python-caja], [https://nexaris--desktop.org])
 
 AC_SUBST(PACKAGE)
 AC_SUBST(VERSION)
@@ -10,7 +10,7 @@ m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
 AC_CONFIG_HEADERS(config.h)
 AC_CONFIG_MACRO_DIRS([m4])
 
-MATE_COMPILE_WARNINGS
+nexaris_COMPILE_WARNINGS
 
 CAJA_REQUIRED=1.17.1
 

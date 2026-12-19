@@ -16,7 +16,7 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://salsa.debian.org/debian-mate-team/mate-common
+# https://salsa.debian.org/debian-nexaris-team/nexaris-common
 requires+=(
 	autoconf
 	git

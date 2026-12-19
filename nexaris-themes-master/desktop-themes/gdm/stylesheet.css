@@ -1,0 +1,13 @@
+.login-dialog .login-dialog-user-list-item,
+.login-dialog .login-dialog-prompt-entry,
+.login-dialog .login-dialog-button {
+  border-radius: 4px;
+}
+
+.login-dialog .login-dialog-prompt-entry {
+  border-width: 1px;
+}
+
+.login-dialog .login-dialog-button.next-button {
+  background-color: -st-accent-color;
+}

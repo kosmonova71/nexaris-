@@ -3,17 +3,17 @@ size = 48x48
 iconsdir = $(datadir)/icons/hicolor/$(size)/apps
 
 icons_DATA =					\
-	mate-panel-clock.png			\
-	mate-panel-drawer.png			\
-	mate-panel-fish.png			\
-	mate-panel-force-quit.png		\
-	mate-panel-launcher.png			\
-	mate-panel-notification-area.png	\
-	mate-panel.png				\
-	mate-panel-separator.png		\
-	mate-panel-window-list.png		\
-	mate-panel-window-menu.png		\
-	mate-panel-workspace-switcher.png
+	nexaris-panel-clock.png			\
+	nexaris-panel-drawer.png			\
+	nexaris-panel-fish.png			\
+	nexaris-panel-force-quit.png		\
+	nexaris-panel-launcher.png			\
+	nexaris-panel-notification-area.png	\
+	nexaris-panel.png				\
+	nexaris-panel-separator.png		\
+	nexaris-panel-window-list.png		\
+	nexaris-panel-window-menu.png		\
+	nexaris-panel-workspace-switcher.png
 
 gtk_update_icon_cache = gtk-update-icon-cache -f -t $(datadir)/icons/hicolor
 

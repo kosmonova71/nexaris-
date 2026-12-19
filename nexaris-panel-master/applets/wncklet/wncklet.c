@@ -26,8 +26,8 @@
 #endif
 
 #include <string.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-dialog.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-dialog.h>
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
@@ -43,7 +43,6 @@
 #else
 #include <gdk/gdkwayland.h>
 #endif
-#define GDK_IS_X11_DISPLAY(object)        !(G_TYPE_CHECK_INSTANCE_TYPE ((object), GDK_TYPE_WAYLAND_DISPLAY))
 #endif
 
 #include "wncklet.h"
@@ -81,12 +80,12 @@ void wncklet_display_help(GtkWidget* widget, const char* doc_id, const char* lin
 			parent = NULL;
 
 		primary = g_markup_printf_escaped(_("Could not display help document '%s'"), doc_id);
-		dialog = mate_panel_message_dialog_new(parent ? GTK_WINDOW(parent) : NULL,
+		dialog = nexaris_panel_message_dialog_new(parent ? GTK_WINDOW(parent) : NULL,
 							       GTK_MESSAGE_ERROR,
 							       primary);
 
-		mate_panel_message_dialog_set_secondary_text(dialog, error->message);
-		mate_panel_dialog_add_button(MATE_PANEL_DIALOG(dialog),
+		nexaris_panel_message_dialog_set_secondary_text(dialog, error->message);
+		nexaris_panel_dialog_add_button(Nexaris_PANEL_DIALOG(dialog),
 					     _("_Close"), "window-close",
 					     GTK_RESPONSE_CLOSE);
 
@@ -130,7 +129,7 @@ void wncklet_connect_while_alive(gpointer object, const char* signal, GCallback 
 	g_signal_connect_closure_by_id(object, g_signal_lookup(signal, G_OBJECT_TYPE(object)), 0, closure, FALSE);
 }
 
-static gboolean wncklet_factory(MatePanelApplet* applet, const char* iid, gpointer data)
+static gboolean wncklet_factory(NexarisPanelApplet* applet, const char* iid, gpointer data)
 {
 	gboolean retval = FALSE;
 
@@ -147,7 +146,7 @@ static gboolean wncklet_factory(MatePanelApplet* applet, const char* iid, gpoint
 }
 
 #ifdef WNCKLET_INPROCESS
-	MATE_PANEL_APPLET_IN_PROCESS_FACTORY("WnckletFactory", PANEL_TYPE_APPLET, "WindowNavigationApplets", wncklet_factory, NULL)
+	Nexaris_PANEL_APPLET_IN_PROCESS_FACTORY("WnckletFactory", PANEL_TYPE_APPLET, "WindowNavigationApplets", wncklet_factory, NULL)
 #else
-	MATE_PANEL_APPLET_OUT_PROCESS_FACTORY("WnckletFactory", PANEL_TYPE_APPLET, "WindowNavigationApplets", wncklet_factory, NULL)
+	Nexaris_PANEL_APPLET_OUT_PROCESS_FACTORY("WnckletFactory", PANEL_TYPE_APPLET, "WindowNavigationApplets", wncklet_factory, NULL)
 #endif

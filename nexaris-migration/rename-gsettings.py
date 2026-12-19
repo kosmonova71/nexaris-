@@ -3,7 +3,7 @@
 Nexaris DE Migration Toolkit - GSettings Renaming
 Phase 5: Runtime namespaces
 
-Handles GSettings schema ID renaming from org.mate.* to org.nexaris.*
+Handles GSettings schema ID renaming from org.nexaris .* to org.nexaris.*
 """
 
 import re
@@ -22,7 +22,7 @@ def rename_gsettings_schemas(filepath):
     changes = 0
     
     # Pattern 1: GSettings schema IDs like org.nexaris.session
-    content, count = re.subn(r'org\.mate\.([a-z][a-z0-9_]*)', r'org.nexaris.\1', content)
+    content, count = re.subn(r'org\.nexaris \.([a-z][a-z0-9_]*)', r'org.nexaris.\1', content)
     changes += count
     
     # Pattern 2: GSettings relocation paths
@@ -32,7 +32,7 @@ def rename_gsettings_schemas(filepath):
     # Pattern 3: GKeyFile domains in Python/Vala
     # GSettings.set_schema_id("org.nexaris.xxx")
     content, count = re.subn(r'GSettings\.set_schema_id\("[^"]*"\)', 
-                             lambda m: re.sub(r'org\.mate', 'org.nexaris', m.group()), content)
+                             lambda m: re.sub(r'org\.nexaris ', 'org.nexaris', m.group()), content)
     changes += count
     
     if changes > 0:

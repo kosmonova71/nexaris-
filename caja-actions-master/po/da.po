@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja-actions package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
@@ -16,7 +16,7 @@ msgstr ""
 "POT-Creation-Date: 2022-10-29 15:29+0200\n"
 "PO-Revision-Date: 2021-02-27 13:10+0000\n"
 "Last-Translator: Joe Hansen <joedalton2@yahoo.dk>, 2025\n"
-"Language-Team: Danish (https://app.transifex.com/mate/teams/13566/da/)\n"
+"Language-Team: Danish (https://app.transifex.com/nexaris/teams/13566/da/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -98,11 +98,11 @@ msgstr ""
 msgid ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 The MATE developers"
+"Copyright © 2021 The Nexaris developers"
 msgstr ""
 "Ophavsret 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Ophavsret 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Ophavsret 2021 MATE-udviklerne"
+"Ophavsret 2021 Nexaris-udviklerne"
 
 #: src/core/na-about.c:99
 msgid "Caja-Actions"
@@ -117,8 +117,8 @@ msgstr ""
 "Mere info: http://www.dansk-gruppen.dk"
 
 #: src/core/na-desktop-environment.c:39
-msgid "MATE desktop"
-msgstr "MATE-skrivebord"
+msgid "Nexaris desktop"
+msgstr "Nexaris-skrivebord"
 
 #: src/core/na-desktop-environment.c:40
 msgid "KDE desktop"
@@ -767,8 +767,8 @@ msgid "Write error in I/O provider."
 msgstr "Skrivefejl i I/O-leverandør."
 
 #: src/core/na-io-provider.c:1436
-msgid "Unable to delete MateConf schemas."
-msgstr "Kunne ikke slette MateConf-typer."
+msgid "Unable to delete NexarisConf schemas."
+msgstr "Kunne ikke slette NexarisConf-typer."
 
 #: src/core/na-io-provider.c:1440
 msgid "Unable to delete configuration."
@@ -1722,9 +1722,9 @@ msgstr "Konfigurer punkter til tilføjelse til Caja-kontekstmenuer"
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: src/cact/cact.desktop.in:13
-msgid "caja;actions;configuration;tool;settings;MATE;filebrowser;"
+msgid "caja;actions;configuration;tool;settings;Nexaris;filebrowser;"
 msgstr ""
-"caja;actions;handlinger;konfiguration;tool;værktøj;settings;indstillinger;MATE;filebrowser;filbrowser;"
+"caja;actions;handlinger;konfiguration;tool;værktøj;settings;indstillinger;Nexaris;filebrowser;filbrowser;"
 
 #. Translators: The action <label> is about to be exported
 #: src/cact/cact-export-ask.c:401
@@ -3859,15 +3859,15 @@ msgid "Output the menu schemas"
 msgstr "Vis menuskemaerne"
 
 #: src/utils/na-print-schemas.c:136
-msgid "Output the Caja-Actions MateConf schemas on stdout."
-msgstr "Vis Caja-Actions MateConf-skemaerne på standardud."
+msgid "Output the Caja-Actions NexarisConf schemas on stdout."
+msgstr "Vis Caja-Actions NexarisConf-skemaerne på standardud."
 
 #: src/utils/na-print-schemas.c:140
 msgid ""
-"As of version 3.1.0, MateConf as an I/O provider is deprecated.\n"
+"As of version 3.1.0, NexarisConf as an I/O provider is deprecated.\n"
 "This program is no more maintained."
 msgstr ""
-"Fra og med version 3.1.0, er MateConf som en I/O-leverandør forældet. Dette "
+"Fra og med version 3.1.0, er NexarisConf som en I/O-leverandør forældet. Dette "
 "program vedligeholdes ikke længere."
 
 #: src/utils/na-print-schemas.c:159

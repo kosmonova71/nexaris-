@@ -5,7 +5,7 @@
 # Copyright (C) 2006-2008 Frederic Ruaudel and others (see AUTHORS)
 # Copyright (C) 2009-2012 Pierre Wieser and others (see AUTHORS)
 # Copyright (C) 2012-2020 Wolfgang Ulbrich and others (see AUTHORS)
-# Copyright (C) 2021 MATE Developers
+# Copyright (C) 2021 Nexaris Developers
 #
 # Caja-Actions is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General  Public  License  as
@@ -34,11 +34,11 @@ dnl define NA_MAINTAINER_CHECK_MODE
 dnl
 dnl Don''t agree with maintainer mode use
 dnl See http://www.gnu.org/software/automake/manual/automake.html#maintainer_002dmode
-dnl but nexaris-autogen.sh forces its usage and mate_common_init requires it
-dnl is nonetheless explicitely required by mate_maintainer_mode_defines macro
+dnl but nexaris-autogen.sh forces its usage and nexaris_common_init requires it
+dnl is nonetheless explicitely required by nexaris_maintainer_mode_defines macro
 
 AC_DEFUN([NA_MAINTAINER_CHECK_MODE],[
-	AC_REQUIRE([MATE_MAINTAINER_MODE_DEFINES])
+	AC_REQUIRE([Nexaris_MAINTAINER_MODE_DEFINES])
 
 	msg_maintainer_mode="disabled"
 	AC_MSG_CHECKING([whether to enable maintainer mode])

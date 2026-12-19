@@ -1,0 +1,12 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+binary=${pc_top_builddir}/nexaris-settings-daemon/nexaris-settings-daemon
+
+Name: nexaris-settings-daemon
+Description: Utility library for accessing nexaris-settings-daemon over DBUS
+Requires: glib-2.0 dbus-1
+Version: @VERSION@
+Libs: ${pc_top_builddir}/${pcfiledir}/libnexaris-settings-daemon.la
+Cflags: -I${pc_top_builddir}/${pcfiledir}/..

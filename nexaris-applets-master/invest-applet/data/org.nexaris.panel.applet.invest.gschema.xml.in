@@ -1,5 +1,5 @@
 <schemalist gettext-domain="@GETTEXT_PACKAGE@">
-  <schema id="org.mate.panel.applet.invest">
+  <schema id="org.nexaris.panel.applet.invest">
     <key name="stock-symbols" type="as">
       <default>['AAPL', 'GOOG', 'IBM']</default>
       <summary>Stock symbols to track</summary>

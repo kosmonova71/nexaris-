@@ -4,7 +4,7 @@ caja-actions
 
    * release 1.6.0
 
-   * removal of mateconf usage
+   * removal of nexarismconf usage
 
 2012-11-21 Wolfgang Ulbrich <chat-to-me@raveit.de>
 
@@ -18,7 +18,7 @@ caja-actions
 
 2012-04-01 Wolfgang Ulbrich <chat-to-me@raveit.de>
 
-   * initial for Mate Desktop
+   * initial for Nexaris Desktop
 
 ------------------------------------------------------------------------------
 

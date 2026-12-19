@@ -1,8 +1,8 @@
 dnl ***************************************************************************
-dnl *** configure.in for MATE-APPLETS                                      ***
+dnl *** configure.in for Nexaris-APPLETS                                      ***
 dnl ***************************************************************************
-AC_INIT([mate-applets], [1.28.1], [https://github.com/mate-desktop/mate-applets/issues],
-        [mate-applets], [https://mate-desktop.org])
+AC_INIT([nexaris-applets], [1.28.1], [https://github.com/nexaris-desktop/nexaris-applets/issues],
+        [nexaris-applets], [https://nexaris-desktop.org])
 AC_PREREQ(2.59)
 
 AC_CONFIG_HEADERS(config.h)
@@ -11,7 +11,7 @@ m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
 AC_CONFIG_MACRO_DIR(m4)
 
 dnl ***************************************************************************
-dnl *** Minimum library versions for MATE-APPLETS                          ***
+dnl *** Minimum library versions for Nexaris-APPLETS                          ***
 dnl ***************************************************************************
 GLIB_REQUIRED=2.50.0
 GIO_REQUIRED=2.50.0
@@ -27,7 +27,7 @@ LIBXML_REQUIRED=2.5.0
 POLKIT_REQUIRED=0.97
 LIBWNCK_REQUIRED=3.0.0
 GUCHARMAP_REQUIRED=3.0.0
-MATE_DESKTOP_REQUIRED=1.27.1
+Nexaris_DESKTOP_REQUIRED=1.27.1
 dnl ***************************************************************************
 
 AM_MAINTAINER_MODE
@@ -42,7 +42,7 @@ AC_PATH_XTRA
 X_LIBS="$X_LIBS $X_PRE_LIBS -lX11 $X_EXTRA_LIBS"
 AC_SUBST(X_LIBS)
 
-MATE_COMPILE_WARNINGS
+nexaris_COMPILE_WARNINGS
 
 dnl Check for non-portable headers
 AC_CHECK_HEADERS([pty.h values.h])
@@ -61,15 +61,15 @@ PKG_CHECK_MODULES(GTK, gtk+-3.0 >= $GTK_REQUIRED)
 AC_SUBST(GTK_FLAGS)
 AC_SUBST(GTK_LIBS)
 
-dnl -- check for libmatepanelapplet4 (required) ------------------------------------
-PKG_CHECK_MODULES(MATE_APPLETS4, libmatepanelapplet-4.0 >= $LIBPANEL4_REQUIRED)
-AC_SUBST(MATE_APPLETS4_CFLAGS)
-AC_SUBST(MATE_APPLETS4_LIBS)
+dnl -- check for libnexaris-panelapplet4 (required) ------------------------------------
+PKG_CHECK_MODULES(Nexaris_APPLETS4, libnexaris-panelapplet-4.0 >= $LIBPANEL4_REQUIRED)
+AC_SUBST(Nexaris_APPLETS4_CFLAGS)
+AC_SUBST(Nexaris_APPLETS4_LIBS)
 
-dnl -- check for mate-desktop-2.0 (required) ------------------------------------
-PKG_CHECK_MODULES(MATE_DESKTOP, mate-desktop-2.0 >= $MATE_DESKTOP_REQUIRED)
-AC_SUBST(MATE_DESKTOP_CFLAGS)
-AC_SUBST(MATE_DESKTOP_LIBS)
+dnl -- check for nexaris-desktop-2.0 (required) ------------------------------------
+PKG_CHECK_MODULES(Nexaris_DESKTOP, nexaris-desktop-2.0 >= $Nexaris_DESKTOP_REQUIRED)
+AC_SUBST(Nexaris_DESKTOP_CFLAGS)
+AC_SUBST(Nexaris_DESKTOP_LIBS)
 
 dnl -- check for libgtop (optional) -------------------------------------------
 build_gtop_applets=false
@@ -83,7 +83,7 @@ AM_CONDITIONAL(BUILD_GTOP_APPLETS, $build_gtop_applets)
 
 dnl -- check for libwnck (required) -------------------------------------------
 PKG_CHECK_MODULES(LIBWNCK, libwnck-3.0 >= $LIBWNCK_REQUIRED,,
-	AC_MSG_ERROR([libwnck is required to build mate-applets.], 1))
+	AC_MSG_ERROR([libwnck is required to build nexaris-applets.], 1))
 
 AC_SUBST(LIBWNCK_CFLAGS)
 AC_SUBST(LIBWNCK_LIBS)
@@ -130,7 +130,7 @@ AM_CONDITIONAL(HAVE_DBUS, test "x$HAVE_DBUS" = "xyes")
 AC_SUBST(DBUS_CFLAGS)
 AC_SUBST(DBUS_LIBS)
 
-dnl -- check for PolicyKit and PolicyKit-mate (optional) -----------------------------------------
+dnl -- check for PolicyKit and PolicyKit-nexaris (optional) -----------------------------------------
 POLKIT_CFLAGS=
 POLKIT_LIBS=
 AC_ARG_ENABLE([polkit],
@@ -196,14 +196,14 @@ PKG_CHECK_MODULES(XML2, libxml-2.0 >= $LIBXML_REQUIRED)
 AC_SUBST(XML2_CFLAGS)
 AC_SUBST(XML2_LIBS)
 
- dnl -- check for libmateweather (required for mateweather applet) ------------------
-build_libmateweather_applets=false
-PKG_CHECK_MODULES(LIBMATEWEATHER, mateweather >= 1.17.0,
-	          build_libmateweather_applets=true,
-		  AC_MSG_WARN([libmateweather not found. Not building the weather applet.]))
-AC_SUBST(LIBMATEWEATHER_CFLAGS)
-AC_SUBST(LIBMATEWEATHER_LIBS)
-AM_CONDITIONAL(BUILD_LIBMATEWEATHER_APPLETS, $build_libmateweather_applets)
+ dnl -- check for libnexaris-weather (required for nexarisweather applet) ------------------
+build_libnexaris-weather_applets=false
+PKG_CHECK_MODULES(LIBNEXARISWEATHER, nexarisweather >= 1.17.0,
+	          build_libnexaris-weather_applets=true,
+		  AC_MSG_WARN([libnexaris-weather not found. Not building the weather applet.]))
+AC_SUBST(LIBNEXARISWEATHER_CFLAGS)
+AC_SUBST(LIBNEXARISWEATHER_LIBS)
+AM_CONDITIONAL(BUILD_LIBNEXARISWEATHER_APPLETS, $build_libnexaris-weather_applets)
 
 dnl ***************************************************************************
 dnl *** GSettings                                                           ***
@@ -235,10 +235,10 @@ dnl ***************************************************************************
 AM_GNU_GETTEXT_VERSION([0.19.8])
 AM_GNU_GETTEXT([external])
 
-GETTEXT_PACKAGE=mate-applets
+GETTEXT_PACKAGE=nexaris-applets
 AC_SUBST(GETTEXT_PACKAGE)
 AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE, "$GETTEXT_PACKAGE", [Gettext Package])
-AC_DEFINE_DIR(MATELOCALEDIR, "${datadir}/locale", [locale directory])
+AC_DEFINE_DIR(NEXARISLOCALEDIR, "${datadir}/locale", [locale directory])
 
 dnl ***************************************************************************
 dnl *** yelp-tools                                                          ***
@@ -539,7 +539,7 @@ AC_ARG_ENABLE([in-process],
 
 # Automake conditional on whether to build in-process
 AM_CONDITIONAL([ENABLE_IN_PROCESS], [test "x$enable_in_process" = "xyes"])
-# Automake value expected to be substitued in .mate-panel-apple.* for the value of "InProcess"
+# Automake value expected to be substitued in .nexaris-panel-apple.* for the value of "InProcess"
 AS_IF([test "x$enable_in_process" = "xyes"],
       [AC_SUBST([APPLET_IN_PROCESS], [true])],
       [AC_SUBST([APPLET_IN_PROCESS], [false])])
@@ -548,8 +548,8 @@ AS_IF([test "x$enable_in_process" = "xyes"],
       [AC_DEFINE([ENABLE_IN_PROCESS], [1], [building in-process])])
 # Convenience C define selecting the right applet factory
 AS_IF([test "x$enable_in_process" = "xyes"],
-      [factory=MATE_PANEL_APPLET_IN_PROCESS_FACTORY],
-      [factory=MATE_PANEL_APPLET_OUT_PROCESS_FACTORY])
+      [factory=Nexaris_PANEL_APPLET_IN_PROCESS_FACTORY],
+      [factory=Nexaris_PANEL_APPLET_OUT_PROCESS_FACTORY])
 AC_DEFINE_UNQUOTED([PANEL_APPLET_FACTORY], [$factory], [Panel applet factory])
 
 dnl ***************************************************************************
@@ -565,11 +565,11 @@ iconsdir="${datadir}/icons"
 AC_SUBST(iconsdir)
 pixmapsdir="${datadir}/pixmaps"
 AC_SUBST(pixmapsdir)
-pkgdatadir="${datadir}/mate-applets"
+pkgdatadir="${datadir}/nexaris-applets"
 AC_SUBST(pkgdatadir)
 
-AC_DEFINE_DIR(MATE_PIXMAPSDIR, "${pixmapsdir}", [Mate Pixmaps Directory])
-AC_DEFINE_DIR(PKGDATADIR, "${pkgdatadir}", [Mate Applets Directory])
+AC_DEFINE_DIR(Nexaris_PIXMAPSDIR, "${pixmapsdir}", [Nexaris Pixmaps Directory])
+AC_DEFINE_DIR(PKGDATADIR, "${pkgdatadir}", [Nexaris Applets Directory])
 AC_DEFINE_DIR(DATADIR, "${datadir}", [datadir])
 AC_DEFINE_DIR(PKG_DATA_DIR, "${pkgdatadir}", [pkgdatadir])
 AC_DEFINE_DIR(SYSCONFDIR, "${sysconfdir}", [sysconfdir])
@@ -597,42 +597,42 @@ accessx-status/icons/Makefile
 accessx-status/src/Makefile
 drivemount/Makefile
 drivemount/data/Makefile
-drivemount/data/org.mate.drivemount.gschema.xml
+drivemount/data/org.nexaris.drivemount.gschema.xml
 drivemount/help/Makefile
 drivemount/src/Makefile
 multiload/Makefile
 multiload/data/Makefile
-multiload/data/org.mate.panel.applet.multiload.gschema.xml
+multiload/data/org.nexaris.panel.applet.multiload.gschema.xml
 multiload/docs/Makefile
 multiload/src/Makefile
 charpick/Makefile
-charpick/org.mate.panel.applet.charpick.gschema.xml
+charpick/org.nexaris.panel.applet.charpick.gschema.xml
 charpick/help/Makefile
 invest-applet/Makefile
 invest-applet/docs/Makefile
 invest-applet/invest/Makefile
 invest-applet/data/Makefile
-invest-applet/data/org.mate.panel.applet.invest.gschema.xml
+invest-applet/data/org.nexaris.panel.applet.invest.gschema.xml
 invest-applet/data/art/Makefile
-mateweather/Makefile
-mateweather/data/Makefile
-mateweather/docs/Makefile
-mateweather/src/Makefile
+nexarisweather/Makefile
+nexarisweather/data/Makefile
+nexarisweather/docs/Makefile
+nexarisweather/src/Makefile
 geyes/Makefile
 geyes/data/Makefile
-geyes/data/org.mate.panel.applet.geyes.gschema.xml
+geyes/data/org.nexaris.panel.applet.geyes.gschema.xml
 geyes/icons/Makefile
 geyes/themes/Makefile
 geyes/docs/Makefile
 geyes/src/Makefile
 battstat/Makefile
-battstat/org.mate.panel.applet.battstat.gschema.xml
+battstat/org.nexaris.panel.applet.battstat.gschema.xml
 battstat/apmlib/Makefile
 battstat/sounds/Makefile
 battstat/docs/Makefile
 man/Makefile
 stickynotes/Makefile
-stickynotes/org.mate.stickynotes.gschema.xml
+stickynotes/org.nexaris.stickynotes.gschema.xml
 stickynotes/pixmaps/Makefile
 stickynotes/docs/Makefile
 trashapplet/Makefile
@@ -641,22 +641,22 @@ trashapplet/src/Makefile
 trashapplet/docs/Makefile
 cpufreq/Makefile
 cpufreq/data/Makefile
-cpufreq/data/org.mate.panel.applet.cpufreq.gschema.xml
+cpufreq/data/org.nexaris.panel.applet.cpufreq.gschema.xml
 cpufreq/src/Makefile
 cpufreq/src/cpufreq-selector/Makefile
 cpufreq/pixmaps/Makefile
 cpufreq/help/Makefile
 timerapplet/Makefile
 timerapplet/data/Makefile
-timerapplet/data/org.mate.panel.applet.timer.gschema.xml
+timerapplet/data/org.nexaris.panel.applet.timer.gschema.xml
 timerapplet/src/Makefile
 command/Makefile
 command/data/Makefile
-command/data/org.mate.panel.applet.command.gschema.xml
+command/data/org.nexaris.panel.applet.command.gschema.xml
 command/src/Makefile
 netspeed/Makefile
 netspeed/data/Makefile
-netspeed/data/org.mate.panel.applet.netspeed.gschema.xml
+netspeed/data/org.nexaris.panel.applet.netspeed.gschema.xml
 netspeed/icons/Makefile
 netspeed/src/Makefile
 netspeed/help/Makefile
@@ -689,7 +689,7 @@ Configure summary:
             - enabling suid bit    $enable_suid
         - drivemount               always
         - geyes                    always
-        - mateweather              $build_libmateweather_applets
+        - nexarisweather              $build_libnexaris-weather_applets
         - invest-applet            $build_invest_applet
         - multiload                $build_gtop_applets
         - netspeed                 $build_gtop_applets

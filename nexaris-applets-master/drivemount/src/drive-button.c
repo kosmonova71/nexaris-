@@ -31,7 +31,7 @@
 #include <gdk/gdkkeysyms.h>
 #include <gio/gdesktopappinfo.h>
 
-#include <libmate-desktop/mate-image-menu-item.h>
+#include <libnexaris-desktop/nexaris-image-menu-item.h>
 
 #include <string.h>
 
@@ -75,15 +75,14 @@ drive_button_class_init (DriveButtonClass *class)
 
     provider = gtk_css_provider_new ();
 
-    gtk_css_provider_load_from_data (provider,
-                                     "#drive-button {\n"
-                                     " border-width: 0px;\n"
-                                     " padding: 0px;\n"
-                                     " margin: 0px;\n"
-                                     "}",
-                                     -1, NULL);
+    gtk_css_provider_load_from_string (provider,
+                                       "#drive-button {\n"
+                                       " border-width: 0px;\n"
+                                       " padding: 0px;\n"
+                                       " margin: 0px;\n"
+                                       "}");
 
-    gtk_style_context_add_provider_for_screen (gdk_screen_get_default (),
+    gtk_style_context_add_provider_for_display (gdk_display_get_default (),
                                     GTK_STYLE_PROVIDER (provider),
                                     GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
     g_object_unref (provider);
@@ -96,7 +95,7 @@ drive_button_init (DriveButton *self)
 
     image = gtk_image_new ();
     gtk_container_add (GTK_CONTAINER (self), image);
-    gtk_widget_show (image);
+    gtk_widget_set_visible (image, TRUE);
 
     self->volume = NULL;
     self->mount = NULL;
@@ -106,10 +105,10 @@ drive_button_init (DriveButton *self)
     self->popup_menu = NULL;
 
     /* GTK4: widget *_event signals -> event controllers */
-    mateapplets_compat_connect_button_press ((gpointer) self,
+    nexarisapplets_compat_connect_button_press ((gpointer) self,
                                              G_CALLBACK (drive_button_button_press),
                                              NULL);
-    mateapplets_compat_connect_key_press ((gpointer) self,
+    nexarisapplets_compat_connect_key_press ((gpointer) self,
                                           G_CALLBACK (drive_button_key_press),
                                           NULL);
 
@@ -272,7 +271,6 @@ static gboolean
 drive_button_update (gpointer user_data)
 {
     DriveButton *self;
-    GdkScreen *screen;
     GtkIconTheme *icon_theme;
     GtkIconInfo *icon_info;
     GIcon *icon;
@@ -299,8 +297,7 @@ drive_button_update (gpointer user_data)
     if (!self->volume && !self->mount)
     {
         gtk_widget_set_tooltip_text (GTK_WIDGET (self), _("nothing to mount"));
-        screen = gtk_widget_get_screen (GTK_WIDGET (self));
-        icon_theme = gtk_icon_theme_get_for_screen (screen); //m
+        icon_theme = gtk_icon_theme_get_for_display (gtk_widget_get_display (GTK_WIDGET (self)));
         // note - other good icon would be emblem-unreadable
         icon_info = gtk_icon_theme_lookup_icon_for_scale (icon_theme, "media-floppy",
                                                           MIN (width, height), scale,
@@ -353,8 +350,7 @@ drive_button_update (gpointer user_data)
     g_free (tip);
     g_free (display_name);
 
-    screen = gtk_widget_get_screen (GTK_WIDGET (self));
-    icon_theme = gtk_icon_theme_get_for_screen (screen);
+    icon_theme = gtk_icon_theme_get_for_display (gtk_widget_get_display (GTK_WIDGET (self)));
     icon_info = gtk_icon_theme_lookup_by_gicon_for_scale (icon_theme, icon,
                                                           MIN (width, height), scale,
                                                           GTK_ICON_LOOKUP_USE_BUILTIN);
@@ -395,7 +391,7 @@ drive_button_update (gpointer user_data)
 
         GdkRGBA color;
         GSettings *settings;
-        settings = g_settings_new ("org.mate.drivemount");
+        settings = g_settings_new ("org.nexaris.drivemount");
         gchar *color_string = g_settings_get_string (settings, "drivemount-checkmark-color");
         if (!color_string)
                 color_string = g_strdup ("#00ff00");
@@ -551,18 +547,18 @@ create_menu_item (DriveButton *self,
 {
     GtkWidget *item, *image;
 
-    item = mate_image_menu_item_new_with_mnemonic (label);
+    item = nexaris_image_menu_item_new_with_mnemonic (label);
     if (icon_name) {
         image = gtk_image_new_from_icon_name (icon_name, GTK_ICON_SIZE_MENU);
-        mate_image_menu_item_set_image (MATE_IMAGE_MENU_ITEM (item), image);
-        gtk_widget_show (image);
+        nexaris_image_menu_item_set_image (Nexaris_IMAGE_MENU_ITEM (item), image);
+        gtk_widget_set_visible (image, TRUE);
     }
     if (callback)
         g_signal_connect_object (item, "activate",
                                  callback, self,
                                  G_CONNECT_SWAPPED);
     gtk_widget_set_sensitive (item, sensitive);
-    gtk_widget_show (item);
+    gtk_widget_set_visible (item, TRUE);
     return item;
 }
 
@@ -625,14 +621,14 @@ open_drive (DriveButton *self,
                           G_CALLBACK (gtk_widget_destroy),
                           NULL);
 
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
         g_error_free (error);
     }
 
     g_object_unref (file);
 }
 
-/* copied from mate-volume-manager/src/manager.c maybe there is a better way than
+/* copied from nexaris-volume-manager/src/manager.c maybe there is a better way than
  * duplicating this code? */
 
 /*
@@ -720,7 +716,7 @@ gvm_check_dvd_only (const char *udi,
 
     return retval;
 }
-/* END copied from mate-volume-manager/src/manager.c */
+/* END copied from nexaris-volume-manager/src/manager.c */
 
 static gboolean
 check_dvd_video (DriveButton *self)
@@ -996,8 +992,6 @@ drive_button_ensure_popup (DriveButton *self)
      * are always available.  Set menu and it's toplevel window to
      * follow panel theme */
     GtkWidget *toplevel = gtk_widget_get_toplevel (self->popup_menu);
-    GtkStyleContext *context;
-    context = gtk_widget_get_style_context (GTK_WIDGET (toplevel));
-    gtk_style_context_add_class (context,"gnome-panel-menu-bar");
-    gtk_style_context_add_class (context,"mate-panel-menu-bar");
+    gtk_widget_add_css_class (GTK_WIDGET (toplevel), "gnome-panel-menu-bar");
+    gtk_widget_add_css_class (GTK_WIDGET (toplevel), "nexaris-panel-menu-bar");
 }

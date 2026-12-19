@@ -2,13 +2,13 @@ dbus_servicesdir = $(datadir)/dbus-1/system-services
 dbus_confdir = $(DBUS_SYS_DIR)
 polkitdir = $(datadir)/polkit-1/actions
 
-dbus_services_in_files = org.mate.SettingsDaemon.DateTimeMechanism.service.in
-polkit_in_files = org.mate.settingsdaemon.datetimemechanism.policy.in
+dbus_services_in_files = org.nexaris.SettingsDaemon.DateTimeMechanism.service.in
+polkit_in_files = org.nexaris.settingsdaemon.datetimemechanism.policy.in
 
 $(BUILT_SOURCES) : $(srcdir)/msd-datetime-mechanism.xml
 	$(AM_V_GEN) $(GDBUS_CODEGEN) \
-		--interface-prefix org.mate.SettingsDaemon. \
-		--c-namespace MateSettings \
+		--interface-prefix org.nexaris.SettingsDaemon. \
+		--c-namespace NexarisSettings \
 		--generate-c-code msd-datetime-generated $<
 
 if HAVE_POLKIT
@@ -40,7 +40,7 @@ dbus_services_DATA = $(dbus_services_in_files:.service.in=.service)
 $(dbus_services_DATA): $(dbus_services_in_files)
 	$(AM_V_GEN)sed -e "s|\@LIBEXECDIR\@|$(libexecdir)|" $< > $@
 
-dbus_conf_DATA = org.mate.SettingsDaemon.DateTimeMechanism.conf
+dbus_conf_DATA = org.nexaris.SettingsDaemon.DateTimeMechanism.conf
 
 polkit_DATA = $(polkit_in_files:.policy.in=.policy)
 $(polkit_DATA): $(polkit_in_files)
@@ -53,13 +53,13 @@ endif
 
 EXTRA_DIST =						\
 	$(dbus_services_in_files)			\
-	org.mate.SettingsDaemon.DateTimeMechanism.conf	\
+	org.nexaris.SettingsDaemon.DateTimeMechanism.conf	\
 	$(polkit_in_files)				\
 	msd-datetime-mechanism.xml
 
 CLEANFILES = 		\
-	org.mate.SettingsDaemon.DateTimeMechanism.service	\
-	org.mate.settingsdaemon.datetimemechanism.policy	\
+	org.nexaris.SettingsDaemon.DateTimeMechanism.service	\
+	org.nexaris.settingsdaemon.datetimemechanism.policy	\
 	$(BUILT_SOURCES)
 
 -include $(top_srcdir)/git.mk

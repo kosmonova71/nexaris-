@@ -13,7 +13,7 @@
 - `GTK4_Porting_Plan.md`, `GTK4_Porting_Final_Summary.md`, and
   `Nexaris Desktop GTK4 Migration Plan` are **superseded** (kept for history).
 - `install.sh` — builds all GTK4 components in dependency order
-  (Fedora/dnf), including `libmatekbd-gtk4` and
+  (Fedora/dnf), including `nexaris-kbd-gtk4` and
   `nexaris-control-center-master`. Still-GTK3 components are skipped
   unless `--with-gtk3` (or `--only <name>`) is passed.
 - `nexaris-env.sh` — source to get PATH/PKG_CONFIG_PATH/XDG_* for the staged
@@ -64,7 +64,7 @@ to get proper theming for GTK4/libadwaita apps on non-GNOME desktops including N
 
 ### Phase 1 - Foundation
 
-- Port libmate-desktop first (shared API used everywhere) — **done, links under GTK4**
+- Port libNexaris-desktop first (shared API used everywhere) — **done, links under GTK4**
 - Evaluate/replace libwnck dependence for panel applets
 - Establish Meson builds and CI for GTK4
 - Prototype basic session startup
@@ -73,7 +73,7 @@ to get proper theming for GTK4/libadwaita apps on non-GNOME desktops including N
 
 - Session manager + settings daemon — **session-manager links under GTK4**
 - Marco (X11 first, then Wayland) — **GTK4 build links; runtime as WM unverified**
-- nexaris-panel + 6 essential applets only (**panel + clock/notification-area/wncklet link**):
+- Nexarispanel + 6 essential applets only (**panel + clock/notification-area/wncklet link**):
   - Main menu
   - Window list / tasklist
   - Workspace switcher
@@ -85,7 +85,7 @@ to get proper theming for GTK4/libadwaita apps on non-GNOME desktops including N
 ### Phase 3 - Key Applications
 
 - Caja (file manager) - large but high value
-- nexaris-terminal - ported and runtime-verified
+- Nexaristerminal - ported and runtime-verified
 
 ### Phase 4 - Integration & Polish
 
@@ -167,14 +167,14 @@ Notes:
 
 - `--only` skips unlisted projects entirely — their deps must already be
   installed (e.g. from a previous full `install.sh` run).
-- Test coverage is thin: libmateweather, nexaris-desktop, nexaris-menus,
-  nexaris-terminal, and nexaris-control-center (display tests only) define
-  Meson tests. nexaris-panel, nexaris-session-manager, libwnck-gtk4,
-  and libmatekbd-gtk4 have no Meson tests yet.
+- Test coverage is thin: nexaris-weather-gtk4, nexaris-desktop-master, nexaris-menus,
+  nexaris-terminal-master, and nexaris-control-center-master (display tests only) define
+  Meson tests. nexaris-panel-master, nexaris-session-manager-master, libwnck-gtk4,
+  and nexaris-kbd-gtk4 have no Meson tests yet.
 - Per-component build dirs are `<component>/builddir_installer`; several
   components also have ad-hoc dirs (`builddir_gtk4`, `builddir_test`, ...)
   from manual experiments — prefer `builddir_installer` for reproducibility.
-- Autotools components (caja, nexaris-settings-daemon, libmatekbd-gtk4):
+- Autotools components (nexaris-master, nexaris-settings-daemon-master, nexaris-kbd-gtk4):
   bare `make check` fails for caja's `eel/check-eel` unless the staged
   libs are on the linker path — run `source ./nexaris-env.sh` first, or go
   through `install.sh` (it exports `LD_LIBRARY_PATH` for the prefix).
@@ -249,33 +249,33 @@ Component directories at the repo root (verified status in
 
 ### Core Shell
 
-1. **libmate-desktop** (`nexaris-desktop-master`) — shared library; GTK4 links
-2. **nexaris-session-manager** (`nexaris-session-manager-master`) — GTK4 links
-3. **nexaris-settings-daemon** (`nexaris-settings-daemon-master`) — GTK4 (autotools; builds and runs on Wayland)
+1. **libNexaris-desktop** (`nexaris-desktop-master`) — shared library; GTK4 links
+2. **Nexarissession-manager** (`nexaris-session-manager-master`) — GTK4 links
+3. **Nexarissettings-daemon** (`nexaris-settings-daemon-master`) — GTK4 (autotools; builds and runs on Wayland)
 4. **marco** (`marco-master`) — **removed from the workspace**
    (2026-12-04). Was the X11 window manager, GTK4-linked and
    runtime-verified as WM on X11, frozen pending the Wayland-only
    direction (Wayfire compositor; X11/XWayland being dropped). The
    tree is deleted and `install.sh` no longer builds it.
-5. **nexaris-panel** (`nexaris-panel-master`) + applets — GTK4 links (panel, clock,
+5. **Nexarispanel** (`nexaris-panel-master`) + applets — GTK4 links (panel, clock,
    notification-area, wncklet); wncklet Wayland backend **enabled** via the
    in-tree `xfw-lite` shim (`applets/wncklet/xfw-lite/`) — a minimal
    libxfce4windowing-compatible API over `zwlr-foreign-toplevel-management`
    (wayfire's `foreign-toplevel` plugin) plus real workspaces via
    wayfire's JSON IPC (`ipc`/`ipc-rules`/`vswitch` plugins)
-6. **Settings UI** — nexaris-control-center GTK4 port (capplets + shell;
+6. **Settings UI** — Nexariscontrol-center GTK4 port (capplets + shell;
    see the Applications section)
 
 ### Supporting Libraries (GTK4 forks in-tree)
 
 - `libwnck-gtk4` — real port, `libwnck-4.so` (own git repo)
-- `libmateweather-gtk4` — real upstream port; weather widgets still on GTK4 deprecated API
-- `libmatekbd-gtk4` — GTK4 fork (system `libmatekbd-devel` used by install.sh)
+- `nexaris-weather-gtk4` — real upstream port; weather widgets still on GTK4 deprecated API
+- `nexaris-kbd-gtk4` — GTK4 fork (system `libNexariskbd-devel` used by install.sh)
 - `nexaris-menus` — GTK4 links (own git repo)
 
 ### Applications
 
-- **caja-master** — file manager, GTK4 port in progress (autotools
+- **nexaris-master** — file manager, GTK4 port in progress (autotools
   build links; window maps on X11/Wayland; widget *_event signals
   bridged via compat event-controller shims; DnD target handling being
   ported to GTK4's GdkContentFormats/GtkDropTarget API (in tree,
@@ -292,24 +292,20 @@ Component directories at the repo root (verified status in
 ### Workspace-wide GTK4 port (in progress, 2026-12-06)
 
 `install.sh` covers every buildable component. Ported and
-verified: **nexaris-applets**, **nexaris-notification-daemon** (daemon +
-themes; panel applet disabled), **nexaris-polkit**, **libmatemixer** (no
-GTK dep), **caja-dropbox**, **nexaris-user-share**, **mozo**,
-**python-caja** (C extension; examples still GTK2-era docs-only).
-**nexaris-screensaver** has a GTK4/Wayland port (meson build compiles:
-daemon + lock client + command + preferences + copy-theme-dialog +
-6 savers; X11 backend, auth dialog, and gl-helper unported).
-Runtime smoke-tested on the headless wayfire session: saver
-activate/deactivate cycles work, preferences UI loads; screen
-locking requires compositor `ext-session-lock-v1` support (wayfire
-≥0.10's session-lock plugin supports it; compositors without it
-degrade to an unlocked saver). Lock auth uses PAM
-(`gs-auth-pam` + `pam-devel`, both now required — pwent auth could
-never succeed unprivileged and caused a lockout freeze). In
-`install.sh`.
+verified: **nexaris-applets-master**, **nexaris-notification-daemon-master** (daemon +
+themes; panel applet disabled), **nexaris-polkit-master**, **nexaris-libnexaris-mixer** (no
+GTK dep), **caja-dropbox-master**, **nexaris-user-share-master**, **mozo-master**,
+**python-caja-master** (C extension; examples still GTK2-era docs-only).
+**nexaris-screensaver-master was removed from the build (2026-12-19)**:
+GDM is the sole login screen and there is no in-session lock client.
+Its source tree remains in the workspace but `install.sh` no longer
+builds it; wayfire's `session-lock` plugin and lock bindings were
+removed from `wayfire.ini.in`, and lock entry points fall back to
+xscreensaver only if installed. See `GTK4_Porting_Status.md` →
+"Screensaver/lock removal".
 All GTK3-only and X11-only project directories have been removed from this workspace.
 To rebuild GTK3/X11 support, restore the project sources from the upstream
-Nexaris repositories (github.com/nexaris-desktop) — `--with-gtk3` is accepted by
+Nexaris repositories (github.com/Nexarisdesktop) — `--with-gtk3` is accepted by
 `install.sh` but is currently a no-op since `gtk3_projects` is empty.
 Hard-blocked: None (all previously
 hard-blocked X11-only projects have been removed from the workspace).
@@ -322,5 +318,5 @@ port pass".
 2. **Eye of Nexaris** -> Loupe (modern image viewer)
 3. **Pluma** -> GNOME Text Editor (any GTK4 text editor)
 4. **Engrampa** -> File Roller (archive manager)
-5. **Most nexaris-utils** -> Modern tools
+5. **Most Nexarisutils** -> Modern tools
 6. **Extra applets, media tools, games** -> Replace with existing apps

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
 <!ENTITY appversion "2.26">
-<!ENTITY app "mate-user-share">
+<!ENTITY app "nexaris-user-share">
 ]>
 <article id="index" lang="pl">
   <articleinfo>
 	 <title>Podręcznik Współdzielania Osobistych Plików</title>
-     <copyright><year>2015-2020</year><holder>Projekt Dokumentacji MATE</holder></copyright>
+     <copyright><year>2015-2020</year><holder>Projekt Dokumentacji Nexaris</holder></copyright>
 	 <copyright><year>2009</year> <holder>Red Hat, Inc.</holder></copyright>
 
 	 <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="legal.xml"/>
@@ -21,33 +21,33 @@
 			 <para role="author">Matthias Clasen <email>mclasen@redhat.com</email></para>
 		  </revdescription></revision>
 	 </revhistory>
-	 <releaseinfo>Ten podręcznik opisuje wersję 2.26 mate-user-share.</releaseinfo>
+	 <releaseinfo>Ten podręcznik opisuje wersję 2.26 nexaris-user-share.</releaseinfo>
 	 <legalnotice>
 		<title>Opinia</title>
-		<para>Aby zaraportować błąd lub sugestię dotyczącą aplikacji mate-user-share lub tego podręcznika, postępuj zgodnie ze wskazówkami w <ulink url="help:mate-user-guide/feedback" type="help">MATE Feedback Page</ulink>.</para>
+		<para>Aby zaraportować błąd lub sugestię dotyczącą aplikacji nexaris-user-share lub tego podręcznika, postępuj zgodnie ze wskazówkami w <ulink url="help:nexaris-user-guide/feedback" type="help">Nexaris Feedback Page</ulink>.</para>
 	 </legalnotice>
     <abstract role="description">
-      <para>mate-user-share jest usługą sesji która pozwala na łatwe współdzielenie plików pomiędzy kilkoma komputerami.</para>
+      <para>nexaris-user-share jest usługą sesji która pozwala na łatwe współdzielenie plików pomiędzy kilkoma komputerami.</para>
     </abstract>
   </articleinfo>
-  <indexterm><primary>mate-user-share</primary></indexterm>
+  <indexterm><primary>nexaris-user-share</primary></indexterm>
   <indexterm><primary>współdzielanie plików</primary></indexterm>
   <indexterm><primary>współdzielanie</primary></indexterm>
 
-  <sect1 id="mate-user-share-intro">
+  <sect1 id="nexaris-user-share-intro">
 	 <title>Wprowadzenie</title>
-	 <para>mate-user-share jest usługą sesji, która eksportuje zawartość <filename>Publicznego</filename> folderu w Twoim katalogu domowym, w taki sposób, że może być łatwo dostępny z innych komputerów w tej samej lokalnej sieci. Na innych komputerach, współdzielony folder będzie wyświetlany pod nazwą '<replaceable>użytkownik</replaceable> współdzielone pliki' w oknie Sieć w <application>caja</application>, gdzie <replaceable>użytkownik</replaceable> będzie zastąpione przez przez twoją nazwę użytkownika.</para>
-	 <para>mate-user-share używa serwera WebDAV do udostępniania <filename>Publicznego</filename> folderu i ogłasza udział w lokalnej sieci używając mDNS</para>
-         <para>Alternatywnie, mate-user-share może udostępnić pliki poprzez ObexFPT poprzez Bluetooth i odebrać pliki które są wysyłane na twój komputer poprzez Bluetooth i poprzez ObexPush.</para>
+	 <para>nexaris-user-share jest usługą sesji, która eksportuje zawartość <filename>Publicznego</filename> folderu w Twoim katalogu domowym, w taki sposób, że może być łatwo dostępny z innych komputerów w tej samej lokalnej sieci. Na innych komputerach, współdzielony folder będzie wyświetlany pod nazwą '<replaceable>użytkownik</replaceable> współdzielone pliki' w oknie Sieć w <application>caja</application>, gdzie <replaceable>użytkownik</replaceable> będzie zastąpione przez przez twoją nazwę użytkownika.</para>
+	 <para>nexaris-user-share używa serwera WebDAV do udostępniania <filename>Publicznego</filename> folderu i ogłasza udział w lokalnej sieci używając mDNS</para>
+         <para>Alternatywnie, nexaris-user-share może udostępnić pliki poprzez ObexFPT poprzez Bluetooth i odebrać pliki które są wysyłane na twój komputer poprzez Bluetooth i poprzez ObexPush.</para>
   </sect1>
 
-  <sect1 id="mate-user-share-getting-started">
+  <sect1 id="nexaris-user-share-getting-started">
     <title>Pierwsze kroki</title>
 
-    <sect2 id="mate-user-share-start">
+    <sect2 id="nexaris-user-share-start">
        <title>Uruchamianie mater-user-share</title>
 
-       <para>Usługa mate-user-share jest normalnie uruchamiana poprzez <application>mate-session</application> podczas logowania. Można to zmienić poprzez otwarcie <menuchoice><guimenu>Preferencje</guimenu><guimenu>Programy Startowe</guimenu></menuchoice> w menu <guimenu>System</guimenu> i modyfikację wpisu "Udostępnienia Użytkownika" w liście programów startowych.</para>
+       <para>Usługa nexaris-user-share jest normalnie uruchamiana poprzez <application>nexaris-session</application> podczas logowania. Można to zmienić poprzez otwarcie <menuchoice><guimenu>Preferencje</guimenu><guimenu>Programy Startowe</guimenu></menuchoice> w menu <guimenu>System</guimenu> i modyfikację wpisu "Udostępnienia Użytkownika" w liście programów startowych.</para>
 
        <para>Aby skonfigurować różne aspekty udostępniania plików, użyj Preferencji Udostępniania Plików, które można znaleźć w menu <guimenu>System</guimenu> pod <menuchoice><guimenu>Preferencje</guimenu><guimenu>Osobiste Udostępnianie Plików</guimenu></menuchoice>.</para>
        <figure id="file-sharing-preferences">
@@ -62,7 +62,7 @@
        </figure>
 
      </sect2>
-     <sect2 id="mate-user-share-enabling-sharing">
+     <sect2 id="nexaris-user-share-enabling-sharing">
        <title>Umożliwienie udostępniania poprzez sieć</title>
        <para>Otwórz Preferencje Udostępniania Plików, poprzez <menuchoice><guimenu>Preferencje</guimenu><guimenu>Osobiste Udostępnianie Plików</guimenu></menuchoice>menu <guimenu>System</guimenu>.</para>
        <figure id="sharing-over-the-network">
@@ -88,7 +88,7 @@
          </itemizedlist><note><para>Kiedy ustawisz hasło musisz podać je dla wszystkich użytkowników którym chcesz dać dostęp do współdzielonego pliku. Z tego względu powinieneś użyć hasła które różni się od innych używanych haseł.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-enabling-bluetooth">
+     <sect2 id="nexaris-user-share-enabling-bluetooth">
        <title>Uruchamianie współdzielania plików przez Bluetooth</title>
        <para>Otwórz Preferencje Udostępniania Plików, poprzez <menuchoice><guimenu>Preferencje</guimenu><guimenu>Osobiste Udostępnianie Plików</guimenu></menuchoice>menu <guimenu>System</guimenu>.</para>
        <figure id="sharing-over-bluetooth">
@@ -110,7 +110,7 @@
        </para>
      </sect2>
 
-     <sect2 id="mate-user-share-bluetooth-receiving">
+     <sect2 id="nexaris-user-share-bluetooth-receiving">
        <title>Pobieranie Plików przez Bluetooth</title>
        <para>Otwórz Preferencje Udostępniania Plików, poprzez <menuchoice><guimenu>Preferencje</guimenu><guimenu>Osobiste Udostępnianie Plików</guimenu></menuchoice>menu <guimenu>System</guimenu>.</para>
        <figure id="receiving-over-bluetooth">

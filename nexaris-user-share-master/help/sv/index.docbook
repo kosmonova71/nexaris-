@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
 <!ENTITY appversion "2.26">
-<!ENTITY app "mate-user-share">
+<!ENTITY app "nexaris-user-share">
 ]>
 <article id="index" lang="sv">
   <articleinfo>
 	 <title>Manual för Personlig fildelning</title>
-     <copyright><year>2015-2020</year> <holder>MATE-dokumentationsprojekt</holder></copyright>
+     <copyright><year>2015-2020</year> <holder>Nexaris-dokumentationsprojekt</holder></copyright>
 	 <copyright><year>2009</year> <holder>Red Hat, Inc.</holder></copyright>
 
 	 <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="legal.xml"/>
@@ -21,33 +21,33 @@
 			 <para role="author">Matthias Clasen <email>mclasen@redhat.com</email></para>
 		  </revdescription></revision>
 	 </revhistory>
-	 <releaseinfo>Denna manual beskriver version 2.26 av mate-user-share.</releaseinfo>
+	 <releaseinfo>Denna manual beskriver version 2.26 av nexaris-user-share.</releaseinfo>
 	 <legalnotice>
 		<title>Återkoppling</title>
-		<para>Om du vill rapportera en bugg eller komma med ett förslag angående mate-user-share-programmet eller den här handboken följer du anvisningarna på <ulink url="help:mate-user-guide/feedback" type="help">MATE Feedback Page</ulink>.</para>
+		<para>Om du vill rapportera en bugg eller komma med ett förslag angående nexaris-user-share-programmet eller den här handboken följer du anvisningarna på <ulink url="help:nexaris-user-guide/feedback" type="help">Nexaris Feedback Page</ulink>.</para>
 	 </legalnotice>
     <abstract role="description">
-      <para>mate-user-share är en sessionstjänst som gör det enkelt att dela filer mellan flera datorer.</para>
+      <para>nexaris-user-share är en sessionstjänst som gör det enkelt att dela filer mellan flera datorer.</para>
     </abstract>
   </articleinfo>
-  <indexterm><primary>mate-user-share</primary></indexterm>
+  <indexterm><primary>nexaris-user-share</primary></indexterm>
   <indexterm><primary>fildelning</primary></indexterm>
   <indexterm><primary>delning</primary></indexterm>
 
-  <sect1 id="mate-user-share-intro">
+  <sect1 id="nexaris-user-share-intro">
 	 <title>Introduktion</title>
-	 <para>mate-user-share är en sessionstjänst som exporterar innehållet i den <filename>offentliga</filename> mappen i din hemkatalog, så att det enkelt kan nås från andra datorer i samma lokala nätverk. På de andra datorerna kommer den delade mappen att visas med ett namn som "<replaceable>användarens</replaceable> delade filer" i <application>caja</application> Network-fönstret, där <replaceable>användaren</replaceable> ersätts med ditt användarnamn.</para>
-	 <para>mate-user-share använder en WebDAV-server för att dela den <filename>offentliga</filename> mappen och annonserar den delade mappen i det lokala nätverket med hjälp av mDNS.</para>
-         <para>Dessutom kan mate-user-share göra de delade filerna tillgängliga via ObexFTP över Bluetooth och ta emot filer som skickas till din dator via Bluetooth via ObexPush.</para>
+	 <para>nexaris-user-share är en sessionstjänst som exporterar innehållet i den <filename>offentliga</filename> mappen i din hemkatalog, så att det enkelt kan nås från andra datorer i samma lokala nätverk. På de andra datorerna kommer den delade mappen att visas med ett namn som "<replaceable>användarens</replaceable> delade filer" i <application>caja</application> Network-fönstret, där <replaceable>användaren</replaceable> ersätts med ditt användarnamn.</para>
+	 <para>nexaris-user-share använder en WebDAV-server för att dela den <filename>offentliga</filename> mappen och annonserar den delade mappen i det lokala nätverket med hjälp av mDNS.</para>
+         <para>Dessutom kan nexaris-user-share göra de delade filerna tillgängliga via ObexFTP över Bluetooth och ta emot filer som skickas till din dator via Bluetooth via ObexPush.</para>
   </sect1>
 
-  <sect1 id="mate-user-share-getting-started">
+  <sect1 id="nexaris-user-share-getting-started">
     <title>Komma igång</title>
 
-    <sect2 id="mate-user-share-start">
-       <title>Starta mate-user-share</title>
+    <sect2 id="nexaris-user-share-start">
+       <title>Starta nexaris-user-share</title>
 
-       <para>Tjänsten mate-user-share startas normalt av <application>mate-session</application> när du loggar in. Du kan ändra detta genom att öppna <menuchoice><guimenu>Inställningar</guimenu><guimenu>Starta program</guimenu></menuchoice> i <guimenu>Systemmenyn</guimenu> och ändra posten "User Sharing" i listan över startprogram.</para>
+       <para>Tjänsten nexaris-user-share startas normalt av <application>nexaris-session</application> när du loggar in. Du kan ändra detta genom att öppna <menuchoice><guimenu>Inställningar</guimenu><guimenu>Starta program</guimenu></menuchoice> i <guimenu>Systemmenyn</guimenu> och ändra posten "User Sharing" i listan över startprogram.</para>
 
        <para>För att konfigurera olika aspekter av fildelning använder du File Sharing Preferences, som finns i menyn <guimenu>System</guimenu> under <menuchoice><guimenu>Inställningar</guimenu><guimenu>Personlig fildelning</guimenu></menuchoice>.</para>
        <figure id="file-sharing-preferences">
@@ -62,7 +62,7 @@
        </figure>
 
      </sect2>
-     <sect2 id="mate-user-share-enabling-sharing">
+     <sect2 id="nexaris-user-share-enabling-sharing">
        <title>Möjliggör fildelning över nätverket</title>
        <para>Öppna inställningarna för fildelning med hjälp av <menuchoice><guimenu>Inställningar</guimenu><guimenu>Personlig fildelning</guimenu></menuchoice> i menyn <guimenu>System</guimenu>.</para>
        <figure id="sharing-over-the-network">
@@ -88,7 +88,7 @@
          </itemizedlist> <note><para>När du anger ett lösenord måste du ge lösenordet till alla användare som du vill ska ha tillgång till de delade filerna. Därför bör du använda ett lösenord som skiljer sig från andra lösenord som du använder.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-enabling-bluetooth">
+     <sect2 id="nexaris-user-share-enabling-bluetooth">
        <title>Möjliggör fildelning via Bluetooth</title>
        <para>Öppna inställningarna för fildelning med hjälp av <menuchoice><guimenu>Inställningar</guimenu><guimenu>Personlig fildelning</guimenu></menuchoice> i menyn <guimenu>System</guimenu>.</para>
        <figure id="sharing-over-bluetooth">
@@ -104,7 +104,7 @@
        <para>Om du vill aktivera fildelning via Bluetooth använder du kryssrutan <guilabel>Share public files over Bluetooth.</guilabel> Om du vill tillåta att fjärrenheter med Bluetooth raderar filer i den delade mappen använder du kryssrutan <guilabel>Tillåt fjärrenheter att radera</guilabel> filer. Om du vill tillåta att Bluetooth-enheter på distans får åtkomst till dina delade filer även om de inte är <guilabel>kopplade</guilabel> till din dator, använder du kryssrutan <guilabel>Kräv att fjärrenheter kopplas till den här datorn.</guilabel> <note><para>När du tillåter obundna fjärrenheter att komma åt dina delade filer kan vem som helst med en Bluetooth-aktiverad mobiltelefon i närheten av din dator komma åt och kanske till och med ändra dina delade filer.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-bluetooth-receiving">
+     <sect2 id="nexaris-user-share-bluetooth-receiving">
        <title>Ta emot filer via Bluetooth</title>
        <para>Öppna inställningarna för fildelning med hjälp av <menuchoice><guimenu>Inställningar</guimenu><guimenu>Personlig fildelning</guimenu></menuchoice> i menyn <guimenu>System</guimenu>.</para>
        <figure id="receiving-over-bluetooth">

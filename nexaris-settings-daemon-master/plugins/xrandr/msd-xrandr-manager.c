@@ -2,7 +2,7 @@
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2007, 2008 Red Hat, Inc
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -42,21 +42,21 @@
 #include <gtk/gtk.h>
 #include <gio/gio.h>
 
-#define MATE_DESKTOP_USE_UNSTABLE_API
-#include <libmate-desktop/mate-rr-config.h>
-#include <libmate-desktop/mate-rr.h>
-#include <libmate-desktop/mate-rr-labeler.h>
-#include <libmate-desktop/mate-desktop-utils.h>
+#define Nexaris_DESKTOP_USE_UNSTABLE_API
+#include <libnexaris-desktop/nexaris-rr-config.h>
+#include <libnexaris-desktop/nexaris-rr.h>
+#include <libnexaris-desktop/nexaris-rr-labeler.h>
+#include <libnexaris-desktop/nexaris-desktop-utils.h>
 
 #ifdef HAVE_LIBNOTIFY
 #include <libnotify/notify.h>
 #endif
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-xrandr-manager.h"
 #include "msd-status-icon.h"
 
-#define CONF_SCHEMA                                    "org.mate.SettingsDaemon.plugins.xrandr"
+#define CONF_SCHEMA                                    "org.nexaris.SettingsDaemon.plugins.xrandr"
 #define CONF_KEY_SHOW_NOTIFICATION_ICON                "show-notification-icon"
 #define CONF_KEY_USE_XORG_MONITOR_SETTINGS             "use-xorg-monitor-settings"
 #define CONF_KEY_TURN_ON_EXTERNAL_MONITORS_AT_STARTUP  "turn-on-external-monitors-at-startup"
@@ -75,21 +75,21 @@
 #define MSD_XRANDR_ICON_NAME "msd-xrandr"
 
 /* executable of the control center's display configuration capplet */
-#define MSD_XRANDR_DISPLAY_CAPPLET "mate-display-properties"
+#define MSD_XRANDR_DISPLAY_CAPPLET "nexaris-display-properties"
 
-#define MSD_DBUS_PATH "/org/mate/SettingsDaemon"
-#define MSD_DBUS_NAME "org.mate.SettingsDaemon"
+#define MSD_DBUS_PATH "/org/nexaris/SettingsDaemon"
+#define MSD_DBUS_NAME "org.nexaris.SettingsDaemon"
 #define MSD_XRANDR_DBUS_NAME MSD_DBUS_NAME ".XRANDR"
 #define MSD_XRANDR_DBUS_PATH MSD_DBUS_PATH "/XRANDR"
 
 static const gchar introspection_xml[] =
 "<node>"
-"  <interface name='org.mate.SettingsDaemon.XRANDR'>"
+"  <interface name='org.nexaris.SettingsDaemon.XRANDR'>"
 "    <method name='ApplyConfiguration'>"
 "    </method>"
 "  </interface>"
 ""
-"  <interface name='org.mate.SettingsDaemon.XRANDR_2'>"
+"  <interface name='org.nexaris.SettingsDaemon.XRANDR_2'>"
 "    <method name='ApplyConfiguration'>"
 "      <arg name='parent_window_id' type='x' direction='in'/>"
 "      <arg name='timestamp' type='x' direction='in'/>"
@@ -110,7 +110,7 @@ struct MsdXrandrManagerPrivate
         /* Key code of the XF86RotateWindows key (present on some tablets) */
         guint rotate_windows_keycode;
 
-        MateRRScreen *rw_screen;
+        NexarisRRScreen *rw_screen;
         gboolean running;
 
         MsdStatusIcon *status_icon;
@@ -120,24 +120,24 @@ struct MsdXrandrManagerPrivate
         GThread *key_thread;
         volatile gint key_events_running;
 #endif
-        MateRRConfig *configuration;
-        MateRRLabeler *labeler;
+        NexarisRRConfig *configuration;
+        NexarisRRLabeler *labeler;
         GSettings *settings;
 
         /* fn-F7 status */
         int             current_fn_f7_config;             /* -1 if no configs */
-        MateRRConfig **fn_f7_configs;  /* NULL terminated, NULL if there are no configs */
+        NexarisRRConfig **fn_f7_configs;  /* NULL terminated, NULL if there are no configs */
 
         /* Last time at which we got a "screen got reconfigured" event; see on_randr_event() */
         guint32 last_config_timestamp;
 };
 
-static const MateRRRotation possible_rotations[] = {
-        MATE_RR_ROTATION_0,
-        MATE_RR_ROTATION_90,
-        MATE_RR_ROTATION_180,
-        MATE_RR_ROTATION_270
-        /* We don't allow REFLECT_X or REFLECT_Y for now, as mate-display-properties doesn't allow them, either */
+static const NexarisRRRotation possible_rotations[] = {
+        Nexaris_RR_ROTATION_0,
+        Nexaris_RR_ROTATION_90,
+        Nexaris_RR_ROTATION_180,
+        Nexaris_RR_ROTATION_270
+        /* We don't allow REFLECT_X or REFLECT_Y for now, as nexaris-display-properties doesn't allow them, either */
 };
 
 static void msd_xrandr_manager_finalize (GObject *object);
@@ -147,11 +147,11 @@ static void rebuild_popup_menu (MsdXrandrManager *manager);
 static void ensure_current_configuration_is_saved (void);
 
 static void run_display_capplet (GtkWidget *widget);
-static void get_allowed_rotations_for_output (MateRRConfig *config,
-                                              MateRRScreen *rr_screen,
-                                              MateRROutputInfo *output,
+static void get_allowed_rotations_for_output (NexarisRRConfig *config,
+                                              NexarisRRScreen *rr_screen,
+                                              NexarisRROutputInfo *output,
                                               int *out_num_rotations,
-                                              MateRRRotation *out_rotations);
+                                              NexarisRRRotation *out_rotations);
 
 G_DEFINE_TYPE_WITH_PRIVATE (MsdXrandrManager, msd_xrandr_manager, G_TYPE_OBJECT)
 
@@ -207,21 +207,21 @@ log_msg (const char *format, ...)
 }
 
 static void
-log_output (MateRROutputInfo *output)
+log_output (NexarisRROutputInfo *output)
 {
-        gchar *name = mate_rr_output_info_get_name (output);
-        gchar *display_name = mate_rr_output_info_get_display_name (output);
+        gchar *name = nexaris_rr_output_info_get_name (output);
+        gchar *display_name = nexaris_rr_output_info_get_display_name (output);
 
         log_msg ("        %s: ", name ? name : "unknown");
 
-        if (mate_rr_output_info_is_connected (output)) {
-                if (mate_rr_output_info_is_active (output)) {
+        if (nexaris_rr_output_info_is_connected (output)) {
+                if (nexaris_rr_output_info_is_active (output)) {
                         int x, y, width, height;
-                        mate_rr_output_info_get_geometry (output, &x, &y, &width, &height);
+                        nexaris_rr_output_info_get_geometry (output, &x, &y, &width, &height);
                         log_msg ("%dx%d@%d +%d+%d",
                                  width,
                                  height,
-                                 mate_rr_output_info_get_refresh_rate (output),
+                                 nexaris_rr_output_info_get_refresh_rate (output),
                                  x,
                                  y);
                 } else
@@ -232,19 +232,19 @@ log_output (MateRROutputInfo *output)
         if (display_name)
                 log_msg (" (%s)", display_name);
 
-        if (mate_rr_output_info_get_primary (output))
+        if (nexaris_rr_output_info_get_primary (output))
                 log_msg (" (primary output)");
 
         log_msg ("\n");
 }
 
 static void
-log_configuration (MateRRConfig *config)
+log_configuration (NexarisRRConfig *config)
 {
         int i;
-        MateRROutputInfo **outputs = mate_rr_config_get_outputs (config);
+        NexarisRROutputInfo **outputs = nexaris_rr_config_get_outputs (config);
 
-        log_msg ("        cloned: %s\n", mate_rr_config_get_clone (config) ? "yes" : "no");
+        log_msg ("        cloned: %s\n", nexaris_rr_config_get_clone (config) ? "yes" : "no");
 
         for (i = 0; outputs[i] != NULL; i++)
                 log_output (outputs[i]);
@@ -265,19 +265,19 @@ timestamp_relationship (guint32 a, guint32 b)
 }
 
 static void
-log_screen (MateRRScreen *screen)
+log_screen (NexarisRRScreen *screen)
 {
-        MateRRConfig *config;
+        NexarisRRConfig *config;
         int min_w, min_h, max_w, max_h;
         guint32 change_timestamp, config_timestamp;
 
         if (!log_file)
                 return;
 
-        config = mate_rr_config_new_current (screen, NULL);
+        config = nexaris_rr_config_new_current (screen, NULL);
 
-        mate_rr_screen_get_ranges (screen, &min_w, &max_w, &min_h, &max_h);
-        mate_rr_screen_get_timestamps (screen, &change_timestamp, &config_timestamp);
+        nexaris_rr_screen_get_ranges (screen, &min_w, &max_w, &min_h, &max_h);
+        nexaris_rr_screen_get_timestamps (screen, &change_timestamp, &config_timestamp);
 
         log_msg ("        Screen min(%d, %d), max(%d, %d), change=%u %c config=%u\n",
                  min_w, min_h,
@@ -291,7 +291,7 @@ log_screen (MateRRScreen *screen)
 }
 
 static void
-log_configurations (MateRRConfig **configs)
+log_configurations (NexarisRRConfig **configs)
 {
         int i;
 
@@ -317,7 +317,7 @@ show_timestamps_dialog (MsdXrandrManager *manager, const char *msg)
         guint32 change_timestamp, config_timestamp;
         static int serial;
 
-        mate_rr_screen_get_timestamps (priv->rw_screen, &change_timestamp, &config_timestamp);
+        nexaris_rr_screen_get_timestamps (priv->rw_screen, &change_timestamp, &config_timestamp);
 
         dialog = gtk_message_dialog_new (NULL,
                                          0,
@@ -330,14 +330,14 @@ show_timestamps_dialog (MsdXrandrManager *manager, const char *msg)
                                          config_timestamp);
         g_signal_connect (dialog, "response",
                           G_CALLBACK (gtk_widget_destroy), NULL);
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
 #endif
 }
 
-/* This function centralizes the use of mate_rr_config_apply_from_filename_with_time().
+/* This function centralizes the use of nexaris_rr_config_apply_from_filename_with_time().
  *
- * Optionally filters out MATE_RR_ERROR_NO_MATCHING_CONFIG from
- * mate_rr_config_apply_from_filename_with_time(), since that is not usually an error.
+ * Optionally filters out Nexaris_RR_ERROR_NO_MATCHING_CONFIG from
+ * nexaris_rr_config_apply_from_filename_with_time(), since that is not usually an error.
  */
 static gboolean
 apply_configuration_from_filename (MsdXrandrManager *manager,
@@ -356,11 +356,11 @@ apply_configuration_from_filename (MsdXrandrManager *manager,
         g_free (str);
 
         my_error = NULL;
-        success = mate_rr_config_apply_from_filename_with_time (priv->rw_screen, filename, timestamp, &my_error);
+        success = nexaris_rr_config_apply_from_filename_with_time (priv->rw_screen, filename, timestamp, &my_error);
         if (success)
                 return TRUE;
 
-        if (g_error_matches (my_error, MATE_RR_ERROR, MATE_RR_ERROR_NO_MATCHING_CONFIG)) {
+        if (g_error_matches (my_error, Nexaris_RR_ERROR, Nexaris_RR_ERROR_NO_MATCHING_CONFIG)) {
                 if (no_matching_config_is_an_error)
                         goto fail;
 
@@ -376,20 +376,20 @@ fail:
         return FALSE;
 }
 
-/* This function centralizes the use of mate_rr_config_apply_with_time().
+/* This function centralizes the use of nexaris_rr_config_apply_with_time().
  *
  * Applies a configuration and displays an error message if an error happens.
  * We just return whether setting the configuration succeeded.
  */
 static gboolean
-apply_configuration_and_display_error (MsdXrandrManager *manager, MateRRConfig *config, guint32 timestamp)
+apply_configuration_and_display_error (MsdXrandrManager *manager, NexarisRRConfig *config, guint32 timestamp)
 {
         MsdXrandrManagerPrivate *priv = manager->priv;
         GError *error;
         gboolean success;
 
         error = NULL;
-        success = mate_rr_config_apply_with_time (config, priv->rw_screen, timestamp, &error);
+        success = nexaris_rr_config_apply_with_time (config, priv->rw_screen, timestamp, &error);
         if (!success) {
                 log_msg ("Could not switch to the following configuration (timestamp %u): %s\n", timestamp, error->message);
                 log_configuration (config);
@@ -403,7 +403,7 @@ apply_configuration_and_display_error (MsdXrandrManager *manager, MateRRConfig *
 static void
 restore_backup_configuration_without_messages (const char *backup_filename, const char *intended_filename)
 {
-        backup_filename = mate_rr_config_get_backup_filename ();
+        backup_filename = nexaris_rr_config_get_backup_filename ();
         rename (backup_filename, intended_filename);
 }
 
@@ -563,8 +563,8 @@ confirm_with_user_idle_cb (gpointer data)
         char *backup_filename;
         char *intended_filename;
 
-        backup_filename = mate_rr_config_get_backup_filename ();
-        intended_filename = mate_rr_config_get_intended_filename ();
+        backup_filename = nexaris_rr_config_get_backup_filename ();
+        intended_filename = nexaris_rr_config_get_intended_filename ();
 
         if (user_says_things_are_ok (confirmation->manager, confirmation->parent_window))
                 unlink (backup_filename);
@@ -598,8 +598,8 @@ try_to_apply_intended_configuration (MsdXrandrManager *manager, gpointer parent_
 
         /* Try to apply the intended configuration */
 
-        backup_filename = mate_rr_config_get_backup_filename ();
-        intended_filename = mate_rr_config_get_intended_filename ();
+        backup_filename = nexaris_rr_config_get_backup_filename ();
+        intended_filename = nexaris_rr_config_get_intended_filename ();
 
         result = apply_configuration_from_filename (manager, intended_filename, FALSE, timestamp, error);
         if (!result) {
@@ -623,7 +623,7 @@ out:
         return result;
 }
 
-/* DBus method for org.mate.SettingsDaemon.XRANDR ApplyConfiguration; see msd-xrandr-manager.xml for the interface definition */
+/* DBus method for org.nexaris.SettingsDaemon.XRANDR ApplyConfiguration; see msd-xrandr-manager.xml for the interface definition */
 static gboolean
 msd_xrandr_manager_apply_configuration (MsdXrandrManager *manager,
                                         GError          **error)
@@ -631,7 +631,7 @@ msd_xrandr_manager_apply_configuration (MsdXrandrManager *manager,
         return try_to_apply_intended_configuration (manager, NULL, GDK_CURRENT_TIME, error);
 }
 
-/* DBus method for org.mate.SettingsDaemon.XRANDR_2 ApplyConfiguration; see msd-xrandr-manager.xml for the interface definition */
+/* DBus method for org.nexaris.SettingsDaemon.XRANDR_2 ApplyConfiguration; see msd-xrandr-manager.xml for the interface definition */
 static gboolean
 msd_xrandr_manager_2_apply_configuration (MsdXrandrManager *manager,
                                           gint64            parent_window_id,
@@ -650,18 +650,18 @@ msd_xrandr_manager_2_apply_configuration (MsdXrandrManager *manager,
 }
 
 static gboolean
-is_laptop (MateRRScreen *screen, MateRROutputInfo *output)
+is_laptop (NexarisRRScreen *screen, NexarisRROutputInfo *output)
 {
-        MateRROutput *rr_output;
+        NexarisRROutput *rr_output;
 
-        rr_output = mate_rr_screen_get_output_by_name (screen, mate_rr_output_info_get_name (output));
-        return mate_rr_output_is_laptop (rr_output);
+        rr_output = nexaris_rr_screen_get_output_by_name (screen, nexaris_rr_output_info_get_name (output));
+        return nexaris_rr_output_is_laptop (rr_output);
 }
 
 static gboolean
-get_clone_size (MateRRScreen *screen, int *width, int *height)
+get_clone_size (NexarisRRScreen *screen, int *width, int *height)
 {
-        MateRRMode **modes = mate_rr_screen_list_clone_modes (screen);
+        NexarisRRMode **modes = nexaris_rr_screen_list_clone_modes (screen);
         int best_w, best_h;
         int i;
 
@@ -669,11 +669,11 @@ get_clone_size (MateRRScreen *screen, int *width, int *height)
         best_h = 0;
 
         for (i = 0; modes[i] != NULL; ++i) {
-                MateRRMode *mode = modes[i];
+                NexarisRRMode *mode = modes[i];
                 int w, h;
 
-                w = mate_rr_mode_get_width (mode);
-                h = mate_rr_mode_get_height (mode);
+                w = nexaris_rr_mode_get_width (mode);
+                h = nexaris_rr_mode_get_height (mode);
 
                 if (w * h > best_w * best_h) {
                         best_w = w;
@@ -694,25 +694,25 @@ get_clone_size (MateRRScreen *screen, int *width, int *height)
 }
 
 static void
-print_output (MateRROutputInfo *info)
+print_output (NexarisRROutputInfo *info)
 {
         int x, y, width, height;
 
-        g_print ("  Output: %s attached to %s\n", mate_rr_output_info_get_display_name (info), mate_rr_output_info_get_name (info));
-        g_print ("     status: %s\n", mate_rr_output_info_is_active (info) ? "on" : "off");
+        g_print ("  Output: %s attached to %s\n", nexaris_rr_output_info_get_display_name (info), nexaris_rr_output_info_get_name (info));
+        g_print ("     status: %s\n", nexaris_rr_output_info_is_active (info) ? "on" : "off");
 
-        mate_rr_output_info_get_geometry (info, &x, &y, &width, &height);
+        nexaris_rr_output_info_get_geometry (info, &x, &y, &width, &height);
         g_print ("     width: %d\n", width);
         g_print ("     height: %d\n", height);
-        g_print ("     rate: %d\n", mate_rr_output_info_get_refresh_rate (info));
+        g_print ("     rate: %d\n", nexaris_rr_output_info_get_refresh_rate (info));
         g_print ("     position: %d %d\n", x, y);
 }
 
 static void
-print_configuration (MateRRConfig *config, const char *header)
+print_configuration (NexarisRRConfig *config, const char *header)
 {
         int i;
-        MateRROutputInfo **outputs;
+        NexarisRROutputInfo **outputs;
 
         g_print ("=== %s Configuration ===\n", header);
         if (!config) {
@@ -720,21 +720,21 @@ print_configuration (MateRRConfig *config, const char *header)
                 return;
         }
 
-        outputs = mate_rr_config_get_outputs (config);
+        outputs = nexaris_rr_config_get_outputs (config);
         for (i = 0; outputs[i] != NULL; ++i)
                 print_output (outputs[i]);
 }
 
 static gboolean
-config_is_all_off (MateRRConfig *config)
+config_is_all_off (NexarisRRConfig *config)
 {
         int j;
-        MateRROutputInfo **outputs;
+        NexarisRROutputInfo **outputs;
 
-        outputs = mate_rr_config_get_outputs (config);
+        outputs = nexaris_rr_config_get_outputs (config);
 
         for (j = 0; outputs[j] != NULL; ++j) {
-                if (mate_rr_output_info_is_active (outputs[j])) {
+                if (nexaris_rr_output_info_is_active (outputs[j])) {
                         return FALSE;
                 }
         }
@@ -742,48 +742,48 @@ config_is_all_off (MateRRConfig *config)
         return TRUE;
 }
 
-static MateRRConfig *
-make_clone_setup (MateRRScreen *screen)
+static NexarisRRConfig *
+make_clone_setup (NexarisRRScreen *screen)
 {
-        MateRRConfig *result;
-        MateRROutputInfo **outputs;
+        NexarisRRConfig *result;
+        NexarisRROutputInfo **outputs;
         int width, height;
         int i;
 
         if (!get_clone_size (screen, &width, &height))
                 return NULL;
 
-        result = mate_rr_config_new_current (screen, NULL);
-        outputs = mate_rr_config_get_outputs (result);
+        result = nexaris_rr_config_new_current (screen, NULL);
+        outputs = nexaris_rr_config_get_outputs (result);
 
         for (i = 0; outputs[i] != NULL; ++i) {
-                MateRROutputInfo *info = outputs[i];
+                NexarisRROutputInfo *info = outputs[i];
 
-                mate_rr_output_info_set_active (info, FALSE);
-                if (mate_rr_output_info_is_connected (info)) {
-                        MateRROutput *output =
-                                mate_rr_screen_get_output_by_name (screen, mate_rr_output_info_get_name (info));
-                        MateRRMode **modes = mate_rr_output_list_modes (output);
+                nexaris_rr_output_info_set_active (info, FALSE);
+                if (nexaris_rr_output_info_is_connected (info)) {
+                        NexarisRROutput *output =
+                                nexaris_rr_screen_get_output_by_name (screen, nexaris_rr_output_info_get_name (info));
+                        NexarisRRMode **modes = nexaris_rr_output_list_modes (output);
                         int j;
                         int best_rate = 0;
 
                         for (j = 0; modes[j] != NULL; ++j) {
-                                MateRRMode *mode = modes[j];
+                                NexarisRRMode *mode = modes[j];
                                 int w, h;
 
-                                w = mate_rr_mode_get_width (mode);
-                                h = mate_rr_mode_get_height (mode);
+                                w = nexaris_rr_mode_get_width (mode);
+                                h = nexaris_rr_mode_get_height (mode);
 
                                 if (w == width && h == height) {
-                                        best_rate = mate_rr_mode_get_freq (mode);
+                                        best_rate = nexaris_rr_mode_get_freq (mode);
                                 }
                         }
 
                         if (best_rate > 0) {
-                                mate_rr_output_info_set_active (info, TRUE);
-                                mate_rr_output_info_set_rotation (info, MATE_RR_ROTATION_0);
-                                mate_rr_output_info_set_refresh_rate (info, best_rate);
-                                mate_rr_output_info_set_geometry (info, 0, 0, width, height);
+                                nexaris_rr_output_info_set_active (info, TRUE);
+                                nexaris_rr_output_info_set_rotation (info, Nexaris_RR_ROTATION_0);
+                                nexaris_rr_output_info_set_refresh_rate (info, best_rate);
+                                nexaris_rr_output_info_set_geometry (info, 0, 0, width, height);
                         }
                 }
         }
@@ -798,21 +798,21 @@ make_clone_setup (MateRRScreen *screen)
         return result;
 }
 
-static MateRRMode *
-find_best_mode (MateRROutput *output)
+static NexarisRRMode *
+find_best_mode (NexarisRROutput *output)
 {
-        MateRRMode *preferred;
-        MateRRMode **modes;
+        NexarisRRMode *preferred;
+        NexarisRRMode **modes;
         int best_size;
         int best_rate;
         int i;
-        MateRRMode *best_mode;
+        NexarisRRMode *best_mode;
 
-        preferred = mate_rr_output_get_preferred_mode (output);
+        preferred = nexaris_rr_output_get_preferred_mode (output);
         if (preferred)
                 return preferred;
 
-        modes = mate_rr_output_list_modes (output);
+        modes = nexaris_rr_output_list_modes (output);
         if (!modes)
                 return NULL;
 
@@ -823,9 +823,9 @@ find_best_mode (MateRROutput *output)
                 int w, h, r;
                 int size;
 
-                w = mate_rr_mode_get_width (modes[i]);
-                h = mate_rr_mode_get_height (modes[i]);
-                r = mate_rr_mode_get_freq  (modes[i]);
+                w = nexaris_rr_mode_get_width (modes[i]);
+                h = nexaris_rr_mode_get_height (modes[i]);
+                r = nexaris_rr_mode_get_freq  (modes[i]);
 
                 size = w * h;
 
@@ -845,18 +845,18 @@ find_best_mode (MateRROutput *output)
 }
 
 static gboolean
-turn_on (MateRRScreen *screen,
-         MateRROutputInfo *info,
+turn_on (NexarisRRScreen *screen,
+         NexarisRROutputInfo *info,
          int x, int y)
 {
-        MateRROutput *output = mate_rr_screen_get_output_by_name (screen, mate_rr_output_info_get_name (info));
-        MateRRMode *mode = find_best_mode (output);
+        NexarisRROutput *output = nexaris_rr_screen_get_output_by_name (screen, nexaris_rr_output_info_get_name (info));
+        NexarisRRMode *mode = find_best_mode (output);
 
         if (mode) {
-                mate_rr_output_info_set_active (info, TRUE);
-                mate_rr_output_info_set_geometry (info, x, y, mate_rr_mode_get_width (mode), mate_rr_mode_get_height (mode));
-                mate_rr_output_info_set_rotation (info, MATE_RR_ROTATION_0);
-                mate_rr_output_info_set_refresh_rate (info, mate_rr_mode_get_freq (mode));
+                nexaris_rr_output_info_set_active (info, TRUE);
+                nexaris_rr_output_info_set_geometry (info, x, y, nexaris_rr_mode_get_width (mode), nexaris_rr_mode_get_height (mode));
+                nexaris_rr_output_info_set_rotation (info, Nexaris_RR_ROTATION_0);
+                nexaris_rr_output_info_set_refresh_rate (info, nexaris_rr_mode_get_freq (mode));
 
                 return TRUE;
         }
@@ -864,21 +864,21 @@ turn_on (MateRRScreen *screen,
         return FALSE;
 }
 
-static MateRRConfig *
-make_primary_only_setup (MateRRScreen *screen)
+static NexarisRRConfig *
+make_primary_only_setup (NexarisRRScreen *screen)
 {
         /*Leave all of the monitors turned on, just change from mirror to xinerama layout*/
-        MateRRConfig *result = mate_rr_config_new_current (screen, NULL);
-        MateRROutputInfo **outputs = mate_rr_config_get_outputs (result);
+        NexarisRRConfig *result = nexaris_rr_config_new_current (screen, NULL);
+        NexarisRROutputInfo **outputs = nexaris_rr_config_get_outputs (result);
         int i, x, width,height;
         x = 0;
 
         for (i = 0; outputs[i] != NULL; ++i) {
-                MateRROutputInfo *info = outputs[i];
-                width = mate_rr_output_info_get_preferred_width (info);
-                height = mate_rr_output_info_get_preferred_height (info);
-                mate_rr_output_info_set_geometry (info, x, 0, width, height);
-                mate_rr_output_info_set_active (info, TRUE);
+                NexarisRROutputInfo *info = outputs[i];
+                width = nexaris_rr_output_info_get_preferred_width (info);
+                height = nexaris_rr_output_info_get_preferred_height (info);
+                nexaris_rr_output_info_set_geometry (info, x, 0, width, height);
+                nexaris_rr_output_info_set_active (info, TRUE);
                 x = x + width;
         }
 
@@ -887,22 +887,22 @@ make_primary_only_setup (MateRRScreen *screen)
                 result = NULL;
         }
 
-        mate_rr_config_set_clone (result, FALSE);
+        nexaris_rr_config_set_clone (result, FALSE);
         print_configuration (result, "Primary only setup");
 
         return result;
 }
 
-static MateRRConfig *
-make_laptop_setup (MateRRScreen *screen)
+static NexarisRRConfig *
+make_laptop_setup (NexarisRRScreen *screen)
 {
         /* Turn on the laptop, disable everything else */
-        MateRRConfig *result = mate_rr_config_new_current (screen, NULL);
-        MateRROutputInfo **outputs = mate_rr_config_get_outputs (result);
+        NexarisRRConfig *result = nexaris_rr_config_new_current (screen, NULL);
+        NexarisRROutputInfo **outputs = nexaris_rr_config_get_outputs (result);
         int i;
 
         for (i = 0; outputs[i] != NULL; ++i) {
-                MateRROutputInfo *info = outputs[i];
+                NexarisRROutputInfo *info = outputs[i];
 
                 if (is_laptop (screen, info)) {
                         if (!turn_on (screen, info, 0, 0)) {
@@ -912,7 +912,7 @@ make_laptop_setup (MateRRScreen *screen)
                         }
                 }
                 else {
-                        mate_rr_output_info_set_active (info, FALSE);
+                        nexaris_rr_output_info_set_active (info, FALSE);
                 }
         }
 
@@ -930,40 +930,40 @@ make_laptop_setup (MateRRScreen *screen)
 }
 
 static int
-turn_on_and_get_rightmost_offset (MateRRScreen *screen, MateRROutputInfo *info, int x)
+turn_on_and_get_rightmost_offset (NexarisRRScreen *screen, NexarisRROutputInfo *info, int x)
 {
         if (turn_on (screen, info, x, 0)) {
                 int width;
-                mate_rr_output_info_get_geometry (info, NULL, NULL, &width, NULL);
+                nexaris_rr_output_info_get_geometry (info, NULL, NULL, &width, NULL);
                 x += width;
         }
 
         return x;
 }
 
-static MateRRConfig *
-make_xinerama_setup (MateRRScreen *screen)
+static NexarisRRConfig *
+make_xinerama_setup (NexarisRRScreen *screen)
 {
         /* Turn on everything that has a preferred mode, and
          * position it from left to right
          */
-        MateRRConfig *result = mate_rr_config_new_current (screen, NULL);
-	MateRROutputInfo **outputs = mate_rr_config_get_outputs (result);
+        NexarisRRConfig *result = nexaris_rr_config_new_current (screen, NULL);
+	NexarisRROutputInfo **outputs = nexaris_rr_config_get_outputs (result);
         int i;
         int x;
 
         x = 0;
         for (i = 0; outputs[i] != NULL; ++i) {
-                MateRROutputInfo *info = outputs[i];
+                NexarisRROutputInfo *info = outputs[i];
 
                 if (is_laptop (screen, info))
                         x = turn_on_and_get_rightmost_offset (screen, info, x);
         }
 
         for (i = 0; outputs[i] != NULL; ++i) {
-                MateRROutputInfo *info = outputs[i];
+                NexarisRROutputInfo *info = outputs[i];
 
-                if (mate_rr_output_info_is_connected (info) && !is_laptop (screen, info))
+                if (nexaris_rr_output_info_is_connected (info) && !is_laptop (screen, info))
                         x = turn_on_and_get_rightmost_offset (screen, info, x);
         }
 
@@ -977,25 +977,25 @@ make_xinerama_setup (MateRRScreen *screen)
         return result;
 }
 
-static MateRRConfig *
-make_other_setup (MateRRScreen *screen)
+static NexarisRRConfig *
+make_other_setup (NexarisRRScreen *screen)
 {
         /* Turn off all laptops, and make all external monitors clone
          * from (0, 0)
          */
 
-        MateRRConfig *result = mate_rr_config_new_current (screen, NULL);
-        MateRROutputInfo **outputs = mate_rr_config_get_outputs (result);
+        NexarisRRConfig *result = nexaris_rr_config_new_current (screen, NULL);
+        NexarisRROutputInfo **outputs = nexaris_rr_config_get_outputs (result);
         int i;
 
         for (i = 0; outputs[i] != NULL; ++i) {
-                MateRROutputInfo *info = outputs[i];
+                NexarisRROutputInfo *info = outputs[i];
 
                 if (is_laptop (screen, info)) {
-                        mate_rr_output_info_set_active (info, FALSE);
+                        nexaris_rr_output_info_set_active (info, FALSE);
                 }
                 else {
-                        if (mate_rr_output_info_is_connected (info))
+                        if (nexaris_rr_output_info_is_connected (info))
                                 turn_on (screen, info, 0, 0);
                }
         }
@@ -1031,10 +1031,10 @@ sanitize (MsdXrandrManager *manager, GPtrArray *array)
                 int j;
 
                 for (j = i + 1; j < array->len; j++) {
-                        MateRRConfig *this = array->pdata[j];
-                        MateRRConfig *other = array->pdata[i];
+                        NexarisRRConfig *this = array->pdata[j];
+                        NexarisRRConfig *other = array->pdata[i];
 
-                        if (this && other && mate_rr_config_equal (this, other)) {
+                        if (this && other && nexaris_rr_config_equal (this, other)) {
                                 g_debug ("removing duplicate configuration");
                                 g_object_unref (this);
                                 array->pdata[j] = NULL;
@@ -1044,7 +1044,7 @@ sanitize (MsdXrandrManager *manager, GPtrArray *array)
         }
 
         for (i = 0; i < array->len; ++i) {
-                MateRRConfig *config = array->pdata[i];
+                NexarisRRConfig *config = array->pdata[i];
 
                 if (config && config_is_all_off (config)) {
                         g_debug ("removing configuration as all outputs are off");
@@ -1058,13 +1058,13 @@ sanitize (MsdXrandrManager *manager, GPtrArray *array)
          */
 
         for (i = 0; i < array->len; i++) {
-                MateRRConfig *config = array->pdata[i];
+                NexarisRRConfig *config = array->pdata[i];
 
                 if (config) {
                         GError *error;
 
                         error = NULL;
-                        if (!mate_rr_config_applicable (config, manager->priv->rw_screen, &error)) { /* NULL-GError */
+                        if (!nexaris_rr_config_applicable (config, manager->priv->rw_screen, &error)) { /* NULL-GError */
                                 g_debug ("removing configuration which is not applicable because %s", error->message);
                                 g_error_free (error);
 
@@ -1100,7 +1100,7 @@ static void
 generate_fn_f7_configs (MsdXrandrManager *mgr)
 {
         GPtrArray *array = g_ptr_array_new ();
-        MateRRScreen *screen = mgr->priv->rw_screen;
+        NexarisRRScreen *screen = mgr->priv->rw_screen;
 
         g_debug ("Generating configurations");
 
@@ -1116,7 +1116,7 @@ generate_fn_f7_configs (MsdXrandrManager *mgr)
                 mgr->priv->current_fn_f7_config = -1;
         }
 
-        g_ptr_array_add (array, mate_rr_config_new_current (screen, NULL));
+        g_ptr_array_add (array, nexaris_rr_config_new_current (screen, NULL));
         g_ptr_array_add (array, make_clone_setup (screen));
         g_ptr_array_add (array, make_xinerama_setup (screen));
         g_ptr_array_add (array, make_laptop_setup (screen));
@@ -1125,7 +1125,7 @@ generate_fn_f7_configs (MsdXrandrManager *mgr)
         array = sanitize (mgr, array);
 
         if (array) {
-                mgr->priv->fn_f7_configs = (MateRRConfig **)g_ptr_array_free (array, FALSE);
+                mgr->priv->fn_f7_configs = (NexarisRRConfig **)g_ptr_array_free (array, FALSE);
                 mgr->priv->current_fn_f7_config = 0;
         }
 }
@@ -1167,17 +1167,17 @@ static void
 handle_fn_f7 (MsdXrandrManager *mgr, guint32 timestamp)
 {
         MsdXrandrManagerPrivate *priv = mgr->priv;
-        MateRRScreen *screen = priv->rw_screen;
-        MateRRConfig *current;
+        NexarisRRScreen *screen = priv->rw_screen;
+        NexarisRRConfig *current;
         GError *error;
 
         /* Theory of fn-F7 operation
          *
          * We maintain a datastructure "fn_f7_status", that contains
-         * a list of MateRRConfig's. Each of the MateRRConfigs has a
+         * a list of NexarisRRConfig's. Each of the NexarisRRConfigs has a
          * mode (or "off") for each connected output.
          *
-         * When the user hits fn-F7, we cycle to the next MateRRConfig
+         * When the user hits fn-F7, we cycle to the next NexarisRRConfig
          * in the data structure. If the data structure does not exist, it
          * is generated. If the configs in the data structure do not match
          * the current hardware reality, it is regenerated.
@@ -1189,7 +1189,7 @@ handle_fn_f7 (MsdXrandrManager *mgr, guint32 timestamp)
         log_msg ("Handling XF86Display hotkey - timestamp %u\n", timestamp);
 
         error = NULL;
-        if (!mate_rr_screen_refresh (screen, &error) && error) {
+        if (!nexaris_rr_screen_refresh (screen, &error) && error) {
                 char *str;
 
                 str = g_strdup_printf (_("Could not refresh the screen information: %s"), error->message);
@@ -1206,11 +1206,11 @@ handle_fn_f7 (MsdXrandrManager *mgr, guint32 timestamp)
                 log_configurations (priv->fn_f7_configs);
         }
 
-        current = mate_rr_config_new_current (screen, NULL);
+        current = nexaris_rr_config_new_current (screen, NULL);
 
         if (priv->fn_f7_configs &&
-            (!mate_rr_config_match (current, priv->fn_f7_configs[0]) ||
-             !mate_rr_config_equal (current, priv->fn_f7_configs[mgr->priv->current_fn_f7_config]))) {
+            (!nexaris_rr_config_match (current, priv->fn_f7_configs[0]) ||
+             !nexaris_rr_config_equal (current, priv->fn_f7_configs[mgr->priv->current_fn_f7_config]))) {
                     /* Our view of the world is incorrect, so regenerate the
                      * configurations
                      */
@@ -1248,7 +1248,7 @@ handle_fn_f7 (MsdXrandrManager *mgr, guint32 timestamp)
                  * assume here that we do want this event to go through still,
                  * since kernel timestamps may be skewed wrt the X server.
                  */
-                mate_rr_screen_get_timestamps (screen, NULL, &server_timestamp);
+                nexaris_rr_screen_get_timestamps (screen, NULL, &server_timestamp);
                 if (timestamp < server_timestamp)
                         timestamp = server_timestamp;
 
@@ -1268,11 +1268,11 @@ handle_fn_f7 (MsdXrandrManager *mgr, guint32 timestamp)
         g_debug ("done handling fn-f7");
 }
 
-static MateRROutputInfo *
-get_laptop_output_info (MateRRScreen *screen, MateRRConfig *config)
+static NexarisRROutputInfo *
+get_laptop_output_info (NexarisRRScreen *screen, NexarisRRConfig *config)
 {
         int i;
-        MateRROutputInfo **outputs = mate_rr_config_get_outputs (config);
+        NexarisRROutputInfo **outputs = nexaris_rr_config_get_outputs (config);
 
         for (i = 0; outputs[i] != NULL; i++) {
                 if (is_laptop (screen, outputs[i]))
@@ -1283,8 +1283,8 @@ get_laptop_output_info (MateRRScreen *screen, MateRRConfig *config)
 
 }
 
-static MateRRRotation
-get_next_rotation (MateRRRotation allowed_rotations, MateRRRotation current_rotation)
+static NexarisRRRotation
+get_next_rotation (NexarisRRRotation allowed_rotations, NexarisRRRotation current_rotation)
 {
         int i;
         int current_index;
@@ -1294,7 +1294,7 @@ get_next_rotation (MateRRRotation allowed_rotations, MateRRRotation current_rota
         current_index = -1;
 
         for (i = 0; i < G_N_ELEMENTS (possible_rotations); i++) {
-                MateRRRotation r;
+                NexarisRRRotation r;
 
                 r = possible_rotations[i];
                 if (r == current_rotation) {
@@ -1313,7 +1313,7 @@ get_next_rotation (MateRRRotation allowed_rotations, MateRRRotation current_rota
         i = (current_index + 1) % G_N_ELEMENTS (possible_rotations);
 
         while (1) {
-                MateRRRotation r;
+                NexarisRRRotation r;
 
                 r = possible_rotations[i];
                 if (r == current_rotation) {
@@ -1334,18 +1334,18 @@ static void
 handle_rotate_windows (MsdXrandrManager *mgr, guint32 timestamp)
 {
         MsdXrandrManagerPrivate *priv = mgr->priv;
-        MateRRScreen *screen = priv->rw_screen;
-        MateRRConfig *current;
-        MateRROutputInfo *rotatable_output_info;
+        NexarisRRScreen *screen = priv->rw_screen;
+        NexarisRRConfig *current;
+        NexarisRROutputInfo *rotatable_output_info;
         int num_allowed_rotations;
-        MateRRRotation allowed_rotations;
-        MateRRRotation next_rotation;
+        NexarisRRRotation allowed_rotations;
+        NexarisRRRotation next_rotation;
 
         g_debug ("Handling XF86RotateWindows");
 
         /* Which output? */
 
-        current = mate_rr_config_new_current (screen, NULL);
+        current = nexaris_rr_config_new_current (screen, NULL);
 
         rotatable_output_info = get_laptop_output_info (screen, current);
         if (rotatable_output_info == NULL) {
@@ -1356,16 +1356,16 @@ handle_rotate_windows (MsdXrandrManager *mgr, guint32 timestamp)
         /* Which rotation? */
 
         get_allowed_rotations_for_output (current, priv->rw_screen, rotatable_output_info, &num_allowed_rotations, &allowed_rotations);
-        next_rotation = get_next_rotation (allowed_rotations, mate_rr_output_info_get_rotation (rotatable_output_info));
+        next_rotation = get_next_rotation (allowed_rotations, nexaris_rr_output_info_get_rotation (rotatable_output_info));
 
-        if (next_rotation == mate_rr_output_info_get_rotation (rotatable_output_info)) {
+        if (next_rotation == nexaris_rr_output_info_get_rotation (rotatable_output_info)) {
                 g_debug ("No rotations are supported other than the current one; XF86RotateWindows key will do nothing");
                 goto out;
         }
 
         /* Rotate */
 
-        mate_rr_output_info_set_rotation (rotatable_output_info, next_rotation);
+        nexaris_rr_output_info_set_rotation (rotatable_output_info, next_rotation);
 
         apply_configuration_and_display_error (mgr, current, timestamp);
 
@@ -1451,7 +1451,7 @@ refresh_tray_icon_menu_if_active (MsdXrandrManager *manager, guint32 timestamp G
         if (priv->popup_menu) {
                 /* Free the old configuration/labeler, then rebuild and
                  * re-attach the menu on the status icon. */
-                mate_rr_labeler_hide (priv->labeler);
+                nexaris_rr_labeler_hide (priv->labeler);
                 g_object_unref (priv->labeler);
                 priv->labeler = NULL;
                 g_object_unref (priv->configuration);
@@ -1466,8 +1466,8 @@ static void
 auto_configure_outputs (MsdXrandrManager *manager, guint32 timestamp)
 {
         MsdXrandrManagerPrivate *priv = manager->priv;
-        MateRRConfig *config;
-        MateRROutputInfo **outputs;
+        NexarisRRConfig *config;
+        NexarisRROutputInfo **outputs;
         int i;
         GList *just_turned_on;
         GList *l;
@@ -1475,7 +1475,7 @@ auto_configure_outputs (MsdXrandrManager *manager, guint32 timestamp)
         GError *error;
         gboolean applicable;
 
-        config = mate_rr_config_new_current (priv->rw_screen, NULL);
+        config = nexaris_rr_config_new_current (priv->rw_screen, NULL);
 
         /* For outputs that are connected and on (i.e. they have a CRTC assigned
          * to them, so they are getting a signal), we leave them as they are
@@ -1490,17 +1490,17 @@ auto_configure_outputs (MsdXrandrManager *manager, guint32 timestamp)
          */
 
         just_turned_on = NULL;
-        outputs = mate_rr_config_get_outputs (config);
+        outputs = nexaris_rr_config_get_outputs (config);
 
         for (i = 0; outputs[i] != NULL; i++) {
-                MateRROutputInfo *output = outputs[i];
+                NexarisRROutputInfo *output = outputs[i];
 
-                if (mate_rr_output_info_is_connected (output) && !mate_rr_output_info_is_active (output)) {
-                        mate_rr_output_info_set_active (output, TRUE);
-                        mate_rr_output_info_set_rotation (output, MATE_RR_ROTATION_0);
+                if (nexaris_rr_output_info_is_connected (output) && !nexaris_rr_output_info_is_active (output)) {
+                        nexaris_rr_output_info_set_active (output, TRUE);
+                        nexaris_rr_output_info_set_rotation (output, Nexaris_RR_ROTATION_0);
                         just_turned_on = g_list_prepend (just_turned_on, GINT_TO_POINTER (i));
-                } else if (!mate_rr_output_info_is_connected (output) && mate_rr_output_info_is_active (output))
-                        mate_rr_output_info_set_active (output, FALSE);
+                } else if (!nexaris_rr_output_info_is_connected (output) && nexaris_rr_output_info_is_active (output))
+                        nexaris_rr_output_info_set_active (output, FALSE);
         }
 
         /* Now, lay out the outputs from left to right.  Put first the outputs
@@ -1512,17 +1512,17 @@ auto_configure_outputs (MsdXrandrManager *manager, guint32 timestamp)
         /* First, outputs that remained on */
 
         for (i = 0; outputs[i] != NULL; i++) {
-                MateRROutputInfo *output = outputs[i];
+                NexarisRROutputInfo *output = outputs[i];
 
                 if (g_list_find (just_turned_on, GINT_TO_POINTER (i)))
                         continue;
 
-                if (mate_rr_output_info_is_active (output)) {
+                if (nexaris_rr_output_info_is_active (output)) {
                         int width, height;
-                        g_assert (mate_rr_output_info_is_connected (output));
+                        g_assert (nexaris_rr_output_info_is_connected (output));
 
-                        mate_rr_output_info_get_geometry (output, NULL, NULL, &width, &height);
-			mate_rr_output_info_set_geometry (output, x, 0, width, height);
+                        nexaris_rr_output_info_get_geometry (output, NULL, NULL, &width, &height);
+			nexaris_rr_output_info_set_geometry (output, x, 0, width, height);
 
                         x += width;
                 }
@@ -1531,17 +1531,17 @@ auto_configure_outputs (MsdXrandrManager *manager, guint32 timestamp)
         /* Second, outputs that were newly-turned on */
 
         for (l = just_turned_on; l; l = l->next) {
-                MateRROutputInfo *output;
+                NexarisRROutputInfo *output;
 		int width;
 
                 i = GPOINTER_TO_INT (l->data);
                 output = outputs[i];
 
-                g_assert (mate_rr_output_info_is_active (output) && mate_rr_output_info_is_connected (output));
+                g_assert (nexaris_rr_output_info_is_active (output) && nexaris_rr_output_info_is_connected (output));
 
                 /* since the output was off, use its preferred width/height (it doesn't have a real width/height yet) */
-                width = mate_rr_output_info_get_preferred_width (output);
-                mate_rr_output_info_set_geometry (output, x, 0, width, mate_rr_output_info_get_preferred_height (output));
+                width = nexaris_rr_output_info_get_preferred_width (output);
+                nexaris_rr_output_info_set_geometry (output, x, 0, width, nexaris_rr_output_info_get_preferred_height (output));
 
                 x += width;
         }
@@ -1554,16 +1554,16 @@ auto_configure_outputs (MsdXrandrManager *manager, guint32 timestamp)
 
         l = just_turned_on;
         while (1) {
-                MateRROutputInfo *output;
+                NexarisRROutputInfo *output;
                 gboolean is_bounds_error;
 
                 error = NULL;
-                applicable = mate_rr_config_applicable (config, priv->rw_screen, &error);
+                applicable = nexaris_rr_config_applicable (config, priv->rw_screen, &error);
 
                 if (applicable)
                         break;
 
-                is_bounds_error = g_error_matches (error, MATE_RR_ERROR, MATE_RR_ERROR_BOUNDS_ERROR);
+                is_bounds_error = g_error_matches (error, Nexaris_RR_ERROR, Nexaris_RR_ERROR_BOUNDS_ERROR);
                 g_error_free (error);
 
                 if (!is_bounds_error)
@@ -1574,7 +1574,7 @@ auto_configure_outputs (MsdXrandrManager *manager, guint32 timestamp)
                         l = l->next;
 
                         output = outputs[i];
-                        mate_rr_output_info_set_active (output, FALSE);
+                        nexaris_rr_output_info_set_active (output, FALSE);
                 } else
                         break;
         }
@@ -1617,7 +1617,7 @@ apply_color_profiles (void)
         gboolean ret;
         GError *error = NULL;
 
-        /* run the mate-color-manager apply program */
+        /* run the nexaris-color-manager apply program */
         ret = g_spawn_command_line_async (BINDIR "/gcm-apply", &error);
         if (!ret) {
                 /* only print the warning if the binary is installed */
@@ -1629,15 +1629,15 @@ apply_color_profiles (void)
 }
 
 static gboolean
-has_hotplug_mode_update (MateRRScreen *screen)
+has_hotplug_mode_update (NexarisRRScreen *screen)
 {
-        MateRROutput **outputs;
+        NexarisRROutput **outputs;
         int i;
 
-        outputs = mate_rr_screen_list_outputs (screen);
+        outputs = nexaris_rr_screen_list_outputs (screen);
 
         for (i = 0; outputs[i] != NULL; i++) {
-                if (mate_rr_output_get_hotplug_mode_update (outputs[i]))
+                if (nexaris_rr_output_get_hotplug_mode_update (outputs[i]))
                         return TRUE;
         }
 
@@ -1645,7 +1645,7 @@ has_hotplug_mode_update (MateRRScreen *screen)
 }
 
 static void
-on_randr_event (MateRRScreen *screen, gpointer data)
+on_randr_event (NexarisRRScreen *screen, gpointer data)
 {
         MsdXrandrManager *manager = MSD_XRANDR_MANAGER (data);
         MsdXrandrManagerPrivate *priv = manager->priv;
@@ -1654,7 +1654,7 @@ on_randr_event (MateRRScreen *screen, gpointer data)
         if (!priv->running)
                 return;
 
-        mate_rr_screen_get_timestamps (screen, &change_timestamp, &config_timestamp);
+        nexaris_rr_screen_get_timestamps (screen, &change_timestamp, &config_timestamp);
 
         log_open ();
         log_msg ("Got RANDR event with timestamps change=%u %c config=%u\n",
@@ -1703,7 +1703,7 @@ on_randr_event (MateRRScreen *screen, gpointer data)
 
                 show_timestamps_dialog (manager, "need to deal with reconfiguration, as config > change");
 
-                intended_filename = mate_rr_config_get_intended_filename ();
+                intended_filename = nexaris_rr_config_get_intended_filename ();
 
                 error = NULL;
                 success = apply_configuration_from_filename (manager, intended_filename, TRUE, config_timestamp, &error);
@@ -1713,7 +1713,7 @@ on_randr_event (MateRRScreen *screen, gpointer data)
                         /* We don't bother checking the error type.
                          *
                          * Both G_FILE_ERROR_NOENT and
-                         * MATE_RR_ERROR_NO_MATCHING_CONFIG would mean, "there
+                         * Nexaris_RR_ERROR_NO_MATCHING_CONFIG would mean, "there
                          * was no configuration to apply, or none that matched
                          * the current outputs", and in that case we need to run
                          * our fallback.
@@ -1738,7 +1738,7 @@ on_randr_event (MateRRScreen *screen, gpointer data)
                         log_msg ("Applied stored configuration to deal with event\n");
         }
 
-        /* poke mate-color-manager */
+        /* poke nexaris-color-manager */
         apply_color_profiles ();
 
         refresh_tray_icon_menu_if_active (manager, MAX (change_timestamp, config_timestamp));
@@ -1752,7 +1752,7 @@ run_display_capplet (GtkWidget *widget G_GNUC_UNUSED)
         GError *error;
 
         error = NULL;
-        if (!mate_gdk_spawn_command_line_on_screen ((GdkScreen *) gdk_display_get_default (),
+        if (!nexaris_gdk_spawn_command_line_on_screen ((GdkScreen *) gdk_display_get_default (),
                                                    MSD_XRANDR_DISPLAY_CAPPLET, &error)) {
                 GtkWidget *dialog;
 
@@ -1774,15 +1774,15 @@ run_display_capplet (GtkWidget *widget G_GNUC_UNUSED)
  * Actions: "enable:<output>", "rotate:<output>:<rot>", "mirror",
  * "configure". */
 
-static MateRROutputInfo *
+static NexarisRROutputInfo *
 find_output_info_by_name (MsdXrandrManager *manager, const char *name)
 {
-        MateRROutputInfo **outputs;
+        NexarisRROutputInfo **outputs;
         int i;
 
-        outputs = mate_rr_config_get_outputs (manager->priv->configuration);
+        outputs = nexaris_rr_config_get_outputs (manager->priv->configuration);
         for (i = 0; outputs[i] != NULL; i++) {
-                if (g_strcmp0 (mate_rr_output_info_get_name (outputs[i]), name) == 0)
+                if (g_strcmp0 (nexaris_rr_output_info_get_name (outputs[i]), name) == 0)
                         return outputs[i];
         }
         return NULL;
@@ -1792,7 +1792,7 @@ static void
 monitor_action_cb (MsdXrandrManager *manager, const char *output_name)
 {
         struct MsdXrandrManagerPrivate *priv = manager->priv;
-        MateRROutputInfo *output;
+        NexarisRROutputInfo *output;
         GError *error;
 
         output = find_output_info_by_name (manager, output_name);
@@ -1802,20 +1802,20 @@ monitor_action_cb (MsdXrandrManager *manager, const char *output_name)
         ensure_current_configuration_is_saved ();
 
         /*The item state was toggled by the watcher; invert the stored state*/
-        if (mate_rr_output_info_is_active (output)){
-                mate_rr_output_info_set_active (output, FALSE);
+        if (nexaris_rr_output_info_is_active (output)){
+                nexaris_rr_output_info_set_active (output, FALSE);
         }
         else {
                 int x, y, width, height;
-                mate_rr_output_info_get_geometry (output, &x, &y, NULL, NULL);
-                width = mate_rr_output_info_get_preferred_width (output);
-                height = mate_rr_output_info_get_preferred_height (output);
-                mate_rr_output_info_set_geometry (output, x, y, width, height);
-                mate_rr_output_info_set_active (output, TRUE);
+                nexaris_rr_output_info_get_geometry (output, &x, &y, NULL, NULL);
+                width = nexaris_rr_output_info_get_preferred_width (output);
+                height = nexaris_rr_output_info_get_preferred_height (output);
+                nexaris_rr_output_info_set_geometry (output, x, y, width, height);
+                nexaris_rr_output_info_set_active (output, TRUE);
         }
 
         error = NULL;
-        if (!mate_rr_config_save (priv->configuration, &error)) {
+        if (!nexaris_rr_config_save (priv->configuration, &error)) {
                 error_message (manager, _("Could not save monitor configuration"), error, NULL);
                 if (error)
                         g_error_free (error);
@@ -1832,7 +1832,7 @@ rotation_action_cb (MsdXrandrManager *manager,
                     int              rotation)
 {
         struct MsdXrandrManagerPrivate *priv = manager->priv;
-        MateRROutputInfo *output;
+        NexarisRROutputInfo *output;
         GError *error;
 
         output = find_output_info_by_name (manager, output_name);
@@ -1841,10 +1841,10 @@ rotation_action_cb (MsdXrandrManager *manager,
 
         ensure_current_configuration_is_saved ();
 
-        mate_rr_output_info_set_rotation (output, rotation);
+        nexaris_rr_output_info_set_rotation (output, rotation);
 
         error = NULL;
-        if (!mate_rr_config_save (priv->configuration, &error)) {
+        if (!nexaris_rr_config_save (priv->configuration, &error)) {
                 error_message (manager, _("Could not save monitor configuration"), error, NULL);
                 if (error)
                         g_error_free (error);
@@ -1859,12 +1859,12 @@ static void
 mirror_action_cb (MsdXrandrManager *manager)
 {
         struct MsdXrandrManagerPrivate *priv = manager->priv;
-        MateRRScreen *screen = priv->rw_screen;
-        MateRRConfig *config;
+        NexarisRRScreen *screen = priv->rw_screen;
+        NexarisRRConfig *config;
 
         ensure_current_configuration_is_saved ();
 
-        if (mate_rr_config_get_clone (priv->configuration)) {
+        if (nexaris_rr_config_get_clone (priv->configuration)) {
                 config = make_primary_only_setup (screen);
                 /*If nothing worked, bring up the display capplet so the user can reconfigure*/
                 if (config == NULL)
@@ -1877,7 +1877,7 @@ mirror_action_cb (MsdXrandrManager *manager)
                 }
         }
 
-        mate_rr_config_save (config, NULL);
+        nexaris_rr_config_save (config, NULL);
         try_to_apply_intended_configuration (manager, NULL, GDK_CURRENT_TIME, NULL);
 
         g_object_unref (config);
@@ -1915,41 +1915,41 @@ xrandr_menu_item_activated_cb (MsdStatusIcon *icon G_GNUC_UNUSED,
 }
 
 static void
-get_allowed_rotations_for_output (MateRRConfig *config,
-                                  MateRRScreen *rr_screen,
-                                  MateRROutputInfo *output,
+get_allowed_rotations_for_output (NexarisRRConfig *config,
+                                  NexarisRRScreen *rr_screen,
+                                  NexarisRROutputInfo *output,
                                   int *out_num_rotations,
-                                  MateRRRotation *out_rotations)
+                                  NexarisRRRotation *out_rotations)
 {
-        MateRRRotation current_rotation;
+        NexarisRRRotation current_rotation;
         int i;
 
         *out_num_rotations = 0;
         *out_rotations = 0;
 
-        current_rotation = mate_rr_output_info_get_rotation (output);
+        current_rotation = nexaris_rr_output_info_get_rotation (output);
 
         /* Yay for brute force */
 
         for (i = 0; i < G_N_ELEMENTS (possible_rotations); i++) {
-                MateRRRotation rotation_to_test;
+                NexarisRRRotation rotation_to_test;
 
                 rotation_to_test = possible_rotations[i];
 
-                mate_rr_output_info_set_rotation (output, rotation_to_test);
+                nexaris_rr_output_info_set_rotation (output, rotation_to_test);
 
-                if (mate_rr_config_applicable (config, rr_screen, NULL)) { /* NULL-GError */
+                if (nexaris_rr_config_applicable (config, rr_screen, NULL)) { /* NULL-GError */
                         (*out_num_rotations)++;
                         (*out_rotations) |= rotation_to_test;
                 }
         }
 
-        mate_rr_output_info_set_rotation (output, current_rotation);
+        nexaris_rr_output_info_set_rotation (output, current_rotation);
 
         if (*out_num_rotations == 0 || *out_rotations == 0) {
                 g_warning ("Huh, output %p says it doesn't support any rotations, and yet it has a current rotation?", output);
                 *out_num_rotations = 1;
-                *out_rotations = mate_rr_output_info_get_rotation (output);
+                *out_rotations = nexaris_rr_output_info_get_rotation (output);
         }
 }
 
@@ -1965,23 +1965,23 @@ add_unsupported_rotation_item (MsdXrandrManager *manager,
 static void
 ensure_current_configuration_is_saved (void)
 {
-        MateRRScreen *rr_screen;
-        MateRRConfig *rr_config;
+        NexarisRRScreen *rr_screen;
+        NexarisRRConfig *rr_config;
 
-        /* Normally, mate_rr_config_save() creates a backup file based on the
+        /* Normally, nexaris_rr_config_save() creates a backup file based on the
          * old monitors.xml.  However, if *that* file didn't exist, there is
          * nothing from which to create a backup.  So, here we'll save the
          * current/unchanged configuration and then let our caller call
-         * mate_rr_config_save() again with the new/changed configuration, so
+         * nexaris_rr_config_save() again with the new/changed configuration, so
          * that there *will* be a backup file in the end.
          */
 
-        rr_screen = mate_rr_screen_new (gdk_display_get_default (), NULL); /* NULL-GError */
+        rr_screen = nexaris_rr_screen_new (gdk_display_get_default (), NULL); /* NULL-GError */
         if (!rr_screen)
                 return;
 
-        rr_config = mate_rr_config_new_current (rr_screen, NULL);
-        mate_rr_config_save (rr_config, NULL); /* NULL-GError */
+        rr_config = nexaris_rr_config_new_current (rr_screen, NULL);
+        nexaris_rr_config_save (rr_config, NULL); /* NULL-GError */
 
         g_object_unref (rr_config);
         g_object_unref (rr_screen);
@@ -1990,29 +1990,29 @@ ensure_current_configuration_is_saved (void)
 static void
 add_items_for_rotations (MsdXrandrManager *manager,
                          MsdStatusIconMenu *menu,
-                         MateRROutputInfo *output,
-                         MateRRRotation allowed_rotations)
+                         NexarisRROutputInfo *output,
+                         NexarisRRRotation allowed_rotations)
 {
         typedef struct {
-                MateRRRotation	rotation;
+                NexarisRRRotation	rotation;
                 const char *	name;
         } RotationInfo;
         static const RotationInfo rotations[] = {
-                { MATE_RR_ROTATION_0, N_("Normal") },
-                { MATE_RR_ROTATION_90, N_("Left") },
-                { MATE_RR_ROTATION_270, N_("Right") },
-                { MATE_RR_ROTATION_180, N_("Upside Down") },
-                /* We don't allow REFLECT_X or REFLECT_Y for now, as mate-display-properties doesn't allow them, either */
+                { Nexaris_RR_ROTATION_0, N_("Normal") },
+                { Nexaris_RR_ROTATION_90, N_("Left") },
+                { Nexaris_RR_ROTATION_270, N_("Right") },
+                { Nexaris_RR_ROTATION_180, N_("Upside Down") },
+                /* We don't allow REFLECT_X or REFLECT_Y for now, as nexaris-display-properties doesn't allow them, either */
         };
 
         struct MsdXrandrManagerPrivate *priv = manager->priv;
         int i;
         char *output_name;
 
-        output_name = g_strdup (mate_rr_output_info_get_name (output));
+        output_name = g_strdup (nexaris_rr_output_info_get_name (output));
 
         for (i = 0; i < G_N_ELEMENTS (rotations); i++) {
-                MateRRRotation rot;
+                NexarisRRRotation rot;
                 char *action;
                 MsdStatusIconMenuItem *item;
 
@@ -2029,10 +2029,10 @@ add_items_for_rotations (MsdXrandrManager *manager,
                 action = g_strdup_printf ("rotate:%s:%d", output_name, rot);
                 item = msd_status_icon_menu_append_checkable
                         (menu, _(rotations[i].name), NULL, action,
-                         rot == mate_rr_output_info_get_rotation (output), TRUE);
+                         rot == nexaris_rr_output_info_get_rotation (output), TRUE);
                 g_free (action);
 
-                if (!(mate_rr_output_info_is_active (output)))
+                if (!(nexaris_rr_output_info_is_active (output)))
                         msd_status_icon_menu_item_set_sensitive (item, FALSE); /*Rotation can't be set from the OFF state*/
         }
 
@@ -2043,11 +2043,11 @@ add_items_for_rotations (MsdXrandrManager *manager,
 static void
 add_rotation_items_for_output (MsdXrandrManager *manager,
                                MsdStatusIconMenu *menu,
-                               MateRROutputInfo *output)
+                               NexarisRROutputInfo *output)
 {
         struct MsdXrandrManagerPrivate *priv = manager->priv;
         int num_rotations;
-        MateRRRotation rotations;
+        NexarisRRRotation rotations;
 
         get_allowed_rotations_for_output (priv->configuration, priv->rw_screen, output, &num_rotations, &rotations);
 
@@ -2060,13 +2060,13 @@ add_rotation_items_for_output (MsdXrandrManager *manager,
 static void
 add_enable_option_for_output (MsdXrandrManager *manager,
                               MsdStatusIconMenu *menu,
-                              MateRROutputInfo *output)
+                              NexarisRROutputInfo *output)
 {
         const char *label;
         const char *tooltip;
         char *action;
 
-        if (mate_rr_output_info_is_active (output)){
+        if (nexaris_rr_output_info_is_active (output)){
                 label = _("ON");
                 tooltip = _("Turn this monitor off");
         }
@@ -2075,13 +2075,13 @@ add_enable_option_for_output (MsdXrandrManager *manager,
                 tooltip = _("Turn this monitor on");
         }
 
-        action = g_strdup_printf ("enable:%s", mate_rr_output_info_get_name (output));
+        action = g_strdup_printf ("enable:%s", nexaris_rr_output_info_get_name (output));
         {
                 MsdStatusIconMenuItem *item;
 
                 item = msd_status_icon_menu_append_checkable
                         (menu, label, NULL, action,
-                         mate_rr_output_info_is_active (output), TRUE);
+                         nexaris_rr_output_info_is_active (output), TRUE);
                 msd_status_icon_menu_item_set_label (item, label);
         }
         g_free (action);
@@ -2090,11 +2090,11 @@ add_enable_option_for_output (MsdXrandrManager *manager,
 static void
 add_menu_items_for_output (MsdXrandrManager *manager,
                            MsdStatusIconMenu *menu,
-                           MateRROutputInfo *output)
+                           NexarisRROutputInfo *output)
 {
         /* title item: plain label, no action */
         msd_status_icon_menu_append (menu,
-                                     mate_rr_output_info_get_display_name (output),
+                                     nexaris_rr_output_info_get_display_name (output),
                                      "computer", NULL);
 
         add_enable_option_for_output (manager, menu, output);
@@ -2107,11 +2107,11 @@ add_menu_items_for_outputs (MsdXrandrManager *manager,
 {
         struct MsdXrandrManagerPrivate *priv = manager->priv;
         int i;
-        MateRROutputInfo **outputs;
+        NexarisRROutputInfo **outputs;
 
-        outputs = mate_rr_config_get_outputs (priv->configuration);
+        outputs = nexaris_rr_config_get_outputs (priv->configuration);
         for (i = 0; outputs[i] != NULL; i++) {
-                if (mate_rr_output_info_is_connected (outputs[i])) {
+                if (nexaris_rr_output_info_is_connected (outputs[i])) {
                         if (i > 0)
                                 msd_status_icon_menu_append_separator (menu);
                         add_menu_items_for_output (manager, menu, outputs[i]);
@@ -2129,7 +2129,7 @@ add_menu_items_for_clone (MsdXrandrManager *manager,
 
         item = msd_status_icon_menu_append_checkable
                 (menu, _("Same output on all monitors"), NULL, "mirror",
-                 mate_rr_config_get_clone (manager->priv->configuration), TRUE);
+                 nexaris_rr_config_get_clone (manager->priv->configuration), TRUE);
         (void) item;
 }
 
@@ -2140,10 +2140,10 @@ rebuild_popup_menu (MsdXrandrManager *manager)
         MsdStatusIconMenu *menu;
 
         g_assert (priv->configuration == NULL);
-        priv->configuration = mate_rr_config_new_current (priv->rw_screen, NULL);
+        priv->configuration = nexaris_rr_config_new_current (priv->rw_screen, NULL);
 
         g_assert (priv->labeler == NULL);
-        priv->labeler = mate_rr_labeler_new (priv->configuration);
+        priv->labeler = nexaris_rr_labeler_new (priv->configuration);
 
         menu = msd_status_icon_menu_new ();
 
@@ -2167,7 +2167,7 @@ free_popup_menu_data (MsdXrandrManager *manager)
 
         priv->popup_menu = NULL; /* owned by the status icon now */
 
-        mate_rr_labeler_hide (priv->labeler);
+        nexaris_rr_labeler_hide (priv->labeler);
         g_object_unref (priv->labeler);
         priv->labeler = NULL;
 
@@ -2277,7 +2277,7 @@ apply_intended_configuration (MsdXrandrManager *manager, const char *intended_fi
         if (!result) {
                 if (my_error) {
                         if (!g_error_matches (my_error, G_FILE_ERROR, G_FILE_ERROR_NOENT) &&
-                            !g_error_matches (my_error, MATE_RR_ERROR, MATE_RR_ERROR_NO_MATCHING_CONFIG))
+                            !g_error_matches (my_error, Nexaris_RR_ERROR, Nexaris_RR_ERROR_NO_MATCHING_CONFIG))
                                 error_message (manager, _("Could not apply the stored configuration for monitors"), my_error, NULL);
 
                         g_error_free (my_error);
@@ -2291,8 +2291,8 @@ static void
 apply_default_boot_configuration (MsdXrandrManager *mgr, guint32 timestamp)
 {
         MsdXrandrManagerPrivate *priv = mgr->priv;
-        MateRRScreen *screen = priv->rw_screen;
-        MateRRConfig *config;
+        NexarisRRScreen *screen = priv->rw_screen;
+        NexarisRRConfig *config;
         gboolean turn_on_external, turn_on_laptop;
 
         turn_on_external =
@@ -2323,8 +2323,8 @@ apply_stored_configuration_at_startup (MsdXrandrManager *manager, guint32 timest
         char *backup_filename;
         char *intended_filename;
 
-        backup_filename = mate_rr_config_get_backup_filename ();
-        intended_filename = mate_rr_config_get_intended_filename ();
+        backup_filename = nexaris_rr_config_get_backup_filename ();
+        intended_filename = nexaris_rr_config_get_intended_filename ();
 
         /* 1. See if there was a "saved" configuration.  If there is one, it means
          * that the user had selected to change the display configuration, but the
@@ -2395,26 +2395,26 @@ msd_xrandr_manager_start (MsdXrandrManager *manager,
         GdkDisplay      *display;
 
         g_debug ("Starting xrandr manager");
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
 #ifdef GDK_WINDOWING_X11
         if (!GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
                 g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
                              "X11 display is required for the xrandr plugin");
-                mate_settings_profile_end (NULL);
+                nexaris_settings_profile_end (NULL);
                 return FALSE;
         }
 #else
         g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
                      "The xrandr plugin was built without X11 support");
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
         return FALSE;
 #endif /* GDK_WINDOWING_X11 */
 
         log_open ();
         log_msg ("------------------------------------------------------------\nSTARTING XRANDR PLUGIN\n");
 
-        manager->priv->rw_screen = mate_rr_screen_new ((GdkScreen *) gdk_display_get_default (), error);
+        manager->priv->rw_screen = nexaris_rr_screen_new ((GdkScreen *) gdk_display_get_default (), error);
 
         if (manager->priv->rw_screen == NULL) {
                 log_msg ("Could not initialize the RANDR plugin%s%s\n",
@@ -2484,7 +2484,7 @@ msd_xrandr_manager_start (MsdXrandrManager *manager,
 
         log_close ();
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }

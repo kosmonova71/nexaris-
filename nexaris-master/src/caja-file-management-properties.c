@@ -4,18 +4,18 @@
 
    Copyright (C) 2002 Jan Arne Petersen
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -222,9 +222,14 @@ preferences_show_help (GtkWindow *parent,
 
     help_string = g_strdup_printf ("help:%s/%s", helpfile, sect_id);
 
-    /* GTK4: gtk_show_uri_on_window()/gtk_get_current_event_time() are
-     * gone; gtk_show_uri() is asynchronous and has no error return. */
-    gtk_show_uri (GTK_WINDOW (parent), help_string, GDK_CURRENT_TIME);
+    /* GTK4: gtk_show_uri() is deprecated; use GtkUriLauncher. */
+    {
+        GtkUriLauncher *launcher = gtk_uri_launcher_new (help_string);
+
+        gtk_uri_launcher_launch (launcher, GTK_WINDOW (parent),
+                                 NULL, NULL, NULL);
+        g_object_unref (launcher);
+    }
     g_free (help_string);
     (void) error;
 
@@ -243,7 +248,7 @@ preferences_show_help (GtkWindow *parent,
                           G_CALLBACK (gtk_widget_destroy),
                           NULL);
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
         g_error_free (error);
     }
 }
@@ -279,7 +284,7 @@ caja_file_management_properties_dialog_response_cb (GtkDialog *parent,
             section = "goscaja-61";
             break;
         }
-        preferences_show_help (GTK_WINDOW (parent), "mate-user-guide", section);
+        preferences_show_help (GTK_WINDOW (parent), "nexaris-user-guide", section);
     }
     else if (response_id == GTK_RESPONSE_CLOSE)
     {
@@ -562,7 +567,7 @@ caja_file_management_properties_dialog_setup_list_column_page (GtkBuilder *build
 
     set_columns_from_settings (CAJA_COLUMN_CHOOSER (chooser));
 
-    gtk_widget_show (chooser);
+    gtk_widget_set_visible (chooser, TRUE);
     box = GTK_WIDGET (gtk_builder_get_object (builder, "list_columns_vbox"));
 
     gtk_box_pack_start (GTK_BOX (box), chooser, TRUE, TRUE, 0);
@@ -1289,7 +1294,7 @@ caja_file_management_properties_dialog_setup (GtkBuilder *builder, GtkWindow *wi
         gtk_widget_add_controller (notebook, scroll_controller);
     }
 
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 }
 
 static gboolean
@@ -1312,7 +1317,7 @@ caja_file_management_properties_dialog_show (GCallback close_callback, GtkWindow
 {
     GtkBuilder *builder;
 
-    builder = gtk_builder_new_from_resource ("/org/mate/caja/caja-file-management-properties.ui");
+    builder = gtk_builder_new_from_resource ("/org/nexaris/caja/caja-file-management-properties.ui");
 
     g_signal_connect (gtk_builder_get_object (builder, "file_management_dialog"), "response",
                       close_callback, NULL);

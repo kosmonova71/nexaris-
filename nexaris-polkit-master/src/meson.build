@@ -2,17 +2,17 @@ po_dir = join_paths(meson.source_root(), 'po')
 # Sources
 
 source_files = files(
-  '../matepolkit-compat.c',
+  '../polkitnexaris-compat.c',
   'main.c',
-  'polkitmateauthenticationdialog.c',
-  'polkitmateauthenticator.c',
-  'polkitmatelistener.c'
+  'polkitnexarisauthenticationdialog.c',
+  'polkitnexarisauthenticator.c',
+  'polkitnexarislistener.c'
 
 )
 
 # Build targets
 
-executable('polkit-mate-authentication-agent-1',
+executable('polkit-nexaris-authentication-agent-1',
   sources : [
     config_file,
     source_files
@@ -36,14 +36,14 @@ executable('polkit-mate-authentication-agent-1',
 desktop_data = configuration_data()
 desktop_data.set('FULL_LIBEXECDIR', libexecdir)
 desktop_in_file = configure_file(
-  input : 'polkit-mate-authentication-agent-1.desktop.in.in',
-  output : 'polkit-mate-authentication-agent-1.desktop.in',
+  input : 'polkit-nexaris-authentication-agent-1.desktop.in.in',
+  output : 'polkit-nexaris-authentication-agent-1.desktop.in',
   configuration : desktop_data
 )
 
 i18n.merge_file(
   input : desktop_in_file,
-  output : 'polkit-mate-authentication-agent-1.desktop',
+  output : 'polkit-nexaris-authentication-agent-1.desktop',
   type : 'desktop',
   po_dir : po_dir,
   install : true,

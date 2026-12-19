@@ -1,4 +1,4 @@
-/* battstat        A MATE battery meter for laptops. 
+/* battstat        A Nexaris battery meter for laptops. 
  * Copyright (C) 2000 by Jörgen Pehrson <jp@spektr.eu.org>
  * Copyright (C) 2002-2005 Free Software Foundation
  *
@@ -151,7 +151,7 @@ initialise_test (void)
 
   w = gtk_window_new (GTK_WINDOW_TOPLEVEL);
   gtk_container_add (GTK_CONTAINER (w), GTK_WIDGET (box));
-  gtk_widget_show_all (w);
+  gtk_widget_set_visible (w, TRUE);
 }
 
 static const char *

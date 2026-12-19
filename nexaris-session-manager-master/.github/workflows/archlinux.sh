@@ -16,7 +16,7 @@ requires=(
 	clang  # Build with clang on Archlinux
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-session-manager
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris -session-manager
 requires+=(
 	autoconf-archive
 	dbus-glib
@@ -27,8 +27,8 @@ requires+=(
 	gtk4
 	libsm
 	make
-	mate-common
-	mate-desktop
+	nexaris -common
+	nexaris -desktop
 	python
 	systemd
 	which

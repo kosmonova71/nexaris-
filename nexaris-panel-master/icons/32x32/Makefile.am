@@ -3,30 +3,30 @@ size = 32x32
 iconsdir = $(datadir)/icons/hicolor/$(size)/apps
 
 icons_DATA =					\
-	mate-panel-clock.png			\
-	mate-panel-drawer.png			\
-	mate-panel-fish.png			\
-	mate-panel-force-quit.png		\
-	mate-panel-launcher.png		\
-	mate-panel-notification-area.png	\
-	mate-panel-separator.png		\
-	mate-panel.png				\
-	mate-panel-window-list.png		\
-	mate-panel-window-menu.png		\
-	mate-panel-workspace-switcher.png
+	nexaris-panel-clock.png			\
+	nexaris-panel-drawer.png			\
+	nexaris-panel-fish.png			\
+	nexaris-panel-force-quit.png		\
+	nexaris-panel-launcher.png		\
+	nexaris-panel-notification-area.png	\
+	nexaris-panel-separator.png		\
+	nexaris-panel.png				\
+	nexaris-panel-window-list.png		\
+	nexaris-panel-window-menu.png		\
+	nexaris-panel-workspace-switcher.png
 
 icons_SOURCE =					\
-	mate-panel-clock.svg			\
-	mate-panel-drawer.svg			\
-	mate-panel-fish.svg			\
-	mate-panel-force-quit.svg		\
-	mate-panel-launcher.svg		\
-	mate-panel-notification-area.svg	\
-	mate-panel-separator.svg		\
-	mate-panel.svg				\
-	mate-panel-window-list.svg		\
-	mate-panel-window-menu.svg		\
-	mate-panel-workspace-switcher.svg
+	nexaris-panel-clock.svg			\
+	nexaris-panel-drawer.svg			\
+	nexaris-panel-fish.svg			\
+	nexaris-panel-force-quit.svg		\
+	nexaris-panel-launcher.svg		\
+	nexaris-panel-notification-area.svg	\
+	nexaris-panel-separator.svg		\
+	nexaris-panel.svg				\
+	nexaris-panel-window-list.svg		\
+	nexaris-panel-window-menu.svg		\
+	nexaris-panel-workspace-switcher.svg
 
 gtk_update_icon_cache = gtk-update-icon-cache -f -t $(datadir)/icons/hicolor
 

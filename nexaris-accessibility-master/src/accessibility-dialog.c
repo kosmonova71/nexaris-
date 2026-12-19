@@ -89,7 +89,10 @@ static void activate(GtkApplication *app, gpointer user_data) {
 
   GtkWidget *win = gtk_application_window_new(app);
   gtk_window_set_title(GTK_WINDOW(win), "Accessibility");
-  gtk_window_set_default_size(GTK_WINDOW(win), 560, 520);
+  /* Use reasonable default size, but allow window to size to content */
+  gtk_window_set_default_size(GTK_WINDOW(win), 600, 500);
+  /* Set minimum size to prevent window from being too small */
+  gtk_widget_set_size_request(win, 400, 300);
 
   GtkWidget *outer = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
   gtk_widget_set_margin_top(outer, 12);

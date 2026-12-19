@@ -1,4 +1,4 @@
-/* Part of mate-screensaver.
+/* Part of nexaris-screensaver.
  *
  * Copyright (C) 2002 SuSE Linux AG.
  * Copyright (c) 2019-2021 Paul Wolneykien <manowar@altlinux.org>
@@ -22,10 +22,10 @@
 /*
  * Set*id helper program for PAM authentication.
  *
- * It is supposed to be called from mate-screensaver
+ * It is supposed to be called from nexaris-screensaver
  * in order to communicate with Linux PAM as a privileged proxy.
  * The conversation messages from the PAM stack is transmitted to
- * mate-screensaver dialog via stdout and the received user replies
+ * nexaris-screensaver dialog via stdout and the received user replies
  * read from stdin are sent back to PAM.
  *
  * Based on the helper written by okir@suse.de, loosely based on

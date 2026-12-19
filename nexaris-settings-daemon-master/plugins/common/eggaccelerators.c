@@ -1,6 +1,6 @@
 /* eggaccelerators.c
  * Copyright (C) 2002  Red Hat, Inc.; Copyright 1998, 2001 Tim Janik
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  * Developed by Havoc Pennington, Tim Janik
  *
  * This library is free software; you can redistribute it and/or
@@ -26,6 +26,13 @@
 #ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
 #endif /* GDK_WINDOWING_X11 */
+
+/* Wayland-only build (configure --enable-x11 is off by default):
+ * compile out the X11 code paths.  They are all guarded by
+ * GDK_WINDOWING_X11 and already unreachable on Wayland displays. */
+#ifndef ENABLE_X11
+#undef GDK_WINDOWING_X11
+#endif
 #include <gdk/gdkkeysyms.h>
 #include <gtk/gtk.h>
 

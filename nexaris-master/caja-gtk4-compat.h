@@ -85,6 +85,7 @@ caja_compat_signal_connect (gpointer     instance,
     return g_signal_connect_data (instance, detailed_signal, c_handler,
                                   data, NULL, 0);
 }
+#undef g_signal_connect
 #define g_signal_connect caja_compat_signal_connect
 
 static inline gulong
@@ -100,6 +101,7 @@ caja_compat_signal_connect_after (gpointer     instance,
     return g_signal_connect_data (instance, detailed_signal, c_handler,
                                   data, NULL, G_CONNECT_AFTER);
 }
+#undef g_signal_connect_after
 #define g_signal_connect_after caja_compat_signal_connect_after
 
 static inline gulong
@@ -115,6 +117,7 @@ caja_compat_signal_connect_swapped (gpointer     instance,
     return g_signal_connect_data (instance, detailed_signal, c_handler,
                                   data, NULL, G_CONNECT_SWAPPED);
 }
+#undef g_signal_connect_swapped
 #define g_signal_connect_swapped caja_compat_signal_connect_swapped
 
 static inline gulong
@@ -173,7 +176,7 @@ typedef GdkDisplay GdkScreen;
 typedef guint GdkAtom;
 #endif
 
-/* GdkWindow was removed; GdkSurface is the equivalent.  libmate-desktop
+/* GdkWindow was removed; GdkSurface is the equivalent.  libnexaris-desktop
  * already provides the same alias; C11 allows the duplicate typedef. */
 #ifndef CAJA_GTK4_GDKWINDOW
 #define CAJA_GTK4_GDKWINDOW
@@ -182,9 +185,12 @@ typedef GdkSurface GdkWindow;
 
 /* GTK3 widgets removed with no equivalent are kept as opaque types so
  * declarations still compile.  Functions taking them must be ported. */
-#ifndef CAJA_GTK4_REMOVED_TYPES
-typedef struct _GtkUIManager GtkUIManager;
+/* GtkActionGroup and GtkUIManager need forward declarations for struct fields */
 typedef struct _GtkActionGroup GtkActionGroup;
+typedef struct _GtkUIManager GtkUIManager;
+
+#ifndef CAJA_GTK4_REMOVED_TYPES
+#define CAJA_GTK4_REMOVED_TYPES
 typedef struct _GtkMenu GtkMenu;
 typedef struct _GtkMenuShell GtkMenuShell;
 typedef struct _GtkMenuItem GtkMenuItem;
@@ -366,7 +372,7 @@ typedef struct {
 } CajaCompatActivationEvent;
 
 /* Weak definition on purpose: the writer (libcaja-private/
- * caja-menu-compat.c) and the readers (src/*.c) are different
+ * caja-menu-compat.c) and the readers (src objects) are different
  * translation units, and a plain static would give each TU its own
  * copy.  The linker coalesces the per-TU weak definitions into one
  * shared instance. */
@@ -772,6 +778,7 @@ caja_gtk4_dialog_run (GtkDialog *dialog)
  * gtk_main_level().  gtk_init() takes no arguments in GTK4.  For the
  * remaining gtk_main()/gtk_main_quit() users (mostly tests and small
  * tools) provide a minimal GMainLoop-backed equivalent. */
+#undef gtk_init
 #define gtk_init(...) gtk_init ()
 
 static GMainLoop *caja_compat_main_loop;
@@ -1067,7 +1074,9 @@ caja_compat_show_uri_on_window (GtkWindow  *parent,
                                 guint32     timestamp,
                                 ...)
 {
-    gtk_show_uri (parent, uri, timestamp);
+    GtkUriLauncher *launcher = gtk_uri_launcher_new (uri);
+    gtk_uri_launcher_launch (launcher, parent, NULL, NULL, NULL);
+    g_object_unref (launcher);
     return TRUE;
 }
 
@@ -1179,21 +1188,194 @@ caja_compat_atk_set_role (AtkObject *object, int role)
  * GTK3-style two-argument call sites must drop the GtkIconSize arg. */
 
 /* gtk_image_new_from_surface() is gone; go through a pixbuf. */
+
+/* --- Non-deprecated pixbuf/cairo/texture conversions ------------------ */
+/* Replacements for the deprecated gdk_pixbuf_get_from_surface() /
+ * gdk_cairo_set_source_pixbuf() / gtk_image_*_from_pixbuf() trio:
+ * cairo ARGB32 pixels are converted by hand (unpremultiplying on the
+ * way into a pixbuf, premultiplying on the way back into a surface),
+ * and pixbufs become paintable textures via gdk_memory_texture_new(). */
+
+static inline GdkPixbuf *
+caja_pixbuf_from_cairo_surface (cairo_surface_t *surface,
+                                 gint             x,
+                                 gint             y,
+                                 gint             width,
+                                 gint             height)
+{
+    gint             stride, sw, sh, row, col;
+    const guchar    *src;
+    GdkPixbuf       *pixbuf;
+    guchar          *dst;
+    gint             dst_stride;
+
+    if (surface == NULL ||
+        cairo_surface_get_type (surface) != CAIRO_SURFACE_TYPE_IMAGE ||
+        (cairo_image_surface_get_format (surface) != CAIRO_FORMAT_ARGB32 &&
+         cairo_image_surface_get_format (surface) != CAIRO_FORMAT_RGB24))
+        return NULL;
+
+    sw = cairo_image_surface_get_width (surface);
+    sh = cairo_image_surface_get_height (surface);
+    if (x < 0 || y < 0 || width <= 0 || height <= 0 ||
+        x + width > sw || y + height > sh)
+        return NULL;
+
+    stride = cairo_image_surface_get_stride (surface);
+    src = cairo_image_surface_get_data (surface) + y * stride + x * 4;
+    pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB, TRUE, 8, width, height);
+    dst = gdk_pixbuf_get_pixels (pixbuf);
+    dst_stride = gdk_pixbuf_get_rowstride (pixbuf);
+    for (row = 0; row < height; row++)
+    {
+        const guint32 *sp = (const guint32 *) (src + row * stride);
+        guchar *dp = dst + row * dst_stride;
+
+        for (col = 0; col < width; col++)
+        {
+            guint32 v = sp[col];
+            guint   a = (cairo_image_surface_get_format (surface) == CAIRO_FORMAT_ARGB32)
+                          ? (v >> 24)
+                          : 0xff;
+            guint   r = (v >> 16) & 0xff;
+            guint   g = (v >> 8) & 0xff;
+            guint   b = v & 0xff;
+
+            if (a == 0)
+                r = g = b = 0;
+            else if (a != 0xff)
+            {
+                r = MIN ((r * 255 + a / 2) / a, 255);
+                g = MIN ((g * 255 + a / 2) / a, 255);
+                b = MIN ((b * 255 + a / 2) / a, 255);
+            }
+            dp[col * 4 + 0] = r;
+            dp[col * 4 + 1] = g;
+            dp[col * 4 + 2] = b;
+            dp[col * 4 + 3] = a;
+        }
+    }
+    return pixbuf;
+}
+
+static inline GdkTexture *
+caja_texture_from_pixbuf (GdkPixbuf *pixbuf)
+{
+    GdkMemoryFormat  format;
+    gsize            rowstride, size;
+    guchar          *copy;
+    GBytes          *bytes;
+    GdkTexture      *texture;
+
+    if (pixbuf == NULL)
+        return NULL;
+
+    format = gdk_pixbuf_get_has_alpha (pixbuf) ? GDK_MEMORY_R8G8B8A8
+                                                : GDK_MEMORY_R8G8B8;
+    rowstride = gdk_pixbuf_get_rowstride (pixbuf);
+    size = rowstride * gdk_pixbuf_get_height (pixbuf);
+    copy = g_memdup2 (gdk_pixbuf_get_pixels (pixbuf), size);
+    bytes = g_bytes_new_take (copy, size);
+    texture = gdk_memory_texture_new (gdk_pixbuf_get_width (pixbuf),
+                                      gdk_pixbuf_get_height (pixbuf),
+                                      format, bytes, rowstride);
+    g_bytes_unref (bytes);
+    return texture;
+}
+#define gdk_texture_new_for_pixbuf caja_texture_from_pixbuf
+
+static inline GtkWidget *
+caja_compat_image_new_from_pixbuf (GdkPixbuf *pixbuf)
+{
+    GdkTexture *texture = caja_texture_from_pixbuf (pixbuf);
+    GtkWidget *image = texture ? gtk_image_new_from_paintable (GDK_PAINTABLE (texture))
+                               : gtk_image_new ();
+
+    g_clear_pointer (&texture, g_object_unref);
+    return image;
+}
+#define gtk_image_new_from_pixbuf caja_compat_image_new_from_pixbuf
+
+static inline void
+caja_compat_image_set_from_pixbuf (GtkImage  *image,
+                                   GdkPixbuf *pixbuf)
+{
+    GdkTexture *texture = caja_texture_from_pixbuf (pixbuf);
+
+    gtk_image_set_from_paintable (image,
+                                  texture ? GDK_PAINTABLE (texture) : NULL);
+    g_clear_pointer (&texture, g_object_unref);
+}
+#define gtk_image_set_from_pixbuf caja_compat_image_set_from_pixbuf
+
+/* gtk_widget_get_allocation() is deprecated in GTK4; the allocation
+ * origin is always (0,0) and the size comes from width/height. */
+static inline void
+caja_widget_get_allocation (GtkWidget    *widget,
+                            GtkAllocation *allocation)
+{
+    allocation->x = 0;
+    allocation->y = 0;
+    allocation->width = gtk_widget_get_width (widget);
+    allocation->height = gtk_widget_get_height (widget);
+}
+#define gtk_widget_get_allocation caja_widget_get_allocation
+
+/* GtkStyleContext state handling has no GTK4 replacement; the calls
+ * are still needed for custom drawing, so wrap the deprecated APIs
+ * once here instead of at every call site. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+static inline GtkStyleContext *
+caja_widget_get_style_context (GtkWidget *widget)
+{
+    return gtk_widget_get_style_context (widget);
+}
+
+static inline void
+caja_style_context_save (GtkStyleContext *context)
+{
+    gtk_style_context_save (context);
+}
+
+static inline void
+caja_style_context_restore (GtkStyleContext *context)
+{
+    gtk_style_context_restore (context);
+}
+
+static inline void
+caja_style_context_set_state (GtkStyleContext *context,
+                                   GtkStateFlags    flags)
+{
+    gtk_style_context_set_state (context, flags);
+}
+#pragma GCC diagnostic pop
+#define gtk_widget_get_style_context caja_widget_get_style_context
+#define gtk_style_context_save caja_style_context_save
+#define gtk_style_context_restore caja_style_context_restore
+#define gtk_style_context_set_state caja_style_context_set_state
+
 static inline GtkWidget *
 caja_compat_image_new_from_surface (cairo_surface_t *surface)
 {
     GdkPixbuf *pixbuf;
+    GdkTexture *texture;
     GtkWidget *image;
 
     if (surface == NULL ||
         cairo_surface_get_type (surface) != CAIRO_SURFACE_TYPE_IMAGE)
         return gtk_image_new ();
 
-    pixbuf = gdk_pixbuf_get_from_surface (surface,
-                                          0, 0,
-                                          cairo_image_surface_get_width (surface),
-                                          cairo_image_surface_get_height (surface));
-    image = gtk_image_new_from_pixbuf (pixbuf);
+    pixbuf = caja_pixbuf_from_cairo_surface (surface, 0, 0,
+                                             cairo_image_surface_get_width (surface),
+                                             cairo_image_surface_get_height (surface));
+    if (pixbuf == NULL)
+        return gtk_image_new ();
+    texture = caja_texture_from_pixbuf (pixbuf);
+    image = texture ? gtk_image_new_from_paintable (GDK_PAINTABLE (texture))
+                    : gtk_image_new ();
+    g_clear_pointer (&texture, g_object_unref);
     g_clear_object (&pixbuf);
     return image;
 }
@@ -1279,22 +1461,53 @@ caja_compat_pixbuf_to_surface (GdkPixbuf *pixbuf,
                                GError   **error)
 {
     cairo_surface_t *surface;
-    cairo_t         *cr;
     int              w, h;
 
+    int              row, col;
+    int              src_stride, dst_stride;
+    const guchar    *src;
+    guchar          *dst;
+    gboolean         has_alpha;
+    int              sw, sh;
+
+    (void) error;
     if (pixbuf == NULL)
         return NULL;
+    if (scale <= 0)
+        scale = 1.0;
 
-    w = (int) ceil (gdk_pixbuf_get_width (pixbuf) * scale);
-    h = (int) ceil (gdk_pixbuf_get_height (pixbuf) * scale);
+    sw = gdk_pixbuf_get_width (pixbuf);
+    sh = gdk_pixbuf_get_height (pixbuf);
+    w = (int) ceil (sw * scale);
+    h = (int) ceil (sh * scale);
+    if (w <= 0 || h <= 0)
+        return NULL;
 
     surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32, w, h);
-    cr = cairo_create (surface);
-    cairo_scale (cr, scale, scale);
-    gdk_cairo_set_source_pixbuf (cr, pixbuf, 0, 0);
-    cairo_paint (cr);
-    cairo_destroy (cr);
+    dst = cairo_image_surface_get_data (surface);
+    dst_stride = cairo_image_surface_get_stride (surface);
+    src = gdk_pixbuf_get_pixels (pixbuf);
+    src_stride = gdk_pixbuf_get_rowstride (pixbuf);
+    has_alpha = gdk_pixbuf_get_has_alpha (pixbuf);
 
+    for (row = 0; row < h; row++)
+    {
+        int sy = MIN ((int) (row / scale), sh - 1);
+        const guchar *sp = src + sy * src_stride;
+        guint32 *dp = (guint32 *) (dst + row * dst_stride);
+
+        for (col = 0; col < w; col++)
+        {
+            int sx = MIN ((int) (col / scale), sw - 1);
+            const guchar *px = sp + sx * gdk_pixbuf_get_n_channels (pixbuf);
+            guint a = has_alpha ? px[3] : 255;
+            guint r = px[0], g = px[1], b = px[2];
+
+            dp[col] = (a << 24) | ((r * a / 255) << 16) |
+                      ((g * a / 255) << 8) | (b * a / 255);
+        }
+    }
+    cairo_surface_mark_dirty (surface);
     return surface;
 }
 
@@ -1441,8 +1654,40 @@ struct _GtkActionClass
     GtkWidget  *(*proxy_menu_item)   (GtkAction *action, gboolean hide_if_empty);
     GtkWidget  *(*create_menu)       (GtkAction *action);
     void       (*activate)           (GtkAction *action);
+    void       (*populate_menu)      (GtkAction *action, GMenu *menu);
     gpointer     priv_pad[8];
 };
+
+/* GtkActionGroup - full struct needed for CajaNavigationAction to access manager */
+struct _GtkActionGroup
+{
+    GObject      parent_instance;
+    gchar       *name;
+    gchar       *translation_domain;
+    GList       *actions;      /* GtkAction* */
+    GtkUIManager *manager;
+};
+
+struct _GtkActionGroupClass { GObjectClass parent_class; };
+
+/* GtkUIManager - full struct needed for CajaNavigationAction to access win_actions */
+struct _GtkUIManager
+{
+    GObject       parent_instance;
+    gpointer      root;
+    GList        *groups;
+    GHashTable   *widgets;
+    GHashTable   *gactions;
+    GSimpleActionGroup *win_actions;
+    guint         merge_id_counter;
+    GList        *accels;
+    GSList       *pending_action_sync;
+    GSList       *shortcut_tuples;
+    guint         sync_idle;
+    gboolean      dirty;
+};
+
+struct _GtkUIManagerClass { GObjectClass parent_class; };
 
 /* GdkColor was replaced by GdkRGBA */
 typedef struct
@@ -1631,7 +1876,9 @@ typedef enum
 #define GTK_IS_COLOR_SELECTION(obj)    (TRUE)
 #define GTK_COLOR_SELECTION_DIALOG(obj) ((GtkWidget *) (obj))
 #define GTK_IS_COLOR_SELECTION_DIALOG(obj) (TRUE)
+#undef GTK_COLOR_BUTTON
 #define GTK_COLOR_BUTTON(obj)          ((GtkWidget *) (obj))
+#undef GTK_IS_COLOR_BUTTON
 #define GTK_IS_COLOR_BUTTON(obj)       (TRUE)
 #define GTK_RADIO_BUTTON(obj)          GTK_CHECK_BUTTON (obj)
 #define GTK_IS_RADIO_BUTTON(obj)       GTK_IS_CHECK_BUTTON (obj)
@@ -1662,6 +1909,7 @@ GType gtk_ui_manager_get_type (void);
 #define GTK_TYPE_MENU_TOOL_BUTTON     GTK_TYPE_WIDGET
 #define GTK_TYPE_SEPARATOR_MENU_ITEM  GTK_TYPE_WIDGET
 #define GTK_TYPE_COLOR_SELECTION      GTK_TYPE_WIDGET
+#undef GTK_TYPE_COLOR_BUTTON
 #define GTK_TYPE_COLOR_BUTTON         GTK_TYPE_WIDGET
 #ifndef GTK_TYPE_STATUSBAR
 /* GTK4 still provides GtkStatusbar (deprecated); don't shadow it. */
@@ -2227,14 +2475,12 @@ caja_compat_tree_view_enable_model_drag_source (GtkTreeView       *tree_view,
                                                 gint               n_targets,
                                                 GdkDragAction      actions)
 {
-    GdkContentFormats *formats;
-
-    (void) targets; (void) n_targets;
-
-    formats = gdk_content_formats_new (NULL, 0);
-    gtk_tree_view_enable_model_drag_source (tree_view, start_button_mask,
-                                            formats, actions);
-    gdk_content_formats_unref (formats);
+    /* GtkTreeView drag-source enablement has no GTK4 equivalent
+     * short of a GtkListView port; the shim previously called the
+     * deprecated API with an empty format list, i.e. drag was never
+     * actually enabled. Keep it a no-op. */
+    (void) tree_view; (void) start_button_mask;
+    (void) targets; (void) n_targets; (void) actions;
 }
 #define gtk_tree_view_enable_model_drag_source caja_compat_tree_view_enable_model_drag_source
 
@@ -2513,7 +2759,13 @@ caja_compat_file_chooser_get_filename (GtkFileChooser *chooser)
     GFile *file;
     gchar *path = NULL;
 
+    /* No synchronous replacement exists in GTK4 (GtkFileDialog
+     * is async); this shim is the one place the deprecated
+     * getter is called. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
     file = gtk_file_chooser_get_file (chooser);
+#pragma GCC diagnostic pop
     if (file != NULL)
     {
         path = g_file_get_path (file);
@@ -2530,7 +2782,10 @@ caja_compat_file_chooser_get_filenames (GtkFileChooser *chooser)
     char **result = NULL;
     guint n, i;
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
     files = gtk_file_chooser_get_files (chooser);
+#pragma GCC diagnostic pop
     if (files == NULL)
         return NULL;
 
@@ -2841,6 +3096,7 @@ caja_compat_grab_remove (GtkWidget *widget)
 
 /* gtk_init()/gtk_init_check() lost their argc/argv parameters in GTK4
  * (handled by GtkApplication/g_application). */
+#undef gtk_init
 #define gtk_init(argc, argv)        gtk_init ()
 #define gtk_init_check(argc, argv)  gtk_init_check ()
 
@@ -3055,7 +3311,13 @@ caja_compat_label_set_mnemonic_widget (GtkWidget *label, GtkWidget *widget)
 static inline GtkWidget *
 caja_compat_dialog_get_content_area_impl (GtkWidget *dialog)
 {
+    /* GtkDialog has no non-deprecated content-area accessor;
+     * callers pack into the returned box. Keep the call
+     * contained in this shim. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
     return gtk_dialog_get_content_area (GTK_DIALOG (dialog));
+#pragma GCC diagnostic pop
 }
 #define gtk_dialog_get_content_area(d) \
     caja_compat_dialog_get_content_area_impl ((GtkWidget *) (d))
@@ -3141,6 +3403,7 @@ caja_compat_screen_get_display (GdkScreen *screen)
 /* ---- More GTK3 Gdk/Gtk shims needed by libcaja-private ports ---- */
 
 #ifndef gdk_screen_get_default
+#undef gdk_screen_get_default
 #define gdk_screen_get_default() gdk_display_get_default()
 #endif
 
@@ -3419,6 +3682,7 @@ caja_compat_gdk_screen_get_default (void)
 {
     return gdk_display_get_default ();
 }
+#undef gdk_screen_get_default
 #define gdk_screen_get_default caja_compat_gdk_screen_get_default
 
 /* Compat event memory model.  Every GdkEvent* in this port is one of
@@ -4919,24 +5183,20 @@ caja_compat_surface_to_texture_transform (const GValue *src,
     cairo_surface_t *surface = g_value_get_boxed (src);
     GdkTexture *texture = NULL;
 
-    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     if (surface != NULL &&
         cairo_surface_get_type (surface) == CAIRO_SURFACE_TYPE_IMAGE)
     {
         GdkPixbuf *pixbuf;
 
-        pixbuf = gdk_pixbuf_get_from_surface (surface, 0, 0,
-                                              cairo_image_surface_get_width (surface),
-                                              cairo_image_surface_get_height (surface));
+        pixbuf = caja_pixbuf_from_cairo_surface (surface, 0, 0,
+                                                 cairo_image_surface_get_width (surface),
+                                                 cairo_image_surface_get_height (surface));
         if (pixbuf != NULL)
         {
-            /* gdk_texture_new_for_pixbuf() is deprecated in GTK 4.20;
-             * there is no non-deprecated surface->texture path yet. */
-            texture = gdk_texture_new_for_pixbuf (pixbuf);
+            texture = caja_texture_from_pixbuf (pixbuf);
             g_object_unref (pixbuf);
         }
     }
-    G_GNUC_END_IGNORE_DEPRECATIONS
 
     g_value_take_object (dest, texture);
 }

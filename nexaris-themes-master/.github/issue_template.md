@@ -7,7 +7,7 @@
 #### Steps to reproduce the behaviour
 
 
-#### MATE general version
+#### Nexaris general version
 
 
 #### Package version

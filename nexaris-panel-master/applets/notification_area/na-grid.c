@@ -271,7 +271,7 @@ na_grid_realize (GtkWidget *widget)
   GTK_WIDGET_CLASS (na_grid_parent_class)->realize (widget);
 
   /* Instantiate the hosts now we have a display */
-  settings = g_settings_new ("org.mate.panel");
+  settings = g_settings_new ("org.nexaris.panel");
   if (g_settings_get_boolean (settings, "enable-sni-support"))
     add_host (self, sn_host_v0_new ());
   g_object_unref (settings);

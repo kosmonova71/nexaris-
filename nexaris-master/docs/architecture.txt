@@ -130,8 +130,8 @@ to set it's initial location.
 
 ** Other component types
 
-Caja also has built-in support for viewing locations via MateComponent
-subdocuments and MateComponent controls. This is implemented in the view and
+Caja also has built-in support for viewing locations via NexarisComponent
+subdocuments and NexarisComponent controls. This is implemented in the view and
 transparent to the caja application. However, the underlying
 architecture is different.
 

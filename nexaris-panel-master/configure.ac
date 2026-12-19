@@ -1,11 +1,11 @@
-AC_INIT([mate-panel], [1.29.2], [https://github.com/mate-desktop/mate-panel/issues],
-    [mate-panel], [https://mate-desktop.org])
+AC_INIT([nexaris -panel], [1.29.2], [https://github.com/nexaris -desktop/nexaris -panel/issues],
+    [nexaris -panel], [https://nexaris -desktop.org])
 AC_CONFIG_HEADERS(config.h)
 AM_INIT_AUTOMAKE([1.9 no-dist-gzip dist-xz tar-ustar -Wno-portability check-news])
 m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
 
 AC_CONFIG_MACRO_DIR([m4])
-MATE_COMMON_INIT
+nexaris _COMMON_INIT
 
 # Before making a release, the LT_VERSION string should be modified.
 # The string is of the form C:R:A.
@@ -15,12 +15,12 @@ MATE_COMMON_INIT
 #   change to C+1:0:0
 # - If the interface is the same as the previous version, change to C:R+1:A
 
-LIB_MATE_PANEL_APPLET_LT_VERSION=2:0:0
-AC_SUBST(LIB_MATE_PANEL_APPLET_LT_VERSION)
+LIB_nexaris _PANEL_APPLET_LT_VERSION=2:0:0
+AC_SUBST(LIB_nexaris _PANEL_APPLET_LT_VERSION)
 
 AM_MAINTAINER_MODE
-MATE_MAINTAINER_MODE_DEFINES
-MATE_DEBUG_CHECK([no])
+nexaris _MAINTAINER_MODE_DEFINES
+nexaris _DEBUG_CHECK([no])
 
 AC_PROG_CC
 AC_STDC_HEADERS
@@ -32,14 +32,14 @@ AC_PATH_PROG(GLIB_GENMARSHAL, glib-genmarshal)
 AC_PATH_PROG(GLIB_COMPILE_RESOURCES, glib-compile-resources)
 AC_PATH_PROG([GDBUS_CODEGEN], [gdbus-codegen])
 
-MATE_COMPILE_WARNINGS
+nexaris_COMPILE_WARNINGS
 
 # Check for introspection
 GOBJECT_INTROSPECTION_CHECK([0.6.7])
 
 m4_pattern_allow([AM_V_GEN])dnl Make autoconf not complain about the rule below
-PANEL_INTLTOOL_MATE_PANEL_APPLET_RULE='%.mate-panel-applet: %.mate-panel-applet.in $(INTLTOOL_MERGE) $(wildcard $(top_srcdir)/po/*.po) ; $(AM_V_GEN) LC_ALL=C $(INTLTOOL_MERGE) -d -u -c $(top_builddir)/po/.intltool-merge-cache $(top_srcdir)/po $< [$]@'
-AC_SUBST([PANEL_INTLTOOL_MATE_PANEL_APPLET_RULE])
+PANEL_INTLTOOL_nexaris _PANEL_APPLET_RULE='%.nexaris -panel-applet: %.nexaris -panel-applet.in $(INTLTOOL_MERGE) $(wildcard $(top_srcdir)/po/*.po) ; $(AM_V_GEN) LC_ALL=C $(INTLTOOL_MERGE) -d -u -c $(top_builddir)/po/.intltool-merge-cache $(top_srcdir)/po $< [$]@'
+AC_SUBST([PANEL_INTLTOOL_nexaris _PANEL_APPLET_RULE])
 
 AC_ARG_ENABLE(deprecation_flags,
               [AS_HELP_STRING([--enable-deprecation-flags],
@@ -53,11 +53,11 @@ fi
 
 LT_LIB_M
 
-LIBMATE_DESKTOP_REQUIRED=1.29.1
+LIBnexaris _DESKTOP_REQUIRED=1.29.1
 GDK_PIXBUF_REQUIRED=2.26.0
 PANGO_REQUIRED=1.15.4
 GLIB_REQUIRED=2.50.0
-LIBMATE_MENU_REQUIRED=1.21.0
+LIBnexaris _MENU_REQUIRED=1.21.0
 CAIRO_REQUIRED=1.0.0
 DCONF_REQUIRED=0.13.4
 GTK_REQUIRED=4.0.0
@@ -68,26 +68,26 @@ dnl pkg-config dependency checks
 PKG_CHECK_MODULES(LIBEGG, ice sm gtk4 glib-2.0)
 
 PKG_CHECK_MODULES(GMODULE, gmodule-2.0,[GMODULE_ADD="gmodule-2.0"],[GMODULE_ADD=""])
-PKG_CHECK_MODULES(PANEL, $GMODULE_ADD gdk-pixbuf-2.0 >= $GDK_PIXBUF_REQUIRED pango >= $PANGO_REQUIRED gtk4 >= $GTK_REQUIRED glib-2.0 >= $GLIB_REQUIRED gio-unix-2.0 >= $GLIB_REQUIRED mate-desktop-2.0 >= $LIBMATE_DESKTOP_REQUIRED gio-2.0 >= $GLIB_REQUIRED libmate-menu >= $LIBMATE_MENU_REQUIRED)
+PKG_CHECK_MODULES(PANEL, $GMODULE_ADD gdk-pixbuf-2.0 >= $GDK_PIXBUF_REQUIRED pango >= $PANGO_REQUIRED gtk4 >= $GTK_REQUIRED glib-2.0 >= $GLIB_REQUIRED gio-unix-2.0 >= $GLIB_REQUIRED nexaris -desktop-2.0 >= $LIBnexaris _DESKTOP_REQUIRED gio-2.0 >= $GLIB_REQUIRED libnexaris -menu >= $LIBnexaris _MENU_REQUIRED)
 AC_SUBST(PANEL_CFLAGS)
 AC_SUBST(PANEL_LIBS)
 
 PKG_CHECK_MODULES(DCONF, dconf >= $DCONF_REQUIRED, have_dconf=yes, have_dconf=no)
 AS_IF([test "x$have_dconf" != "xyes"], [DCONF_CFLAGS=""; DCONF_LIBS=""])
 
-PKG_CHECK_MODULES(LIBMATE_PANEL_APPLET, gtk4 >= $GTK_REQUIRED gio-2.0 >= $GLIB_REQUIRED gio-unix-2.0 >= $GLIB_REQUIRED)
-AC_SUBST(LIBMATE_PANEL_APPLET_CFLAGS)
-AC_SUBST(LIBMATE_PANEL_APPLET_LIBS)
+PKG_CHECK_MODULES(LIBnexaris _PANEL_APPLET, gtk4 >= $GTK_REQUIRED gio-2.0 >= $GLIB_REQUIRED gio-unix-2.0 >= $GLIB_REQUIRED)
+AC_SUBST(LIBnexaris _PANEL_APPLET_CFLAGS)
+AC_SUBST(LIBnexaris _PANEL_APPLET_LIBS)
 
-PKG_CHECK_MODULES(FISH, gtk4 >= $GTK_REQUIRED cairo >= $CAIRO_REQUIRED mate-desktop-2.0 >= $LIBMATE_DESKTOP_REQUIRED)
+PKG_CHECK_MODULES(FISH, gtk4 >= $GTK_REQUIRED cairo >= $CAIRO_REQUIRED nexaris -desktop-2.0 >= $LIBnexaris _DESKTOP_REQUIRED)
 AC_SUBST(FISH_CFLAGS)
 AC_SUBST(FISH_LIBS)
 
-PKG_CHECK_MODULES(NOTIFICATION_AREA, gtk4 >= $GTK_REQUIRED mate-desktop-2.0 >= $LIBMATE_DESKTOP_REQUIRED)
+PKG_CHECK_MODULES(NOTIFICATION_AREA, gtk4 >= $GTK_REQUIRED nexaris -desktop-2.0 >= $LIBnexaris _DESKTOP_REQUIRED)
 AC_SUBST(NOTIFICATION_AREA_CFLAGS)
 AC_SUBST(NOTIFICATION_AREA_LIBS)
 
-PKG_CHECK_MODULES(WNCKLET, gtk4 >= $GTK_REQUIRED mate-desktop-2.0 >= $LIBMATE_DESKTOP_REQUIRED)
+PKG_CHECK_MODULES(WNCKLET, gtk4 >= $GTK_REQUIRED nexaris -desktop-2.0 >= $LIBnexaris _DESKTOP_REQUIRED)
 AC_SUBST(WNCKLET_CFLAGS)
 AC_SUBST(WNCKLET_LIBS)
 
@@ -98,7 +98,7 @@ PKG_CHECK_MODULES(TZ, gio-2.0 >= $GLIB_REQUIRED)
 AC_SUBST(TZ_CFLAGS)
 AC_SUBST(TZ_LIBS)
 
-PKG_CHECK_MODULES(CLOCK, pango >= $PANGO_REQUIRED gtk4 >= $GTK_REQUIRED glib-2.0 >= $GLIB_REQUIRED gio-2.0 >= $GLIB_REQUIRED mateweather >= $WEATHER_REQUIRED mate-desktop-2.0 >= $LIBMATE_DESKTOP_REQUIRED)
+PKG_CHECK_MODULES(CLOCK, pango >= $PANGO_REQUIRED gtk4 >= $GTK_REQUIRED glib-2.0 >= $GLIB_REQUIRED gio-2.0 >= $GLIB_REQUIRED nexaris weather >= $WEATHER_REQUIRED nexaris -desktop-2.0 >= $LIBnexaris _DESKTOP_REQUIRED)
 AC_SUBST(CLOCK_CFLAGS)
 AC_SUBST(CLOCK_LIBS)
 
@@ -268,10 +268,10 @@ if test "x$have_randr" = "xyes"; then
 fi
 
 dnl Modules dir
-AC_SUBST([modulesdir],"\$(libdir)/mate-panel/modules")
+AC_SUBST([modulesdir],"\$(libdir)/nexaris -panel/modules")
 
 dnl Applets dir
-AC_SUBST([appletsdir],"\$(datadir)/mate-panel/applets")
+AC_SUBST([appletsdir],"\$(datadir)/nexaris -panel/applets")
 
 
 dnl  Language Support
@@ -279,7 +279,7 @@ AM_GNU_GETTEXT_VERSION([0.19.8])
 AM_GNU_GETTEXT_REQUIRE_VERSION([0.19.8])
 AM_GNU_GETTEXT([external])
 
-GETTEXT_PACKAGE=mate-panel
+GETTEXT_PACKAGE=nexaris -panel
 AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE, "$GETTEXT_PACKAGE", [Define the gettext package to be used])
 AC_SUBST(GETTEXT_PACKAGE)
 
@@ -321,10 +321,10 @@ AC_CONFIG_FILES([
 Makefile
 data/Makefile
 data/theme/Makefile
-data/org.mate.panel.gschema.xml
-data/org.mate.panel.menubar.gschema.xml
-data/org.mate.panel.object.gschema.xml
-data/org.mate.panel.toplevel.gschema.xml
+data/org.nexaris .panel.gschema.xml
+data/org.nexaris .panel.menubar.gschema.xml
+data/org.nexaris .panel.object.gschema.xml
+data/org.nexaris .panel.toplevel.gschema.xml
 icons/Makefile
 icons/16x16/Makefile
 icons/22x22/Makefile
@@ -335,36 +335,36 @@ icons/64x64/Makefile
 icons/96x96/Makefile
 icons/256x256/Makefile
 icons/scalable/Makefile
-mate-panel/Makefile
-mate-panel/mate-submodules/Makefile
-mate-panel/mate-submodules/libegg/Makefile
-mate-panel/libmate-panel-applet-private/Makefile
-mate-panel/libpanel-util/Makefile
-libmate-panel-applet/libmatepanelapplet-4.0.pc
-libmate-panel-applet/libmatepanelapplet-4.0-uninstalled.pc
-libmate-panel-applet/Makefile
+nexaris -panel/Makefile
+nexaris -panel/nexaris -submodules/Makefile
+nexaris -panel/nexaris -submodules/libegg/Makefile
+nexaris -panel/libnexaris -panel-applet-private/Makefile
+nexaris -panel/libpanel-util/Makefile
+libnexaris -panel-applet/libnexaris panelapplet-4.0.pc
+libnexaris -panel-applet/libnexaris panelapplet-4.0-uninstalled.pc
+libnexaris -panel-applet/Makefile
 po/Makefile.in
 applets/Makefile
 applets/clock/Makefile
-applets/clock/org.mate.panel.applet.clock.gschema.xml
+applets/clock/org.nexaris .panel.applet.clock.gschema.xml
 applets/clock/pixmaps/Makefile
 applets/fish/Makefile
-applets/fish/org.mate.panel.applet.fish.gschema.xml
+applets/fish/org.nexaris .panel.applet.fish.gschema.xml
 applets/notification_area/Makefile
-applets/notification_area/org.mate.panel.applet.notification-area.gschema.xml
+applets/notification_area/org.nexaris .panel.applet.notification-area.gschema.xml
 applets/notification_area/libstatus-notifier-watcher/Makefile
 applets/notification_area/status-notifier/Makefile
 
 applets/wncklet/Makefile
-applets/wncklet/org.mate.panel.applet.window-list.gschema.xml
-applets/wncklet/org.mate.panel.applet.window-list-previews.gschema.xml
-applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml
+applets/wncklet/org.nexaris .panel.applet.window-list.gschema.xml
+applets/wncklet/org.nexaris .panel.applet.window-list-previews.gschema.xml
+applets/wncklet/org.nexaris .panel.applet.workspace-switcher.gschema.xml
 doc/Makefile
 doc/reference/Makefile
-doc/reference/mate-panel-applet/Makefile
+doc/reference/nexaris -panel-applet/Makefile
 help/Makefile
-help/mate-clock/Makefile
-help/mate-fish/Makefile
+help/nexaris -clock/Makefile
+help/nexaris -fish/Makefile
 man/Makefile
 ])
 AC_OUTPUT
@@ -384,8 +384,8 @@ dnl - Show summary
 dnl ---------------------------------------------------------------------------
 
 echo "
-              mate-panel $VERSION
-              `echo mate-panel $VERSION | sed "s/./=/g"`
+              nexaris -panel $VERSION
+              `echo nexaris -panel $VERSION | sed "s/./=/g"`
 
         prefix:                        ${prefix}
         exec_prefix:                   ${exec_prefix}

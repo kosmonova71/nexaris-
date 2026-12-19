@@ -224,7 +224,7 @@ caja_clipboard_monitor_get_clipboard_info (CajaClipboardMonitor *monitor)
  * gtk_clipboard_set_with_data() callbacks:
  *  - uri targets        -> the list of file uris
  *  - text targets       -> file names, one per line
- *  - "x-special/mate-copied-files" -> "copy"/"cut" marker + uris
+ *  - "x-special/nexaris-copied-files" -> "copy"/"cut" marker + uris
  *
  * Here we build a GdkContentProvider union offering the equivalent
  * formats. */
@@ -306,7 +306,7 @@ caja_clipboard_monitor_get_content_provider (void)
         g_ptr_array_add (providers, provider);
     }
 
-    /* 3. "x-special/mate-copied-files": "copy"/"cut" marker + uris. */
+    /* 3. "x-special/nexaris-copied-files": "copy"/"cut" marker + uris. */
     if (clipboard_info != NULL)
     {
         char *str;

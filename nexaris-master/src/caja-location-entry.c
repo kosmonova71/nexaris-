@@ -429,10 +429,8 @@ caja_location_entry_set_secondary_action (CajaLocationEntry *entry,
 static void
 caja_location_entry_init (CajaLocationEntry *entry)
 {
-    GtkStyleContext *context;
 
-    context = gtk_widget_get_style_context (GTK_WIDGET (entry));
-    gtk_style_context_add_class (context, "caja-location-entry");
+    gtk_widget_add_css_class (GTK_WIDGET (entry), "caja-location-entry");
 
     entry->details = g_new0 (CajaLocationEntryDetails, 1);
 

@@ -4,7 +4,7 @@
 srcdir=`dirname $0`
 test -z "$srcdir" && srcdir=.
 
-PKG_NAME="mate-user-guide"
+PKG_NAME="nexaris-user-guide"
 
 (test -f $srcdir/configure.ac) || {
 	echo -n "**Error**: Directory "\`$srcdir\'" does not look like the"
@@ -12,8 +12,8 @@ PKG_NAME="mate-user-guide"
 	exit 1
 }
 
-which mate-autogen || {
-	echo "You need to install mate-common"
+which nexaris-autogen || {
+	echo "You need to install nexaris-common"
 	exit 1
 }
 
@@ -25,5 +25,5 @@ which yelp-build || {
 REQUIRED_AUTOMAKE_VERSION=1.11
 USE_COMMON_DOC_BUILD=yes
 
-. mate-autogen
+. nexaris-autogen
 

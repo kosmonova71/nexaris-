@@ -51,7 +51,7 @@
   * caja-sendto-command: use g_list_free_full
   * lookup_in_data_dir, caja_open_terminal_get_file_items are static
   * Use `#include <config.h>`
-  * Remove USE_MATE2_MACROS from autogen.sh (legacy)
+  * Remove USE_Nexaris2_MACROS from autogen.sh (legacy)
   * Remove unused macros
 
 ### caja-extensions 1.25.0
@@ -63,7 +63,7 @@
   * sendto: Fix evolution command for sending an email
   * build: silent build warnings for distcheck
   * image-converter: Add error-dialog.ui
-  * use MATE_COMPILE_WARNINGS from mate-common
+  * use Nexaris_COMPILE_WARNINGS from nexaris-common
   * Fix memory leak allocated with 'gtk_builder_new ()'
   * caja-image-rotator: fix memory leak pointed to by 'angle'
   * caja-image-resizer: fix memory leak pointed to by 'size'
@@ -142,7 +142,7 @@
 
   * NEWS: use consistent, project wide, markdown-like formatting to make
     generating release announcements easier
-  * Build: require caja >= 1.17.1 and libmate-desktop >= 1.17.0
+  * Build: require caja >= 1.17.1 and libnexaris-desktop >= 1.17.0
   * Move to GTK+3 (require GTK+ >= 3.14), drop GTK+2 code and --with-gtk
     build option
   * Add xattr-tags extension to show xattr tags in a new column
@@ -162,7 +162,7 @@
 
 ### caja-extensions 1.14.0
 
-  * Drop MateConf migration scripts
+  * Drop NexarisConf migration scripts
   * GTK+3: some deprecation fixes
   * Some more fixes and cleanups
   * Translations update
@@ -184,5 +184,5 @@
 
 ### caja-extensions 1.8.0
 
-  * New release merging all current official MATE caja extensions in a single
+  * New release merging all current official Nexaris caja extensions in a single
     package.

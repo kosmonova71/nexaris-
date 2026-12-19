@@ -1,0 +1,258 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the mate-notification-daemon package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# André Rivero Castillo <hab130@gmail.com>, 2020
+# Stefano Karapetsas <stefano@karapetsas.com>, 2021
+# Miguel Anxo Bouzada <mbouzada@gmail.com>, 2021
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: mate-notification-daemon 1.27.1\n"
+"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"POT-Creation-Date: 2023-09-02 17:27+0200\n"
+"PO-Revision-Date: 2018-03-11 19:46+0000\n"
+"Last-Translator: Miguel Anxo Bouzada <mbouzada@gmail.com>, 2021\n"
+"Language-Team: Galician (https://app.transifex.com/mate/teams/13566/gl/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: gl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/mate-notification-properties.desktop.in:3
+msgid "Popup Notifications"
+msgstr "Notificacións emerxentes"
+
+#: data/mate-notification-properties.desktop.in:4
+msgid "Set your popup notification preferences"
+msgstr "Estabeleza as súas preferencias para as notificacións emerxentes"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/mate-notification-properties.desktop.in:14
+msgid "MATE;Notification;Theme;"
+msgstr "MATE;Notificación;Tema;"
+
+#: data/org.nexaris.applets.MateNotificationApplet.desktop.in.in:6
+msgid "Mate Notification Applet Factory"
+msgstr "Factoría do miniaplicativo Notificación do Mate"
+
+#: data/org.nexaris.applets.MateNotificationApplet.desktop.in.in:10
+#: src/capplet/mate-notification-applet.c:177
+#: src/capplet/mate-notification-applet.c:196
+msgid "Do Not Disturb"
+msgstr "Non molestar"
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:5
+msgid "Popup location"
+msgstr "Localización da xanela emerxente"
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:6
+msgid ""
+"Default popup location on the workspace for stack notifications. Allowed "
+"values: \"top_left\",\"top_right\",\"bottom_left\" and \"bottom_right\""
+msgstr ""
+"Localización da xanela emerxente predeterminada no espazo de traballo para "
+"as notificacións en morea. Os valores permitidos son: «top_left», "
+"«top_right», «bottom_left» e «bottom_right»"
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:10
+#: src/capplet/mate-notification-properties.ui:186
+msgid "Use Active Monitor"
+msgstr "Usar o monitor activo"
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:11
+msgid "Display the notification on the active monitor."
+msgstr "Amosar a notificación no monitor activo."
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:15
+msgid "Monitor"
+msgstr "Monitor"
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:16
+msgid ""
+"Monitor to display the notification. Allowed values: -1 (display on active "
+"monitor) and 0 to n - 1 where n is the number of monitors."
+msgstr ""
+"Monitor no que presentar a  notificación. Valores permitidos: -1 (amosar no "
+"monitor activo) e 0 a n - 1 onde n é o número de monitores."
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:20
+msgid "Current theme"
+msgstr "Tema actual"
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:21
+msgid "The theme used when displaying notifications."
+msgstr "O tema usado ao amosar as notificacións."
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:25
+msgid "Sound Enabled"
+msgstr "Son activado"
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:26
+msgid "Turns on and off sound support for notifications."
+msgstr "Activar ou desactivar a compatibilidade de son para as notificacións."
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:30
+msgid "Do not disturb"
+msgstr "Non molestar"
+
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:31
+msgid "When enabled, notifications are not shown."
+msgstr "Se está activado, non se amosan as notificacións"
+
+#: src/capplet/mate-notification-applet.c:52
+msgid "_Preferences"
+msgstr "_Preferencias"
+
+#: src/capplet/mate-notification-applet.c:54
+msgid "_About"
+msgstr "_Sobre"
+
+#: src/capplet/mate-notification-applet.c:105
+msgid "About Do Not Disturb"
+msgstr "Sobre o Non molestar"
+
+#: src/capplet/mate-notification-applet.c:107
+msgid "Copyright © 2021 MATE developers"
+msgstr "Dereitos de autoría © 2021 Os desenvolvedores do MATE"
+
+#: src/capplet/mate-notification-applet.c:108
+msgid "Activate the do not disturb mode quickly."
+msgstr "Activar rapidamente o modo Non molestar."
+
+#: src/capplet/mate-notification-applet.c:110
+msgid "translator-credits"
+msgstr ""
+"Miguel Anxo Bouzada <mbouzada@gmail.com>\n"
+"Proxecto Trasno <proxecto@trasno.gal>"
+
+#: src/capplet/mate-notification-applet.c:197
+msgid "Notifications Enabled"
+msgstr "Notificacións activadas"
+
+#: src/capplet/mate-notification-applet.c:218
+msgid "_Do not disturb"
+msgstr "_Non molestar"
+
+#: src/capplet/mate-notification-applet.c:219
+msgid "Enable/Disable do-not-disturb mode."
+msgstr "Activar/Desactivar o modo Non molestar"
+
+#: src/capplet/mate-notification-properties.c:327
+msgid "Coco"
+msgstr "Coco"
+
+#: src/capplet/mate-notification-properties.c:331
+msgid "Nodoka"
+msgstr "Nodoka"
+
+#: src/capplet/mate-notification-properties.c:335
+msgid "Slider"
+msgstr "Control desprazábel"
+
+#: src/capplet/mate-notification-properties.c:339
+msgid "Standard theme"
+msgstr "Tema estándar"
+
+#: src/capplet/mate-notification-properties.c:402
+msgid "Error initializing libmatenotify"
+msgstr "Produciuse un erro ao iniciar libmatenotify"
+
+#: src/capplet/mate-notification-properties.c:415
+msgid "Notification Test"
+msgstr "Proba de notificación"
+
+#: src/capplet/mate-notification-properties.c:415
+msgid "Just a test"
+msgstr "Só unha proba"
+
+#: src/capplet/mate-notification-properties.c:419
+#, c-format
+msgid "Error while displaying notification: %s"
+msgstr "Produciuse un erro ao amosar a notificación. %s"
+
+#: src/capplet/mate-notification-properties.c:459
+#, c-format
+msgid "Could not load user interface: %s"
+msgstr "Non foi posíbel cargar a interface de usuario : %s"
+
+#: src/capplet/mate-notification-properties.ui:18
+msgid "Notification Settings"
+msgstr "Axustes das notificacións"
+
+#: src/capplet/mate-notification-properties.ui:36
+msgid "_Preview"
+msgstr "_Vista previa"
+
+#: src/capplet/mate-notification-properties.ui:52
+msgid "_Close"
+msgstr "_Pechar"
+
+#: src/capplet/mate-notification-properties.ui:101
+msgid "_Theme:"
+msgstr "_Tema:"
+
+#: src/capplet/mate-notification-properties.ui:115
+msgid "P_osition:"
+msgstr "P_osición:"
+
+#: src/capplet/mate-notification-properties.ui:129
+msgid "_Monitor:"
+msgstr "_Monitor:"
+
+#: src/capplet/mate-notification-properties.ui:155
+msgid "Top Left"
+msgstr "Arriba á esquerda"
+
+#: src/capplet/mate-notification-properties.ui:156
+msgid "Top Right"
+msgstr "Arriba á dereita"
+
+#: src/capplet/mate-notification-properties.ui:157
+msgid "Bottom Left"
+msgstr "Abaixo á esquerda"
+
+#: src/capplet/mate-notification-properties.ui:158
+msgid "Bottom Right"
+msgstr "Abaixo á dereita"
+
+#: src/capplet/mate-notification-properties.ui:201
+msgid "Enable Do Not Disturb"
+msgstr "Activar o Non molestar"
+
+#: src/capplet/mate-notification-properties.ui:222
+msgid "General Options"
+msgstr "Opcións xerais"
+
+#: src/daemon/daemon.c:1359
+msgid "Exceeded maximum number of notifications"
+msgstr "Excedeuse o número máximo de notificacións"
+
+#: src/daemon/daemon.c:1664
+#, c-format
+msgid "%u is not a valid notification ID"
+msgstr "%u non é un ID de notificación correcto"
+
+#: src/daemon/sound.c:37
+msgid "Notification"
+msgstr "Notificación"
+
+#: src/themes/coco/coco-theme.c:461 src/themes/nodoka/nodoka-theme.c:815
+#: src/themes/slider/theme.c:417 src/themes/standard/theme.c:734
+msgid "Notification summary text."
+msgstr "Texto do resumo da notificación"
+
+#: src/themes/coco/coco-theme.c:475 src/themes/nodoka/nodoka-theme.c:868
+#: src/themes/slider/theme.c:438 src/themes/standard/theme.c:786
+msgid "Notification body text."
+msgstr "Texto do corpo da notificación"
+
+#: src/themes/nodoka/nodoka-theme.c:829 src/themes/nodoka/nodoka-theme.c:831
+#: src/themes/slider/theme.c:399 src/themes/slider/theme.c:401
+#: src/themes/standard/theme.c:750 src/themes/standard/theme.c:752
+msgid "Closes the notification."
+msgstr "Pecha a notificación"

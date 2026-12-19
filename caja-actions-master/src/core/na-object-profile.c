@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -421,7 +421,7 @@ icontext_is_candidate( NAIContext *object, guint target, GList *selection )
  *
  * Note that pre-v3 items only have parameters in the command and path fields.
  * Are only located in 'profile' objects.
- * Are only found in MateConf or XML providers, as .desktop files have been
+ * Are only found in NexarisConf or XML providers, as .desktop files have been
  * simultaneously introduced.
  *
  * As a recall of the dynamics of the reading when loading an action:
@@ -650,7 +650,7 @@ read_done_ending( NAObjectProfile *profile )
 }
 
 /*
- * MateConf used to store command path and parameters as two separated fields
+ * NexarisConf used to store command path and parameters as two separated fields
  * Desktop store them as one field
  * CACT displays and edits them as two fields (this let us have Browse and Legend buttons)
  * => so we definitively keep them as separated boxed in our internal objects

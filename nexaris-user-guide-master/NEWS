@@ -1,30 +1,30 @@
-### mate-user-guide 1.28.0
+### nexaris-user-guide 1.28.0
 
   * Translations update
 
-### mate-user-guide 1.27.1
+### nexaris-user-guide 1.27.1
 
   * Translations update
   * fix warnings in de, es, fr, id, it, ja, ko, pl, sl, sr and sv translations
   * build warning: AC_OUTPUT should be used without arguments
 
-### mate-user-guide 1.27.0
+### nexaris-user-guide 1.27.0
 
   * Translations update
   * goscustdesk: fix typos reported by translators
   * goscaja: fix typos reported by translator
 
-### mate-user-guide 1.26.0
+### nexaris-user-guide 1.26.0
 
   * Translations update
   * pre-bump version
   * build: allow users to disable gettext support (--disable-nls)
   * Update copyright to 2021
   * Remove the execution bit from some Italian figures
-  * Remove USE_MATE2_MACROS from autogen.sh (legacy)
+  * Remove USE_Nexaris2_MACROS from autogen.sh (legacy)
   * Update README
 
-### mate-user-guide 1.24.0
+### nexaris-user-guide 1.24.0
 
   * Translations update
   * Update copyright to 2020
@@ -32,16 +32,16 @@
   * sets the required version for gettext (0.19.8)
   * migrate from intltool to gettext
 
-### mate-user-guide 1.23.1
+### nexaris-user-guide 1.23.1
 
   * Translations update
   * gosoverview.xml: Reduce link attributes
 
-### mate-user-guide 1.23.0
+### nexaris-user-guide 1.23.0
 
   * Translations update
   * Change url project's website
-  * remove live.gnome & update joining MATE section
+  * remove live.gnome & update joining Nexaris section
   * [ci] add CNAME for domain
   * [ci] create directory before run yelp-build
   * [ci] show help pages on website
@@ -53,18 +53,18 @@
   * help: update copyright
   * Upgrade the manual to docbook 5.0
 
-### mate-user-guide 1.22.0
+### nexaris-user-guide 1.22.0
 
   * Translations update
   * Initialize Travis CI support
 
-### mate-user-guide 1.21.2
+### nexaris-user-guide 1.21.2
 
   * translate turkish language again
   * fix broken languages with xml errors
   * add autogen.sh to Extra_dist
 
-### mate-user-guide 1.21.1
+### nexaris-user-guide 1.21.1
 
   * Translations update
   * Use make functions for HELP_LINGUAS
@@ -76,7 +76,7 @@
   * tx: update translation source
   * Systems without dconf profiles
   * dconf settings storage system
-  * transifex: /mate-user-guide/mate-user-guide.pot updated
+  * transifex: /nexaris-user-guide/nexaris-user-guide.pot updated
   * Remove extra char
   * GNOME Media is deprecated: remove gstreamer-properties
   * tx: update translation source
@@ -92,43 +92,43 @@
   * tx: update transifex source file
   * Fix spelling and grammar mistakes
   * Remove menu_panel.png
-  * Show MATE logo in menu panel
+  * Show Nexaris logo in menu panel
   * tx: update source for transifex
   * Resize screenshot
-  * Browser mode is the default in MATE
+  * Browser mode is the default in Nexaris
   * tx: simplify source (.pot) file generation
   * Add Catalan screenshots
   * Fix figure title - search bar
 
-### mate-user-guide 1.21.0
+### nexaris-user-guide 1.21.0
 
   * Translations update of content
 
-### mate-user-guide 1.20.0
+### nexaris-user-guide 1.20.0
 
   * Translations update
 
-### mate-user-guide 1.19.0
+### nexaris-user-guide 1.19.0
 
   * Translations update
   * README: remove link to mailing list
 
-### mate-user-guide 1.18.0
+### nexaris-user-guide 1.18.0
 
   * NEWS: use consistent, project wide, markdown-like formatting
     to make generating release announcements easier
   * Translations update
 
-### mate-user-guide 1.16.0
+### nexaris-user-guide 1.16.0
 
   * Translations update
 
-### mate-user-guide 1.14.0
+### nexaris-user-guide 1.14.0
 
   * Sync translations of desktop file from Transifex
   * Add Changelog generation
 
-### mate-user-guide 1.12.0
+### nexaris-user-guide 1.12.0
 
   * Initial release as a separate package with docbook user-guide (split
-    from mate-desktop)
+    from nexaris-desktop)

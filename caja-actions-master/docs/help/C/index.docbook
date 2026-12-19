@@ -14,7 +14,7 @@
   <!-- product name used -->
   <!ENTITY caja "<productname>Caja</productname>">
   <!ENTITY windows  "<productname>Windows</productname>">
-  <!ENTITY matedialog   "<productname>MateDialog</productname>">
+  <!ENTITY matedialog   "<productname>NexarisDialog</productname>">
 
   <!-- some user-defined internal entities
        merely because it appears that xsltproc may sometimes loose
@@ -200,7 +200,7 @@
       It has been thoroughly improved by
       Pierre Wieser (<email>pwieser@trychlos.org</email>)
       and Wolfgang Ulbrich (<email>mate@raveit.de</email>).
-      It is currently maintained by MATE developers.
+      It is currently maintained by Nexaris developers.
     </para>
     <para>
       Artwork is due to courtesy of
@@ -211,7 +211,7 @@
     <para>
       To report a bug or make a suggestion regarding &prodname;,
       the &appname; or this manual, follow the directions in the
-      <ulink url="help:nexaris-user-guide#feedback" type="help">MATE Feedback Page</ulink>,
+      <ulink url="help:nexaris-user-guide#feedback" type="help">Nexaris Feedback Page</ulink>,
       or you may prefer, at your convenience, directly open a bug
       or a request for enhancement in
       <ulink

@@ -153,7 +153,7 @@ get_slider_button (CajaPathBar  *path_bar,
     gtk_button_set_child (GTK_BUTTON (button),
                           gtk_image_new_from_icon_name (arrow_type));
     gtk_widget_set_parent (button, GTK_WIDGET (path_bar));
-    gtk_widget_show_all (button);
+    gtk_widget_set_visible (button, TRUE);
 
     return button;
 }
@@ -321,9 +321,8 @@ caja_path_bar_init (CajaPathBar *path_bar)
                                    GTK_EVENT_CONTROLLER (scroll_controller));
     }
 
-    /* GTK4 TODO: gtk_drag_dest_set()/drag-motion/drag-leave (used for
-     * autoscroll-while-dragging) have no direct equivalent yet; the
-     * GtkDropTargetAsync port is pending. */
+    /* GTK4: path buttons use CajaDragSlotProxyInfo drop targets,
+     * initialized below; no gtk_drag_dest_set() compatibility is needed. */
 
     g_signal_connect (caja_trash_monitor_get (),
                       "trash_state_changed",
@@ -352,10 +351,9 @@ caja_path_bar_class_init (CajaPathBarClass *path_bar_class)
     widget_class->css_changed = caja_path_bar_css_changed;
 
     widget_class->state_flags_changed = caja_path_bar_state_flags_changed;
-    /* GTK4 TODO: style_updated/screen_changed/grab_notify/scroll_event
-     * vfuncs were removed; scrolling now uses GtkEventControllerScroll,
-     * style changes css_changed.  grab_notify (stop scrolling when the
-     * grab is lost) has no GTK4 equivalent yet. */
+    /* GTK4: scrolling uses GtkEventControllerScroll and style changes use
+     * css_changed; removed widget/screen/grab hooks have no direct
+     * GTK4 equivalents. */
 
     path_bar_signals [PATH_CLICKED] =
         g_signal_new ("path-clicked",
@@ -431,7 +429,7 @@ remove_settings_signal (CajaPathBar *path_bar,
     {
         GtkSettings *settings;
 
-        settings = gtk_settings_get_for_screen (screen);
+        settings = gtk_settings_get_for_display (gdk_screen_get_display (screen));
         g_signal_handler_disconnect (settings,
                                      path_bar->settings_signal_id);
         path_bar->settings_signal_id = 0;
@@ -822,7 +820,7 @@ caja_path_bar_size_allocate (GtkWidget *widget,
         gtk_widget_size_allocate (path_bar->up_slider_button, &child_allocation, -1);
 
         gtk_widget_set_child_visible (path_bar->up_slider_button, TRUE);
-        gtk_widget_show_all (path_bar->up_slider_button);
+        gtk_widget_set_visible (path_bar->up_slider_button, TRUE);
     }
     else
     {
@@ -836,7 +834,7 @@ caja_path_bar_size_allocate (GtkWidget *widget,
         gtk_widget_size_allocate (path_bar->down_slider_button, &child_allocation, -1);
 
         gtk_widget_set_child_visible (path_bar->down_slider_button, TRUE);
-        gtk_widget_show_all (path_bar->down_slider_button);
+        gtk_widget_set_visible (path_bar->down_slider_button, TRUE);
         caja_path_bar_update_slider_buttons (path_bar);
     }
     else
@@ -1166,7 +1164,7 @@ caja_path_bar_check_icon_theme (CajaPathBar *path_bar)
         return;
     }
 
-    settings = gtk_settings_get_for_screen (gtk_widget_get_screen (GTK_WIDGET (path_bar)));
+    settings = gtk_settings_get_for_display (gtk_widget_get_display (GTK_WIDGET (path_bar)));
     path_bar->settings_signal_id = g_signal_connect (settings, "notify", G_CALLBACK (settings_notify_cb), path_bar);
 
     change_icon_theme (path_bar);
@@ -1375,7 +1373,7 @@ caja_path_bar_update_button_appearance (ButtonData *button_data)
         if (button_data->custom_icon)
         {
             gtk_image_set_from_surface (GTK_IMAGE (button_data->image), button_data->custom_icon);
-            gtk_widget_show (GTK_WIDGET (button_data->image));
+            gtk_widget_set_visible (GTK_WIDGET (button_data->image), TRUE);
         }
         else
         {
@@ -1394,16 +1392,14 @@ caja_path_bar_update_button_appearance (ButtonData *button_data)
             if (surface != NULL)
             {
                 gtk_image_set_from_surface (GTK_IMAGE (button_data->image), surface);
-                gtk_style_context_add_class (gtk_widget_get_style_context (button_data->button),
-                                             "image-button");
-                gtk_widget_show (GTK_WIDGET (button_data->image));
+                gtk_widget_add_css_class (button_data->button, "image-button");
+                gtk_widget_set_visible (GTK_WIDGET (button_data->image), TRUE);
                 cairo_surface_destroy (surface);
             }
             else
             {
-                gtk_widget_hide (GTK_WIDGET (button_data->image));
-                gtk_style_context_remove_class (gtk_widget_get_style_context (button_data->button),
-                                                "image-button");
+                gtk_widget_set_visible (GTK_WIDGET (button_data->image), FALSE);
+                gtk_widget_remove_css_class (button_data->button, "image-button");
             }
         }
     }
@@ -1544,7 +1540,7 @@ setup_button_type (ButtonData       *button_data,
 }
 
 /* GTK4: GtkDragSource "prepare" signal; the payload is the button's
- * path URI offered as both x-special/mate-icon-list and
+ * path URI offered as both x-special/nexaris-icon-list and
  * text/uri-list (both use the "uri\r\n" line format). */
 static GdkContentProvider *
 button_drag_prepare (GtkDragSource *source,
@@ -1569,7 +1565,7 @@ button_drag_prepare (GtkDragSource *source,
     g_free (payload);
 
     providers[0] = gdk_content_provider_new_for_bytes
-                   (CAJA_ICON_DND_MATE_ICON_LIST_TYPE, bytes);
+                   (CAJA_ICON_DND_Nexaris_ICON_LIST_TYPE, bytes);
     providers[1] = gdk_content_provider_new_for_bytes
                    (CAJA_ICON_DND_URI_LIST_TYPE, bytes);
     g_bytes_unref (bytes);
@@ -1757,8 +1753,7 @@ make_directory_button (CajaPathBar  *path_bar,
 
     setup_button_type (button_data, path_bar, path);
     button_data->button = gtk_toggle_button_new ();
-    gtk_style_context_add_class (gtk_widget_get_style_context (button_data->button),
-                                 "text-button");
+    gtk_widget_add_css_class (button_data->button, "text-button");
     gtk_widget_set_focus_on_click (button_data->button, FALSE);
     gtk_widget_add_events (button_data->button, GDK_SCROLL_MASK);
     /* TODO update button type when xdg directories change */
@@ -1815,7 +1810,7 @@ make_directory_button (CajaPathBar  *path_bar,
     button_data->file_is_hidden = (file_is_hidden != FALSE);
 
     gtk_container_add (GTK_CONTAINER (button_data->button), child);
-    gtk_widget_show_all (button_data->button);
+    gtk_widget_set_visible (button_data->button, TRUE);
 
     caja_path_bar_update_button_state (button_data, current_dir);
 

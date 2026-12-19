@@ -1,4 +1,4 @@
-AC_INIT(mate-user-share, 1.28.0)
+AC_INIT(nexaris-user-share, 1.28.0)
 
 AC_CONFIG_MACRO_DIR([m4])
 
@@ -11,7 +11,7 @@ m4_ifdef([AM_SILENT_RULES],[AM_SILENT_RULES([yes])])
 AM_SANITY_CHECK
 AM_MAINTAINER_MODE
 
-MATE_COMPILE_WARNINGS
+nexaris_COMPILE_WARNINGS
 
 YELP_HELP_INIT
 
@@ -51,11 +51,11 @@ fi
 
 AC_SUBST(HTTPD)
 
-BLUETOOTH_PKG="mate-bluetooth-1.0 >= 1.2.0"
+BLUETOOTH_PKG="nexaris-bluetooth-1.0 >= 1.2.0"
 AC_ARG_ENABLE(bluetooth, AS_HELP_STRING([--disable-bluetooth],[compile without bluetooth support]),,enable_bluetooth=no)
 AS_IF([test "x$enable_bluetooth" = "xyes"],[
  PKG_CHECK_MODULES(BLUETOOTH, $BLUETOOTH_PKG)
- AC_DEFINE(HAVE_BLUETOOTH, 1, [Set to true if mate-bluetooth support is available])
+ AC_DEFINE(HAVE_BLUETOOTH, 1, [Set to true if nexaris-bluetooth support is available])
 ],[
  BLUETOOTH_PKG=""
  AC_MSG_WARN([Bluetooth support is disabled.])
@@ -98,7 +98,7 @@ dnl
 
 GLIB_GSETTINGS
 
-dnl where to install the mate-user-share binary
+dnl where to install the nexaris-user-share binary
 if test "x$prefix" = "xNONE"; then
   prefix=$ac_default_prefix
 fi
@@ -110,7 +110,7 @@ AC_SUBST(installdir, $installdir)
 
 dnl ==========================================================================
 
-GETTEXT_PACKAGE=mate-user-share
+GETTEXT_PACKAGE=nexaris-user-share
 AC_SUBST(GETTEXT_PACKAGE)
 AC_DEFINE_UNQUOTED([GETTEXT_PACKAGE],"$GETTEXT_PACKAGE", [The gettext package])
 AM_GNU_GETTEXT_VERSION([0.19.8])
@@ -159,9 +159,9 @@ data/icons/22x22/Makefile
 data/icons/32x32/Makefile
 data/icons/48x48/Makefile
 data/libcaja-user-share.desktop.in
-data/mate-user-share-webdav.desktop.in
-data/mate-user-share-obexftp.desktop.in
-data/mate-user-share-obexpush.desktop.in
+data/nexaris-user-share-webdav.desktop.in
+data/nexaris-user-share-obexftp.desktop.in
+data/nexaris-user-share-obexpush.desktop.in
 help/Makefile
 po/Makefile.in
 src/Makefile
@@ -181,10 +181,10 @@ dnl - Show summary
 dnl ---------------------------------------------------------------------------
 
 echo "
-Do note Apache >= 2.2 and mod_dnssd 0.6 are required to use mate-user-share.
+Do note Apache >= 2.2 and mod_dnssd 0.6 are required to use nexaris-user-share.
 
-       mate-user-share $VERSION
-       `echo mate-user-share $VERSION | sed "s/./=/g"`
+       nexaris-user-share $VERSION
+       `echo nexaris-user-share $VERSION | sed "s/./=/g"`
 
        prefix:               ${prefix}
        compiler:             ${CC}

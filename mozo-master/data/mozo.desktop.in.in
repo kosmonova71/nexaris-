@@ -7,11 +7,11 @@ Type=Application
 StartupNotify=true
 Categories=Settings;DesktopSettings;
 # Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-Keywords=application;main;menu;editor;customize;MATE;
-OnlyShowIn=MATE;
+Keywords=application;main;menu;editor;customize;Nexaris;
+OnlyShowIn=Nexaris;
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
 Icon=mozo
-X-MATE-Bugzilla-Bugzilla=MATE
-X-MATE-Bugzilla-Product=mozo
-X-MATE-Bugzilla-Component=general
-X-MATE-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=mozo
+X-Nexaris-Bugzilla-Component=general
+X-Nexaris-Bugzilla-Version=@VERSION@

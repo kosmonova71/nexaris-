@@ -2,7 +2,7 @@ if BUILD_TESTS
 TEST = test
 endif
 
-SUBDIRS = po libmatekbd $(TEST)
+SUBDIRS = po libnexaris-kbd $(TEST)
 
 ACLOCAL_AMFLAGS = -I m4 ${ACLOCAL_FLAGS}
 
@@ -13,11 +13,11 @@ DISTCHECK_CONFIGURE_FLAGS = \
 
 EXTRA_DIST = \
         autogen.sh \
-        libmatekbd.pc.in \
-        libmatekbdui.pc.in
+        libnexaris-kbd.pc.in \
+        libnexaris-kbdui.pc.in
 
 pkgconfigdir = $(libdir)/pkgconfig
-pkgconfig_DATA = libmatekbd.pc libmatekbdui.pc
+pkgconfig_DATA = libnexaris-kbd.pc libnexaris-kbdui.pc
 
 # Build ChangeLog from GIT  history
 ChangeLog:

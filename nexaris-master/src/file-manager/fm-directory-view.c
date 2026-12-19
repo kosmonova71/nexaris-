@@ -40,12 +40,12 @@
 #include <glib/gstdio.h>
 #include <gio/gio.h>
 
-#define MATE_DESKTOP_USE_UNSTABLE_API
-#include <libmate-desktop/mate-desktop-utils.h>
+#define Nexaris_DESKTOP_USE_UNSTABLE_API
+#include <libnexaris-desktop/nexaris-desktop-utils.h>
 
 #include <eel/eel-background.h>
 #include <eel/eel-glib-extensions.h>
-#include <eel/eel-mate-extensions.h>
+#include <eel/eel-nexaris-extensions.h>
 #include <eel/eel-gtk-extensions.h>
 #include <eel/eel-gtk-macros.h>
 #include <eel/eel-stock-dialogs.h>
@@ -946,7 +946,7 @@ choose_program (FMDirectoryView *view,
 
 	gtk_window_set_screen (GTK_WINDOW (dialog),
 			       gtk_widget_get_screen (GTK_WIDGET (view)));
-	gtk_widget_show (dialog);
+	gtk_widget_set_visible (dialog, TRUE);
 
 	g_signal_connect_object (dialog,
 				 "application_selected",
@@ -1192,7 +1192,7 @@ pattern_select_response_cb (GtkWidget *dialog, int response, gpointer user_data)
 	case GTK_RESPONSE_HELP :
 		error = NULL;
 		gtk_show_uri_on_window (GTK_WINDOW (dialog),
-			                "help:mate-user-guide/caja-select-pattern",
+			                "help:nexaris-user-guide/caja-select-pattern",
 			                gtk_get_current_event_time (), &error);
 		if (error) {
 			eel_show_error_dialog (_("There was an error displaying help."), error->message,
@@ -1272,14 +1272,14 @@ select_pattern (FMDirectoryView *view)
 				 GTK_POS_BOTTOM, 1, 1);
 
 	gtk_label_set_mnemonic_widget ((GtkWidget *) label, entry);
-	gtk_widget_show_all (grid);
+	gtk_widget_set_visible (grid, TRUE);
 	gtk_container_add (GTK_CONTAINER (gtk_dialog_get_content_area ((GtkWidget *) dialog)), grid);
 
 	g_object_set_data (G_OBJECT (dialog), "entry", entry);
 	g_signal_connect (dialog, "response",
 			  G_CALLBACK (pattern_select_response_cb),
 			  view);
-	gtk_widget_show_all (dialog);
+	gtk_widget_set_visible (dialog, TRUE);
 }
 
 static void
@@ -1396,12 +1396,12 @@ action_save_search_as_callback (GtkAction *action,
 			      "column-spacing", 12,
 			      NULL);
 		gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area ((GtkWidget *) dialog)), grid, TRUE, TRUE, 0);
-		gtk_widget_show (grid);
+		gtk_widget_set_visible (grid, TRUE);
 
 		label = gtk_label_new_with_mnemonic (_("Search _name:"));
 		gtk_label_set_xalign (GTK_LABEL (label), 0.0);
 		gtk_container_add (GTK_CONTAINER (grid), label);
-		gtk_widget_show (label);
+		gtk_widget_set_visible (label, TRUE);
 		entry = gtk_entry_new ();
 		gtk_widget_set_hexpand (entry, TRUE);
 		gtk_grid_attach_next_to (GTK_GRID (grid), entry, label,
@@ -1413,11 +1413,11 @@ action_save_search_as_callback (GtkAction *action,
 		g_signal_connect (entry, "changed",
 				  G_CALLBACK (query_name_entry_changed_cb), save_button);
 
-		gtk_widget_show (entry);
+		gtk_widget_set_visible (entry, TRUE);
 		label = gtk_label_new_with_mnemonic (_("_Folder:"));
 		gtk_label_set_xalign (GTK_LABEL (label), 0.0);
 		gtk_container_add (GTK_CONTAINER (grid), label);
-		gtk_widget_show (label);
+		gtk_widget_set_visible (label, TRUE);
 
 		chooser = gtk_file_chooser_button_new (_("Select Folder to Save Search In"),
 						      GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER);
@@ -1425,7 +1425,7 @@ action_save_search_as_callback (GtkAction *action,
 		gtk_grid_attach_next_to (GTK_GRID (grid), chooser, label,
 					 GTK_POS_RIGHT, 1, 1);
 		gtk_label_set_mnemonic_widget ((GtkWidget *) label, chooser);
-		gtk_widget_show (chooser);
+		gtk_widget_set_visible (chooser, TRUE);
 
 		gtk_file_chooser_set_local_only (GTK_FILE_CHOOSER (chooser), TRUE);
 
@@ -1517,8 +1517,8 @@ action_new_launcher_callback (GtkAction *action,
 	caja_debug_log (FALSE, CAJA_DEBUG_LOG_DOMAIN_USER,
 			    "directory view create new launcher in window=%p: %s", window, parent_uri);
 	caja_launch_application_from_command (gtk_widget_get_screen (GTK_WIDGET (view)),
-						  "mate-desktop-item-edit",
-						  "mate-desktop-item-edit",
+						  "nexaris-desktop-item-edit",
+						  "nexaris-desktop-item-edit",
 						  FALSE,
 						  "--create-new", parent_uri, NULL);
 
@@ -2098,7 +2098,7 @@ fm_directory_view_init (FMDirectoryView *view)
         g_signal_connect_object (caja_signaller_get_current (), "popup_menu_changed",
                          G_CALLBACK (fm_directory_view_update_menus), view, G_CONNECT_SWAPPED);
 
-	gtk_widget_show (GTK_WIDGET (view));
+	gtk_widget_set_visible (GTK_WIDGET (view), TRUE);
 
 	g_signal_connect_swapped (caja_preferences,
 							  "changed::" CAJA_PREFERENCES_ENABLE_DELETE,
@@ -2119,7 +2119,7 @@ fm_directory_view_init (FMDirectoryView *view)
 							  "changed::" CAJA_PREFERENCES_SORT_DIRECTORIES_FIRST,
 							  G_CALLBACK(sort_directories_first_changed_callback),
 							  view);
-	g_signal_connect_swapped (mate_lockdown_preferences,
+	g_signal_connect_swapped (nexaris_lockdown_preferences,
 							  "changed::" CAJA_PREFERENCES_LOCKDOWN_COMMAND_LINE,
 							  G_CALLBACK (schedule_update_menus), view);
 
@@ -2249,7 +2249,7 @@ fm_directory_view_finalize (GObject *object)
         				      click_policy_changed_callback, view);
 	g_signal_handlers_disconnect_by_func (caja_preferences,
         				      sort_directories_first_changed_callback, view);
-	g_signal_handlers_disconnect_by_func (mate_lockdown_preferences,
+	g_signal_handlers_disconnect_by_func (nexaris_lockdown_preferences,
         				      schedule_update_menus, view);
 
 	unschedule_pop_up_location_context_menu (view);
@@ -6068,7 +6068,7 @@ create_popup_menu (FMDirectoryView *view, const char *popup_path)
 					  popup_path);
 	gtk_menu_set_screen (GTK_MENU (menu),
 			     gtk_widget_get_screen (GTK_WIDGET (view)));
-	gtk_widget_show (GTK_WIDGET (menu));
+	gtk_widget_set_visible (GTK_WIDGET (menu), TRUE);
 
 	return GTK_MENU (menu);
 }
@@ -7205,7 +7205,7 @@ connect_to_server_response_callback (GtkDialog *dialog,
 		uri = g_object_get_data (G_OBJECT (dialog), "link-uri");
 		icon = g_object_get_data (G_OBJECT (dialog), "link-icon");
 		name = gtk_entry_get_text (entry);
-		mate_vfs_connect_to_server (uri, (char *)name, icon);
+		nexaris_vfs_connect_to_server (uri, (char *)name, icon);
 		gtk_widget_destroy (GTK_WIDGET (dialog));
 		break;
 	case GTK_RESPONSE_NONE:
@@ -7290,12 +7290,12 @@ action_connect_to_server_link_callback (GtkAction *action,
 		gtk_box_set_spacing (GTK_BOX (gtk_dialog_get_content_area ((GtkWidget *) dialog)), 2);
 
 		box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
-		gtk_widget_show (box);
+		gtk_widget_set_visible (box, TRUE);
 		gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area ((GtkWidget *) dialog)),
 				    box, TRUE, TRUE, 0);
 
 		label = gtk_label_new_with_mnemonic (_("Link _name:"));
-		gtk_widget_show (label);
+		gtk_widget_set_visible (label, TRUE);
 
 		gtk_box_pack_start (GTK_BOX (box), label, TRUE, TRUE, 12);
 
@@ -7308,7 +7308,7 @@ action_connect_to_server_link_callback (GtkAction *action,
 				  G_CALLBACK (entry_activate_callback),
 				  dialog);
 
-		gtk_widget_show (entry);
+		gtk_widget_set_visible (entry, TRUE);
 		gtk_label_set_mnemonic_widget ((GtkWidget *) label, entry);
 
 		gtk_box_pack_start (GTK_BOX (box), entry, TRUE, TRUE, 12);
@@ -7318,7 +7318,7 @@ action_connect_to_server_link_callback (GtkAction *action,
 		g_signal_connect (dialog, "response",
 				  G_CALLBACK (connect_to_server_response_callback),
 				  entry);
-		gtk_widget_show (dialog);
+		gtk_widget_set_visible (dialog, TRUE);
 	}
 
 	g_free (uri);
@@ -9414,7 +9414,7 @@ real_update_menus (FMDirectoryView *view)
 
 	real_update_paste_menu (view, selection, selection_count);
 
-	disable_command_line = g_settings_get_boolean (mate_lockdown_preferences, CAJA_PREFERENCES_LOCKDOWN_COMMAND_LINE);
+	disable_command_line = g_settings_get_boolean (nexaris_lockdown_preferences, CAJA_PREFERENCES_LOCKDOWN_COMMAND_LINE);
 	G_GNUC_BEGIN_IGNORE_DEPRECATIONS;
 	action = gtk_action_group_get_action (view->details->dir_action_group,
 					      FM_ACTION_NEW_LAUNCHER);
@@ -10586,7 +10586,7 @@ fm_directory_view_move_copy_items (const GList *item_uris,
 			screen = gdk_screen_get_default ();
 		}
 
-		mate_gdk_spawn_command_line_on_screen(screen, command, NULL);
+		nexaris_gdk_spawn_command_line_on_screen(screen, command, NULL);
 		g_free (command);
 
 		return;
@@ -10949,7 +10949,7 @@ fm_directory_view_handle_netscape_url_drop (FMDirectoryView  *view,
 			success = caja_link_local_create (target_uri != NULL ? target_uri : container_uri,
 			                                  link_name,
 			                                  link_display_name,
-			                                  "mate-fs-bookmark",
+			                                  "nexaris-fs-bookmark",
 			                                  url,
 			                                  &point,
 			                                  screen_num,

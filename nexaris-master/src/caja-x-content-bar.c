@@ -112,7 +112,7 @@ caja_x_content_bar_set_x_content_type (CajaXContentBar *bar, const char *x_conte
     }
 
     gtk_label_set_text (GTK_LABEL (bar->priv->label), message);
-    gtk_widget_show (bar->priv->label);
+    gtk_widget_set_visible (bar->priv->label, TRUE);
 
     /* TODO: We really need a GtkBrowserBackButton-ish widget here.. until then, we only
      *       show the default application. */
@@ -149,13 +149,13 @@ caja_x_content_bar_set_x_content_type (CajaXContentBar *bar, const char *x_conte
 
         gtk_button_set_image (GTK_BUTTON (bar->priv->button), image);
         gtk_button_set_label (GTK_BUTTON (bar->priv->button), button_text);
-        gtk_widget_show (bar->priv->button);
+        gtk_widget_set_visible (bar->priv->button, TRUE);
         g_free (button_text);
         g_object_unref (default_app);
     }
     else
     {
-        gtk_widget_hide (bar->priv->button);
+        gtk_widget_set_visible (bar->priv->button, FALSE);
     }
 
     g_free (message);

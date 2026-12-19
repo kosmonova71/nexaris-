@@ -1,4 +1,4 @@
 SUBDIRS = \
-	mate-black \
-	mate-white
+	nexaris-black \
+	nexaris-white
 

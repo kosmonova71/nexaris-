@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
 <!ENTITY appversion "2.26">
-<!ENTITY app "mate-user-share">
+<!ENTITY app "nexaris-user-share">
 ]>
 <article id="index" lang="fr">
   <articleinfo>
 	 <title>Manuel sur le partage des fichiers personnels</title>
-     <copyright><year>2015-2020</year> <holder>Projet de documentation MATE</holder></copyright>
+     <copyright><year>2015-2020</year> <holder>Projet de documentation Nexaris</holder></copyright>
 	 <copyright><year>2009</year><holder>Red Hat, Inc</holder></copyright>
 
 	 <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="legal.xml"/>
@@ -21,13 +21,13 @@
 			 <para role="author">Matthias Clasen <email>mclasen@redhat.com</email></para>
 		  </revdescription></revision>
 	 </revhistory>
-	 <releaseinfo>Ce manuel decrit la version 2.26 de mate-user-share</releaseinfo>
+	 <releaseinfo>Ce manuel decrit la version 2.26 de nexaris-user-share</releaseinfo>
 	 <legalnotice>
 		<title>Votre avis</title>
-		<para>Pour signaler un bug ou faire une suggestion concernant l'application mate-user-share ou ce manuel, suivez la direction dans la <ulink url="help:mate-user-guide/feedback" type="help">page de retour sur MATE</ulink></para>
+		<para>Pour signaler un bug ou faire une suggestion concernant l'application nexaris-user-share ou ce manuel, suivez la direction dans la <ulink url="help:nexaris-user-guide/feedback" type="help">page de retour sur Nexaris</ulink></para>
 	 </legalnotice>
     <abstract role="description">
-      <para>mate-user-share est un service de session qui permet un partage facilement des fichiers entre plusieur ordinateur</para>
+      <para>nexaris-user-share est un service de session qui permet un partage facilement des fichiers entre plusieur ordinateur</para>
     </abstract>
   
     <othercredit class="translator">
@@ -160,24 +160,24 @@
       <holder>Gérard Baylard</holder>
     </copyright>
   </articleinfo>
-  <indexterm><primary>mate-user-share</primary></indexterm>
+  <indexterm><primary>nexaris-user-share</primary></indexterm>
   <indexterm><primary>le partage de fichier</primary></indexterm>
   <indexterm><primary>partager</primary></indexterm>
 
-  <sect1 id="mate-user-share-intro">
+  <sect1 id="nexaris-user-share-intro">
 	 <title>Introduction</title>
-	 <para>mate-user-share est un service de session qui exporte le contenu du dossier <filename>Public</filename> dans votre répertoire personnel, afin qu’il soit facilement accessible depuis d’autres ordinateurs sur le même réseau local. Sur les autres ordinateurs, le dossier partagé apparaîtra avec un nom comme "fichiers partagés" de <replaceable>l’utilisateur</replaceable> dans la fenêtre Réseau de <application>Caja</application>, où <replaceable>utilisateur</replaceable> sera remplacé par votre nom d’utilisateur.</para>
-	 <para>mate-user-share utilise un serveur WebDAV pour partager le dossier <filename>Public</filename>, et annonce le partage sur le réseau local en utilisant mDNS.</para>
-         <para>De plus, mate-user-share peut rendre les fichiers partagés disponibles via ObexFTP via Bluetooth, et recevoir des fichiers envoyés à votre ordinateur via Bluetooth via ObexPush.</para>
+	 <para>nexaris-user-share est un service de session qui exporte le contenu du dossier <filename>Public</filename> dans votre répertoire personnel, afin qu’il soit facilement accessible depuis d’autres ordinateurs sur le même réseau local. Sur les autres ordinateurs, le dossier partagé apparaîtra avec un nom comme "fichiers partagés" de <replaceable>l’utilisateur</replaceable> dans la fenêtre Réseau de <application>Caja</application>, où <replaceable>utilisateur</replaceable> sera remplacé par votre nom d’utilisateur.</para>
+	 <para>nexaris-user-share utilise un serveur WebDAV pour partager le dossier <filename>Public</filename>, et annonce le partage sur le réseau local en utilisant mDNS.</para>
+         <para>De plus, nexaris-user-share peut rendre les fichiers partagés disponibles via ObexFTP via Bluetooth, et recevoir des fichiers envoyés à votre ordinateur via Bluetooth via ObexPush.</para>
   </sect1>
 
-  <sect1 id="mate-user-share-getting-started">
+  <sect1 id="nexaris-user-share-getting-started">
     <title>Premiers pas</title>
 
-    <sect2 id="mate-user-share-start">
-       <title>Démarrer mate-user-share</title>
+    <sect2 id="nexaris-user-share-start">
+       <title>Démarrer nexaris-user-share</title>
 
-       <para>Le service mate-user-share est normalement démarré par <application>mate-session</application> lorsque vous vous connectez. Vous pouvez modifier cela en ouvrant <menuchoice><guimenu>Préférences</guimenu> <guimenu>Applications au démarrage</guimenu></menuchoice> dans le menu <guimenu>Système</guimenu>, et en modifiant l’entrée 'Partage des utilisateurs' dans la liste des programmes de démarrage.</para>
+       <para>Le service nexaris-user-share est normalement démarré par <application>nexaris-session</application> lorsque vous vous connectez. Vous pouvez modifier cela en ouvrant <menuchoice><guimenu>Préférences</guimenu> <guimenu>Applications au démarrage</guimenu></menuchoice> dans le menu <guimenu>Système</guimenu>, et en modifiant l’entrée 'Partage des utilisateurs' dans la liste des programmes de démarrage.</para>
 
        <para>Pour configurer divers aspects du partage de fichiers, utilisez les préférences de partage de fichiers, qui se trouvent dans le menu <guimenu>Système</guimenu> sous <menuchoice><guimenu>Préférences</guimenu> <guimenu>Partage de fichiers personnels</guimenu></menuchoice>.</para>
        <figure id="file-sharing-preferences">
@@ -192,7 +192,7 @@
        </figure>
 
      </sect2>
-     <sect2 id="mate-user-share-enabling-sharing">
+     <sect2 id="nexaris-user-share-enabling-sharing">
        <title>Activer le partage de fichiers à travers le réseau</title>
        <para>Ouvrez les préférences de partage de fichiers via <menuchoice><guimenu>Préférences</guimenu> <guimenu>Partage de fichiers personnels</guimenu></menuchoice> dans le menu <guimenu>Système</guimenu>.</para>
        <figure id="sharing-over-the-network">
@@ -218,7 +218,7 @@
          </itemizedlist><note><para>Lorsque vous définissez un mot de passe, vous devez le donner à tous les utilisateurs dont vous souhaitez qu'ils accédent aux fichiers partagés. Par conséquent, vous devez utiliser un mot de passe différent des autres mots de passe que vous utilisez.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-enabling-bluetooth">
+     <sect2 id="nexaris-user-share-enabling-bluetooth">
        <title>Activer partage de fichiers via Bluetooth</title>
        <para>Ouvrez les préférences de partage de fichiers via <menuchoice><guimenu>Préférences</guimenu> <guimenu>Partage de fichiers personnels</guimenu></menuchoice> dans le menu <guimenu>Système</guimenu>.</para>
        <figure id="sharing-over-bluetooth">
@@ -234,7 +234,7 @@
        <para>Pour activer le partage de fichiers via Bluetooth, utilisez la case à cocher <guilabel>Partager des fichiers publics via Bluetooth</guilabel>. Pour autoriser les appareils Bluetooth distants à supprimer des fichiers dans votre dossier partagé, cochez la case <guilabel>Autoriser les appareils distants à supprimer des fichiers</guilabel>. Pour permettre aux périphériques Bluetooth distants d’accéder à vos fichiers partagés même s’ils ne sont pas liés à votre ordinateur, cochez la case <guilabel>Exiger que les périphériques distants soient couplés avec cet ordinateur</guilabel>. <note><para>Lorsque vous autorisez les périphériques distants non liés à accéder à vos fichiers partagés, toute personne ayant un téléphone portable compatible Bluetooth à proximité de votre ordinateur peut accéder à vos fichiers partagés et aussi les modifier.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-bluetooth-receiving">
+     <sect2 id="nexaris-user-share-bluetooth-receiving">
        <title>Reception de fichiers via Bluetooth</title>
        <para>Ouvrez les préférences de partage de fichiers via <menuchoice><guimenu>Préférences</guimenu> <guimenu>Partage de fichiers personnels</guimenu></menuchoice> dans le menu <guimenu>Système</guimenu>.</para>
        <figure id="receiving-over-bluetooth">

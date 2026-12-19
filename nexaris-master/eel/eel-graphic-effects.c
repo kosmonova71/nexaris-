@@ -109,6 +109,44 @@ eel_create_spotlight_pixbuf (GdkPixbuf* src)
     return dest;
 }
 
+
+static cairo_surface_t *
+eel_pixbuf_to_cairo_surface (const GdkPixbuf *pixbuf)
+{
+    cairo_surface_t *surface;
+    const guchar *src;
+    guchar *dst;
+    int sw, sh, src_stride, dst_stride, row, col;
+    gboolean has_alpha;
+
+    if (pixbuf == NULL)
+        return NULL;
+    sw = gdk_pixbuf_get_width (pixbuf);
+    sh = gdk_pixbuf_get_height (pixbuf);
+    if (sw <= 0 || sh <= 0)
+        return NULL;
+    surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32, sw, sh);
+    dst = cairo_image_surface_get_data (surface);
+    dst_stride = cairo_image_surface_get_stride (surface);
+    src = gdk_pixbuf_get_pixels (pixbuf);
+    src_stride = gdk_pixbuf_get_rowstride (pixbuf);
+    has_alpha = gdk_pixbuf_get_has_alpha (pixbuf);
+    for (row = 0; row < sh; row++)
+    {
+        const guchar *sp = src + row * src_stride;
+        guint32 *dp = (guint32 *) (dst + row * dst_stride);
+        for (col = 0; col < sw; col++)
+        {
+            const guchar *px = sp + col * gdk_pixbuf_get_n_channels (pixbuf);
+            guint a = has_alpha ? px[3] : 255;
+            dp[col] = (a << 24) | (((guint) px[0] * a / 255) << 16) |
+                      (((guint) px[1] * a / 255) << 8) | ((guint) px[2] * a / 255);
+        }
+    }
+    cairo_surface_mark_dirty (surface);
+    return surface;
+}
+
 cairo_surface_t *
 eel_create_spotlight_surface (cairo_surface_t* src, int scale)
 {
@@ -126,7 +164,7 @@ eel_create_spotlight_surface (cairo_surface_t* src, int scale)
     {
         cairo_t *cr = cairo_create (dest);
         cairo_scale (cr, scale, scale);
-        gdk_cairo_set_source_pixbuf (cr, pixbuf, 0, 0);
+        { cairo_surface_t *nexaris_src = eel_pixbuf_to_cairo_surface (pixbuf); cairo_set_source_surface (cr, nexaris_src, 0, 0); cairo_surface_destroy (nexaris_src); }
         cairo_paint (cr);
         cairo_destroy (cr);
     }

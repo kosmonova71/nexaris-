@@ -1,6 +1,0 @@
-{
-global:
-	mate_*;
-local:
-  *;
-};

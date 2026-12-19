@@ -13,7 +13,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2018-09-27 15:11+0000\n"
 "Last-Translator: Transifex Bot <>, 2026\n"
-"Language-Team: Czech (https://app.transifex.com/mate/teams/13566/cs/)\n"
+"Language-Team: Czech (https://app.transifex.com/nexaris/teams/13566/cs/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -52,8 +52,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>Projekt dokumentace MATE</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Projekt dokumentace Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -77,8 +77,8 @@ msgstr "<year>2000</year> <holder>Arjan Scherpenisse</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:55 C/index.docbook:118
-msgid "MATE Documentation Project"
-msgstr "Dokumentační projekt MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Dokumentační projekt Nexaris"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -92,11 +92,11 @@ msgstr "Dokumentační projekt GNOME"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:64
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> <_:address-1/> </affiliation>"
+"<firstname>Nexaris Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Desktop</orgname> <_:address-1/> </affiliation>"
 msgstr ""
-"<firstname>Dokumentační tým MATE</firstname> <surname/> <affiliation> "
-"<orgname>Pracovní prostředí MATE</orgname><_:address-1/> </affiliation>"
+"<firstname>Dokumentační tým Nexaris</firstname> <surname/> <affiliation> "
+"<orgname>Pracovní prostředí Nexaris</orgname><_:address-1/> </affiliation>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:72
@@ -133,8 +133,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:117
-msgid "MATE Documentation Team"
-msgstr "Dokumentační tým MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Dokumentační tým Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:113
@@ -260,12 +260,12 @@ msgstr "Ohlasy"
 #: C/index.docbook:201
 msgid ""
 "To report a bug or make a suggestion regarding the Eyes applet or this "
-"manual, follow the directions in the <ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"manual, follow the directions in the <ulink url=\"help:nexaris-user-"
+"guide/feedback\" type=\"help\">Nexaris Feedback Page</ulink>."
 msgstr ""
 "Chcete-li nahlásit chybu nebo učinit návrh týkající se Appletu Oči nebo této"
-" příručky, postupujte podle pokynů na <ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">stránce ohlasů na MATE</ulink>."
+" příručky, postupujte podle pokynů na <ulink url=\"help:nexaris-user-"
+"guide/feedback\" type=\"help\">stránce ohlasů na Nexaris</ulink>."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:207
@@ -402,12 +402,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Tato příručka je součástí sbírky příruček MATE šířených za podmínek licence "
+"Tato příručka je součástí sbírky příruček Nexaris šířených za podmínek licence "
 "GNU FDL. Pokud chcete tento dokument šířit odděleně od sbírky, musíte "
 "přiložit kopii licence dle popisu v oddíle 6 dané licence."
 
@@ -415,14 +415,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Mnoho užívaných jmen určených k zviditelnění produktů nebo služeb jsou "
 "ochranné známky. Na místech, kde jsou tato jména v dokumentaci užita a "
-"členové Dokumentačního projektu MATE jsou si vědomi skutečnosti, že se jedná"
+"členové Dokumentačního projektu Nexaris jsou si vědomi skutečnosti, že se jedná"
 " o ochrannou známku, je takové jméno psáno velkými písmeny celé nebo s "
 "velkým písmenem na začátku."
 

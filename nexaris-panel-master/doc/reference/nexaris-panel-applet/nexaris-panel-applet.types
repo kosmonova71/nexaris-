@@ -1,0 +1,3 @@
+#include <nexaris-panel-applet.h>
+
+nexaris_panel_applet_get_type

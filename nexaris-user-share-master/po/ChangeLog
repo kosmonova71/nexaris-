@@ -16,7 +16,7 @@
 
 	* ar.po: Updated Arabic translation by Osama Khalid.
 
-2009-03-16  Ignacio Casal Quinteiro  <icq@mateorg>
+2009-03-16  Ignacio Casal Quinteiro  <icq@nexarisorg>
 
 	 * gl.po: Updated Galician translation by Suso Baleato.
 
@@ -29,7 +29,7 @@
 
 	* cs.po: Updated Czech translation by Martin Picek.
 
-2009-03-15  Kostas Papadimas <pkst@mateorg>
+2009-03-15  Kostas Papadimas <pkst@nexarisorg>
 
 	* el.po: Updated Greek Translation by Pierros Papadeas.
 
@@ -132,7 +132,7 @@
 
 	* ko.po: Updated Korean translation.
 
-2009-02-17  Gil Forcada  <gforcada@mateorg>
+2009-02-17  Gil Forcada  <gforcada@nexarisorg>
 
 	* ca.po: Updated Catalan translation.
 
@@ -167,7 +167,7 @@
 	* bg.po: Updated Bulgarian translation by
 	Alexander Shopov <ash@contact.bg>
 
-2009-02-10  Kjartan Maraas  <kmaraas@mateorg>
+2009-02-10  Kjartan Maraas  <kmaraas@nexarisorg>
 
 	* nb.po: Updated Norwegian bokmål translation.
 
@@ -207,11 +207,11 @@
 
 	* fr.po: Updated French translation.
 
-2009-01-29  Gil Forcada  <gforcada@mateorg>
+2009-01-29  Gil Forcada  <gforcada@nexarisorg>
 
 	* ca.po: Updated Catalan translation.
 
-2009-01-29  Kjartan Maraas  <kmaraas@mateorg>
+2009-01-29  Kjartan Maraas  <kmaraas@nexarisorg>
 
 	* nb.po: Updated Norwegian bokmål translation.
 
@@ -227,9 +227,9 @@
 
 	* zh_CN.po: Updated zh_CN translation.
 
-2009-01-28  Simos Xenitellis  <simos@mateorg>
+2009-01-28  Simos Xenitellis  <simos@nexarisorg>
 
-	* el.po: Fixed 569467 – wrong translations in mateuser-share.
+	* el.po: Fixed 569467 – wrong translations in nexarisuser-share.
 
 2009-01-28  Runa Bhattacharjee  <runab@redhat.com>
 
@@ -244,7 +244,7 @@
 
 	* fi.po: Updated Finnish translation.
 
-2009-01-26  Jonh Wendell  <jwendell@mateorg>
+2009-01-26  Jonh Wendell  <jwendell@nexarisorg>
 
 	* pt_BR.po: Brazilian Portuguese translation updated by Djavan Fagundes.
 
@@ -252,7 +252,7 @@
 
 	* de.po: Updated German translation.
 
-2009-01-23  Gil Forcada  <gforcada@mateorg>
+2009-01-23  Gil Forcada  <gforcada@nexarisorg>
 
 	* ca.po: Updated Catalan translation.
 
@@ -276,7 +276,7 @@
 
 	* POTFILES.in: Remove Glade file, and GtkBuilder file
 
-2009-01-19  Kjartan Maraas  <kmaraas@mateorg>
+2009-01-19  Kjartan Maraas  <kmaraas@nexarisorg>
 
 	* nb.po: Updated Norwegian bokmål translation.
 
@@ -308,7 +308,7 @@
 
 	* hu.po: Translation updated.
 
-2008-12-16  Kjartan Maraas  <kmaraas@mateorg>
+2008-12-16  Kjartan Maraas  <kmaraas@nexarisorg>
 
 	* nb.po: Updated Norwegian bokmål translation.
 
@@ -316,7 +316,7 @@
 
 	* he.po, LINGUAS: Added Hebrew translation.
 
-2008-12-06  Leonardo Ferreira Fontenelle  <leonardof@mateorg>
+2008-12-06  Leonardo Ferreira Fontenelle  <leonardof@nexarisorg>
 
 	* pt_BR.po: Updated Brazilian Portuguese translation. Contributed by
 	Fábio Nogueira.
@@ -349,7 +349,7 @@
 
 	* pl.po: Updated Polish translation
 
-2008-09-07  Leonardo Ferreira Fontenelle  <leonardof@mateorg>
+2008-09-07  Leonardo Ferreira Fontenelle  <leonardof@nexarisorg>
 
 	* pt_BR.po: Brazilian Portuguese translation updated by Djavan
 	Fagundes.
@@ -374,11 +374,11 @@
 
 	* es.po: Updated Spanish translation
 
-2008-07-13  Kjartan Maraas  <kmaraas@mateorg>
+2008-07-13  Kjartan Maraas  <kmaraas@nexarisorg>
 
 	* nb.po: Updated Norwegian bokmål translation.
 
-2008-07-09  Kjartan Maraas <kmaraas@mateorg>
+2008-07-09  Kjartan Maraas <kmaraas@nexarisorg>
 
 	* POTFILES.in: Add missing file.
 	* nb.po: Updated Norwegian bokmål translation.
@@ -387,11 +387,11 @@
 
 	* oc.po: Updated Occitan translation.
 
-2008-06-20  Jonh Wendell  <jwendell@mateorg>
+2008-06-20  Jonh Wendell  <jwendell@nexarisorg>
 
 	* pt_BR.po: Updated Brazilian Portuguese translation by Fábio Nogueira.
 
-2008-04-27  Gabor Kelemen  <kelemeng@mateorg>
+2008-04-27  Gabor Kelemen  <kelemeng@nexarisorg>
 
 	* hu.po: Translation updated.
 
@@ -403,7 +403,7 @@
 
 	* ja.po: Updated Japanese translation.
 
-2008-03-22  Kostas Papadimas <pkst@mateorg>
+2008-03-22  Kostas Papadimas <pkst@nexarisorg>
 
 	* el.po: Updated  Greek translation by Giannis Katsampiris.
 
@@ -411,7 +411,7 @@
 
 	* es.po: Updated Spanish translation
 
-2008-03-11  Gil Forcada  <gforcada@mateorg>
+2008-03-11  Gil Forcada  <gforcada@nexarisorg>
 
 	* ca.po: Updated Catalan translation.
 
@@ -430,7 +430,7 @@
 
 2008-03-08  Jaap Haitsma  <jaap@haitsma.org>
 
-	* POTFILES.skip: Add mateuser-share-properties.ui
+	* POTFILES.skip: Add nexarisuser-share-properties.ui
 
 2008-03-01  Leonardo Ferreira Fontenelle  <leonardof@svn.mateorg>
 
@@ -490,7 +490,8 @@
 2007-12-31  Yannig Marchegay <yannig@marchegay.org>
 
 	* oc.po: Updated Occitan translation.
-2007-12-08  Changwoo Ryu  <cwryu@debian.org>
+
+2007-12-08  Changwoo Ryu  <cwryu@debian.org>
 
 	* ko.po: Updated Korean translation by Namhyung Kim.
 
@@ -520,7 +521,7 @@
 	* pt_BR.po: Improvements in Brazilian Portuguese translation by Og
 	Maciel <ogmaciel@ubuntu.com>. Closes bug #442764.
 
-2007-04-25  Hendrik Richter  <hendrikr@mateorg>
+2007-04-25  Hendrik Richter  <hendrikr@nexarisorg>
 
 	* de.po: Updated German translation, fix #431689.
 
@@ -532,9 +533,9 @@
 
 	* ja.po: Updated Japanese translation.
 
-=== mateuser-share 0.11 ===
+=== nexarisuser-share 0.11 ===
 
-2007-01-24  Kjartan Maraas  <kmaraas@mateorg>
+2007-01-24  Kjartan Maraas  <kmaraas@nexarisorg>
 
 	* nb.po: Updated Norwegian bokmål translation.
 
@@ -551,7 +552,7 @@
 	* ar.po: Added Arabic Translation.
 	* LINGUAS: Added ar.
 
-2006-11-14  Guilherme de S. Pastore  <gpastore@mateorg>
+2006-11-14  Guilherme de S. Pastore  <gpastore@nexarisorg>
 
 	* pt_BR.po: updated Brazilian Portuguese translation.
 
@@ -563,7 +564,7 @@
 
 	* en_GB.po: British (English) translation updated.
 
-2006-09-06  Vincent van Adrighem  <adrighem@mateorg>
+2006-09-06  Vincent van Adrighem  <adrighem@nexarisorg>
 
 	* nl.po: Translation updated by Tino Meinen.
 
@@ -613,7 +614,7 @@
 
 	* gl.po: Updated Galician Translation.
 
-=== mateuser-share 0.10 ===
+=== nexarisuser-share 0.10 ===
 
 2006-04-16  Daniel Nylander  <po@danielnylander.se>
 
@@ -623,7 +624,7 @@
 
 	* fi.po: Updated Finnish translation.
 
-2006-01-12  Vincent van Adrighem  <adrighem@mateorg>
+2006-01-12  Vincent van Adrighem  <adrighem@nexarisorg>
 
 	* nl.po: Translation updated by Tino Meinen.
 
@@ -639,7 +640,7 @@
 
 	* hu.po: Hungarian translation updated.
 
-2006-01-06  Kjartan Maraas <kmaraas@mateorg>
+2006-01-06  Kjartan Maraas <kmaraas@nexarisorg>
 
 	* nb.po: Add these.
 	* no.po:
@@ -662,13 +663,13 @@
 
 	* cs.po: Updated Czech translation.
 
-=== mateuser-share 0.9 ===
+=== nexarisuser-share 0.9 ===
 
 2005-11-19  Takeshi AIHANA <aihana@mategr.jp>
 
 	* ja.po: Updated Japanese translation.
 
-2005-11-17  Adam Weinberger  <adamw@mateorg>
+2005-11-17  Adam Weinberger  <adamw@nexarisorg>
 
 	* en_CA.po: Updated Canadian English translation.
 
@@ -683,10 +684,10 @@
 2005-11-14  Alexander Larsson  <alexl@redhat.com>
 
 	* POTFILES.in:
-	Add mateuser-share-properties.desktop.in
+	Add nexarisuser-share-properties.desktop.in
 
-=== mateuser-share 0.7 ===
-=== mateuser-share 0.6 ===
+=== nexarisuser-share 0.7 ===
+=== nexarisuser-share 0.6 ===
 
 2005-10-16  Funda Wang  <fundawang@linux.net.cn>
 
@@ -741,7 +742,7 @@
 
 	* hu.po: Hungarian translation added.
 
-2005-03-16  Adam Weinberger  <adamw@mateorg>
+2005-03-16  Adam Weinberger  <adamw@nexarisorg>
 
 	* en_CA.po: Updated Canadian English translation.
 
@@ -749,7 +750,7 @@
 
 	* ca.po: Added Catalan translation by Gil Forcada
 
-2005-02-17  Vincent van Adrighem  <adrighem@mateorg>
+2005-02-17  Vincent van Adrighem  <adrighem@nexarisorg>
 
 	* nl.po: Translation updated by Tino Meinen.
 
@@ -761,7 +762,7 @@
 
 	* en_GB.po: Updated British translation.
 
-2005-02-10  Kostas Papadimas <pkst@mateorg>
+2005-02-10  Kostas Papadimas <pkst@nexarisorg>
 
 	* el.po: Added the  Greek translation.
 
@@ -781,7 +782,7 @@
 
 	* es.po: Updated Spanish translation.
 
-2005-02-04  Adam Weinberger  <adamw@mateorg>
+2005-02-04  Adam Weinberger  <adamw@nexarisorg>
 
 	* en_CA.po: Updated Canadian English translation.
 
@@ -789,7 +790,7 @@
 
 	* lt.po: Updated Lithuanian translation.
 
-=== mateuser-share 0.5 ===
+=== nexarisuser-share 0.5 ===
 
 2005-02-02  Francisco Javier F. Serrador  <serrador@cvs.mateorg>
 
@@ -812,7 +813,7 @@
 
 	* ko.po: Added Korean translation by Young-Ho Cha.
 
-2005-01-19  Vincent van Adrighem  <adrighem@mateorg>
+2005-01-19  Vincent van Adrighem  <adrighem@nexarisorg>
 
 	* nl.po: Translation added by Tino Meinen.
 
@@ -853,7 +854,7 @@
 
 	* lt.po: Added Lithuanian translation by Marius Karnauskas.
 
-2005-01-10  Adam Weinberger  <adamw@mateorg>
+2005-01-10  Adam Weinberger  <adamw@nexarisorg>
 
 	* en_CA.po: Added Canadian English translation.
 

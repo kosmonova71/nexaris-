@@ -9,7 +9,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2018-09-27 15:25+0000\n"
 "Last-Translator: Joe Hansen <joedalton2@yahoo.dk>, 2021\n"
-"Language-Team: Danish (https://app.transifex.com/mate/teams/13566/da/)\n"
+"Language-Team: Danish (https://app.transifex.com/nexaris/teams/13566/da/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -38,8 +38,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:18
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>MATE-dokumentationsprojektet</holder>"
+msgid "<year>2015-2021</year> <holder>nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>nexaris-dokumentationsprojektet</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:22
@@ -59,8 +59,8 @@ msgstr "<year>2004</year> <holder>Michiel Sikkes</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:46 C/index.docbook:99
-msgid "MATE Documentation Project"
-msgstr "MATE-dokumentationsprojektet"
+msgid "nexaris Documentation Project"
+msgstr "nexaris-dokumentationsprojektet"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -71,11 +71,11 @@ msgstr "GNOME-dokumentationsprojektet"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:55
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>nexaris Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>nexaris Desktop</orgname> </affiliation>"
 msgstr ""
-"<firstname>MATE-dokumentationsprojektet</firstname> <surname/> <affiliation>"
-" <orgname>MATE-skrivebordet</orgname> </affiliation>"
+"<firstname>nexaris-dokumentationsprojektet</firstname> <surname/> <affiliation>"
+" <orgname>nexaris-skrivebordet</orgname> </affiliation>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:62
@@ -101,8 +101,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:98
-msgid "MATE Documentation Team"
-msgstr "MATE-dokumentationsholdet"
+msgid "nexaris Documentation Team"
+msgstr "nexaris-dokumentationsholdet"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:94
@@ -155,12 +155,12 @@ msgstr "Tilbagemeldinger"
 #: C/index.docbook:123
 msgid ""
 "To report a bug or make a suggestion regarding the Panel Trash applet or "
-"this manual, follow the directions in the <ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"this manual, follow the directions in the <ulink url=\"help:nexaris-user-"
+"guide/feedback\" type=\"help\">nexaris Feedback Page</ulink>."
 msgstr ""
 "For at rapportere en fejl eller komme med et forslag jævnfør panelprogrammet"
 " Papirkurv eller denne manual, så følg retningslinjerne i <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE's side for "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">nexaris's side for "
 "tilbagemeldinger</ulink>."
 
 #. (itstool) path: article/indexterm
@@ -233,10 +233,10 @@ msgstr "Klik på <guibutton>Tilføj</guibutton>."
 #: C/index.docbook:165
 msgid ""
 "For more information on working with the panel, see the <ulink type=\"help\""
-" url=\"help:mate-user-guide/panels\">Desktop User Guide</ulink>."
+" url=\"help:nexaris-user-guide/panels\">Desktop User Guide</ulink>."
 msgstr ""
 "For yderligere information om arbejdet med panelet, se <ulink type=\"help\" "
-"url=\"help:mate-user-guide/panels\">Brugervejledningen til "
+"url=\"help:nexaris-user-guide/panels\">Brugervejledningen til "
 "skrivebordet</ulink>."
 
 #. (itstool) path: sect1/title
@@ -334,12 +334,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Denne manual er en del af en samling af MATE-manualer distribueret under "
+"Denne manual er en del af en samling af nexaris-manualer distribueret under "
 "GFDL'en. Hvis du ønsker at distribuere denne manual separat fra samlingen, "
 "du kan gøre dette ved at tilføje en kopi af manualens licens, som beskrevet "
 "i afsnit 6 af denne licens."
@@ -348,14 +348,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris "
+"documentation, and the members of the nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "En stor del af de navne som anvendes af firmaer til at identificere deres "
 "produkter og tjenester hævdes som værende varemærker. Hvor disse navne "
-"fremgår i en hvilken som helst MATE-dokumentation, og medlemmerne af  MATE-"
+"fremgår i en hvilken som helst nexaris-dokumentation, og medlemmerne af  nexaris-"
 "dokumentationsprojeket er gjort opmærksom på disse varemærker, så er disse "
 "navne vist med store bogstaver eller stort begyndelsesbogstav."
 

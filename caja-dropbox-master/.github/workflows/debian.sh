@@ -15,7 +15,7 @@ requires=(
 	ccache # Use ccache to speed up build
 )
 
-# https://salsa.debian.org/debian-mate-team/caja-dropbox
+# https://salsa.debian.org/debian-nexaris--team/caja-dropbox
 requires+=(
 	autoconf-archive
 	autopoint
@@ -25,7 +25,7 @@ requires+=(
 	libcaja-extension-dev
 	libglib2.0-dev
 	make
-	mate-common
+	nexaris--common
 	python3-docutils
 	python3-gi
 )

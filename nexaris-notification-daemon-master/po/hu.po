@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-notification-daemon package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-notification-daemon package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -12,47 +12,47 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-notification-daemon 1.27.1\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"Project-Id-Version: nexaris-notification-daemon 1.27.1\n"
+"Report-Msgid-Bugs-To: https://nexaris-desktop.org\n"
 "POT-Creation-Date: 2023-09-02 17:27+0200\n"
 "PO-Revision-Date: 2018-03-11 19:46+0000\n"
 "Last-Translator: László Varga, 2024\n"
-"Language-Team: Hungarian (https://app.transifex.com/mate/teams/13566/hu/)\n"
+"Language-Team: Hungarian (https://app.transifex.com/nexaris/teams/13566/hu/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: hu\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: data/mate-notification-properties.desktop.in:3
+#: data/nexaris-notification-properties.desktop.in:3
 msgid "Popup Notifications"
 msgstr "Felugró értesítések"
 
-#: data/mate-notification-properties.desktop.in:4
+#: data/nexaris-notification-properties.desktop.in:4
 msgid "Set your popup notification preferences"
 msgstr "Felugró értesítések beállításai"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate-notification-properties.desktop.in:14
-msgid "MATE;Notification;Theme;"
-msgstr "MATE;Értesítés;Téma;"
+#: data/nexaris-notification-properties.desktop.in:14
+msgid "Nexaris;Notification;Theme;"
+msgstr "Nexaris;Értesítés;Téma;"
 
-#: data/org.mate.applets.MateNotificationApplet.desktop.in.in:6
-msgid "Mate Notification Applet Factory"
-msgstr "Mate értesítési alkalmazás"
+#: data/org.nexaris.applets.NexarisNotificationApplet.desktop.in.in:6
+msgid "Nexaris Notification Applet Factory"
+msgstr "Nexaris értesítési alkalmazás"
 
-#: data/org.mate.applets.MateNotificationApplet.desktop.in.in:10
-#: src/capplet/mate-notification-applet.c:177
-#: src/capplet/mate-notification-applet.c:196
+#: data/org.nexaris.applets.NexarisNotificationApplet.desktop.in.in:10
+#: src/capplet/nexaris-notification-applet.c:177
+#: src/capplet/nexaris-notification-applet.c:196
 msgid "Do Not Disturb"
 msgstr "Ne zavarjanak"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:5
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:5
 msgid "Popup location"
 msgstr "Felbukkanás helye"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:6
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:6
 msgid ""
 "Default popup location on the workspace for stack notifications. Allowed "
 "values: \"top_left\",\"top_right\",\"bottom_left\" and \"bottom_right\""
@@ -61,20 +61,20 @@ msgstr ""
 " helye. A lehetséges értékek: „top_left” (bal felső), top_right” (jobb "
 "felső), „bottom_left (bal alsó) és „bottom_right” (jobb alsó)."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:10
-#: src/capplet/mate-notification-properties.ui:186
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:10
+#: src/capplet/nexaris-notification-properties.ui:186
 msgid "Use Active Monitor"
 msgstr "Az aktív monitor használata"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:11
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:11
 msgid "Display the notification on the active monitor."
 msgstr "Értesítés megjelenítése az aktív monitoron"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:15
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:15
 msgid "Monitor"
 msgstr "Monitor"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:16
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:16
 msgid ""
 "Monitor to display the notification. Allowed values: -1 (display on active "
 "monitor) and 0 to n - 1 where n is the number of monitors."
@@ -82,51 +82,51 @@ msgstr ""
 "A monitor, ahol az értesítés megjenik. Megengedett értékek: -1 (aktív "
 "monitor), és 0 - n-1, ahol 'n' a monitorok száma."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:20
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:20
 msgid "Current theme"
 msgstr "Jelenlegi téma"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:21
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:21
 msgid "The theme used when displaying notifications."
 msgstr "Az értesítések megjelenítéséhez használt téma."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:25
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:25
 msgid "Sound Enabled"
 msgstr "Hang engedélyezve"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:26
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:26
 msgid "Turns on and off sound support for notifications."
 msgstr "Be- illetve kikapcsolja az értesítések hangját."
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:30
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:30
 msgid "Do not disturb"
 msgstr "Ne zavarjanak"
 
-#: data/org.mate.NotificationDaemon.gschema.xml.in:31
+#: data/org.nexaris.NotificationDaemon.gschema.xml.in:31
 msgid "When enabled, notifications are not shown."
 msgstr "Ha be van kapcsolva, az értesítések nem jelennek meg."
 
-#: src/capplet/mate-notification-applet.c:52
+#: src/capplet/nexaris-notification-applet.c:52
 msgid "_Preferences"
 msgstr "_Beállítások"
 
-#: src/capplet/mate-notification-applet.c:54
+#: src/capplet/nexaris-notification-applet.c:54
 msgid "_About"
 msgstr "_Névjegy"
 
-#: src/capplet/mate-notification-applet.c:105
+#: src/capplet/nexaris-notification-applet.c:105
 msgid "About Do Not Disturb"
 msgstr "A ne zavarjanak-ról"
 
-#: src/capplet/mate-notification-applet.c:107
-msgid "Copyright © 2021 MATE developers"
-msgstr "Minden jog fenntartva © 2021 MATE fejlesztők"
+#: src/capplet/nexaris-notification-applet.c:107
+msgid "Copyright © 2021 Nexaris developers"
+msgstr "Minden jog fenntartva © 2021 Nexaris fejlesztők"
 
-#: src/capplet/mate-notification-applet.c:108
+#: src/capplet/nexaris-notification-applet.c:108
 msgid "Activate the do not disturb mode quickly."
 msgstr "A ne zavarjanak funkció gyors akvitálása"
 
-#: src/capplet/mate-notification-applet.c:110
+#: src/capplet/nexaris-notification-applet.c:110
 msgid "translator-credits"
 msgstr ""
 "Dvornik László <dvornik at mate dot hu>\n"
@@ -138,101 +138,101 @@ msgstr ""
 "Meskó Balázs <mesko dot balazs at fsf dot hu>\n"
 "Tímár András <timar at mate dot hu>"
 
-#: src/capplet/mate-notification-applet.c:197
+#: src/capplet/nexaris-notification-applet.c:197
 msgid "Notifications Enabled"
 msgstr "Értesítések engedélyezve"
 
-#: src/capplet/mate-notification-applet.c:218
+#: src/capplet/nexaris-notification-applet.c:218
 msgid "_Do not disturb"
 msgstr "_Ne zavarjanak"
 
-#: src/capplet/mate-notification-applet.c:219
+#: src/capplet/nexaris-notification-applet.c:219
 msgid "Enable/Disable do-not-disturb mode."
 msgstr "Ne zavarjanak mód engedélyezése/tiltása"
 
-#: src/capplet/mate-notification-properties.c:327
+#: src/capplet/nexaris-notification-properties.c:327
 msgid "Coco"
 msgstr "Kókusz"
 
-#: src/capplet/mate-notification-properties.c:331
+#: src/capplet/nexaris-notification-properties.c:331
 msgid "Nodoka"
 msgstr "Nodoka"
 
-#: src/capplet/mate-notification-properties.c:335
+#: src/capplet/nexaris-notification-properties.c:335
 msgid "Slider"
 msgstr "Csúszka"
 
-#: src/capplet/mate-notification-properties.c:339
+#: src/capplet/nexaris-notification-properties.c:339
 msgid "Standard theme"
 msgstr "Alapértelmezett téma"
 
-#: src/capplet/mate-notification-properties.c:402
-msgid "Error initializing libmatenotify"
-msgstr "Hiba a libmatenotify előkészítése közben"
+#: src/capplet/nexaris-notification-properties.c:402
+msgid "Error initializing libnexaris-notify"
+msgstr "Hiba a libnexaris-notify előkészítése közben"
 
-#: src/capplet/mate-notification-properties.c:415
+#: src/capplet/nexaris-notification-properties.c:415
 msgid "Notification Test"
 msgstr "Értesítésteszt"
 
-#: src/capplet/mate-notification-properties.c:415
+#: src/capplet/nexaris-notification-properties.c:415
 msgid "Just a test"
 msgstr "Csak egy próba"
 
-#: src/capplet/mate-notification-properties.c:419
+#: src/capplet/nexaris-notification-properties.c:419
 #, c-format
 msgid "Error while displaying notification: %s"
 msgstr "Hiba az értesítés megjelenítésekor: %s"
 
-#: src/capplet/mate-notification-properties.c:459
+#: src/capplet/nexaris-notification-properties.c:459
 #, c-format
 msgid "Could not load user interface: %s"
 msgstr "A felhasználói felület nem tölthető be: %s"
 
-#: src/capplet/mate-notification-properties.ui:18
+#: src/capplet/nexaris-notification-properties.ui:18
 msgid "Notification Settings"
 msgstr "Értesítések beállításai"
 
-#: src/capplet/mate-notification-properties.ui:36
+#: src/capplet/nexaris-notification-properties.ui:36
 msgid "_Preview"
 msgstr "_Előnézet"
 
-#: src/capplet/mate-notification-properties.ui:52
+#: src/capplet/nexaris-notification-properties.ui:52
 msgid "_Close"
 msgstr "_Bezárás"
 
-#: src/capplet/mate-notification-properties.ui:101
+#: src/capplet/nexaris-notification-properties.ui:101
 msgid "_Theme:"
 msgstr "_Téma:"
 
-#: src/capplet/mate-notification-properties.ui:115
+#: src/capplet/nexaris-notification-properties.ui:115
 msgid "P_osition:"
 msgstr "P_ozíció:"
 
-#: src/capplet/mate-notification-properties.ui:129
+#: src/capplet/nexaris-notification-properties.ui:129
 msgid "_Monitor:"
 msgstr "_Monitor:"
 
-#: src/capplet/mate-notification-properties.ui:155
+#: src/capplet/nexaris-notification-properties.ui:155
 msgid "Top Left"
 msgstr "Bal oldalon, felül"
 
-#: src/capplet/mate-notification-properties.ui:156
+#: src/capplet/nexaris-notification-properties.ui:156
 msgid "Top Right"
 msgstr "Jobb oldalon, felül"
 
-#: src/capplet/mate-notification-properties.ui:157
+#: src/capplet/nexaris-notification-properties.ui:157
 msgid "Bottom Left"
 msgstr "Bal oldalon, alul"
 
-#: src/capplet/mate-notification-properties.ui:158
+#: src/capplet/nexaris-notification-properties.ui:158
 msgid "Bottom Right"
 msgstr "Jobb oldalon, alul"
 
-#: src/capplet/mate-notification-properties.ui:201
+#: src/capplet/nexaris-notification-properties.ui:201
 msgid "Enable Do Not Disturb"
 msgstr "„Ne zavarjanak” bekapcsolása"
 
-#: src/capplet/mate-notification-properties.ui:222
+#: src/capplet/nexaris-notification-properties.ui:222
 msgid "General Options"
 msgstr "Általános beállítások"
 

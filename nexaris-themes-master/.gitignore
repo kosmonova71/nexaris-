@@ -17,7 +17,7 @@ po/Makevars.template
 po/POTFILES
 po/Rules-quot
 po/insert-header.sin
-po/mate-themes.pot
+po/nexaris-themes.pot
 po/*.sed
 po/en@*.header
 po/remove-potcdate.*

@@ -527,7 +527,7 @@ caja_icon_canvas_item_get_drag_surface (CajaIconCanvasItem *item)
     context = gtk_widget_get_style_context (GTK_WIDGET (canvas));
 
     gtk_style_context_save (context);
-    gtk_style_context_add_class (context, "caja-canvas-item");
+    gtk_widget_add_css_class (GTK_WIDGET (canvas), "caja-canvas-item");
 
     /* Assume we're updated so canvas item data is right */
 
@@ -572,7 +572,7 @@ caja_icon_canvas_item_get_drag_surface (CajaIconCanvasItem *item)
 
     while (emblem_layout_next (&emblem_layout, &emblem_pixbuf, &emblem_rect, is_rtl))
     {
-        gdk_cairo_set_source_pixbuf (cr, emblem_pixbuf, emblem_rect.x0, emblem_rect.y0);
+        { cairo_surface_t *nexaris_src = caja_compat_pixbuf_to_surface (emblem_pixbuf, 1.0, NULL); cairo_set_source_surface (cr, nexaris_src, emblem_rect.x0, emblem_rect.y0); cairo_surface_destroy (nexaris_src); }
         cairo_rectangle (cr, emblem_rect.x0, emblem_rect.y0,
                          gdk_pixbuf_get_width (emblem_pixbuf),
                          gdk_pixbuf_get_height (emblem_pixbuf));
@@ -584,6 +584,7 @@ caja_icon_canvas_item_get_drag_surface (CajaIconCanvasItem *item)
     draw_label_text (item, cr, FALSE, icon_rect);
     cairo_destroy (cr);
 
+    gtk_widget_remove_css_class (GTK_WIDGET (canvas), "caja-canvas-item");
     gtk_style_context_restore (context);
 
     return surface;
@@ -669,7 +670,7 @@ caja_icon_canvas_item_set_attach_points (CajaIconCanvasItem *item,
 
     if (attach_points != NULL && n_attach_points != 0)
     {
-        item->details->attach_points = g_memdup (attach_points, n_attach_points * sizeof (GdkPoint));
+        item->details->attach_points = g_memdup2 (attach_points, n_attach_points * sizeof (GdkPoint));
         item->details->n_attach_points = n_attach_points;
     }
 
@@ -1303,12 +1304,17 @@ draw_label_text (CajaIconCanvasItem *item,
             gtk_style_context_save (context);
             gtk_style_context_set_state (context, state);
 
-            gtk_render_frame (context, cr,
-                              frame_x, frame_y,
-                              frame_w, frame_h);
-            gtk_render_background (context, cr,
-                                   frame_x, frame_y,
-                                   frame_w, frame_h);
+            if (needs_highlight)
+            {
+                    cairo_save (cr);
+                    cairo_set_source_rgba (cr, 0.208, 0.518, 0.894, 1.0);
+                    cairo_rectangle (cr, frame_x, frame_y, frame_w, frame_h);
+                    cairo_fill (cr);
+                    cairo_set_source_rgba (cr, 0.180, 0.365, 0.631, 1.0);
+                    cairo_rectangle (cr, frame_x + 0.5, frame_y + 0.5, frame_w - 1, frame_h - 1);
+                    cairo_stroke (cr);
+                    cairo_restore (cr);
+            }
 
             gtk_style_context_restore (context);
     }
@@ -1341,9 +1347,18 @@ draw_label_text (CajaIconCanvasItem *item,
         gtk_style_context_save (context);
         gtk_style_context_set_state (context, state);
 
-        gtk_render_layout (context, cr,
-                           x, text_rect.y0 + TEXT_BACK_PADDING_Y,
-                           editable_layout);
+        if (needs_highlight)
+                {
+                        cairo_set_source_rgba (cr, 1.0, 1.0, 1.0, 1.0);
+                }
+                else
+                {
+                        cairo_set_source_rgba (cr, 0.180, 0.204, 0.212, 1.0);
+                }
+                cairo_save (cr);
+                cairo_translate (cr, x, text_rect.y0 + TEXT_BACK_PADDING_Y);
+                pango_cairo_show_layout (cr, editable_layout);
+                cairo_restore (cr);
 
         gtk_style_context_restore (context);
     }
@@ -1362,12 +1377,22 @@ draw_label_text (CajaIconCanvasItem *item,
 
         gtk_style_context_save (context);
         gtk_style_context_set_state (context, state);
-        gtk_style_context_add_class (context, "dim-label");
+        gtk_widget_add_css_class (GTK_WIDGET (container), "dim-label");
 
-        gtk_render_layout (context, cr,
-                           x, text_rect.y0 + details->editable_text_height + LABEL_LINE_SPACING + TEXT_BACK_PADDING_Y,
-                           additional_layout);
+        if (needs_highlight)
+                {
+                        cairo_set_source_rgba (cr, 1.0, 1.0, 1.0, 1.0);
+                }
+                else
+                {
+                        cairo_set_source_rgba (cr, 0.180, 0.204, 0.212, 0.65);
+                }
+                cairo_save (cr);
+                cairo_translate (cr, x, text_rect.y0 + details->editable_text_height + LABEL_LINE_SPACING + TEXT_BACK_PADDING_Y);
+                pango_cairo_show_layout (cr, additional_layout);
+                cairo_restore (cr);
 
+        gtk_widget_remove_css_class (GTK_WIDGET (container), "dim-label");
         gtk_style_context_restore (context);
     }
 
@@ -1380,12 +1405,13 @@ draw_label_text (CajaIconCanvasItem *item,
         gtk_style_context_save (context);
         gtk_style_context_set_state (context, state);
 
-        gtk_render_focus (context,
-                          cr,
-                         text_rect.x0,
-                         text_rect.y0,
-                         text_rect.x1 - text_rect.x0,
-                         text_rect.y1 - text_rect.y0);
+        cairo_save (cr);
+        cairo_set_source_rgba (cr, 0.208, 0.518, 0.894, 1.0);
+        cairo_set_dash (cr, (const double []) { 4.0, 4.0 }, 2, 0);
+        cairo_rectangle (cr, text_rect.x0 + 0.5, text_rect.y0 + 0.5,
+                         text_rect.x1 - text_rect.x0 - 1, text_rect.y1 - text_rect.y0 - 1);
+        cairo_stroke (cr);
+        cairo_restore (cr);
 
         gtk_style_context_restore (context);
     }
@@ -1488,7 +1514,6 @@ draw_stretch_handles (CajaIconCanvasItem *item,
     GdkPixbuf *knob_pixbuf;
     int knob_width, knob_height;
     double dash = { 2.0 };
-    GtkStyleContext *style;
     GdkRGBA color;
 
     if (!item->details->show_stretch_handles)
@@ -1497,7 +1522,6 @@ draw_stretch_handles (CajaIconCanvasItem *item,
     }
 
     widget = GTK_WIDGET (EEL_CANVAS_ITEM (item)->canvas);
-    style = gtk_widget_get_style_context (widget);
 
     cairo_save (cr);
 
@@ -1506,10 +1530,7 @@ draw_stretch_handles (CajaIconCanvasItem *item,
     knob_height = gdk_pixbuf_get_height (knob_pixbuf);
 
     /* first draw the box */
-    gtk_style_context_save (style);
-    gtk_style_context_set_state (style, GTK_STATE_FLAG_SELECTED);
-    gtk_style_context_get_color (style, &color);
-    gtk_style_context_restore (style);
+    gdk_rgba_parse (&color, "#2e3436");
     gdk_cairo_set_source_rgba (cr, &color);
 
     cairo_set_dash (cr, &dash, 1, 0);
@@ -1694,7 +1715,7 @@ draw_pixbuf (GdkPixbuf *pixbuf,
              int x, int y)
 {
     cairo_save (cr);
-    gdk_cairo_set_source_pixbuf (cr, pixbuf, x, y);
+    { cairo_surface_t *nexaris_src = caja_compat_pixbuf_to_surface (pixbuf, 1.0, NULL); cairo_set_source_surface (cr, nexaris_src, x, y); cairo_surface_destroy (nexaris_src); }
     cairo_paint (cr);
     cairo_restore (cr);
 }
@@ -1774,18 +1795,9 @@ real_map_surface (CajaIconCanvasItem *icon_item)
     if (icon_item->details->is_highlighted_for_selection
             || icon_item->details->is_highlighted_for_drop)
     {
-        GtkStyleContext *style;
-
-        style = gtk_widget_get_style_context (GTK_WIDGET (canvas));
-
-        /* GTK4: style properties are gone; approximate the background
-         * color with the style context color for the state. */
-        gtk_style_context_save (style);
-        gtk_style_context_set_state (style, gtk_widget_has_focus (GTK_WIDGET (canvas))
-                                     ? GTK_STATE_FLAG_SELECTED
-                                     : GTK_STATE_FLAG_ACTIVE);
-        gtk_style_context_get_color (style, &color);
-        gtk_style_context_restore (style);
+        /* GTK4: style properties are gone; tint with the standard
+         * selection color. */
+        gdk_rgba_parse (&color, "#3584e4");
 
         old_pixbuf = temp_pixbuf;
         temp_pixbuf = eel_create_colorized_pixbuf (temp_pixbuf, &color);
@@ -1873,7 +1885,7 @@ draw_embedded_text (CajaIconCanvasItem *item,
 
     style_context = gtk_widget_get_style_context (widget);
     gtk_style_context_save (style_context);
-    gtk_style_context_add_class (style_context, "icon-embedded-text");
+    gtk_widget_add_css_class (widget, "icon-embedded-text");
 
     cairo_save (cr);
 
@@ -1884,11 +1896,13 @@ draw_embedded_text (CajaIconCanvasItem *item,
                      item->details->embedded_text_rect.height);
     cairo_clip (cr);
 
-    gtk_render_layout (style_context, cr,
-                       x + item->details->embedded_text_rect.x,
-                       y + item->details->embedded_text_rect.y,
-                       layout);
+    cairo_set_source_rgba (cr, 0.180, 0.204, 0.212, 1.0);
+    cairo_translate (cr,
+                     x + item->details->embedded_text_rect.x,
+                     y + item->details->embedded_text_rect.y);
+    pango_cairo_show_layout (cr, layout);
 
+    gtk_widget_remove_css_class (widget, "icon-embedded-text");
     gtk_style_context_restore (style_context);
     cairo_restore (cr);
 }
@@ -1923,7 +1937,7 @@ caja_icon_canvas_item_draw (EelCanvasItem *item,
 
     context = gtk_widget_get_style_context (GTK_WIDGET (container));
     gtk_style_context_save (context);
-    gtk_style_context_add_class (context, "caja-canvas-item");
+    gtk_widget_add_css_class (GTK_WIDGET (container), "caja-canvas-item");
 
     icon_rect = icon_item->details->canvas_rect;
 
@@ -1976,6 +1990,7 @@ caja_icon_canvas_item_draw (EelCanvasItem *item,
     /* Draw the label text. */
     draw_label_text (icon_item, cr, FALSE, icon_rect);
 
+    gtk_widget_remove_css_class (GTK_WIDGET (container), "caja-canvas-item");
     gtk_style_context_restore (context);
 }
 

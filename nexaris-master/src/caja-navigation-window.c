@@ -59,6 +59,7 @@
 #include "caja-navigation-window.h"
 #include "caja-window-private.h"
 #include "caja-actions.h"
+#include "caja-view-as-action.h"
 #include "caja-application.h"
 #include "caja-bookmarks-window.h"
 #include "caja-location-bar.h"
@@ -115,10 +116,8 @@ caja_navigation_window_init (CajaNavigationWindow *window)
 
     window->details = caja_navigation_window_get_instance_private (window);
 
-    GtkStyleContext *context;
 
-    context = gtk_widget_get_style_context (GTK_WIDGET (window));
-    gtk_style_context_add_class (context, "caja-navigation-window");
+    gtk_widget_add_css_class (GTK_WIDGET (window), "caja-navigation-window");
 
     pane = caja_navigation_window_pane_new (win);
     win->details->panes = g_list_prepend (win->details->panes, pane);
@@ -132,25 +131,25 @@ caja_navigation_window_init (CajaNavigationWindow *window)
     gtk_grid_attach (GTK_GRID (CAJA_WINDOW (window)->details->grid),
                      window->details->content_paned,
                      0, 3, 1, 1);
-    gtk_widget_show (window->details->content_paned);
+    gtk_widget_set_visible (window->details->content_paned, TRUE);
 
     vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     gtk_paned_pack2 (GTK_PANED (window->details->content_paned), vbox,
     		     TRUE, FALSE);
-    gtk_widget_show (vbox);
+    gtk_widget_set_visible (vbox, TRUE);
 
     hpaned = gtk_paned_new (GTK_ORIENTATION_HORIZONTAL);
     gtk_box_pack_start (GTK_BOX (vbox), hpaned, TRUE, TRUE, 0);
-    gtk_widget_show (hpaned);
+    gtk_widget_set_visible (hpaned, TRUE);
     window->details->split_view_hpane = hpaned;
 
     gtk_box_pack_start (GTK_BOX (vbox), win->details->statusbar, FALSE, FALSE, 0);
-    gtk_widget_show (win->details->statusbar);
+    gtk_widget_set_visible (win->details->statusbar, TRUE);
 
     caja_navigation_window_pane_setup (pane);
 
     gtk_paned_pack1 (GTK_PANED(hpaned), pane->widget, TRUE, FALSE);
-    gtk_widget_show (pane->widget);
+    gtk_widget_set_visible (pane->widget, TRUE);
 
     /* this has to be done after the location bar has been set up,
      * but before menu stuff is being called */
@@ -162,15 +161,20 @@ caja_navigation_window_init (CajaNavigationWindow *window)
 
     ui_manager = caja_window_get_ui_manager (CAJA_WINDOW (window));
     toolbar = gtk_ui_manager_get_widget (ui_manager, "/Toolbar");
-    gtk_style_context_add_class (gtk_widget_get_style_context (toolbar), GTK_STYLE_CLASS_PRIMARY_TOOLBAR);
+    gtk_widget_add_css_class (toolbar, GTK_STYLE_CLASS_PRIMARY_TOOLBAR);
     window->details->toolbar = toolbar;
     gtk_widget_set_hexpand (toolbar, TRUE);
     gtk_grid_attach (GTK_GRID (CAJA_WINDOW (window)->details->grid),
                      toolbar,
                      0, 1, 1, 1);
-    gtk_widget_show (toolbar);
+    gtk_widget_set_visible (toolbar, TRUE);
 
     caja_navigation_window_initialize_toolbars (window);
+    if (GTK_IS_BOX (toolbar))
+    {
+        gtk_box_append (GTK_BOX (toolbar),
+                        caja_view_as_action_create_combo (window));
+    }
 
     /* Set initial sensitivity of some buttons & menu items
      * now that they're all created.
@@ -469,7 +473,7 @@ caja_navigation_window_set_up_sidebar (CajaNavigationWindow *window)
                       G_CALLBACK (side_pane_switch_page_callback),
                       window);
 
-    gtk_widget_show (GTK_WIDGET (window->sidebar));
+    gtk_widget_set_visible (GTK_WIDGET (window->sidebar), TRUE);
 }
 
 static void
@@ -875,7 +879,7 @@ caja_navigation_window_toolbar_showing (CajaNavigationWindow *window)
 void
 caja_navigation_window_hide_status_bar (CajaNavigationWindow *window)
 {
-    gtk_widget_hide (CAJA_WINDOW (window)->details->statusbar);
+    gtk_widget_set_visible (CAJA_WINDOW (window)->details->statusbar, FALSE);
 
     caja_navigation_window_update_show_hide_menu_items (window);
 
@@ -885,7 +889,7 @@ caja_navigation_window_hide_status_bar (CajaNavigationWindow *window)
 void
 caja_navigation_window_show_status_bar (CajaNavigationWindow *window)
 {
-    gtk_widget_show (CAJA_WINDOW (window)->details->statusbar);
+    gtk_widget_set_visible (CAJA_WINDOW (window)->details->statusbar, TRUE);
 
     caja_navigation_window_update_show_hide_menu_items (window);
 
@@ -906,7 +910,7 @@ caja_navigation_window_status_bar_showing (CajaNavigationWindow *window)
 void
 caja_navigation_window_hide_toolbar (CajaNavigationWindow *window)
 {
-    gtk_widget_hide (window->details->toolbar);
+    gtk_widget_set_visible (window->details->toolbar, FALSE);
     caja_navigation_window_update_show_hide_menu_items (window);
     g_settings_set_boolean (caja_window_state, CAJA_WINDOW_STATE_START_WITH_TOOLBAR, FALSE);
 }
@@ -914,7 +918,7 @@ caja_navigation_window_hide_toolbar (CajaNavigationWindow *window)
 void
 caja_navigation_window_show_toolbar (CajaNavigationWindow *window)
 {
-    gtk_widget_show (window->details->toolbar);
+    gtk_widget_set_visible (window->details->toolbar, TRUE);
     caja_navigation_window_update_show_hide_menu_items (window);
     g_settings_set_boolean (caja_window_state, CAJA_WINDOW_STATE_START_WITH_TOOLBAR, TRUE);
 }
@@ -1068,13 +1072,12 @@ caja_navigation_window_save_geometry (CajaNavigationWindow *window)
 
     g_assert (CAJA_IS_WINDOW (window));
 
-    if (gtk_widget_get_window (GTK_WIDGET (window)))
+    if (gtk_widget_get_visible (GTK_WIDGET (window)))
     {
         char *geometry_string;
 
         geometry_string = eel_gtk_window_get_geometry_string (GTK_WINDOW (window));
-        is_maximized = gdk_window_get_state (gtk_widget_get_window (GTK_WIDGET (window)))
-                       & GDK_WINDOW_STATE_MAXIMIZED;
+        is_maximized = gtk_window_is_maximized (GTK_WINDOW (window));
 
         if (!is_maximized)
         {
@@ -1135,7 +1138,7 @@ real_open_slot (CajaWindowPane *pane,
     slot->pane = pane;
 
     caja_navigation_window_pane_add_slot_in_tab (CAJA_NAVIGATION_WINDOW_PANE (pane), slot, flags);
-    gtk_widget_show (slot->content_box);
+    gtk_widget_set_visible (slot->content_box, TRUE);
 
     return slot;
 }

@@ -41,11 +41,10 @@
 #else
 #include <gdk/gdkwayland.h>
 #endif
-#define GDK_IS_X11_DISPLAY(object)        !(G_TYPE_CHECK_INSTANCE_TYPE ((object), GDK_TYPE_WAYLAND_DISPLAY))
 #endif
 
-#include "mate-panel-compat.h"
-#include "mate-panel-dialog.h"
+#include "nexaris-panel-compat.h"
+#include "nexaris-panel-dialog.h"
 #include "wncklet.h"
 #include "showdesktop.h"
 
@@ -86,7 +85,7 @@ typedef struct {
 
 static void display_help_dialog(GSimpleAction* action, GVariant* param, ShowDesktopData* sdd);
 static void display_about_dialog(GSimpleAction* action, GVariant* param, ShowDesktopData* sdd);
-static void applet_change_size(MatePanelApplet* applet, guint size, ShowDesktopData* sdd);
+static void applet_change_size(NexarisPanelApplet* applet, guint size, ShowDesktopData* sdd);
 
 static void update_icon(ShowDesktopData* sdd);
 static void update_button_state(ShowDesktopData* sdd);
@@ -105,18 +104,18 @@ static void wayland_show_desktop_changed(XfwScreen* screen, GParamSpec* pspec, S
 
 /* this is when the panel orientation changes */
 
-static void applet_change_orient(MatePanelApplet* applet, MatePanelAppletOrient orient, ShowDesktopData* sdd)
+static void applet_change_orient(NexarisPanelApplet* applet, NexarisPanelAppletOrient orient, ShowDesktopData* sdd)
 {
 	GtkOrientation new_orient;
 
 	switch (orient)
 	{
-		case MATE_PANEL_APPLET_ORIENT_LEFT:
-		case MATE_PANEL_APPLET_ORIENT_RIGHT:
+		case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+		case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
 			new_orient = GTK_ORIENTATION_VERTICAL;
 			break;
-		case MATE_PANEL_APPLET_ORIENT_UP:
-		case MATE_PANEL_APPLET_ORIENT_DOWN:
+		case Nexaris_PANEL_APPLET_ORIENT_UP:
+		case Nexaris_PANEL_APPLET_ORIENT_DOWN:
 		default:
 			new_orient = GTK_ORIENTATION_HORIZONTAL;
 			break;
@@ -131,7 +130,7 @@ static void applet_change_orient(MatePanelApplet* applet, MatePanelAppletOrient 
 }
 
 /* this is when the panel size changes */
-static void applet_change_size(MatePanelApplet* applet, guint size, ShowDesktopData* sdd)
+static void applet_change_size(NexarisPanelApplet* applet, guint size, ShowDesktopData* sdd)
 {
 	if (sdd->size == (int) size)
 		return;
@@ -274,7 +273,7 @@ static void applet_destroyed(GtkWidget* applet, ShowDesktopData* sdd)
 	g_free (sdd);
 }
 
-static void show_desktop_applet_realized(MatePanelApplet* applet, gpointer data)
+static void show_desktop_applet_realized(NexarisPanelApplet* applet, gpointer data)
 {
 	ShowDesktopData* sdd;
 
@@ -342,7 +341,7 @@ static void theme_changed_callback(GtkIconTheme* icon_theme, ShowDesktopData* sd
 	update_icon (sdd);
 }
 
-gboolean show_desktop_applet_fill(MatePanelApplet* applet)
+gboolean show_desktop_applet_fill(NexarisPanelApplet* applet)
 {
 	ShowDesktopData* sdd;
 	GSimpleActionGroup *actions;
@@ -350,7 +349,7 @@ gboolean show_desktop_applet_fill(MatePanelApplet* applet)
 	GMenu *menu;
 	GtkCssProvider *provider;
 
-	mate_panel_applet_set_flags(applet, MATE_PANEL_APPLET_EXPAND_MINOR);
+	nexaris_panel_applet_set_flags(applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
 	sdd = g_new0(ShowDesktopData, 1);
 
@@ -358,20 +357,20 @@ gboolean show_desktop_applet_fill(MatePanelApplet* applet)
 
 	sdd->image = gtk_image_new();
 
-	switch (mate_panel_applet_get_orient(applet))
+	switch (nexaris_panel_applet_get_orient(applet))
 	{
-		case MATE_PANEL_APPLET_ORIENT_LEFT:
-		case MATE_PANEL_APPLET_ORIENT_RIGHT:
+		case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+		case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
 			sdd->orient = GTK_ORIENTATION_VERTICAL;
 			break;
-		case MATE_PANEL_APPLET_ORIENT_UP:
-		case MATE_PANEL_APPLET_ORIENT_DOWN:
+		case Nexaris_PANEL_APPLET_ORIENT_UP:
+		case Nexaris_PANEL_APPLET_ORIENT_DOWN:
 		default:
 			sdd->orient = GTK_ORIENTATION_HORIZONTAL;
 			break;
 	}
 
-	sdd->size = mate_panel_applet_get_size(MATE_PANEL_APPLET(sdd->applet));
+	sdd->size = nexaris_panel_applet_get_size(Nexaris_PANEL_APPLET(sdd->applet));
 
 #ifdef HAVE_X11
 	if (GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
@@ -441,7 +440,7 @@ gboolean show_desktop_applet_fill(MatePanelApplet* applet)
 	menu = g_menu_new ();
 	g_menu_append (menu, _("_Help"), "showdesktop.help");
 	g_menu_append (menu, _("_About"), "showdesktop.about");
-	mate_panel_applet_setup_menu (MATE_PANEL_APPLET (sdd->applet), G_MENU_MODEL (menu));
+	nexaris_panel_applet_setup_menu (Nexaris_PANEL_APPLET (sdd->applet), G_MENU_MODEL (menu));
 	g_object_unref (menu);
 	g_object_unref (actions);
 
@@ -457,7 +456,7 @@ gboolean show_desktop_applet_fill(MatePanelApplet* applet)
 
 static void display_help_dialog(GSimpleAction* action, GVariant* param, ShowDesktopData* sdd)
 {
-	wncklet_display_help(sdd->applet, "mate-user-guide", "gospanel-564", SHOW_DESKTOP_ICON);
+	wncklet_display_help(sdd->applet, "nexaris-user-guide", "gospanel-564", SHOW_DESKTOP_ICON);
 }
 
 static void display_about_dialog(GSimpleAction* action, GVariant* param, ShowDesktopData* sdd)
@@ -481,7 +480,7 @@ static void display_about_dialog(GSimpleAction* action, GVariant* param, ShowDes
 		"comments", _("This button lets you hide all windows and show the desktop."),
 		"copyright", _("Copyright \xc2\xa9 2002 Red Hat, Inc.\n"
 		               "Copyright \xc2\xa9 2011 Perberos\n"
-                               "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                               "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
 		"documenters", documenters,
 		"icon-name", SHOW_DESKTOP_ICON,
 		"logo-icon-name", SHOW_DESKTOP_ICON,
@@ -512,8 +511,9 @@ static void button_toggled_callback(GtkWidget* button, ShowDesktopData* sdd)
 	{
 		can_show_desktop = sdd->xfw_screen != NULL;
 		if (can_show_desktop)
-			xfw_screen_set_show_desktop (sdd->xfw_screen,
-			                             gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (button)));
+			xfw_screen_set_show_desktop_async (sdd->xfw_screen,
+			                             gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (button)),
+			                             NULL, NULL, NULL);
 	}
 	else
 #endif /* WNCKLET_HAVE_WAYLAND */
@@ -531,10 +531,10 @@ static void button_toggled_callback(GtkWidget* button, ShowDesktopData* sdd)
 			return;
 		}
 
-		dialog = mate_panel_message_dialog_new(NULL,
+		dialog = nexaris_panel_message_dialog_new(NULL,
 						GTK_MESSAGE_ERROR,
 						_("Your window manager does not support the show desktop button, or you are not running a window manager."));
-		mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog), _("_Close"), NULL,
+		nexaris_panel_dialog_add_button (Nexaris_PANEL_DIALOG (dialog), _("_Close"), NULL,
 					      GTK_RESPONSE_CLOSE);
 
 		g_object_add_weak_pointer(G_OBJECT(dialog), (gpointer) &dialog);

@@ -8,6 +8,6 @@ Encoding=UTF-8
 GtkTheme=YaruGreen
 MetacityTheme=YaruGreen
 IconTheme=menta
-CursorTheme=mate
+CursorTheme=nexaris
 CursorSize=24
 ButtonLayout=:minimize,maximize,close

@@ -20,11 +20,11 @@
 #ifndef __NA_TRAY_APPLET_H__
 #define __NA_TRAY_APPLET_H__
 
-#include <mate-panel-applet.h>
+#include <nexaris-panel-applet.h>
 
-#define NA_RESOURCE_PATH "/org/mate/panel/applet/na/"
+#define NA_RESOURCE_PATH "/org/nexaris/panel/applet/na/"
 
-#define NA_TRAY_SCHEMA                  "org.mate.panel.applet.notification-area"
+#define NA_TRAY_SCHEMA                  "org.nexaris.panel.applet.notification-area"
 #define KEY_MIN_ICON_SIZE               "min-icon-size"
 
 G_BEGIN_DECLS
@@ -42,7 +42,7 @@ typedef struct _NaTrayAppletPrivate NaTrayAppletPrivate;
 
 struct _NaTrayApplet
 {
-  MatePanelApplet parent_object;
+  NexarisPanelApplet parent_object;
 
   /*< private >*/
   NaTrayAppletPrivate *priv;
@@ -50,7 +50,7 @@ struct _NaTrayApplet
 
 struct _NaTrayAppletClass
 {
-  MatePanelAppletClass parent_class;
+  NexarisPanelAppletClass parent_class;
 };
 
 GType na_tray_applet_get_type (void) G_GNUC_CONST;

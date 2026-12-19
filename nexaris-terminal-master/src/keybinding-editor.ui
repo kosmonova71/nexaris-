@@ -4,9 +4,9 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <!-- interface-license-type gplv3 -->
-  <!-- interface-name mate-terminal -->
-  <!-- interface-description keybindings-editor of mate-terminal -->
-  <!-- interface-copyright MATE Developers -->
+  <!-- interface-name nexaris-terminal -->
+  <!-- interface-description keybindings-editor of nexaris-terminal -->
+  <!-- interface-copyright Nexaris Developers -->
   <!-- interface-authors Wolfgang Ulbrich -->
   <object class="GtkImage" id="image1">
     <property name="icon-name">window-close</property>

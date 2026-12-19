@@ -1,6 +1,6 @@
 @YELP_HELP_RULES@
 
-HELP_ID = mate-trashapplet
+HELP_ID = nexaris--trashapplet
 HELP_FILES = index.docbook legal.xml
 
 HELP_MEDIA = figures/trash-applet.png

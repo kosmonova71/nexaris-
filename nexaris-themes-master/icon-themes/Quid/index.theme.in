@@ -1,7 +1,7 @@
 [Icon Theme]
 Name=Quid
 Comment=Port of Crux icon theme
-Inherits=mate
+Inherits=nexaris
 Example=folder
 
 Directories=16x16/actions,16x16/places,16x16/status,22x22/actions,22x22/places,22x22/status,24x24/actions,24x24/places,24x24/status,32x32/actions,32x32/places,32x32/status,48x48/actions,48x48/places,48x48/status,64x64/actions,64x64/places,64x64/status,96x96/actions,96x96/places,96x96/status,128x128/actions,128x128/places,128x128/status,256x256/actions,256x256/places,256x256/status,scalable/places,scalable/actions,scalable/status

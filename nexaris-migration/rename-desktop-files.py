@@ -12,7 +12,7 @@ import sys
 import os
 
 def rename_desktop_file(filepath):
-    """Rename and update a .desktop file from MATE to Nexaris."""
+    """Rename and update a .desktop file from nexaris  to Nexaris."""
     try:
         with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
             content = f.read()
@@ -25,16 +25,16 @@ def rename_desktop_file(filepath):
     # Pattern 1: Update Name= and Comments to reflect nexaris
     # (we just rename the file, not translate names)
     
-    # Pattern 2: Update Exec= paths if they reference mate
-    content, count = re.subn(r'/usr/bin/mate-', '/usr/bin/nexaris-', content)
+    # Pattern 2: Update Exec= paths if they reference nexaris 
+    content, count = re.subn(r'/usr/bin/nexaris -', '/usr/bin/nexaris-', content)
     changes += count
     
-    # Pattern 3: Update Comment fields with org.mate
-    content, count = re.subn(r'org\.mate', 'org.nexaris', content)
+    # Pattern 3: Update Comment fields with org.nexaris 
+    content, count = re.subn(r'org\.nexaris ', 'org.nexaris', content)
     changes += count
     
-    # Pattern 4: Update Icon= if it references mate theme
-    content, count = re.subn(r'mate[_-][a-z]', 'nexaris', content)
+    # Pattern 4: Update Icon= if it references nexaris  theme
+    content, count = re.subn(r'nexaris [_-][a-z]', 'nexaris', content)
     changes += count
     
     if content != original_content:

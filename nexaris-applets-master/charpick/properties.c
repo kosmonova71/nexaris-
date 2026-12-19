@@ -216,7 +216,7 @@ add_palette (GtkButton     *buttonk,
                           G_CALLBACK (gtk_widget_destroyed),
                           &curr_data->add_edit_dialog);
 
-        gtk_widget_show_all (curr_data->add_edit_dialog);
+        gtk_widget_set_visible (curr_data->add_edit_dialog, TRUE);
     } else {
         gtk_window_set_screen (GTK_WINDOW (curr_data->add_edit_dialog),
                                gtk_widget_get_screen (GTK_WIDGET (curr_data->applet)));
@@ -252,7 +252,7 @@ edit_palette (GtkButton     *button,
                           G_CALLBACK (gtk_widget_destroyed),
                           &curr_data->add_edit_dialog);
 
-        gtk_widget_show_all (curr_data->add_edit_dialog);
+        gtk_widget_set_visible (curr_data->add_edit_dialog, TRUE);
     } else {
         gtk_window_set_screen (GTK_WINDOW (curr_data->add_edit_dialog),
                                gtk_widget_get_screen (GTK_WIDGET (curr_data->applet)));
@@ -439,7 +439,7 @@ default_chars_frame_create (charpick_data *curr_data)
     label = gtk_label_new_with_mnemonic (_("_Palettes:"));
     gtk_box_pack_start (GTK_BOX (vbox3), label, FALSE, FALSE, 0);
     gtk_label_set_xalign (GTK_LABEL (label), 0.0);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
     gtk_box_pack_start (GTK_BOX (vbox3), hbox, TRUE, TRUE, 0); 
@@ -503,7 +503,7 @@ phelp_cb (GtkDialog *dialog,
     GError *error = NULL;
 
     gtk_show_uri_on_window (GTK_WINDOW (dialog),
-                            "help:mate-char-palette/charpick-prefs",
+                            "help:nexaris-char-palette/charpick-prefs",
                             gtk_get_current_event_time (),
                             &error);
 
@@ -558,5 +558,5 @@ show_preferences_dialog (GtkAction     *action,
     g_signal_connect (curr_data->propwindow, "response",
                       G_CALLBACK (response_cb), curr_data);
 
-    gtk_widget_show_all (curr_data->propwindow);
+    gtk_widget_set_visible (curr_data->propwindow, TRUE);
 }

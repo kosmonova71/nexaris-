@@ -1,0 +1,77 @@
+/*
+ * Copyright (C) 2014 Michal Ratajsky <michal.ratajsky@gmail.com>
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the licence, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, see <http://www.gnu.org/licenses/>.
+ */
+
+#ifndef NexarisMIXER_DEVICE_SWITCH_H
+#define NexarisMIXER_DEVICE_SWITCH_H
+
+#include <glib.h>
+#include <glib-object.h>
+
+#include <libnexaris-mixer/nexarismixer-switch.h>
+#include <libnexaris-mixer/nexarismixer-types.h>
+
+G_BEGIN_DECLS
+
+#define Nexaris_MIXER_TYPE_DEVICE_SWITCH           \
+        (nexaris_mixer_device_switch_get_type ())
+#define Nexaris_MIXER_DEVICE_SWITCH(o)             \
+        (G_TYPE_CHECK_INSTANCE_CAST ((o), Nexaris_MIXER_TYPE_DEVICE_SWITCH, NexarisMixerDeviceSwitch))
+#define Nexaris_MIXER_IS_DEVICE_SWITCH(o)          \
+        (G_TYPE_CHECK_INSTANCE_TYPE ((o), Nexaris_MIXER_TYPE_DEVICE_SWITCH))
+#define Nexaris_MIXER_DEVICE_SWITCH_CLASS(k)      \
+        (G_TYPE_CHECK_CLASS_CAST ((k), Nexaris_MIXER_TYPE_DEVICE_SWITCH, NexarisMixerDeviceSwitchClass))
+#define Nexaris_MIXER_IS_DEVICE_SWITCH_CLASS(k)   \
+        (G_TYPE_CHECK_CLASS_TYPE ((k), Nexaris_MIXER_TYPE_DEVICE_SWITCH))
+#define Nexaris_MIXER_DEVICE_SWITCH_GET_CLASS(o)  \
+        (G_TYPE_INSTANCE_GET_CLASS ((o), Nexaris_MIXER_TYPE_DEVICE_SWITCH, NexarisMixerDeviceSwitchClass))
+
+typedef struct _NexarisMixerDeviceSwitchClass    NexarisMixerDeviceSwitchClass;
+typedef struct _NexarisMixerDeviceSwitchPrivate  NexarisMixerDeviceSwitchPrivate;
+
+/**
+ * NexarisMixerDeviceSwitch:
+ *
+ * The #NexarisMixerDeviceSwitch structure contains only private data and should only
+ * be accessed using the provided API.
+ */
+struct _NexarisMixerDeviceSwitch
+{
+    NexarisMixerSwitch object;
+
+    /*< private >*/
+    NexarisMixerDeviceSwitchPrivate *priv;
+};
+
+/**
+ * NexarisMixerDeviceSwitchClass:
+ * @parent_class: The parent class.
+ *
+ * The class structure for #NexarisMixerDeviceSwitch.
+ */
+struct _NexarisMixerDeviceSwitchClass
+{
+    NexarisMixerSwitchClass parent_class;
+};
+
+GType                     nexaris_mixer_device_switch_get_type   (void) G_GNUC_CONST;
+
+NexarisMixerDeviceSwitchRole nexaris_mixer_device_switch_get_role   (NexarisMixerDeviceSwitch *swtch);
+NexarisMixerDevice *         nexaris_mixer_device_switch_get_device (NexarisMixerDeviceSwitch *swtch);
+
+G_END_DECLS
+
+#endif /* NexarisMIXER_DEVICE_SWITCH_H */

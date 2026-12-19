@@ -7,6 +7,6 @@ Encoding=UTF-8
 [X-GNOME-Metatheme]
 GtkTheme=BlueMenta-dark
 MetacityTheme=BlueMenta-dark
-IconTheme=mate
-CursorTheme=mate-black
+IconTheme=nexaris
+CursorTheme=nexaris-black
 

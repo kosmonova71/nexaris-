@@ -1,4 +1,4 @@
-/* GTK4 compatibility helpers for mate-notification-daemon */
+/* GTK4 compatibility helpers for nexaris-notification-daemon */
 #include "config.h"
 #include "mnd-gtk4-compat.h"
 

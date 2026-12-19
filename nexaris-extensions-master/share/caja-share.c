@@ -391,7 +391,7 @@ show_confirm_missing_permissions_dialog (PropertyPage             *page,
 static char *
 get_key_file_path (void)
 {
-  return g_build_filename (g_get_home_dir (), ".mate2", "mate-file-manager-share-modified-permissions", NULL);
+  return g_build_filename (g_get_home_dir (), ".mate2", "nexaris-file-manager-share-modified-permissions", NULL);
 }
 
 static void
@@ -1120,7 +1120,7 @@ get_share_info_for_file_info (CajaFileInfo *file, ShareInfo **share_info, gboole
       if (!shares_get_share_info_for_share_name (share_name, share_info, NULL))
         {
           *share_info = NULL;
-          *is_shareable = TRUE; /* it *has* the prefix, anyway... we are just unsynchronized with what mate-vfs thinks */
+          *is_shareable = TRUE; /* it *has* the prefix, anyway... we are just unsynchronized with what nexaris-vfs thinks */
         }
       else
         {
@@ -1467,7 +1467,7 @@ caja_module_initialize (GTypeModule  *module)
 
   caja_share_register_type (module);
 #ifdef ENABLE_NLS
-  bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+  bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 #endif /* ENABLE_NLS */
 }

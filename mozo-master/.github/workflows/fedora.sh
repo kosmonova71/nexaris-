@@ -21,8 +21,8 @@ requires+=(
 	gcc
 	git
 	make
-	mate-common
-	mate-menus-devel
+	nexaris -common
+	nexaris -menus-devel
 	python3-gobject-devel
 	python3-devel
 	redhat-rpm-config

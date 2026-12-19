@@ -25,7 +25,7 @@ requires+=(
 	libSM-devel
 	libXtst-devel
 	make
-	mate-common
+	nexaris -common
 	mesa-libGLES-devel
 	pango-devel
 	redhat-rpm-config

@@ -1,0 +1,9 @@
+<schemalist gettext-domain="Nexaris-desktop">
+  <schema id="org.nexaris.applications-messenger" path="/org/nexaris/desktop/applications/messenger/">
+    <key name="exec" type="s">
+      <default>''</default>
+      <summary>Instant Messaging application</summary>
+      <description>Instant Messaging program to use when starting applications that require one.</description>
+    </key>
+  </schema>
+</schemalist>

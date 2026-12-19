@@ -234,26 +234,43 @@ tree_node_destroy (FMTreeModel *model, TreeNode *node)
 static void
 tree_node_parent (TreeNode *node, TreeNode *parent)
 {
-    TreeNode *first_child;
+    TreeNode *prev, *next;
 
     g_assert (parent != NULL);
     g_assert (node->parent == NULL);
     g_assert (node->prev == NULL);
     g_assert (node->next == NULL);
 
-    first_child = parent->first_child;
+    /* Keep children sorted by display name; the GtkTreeListModel
+     * adapter exposes the sibling chain in order. */
+    prev = NULL;
+    next = parent->first_child;
+    while (next != NULL &&
+            caja_file_compare_for_sort (node->file, next->file,
+                                        CAJA_FILE_SORT_BY_DISPLAY_NAME,
+                                        FALSE, FALSE) >= 0)
+    {
+        prev = next;
+        next = next->next;
+    }
 
     node->parent = parent;
     node->root = parent->root;
-    node->next = first_child;
+    node->prev = prev;
+    node->next = next;
 
-    if (first_child != NULL)
+    if (prev != NULL)
     {
-        g_assert (first_child->prev == NULL);
-        first_child->prev = node;
+        prev->next = node;
     }
-
-    parent->first_child = node;
+    else
+    {
+        parent->first_child = node;
+    }
+    if (next != NULL)
+    {
+        next->prev = node;
+    }
 }
 
 /* GTK4 has no gdk_display_get_monitor()/primary_monitor(); use the
@@ -1901,14 +1918,10 @@ fm_tree_model_set_show_only_directories (FMTreeModel *model,
 }
 
 CajaFile *
-fm_tree_model_iter_get_file (FMTreeModel *model, GtkTreeIter *iter)
+fm_tree_model_iter_get_file (FMTreeModel *model, TreeNode *node)
 {
-    TreeNode *node;
-
     g_return_val_if_fail (FM_IS_TREE_MODEL (model), NULL);
-    g_return_val_if_fail (iter_is_valid (FM_TREE_MODEL (model), iter), NULL);
 
-    node = iter->user_data;
     return node == NULL ? NULL : caja_file_ref (node->file);
 }
 
@@ -2041,6 +2054,545 @@ fm_tree_model_set_highlight_for_files (FMTreeModel *model,
         g_list_foreach (model->details->highlighted_files,
                         (GFunc) do_update_node, model);
     }
+}
+
+/* GTK4 support functions */
+
+gboolean
+fm_tree_model_file_get_row (GtkTreeListModel *tree_list_model,
+                            GtkTreeListRow **row,
+                            CajaFile *file)
+{
+    guint n_items;
+    guint i;
+
+    g_assert (GTK_IS_TREE_LIST_MODEL (tree_list_model));
+    g_assert (CAJA_IS_FILE (file));
+
+    n_items = g_list_model_get_n_items (G_LIST_MODEL (tree_list_model));
+
+    for (i = 0; i < n_items; i++)
+    {
+        GtkTreeListRow *current_row = gtk_tree_list_model_get_row (tree_list_model, i);
+        FMTreeNodeItem *item;
+        TreeNode *node;
+
+        if (current_row == NULL)
+        {
+            continue;
+        }
+
+        item = gtk_tree_list_row_get_item (current_row);
+        node = item != NULL ? fm_tree_node_item_get_node (item) : NULL;
+        if (item != NULL)
+        {
+            g_object_unref (item);
+        }
+
+        if (node != NULL && node->file == file)
+        {
+            *row = current_row;
+            return TRUE;
+        }
+
+        g_object_unref (current_row);
+    }
+
+    return FALSE;
+}
+
+GIcon *
+fm_tree_model_get_icon_for_file (FMTreeModel *model,
+                                 CajaFile *file)
+{
+    TreeNode *node = NULL;
+    TreeNode *root_node;
+
+    for (root_node = model->details->root_node; root_node != NULL; root_node = root_node->next)
+    {
+        node = get_node_from_file (root_node->root, file);
+        if (node != NULL)
+        {
+            break;
+        }
+    }
+
+    if (node == NULL)
+    {
+        return NULL;
+    }
+
+    if (node->parent == NULL)
+    {
+        return g_object_ref (node->icon);
+    }
+
+    return g_object_ref (caja_file_get_gicon (node->file, 0));
+}
+
+const char *
+fm_tree_model_get_display_name (FMTreeModel *model,
+                                CajaFile *file)
+{
+    TreeNode *node = NULL;
+    TreeNode *root_node;
+
+    for (root_node = model->details->root_node; root_node != NULL; root_node = root_node->next)
+    {
+        node = get_node_from_file (root_node->root, file);
+        if (node != NULL)
+        {
+            break;
+        }
+    }
+
+    if (node == NULL)
+    {
+        return NULL;
+    }
+
+    return tree_node_get_display_name (node);
+}
+
+/* GTK4: GListModel adapters for GtkTreeListModel.
+ *
+ * GtkTreeListModel requires its root model and every model returned by
+ * the create callback to be a GListModel whose items are GObjects.
+ * FMTreeNodeItem wraps a TreeNode iter; FMTreeChildrenModel exposes the
+ * children of one node (or the root node list) and translates the
+ * GtkTreeModel row signals into GListModel items-changed emissions.
+ */
+
+typedef struct _FMTreeNodeItem FMTreeNodeItem;
+typedef struct _FMTreeNodeItemClass FMTreeNodeItemClass;
+
+struct _FMTreeNodeItemClass
+{
+    GObjectClass parent_class;
+};
+
+struct _FMTreeNodeItem
+{
+    GObject parent;
+    FMTreeModel *model;
+    GtkTreeIter iter;
+    gboolean have_iter;
+};
+
+G_DEFINE_TYPE (FMTreeNodeItem, fm_tree_node_item, G_TYPE_OBJECT)
+
+#define FM_TYPE_TREE_NODE_ITEM (fm_tree_node_item_get_type ())
+#define FM_IS_TREE_NODE_ITEM(obj) \
+    (G_TYPE_CHECK_INSTANCE_TYPE ((obj), FM_TYPE_TREE_NODE_ITEM))
+
+typedef struct _FMTreeChildrenModel FMTreeChildrenModel;
+typedef struct _FMTreeChildrenModelClass FMTreeChildrenModelClass;
+
+struct _FMTreeChildrenModelClass
+{
+    GObjectClass parent_class;
+};
+
+struct _FMTreeChildrenModel
+{
+    GObject parent;
+    FMTreeModel *model;
+    TreeNode *parent_node;      /* NULL for the list of root nodes */
+    GtkTreeIter parent_iter;    /* ref'd iter for parent_node */
+    gboolean have_parent_iter;
+    gulong row_inserted_id;
+    gulong row_deleted_id;
+    gulong row_changed_id;
+};
+
+static void fm_tree_children_model_list_model_init (GListModelInterface *iface);
+
+G_DEFINE_TYPE_WITH_CODE (FMTreeChildrenModel, fm_tree_children_model, G_TYPE_OBJECT,
+                         G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL,
+                                                fm_tree_children_model_list_model_init))
+
+#define FM_TYPE_TREE_CHILDREN_MODEL (fm_tree_children_model_get_type ())
+
+static gboolean
+fm_tree_children_model_has_dummy (FMTreeChildrenModel *self)
+{
+    return self->parent_node != NULL &&
+           tree_node_has_dummy_child (self->parent_node);
+}
+
+static guint
+fm_tree_children_model_count_real_children (FMTreeChildrenModel *self)
+{
+    TreeNode *node;
+    guint n;
+
+    n = 0;
+    if (self->parent_node == NULL)
+    {
+        for (node = self->model->details->root_node; node != NULL; node = node->next)
+        {
+            n++;
+        }
+    }
+    else
+    {
+        for (node = self->parent_node->first_child; node != NULL; node = node->next)
+        {
+            n++;
+        }
+    }
+    return n;
+}
+
+static TreeNode *
+fm_tree_children_model_nth_child (FMTreeChildrenModel *self, guint position)
+{
+    TreeNode *node;
+
+    if (self->parent_node == NULL)
+    {
+        for (node = self->model->details->root_node;
+                node != NULL && position > 0;
+                node = node->next, position--);
+        return node;
+    }
+
+    for (node = self->parent_node->first_child;
+            node != NULL && position > 0;
+            node = node->next, position--);
+    return node;
+}
+
+static guint
+fm_tree_children_model_index_of_node (FMTreeChildrenModel *self, TreeNode *node)
+{
+    guint i;
+
+    if (self->parent_node == NULL)
+    {
+        i = 0;
+        for (TreeNode *root = self->model->details->root_node;
+                root != NULL && root != node;
+                root = root->next, i++);
+        return i;
+    }
+
+    /* tree_node_get_child_index() accounts for the leading dummy row */
+    return tree_node_get_child_index (self->parent_node, node);
+}
+
+static void
+fm_tree_children_model_row_inserted (GtkTreeModel *model,
+                                     GtkTreePath  *path,
+                                     GtkTreeIter  *iter,
+                                     gpointer      user_data)
+{
+    FMTreeChildrenModel *self = user_data;
+    TreeNode *node, *parent;
+    guint position;
+
+    node = iter->user_data;
+    parent = node != NULL ? node->parent : iter->user_data2;
+    if (parent != self->parent_node)
+    {
+        return;
+    }
+
+    if (node == NULL)
+    {
+        position = 0;
+    }
+    else
+    {
+        position = fm_tree_children_model_index_of_node (self, node);
+    }
+    g_list_model_items_changed (G_LIST_MODEL (self), position, 0, 1);
+}
+
+static void
+fm_tree_children_model_row_deleted (GtkTreeModel *model,
+                                    GtkTreePath  *path,
+                                    GtkTreeIter  *iter,
+                                    gpointer      user_data)
+{
+    FMTreeChildrenModel *self = user_data;
+    TreeNode *node, *parent;
+    guint position;
+
+    node = iter->user_data;
+    parent = node != NULL ? node->parent : iter->user_data2;
+    if (parent != self->parent_node)
+    {
+        return;
+    }
+
+    if (node == NULL)
+    {
+        position = 0;
+    }
+    else
+    {
+        position = fm_tree_children_model_index_of_node (self, node);
+    }
+    g_list_model_items_changed (G_LIST_MODEL (self), position, 1, 0);
+}
+
+static void
+fm_tree_children_model_row_changed (GtkTreeModel *model,
+                                    GtkTreePath  *path,
+                                    GtkTreeIter  *iter,
+                                    gpointer      user_data)
+{
+    FMTreeChildrenModel *self = user_data;
+    TreeNode *node, *parent;
+    guint n_items;
+
+    node = iter->user_data;
+    parent = node != NULL ? node->parent : iter->user_data2;
+    if (parent != self->parent_node)
+    {
+        return;
+    }
+
+    if (node == NULL)
+    {
+        n_items = 1;
+    }
+    else
+    {
+        /* A contents change may affect the sort position; refresh the
+         * whole child range so ordering stays consistent. */
+        n_items = fm_tree_children_model_count_real_children (self)
+                  + (fm_tree_children_model_has_dummy (self) ? 1 : 0);
+    }
+    g_list_model_items_changed (G_LIST_MODEL (self), 0, n_items, n_items);
+}
+
+static void
+fm_tree_children_model_dispose (GObject *object)
+{
+    FMTreeChildrenModel *self = (FMTreeChildrenModel *) object;
+
+    if (self->row_inserted_id != 0)
+    {
+        g_signal_handler_disconnect (self->model, self->row_inserted_id);
+        self->row_inserted_id = 0;
+    }
+    if (self->row_deleted_id != 0)
+    {
+        g_signal_handler_disconnect (self->model, self->row_deleted_id);
+        self->row_deleted_id = 0;
+    }
+    if (self->row_changed_id != 0)
+    {
+        g_signal_handler_disconnect (self->model, self->row_changed_id);
+        self->row_changed_id = 0;
+    }
+
+    if (self->have_parent_iter)
+    {
+        gtk_tree_model_unref_node (GTK_TREE_MODEL (self->model), &self->parent_iter);
+        self->have_parent_iter = FALSE;
+    }
+
+    g_clear_object (&self->model);
+
+    G_OBJECT_CLASS (fm_tree_children_model_parent_class)->dispose (object);
+}
+
+static void
+fm_tree_children_model_init (FMTreeChildrenModel *self)
+{
+}
+
+static void
+fm_tree_children_model_class_init (FMTreeChildrenModelClass *class)
+{
+    G_OBJECT_CLASS (class)->dispose = fm_tree_children_model_dispose;
+}
+
+static GListModel *
+fm_tree_children_model_new_for_parent (FMTreeModel *model, TreeNode *parent_node)
+{
+    FMTreeChildrenModel *self;
+
+    self = g_object_new (FM_TYPE_TREE_CHILDREN_MODEL, NULL);
+    self->model = g_object_ref (model);
+    self->parent_node = parent_node;
+
+    if (parent_node != NULL)
+    {
+        make_iter_for_node (parent_node, &self->parent_iter, model->details->stamp);
+        gtk_tree_model_ref_node (GTK_TREE_MODEL (model), &self->parent_iter);
+        self->have_parent_iter = TRUE;
+    }
+
+    self->row_inserted_id = g_signal_connect
+                            (model, "row-inserted",
+                             G_CALLBACK (fm_tree_children_model_row_inserted), self);
+    self->row_deleted_id = g_signal_connect
+                           (model, "row-deleted",
+                            G_CALLBACK (fm_tree_children_model_row_deleted), self);
+    self->row_changed_id = g_signal_connect
+                           (model, "row-changed",
+                            G_CALLBACK (fm_tree_children_model_row_changed), self);
+
+    return G_LIST_MODEL (self);
+}
+
+static GType
+fm_tree_children_model_get_item_type (GListModel *list)
+{
+    return FM_TYPE_TREE_NODE_ITEM;
+}
+
+static guint
+fm_tree_children_model_get_n_items (GListModel *list)
+{
+    FMTreeChildrenModel *self = (FMTreeChildrenModel *) list;
+    guint n;
+
+    n = fm_tree_children_model_count_real_children (self);
+    if (fm_tree_children_model_has_dummy (self))
+    {
+        n++;
+    }
+    return n;
+}
+
+static gpointer
+fm_tree_children_model_get_item (GListModel *list, guint position)
+{
+    FMTreeChildrenModel *self = (FMTreeChildrenModel *) list;
+    FMTreeNodeItem *item;
+    TreeNode *node;
+    gboolean dummy;
+
+    dummy = fm_tree_children_model_has_dummy (self);
+    if (dummy)
+    {
+        if (position == 0)
+        {
+            item = g_object_new (FM_TYPE_TREE_NODE_ITEM, NULL);
+            item->model = g_object_ref (self->model);
+            make_iter_for_dummy_row (self->parent_node, &item->iter,
+                                     self->model->details->stamp);
+            item->have_iter = TRUE;
+            gtk_tree_model_ref_node (GTK_TREE_MODEL (self->model), &item->iter);
+            return item;
+        }
+        position--;
+    }
+
+    node = fm_tree_children_model_nth_child (self, position);
+    if (node == NULL)
+    {
+        return NULL;
+    }
+
+    item = g_object_new (FM_TYPE_TREE_NODE_ITEM, NULL);
+    item->model = g_object_ref (self->model);
+    make_iter_for_node (node, &item->iter, self->model->details->stamp);
+    item->have_iter = TRUE;
+    gtk_tree_model_ref_node (GTK_TREE_MODEL (self->model), &item->iter);
+    return item;
+}
+
+static void
+fm_tree_children_model_list_model_init (GListModelInterface *iface)
+{
+    iface->get_item_type = fm_tree_children_model_get_item_type;
+    iface->get_n_items = fm_tree_children_model_get_n_items;
+    iface->get_item = fm_tree_children_model_get_item;
+}
+
+static void
+fm_tree_node_item_finalize (GObject *object)
+{
+    FMTreeNodeItem *item = (FMTreeNodeItem *) object;
+
+    if (item->have_iter)
+    {
+        gtk_tree_model_unref_node (GTK_TREE_MODEL (item->model), &item->iter);
+        item->have_iter = FALSE;
+    }
+    g_clear_object (&item->model);
+
+    G_OBJECT_CLASS (fm_tree_node_item_parent_class)->finalize (object);
+}
+
+static void
+fm_tree_node_item_init (FMTreeNodeItem *item)
+{
+    memset (&item->iter, 0, sizeof (item->iter));
+}
+
+static void
+fm_tree_node_item_class_init (FMTreeNodeItemClass *class)
+{
+    G_OBJECT_CLASS (class)->finalize = fm_tree_node_item_finalize;
+}
+
+TreeNode *
+fm_tree_node_item_get_node (FMTreeNodeItem *item)
+{
+    g_return_val_if_fail (FM_IS_TREE_NODE_ITEM (item), NULL);
+
+    if (!item->have_iter)
+    {
+        return NULL;
+    }
+    return item->iter.user_data;
+}
+
+const char *
+fm_tree_node_item_get_label (FMTreeNodeItem *item)
+{
+    TreeNode *node;
+
+    g_return_val_if_fail (FM_IS_TREE_NODE_ITEM (item), NULL);
+
+    node = fm_tree_node_item_get_node (item);
+    if (node == NULL)
+    {
+        TreeNode *parent = item->iter.user_data2;
+        return parent->done_loading ? _("(Empty)") : _("Loading...");
+    }
+    return tree_node_get_display_name (node);
+}
+
+static GListModel *
+fm_tree_children_model_create_func (gpointer item, gpointer user_data)
+{
+    FMTreeNodeItem *node_item = item;
+    TreeNode *node;
+
+    node = fm_tree_node_item_get_node (node_item);
+    if (node == NULL)
+    {
+        return NULL;
+    }
+    if (node->directory == NULL && node->parent != NULL)
+    {
+        return NULL;
+    }
+    return fm_tree_children_model_new_for_parent (FM_TREE_MODEL (user_data), node);
+}
+
+GtkTreeListModel *
+fm_tree_model_create_tree_list_model (FMTreeModel *model)
+{
+    GListModel *root_model;
+
+    g_return_val_if_fail (FM_IS_TREE_MODEL (model), NULL);
+
+    root_model = fm_tree_children_model_new_for_parent (model, NULL);
+    return gtk_tree_list_model_new (root_model,
+                                    FALSE,
+                                    FALSE,
+                                    fm_tree_children_model_create_func,
+                                    model,
+                                    NULL);
 }
 
 static void

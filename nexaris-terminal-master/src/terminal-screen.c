@@ -1,14 +1,14 @@
 /*
  * Copyright © 2001 Havoc Pennington
  * Copyright © 2007, 2008, 2010 Christian Persch
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
- * Mate-terminal is free software; you can redistribute it and/or modify
+ * Nexaris-terminal is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 3 of the License, or
  * (at your option) any later version.
  *
- * Mate-terminal is distributed in the hope that it will be useful,
+ * Nexaris-terminal is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -29,8 +29,6 @@
 #include <gdk/gdkkeysyms.h>
 
 #include <gdk/gdk.h>
-#include <gdk-pixbuf/gdk-pixbuf.h>
-#include <cairo.h>
 
 #include "terminal-accels.h"
 #include "terminal-app.h"
@@ -152,7 +150,7 @@ static const char *terminal_screen_extra_drop_types[] = {
 	[EXTRA_DROP_MOZ_URL]            = "text/x-moz-url",
 	[EXTRA_DROP_NETSCAPE_URL]       = "_NETSCAPE_URL",
 	[EXTRA_DROP_BGIMAGE]            = "property/bgimage",
-	[EXTRA_DROP_RESET_BG]           = "x-special/mate-reset-background",
+	[EXTRA_DROP_RESET_BG]           = "x-special/nexaris-reset-background",
 	[EXTRA_DROP_GNOME_COPIED_FILES] = "x-special/gnome-copied-files",
 };
 
@@ -311,7 +309,7 @@ terminal_screen_realize (GtkWidget *widget)
     terminal_screen_set_font (screen);
 }
 
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
 static void
 size_allocate (GtkWidget *widget,
                GtkAllocation *allocation)
@@ -392,7 +390,7 @@ terminal_screen_init (TerminalScreen *screen)
 
 	priv->bg_texture = NULL;
 
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
 	_TERMINAL_DEBUG_IF (TERMINAL_DEBUG_GEOMETRY)
 	{
 		g_signal_connect_after (screen, "size-allocate", G_CALLBACK (size_allocate), NULL);
@@ -1414,7 +1412,7 @@ get_child_environment (TerminalScreen *screen,
 
 	g_hash_table_remove (env_table, "COLUMNS");
 	g_hash_table_remove (env_table, "LINES");
-	g_hash_table_remove (env_table, "MATE_DESKTOP_ICON");
+	g_hash_table_remove (env_table, "Nexaris_DESKTOP_ICON");
 
 	g_hash_table_replace (env_table, g_strdup ("TERM"), g_strdup ("xterm-256color")); /* FIXME configurable later? */
 
@@ -2055,9 +2053,10 @@ terminal_screen_drop_cb (GtkDropTarget *drop_target,
 		if (len == 8)
 		{
 			/* application/x-color: 16-bit RGB triplet */
-			const guint16 *c = (const guint16 *) data;
+			guint16 c[3];
 			GdkRGBA color;
 
+			memcpy (c, data, sizeof (c));
 			color.red   = (double) c[0] / 65535.;
 			color.green = (double) c[1] / 65535.;
 			color.blue  = (double) c[2] / 65535.;
@@ -2101,6 +2100,7 @@ terminal_screen_extra_drop_finish (TerminalScreenDropRead *read)
 {
 	gdk_drop_finish (read->drop, GDK_ACTION_COPY);
 	g_object_unref (read->drop);
+	g_object_unref (read->screen);
 	g_free (read);
 }
 
@@ -2201,12 +2201,13 @@ terminal_screen_extra_drop_read_cb (GObject      *source_object,
 		/* 16-bit RGB triplet; KDE's color chooser drops
 		 * application/x-color with format 8, so only the length
 		 * is checked, like the GTK3 code did. */
-		const guint16 *c = (const guint16 *) data;
+		guint16 c[3];
 		GdkRGBA color;
 
 		if (len != 8)
 			break;
 
+		memcpy (c, data, sizeof (c));
 		color.red   = (double) c[0] / 65535.;
 		color.green = (double) c[1] / 65535.;
 		color.blue  = (double) c[2] / 65535.;
@@ -2235,7 +2236,10 @@ terminal_screen_extra_drop_read_cb (GObject      *source_object,
 
 			text = g_strndup ((const char *) data, len);
 			newline = strchr (text, '\n');
-			if (newline && !strchr (text, ':'))
+			/* Strip the operation line only if it isn't itself a URI:
+			 * the ':' check must look at the first line alone, since
+			 * the URI lines always contain ':'. */
+			if (newline && memchr (text, ':', newline - text) == NULL)
 				memmove (text, newline + 1, strlen (newline));
 		}
 		else
@@ -2298,7 +2302,7 @@ terminal_screen_extra_drop_cb (GtkDropTargetAsync *drop_target,
 
 	formats = gdk_drop_get_formats (drop);
 	read = g_new0 (TerminalScreenDropRead, 1);
-	read->screen = screen;
+	read->screen = g_object_ref (screen);
 	read->drop = g_object_ref (drop);
 	read->target = -1;
 
@@ -2311,11 +2315,11 @@ terminal_screen_extra_drop_cb (GtkDropTargetAsync *drop_target,
 			break;
 		}
 	}
-	gdk_content_formats_unref (formats);
 
 	if (read->target < 0)
 	{
 		gdk_drop_finish (drop, GDK_ACTION_COPY);
+		g_object_unref (read->screen);
 		g_free (read);
 		return TRUE;
 	}

@@ -25,8 +25,8 @@
 
 #include <string.h>
 
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
@@ -39,7 +39,7 @@
 # include "libstatus-notifier-watcher/gf-status-notifier-watcher.h"
 #endif
 
-#define NOTIFICATION_AREA_ICON "mate-panel-notification-area"
+#define NOTIFICATION_AREA_ICON "nexaris-panel-notification-area"
 
 typedef struct
 {
@@ -67,8 +67,8 @@ struct _NaTrayAppletPrivate
 G_DEFINE_TYPE_WITH_PRIVATE (NaTrayApplet, na_tray_applet, PANEL_TYPE_APPLET)
 
 static void (*parent_class_realize) (GtkWidget *widget);
-static void (*parent_class_change_background)(MatePanelApplet* panel_applet, MatePanelAppletBackgroundType type, GdkRGBA* color, cairo_pattern_t* pattern);
-static void (*parent_class_change_orient)(MatePanelApplet       *panel_applet, MatePanelAppletOrient  orient);
+static void (*parent_class_change_background)(NexarisPanelApplet* panel_applet, NexarisPanelAppletBackgroundType type, GdkRGBA* color, cairo_pattern_t* pattern);
+static void (*parent_class_change_orient)(NexarisPanelApplet       *panel_applet, NexarisPanelAppletOrient  orient);
 
 #ifdef PROVIDE_WATCHER_SERVICE
 /* Quite dirty way of providing the org.kde.StatusNotifierWatcher service
@@ -80,7 +80,7 @@ static GfStatusNotifierWatcher *
 sn_watcher_service_ref (void)
 {
   GSettings *settings;
-  settings = g_settings_new ("org.mate.panel");
+  settings = g_settings_new ("org.nexaris.panel");
 
   if (g_settings_get_boolean (settings, "enable-sni-support") == TRUE)
     {
@@ -100,15 +100,15 @@ sn_watcher_service_ref (void)
 #endif
 
 static GtkOrientation
-get_gtk_orientation_from_applet_orient (MatePanelAppletOrient orient)
+get_gtk_orientation_from_applet_orient (NexarisPanelAppletOrient orient)
 {
   switch (orient)
     {
-    case MATE_PANEL_APPLET_ORIENT_LEFT:
-    case MATE_PANEL_APPLET_ORIENT_RIGHT:
+    case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+    case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
       return GTK_ORIENTATION_VERTICAL;
-    case MATE_PANEL_APPLET_ORIENT_UP:
-    case MATE_PANEL_APPLET_ORIENT_DOWN:
+    case Nexaris_PANEL_APPLET_ORIENT_UP:
+    case Nexaris_PANEL_APPLET_ORIENT_DOWN:
     default:
       return GTK_ORIENTATION_HORIZONTAL;
     }
@@ -135,7 +135,7 @@ gsettings_changed_min_icon_size (GSettings    *settings,
 static void
 setup_gsettings (NaTrayApplet *applet)
 {
-  applet->priv->settings = mate_panel_applet_settings_new (MATE_PANEL_APPLET (applet), NA_TRAY_SCHEMA);
+  applet->priv->settings = nexaris_panel_applet_settings_new (Nexaris_PANEL_APPLET (applet), NA_TRAY_SCHEMA);
   g_signal_connect_object (G_OBJECT(applet->priv->settings), "changed::" KEY_MIN_ICON_SIZE, G_CALLBACK (gsettings_changed_min_icon_size), applet, 0);
 }
 
@@ -214,7 +214,7 @@ help_cb (GSimpleAction *action,
 {
 	GError* error = NULL;
 	char* uri;
-	#define NA_HELP_DOC "mate-user-guide"
+	#define NA_HELP_DOC "nexaris-user-guide"
 
 	uri = g_strdup_printf("help:%s/%s", NA_HELP_DOC, "panels-notification-area");
 	g_app_info_launch_default_for_uri (uri, NULL, &error);
@@ -298,7 +298,7 @@ static void about_cb(GSimpleAction *action,
 		"copyright", _("Copyright \xc2\xa9 2002 Red Hat, Inc.\n"
 		               "Copyright \xc2\xa9 2003-2006 Vincent Untz\n"
 		               "Copyright \xc2\xa9 2011 Perberos\n"
-		               "Copyright \xc2\xa9 2012-2021 MATE developers"),
+		               "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
 		"documenters", documenters,
 		"logo-icon-name", NOTIFICATION_AREA_ICON,
 		"translator-credits", _("translator-credits"),
@@ -344,7 +344,7 @@ na_tray_applet_realize (GtkWidget *widget)
   g_menu_append (menu, _("_Help"), "na.help");
   g_menu_append (menu, _("_About"), "na.about");
 
-  mate_panel_applet_setup_menu (MATE_PANEL_APPLET (applet), G_MENU_MODEL (menu));
+  nexaris_panel_applet_setup_menu (Nexaris_PANEL_APPLET (applet), G_MENU_MODEL (menu));
   g_object_unref (menu);
 
   setup_gsettings (applet);
@@ -371,7 +371,7 @@ na_tray_applet_dispose (GObject *object)
 }
 
 static void
-na_tray_applet_change_background(MatePanelApplet* panel_applet, MatePanelAppletBackgroundType type, GdkRGBA* color, cairo_pattern_t* pattern)
+na_tray_applet_change_background(NexarisPanelApplet* panel_applet, NexarisPanelAppletBackgroundType type, GdkRGBA* color, cairo_pattern_t* pattern)
 {
   NaTrayApplet *applet = NA_TRAY_APPLET (panel_applet);
 
@@ -384,8 +384,8 @@ na_tray_applet_change_background(MatePanelApplet* panel_applet, MatePanelAppletB
 }
 
 static void
-na_tray_applet_change_orient (MatePanelApplet       *panel_applet,
-                              MatePanelAppletOrient  orient)
+na_tray_applet_change_orient (NexarisPanelApplet       *panel_applet,
+                              NexarisPanelAppletOrient  orient)
 {
   NaTrayApplet *applet = NA_TRAY_APPLET (panel_applet);
 
@@ -422,7 +422,7 @@ na_tray_applet_class_init (NaTrayAppletClass *class)
 {
   GObjectClass     *object_class = G_OBJECT_CLASS (class);
   GtkWidgetClass   *widget_class = GTK_WIDGET_CLASS (class);
-  MatePanelAppletClass *applet_class = MATE_PANEL_APPLET_CLASS (class);
+  NexarisPanelAppletClass *applet_class = Nexaris_PANEL_APPLET_CLASS (class);
 
   object_class->dispose = na_tray_applet_dispose;
 
@@ -443,7 +443,7 @@ na_tray_applet_class_init (NaTrayAppletClass *class)
 static void
 na_tray_applet_init (NaTrayApplet *applet)
 {
-  MatePanelAppletOrient orient;
+  NexarisPanelAppletOrient orient;
 
   applet->priv = na_tray_applet_get_instance_private (applet);
 
@@ -451,7 +451,7 @@ na_tray_applet_init (NaTrayApplet *applet)
   applet->priv->sn_watcher = sn_watcher_service_ref ();
 #endif
 
-  orient = mate_panel_applet_get_orient (MATE_PANEL_APPLET (applet));
+  orient = nexaris_panel_applet_get_orient (Nexaris_PANEL_APPLET (applet));
   applet->priv->grid = na_grid_new (get_gtk_orientation_from_applet_orient (orient));
 
   /* GTK4: gtk_box_append() does not set expand; match the old
@@ -465,12 +465,12 @@ na_tray_applet_init (NaTrayApplet *applet)
                                   GTK_ACCESSIBLE_PROPERTY_LABEL,
                                   _("Panel Notification Area"), -1);
 
-  mate_panel_applet_set_flags (MATE_PANEL_APPLET (applet),
-                          MATE_PANEL_APPLET_HAS_HANDLE|MATE_PANEL_APPLET_EXPAND_MINOR);
+  nexaris_panel_applet_set_flags (Nexaris_PANEL_APPLET (applet),
+                          Nexaris_PANEL_APPLET_HAS_HANDLE|Nexaris_PANEL_APPLET_EXPAND_MINOR);
 }
 
 static gboolean
-applet_factory (MatePanelApplet *applet,
+applet_factory (NexarisPanelApplet *applet,
                 const gchar *iid,
                 gpointer     user_data)
 {
@@ -488,13 +488,13 @@ applet_factory (MatePanelApplet *applet,
 }
 
 #ifdef NOTIFICATION_AREA_INPROCESS
-	MATE_PANEL_APPLET_IN_PROCESS_FACTORY ("NotificationAreaAppletFactory",
+	Nexaris_PANEL_APPLET_IN_PROCESS_FACTORY ("NotificationAreaAppletFactory",
 				 NA_TYPE_TRAY_APPLET,
 				 "NotificationArea",
 				 applet_factory,
 				 NULL)
 #else
-	MATE_PANEL_APPLET_OUT_PROCESS_FACTORY ("NotificationAreaAppletFactory",
+	Nexaris_PANEL_APPLET_OUT_PROCESS_FACTORY ("NotificationAreaAppletFactory",
 				  NA_TYPE_TRAY_APPLET,
 				  "NotificationArea",
 				  applet_factory,

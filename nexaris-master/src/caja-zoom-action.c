@@ -65,7 +65,7 @@ zoom_changed_callback (CajaWindow *window,
     if (supports_zooming)
     {
         gtk_widget_set_sensitive (zoom_control, can_zoom);
-        gtk_widget_show (zoom_control);
+        gtk_widget_set_visible (zoom_control, TRUE);
         if (can_zoom)
         {
             caja_zoom_control_set_zoom_level (CAJA_ZOOM_CONTROL (zoom_control),
@@ -74,7 +74,7 @@ zoom_changed_callback (CajaWindow *window,
     }
     else
     {
-        gtk_widget_hide (zoom_control);
+        gtk_widget_set_visible (zoom_control, FALSE);
     }
 }
 
@@ -91,7 +91,7 @@ connect_proxy (GtkAction *action,
 
         zoom_control = caja_zoom_control_new ();
         gtk_container_add (GTK_CONTAINER (item),  zoom_control);
-        gtk_widget_show (zoom_control);
+        gtk_widget_set_visible (zoom_control, TRUE);
 
         g_signal_connect_object (zoom_control, "zoom_in",
                                  G_CALLBACK (caja_window_zoom_in),

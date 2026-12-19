@@ -1,5 +1,5 @@
 #!/bin/sh
-# startmatewayland -- Start the compositor for a MATE Wayland session.
+# startNexariswayland -- Start the compositor for a Nexaris Wayland session.
 #
 # The compositor is the session leader: the display manager launches this
 # command through the wayland-sessions desktop file and keeps the greeter
@@ -7,21 +7,21 @@
 # compositor exits - whether through logout, a crash or a hotkey - the
 # display manager sees the session end and brings the login screen back.
 #
-# MATE's session manager is not started here.  The compositor configuration
-# ([autostart] section in wayfire.ini) runs "mate-session; killall wayfire":
+# Nexaris's session manager is not started here.  The compositor configuration
+# ([autostart] section in wayfire.ini) runs "nexaris-session; killall wayfire":
 # the session runs as a child of the compositor and, when it ends - whether
 # by clean logout, a crash or anything else - tears the compositor down with
 # it.  This makes wisdom-of-the-session the *only* needed compositor
 # liveness signal - no polling or watchdog code in the session manager.
 #
-# Copyright (C) 2026 MATE Developers
+# Copyright (C) 2026 Nexaris Developers
 
 export XDG_SESSION_TYPE=wayland
-[ -n "$XDG_CURRENT_DESKTOP" ] || export XDG_CURRENT_DESKTOP=MATE
+[ -n "$XDG_CURRENT_DESKTOP" ] || export XDG_CURRENT_DESKTOP=Nexaris
 
 # Make sure we have a runtime directory for the Wayland socket.
 if [ -z "$XDG_RUNTIME_DIR" ] || [ ! -d "$XDG_RUNTIME_DIR" ]; then
-    runtime_dir="/tmp/${USER:-mate}-runtime"
+    runtime_dir="/tmp/${USER:-Nexaris}-runtime"
     mkdir -p "$runtime_dir" 2>/dev/null && chmod 700 "$runtime_dir"
     export XDG_RUNTIME_DIR="$runtime_dir"
 fi
@@ -66,11 +66,11 @@ if [ -z "$XKB_DEFAULT_LAYOUT" ] && [ -r /etc/vconsole.conf ]; then
     fi
 fi
 
-# Resolve the compositor to run.  $MATE_COMPOSITOR overrides the GSettings
+# Resolve the compositor to run.  $Nexaris_COMPOSITOR overrides the GSettings
 # choice, which in turn falls back to the configure-time default.
-compositor=${MATE_COMPOSITOR:-}
+compositor=${Nexaris_COMPOSITOR:-}
 if [ -z "$compositor" ]; then
-    compositor=$(gsettings get org.mate.session compositor 2>/dev/null | tr -d "'")
+    compositor=$(gsettings get org.nexaris.session compositor 2>/dev/null | tr -d "'")
 fi
 [ -n "$compositor" ] || compositor=@DEFAULT_COMPOSITOR@
 
@@ -86,36 +86,67 @@ case "$compositor" in
         config_template=wayfire.ini
         needs_config_arg=1
         ;;
+    labwc)
+        config_subdir=labwc
+        config_template=labwc.config
+        needs_config_arg=1
+        ;;
     *)
-        echo "startmatewayland: unsupported compositor '$compositor'" >&2
+        echo "startNexariswayland: unsupported compositor '$compositor'" >&2
         ;;
 esac
 
 config_arg=""
 if [ "$needs_config_arg" = 1 ]; then
     if [ -n "$XDG_CONFIG_HOME" ]; then
-        config_dir=$XDG_CONFIG_HOME/mate
+        config_dir=$XDG_CONFIG_HOME/Nexaris
     else
-        config_dir=$HOME/.config/mate
+        config_dir=$HOME/.config/Nexaris
     fi
     config_path=$config_dir/$config_subdir/$config_template
+
+    # Resolve the system template relative to this script first
+    # ($prefix/../share/<pkg>), so a staged or relocated install works;
+    # fall back to the configure-time pkgdatadir for a plain prefix
+    # install. A baked-in absolute pkgdatadir from some other build
+    # tree (e.g. a test-tree staging dir) must never be trusted alone:
+    # if it does not exist, wayfire would start with its default
+    # configuration and no session/panel would ever be autostarted.
+    script_path=$0
+    case "$script_path" in
+        */*) ;;
+        *) script_path=$(command -v -- "$script_path" 2>/dev/null || printf '%s' "$script_path") ;;
+    esac
+    case "$script_path" in
+        /*) ;;
+        *) script_path=$(pwd)/$script_path ;;
+    esac
+    script_dir=$(dirname -- "$script_path")
+
+    template_path=""
+    for candidate in \
+        "$script_dir/../share/nexaris-session-manager/$config_template" \
+        "@pkgdatadir@/$config_template"; do
+        if [ -f "$candidate" ]; then
+            template_path=$candidate
+            break
+        fi
+    done
 
     # Create a private copy of the default configuration on the first login
     # so the user can customize it afterwards; fall back to the system
     # template read-only when a copy cannot be made.
-    if [ ! -f "$config_path" ]; then
+    if [ ! -f "$config_path" ] && [ -n "$template_path" ]; then
         mkdir -p "$config_dir/$config_subdir" 2>/dev/null
-        if [ -f @pkgdatadir@/$config_template ]; then
-            cp @pkgdatadir@/$config_template "$config_path" 2>/dev/null || true
-        fi
+        cp "$template_path" "$config_path" 2>/dev/null || true
     fi
 
     if [ -f "$config_path" ]; then
         config_arg="-c $config_path"
-    elif [ -f @pkgdatadir@/$config_template ]; then
-        config_arg="-c @pkgdatadir@/$config_template"
+    elif [ -n "$template_path" ]; then
+        config_arg="-c $template_path"
     else
-        echo "startmatewayland: no configuration found for $compositor" >&2
+        echo "startNexariswayland: no configuration found for $compositor" >&2
     fi
 fi
 

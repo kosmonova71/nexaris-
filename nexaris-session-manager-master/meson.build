@@ -1,5 +1,5 @@
 project(
-    'mate-session-manager',
+    'nexaris-session-manager',
     'c',
     version: '1.29.0',
     license: 'GPL2',
@@ -35,7 +35,7 @@ gio_unix_dep = dependency('gio-unix-2.0', required: true)
 dconf_dep = dependency('dconf', version: '>= 0.13.4', required: false)
 libsystemd_dep = dependency('libsystemd', required: enable_systemd)
 libstartup_dep = dependency('libstartup-notification-1.0', version: '>= 0.5', required: enable_startup_notification)
-mate_desktop_dep = dependency('mate-desktop-2.0', required: true)
+nexaris_desktop_dep = dependency('nexaris-desktop-2.0', required: true)
 dbus_glib_dep = dependency('dbus-glib-1', version: '>= 0.76', required: true)
 
 x11_dep = dependency('x11', required: false)
@@ -181,47 +181,47 @@ if get_option('enable-deprecation-flags')
 endif
 
 # Shared dependency set for all subdirectories
-mate_session_deps = [
+nexaris_session_deps = [
     glib_dep,
     gio_dep,
     gio_unix_dep,
     gtk_dep,
     dbus_glib_dep,
-    mate_desktop_dep,
+    nexaris_desktop_dep,
     sm_dep,
     ice_dep,
 ]
 if have_x11
-    mate_session_deps += [x11_dep, xext_dep, xau_dep]
+    nexaris_session_deps += [x11_dep, xext_dep, xau_dep]
 endif
 if build_xtest
-    mate_session_deps += [xtst_dep]
+    nexaris_session_deps += [xtst_dep]
 endif
 if build_xrender
-    mate_session_deps += [xrender_dep]
+    nexaris_session_deps += [xrender_dep]
 endif
 if build_xtrans
-    mate_session_deps += [xtrans_dep]
+    nexaris_session_deps += [xtrans_dep]
 endif
 if have_wayland
-    mate_session_deps += [wayland_dep]
+    nexaris_session_deps += [wayland_dep]
 endif
 if canberra_dep.found()
-    mate_session_deps += [canberra_dep]
+    nexaris_session_deps += [canberra_dep]
 endif
 if libsystemd_dep.found()
-    mate_session_deps += [libsystemd_dep]
+    nexaris_session_deps += [libsystemd_dep]
 endif
 
 # Source directories
 srcdir = meson.current_source_dir()
 
 # libegg desktop-file helper (only eggdesktopfile is used)
-libegg_inc = include_directories('mate-submodules/libegg')
+libegg_inc = include_directories('nexaris-submodules/libegg')
 libegg = static_library(
     'libegg',
-    'mate-submodules/libegg/eggdesktopfile.c',
-    'mate-submodules/libegg/eggdesktopfile.h',
+    'nexaris-submodules/libegg/eggdesktopfile.c',
+    'nexaris-submodules/libegg/eggdesktopfile.h',
     dependencies: [glib_dep, gio_dep, gtk_dep] + (have_x11 ? [x11_dep] : []),
     include_directories: libegg_inc,
 )
@@ -232,11 +232,12 @@ libegg_dep = declare_dependency(
 
 # subdirs
 subdir('data')
-subdir('mate-session')
-# mate-session-properties (capplet) was GTK3-only and has been removed.
+subdir('nexaris-session')
+# nexaris-session-properties (capplet) was GTK3-only and has been removed.
 subdir('tools')
 subdir('po')
 subdir('wayfire')
+subdir('labwc')
 subdir('doc')
 
 # Install script

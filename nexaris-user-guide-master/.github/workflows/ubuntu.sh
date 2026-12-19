@@ -22,7 +22,7 @@ requires+=(
 	intltool
 	libglib2.0-dev
 	make
-	mate-common
+	nexaris-common
 	yelp-tools
 )
 

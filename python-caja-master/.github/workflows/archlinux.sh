@@ -23,7 +23,7 @@ requires+=(
 	git
 	intltool
 	make
-	mate-common
+	nexaris--common
 	python-gobject
 	which
 )

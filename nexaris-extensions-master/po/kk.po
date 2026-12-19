@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja-extensions package.
 # Stefano Karapetsas <stefano@karapetsas.com>, 2023
 # Baurzhan Muftakhidinov <baurthefirst@gmail.com>, 2023, 2026.
@@ -9,11 +9,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: caja-extensions 1.27.0\n"
-"Report-Msgid-Bugs-To: https://github.com/mate-desktop/caja-extensions\n"
+"Report-Msgid-Bugs-To: https://github.com/nexaris-desktop/caja-extensions\n"
 "POT-Creation-Date: 2023-08-31 19:45+0200\n"
 "PO-Revision-Date: 2026-08-26 18:18+0000\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
-"Language-Team: Kazakh <https://translate.fedoraproject.org/projects/mate-"
+"Language-Team: Kazakh <https://translate.fedoraproject.org/projects/nexaris-"
 "desktop/applications/caja-extensions/kk/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -143,12 +143,12 @@ msgid ""
 "Copyright (C) 2005 Bastien Nocera\n"
 "Copyright (C) 2005-2019 Totem Media Player developers\n"
 "Copyright (C) 2019-2021 Nautilus developers\n"
-"Copyright (C) 2021 MATE developers"
+"Copyright (C) 2021 Nexaris developers"
 msgstr ""
 "Copyright (C) 2005 Bastien Nocera\n"
 "Copyright (C) 2005-2019 Totem Media Player developers\n"
 "Copyright (C) 2019-2021 Nautilus developers\n"
-"Copyright (C) 2021 MATE developers"
+"Copyright (C) 2021 Nexaris developers"
 
 #: audio-video-properties/totem-properties-main.c:118
 #: audio-video-properties/totem-properties-view.c:275
@@ -255,11 +255,11 @@ msgstr "Привилегияларды рұқсат ету кеңейтуі"
 msgid ""
 "Copyright (C) 2002-2005 Gustavo Noronha Silva\n"
 "Copyright (C) 2013-2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 msgstr ""
 "Copyright (C) 2002-2005 Gustavo Noronha Silva\n"
 "Copyright (C) 2013-2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 
 #: image-converter/caja-image-converter.c:121
 msgid "_Resize Images..."
@@ -428,11 +428,11 @@ msgstr "Суреттерді бұру және өлшемін өзгерту"
 msgid ""
 "Copyright (C) 2004-2005 Jürg Billeter\n"
 "Copyright (C) 2013-2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 msgstr ""
 "Copyright (C) 2004-2005 Jürg Billeter\n"
 "Copyright (C) 2013-2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 
 #: open-terminal/caja-open-terminal.c:459
 #: open-terminal/caja-open-terminal.c:472
@@ -484,19 +484,19 @@ msgstr "Бумалардан терминалды ашу"
 msgid ""
 "Copyright (C) 2004-2005 Free Software Foundation, Inc.\n"
 "Copyright (C) 2013-2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 msgstr ""
 "Copyright (C) 2004-2005 Free Software Foundation, Inc.\n"
 "Copyright (C) 2013-2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 
-#: open-terminal/org.mate.caja-open-terminal.gschema.xml.in:5
+#: open-terminal/org.nexaris.caja-open-terminal.gschema.xml.in:5
 msgid ""
 "Whether opening a terminal on the desktop opens a terminal in the home "
 "directory"
 msgstr "Жұмыс үстелінде терминалды ашу әрекеті үй бумасында терминалды аша ма"
 
-#: open-terminal/org.mate.caja-open-terminal.gschema.xml.in:6
+#: open-terminal/org.nexaris.caja-open-terminal.gschema.xml.in:6
 msgid ""
 "If set to true, then opening a terminal on the desktop will open a terminal "
 "in the home directory. Otherwise, it will be opened in the desktop "
@@ -552,17 +552,17 @@ msgstr "Эл. пошта клиенттерін және Pidgin-ді бірік�
 msgid ""
 "Copyright (C) 2004 Roberto Majadas\n"
 "Copyright (C) 2013-2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 msgstr ""
 "Copyright (C) 2004 Roberto Majadas\n"
 "Copyright (C) 2013-2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 
-#: sendto/org.mate.Caja.Sendto.gschema.xml.in:6
+#: sendto/org.nexaris.Caja.Sendto.gschema.xml.in:6
 msgid "Last plugin used to send"
 msgstr "Жіберу үшін соңғы пайдаланылған плагин"
 
-#: sendto/org.mate.Caja.Sendto.gschema.xml.in:7
+#: sendto/org.nexaris.Caja.Sendto.gschema.xml.in:7
 msgid ""
 "Used to store which plugin was used the last time files were sent using "
 "caja-sendto."
@@ -570,11 +570,11 @@ msgstr ""
 "caja-sendto арқылы файлдарды соңғы рет жібергенде қандай плагин "
 "пайдаланылғанын сақтау үшін қолданылады."
 
-#: sendto/org.mate.Caja.Sendto.gschema.xml.in:14
+#: sendto/org.nexaris.Caja.Sendto.gschema.xml.in:14
 msgid "Last type of archive used"
 msgstr "Соңғы пайдаланылған архив түрі"
 
-#: sendto/org.mate.Caja.Sendto.gschema.xml.in:15
+#: sendto/org.nexaris.Caja.Sendto.gschema.xml.in:15
 msgid ""
 "Used to store which type of archive was used the last time (0: zip, 1: "
 "tar.gz, 2: tar.bz2)."
@@ -678,11 +678,11 @@ msgstr "Бумамен жылдам бөліуді мүмкін етеді"
 msgid ""
 "Copyright (C) 2005 Ethium, Inc.\n"
 "Copyright (C) 2013-2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 msgstr ""
 "Copyright (C) 2005 Ethium, Inc.\n"
 "Copyright (C) 2013-2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 
 #: share/caja-share.c:121
 #, c-format
@@ -867,10 +867,10 @@ msgstr "Түсқағазды жылдам орнатуды мүмкін етед
 #: wallpaper/libcaja-wallpaper.caja-extension.desktop.in.in:8
 msgid ""
 "Copyright (C) 2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 msgstr ""
 "Copyright (C) 2014 Stefano Karapetsas\n"
-"Copyright (C) 2015-2021 MATE developers"
+"Copyright (C) 2015-2021 Nexaris developers"
 
 #: xattr-tags/caja-xattr-tags-extension.c:205
 msgid "Tags"
@@ -891,7 +891,7 @@ msgstr "Кеңейтілген атрибуттарда сақталған те�
 #: xattr-tags/libcaja-xattr-tags.caja-extension.desktop.in.in:8
 msgid ""
 "Copyright (C) 2016 Felipe Barriga Richards\n"
-"Copyright (C) 2017-2021 MATE developers"
+"Copyright (C) 2017-2021 Nexaris developers"
 msgstr ""
 "Copyright (C) 2016 Felipe Barriga Richards\n"
-"Copyright (C) 2017-2021 MATE developers"
+"Copyright (C) 2017-2021 Nexaris developers"

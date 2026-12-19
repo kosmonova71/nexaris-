@@ -12,13 +12,13 @@ PKG_NAME="python-caja"
     exit 1
 }
 
-which mate-autogen || {
-    echo "You need to install mate-common from the MATE Git"
+which nexaris-autogen || {
+    echo "You need to install nexaris-common from the nexaris- Git"
     exit 1
 }
 
 REQUIRED_AUTOMAKE_VERSION=1.9
 USE_COMMON_DOC_BUILD=yes
 
-. mate-autogen
+. nexaris-autogen
 

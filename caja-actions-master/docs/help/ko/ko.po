@@ -921,8 +921,8 @@ msgstr "GNOME 문서화 프로젝트"
 
 #. (itstool) path: publisher/publishername
 #: C/articleinfo.xml:40
-msgid "MATE Documentation Project"
-msgstr "MATE 문서화 프로젝트"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris 문서화 프로젝트"
 
 #. (itstool) path: author/firstname
 #: C/articleinfo.xml:45
@@ -4259,7 +4259,7 @@ msgstr ""
 #. (itstool) path: para/productname
 #. (itstool) path: phrase/productname
 #: C/cact-starting.xml:413 C/cact-starting.xml:417 C/cact-starting.xml:678
-msgid "MateDialog"
+msgid "NexarisDialog"
 msgstr ""
 
 #. (itstool) path: formalpara/para
@@ -4952,7 +4952,7 @@ msgid ""
 "written by Frederic Ruaudel (<email>grumz@grumz.net</email>) and Rodrigo "
 "Moya (<email>rodrigo@gnome-db.org</email>). It has been thoroughly improved "
 "by Pierre Wieser (<email>pwieser@trychlos.org</email>) and Wolfgang Ulbrich "
-"(<email>mate@raveit.de</email>). It is currently maintained by MATE "
+"(<email>mate@raveit.de</email>). It is currently maintained by Nexaris "
 "developers."
 msgstr ""
 
@@ -4974,7 +4974,7 @@ msgid ""
 "To report a bug or make a suggestion regarding <productname>Caja-"
 "Actions</productname>, the <application>Caja-Actions Configuration "
 "Tool</application> or this manual, follow the directions in the <ulink "
-"url=\"help:nexaris-user-guide#feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide#feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>, or you may prefer, at your convenience, directly open a bug or"
 " a request for enhancement in <ulink url=\"https://github.com/nexaris-"
 "desktop/caja-actions/issues\" type=\"http\">Bugzilla website</ulink>."
@@ -4999,24 +4999,24 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:17
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"본 설명서는 GFDL에 따라 배포된 MATE 설명서 컬렉션의 일부입니다. 본 설명서를 컬렉션과 별도로 배포하려는 경우에는 라이센스 조항 "
+"본 설명서는 GFDL에 따라 배포된 Nexaris 설명서 컬렉션의 일부입니다. 본 설명서를 컬렉션과 별도로 배포하려는 경우에는 라이센스 조항 "
 "6에 따라 라이센스 사본을 설명서에 추가하면 됩니다."
 
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:24
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
-"기업의 제품과 서비스를 식별하기 위해 사용된 많은 이름은 상표로 간주됩니다. MATE 문서에 사용된 이름과 MATE 문서화 프로젝트의 "
+"기업의 제품과 서비스를 식별하기 위해 사용된 많은 이름은 상표로 간주됩니다. Nexaris 문서에 사용된 이름과 Nexaris 문서화 프로젝트의 "
 "구성원은 해당 상표로, 모두 대문자로 표시되거나 첫 글자가 대문자로 표시되어 있습니다."
 
 #. (itstool) path: listitem/para

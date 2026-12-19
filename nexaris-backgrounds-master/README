@@ -1,22 +1,22 @@
-[![Translation status](https://translate.fedoraproject.org/widget/mate-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/mate-desktop/)
+[![Translation status](https://translate.fedoraproject.org/widget/nexaris-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/nexaris-desktop/)
 
-mate-backgrounds
+nexaris-backgrounds
 =================
 
-Background images and data for MATE. The MATE backgrounds are a fork of
+Background images and data for nexaris. The nexaris backgrounds are a fork of
 GNOME backgrounds.
 
 * What is it ?
 
-  This module contains a set of backgrounds packaged with the MATE desktop.
+  This module contains a set of backgrounds packaged with the nexaris desktop.
 
 * Home Page
 
-  http://www.mate-desktop.org/
+  http://www.nexaris-desktop.org/
 
 * Repository
 
-  https://github.com/mate-desktop/mate-backgrounds/
+  https://github.com/nexaris-desktop/nexaris-backgrounds/
 
 * Licensing
 
@@ -27,7 +27,7 @@ GNOME backgrounds.
 * Dependencies
 
   In order to build this program from the source code you need a working
-  MATE environment, with the development tools installed properly.
+  nexaris environment, with the development tools installed properly.
 
 * Install
 

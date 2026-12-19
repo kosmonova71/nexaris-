@@ -6,7 +6,7 @@ AM_CPPFLAGS =\
 	$(WARN_CFLAGS) \
 	-DVERSION="\"$(VERSION)\"" \
 	-DCAJA_DATADIR=\""$(datadir)/caja"\" \
-	-DMATELOCALEDIR=\""$(prefix)/${DATADIRNAME}/locale"\" \
+	-DNEXARISLOCALEDIR=\""$(prefix)/${DATADIRNAME}/locale"\" \
 	-DPIXBUFDIR=\""$(datadir)/pixmaps"\" \
 	$(NULL)
 

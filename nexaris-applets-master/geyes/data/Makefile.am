@@ -1,17 +1,17 @@
 NULL =
 
-applet_in_files = org.mate.applets.GeyesApplet.mate-panel-applet.desktop.in
-service_in_files = org.mate.panel.applet.GeyesAppletFactory.service.in
-gschema_in_files = org.mate.panel.applet.geyes.gschema.xml.in
+applet_in_files = org.nexaris-.applets.GeyesApplet.nexaris--panel-applet.desktop.in
+service_in_files = org.nexaris-.panel.applet.GeyesAppletFactory.service.in
+gschema_in_files = org.nexaris-.panel.applet.geyes.gschema.xml.in
 
 if ENABLE_IN_PROCESS
-APPLET_LOCATION = $(pkglibdir)/libmate-geyes-applet.so
+APPLET_LOCATION = $(pkglibdir)/libnexaris--geyes-applet.so
 else !ENABLE_IN_PROCESS
-APPLET_LOCATION = $(libexecdir)/mate-geyes-applet
+APPLET_LOCATION = $(libexecdir)/nexaris--geyes-applet
 endif !ENABLE_IN_PROCESS
 
-appletdir       = $(datadir)/mate-panel/applets
-applet_DATA     = $(applet_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletdir       = $(datadir)/nexaris--panel/applets
+applet_DATA     = $(applet_in_files:.nexaris--panel-applet.desktop.in=.nexaris--panel-applet)
 
 $(applet_in_files): $(applet_in_files).in Makefile
 	$(AM_V_GEN)sed \

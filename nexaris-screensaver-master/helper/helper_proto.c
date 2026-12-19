@@ -1,4 +1,4 @@
-/* Part of mate-screensaver.
+/* Part of nexaris-screensaver.
  *
  * Copyright (c) 2019-2021 Paul Wolneykien <manowar@altlinux.org>
  *
@@ -20,7 +20,7 @@
 
 /* Provides functions for two-way communication between the screensaver
  * and the helper program. The idea of helper program is to be able to
- * run mate-screensaver-dialog without any setuid bits.
+ * run nexaris-screensaver-dialog without any setuid bits.
  */
 
 #include "config.h"

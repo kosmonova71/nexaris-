@@ -1,0 +1,12 @@
+[submodule "nexaris-master/nexaris-submodules"]
+	path = nexaris-master/nexaris-submodules
+	url = https://github.com/nexaris-desktop/nexaris-submodules.git
+[submodule "nexaris-panel-master/nexaris-panel/nexaris-submodules"]
+	path = nexaris-panel-master/nexaris-panel/nexaris-submodules
+	url = https://github.com/nexaris-desktop/nexaris-submodules.git
+[submodule "nexaris-session-manager-master/nexaris-submodules"]
+	path = nexaris-session-manager-master/nexaris-submodules
+	url = https://github.com/nexaris-desktop/nexaris-submodules.git
+[submodule "nexaris-terminal-master/subprojects/nexaris-submodules"]
+	path = nexaris-terminal-master/subprojects/nexaris-submodules
+	url = https://github.com/nexaris-desktop/nexaris-submodules.git

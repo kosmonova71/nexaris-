@@ -4,18 +4,18 @@
 
    Copyright (C) 2000 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PEELICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -40,7 +40,7 @@ eel_gtk_widget_get_bounds (GtkWidget *gtk_widget)
     GtkAllocation allocation;
     g_return_val_if_fail (GTK_IS_WIDGET (gtk_widget), eel_irect_empty);
 
-    gtk_widget_get_allocation (gtk_widget, &allocation);
+    allocation.width = gtk_widget_get_width (gtk_widget); allocation.height = gtk_widget_get_height (gtk_widget); allocation.x = 0; allocation.y = 0;
     return eel_irect_assign (allocation.x,
                              allocation.y,
                              (int) allocation.width,
@@ -62,7 +62,7 @@ eel_gtk_widget_get_dimensions (GtkWidget *gtk_widget)
 
     g_return_val_if_fail (GTK_IS_WIDGET (gtk_widget), eel_dimensions_empty);
 
-    gtk_widget_get_allocation (gtk_widget, &allocation);
+    allocation.width = gtk_widget_get_width (gtk_widget); allocation.height = gtk_widget_get_height (gtk_widget); allocation.x = 0; allocation.y = 0;
     dimensions.width = (int) allocation.width;
     dimensions.height = (int) allocation.height;
 

@@ -9,8 +9,8 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2026-07-10 09:18+0000\n"
 "Last-Translator: \"Марко Костић (Marko Kostić)\" <marko.m.kostic@gmail.com>\n"
-"Language-Team: Serbian <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets-battstat/sr/>\n"
+"Language-Team: Serbian <https://translate.fedoraproject.org/projects/nexaris--"
+"desktop/applications/nexaris--applets-battstat/sr/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -42,7 +42,7 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
+msgid "<year>2015-2021</year> <holder>nexaris- Documentation Project</holder>"
 msgstr ""
 "<year>2015-2021</year> <holder>Пројекат Мејтове документације</holder>"
 
@@ -74,7 +74,7 @@ msgstr "<year>1999</year> <year>2000</year> <holder>Јорген Персон</h
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:62 C/index.docbook:133
-msgid "MATE Documentation Project"
+msgid "nexaris- Documentation Project"
 msgstr "Пројекат Мејтове документације"
 
 #. (itstool) path: publisher/publishername
@@ -86,7 +86,7 @@ msgstr "Пројекат Гномове документације"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:71
-msgid "<firstname>MATE Documentation Team</firstname> <surname/>"
+msgid "<firstname>nexaris- Documentation Team</firstname> <surname/>"
 msgstr "<firstname>Тим Мејтове документације</firstname> <surname/>"
 
 #. (itstool) path: authorgroup/author
@@ -140,7 +140,7 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:132
-msgid "MATE Documentation Team"
+msgid "nexaris- Documentation Team"
 msgstr "Тим Мејтове документације"
 
 #. (itstool) path: revhistory/revision
@@ -236,11 +236,11 @@ msgstr "Примедбе"
 #: C/index.docbook:186
 msgid ""
 "To report a bug or make a suggestion regarding the Battery Charge Monitor "
-"applet or this manual, follow the directions in the <ulink url=\"help:mate-"
-"user-guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"applet or this manual, follow the directions in the <ulink url=\"help:nexaris--"
+"user-guide/feedback\" type=\"help\">nexaris- Feedback Page</ulink>."
 msgstr ""
 "Да бисте пријавили грешку или дали предлог у вези програмчета Праћења стања "
-"батерије или овог упутства, пратите смернице на <ulink url=\"help:mate-user-"
+"батерије или овог упутства, пратите смернице на <ulink url=\"help:nexaris--user-"
 "guide/feedback\" type=\"help\">Мејтовој страници за примедбе</ulink>."
 
 #. (itstool) path: article/indexterm
@@ -294,7 +294,7 @@ msgid ""
 "The <application>Battery Charge Monitor</application> shows the status of "
 "any batteries in your laptop computer. The monitor can tell you the capacity"
 " remaining both visually and as a percentage, as well as offer you an "
-"estimate of the time remaining based off the current usage rate."
+"estinexaris- of the time remaining based off the current usage rate."
 msgstr ""
 "„<application>Праћења стања батерије</application>“ приказује стање батерије"
 " на вашем преносном рачунару. Пратилац вам може приказати преостали "
@@ -406,10 +406,10 @@ msgstr "<xref linkend=\"battstat-troubleshooting\"/>;"
 #. (itstool) path: listitem/para
 #: C/index.docbook:294
 msgid ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE mailing "
+"<ulink url=\"http://ml.nexaris--desktop.org/listinfo/\">nexaris- mailing "
 "lists</ulink>"
 msgstr ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">Мејтова дописна "
+"<ulink url=\"http://ml.nexaris--desktop.org/listinfo/\">Мејтова дописна "
 "листа</ulink>"
 
 #. (itstool) path: sect1/title
@@ -525,7 +525,7 @@ msgstr ""
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:361
-msgid "The compact view is the default view for the monitor as of MATE 2.12."
+msgid "The compact view is the default view for the monitor as of nexaris- 2.12."
 msgstr "Сажети приказ је основни приказ за пратиоца у Мејту 2.12."
 
 #. (itstool) path: varlistentry/term
@@ -566,7 +566,7 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/index.docbook:368
 msgid ""
-"The expanded view is old look from previous versions of MATE. It has the "
+"The expanded view is old look from previous versions of nexaris-. It has the "
 "larger graphic for the battery as well as a separate graphic to indicate "
 "what state the battery is in. <_:figure-1/>"
 msgstr ""
@@ -662,13 +662,13 @@ msgid ""
 "The following information may be useful for troubleshooting what is wrong "
 "with your battery monitor. It is by no means exhaustive. If you find a bug "
 "with the Battery Charge Monitor (that is not caused by bad information being"
-" reported by ACPI), please <ulink url=\"http://bugzilla.mate.org/\">report "
+" reported by ACPI), please <ulink url=\"http://bugzilla.nexaris-.org/\">report "
 "it</ulink>."
 msgstr ""
 "Следеће информације могу бити корисне за решавање проблема у вези вашег "
 "пратиоца батерије. Ако нађете грешку у програмчету „Праћење стања батерије“ "
 "(која није изазвана погрешном информацијом о којој извештава ACPI), будите "
-"љубазни и <ulink url=\"http://bugzilla.mate.org/\">пријавите је</ulink>."
+"љубазни и <ulink url=\"http://bugzilla.nexaris-.org/\">пријавите је</ulink>."
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:452
@@ -844,13 +844,13 @@ msgid ""
 "Select <guimenuitem>Configuration Editor</guimenuitem> from the "
 "<guimenu>Applications</guimenu> menu, under <guisubmenu>System "
 "Tools</guisubmenu>. Search for the key value "
-"<prompt>OAFIID:MATE_BattstatApplet</prompt> which should be located in the "
+"<prompt>OAFIID:nexaris-_BattstatApplet</prompt> which should be located in the "
 "path <filename>/apps/panel/applets</filename>."
 msgstr ""
 "Изаберите „<guimenuitem>Уређивач подешавања</guimenuitem>“ из изборника "
 "„<guimenu>Applications</guimenu>“, подизборник „<guisubmenu>Системске "
 "алатке</guisubmenu>“. Потражите вредност кључа "
-"„<prompt>OAFIID:MATE_BattstatApplet</prompt>“ који треба да се налази на "
+"„<prompt>OAFIID:nexaris-_BattstatApplet</prompt>“ који треба да се налази на "
 "путањи „<filename>/apps/panel/applets</filename>“."
 
 #. (itstool) path: sect2/para
@@ -896,7 +896,7 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
@@ -910,8 +910,8 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""

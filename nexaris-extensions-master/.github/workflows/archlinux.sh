@@ -28,7 +28,7 @@ requires+=(
 	gst-plugins-base
 	imagemagick
 	make
-	mate-common
+	nexaris-common
 	python
 	samba
 	which

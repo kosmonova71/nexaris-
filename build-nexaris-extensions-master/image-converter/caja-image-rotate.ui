@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <object class="GtkAdjustment" id="angle_adjustment">
+    <property name="lower">1</property>
+    <property name="upper">360</property>
+    <property name="value">90</property>
+    <property name="step-increment">1</property>
+    <property name="page-increment">10</property>
+  </object>
+  <object class="GtkStringList" id="angle_options">
+    <items>
+      <item translatable="yes">90° clockwise</item>
+      <item translatable="yes">90° counter-clockwise</item>
+      <item translatable="yes">180°</item>
+    </items>
+  </object>
+  <object class="GtkWindow" id="rotate_dialog">
+    <property name="title" translatable="yes">Rotate Images</property>
+    <property name="modal">True</property>
+    <property name="default-width">420</property>
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">12</property>
+        <property name="margin-start">12</property>
+        <property name="margin-end">12</property>
+        <property name="margin-top">12</property>
+        <property name="margin-bottom">12</property>
+        <child>
+          <object class="GtkFrame">
+            <property name="label" translatable="yes">Image Rotation</property>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">8</property>
+                <property name="margin-start">12</property>
+                <property name="margin-end">12</property>
+                <property name="margin-top">8</property>
+                <property name="margin-bottom">8</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="spacing">8</property>
+                    <child>
+                      <object class="GtkCheckButton" id="default_angle_radiobutton">
+                        <property name="label" translatable="yes">Select an angle:</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkDropDown" id="angle_dropdown">
+                        <property name="model">angle_options</property>
+                        <property name="selected">0</property>
+                        <property name="hexpand">True</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="spacing">8</property>
+                    <child>
+                      <object class="GtkCheckButton" id="custom_angle_radiobutton">
+                        <property name="label" translatable="yes">Custom angle:</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="angle_spinbutton">
+                        <property name="adjustment">angle_adjustment</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">degrees clockwise</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkFrame">
+            <property name="label" translatable="yes">Filename</property>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">8</property>
+                <property name="margin-start">12</property>
+                <property name="margin-end">12</property>
+                <property name="margin-top">8</property>
+                <property name="margin-bottom">8</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="spacing">8</property>
+                    <child>
+                      <object class="GtkCheckButton" id="append_radiobutton">
+                        <property name="label" translatable="yes">Append</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkEntry" id="name_entry">
+                        <property name="text">.rotated</property>
+                        <property name="hexpand">True</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">to file title</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkCheckButton" id="inplace_radiobutton">
+                    <property name="label" translatable="yes">Rotate in place</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="error_label">
+            <property name="xalign">0</property>
+            <property name="wrap">True</property>
+            <property name="visible">False</property>
+            <style>
+              <class name="error"/>
+            </style>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="spacing">6</property>
+            <property name="halign">end</property>
+            <child>
+              <object class="GtkButton" id="cancel_button">
+                <property name="label" translatable="yes">_Cancel</property>
+                <property name="use-underline">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="start_button">
+                <property name="label" translatable="yes">_Rotate</property>
+                <property name="use-underline">True</property>
+                <property name="receives-default">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

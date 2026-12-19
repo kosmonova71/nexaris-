@@ -27,7 +27,7 @@
 #
 # Amitakhya Phukan <amitakhya.phukan@gmail.com>, 2006.
 # Amitakhya Phukan <aphukan@redhat.com>, 2007, 2008.
-# Amitakhya Phukan <amitakhya@svn.mate.org>, 2007, 2008.
+# Amitakhya Phukan <amitakhya@svn.nexaris-.org>, 2007, 2008.
 
 
 
@@ -46,7 +46,7 @@
 # Mozo Belarusian translation
 # Copyright (C) 2007 Free Software Foundation
 # This file is distributed under the same license as the mozo package.
-# Ihar Hrachyshka <iharh@mate.org>, 2007.
+# Ihar Hrachyshka <iharh@nexaris-.org>, 2007.
 #
 
 
@@ -152,11 +152,11 @@
 # translation of cs.po to Czech
 # Czech translation of PACKAGE.
 # Copyright (C) 2006 THE PACKAGE'S COPYRIGHT HOLDER
-# Copyright (C) 2006 Lukas Novotny <lukasnov@cvs.mate.org>
+# Copyright (C) 2006 Lukas Novotny <lukasnov@cvs.nexaris-.org>
 # This file is distributed under the same license as the PACKAGE package.
 #
 #
-# Lukas Novotny <lukasnov@cvs.mate.org>, 2006.
+# Lukas Novotny <lukasnov@cvs.nexaris-.org>, 2006.
 # Jakub Friedl <jfriedl@suse.cz>, 2007.
 
 
@@ -191,8 +191,8 @@
 # This file is distributed under the same license as the mozo package.
 #
 # Beni Goll <Beni.Goll@web.de>, 2006.
-# Hendrik Brandt <heb@mate-de.org>, 2006.
-# Hendrik Richter <hendrikr@mate.org>, 2007.
+# Hendrik Brandt <heb@nexaris--de.org>, 2006.
+# Hendrik Richter <hendrikr@nexaris-.org>, 2007.
 #
 
 
@@ -222,7 +222,7 @@
 # Shavian translation..
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# Thomas Thurman <tthurman@mate.org>, 2009.
+# Thomas Thurman <tthurman@nexaris-.org>, 2009.
 #
 
 
@@ -232,7 +232,7 @@
 # Canadian English translation for mozo
 # Copyright (C) 2007 A Bunch Of Hungry Hungry Hippos
 # This file is distributed under the same licence as the mozo package.
-# Adam Weinberger <adamw@mate.org>, 2007.
+# Adam Weinberger <adamw@nexaris-.org>, 2007.
 #
 #
 
@@ -266,9 +266,9 @@
 # This file is distributed under the same license as the Mozo package.
 # Copyright (C) 2006 The Free Software Foundation.
 #
-# Francisco Javier F. Serrador <serrador@cvs.mate.org>, 2006.
+# Francisco Javier F. Serrador <serrador@cvs.nexaris-.org>, 2006.
 # Jorge González <jorge.gonzalez.gonzalez@hispalinux.es>, 2007.
-# Jorge González <jorgegonz@svn.mate.org>, 200, 2009.
+# Jorge González <jorgegonz@svn.nexaris-.org>, 200, 2009.
 
 
 
@@ -278,7 +278,7 @@
 # Estonian translation of Mozo.
 #
 # Copyright (C) 2006 Free Software Foundation, Inc.
-# Copyright (C) 2007 The MATE Project.
+# Copyright (C) 2007 The nexaris- Project.
 # This file is distributed under the same license as the mozo package.
 #
 # Priit Laes <amd store20 com>, 2006.
@@ -369,7 +369,7 @@
 # This file is distributed under the same license as the mozo package.
 #
 # Ignacio Casal Quinteiro <nacho.resa@gmail.com>, 2006.
-# Ignacio Casal Quinteiro <icq@cvs.mate.org>, 2007, 2008.
+# Ignacio Casal Quinteiro <icq@cvs.nexaris-.org>, 2007, 2008.
 # Mancomún - Centro de Referencia e Servizos de Software Libre <g11n@mancomun.org>, 2009.
 # Fran Diéguez <frandieguez@ubuntu.com>, 2010.
 #
@@ -425,7 +425,7 @@
 # This file is distributed under the same license as the mozo package.
 #
 # Gabor Burján <buga@buvoshetes.hu>, 2006.
-# Gabor Kelemen <kelemeng@mate.hu>, 2006, 2007.
+# Gabor Kelemen <kelemeng@nexaris-.hu>, 2006, 2007.
 
 
 
@@ -446,7 +446,7 @@
 # This file is distributed under the same license as the mozo package.
 #
 #
-# ahmad riza h nst<rizahnst@mate.org>, 2007.
+# ahmad riza h nst<rizahnst@nexaris-.org>, 2007.
 # Dirgita <dirgitadevina@yahoo.co.id>, 2010.
 
 
@@ -474,7 +474,7 @@
 
 
 ========== ja.po ==========
-# Japanese message catalog for Mozo, a simple menu editor for MATE.
+# Japanese message catalog for Mozo, a simple menu editor for nexaris-.
 # Copyright (C) 2006,2007 Free Software Foundation, Inc.
 # This file is distributed under the same license as the 'mozo' package.
 # Satoru SATOH <ss@gnome.gr.jp>, 2006.
@@ -487,7 +487,7 @@
 ========== ka.po ==========
 # translation of ka.po to Georgian
 # Davit Managadze  <dmanagadze@googlemail.com>, 2006.
-# Vladimer Sichinava ვლადიმერ სიჭინავა <vsichi@mate.org>, 2007.
+# Vladimer Sichinava ვლადიმერ სიჭინავა <vsichi@nexaris-.org>, 2007.
 
 
 
@@ -633,7 +633,7 @@
 # Norwegian bokmål translation of mozo
 # Copyright (C) 2007, mozo'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the mozo package
-# Kjartan Maraas <kmaraas@mate.org>, 2006-2008.
+# Kjartan Maraas <kmaraas@nexaris-.org>, 2006-2008.
 #
 #
 
@@ -665,7 +665,7 @@
 # Norwegian nynorsk translation of mozo
 # Copyright (C) 2007 THE mozo'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the mozo package
-# Kjartan Maraas <kmaraas@mate.org>, 2006, 2007.
+# Kjartan Maraas <kmaraas@nexaris-.org>, 2006, 2007.
 # Eskild Hustvedt <i18n@zerodogg.org>, 2007
 # 
 # 
@@ -798,7 +798,7 @@
 # This file is distributed under the same license as the mozo package.
 #
 # Matic Žgur <mr.zgur@gmail.com>, 2006 - 2007.
-# Matej Urbančič <mateju@svn.mate.org>, 2010.
+# nexaris-j Urbančič <nexaris-ju@svn.nexaris-.org>, 2010.
 #
 
 
@@ -819,7 +819,7 @@
 #
 # This file is distributed under the same license as the mozo package.
 #
-# Maintainer: Igor Miletić <grejigl-mateprevod@yahoo.com>
+# Maintainer: Igor Miletić <grejigl-nexaris-prevod@yahoo.com>
 
 
 
@@ -830,7 +830,7 @@
 #
 # This file is distributed under the same license as the mozo package.
 #
-# Maintainer: Igor Miletić <grejigl-mateprevod@yahoo.com>
+# Maintainer: Igor Miletić <grejigl-nexaris-prevod@yahoo.com>
 
 
 
@@ -926,7 +926,7 @@
 
 ========== vi.po ==========
 # Vietnamese translation for À la Carte.
-# Copyright © 2007 Mate i18n Project for Vietnamese.
+# Copyright © 2007 nexaris- i18n Project for Vietnamese.
 # Clytie Siddall <clytie@riverland.net.au>, 2006-2007.
 #
 

@@ -5,18 +5,18 @@
 
    Copyright (C) 2024 Luke <lukefromdc@hushmail.com>
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -56,6 +56,49 @@
 
 GSettings   *background_settings;
 
+static const gchar * const bg_style_ids[] = {
+    "wallpaper", "zoom", "centered", "scaled", "stretched", "spanned", NULL
+};
+static const gchar * const bg_style_labels[] = {
+    "Tile", "Zoom", "Center", "Scale", "Stretch", "Span", NULL
+};
+static const gchar * const bg_color_ids[] = {
+    "solid", "horizontal-gradient", "vertical-gradient", NULL
+};
+static const gchar * const bg_color_labels[] = {
+    "Solid color", "Horizontal gradient", "Vertical gradient", NULL
+};
+
+static GtkWidget *
+bg_dropdown_new (const gchar * const *labels,
+                 const gchar * const *ids,
+                 const gchar *active_id)
+{
+    GtkWidget *dropdown = gtk_drop_down_new_from_strings (labels);
+    guint i;
+
+    for (i = 0; ids[i] != NULL; i++)
+    {
+        if (g_strcmp0 (ids[i], active_id) == 0)
+        {
+            gtk_drop_down_set_selected (GTK_DROP_DOWN (dropdown), i);
+            break;
+        }
+    }
+    return dropdown;
+}
+
+static const gchar *
+bg_dropdown_active_id (GtkWidget             *dropdown,
+                       const gchar * const  *ids)
+{
+    guint selected = gtk_drop_down_get_selected (GTK_DROP_DOWN (dropdown));
+
+    if (selected == GTK_INVALID_LIST_POSITION)
+        return ids[0];
+    return ids[selected];
+}
+
 static void
 update_preview (gboolean starting, GtkWidget *box, gchar *filename,
                const gchar *shading_type, gchar *primary_color_str, gchar  *secondary_color_str)
@@ -72,7 +115,7 @@ update_preview (gboolean starting, GtkWidget *box, gchar *filename,
         static GtkWidget *preview;
 
         /*Get the size and shape of the desktop*/
-        GdkDisplay *display = gdk_screen_get_display (gdk_screen_get_default());
+        GdkDisplay *display = gdk_display_get_default ();
         GListModel *monitors = gdk_display_get_monitors (display);
         GdkMonitor *monitor = NULL;
 
@@ -89,9 +132,9 @@ update_preview (gboolean starting, GtkWidget *box, gchar *filename,
 
         preview_image = gtk_image_new ();
         provider = gtk_css_provider_new ();
-        gtk_style_context_add_provider (gtk_widget_get_style_context (preview),
-                                        GTK_STYLE_PROVIDER (provider),
-                                        GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+        gtk_style_context_add_provider_for_display (display,
+                                                    GTK_STYLE_PROVIDER (provider),
+                                                    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
         gtk_box_pack_start (GTK_BOX (preview), preview_image, FALSE, FALSE, 0);
         gtk_box_pack_start (GTK_BOX (box), preview, FALSE, FALSE, 0);
     }
@@ -130,7 +173,7 @@ update_preview (gboolean starting, GtkWidget *box, gchar *filename,
 
         css = g_string_free (string, FALSE);
 
-        gtk_css_provider_load_from_data (provider, css, -1, NULL);
+        gtk_css_provider_load_from_string (provider, css);
 
         g_free (css);
     }
@@ -154,7 +197,7 @@ update_preview (gboolean starting, GtkWidget *box, gchar *filename,
         g_string_append (string, "}");
 
         css = g_string_free (string, FALSE);
-        gtk_css_provider_load_from_data (provider, css, -1, NULL);
+        gtk_css_provider_load_from_string (provider, css);
 
         g_free (css);
         g_object_unref (pixbuf);
@@ -162,7 +205,9 @@ update_preview (gboolean starting, GtkWidget *box, gchar *filename,
 }
 
 static void
-update_primary_color (GtkWidget *colorbutton1)
+update_primary_color (GtkWidget *colorbutton1,
+                      GParamSpec *pspec,
+                      gpointer    user_data)
 {
     gchar *shading_type, *primary_color_str, *secondary_color_str;
     GdkRGBA color1;
@@ -173,7 +218,7 @@ update_primary_color (GtkWidget *colorbutton1)
     secondary_color_str = g_settings_get_string (background_settings,
                                                "secondary-color");
 
-    gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (colorbutton1), &color1);
+    color1 = *gtk_color_dialog_button_get_rgba (GTK_COLOR_DIALOG_BUTTON (colorbutton1));
     primary_color_str = gdk_rgba_to_string (&color1);
 
     update_preview (FALSE, NULL, "", shading_type,
@@ -191,7 +236,9 @@ update_primary_color (GtkWidget *colorbutton1)
 }
 
 static void
-update_secondary_color (GtkWidget *colorbutton2)
+update_secondary_color (GtkWidget *colorbutton2,
+                        GParamSpec *pspec,
+                        gpointer    user_data)
 {
     gchar *shading_type, *primary_color_str, *secondary_color_str;
     GdkRGBA color2;
@@ -202,7 +249,7 @@ update_secondary_color (GtkWidget *colorbutton2)
     primary_color_str = g_settings_get_string (background_settings,
                                                "primary-color");
 
-    gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (colorbutton2), &color2);
+    color2 = *gtk_color_dialog_button_get_rgba (GTK_COLOR_DIALOG_BUTTON (colorbutton2));
     secondary_color_str = gdk_rgba_to_string (&color2);
 
     g_settings_set_string (background_settings,
@@ -220,7 +267,8 @@ update_secondary_color (GtkWidget *colorbutton2)
 }
 
 static void
-update_color_background_options (GtkWidget *colorbox)
+update_color_background_options (GtkWidget    *colorbox,
+                                 GParamSpec   *pspec)
 {
     gchar *primary_color_str, *secondary_color_str;
     const gchar *shading_type;
@@ -231,7 +279,7 @@ update_color_background_options (GtkWidget *colorbox)
     secondary_color_str = g_settings_get_string (background_settings,
                                                "secondary-color");
 
-    shading_type = gtk_combo_box_get_active_id (GTK_COMBO_BOX (colorbox));
+    shading_type = bg_dropdown_active_id (colorbox, bg_color_ids);
     /*write to gsettings*/
     g_settings_set_string (background_settings,
                            "color-shading-type", shading_type);
@@ -246,10 +294,11 @@ update_color_background_options (GtkWidget *colorbox)
 }
 
 static void
-update_image_background_options(GtkWidget *stylebox)
+update_image_background_options (GtkWidget  *stylebox,
+                                 GParamSpec *pspec)
 {
     const gchar *options;
-    options = gtk_combo_box_get_active_id (GTK_COMBO_BOX(stylebox));
+    options = bg_dropdown_active_id (stylebox, bg_style_ids);
 
     /*write to gsettings*/
     g_settings_set_string (background_settings,
@@ -285,55 +334,71 @@ update_background_image_entry (GtkEditable *entry, gpointer user_data)
 }
 
 static void
+bg_file_dialog_open_cb (GObject      *source,
+                        GAsyncResult *res,
+                        gpointer      user_data)
+{
+    GtkFileDialog *dialog = GTK_FILE_DIALOG (source);
+    GtkWidget *entry = GTK_WIDGET (user_data);
+    GError *error = NULL;
+    GFile *file = gtk_file_dialog_open_finish (dialog, res, &error);
+
+    if (file != NULL)
+    {
+        gchar *path = g_file_get_path (file);
+
+        if (path != NULL)
+        {
+            gtk_editable_set_text (GTK_EDITABLE (entry), path);
+            update_background_image (path);
+            g_free (path);
+        }
+        g_object_unref (file);
+    }
+    else if (error != NULL)
+    {
+        g_error_free (error);
+    }
+}
+
+static void
 file_button_clicked (GtkButton *button, gpointer user_data)
 {
     GtkWidget *entry = GTK_WIDGET (user_data);
-    GtkWidget *chooser;
     GtkWidget *toplevel = gtk_widget_get_ancestor (GTK_WIDGET (button), GTK_TYPE_WINDOW);
+    GtkFileDialog *dialog = gtk_file_dialog_new ();
     const gchar *current;
-    gint response;
+    GFile *folder = g_file_new_for_path ("/usr/share/backgrounds/");
 
-    chooser = gtk_file_chooser_dialog_new (_("Select a file"),
-                                           GTK_WINDOW (toplevel),
-                                           GTK_FILE_CHOOSER_ACTION_OPEN,
-                                           _("_Cancel"), GTK_RESPONSE_CANCEL,
-                                           _("_Open"), GTK_RESPONSE_ACCEPT,
-                                           NULL);
-
-    /* If the last background was an image show the user the default background directory*/
-    {
-        GFile *folder = g_file_new_for_path ("/usr/share/backgrounds/");
-        gtk_file_chooser_set_current_folder (GTK_FILE_CHOOSER (chooser), folder, NULL);
-        g_object_unref (folder);
-    }
+    gtk_file_dialog_set_title (dialog, _("Select a file"));
+    gtk_file_dialog_set_initial_folder (dialog, folder);
+    g_object_unref (folder);
 
     current = gtk_editable_get_text (GTK_EDITABLE (entry));
     if (current && *current)
     {
         GFile *file = g_file_new_for_path (current);
-        gtk_file_chooser_set_file (GTK_FILE_CHOOSER (chooser), file, NULL);
+        gtk_file_dialog_set_initial_file (dialog, file);
         g_object_unref (file);
     }
 
-    response = gtk_dialog_run (GTK_DIALOG (chooser));
+    gtk_file_dialog_open (dialog, GTK_WINDOW (toplevel), NULL,
+                          bg_file_dialog_open_cb, entry);
+}
 
-    if (response == GTK_RESPONSE_ACCEPT)
-    {
-        GFile *file = gtk_file_chooser_get_file (GTK_FILE_CHOOSER (chooser));
-        if (file)
-        {
-            gchar *path = g_file_get_path (file);
-            if (path)
-            {
-                gtk_editable_set_text (GTK_EDITABLE (entry), path);
-                update_background_image (path);
-                g_free (path);
-            }
-            g_object_unref (file);
-        }
-    }
+static void
+bg_dialog_close_cb (GtkButton *button,
+                    gpointer   user_data)
+{
+    g_main_loop_quit ((GMainLoop *) user_data);
+}
 
-    gtk_window_destroy (GTK_WINDOW (chooser));
+static gboolean
+bg_dialog_close_request_cb (GtkWindow *window,
+                            gpointer   user_data)
+{
+    g_main_loop_quit ((GMainLoop *) user_data);
+    return TRUE;
 }
 
 void
@@ -345,11 +410,13 @@ wayland_bg_dialog_new (void)
     GtkWidget *colorbox, *colorbutton1, *colorbutton2;
     GtkWidget *fileentry;
     GtkWidget *filebutton;
+    GtkWidget *actionbox;
+    GMainLoop *loop;
     GdkRGBA    color1, color2;
     gchar *filename, *options;
     gchar *shading_type, *primary_color_str, *secondary_color_str;
 
-    background_settings = g_settings_new ("org.mate.background");
+    background_settings = g_settings_new ("org.nexaris.background");
 
     filename = g_settings_get_string (background_settings,
                                       "picture-filename");
@@ -366,64 +433,33 @@ wayland_bg_dialog_new (void)
     shading_type = g_settings_get_string (background_settings,
                                           "color-shading-type");
 
-    dialog = gtk_dialog_new ();
+    dialog = gtk_window_new ();
     gtk_window_set_title (GTK_WINDOW (dialog),
                          _("Desktop Background Preferences"));
 
     gtk_window_set_transient_for (GTK_WINDOW (dialog), NULL);
 
-    /*Image Style Combobox*/
-    stylebox = gtk_combo_box_text_new ();
+    /*Image Style dropdown*/
+    stylebox = bg_dropdown_new (bg_style_labels, bg_style_ids, options);
 
-    gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (stylebox),
-                   "wallpaper", "Tile" );
-
-    gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (stylebox),
-                   "zoom", "Zoom" );
-
-    gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (stylebox),
-                   "centered", "Center");
-
-    gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (stylebox),
-                   "scaled", "Scale");
-
-    gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (stylebox),
-                   "stretched", "Stretch");
-
-    gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (stylebox),
-                   "spanned", "Span");
-
-    gtk_combo_box_set_active_id (GTK_COMBO_BOX (stylebox), options);
-
-    g_signal_connect (stylebox, "changed",
+    g_signal_connect (stylebox, "notify::selected",
               G_CALLBACK (update_image_background_options), stylebox);
 
     gtk_widget_set_tooltip_text (stylebox, "Image Aspect Ratio and Size. \n"
                                 "Changes applied immediately");
 
-    /*Color Combobox*/
+    /*Color dropdown*/
     colorlabel = gtk_label_new ("Colors:");
-    colorbox =  gtk_combo_box_text_new ();
+    colorbox = bg_dropdown_new (bg_color_labels, bg_color_ids, shading_type);
 
-    gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (colorbox),
-                               "solid", "Solid color" );
-
-    gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (colorbox),
-                               "horizontal-gradient", "Horizontal gradient" );
-
-    gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (colorbox),
-                               "vertical-gradient", "Vertical gradient");
-
-    gtk_combo_box_set_active_id (GTK_COMBO_BOX (colorbox), shading_type);
-
-    g_signal_connect (colorbox, "changed",
+    g_signal_connect (colorbox, "notify::selected",
                       G_CALLBACK (update_color_background_options), colorbox);
 
     gtk_widget_set_tooltip_text (colorbox, "Use gradient or solid color. \n"
                                  "Changes applied immediately");
 
-    colorbutton1 = gtk_color_button_new ();
-    colorbutton2 = gtk_color_button_new ();
+    colorbutton1 = gtk_color_dialog_button_new (NULL);
+    colorbutton2 = gtk_color_dialog_button_new (NULL);
     gtk_widget_set_tooltip_text (colorbutton1, "Color for gradient top/left or solid color \n"
                                  "Applies on selecting any color");
 
@@ -437,14 +473,14 @@ wayland_bg_dialog_new (void)
     if (!(gdk_rgba_parse (&color2, secondary_color_str)))
         gdk_rgba_parse (&color2, "rgb(60,143,37)");
 
-    gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (colorbutton1), &color1);
-    gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (colorbutton2), &color2);
+    gtk_color_dialog_button_set_rgba (GTK_COLOR_DIALOG_BUTTON (colorbutton1), &color1);
+    gtk_color_dialog_button_set_rgba (GTK_COLOR_DIALOG_BUTTON (colorbutton2), &color2);
 
-    g_signal_connect (colorbutton1, "color-set",
+    g_signal_connect (colorbutton1, "notify::rgba",
               G_CALLBACK (update_primary_color), colorbutton1);
 
-    g_signal_connect (colorbutton2, "color-set",
-              G_CALLBACK (update_secondary_color), colorbutton1);
+    g_signal_connect (colorbutton2, "notify::rgba",
+              G_CALLBACK (update_secondary_color), colorbutton2);
 
     /*file chooser and it's label for the color bg case*/
     filelabel  = gtk_label_new ("Image:");
@@ -476,7 +512,8 @@ wayland_bg_dialog_new (void)
     gtk_widget_set_can_default (close_button, TRUE);
 
     /*Prepare the boxes to pack all this into*/
-    box = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
+    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+    gtk_window_set_child (GTK_WINDOW (dialog), box);
     vbox1 = gtk_box_new (GTK_ORIENTATION_VERTICAL, 2);
     vbox2 = gtk_box_new (GTK_ORIENTATION_VERTICAL, 2);
     hbox1 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
@@ -509,16 +546,22 @@ wayland_bg_dialog_new (void)
     /*Pack the final vertical box into the content area*/
     gtk_box_pack_start (GTK_BOX (box), vbox1, FALSE, FALSE, 0);
 
-    /*Pack the close action area*/
+    /*Pack the close button at the bottom right*/
+    actionbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+    gtk_widget_set_halign (actionbox, GTK_ALIGN_END);
+    gtk_box_pack_start (GTK_BOX (actionbox), close_button, FALSE, FALSE, 6);
+    gtk_box_pack_start (GTK_BOX (box), actionbox, FALSE, FALSE, 6);
 
-    gtk_dialog_add_action_widget (GTK_DIALOG (dialog),
-                      close_button,
-                      GTK_RESPONSE_APPLY);
-
-    gtk_widget_show_all (dialog);
-
-    /*Run the dialog*/
-    gtk_dialog_run (GTK_DIALOG (dialog));
+    /*Run the dialog: GtkWindow has no nested run loop; drive one
+     * manually and quit it from the close button / window close. */
+    loop = g_main_loop_new (NULL, FALSE);
+    g_signal_connect (close_button, "clicked",
+                      G_CALLBACK (bg_dialog_close_cb), loop);
+    g_signal_connect (dialog, "close-request",
+                      G_CALLBACK (bg_dialog_close_request_cb), loop);
+    gtk_window_present (GTK_WINDOW (dialog));
+    g_main_loop_run (loop);
+    g_main_loop_unref (loop);
 
     /*cleanup*/
     g_free(filename);
@@ -530,7 +573,7 @@ wayland_bg_dialog_new (void)
     g_signal_handlers_disconnect_by_func (stylebox, update_image_background_options, stylebox);
     g_signal_handlers_disconnect_by_func (colorbox, update_color_background_options, colorbox);
     g_signal_handlers_disconnect_by_func (colorbutton1, update_primary_color, colorbutton1);
-    g_signal_handlers_disconnect_by_func (colorbutton2, update_primary_color, colorbutton2);
+    g_signal_handlers_disconnect_by_func (colorbutton2, update_secondary_color, colorbutton2);
     g_signal_handlers_disconnect_by_func (fileentry, update_background_image_entry, fileentry);
     g_signal_handlers_disconnect_by_func (filebutton, file_button_clicked, fileentry);
 

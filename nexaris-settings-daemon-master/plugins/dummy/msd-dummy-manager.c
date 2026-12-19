@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -39,7 +39,7 @@
 #endif /* GDK_WINDOWING_X11 */
 #include <gtk/gtk.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-dummy-manager.h"
 
 struct MsdDummyManagerPrivate
@@ -62,8 +62,8 @@ msd_dummy_manager_start (MsdDummyManager *manager,
                                GError               **error)
 {
         g_debug ("Starting dummy manager");
-        mate_settings_profile_start (NULL);
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_start (NULL);
+        nexaris_settings_profile_end (NULL);
         return TRUE;
 }
 

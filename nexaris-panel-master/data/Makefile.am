@@ -1,7 +1,7 @@
 SUBDIRS = \
 	theme
 
-layoutdir   = $(datadir)/mate-panel/layouts
+layoutdir   = $(datadir)/nexaris-panel/layouts
 layout_DATA = \
 	default.layout \
 	fedora.layout \
@@ -10,14 +10,14 @@ layout_DATA = \
 	opensuse.layout \
 	ubuntu.layout
 
-gsettings_ENUM_NAMESPACE = org.mate.panel
-gsettings_ENUM_FILES = $(top_srcdir)/mate-panel/panel-enums-gsettings.h
+gsettings_ENUM_NAMESPACE = org.nexaris.panel
+gsettings_ENUM_FILES = $(top_srcdir)/nexaris-panel/panel-enums-gsettings.h
 
 panel_gschemas_in = \
-	org.mate.panel.gschema.xml.in \
-	org.mate.panel.object.gschema.xml.in \
-	org.mate.panel.toplevel.gschema.xml.in \
-	org.mate.panel.menubar.gschema.xml.in
+	org.nexaris.panel.gschema.xml.in \
+	org.nexaris.panel.object.gschema.xml.in \
+	org.nexaris.panel.toplevel.gschema.xml.in \
+	org.nexaris.panel.menubar.gschema.xml.in
 
 gsettings_SCHEMAS = $(panel_gschemas_in:.xml.in=.xml)
 

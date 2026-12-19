@@ -4,7 +4,7 @@
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2007 Red Hat, Inc.
  * Copyright (C) 2012 Jasmine Hassan <jasmine.aura@gmail.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -40,18 +40,25 @@
 #ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
 #endif /* GDK_WINDOWING_X11 */
+
+/* Wayland-only build (configure --enable-x11 is off by default):
+ * compile out the X11 code paths.  They are all guarded by
+ * GDK_WINDOWING_X11 and already unreachable on Wayland displays. */
+#ifndef ENABLE_X11
+#undef GDK_WINDOWING_X11
+#endif
 #ifdef HAVE_WAYLAND
 #include <gdk/wayland/gdkwayland.h>
 #endif /* HAVE_WAYLAND */
 #include <gio/gio.h>
 
-#define MATE_DESKTOP_USE_UNSTABLE_API
-#include <libmate-desktop/mate-bg.h>
+#define Nexaris_DESKTOP_USE_UNSTABLE_API
+#include <libnexaris-desktop/nexaris-bg.h>
 #ifdef GDK_WINDOWING_X11
 #include <X11/Xatom.h>
 #endif /* GDK_WINDOWING_X11 */
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-background-manager.h"
 
 #ifdef HAVE_WAYLAND_BG
@@ -62,7 +69,7 @@ struct _MsdBackgroundManager {
 	GObject          parent;
 
 	GSettings       *settings;
-	MateBG          *bg;
+	NexarisBG          *bg;
 	cairo_surface_t *surface;
 
 	gboolean         draw_in_progress;
@@ -195,10 +202,10 @@ draw_background (MsdBackgroundManager *manager)
 
 	free_bg_surface (manager);
 	/* GTK4 has no root GdkSurface; the surface argument is unused
-	 * by the current mate-bg implementation. */
-	manager->surface = mate_bg_create_surface_scale (manager->bg, NULL, width, height,
+	 * by the current nexaris-bg implementation. */
+	manager->surface = nexaris_bg_create_surface_scale (manager->bg, NULL, width, height,
 							 (int) scale, TRUE);
-	mate_bg_set_surface_as_root (display, manager->surface);
+	nexaris_bg_set_surface_as_root (display, manager->surface);
 
 	manager->draw_in_progress = FALSE;
 }
@@ -211,21 +218,21 @@ queue_draw_background (MsdBackgroundManager *manager)
 }
 
 static void
-on_bg_changed (MateBG               *bg G_GNUC_UNUSED,
+on_bg_changed (NexarisBG               *bg G_GNUC_UNUSED,
 	       MsdBackgroundManager *manager)
 {
 	g_idle_add ((GSourceFunc) queue_draw_background, manager);
 }
 
 static void
-on_bg_transitioned (MateBG               *bg G_GNUC_UNUSED,
+on_bg_transitioned (NexarisBG               *bg G_GNUC_UNUSED,
 		    MsdBackgroundManager *manager)
 {
 	g_idle_add ((GSourceFunc) queue_draw_background, manager);
 }
 
 /* GTK4 removed GdkScreen and its size-change signals; monitor changes
- * are not yet propagated to the (stubbed) mate-bg implementation. */
+ * are not yet propagated to the (stubbed) nexaris-bg implementation. */
 static void
 disconnect_screen_signals (MsdBackgroundManager *manager)
 {
@@ -241,7 +248,7 @@ connect_screen_signals (MsdBackgroundManager *manager)
 static gboolean
 settings_change_event_idle_cb (MsdBackgroundManager *manager)
 {
-	mate_bg_load_from_preferences (manager->bg);
+	nexaris_bg_load_from_preferences (manager->bg);
 	return FALSE;
 }
 
@@ -260,17 +267,17 @@ msd_background_manager_start (MsdBackgroundManager  *manager,
 			      GError               **error)
 {
 	g_debug ("Starting background manager");
-	mate_settings_profile_start (NULL);
+	nexaris_settings_profile_start (NULL);
 
 #ifdef HAVE_WAYLAND_BG
 	if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ())) {
 		manager->wayland = msd_background_manager_wayland_new (error);
 		if (manager->wayland == NULL) {
-			mate_settings_profile_end (NULL);
+			nexaris_settings_profile_end (NULL);
 			return FALSE;
 		}
 
-		mate_settings_profile_end (NULL);
+		nexaris_settings_profile_end (NULL);
 		return TRUE;
 	}
 #endif /* HAVE_WAYLAND_BG */
@@ -279,32 +286,32 @@ msd_background_manager_start (MsdBackgroundManager  *manager,
 	if (!GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
 		g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
 			     "X11 display is required for the background plugin");
-		mate_settings_profile_end (NULL);
+		nexaris_settings_profile_end (NULL);
 		return FALSE;
 	}
 #else
 	g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
 		     "The background plugin was built without X11 support");
-	mate_settings_profile_end (NULL);
+	nexaris_settings_profile_end (NULL);
 	return FALSE;
 #endif /* GDK_WINDOWING_X11 */
 
-	manager->settings = g_settings_new (MATE_BG_SCHEMA);
+	manager->settings = g_settings_new (Nexaris_BG_SCHEMA);
 
-	manager->bg = mate_bg_new();
+	manager->bg = nexaris_bg_new();
 
 	g_signal_connect(manager->bg, "changed", G_CALLBACK (on_bg_changed), manager);
 
 	g_signal_connect(manager->bg, "transitioned", G_CALLBACK (on_bg_transitioned), manager);
 
-	mate_bg_load_from_gsettings (manager->bg, manager->settings);
+	nexaris_bg_load_from_gsettings (manager->bg, manager->settings);
 
 	connect_screen_signals (manager);
 
 	g_signal_connect (manager->settings, "change-event",
 			  G_CALLBACK (settings_change_event_cb), manager);
 
-	mate_settings_profile_end (NULL);
+	nexaris_settings_profile_end (NULL);
 	return TRUE;
 }
 

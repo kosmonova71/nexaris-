@@ -2,7 +2,7 @@ Nexaris Accessibility
 =====================
 
 A GTK4-native, Wayland-integrated accessibility subsystem for the Nexaris
-desktop. Independent of GNOME Shell and MATE desktop infrastructure.
+desktop. Independent of GNOME Shell and Nexaris desktop infrastructure.
 
 Components
 ----------

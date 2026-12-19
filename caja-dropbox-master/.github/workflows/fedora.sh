@@ -22,7 +22,7 @@ requires+=(
 	gcc
 	git
 	make
-	mate-common
+	nexaris--common
 	python3-docutils
 	python3-gobject
 	redhat-rpm-config

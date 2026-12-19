@@ -4,7 +4,7 @@
  *               2013 Steve Zesch <stevezesch2@gmail.com>
  *               2007 William Jon McCann <mccann@jhu.edu>
  *               2007 Jan Arne Petersen <jap@gnome.org>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -45,7 +45,7 @@
 #endif /* GDK_WINDOWING_X11 */
 #include <gtk/gtk.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-mpris-manager.h"
 #include "bus-watch-namespace.h"
 
@@ -276,9 +276,9 @@ msd_name_appeared (GDBusConnection     *connection,
                               G_DBUS_PROXY_FLAGS_DO_NOT_LOAD_PROPERTIES |
                               G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START,
                               NULL,
-                              "org.mate.SettingsDaemon",
-                              "/org/mate/SettingsDaemon/MediaKeys",
-                              "org.mate.SettingsDaemon.MediaKeys",
+                              "org.nexaris.SettingsDaemon",
+                              "/org/nexaris/SettingsDaemon/MediaKeys",
+                              "org.nexaris.SettingsDaemon.MediaKeys",
                               NULL,
                               (GAsyncReadyCallback) got_proxy_cb,
                               manager);
@@ -300,7 +300,7 @@ msd_mpris_manager_start (MsdMprisManager   *manager,
                          GError           **error)
 {
     g_debug ("Starting mpris manager");
-    mate_settings_profile_start (NULL);
+    nexaris_settings_profile_start (NULL);
 
     manager->priv->media_player_queue = g_queue_new();
 
@@ -313,13 +313,13 @@ msd_mpris_manager_start (MsdMprisManager   *manager,
                                                                NULL);
 
     manager->priv->watch_id = g_bus_watch_name (G_BUS_TYPE_SESSION,
-                                                "org.mate.SettingsDaemon",
+                                                "org.nexaris.SettingsDaemon",
                                                 G_BUS_NAME_WATCHER_FLAGS_NONE,
                                                 (GBusNameAppearedCallback) msd_name_appeared,
                                                 (GBusNameVanishedCallback) msd_name_vanished,
                                                 manager, NULL);
 
-    mate_settings_profile_end (NULL);
+    nexaris_settings_profile_end (NULL);
     return TRUE;
 }
 

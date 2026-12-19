@@ -8,18 +8,18 @@ AM_CPPFLAGS += \
 	$(POLKIT_CFLAGS)
 endif
 
-bin_PROGRAMS = mate-cpufreq-selector
+bin_PROGRAMS = nexaris-cpufreq-selector
 
 install-exec-hook:
 if CPUFREQ_SELECTOR_SUID
-	chmod 4755 $(DESTDIR)$(bindir)/mate-cpufreq-selector
+	chmod 4755 $(DESTDIR)$(bindir)/nexaris-cpufreq-selector
 endif
 
 if HAVE_POLKIT
 service_files=cpufreq-selector-service.c       cpufreq-selector-service.h
 endif
 
-mate_cpufreq_selector_SOURCES = \
+nexaris_cpufreq_selector_SOURCES = \
 	cpufreq-selector.c               cpufreq-selector.h        	\
 	$(service_files)						\
 	cpufreq-selector-factory.c	 cpufreq-selector-factory.h	\
@@ -27,29 +27,29 @@ mate_cpufreq_selector_SOURCES = \
 	main.c
 
 if HAVE_LIBCPUFREQ
-mate_cpufreq_selector_SOURCES += \
+nexaris_cpufreq_selector_SOURCES += \
 	cpufreq-selector-libcpufreq.c \
 	cpufreq-selector-libcpufreq.h
 else
-mate_cpufreq_selector_SOURCES += \
+nexaris_cpufreq_selector_SOURCES += \
 	cpufreq-selector-sysfs.h \
 	cpufreq-selector-sysfs.c
 endif
 
-mate_cpufreq_selector_LDADD = \
+nexaris_cpufreq_selector_LDADD = \
 	$(CPUFREQ_SELECTOR_LIBS) 	\
 	$(LIBCPUFREQ_LIBS)
 
 if HAVE_POLKIT
-mate_cpufreq_selector_LDADD += \
+nexaris_cpufreq_selector_LDADD += \
 	$(DBUS_LIBS)		\
 	$(POLKIT_LIBS)
 endif
 
-mate_cpufreq_selector_LDFLAGS = $(LDFLAGS) -Wl,-z,now
+nexaris_cpufreq_selector_LDFLAGS = $(LDFLAGS) -Wl,-z,now
 
-dbus_services_in_files = org.mate.CPUFreqSelector.service.in
-polkit_in_files = org.mate.cpufreqselector.policy.in
+dbus_services_in_files = org.nexaris.CPUFreqSelector.service.in
+polkit_in_files = org.nexaris.cpufreqselector.policy.in
 
 dbus_servicesdir = $(datadir)/dbus-1/system-services
 dbus_confdir = $(DBUS_SYS_DIR)
@@ -66,7 +66,7 @@ cpufreq-selector-service-glue.h: $(srcdir)/cpufreq-selector-service.xml
 dbus_services_DATA = $(dbus_services_in_files:.service.in=.service)
 $(dbus_services_DATA): $(dbus_services_in_files)
 	sed -e "s|\@BINDIR\@|$(DESTDIR)$(bindir)|" $< > $@
-dbus_conf_DATA = org.mate.CPUFreqSelector.conf
+dbus_conf_DATA = org.nexaris.CPUFreqSelector.conf
 
 polkit_DATA = $(polkit_in_files:.policy.in=.policy)
 $(polkit_DATA): $(polkit_in_files)
@@ -80,7 +80,7 @@ endif
 EXTRA_DIST = \
 	cpufreq-selector-service.xml	\
 	$(dbus_services_in_files)	\
-	org.mate.CPUFreqSelector.conf	\
+	org.nexaris.CPUFreqSelector.conf	\
 	$(polkit_in_files)
 
 CLEANFILES = \

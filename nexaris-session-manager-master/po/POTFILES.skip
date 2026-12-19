@@ -1,5 +1,5 @@
 # List of source files containing translatable strings that should not be
 # translated.
 # Please keep this file sorted alphabetically.
-data/org.mate.session.gschema.xml.in
-data/mate-session.schemas.in
+data/org.nexaris.session.gschema.xml.in
+data/nexaris-session.schemas.in

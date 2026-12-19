@@ -91,7 +91,7 @@ struct _CajaSpatialWindowPrivate
  * arrays. */
 static const char * const location_button_drag_mime_types[] =
 {
-    CAJA_ICON_DND_MATE_ICON_LIST_TYPE,
+    CAJA_ICON_DND_Nexaris_ICON_LIST_TYPE,
     CAJA_ICON_DND_URI_LIST_TYPE,
     CAJA_ICON_DND_TEXT_TYPE,
     "text/plain",
@@ -121,8 +121,45 @@ save_window_geometry_timeout (gpointer callback_data)
     return FALSE;
 }
 
-/* TODO(GTK4): configure_event vfunc was removed; geometry autosave on
- * resize needs a GtkEventControllerSize or configure handling. */
+static void
+caja_spatial_window_schedule_geometry_save (CajaSpatialWindow *window)
+{
+    if (!gtk_widget_get_visible (GTK_WIDGET (window)) ||
+        gtk_window_is_maximized (GTK_WINDOW (window)))
+    {
+        return;
+    }
+
+    if (window->details->save_geometry_timeout_id != 0)
+    {
+        g_source_remove (window->details->save_geometry_timeout_id);
+    }
+
+    window->details->save_geometry_timeout_id =
+        g_timeout_add (500, save_window_geometry_timeout, window);
+}
+
+static void
+caja_spatial_window_notify_size (GObject *object,
+                                 GParamSpec *pspec,
+                                 gpointer user_data)
+{
+    caja_spatial_window_schedule_geometry_save (CAJA_SPATIAL_WINDOW (object));
+}
+
+static void
+caja_spatial_window_notify_state (GObject *object,
+                                  GParamSpec *pspec,
+                                  gpointer user_data)
+{
+    CajaSpatialWindow *window = CAJA_SPATIAL_WINDOW (object);
+    CajaWindowSlot *slot = caja_window_get_active_slot (CAJA_WINDOW (window));
+
+    if (slot != NULL)
+    {
+        caja_spatial_window_save_geometry (window, slot->viewed_file);
+    }
+}
 
 static void
 caja_spatial_window_unrealize (GtkWidget *widget)
@@ -174,10 +211,9 @@ caja_spatial_window_save_geometry (CajaSpatialWindow *window,
         return;
     }
 
-    if (gtk_widget_get_window (GTK_WIDGET (window)) &&
-    	    gtk_widget_get_visible (GTK_WIDGET (window)) &&
-	    !CAJA_IS_DESKTOP_WINDOW (window) &&
-            !(gdk_window_get_state (gtk_widget_get_window (GTK_WIDGET(window))) & GDK_WINDOW_STATE_MAXIMIZED)) {
+    if (gtk_widget_get_visible (GTK_WIDGET (window)) &&
+        !CAJA_IS_DESKTOP_WINDOW (window) &&
+        !gtk_window_is_maximized (GTK_WINDOW (window))) {
 
         geometry_string = eel_gtk_window_get_geometry_string (GTK_WINDOW (window));
 
@@ -324,7 +360,7 @@ real_prompt_for_location (CajaWindow *window,
                                            initial);
     }
 
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 }
 
 static CajaIconInfo *
@@ -439,7 +475,7 @@ real_open_slot (CajaWindowPane *pane,
     slot->pane = pane;
     gtk_container_add (GTK_CONTAINER (CAJA_SPATIAL_WINDOW (pane->window)->details->content_box),
                        slot->content_box);
-    gtk_widget_show (slot->content_box);
+    gtk_widget_set_visible (slot->content_box, TRUE);
     return slot;
 }
 
@@ -448,6 +484,14 @@ save_spatial_data (CajaSpatialWindow *window,
 		   CajaWindowSlot *slot)
 {
     caja_spatial_window_save_geometry (window, slot->viewed_file);
+    if (slot->viewed_file != NULL)
+    {
+        caja_file_set_boolean_metadata (
+            slot->viewed_file,
+            CAJA_METADATA_KEY_WINDOW_MAXIMIZED,
+            gtk_window_is_maximized (GTK_WINDOW (window)),
+            TRUE);
+    }
     caja_spatial_window_save_scroll_position (window, slot);
     caja_spatial_window_save_show_hidden_files_mode (window, slot->viewed_file);
 }
@@ -627,7 +671,7 @@ location_button_clicked_callback (GtkWidget         *widget,
             first_item = menu_item;
         }
 
-        gtk_widget_show (menu_item);
+        gtk_widget_set_visible (menu_item, TRUE);
         g_signal_connect (menu_item, "activate",
                           G_CALLBACK (location_menu_item_activated_callback),
                           window);
@@ -711,7 +755,7 @@ static void get_data_binder (CajaDragEachSelectedItemDataGet iteratee,
                              gpointer                            data);
 
 /* GTK4: GtkDragSource "prepare" signal; builds the drag payload
- * (the window's location as a mate-icon-list/uri-list/text provider)
+ * (the window's location as a nexaris-icon-list/uri-list/text provider)
  * via caja_drag_content_provider_new(). */
 static GdkContentProvider *
 location_button_drag_prepare (GtkDragSource *source,
@@ -773,7 +817,7 @@ location_button_drag_begin_callback (GtkDragSource      *source,
     g_object_unref (texture);
 }
 
-/* build MATE icon list, which only contains the window's URI.
+/* build Nexaris icon list, which only contains the window's URI.
  * If we just used URIs, moving the folder to trash
  * wouldn't work */
 static void
@@ -953,6 +997,13 @@ caja_spatial_window_init (CajaSpatialWindow *window)
 
     window->details = caja_spatial_window_get_instance_private (window);
 
+    g_signal_connect (window, "notify::width",
+                      G_CALLBACK (caja_spatial_window_notify_size), NULL);
+    g_signal_connect (window, "notify::height",
+                      G_CALLBACK (caja_spatial_window_notify_size), NULL);
+    g_signal_connect (window, "notify::maximized",
+                      G_CALLBACK (caja_spatial_window_notify_state), NULL);
+
     win = CAJA_WINDOW (window);
 
     /* GTK3's GtkStatusbar was a GtkBox and the location button was packed
@@ -964,8 +1015,8 @@ caja_spatial_window_init (CajaSpatialWindow *window)
     gtk_grid_attach (GTK_GRID (win->details->grid),
                      statusbar_box,
                      0, 5, 1, 1);
-    gtk_widget_show (statusbar_box);
-    gtk_widget_show (win->details->statusbar);
+    gtk_widget_set_visible (statusbar_box, TRUE);
+    gtk_widget_set_visible (win->details->statusbar, TRUE);
 
     pane = caja_window_pane_new (win);
     win->details->panes = g_list_prepend (win->details->panes, pane);
@@ -978,7 +1029,7 @@ caja_spatial_window_init (CajaSpatialWindow *window)
                      vbox,
                      0, 1, 1, 3);
 
-    gtk_widget_show (vbox);
+    gtk_widget_set_visible (vbox, TRUE);
     window->details->content_box = vbox;
 
     window->details->location_button = gtk_button_new ();
@@ -988,26 +1039,26 @@ caja_spatial_window_init (CajaSpatialWindow *window)
     gtk_button_set_relief (GTK_BUTTON (window->details->location_button),
                            GTK_RELIEF_NORMAL);
 
-    gtk_widget_show (window->details->location_button);
+    gtk_widget_set_visible (window->details->location_button, TRUE);
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 3);
     gtk_container_add (GTK_CONTAINER (window->details->location_button),
                        hbox);
-    gtk_widget_show (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
 
     window->details->location_icon = gtk_image_new_from_icon_name ("document-open");
     gtk_box_pack_start (GTK_BOX (hbox), window->details->location_icon, FALSE, FALSE, 0);
-    gtk_widget_show (window->details->location_icon);
+    gtk_widget_set_visible (window->details->location_icon, TRUE);
 
     window->details->location_label = gtk_label_new ("");
     gtk_label_set_ellipsize (GTK_LABEL (window->details->location_label), PANGO_ELLIPSIZE_END);
     gtk_label_set_max_width_chars (GTK_LABEL (window->details->location_label), MAX_SHORTNAME_PATH);
     gtk_box_pack_start (GTK_BOX (hbox), window->details->location_label,
                         FALSE, FALSE, 0);
-    gtk_widget_show (window->details->location_label);
+    gtk_widget_set_visible (window->details->location_label, TRUE);
 
     arrow = gtk_image_new_from_icon_name ("pan-down-symbolic");
     gtk_box_pack_start (GTK_BOX (hbox), arrow, FALSE, FALSE, 0);
-    gtk_widget_show (arrow);
+    gtk_widget_set_visible (arrow, TRUE);
 
     /* GTK4: GtkDragSource replaces gtk_drag_source_set() +
      * drag_data_get; the payload comes from

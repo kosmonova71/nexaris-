@@ -28,19 +28,19 @@
 #include <libsoup/soup.h>
 
 #include "weather.h"
-#include "mateweather-location.h"
+#include "nexarisweather-location.h"
 
-const char *mateweather_gettext (const char *str) G_GNUC_FORMAT (1);
-const char *mateweather_dpgettext (const char *context, const char *str) G_GNUC_FORMAT (2);
-#define _(str) (mateweather_gettext (str))
-#define C_(context, str) (mateweather_dpgettext (context, str))
+const char *nexarisweather_gettext (const char *str) G_GNUC_FORMAT (1);
+const char *nexarisweather_dpgettext (const char *context, const char *str) G_GNUC_FORMAT (2);
+#define _(str) (nexarisweather_gettext (str))
+#define C_(context, str) (nexarisweather_dpgettext (context, str))
 #define N_(str) (str)
 #define xstrnstr(haystack, hlen, needle) \
 	memmem(haystack, hlen, needle, strlen(needle))
 
 #define WEATHER_LOCATION_CODE_LEN 4
 
-WeatherLocation *mateweather_location_to_weather_location (MateWeatherLocation *gloc,
+WeatherLocation *nexarisweather_location_to_weather_location (NexarisWeatherLocation *gloc,
 							const char *name);
 
 /*

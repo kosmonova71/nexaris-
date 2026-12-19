@@ -4,14 +4,14 @@
  * Copyright © 2002 Sun Microsystems
  * Copyright © 2003 Mariano Suarez-Alvarez
  * Copyright © 2008, 2010 Christian Persch
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
- * Mate-terminal is free software; you can redistribute it and/or modify
+ * Nexaris-terminal is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 3 of the License, or
  * (at your option) any later version.
  *
- * Mate-terminal is distributed in the hope that it will be useful,
+ * Nexaris-terminal is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -44,9 +44,9 @@
 #include "terminal-options.h"
 #include "terminal-util.h"
 
-#define TERMINAL_FACTORY_SERVICE_NAME_PREFIX  "org.mate.Terminal.Display"
-#define TERMINAL_FACTORY_SERVICE_PATH         "/org/mate/Terminal/Factory"
-#define TERMINAL_FACTORY_INTERFACE_NAME       "org.mate.Terminal.Factory"
+#define TERMINAL_FACTORY_SERVICE_NAME_PREFIX  "org.nexaris.Terminal.Display"
+#define TERMINAL_FACTORY_SERVICE_PATH         "/org/nexaris/Terminal/Factory"
+#define TERMINAL_FACTORY_INTERFACE_NAME       "org.nexaris.Terminal.Factory"
 
 static char *
 ay_to_string (GVariant *variant,
@@ -224,8 +224,8 @@ bus_acquired_cb (GDBusConnection *connection,
                  gpointer user_data)
 {
 	static const char dbus_introspection_xml[] =
-	    "<node name='/org/mate/Terminal'>"
-	    "<interface name='org.mate.Terminal.Factory'>"
+	    "<node name='/org/nexaris/Terminal'>"
+	    "<interface name='org.nexaris.Terminal.Factory'>"
 	    "<method name='HandleArguments'>"
 	    "<arg type='ay' name='working_directory' direction='in' />"
 	    "<arg type='ay' name='display_name' direction='in' />"

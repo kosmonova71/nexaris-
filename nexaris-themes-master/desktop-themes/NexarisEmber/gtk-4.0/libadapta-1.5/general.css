@@ -1,0 +1,94 @@
+/* NexarisEmber base styling for GTK4/libAdapta applications and greeters. */
+window,
+.background {
+  color: #f5e9dc;
+  background-color: #241a13;
+}
+
+headerbar,
+.titlebar {
+  color: #f5e9dc;
+  background-color: #2e2118;
+  border-bottom: 1px solid #4d3a29;
+}
+
+headerbar button,
+.titlebar button,
+windowcontrols button {
+  color: #f5e9dc;
+}
+
+button {
+  color: #f5e9dc;
+  background-color: #3a2a1e;
+  border: 1px solid #4d3a29;
+  border-radius: 6px;
+  padding: 4px 12px;
+}
+
+button:hover {
+  background-color: #4a3524;
+}
+
+button:active,
+button.suggested-action,
+button.suggested-action:hover {
+  background-color: #d64516;
+  color: #fff4e6;
+  border-color: #ff8a3c;
+}
+
+button.destructive-action,
+button.destructive-action:hover {
+  background-color: #8c2f1b;
+  color: #fff4e6;
+}
+
+entry,
+textview text,
+spinbutton text {
+  color: #f5e9dc;
+  background-color: #1c130d;
+  border: 1px solid #4d3a29;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+entry:focus,
+textview text:focus {
+  border-color: #ff8a3c;
+  box-shadow: 0 0 0 2px alpha(#ff8a3c, 0.4);
+}
+
+#login_window.background {
+  color: #f5e9dc;
+  background-color: #241a13;
+  border-radius: 6px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #4d3a29;
+}
+
+#login_window.background #user_image_border {
+  border-style: solid;
+  border-width: 2px;
+  border-color: #ff8a3c;
+}
+
+#login_window.background #prompt_entry {
+  padding: 6px 4px;
+  background-color: #1c130d;
+  color: #f5e9dc;
+  border: 1px solid #4d3a29;
+  border-radius: 4px;
+}
+
+#login_window.background #buttonbox_frame {
+  border-style: none;
+  border-width: 0;
+}
+
+#login_window.background #prompt_entry:focus {
+  border-color: #ff8a3c;
+  border-width: 2px;
+}

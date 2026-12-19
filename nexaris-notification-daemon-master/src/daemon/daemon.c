@@ -4,7 +4,7 @@
  * Copyright (C) 2005 John (J5) Palmieri <johnp@redhat.com>
  * Copyright (C) 2010 Red Hat, Inc.
  * Copyright (C) 2011 Perberos <perberos@gmail.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -1012,7 +1012,7 @@ static gboolean _check_expiration(NotifyDaemon* daemon)
 
 static void _calculate_timeout(NotifyDaemon* daemon, NotifyTimeout* nt, int timeout, gboolean resident, guint urgency)
 {
-	GSettings *gsettings = g_settings_new ("org.mate.NotificationDaemon");
+	GSettings *gsettings = g_settings_new ("org.nexaris.NotificationDaemon");
 	gboolean persistence_enabled = g_settings_get_boolean (gsettings, "enable-persistence");
 	g_object_unref (gsettings);
 
@@ -1020,7 +1020,7 @@ static void _calculate_timeout(NotifyDaemon* daemon, NotifyTimeout* nt, int time
 
 	if (timeout == -1)
 	{
-		GSettings *gsettings = g_settings_new ("org.mate.NotificationDaemon");
+		GSettings *gsettings = g_settings_new ("org.nexaris.NotificationDaemon");
 		timeout = g_settings_get_int (gsettings, "default-timeout");
 		g_object_unref (gsettings);
 	}
@@ -1292,9 +1292,9 @@ static gboolean screensaver_active(GtkWidget* nw)
 	proxy = g_dbus_proxy_new_for_bus_sync(G_BUS_TYPE_SESSION,
 			G_DBUS_PROXY_FLAGS_NONE,
 			NULL,
-			"org.mate.ScreenSaver",
+			"org.nexaris.ScreenSaver",
 			"/",
-			"org.mate.ScreenSaver",
+			"org.nexaris.ScreenSaver",
 			NULL,
 			&error);
 	if (proxy == NULL) {
@@ -1312,7 +1312,7 @@ static gboolean screensaver_active(GtkWidget* nw)
 			&error);
 	if (variant == NULL)
 	{
-		//g_warning("Failed to call mate-screensaver: %s", error->message);
+		//g_warning("Failed to call nexaris-screensaver: %s", error->message);
 		g_error_free (error);
 		return active;
 	}
@@ -1986,7 +1986,7 @@ static gboolean notify_daemon_get_server_information (NotifyDaemonNotifications 
 	notify_daemon_notifications_complete_get_server_information(object,
 			invocation,
 			"Notification Daemon",
-			"MATE",
+			"Nexaris",
 			PACKAGE_VERSION,
 			"1.3");
 	return TRUE;

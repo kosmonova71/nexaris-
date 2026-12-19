@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2026 MATE Developers
+ * Copyright (C) 2026 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@
 #include <glib/gi18n-lib.h>
 #include <gmodule.h>
 
-#include "mate-settings-plugin.h"
+#include "nexaris-settings-plugin.h"
 #include "msd-wlrandr-plugin.h"
 #include "msd-wlrandr-manager.h"
 
@@ -31,7 +31,7 @@ struct MsdWlrandrPluginPrivate {
         MsdWlrandrManager *manager;
 };
 
-MATE_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MsdWlrandrPlugin, msd_wlrandr_plugin)
+Nexaris_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MsdWlrandrPlugin, msd_wlrandr_plugin)
 
 static void
 msd_wlrandr_plugin_init (MsdWlrandrPlugin *plugin)
@@ -65,7 +65,7 @@ msd_wlrandr_plugin_finalize (GObject *object)
 }
 
 static void
-impl_activate (MateSettingsPlugin *plugin)
+impl_activate (NexarisSettingsPlugin *plugin)
 {
         gboolean res;
         GError  *error;
@@ -81,7 +81,7 @@ impl_activate (MateSettingsPlugin *plugin)
 }
 
 static void
-impl_deactivate (MateSettingsPlugin *plugin)
+impl_deactivate (NexarisSettingsPlugin *plugin)
 {
         g_debug ("Deactivating wlrandr plugin");
         msd_wlrandr_manager_stop (MSD_WLRANDR_PLUGIN (plugin)->priv->manager);
@@ -91,7 +91,7 @@ static void
 msd_wlrandr_plugin_class_init (MsdWlrandrPluginClass *klass)
 {
         GObjectClass           *object_class = G_OBJECT_CLASS (klass);
-        MateSettingsPluginClass *plugin_class = MATE_SETTINGS_PLUGIN_CLASS (klass);
+        NexarisSettingsPluginClass *plugin_class = Nexaris_SETTINGS_PLUGIN_CLASS (klass);
 
         object_class->finalize = msd_wlrandr_plugin_finalize;
 

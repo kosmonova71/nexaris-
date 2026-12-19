@@ -16,13 +16,13 @@ requires=(
 	clang  # Build with clang on Archlinux
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-icon-theme
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris-icon-theme
 requires+=(
 	gcc
 	git
 	icon-naming-utils
 	make
-	mate-common
+	nexaris-common
 	which
 )
 

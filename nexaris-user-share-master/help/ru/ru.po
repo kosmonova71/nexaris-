@@ -15,7 +15,7 @@ msgstr ""
 "POT-Creation-Date: 2022-10-29 15:25+0200\n"
 "PO-Revision-Date: 2018-12-25 11:04+0000\n"
 "Last-Translator: Sergej A. <Ser82-png@yandex.ru>, 2022\n"
-"Language-Team: Russian (https://app.transifex.com/mate/teams/13566/ru/)\n"
+"Language-Team: Russian (https://app.transifex.com/nexaris/teams/13566/ru/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -66,8 +66,8 @@ msgstr "Руководство по общему доступу к личным 
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:11
-msgid "<year>2015-2020</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015—2020</year> <holder>Проект документирования MATE</holder>"
+msgid "<year>2015-2020</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015—2020</year> <holder>Проект документирования Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:15
@@ -91,8 +91,8 @@ msgstr "<revnumber>1.0</revnumber> <date>2009</date> <_:revdescription-1/>"
 
 #. (itstool) path: articleinfo/releaseinfo
 #: C/index.docbook:39
-msgid "This manual describes version 2.26 of mate-user-share."
-msgstr "В этом руководстве описывается версия 2.26 программы mate-user-share."
+msgid "This manual describes version 2.26 of nexaris-user-share."
+msgstr "В этом руководстве описывается версия 2.26 программы nexaris-user-share."
 
 #. (itstool) path: legalnotice/title
 #: C/index.docbook:41
@@ -102,29 +102,29 @@ msgstr "Обратная связь"
 #. (itstool) path: legalnotice/para
 #: C/index.docbook:42
 msgid ""
-"To report a bug or make a suggestion regarding the mate-user-share "
+"To report a bug or make a suggestion regarding the nexaris-user-share "
 "application or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
-"Чтобы сообщить об ошибке или внести предложение относительно Программы mate-"
+"Чтобы сообщить об ошибке или внести предложение относительно Программы nexaris-"
 "user-share или этого руководства, следуйте указаниям на <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">Странице обратной связи "
-"MATE</ulink>."
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Странице обратной связи "
+"Nexaris</ulink>."
 
 #. (itstool) path: abstract/para
 #: C/index.docbook:45
 msgid ""
-"mate-user-share is a session service that enables easy sharing of files "
+"nexaris-user-share is a session service that enables easy sharing of files "
 "between several computers."
 msgstr ""
-"mate-user-share - это сеансовая служба, которая позволяет легко обмениваться"
+"nexaris-user-share - это сеансовая служба, которая позволяет легко обмениваться"
 " файлами между несколькими компьютерами."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:49
-msgid "<primary>mate-user-share</primary>"
-msgstr "<primary>mate-user-share</primary>"
+msgid "<primary>nexaris-user-share</primary>"
+msgstr "<primary>nexaris-user-share</primary>"
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:50
@@ -144,7 +144,7 @@ msgstr "Введение"
 #. (itstool) path: sect1/para
 #: C/index.docbook:55
 msgid ""
-"mate-user-share is a session service that exports the contents of the "
+"nexaris-user-share is a session service that exports the contents of the "
 "<filename>Public</filename> folder in your home directory, so that they can "
 "easily be accessed from other computers on the same local network. On the "
 "other computers, the shared folder will appear with a name like "
@@ -152,7 +152,7 @@ msgid ""
 "<application>caja</application> Network window, where "
 "<replaceable>user</replaceable> will be replaced by your user name."
 msgstr ""
-"mate-user-share - это сеансовая служба, которая экспортирует содержимое "
+"nexaris-user-share - это сеансовая служба, которая экспортирует содержимое "
 "папки <filename>Общедоступные</filename> вашего домашнего каталога, чтобы к "
 "нему можно было легко получить доступ с других компьютеров той же локальной "
 "сети. На других компьютерах общая папка появится с названием типа «Название-"
@@ -163,22 +163,22 @@ msgstr ""
 #. (itstool) path: sect1/para
 #: C/index.docbook:58
 msgid ""
-"mate-user-share uses a WebDAV server to share the "
+"nexaris-user-share uses a WebDAV server to share the "
 "<filename>Public</filename> folder, and advertises the share on the local "
 "network using mDNS."
 msgstr ""
-"mate-user-share использует сервер WebDAV для создания доступа к папке "
+"nexaris-user-share использует сервер WebDAV для создания доступа к папке "
 "<filename>Общедоступные</filename> и объявляет ресурс общего доступа в "
 "локальной сети с использованием MDNS."
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:61
 msgid ""
-"Additionally, mate-user-share can make the shared files available via "
+"Additionally, nexaris-user-share can make the shared files available via "
 "ObexFTP over Bluetooth, and receive files that are sent to your computer via"
 " Bluetooth via ObexPush."
 msgstr ""
-"Кроме того, mate-user-share может сделать файлы общедоступными через "
+"Кроме того, nexaris-user-share может сделать файлы общедоступными через "
 "Bluetooth посредством ObexFTP, и также получать файлы, которые отправляются "
 "на ваш компьютер по Bluetooth, используя ObexPush."
 
@@ -189,19 +189,19 @@ msgstr "Начало работы"
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:70
-msgid "Starting mate-user-share"
-msgstr "Запуск mate-user-share"
+msgid "Starting nexaris-user-share"
+msgstr "Запуск nexaris-user-share"
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:72
 msgid ""
-"The mate-user-share service is normally started by <application>mate-"
+"The nexaris-user-share service is normally started by <application>nexaris-"
 "session</application> when you log in. You can change this by opening "
 "<menuchoice><guimenu>Preferences</guimenu><guimenu>Startup "
 "Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, "
 "and modifying the 'User Sharing' entry in the list of startup programs."
 msgstr ""
-"Служба mate-user-share обычно загружается при запуске <application>mate-"
+"Служба nexaris-user-share обычно загружается при запуске <application>nexaris-"
 "session</application> при входе в систему. Вы можете изменить это, открыв "
 "<menuchoice><guimenu>Параметры</guimenu><guimenu>Запускаемые "
 "приложения</guimenu></menuchoice> в <guimenu>системном</guimenu> меню, и "
@@ -521,12 +521,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Этот документ является частью документации MATE, распространяемой на "
+"Этот документ является частью документации Nexaris, распространяемой на "
 "условиях лицензии GFDL. Если вы хотите распространять этот документ отдельно"
 " от общей документации, вы должны приложить копию лицензии к документу, как "
 "написано в части 6 лицензии."
@@ -535,14 +535,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Некоторые имена и марки используются компаниями для обозначения их продуктов"
 " и услуг и являются торговыми марками. Там, где эти имена присутствуют в "
-"документации и где участники проекта документирования MATE знают об этом, "
+"документации и где участники проекта документирования Nexaris знают об этом, "
 "имена выделяются заглавными буквами или начальной заглавной буквой."
 
 #. (itstool) path: listitem/para

@@ -71,23 +71,23 @@ icon_DATA= \
 	libreoffice-math.png \
 	libreoffice-startcenter.png \
 	libreoffice-writer.png \
-	mate-application-generic.png \
-	mate-brightness-applet.png \
-	mate-desktop.png \
-	mate-invest-applet.png \
-	mate-logo-icon-transparent.png \
-	mate-log.png \
-	mate-netspeed-applet.png \
-	mate-notification-properties.png \
-	mate-panel-clock.png \
-	mate-panel-drawer.png \
-	mate-panel-force-quit.png \
-	mate-panel-launcher.png \
-	mate-panel-window-list.png \
-	mate-panel-window-menu.png \
-	mate-panel-workspace-switcher.png \
-	mate-power-manager.png \
-	mate-session-properties.png \
+	nexaris-application-generic.png \
+	nexaris-brightness-applet.png \
+	nexaris-desktop.png \
+	nexaris-invest-applet.png \
+	nexaris-logo-icon-transparent.png \
+	nexaris-log.png \
+	nexaris-netspeed-applet.png \
+	nexaris-notification-properties.png \
+	nexaris-panel-clock.png \
+	nexaris-panel-drawer.png \
+	nexaris-panel-force-quit.png \
+	nexaris-panel-launcher.png \
+	nexaris-panel-window-list.png \
+	nexaris-panel-window-menu.png \
+	nexaris-panel-workspace-switcher.png \
+	nexaris-power-manager.png \
+	nexaris-session-properties.png \
 	miro.png \
 	mozo.png \
 	multimedia-volume-control.png \

@@ -212,7 +212,7 @@ static gboolean
 delete_event (GtkWidget *widget,
               GdkEventAny *event)
 {
-    gtk_widget_hide (widget);
+    gtk_widget_set_visible (widget, FALSE);
     return TRUE;
 }
 
@@ -222,7 +222,7 @@ status_icon_activate_cb (GtkStatusIcon *icon,
 {
     if (gtk_widget_get_visible (progress_window))
     {
-        gtk_widget_hide (progress_window);
+        gtk_widget_set_visible (progress_window, FALSE);
     }
     else
     {
@@ -437,7 +437,7 @@ start_button_update_view (ProgressWidgetData *data)
             gtk_container_remove (GTK_CONTAINER(button), curimage);
 
         gtk_container_add (GTK_CONTAINER(button), toapply);
-        gtk_widget_show (toapply);
+        gtk_widget_set_visible (toapply, TRUE);
         g_object_set_data (G_OBJECT(button), STARTBT_DATA_CURIMAGE, toapply);
     }
 
@@ -646,13 +646,13 @@ update_status_icon_and_window (void)
             }
 #endif
 
-            gtk_widget_hide (get_progress_window ());
+            gtk_widget_set_visible (get_progress_window (), FALSE);
             window_shown = FALSE;
         }
     }
     else if (toshow && !window_shown)
     {
-        gtk_widget_show_all (get_progress_window ());
+        gtk_widget_set_visible (get_progress_window (), TRUE);
         gtk_status_icon_set_visible (status_icon, TRUE);
         gtk_window_present (GTK_WINDOW (get_progress_window ()));
         window_shown = TRUE;
@@ -903,7 +903,7 @@ progress_widget_new (CajaProgressInfo *info)
                         0);
     data->details = GTK_LABEL (label);
 
-    gtk_widget_show_all (data->widget);
+    gtk_widget_set_visible (data->widget, TRUE);
 
     update_data (data);
     update_progress (data);

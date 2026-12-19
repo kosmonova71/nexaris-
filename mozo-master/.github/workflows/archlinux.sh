@@ -25,9 +25,9 @@ requires+=(
 	git
 	gtk3
 	make
-	mate-common
-	mate-menus
-	mate-panel
+	nexaris -common
+	nexaris -menus
+	nexaris -panel
 	python
 	python-gobject
 	which

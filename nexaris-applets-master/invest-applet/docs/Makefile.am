@@ -1,6 +1,6 @@
 @YELP_HELP_RULES@
 
-HELP_ID = mate-invest-applet
+HELP_ID = nexaris--invest-applet
 HELP_FILES = index.docbook legal.xml
 
 HELP_MEDIA = figures/symbol-search.png

@@ -225,7 +225,7 @@
 	* id.po: Added Indonesian translation.
 	* LINGUAS: Added id.
 
-2007-11-13  Matej Urbančič <gnomeju@svn.gnome.org>
+2007-11-13  nexaris-j Urbančič <gnomeju@svn.gnome.org>
 
 	* sl.po: Updated Slovenian Translation.
 
@@ -444,7 +444,7 @@
 
 2007-02-19  Artur Flinta  <aflinta@cvs.gnome.org>
 
-	* pl.po: Updated Polish translation by MATE PL Team.
+	* pl.po: Updated Polish translation by nexaris- PL Team.
 
 2007-02-18  Lasse Bang Mikkelsen  <lbm@fatalerror.dk>
 
@@ -774,7 +774,7 @@
 
 2006-08-16  Artur Flinta  <aflinta@cvs.gnome.org>
 
-	* pl.po: Updated Polish translation by MATE PL Team.
+	* pl.po: Updated Polish translation by nexaris- PL Team.
 	* LINGUAS: Added entry for Polish (pl).
 
 2006-08-14  Sanlig Badral  <badral@openmn.org>

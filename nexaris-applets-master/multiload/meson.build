@@ -7,7 +7,7 @@ multiload_resources = gnome.compile_resources(
   source_dir: 'data',
 )
 
-executable('mate-multiload-applet',
+executable('nexaris-multiload-applet',
   [
     'src/linux-proc.c',
     'src/load-graph.c',
@@ -23,8 +23,8 @@ executable('mate-multiload-applet',
   ],
   include_directories: [compat_inc, include_directories('src')],
   c_args: [
-    '-DMULTILOAD_RESOURCE_PATH="/org/mate/mate-applets/multiload/"',
-    '-DGETTEXT_PACKAGE="mate-applets"',
+    '-DMULTILOAD_RESOURCE_PATH="/org/nexaris/nexaris-applets/multiload/"',
+    '-DGETTEXT_PACKAGE="nexaris-applets"',
     '-I' + join_paths(meson.project_source_root(), '..', 'local-rpms', 'usr', 'include', 'libgtop-2.0'),
   ],
   link_args: [
@@ -32,10 +32,10 @@ executable('mate-multiload-applet',
     '-lm',
   ],
   install: true,
-  install_dir: mate_applets_libexecdir,
+  install_dir: nexaris_applets_libexecdir,
 )
 
-shared_library('mate-multiload-applet',
+shared_library('nexaris-multiload-applet',
   [
     'src/linux-proc.c',
     'src/load-graph.c',
@@ -52,8 +52,8 @@ shared_library('mate-multiload-applet',
   include_directories: [compat_inc, include_directories('src')],
   c_args: [
     '-DENABLE_IN_PROCESS',
-    '-DMULTILOAD_RESOURCE_PATH="/org/mate/mate-applets/multiload/"',
-    '-DGETTEXT_PACKAGE="mate-applets"',
+    '-DMULTILOAD_RESOURCE_PATH="/org/nexaris/nexaris-applets/multiload/"',
+    '-DGETTEXT_PACKAGE="nexaris-applets"',
     '-I' + join_paths(meson.project_source_root(), '..', 'local-rpms', 'usr', 'include', 'libgtop-2.0'),
   ],
   link_args: [
@@ -61,39 +61,39 @@ shared_library('mate-multiload-applet',
     '-lm',
   ],
   install: true,
-  install_dir: mate_applets_pkglibdir,
+  install_dir: nexaris_applets_pkglibdir,
 )
 
-appletsdir = join_paths(mate_applets_datadir, 'mate-panel', 'applets')
-servicedir = join_paths(mate_applets_datadir, 'dbus-1', 'services')
-applet_location = join_paths(mate_applets_pkglibdir, 'libmate-multiload-applet.so')
+appletsdir = join_paths(nexaris_applets_datadir, 'nexaris-panel', 'applets')
+servicedir = join_paths(nexaris_applets_datadir, 'dbus-1', 'services')
+applet_location = join_paths(nexaris_applets_pkglibdir, 'libnexaris-multiload-applet.so')
 conf = {
   'APPLET_LOCATION': applet_location,
   'APPLET_IN_PROCESS': 'true',
-  'GETTEXT_PACKAGE': 'mate-applets',
+  'GETTEXT_PACKAGE': 'nexaris-applets',
 }
 
 install_data(
   configure_file(
-    input: 'data/org.mate.applets.MultiLoadApplet.mate-panel-applet.desktop.in.in',
-    output: 'org.mate.applets.MultiLoadApplet.mate-panel-applet',
+    input: 'data/org.nexaris.applets.MultiLoadApplet.nexaris-panel-applet.desktop.in.in',
+    output: 'org.nexaris.applets.MultiLoadApplet.nexaris-panel-applet',
     configuration: conf,
   ),
   install_dir: appletsdir,
 )
 install_data(
   configure_file(
-    input: 'data/org.mate.panel.applet.MultiLoadAppletFactory.service.in',
-    output: 'org.mate.panel.applet.MultiLoadAppletFactory.service',
+    input: 'data/org.nexaris.panel.applet.MultiLoadAppletFactory.service.in',
+    output: 'org.nexaris.panel.applet.MultiLoadAppletFactory.service',
     configuration: conf,
   ),
   install_dir: servicedir,
 )
 install_data(
   configure_file(
-    input: 'data/org.mate.panel.applet.multiload.gschema.xml.in',
-    output: 'org.mate.panel.applet.multiload.gschema.xml',
-    configuration: {'GETTEXT_PACKAGE': 'mate-applets'},
+    input: 'data/org.nexaris.panel.applet.multiload.gschema.xml.in',
+    output: 'org.nexaris.panel.applet.multiload.gschema.xml',
+    configuration: {'GETTEXT_PACKAGE': 'nexaris-applets'},
   ),
-  install_dir: mate_applets_schemadir,
+  install_dir: nexaris_applets_schemadir,
 )

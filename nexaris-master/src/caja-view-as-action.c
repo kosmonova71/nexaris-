@@ -159,9 +159,9 @@ view_as_changed_callback (CajaWindow *window,
     }
     gtk_combo_box_set_active (combo_box, selected_index);
     if (g_list_length (window->details->short_list_viewers) == 1) {
-        gtk_widget_hide(GTK_WIDGET(combo_box));
+        gtk_widget_set_visible (GTK_WIDGET(combo_box), FALSE);
     } else {
-        gtk_widget_show(GTK_WIDGET(combo_box));
+        gtk_widget_set_visible (GTK_WIDGET(combo_box), TRUE);
     }
 }
 
@@ -177,13 +177,13 @@ caja_view_as_action_create_combo (CajaNavigationWindow *window)
      * Pack it into vbox so it doesn't grow vertically when location bar does.
      */
     view_as_menu_vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 4);
-    gtk_widget_show (view_as_menu_vbox);
+    gtk_widget_set_visible (view_as_menu_vbox, TRUE);
 
     view_as_combo_box = gtk_combo_box_text_new ();
 
     gtk_widget_set_focus_on_click (view_as_combo_box, FALSE);
-    gtk_box_pack_end (GTK_BOX (view_as_menu_vbox), view_as_combo_box, TRUE, FALSE, 0);
-    gtk_widget_show (view_as_combo_box);
+    gtk_box_pack_end (GTK_BOX (view_as_menu_vbox), view_as_combo_box, FALSE, FALSE, 0);
+    gtk_widget_set_visible (view_as_combo_box, TRUE);
     g_signal_connect_object (view_as_combo_box, "changed",
                              G_CALLBACK (view_as_menu_switch_views_callback), window, 0);
 

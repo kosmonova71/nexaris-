@@ -51,7 +51,7 @@ except ImportError:
         gpgme = None
 
 try:
-    gettext.bindtextdomain("caja-dropbox","/home/shadowyfigure/MATE/stage/usr/share/locale")
+    gettext.bindtextdomain("caja-dropbox","/home/shadowyfigure/nexaris-/stage/usr/share/locale")
     gettext.textdomain("caja-dropbox")
     GETTEXT_PACKAGE = "caja-dropbox"
 except:
@@ -80,7 +80,7 @@ UNPACKING = _("Unpacking Dropbox... %d%%")
 
 PARENT_DIR = os.path.expanduser("~")
 DROPBOXD_PATH = "%s/.dropbox-dist/dropboxd" % PARENT_DIR
-DESKTOP_FILE = "/home/shadowyfigure/MATE/stage/usr/share/applications/caja-dropbox.desktop"
+DESKTOP_FILE = "/home/shadowyfigure/nexaris-/stage/usr/share/applications/caja-dropbox.desktop"
 
 enc = locale.getpreferredencoding()
 

@@ -21,7 +21,7 @@ requires+=(
 	make
 	autoconf-archive
 	intltool
-	mate-common
+	nexaris-common
 	which
 )
 

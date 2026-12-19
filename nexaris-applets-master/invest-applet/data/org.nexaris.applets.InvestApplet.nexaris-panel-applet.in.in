@@ -8,10 +8,10 @@ Description=Factory for creating the invest applet.
 [InvestApplet]
 Name=Invest
 Description=Track your invested money.
-Icon=mate-invest-applet
+Icon=Nexaris-invest-applet
 BonoboId=OAFIID:Invest_Applet_Factory
-X-MATE-Bugzilla-Bugzilla=MATE
-X-MATE-Bugzilla-Product=mate-applets
-X-MATE-Bugzilla-Component=invest
-X-MATE-Bugzilla-Version=@VERSION@
-X-MATE-Bugzilla-OtherBinaries=invest-applet
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=Nexaris-applets
+X-Nexaris-Bugzilla-Component=invest
+X-Nexaris-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-OtherBinaries=invest-applet

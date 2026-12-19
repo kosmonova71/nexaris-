@@ -2,7 +2,7 @@ NULL =
 
 AM_CPPFLAGS =			\
 	$(WARN_FLAGS)		\
-	$(MATE_APPLETS4_CFLAGS)	\
+	$(nexaris-_APPLETS4_CFLAGS)	\
 	-I$(srcdir)		\
 	$(DISABLE_DEPRECATED_CFLAGS) \
 	$(NULL)
@@ -18,7 +18,7 @@ APPLET_SOURCES =	\
 	$(NULL)
 
 APPLET_LIBS =			\
-	$(MATE_APPLETS4_LIBS)	\
+	$(nexaris-_APPLETS4_LIBS)	\
 	$(NULL)
 
 if ENABLE_IN_PROCESS

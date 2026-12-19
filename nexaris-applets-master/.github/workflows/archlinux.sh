@@ -16,7 +16,7 @@ requires=(
 	clang  # Build with clang on Archlinux
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-applets
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris--applets
 requires+=(
 	autoconf-archive
 	cpupower
@@ -34,8 +34,8 @@ requires+=(
 	libnotify
 	libsoup3
 	make
-	mate-common
-	mate-panel
+	nexaris--common
+	nexaris--panel
 	polkit
 	upower
 	which

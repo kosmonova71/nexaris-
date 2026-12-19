@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -89,7 +89,7 @@ static NADataDef data_def_profile [] = {
 				NULL,
 				NULL },
 
-	/* Path and Parameters are two separate data both in MateConf, in MateConf-derived
+	/* Path and Parameters are two separate data both in NexarisConf, in NexarisConf-derived
 	 * export files and in CACT. Only in desktop files, they are merged as only
 	 * one 'Exec' data which is splitted at read time.
 	 */

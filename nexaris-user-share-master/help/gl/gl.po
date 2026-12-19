@@ -10,7 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2022-10-29 15:25+0200\n"
 "PO-Revision-Date: 2018-12-25 11:04+0000\n"
 "Last-Translator: Wolfgang Ulbrich <raveit65.sun@gmail.com>, 2023\n"
-"Language-Team: Galician (https://app.transifex.com/mate/teams/13566/gl/)\n"
+"Language-Team: Galician (https://app.transifex.com/nexaris/teams/13566/gl/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -31,9 +31,9 @@ msgstr "Manual para compartir ficheiros persoais"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:11
-msgid "<year>2015-2020</year> <holder>MATE Documentation Project</holder>"
+msgid "<year>2015-2020</year> <holder>Nexaris Documentation Project</holder>"
 msgstr ""
-"<year>2015-2020</year> <holder>Proxecto de documentación do MATE</holder>"
+"<year>2015-2020</year> <holder>Proxecto de documentación do Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:15
@@ -57,8 +57,8 @@ msgstr "<revnumber>1.0</revnumber> <date>2009</date> <_:revdescription-1/>"
 
 #. (itstool) path: articleinfo/releaseinfo
 #: C/index.docbook:39
-msgid "This manual describes version 2.26 of mate-user-share."
-msgstr "Este manual describe a versión 2.26 do mate-user-share."
+msgid "This manual describes version 2.26 of nexaris-user-share."
+msgstr "Este manual describe a versión 2.26 do nexaris-user-share."
 
 #. (itstool) path: legalnotice/title
 #: C/index.docbook:41
@@ -68,28 +68,28 @@ msgstr "Comentarios"
 #. (itstool) path: legalnotice/para
 #: C/index.docbook:42
 msgid ""
-"To report a bug or make a suggestion regarding the mate-user-share "
+"To report a bug or make a suggestion regarding the nexaris-user-share "
 "application or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
-"Para informar dun fallo ou facer unha suxestión sobre a aplicación mate-"
-"user-share ou este manual, siga as instrucións na <ulink url=\"help:mate-"
-"user-guide/feedback\" type=\"help\">páxina de comentarios do MATE</ulink>."
+"Para informar dun fallo ou facer unha suxestión sobre a aplicación nexaris-"
+"user-share ou este manual, siga as instrucións na <ulink url=\"help:nexaris-"
+"user-guide/feedback\" type=\"help\">páxina de comentarios do Nexaris</ulink>."
 
 #. (itstool) path: abstract/para
 #: C/index.docbook:45
 msgid ""
-"mate-user-share is a session service that enables easy sharing of files "
+"nexaris-user-share is a session service that enables easy sharing of files "
 "between several computers."
 msgstr ""
-"mate-user-share é un servizo de sesión que permite compartir ficheiros "
+"nexaris-user-share é un servizo de sesión que permite compartir ficheiros "
 "facilmente entre varios computadores."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:49
-msgid "<primary>mate-user-share</primary>"
-msgstr "<primary>mate-user-share</primary>"
+msgid "<primary>nexaris-user-share</primary>"
+msgstr "<primary>nexaris-user-share</primary>"
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:50
@@ -109,7 +109,7 @@ msgstr "Introdución"
 #. (itstool) path: sect1/para
 #: C/index.docbook:55
 msgid ""
-"mate-user-share is a session service that exports the contents of the "
+"nexaris-user-share is a session service that exports the contents of the "
 "<filename>Public</filename> folder in your home directory, so that they can "
 "easily be accessed from other computers on the same local network. On the "
 "other computers, the shared folder will appear with a name like "
@@ -117,7 +117,7 @@ msgid ""
 "<application>caja</application> Network window, where "
 "<replaceable>user</replaceable> will be replaced by your user name."
 msgstr ""
-"mate-user-share é un servizo de sesión que exporta o contido do cartafol "
+"nexaris-user-share é un servizo de sesión que exporta o contido do cartafol "
 "<filename>Público</filename> no seu directorio persoal, para que poidan "
 "acceder facilmente dende outros computadores da mesma rede local. Nos outros"
 " computadores, o cartafol compartido aparecerá cun nome como «ficheiros "
@@ -128,22 +128,22 @@ msgstr ""
 #. (itstool) path: sect1/para
 #: C/index.docbook:58
 msgid ""
-"mate-user-share uses a WebDAV server to share the "
+"nexaris-user-share uses a WebDAV server to share the "
 "<filename>Public</filename> folder, and advertises the share on the local "
 "network using mDNS."
 msgstr ""
-"mate-user-share usa un servidor WebDAV para compartir o cartafol "
+"nexaris-user-share usa un servidor WebDAV para compartir o cartafol "
 "<filename>Público</filename> e anuncia a compartición na rede local mediante"
 " mDNS."
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:61
 msgid ""
-"Additionally, mate-user-share can make the shared files available via "
+"Additionally, nexaris-user-share can make the shared files available via "
 "ObexFTP over Bluetooth, and receive files that are sent to your computer via"
 " Bluetooth via ObexPush."
 msgstr ""
-"Ademais, o  mate-user-share pode facer que os ficheiros compartidos estean "
+"Ademais, o  nexaris-user-share pode facer que os ficheiros compartidos estean "
 "dispoñibles a través de ObexFTP a través de Bluetooth e recibir os ficheiros"
 " que se envían ao ordenador a través de Bluetooth a través de ObexPush."
 
@@ -154,19 +154,19 @@ msgstr "Comezando"
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:70
-msgid "Starting mate-user-share"
-msgstr "Iniciando mate-user-share"
+msgid "Starting nexaris-user-share"
+msgstr "Iniciando nexaris-user-share"
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:72
 msgid ""
-"The mate-user-share service is normally started by <application>mate-"
+"The nexaris-user-share service is normally started by <application>nexaris-"
 "session</application> when you log in. You can change this by opening "
 "<menuchoice><guimenu>Preferences</guimenu><guimenu>Startup "
 "Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, "
 "and modifying the 'User Sharing' entry in the list of startup programs."
 msgstr ""
-"O servizo do mate-user-share normalmente é iniciado por <application>mate-"
+"O servizo do nexaris-user-share normalmente é iniciado por <application>nexaris-"
 "session</application> ao iniciar sesión. Pode cambiar isto abrindo "
 "<menuchoice><guimenu>Preferencias</guimenu><guimenu>Aplicacións de "
 "inicio</guimenu></menuchoice> no menú <guimenu>Sistema</guimenu> e "
@@ -489,12 +489,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Este manual forma parte da colección de manuais MATE distribuídos baixo a "
+"Este manual forma parte da colección de manuais Nexaris distribuídos baixo a "
 "licenza GFDL. Se quere distribuír este manual separadamente da colección, "
 "pode facelo engadindo unha copia da licenza ao manual, tal e como está "
 "descrito na sección 6 da licenza."
@@ -503,15 +503,15 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Moitos dos nomes utilizados polas empresas para distinguir os seus produtos "
 "e servizos son reivindicados como marcas comerciais. Cando estes nomes "
-"aparecen en calquera documentación de MATE e os membros do Proxecto de "
-"documentación de MATE son conscientes das marcas rexistradas, os nomes están"
+"aparecen en calquera documentación de Nexaris e os membros do Proxecto de "
+"documentación de Nexaris son conscientes das marcas rexistradas, os nomes están"
 " en letras maiúsculas ou maiúsculas iniciais."
 
 #. (itstool) path: listitem/para

@@ -1,10 +1,10 @@
 notification_area_deps = [
   gtk_dep,
-  mate_desktop_dep,
+  nexaris_desktop_dep,
 ]
 
 notification_area_c_args = [
-  '-DMATELOCALEDIR="@0@"'.format(mate_panel_localedir),
+  '-DNEXARISLOCALEDIR="@0@"'.format(nexaris_panel_localedir),
   '-DG_LOG_DOMAIN="notification-area-applet"',
   '-DPROVIDE_WATCHER_SERVICE=1',
 ] + disable_deprecated_flags
@@ -73,11 +73,11 @@ notification_area_sources = [
   na_resources_h,
 ]
 
-notification_area_full_deps = notification_area_deps + libmate_panel_applet_deps
+notification_area_full_deps = notification_area_deps + libnexaris_panel_applet_deps
 
 notification_area_inc_dirs = [
   include_directories('.'),
-  libmate_panel_applet_inc,
+  libnexaris_panel_applet_inc,
 ]
 
 if notification_area_inprocess
@@ -86,64 +86,64 @@ if notification_area_inprocess
     include_directories: notification_area_inc_dirs,
     dependencies: notification_area_full_deps,
     c_args: notification_area_c_args,
-    link_with: [libmate_panel_applet_lib, libtray, libstatus_notifier, libstatus_notifier_watcher] + libtray_extra_link,
+    link_with: [libnexaris_panel_applet_lib, libtray, libstatus_notifier, libstatus_notifier_watcher] + libtray_extra_link,
     install: true,
-    install_dir: mate_panel_pkglibdir,
+    install_dir: nexaris_panel_pkglibdir,
   )
   notification_area_applet_in_process = 'true'
-  notification_area_applet_location = join_paths(mate_panel_pkglibdir, 'libnotification-area-applet.so')
+  notification_area_applet_location = join_paths(nexaris_panel_pkglibdir, 'libnotification-area-applet.so')
 else
   notification_area_applet = executable('notification-area-applet',
     notification_area_sources,
     include_directories: notification_area_inc_dirs,
     dependencies: notification_area_full_deps,
     c_args: notification_area_c_args,
-    link_with: [libmate_panel_applet_lib, libtray, libstatus_notifier, libstatus_notifier_watcher] + libtray_extra_link,
+    link_with: [libnexaris_panel_applet_lib, libtray, libstatus_notifier, libstatus_notifier_watcher] + libtray_extra_link,
     install: true,
-    install_dir: mate_panel_libexecdir,
+    install_dir: nexaris_panel_libexecdir,
   )
   notification_area_applet_in_process = 'false'
-  notification_area_applet_location = join_paths(mate_panel_libexecdir, 'notification-area-applet')
+  notification_area_applet_location = join_paths(nexaris_panel_libexecdir, 'notification-area-applet')
 endif
 
 # applet registration file
 notification_area_applet_desktop_in = configure_file(
-  input: 'org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in.in',
-  output: 'org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in',
+  input: 'org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet.desktop.in.in',
+  output: 'org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet.desktop.in',
   configuration: {
     'IN_PROCESS': notification_area_applet_in_process,
     'LOCATION': notification_area_applet_location,
-    'VERSION': mate_panel_version,
+    'VERSION': nexaris_panel_version,
   },
 )
 
 notification_area_applet_desktop = i18n.merge_file(
   input: notification_area_applet_desktop_in,
-  output: 'org.mate.panel.NotificationAreaApplet.mate-panel-applet',
+  output: 'org.nexaris.panel.NotificationAreaApplet.nexaris-panel-applet',
   type: 'desktop',
   po_dir: '../../po',
   install: true,
-  install_dir: mate_panel_appletsdir,
+  install_dir: nexaris_panel_appletsdir,
 )
 
 if not notification_area_inprocess
   notification_area_service = configure_file(
-    input: 'org.mate.panel.applet.NotificationAreaAppletFactory.service.in',
-    output: 'org.mate.panel.applet.NotificationAreaAppletFactory.service',
+    input: 'org.nexaris.panel.applet.NotificationAreaAppletFactory.service.in',
+    output: 'org.nexaris.panel.applet.NotificationAreaAppletFactory.service',
     configuration: {
       'LOCATION': notification_area_applet_location,
     },
   )
   install_data(notification_area_service,
-    install_dir: join_paths(mate_panel_datadir, 'dbus-1', 'services'),
+    install_dir: join_paths(nexaris_panel_datadir, 'dbus-1', 'services'),
   )
 endif
 
 # gsettings schema
 notification_area_gschema = configure_file(
-  input: 'org.mate.panel.applet.notification-area.gschema.xml.in',
-  output: 'org.mate.panel.applet.notification-area.gschema.xml',
-  configuration: {'GETTEXT_PACKAGE': mate_panel_gettext_package},
+  input: 'org.nexaris.panel.applet.notification-area.gschema.xml.in',
+  output: 'org.nexaris.panel.applet.notification-area.gschema.xml',
+  configuration: {'GETTEXT_PACKAGE': nexaris_panel_gettext_package},
 )
 
-install_data(notification_area_gschema, install_dir: mate_panel_schemadir)
+install_data(notification_area_gschema, install_dir: nexaris_panel_schemadir)

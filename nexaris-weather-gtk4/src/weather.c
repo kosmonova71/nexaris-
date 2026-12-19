@@ -37,7 +37,7 @@
 
 #include <gdk-pixbuf/gdk-pixbuf.h>
 
-#define MATEWEATHER_I_KNOW_THIS_IS_UNSTABLE
+#define NexarisWEATHER_I_KNOW_THIS_IS_UNSTABLE
 #include "weather.h"
 #include "weather-priv.h"
 
@@ -51,31 +51,31 @@
 static void _weather_internal_check (void);
 
 static inline void
-mateweather_gettext_init (void)
+nexarisweather_gettext_init (void)
 {
-    static gsize mateweather_gettext_initialized = FALSE;
+    static gsize nexarisweather_gettext_initialized = FALSE;
 
-    if (G_UNLIKELY (g_once_init_enter (&mateweather_gettext_initialized))) {
-        bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+    if (G_UNLIKELY (g_once_init_enter (&nexarisweather_gettext_initialized))) {
+        bindtextdomain (GETTEXT_PACKAGE, NexarisLOCALEDIR);
 #ifdef HAVE_BIND_TEXTDOMAIN_CODESET
         bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 #endif
-        g_once_init_leave (&mateweather_gettext_initialized, TRUE);
+        g_once_init_leave (&nexarisweather_gettext_initialized, TRUE);
     }
 }
 
 const char *
-mateweather_gettext (const char *str)
+nexarisweather_gettext (const char *str)
 {
-    mateweather_gettext_init ();
+    nexarisweather_gettext_init ();
     return dgettext (GETTEXT_PACKAGE, str);
 }
 
 const char *
-mateweather_dpgettext (const char *context,
+nexarisweather_dpgettext (const char *context,
                     const char *str)
 {
-    mateweather_gettext_init ();
+    nexarisweather_gettext_init ();
     return g_dpgettext2 (GETTEXT_PACKAGE, context, str);
 }
 

@@ -892,8 +892,8 @@ msgstr "Έργο τεκμηρίωσης GNOME"
 
 #. (itstool) path: publisher/publishername
 #: C/articleinfo.xml:40
-msgid "MATE Documentation Project"
-msgstr "Έργο Τεκμηρίωσης MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Έργο Τεκμηρίωσης Nexaris"
 
 #. (itstool) path: author/firstname
 #: C/articleinfo.xml:45
@@ -4223,7 +4223,7 @@ msgstr ""
 #. (itstool) path: para/productname
 #. (itstool) path: phrase/productname
 #: C/cact-starting.xml:413 C/cact-starting.xml:417 C/cact-starting.xml:678
-msgid "MateDialog"
+msgid "NexarisDialog"
 msgstr ""
 
 #. (itstool) path: formalpara/para
@@ -4916,7 +4916,7 @@ msgid ""
 "written by Frederic Ruaudel (<email>grumz@grumz.net</email>) and Rodrigo "
 "Moya (<email>rodrigo@gnome-db.org</email>). It has been thoroughly improved "
 "by Pierre Wieser (<email>pwieser@trychlos.org</email>) and Wolfgang Ulbrich "
-"(<email>mate@raveit.de</email>). It is currently maintained by MATE "
+"(<email>mate@raveit.de</email>). It is currently maintained by Nexaris "
 "developers."
 msgstr ""
 
@@ -4935,7 +4935,7 @@ msgid ""
 "To report a bug or make a suggestion regarding <productname>Caja-"
 "Actions</productname>, the <application>Caja-Actions Configuration "
 "Tool</application> or this manual, follow the directions in the <ulink "
-"url=\"help:nexaris-user-guide#feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide#feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>, or you may prefer, at your convenience, directly open a bug or"
 " a request for enhancement in <ulink url=\"https://github.com/nexaris-"
 "desktop/caja-actions/issues\" type=\"http\">Bugzilla website</ulink>."
@@ -4960,12 +4960,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:17
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Αυτή η τεκμηρίωση είναι μέρος της συλλογής τεκμηρίωσης του MATE όπως "
+"Αυτή η τεκμηρίωση είναι μέρος της συλλογής τεκμηρίωσης του Nexaris όπως "
 "διανέμεται υπό τους όρους του GFDL. Εάν επιθυμείτε να διανείμετε αυτή την "
 "τεκμηρίωση ξεχωριστά από την συλλογή, μπορείτε να το κάνετε εάν η τεκμηρίωση"
 " συνοδεύεται από αντίγραφο της άδειας (GFDL) όπως περιγράφεται στον τομέα 6 "
@@ -4975,14 +4975,14 @@ msgstr ""
 #: C/legalnotice.xml:24
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Πολλά από τα ονόματα που χρησιμοποιούνται από εταιρίες για να ξεχωρίσουν τα "
 "προϊόντα και τις υπηρεσίες είναι σήματα κατατεθέν. Όπου αυτά τα ονόματα "
-"εμφανίζονται στην τεκμηρίωση MATE, και τα μέλη της ομάδας τεκμηρίωσης MATE "
+"εμφανίζονται στην τεκμηρίωση Nexaris, και τα μέλη της ομάδας τεκμηρίωσης Nexaris "
 "έχουν γνώση αυτών, τότε αυτά αναγράφονται με κεφαλαίους χαρακτήρες ή με "
 "αρχικούς κεφαλαίους χαρακτήρες."
 

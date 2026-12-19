@@ -7,7 +7,7 @@
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
-#include <mate-panel-dialog.h>
+#include <nexaris-panel-dialog.h>
 
 #include "clock.h"
 #include "clock-face.h"
@@ -226,11 +226,11 @@ static void
 make_current_cb (gpointer data, GError *error)
 {
         if (error) {
-                GtkWidget *dialog = mate_panel_message_dialog_new (NULL,
+                GtkWidget *dialog = nexaris_panel_message_dialog_new (NULL,
                                                                    GTK_MESSAGE_ERROR,
                                                                    _("Failed to set the system timezone"));
-                mate_panel_message_dialog_set_secondary_text (dialog, error->message);
-                mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+                nexaris_panel_message_dialog_set_secondary_text (dialog, error->message);
+                nexaris_panel_dialog_add_button (Nexaris_PANEL_DIALOG (dialog),
                                               _("_Close"), "window-close",
                                               GTK_RESPONSE_CLOSE);
                 g_signal_connect (dialog, "response",
@@ -667,8 +667,8 @@ weather_info_setup_tooltip (WeatherInfo *info, ClockLocation *location, GtkToolt
         temp = g_strdup (weather_info_get_temp (info));
         apparent = g_strdup (weather_info_get_apparent (info));
         if (strcmp (apparent, temp) != 0 &&
-            /* FMQ: it's broken to read from another module's translations; add some API to libmateweather. */
-            strcmp (apparent, dgettext ("mate-applets-2.0", "Unknown")) != 0)
+            /* FMQ: it's broken to read from another module's translations; add some API to libnexaris-weather. */
+            strcmp (apparent, dgettext ("nexaris-applets-2.0", "Unknown")) != 0)
                 /* Translators: The two strings are temperatures. */
                 line2 = g_strdup_printf (_("%s, feels like %s"), temp, apparent);
         else
@@ -677,7 +677,7 @@ weather_info_setup_tooltip (WeatherInfo *info, ClockLocation *location, GtkToolt
         g_free (apparent);
 
         wind = weather_info_get_wind (info);
-        if (strcmp (wind, dgettext ("mate-applets-2.0", "Unknown")) != 0)
+        if (strcmp (wind, dgettext ("nexaris-applets-2.0", "Unknown")) != 0)
                 line3 = g_strdup_printf ("%s\n", wind);
         else
                 line3 = g_strdup ("");

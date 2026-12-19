@@ -6,18 +6,18 @@
    Copyright (C) 2004 Novell, Inc.
    Copyright (C) 2007 Red Hat, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but APPLICATIONOUT ANY WARRANTY; applicationout even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along application the Mate Library; see the file COPYING.LIB.  If not,
+   License along application the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -310,7 +310,7 @@ add_clicked_cb (GtkButton *button,
                  chooser->details->orig_mime_type);
     }
     /* GTK4: gtk_window_set_screen() is gone (single display). */
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 }
 
 static void
@@ -398,7 +398,7 @@ caja_mime_application_chooser_init (CajaMimeApplicationChooser *chooser)
     gtk_box_pack_start (GTK_BOX (chooser), chooser->details->label,
                         FALSE, FALSE, 0);
 
-    gtk_widget_show (chooser->details->label);
+    gtk_widget_set_visible (chooser->details->label, TRUE);
 
     scrolled = gtk_scrolled_window_new ();
 
@@ -409,11 +409,11 @@ caja_mime_application_chooser_init (CajaMimeApplicationChooser *chooser)
     gtk_scrolled_window_set_has_frame (GTK_SCROLLED_WINDOW (scrolled), TRUE);
     gtk_scrolled_window_set_overlay_scrolling (GTK_SCROLLED_WINDOW (scrolled), FALSE);
 
-    gtk_widget_show (scrolled);
+    gtk_widget_set_visible (scrolled, TRUE);
     gtk_box_pack_start (GTK_BOX (chooser), scrolled, TRUE, TRUE, 6);
 
     chooser->details->treeview = create_tree_view (chooser);
-    gtk_widget_show (chooser->details->treeview);
+    gtk_widget_set_visible (chooser->details->treeview, TRUE);
 
     gtk_container_add (GTK_CONTAINER (scrolled),
                        chooser->details->treeview);
@@ -428,7 +428,7 @@ caja_mime_application_chooser_init (CajaMimeApplicationChooser *chooser)
         gtk_box_append (GTK_BOX (box), spacer);
     }
     gtk_box_append (GTK_BOX (chooser), box);
-    gtk_widget_show (box);
+    gtk_widget_set_visible (box, TRUE);
 
     button = gtk_button_new_with_mnemonic (_("_Add"));
     gtk_button_set_icon_name (GTK_BUTTON (button), "list-add");
@@ -437,7 +437,7 @@ caja_mime_application_chooser_init (CajaMimeApplicationChooser *chooser)
                       G_CALLBACK (add_clicked_cb),
                       chooser);
 
-    gtk_widget_show (button);
+    gtk_widget_set_visible (button, TRUE);
     gtk_box_append (GTK_BOX (box), button);
 
     button = gtk_button_new_with_mnemonic (_("_Remove"));
@@ -447,7 +447,7 @@ caja_mime_application_chooser_init (CajaMimeApplicationChooser *chooser)
                       G_CALLBACK (remove_clicked_cb),
                       chooser);
 
-    gtk_widget_show (button);
+    gtk_widget_set_visible (button, TRUE);
     gtk_box_append (GTK_BOX (box), button);
 
     chooser->details->remove_button = button;
@@ -457,7 +457,7 @@ caja_mime_application_chooser_init (CajaMimeApplicationChooser *chooser)
                       G_CALLBACK (reset_clicked_cb),
                       chooser);
 
-    gtk_widget_show (button);
+    gtk_widget_set_visible (button, TRUE);
     gtk_box_append (GTK_BOX (box), button);
 
     g_signal_connect (caja_signaller_get_current (),

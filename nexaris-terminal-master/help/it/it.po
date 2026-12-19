@@ -12,7 +12,7 @@ msgstr ""
 "POT-Creation-Date: 2023-09-10 09:13+0200\n"
 "PO-Revision-Date: 2018-10-05 19:26+0000\n"
 "Last-Translator: Alessandro Volturno <alelvb@inwind.it>, 2023\n"
-"Language-Team: Italian (https://app.transifex.com/mate/teams/13566/it/)\n"
+"Language-Team: Italian (https://app.transifex.com/nexaris/teams/13566/it/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -26,8 +26,8 @@ msgstr "Alessandro Volturno, 2020, 2023"
 
 #. (itstool) path: credit/name
 #: C/index.page:5 C/index.page:33
-msgid "MATE Documentation Project"
-msgstr "Progetto Documentazione di MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Progetto Documentazione di Nexaris"
 
 #. (itstool) path: credit/name
 #: C/index.page:9
@@ -62,13 +62,13 @@ msgstr "Alexander Kirillov"
 
 #. (itstool) path: credit/name
 #: C/index.page:36
-msgid "MATE Documentation Team"
-msgstr "Team Documentazione di MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Team Documentazione di Nexaris"
 
 #. (itstool) path: affiliation/orgname
 #: C/index.page:38
-msgid "MATE DESKTOP"
-msgstr "MATE DESKTOP"
+msgid "Nexaris DESKTOP"
+msgstr "Nexaris DESKTOP"
 
 #. (itstool) path: credit/name
 #: C/index.page:42
@@ -83,8 +83,8 @@ msgstr "Progetto Documentazione di GNOME"
 
 #. (itstool) path: info/releaseinfo
 #: C/index.page:68
-msgid "This manual describes version 1.22 of MATE Terminal."
-msgstr "Questo manuale descrive la versione 1.22 di MATE Terminal"
+msgid "This manual describes version 1.22 of Nexaris Terminal."
+msgstr "Questo manuale descrive la versione 1.22 di Nexaris Terminal"
 
 #. (itstool) path: info/desc
 #: C/index.page:70
@@ -93,8 +93,8 @@ msgstr "applicatione per il terminale"
 
 #. (itstool) path: page/title
 #: C/index.page:75
-msgid "MATE Terminal"
-msgstr "MATE Terminal"
+msgid "Nexaris Terminal"
+msgstr "Nexaris Terminal"
 
 #. (itstool) path: section/title
 #: C/index.page:80
@@ -103,9 +103,9 @@ msgstr "Per iniziare"
 
 #. (itstool) path: section/p
 #: C/index.page:81
-msgid "The following sections describe how to start <app>MATE Terminal</app>."
+msgid "The following sections describe how to start <app>Nexaris Terminal</app>."
 msgstr ""
-"Le sezioni che seguono descrivono come avviare <app>MATE Terminal</app>."
+"Le sezioni che seguono descrivono come avviare <app>Nexaris Terminal</app>."
 
 #. (itstool) path: section/title
 #: C/index.page:86
@@ -120,14 +120,14 @@ msgstr "Preferenze"
 #. (itstool) path: section/p
 #: C/index.page:90
 msgid ""
-"To configure <app>MATE Terminal</app>, choose <guiseq><gui "
+"To configure <app>Nexaris Terminal</app>, choose <guiseq><gui "
 "style=\"guimenu\">Edit</gui><gui style=\"guimenuitem\">Current "
 "Profile</gui></guiseq>. To configure another profile that you set up choose "
 "<guiseq><gui style=\"guimenu\">Edit</gui><gui "
 "style=\"guimenuitem\">Profiles</gui></guiseq>, select the profile you want "
 "to edit, then click <gui style=\"guibutton\">Edit</gui>."
 msgstr ""
-"Per configurare <app>MATE Terminal</app>, selezionare <guiseq><gui "
+"Per configurare <app>Nexaris Terminal</app>, selezionare <guiseq><gui "
 "style=\"guimenu\">Modifica</gui><gui style=\"guimenuitem\">Profilo "
 "Corrente</gui></guiseq>. Per configurare un altro profilo che è stato "
 "impostato da voi, selezionare <guiseq><gui "
@@ -139,12 +139,12 @@ msgstr ""
 #: C/index.page:92
 msgid ""
 "The <gui style=\"guilabel\">Editing Profile</gui> dialog contains the "
-"following tabbed sections that you can use to configure <app>MATE "
+"following tabbed sections that you can use to configure <app>Nexaris "
 "Terminal</app>:"
 msgstr ""
 "La finestra di dialogo <gui style=\"guilabel\">Preferenze del profilo</gui> "
 "contiene le seguenti sezioni a schede che è possibile utilizzare per "
-"configurare <app>MATE Terminal</app>:"
+"configurare <app>Nexaris Terminal</app>:"
 
 #. (itstool) path: p/link
 #: C/legal.xml:5
@@ -270,25 +270,25 @@ msgstr ""
 "PERDITA DI AVVIAMENTO, INTERRUZIONE DEL LAVORO, GUASTO O MALFUNZIONAMENTO "
 "DEL COMPUTER O QUALUNQUE ALTRO DANNO O PERDITA DERIVANTE O CORRELATA ALL'USO"
 " DEL DOCUMENTO O DI UNA SUA VERSIONE MODIFICATA, ANCHE QUALORA LE PERSONE "
-"CITATE FOSSERO STATE INFORMATE DELLA POSSIBILITÀ DI TALI DANNI."
+"CITATE FOSSERO STATE INFORNexaris DELLA POSSIBILITÀ DI TALI DANNI."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-contents.page:7
+#: C/nexaris-terminal-contents.page:7
 msgid "Working with the Contents of Terminal Windows"
 msgstr "Lavorare con il contenuto delle finestre del Terminale"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-contents.page:10
+#: C/nexaris-terminal-contents.page:10
 msgid "To scroll through previous commands and output:"
 msgstr "Scorrere i comandi e l'output precedenti:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:11
+#: C/nexaris-terminal-contents.page:11
 msgid "Perform one of the following actions:"
 msgstr "Eseguire una delle seguenti azioni:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:16
+#: C/nexaris-terminal-contents.page:16
 msgid ""
 "Use the scrollbar, which is usually displayed on the right of the terminal "
 "window."
@@ -297,7 +297,7 @@ msgstr ""
 "destra della finestra del terminale."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:20
+#: C/nexaris-terminal-contents.page:20
 msgid ""
 "Press the <keyseq><key>Shift</key><key>Page Up</key></keyseq>, "
 "<keyseq><key>Shift</key><key>Page Down</key></keyseq>, "
@@ -310,7 +310,7 @@ msgstr ""
 "<keyseq><key>Shift</key><key>End</key></keyseq>."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:24
+#: C/nexaris-terminal-contents.page:24
 msgid ""
 "The number of lines that you can scroll back to in the terminal window is "
 "determined by the <gui style=\"guilabel\">Scrollback</gui> setting in the "
@@ -330,17 +330,17 @@ msgstr ""
 "<keyseq><key>Control</key><key>Shift</key><key>Giù</key></keyseq>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-contents.page:28
+#: C/nexaris-terminal-contents.page:28
 msgid "To select and copy text:"
 msgstr "Selezionare e copiare il testo:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:29
+#: C/nexaris-terminal-contents.page:29
 msgid "You can select text in any of the following ways:"
 msgstr "È possibile selezionare il testo in uno qualsiasi dei modi seguenti:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:34
+#: C/nexaris-terminal-contents.page:34
 msgid ""
 "To select a character at a time, click on the first character that you want "
 "to select and drag the mouse to the last character that you want to select."
@@ -350,7 +350,7 @@ msgstr ""
 " si vuole selezionare. "
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:38
+#: C/nexaris-terminal-contents.page:38
 msgid ""
 "To select a word at a time, double-click on the first word that you want to "
 "select and drag the mouse to the last word that you want to select. Symbols "
@@ -361,7 +361,7 @@ msgstr ""
 "desidera selezionare. I simboli vengono selezionati singolarmente."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:42
+#: C/nexaris-terminal-contents.page:42
 msgid ""
 "To select a line at a time, triple-click on the first line that you want to "
 "select and drag the mouse to the last line that you want to select."
@@ -371,28 +371,28 @@ msgstr ""
 "desidera selezionare."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:46
+#: C/nexaris-terminal-contents.page:46
 msgid ""
 "These actions select all text between the first and last items. For all text"
-" selections, <app>MATE Terminal</app> copies the selected text into the "
+" selections, <app>Nexaris Terminal</app> copies the selected text into the "
 "clipboard when you release the mouse button. To explicitly copy the selected"
 " text, choose <guiseq><gui style=\"guimenu\">Edit</gui><gui "
 "style=\"guimenuitem\">Copy</gui></guiseq>."
 msgstr ""
 "Queste azioni selezionano tutto il testo compreso tra il primo e l'ultimo "
-"oggetto. In qualsiasi caso, <app>MATE Terminal</app> copia il testo "
+"oggetto. In qualsiasi caso, <app>Nexaris Terminal</app> copia il testo "
 "selezionato negli appunti quando si rilascia il pulsante del mouse. Per "
 "copiare il testo in modo esplicito, selezionare <guiseq><gui "
 "style=\"guimenu\">Modifica</gui><gui "
 "style=\"guimenuitem\">Copia</gui></guiseq>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-contents.page:50
+#: C/nexaris-terminal-contents.page:50
 msgid "To paste text into a terminal:"
 msgstr "Incollare testo in un Terminale:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:51
+#: C/nexaris-terminal-contents.page:51
 msgid ""
 "If you previously copied text to the clipboard, you can paste the text into "
 "a terminal by performing one of the following actions:"
@@ -401,7 +401,7 @@ msgstr ""
 "nel terminale eseguendo una delle seguenti azioni:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:55
+#: C/nexaris-terminal-contents.page:55
 msgid ""
 "To paste text that you copied by selection only, middle-click at the command"
 " prompt. If you do not have a middle mouse button, refer to the X Server "
@@ -413,7 +413,7 @@ msgstr ""
 "emulare il bottone centrale."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:59
+#: C/nexaris-terminal-contents.page:59
 msgid ""
 "To paste text that you explicitly copied, choose <guiseq><gui "
 "style=\"guimenu\">Edit</gui><gui style=\"guimenuitem\">Paste</gui></guiseq>."
@@ -423,12 +423,12 @@ msgstr ""
 "style=\"guimenuitem\">Incolla</gui></guiseq>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-contents.page:65
+#: C/nexaris-terminal-contents.page:65
 msgid "To drag a file name into a terminal window:"
 msgstr "Trascinare un file in una finestra del terminale:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:66
+#: C/nexaris-terminal-contents.page:66
 msgid ""
 "You can drag a file name to a terminal from another application such as a "
 "file manager. The terminal displays the path and the full name of the file."
@@ -438,12 +438,12 @@ msgstr ""
 "percorso ed il nome completo del file."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-contents.page:70
+#: C/nexaris-terminal-contents.page:70
 msgid "To access a link:"
 msgstr "Accedere ad un collegamento:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:71
+#: C/nexaris-terminal-contents.page:71
 msgid ""
 "To access a Uniform Resource Locator (URL) that is displayed in a terminal, "
 "perform the following steps:"
@@ -452,7 +452,7 @@ msgstr ""
 "terminale, procedere come segue:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-contents.page:73
+#: C/nexaris-terminal-contents.page:73
 msgid ""
 "Move the mouse over the URL until the URL is underlined. Right-click on the "
 "URL to open a popup menu. Choose <gui style=\"guimenuitem\">Open Link</gui> "
@@ -465,12 +465,12 @@ msgstr ""
 "che mostrerà il file localizzato a quell'URL.  "
 
 #. (itstool) path: page/title
-#: C/mate-terminal-encoding.page:7
+#: C/nexaris-terminal-encoding.page:7
 msgid "To Change the Character Encoding"
 msgstr "Modificare la codifica dei caratteri"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-encoding.page:8
+#: C/nexaris-terminal-encoding.page:8
 msgid ""
 "To change the list of character encodings displayed in the <gui "
 "style=\"guisubmenu\">Set Character Encoding</gui> menu, perform the "
@@ -481,7 +481,7 @@ msgstr ""
 "come segue:"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-encoding.page:11
+#: C/nexaris-terminal-encoding.page:11
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">Terminal</gui><gui "
 "style=\"guisubmenu\">Set Character Encoding</gui><gui "
@@ -509,48 +509,48 @@ msgstr ""
 "style=\"guilabel\">Aggiungi o rimuovi codifiche del terminale</gui>."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-first-start.page:7
-msgid "When You First Start MATE Terminal"
-msgstr "Quando si avvia il Terminale di MATE per la prima volta"
+#: C/nexaris-terminal-first-start.page:7
+msgid "When You First Start Nexaris Terminal"
+msgstr "Quando si avvia il Terminale di Nexaris per la prima volta"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-first-start.page:8
+#: C/nexaris-terminal-first-start.page:8
 msgid ""
-"When you start <app>MATE Terminal</app> for the first time, the application "
+"When you start <app>Nexaris Terminal</app> for the first time, the application "
 "opens a terminal window with a group of default settings. The group of "
 "default settings is called the Default profile."
 msgstr ""
-"Quando si avvia <app>MATE Terminal</app> per la prima volta, l'applicazione "
+"Quando si avvia <app>Nexaris Terminal</app> per la prima volta, l'applicazione "
 "apre una finestra di terminale con un gruppo di impostazioni predefinite. Il"
 " gruppo di impostazioni predefinite è chiamato il profilo Predefinito."
 
 #. (itstool) path: figure/title
-#: C/mate-terminal-first-start.page:11
-msgid "Example of a Default MATE Terminal Window"
-msgstr "Esempio di una finestra MATE Terminal con il profilo Predefinito"
+#: C/nexaris-terminal-first-start.page:11
+msgid "Example of a Default Nexaris Terminal Window"
+msgstr "Esempio di una finestra Nexaris Terminal con il profilo Predefinito"
 
 #. (itstool) path: figure/media
 #. This is a reference to an external file such as an image or video. When
 #. the file changes, the md5 hash will change to let you know you need to
 #. update your localized copy. The msgstr is not used at all. Set it to
 #. whatever you like once you have updated your copy of the file.
-#: C/mate-terminal-first-start.page:12
+#: C/nexaris-terminal-first-start.page:12
 msgctxt "_"
 msgid ""
-"external ref='figures/mate-terminal-default.png' "
+"external ref='figures/nexaris-terminal-default.png' "
 "md5='fccdfe734f4180cb393cd23679d6dd18'"
 msgstr ""
-"external ref='figures/mate-terminal-default.png' "
+"external ref='figures/nexaris-terminal-default.png' "
 "md5='fccdfe734f4180cb393cd23679d6dd18'"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-first-start.page:14
+#: C/nexaris-terminal-first-start.page:14
 msgid ""
 "The terminal window displays a command prompt where you can type UNIX "
 "commands. The command prompt can be a %, #, &gt;, $, or any other special "
 "character. The cursor is positioned at the command prompt. When you type a "
 "UNIX command and press <key>Return</key>, the computer executes the command."
-" By default, <app>MATE Terminal</app> uses the default shell specified for "
+" By default, <app>Nexaris Terminal</app> uses the default shell specified for "
 "the user who starts the application."
 msgstr ""
 "La finestra del terminale mostra un prompt dei comandi in cui si può "
@@ -558,71 +558,71 @@ msgstr ""
 " &gt;, $, o un qualsiasi altro carattere speciale. Il cursore è posizionato "
 "subito dopo il prompt dei comandi. Quando si scrive un comando UNIX e si "
 "pressa <key>Invio</key>, il computer esegue il comando. Per impostazione "
-"predefinita, <app>MATE Terminal</app> utilizza la shell predefinita "
+"predefinita, <app>Nexaris Terminal</app> utilizza la shell predefinita "
 "specificata per l'utente che avvia l'applicazione."
 
 #. (itstool) path: page/p
-#: C/mate-terminal-first-start.page:17
+#: C/nexaris-terminal-first-start.page:17
 msgid ""
-"<app>MATE Terminal</app> also sets the following environment variables:"
+"<app>Nexaris Terminal</app> also sets the following environment variables:"
 msgstr ""
-"<app>MATE Terminal</app> imposterà inoltre le seguenti variabili di "
+"<app>Nexaris Terminal</app> imposterà inoltre le seguenti variabili di "
 "ambiente:"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-first-start.page:21
+#: C/nexaris-terminal-first-start.page:21
 msgid "<code style=\"varname\">TERM</code>"
 msgstr "<code style=\"varname\">TERM</code>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-first-start.page:24
+#: C/nexaris-terminal-first-start.page:24
 msgid "Set to <code style=\"literal\">xterm-256color</code> by default."
 msgstr "Imposta a <code style=\"literal\">xterm-256color</code> per default."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-first-start.page:29
+#: C/nexaris-terminal-first-start.page:29
 msgid "<code style=\"varname\">WINDOWID</code>"
 msgstr "<code style=\"varname\">WINDOWID</code>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-first-start.page:32
+#: C/nexaris-terminal-first-start.page:32
 msgid "Set to the X11 window identifier by default."
 msgstr "Per default., impostata all'identificativo X11 della finestra."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-introduction.page:6
+#: C/nexaris-terminal-introduction.page:6
 msgid "Introduction"
 msgstr "Introduzione"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-introduction.page:7
+#: C/nexaris-terminal-introduction.page:7
 msgid ""
-"<app>MATE Terminal</app> is a terminal emulation application that you can "
+"<app>Nexaris Terminal</app> is a terminal emulation application that you can "
 "use to perform the following tasks:"
 msgstr ""
-"<app>MATE Terminal</app> è un'applicazione emulatore di terminale che può "
+"<app>Nexaris Terminal</app> è un'applicazione emulatore di terminale che può "
 "essere utilizzata per eseguire i seguenti compiti:"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-introduction.page:11
-msgid "Access a UNIX shell in the MATE environment"
-msgstr "Accedere ad una shell UNIX nell'ambiente MATE"
+#: C/nexaris-terminal-introduction.page:11
+msgid "Access a UNIX shell in the Nexaris environment"
+msgstr "Accedere ad una shell UNIX nell'ambiente Nexaris"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-introduction.page:12
+#: C/nexaris-terminal-introduction.page:12
 msgid ""
 "A shell is a program that interprets and executes the commands that you type"
-" at a command line prompt. When you start <app>MATE Terminal</app>, the "
+" at a command line prompt. When you start <app>Nexaris Terminal</app>, the "
 "application starts the default shell that is specified in your system "
 "account. You can switch to a different shell at any time."
 msgstr ""
 "Una shell è un programma che interpreta ed esegue i comandi che si scrivono "
-"da un prompt dei comandi. Quando si avvia <app>MATE Terminal</app>, "
+"da un prompt dei comandi. Quando si avvia <app>Nexaris Terminal</app>, "
 "l'applicazione avvia la shell predefinita che è specificata nel vostro "
 "account di sistema. Potete cambiare shell in qualsiasi momento."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-introduction.page:17
+#: C/nexaris-terminal-introduction.page:17
 msgid ""
 "Run any application that is designed to run on VT102, VT220, and "
 "<app>xterm</app> terminals"
@@ -631,36 +631,36 @@ msgstr ""
 "terminali VT102, VT220, e <app>xterm</app>."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-introduction.page:18
+#: C/nexaris-terminal-introduction.page:18
 msgid ""
-"<app>MATE Terminal</app> emulates the <app>xterm</app> application developed"
+"<app>Nexaris Terminal</app> emulates the <app>xterm</app> application developed"
 " by the X Consortium. In turn, the <app>xterm</app> application emulates the"
 " DEC VT102 terminal and also supports the DEC VT220 escape sequences. An "
 "escape sequence is a series of characters that starts with the "
-"<key>Esc</key> character. <app>MATE Terminal</app> accepts all of the escape"
+"<key>Esc</key> character. <app>Nexaris Terminal</app> accepts all of the escape"
 " sequences that the VT102 and VT220 terminals use for functions such as to "
 "position the cursor and to clear the screen."
 msgstr ""
-"<app>MATE Terminal</app> emula l'applicazione <app>xterm</app> sviluppata da"
+"<app>Nexaris Terminal</app> emula l'applicazione <app>xterm</app> sviluppata da"
 " X Consortium. A sua volta, l'applicazione <app>xterm</app> emula il "
 "terminale DEC VT102 e supporta inoltre le sequenze di escape del DEC VT220. "
 "Una sequenza de escape è una sequenza di caratteri che iniziano col "
-"carattere <key>Esc</key>. <app>MATE Terminal</app> accetta tutte le sequenze"
+"carattere <key>Esc</key>. <app>Nexaris Terminal</app> accetta tutte le sequenze"
 " di escape che utilizzano i terminali VT102 e VT220 per funzioni come il "
 "posizionamento del cursore o la pulizia dello schermo. "
 
 #. (itstool) path: page/title
-#: C/mate-terminal-manage-profiles.page:7
+#: C/nexaris-terminal-manage-profiles.page:7
 msgid "Managing Profiles"
 msgstr "Gestire i Profili"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-manage-profiles.page:10
+#: C/nexaris-terminal-manage-profiles.page:10
 msgid "To add a new profile:"
 msgstr "Per aggiungere un nuovo profilo:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-manage-profiles.page:11
+#: C/nexaris-terminal-manage-profiles.page:11
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">File</gui><gui "
 "style=\"guimenuitem\">New Profile</gui></guiseq> to display the <gui "
@@ -670,7 +670,7 @@ msgid ""
 "which you want to base the new profile. Click <gui "
 "style=\"guibutton\">Create</gui> to display the <gui "
 "style=\"guilabel\">Editing Profile</gui> dialog. Click <gui "
-"style=\"guibutton\">Close</gui>. <app>MATE Terminal</app> adds the profile "
+"style=\"guibutton\">Close</gui>. <app>Nexaris Terminal</app> adds the profile "
 "to the <guiseq><gui style=\"guimenu\">Terminal</gui><gui "
 "style=\"guisubmenu\">Change Profile</gui></guiseq> submenu."
 msgstr ""
@@ -682,17 +682,17 @@ msgstr ""
 "su</gui> per selezionare il profilo su cui basare il nuovo profilo. Fare "
 "clic su <gui style=\"guibutton\">Crea</gui> per mostrare la finestra di "
 "dialogo <gui style=\"guilabel\">Modifica il profilo</gui>. Fare clic su <gui"
-" style=\"guibutton\">Chiudi</gui>. <app>MATE Terminal</app> aggiungerà il "
+" style=\"guibutton\">Chiudi</gui>. <app>Nexaris Terminal</app> aggiungerà il "
 "profilo al sottomenù <guiseq><gui style=\"guimenu\">Terminale</gui><gui "
 "style=\"guisubmenu\">Cambia Profilo</gui></guiseq>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-manage-profiles.page:37
+#: C/nexaris-terminal-manage-profiles.page:37
 msgid "To change the profile of a tabbed terminal:"
 msgstr "Cambiare il profilo di una scheda del Terminale:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-manage-profiles.page:38
+#: C/nexaris-terminal-manage-profiles.page:38
 msgid ""
 "Click on the tab of the tabbed terminal for which you want to change the "
 "profile. Choose <guiseq><gui style=\"guimenu\">Terminal</gui><gui "
@@ -705,12 +705,12 @@ msgstr ""
 "style=\"guimenuitem\"><var>momeprofilo</var></gui></guiseq>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-manage-profiles.page:52
+#: C/nexaris-terminal-manage-profiles.page:52
 msgid "To edit a profile:"
 msgstr "Per modificare un profilo:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-manage-profiles.page:53
+#: C/nexaris-terminal-manage-profiles.page:53
 msgid ""
 "You edit profiles in the <gui style=\"guilabel\">Editing Profile</gui> "
 "dialog. You can access the <gui style=\"guilabel\">Editing Profile</gui> "
@@ -721,7 +721,7 @@ msgstr ""
 "<gui style=\"guilabel\">Modifica profilo</gui> nei seguenti modi:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-manage-profiles.page:57
+#: C/nexaris-terminal-manage-profiles.page:57
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">Edit</gui><gui "
 "style=\"guisubmenu\">Current Profile</gui></guiseq>."
@@ -730,7 +730,7 @@ msgstr ""
 "style=\"guisubmenu\">Profilo corrente</gui></guiseq>."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-manage-profiles.page:61
+#: C/nexaris-terminal-manage-profiles.page:61
 msgid ""
 "Right-click in the terminal window, then choose <guiseq><gui "
 "style=\"guimenuitem\">Profiles</gui><gui style=\"guimenuitem\">Profile "
@@ -742,7 +742,7 @@ msgstr ""
 "comparsa."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-manage-profiles.page:65
+#: C/nexaris-terminal-manage-profiles.page:65
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">Edit</gui><gui "
 "style=\"guisubmenu\">Profiles</gui></guiseq>, select the profile you want to"
@@ -756,12 +756,12 @@ msgstr ""
 "possono impostare per i profili, vedere ."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-manage-profiles.page:71
+#: C/nexaris-terminal-manage-profiles.page:71
 msgid "To delete a profile:"
 msgstr "Per cancellare un profilo:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-manage-profiles.page:72
+#: C/nexaris-terminal-manage-profiles.page:72
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">Edit</gui><gui "
 "style=\"guimenuitem\">Profiles</gui></guiseq>. Select the name of the "
@@ -784,21 +784,21 @@ msgstr ""
 "profili</gui>."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-more-windows.page:6
+#: C/nexaris-terminal-more-windows.page:6
 msgid "Working With Multiple Terminals"
 msgstr "Lavorare con più Terminali"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-more-windows.page:7
+#: C/nexaris-terminal-more-windows.page:7
 msgid ""
-"<app>MATE Terminal</app> provides a tab feature that enables you to open "
+"<app>Nexaris Terminal</app> provides a tab feature that enables you to open "
 "several terminals in a single window. Each terminal opens in a separate tab."
 " Click on the appropriate tab to display the terminal in the window. Each "
 "tabbed terminal in a window is a separate subprocess, so you can use each "
 "terminal for different tasks. You can apply a different profile to each "
 "tabbed terminal in the window."
 msgstr ""
-"<app>MATE Terminal</app> possiede la caratteritica delle schede per "
+"<app>Nexaris Terminal</app> possiede la caratteritica delle schede per "
 "permettere di aprire più terminali nella stessa finestra. Ciascun terminale "
 "verrà aperto in una scheda separata. Fare clic sulla scheda approrpiata per "
 "mostrare quel terminale nella finestra. Ciascuna scheda costituisce un "
@@ -807,17 +807,17 @@ msgstr ""
 "scheda terminale aperta nella finestra. "
 
 #. (itstool) path: page/p
-#: C/mate-terminal-more-windows.page:8
+#: C/nexaris-terminal-more-windows.page:8
 msgid ""
 "The titlebar of the terminal window shows either the name of the current "
-"profile, or the name specified by the current profile. shows a <app>MATE "
+"profile, or the name specified by the current profile. shows a <app>Nexaris "
 "Terminal</app> window with four tabs. In this case, each of the four tabs "
 "has a different profile. The name of the profile in the active tab, Profile "
 "1, appears in the titlebar."
 msgstr ""
 "La barra del titolo della finestra del ternminale mostrerà il nome del "
 "profilo corrente, o il nome specificato dal profilo attuale.  mostra "
-"<app>MATE Terminal</app> con quattro schede, in questo caso ciascuna di esse"
+"<app>Nexaris Terminal</app> con quattro schede, in questo caso ciascuna di esse"
 " ha un suo profilo differente. Sulla barra del titolo compare il nome del "
 "profilo Profile 1, della scheda attiva."
 
@@ -826,88 +826,88 @@ msgstr ""
 #. the file changes, the md5 hash will change to let you know you need to
 #. update your localized copy. The msgstr is not used at all. Set it to
 #. whatever you like once you have updated your copy of the file.
-#: C/mate-terminal-more-windows.page:12
+#: C/nexaris-terminal-more-windows.page:12
 msgctxt "_"
 msgid ""
-"external ref='figures/mate-terminal-tabbed.png' "
+"external ref='figures/nexaris-terminal-tabbed.png' "
 "md5='fd1c1b81fec91087349f1500b82501fe'"
 msgstr ""
-"external ref='figures/mate-terminal-tabbed.png' "
+"external ref='figures/nexaris-terminal-tabbed.png' "
 "md5='fd1c1b81fec91087349f1500b82501fe'"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-more-windows.page:15
+#: C/nexaris-terminal-more-windows.page:15
 msgid "See for information about how to open a new tabbed terminal."
 msgstr "Si veda per informazioni su come aprire una nuova scheda terminale."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-prefs-colors.page:7
+#: C/nexaris-terminal-prefs-colors.page:7
 msgid "Colours"
 msgstr "Colori"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-colors.page:10
+#: C/nexaris-terminal-prefs-colors.page:10
 msgid "<gui style=\"guilabel\">Foreground and Background</gui>"
 msgstr "<gui style=\"guilabel\">Primo piano e Sfondo</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:13
+#: C/nexaris-terminal-prefs-colors.page:13
 msgid ""
 "Select the <gui style=\"guilabel\">Use colours from system theme</gui> "
-"option to use the colors that are specified in the MATE Desktop theme that "
+"option to use the colors that are specified in the Nexaris Desktop theme that "
 "is selected in the <gui style=\"guilabel\">Theme</gui> tab of the "
 "<app>Appearance</app> preference tool."
 msgstr ""
 "Selezionare l'opzione <gui style=\"guilabel\">Usa i colori del tema di "
 "sistema</gui> per utilizzare i colori che sono specificati nel tema del "
-"Desktop MATE selezionato nella scheda <gui style=\"guilabel\">Tema</gui> "
+"Desktop Nexaris selezionato nella scheda <gui style=\"guilabel\">Tema</gui> "
 "della sezione <app>Aspetto</app> dello strumento preferenze."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:16
+#: C/nexaris-terminal-prefs-colors.page:16
 msgid ""
 "Use the <gui style=\"guilabel\">Built-in schemes</gui> drop-down list to "
-"specify the foreground and background colors for the terminal. <app>MATE "
+"specify the foreground and background colors for the terminal. <app>Nexaris "
 "Terminal</app> supports the following foreground and background color "
 "combinations:"
 msgstr ""
 "Utilizzare l'elenco a tendina <gui style=\"guilabel\">Schemi "
 "predefiniti</gui> per specificare i colori di primo piano e di sfondo per il"
-" terminale. <app>MATE Terminal</app> supporta le seguenti combinazioni per i"
+" terminale. <app>Nexaris Terminal</app> supporta le seguenti combinazioni per i"
 " colori di primo piano e dello sfondo:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:21
+#: C/nexaris-terminal-prefs-colors.page:21
 msgid "<gui style=\"guilabel\">Black on light yellow</gui>"
 msgstr "<gui style=\"guilabel\">Nero su giallo chiaro</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:26
+#: C/nexaris-terminal-prefs-colors.page:26
 msgid "<gui style=\"guilabel\">Black on white</gui>"
 msgstr "<gui style=\"guilabel\">Nero su bianco</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:31
+#: C/nexaris-terminal-prefs-colors.page:31
 msgid "<gui style=\"guilabel\">Gray on black</gui>"
 msgstr "<gui style=\"guilabel\">Grigio su nero</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:36
+#: C/nexaris-terminal-prefs-colors.page:36
 msgid "<gui style=\"guilabel\">Green on black</gui>"
 msgstr "<gui style=\"guilabel\">Verde su nero</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:41
+#: C/nexaris-terminal-prefs-colors.page:41
 msgid "<gui style=\"guilabel\">White on black</gui>"
 msgstr "<gui style=\"guilabel\">Bianco su nero</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:46
+#: C/nexaris-terminal-prefs-colors.page:46
 msgid "<gui style=\"guilabel\">Custom</gui>"
 msgstr "<gui style=\"guilabel\">Personalizza</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:49
+#: C/nexaris-terminal-prefs-colors.page:49
 msgid ""
 "This option enables you to select colors that are not in the selected color "
 "scheme."
@@ -916,7 +916,7 @@ msgstr ""
 "colori selezionato."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:54
+#: C/nexaris-terminal-prefs-colors.page:54
 msgid ""
 "The actual display of the foreground and background colors can vary "
 "depending on the color scheme that you choose. For example, if you choose "
@@ -937,7 +937,7 @@ msgstr ""
 "selezionata."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:57
+#: C/nexaris-terminal-prefs-colors.page:57
 msgid ""
 "Click on the <gui style=\"guibutton\">Text colour</gui> button to display "
 "the <gui style=\"guilabel\">Choose terminal text colour</gui> dialog. Use "
@@ -957,7 +957,7 @@ msgstr ""
 "sistema</gui> è deselezionata."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:60
+#: C/nexaris-terminal-prefs-colors.page:60
 msgid ""
 "Click on the <gui style=\"guibutton\">Background colour</gui> button to "
 "display the <gui style=\"guilabel\">Choose terminal background colour</gui> "
@@ -977,12 +977,12 @@ msgstr ""
 "di sistema</gui> è deselezionata."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-colors.page:65
+#: C/nexaris-terminal-prefs-colors.page:65
 msgid "<gui style=\"guilabel\">Palette</gui>"
 msgstr "<gui style=\"guilabel\">Paletta</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:68
+#: C/nexaris-terminal-prefs-colors.page:68
 msgid ""
 "The terminal emulation can only use 16 colors at a time to draw text. The "
 "color palette specifies these 16 colors. Applications that run in the "
@@ -994,7 +994,7 @@ msgstr ""
 " specificare un colore da questa tavolozza."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:70
+#: C/nexaris-terminal-prefs-colors.page:70
 msgid ""
 "Use the <gui style=\"guilabel\">Built-in schemes</gui> drop-down list to "
 "choose a preset color schemes. The color palette below and the contents of "
@@ -1006,7 +1006,7 @@ msgstr ""
 "si aggiorneranno entrambe per mostrare lo schema selezionato."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-colors.page:71
+#: C/nexaris-terminal-prefs-colors.page:71
 msgid ""
 "Use the <gui style=\"guilabel\">Colour palette</gui> to customize the 16 "
 "default colors in the custom color palette. To customize a color, click on "
@@ -1022,17 +1022,17 @@ msgstr ""
 "style=\"guibutton\">Seleziona</gui>."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-prefs-compatibility.page:6
+#: C/nexaris-terminal-prefs-compatibility.page:6
 msgid "Compatibility"
 msgstr "Compatibilità"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-compatibility.page:9
+#: C/nexaris-terminal-prefs-compatibility.page:9
 msgid "<gui style=\"guilabel\">Backspace key generates</gui>"
 msgstr "<gui style=\"guilabel\">Il tasto Backspace genera</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-compatibility.page:12
+#: C/nexaris-terminal-prefs-compatibility.page:12
 msgid ""
 "Use the drop-down list to select the function that you want the "
 "<key>Backspace</key> key to perform."
@@ -1041,12 +1041,12 @@ msgstr ""
 "generare premendo il tasto <key>Backspace</key>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-compatibility.page:17
+#: C/nexaris-terminal-prefs-compatibility.page:17
 msgid "<gui style=\"guilabel\">Delete key generates</gui>"
 msgstr "<gui style=\"guilabel\">Il tasto Delete genera</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-compatibility.page:20
+#: C/nexaris-terminal-prefs-compatibility.page:20
 msgid ""
 "Use the drop-down list to select the function that you want the "
 "<key>Delete</key> key to perform."
@@ -1055,14 +1055,14 @@ msgstr ""
 "generare premendo il tasto <key>Delete</key>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-compatibility.page:25
+#: C/nexaris-terminal-prefs-compatibility.page:25
 msgid "<gui style=\"guibutton\">Reset compatibility options to defaults</gui>"
 msgstr ""
 "<gui style=\"guibutton\">Ripristina i valori predefiniti per le opzioni di "
 "compatibilità</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-compatibility.page:28
+#: C/nexaris-terminal-prefs-compatibility.page:28
 msgid ""
 "Click on this button to reset the options on the <gui "
 "style=\"guilabel\">Compatibility</gui> tabbed section to the default "
@@ -1072,17 +1072,17 @@ msgstr ""
 "presenti nella scheda <gui style=\"guilabel\">Compatibilità</gui>."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-prefs-effects.page:7
+#: C/nexaris-terminal-prefs-effects.page:7
 msgid "Effects"
 msgstr "Effetti"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-effects.page:10
+#: C/nexaris-terminal-prefs-effects.page:10
 msgid "<gui style=\"guilabel\">Background</gui>"
 msgstr "<gui style=\"guilabel\">Sfondo</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-effects.page:13
+#: C/nexaris-terminal-prefs-effects.page:13
 msgid ""
 "Select a background for the terminal window. The options are as follows:"
 msgstr ""
@@ -1090,12 +1090,12 @@ msgstr ""
 "sono le seguenti:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-effects.page:18
+#: C/nexaris-terminal-prefs-effects.page:18
 msgid "<gui style=\"guilabel\">Solid color</gui>"
 msgstr "<gui style=\"guilabel\">Tinta unita</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-effects.page:21
+#: C/nexaris-terminal-prefs-effects.page:21
 msgid ""
 "Select this option to use the background color that is specified in the <gui"
 " style=\"guilabel\">Colors</gui> tabbed section as the background color for "
@@ -1106,12 +1106,12 @@ msgstr ""
 "sfondo per il terminale."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-effects.page:26
+#: C/nexaris-terminal-prefs-effects.page:26
 msgid "<gui style=\"guilabel\">Background image</gui>"
 msgstr "<gui style=\"guilabel\">Immagine di sfondo</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-effects.page:29
+#: C/nexaris-terminal-prefs-effects.page:29
 msgid ""
 "Select this option to use an image file as the background for the terminal. "
 "Use the <gui style=\"guilabel\">Image file</gui> drop-down combination box "
@@ -1126,7 +1126,7 @@ msgstr ""
 "e selezionare il file immagine."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-effects.page:32
+#: C/nexaris-terminal-prefs-effects.page:32
 msgid ""
 "Select the <gui style=\"guilabel\">Background image scrolls</gui> option to "
 "enable the background image to scroll with the text when you scroll through "
@@ -1143,26 +1143,26 @@ msgstr ""
 "style=\"guilabel\">Immagine di sfondo</gui>."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-effects.page:35
+#: C/nexaris-terminal-prefs-effects.page:35
 msgid "<gui style=\"guilabel\">Transparent background</gui>"
 msgstr "<gui style=\"guilabel\">Sfondo trasparente</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-effects.page:38
+#: C/nexaris-terminal-prefs-effects.page:38
 msgid "Select this option to use a transparent background for the terminal."
 msgstr ""
 "Selezionare questa opzione per usare uno sfondo trasparente per il "
 "terminale."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-effects.page:45
+#: C/nexaris-terminal-prefs-effects.page:45
 msgid "<gui style=\"guilabel\">Shade transparent or image background</gui>"
 msgstr ""
 "<gui style=\"guilabel\">Sfumatura dello sfondo trasparente o "
 "dell'immagine</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-effects.page:48
+#: C/nexaris-terminal-prefs-effects.page:48
 msgid ""
 "Use this slider to shade or dim the background of the terminal. This option "
 "is only enabled if you select the <gui style=\"guilabel\">Background "
@@ -1174,30 +1174,30 @@ msgstr ""
 " Trasparente</gui>."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-prefs-general.page:7
+#: C/nexaris-terminal-prefs-general.page:7
 msgid "General"
 msgstr "Generale"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-general.page:10
+#: C/nexaris-terminal-prefs-general.page:10
 msgid "<gui style=\"guilabel\">Profile name</gui>"
 msgstr "<gui style=\"guilabel\">Nome del Profilo</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-general.page:13
+#: C/nexaris-terminal-prefs-general.page:13
 msgid "Use this text box to specify the name of the current profile."
 msgstr ""
 "Utilizzare questa casella di testo per specificare il nome del profilo "
 "corrente."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-general.page:18
+#: C/nexaris-terminal-prefs-general.page:18
 msgid "<gui style=\"guilabel\">Use the system fixed width font</gui>"
 msgstr ""
 "<gui style=\"guilabel\">Utilizza il font a larghezza fissa di sistema</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-general.page:21
+#: C/nexaris-terminal-prefs-general.page:21
 msgid ""
 "Select this option to use the standard fixed width font that is specified in"
 " the <gui style=\"guilabel\">Font</gui> tab of the <app>Appearance</app> "
@@ -1208,12 +1208,12 @@ msgstr ""
 "della sezione <app>Aspetto</app> dello strumento preferenze."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-general.page:26
+#: C/nexaris-terminal-prefs-general.page:26
 msgid "<gui style=\"guilabel\">Font</gui>"
 msgstr "<gui style=\"guilabel\">Font</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-general.page:29
+#: C/nexaris-terminal-prefs-general.page:29
 msgid ""
 "Click on this button to select a font type and font size for the terminal. "
 "This button is only enabled if the <gui style=\"guilabel\">Use the system "
@@ -1225,69 +1225,69 @@ msgstr ""
 "deselezionato."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-general.page:33
+#: C/nexaris-terminal-prefs-general.page:33
 msgid "<gui style=\"guilabel\">Allow bold text</gui>"
 msgstr "<gui style=\"guilabel\">Consenti il testo in grassetto</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-general.page:36
+#: C/nexaris-terminal-prefs-general.page:36
 msgid "Select this option to enable the terminal to display bold text."
 msgstr ""
 "Selezionare questa opzione per abilitare il terminale a mostrare testo in "
 "grassetto."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-general.page:41
+#: C/nexaris-terminal-prefs-general.page:41
 msgid "<gui style=\"guilabel\">Show menubar by default in new terminals</gui>"
 msgstr ""
 "<gui style=\"guilabel\">Mostra la barra dei menù nei nuovi terminali</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-general.page:44
+#: C/nexaris-terminal-prefs-general.page:44
 msgid "Select this option to show the menubar on new terminal windows."
 msgstr ""
 "Selezionare questa voce per mostrare la barra dei menù nelle nuove finestre "
 "di terminale."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-general.page:49
+#: C/nexaris-terminal-prefs-general.page:49
 msgid "<gui style=\"guilabel\">Terminal bell</gui>"
 msgstr "<gui style=\"guilabel\">Campanella del terminale</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-general.page:52
+#: C/nexaris-terminal-prefs-general.page:52
 msgid "Select this option to enable the terminal bell."
 msgstr "Selezionare questa opzione per attivare l'avviso del terminale."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-general.page:57
+#: C/nexaris-terminal-prefs-general.page:57
 msgid "<gui style=\"guilabel\">Select-by-word characters</gui>"
 msgstr "<gui style=\"guilabel\">Caratteri selezionabili come parola</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-general.page:60
+#: C/nexaris-terminal-prefs-general.page:60
 msgid ""
 "Use this text box to specify characters or groups of characters that "
-"<app>MATE Terminal</app> considers to be words when you select text by word."
+"<app>Nexaris Terminal</app> considers to be words when you select text by word."
 " See for more information about how to select text by word."
 msgstr ""
 "Utilizzare questo campo di testo per specificare i caratteri o i gruppi di "
-"caratteri che <app>MATE Terminal</app> considera essere parole quando si "
+"caratteri che <app>Nexaris Terminal</app> considera essere parole quando si "
 "seleziona il testo per parole. Vedere per maggiori informazioni su come "
 "selezionare il testo per parole."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-prefs-scrolling.page:7
+#: C/nexaris-terminal-prefs-scrolling.page:7
 msgid "Scrolling"
 msgstr "Scorrimento"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-scrolling.page:10
+#: C/nexaris-terminal-prefs-scrolling.page:10
 msgid "<gui style=\"guilabel\">Scrollbar is</gui>"
 msgstr "<gui style=\"guilabel\">La barra di scorrimento è</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-scrolling.page:13
+#: C/nexaris-terminal-prefs-scrolling.page:13
 msgid ""
 "Use this drop-down list to specify the position of the scrollbar on the "
 "terminal window."
@@ -1296,12 +1296,12 @@ msgstr ""
 "scorrimento sulla finestra del terminale"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-scrolling.page:18
+#: C/nexaris-terminal-prefs-scrolling.page:18
 msgid "<gui style=\"guilabel\">Scrollback ... lines</gui>"
 msgstr "<gui style=\"guilabel\">Scorri indietro ... linee</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-scrolling.page:21
+#: C/nexaris-terminal-prefs-scrolling.page:21
 msgid ""
 "Use this spin box to specify the number of lines that you can scroll back "
 "using the scrollbar. For example, if you specify 100 you can scroll back the"
@@ -1313,12 +1313,12 @@ msgstr ""
 "testo mostrate nel terminale."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-scrolling.page:26
+#: C/nexaris-terminal-prefs-scrolling.page:26
 msgid "<gui style=\"guilabel\">Scroll on output</gui>"
 msgstr "<gui style=\"guilabel\">Scorri se c'è output</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-scrolling.page:29
+#: C/nexaris-terminal-prefs-scrolling.page:29
 msgid ""
 "Select this option to enable you to scroll the output on the terminal while "
 "the terminal continues to display more output from a command."
@@ -1327,12 +1327,12 @@ msgstr ""
 " mentre il terminale continua a mostrare nuovo output da un comando."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-scrolling.page:34
+#: C/nexaris-terminal-prefs-scrolling.page:34
 msgid "<gui style=\"guilabel\">Scroll on keystroke</gui>"
 msgstr "<gui style=\"guilabel\">Scorri premendo un tasto</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-scrolling.page:37
+#: C/nexaris-terminal-prefs-scrolling.page:37
 msgid ""
 "Select this option to enable you to press any key on the keyboard to scroll "
 "down the terminal window to the command prompt. This action only applies if "
@@ -1345,17 +1345,17 @@ msgstr ""
 " nel terminale e si vuole ritornare al prompt dei comandi."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-prefs-title.page:7
+#: C/nexaris-terminal-prefs-title.page:7
 msgid "Title and Command"
 msgstr "Titolo e comando"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-title.page:10
+#: C/nexaris-terminal-prefs-title.page:10
 msgid "<gui style=\"guilabel\">Initial title</gui>"
 msgstr "<gui style=\"guilabel\">Titolo iniziale</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-title.page:13
+#: C/nexaris-terminal-prefs-title.page:13
 msgid ""
 "Use this text box to specify the initial title of terminals that use the "
 "profile. New terminals that are started from the current terminal have the "
@@ -1366,14 +1366,14 @@ msgstr ""
 " corrente avranno il nuovo titolo qui specificato."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-title.page:18
+#: C/nexaris-terminal-prefs-title.page:18
 msgid "<gui style=\"guilabel\">When terminal commands set their own titles</gui>"
 msgstr ""
 "<gui style=\"guilabel\">Quando i comandi del terminale impostano un loro "
 "titolo</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-title.page:21
+#: C/nexaris-terminal-prefs-title.page:21
 msgid ""
 "Use this drop-down list to specify how to handle dynamically-set titles, "
 "that is, terminal titles set by commands that run in the terminal."
@@ -1383,12 +1383,12 @@ msgstr ""
 "eseguiti nel terminale."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-title.page:26
+#: C/nexaris-terminal-prefs-title.page:26
 msgid "<gui style=\"guilabel\">Run command as a login shell</gui>"
 msgstr "<gui style=\"guilabel\">Esegui il comando come una shell di login</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-title.page:29
+#: C/nexaris-terminal-prefs-title.page:29
 msgid ""
 "Select this option to force the command that currently runs inside the "
 "terminal to run as a login shell. If the command is not a shell, the setting"
@@ -1399,7 +1399,7 @@ msgstr ""
 "è una shell, questa impostazione non ha effetto."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-title.page:34
+#: C/nexaris-terminal-prefs-title.page:34
 msgid ""
 "<gui style=\"guilabel\">Update login records when command is launched</gui>"
 msgstr ""
@@ -1407,7 +1407,7 @@ msgstr ""
 "comando</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-title.page:37
+#: C/nexaris-terminal-prefs-title.page:37
 msgid ""
 "Select this option to insert a new entry in the login records when a new "
 "shell is opened."
@@ -1416,14 +1416,14 @@ msgstr ""
 "quando viene aperta una nuova shell."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-title.page:42
+#: C/nexaris-terminal-prefs-title.page:42
 msgid "<gui style=\"guilabel\">Run a custom command instead of my shell</gui>"
 msgstr ""
 "<gui style=\"guilabel\">Esegui un comando personalizzato invece della mia "
 "shell</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-title.page:45
+#: C/nexaris-terminal-prefs-title.page:45
 msgid ""
 "Select this option to run a specified command, other than the normal shell, "
 "in the terminal. Specify the custom command in the <gui "
@@ -1434,12 +1434,12 @@ msgstr ""
 "casella di testo <gui style=\"guilabel\">Comando personalizzato</gui>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-prefs-title.page:50
+#: C/nexaris-terminal-prefs-title.page:50
 msgid "<gui style=\"guilabel\">When command exits</gui>"
 msgstr "<gui style=\"guilabel\">Quando il comando ternina</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-prefs-title.page:53
+#: C/nexaris-terminal-prefs-title.page:53
 msgid ""
 "Use this drop-down list to specify what action to perform when the command "
 "exits."
@@ -1448,26 +1448,26 @@ msgstr ""
 "comando termina."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-profiles.page:7
+#: C/nexaris-terminal-profiles.page:7
 msgid "Terminal Profiles"
 msgstr "Profili del Terminale"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-profiles.page:8
+#: C/nexaris-terminal-profiles.page:8
 msgid ""
 "You can create a new profile, and apply the new profile to the terminal to "
 "modify characteristics such as font, color and effects, scroll behavior, "
 "window title, and compatibility. You can also specify a command that runs "
-"automatically when you start <app>MATE Terminal</app> in the profile."
+"automatically when you start <app>Nexaris Terminal</app> in the profile."
 msgstr ""
 "È possibile creare un nuovo profilo, ed applicarlo al terminale per "
 "modificare quelle caratteristiche come ad esempio il font, il colore e gli "
 "effetti, il comportamento dello scorrimento, il titolo della finestra e la "
 "compatibilità. Si può anche specificare un comando che venga eseguito "
-"automaticamente quando si avvia <app>MATE Terminal</app> nel profilo."
+"automaticamente quando si avvia <app>Nexaris Terminal</app> nel profilo."
 
 #. (itstool) path: page/p
-#: C/mate-terminal-profiles.page:10
+#: C/nexaris-terminal-profiles.page:10
 msgid ""
 "You define each terminal profile in the <gui "
 "style=\"guilabel\">Profiles</gui> dialog, which you access from the <gui "
@@ -1488,24 +1488,24 @@ msgstr ""
 "utilizzare il seguente comando:"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-profiles.page:11
-msgid "<cmd>mate-terminal --window-with-profile=<var>profilename</var></cmd>"
-msgstr "<cmd>mate-terminal --window-with-profile=<var>nomeprofilo</var></cmd>"
+#: C/nexaris-terminal-profiles.page:11
+msgid "<cmd>nexaris-terminal --window-with-profile=<var>profilename</var></cmd>"
+msgstr "<cmd>nexaris-terminal --window-with-profile=<var>nomeprofilo</var></cmd>"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-profiles.page:14
+#: C/nexaris-terminal-profiles.page:14
 msgid ""
-"The name of the current profile appears in the titlebar of the <app>MATE "
+"The name of the current profile appears in the titlebar of the <app>Nexaris "
 "Terminal</app>, unless you specify a different titlebar name in the <gui "
 "style=\"guilabel\">Editing Profile</gui> dialog."
 msgstr ""
-"Il nome del profilo corrente appare sulla barra del titolo di <app>MATE "
+"Il nome del profilo corrente appare sulla barra del titolo di <app>Nexaris "
 "Terminal</app>, almeno che non si sia specificato un nome per la barra del "
 "titolo diverso nella finestra di dialogo <gui style=\"guilabel\">Modifiche "
 "del Profilo</gui>."
 
 #. (itstool) path: page/p
-#: C/mate-terminal-profiles.page:16
+#: C/nexaris-terminal-profiles.page:16
 msgid ""
 "See for information about how to define and use a new terminal profile."
 msgstr ""
@@ -1513,24 +1513,24 @@ msgstr ""
 "terminale."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-reset.page:6
+#: C/nexaris-terminal-reset.page:6
 msgid "To Recover Your Terminal"
 msgstr "Ripristinare il vostro Terminale"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-reset.page:7
+#: C/nexaris-terminal-reset.page:7
 msgid "This section provides some advice if you have problems with terminals."
 msgstr ""
 "Questa sezione fornisce qualche suggerimento se si hanno problemi con i "
 "terminali."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-reset.page:12
+#: C/nexaris-terminal-reset.page:12
 msgid "To reset the state of the terminal:"
 msgstr "Per resettare lo stato del Terminale:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-reset.page:13
+#: C/nexaris-terminal-reset.page:13
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">Terminal</gui><gui "
 "style=\"guimenuitem\">Reset</gui></guiseq>."
@@ -1539,12 +1539,12 @@ msgstr ""
 "style=\"guimenuitem\">Resetta</gui></guiseq>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-reset.page:20
+#: C/nexaris-terminal-reset.page:20
 msgid "To reset the terminal and clear the screen:"
 msgstr "Per resettare il terminale e pulire lo schermo:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-reset.page:21
+#: C/nexaris-terminal-reset.page:21
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">Terminal</gui><gui "
 "style=\"guimenuitem\">Reset and Clear</gui></guiseq>."
@@ -1553,21 +1553,21 @@ msgstr ""
 "style=\"guimenuitem\">Resetta e pulisci</gui></guiseq>."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-resize.page:7
+#: C/nexaris-terminal-resize.page:7
 msgid "Text Size"
 msgstr "Dimensione del testo"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-resize.page:8
+#: C/nexaris-terminal-resize.page:8
 msgid ""
-"You can use the following methods to resize the text in the MATE Terminal "
+"You can use the following methods to resize the text in the Nexaris Terminal "
 "window:"
 msgstr ""
-"Per ridimensionare il testo in una finestra di MATE Terminal, si possono "
+"Per ridimensionare il testo in una finestra di Nexaris Terminal, si possono "
 "utilizzare i seguenti procedimenti:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-resize.page:11
+#: C/nexaris-terminal-resize.page:11
 msgid ""
 "To increase the size of the text, choose <guiseq><gui "
 "style=\"guimenu\">View</gui><gui style=\"guimenuitem\">Zoom "
@@ -1578,7 +1578,7 @@ msgstr ""
 "ingrandimento</gui></guiseq>."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-resize.page:14
+#: C/nexaris-terminal-resize.page:14
 msgid ""
 "To decrease the size of the text, choose <guiseq><gui "
 "style=\"guimenu\">View</gui><gui style=\"guimenuitem\">Zoom "
@@ -1589,7 +1589,7 @@ msgstr ""
 "ingrandimento</gui></guiseq>."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-resize.page:17
+#: C/nexaris-terminal-resize.page:17
 msgid ""
 "To view the text at actual size, choose <guiseq><gui "
 "style=\"guimenu\">View</gui><gui style=\"guimenuitem\">Normal "
@@ -1600,28 +1600,28 @@ msgstr ""
 "normale</gui></guiseq>."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-shortcuts.page:7
+#: C/nexaris-terminal-shortcuts.page:7
 msgid "Viewing the Keyboard Shortcut Settings"
 msgstr "Visualizzare le impostazioni delle scorciatoie da tastiera"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-shortcuts.page:8
+#: C/nexaris-terminal-shortcuts.page:8
 msgid ""
-"To view the keyboard shortcut settings that are defined for <app>MATE "
+"To view the keyboard shortcut settings that are defined for <app>Nexaris "
 "Terminal</app>, choose <guiseq><gui style=\"guimenu\">Edit</gui><gui "
 "style=\"guimenuitem\">Keyboard Shortcuts</gui></guiseq>. The <gui "
 "style=\"guilabel\">Keyboard Shortcuts</gui> dialog contains the following "
 "items:"
 msgstr ""
 "Per visualizzare le impostazioni delle scorciatoie da tastiera che sono "
-"definite per <app>MATE Terminal</app>, selezionare <guiseq><gui "
+"definite per <app>Nexaris Terminal</app>, selezionare <guiseq><gui "
 "style=\"guimenu\">Modifica</gui><gui style=\"guimenuitem\">Scorciatoie da "
 "Tastiera</gui></guiseq>.  La finestra di dialogo <gui "
 "style=\"guilabel\">Scorciatoie da Tastiera</gui> contiene i seguenti "
 "oggetti: "
 
 #. (itstool) path: item/title
-#: C/mate-terminal-shortcuts.page:12
+#: C/nexaris-terminal-shortcuts.page:12
 msgid ""
 "<gui style=\"guilabel\">Disable all menu access keys (such as Alt+f to open "
 "File menu)</gui>"
@@ -1630,7 +1630,7 @@ msgstr ""
 "Alt+f per aprire il menù File)</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-shortcuts.page:15
+#: C/nexaris-terminal-shortcuts.page:15
 msgid ""
 "Deselect this option to disable the access keys that are defined to enable "
 "you to use the keyboard instead of the mouse to select a menu item. Each "
@@ -1646,30 +1646,30 @@ msgstr ""
 "combinazione con il tasto di accesso."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-shortcuts.page:19
+#: C/nexaris-terminal-shortcuts.page:19
 msgid "<gui style=\"guilabel\">Disable menu shortcut key (F10 by default)</gui>"
 msgstr ""
 "<gui style=\"guilabel\">Disabilitare il tasto scorciatoia per i menù (F10 "
 "per default)</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-shortcuts.page:22
+#: C/nexaris-terminal-shortcuts.page:22
 msgid ""
 "Deselect this option to disable the shortcut key that is defined to enable "
-"you to access the <app>MATE Terminal</app> menus. The default shortcut key "
+"you to access the <app>Nexaris Terminal</app> menus. The default shortcut key "
 "to access the menus is <key>F10</key>."
 msgstr ""
 "Deselezionare questa opzione per disabilitare la combinazione di tasti "
-"scorciatoia definita per accedere ai menù di <app>MATE Terminal</app>. Il "
+"scorciatoia definita per accedere ai menù di <app>Nexaris Terminal</app>. Il "
 "tasto predefinito come scorciatoia di accesso ai menù è <key>F10</key>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-shortcuts.page:26
+#: C/nexaris-terminal-shortcuts.page:26
 msgid "<gui style=\"guilabel\">Shortcut Keys</gui>"
 msgstr "<gui style=\"guilabel\">Tasti Scorciatoia</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-shortcuts.page:29
+#: C/nexaris-terminal-shortcuts.page:29
 msgid ""
 "The <gui style=\"guilabel\">Shortcut Keys</gui> section of the dialog lists "
 "the shortcut keys that are defined for each menu item."
@@ -1678,24 +1678,24 @@ msgstr ""
 " dialogo elenca i tasti scorciatoia definiti per ciascun oggetto dei menù."
 
 #. (itstool) path: note/p
-#: C/mate-terminal-shortcuts.page:32
+#: C/nexaris-terminal-shortcuts.page:32
 msgid "Not all keys can be used as shortcut keys, such as <key>Tab</key>."
 msgstr ""
 "Non tutti i tasti, come ad esempio <key>Tab</key>, possono essere impiegati "
 "come scorciatoie."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-tabs.page:7
+#: C/nexaris-terminal-tabs.page:7
 msgid "Modifying a Terminal Window"
 msgstr "Modificare una finestra del Terminale"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-tabs.page:10
+#: C/nexaris-terminal-tabs.page:10
 msgid "To hide the menubar:"
 msgstr "Per nascondere la barra dei menu:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-tabs.page:11
+#: C/nexaris-terminal-tabs.page:11
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">View</gui><gui "
 "style=\"guimenuitem\">Show Menubar</gui></guiseq>."
@@ -1704,12 +1704,12 @@ msgstr ""
 "style=\"guimenuitem\">Mostra la barra dei menù</gui></guiseq>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-tabs.page:15
+#: C/nexaris-terminal-tabs.page:15
 msgid "To show a hidden menubar:"
 msgstr "Per mostrare una barra dei menù nascosta:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-tabs.page:16
+#: C/nexaris-terminal-tabs.page:16
 msgid ""
 "Right-click on the terminal window, then choose <gui "
 "style=\"guimenuitem\">Show Menubar</gui> from the popup menu."
@@ -1719,14 +1719,14 @@ msgstr ""
 "menù a comparsa."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-tabs.page:20
-msgid "To display the <app>MATE Terminal</app> window in full-screen mode:"
+#: C/nexaris-terminal-tabs.page:20
+msgid "To display the <app>Nexaris Terminal</app> window in full-screen mode:"
 msgstr ""
-"Per mostrare la finestra di <app>MATE Terminal</app> in modalità a schermo "
+"Per mostrare la finestra di <app>Nexaris Terminal</app> in modalità a schermo "
 "intero:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-tabs.page:21
+#: C/nexaris-terminal-tabs.page:21
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">View</gui><gui "
 "style=\"guimenuitem\">Full Screen</gui></guiseq>. Full-screen mode displays "
@@ -1744,12 +1744,12 @@ msgstr ""
 "Intero</gui></guiseq> una seconda volta."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-tabs.page:24
+#: C/nexaris-terminal-tabs.page:24
 msgid "To change the appearance of the terminal window:"
 msgstr "Per modificare l'aspetto della finestra del Terminale:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-tabs.page:25
+#: C/nexaris-terminal-tabs.page:25
 msgid ""
 "See for information about the options that you can choose in the <gui "
 "style=\"guilabel\">Editing Profile</gui> dialog to change the appearance of "
@@ -1762,12 +1762,12 @@ msgstr ""
 "modificare il colore dello sfondo o la posizione della barra di scorrimento."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-title.page:7
+#: C/nexaris-terminal-title.page:7
 msgid "To Change the Terminal Title"
 msgstr "Modificare il titolo di un Terminale"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-title.page:8
+#: C/nexaris-terminal-title.page:8
 msgid ""
 "To change the title of the currently displayed terminal, perform the "
 "following steps:"
@@ -1776,38 +1776,38 @@ msgstr ""
 " segue:"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-title.page:10
+#: C/nexaris-terminal-title.page:10
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">Terminal</gui><gui "
 "style=\"guimenuitem\">Set Title</gui></guiseq>. Type the new title in the "
-"<gui style=\"guilabel\">Title</gui> text box. <app>MATE Terminal</app> "
+"<gui style=\"guilabel\">Title</gui> text box. <app>Nexaris Terminal</app> "
 "applies the change immediately. Click <gui style=\"guibutton\">Close</gui> "
 "to close the <gui style=\"guilabel\">Set Title</gui> dialog."
 msgstr ""
 "Selezionare<guiseq><gui style=\"guimenu\">Terminal</gui><gui "
 "style=\"guimenuitem\">Imposta Titolo</gui></guiseq>. Inserire il nuovo "
-"titolo nel campo di testo <gui style=\"guilabel\">Titolo</gui>. <app>MATE "
+"titolo nel campo di testo <gui style=\"guilabel\">Titolo</gui>. <app>Nexaris "
 "Terminal</app> applicherà le modifiche immediatamente. Fare clic su <gui "
 "style=\"guibutton\">Chiudi</gui> per chiudere la finestra di dialogo <gui "
 "style=\"guilabel\">Imposta il Titolo</gui>."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-to-start.page:7
-msgid "Starting MATE Terminal"
-msgstr "Avviare MATE Terminal"
+#: C/nexaris-terminal-to-start.page:7
+msgid "Starting Nexaris Terminal"
+msgstr "Avviare Nexaris Terminal"
 
 #. (itstool) path: page/p
-#: C/mate-terminal-to-start.page:8
-msgid "You can start <app>MATE Terminal</app> in the following ways:"
-msgstr "È possibile avviare <app>MATE Terminal</app> nei seguenti modi:"
+#: C/nexaris-terminal-to-start.page:8
+msgid "You can start <app>Nexaris Terminal</app> in the following ways:"
+msgstr "È possibile avviare <app>Nexaris Terminal</app> nei seguenti modi:"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-to-start.page:13
+#: C/nexaris-terminal-to-start.page:13
 msgid "<gui style=\"guimenu\">Applications</gui> menu"
 msgstr "Menù <gui style=\"guimenu\">Applicazioni</gui>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-to-start.page:14
+#: C/nexaris-terminal-to-start.page:14
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">Accessories</gui><gui "
 "style=\"guimenuitem\">Terminal</gui></guiseq>."
@@ -1816,39 +1816,39 @@ msgstr ""
 "style=\"guimenuitem\">Terminale</gui></guiseq>."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-to-start.page:18
+#: C/nexaris-terminal-to-start.page:18
 msgid "Command line"
 msgstr "Riga di comando"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-to-start.page:19
-msgid "Execute the following command: <cmd>mate-terminal</cmd>"
-msgstr "Eseguire il seguente comando: <cmd>mate-terminal</cmd>"
+#: C/nexaris-terminal-to-start.page:19
+msgid "Execute the following command: <cmd>nexaris-terminal</cmd>"
+msgstr "Eseguire il seguente comando: <cmd>nexaris-terminal</cmd>"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-to-start.page:22
+#: C/nexaris-terminal-to-start.page:22
 msgid ""
 "You can use command line options to modify the way in which you run "
-"<app>MATE Terminal</app>. To view the command line options, execute the "
-"following command: <cmd>mate-terminal --help</cmd>"
+"<app>Nexaris Terminal</app>. To view the command line options, execute the "
+"following command: <cmd>nexaris-terminal --help</cmd>"
 msgstr ""
 "È possibile utilizzare opzioni da riga di comando per modificare il modo in "
-"cui si esegue <app>MATE Terminal</app>. Per vedere l'elenco delle opzioni  "
-"da riga di comando, eseguire il seguente comando: <cmd>mate-terminal "
+"cui si esegue <app>Nexaris Terminal</app>. Per vedere l'elenco delle opzioni  "
+"da riga di comando, eseguire il seguente comando: <cmd>nexaris-terminal "
 "--help</cmd>."
 
 #. (itstool) path: page/title
-#: C/mate-terminal-windows.page:7
+#: C/nexaris-terminal-windows.page:7
 msgid "Opening and Closing Terminals"
 msgstr "Aprire e chiudere Terminali"
 
 #. (itstool) path: item/title
-#: C/mate-terminal-windows.page:10
+#: C/nexaris-terminal-windows.page:10
 msgid "To open a new terminal window:"
 msgstr "Aprire una nuova finestra del Terminale:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-windows.page:11
+#: C/nexaris-terminal-windows.page:11
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">File</gui><gui "
 "style=\"guimenuitem\">Open Terminal</gui></guiseq>."
@@ -1857,7 +1857,7 @@ msgstr ""
 "style=\"guimenuitem\">Apri terminale</gui></guiseq>."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-windows.page:13
+#: C/nexaris-terminal-windows.page:13
 msgid ""
 "The new terminal inherits the application settings and default shell from "
 "the parent terminal."
@@ -1866,12 +1866,12 @@ msgstr ""
 "shell dal terminale genitore."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-windows.page:17
+#: C/nexaris-terminal-windows.page:17
 msgid "To close a terminal window:"
 msgstr "Chiudere una finestra del Terminale:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-windows.page:18
+#: C/nexaris-terminal-windows.page:18
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">File</gui><gui "
 "style=\"guimenuitem\">Close Window</gui></guiseq>."
@@ -1880,23 +1880,23 @@ msgstr ""
 "style=\"guimenuitem\">Chiudi finestra</gui></guiseq>."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-windows.page:20
+#: C/nexaris-terminal-windows.page:20
 msgid ""
 "This action closes the terminal and any subprocesses that you opened from "
-"the terminal. If you close the last terminal window, the <app>MATE "
+"the terminal. If you close the last terminal window, the <app>Nexaris "
 "Terminal</app> application exits."
 msgstr ""
 "Questa azione chiude il terminale e ogni sotto-processo che si è aperto da "
 "quel terminale. Se si chiude l'ultima finestra del terminale, l'applicazione"
-" <app>MATE Terminal</app> terminerà."
+" <app>Nexaris Terminal</app> terminerà."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-windows.page:24
+#: C/nexaris-terminal-windows.page:24
 msgid "To add a new tabbed terminal to a window:"
 msgstr "Aggiungere una nuova scheda del Terminale alla finestra:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-windows.page:25
+#: C/nexaris-terminal-windows.page:25
 msgid ""
 "Choose <guiseq><gui style=\"guimenu\">File</gui><gui "
 "style=\"guisubmenu\">Open Tab</gui><gui "
@@ -1911,12 +1911,12 @@ msgstr ""
 "scheda</gui></guiseq> se non esiste alcun sotto-menù."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-windows.page:29
+#: C/nexaris-terminal-windows.page:29
 msgid "To display a tabbed terminal:"
 msgstr "Mostrare una scheda del Terminale:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-windows.page:30
+#: C/nexaris-terminal-windows.page:30
 msgid ""
 "Click on the tab of the tabbed terminal that you want to display, or select "
 "a tab title from the <gui style=\"guimenu\">Tabs</gui> menu."
@@ -1925,7 +1925,7 @@ msgstr ""
 " titolo dal menù <gui style=\"guimenu\">Schede</gui>."
 
 #. (itstool) path: item/p
-#: C/mate-terminal-windows.page:33
+#: C/nexaris-terminal-windows.page:33
 msgid ""
 "Alternatively, choose <guiseq><gui style=\"guimenu\">Tabs</gui><gui "
 "style=\"guimenuitem\">Next Tab</gui></guiseq> or <guiseq><gui "
@@ -1938,12 +1938,12 @@ msgstr ""
 "precedente</gui></guiseq> per spostarsi tra le schede."
 
 #. (itstool) path: item/title
-#: C/mate-terminal-windows.page:38
+#: C/nexaris-terminal-windows.page:38
 msgid "To close a tabbed terminal:"
 msgstr "Chiudere una scheda del Terminale:"
 
 #. (itstool) path: item/p
-#: C/mate-terminal-windows.page:39
+#: C/nexaris-terminal-windows.page:39
 msgid ""
 "Display the tabbed terminal that you want to close. Choose <guiseq><gui "
 "style=\"guimenu\">File</gui><gui style=\"guimenuitem\">Close "

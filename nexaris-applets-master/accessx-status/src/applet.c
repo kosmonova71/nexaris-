@@ -28,7 +28,7 @@
 #include <gio/gio.h>
 #include <gio/gdesktopappinfo.h>
 #include <gdk/gdkkeysyms.h>
-#include <mate-panel-applet.h>
+#include <nexaris-panel-applet.h>
 #include <X11/XKBlib.h>
 #include <gdk/x11/gdkx.h>
 
@@ -132,7 +132,7 @@ about_cb (GtkAction*           action,
     const gchar* documenters[] = {
         "Bill Haneman <bill.haneman@sun.com>",
         N_("Sun GNOME Documentation Team <gdocteam@sun.com>"),
-        N_("MATE Documentation Team"),
+        N_("Nexaris Documentation Team"),
         NULL
     };
 
@@ -148,7 +148,7 @@ about_cb (GtkAction*           action,
         "version", VERSION,
         "comments", _("Shows the state of AccessX features such as latched modifiers"),
         "copyright", _("Copyright \xc2\xa9 2003 Sun Microsystems\n"
-                       "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                       "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
         "authors", authors,
         "documenters", documenters,
         "translator-credits", _("translator-credits"),
@@ -157,7 +157,7 @@ about_cb (GtkAction*           action,
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 static void
@@ -168,7 +168,7 @@ help_cb (GtkAction*           action,
     GdkScreen* screen = gtk_widget_get_screen (GTK_WIDGET (sapplet->applet));
 
     gtk_show_uri_on_window (NULL,
-                            "help:mate-accessx-status",
+                            "help:nexaris-accessx-status",
                             gtk_get_current_event_time (),
                             &error);
 
@@ -189,7 +189,7 @@ help_cb (GtkAction*           action,
         gtk_window_set_screen (GTK_WINDOW (dialog), screen);
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
         g_error_free (error);
     }
 }
@@ -210,7 +210,7 @@ dialog_cb (GtkAction*           action,
     }
 
     screen = gtk_widget_get_screen (GTK_WIDGET (sapplet->applet));
-    appinfo = g_app_info_create_from_commandline ("mate-keyboard-properties --a11y",
+    appinfo = g_app_info_create_from_commandline ("nexaris-keyboard-properties --a11y",
                                                   _("Open the keyboard preferences dialog"),
                                                   G_APP_INFO_CREATE_NONE,
                                                   &error);
@@ -244,7 +244,7 @@ dialog_cb (GtkAction*           action,
         gtk_window_set_screen (GTK_WINDOW (dialog), screen);
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
         g_error_free (error);
     }
 
@@ -349,33 +349,33 @@ accessx_status_applet_init_modifiers (AccessxStatusApplet* sapplet)
 
     if (meta_mask && (meta_mask != alt_mask))
     {
-        gtk_widget_show (sapplet->meta_indicator);
+        gtk_widget_set_visible (sapplet->meta_indicator, TRUE);
     }
     else
     {
-        gtk_widget_hide (sapplet->meta_indicator);
+        gtk_widget_set_visible (sapplet->meta_indicator, FALSE);
     }
 
     hyper_mask = XkbKeysymToModifiers (sapplet->xkb_display, XK_Hyper_L);
 
     if (hyper_mask)
     {
-        gtk_widget_show (sapplet->hyper_indicator);
+        gtk_widget_set_visible (sapplet->hyper_indicator, TRUE);
     }
     else
     {
-        gtk_widget_hide (sapplet->hyper_indicator);
+        gtk_widget_set_visible (sapplet->hyper_indicator, FALSE);
     }
 
     super_mask = XkbKeysymToModifiers (sapplet->xkb_display, XK_Super_L);
 
     if (super_mask)
     {
-        gtk_widget_show (sapplet->super_indicator);
+        gtk_widget_set_visible (sapplet->super_indicator, TRUE);
     }
     else
     {
-        gtk_widget_hide (sapplet->super_indicator);
+        gtk_widget_set_visible (sapplet->super_indicator, FALSE);
     }
 
     alt_gr_mask = XkbKeysymToModifiers (sapplet->xkb_display, XK_Mode_switch) |
@@ -385,11 +385,11 @@ accessx_status_applet_init_modifiers (AccessxStatusApplet* sapplet)
 
     if (alt_gr_mask)
     {
-        gtk_widget_show (sapplet->alt_graph_indicator);
+        gtk_widget_set_visible (sapplet->alt_graph_indicator, TRUE);
     }
     else
     {
-        gtk_widget_hide (sapplet->alt_graph_indicator);
+        gtk_widget_set_visible (sapplet->alt_graph_indicator, FALSE);
     }
 
     modifiers[modifier_Shift].indicator = sapplet->shift_indicator;
@@ -405,7 +405,7 @@ static gboolean
 timer_reset_slowkeys_image (AccessxStatusApplet* sapplet)
 {
     GtkIconTheme *icon_theme = gtk_icon_theme_get_default ();
-    gint icon_size = mate_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
+    gint icon_size = nexaris_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
     gint icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (sapplet->applet));
     cairo_surface_t* surface = gtk_icon_theme_load_surface (icon_theme,
                                                             SLOWKEYS_IDLE_ICON,
@@ -423,7 +423,7 @@ static gboolean
 timer_reset_bouncekeys_image (AccessxStatusApplet* sapplet)
 {
     GtkIconTheme *icon_theme = gtk_icon_theme_get_default ();
-    gint icon_size = mate_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
+    gint icon_size = nexaris_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
     gint icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (sapplet->applet));
     cairo_surface_t* surface = gtk_icon_theme_load_surface (icon_theme,
                                                             BOUNCEKEYS_ICON,
@@ -501,7 +501,7 @@ accessx_status_applet_altgraph_image (AccessxStatusApplet *sapplet,
     int icon_size, icon_scale;
 
     icon_theme = gtk_icon_theme_get_default ();
-    icon_size = mate_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
+    icon_size = nexaris_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
     icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (sapplet->applet));
 
     switch (state)
@@ -566,7 +566,7 @@ accessx_status_applet_slowkeys_image (AccessxStatusApplet*   sapplet,
     gboolean is_idle = TRUE;
     gchar* icon_name = SLOWKEYS_IDLE_ICON;
     GtkIconTheme *icon_theme = gtk_icon_theme_get_default ();
-    gint icon_size = mate_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
+    gint icon_size = nexaris_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
     gint icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (sapplet->applet));
 
     if (event != NULL)
@@ -680,7 +680,7 @@ accessx_status_applet_bouncekeys_image (AccessxStatusApplet*   sapplet,
     gchar* icon_name = ACCESSX_BASE_ICON;
     gint alpha;
     GtkIconTheme *icon_theme = gtk_icon_theme_get_default ();
-    gint icon_size = mate_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
+    gint icon_size = nexaris_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
     gint icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (sapplet->applet));
 
     g_assert (sapplet->applet);
@@ -772,7 +772,7 @@ accessx_status_applet_mousekeys_image (AccessxStatusApplet* sapplet,
     cairo_surface_t *surface;
     gchar* which_dot = MOUSEKEYS_DOT_LEFT;
     GtkIconTheme *icon_theme = gtk_icon_theme_get_default ();
-    gint icon_size = mate_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
+    gint icon_size = nexaris_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
     gint icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (sapplet->applet));
     tmp_pixbuf = gtk_icon_theme_load_icon_for_scale (icon_theme,
                                                      MOUSEKEYS_BASE_ICON,
@@ -924,7 +924,7 @@ accessx_status_applet_set_state_icon (AccessxStatusApplet* sapplet,
     if (surface == NULL && icon_name != NULL)
     {
         icon_theme = gtk_icon_theme_get_default ();
-        icon_size = mate_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
+        icon_size = nexaris_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
         icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (sapplet->applet));
         surface = gtk_icon_theme_load_surface (icon_theme,
                                                icon_name,
@@ -1029,47 +1029,47 @@ accessx_status_applet_update (AccessxStatusApplet*    sapplet,
         if (!(sapplet->xkb->ctrls->enabled_ctrls &
             (XkbMouseKeysMask | XkbStickyKeysMask | XkbSlowKeysMask | XkbBounceKeysMask)))
         {
-            gtk_widget_show (sapplet->idlefoo);
+            gtk_widget_set_visible (sapplet->idlefoo, TRUE);
         }
         else
         {
-            gtk_widget_hide (sapplet->idlefoo);
+            gtk_widget_set_visible (sapplet->idlefoo, FALSE);
         }
 
         if (sapplet->xkb->ctrls->enabled_ctrls & XkbMouseKeysMask)
         {
-            gtk_widget_show (sapplet->mousefoo);
+            gtk_widget_set_visible (sapplet->mousefoo, TRUE);
         }
         else
         {
-            gtk_widget_hide (sapplet->mousefoo);
+            gtk_widget_set_visible (sapplet->mousefoo, FALSE);
         }
 
         if (sapplet->xkb->ctrls->enabled_ctrls & XkbStickyKeysMask)
         {
-            gtk_widget_show (sapplet->stickyfoo);
+            gtk_widget_set_visible (sapplet->stickyfoo, TRUE);
         }
         else
         {
-            gtk_widget_hide (sapplet->stickyfoo);
+            gtk_widget_set_visible (sapplet->stickyfoo, FALSE);
         }
 
         if (sapplet->xkb->ctrls->enabled_ctrls & XkbSlowKeysMask)
         {
-            gtk_widget_show (sapplet->slowfoo);
+            gtk_widget_set_visible (sapplet->slowfoo, TRUE);
         }
         else
         {
-            gtk_widget_hide (sapplet->slowfoo);
+            gtk_widget_set_visible (sapplet->slowfoo, FALSE);
         }
 
         if (sapplet->xkb->ctrls->enabled_ctrls & XkbBounceKeysMask)
         {
-            gtk_widget_show (sapplet->bouncefoo);
+            gtk_widget_set_visible (sapplet->bouncefoo, TRUE);
         }
         else
         {
-            gtk_widget_hide (sapplet->bouncefoo);
+            gtk_widget_set_visible (sapplet->bouncefoo, FALSE);
         }
     }
 
@@ -1282,8 +1282,8 @@ accessx_status_applet_layout_box (AccessxStatusApplet* sapplet,
     atk_object_set_description (atko,
                                 _("Shows keyboard status when accessibility features are used."));
 
-    gtk_widget_show (sapplet->box);
-    gtk_widget_show (GTK_WIDGET (sapplet->applet));
+    gtk_widget_set_visible (sapplet->box, TRUE);
+    gtk_widget_set_visible (GTK_WIDGET (sapplet->applet), TRUE);
 
     if (gtk_widget_get_realized (sapplet->box) && sapplet->initialized)
     {
@@ -1294,17 +1294,17 @@ accessx_status_applet_layout_box (AccessxStatusApplet* sapplet,
 static void
 disable_applet (AccessxStatusApplet* sapplet)
 {
-    gtk_widget_hide (sapplet->meta_indicator);
-    gtk_widget_hide (sapplet->hyper_indicator);
-    gtk_widget_hide (sapplet->super_indicator);
-    gtk_widget_hide (sapplet->alt_graph_indicator);
-    gtk_widget_hide (sapplet->shift_indicator);
-    gtk_widget_hide (sapplet->ctrl_indicator);
-    gtk_widget_hide (sapplet->alt_indicator);
-    gtk_widget_hide (sapplet->mousefoo);
-    gtk_widget_hide (sapplet->stickyfoo);
-    gtk_widget_hide (sapplet->slowfoo);
-    gtk_widget_hide (sapplet->bouncefoo);
+    gtk_widget_set_visible (sapplet->meta_indicator, FALSE);
+    gtk_widget_set_visible (sapplet->hyper_indicator, FALSE);
+    gtk_widget_set_visible (sapplet->super_indicator, FALSE);
+    gtk_widget_set_visible (sapplet->alt_graph_indicator, FALSE);
+    gtk_widget_set_visible (sapplet->shift_indicator, FALSE);
+    gtk_widget_set_visible (sapplet->ctrl_indicator, FALSE);
+    gtk_widget_set_visible (sapplet->alt_indicator, FALSE);
+    gtk_widget_set_visible (sapplet->mousefoo, FALSE);
+    gtk_widget_set_visible (sapplet->stickyfoo, FALSE);
+    gtk_widget_set_visible (sapplet->slowfoo, FALSE);
+    gtk_widget_set_visible (sapplet->bouncefoo, FALSE);
 }
 
 static void
@@ -1341,12 +1341,12 @@ popup_error_dialog (AccessxStatusApplet* sapplet)
 
     gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
     g_free (error_txt);
 }
 
 static AccessxStatusApplet*
-create_applet (MatePanelApplet* applet)
+create_applet (NexarisPanelApplet* applet)
 {
     AccessxStatusApplet* sapplet = g_new0 (AccessxStatusApplet, 1);
     GtkWidget* box;
@@ -1366,11 +1366,11 @@ create_applet (MatePanelApplet* applet)
     sapplet->initialized = False; /* there must be a better way */
     sapplet->error_type = ACCESSX_STATUS_ERROR_NONE;
     sapplet->applet = applet;
-    mate_panel_applet_set_flags (applet, MATE_PANEL_APPLET_EXPAND_MINOR);
-    sapplet->orient = mate_panel_applet_get_orient (applet);
+    nexaris_panel_applet_set_flags (applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
+    sapplet->orient = nexaris_panel_applet_get_orient (applet);
 
-    if (sapplet->orient == MATE_PANEL_APPLET_ORIENT_LEFT ||
-        sapplet->orient == MATE_PANEL_APPLET_ORIENT_RIGHT)
+    if (sapplet->orient == Nexaris_PANEL_APPLET_ORIENT_LEFT ||
+        sapplet->orient == Nexaris_PANEL_APPLET_ORIENT_RIGHT)
     {
         box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
         stickyfoo = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
@@ -1384,13 +1384,13 @@ create_applet (MatePanelApplet* applet)
     gtk_box_set_homogeneous (GTK_BOX (stickyfoo), TRUE);
 
     icon_theme = gtk_icon_theme_get_default ();
-    icon_size = mate_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
+    icon_size = nexaris_panel_applet_get_size (sapplet->applet) - ICON_PADDING;
     icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (sapplet->applet));
 
     surface = accessx_status_applet_mousekeys_image (sapplet, NULL);
     sapplet->mousefoo = gtk_image_new_from_surface (surface);
     cairo_surface_destroy (surface);
-    gtk_widget_hide (sapplet->mousefoo);
+    gtk_widget_set_visible (sapplet->mousefoo, FALSE);
 
     surface = gtk_icon_theme_load_surface (icon_theme,
                                            SHIFT_KEY_ICON,
@@ -1427,7 +1427,7 @@ create_applet (MatePanelApplet* applet)
     sapplet->meta_indicator = gtk_image_new_from_surface (surface);
     cairo_surface_destroy (surface);
     gtk_widget_set_sensitive (sapplet->meta_indicator, FALSE);
-    gtk_widget_hide (sapplet->meta_indicator);
+    gtk_widget_set_visible (sapplet->meta_indicator, FALSE);
 
     surface = gtk_icon_theme_load_surface (icon_theme,
                                            HYPER_KEY_ICON,
@@ -1438,7 +1438,7 @@ create_applet (MatePanelApplet* applet)
     sapplet->hyper_indicator = gtk_image_new_from_surface (surface);
     cairo_surface_destroy (surface);
     gtk_widget_set_sensitive (sapplet->hyper_indicator, FALSE);
-    gtk_widget_hide (sapplet->hyper_indicator);
+    gtk_widget_set_visible (sapplet->hyper_indicator, FALSE);
 
     surface = gtk_icon_theme_load_surface (icon_theme,
                                            SUPER_KEY_ICON,
@@ -1449,7 +1449,7 @@ create_applet (MatePanelApplet* applet)
     sapplet->super_indicator = gtk_image_new_from_surface (surface);
     cairo_surface_destroy (surface);
     gtk_widget_set_sensitive (sapplet->super_indicator, FALSE);
-    gtk_widget_hide (sapplet->super_indicator);
+    gtk_widget_set_visible (sapplet->super_indicator, FALSE);
 
     surface = accessx_status_applet_altgraph_image (sapplet,
                                                     GTK_STATE_FLAG_NORMAL);
@@ -1461,12 +1461,12 @@ create_applet (MatePanelApplet* applet)
     surface = accessx_status_applet_slowkeys_image (sapplet, NULL);
     sapplet->slowfoo = gtk_image_new_from_surface (surface);
     cairo_surface_destroy (surface);
-    gtk_widget_hide (sapplet->slowfoo);
+    gtk_widget_set_visible (sapplet->slowfoo, FALSE);
 
     surface = accessx_status_applet_bouncekeys_image (sapplet, NULL);
     sapplet->bouncefoo = gtk_image_new_from_surface (surface);
     cairo_surface_destroy (surface);
-    gtk_widget_hide (sapplet->bouncefoo);
+    gtk_widget_set_visible (sapplet->bouncefoo, FALSE);
 
     surface = gtk_icon_theme_load_surface (icon_theme,
                                            ACCESSX_APPLET,
@@ -1476,7 +1476,7 @@ create_applet (MatePanelApplet* applet)
 
     sapplet->idlefoo = gtk_image_new_from_surface (surface);
     cairo_surface_destroy (surface);
-    gtk_widget_show (sapplet->idlefoo);
+    gtk_widget_set_visible (sapplet->idlefoo, TRUE);
 
     accessx_status_applet_layout_box (sapplet, box, stickyfoo);
     atko = gtk_widget_get_accessible (GTK_WIDGET (sapplet->applet));
@@ -1508,7 +1508,7 @@ accessx_status_applet_destroy (GtkWidget* widget,
 
 static void
 accessx_status_applet_reorient (GtkWidget*            widget,
-                                MatePanelAppletOrient o,
+                                NexarisPanelAppletOrient o,
                                 gpointer              user_data)
 {
     AccessxStatusApplet* sapplet = user_data;
@@ -1517,7 +1517,7 @@ accessx_status_applet_reorient (GtkWidget*            widget,
 
     sapplet->orient = o;
 
-    if (o == MATE_PANEL_APPLET_ORIENT_LEFT || o == MATE_PANEL_APPLET_ORIENT_RIGHT)
+    if (o == Nexaris_PANEL_APPLET_ORIENT_LEFT || o == Nexaris_PANEL_APPLET_ORIENT_RIGHT)
     {
         box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
         stickyfoo = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
@@ -1607,7 +1607,7 @@ accessx_status_applet_reset (gpointer user_data)
     AccessxStatusApplet* sapplet = user_data;
     g_assert (sapplet->applet);
     accessx_status_applet_reorient (GTK_WIDGET (sapplet->applet),
-                                    mate_panel_applet_get_orient (sapplet->applet),
+                                    nexaris_panel_applet_get_orient (sapplet->applet),
                                     sapplet);
 
     return FALSE;
@@ -1653,7 +1653,7 @@ accessx_status_applet_realize (GtkWidget* widget,
 }
 
 static gboolean
-accessx_status_applet_fill (MatePanelApplet* applet)
+accessx_status_applet_fill (NexarisPanelApplet* applet)
 {
     AccessxStatusApplet* sapplet;
     AtkObject* atk_object;
@@ -1695,11 +1695,11 @@ accessx_status_applet_fill (MatePanelApplet* applet)
                                   G_N_ELEMENTS (accessx_status_applet_menu_actions),
                                   sapplet);
 
-    mateapplets_panel_setup_menu_from_resource (sapplet->applet,
+    nexarisapplets_panel_setup_menu_from_resource (sapplet->applet,
                                                 ACCESSX_RESOURCE_PATH "accessx-status-applet-menu.xml",
                                                 action_group);
 
-    if (mate_panel_applet_get_locked_down (sapplet->applet))
+    if (nexaris_panel_applet_get_locked_down (sapplet->applet))
     {
         GtkAction* action = gtk_action_group_get_action (action_group, "Dialog");
         gtk_action_set_visible (action, FALSE);
@@ -1714,7 +1714,7 @@ accessx_status_applet_fill (MatePanelApplet* applet)
     atk_object_set_name (atk_object, _("AccessX Status"));
     atk_object_set_description (atk_object,
                                 _("Displays current state of keyboard accessibility features"));
-    gtk_widget_show_all (GTK_WIDGET (sapplet->applet));
+    gtk_widget_set_visible (GTK_WIDGET (sapplet->applet), TRUE);
 
     if (was_realized)
     {
@@ -1725,7 +1725,7 @@ accessx_status_applet_fill (MatePanelApplet* applet)
 }
 
 static gboolean
-accessx_status_applet_factory (MatePanelApplet* applet,
+accessx_status_applet_factory (NexarisPanelApplet* applet,
                                const gchar*     iid,
                                gpointer         data)
 {

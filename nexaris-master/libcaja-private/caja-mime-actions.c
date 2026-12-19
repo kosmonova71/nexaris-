@@ -4,18 +4,18 @@
 
    Copyright (C) 2000, 2001 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -757,9 +757,9 @@ report_broken_symbolic_link (GtkWindow *parent_window, CajaFile *file)
     /* Make this modal to avoid problems with reffing the view & file
      * to keep them around in case the view changes, which would then
      * cause the old view not to be destroyed, which would cause its
-     * merged MateComponent items not to be un-merged. Maybe we need to unmerge
+     * merged NexarisComponent items not to be un-merged. Maybe we need to unmerge
      * explicitly when disconnecting views instead of relying on the
-     * unmerge in Destroy. But since MateComponentUIHandler is probably going
+     * unmerge in Destroy. But since NexarisComponentUIHandler is probably going
      * to change wildly, I don't want to mess with this now.
      */
 
@@ -829,7 +829,7 @@ get_executable_text_file_action (GtkWindow *parent_window, CajaFile *file)
 
     gtk_dialog_add_button (dialog, _("_Run"), RESPONSE_RUN);
     gtk_dialog_set_default_response (dialog, GTK_RESPONSE_CANCEL);
-    gtk_widget_show (GTK_WIDGET (dialog));
+    gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 
     g_free (prompt);
     g_free (detail);
@@ -1330,7 +1330,7 @@ choose_program (GtkDialog *message_dialog, int response, gpointer callback_data)
     /* Destroy the message dialog after ref:ing the file */
     gtk_widget_destroy (GTK_WIDGET (message_dialog));
 
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 
     g_signal_connect_object (dialog,
                              "application_selected",
@@ -1395,7 +1395,7 @@ show_unhandled_type_error (ActivateParametersInstall *parameters)
                             caja_file_ref (parameters->file),
                             (GDestroyNotify)caja_file_unref);
 
-    gtk_widget_show (GTK_WIDGET (dialog));
+    gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 
     g_signal_connect (dialog, "response",
                       G_CALLBACK (choose_program), parameters->parent_window);
@@ -1575,7 +1575,7 @@ pk_proxy_appeared_cb (GObject *source,
                       parameters_install);
     caja_compat_connect_delete_event_dash (dialog,
                                            G_CALLBACK (delete_cb), NULL);
-    gtk_widget_show_all (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
     g_free (mime_type);
 }
 
@@ -1762,7 +1762,7 @@ activate_desktop_file (ActivateParameters *parameters,
         g_signal_connect (dialog, "response",
                           G_CALLBACK (untrusted_launcher_response_callback),
                           parameters_desktop);
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
 
         g_free (display_name);
         g_free (secondary);

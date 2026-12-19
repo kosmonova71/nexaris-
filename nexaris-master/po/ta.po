@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
@@ -13,11 +13,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: caja 1.29.0\n"
-"Report-Msgid-Bugs-To: https://github.com/mate-desktop/caja/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/nexaris-desktop/caja/issues\n"
 "POT-Creation-Date: 2025-07-05 02:05+1000\n"
 "PO-Revision-Date: 2018-03-11 14:48+0000\n"
 "Last-Translator: Stefano Karapetsas <stefano@karapetsas.com>, 2025\n"
-"Language-Team: Tamil (https://app.transifex.com/mate/teams/13566/ta/)\n"
+"Language-Team: Tamil (https://app.transifex.com/nexaris/teams/13566/ta/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -301,15 +301,15 @@ msgid "Caja"
 msgstr "Caja"
 
 #: data/caja.appdata.xml.in.in:8
-msgid "File manager for the MATE desktop environment"
+msgid "File manager for the Nexaris desktop environment"
 msgstr ""
 
 #: data/caja.appdata.xml.in.in:10
 msgid ""
-"Caja is the official file manager for the MATE desktop. It allows for "
+"Caja is the official file manager for the Nexaris desktop. It allows for "
 "browsing directories, as well as previewing files and launching applications"
 " associated with them. It is also responsible for handling the icons on the "
-"MATE desktop. It works on local and remote file systems."
+"Nexaris desktop. It works on local and remote file systems."
 msgstr ""
 
 #: data/caja.appdata.xml.in.in:16
@@ -376,7 +376,7 @@ msgstr "கோப்பு அமைப்பை கோப்பு மேலா
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: data/caja-browser.desktop.in.in:15
-msgid "files;browser;manager;MATE;"
+msgid "files;browser;manager;Nexaris;"
 msgstr ""
 
 #: data/caja-computer.desktop.in.in:3 libcaja-private/caja-desktop-link.c:114
@@ -393,7 +393,7 @@ msgstr ""
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: data/caja-computer.desktop.in.in:14
-msgid "browse;disks;folders;local;remote;computer;MATE;"
+msgid "browse;disks;folders;local;remote;computer;Nexaris;"
 msgstr ""
 
 #: data/caja.desktop.in.in:4
@@ -411,7 +411,7 @@ msgstr "கோப்பு மேலாளர் சாளரங்களின�
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: data/caja-file-management-properties.desktop.in.in:13
-msgid "file;manager;change;properties;behaviour;appearance;windows;MATE;"
+msgid "file;manager;change;properties;behaviour;appearance;windows;Nexaris;"
 msgstr ""
 
 #: src/file-manager/fm-icon-container.c:354
@@ -903,25 +903,25 @@ msgstr "உங்கள் அந்தரங்க அடைவை திறக
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: data/caja-home.desktop.in.in:14
-msgid "home;personal;folder;open;MATE;"
+msgid "home;personal;folder;open;Nexaris;"
 msgstr ""
 
 #: data/caja.xml.in:5
 msgid "Saved search"
 msgstr "சேமிக்கப்பட்ட தேடல்"
 
-#: data/mate-network-scheme.desktop.in.in:3 src/caja-places-sidebar.c:852
+#: data/nexaris-network-scheme.desktop.in.in:3 src/caja-places-sidebar.c:852
 msgid "Network"
 msgstr "பிணையம்"
 
-#: data/mate-network-scheme.desktop.in.in:4 src/caja-window-menus.c:948
+#: data/nexaris-network-scheme.desktop.in.in:4 src/caja-window-menus.c:948
 msgid "Browse bookmarked and local network locations"
 msgstr "புத்தக குறிப்பு செய்த மற்றும் உள்ளமை இடங்களை உலாவுக"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate-network-scheme.desktop.in.in:14
-msgid "bookmarks;browse;local;network;locations;MATE;"
+#: data/nexaris-network-scheme.desktop.in.in:14
+msgid "bookmarks;browse;local;network;locations;Nexaris;"
 msgstr ""
 
 #: eel/eel-canvas.c:1290 eel/eel-canvas.c:1291
@@ -3399,54 +3399,54 @@ msgid_plural "Redo change owner of %d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:77
+#: libcaja-private/org.nexaris.caja.gschema.xml:77
 msgid "Where to position newly open tabs in browser windows."
 msgstr "உலாவி சாளரங்களில் திறக்கும் கீற்றுகளை எந்த இடத்தில் வைப்பது"
 
-#: libcaja-private/org.mate.caja.gschema.xml:78
+#: libcaja-private/org.nexaris.caja.gschema.xml:78
 msgid ""
 "If set to \"after-current-tab\", then new tabs are inserted after the "
 "current tab. If set to \"end\", then new tabs are appended to the end of the"
 " tab list."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:82
+#: libcaja-private/org.nexaris.caja.gschema.xml:82
 msgid "Switch tabs with [ctrl] + [tab]"
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:83
+#: libcaja-private/org.nexaris.caja.gschema.xml:83
 msgid ""
 "If true, it enables the ability to switch tabs using [ctrl + tab] and [ctrl "
 "+ shift + tab]."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:87
+#: libcaja-private/org.nexaris.caja.gschema.xml:87
 msgid "Caja will exit when last window destroyed."
 msgstr "கடைசி சாளரம் நாசமானதும் நாடுலஸ் வெளியேறும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:88
+#: libcaja-private/org.nexaris.caja.gschema.xml:88
 msgid ""
 "If set to true, then Caja will exit when all windows are destroyed. This is "
 "the default setting. If set to false, it can be started without any window, "
 "so Caja can serve as a daemon to monitor media automount, or similar tasks."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:92
+#: libcaja-private/org.nexaris.caja.gschema.xml:92
 msgid "Enables the classic Caja behavior, where all windows are browsers"
 msgstr "பழைய நாடுலஸ் சாளரங்களை திறக்க வேண்டிய இடத்தில் செயல்படுத்து"
 
-#: libcaja-private/org.mate.caja.gschema.xml:93
+#: libcaja-private/org.nexaris.caja.gschema.xml:93
 msgid ""
 "If set to true, then all Caja windows will be browser windows. This is how "
 "Nautilus used to behave before version 2.6, and some people prefer this "
 "behavior."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:97
+#: libcaja-private/org.nexaris.caja.gschema.xml:97
 msgid "Always use the location entry, instead of the pathbar"
 msgstr "பாதை பட்டைக்கு பதிலாக எப்போதும் இட உள்ளீட்டை பயன்படுத்தவும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:98
+#: libcaja-private/org.nexaris.caja.gschema.xml:98
 msgid ""
 "If set to true, then Caja browser windows will always use a textual input "
 "entry for the location toolbar, instead of the pathbar."
@@ -3454,11 +3454,11 @@ msgstr ""
 "உண்மை என அமைத்தால், நாடுலஸ் உலாவி சாளரங்கள் பாதைபட்டிக்கு பதில் எப்போதும் "
 "உரை வகை உள்ளீட்டை மட்டும் இட கருவிப்பட்டிக்கு பயன்படுத்தும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:102
+#: libcaja-private/org.nexaris.caja.gschema.xml:102
 msgid "Whether to ask for confirmation when deleting files, or emptying Trash"
 msgstr "கோப்பை குப்பைக்கு நகர்த்தும் போது உறுதிச்செய்தியை கேட்க வேண்டுமா"
 
-#: libcaja-private/org.mate.caja.gschema.xml:103
+#: libcaja-private/org.nexaris.caja.gschema.xml:103
 msgid ""
 "If set to true, then Caja will ask for confirmation when you attempt to "
 "delete files, or empty the Trash."
@@ -3466,21 +3466,21 @@ msgstr ""
 "உண்மை என அமைத்தால், நாடுலஸ் கோப்புகளை குப்பைக்கு அனுப்பும் முன் "
 "உறுதிப்படுத்திக்கொள்ளும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:107
+#: libcaja-private/org.nexaris.caja.gschema.xml:107
 msgid "Whether to ask for confirmation when moving files to the Trash"
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:108
+#: libcaja-private/org.nexaris.caja.gschema.xml:108
 msgid ""
 "If set to true, then Caja will ask for confirmation when you attempt to move"
 " files to the Trash."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:112
+#: libcaja-private/org.nexaris.caja.gschema.xml:112
 msgid "Whether to enable immediate deletion"
 msgstr "உடன நீக்கலை செயல்படுத்த வேண்டுமா"
 
-#: libcaja-private/org.mate.caja.gschema.xml:113
+#: libcaja-private/org.nexaris.caja.gschema.xml:113
 msgid ""
 "If set to true, then Caja will have a feature allowing you to delete a file "
 "immediately and in-place, instead of moving it to the trash. This feature "
@@ -3489,11 +3489,11 @@ msgstr ""
 "உண்மை என அமைத்தால், நாடுலஸ் குப்பைக்கு கொண்டு செல்லாமால் நேரடியாக கோப்புகளை "
 "நீக்கும். இது கொஞ்சம் ஆபத்தானது."
 
-#: libcaja-private/org.mate.caja.gschema.xml:118
+#: libcaja-private/org.nexaris.caja.gschema.xml:118
 msgid "When to show preview text in icons"
 msgstr "உரையின் முன்தோற்றத்தை சின்னத்தில் காட்ட வேண்டுமா"
 
-#: libcaja-private/org.mate.caja.gschema.xml:119
+#: libcaja-private/org.nexaris.caja.gschema.xml:119
 msgid ""
 "Speed tradeoff for when to show a preview of text file contents in the "
 "file's icon. If set to \"always\" then always show previews, even if the "
@@ -3502,11 +3502,11 @@ msgid ""
 "read preview data."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:124
+#: libcaja-private/org.nexaris.caja.gschema.xml:124
 msgid "When to show number of items in a folder"
 msgstr "அடைவில் உள்ள உருப்படிகளின் எண்ணிக்கையை காட்ட வேண்டுமா"
 
-#: libcaja-private/org.mate.caja.gschema.xml:125
+#: libcaja-private/org.nexaris.caja.gschema.xml:125
 msgid ""
 "Speed tradeoff for when to show the number of items in a folder. If set to "
 "\"always\" then always show item counts, even if the folder is on a remote "
@@ -3514,11 +3514,11 @@ msgid ""
 "systems. If set to \"never\" then never bother to compute item counts."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:129
+#: libcaja-private/org.nexaris.caja.gschema.xml:129
 msgid "Type of click used to launch/open files"
 msgstr "கோப்புகளை திறக்க/துவக்க பயன்படுத்தப்படும் உருவரை"
 
-#: libcaja-private/org.mate.caja.gschema.xml:130
+#: libcaja-private/org.nexaris.caja.gschema.xml:130
 msgid ""
 "Possible values are \"single\" to launch files on a single click, or "
 "\"double\" to launch them on a double click."
@@ -3526,11 +3526,11 @@ msgstr ""
 "\"ஒன்று \" என்பது ஒரே க்ளிக்கின் அடைவை திறக்கவும் \"இரண்டு\" இரண்டு முறை "
 "க்ளிக் செய்து திறக்கவும் பயன்படும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:134
+#: libcaja-private/org.nexaris.caja.gschema.xml:134
 msgid "What to do with executable text files when activated"
 msgstr "இயக்க உரைக்கோப்புகள் செயல்படுத்தும் போது என்ன செய்யப்பட வேண்டும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:135
+#: libcaja-private/org.nexaris.caja.gschema.xml:135
 msgid ""
 "What to do with executable text files when they are activated (single or "
 "double clicked). Possible values are \"launch\" to launch them as programs, "
@@ -3541,21 +3541,21 @@ msgstr ""
 "இரண்டு க்ளிக்), மதிப்புகள்  \"launch\" துவக்கு \"ask\" என்ன செய்ய என கேள் "
 "மற்றும் \"display\" காட்டு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:139
+#: libcaja-private/org.nexaris.caja.gschema.xml:139
 msgid "Show the package installer for unknown MIME types"
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:140
+#: libcaja-private/org.nexaris.caja.gschema.xml:140
 msgid ""
 "Whether to show the user a package installer dialog in case an unknown MIME "
 "type is opened, in order to search for an application to handle it."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:144
+#: libcaja-private/org.nexaris.caja.gschema.xml:144
 msgid "Use extra mouse button events in Caja' browser window"
 msgstr "நாடுலஸ் உலாவி சாளரத்தில் கூடுதல் சொடுக்கி பொத்தான்களை பயன்படுத்துக "
 
-#: libcaja-private/org.mate.caja.gschema.xml:145
+#: libcaja-private/org.nexaris.caja.gschema.xml:145
 msgid ""
 "For users with mice that have \"Forward\" and \"Back\" buttons, this key "
 "will determine if any action is taken inside of Caja when either is pressed."
@@ -3564,11 +3564,11 @@ msgstr ""
 "இந்த விசை இரண்டில் ஒன்றை அழுத்தினாலும் நாடுலஸ் உள்ளே என்ன செயல் நிகழ "
 "வேண்டும் என நிர்ணயிக்கிறது."
 
-#: libcaja-private/org.mate.caja.gschema.xml:149
+#: libcaja-private/org.nexaris.caja.gschema.xml:149
 msgid "Mouse button to activate the \"Forward\" command in browser window"
 msgstr "உலாவி சாளரத்தில் \"முன்னே\"  கட்டளையை செயல்படுத்த சுட்டி பொத்தான் "
 
-#: libcaja-private/org.mate.caja.gschema.xml:150
+#: libcaja-private/org.nexaris.caja.gschema.xml:150
 msgid ""
 "For users with mice that have buttons for \"Forward\" and \"Back\", this key"
 " will set which button activates the \"Forward\" command in a browser "
@@ -3579,11 +3579,11 @@ msgstr ""
 "சாளரத்தில்  நிகழ வேண்டும் என நிர்ணயிக்கிறது. இருக்கக்கூடிய மதிப்புகள் 6 "
 "முதல் 14 வரை."
 
-#: libcaja-private/org.mate.caja.gschema.xml:154
+#: libcaja-private/org.nexaris.caja.gschema.xml:154
 msgid "Mouse button to activate the \"Back\" command in browser window"
 msgstr "உலாவி சாளரத்தில் \"பின்னே\"  கட்டளையை செயல்படுத்த சுட்டி பொத்தான் "
 
-#: libcaja-private/org.mate.caja.gschema.xml:155
+#: libcaja-private/org.nexaris.caja.gschema.xml:155
 msgid ""
 "For users with mice that have buttons for \"Forward\" and \"Back\", this key"
 " will set which button activates the \"Back\" command in a browser window. "
@@ -3594,11 +3594,11 @@ msgstr ""
 "சாளரத்தில்  நிகழ வேண்டும் என நிர்ணயிக்கிறது. இருக்கக்கூடிய மதிப்புகள் 6 "
 "முதல் 14 வரை."
 
-#: libcaja-private/org.mate.caja.gschema.xml:160
+#: libcaja-private/org.nexaris.caja.gschema.xml:160
 msgid "When to show thumbnails of image files"
 msgstr "பிம்பங்களின்சிறு பிம்பங்களை காட்ட வேண்டுமா"
 
-#: libcaja-private/org.mate.caja.gschema.xml:161
+#: libcaja-private/org.nexaris.caja.gschema.xml:161
 msgid ""
 "Speed tradeoff for when to show an image file as a thumbnail. If set to "
 "\"always\" then always thumbnail, even if the folder is on a remote server. "
@@ -3607,11 +3607,11 @@ msgid ""
 "generic icon."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:165
+#: libcaja-private/org.nexaris.caja.gschema.xml:165
 msgid "Maximum image size for thumbnailing"
 msgstr "சிறுபிம்பமாக்க தேவையான அதிகபட்ச பிம்ப அளவு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:166
+#: libcaja-private/org.nexaris.caja.gschema.xml:166
 msgid ""
 "Images over this size (in bytes) won't be thumbnailed. The purpose of this "
 "setting is to avoid thumbnailing large images that may take a long time to "
@@ -3621,11 +3621,11 @@ msgstr ""
 "பிம்பங்களாக முடியாது. இந்த அமைப்புக்கு காரணம் சின்னங்கள் பெரிய பிம்பங்களை "
 "பதிவிறக்கம் செய்துகொள்ள அதிக நேரம் எடுத்துக்கொள்வதே."
 
-#: libcaja-private/org.mate.caja.gschema.xml:171
+#: libcaja-private/org.nexaris.caja.gschema.xml:171
 msgid "Whether to preview sounds when mousing over an icon"
 msgstr "சின்னங்களை நகர்த்தும் போது ஒலி எழுப்ப வேண்டுமா"
 
-#: libcaja-private/org.mate.caja.gschema.xml:172
+#: libcaja-private/org.nexaris.caja.gschema.xml:172
 msgid ""
 "Speed tradeoff for when to preview a sound file when mousing over a files "
 "icon. If set to \"always\" then always plays the sound, even if the file is "
@@ -3633,11 +3633,11 @@ msgid ""
 "local file systems. If set to \"never\" then it never previews sound."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:176
+#: libcaja-private/org.nexaris.caja.gschema.xml:176
 msgid "Show advanced permissions in the file property dialog"
 msgstr "கோப்பு பண்புகள் உரையாடலில் மேம்பட்ட அனுமதிகளை காட்டு "
 
-#: libcaja-private/org.mate.caja.gschema.xml:177
+#: libcaja-private/org.nexaris.caja.gschema.xml:177
 msgid ""
 "If set to true, then Caja lets you edit and display file permissions in a "
 "more unix-like way, accessing some more esoteric options."
@@ -3646,11 +3646,11 @@ msgstr ""
 "தேர்வுகளை யூனிக்ஸ் வழியில் திருத்த அனுமதிக்கும். இதனால் சில அபூர்வ தேர்வுகள்"
 " கிடைக்கும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:181
+#: libcaja-private/org.nexaris.caja.gschema.xml:181
 msgid "Show folders first in windows"
 msgstr "சாளரத்தில் அடைவுகளை முதலில் காட்டு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:182
+#: libcaja-private/org.nexaris.caja.gschema.xml:182
 msgid ""
 "If set to true, then Caja shows folders prior to showing files in the icon "
 "and list views."
@@ -3658,11 +3658,11 @@ msgstr ""
 "உண்மை என அமைத்தால், நாடுலஸ் முதலில் அடைவுகளை காட்டிவிட்டு பின் சின்னங்களை "
 "காட்டும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:189
+#: libcaja-private/org.nexaris.caja.gschema.xml:189
 msgid "Default sort order"
 msgstr "இயல்பான அடுக்கல் முறைமை"
 
-#: libcaja-private/org.mate.caja.gschema.xml:190
+#: libcaja-private/org.nexaris.caja.gschema.xml:190
 msgid ""
 "The default sort-order for items in all view modes. Possible values are: - "
 "\"manually\": In icon- and compact-view modes, lets the user place and "
@@ -3711,11 +3711,11 @@ msgid ""
 "setting (above)."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:220
+#: libcaja-private/org.nexaris.caja.gschema.xml:220
 msgid "Reverse sort order in new windows"
 msgstr "புதிய சாளரங்களை தலைகீழாக அடுக்கு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:221
+#: libcaja-private/org.nexaris.caja.gschema.xml:221
 msgid ""
 "If true, files in new windows will be sorted in reverse order. ie, if sorted"
 " by name, then instead of sorting the files from \"a\" to \"z\", they will "
@@ -3727,11 +3727,11 @@ msgstr ""
 "அடுக்கப்படும். அளவுவாரியாக பெரிய அளவு கோப்பிலிருந்து சிறிய அளவு கோப்பாக "
 "அடுக்கப்படும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:225
+#: libcaja-private/org.nexaris.caja.gschema.xml:225
 msgid "Caja uses the users home folder as the desktop"
 msgstr "நாடுலஸ் பயனீட்டாளர்களின் இல்ல அடைவை மேல்மேசையாக பயன்படுத்துகிறது."
 
-#: libcaja-private/org.mate.caja.gschema.xml:226
+#: libcaja-private/org.nexaris.caja.gschema.xml:226
 msgid ""
 "If set to true, then Caja will use the user's home folder as the desktop. If"
 " it is false, then it will use ~/Desktop as the desktop."
@@ -3739,19 +3739,19 @@ msgstr ""
 "உண்மை என அமைத்தால், நாடுலஸ் பயனீட்டாளரின் இல்ல அடைவை மேல்மேசைக்கு கொண்டு "
 "செல்லும். இல்லையெனில் ~/Desktop ஐ மேல் மேசையாக பயன்படுத்தும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:230
+#: libcaja-private/org.nexaris.caja.gschema.xml:230
 msgid "Custom Background"
 msgstr "தனிப்பயன் பின்னணி"
 
-#: libcaja-private/org.mate.caja.gschema.xml:231
+#: libcaja-private/org.nexaris.caja.gschema.xml:231
 msgid "Whether a custom default folder background has been set."
 msgstr "தனிப்பயன் இயல்பு பின்னனிக்கு அமைக்க வேண்டுமா"
 
-#: libcaja-private/org.mate.caja.gschema.xml:235
+#: libcaja-private/org.nexaris.caja.gschema.xml:235
 msgid "Default Background Color"
 msgstr "இயல்பான பின்னனி நிறம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:236
+#: libcaja-private/org.nexaris.caja.gschema.xml:236
 msgid ""
 "Color for the default folder background. Only used if background_set is "
 "true."
@@ -3759,28 +3759,28 @@ msgstr ""
 "முன்னிருப்பு கோப்பு பின்னணிக்கு வண்ணம் . பின்னணி அமை இல் உண்மை என அமைந்தால் "
 "மட்டுமே பயன்படும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:240
+#: libcaja-private/org.nexaris.caja.gschema.xml:240
 msgid "Default Background Filename"
 msgstr "இயல்பான பின்னனி கோப்பின் பெயர்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:241
+#: libcaja-private/org.nexaris.caja.gschema.xml:241
 msgid ""
 "Uri of the default folder background. Only used if background_set is true."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:245
+#: libcaja-private/org.nexaris.caja.gschema.xml:245
 msgid "Custom Side Pane Background Set"
 msgstr "தனாக பக்க பலக பின்னனி அமைத்தல்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:246
+#: libcaja-private/org.nexaris.caja.gschema.xml:246
 msgid "Whether a custom default side pane background has been set."
 msgstr "தனிப்பயன் இயல்பு அளவை பக்க பலகத்தின் பின்னனிக்கு அமைக்க வேண்டுமா"
 
-#: libcaja-private/org.mate.caja.gschema.xml:250
+#: libcaja-private/org.nexaris.caja.gschema.xml:250
 msgid "Default Side Pane Background Color"
 msgstr "இயல்பான பக்க பலகம் பின்னனி வண்ணம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:251
+#: libcaja-private/org.nexaris.caja.gschema.xml:251
 msgid ""
 "Filename for the default side pane background. Only used if "
 "side_pane_background_set is true."
@@ -3788,88 +3788,88 @@ msgstr ""
 "முன்னிருப்பு பக்க பலக பின்னணி கோப்பின் பெயர், side_pane_background_set "
 "என்பது உண்மை என்றிருக்கும் போது மட்டும் பயன்படும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:255
+#: libcaja-private/org.nexaris.caja.gschema.xml:255
 msgid "Default Side Pane Background Filename"
 msgstr "இயல்பான பக்க பலகம் பின்னனி கோப்பின் பெயர்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:256
+#: libcaja-private/org.nexaris.caja.gschema.xml:256
 msgid ""
 "Uri of the default side pane background. Only used if "
 "side_pane_background_set is true."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:265
+#: libcaja-private/org.nexaris.caja.gschema.xml:265
 msgid "Default folder viewer"
 msgstr "இயல்பான அடைவு காட்சி"
 
-#: libcaja-private/org.mate.caja.gschema.xml:266
+#: libcaja-private/org.nexaris.caja.gschema.xml:266
 msgid ""
 "When a folder is visited this viewer is used unless you have selected "
 "another view for that particular folder. Possible values are \"list-view\", "
 "\"icon-view\" and \"compact-view\"."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:270
+#: libcaja-private/org.nexaris.caja.gschema.xml:270
 msgid "Date Format"
 msgstr "தேதி வடிவம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:271
+#: libcaja-private/org.nexaris.caja.gschema.xml:271
 msgid ""
 "The format of file dates. Possible values are \"locale\", \"iso\", and "
 "\"informal\"."
 msgstr "கோப்பு தேதியின் வடிவமைப்பு. மதிப்புகள் \"locale\", \"iso\", மற்றும்\"informal\"."
 
-#: libcaja-private/org.mate.caja.gschema.xml:275
+#: libcaja-private/org.nexaris.caja.gschema.xml:275
 msgid "Whether to show hidden files"
 msgstr "மறைந்த கோப்புகளை காட்ட வேண்டுமா"
 
-#: libcaja-private/org.mate.caja.gschema.xml:276
+#: libcaja-private/org.nexaris.caja.gschema.xml:276
 msgid ""
 "If set to true, then hidden files are shown by default in the file manager. "
 "Hidden files are either dotfiles or listed in the folder's .hidden file."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:280
+#: libcaja-private/org.nexaris.caja.gschema.xml:280
 msgid "Whether to show backup files"
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:281
+#: libcaja-private/org.nexaris.caja.gschema.xml:281
 msgid ""
 "If set to true, then backup files are shown by default in the file manager. "
 "Backup files are backup files ending with a tilde (~)."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:286
+#: libcaja-private/org.nexaris.caja.gschema.xml:286
 msgid "Whether to show file sizes with IEC units"
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:287
+#: libcaja-private/org.nexaris.caja.gschema.xml:287
 msgid ""
 "If set to true, file sizes are shown using IEC (base 1024) units with "
 "\"KiB\" style suffixes, instead of default with SI units."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:291
+#: libcaja-private/org.nexaris.caja.gschema.xml:291
 msgid "Whether to show icons in list view"
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:292
+#: libcaja-private/org.nexaris.caja.gschema.xml:292
 msgid "If set to true, show file icons in list view."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:296
+#: libcaja-private/org.nexaris.caja.gschema.xml:296
 msgid "Whether to show desktop notifications"
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:297
+#: libcaja-private/org.nexaris.caja.gschema.xml:297
 msgid "If set to true, Caja will show desktop notifications."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:304
+#: libcaja-private/org.nexaris.caja.gschema.xml:304
 msgid "List of possible captions on icons"
 msgstr "சின்னங்களுக்கான தலைப்புகள்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:305
+#: libcaja-private/org.nexaris.caja.gschema.xml:305
 msgid ""
 "A list of captions below an icon in the icon view and the desktop. The "
 "actual number of captions shown depends on the zoom level. Some possible "
@@ -3878,54 +3878,54 @@ msgid ""
 "\"octal_permissions\" and \"mime_type\"."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:313
+#: libcaja-private/org.nexaris.caja.gschema.xml:313
 msgid "Use tighter layout in new windows"
 msgstr "புதிய சாளரத்தில் இறுக்கமான உருவரையை பயன்படுத்து"
 
-#: libcaja-private/org.mate.caja.gschema.xml:314
+#: libcaja-private/org.nexaris.caja.gschema.xml:314
 msgid "If true, icons will be laid out tighter by default in new windows."
 msgstr "உண்மையெனில் சின்னங்கள் புதிய சாளரத்தில் அருகருகே அடுக்கப்படும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:318
+#: libcaja-private/org.nexaris.caja.gschema.xml:318
 msgid "Put labels beside icons"
 msgstr "சின்ங்களுக்கு பக்கத்தில் விளக்க சீட்டை வைக்கவும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:323
+#: libcaja-private/org.nexaris.caja.gschema.xml:323
 msgid "Display the git branch with directory name"
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:324
+#: libcaja-private/org.nexaris.caja.gschema.xml:324
 msgid "If true, git branch name will be displayed."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:319
+#: libcaja-private/org.nexaris.caja.gschema.xml:319
 msgid ""
 "If true, labels will be placed beside icons rather than underneath them."
 msgstr ""
 "உண்மையெனில், பெயர்கள் சின்னங்களுக்கு கீழே இல்லாமல் ஓரத்தில் பொருத்தப்படும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:323
+#: libcaja-private/org.nexaris.caja.gschema.xml:323
 msgid "Default icon zoom level"
 msgstr "இயல்பான சின்ன அளவு "
 
-#: libcaja-private/org.mate.caja.gschema.xml:324
+#: libcaja-private/org.nexaris.caja.gschema.xml:324
 msgid "Default zoom level used by the icon view."
 msgstr "சின்னத்தின் காட்சியால் பயன்படுத்தப்படும் முன்னிருப்பு அளவிடும் நிலை."
 
-#: libcaja-private/org.mate.caja.gschema.xml:328
+#: libcaja-private/org.nexaris.caja.gschema.xml:328
 msgid "Default Thumbnail Icon Size"
 msgstr "முன்னிருப்பு சிறுசின்ன அளவு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:329
+#: libcaja-private/org.nexaris.caja.gschema.xml:329
 msgid "The default size of an icon for a thumbnail in the icon view."
 msgstr "பட்டியல் காட்சியில் தெரிய வேண்டிய நிரல்களின் பட்டியல்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:333
-#: libcaja-private/org.mate.caja.gschema.xml:452
+#: libcaja-private/org.nexaris.caja.gschema.xml:333
+#: libcaja-private/org.nexaris.caja.gschema.xml:452
 msgid "Text Ellipsis Limit"
 msgstr "உரை நீள்வட்ட வரையறை"
 
-#: libcaja-private/org.mate.caja.gschema.xml:334
+#: libcaja-private/org.nexaris.caja.gschema.xml:334
 msgid ""
 "A string specifying how parts of overlong file names should be replaced by "
 "ellipses, depending on the zoom level. Each of the list entries is of the "
@@ -3958,19 +3958,19 @@ msgstr ""
 "சிறியது (50%),  சிறியது (66%), செந்தரம் (100%), பெரியது (150%), மிகப் "
 "பெரியது (200%), மிகமிகப் பெரியது (400%)"
 
-#: libcaja-private/org.mate.caja.gschema.xml:359
+#: libcaja-private/org.nexaris.caja.gschema.xml:359
 msgid "Default compact view zoom level"
 msgstr "இயல்பான கையடக்க அணுகல் அளவு "
 
-#: libcaja-private/org.mate.caja.gschema.xml:360
+#: libcaja-private/org.nexaris.caja.gschema.xml:360
 msgid "Default zoom level used by the compact view."
 msgstr "கையடக்க காட்சியால் பயன்படுத்தப்படும் முன்னிருப்பு அளவிடும் நிலை."
 
-#: libcaja-private/org.mate.caja.gschema.xml:364
+#: libcaja-private/org.nexaris.caja.gschema.xml:364
 msgid "All columns have same width"
 msgstr "எல்லா பத்திகளிலும் ஒரே அகலம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:365
+#: libcaja-private/org.nexaris.caja.gschema.xml:365
 msgid ""
 "If this preference is set, all columns in the compact view have the same "
 "width. Otherwise, the width of each column is determined seperately."
@@ -3979,35 +3979,35 @@ msgstr ""
 "இருக்கும். இல்லையானால் ஒவ்வொரு பத்தியின் அகலத்தையும் தனித்தனியே அமைக்க "
 "வேண்டும். "
 
-#: libcaja-private/org.mate.caja.gschema.xml:372
+#: libcaja-private/org.nexaris.caja.gschema.xml:372
 msgid "Default list zoom level"
 msgstr "இயல்பான பட்டியல் அளவு மட்டம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:373
+#: libcaja-private/org.nexaris.caja.gschema.xml:373
 msgid "Default zoom level used by the list view."
 msgstr "பட்டியல் காட்சியால் பயன்படுத்தப்படும் முன்னிருப்பு அளவிடும் நிலை."
 
-#: libcaja-private/org.mate.caja.gschema.xml:377
+#: libcaja-private/org.nexaris.caja.gschema.xml:377
 msgid "Default list of columns visible in the list view"
 msgstr "பட்டியல் காட்சியில் தெரிய வேண்டிய நெடுவரிசைகளின் பட்டியல்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:378
+#: libcaja-private/org.nexaris.caja.gschema.xml:378
 msgid "Default list of columns visible in the list view."
 msgstr "பட்டியல் காட்சியில் தெரிய வேண்டிய நிரல்களின் பட்டியல்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:382
+#: libcaja-private/org.nexaris.caja.gschema.xml:382
 msgid "Default column order in the list view"
 msgstr "இயல்பான நெடுவரிசை பட்டியல் காட்சி"
 
-#: libcaja-private/org.mate.caja.gschema.xml:383
+#: libcaja-private/org.nexaris.caja.gschema.xml:383
 msgid "Default column order in the list view."
 msgstr "முன்னிருப்பு நிரல் பட்டியல் காட்சி வரிசை."
 
-#: libcaja-private/org.mate.caja.gschema.xml:394
+#: libcaja-private/org.nexaris.caja.gschema.xml:394
 msgid "Only show folders in the tree side pane"
 msgstr "கிளை பக்கபட்டியில் மட்டும் அடைவுகளை காட்டு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:395
+#: libcaja-private/org.nexaris.caja.gschema.xml:395
 msgid ""
 "If set to true, Caja will only show folders in the tree side pane. Otherwise"
 " it will show both folders and files."
@@ -4015,19 +4015,19 @@ msgstr ""
 "உண்மை என அமைத்தால், Caja கிளை உள்ள பக்கத்தில் உள்ள அடைவை மட்டும் காட்டும். "
 "இல்லையெனில் எல்லா அடைவுகளையும் கோப்புகளையும் காட்டும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:402
+#: libcaja-private/org.nexaris.caja.gschema.xml:402
 msgid "Desktop font"
 msgstr "மேல்மேசை எழுத்துரு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:403
+#: libcaja-private/org.nexaris.caja.gschema.xml:403
 msgid "The font description used for the icons on the desktop."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:407
+#: libcaja-private/org.nexaris.caja.gschema.xml:407
 msgid "Home icon visible on desktop"
 msgstr "மேல்மேசையில் தெரியும் இல்ல அடைவு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:408
+#: libcaja-private/org.nexaris.caja.gschema.xml:408
 msgid ""
 "If this is set to true, an icon linking to the home folder will be put on "
 "the desktop."
@@ -4035,11 +4035,11 @@ msgstr ""
 "உண்மை என அமைத்தால், இல்ல அடைவோடு தொடர்புடைய சின்னங்கள் மேல்மேசையில் வந்து "
 "சேரும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:412
+#: libcaja-private/org.nexaris.caja.gschema.xml:412
 msgid "Computer icon visible on desktop"
 msgstr "மேசையில் தெரியும் கணினி சின்னம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:413
+#: libcaja-private/org.nexaris.caja.gschema.xml:413
 msgid ""
 "If this is set to true, an icon linking to the computer location will be put"
 " on the desktop."
@@ -4047,11 +4047,11 @@ msgstr ""
 "உண்மை என அமைத்தால், கணிப்பொறியோடு தொடர்புடைய சின்னங்கள் மேல்மேசையை வந்து "
 "அடையும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:417
+#: libcaja-private/org.nexaris.caja.gschema.xml:417
 msgid "Trash icon visible on desktop"
 msgstr "மேல் மேசையில் தெரியும் குப்பை தொட்டி"
 
-#: libcaja-private/org.mate.caja.gschema.xml:418
+#: libcaja-private/org.nexaris.caja.gschema.xml:418
 msgid ""
 "If this is set to true, an icon linking to the trash will be put on the "
 "desktop."
@@ -4059,11 +4059,11 @@ msgstr ""
 "உண்மை என அமைத்தால், குப்பை தொட்டியோடுோடு தொடர்புடைய சின்னங்கள் மேல்மேசையில் "
 "வந்து சேரும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:422
+#: libcaja-private/org.nexaris.caja.gschema.xml:422
 msgid "Show mounted volumes on the desktop"
 msgstr "ஏற்றப்பட்ட ஊடகங்களை மேல்மேசையில் காட்டு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:423
+#: libcaja-private/org.nexaris.caja.gschema.xml:423
 msgid ""
 "If this is set to true, icons linking to mounted volumes will be put on the "
 "desktop."
@@ -4071,11 +4071,11 @@ msgstr ""
 "உண்மை என அமைத்தால், ஏற்றப்பட்ட மென்பொருள்களோடு தொடர்புடைய சின்னங்கள் "
 "மேல்மேசையில் வந்து சேரும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:427
+#: libcaja-private/org.nexaris.caja.gschema.xml:427
 msgid "Network Servers icon visible on the desktop"
 msgstr "மேல்மேசையில் தெரியும் பிணைய சேவையக சின்னம்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:428
+#: libcaja-private/org.nexaris.caja.gschema.xml:428
 msgid ""
 "If this is set to true, an icon linking to the Network Servers view will be "
 "put on the desktop."
@@ -4083,21 +4083,21 @@ msgstr ""
 "உண்மை என அமைத்தால், பிணைய சேவையகங்களோடு தொடர்புடைய சின்னம் மேல்மேசையில் "
 "வந்து சேரும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:432
+#: libcaja-private/org.nexaris.caja.gschema.xml:432
 msgid "Desktop computer icon name"
 msgstr "மேல்மேசை கணின் சின்னத்தின் பெயர்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:433
+#: libcaja-private/org.nexaris.caja.gschema.xml:433
 msgid ""
 "This name can be set if you want a custom name for the computer icon on the "
 "desktop."
 msgstr " கணிப்பொறியோடு தொடர்புடைய சின்னங்கள் மேல்மேசையை வந்து அடையும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:437
+#: libcaja-private/org.nexaris.caja.gschema.xml:437
 msgid "Desktop home icon name"
 msgstr "மேல்மேசை இல்ல அடைவின் சின்னம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:438
+#: libcaja-private/org.nexaris.caja.gschema.xml:438
 msgid ""
 "This name can be set if you want a custom name for the home icon on the "
 "desktop."
@@ -4105,11 +4105,11 @@ msgstr ""
 "உங்கள் மேல் மேசையில் உள்ள இல்ல அடைவிற்கு நீங்கள் விரும்பிய பெயரை தர இந்த "
 "பெயரை அமைக்க வேண்டும்்டும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:442
+#: libcaja-private/org.nexaris.caja.gschema.xml:442
 msgid "Desktop trash icon name"
 msgstr "மேல்மேசை குப்பைதொட்டி அடைவின் பெயர்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:443
+#: libcaja-private/org.nexaris.caja.gschema.xml:443
 msgid ""
 "This name can be set if you want a custom name for the trash icon on the "
 "desktop."
@@ -4117,11 +4117,11 @@ msgstr ""
 "உங்கள் மேல் மேசையில் உள்ள குப்பை தொட்டிக்கு நீங்கள் விரும்பிய பெயரை தர இந்த "
 "பெயரை அமைக்க வேண்டும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:447
+#: libcaja-private/org.nexaris.caja.gschema.xml:447
 msgid "Network servers icon name"
 msgstr "பிணைய சேவையக சின்னத்தின் பெயர்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:448
+#: libcaja-private/org.nexaris.caja.gschema.xml:448
 msgid ""
 "This name can be set if you want a custom name for the network servers icon "
 "on the desktop."
@@ -4129,7 +4129,7 @@ msgstr ""
 "உங்கள் மேல் மேசையில் உள்ள பிணைய சேவையகங்களுக்கான சின்னத்திற்கு நீங்கள் "
 "விரும்பிய பெயரை அமைக்கலாம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:453
+#: libcaja-private/org.nexaris.caja.gschema.xml:453
 msgid ""
 "An integer specifying how parts of overlong file names should be replaced by"
 " ellipses on the desktop. If the number is larger than 0, the file name will"
@@ -4141,11 +4141,11 @@ msgstr ""
 "குறிப்பிட்ட வரிகளுக்கு மேல் போகாது.  அது 0 அல்லது அதற்கும் குறைவானால் தடை "
 "ஏதும் இராது."
 
-#: libcaja-private/org.mate.caja.gschema.xml:460
+#: libcaja-private/org.nexaris.caja.gschema.xml:460
 msgid "The geometry string for a navigation window."
 msgstr "வழிகாணும் சாளரத்திற்கான ஜியோமிதி சரம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:461
+#: libcaja-private/org.nexaris.caja.gschema.xml:461
 msgid ""
 "A string containing the saved geometry and coordinates string for navigation"
 " windows."
@@ -4153,76 +4153,76 @@ msgstr ""
 "திசை காட்டி சாளரத்துக்கான சேமித்த ஜியோமிதி மற்றும் ஆயத்தொலைவு சரங்களை கொண்ட "
 "சரம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:465
+#: libcaja-private/org.nexaris.caja.gschema.xml:465
 msgid "Whether the navigation window should be maximized."
 msgstr "திசை காட்டி சாளரத்தை பெரிதாக்க வேண்டுமா."
 
-#: libcaja-private/org.mate.caja.gschema.xml:466
+#: libcaja-private/org.nexaris.caja.gschema.xml:466
 msgid "Whether the navigation window should be maximized by default."
 msgstr "முன்னிருப்பாக திசை காட்டி சாளரத்தை பெரிதாக்க வேண்டுமா."
 
-#: libcaja-private/org.mate.caja.gschema.xml:470
+#: libcaja-private/org.nexaris.caja.gschema.xml:470
 msgid "Width of the side pane"
 msgstr "பக்க பலகத்தில் அகலம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:471
+#: libcaja-private/org.nexaris.caja.gschema.xml:471
 msgid "The default width of the side pane in new windows."
 msgstr "புதிய சாளரத்தில் பக்க பலகத்தில் இயல்பான அகலம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:475
+#: libcaja-private/org.nexaris.caja.gschema.xml:475
 msgid "Show toolbar in new windows"
 msgstr "கருவிப்பட்டியை புதிய சாளரத்தில் காட்டு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:476
+#: libcaja-private/org.nexaris.caja.gschema.xml:476
 msgid "If set to true, newly opened windows will have toolbars visible."
 msgstr "உண்மை என அமைத்தால், புதிதாக திறந்த சாளரங்களில் நிலைபட்டி தெரியும்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:480
+#: libcaja-private/org.nexaris.caja.gschema.xml:480
 msgid "Show location bar in new windows"
 msgstr "இடப்பட்டியை புதிய சாளரத்தில் காட்டு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:481
+#: libcaja-private/org.nexaris.caja.gschema.xml:481
 msgid ""
 "If set to true, newly opened windows will have the location bar visible."
 msgstr "உண்மை என அமைத்தால் , புதிதாக திறந்த சாளரங்களில் இடப்பட்டி தெரியும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:485
+#: libcaja-private/org.nexaris.caja.gschema.xml:485
 msgid "Show status bar in new windows"
 msgstr "நிலைப்பட்டியை புதிய சாளரத்தில் காட்டு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:486
+#: libcaja-private/org.nexaris.caja.gschema.xml:486
 msgid "If set to true, newly opened windows will have the status bar visible."
 msgstr "உண்மை என அமைத்தால், புதிதாக திறந்த சாளரங்களில் நிலைப்பட்டை தெரியும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:490
+#: libcaja-private/org.nexaris.caja.gschema.xml:490
 msgid "Show side pane in new windows"
 msgstr "புதிய சாளரத்தில் பக்க பலகத்தை காட்டு"
 
-#: libcaja-private/org.mate.caja.gschema.xml:491
+#: libcaja-private/org.nexaris.caja.gschema.xml:491
 msgid "If set to true, newly opened windows will have the side pane visible."
 msgstr "உண்மை என அமைத்தால், புதிதாக திறந்த சாளரங்களில் பக்க பலகம் தெரியும்."
 
-#: libcaja-private/org.mate.caja.gschema.xml:513
+#: libcaja-private/org.nexaris.caja.gschema.xml:513
 msgid "Side pane view"
 msgstr "பக்க பட்டி காட்சி"
 
-#: libcaja-private/org.mate.caja.gschema.xml:514
+#: libcaja-private/org.nexaris.caja.gschema.xml:514
 msgid "The side pane view to show in newly opened windows."
 msgstr "புதிதாக திறந்த சாளரத்டை காட்டும் பக்க பலகம்"
 
-#: libcaja-private/org.mate.caja.gschema.xml:521
+#: libcaja-private/org.nexaris.caja.gschema.xml:521
 msgid "List of extensions in disabled state."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:522
+#: libcaja-private/org.nexaris.caja.gschema.xml:522
 msgid "This list contains the extensions that are currently de-activated."
 msgstr ""
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:5
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:5
 msgid "Whether to automatically mount media"
 msgstr "ஊடகத்தை தானியங்கியாக ஏற்றுவதா"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:6
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:6
 msgid ""
 "If set to true, then Caja will automatically mount media such as user-"
 "visible hard disks and removable media on start-up and media insertion."
@@ -4231,11 +4231,11 @@ msgstr ""
 "ஊடகங்களை துவக்கத்தின்போதும் மற்றும் ஊடகம் உள்ளிட்ட போதும் தானியங்கியாக "
 "திறக்கும்."
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:10
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:10
 msgid "Whether to automatically open a folder for automounted media"
 msgstr "தானியங்கியாக ஏற்றிய  ஊடகத்துக்கு தானியங்கியாக ஒரு கோப்பை திறக்கவா"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:11
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:11
 msgid ""
 "If set to true, then Caja will automatically open a folder when media is "
 "automounted. This only applies to media where no known x-content/* type was "
@@ -4247,12 +4247,12 @@ msgstr ""
 "தெரிந்த ஊடகத்துக்குத்தான், x வகை உள்ளடக்கம் இருந்தால் பயனர் நிர்ணயித்தபடி "
 "செயல் நிகழும்."
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:15
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:15
 msgid "Never prompt or autorun/autostart programs when media are inserted"
 msgstr ""
 "ஊடகம் உள்ளிட்டால் ஒருபோதும் தானியங்கியாக நிரல்களை  துவக்காதே அல்லது தூண்டாதே"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:16
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:16
 msgid ""
 "If set to true, then Caja will never prompt nor autorun/autostart programs "
 "when a medium is inserted."
@@ -4260,12 +4260,12 @@ msgstr ""
 "உண்மை என அமைத்தால், நாடுலஸ் ஊடகத்தை உள்ளிடும் போது தானியங்கி துவக்கம் அல்லது"
 " இயக்கம் எதையும் செய்யாது செய்யக்கேளாது."
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:20
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:20
 msgid ""
 "List of x-content/* types where the preferred application will be launched"
 msgstr "விரும்பிய பயன்பாடு துவக்க எக்ஸ்- உள்ளடக்க /* வகை பட்டியல் "
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:21
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:21
 msgid ""
 "List of x-content/* types for which the user have chosen to start an "
 "application in the preference capplet. The preferred application for the "
@@ -4274,12 +4274,12 @@ msgstr ""
 "x-உள்ளடக்க/* வகைகளின் பட்டியல். பயனர்  தேர்வு இதில் நிரலைத்துவக்கு . இந்த "
 "வகையில் பொருந்தும் ஊடகத்தை  உள்ளிட்டால் முன் தேர்வு செய்த நிரல் துவங்கும்."
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:25
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:25
 msgid "List of x-content/* types set to \"Do Nothing\""
 msgstr ""
 "பயனர்  தேர்வு \"ஒன்றும் செய்யாதே\" என அமைந்த x-உள்ளடக்க/* வகைகளின் பட்டியல்."
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:26
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:26
 msgid ""
 "List of x-content/* types for which the user have chosen \"Do Nothing\" in "
 "the preference capplet. No prompt will be shown nor will any matching "
@@ -4289,11 +4289,11 @@ msgstr ""
 " இந்த வகையில் பொருந்தும்  ஊடகத்தை உள்ளிட்டால் எந்த தூண்டியும் காட்டப்படாது, "
 "எந்த நிரலும் துவக்கப்படாது. "
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:30
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:30
 msgid "List of x-content/* types set to \"Open Folder\""
 msgstr "பயனர்  தேர்வு  \"அடைவை திற \"  என அமைந்த x-உள்ளடக்க/* வகைகளின் பட்டியல்."
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:31
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:31
 msgid ""
 "List of x-content/* types for which the user have chosen \"Open Folder\" in "
 "the preferences capplet. A folder window will be opened on insertion of "
@@ -4303,62 +4303,62 @@ msgstr ""
 "இந்த வகை வகையில் பொருந்தும் ஊடகத்தை  உள்ளிட்டால் ஒரு அடைவு சாளரம் "
 "திறக்கப்படும்."
 
-#: mate-submodules/libegg/eggdesktopfile.c:168
+#: nexaris-submodules/libegg/eggdesktopfile.c:168
 msgid "File is not a valid .desktop file"
 msgstr "கோப்பு சரியான .desktop கோப்பில்லை"
 
-#: mate-submodules/libegg/eggdesktopfile.c:193
+#: nexaris-submodules/libegg/eggdesktopfile.c:193
 #, c-format
 msgid "Unrecognized desktop file Version '%s'"
 msgstr "அங்கீகரிக்கப்படாத பணிமேடை கோப்பு பதிப்பு '%s'"
 
-#: mate-submodules/libegg/eggdesktopfile.c:975
+#: nexaris-submodules/libegg/eggdesktopfile.c:975
 #, c-format
 msgid "Starting %s"
 msgstr "%sஐ துவக்குகிறது"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1117
+#: nexaris-submodules/libegg/eggdesktopfile.c:1117
 msgid "Application does not accept documents on command line"
 msgstr "பயன்பாடு ஆவணங்களை கட்டளைவரியில் ஏற்காது"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1185
+#: nexaris-submodules/libegg/eggdesktopfile.c:1185
 #, c-format
 msgid "Unrecognized launch option: %d"
 msgstr "அங்கீகரிக்கப்படாத ஏற்ற விருப்பம்: %d"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1401
+#: nexaris-submodules/libegg/eggdesktopfile.c:1401
 msgid "Can't pass document URIs to a 'Type=Link' desktop entry"
 msgstr "'Type=Link' மேல்மேசை உள்ளீடுக்கு ஆவண யூஆர்ஐ ஐ கொடுக்க இயலாது"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1422
+#: nexaris-submodules/libegg/eggdesktopfile.c:1422
 msgid "Not a launchable item"
 msgstr "ஏற்றக்கூடிய உருப்படி இல்லை"
 
-#: mate-submodules/libegg/eggsmclient.c:233
+#: nexaris-submodules/libegg/eggsmclient.c:233
 msgid "Disable connection to session manager"
 msgstr "அமர்வு மேலாளருக்கு இணைப்பை செயல்நீக்கு"
 
-#: mate-submodules/libegg/eggsmclient.c:238
+#: nexaris-submodules/libegg/eggsmclient.c:238
 msgid "Specify file containing saved configuration"
 msgstr "சேமிக்கப்பட்ட கட்டமைப்பை கொண்ட கோப்பினை குறிப்பிடு"
 
-#: mate-submodules/libegg/eggsmclient.c:238
+#: nexaris-submodules/libegg/eggsmclient.c:238
 msgid "FILE"
 msgstr "FILE"
 
-#: mate-submodules/libegg/eggsmclient.c:243
+#: nexaris-submodules/libegg/eggsmclient.c:243
 msgid "Specify session management ID"
 msgstr "அமர்வு மேலாண்மை IDஐ குறிப்பிடு"
 
-#: mate-submodules/libegg/eggsmclient.c:243
+#: nexaris-submodules/libegg/eggsmclient.c:243
 msgid "ID"
 msgstr "எண்"
 
-#: mate-submodules/libegg/eggsmclient.c:269
+#: nexaris-submodules/libegg/eggsmclient.c:269
 msgid "Session management options:"
 msgstr "அமர்வு மேலாண்மை விருப்பங்கள்:"
 
-#: mate-submodules/libegg/eggsmclient.c:270
+#: nexaris-submodules/libegg/eggsmclient.c:270
 msgid "Show session management options"
 msgstr "அமர்வு மேலாண்மை விருப்பங்களை காட்டு"
 

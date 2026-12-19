@@ -13,8 +13,8 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2026-10-11 22:36+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
-"Language-Team: Swedish <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets-netspeed/sv/>\n"
+"Language-Team: Swedish <https://translate.fedoraproject.org/projects/nexaris-"
+"desktop/applications/nexaris-applets-netspeed/sv/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -42,8 +42,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>MATE-dokumentationsprojekt</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Nexaris-dokumentationsprojekt</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -52,8 +52,8 @@ msgstr "<year>2002</year> <holder>Jörgen Scheibengruber</holder>"
 
 #. (itstool) path: publisher/publishername
 #: C/index.docbook:44
-msgid "MATE Documentation Project"
-msgstr "Dokumentationsprojekt för MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Dokumentationsprojekt för Nexaris"
 
 #. (itstool) path: publisher/publishername
 #: C/index.docbook:47
@@ -63,11 +63,11 @@ msgstr "Dokumentationsprojekt för GNOME"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:53
 msgid ""
-"<firstname>MATE Documentation Project</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>Nexaris Documentation Project</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Desktop</orgname> </affiliation>"
 msgstr ""
-"<firstname>MATE dokumentationsprojekt</firstname> <surname/> <affiliation> "
-"<orgname>MATE Skrivbord</orgname> </affiliation>"
+"<firstname>Nexaris dokumentationsprojekt</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Skrivbord</orgname> </affiliation>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:60
@@ -93,8 +93,8 @@ msgstr ""
 
 #. (itstool) path: revision/author
 #: C/index.docbook:96
-msgid "<firstname>MATE Documentation Project</firstname> <surname/>"
-msgstr "<firstname>MATE Dokumentationsprojekt</firstname> <surname/>"
+msgid "<firstname>Nexaris Documentation Project</firstname> <surname/>"
+msgstr "<firstname>Nexaris Dokumentationsprojekt</firstname> <surname/>"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:93
@@ -149,12 +149,12 @@ msgstr "Återkoppling"
 msgid ""
 "To report a bug or make a suggestion regarding the Netspeed Applet "
 "application or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 "Om du vill rapportera en bugg eller lämna ett förslag angående Netspeed "
 "Applet-programmet eller den här handboken följer du anvisningarna på <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 
 #. (itstool) path: article/indexterm
@@ -664,12 +664,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Denna handbok utgör en av flera MATE-handböcker som distribueras under "
+"Denna handbok utgör en av flera Nexaris-handböcker som distribueras under "
 "villkoren i GFDL.  Om du vill distribuera denna handbok separat från övriga "
 "handböcker kan du göra detta genom att lägga till en kopia av licensavtalet "
 "i handboken enligt instruktionerna i avsnitt 6 i licensavtalet."
@@ -678,13 +678,13 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Flera namn på produkter och tjänster är registrerade varumärken. I de fall "
-"dessa namn förekommer i MATE-dokumentation - och medlemmarna i MATE-"
+"dessa namn förekommer i Nexaris-dokumentation - och medlemmarna i Nexaris-"
 "dokumentationsprojektet är medvetna om dessa varumärken - är de skrivna med "
 "versaler eller med inledande versal."
 

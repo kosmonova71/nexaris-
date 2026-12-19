@@ -1729,7 +1729,7 @@ caja_window_slot_show_x_content_bar (CajaWindowSlot *slot, GMount *mount, const 
         {
             GtkWidget *bar;
             bar = caja_x_content_bar_new (mount, x_content_types[n]);
-            gtk_widget_show (bar);
+            gtk_widget_set_visible (bar, TRUE);
             caja_window_slot_add_extra_location_widget (slot, bar);
             g_object_unref (default_app);
         }
@@ -1743,7 +1743,7 @@ caja_window_slot_show_trash_bar (CajaWindowSlot *slot,
     GtkWidget *bar;
 
     bar = caja_trash_bar_new (window);
-    gtk_widget_show (bar);
+    gtk_widget_set_visible (bar, TRUE);
 
     caja_window_slot_add_extra_location_widget (slot, bar);
 }

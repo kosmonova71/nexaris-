@@ -18,18 +18,18 @@
 
 
 ========== ast.po ==========
-# Asturian translation for mateuser-share.
-# Copyright (C) 2010 mateuser-share's COPYRIGHT HOLDER
-# This file is distributed under the same license as the mateuser-share package.
+# Asturian translation for nexarisuser-share.
+# Copyright (C) 2010 nexarisuser-share's COPYRIGHT HOLDER
+# This file is distributed under the same license as the nexarisuser-share package.
 # Xandru Armesto <xandru@softastur.org>, 2010.
 
 
 
 
 ========== bg.po ==========
-# Bulgarian translation of mateuser-share po-file.
+# Bulgarian translation of nexarisuser-share po-file.
 # Copyright (C) 2005, 2009, 2010 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Rostislav Raykov <zbrox@i-space.org>, 2005.
 # Alexander Shopov <ash@kambanaria.org>, 2009, 2010.
 #
@@ -39,7 +39,7 @@
 
 
 ========== bn.po ==========
-# Bengali translation for mateuser-share
+# Bengali translation for nexarisuser-share
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 #
@@ -62,9 +62,9 @@
 
 
 ========== br.po ==========
-# Breton translation for mateuser-share
+# Breton translation for nexarisuser-share
 # Copyright (c) 2010 The Gnome Project
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Alan Monfort <alan.monfort@free.fr>, 2010.
 #
@@ -73,10 +73,10 @@
 
 
 ========== ca.po ==========
-# Catalan translation of mateuser-share.
-# Copyright (C) 2005, 2006 The mateuser-share's copyright holder
+# Catalan translation of nexarisuser-share.
+# Copyright (C) 2005, 2006 The nexarisuser-share's copyright holder
 # This file is distributed under the same license as the
-#    mateuser-share package.
+#    nexarisuser-share package.
 #
 # Gil Forcada <gilforcada@guifi.net>, 2005, 2006, 2008, 2009, 2010.
 #
@@ -85,10 +85,10 @@
 
 
 ========== ca@valencia.po ==========
-# Catalan translation of mateuser-share.
-# Copyright (C) 2005, 2006 The mateuser-share's copyright holder
+# Catalan translation of nexarisuser-share.
+# Copyright (C) 2005, 2006 The nexarisuser-share's copyright holder
 # This file is distributed under the same license as the
-#    mateuser-share package.
+#    nexarisuser-share package.
 #
 # Gil Forcada <gilforcada@guifi.net>, 2005, 2006, 2008, 2009, 2010.
 #
@@ -97,11 +97,11 @@
 
 
 ========== cs.po ==========
-# Czech translation of mateuser-share.
-# Copyright (C) 2005, 2006, 2009 the author(s) of mateuser-share.
+# Czech translation of nexarisuser-share.
+# Copyright (C) 2005, 2006, 2009 the author(s) of nexarisuser-share.
 # Copyright (C) 2005, 2006 Miloslav Trmac <mitr@volny.cz>.
 # Copyright (C) 2009 Martin Picek <picek.martin@matecesko.cz>.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Miloslav Trmac <mitr@volny.cz>, 2005, 2006.
 # Martin Picek <picek.martin@matecesko.cz>, 2009.
@@ -115,7 +115,7 @@
 ========== da.po ==========
 # Danish translation of Gnome User Share
 # Copyright (C) 2005, 2009,10 Red Hat, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Martin Willemoes Hansen <mwh@sysrq.dk>, 2005.
 # Ask Hjorth Larsen <asklarsen@gmail.com>, 2009-10.
@@ -124,12 +124,12 @@
 
 
 ========== de.po ==========
-# German translation of mateuser-share.
+# German translation of nexarisuser-share.
 # Copyright (C) 2005 Alexander Larsson <alexl@redhat.com>
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Frank Arnold <frank@scirocco-5v-turbo.de>, 2005.
-# Hendrik Richter <hendrikr@mateorg>, 2007.
-# Mario Blättermann <mariobl@mateorg>, 2009, 2010.
+# Hendrik Richter <hendrikr@nexarisorg>, 2007.
+# Mario Blättermann <mariobl@nexarisorg>, 2009, 2010.
 # Christian Kirbach <Christian.Kirbach@googlemail.com>, 2009, 2010.
 #
 
@@ -150,7 +150,7 @@
 # translation of el.po to Greek
 # This file is distributed under the same license as the PACKAGE package.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
-# Kostas Papadimas <pkst@mateorg>, 2005.
+# Kostas Papadimas <pkst@nexarisorg>, 2005.
 # Giannis Katsampirhs <giannis1_86@hotmail.com>, 2008.
 #
 # Pierros Papadeas <ppapadeas@gmail.com>, 2009, 2010.
@@ -159,19 +159,19 @@
 
 
 ========== en@shaw.po ==========
-# Shavian translation for mateuser-share.
+# Shavian translation for nexarisuser-share.
 # Copyright (C) 2009-2010 The Gnome Foundation.
-# Thomas Thurman <tthurman@mateorg>, 2010.
+# Thomas Thurman <tthurman@nexarisorg>, 2010.
 # Transliterate Bluetooth as ·𐑚𐑤𐑵𐑑𐑵𐑔
 
 
 
 
 ========== en_CA.po ==========
-# Canadian English translation for mateuser-share
+# Canadian English translation for nexarisuser-share
 # Copyright (C) 2005 Adam Weinberger and the GNOME Foundation
-# This file is distributed under the same licence as the mateuser-share package.
-# Adam Weinberger <adamw@mateorg>, 2005.
+# This file is distributed under the same licence as the nexarisuser-share package.
+# Adam Weinberger <adamw@nexarisorg>, 2005.
 #
 #
 
@@ -179,9 +179,9 @@
 
 
 ========== en_GB.po ==========
-# English (British) translation for mateuser-share
+# English (British) translation for nexarisuser-share
 # Copyright (C) 2005 The Gnome Foundation
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # David Lodge <dave@cirt.net>, 2005, 2009.
 # Philip Withnall <philip@tecnocode.co.uk>, 2009, 2010.
 # Bruce Cowan <bcowan@fastmail.co.uk>, 2010.
@@ -190,9 +190,9 @@
 
 
 ========== eo.po ==========
-# Esperanto translation for mateuser-share
+# Esperanto translation for nexarisuser-share
 # Copyright (c) 2010 Rosetta Contributors and Canonical Ltd 2010
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Aisano <>, 2010.
 # Kristjan SCHMIDT <kristjan.schmidt@googlemail.com>, 2010.
 #
@@ -201,7 +201,7 @@
 
 
 ========== es.po ==========
-# translation of mateuser-share.HEAD.po to Español
+# translation of nexarisuser-share.HEAD.po to Español
 # This file is distributed under the same license as the PACKAGE package.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
 #
@@ -213,10 +213,10 @@
 
 ========== et.po ==========
 # GNOME kasutaja failijagamise eesti keele tõlge.
-# Estonian translation of mateuser-share.
+# Estonian translation of nexarisuser-share.
 #
 # Copyright (C) 2009 The GNOME Project.
-# This file is distributed under the same license as the mateuser-share
+# This file is distributed under the same license as the nexarisuser-share
 # package.
 #
 # Ivar Smolin <okul linux ee>, 2009.
@@ -237,7 +237,7 @@
 
 
 ========== fi.po ==========
-# Finnish translations for mateuser-share package.
+# Finnish translations for nexarisuser-share package.
 # Copyright (C) 2005-2009 Free Software Foundation, Inc.
 # This file is distributed under the same license as the package.
 # Tommi Vainikainen <Tommi.Vainikainen@iki.fi>, 2005-2010.
@@ -248,9 +248,9 @@
 
 
 ========== fr.po ==========
-# French translation of mateuser-share.
+# French translation of nexarisuser-share.
 # Copyright (C) 2005-2010 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Bieuzent Cyrille <bieuzent@gmail.com>, 2005
 # Damien Durand <splinux@fedoraproject.org>, 2006
@@ -262,9 +262,9 @@
 
 
 ========== ga.po ==========
-# Irish translations for mateuser-share package.
+# Irish translations for nexarisuser-share package.
 # Copyright (C) 2009 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Seán de Búrca <leftmostcat@gmail.com>, 2009.
 #
 
@@ -272,8 +272,8 @@
 
 
 ========== gl.po ==========
-# translation of mateuser-share.master.gl.po to Galician
-# Galician translation of mateutils.
+# translation of nexarisuser-share.master.gl.po to Galician
+# Galician translation of nexarisutils.
 # Copyright (C) 2000-2001 Jesús Bravo Álvarez.
 # Copyright (C) 1999 Ruben Lopez Gomez.
 #
@@ -297,7 +297,7 @@
 
 
 ========== gu.po ==========
-# translation of mateuser-share.master.gu.po to Gujarati
+# translation of nexarisuser-share.master.gu.po to Gujarati
 # This file is distributed under the same license as the PACKAGE package.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
 #
@@ -317,7 +317,7 @@
 
 
 ========== hi.po ==========
-# translation of mateuser-share.master.po to Hindi
+# translation of nexarisuser-share.master.po to Hindi
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 #
@@ -328,8 +328,8 @@
 
 
 ========== hu.po ==========
-# Hungarian translation of mateuser-share
-# This file is distributed under the same license as the mateuser-share package.
+# Hungarian translation of nexarisuser-share
+# This file is distributed under the same license as the nexarisuser-share package.
 # Copyright (C) 2005, 2008, 2009, 2010, Free Software Foundation, Inc.
 #
 # Szabolcs Varga <shirokuma at shirokuma dot hu>, 2005.
@@ -339,9 +339,9 @@
 
 
 ========== id.po ==========
-# Indonesian translation for mateuser-share.
-# Copyright (C) 2010 mateuser-share's COPYRIGHT HOLDER
-# This file is distributed under the same license as the mateuser-share package.
+# Indonesian translation for nexarisuser-share.
+# Copyright (C) 2010 nexarisuser-share's COPYRIGHT HOLDER
+# This file is distributed under the same license as the nexarisuser-share package.
 # Ekasari <iin@informatika.lipi.go.id>, 2010.
 #
 
@@ -349,9 +349,9 @@
 
 
 ========== it.po ==========
-# Italian translation of mateuser-share
+# Italian translation of nexarisuser-share
 # Copyright (C) 2005, 2006, 2007, 2008, 2009 Free Software Foundation
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Tuo Ida Gasparretti <vampiria74@tin.it>, 2005
 # Gianvito Cavasoli <janvitus@ubuntu-it.org>, 2008, 2009, 2010.
 #
@@ -361,9 +361,9 @@
 
 
 ========== ja.po ==========
-# mateuser-share ja.po.
+# nexarisuser-share ja.po.
 # Copyright (C) 2005,2007-2010 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Takeshi AIHANA <takeshi.aihana@gmail.com>, 2005,2007-2009.
 # Hideki Yamane (Debian-JP) <henrich@debian.or.jp>, 2009.
 # Takayuki KUSANO <AE5T-KSN@asahi-net.or.jp>, 2010.
@@ -373,7 +373,7 @@
 
 
 ========== kn.po ==========
-# translation of mateuser-share.master.kn.po to Kannada
+# translation of nexarisuser-share.master.kn.po to Kannada
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 #
@@ -383,8 +383,8 @@
 
 
 ========== ko.po ==========
-# mateuser-share korean translation
-# This file is distributed under the same license as the mateuser-share package.
+# nexarisuser-share korean translation
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Young-Ho Cha <ganadist at mizi.com>, 2005, 2007.
 # Namhyung Kim <namhyung@gmail.com>, 2007.
@@ -395,9 +395,9 @@
 
 
 ========== lt.po ==========
-# Lithuanian translation of mateuser-share.
+# Lithuanian translation of nexarisuser-share.
 # Copyright (C) 2005 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Marius Karnauskas <marius@esga.lt>, 2005.
 # Vytautas Rėkus <v.rekus@gmail.com>, 2009.
 #
@@ -407,9 +407,9 @@
 
 
 ========== lv.po ==========
-# Latvian translation for mateuser-share.
-# Copyright (C) 2010 mateuser-share's COPYRIGHT HOLDER
-# This file is distributed under the same license as the mateuser-share package.
+# Latvian translation for nexarisuser-share.
+# Copyright (C) 2010 nexarisuser-share's COPYRIGHT HOLDER
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Peteris Krisjanis <pecisk@gmail.com>, 2010.
 
@@ -417,7 +417,7 @@
 
 
 ========== mai.po ==========
-# translation of mateuser-share.master.po to Maithili
+# translation of nexarisuser-share.master.po to Maithili
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 #
@@ -438,8 +438,8 @@
 
 ========== ml.po ==========
 # translation of ml.po to
-# translation of mateuser-share.master.ml.po to
-# translation of mateuser-share.HEAD.ml.po to
+# translation of nexarisuser-share.master.ml.po to
+# translation of nexarisuser-share.HEAD.ml.po to
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # Ani Peter <apeter@redhat.com>, 2009
@@ -460,18 +460,18 @@
 
 
 ========== nb.po ==========
-# Norwegian bokmål translation of mateuser-share.
+# Norwegian bokmål translation of nexarisuser-share.
 # Copyright (C) YEAR, THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# Kjartan Maraas <kmaraas@mateorg>, 2007-2010.
+# Kjartan Maraas <kmaraas@nexarisorg>, 2007-2010.
 #
 
 
 
 
 ========== ne.po ==========
-# translation of mateuser-share.HEAD.ne.po to Nepali
-# translation of mateuser-share.HEAD.po to Nepali
+# translation of nexarisuser-share.HEAD.ne.po to Nepali
+# translation of nexarisuser-share.HEAD.po to Nepali
 # This file is distributed under the same license as the PACKAGE package.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
 # Pawan Chitrakar <pawan@mpp.org.np>, 2005.
@@ -486,21 +486,21 @@
 
 
 ========== nl.po ==========
-# Dutch translation of mateuser-share.
+# Dutch translation of nexarisuser-share.
 #
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Tino Meinen <a.t.meinen@chello.nl>, 2005–2006
-# Wouter Bolsterlee <wbolster@mateorg>, 2010.
+# Wouter Bolsterlee <wbolster@nexarisorg>, 2010.
 #
 
 
 
 
 ========== nn.po ==========
-# Norwegian Nynorsk translation for mateuser-share.
-# Copyright (C) 2010 mateuser-share's COPYRIGHT HOLDER
-# This file is distributed under the same license as the mateuser-share package.
+# Norwegian Nynorsk translation for nexarisuser-share.
+# Copyright (C) 2010 nexarisuser-share's COPYRIGHT HOLDER
+# This file is distributed under the same license as the nexarisuser-share package.
 # Torstein Adolf Winterseth <kvikende@fsfe.org>, 2010.
 # Torstein Adolf Winterseth <kvikende@fsfe.org>, 2010.
 
@@ -509,9 +509,9 @@
 
 ========== oc.po ==========
 # Translation of oc.po to Occitan
-# Occitan translation of mateuser-share.
+# Occitan translation of nexarisuser-share.
 # Copyright (C) 2005-2006, 2007 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Yannig Marchegay (Kokoyaya) <yannig@marchegay.org>, 2006-2008
 
@@ -519,7 +519,7 @@
 
 
 ========== or.po ==========
-# translation of mateuser-share.master.or.po to Oriya
+# translation of nexarisuser-share.master.or.po to Oriya
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 #
@@ -529,7 +529,7 @@
 
 
 ========== pa.po ==========
-# translation of mateuser-share.HEAD.po to Punjabi
+# translation of nexarisuser-share.HEAD.po to Punjabi
 # This file is distributed under the same license as the PACKAGE package.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
 #
@@ -552,9 +552,9 @@
 
 
 ========== pt.po ==========
-# mateuser-share's Portuguese translation.
-# Copyright © 2007, 2009, 2010 mateuser-share
-# This file is distributed under the same license as the mateuser-share package.
+# nexarisuser-share's Portuguese translation.
+# Copyright © 2007, 2009, 2010 nexarisuser-share
+# This file is distributed under the same license as the nexarisuser-share package.
 # André Neves <drakferion@gmail.com>, 2007.
 # Duarte Loreto <happyguy_pt@hotmail.com>, 2009, 2010.
 #
@@ -578,7 +578,7 @@
 
 
 ========== ro.po ==========
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Adi Roiban https://launchpad.net/~adiroiban, 2009
 # Lucian Adrian Grijincu <lucian.grijincu@gmail.com>, 2009.
 
@@ -596,9 +596,9 @@
 
 
 ========== rw.po ==========
-# translation of mateuser-share to Kinyarwanda.
+# translation of nexarisuser-share to Kinyarwanda.
 # Copyright (C) 2005 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Steve Murphy <murf@e-tools.com>, 2005
 # Steve performed initial rough translation from compendium built from translations provided by the following translators:
 # Philibert Ndandali  <ndandali@yahoo.fr>, 2005.
@@ -614,9 +614,9 @@
 
 
 ========== sk.po ==========
-# Slovak translation for mateuser-share.
+# Slovak translation for nexarisuser-share.
 # Copyright (C) 2005, 2010 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Marcel Telka <marcel@telka.sk>, 2005.
 # Roman Mátyus <romanmatyus@gmail.com>, 2010.
 #
@@ -625,9 +625,9 @@
 
 
 ========== sl.po ==========
-# Slovenian translation of mateuser-share.
+# Slovenian translation of nexarisuser-share.
 # Copyright (C) 2005-2006 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Matej Urbančič <mateju@svn.mateorg>, 2007 - 2010.
 #
@@ -636,9 +636,9 @@
 
 
 ========== sq.po ==========
-# Përkthimi i mesazheve të mateuser-share në shqip
+# Përkthimi i mesazheve të nexarisuser-share në shqip
 # Copyright (C) 2005 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Elian Myftiu <elian@alblinux.net>, 2005.
 #
 
@@ -649,7 +649,7 @@
 # Serbian translation of caja
 # Courtesy of Prevod.org team (http://prevod.org/) -- 2009.
 #
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Maintainer: Горан Ракић <grakic@devbase.net>
 # Previous translators:
@@ -663,7 +663,7 @@
 # Serbian translation of caja
 # Courtesy of Prevod.org team (http://prevod.org/) -- 2009.
 #
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Maintainer: Goran Rakić <grakic@devbase.net>
 # Previous translators:
@@ -674,7 +674,7 @@
 
 
 ========== sv.po ==========
-# Swedish messages for mateuser-share.
+# Swedish messages for nexarisuser-share.
 # Copyright (C) 2005, 2006, 2008, 2009 Free Software Foundation, Inc.
 # Christian Rose <menthos@menthos.com>, 2005.
 # Daniel Nylander <po@danielnylander.se>, 2006, 2008, 2009, 2010.
@@ -684,8 +684,8 @@
 
 
 ========== ta.po ==========
-# translation of mateuser-share.HEAD.po to Tamil
-# translation of mateuser-share.HEAD.po to
+# translation of nexarisuser-share.HEAD.po to Tamil
+# translation of nexarisuser-share.HEAD.po to
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 #
@@ -696,7 +696,7 @@
 
 
 ========== te.po ==========
-# translation of mateuser-share.master.te.po to Telugu
+# translation of nexarisuser-share.master.te.po to Telugu
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 #
@@ -706,9 +706,9 @@
 
 
 ========== th.po ==========
-# Thai translation of mateuser-share.
+# Thai translation of nexarisuser-share.
 # Copyright (C) 2009-2010 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Manatsawin <whs@whsgroup.ath.cx>, 2009.
 # Theppitak Karoonboonyanan <thep@linux.thai.net>, 2009-2010.
 
@@ -716,9 +716,9 @@
 
 
 ========== tr.po ==========
-# translation of mateuser-share to Turkish
+# translation of nexarisuser-share to Turkish
 # Copyright (C) 2007
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 #
 # Baris Cicek <baris@teamforce.name.tr>, 2007.
 # Baris Cicek <baris@teamforce.name.tr>, 2009.
@@ -727,9 +727,9 @@
 
 
 ========== ug.po ==========
-# Uighur translation for mateuser-share
+# Uighur translation for nexarisuser-share
 # Copyright (C) 2005,2007-2009 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Gheyret Kenji <gheyret@gmail.com>, 2010.
 #
 
@@ -737,7 +737,7 @@
 
 
 ========== uk.po ==========
-# Ukrainian translation of mateuser-share 
+# Ukrainian translation of nexarisuser-share 
 # Copyright (C) 2005 Free Software Foundation 
 # This file is distributed under the same license as the matesharing package. 
 # Maxim Dziumanenko <dziumanenko@gmail.com>, 2005-2010
@@ -757,9 +757,9 @@
 
 
 ========== zh_CN.po ==========
-# mateuser-share的简体中文翻译.
+# nexarisuser-share的简体中文翻译.
 # Copyright (C) 2009 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mateuser-share package.
+# This file is distributed under the same license as the nexarisuser-share package.
 # Funda Wang <fundawang@gmail.com>, 2005, 2009.
 # 甘露(Gan Lu) <rhythm.gan@gmail.com>, 2009.
 # Hinker <hinkerliu@163.com>, 2009.
@@ -770,7 +770,7 @@
 
 
 ========== zh_HK.po ==========
-# Chinese (Hong Kong) translation of mateuser-share.HEAD
+# Chinese (Hong Kong) translation of nexarisuser-share.HEAD
 # Copyright (C) 1999, 2002, 2003 Free Software Foundation, Inc.
 # Kevin Tse <kevinkit@netvigator.com>, 2005.
 # Chao-Hsiung Liao <j_h_liau@yahoo.com.tw>, 2009.
@@ -779,7 +779,7 @@
 
 
 ========== zh_TW.po ==========
-# Traditional Chinese translation of mateuser-share.HEAD
+# Traditional Chinese translation of nexarisuser-share.HEAD
 # Copyright (C) 1999, 2002, 2003 Free Software Foundation, Inc.
 # Kevin Tse <kevinkit@netvigator.com>, 2005.
 # Chao-Hsiung Liao <j_h_liau@yahoo.com.tw>, 2009.

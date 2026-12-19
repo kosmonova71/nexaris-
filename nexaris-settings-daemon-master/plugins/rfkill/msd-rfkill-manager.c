@@ -2,7 +2,7 @@
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2010,2011 Red Hat, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * Author: Bastien Nocera <hadess@hadess.net>
  *
@@ -27,10 +27,10 @@
 #include <gio/gio.h>
 #include <string.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-rfkill-manager.h"
 #include "rfkill-glib.h"
-#include "mate-settings-bus.h"
+#include "nexaris-settings-bus.h"
 
 struct MsdRfkillManagerPrivate
 {
@@ -59,15 +59,15 @@ struct MsdRfkillManagerPrivate
         gchar                   *chassis_type;
 };
 
-#define MSD_DBUS_NAME "org.mate.SettingsDaemon"
-#define MSD_DBUS_PATH "/org/mate/SettingsDaemon"
+#define MSD_DBUS_NAME "org.nexaris.SettingsDaemon"
+#define MSD_DBUS_PATH "/org/nexaris/SettingsDaemon"
 
 #define MSD_RFKILL_DBUS_NAME MSD_DBUS_NAME ".Rfkill"
 #define MSD_RFKILL_DBUS_PATH MSD_DBUS_PATH "/Rfkill"
 
 static const gchar introspection_xml[] =
-"<node name='/org/mate/SettingsDaemon/Rfkill'>"
-"  <interface name='org.mate.SettingsDaemon.Rfkill'>"
+"<node name='/org/nexaris/SettingsDaemon/Rfkill'>"
+"  <interface name='org.nexaris.SettingsDaemon.Rfkill'>"
 "    <property name='AirplaneMode' type='b' access='readwrite'/>"
 "    <property name='HardwareAirplaneMode' type='b' access='read'/>"
 "    <property name='HasAirplaneMode' type='b' access='read'/>"
@@ -627,7 +627,7 @@ gboolean
 msd_rfkill_manager_start (MsdRfkillManager *manager,
                          GError         **error)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         manager->priv->introspection_data = g_dbus_node_info_new_for_xml (introspection_xml, NULL);
         g_assert (manager->priv->introspection_data != NULL);
@@ -641,7 +641,7 @@ msd_rfkill_manager_start (MsdRfkillManager *manager,
 
         manager->priv->cancellable = g_cancellable_new ();
 
-        manager->priv->chassis_type = mate_settings_get_chassis_type ();
+        manager->priv->chassis_type = nexaris_settings_get_chassis_type ();
 
         g_dbus_proxy_new_for_bus (G_BUS_TYPE_SYSTEM,
                                   G_DBUS_PROXY_FLAGS_NONE,
@@ -666,7 +666,7 @@ msd_rfkill_manager_start (MsdRfkillManager *manager,
                    (GAsyncReadyCallback) on_bus_gotten,
                    manager);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }

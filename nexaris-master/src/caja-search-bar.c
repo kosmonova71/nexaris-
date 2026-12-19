@@ -171,12 +171,10 @@ static void
 caja_search_bar_init (CajaSearchBar *bar)
 {
     GtkWidget *label;
-    GtkStyleContext *context;
     GtkEventController *key_controller;
     GtkEventController *focus_controller;
 
-    context = gtk_widget_get_style_context (GTK_WIDGET (bar));
-    gtk_style_context_add_class (context, "caja-search-bar");
+    gtk_widget_add_css_class (GTK_WIDGET (bar), "caja-search-bar");
 
     bar->details = g_new0 (CajaSearchBarDetails, 1);
 
@@ -191,7 +189,7 @@ caja_search_bar_init (CajaSearchBar *bar)
     gtk_widget_add_controller (GTK_WIDGET (bar), key_controller);
 
     label = gtk_label_new (_("Search:"));
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     gtk_box_append (GTK_BOX (bar), label);
 
@@ -213,7 +211,7 @@ caja_search_bar_init (CajaSearchBar *bar)
                       G_CALLBACK (entry_focus_enter_cb), bar);
     gtk_widget_add_controller (bar->details->entry, focus_controller);
 
-    gtk_widget_show (bar->details->entry);
+    gtk_widget_set_visible (bar->details->entry, TRUE);
 }
 
 GtkWidget *

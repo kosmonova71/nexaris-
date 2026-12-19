@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR nexaris- Desktop Environment team
 # This file is distributed under the same license as the mozo package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
@@ -12,11 +12,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: mozo 1.26.0\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"Report-Msgid-Bugs-To: https://nexaris--desktop.org\n"
 "POT-Creation-Date: 2022-10-29 15:31+0200\n"
 "PO-Revision-Date: 2018-03-12 09:38+0000\n"
 "Last-Translator: Seong-ho Cho <darkcircle.0426@gmail.com>, 2022\n"
-"Language-Team: Korean (https://app.transifex.com/mate/teams/13566/ko/)\n"
+"Language-Team: Korean (https://app.transifex.com/nexaris-/teams/13566/ko/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -46,9 +46,9 @@ msgstr "주 메뉴의 프로그램 표시를 바꿉니다"
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: data/mozo.desktop.in.in:11
-msgid "application;main;menu;editor;customize;MATE;"
+msgid "application;main;menu;editor;customize;nexaris-;"
 msgstr ""
-"application;프로그램;main;메인;menu;메뉴;editor;에디터;편집기;customize;사용자;정의;설정;개별;MATE;마테;"
+"application;프로그램;main;메인;menu;메뉴;editor;에디터;편집기;customize;사용자;정의;설정;개별;nexaris-;마테;"
 
 #: data/mozo.ui:67
 msgid "Revert Changes?"

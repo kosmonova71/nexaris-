@@ -10,8 +10,8 @@ msgstr ""
 "POT-Creation-Date: 2023-09-02 16:40+0200\n"
 "PO-Revision-Date: 2026-11-26 13:18+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
-"Language-Team: Latvian <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets-stickynotes/lv/>\n"
+"Language-Team: Latvian <https://translate.fedoraproject.org/projects/nexaris-"
+"desktop/applications/nexaris-applets-stickynotes/lv/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -43,8 +43,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:25
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>MATE dokumentācijas projekts</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Nexaris dokumentācijas projekts</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:29
@@ -74,8 +74,8 @@ msgstr "<year>2003</year> <holder>Loban A Rahman</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:59 C/index.docbook:126
-msgid "MATE Documentation Project"
-msgstr "MATE dokumentācijas projekts"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris dokumentācijas projekts"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -87,11 +87,11 @@ msgstr "GNOME dokumentācijas projekts"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:68
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>Nexaris Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Desktop</orgname> </affiliation>"
 msgstr ""
-"<firstname>MATE dokumentācijas komanda</firstname> <surname/> <affiliation> "
-"<orgname>MATE darbvirsma</orgname> </affiliation>"
+"<firstname>Nexaris dokumentācijas komanda</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris darbvirsma</orgname> </affiliation>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:75
@@ -135,8 +135,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:125
-msgid "MATE Documentation Team"
-msgstr "MATE dokumentācijas komanda"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris dokumentācijas komanda"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:121
@@ -245,12 +245,12 @@ msgstr "Atsauksmes"
 msgid ""
 "To report a bug or make a suggestion regarding the <application>Sticky "
 "Notes</application> application or this manual, follow the directions in the"
-" <ulink url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+" <ulink url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 "Lai ziņotu par kļūdu vai ieteiktu uzlabojumu lietotnei <application>"
 "Līmlapiņas</application> vai šai rokasgrāmatai, izpildiet norādījumus <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE atsauksmju lapā</"
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris atsauksmju lapā</"
 "ulink>."
 
 #. (itstool) path: article/indexterm
@@ -602,7 +602,7 @@ msgstr "Līmlapiņu izveide ar tastatūru"
 #: C/index.docbook:362
 msgid ""
 "Use <shortcut><keycombo><keysym>Ctrl-Alt-Tab</keysym></keycombo></shortcut> "
-"to access the MATE panel, then use <shortcut><keysym>Tab</keysym></shortcut>"
+"to access the Nexaris panel, then use <shortcut><keysym>Tab</keysym></shortcut>"
 " or the <shortcut><keycombo><keysym>Arrow</keysym></keycombo></shortcut> "
 "keys to access the Sticky notes applet. Then open its context menu through "
 "either <shortcut><keycombo><keysym>Shift-F10</keysym></keycombo></shortcut> "
@@ -610,7 +610,7 @@ msgid ""
 "<guimenuitem><guilabel>New Note</guilabel></guimenuitem>."
 msgstr ""
 "Ar <shortcut><keycombo><keysym>Ctrl-Alt-Tab</keysym></keycombo></shortcut> "
-"pārejiet uz MATE paneli, pēc tam ar <shortcut><keysym>Tab</keysym></"
+"pārejiet uz Nexaris paneli, pēc tam ar <shortcut><keysym>Tab</keysym></"
 "shortcut> vai <shortcut><keycombo><keysym>bultiņu</keysym></keycombo></"
 "shortcut> taustiņiem pārejiet uz sīklietotni Līmlapiņas. Tad atveriet tās "
 "konteksta izvēlni ar <shortcut><keycombo><keysym>Shift-F10</keysym></"
@@ -1024,12 +1024,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Šī rokasgrāmata ir daļa no MATE rokasgrāmatu kolekcijas, kas izplatīta "
+"Šī rokasgrāmata ir daļa no Nexaris rokasgrāmatu kolekcijas, kas izplatīta "
 "saskaņā ar GFDL. Ja vēlaties izplatīt šo rokasgrāmatu atsevišķi no "
 "kolekcijas, to var izdarīt, pievienojot rokasgrāmatai licences kopiju, kā "
 "aprakstīts licences 6. sadaļā."
@@ -1038,14 +1038,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Daudzi nosaukumi, ko uzņēmumi lieto savu produktu un pakalpojumu "
-"atšķiršanai, ir reģistrēti kā preču zīmes. Ja šādi nosaukumi ir minēti MATE "
-"dokumentācijā un MATE dokumentācijas projekta dalībniekiem ir zināms par šīm "
+"atšķiršanai, ir reģistrēti kā preču zīmes. Ja šādi nosaukumi ir minēti Nexaris "
+"dokumentācijā un Nexaris dokumentācijas projekta dalībniekiem ir zināms par šīm "
 "preču zīmēm, nosaukumi ir rakstīti ar lielajiem burtiem vai ar lielo "
 "sākumburtu."
 

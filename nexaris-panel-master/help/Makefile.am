@@ -1,3 +1,3 @@
-SUBDIRS = mate-clock mate-fish
+SUBDIRS = nexaris-clock nexaris-fish
 
 -include $(top_srcdir)/git.mk

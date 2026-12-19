@@ -6,17 +6,17 @@ verified component status and known limitations.
 
 ## Critical: safe, real-session use
 
-- [ ] **Verify screen locking on a real installation.** Confirm PAM
-  authentication succeeds for the logged-in user, incorrect passwords are
-  rejected, and the session reliably unlocks. Do not rely on locking until
-  this passes.
+- [x] ~~**Verify screen locking on a real installation.**~~ Obsolete:
+  the Nexaris screensaver/lock components were removed (2026-12-19);
+  GDM is the sole login screen and no in-session lock exists. If lock
+  is wanted later, use xscreensaver or a new ext-session-lock client.
 - [ ] **Test on a real DRM seat.** Boot the Wayfire/Nexaris session on hardware
   and verify display output, graphics, keyboard, mouse, suspend/resume, logout,
   and reboot. Keep a working recovery path (TTY or SSH) and test with a
   non-critical account before relying on the session.
   - [ ] Confirm login and display output.
   - [ ] Check keyboard, mouse, workspaces, panel, Caja, and terminal.
-  - [ ] Test screen lock/unlock before suspend/resume, logout, and reboot.
+  - [ ] ~~Test screen lock/unlock~~ (no lock component; see above)
 - [x] **Resolve Caja runtime-status discrepancies.** A 40-second standalone
   headless Cage smoke test stayed alive without a Caja crash or GTK critical.
   Full desktop and file-operation workflows remain unverified; see
@@ -30,7 +30,7 @@ verified component status and known limitations.
   - [x] Current Caja sources build; `make check` passes. A GTK4 async drop
     destination exists in the places sidebar, but interactive drag-and-drop
     still needs a live test.
-- [ ] **Investigate nexaris-terminal Wayland regressions:** verify grid-size
+- [ ] **Investigate Nexaristerminal Wayland regressions:** verify grid-size
   handling, menus, accelerators, tabs, and drag-and-drop. Window placement
   restore is compositor-controlled on Wayland; document it as a limitation
   unless a supported compositor integration is available.

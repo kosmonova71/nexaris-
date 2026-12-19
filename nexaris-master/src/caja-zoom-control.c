@@ -303,9 +303,9 @@ caja_zoom_control_init (CajaZoomControl *zoom_control)
     gtk_box_pack_start (GTK_BOX (zoom_control),
                         zoom_control->details->zoom_in, FALSE, FALSE, 0);
 
-    gtk_widget_show_all (zoom_control->details->zoom_out);
-    gtk_widget_show_all (zoom_control->details->zoom_button);
-    gtk_widget_show_all (zoom_control->details->zoom_in);
+    gtk_widget_set_visible (zoom_control->details->zoom_out, TRUE);
+    gtk_widget_set_visible (zoom_control->details->zoom_button, TRUE);
+    gtk_widget_set_visible (zoom_control->details->zoom_in, TRUE);
 
     /* GTK4: scroll handling moved from the scroll_event vfunc to a
      * GtkEventControllerScroll. */

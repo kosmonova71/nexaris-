@@ -136,18 +136,11 @@ caja_window_init (CajaWindow *window)
       "  background-color: " EXTRA_VIEW_WIDGETS_BACKGROUND ";"
       "}";
 
-    GError *error = NULL;
     GtkCssProvider *provider = gtk_css_provider_new ();
-    gtk_css_provider_load_from_data (provider, css_custom, -1, &error);
-
-    if (error != NULL) {
-            g_warning ("Can't parse CajaWindow's CSS custom description: %s\n", error->message);
-            g_error_free (error);
-    } else {
-            gtk_style_context_add_provider (gtk_widget_get_style_context (GTK_WIDGET (window)),
-                                            GTK_STYLE_PROVIDER (provider),
-                                            GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-    }
+    gtk_css_provider_load_from_string (provider, css_custom);
+    gtk_style_context_add_provider_for_display (gdk_display_get_default (),
+                                                GTK_STYLE_PROVIDER (provider),
+                                                GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 
     g_object_unref (provider);
     window->details = caja_window_get_instance_private (window);
@@ -163,7 +156,7 @@ caja_window_init (CajaWindow *window)
     grid = gtk_grid_new ();
     gtk_orientable_set_orientation (GTK_ORIENTABLE (grid), GTK_ORIENTATION_VERTICAL);
     window->details->grid = grid;
-    gtk_widget_show (grid);
+    gtk_widget_set_visible (grid, TRUE);
     gtk_container_add (GTK_CONTAINER (window), grid);
 
     statusbar = gtk_statusbar_new ();
@@ -183,7 +176,7 @@ caja_window_init (CajaWindow *window)
     menu = gtk_ui_manager_get_widget (window->details->ui_manager, "/MenuBar");
     window->details->menubar = menu;
     gtk_widget_set_hexpand (menu, TRUE);
-    gtk_widget_show (menu);
+    gtk_widget_set_visible (menu, TRUE);
     gtk_grid_attach (GTK_GRID (grid), menu, 0, 0, 1, 1);
 
     /* Register to menu provider extension signal managing menu updates */
@@ -276,7 +269,7 @@ void
 caja_window_new_tab (CajaWindow *window)
 {
     CajaWindowSlot *current_slot;
-    CajaWindowOpenFlags flags;
+    CajaWindowOpenSlotFlags flags;
     GFile *location = NULL;
 
     current_slot = window->details->active_pane->active_slot;
@@ -756,7 +749,7 @@ caja_window_show_window (CajaWindow    *window)
         }
     }
 
-    gtk_widget_show (GTK_WIDGET (window));
+    gtk_widget_set_visible (GTK_WIDGET (window), TRUE);
 
     slot = window->details->active_pane->active_slot;
 
@@ -1455,7 +1448,7 @@ caja_window_display_error (CajaWindow *window, const char *error_msg)
 
     dialog = gtk_message_dialog_new (GTK_WINDOW (window), 0, GTK_MESSAGE_ERROR,
                                      GTK_BUTTONS_OK, error_msg, NULL);
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 }
 
 static char *

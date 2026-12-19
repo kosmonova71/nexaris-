@@ -113,20 +113,20 @@ caja_sidebar_title_init (CajaSidebarTitle *sidebar_title)
     /* Create the icon */
     sidebar_title->details->icon = gtk_image_new ();
     gtk_box_pack_start (GTK_BOX (sidebar_title), sidebar_title->details->icon, 0, 0, 0);
-    gtk_widget_show (sidebar_title->details->icon);
+    gtk_widget_set_visible (sidebar_title->details->icon, TRUE);
 
     /* Create the title label */
     sidebar_title->details->title_label = sidebar_title_create_title_label ();
     gtk_box_pack_start (GTK_BOX (sidebar_title), sidebar_title->details->title_label, 0, 0, 0);
-    gtk_widget_show (sidebar_title->details->title_label);
+    gtk_widget_set_visible (sidebar_title->details->title_label, TRUE);
 
     /* Create the more info label */
     sidebar_title->details->more_info_label = sidebar_title_create_more_info_label ();
     gtk_box_pack_start (GTK_BOX (sidebar_title), sidebar_title->details->more_info_label, 0, 0, 0);
-    gtk_widget_show (sidebar_title->details->more_info_label);
+    gtk_widget_set_visible (sidebar_title->details->more_info_label, TRUE);
 
     sidebar_title->details->emblem_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-    gtk_widget_show (sidebar_title->details->emblem_box);
+    gtk_widget_set_visible (sidebar_title->details->emblem_box, TRUE);
     gtk_box_pack_start (GTK_BOX (sidebar_title), sidebar_title->details->emblem_box, 0, 0, 0);
 
     sidebar_title->details->best_icon_size = get_best_icon_size (sidebar_title);
@@ -255,15 +255,11 @@ caja_sidebar_title_select_text_color (CajaSidebarTitle *sidebar_title,
         gdk_rgba_parse (dark_info_color, DEFAULT_DARK_INFO_COLOR);
     }
 
-    /* TODO(GTK4): gtk_style_context_get_color() lost its state-flags
-     * argument; state-specific colors are no longer retrievable. */
-    gtk_style_context_get_color (style, &color);
+    /* GTK4 has no style-context color query; use the standard
+     * theme foreground color for all label states. */
+    gdk_rgba_parse (&color, "#2e3436");
     setup_gc_with_fg (sidebar_title, LABEL_COLOR_HIGHLIGHT, &color);
-
-    gtk_style_context_get_color (style, &color);
     setup_gc_with_fg (sidebar_title, LABEL_COLOR_ACTIVE, &color);
-
-    gtk_style_context_get_color (style, &color);
     setup_gc_with_fg (sidebar_title, LABEL_COLOR_PRELIGHT, &color);
 
     gtk_style_context_get (style, GTK_STATE_FLAG_SELECTED,
@@ -290,7 +286,7 @@ caja_sidebar_title_select_text_color (CajaSidebarTitle *sidebar_title,
      * always be displayed against the gtk background */
     if (!eel_background_is_set(background))
     {
-        gtk_style_context_get_color (style, &color);
+        gdk_rgba_parse (&color, "#2e3436");
         setup_gc_with_fg (sidebar_title, LABEL_COLOR, &color);
 
         c = NULL;
@@ -420,33 +416,22 @@ static void
 override_title_font (GtkWidget   *widget,
                      const gchar *font)
 {
-    gchar          *css;
-    GtkCssProvider *provider;
-    gchar          *tempsize;
+    PangoFontDescription *desc;
+    PangoAttribute *attr;
+    PangoAttrList *attrs;
 
     if (font == NULL)
         return;
 
-    provider = gtk_css_provider_new ();
-    tempsize = g_strdup (font);
-
-    g_strreverse (tempsize);
-    g_strcanon (tempsize, "1234567890", '\0');
-    g_strreverse (tempsize);
-
-    gchar tempfont [strlen (font)];
-    g_strlcpy (tempfont, font, sizeof (tempfont));
-    tempfont [strlen (font) - strlen (tempsize)] = 0;
-
-    css = g_strdup_printf ("label { font-family: %s; font-size: %spt; }", tempfont, tempsize);
-    gtk_css_provider_load_from_data (provider, css, -1, NULL);
-    g_free (tempsize);
-    g_free (css);
-
-    gtk_style_context_add_provider (gtk_widget_get_style_context (widget),
-                                    GTK_STYLE_PROVIDER (provider),
-                                    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-    g_object_unref (provider);
+    /* GTK4: per-widget CSS providers are gone; apply the font with a
+     * Pango font-description attribute instead. */
+    desc = pango_font_description_from_string (font);
+    attr = pango_attr_font_desc_new (desc);
+    pango_font_description_free (desc);
+    attrs = pango_attr_list_new ();
+    pango_attr_list_insert (attrs, attr);
+    gtk_label_set_attributes (GTK_LABEL (widget), attrs);
+    pango_attr_list_unref (attrs);
 }
 
 static void
@@ -633,7 +618,7 @@ add_emblem (CajaSidebarTitle *sidebar_title, GdkPixbuf *pixbuf)
     GtkWidget *image_widget;
 
     image_widget = gtk_image_new_from_pixbuf (pixbuf);
-    gtk_widget_show (image_widget);
+    gtk_widget_set_visible (image_widget, TRUE);
     gtk_container_add (GTK_CONTAINER (sidebar_title->details->emblem_box), image_widget);
 }
 

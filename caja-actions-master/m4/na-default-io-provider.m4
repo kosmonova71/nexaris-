@@ -5,7 +5,7 @@
 # Copyright (C) 2006-2008 Frederic Ruaudel and others (see AUTHORS)
 # Copyright (C) 2009-2012 Pierre Wieser and others (see AUTHORS)
 # Copyright (C) 2012-2020 Wolfgang Ulbrich and others (see AUTHORS)
-# Copyright (C) 2021 MATE Developers
+# Copyright (C) 2021 Nexaris Developers
 #
 # Caja-Actions is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General  Public  License  as
@@ -29,7 +29,7 @@
 
 # serial 1 creation
 
-dnl --with-default-io-provider=mateconf|desktop
+dnl --with-default-io-provider=nexarismconf|desktop
 dnl   Defines the default I/O Provider when creating a new action
 dnl   Default to 'desktop'
 dnl
@@ -46,7 +46,7 @@ AC_DEFUN([_AC_ARG_NA_WITH_DEFAULT_IO_PROVIDER],[
 	AC_ARG_WITH(
 		[default-io-provider],
 		AS_HELP_STRING(
-			[--with-default-io-provider@<:@=na-mateconf|na-desktop@:>@],
+			[--with-default-io-provider@<:@=na-nexarismconf|na-desktop@:>@],
 			[define default I/O provider  @<:@$1@:>@]),
 			[with_default_io_provider=$withval],
 			[with_default_io_provider="$1"])
@@ -55,9 +55,9 @@ AC_DEFUN([_AC_ARG_NA_WITH_DEFAULT_IO_PROVIDER],[
 AC_DEFUN([_CHECK_FOR_DEFAULT_IO_PROVIDER],[
 	AC_MSG_CHECKING([for default I/O provider on new items])
 	AC_MSG_RESULT([${with_default_io_provider}])
-	if test "x${with_default_io_provider}" != "xna-mateconf"; then
+	if test "x${with_default_io_provider}" != "xna-nexarismconf"; then
 		if test "x${with_default_io_provider}" != "xna-desktop"; then
-			AC_MSG_ERROR([a default I/O provider must be specified, must be 'na-mateconf' or 'na-desktop'])
+			AC_MSG_ERROR([a default I/O provider must be specified, must be 'na-nexarismconf' or 'na-desktop'])
 		fi
 	fi
 

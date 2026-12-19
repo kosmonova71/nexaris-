@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2006-2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  *
  * This program is free software; you can redistribute it and/or
@@ -33,6 +33,43 @@
 
 #include "msd-media-keys-window.h"
 
+static cairo_surface_t *
+nexaris_pixbuf_to_cairo_surface (const GdkPixbuf *pixbuf)
+{
+    cairo_surface_t *surface;
+    const guchar *src;
+    guchar *dst;
+    int sw, sh, src_stride, dst_stride, row, col;
+    gboolean has_alpha;
+
+    if (pixbuf == NULL)
+        return NULL;
+    sw = gdk_pixbuf_get_width (pixbuf);
+    sh = gdk_pixbuf_get_height (pixbuf);
+    if (sw <= 0 || sh <= 0)
+        return NULL;
+    surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32, sw, sh);
+    dst = cairo_image_surface_get_data (surface);
+    dst_stride = cairo_image_surface_get_stride (surface);
+    src = gdk_pixbuf_get_pixels (pixbuf);
+    src_stride = gdk_pixbuf_get_rowstride (pixbuf);
+    has_alpha = gdk_pixbuf_get_has_alpha (pixbuf);
+    for (row = 0; row < sh; row++)
+    {
+        const guchar *sp = src + row * src_stride;
+        guint32 *dp = (guint32 *) (dst + row * dst_stride);
+        for (col = 0; col < sw; col++)
+        {
+            const guchar *px = sp + col * gdk_pixbuf_get_n_channels (pixbuf);
+            guint a = has_alpha ? px[3] : 255;
+            dp[col] = (a << 24) | (((guint) px[0] * a / 255) << 16) |
+                      (((guint) px[1] * a / 255) << 8) | ((guint) px[2] * a / 255);
+        }
+    }
+    cairo_surface_mark_dirty (surface);
+    return surface;
+}
+
 #define ICON_SCALE 0.55           /* size of the icon compared to the whole OSD */
 
 struct MsdMediaKeysWindowPrivate
@@ -61,9 +98,9 @@ volume_controls_set_visible (MsdMediaKeysWindow *window,
                 return;
 
         if (visible) {
-                gtk_widget_show (window->priv->progress);
+                gtk_widget_set_visible (window->priv->progress, TRUE);
         } else {
-                gtk_widget_hide (window->priv->progress);
+                gtk_widget_set_visible (window->priv->progress, FALSE);
         }
 }
 
@@ -73,9 +110,9 @@ description_label_set_visible (MsdMediaKeysWindow *window,
 {
         if (visible) {
                 gtk_label_set_text (GTK_LABEL (window->priv->label), window->priv->description);
-                gtk_widget_show (window->priv->label);
+                gtk_widget_set_visible (window->priv->label, TRUE);
         } else {
-                gtk_widget_hide (window->priv->label);
+                gtk_widget_set_visible (window->priv->label, FALSE);
         }
 }
 
@@ -487,7 +524,7 @@ render_speaker (MsdMediaKeysWindow *window,
                 return FALSE;
         }
 
-        gdk_cairo_set_source_pixbuf (cr, pixbuf, _x0, _y0);
+        { cairo_surface_t *nexaris_src = nexaris_pixbuf_to_cairo_surface (pixbuf); cairo_set_source_surface (cr, nexaris_src, _x0, _y0); cairo_surface_destroy (nexaris_src); }
         cairo_paint_with_alpha (cr, MSD_OSD_WINDOW_FG_ALPHA);
 
         g_object_unref (pixbuf);
@@ -671,7 +708,7 @@ render_custom (MsdMediaKeysWindow *window,
                         return FALSE;
         }
 
-        gdk_cairo_set_source_pixbuf (cr, pixbuf, _x0, _y0);
+        { cairo_surface_t *nexaris_src = nexaris_pixbuf_to_cairo_surface (pixbuf); cairo_set_source_surface (cr, nexaris_src, _x0, _y0); cairo_surface_destroy (nexaris_src); }
         cairo_paint_with_alpha (cr, MSD_OSD_WINDOW_FG_ALPHA);
 
         g_object_unref (pixbuf);

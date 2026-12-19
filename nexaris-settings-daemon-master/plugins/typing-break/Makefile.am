@@ -12,8 +12,8 @@ libtyping_break_la_SOURCES = 		\
 	$(NULL)
 
 libtyping_break_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon		\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-I$(top_srcdir)/nexaris-settings-daemon		\
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	$(AM_CPPFLAGS)
 
 libtyping_break_la_CFLAGS =		\
@@ -31,10 +31,10 @@ libtyping_break_la_LIBADD =	\
 	$(NULL)
 
 plugin_in_files = 		\
-	typing-break.mate-settings-plugin.desktop.in	\
+	typing-break.nexaris-settings-plugin.desktop.in	\
 	$(NULL)
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = 			\
 	$(plugin_in_files)	\

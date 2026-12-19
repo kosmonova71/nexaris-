@@ -26,7 +26,7 @@ main (int argc, char* argv[])
 	/* The emblems wrapped table */
 	emblems_table = eel_wrap_table_new (TRUE);
 
-	gtk_widget_show (emblems_table);
+	gtk_widget_set_visible (emblems_table, TRUE);
 	gtk_container_set_border_width (GTK_CONTAINER (emblems_table), 8);
 
 	scroller = gtk_scrolled_window_new (NULL, NULL);
@@ -40,7 +40,7 @@ main (int argc, char* argv[])
 
 	gtk_container_add (GTK_CONTAINER (window), scroller);
 
-	gtk_widget_show (scroller);
+	gtk_widget_set_visible (scroller, TRUE);
 
 #if 0
 	/* Get rid of default lowered shadow appearance.
@@ -86,9 +86,9 @@ main (int argc, char* argv[])
 		gtk_container_add (GTK_CONTAINER (emblems_table), button);
 	}
 
-	gtk_widget_show_all (emblems_table);
+	gtk_widget_set_visible (emblems_table, TRUE);
 
-	gtk_widget_show (window);
+	gtk_widget_set_visible (window, TRUE);
 
 	gtk_main ();
 

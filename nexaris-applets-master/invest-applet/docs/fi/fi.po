@@ -5,11 +5,11 @@
 # Tommi Vainikainen <thv@iki.fi> (Legal Notices), 2006.
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-applets-invest doc\n"
+"Project-Id-Version: nexaris--applets-invest doc\n"
 "POT-Creation-Date: 2010-03-23 23:18+0000\n"
 "PO-Revision-Date: 2010-05-13 20:41+0300\n"
 "Last-Translator: Jukka Heikkilä <jutsco@gmail.com>\n"
-"Language-Team: Finnish <mate-fi-laatu@lists.sourceforge.net>\n"
+"Language-Team: Finnish <nexaris--fi-laatu@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -41,8 +41,8 @@ msgid "Terrence Hall"
 msgstr "Terrence Hall"
 
 #: C/invest-applet.xml:49(publishername)
-msgid "MATE Documentation Project"
-msgstr "Mate dokumentointiprojekti"
+msgid "nexaris- Documentation Project"
+msgstr "nexaris- dokumentointiprojekti"
 
 #: C/invest-applet.xml:2(para)
 msgid ""
@@ -63,12 +63,12 @@ msgstr ""
 
 #: C/invest-applet.xml:12(para)
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in "
 "section 6 of the license."
 msgstr ""
-"Tämä käyttöohje on osa Maten käyttöohjekokoelmaa, jota levitetään GFDL-"
+"Tämä käyttöohje on osa nexaris-n käyttöohjekokoelmaa, jota levitetään GFDL-"
 "lisenssin alaisena. Jos haluat levittää tätä käyttöohjetta erillään "
 "kokoelmasta, voit tehdä sen liittämällä lisenssin kopion ohjeen mukaan, "
 "kuten lisenssin luku 6 sanelee."
@@ -76,13 +76,13 @@ msgstr ""
 #: C/invest-applet.xml:19(para)
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Monet nimistä, joita yhtiöt käyttävät tuotteistansa ja palveluistansa, ovat "
-"tuotemerkkejä. Maten dokumentointiprojektissa nämä nimet pyritään "
+"tuotemerkkejä. nexaris-n dokumentointiprojektissa nämä nimet pyritään "
 "kirjoittamaan suuraakkosin tai isolla alkukirjaimella, sikäli kun projektin "
 "jäsenet tietävät kyseisistä tuotemerkeistä."
 
@@ -146,8 +146,8 @@ msgstr ""
 "DOCUMENTATION LICENSEN EHDOIN SEKÄ YMMÄRTÄEN ETTÄ: <placeholder-1/>"
 
 #: C/invest-applet.xml:61(surname)
-msgid "MATE Documentation Team"
-msgstr "Mate dokumentointiryhmä"
+msgid "nexaris- Documentation Team"
+msgstr "nexaris- dokumentointiryhmä"
 
 #: C/invest-applet.xml:64(firstname)
 msgid "Terrence"
@@ -176,13 +176,13 @@ msgstr "Palaute"
 #: C/invest-applet.xml:102(para)
 msgid ""
 "To report a bug or make a suggestion regarding the Invest application or "
-"this manual, follow the directions in the <ulink url=\"help:mate-feedback"
-"\" type=\"help\">MATE Feedback Page</ulink>."
+"this manual, follow the directions in the <ulink url=\"help:nexaris--feedback"
+"\" type=\"help\">nexaris- Feedback Page</ulink>."
 msgstr ""
 "Ilmoittaaksesi viasta tai tehdäksesi ehdotuksen koskien "
 "Sijoittaminen-sovelmaa tai tätä käyttöohjetta, seuraa ohjeita <ulink "
-"url=\"help:mate-"
-"feedback\" type=\"help\">Mate palautesivulla</ulink>."
+"url=\"help:nexaris--"
+"feedback\" type=\"help\">nexaris- palautesivulla</ulink>."
 
 #: C/invest-applet.xml:111(para)
 msgid "User manual for Invest"
@@ -202,7 +202,7 @@ msgstr "Johdanto"
 
 #: C/invest-applet.xml:130(para)
 msgid ""
-"The <application>Invest</application> MATE panel applet downloads current "
+"The <application>Invest</application> nexaris- panel applet downloads current "
 "stock quotes from Yahoo! Finance and displays the quotes in a drop-down list."
 msgstr ""
 "<application>Sijoittaminen</application>-sovelma lataa sen hetkiset "
@@ -250,13 +250,13 @@ msgstr "Sijoittaminen-sovelman lisääminen paneeliin"
 
 #: C/invest-applet.xml:184(para)
 msgid ""
-"To add <application>Invest</application> to a MATE panel, right-click on "
+"To add <application>Invest</application> to a nexaris- panel, right-click on "
 "the panel, then choose <guilabel>Add to Panel</guilabel>. Select "
 "<application>Invest</application> in the <guilabel>Add to Panel</guilabel> "
 "dialog, then click <guilabel>OK</guilabel>. Click <guilabel>Close</guilabel> "
 "when finished."
 msgstr ""
-"Lisätäksesi <application>Sijoittaminen</application>-sovelman Mate "
+"Lisätäksesi <application>Sijoittaminen</application>-sovelman nexaris- "
 "paneeliin, napsauta hiiren oikealla näppäimellä paneelia ja valitse "
 "aukeavasta ponnahdusvalikosta <guilabel>Lisää paneeliin</guilabel>. Valitse "
 "<guilabel>Lisää paneeliin</guilabel> -valintaikkunasta <application>"
@@ -269,10 +269,10 @@ msgstr "Sijoittaminen-sovelman poistaminen paneelista"
 
 #: C/invest-applet.xml:188(para)
 msgid ""
-"To remove <application>Invest</application> from a MATE panel, right-click "
+"To remove <application>Invest</application> from a nexaris- panel, right-click "
 "on the icon, then choose <guilabel>Remove From Panel</guilabel>."
 msgstr ""
-"Poistaaksesi <application>Sijoittaminen</application>-sovelman Mate "
+"Poistaaksesi <application>Sijoittaminen</application>-sovelman nexaris- "
 "paneelista, napsauta hiiren oikealla näppäimellä sovelman ikonia ja valitse "
 "aukeavasta valikosta <guilabel>Poista paneelista</guilabel>."
 
@@ -282,11 +282,11 @@ msgstr "Lisätietoja"
 
 #: C/invest-applet.xml:192(para)
 msgid ""
-"More information about the MATE panel can be found in the <ulink url="
-"\"help:user-guide?panels\" type=\"help\">MATE Panel documentation</ulink>."
+"More information about the nexaris- panel can be found in the <ulink url="
+"\"help:user-guide?panels\" type=\"help\">nexaris- Panel documentation</ulink>."
 msgstr ""
-"Lisätietoja Mate paneelista löydät <ulink url=\"help:user-guide?panels\" "
-"type=\"help\">MATE Paneelin dokumentaatiosta</ulink>."
+"Lisätietoja nexaris- paneelista löydät <ulink url=\"help:user-guide?panels\" "
+"type=\"help\">nexaris- Paneelin dokumentaatiosta</ulink>."
 
 #: C/invest-applet.xml:201(title)
 msgid "Using Invest"

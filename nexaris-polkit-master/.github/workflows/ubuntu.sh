@@ -16,7 +16,7 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://git.launchpad.net/ubuntu/+source/mate-polkit/tree/debian/control
+# https://git.launchpad.net/ubuntu/+source/nexaris-polkit/tree/debian/control
 requires+=(
 	autoconf-archive
 	autopoint
@@ -27,7 +27,7 @@ requires+=(
 	libpolkit-agent-1-dev
 	libpolkit-gobject-1-dev
 	make
-	mate-common
+	nexaris-common
 )
 
 infobegin "Update system"

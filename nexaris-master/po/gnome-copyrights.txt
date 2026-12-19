@@ -118,7 +118,7 @@
 ========== be@latin.po ==========
 # Biełaruski pierakład Cajaa.
 # Copyright (C) 2007 THE Caja'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the marco.mate package.
+# This file is distributed under the same license as the marco.nexaris package.
 # Alaksandar Navicki <zolak@lacinka.org> & Łacinka.org 2007.
 #
 
@@ -193,7 +193,7 @@
 #
 # #-#-#-#-#  bs.po (eel.HEAD.bs)  #-#-#-#-#
 # translation of eel.HEAD.bs.po to Bosnian
-# translation of eel.mate-2-6.bs.po to Bosnian
+# translation of eel.nexaris-2-6.bs.po to Bosnian
 # translation of eel-2.0.po to
 # This file is distributed under the same license as the PACKAGE package.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER, 2004.
@@ -312,7 +312,7 @@
 #
 # #-#-#-#-#  cy.po (eel)  #-#-#-#-#
 # eel yn Gymraeg.
-# Copyright (C) 2003 mate-cy translation team.
+# Copyright (C) 2003 nexaris-cy translation team.
 # This file is distributed under the same license as the eel package.
 # Dafydd Harries <daf@muse.19inch.net>, 2003 2004.
 # Bryn Salisbury <bryn@randomlyevil.org.uk>, 2004.
@@ -446,8 +446,8 @@
 # simos: 1454 messages, 26 Oct2002, 71 remaining.
 # simos: 1508 messages, 07Nov2002, 17 remaining.
 # simos: 1525 messages, 11Nov2002, translation completed.
-# kostas: unfuzzy 60, 40 new, 07Jan 2003, updated translation for Mate 2.1x.
-# kostas: 19Jun2003, 1447 messages, updated translation for Mate 2.4.
+# kostas: unfuzzy 60, 40 new, 07Jan 2003, updated translation for Nexaris 2.1x.
+# kostas: 19Jun2003, 1447 messages, updated translation for Nexaris 2.4.
 # kostas:13Dec2003, one more update,1549 messages.
 # kostas:13Jan2004,1523 messages.
 # Nikos:21Jan2004, first review for 2.6 , 1508 messages.
@@ -497,7 +497,7 @@
 
 ========== en@shaw.po ==========
 # Shavian translation for caja.
-# Copyright (C) 2010 The Mate Foundation.
+# Copyright (C) 2010 The Nexaris Foundation.
 # Thomas Thurman <tthurman@gnome.org>, 2010.
 # Transliterate Caja as ·𐑯𐑷𐑑𐑦𐑤𐑩𐑕
 
@@ -507,14 +507,14 @@
 ========== en_CA.po ==========
 # #-#-#-#-#  en_CA.po (caja)  #-#-#-#-#
 # English/Canada translation of caja.
-# Copyright (C) 2004-2006 Adam Weinberger and the MATE Foundation
+# Copyright (C) 2004-2006 Adam Weinberger and the Nexaris Foundation
 # This file is distributed under the same licence as the caja package.
 # Adam Weinberger <adamw@gnome.org>, 2004, 2005, 2006.
 #
 #
 # #-#-#-#-#  en_CA.po (eel)  #-#-#-#-#
 # English/Canada translations for eel
-# Copyright (C) 2004-2005 Adam Weinberger and the MATE foundation
+# Copyright (C) 2004-2005 Adam Weinberger and the Nexaris foundation
 # This file is distributed under the same licence as the eel package.
 # Adam Weinberger <adamw@gnome.org>, 2004, 2005.
 #
@@ -525,7 +525,7 @@
 
 ========== en_GB.po ==========
 # English (British) translation.
-# Copyright (C) 2003 The MATE Foundation
+# Copyright (C) 2003 The Nexaris Foundation
 # This file is distributed under the same license as the caja package.
 # Abigail Brady <morwen@evilmagic.org>, Bastien Nocera <hadess@hadess.net>, 2003.
 # Gareth Owen <gowen72@yahoo.com>, David Lodge <dave@cirt.net>, 2004
@@ -553,7 +553,7 @@
 
 ========== es.po ==========
 # #-#-#-#-#  es.po (caja.HEAD)  #-#-#-#-#
-# translation of caja.mate-2-32.es.po to Español
+# translation of caja.nexaris-2-32.es.po to Español
 # translation of caja to Spanish
 # Copyright © 2000-2003, 2006, 2007, 2008 Free Software Foundation, Inc.
 # This file is distributed under the same license as the caja package.
@@ -582,7 +582,7 @@
 # Estonian translation of Caja.
 #
 # Copyright (C) 2002-2006 Free Software Foundation, Inc.
-# Copyright (C) 2007-2010 The MATE Project.
+# Copyright (C) 2007-2010 The Nexaris Project.
 # This file is distributed under the same license as the caja package.
 #
 # Lauri Kasvandik <lauri.kasvandik mail ee>, 2002.
@@ -849,7 +849,7 @@
 # Gabor Sari <saga at mate dot hu>, 2003.
 # Laszlo Dvornik <dvornik at mate dot hu>, 2004.
 # Gabor Kelemen <kelemeng at mate dot hu>, 2004, 2005, 2006, 2007, 2008, 2009, 2010.
-# Mate Ory <orymate at gmail dot com>, 2006, 2008.
+# Nexaris Ory <orymate at gmail dot com>, 2006, 2008.
 # Emese Kovacs <emese at mate dot hu>, 2000, 2001.
 # Andras Timar <timar at mate dot hu>, 2002, 2004.
 
@@ -901,13 +901,13 @@
 
 ========== is.po ==========
 # Icelandic Translation of Caja.
-# This file is distributed under the same license as the MATE package.
+# This file is distributed under the same license as the Nexaris package.
 # The translations are Copyright (C) of the contributing translators.
 # Copyright (C) 2009 Free Software Foundation, Inc.
 # Samúel Jón Gunnarsson <sammi@techattack.nu>, 2003.
 # Anna Jonna Ármannsdóttir <annajonna@gmail.com> 2009.
 # Sveinn í Felli <sveinki@nett.is>, 2009.
-# íslenskun caja.mate
+# íslenskun caja.nexaris
 
 
 
@@ -946,7 +946,7 @@
 
 ========== ka.po ==========
 # #-#-#-#-#  ka.po (ka)  #-#-#-#-#
-# Copyright © 2007 Mate i18n Project for Georgia, 2008.
+# Copyright © 2007 Nexaris i18n Project for Georgia, 2008.
 # Georgian Translation for Caja, 2008, 2008.
 #
 # Vladimer Sichinava  ვლადიმერ სიჭინავა <vsichi@gnome.org>, 2008.
@@ -1075,7 +1075,7 @@
 
 ========== mai.po ==========
 # translation of caja.HEAD.po to Maithili
-# Copyright (C) 2006 The MATE Foundation
+# Copyright (C) 2006 The Nexaris Foundation
 # This file is distributed under the same license as the PACKAGE package.
 # BOSS GNU/Linux <bosslinux@cdac.in>, 2008.
 
@@ -1241,8 +1241,8 @@
 
 
 ========== ne.po ==========
-# #-#-#-#-#  ne.po (caja.mate-2-20.ne)  #-#-#-#-#
-# translation of caja.mate-2-20.ne.po to Nepali
+# #-#-#-#-#  ne.po (caja.nexaris-2-20.ne)  #-#-#-#-#
+# translation of caja.nexaris-2-20.ne.po to Nepali
 # This file is distributed under the same license as the PACKAGE package.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
 #
@@ -1255,8 +1255,8 @@
 # Mahesh Subedi <submanesh@hotmail.com>, 2006.
 # Shyam Krishna Bal <shyam@mpp.org.np>, 2006.
 # Narayan Kumar Magar <narayan@mpp.org.np>, 2007, 2008.
-# #-#-#-#-#  ne.po (eel.mate-2-20.ne)  #-#-#-#-#
-# translation of eel.mate-2-20.ne.po to Nepali
+# #-#-#-#-#  ne.po (eel.nexaris-2-20.ne)  #-#-#-#-#
+# translation of eel.nexaris-2-20.ne.po to Nepali
 #
 # Nepali translation of eel
 # This file is distributed under the same license as the eel package.
@@ -1359,7 +1359,7 @@
 
 
 ========== or.po ==========
-# translation of caja.mate-2-30.or.po to Oriya
+# translation of caja.nexaris-2-30.or.po to Oriya
 # Subhransu Behera <arya_subhransu@yahoo.co.in>, 2006, 2007.
 # Gora Mohanty <gora_mohanty@yahoo.co.in>, 2004.
 # Manoj Kumar Giri <giri.manojkr@gmail.com>, 2008.
@@ -1745,7 +1745,7 @@
 
 ========== vi.po ==========
 # Vietnamese Translation for Caja.
-# Copyright © 2009 MATE i18n Project for Vietnamese.
+# Copyright © 2009 Nexaris i18n Project for Vietnamese.
 # Hoang Ngoc Tu <hntu@gmx.de>, 2001-2002.
 # Joern v. Kattchee <kattchee@gmx.net>, 2001-2002.
 # Nguyễn Thái Ngọc Duy <pclouds@gmail.com>, 2002, 2004, 2007-2008.
@@ -1761,7 +1761,7 @@
 # #-#-#-#-#  wa.po (Caja 2.2.0.2)  #-#-#-#-#
 # Translation into the walloon language.
 #
-# Si vos voloz donner on côp di spale pol ratournaedje di Mate (ou des
+# Si vos voloz donner on côp di spale pol ratournaedje di Nexaris (ou des
 # ôtes libes programes) sicrijhoz-mu a l' adresse emile
 # <pablo@walon.org>; nos avans co bråmint di l' ovraedje a fé.
 #

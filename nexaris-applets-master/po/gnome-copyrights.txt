@@ -346,7 +346,7 @@
 
 ========== en@shaw.po ==========
 # Shavian translation for gnome-applets.
-# Copyright (C) 2009-2010 The Mate Foundation.
+# Copyright (C) 2009-2010 The Nexaris Foundation.
 # Thomas Thurman <tthurman@gnome.org>, 2010.
 # Transliterate AccessX as ·𐑨𐑒𐑕𐑧𐑕X
 # Transliterate Tomboy as ·𐑑𐑪𐑥𐑚𐑶
@@ -864,7 +864,7 @@
 # Gabor Sari <saga at gnome dot hu>, 2003.
 # Laszlo Dvornik <dvornik at gnome dot hu>, 2004.
 # Gabor Kelemen <kelemeng at gnome dot hu>, 2004, 2005, 2006, 2007, 2008, 2009, 2010.
-# Mate ORY <orygnome at gmail d0t com>, 2006.
+# Nexaris ORY <orygnome at gmail d0t com>, 2006.
 
 
 
@@ -893,7 +893,7 @@
 
 
 ========== is.po ==========
-# Icelandic translation of Mate.
+# Icelandic translation of Nexaris.
 # Copyright (C) 2008 Free Software Foundation, Inc.
 # Samúel Jón Gunnarsson  <sammi@techattack.nu>, 2003.
 # Anna Jonna Ármannsdóttir <annajonna@gmail.com>, 2008.
@@ -1495,7 +1495,7 @@
 ========== wa.po ==========
 # Traduction into the walloon language.
 #
-# Si vos voloz donner on côp di spale pol ratournaedje di Mate (ou des
+# Si vos voloz donner on côp di spale pol ratournaedje di Nexaris (ou des
 # ôtes libes programes) sicrijhoz mu a l' adresse emile
 # <srtxg@chanae.alphanet.ch>; nos avons co bråmint di l' ovraedje a fé.
 #

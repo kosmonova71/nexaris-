@@ -10,8 +10,8 @@ liba11y_settings_la_SOURCES = 		\
 	msd-a11y-settings-plugin.h
 
 liba11y_settings_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon		\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-I$(top_srcdir)/nexaris-settings-daemon		\
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	$(AM_CPPFLAGS)
 
 liba11y_settings_la_CFLAGS =		\
@@ -27,9 +27,9 @@ liba11y_settings_la_LIBADD  = 		\
 	$(SETTINGS_PLUGIN_LIBS)
 
 plugin_in_files = 		\
-	a11y-settings.mate-settings-plugin.desktop.in
+	a11y-settings.nexaris-settings-plugin.desktop.in
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = 			\
 	$(plugin_in_files)

@@ -5,8 +5,8 @@ AM_CPPFLAGS =			\
 	-I$(includedir)		\
 	$(GIO_CFLAGS)		\
 	$(GTOP_APPLETS_CFLAGS)	\
-	$(MATE_APPLETS4_CFLAGS)	\
-	-DNETSPEED_RESOURCE_PATH=\""/org/mate/mate-applets/netspeed/"\" \
+	$(Nexaris_APPLETS4_CFLAGS)	\
+	-DNETSPEED_RESOURCE_PATH=\""/org/nexaris/nexaris-applets/netspeed/"\" \
 	${WARN_CFLAGS}
 
 if HAVE_NL
@@ -36,7 +36,7 @@ endif
 APPLET_LIBS = \
 	$(GIO_LIBS) \
 	$(GTOP_APPLETS_LIBS) \
-	$(MATE_APPLETS4_LIBS) \
+	$(Nexaris_APPLETS4_LIBS) \
 	$(INTLLIBS) -lm
 
 if HAVE_IW
@@ -47,18 +47,18 @@ APPLET_LIBS += $(NL_LIBS)
 endif
 
 if ENABLE_IN_PROCESS
-pkglib_LTLIBRARIES = libmate-netspeed-applet.la
-nodist_libmate_netspeed_applet_la_SOURCES = $(BUILT_SOURCES)
-libmate_netspeed_applet_la_SOURCES = $(APPLET_SOURCES)
-libmate_netspeed_applet_la_CFLAGS = $(AM_CFLAGS)
-libmate_netspeed_applet_la_LDFLAGS = -module -avoid-version
-libmate_netspeed_applet_la_LIBADD = $(APPLET_LIBS)
+pkglib_LTLIBRARIES = libnexaris-netspeed-applet.la
+nodist_libnexaris_netspeed_applet_la_SOURCES = $(BUILT_SOURCES)
+libnexaris_netspeed_applet_la_SOURCES = $(APPLET_SOURCES)
+libnexaris_netspeed_applet_la_CFLAGS = $(AM_CFLAGS)
+libnexaris_netspeed_applet_la_LDFLAGS = -module -avoid-version
+libnexaris_netspeed_applet_la_LIBADD = $(APPLET_LIBS)
 else !ENABLE_IN_PROCESS
-libexec_PROGRAMS = mate-netspeed-applet
-nodist_mate_netspeed_applet_SOURCES = $(BUILT_SOURCES)
-mate_netspeed_applet_SOURCES = $(APPLET_SOURCES)
-mate_netspeed_applet_CFLAGS = $(AM_CFLAGS)
-mate_netspeed_applet_LDADD = $(APPLET_LIBS)
+libexec_PROGRAMS = nexaris-netspeed-applet
+nodist_nexaris_netspeed_applet_SOURCES = $(BUILT_SOURCES)
+nexaris_netspeed_applet_SOURCES = $(APPLET_SOURCES)
+nexaris_netspeed_applet_CFLAGS = $(AM_CFLAGS)
+nexaris_netspeed_applet_LDADD = $(APPLET_LIBS)
 endif !ENABLE_IN_PROCESS
 
 netspeed-resources.c: $(srcdir)/../data/netspeed-resources.gresource.xml $(shell $(GLIB_COMPILE_RESOURCES) --sourcedir=$(srcdir)/../data --generate-dependencies $(srcdir)/../data/netspeed-resources.gresource.xml)

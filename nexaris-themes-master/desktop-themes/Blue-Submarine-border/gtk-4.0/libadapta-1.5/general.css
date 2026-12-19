@@ -1,0 +1,62 @@
+/* Base Nexaris styling for GTK4/libAdapta applications and greeters. */
+#login_window.background {
+  color: @theme_fg_color;
+  background-color: @theme_bg_color;
+  border-radius: 6px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: @theme_fg_color;
+}
+
+#login_window.background #user_image_border {
+  border-style: solid;
+  border-width: 2px;
+  border-color: @theme_fg_color;
+}
+
+#login_window.background #prompt_entry {
+  padding: 6px 4px;
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+  border: 1px solid @theme_fg_color;
+  border-radius: 4px;
+}
+
+#login_window.background #buttonbox_frame {
+  border-style: none;
+  border-width: 0;
+}
+
+#login_window.background #prompt_entry:focus {
+  border-color: @theme_selected_bg_color;
+  border-width: 2px;
+}
+
+headerbar,
+.titlebar {
+  color: @theme_fg_color;
+  background-color: @theme_bg_color;
+  border-bottom: 1px solid @theme_fg_color;
+}
+
+headerbar button,
+.titlebar button,
+windowcontrols button {
+  color: @theme_fg_color;
+}
+
+#login_window.background.high-contrast {
+  color: @theme_text_color;
+  background-color: @theme_base_color;
+  border-color: @theme_text_color;
+  border-width: 2px;
+}
+
+#login_window.background.high-contrast #user_image_border {
+  border-color: @theme_text_color;
+}
+
+#login_window.background.high-contrast #prompt_entry {
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+}

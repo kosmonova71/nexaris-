@@ -39,7 +39,7 @@ marshal_files = custom_target(
   command: [
     'sh', '-c',
     glib_genmarshal.full_path() + ' --prefix=gs_theme_engine_marshal --header @INPUT@ > @OUTPUT1@ && ' +
-    'printf \'#include "gs-theme-engine-marshal.h"\\n\' > @OUTPUT0@ && ' +
+    'echo \'#include "gs-theme-engine-marshal.h"\' > @OUTPUT0@ && ' +
     glib_genmarshal.full_path() + ' --prefix=gs_theme_engine_marshal --body @INPUT@ >> @OUTPUT0@',
   ],
 )
@@ -65,7 +65,7 @@ floaters = executable(
   dependencies: engine_dep,
   c_args: saver_c_args,
   install: true,
-  install_dir: join_paths(get_option('libexecdir'), 'mate-screensaver'),
+  install_dir: join_paths(get_option('libexecdir'), 'nexaris-screensaver'),
 )
 
 popsquares = executable(
@@ -74,7 +74,7 @@ popsquares = executable(
   dependencies: engine_dep,
   c_args: saver_c_args,
   install: true,
-  install_dir: join_paths(get_option('libexecdir'), 'mate-screensaver'),
+  install_dir: join_paths(get_option('libexecdir'), 'nexaris-screensaver'),
 )
 
 slideshow = executable(
@@ -83,7 +83,7 @@ slideshow = executable(
   dependencies: engine_dep,
   c_args: saver_c_args,
   install: true,
-  install_dir: join_paths(get_option('libexecdir'), 'mate-screensaver'),
+  install_dir: join_paths(get_option('libexecdir'), 'nexaris-screensaver'),
 )
 
 starfield = executable(
@@ -92,7 +92,7 @@ starfield = executable(
   dependencies: engine_dep,
   c_args: saver_c_args,
   install: true,
-  install_dir: join_paths(get_option('libexecdir'), 'mate-screensaver'),
+  install_dir: join_paths(get_option('libexecdir'), 'nexaris-screensaver'),
 )
 
 blank = executable(
@@ -103,5 +103,5 @@ blank = executable(
   dependencies: saver_deps,
   c_args: saver_c_args,
   install: true,
-  install_dir: join_paths(get_option('libexecdir'), 'mate-screensaver'),
+  install_dir: join_paths(get_option('libexecdir'), 'nexaris-screensaver'),
 )

@@ -28,12 +28,12 @@ requires+=(
 	libXmu-devel
 	libXtst-devel
 	libXxf86vm-devel
-	libmatekbd-devel
+	libnexaris-kbd-devel
 	libnotify-devel
 	make
-	mate-common
-	mate-desktop-devel
-	mate-menus-devel
+	nexaris-common
+	nexaris-desktop-devel
+	nexaris-menus-devel
 	mesa-libGL-devel
 	pam-devel
 	redhat-rpm-config

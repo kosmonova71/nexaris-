@@ -10,7 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2018-09-27 15:11+0000\n"
 "Last-Translator: Wolfgang Ulbrich <raveit65.sun@gmail.com>, 2023\n"
-"Language-Team: Japanese (https://app.transifex.com/mate/teams/13566/ja/)\n"
+"Language-Team: Japanese (https://app.transifex.com/nexaris/teams/13566/ja/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -33,7 +33,7 @@ msgstr ""
 "松澤 二郎 \n"
 "Green, alias usergreen \n"
 "日本GNOMEユーザー会 http://www.gnome.gr.jp/\n"
-"MATE 文書化チーム https://www.transifex.com/mate/ "
+"Nexaris 文書化チーム https://www.transifex.com/nexaris/ "
 
 #. (itstool) path: articleinfo/title
 #: C/index.docbook:22
@@ -50,8 +50,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:28
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>MATE 文書化プロジェクト</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Nexaris 文書化プロジェクト</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:32
@@ -76,8 +76,8 @@ msgstr "<year>2000</year> <holder>Dan Mueth</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:57 C/index.docbook:125
-msgid "MATE Documentation Project"
-msgstr "MATE 文書化プロジェクト"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris 文書化プロジェクト"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -89,10 +89,10 @@ msgstr "GNOME 文書化プロジェクト"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:66
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>Nexaris Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Desktop</orgname> </affiliation>"
 msgstr ""
-"<firstname>MATE 文書化チーム</firstname> <surname/> <affiliation><orgname>MATE "
+"<firstname>Nexaris 文書化チーム</firstname> <surname/> <affiliation><orgname>Nexaris "
 "デスクトップ</orgname></affiliation>"
 
 #. (itstool) path: authorgroup/author
@@ -139,8 +139,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:124
-msgid "MATE Documentation Team"
-msgstr "MATE 文書化チーム"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris 文書化チーム"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:120
@@ -222,11 +222,11 @@ msgstr "フィードバック"
 msgid ""
 "To report a bug or make a suggestion regarding the <application>Disk "
 "Mounter</application> or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 "<application>ディスク・マウンタ</application>やこのマニュアルに関する不具合や提案を報告するには、<ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris "
 "フィードバック・ページ</ulink>の方法に従ってください。"
 
 #. (itstool) path: article/indexterm
@@ -516,25 +516,25 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"本文書は GFDL の下で配布されているその他の MATE マニュアル集の一部です。これらのマニュアルとは別に本文書を別個に配布する場合は、GFDL "
+"本文書は GFDL の下で配布されているその他の Nexaris マニュアル集の一部です。これらのマニュアルとは別に本文書を別個に配布する場合は、GFDL "
 "の第6節で説明しているように、そのマニュアル集に対してライセンスの複製を添付してください。"
 
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
-"企業が自らの製品とサービスを区別する目的で使用する名称の多くは、登録商標であると主張しています。こうした名称が MATE "
-"の文書の中に記載されていて、この登録商標が MATE "
+"企業が自らの製品とサービスを区別する目的で使用する名称の多くは、登録商標であると主張しています。こうした名称が Nexaris "
+"の文書の中に記載されていて、この登録商標が Nexaris "
 "文書化プロジェクトのメンバーによって了解されている箇所については、名称を大文字または頭文字を大文字で表示しています。"
 
 #. (itstool) path: listitem/para

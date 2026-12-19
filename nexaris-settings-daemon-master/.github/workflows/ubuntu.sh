@@ -27,9 +27,9 @@ requires+=(
 	libglib2.0-dev
 	libgtk-4-dev
 	libgtk-layer-shell-dev
-	libmate-desktop-dev
-	libmatekbd-dev
-	libmatemixer-dev
+	libnexaris-desktop-dev
+	libnexaris-kbd-dev
+	libnexaris-mixer-dev
 	libnotify-dev
 	libnss3-dev
 	libpolkit-agent-1-dev
@@ -43,7 +43,7 @@ requires+=(
 	libxrandr-dev
 	libxt-dev
 	make
-	mate-common
+	nexaris-common
 	wayland-protocols
 	x11proto-kb-dev
 )

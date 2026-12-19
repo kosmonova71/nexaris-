@@ -1,8 +1,8 @@
 #! /bin/sh
 
-PACKAGE=mate-panel;
-CLOCK=mate-clock;
-FISH=mate-fish;
+PACKAGE=nexaris-panel;
+CLOCK=nexaris-clock;
+FISH=nexaris-fish;
 
 # regular translations
 make -C po $PACKAGE.pot && mv po/$PACKAGE.pot .

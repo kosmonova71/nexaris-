@@ -7,8 +7,8 @@ This plan outlines steps to port Nexaris's X11-dependent components to work with
 ## Current State
 
 ### What's Already Working
-- nexaris-session-manager supports wayfire as default compositor
-- startmatewayland.in launches wayfire for Nexaris Wayland sessions
+- Nexarissession-manager supports wayfire as default compositor
+- startNexariswayland.in launches wayfire for Nexaris Wayland sessions
 - wayfire.ini.template with Nexaris-specific configuration
 - xfw-lite shim provides libxfce4windowing API for wncklet applets over zwlr-foreign-toplevel-management
 
@@ -62,7 +62,7 @@ Many components have X11-specific code gated by GDK_WINDOWING_X11 or HAVE_X11.
   `HAVE_X11 && GDK_WINDOWING_X11`.
 
 ### stickynotes/ — N/A for the Wayland session
-- Lives in nexaris-applets-master, still GTK3; not part of the GTK4
+- Lives in Nexarisapplets-master, still GTK3; not part of the GTK4
   panel build. Its `GDK_IS_X11_DISPLAY` early-return is correct until
   the applets package itself is ported.
 
@@ -143,7 +143,7 @@ Many components have X11-specific code gated by GDK_WINDOWING_X11 or HAVE_X11.
 - X11 selection/atom code is compiled out; Wayland equivalents in
   place.
 
-### nexaris-system-monitor — still GTK3 (not an X11-port issue)
+### Nexarissystem-monitor — still GTK3 (not an X11-port issue)
 - libwnck-gtk4 exists but is X11-only; system-monitor itself remains
   GTK3-era source. Porting it is a GTK4 port task, tracked in
   GTK4_Porting_Status.md, not this plan.
@@ -213,7 +213,7 @@ Many components have X11-specific code gated by GDK_WINDOWING_X11 or HAVE_X11.
    power-manager, notification-daemon, sensors-applet, eom, etc.) —
    tracked in GTK4_Porting_Status.md, prerequisite for any Wayland
    work in them.
-3. libwnck-gtk4 / libmatekbd-gtk4 stay X11-only unless a Wayland
+3. libwnck-gtk4 / libNexariskbd-gtk4 stay X11-only unless a Wayland
    consumer appears (wncklet uses xfw-lite instead).
 4. Test full session on Wayfire after each change.
 5. Iterate and fix remaining issues

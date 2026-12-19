@@ -621,7 +621,7 @@ terminal-window {
 
 
 /***********
-* Mate *
+* Nexaris *
 ***********/
 $_panel_bg_color: $bg_color;
 $_panel_fg_color: $fg_color;
@@ -638,12 +638,12 @@ $_wm_border_backdrop: if($variant=='light', transparentize(black, 0.82), transpa
 $_wm_shadow: 0 3px 9px 1px transparentize(black, 0.5), 0 0 0 1px $_wm_border; //doing borders with box-shadow;
 
 /**************
- * Mate-Panel *
+ * Nexaris-Panel *
  **************/
 
 /* the panel bar itself */
 #PanelPlug,
-.mate-panel-menu-bar,
+.nexaris-panel-menu-bar,
 PanelToplevel.background {
     background-color: $_base_bg_color;
     background-image: none;
@@ -662,12 +662,12 @@ PanelToplevel.background {
 #PanelPlug menubar { box-shadow: none; }
 
 /* workaround to avoid unwanted black frames behind menus if switching compositor on/off */
-.mate-panel-menu-bar .window-frame.csd.popup {
+.nexaris-panel-menu-bar .window-frame.csd.popup {
     box-shadow: none;
 }
 
-// Force round menus for MATE, because they are populated from the top/bottom panels
-// And thus for MATE not just "legacy" menus used in "old" applications
+// Force round menus for Nexaris, because they are populated from the top/bottom panels
+// And thus for Nexaris not just "legacy" menus used in "old" applications
 menubar,
 .menubar {
   
@@ -706,7 +706,7 @@ PanelWidget > PanelSeparator {
 }
 
 /* the grid left from wnckpager and wncktasklist */
-MatePanelAppletFrameDBus > MatePanelAppletFrameDBus {
+NexarisPanelAppletFrameDBus > NexarisPanelAppletFrameDBus {
     background-image: none;
     background-color: transparent;
     background-repeat: no-repeat;
@@ -715,7 +715,7 @@ MatePanelAppletFrameDBus > MatePanelAppletFrameDBus {
 
 /* this makes text readable with all kind of wallpapers if using a transparent panel */
 #PanelApplet label,
-.mate-panel-menu-bar menubar > menuitem {
+.nexaris-panel-menu-bar menubar > menuitem {
     color: $_base_fg_color;
     text-shadow: none;
     &:hover {
@@ -733,9 +733,9 @@ MatePanelAppletFrameDBus > MatePanelAppletFrameDBus {
 
 /* outlines */
 window.background, /* selector where outlines are writen on GtkTrayIcon */
-.mate-panel-menu-bar menubar,
-.mate-panel-menu-bar button,
-.mate-panel-menu-bar PanelApplet {
+.nexaris-panel-menu-bar menubar,
+.nexaris-panel-menu-bar button,
+.nexaris-panel-menu-bar PanelApplet {
     outline-style: solid;
     outline-offset: -2px;
     outline-color: $focus_border_color;
@@ -749,32 +749,32 @@ PanelApplet.wnck-applet .wnck-pager {
 
 /* main menu */
 /* set normal menubar menuitem */
-.mate-panel-menu-bar menubar > menuitem {
+.nexaris-panel-menu-bar menubar > menuitem {
     background-image: none;
     box-shadow: none;
 }
 
 /* set selected menubar menuitem */
-.mate-panel-menu-bar menubar > menuitem:hover {
+.nexaris-panel-menu-bar menubar > menuitem:hover {
     background-color: transparent;
     background-clip: border-box;
     background-image: image($_base_hover_color);
 }
 
 /* set normal menubar menu menuitem */
-.mate-panel-menu-bar menubar > menuitem > .popup.csd > menu > menuitem {
+.nexaris-panel-menu-bar menubar > menuitem > .popup.csd > menu > menuitem {
     padding: 4px 5px 4px 5px;
     border-width: 0px;
 }
 
-/* set Mate menu menuitem */
-.mate-panel-menu-bar menu menuitem {
+/* set Nexaris menu menuitem */
+.nexaris-panel-menu-bar menu menuitem {
     padding: 4px 5px 4px 5px;
     border-width: 0px;
 }
 
 /* all applets */
-.mate-panel-menu-bar #PanelApplet button {
+.nexaris-panel-menu-bar #PanelApplet button {
   &, &.flat {
     &.toggle {
       background-color: transparent;
@@ -815,7 +815,7 @@ PanelApplet.wnck-applet .wnck-pager {
 
 /* charpick */
 
-.mate-panel-menu-bar #PanelApplet button.flat.text-button { 
+.nexaris-panel-menu-bar #PanelApplet button.flat.text-button { 
 & { 
      @include button(normal);
       background-color: transparent;
@@ -853,7 +853,7 @@ background-color: transparent;
 
 
 /* clock window */
-#MatePanelPopupWindow {
+#NexarisPanelPopupWindow {
 	border-radius: $button_radius;
 }
 
@@ -886,8 +886,8 @@ background-color: transparent;
 	}
 
 /* volume applet */
-.mate-panel-applet-slider,
-.mate-panel-applet-slider.background {
+.nexaris-panel-applet-slider,
+.nexaris-panel-applet-slider.background {
   border-radius: $menu_radius;
   border: 1px solid $_wm_border;
   background: transparent;
@@ -925,14 +925,14 @@ background-color: transparent;
   }
 }
 
-/* mate-indicator-applet */
+/* nexaris-indicator-applet */
 /* needed for a transparent panel */
 #fast-user-switch-applet > #fast-user-switch-menubar {
     background-color: transparent;
 }
 
 /* Classic icon style */
-.mate-panel-menu-bar {
+.nexaris-panel-menu-bar {
     -PanelMenuBar-icon-visible: true;
 }
 
@@ -946,18 +946,18 @@ background-color: transparent;
 }
 
 /*****************
- * Mate-terminal *
+ * Nexaris-terminal *
  *****************/
 
 /* override for pavu-control */
-window.background.mate-terminal > box.vertical > notebook > header.top,
-window.background.mate-terminal > box.vertical > notebook > stack > box {
+window.background.nexaris-terminal > box.vertical > notebook > header.top,
+window.background.nexaris-terminal > box.vertical > notebook > stack > box {
     border-style: none;
     border-width: 0px;
 }
 
 /* vte use hardcoded colors as upstream, ubuntu is patched */
-window.background.mate-terminal {
+window.background.nexaris-terminal {
 
 
   scrollbar {
@@ -972,7 +972,7 @@ window.background.mate-terminal {
   }
 
 
-// /* mate-screensaver lock dialog */
+// /* nexaris-screensaver lock dialog */
 
 .lock-dialog {
   //  border-radius: $window_radius;
@@ -1070,14 +1070,14 @@ iconview {
 
 
 
-/* mate-keyboard-layout-view, mate-keyboard-layout-chooser */
+/* nexaris-keyboard-layout-view, nexaris-keyboard-layout-chooser */
 /* this way it styles only the border of the keys, the bg of the map itself
    use the .view class */
-matekbd-keyboard-drawing {
+nexariskbd-keyboard-drawing {
     background-color: $_base_bg_color;
 }
 
-matekbd-keyboard-drawing:selected {
+nexariskbd-keyboard-drawing:selected {
         background-color: $selected_bg_color;
         color: $selected_fg_color;
 }
@@ -1139,7 +1139,7 @@ window.background.caja-navigation-window #Toolbar:backdrop { background-color: $
   box-shadow: none;
 }
 
-// style mate control center
+// style nexaris control center
 #slab_section_style2.vertical:dir(ltr)  {
   background-color: $base_color; 
   &, label {
@@ -1150,7 +1150,7 @@ window.background.caja-navigation-window #Toolbar:backdrop { background-color: $
   }
 }
 
-// Style mate panel pull down terminal search bar
+// Style nexaris panel pull down terminal search bar
 window#Main.background {
   $_pull_down_terminal_border_color: if($variant=='light', $borders_color, lighten(desaturate($base_color, 100%), 14%));
   #search {
@@ -1166,7 +1166,7 @@ window#Main.background {
 
 window > box.vertical > box.vertical > box.vertical button.text-button { padding-left: 0px; padding-right: 0px; min-width: 2px; margin: 0px; }
 
-MatePanelAppletFrameDBus > MatePanelAppletFrameDBus {
+NexarisPanelAppletFrameDBus > NexarisPanelAppletFrameDBus {
     background-image: -gtk-scaled(url("assets/panel-grid.svg"));
     background-color: transparent;
     color: #8f8f8f;

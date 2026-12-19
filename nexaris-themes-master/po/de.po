@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-themes package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-themes package.
 # 
 # Translators:
 # Christian Neumair <chris@mate-de.org>, 2002, 2003
@@ -12,27 +12,27 @@
 # Wolfgang Ulbrich <raveit65.sun@gmail.com>, 2017-2018
 msgid ""
 msgstr ""
-"Project-Id-Version: MATE Desktop Environment\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"Project-Id-Version: Nexaris Desktop Environment\n"
+"Report-Msgid-Bugs-To: https://nexaris-desktop.org\n"
 "POT-Creation-Date: 2022-10-29 15:36+0200\n"
 "PO-Revision-Date: 2012-04-04 15:45+0000\n"
 "Last-Translator: Wolfgang Ulbrich <raveit65.sun@gmail.com>, 2017-2018\n"
-"Language-Team: German (http://app.transifex.com/mate/MATE/language/de/)\n"
+"Language-Team: German (http://app.transifex.com/nexaris/Nexaris/language/de/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: cursor-themes/mate-black/index.theme.in:3
-msgid "MATE (Black)"
-msgstr "MATE (Schwarz)"
+#: cursor-themes/nexaris-black/index.theme.in:3
+msgid "Nexaris (Black)"
+msgstr "Nexaris (Schwarz)"
 
-#: desktop-themes/BlackMATE/index.theme.in:4
-msgid "BlackMATE"
+#: desktop-themes/BlackNexaris/index.theme.in:4
+msgid "BlackNexaris"
 msgstr ""
 
-#: desktop-themes/BlackMATE/index.theme.in:5
+#: desktop-themes/BlackNexaris/index.theme.in:5
 msgid "A clean dark theme"
 msgstr "Ein sauberes dunkles Thema"
 

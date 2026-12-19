@@ -3,7 +3,7 @@
  *
  *  Copyright (C) 2005 Adam Israel
  *  Copyright (C) 2014 Stefano Karapetsas
- *  Copyright (C) 2014-2021 MATE developers.
+ *  Copyright (C) 2014-2021 Nexaris developers.
  *
  *  This program is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -36,7 +36,7 @@
 #include <libcaja-extension/caja-menu-provider.h>
 #include "caja-wallpaper-extension.h"
 
-#define WP_SCHEMA "org.mate.background"
+#define WP_SCHEMA "org.nexaris.background"
 #define WP_FILE_KEY "picture-filename"
 
 static GObjectClass *parent_class;

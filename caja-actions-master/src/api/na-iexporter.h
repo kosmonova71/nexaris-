@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -85,19 +85,19 @@
  *          <entry>2010-07-28</entry>
  *        </row>
  *        <row>
- *          <entry><literal>MateConfSchemaV1</literal></entry>
+ *          <entry><literal>NexarisConfSchemaV1</literal></entry>
  *          <entry>NA XML module</entry>
  *          <entry>&prodname;</entry>
  *          <entry>2010-02-15</entry>
  *        </row>
  *        <row>
- *          <entry><literal>MateConfSchemaV2</literal></entry>
+ *          <entry><literal>NexarisConfSchemaV2</literal></entry>
  *          <entry>NA XML module</entry>
  *          <entry>&prodname;</entry>
  *          <entry>2010-02-15</entry>
  *        </row>
  *        <row>
- *          <entry><literal>MateConfEntry</literal></entry>
+ *          <entry><literal>NexarisConfEntry</literal></entry>
  *          <entry>NA XML module</entry>
  *          <entry>&prodname;</entry>
  *          <entry>2010-02-15</entry>

@@ -17,12 +17,12 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-backgrounds
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris-backgrounds
 requires+=(
 	gcc
 	git
 	make
-	mate-common
+	nexaris-common
 	which
 )
 

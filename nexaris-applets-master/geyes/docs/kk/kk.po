@@ -8,8 +8,8 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2026-08-30 04:19+0000\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
-"Language-Team: Kazakh <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets-geyes/kk/>\n"
+"Language-Team: Kazakh <https://translate.fedoraproject.org/projects/nexaris-"
+"desktop/applications/nexaris-applets-geyes/kk/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -38,8 +38,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>MATE құжаттама жобасы</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Nexaris құжаттама жобасы</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -63,8 +63,8 @@ msgstr "<year>2000</year> <holder>Arjan Scherpenisse</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:55 C/index.docbook:118
-msgid "MATE Documentation Project"
-msgstr "MATE құжаттама жобасы"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris құжаттама жобасы"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -78,11 +78,11 @@ msgstr "GNOME құжаттама жобасы"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:64
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> <_:address-1/> </affiliation>"
+"<firstname>Nexaris Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Desktop</orgname> <_:address-1/> </affiliation>"
 msgstr ""
-"<firstname>MATE құжаттама тобы</firstname> <surname/> <affiliation> <orgname>"
-"MATE Desktop</orgname> <_:address-1/> </affiliation>"
+"<firstname>Nexaris құжаттама тобы</firstname> <surname/> <affiliation> <orgname>"
+"Nexaris Desktop</orgname> <_:address-1/> </affiliation>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:72
@@ -119,8 +119,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:117
-msgid "MATE Documentation Team"
-msgstr "MATE құжаттама тобы"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris құжаттама тобы"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:113
@@ -246,11 +246,11 @@ msgstr "Кіріспе"
 #: C/index.docbook:201
 msgid ""
 "To report a bug or make a suggestion regarding the Eyes applet or this "
-"manual, follow the directions in the <ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"manual, follow the directions in the <ulink url=\"help:nexaris-user-"
+"guide/feedback\" type=\"help\">Nexaris Feedback Page</ulink>."
 msgstr ""
 "«Көздер» апплеті немесе осы нұсқаулық туралы қатені хабарлау немесе ұсыныс "
-"жасау үшін <ulink url=\"help:mate-user-guide/feedback\" type=\"help\">MATE "
+"жасау үшін <ulink url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris "
 "кері байланыс бетіндегі</ulink> нұсқауларды орындаңыз."
 
 #. (itstool) path: article/indexterm
@@ -395,12 +395,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Бұл нұсқаулық GFDL аясында үлестірілген MATE нұсқаулықтар жиынтығының бөлігі "
+"Бұл нұсқаулық GFDL аясында үлестірілген Nexaris нұсқаулықтар жиынтығының бөлігі "
 "болып табылады. Егер бұл нұсқаулықты жиынтықтан бөлек үлестіргіңіз келсе, "
 "лицензияның 6-бөлімінде сипатталғандай, лицензияның көшірмесін нұсқаулыққа "
 "қосу арқылы жасай аласыз."
@@ -409,14 +409,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Компаниялар өз өнімдері мен қызметтерін ажырату үшін пайдаланатын көптеген "
-"аттар сауда белгісі ретінде мәлімделген. Мұндай аттар кез келген MATE "
-"құжаттамасында кездескен жағдайда және MATE құжаттама жобасының мүшелері сол "
+"аттар сауда белгісі ретінде мәлімделген. Мұндай аттар кез келген Nexaris "
+"құжаттамасында кездескен жағдайда және Nexaris құжаттама жобасының мүшелері сол "
 "сауда белгілері туралы хабардар болса, онда аттар бас әріптермен немесе "
 "бастапқы бас әріптермен жазылады."
 

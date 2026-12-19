@@ -134,7 +134,7 @@ void
 caja_module_initialize (GTypeModule *module)
 {
 	/* set up translation catalog */
-	bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+	bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 
 	totem_properties_plugin_register_type (module);

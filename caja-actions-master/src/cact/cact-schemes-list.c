@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -471,7 +471,7 @@ cact_schemes_list_get_current_scheme( BaseWindow *window )
  * cact_schemes_list_save_defaults:
  * @window: the #BaseWindow which embeds this treeview.
  *
- * Save the list of schemes as a MateConf preference.
+ * Save the list of schemes as a NexarisConf preference.
  *
  * Default schemes are saved under a 'schemes' key as a list of strings,
  * where each string is of the form 'keyword|description'.

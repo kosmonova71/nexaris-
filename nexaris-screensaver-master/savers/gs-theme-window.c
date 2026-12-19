@@ -3,7 +3,7 @@
  * gs-theme-window.c - special toplevel for screensavers
  *
  * Copyright (C) 2005 Ray Strode <rstrode@redhat.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -72,7 +72,7 @@ gs_theme_window_init (GSThemeWindow *window)
 	if (gtk_layer_is_supported ())
 	{
 		gtk_layer_init_for_window (GTK_WINDOW (window));
-		gtk_layer_set_namespace (GTK_WINDOW (window), "mate-screensaver");
+		gtk_layer_set_namespace (GTK_WINDOW (window), "nexaris-screensaver");
 		gtk_layer_set_layer (GTK_WINDOW (window), GTK_LAYER_SHELL_LAYER_OVERLAY);
 		gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_TOP, TRUE);
 		gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);

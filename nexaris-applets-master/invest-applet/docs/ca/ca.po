@@ -8,7 +8,7 @@ msgstr ""
 "POT-Creation-Date: 2009-03-08 19:45+0000\n"
 "PO-Revision-Date: 2009-03-09 22:37+0100\n"
 "Last-Translator: Joan Duran <jodufi@gmail.com>\n"
-"Language-Team: Catalan <tradmate@softcatala.org>\n"
+"Language-Team: Catalan <tradnexaris-@softcatala.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -39,8 +39,8 @@ msgid "Terrence Hall"
 msgstr "Terrence Hall"
 
 #: C/invest-applet.xml:49(publishername)
-msgid "MATE Documentation Project"
-msgstr "Projecte de documentació del MATE"
+msgid "nexaris- Documentation Project"
+msgstr "Projecte de documentació del nexaris-"
 
 #: C/invest-applet.xml:2(para)
 msgid ""
@@ -61,12 +61,12 @@ msgstr ""
 
 #: C/invest-applet.xml:12(para)
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in "
 "section 6 of the license."
 msgstr ""
-"Aquest manual forma part d'una col·lecció de manuals del MATE distribuïts "
+"Aquest manual forma part d'una col·lecció de manuals del nexaris- distribuïts "
 "sota la GFDL. Si voleu distribuir aquest manual independentment de la "
 "col·lecció, podeu fer-ho afegint una còpia de la llicència al manual, tal "
 "com es descriu a la secció 6 de la llicència."
@@ -74,15 +74,15 @@ msgstr ""
 #: C/invest-applet.xml:19(para)
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Molts dels noms que les empreses utilitzen per a distingir els seus "
 "productes i serveis es consideren marques comercials. Quan aquests noms "
-"apareguin en qualsevol documentació del MATE, si els membres del Projecte "
-"de documentació del MATE han estat avisats pel que fa a les marques, els "
+"apareguin en qualsevol documentació del nexaris-, si els membres del Projecte "
+"de documentació del nexaris- han estat avisats pel que fa a les marques, els "
 "noms apareixeran en majúscules o amb les inicials en majúscules."
 
 #: C/invest-applet.xml:35(para)
@@ -146,8 +146,8 @@ msgstr ""
 "<placeholder-1/>"
 
 #: C/invest-applet.xml:61(surname)
-msgid "MATE Documentation Team"
-msgstr "Equip de documentació del MATE"
+msgid "nexaris- Documentation Team"
+msgstr "Equip de documentació del nexaris-"
 
 #: C/invest-applet.xml:64(firstname)
 msgid "Terrence"
@@ -176,12 +176,12 @@ msgstr "Comentaris"
 #: C/invest-applet.xml:100(para)
 msgid ""
 "To report a bug or make a suggestion regarding the Invest application or "
-"this manual, follow the directions in the <ulink url=\"help:mate-feedback"
-"\" type=\"help\">MATE Feedback Page</ulink>."
+"this manual, follow the directions in the <ulink url=\"help:nexaris--feedback"
+"\" type=\"help\">nexaris- Feedback Page</ulink>."
 msgstr ""
 "Per a informar d'un error o fer algun suggeriment sobre la miniaplicació de "
 "l'inversions o aquest manual, seguiu les indicacions a la <ulink url=\"help:"
-"mate-feedback\" type=\"help\">pàgina de comentaris del MATE</ulink>."
+"nexaris--feedback\" type=\"help\">pàgina de comentaris del nexaris-</ulink>."
 
 #: C/invest-applet.xml:109(para)
 msgid "User manual for Invest"
@@ -201,10 +201,10 @@ msgstr "Introducció"
 
 #: C/invest-applet.xml:128(para)
 msgid ""
-"The <application>Invest</application> MATE panel applet downloads current "
+"The <application>Invest</application> nexaris- panel applet downloads current "
 "stock quotes from Yahoo! Finance and displays the quotes in a drop-down list."
 msgstr ""
-"La miniaplicació del quadre del MATE <application>inversions</application> "
+"La miniaplicació del quadre del nexaris- <application>inversions</application> "
 "baixa els valors actuals del borsa des del Yahoo! Finance i els mostra en "
 "una llista desplegable."
 
@@ -251,13 +251,13 @@ msgstr "Com afegir l'inversions a un quadre"
 
 #: C/invest-applet.xml:182(para)
 msgid ""
-"To add <application>Invest</application> to a MATE panel, right-click on "
+"To add <application>Invest</application> to a nexaris- panel, right-click on "
 "the panel, then choose <guilabel>Add to Panel</guilabel>. Select "
 "<application>Invest</application> in the <guilabel>Add to Panel</guilabel> "
 "dialog, then click <guilabel>OK</guilabel>. Click <guilabel>Close</guilabel> "
 "when finished."
 msgstr ""
-"Per a afegir l'<application>inversions</application> a un quadre del MATE, "
+"Per a afegir l'<application>inversions</application> a un quadre del nexaris-, "
 "feu clic amb el botó secundari al quadre i trieu <guilabel>Afegeix al "
 "quadre</guilabel>. Seleccioneu <application>Inversions</application> al "
 "diàleg <guilabel>Afegeix al quadre</guilabel> i feu clic a "
@@ -270,11 +270,11 @@ msgstr "Com suprimir l'inversions d'un quadre"
 
 #: C/invest-applet.xml:186(para)
 msgid ""
-"To remove <application>Invest</application> from a MATE panel, right-click "
+"To remove <application>Invest</application> from a nexaris- panel, right-click "
 "on the icon, then choose <guilabel>Remove From Panel</guilabel>."
 msgstr ""
 "Per a suprimir l'<application>inversions</application> d'un quadre del "
-"MATE, feu clic amb el botó secundari a la icona i trieu <guilabel>Suprimeix "
+"nexaris-, feu clic amb el botó secundari a la icona i trieu <guilabel>Suprimeix "
 "del quadre</guilabel>."
 
 #: C/invest-applet.xml:189(title)
@@ -283,11 +283,11 @@ msgstr "Més informació"
 
 #: C/invest-applet.xml:190(para)
 msgid ""
-"More information about the MATE panel can be found in the <ulink url="
-"\"help:user-guide?panels\" type=\"help\">MATE Panel documentation</ulink>."
+"More information about the nexaris- panel can be found in the <ulink url="
+"\"help:user-guide?panels\" type=\"help\">nexaris- Panel documentation</ulink>."
 msgstr ""
-"Podeu obtenir més informació sobre el quadre del MATE a la <ulink url="
-"\"help:user-guide?panels\" type=\"help\">documentació del quadre del MATE</"
+"Podeu obtenir més informació sobre el quadre del nexaris- a la <ulink url="
+"\"help:user-guide?panels\" type=\"help\">documentació del quadre del nexaris-</"
 "ulink>."
 
 #: C/invest-applet.xml:199(title)
@@ -502,7 +502,7 @@ msgid ""
 msgstr ""
 "Una mitjana mòbil és una serie estadística de cotitzacions de tancament "
 "d'una mercaderia o valor al llarg de dies d'operacions consecutius. "
-"Normalment es mostra al mateix diagrama com una gràfica de línies que indica "
+"Normalment es mostra al nexaris-ix diagrama com una gràfica de línies que indica "
 "les tendències de les cotitzacions de valors."
 
 #: C/invest-applet.xml:336(title)

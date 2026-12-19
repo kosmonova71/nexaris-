@@ -1,0 +1,17 @@
+[Applet Factory]
+Id=NexarisNotificationAppletFactory
+Location=@APPLET_LOCATION@
+InProcess=@ENABLE_IN_PROCESS@
+Name=Nexaris Notification Applet Factory
+Description=Nexaris Notification Applet Factory
+
+[NexarisNotificationApplet]
+Name=Notification Status
+Description=Monitor and control notification status.
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=nexaris-notification-properties
+NexarisComponentId=OAFIID:Nexaris_Panel_Notification_Applet
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-notification-daemon
+X-Nexaris-Bugzilla-Component=notification applet
+X-Nexaris-Bugzilla-Version=@VERSION@

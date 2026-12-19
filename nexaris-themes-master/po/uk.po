@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-themes package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-themes package.
 # 
 # Translators:
 # Taras Panchenko <top39@ukr.net>, 2021
@@ -11,27 +11,27 @@
 # Микола Ткач <chistomov@gmail.com>, 2017-2018
 msgid ""
 msgstr ""
-"Project-Id-Version: MATE Desktop Environment\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"Project-Id-Version: Nexaris Desktop Environment\n"
+"Report-Msgid-Bugs-To: https://nexaris-desktop.org\n"
 "POT-Creation-Date: 2022-10-29 15:36+0200\n"
 "PO-Revision-Date: 2012-04-04 15:45+0000\n"
 "Last-Translator: Taras Panchenko <top39@ukr.net>, 2021\n"
-"Language-Team: Ukrainian (http://app.transifex.com/mate/MATE/language/uk/)\n"
+"Language-Team: Ukrainian (http://app.transifex.com/nexaris/Nexaris/language/uk/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: uk\n"
 "Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 
-#: cursor-themes/mate-black/index.theme.in:3
-msgid "MATE (Black)"
-msgstr "MATE (Чорна)"
+#: cursor-themes/nexaris-black/index.theme.in:3
+msgid "Nexaris (Black)"
+msgstr "Nexaris (Чорна)"
 
-#: desktop-themes/BlackMATE/index.theme.in:4
-msgid "BlackMATE"
+#: desktop-themes/BlackNexaris/index.theme.in:4
+msgid "BlackNexaris"
 msgstr "Чорний МАТЕ"
 
-#: desktop-themes/BlackMATE/index.theme.in:5
+#: desktop-themes/BlackNexaris/index.theme.in:5
 msgid "A clean dark theme"
 msgstr "Суто темна тема"
 

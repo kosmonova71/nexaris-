@@ -28,7 +28,7 @@ if 'DESTDIR' not in os.environ:
 
 # Installed shell scripts need their executable bit (configure_file
 # installs them as 0644)
-for script in ('mate-wm', 'startmatewayland'):
+for script in ('nexaris-wm', 'startnexariswayland'):
     path = os.path.join(destdir, prefix, bindir, script)
     if os.path.exists(path):
         os.chmod(path, os.stat(path).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)

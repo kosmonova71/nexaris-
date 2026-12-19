@@ -22,7 +22,7 @@
 
 #include "sn-item.h"
 #include "sn-item-v0.h"
-#include "mate-panel-compat.h"
+#include "nexaris-panel-compat.h"
 #include "sn-item-v0-gen.h"
 
 #define SN_ITEM_INTERFACE "org.kde.StatusNotifierItem"
@@ -411,7 +411,7 @@ update (SnItemV0 *v0)
                                     v0->id, -1);
 
   /* TODO: hide "Passive" items with a setting? */
-  /*Special case mate-polkit*/
+  /*Special case nexaris-polkit*/
   if (g_strcmp0 (v0->status, "password-dialog") != 0){
     gboolean visible = g_strcmp0 (v0->status, "Passive") != 0;
     gtk_widget_set_visible (GTK_WIDGET (v0), visible);

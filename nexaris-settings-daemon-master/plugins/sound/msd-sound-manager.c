@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2008 Lennart Poettering <lennart@poettering.net>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -42,7 +42,7 @@
 #endif
 
 #include "msd-sound-manager.h"
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 
 struct _MsdSoundManager
 {
@@ -55,7 +55,7 @@ struct _MsdSoundManager
         guint timeout;
 };
 
-#define MATE_SOUND_SCHEMA "org.mate.sound"
+#define Nexaris_SOUND_SCHEMA "org.nexaris.sound"
 
 static void msd_sound_manager_finalize (GObject *object);
 
@@ -115,7 +115,7 @@ flush_cache (void)
 
         pa_proplist_sets (pl, PA_PROP_APPLICATION_NAME, PACKAGE_NAME);
         pa_proplist_sets (pl, PA_PROP_APPLICATION_VERSION, PACKAGE_VERSION);
-        pa_proplist_sets (pl, PA_PROP_APPLICATION_ID, "org.mate.SettingsDaemon");
+        pa_proplist_sets (pl, PA_PROP_APPLICATION_ID, "org.nexaris.SettingsDaemon");
 
         if (!(c = pa_context_new_with_proplist (pa_mainloop_get_api (ml), PACKAGE_NAME, pl))) {
                 g_debug ("Failed to allocate pa_context");
@@ -265,12 +265,12 @@ msd_sound_manager_start (MsdSoundManager *manager,
 #endif
 
         g_debug ("Starting sound manager");
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
 #ifdef HAVE_PULSE
 
         /* We listen for change of the selected theme ... */
-        manager->settings = g_settings_new (MATE_SOUND_SCHEMA);
+        manager->settings = g_settings_new (Nexaris_SOUND_SCHEMA);
 
         g_signal_connect (manager->settings, "changed",  G_CALLBACK (gsettings_notify_cb), manager);
 
@@ -301,7 +301,7 @@ msd_sound_manager_start (MsdSoundManager *manager,
         g_strfreev (ps);
 #endif
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }

@@ -1,5 +1,5 @@
 man_MANS = \
-	mate-file-share-properties.1
+	nexaris-file-share-properties.1
 
 EXTRA_DIST = $(man_MANS)
 

@@ -11,7 +11,7 @@
     <property name="can-focus">False</property>
     <property name="title" translatable="yes">Window List Preferences</property>
     <property name="resizable">False</property>
-    <property name="icon-name">mate-panel-window-list</property>
+    <property name="icon-name">nexaris-panel-window-list</property>
     <child>
       <object class="GtkBox">
         <property name="can-focus">False</property>

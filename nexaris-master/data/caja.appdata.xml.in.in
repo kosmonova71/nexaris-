@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright 2014 MATE team <mate-dev@ml.mate-desktop.org> -->
+<!-- Copyright 2014 Nexaris team <nexaris-dev@ml.nexaris-desktop.org> -->
 <component type="desktop">
  <id>caja.desktop</id>
  <metadata_license>CC0-1.0</metadata_license>
  <project_license>GPL-2.0+</project_license>
  <name>Caja</name>
- <summary>File manager for the MATE desktop environment</summary>
+ <summary>File manager for the Nexaris desktop environment</summary>
  <description>
   <p>
-   Caja is the official file manager for the MATE desktop. It allows for
+   Caja is the official file manager for the Nexaris desktop. It allows for
    browsing directories, as well as previewing files and launching applications
    associated with them. It is also responsible for handling the icons on
-   the MATE desktop. It works on local and remote file systems.
+   the Nexaris desktop. It works on local and remote file systems.
   </p>
   <p>
    Caja is extensible through a plugin system, similar to that of GNOME Nautilus,
@@ -36,6 +36,6 @@
   </screenshot>
  </screenshots>
  <url type="homepage">@PACKAGE_URL@</url>
- <updatecontact>mate-dev@ml.mate-desktop.org</updatecontact>
- <project_group>MATE</project_group>
+ <updatecontact>nexaris-dev@ml.nexaris-desktop.org</updatecontact>
+ <project_group>Nexaris</project_group>
 </component>

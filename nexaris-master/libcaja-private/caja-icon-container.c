@@ -6,18 +6,18 @@
    Copyright (C) 2000, 2001 Eazel, Inc.
    Copyright (C) 2002, 2003 Red Hat, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -38,12 +38,13 @@
 #include <glib/gi18n.h>
 #include <stdio.h>
 #include <string.h>
+#include "../caja-gtk4-compat.h"
 
 #include <eel/eel-accessibility.h>
 #include <eel/eel-background.h>
 #include <eel/eel-vfs-extensions.h>
 #include <eel/eel-gdk-pixbuf-extensions.h>
-#include <eel/eel-mate-extensions.h>
+#include <eel/eel-nexaris-extensions.h>
 #include <eel/eel-gtk-extensions.h>
 #include <eel/eel-art-extensions.h>
 #include <eel/eel-editable-label.h>
@@ -2852,7 +2853,6 @@ start_rubberbanding (CajaIconContainer *container,
 	GdkRGBA *c;
 	GList *p;
 	CajaIcon *icon;
-	GtkStyleContext *context;
 
 	details = container->details;
 	band_info = &details->rubberband_info;
@@ -2869,14 +2869,11 @@ start_rubberbanding (CajaIconContainer *container,
 		(EEL_CANVAS (container), event->x, event->y,
 		 &band_info->start_x, &band_info->start_y);
 
-	context = gtk_widget_get_style_context (GTK_WIDGET (container));
-	/* GTK4: style properties are gone; approximate the rubberband
-	 * colors with the widget's style context color. */
-	gtk_style_context_save (context);
-	gtk_style_context_get_color (context, &bg_color);
-	gtk_style_context_set_state (context, GTK_STATE_FLAG_ACTIVE);
-	gtk_style_context_get_color (context, &border_color);
-	gtk_style_context_restore (context);
+	/* GTK4: style properties are gone; use the standard selection
+	 * colors for the rubberband. */
+	gdk_rgba_parse (&bg_color, "#3584e4");
+	bg_color.alpha = 0.25;
+	gdk_rgba_parse (&border_color, "#3584e4");
 
 	(void) c;
 
@@ -5400,7 +5397,7 @@ caja_icon_container_search_dialog_hide (GtkWidget *search_dialog,
 
     /* send focus-in event */
     send_focus_change (GTK_WIDGET (container->details->search_entry), FALSE);
-    gtk_widget_hide (search_dialog);
+    gtk_widget_set_visible (search_dialog, FALSE);
     gtk_entry_set_text (GTK_ENTRY (container->details->search_entry), "");
 }
 
@@ -5794,17 +5791,17 @@ caja_icon_container_ensure_interactive_directory (CajaIconContainer *container)
 
     frame = gtk_frame_new (NULL);
     gtk_frame_set_shadow_type (GTK_FRAME (frame), GTK_SHADOW_ETCHED_IN);
-    gtk_widget_show (frame);
+    gtk_widget_set_visible (frame, TRUE);
     gtk_container_add (GTK_CONTAINER (container->details->search_window), frame);
 
     vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
-    gtk_widget_show (vbox);
+    gtk_widget_set_visible (vbox, TRUE);
     gtk_container_add (GTK_CONTAINER (frame), vbox);
     gtk_container_set_border_width (GTK_CONTAINER (vbox), 3);
 
     /* add entry */
     container->details->search_entry = gtk_entry_new ();
-    gtk_widget_show (container->details->search_entry);
+    gtk_widget_set_visible (container->details->search_entry, TRUE);
     /* GTK4: GtkEntry has no "populate-popup" signal (and no built-in
      * context menu to suppress), so the old disable_popdown connect
      * is gone. */
@@ -5852,7 +5849,7 @@ caja_icon_container_real_start_interactive_search (CajaIconContainer *container,
 
     /* done, show it */
     caja_icon_container_search_position_func (container, container->details->search_window);
-    gtk_widget_show (container->details->search_window);
+    gtk_widget_set_visible (container->details->search_window, TRUE);
     if (container->details->search_entry_changed_id == 0)
     {
         container->details->search_entry_changed_id =
@@ -6871,11 +6868,9 @@ caja_icon_container_init (CajaIconContainer *container)
             GtkShortcut *shortcut;
 
             trigger = gtk_keyval_trigger_new (keyvals[i], GDK_CONTROL_MASK);
-            shortcut = gtk_shortcut_new (trigger, action);
+            shortcut = gtk_shortcut_new (trigger, g_object_ref (action));
             gtk_shortcut_controller_add_shortcut (GTK_SHORTCUT_CONTROLLER (shortcut_controller),
                                                   shortcut);
-            g_object_unref (shortcut);
-            g_object_unref (trigger);
         }
         g_object_unref (action);
         gtk_widget_add_controller (GTK_WIDGET (container), shortcut_controller);
@@ -9233,7 +9228,7 @@ caja_icon_container_start_renaming_selected_item (CajaIconContainer *container,
     {
         eel_filename_get_rename_region (editable_text, &start_offset, &end_offset);
     }
-    gtk_widget_show (details->rename_widget);
+    gtk_widget_set_visible (details->rename_widget, TRUE);
     gtk_widget_grab_focus (details->rename_widget);
 
     eel_editable_label_select_region (EEL_EDITABLE_LABEL (details->rename_widget),
@@ -9293,7 +9288,7 @@ end_renaming_mode (CajaIconContainer *container, gboolean commit)
         }
     }
 
-    gtk_widget_hide (container->details->rename_widget);
+    gtk_widget_set_visible (container->details->rename_widget, FALSE);
 
     g_free (container->details->original_text);
 
@@ -9392,10 +9387,7 @@ caja_icon_container_set_is_desktop (CajaIconContainer *container,
     container->details->is_desktop = is_desktop;
 
     if (is_desktop) {
-            GtkStyleContext *context;
-
-            context = gtk_widget_get_style_context (GTK_WIDGET (container));
-            gtk_style_context_add_class (context, "caja-desktop");
+            gtk_widget_add_css_class (GTK_WIDGET (container), "caja-desktop");
     }
 }
 

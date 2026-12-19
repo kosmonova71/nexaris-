@@ -28,7 +28,7 @@ requires+=(
 	libvte-2.91-dev
 	libx11-dev
 	make
-	mate-common
+	nexaris-common
 	yelp-tools
 )
 

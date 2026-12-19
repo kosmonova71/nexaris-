@@ -2,7 +2,7 @@
  *
  * Copyright (C) 2004-2009 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2009      Red Hat, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -42,9 +42,9 @@
 #include "gs-fade.h"
 #include "gs-debug.h"
 
-#define MATE_DESKTOP_USE_UNSTABLE_API
+#define Nexaris_DESKTOP_USE_UNSTABLE_API
 
-#include "libmate-desktop/mate-rr.h"
+#include "libnexaris-desktop/nexaris-rr.h"
 
 /* XFree86 4.x+ Gamma fading */
 
@@ -73,7 +73,7 @@ struct GSFadeScreenPrivate
 	/* one per crtc in randr mode */
 	struct GSGammaInfo *info;
 	/* one per screen in theory */
-	MateRRScreen      *rrscreen;
+	NexarisRRScreen      *rrscreen;
 #ifdef HAVE_XF86VMODE_GAMMA
 	/* one per screen also */
 	XF86VidModeGamma    vmg;
@@ -464,8 +464,8 @@ fade_none:
 static gboolean xrandr_fade_setup (GSFade *fade)
 {
 	struct GSFadeScreenPrivate *screen_priv;
-	MateRRCrtc *crtc;
-	MateRRCrtc **crtcs;
+	NexarisRRCrtc *crtc;
+	NexarisRRCrtc **crtcs;
 	int crtc_count = 0;
 	struct GSGammaInfo *info;
 	gboolean res;
@@ -476,9 +476,9 @@ static gboolean xrandr_fade_setup (GSFade *fade)
 		return TRUE;
 
 	/* refresh the screen info */
-	mate_rr_screen_refresh (screen_priv->rrscreen, NULL);
+	nexaris_rr_screen_refresh (screen_priv->rrscreen, NULL);
 
-	crtcs = mate_rr_screen_list_crtcs (screen_priv->rrscreen);
+	crtcs = nexaris_rr_screen_list_crtcs (screen_priv->rrscreen);
 	while (*crtcs)
 	{
 		crtc_count++;
@@ -489,7 +489,7 @@ static gboolean xrandr_fade_setup (GSFade *fade)
 	screen_priv->num_ramps = crtc_count;
 
 	crtc_count = 0;
-	crtcs = mate_rr_screen_list_crtcs (screen_priv->rrscreen);
+	crtcs = nexaris_rr_screen_list_crtcs (screen_priv->rrscreen);
 	while (*crtcs)
 	{
 		crtc = *crtcs;
@@ -497,7 +497,7 @@ static gboolean xrandr_fade_setup (GSFade *fade)
 		info = &screen_priv->info[crtc_count];
 
 		/* if no mode ignore crtc */
-		if (!mate_rr_crtc_get_current_mode (crtc))
+		if (!nexaris_rr_crtc_get_current_mode (crtc))
 		{
 			info->size = 0;
 			info->r = NULL;
@@ -506,7 +506,7 @@ static gboolean xrandr_fade_setup (GSFade *fade)
 		}
 		else
 		{
-			res = mate_rr_crtc_get_gamma (crtc, &info->size,
+			res = nexaris_rr_crtc_get_gamma (crtc, &info->size,
 			                              &info->r, &info->g,
 			                              &info->b);
 			if (res == FALSE)
@@ -521,7 +521,7 @@ fail:
 	return FALSE;
 }
 
-static void xrandr_crtc_whack_gamma (MateRRCrtc *crtc,
+static void xrandr_crtc_whack_gamma (NexarisRRCrtc *crtc,
                                      struct GSGammaInfo *gamma_info,
                                      float            ratio)
 {
@@ -551,7 +551,7 @@ static void xrandr_crtc_whack_gamma (MateRRCrtc *crtc,
 		b[i] = (unsigned short) (ratio * (float) gamma_info->b[i]);
 	}
 
-	mate_rr_crtc_set_gamma (crtc, gamma_info->size,
+	nexaris_rr_crtc_set_gamma (crtc, gamma_info->size,
 	                        r, g, b);
 	g_free (r);
 	g_free (g);
@@ -563,7 +563,7 @@ static gboolean xrandr_fade_set_alpha_gamma (GSFade *fade,
 {
 	struct GSFadeScreenPrivate *screen_priv;
 	struct GSGammaInfo *info;
-	MateRRCrtc **crtcs;
+	NexarisRRCrtc **crtcs;
 	int i;
 
 	screen_priv = &fade->priv->screen_priv;
@@ -571,7 +571,7 @@ static gboolean xrandr_fade_set_alpha_gamma (GSFade *fade,
 	if (!screen_priv->info)
 		return FALSE;
 
-	crtcs = mate_rr_screen_list_crtcs (screen_priv->rrscreen);
+	crtcs = nexaris_rr_screen_list_crtcs (screen_priv->rrscreen);
 	i = 0;
 
 	while (*crtcs)
@@ -593,7 +593,7 @@ check_randr_extension (GSFade *fade)
 
 	screen_priv = &fade->priv->screen_priv;
 
-	screen_priv->rrscreen = mate_rr_screen_new (screen,
+	screen_priv->rrscreen = nexaris_rr_screen_new (screen,
 	                        NULL);
 	if (!screen_priv->rrscreen)
 	{
@@ -832,7 +832,7 @@ gs_fade_sync (GSFade        *fade,
 
 	while (! flag)
 	{
-		gtk_main_iteration ();
+		g_main_context_iteration (NULL, TRUE);
 	}
 }
 

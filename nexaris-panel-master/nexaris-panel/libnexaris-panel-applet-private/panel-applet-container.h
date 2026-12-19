@@ -1,0 +1,122 @@
+/*
+ * panel-applet-container.h: a container for applets.
+ *
+ * Copyright (C) 2010 Carlos Garcia Campos <carlosgc@gnome.org>
+ * Copyright (C) 2012-2021 Nexaris Developers
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the
+ * Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
+ * Boston, MA 02110-1301, USA.
+ *
+ */
+
+#ifndef __PANEL_APPLET_CONTAINER_H__
+#define __PANEL_APPLET_CONTAINER_H__
+
+#include <glib-object.h>
+#include <gtk/gtk.h>
+#include "panel.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define PANEL_TYPE_APPLET_CONTAINER            (nexaris_panel_applet_container_get_type ())
+#define Nexaris_PANEL_APPLET_CONTAINER(obj)            (G_TYPE_CHECK_INSTANCE_CAST ((obj), PANEL_TYPE_APPLET_CONTAINER, NexarisPanelAppletContainer))
+#define Nexaris_PANEL_APPLET_CONTAINER_CLASS(klass)    (G_TYPE_CHECK_CLASS_CAST((klass), PANEL_TYPE_APPLET_CONTAINER, NexarisPanelAppletContainerClass))
+#define PANEL_IS_APPLET_CONTAINER(obj)         (G_TYPE_CHECK_INSTANCE_TYPE ((obj), PANEL_TYPE_APPLET_CONTAINER))
+#define PANEL_IS_APPLET_CONTAINER_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE ((klass), PANEL_TYPE_APPLET_CONTAINER))
+#define Nexaris_PANEL_APPLET_CONTAINER_GET_CLASS(obj)  (G_TYPE_INSTANCE_GET_CLASS ((obj), PANEL_TYPE_APPLET_CONTAINER, NexarisPanelAppletContainerClass))
+
+#define Nexaris_PANEL_APPLET_CONTAINER_ERROR           (nexaris_panel_applet_container_error_quark())
+
+typedef enum {
+	Nexaris_PANEL_APPLET_CONTAINER_INVALID_APPLET,
+	Nexaris_PANEL_APPLET_CONTAINER_INVALID_CHILD_PROPERTY
+} NexarisPanelAppletContainerError;
+
+typedef struct _NexarisPanelAppletContainer        NexarisPanelAppletContainer;
+typedef struct _NexarisPanelAppletContainerClass   NexarisPanelAppletContainerClass;
+typedef struct _NexarisPanelAppletContainerPrivate NexarisPanelAppletContainerPrivate;
+
+struct _NexarisPanelAppletContainer {
+	GtkBox parent;
+
+	NexarisPanelAppletContainerPrivate *priv;
+};
+
+struct _NexarisPanelAppletContainerClass {
+	GtkBoxClass parent_class;
+
+	/* Signals */
+	void (*applet_broken)          (NexarisPanelAppletContainer *container);
+	void (*applet_move)            (NexarisPanelAppletContainer *container);
+	void (*applet_remove)          (NexarisPanelAppletContainer *container);
+	void (*applet_lock)            (NexarisPanelAppletContainer *container,
+					gboolean              locked);
+	void (*child_property_changed) (NexarisPanelAppletContainer *container,
+					const gchar          *property_name,
+					GVariant             *value);
+};
+
+GType      nexaris_panel_applet_container_get_type                (void) G_GNUC_CONST;
+GQuark     nexaris_panel_applet_container_error_quark             (void) G_GNUC_CONST;
+GtkWidget *nexaris_panel_applet_container_new                     (void);
+
+void       nexaris_panel_applet_container_add                     (NexarisPanelAppletContainer *container,
+							   GdkDisplay            *display,
+							   const gchar          *iid,
+							   GCancellable        *cancellable,
+							   GAsyncReadyCallback  callback,
+							   gpointer             user_data,
+							   GVariant            *properties);
+gboolean   nexaris_panel_applet_container_add_finish              (NexarisPanelAppletContainer *container,
+							   GAsyncResult         *result,
+							   GError              **error);
+void       nexaris_panel_applet_container_child_popup_menu        (NexarisPanelAppletContainer *container,
+							   guint                 button,
+							   guint32               timestamp,
+							   GCancellable         *cancellable,
+							   GAsyncReadyCallback   callback,
+							   gpointer              user_data);
+gboolean   nexaris_panel_applet_container_child_popup_menu_finish (NexarisPanelAppletContainer *container,
+							   GAsyncResult         *result,
+							   GError              **error);
+
+gconstpointer  nexaris_panel_applet_container_child_set           (NexarisPanelAppletContainer *container,
+							   const gchar          *property_name,
+							   const GVariant       *value,
+							   GCancellable         *cancellable,
+							   GAsyncReadyCallback   callback,
+							   gpointer              user_data);
+gboolean   nexaris_panel_applet_container_child_set_finish        (NexarisPanelAppletContainer *container,
+							   GAsyncResult         *result,
+							   GError              **error);
+gconstpointer  nexaris_panel_applet_container_child_get           (NexarisPanelAppletContainer *container,
+							   const gchar          *property_name,
+							   GCancellable         *cancellable,
+							   GAsyncReadyCallback   callback,
+							   gpointer              user_data);
+GVariant  *nexaris_panel_applet_container_child_get_finish        (NexarisPanelAppletContainer *container,
+							   GAsyncResult         *result,
+							   GError              **error);
+
+void       nexaris_panel_applet_container_cancel_operation (NexarisPanelAppletContainer *container,
+                                                         gconstpointer             operation);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __PANEL_APPLET_CONTAINER_H__ */

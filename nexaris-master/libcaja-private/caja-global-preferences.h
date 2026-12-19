@@ -221,8 +221,8 @@ extern GSettings *caja_compact_view_preferences;
 extern GSettings *caja_list_view_preferences;
 extern GSettings *caja_extension_preferences;
 
-extern GSettings *mate_background_preferences;
-extern GSettings *mate_lockdown_preferences;
+extern GSettings *nexaris_background_preferences;
+extern GSettings *nexaris_lockdown_preferences;
 
 G_END_DECLS
 

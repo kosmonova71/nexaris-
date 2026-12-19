@@ -9,7 +9,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2018-09-27 15:08+0000\n"
 "Last-Translator: Transifex Bot <>, 2026\n"
-"Language-Team: Friulian (https://app.transifex.com/mate/teams/13566/fur/)\n"
+"Language-Team: Friulian (https://app.transifex.com/nexaris/teams/13566/fur/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -37,9 +37,9 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:24
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
 msgstr ""
-"<year>2015-2021</year> <holder>Progjet pe documentazion di MATE</holder>"
+"<year>2015-2021</year> <holder>Progjet pe documentazion di Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:28
@@ -54,8 +54,8 @@ msgstr "<year>2003</year> <holder>Sun Microsystems</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:46 C/index.docbook:98
-msgid "MATE Documentation Project"
-msgstr "Progjet pe documentazion di MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Progjet pe documentazion di Nexaris"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -66,8 +66,8 @@ msgstr "Progjet pe documentazion di GNOME"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:55
-msgid "<firstname>MATE Documentation Project</firstname> <surname/>"
-msgstr "<firstname>Progjet pe documentazion di MATE</firstname> <surname/>"
+msgid "<firstname>Nexaris Documentation Project</firstname> <surname/>"
+msgstr "<firstname>Progjet pe documentazion di Nexaris</firstname> <surname/>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:59
@@ -96,8 +96,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:96
-msgid "MATE Documentation Team"
-msgstr "Scuadre pe documentazion di MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Scuadre pe documentazion di Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:92
@@ -168,13 +168,13 @@ msgstr "Coment"
 msgid ""
 "To report a bug or make a suggestion regarding the Keyboard Accessibility "
 "Monitor applet or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 "Par segnalâ un erôr o dâ un sugjeriment in merit ae applet dal monitor pal "
 "acès facilitât de tastiere o par chest manuâl, va daûr des direzions te "
-"<ulink url=\"help:mate-user-guide/feedback\" type=\"help\">Pagjine des "
-"opinions di MATE</ulink>."
+"<ulink url=\"help:nexaris-user-guide/feedback\" type=\"help\">Pagjine des "
+"opinions di Nexaris</ulink>."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:139
@@ -235,10 +235,10 @@ msgstr ""
 #: C/index.docbook:163
 msgid ""
 "For more on using keyboard accessibility features, see the <ulink "
-"url=\"help:mate-access-guide\">Desktop Accessibility Guide</ulink>."
+"url=\"help:nexaris-access-guide\">Desktop Accessibility Guide</ulink>."
 msgstr ""
 "Par altris info su la utilizazion des funzions di acès facilitât de "
-"tastiere, viôt la <ulink url=\"help:mate-access-guide\">Vuide di acès "
+"tastiere, viôt la <ulink url=\"help:nexaris-access-guide\">Vuide di acès "
 "facilitât dal scritori</ulink>."
 
 #. (itstool) path: sect2/title
@@ -569,12 +569,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Chest manuâl al fâs part di une racuelte di manuâi di MATE distribuîts sot "
+"Chest manuâl al fâs part di une racuelte di manuâi di Nexaris distribuîts sot "
 "de GFDL. Se tu desideris distribuî chest manuâl cence la sô racuelte, tu "
 "puedis fâlu zontant une copie de licence dal manuâl, come che al è descrit "
 "te sezion 6 de licence."
@@ -583,14 +583,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Tancj nons doprâts da lis aziendis par diferenziâ i propris prodots e "
 "servizis a son rivendicâts come marchis. Là che chei nons a vegnin fûr tes "
-"varis documentazions di MATE e i membris dal Progjet di Documentazion MATE "
+"varis documentazions di Nexaris e i membris dal Progjet di Documentazion Nexaris "
 "lu san, i nons a son par maiuscul o cu la iniziâl maiuscule."
 
 #. (itstool) path: listitem/para

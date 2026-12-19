@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2026 MATE Developers
+ * Copyright (C) 2026 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@
 G_BEGIN_DECLS
 
 /* Minimal client for the Wayfire JSON IPC socket (4-byte little-endian
- * length prefix + JSON payload, same framing used by mate-panel's
+ * length prefix + JSON payload, same framing used by nexaris-panel's
  * panel-force-quit.c and wncklet's xfw-lite shim).  Used to push
  * settings that Wayland compositors own — pointer/keyboard options,
  * keybindings — into the running compositor instead of X11.

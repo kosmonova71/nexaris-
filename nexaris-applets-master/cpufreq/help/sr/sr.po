@@ -9,8 +9,8 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2026-07-10 09:18+0000\n"
 "Last-Translator: \"Марко Костић (Marko Kostić)\" <marko.m.kostic@gmail.com>\n"
-"Language-Team: Serbian <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets-cpufreq/sr/>\n"
+"Language-Team: Serbian <https://translate.fedoraproject.org/projects/nexaris-"
+"desktop/applications/nexaris-applets-cpufreq/sr/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -43,7 +43,7 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:24
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
 msgstr ""
 "<year>2015-2021</year> <holder>Пројекат Мејтове документације</holder>"
 
@@ -60,7 +60,7 @@ msgstr "<year>2004</year> <holder>Гномова фондација</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:45 C/index.docbook:99
-msgid "MATE Documentation Project"
+msgid "Nexaris Documentation Project"
 msgstr "Пројекат Мејтове документације"
 
 #. (itstool) path: publisher/publishername
@@ -72,8 +72,8 @@ msgstr "Пројекат Гномове документације"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:54
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>Nexaris Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Desktop</orgname> </affiliation>"
 msgstr ""
 "<firstname>Тим Мејтове документације</firstname> <surname/> <affiliation> "
 "<orgname>Мејтова радна површ</orgname> </affiliation>"
@@ -102,7 +102,7 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:98
-msgid "MATE Documentation Team"
+msgid "Nexaris Documentation Team"
 msgstr "Тим Мејтове документације"
 
 #. (itstool) path: revhistory/revision
@@ -167,12 +167,12 @@ msgstr "Примедбе"
 msgid ""
 "To report a bug or make a suggestion regarding the CPU Frequency Scaling "
 "Monitor applet or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 "Да бисте пријавили грешку или дали предлог у вези праћења скалирања "
 "фреквенције процесора или овог упутства, пратите смернице на <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">Мејтовој страници за "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Мејтовој страници за "
 "примедбе</ulink>."
 
 #. (itstool) path: article/indexterm
@@ -462,7 +462,7 @@ msgstr "Фреквенција и бирач управљача"
 #. (itstool) path: warning/para
 #: C/index.docbook:275
 msgid ""
-"The Frequency Selector functionality may not be available on your MATE "
+"The Frequency Selector functionality may not be available on your Nexaris "
 "Desktop by default. Please consult your system administrator, vendor "
 "documentation, or the documentation that came with this software."
 msgstr ""
@@ -712,13 +712,13 @@ msgstr ""
 #: C/index.docbook:388
 msgid ""
 "This option allows you to choose how much information is shown in the "
-"frequency selector dropdown (see <xref linkend=\"mate-cpufreq-selector\"/>)."
+"frequency selector dropdown (see <xref linkend=\"nexaris-cpufreq-selector\"/>)."
 " You can select to display <guilabel>Frequencies</guilabel>, "
 "<guilabel>Governors</guilabel> or both <guilabel>Frequencies and "
 "Governors</guilabel>. <_:figure-1/>"
 msgstr ""
 "Ова опција вам омогућава да изаберете колико ће информација бити приказано у"
-" падајућем списку бирача фреквенције (видите <xref linkend=\"mate-cpufreq-"
+" падајућем списку бирача фреквенције (видите <xref linkend=\"nexaris-cpufreq-"
 "selector\"/>). Можете изабрати да прикажете "
 "„<guilabel>Фреквенције</guilabel>“, „<guilabel>Управљаче</guilabel>“ или оба"
 " „<guilabel>Фреквенције и управљаче</guilabel>“. <_:figure-1/>"
@@ -748,7 +748,7 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
@@ -762,8 +762,8 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""

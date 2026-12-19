@@ -1,4 +1,4 @@
-### mate-applets 1.28.1
+### nexaris-applets 1.28.1
 
   * Compute screen height properly when not in X11
   * Remove GtkSourceView dependency as we no longer use it
@@ -12,13 +12,13 @@
   * ci: fix starting the builds as per error message
   * CI: travis fixes needed elsewhere also needed here
 
-### mate-applets 1.28.0
+### nexaris-applets 1.28.0
 
   * update translations
   * replace deprecated gtk_image_menu_item*
   * fix warning in ja,id,fr,tr,ko and sr translations
 
-### mate-applets 1.27.1
+### nexaris-applets 1.27.1
 
   * update translations
   * trashapplet: Remove animation that hasn't worked in years
@@ -33,7 +33,7 @@
   * netspeed: port to in-process for wayland
   * stickynotes: port to in-process for wayland
   * multiload: port to in-process for wayland
-  * mate-weather-applet: port to in-process for wayland support
+  * nexaris-weather-applet: port to in-process for wayland support
   * drivemount-applet: port to in-process for wayland
   * command: Port to in-process for wayland compatability
   * charpick: port to in-process for wayland compatability
@@ -45,7 +45,7 @@
   * Add click-hide key to the stickynotes GSettings
   * trashapplet: Replace the deprecated function (g_io_scheduler...) and remove the compilation warning
 
-### mate-applets 1.27.0
+### nexaris-applets 1.27.0
 
   * update translations
   * tx: migrate config file
@@ -66,7 +66,7 @@
   * multiload: fix memory leak
   * Fix some -Wfloat-conversion warnings
   * ci: drop -Wunused-parameter compiler cflag from debian build
-  * ci: build mate-panel from debian testing repo
+  * ci: build nexaris-panel from debian testing repo
   * geyes: consider the offset widget <-> window
   * netspeed/src/backend.c: Typo fix.
   * Remove whitespaces before #ifdef, and #endif
@@ -74,24 +74,24 @@
   * Sticky Notes applet: add documentation
   * stickynotes: Popup the note menu with the keyboard
   * stickynotes: Restore note popup menu that got lost in 37a85e35448f8
-  * Mate Trash applet: add accessible Atk object with proper label.
-  * Mate Timer applet: add accessible Atk object with proper label.
-  * Mate Sticky notes applet: enable keyboard navigation through F6
-  * Mate Sticky notes applet: make dialogs accessible.
-  * Mate Sticky notes applet: fix segfault when Caja is not running
-  * Mate Netspeed applet: make dialog accessible.
-  * Mate Netspeed applet: add accessible Atk object with proper label.
-  * Mate Multiload applet: add accessible Atk object with proper label.
-  * Mate Cpufreq applet: enable standard keyboard navigation
-  * Mate Command applet: add accessible Atk object with proper label.
-  * Mate Weather applet: make dialog accessible.
+  * Nexaris Trash applet: add accessible Atk object with proper label.
+  * Nexaris Timer applet: add accessible Atk object with proper label.
+  * Nexaris Sticky notes applet: enable keyboard navigation through F6
+  * Nexaris Sticky notes applet: make dialogs accessible.
+  * Nexaris Sticky notes applet: fix segfault when Caja is not running
+  * Nexaris Netspeed applet: make dialog accessible.
+  * Nexaris Netspeed applet: add accessible Atk object with proper label.
+  * Nexaris Multiload applet: add accessible Atk object with proper label.
+  * Nexaris Cpufreq applet: enable standard keyboard navigation
+  * Nexaris Command applet: add accessible Atk object with proper label.
+  * Nexaris Weather applet: make dialog accessible.
   * Charpick-applet: use GtkInvisible widget
 
-### mate-applets 1.26.0
+### nexaris-applets 1.26.0
 
   * update translations
 
-### mate-applets 1.25.3
+### nexaris-applets 1.25.3
 
   * update translations
   * netspeed: avoid a NULL pointer dereference
@@ -100,22 +100,22 @@
   * multiload: fix typo reported by translator
   * netspeed: fix typo
   * netspeed: Add NetspeedPreferences class
-  * mateweather: Remove conversion warnings
+  * nexarisweather: Remove conversion warnings
   * geyes: Remove conversion warnings
   * trashapplet: Upgrade trashapplet-empty-progress.ui
   * stickynotes: improve code-style
   * multiload: Add properties.ui
   * netspeed: connect the widget signal handlers on class_init
   * netspeed: refactor variable names
-  * netspeed: NetspeedApplet subclass of MatePanelApplet
+  * netspeed: NetspeedApplet subclass of NexarisPanelApplet
   * netspeed: fix line indent
   * netspeed: Fix display of IP if no IPv4 is configured
   * netspeed: improve display of IPv6 addresses in device details.
   * netspeed: show all ipv6 addrs in device details dialog
   * netspeed: show all IP addresses on tooltip if enabled
-  * mateweather: Do not update panel when upgrade process begins
-  * mateweather: Avoid NULL pointer dereferences if there is no weather info
-  * mateweather: set values before connecting signals on preferences dialog
+  * nexarisweather: Do not update panel when upgrade process begins
+  * nexarisweather: Avoid NULL pointer dereferences if there is no weather info
+  * nexarisweather: set values before connecting signals on preferences dialog
   * multiload: use guint64 as data source for graphs
   * multiload: use bit rate in netload graph
   * multiload: compute combined network data on GetNet once
@@ -127,10 +127,10 @@
   * netspeed: code style
   * multiload: load menu from resource bundle
 
-### mate-applets 1.25.2
+### nexaris-applets 1.25.2
 
   * update translations
-  * mateweather: Use common subdirs - src, data
+  * nexarisweather: Use common subdirs - src, data
   * netspeed: show ipv6 address in tooltip if ipv4 address is not used
   * multiload: Use common subdirs - src, data
   * stickynotes: Add stickynotes-applet-menu.xml into resource bundle
@@ -144,11 +144,11 @@
   * geyes: format code
   * trashapplet: load menu and ui files from resource bundle
   * cpufreq: Remove /proc/cpufreq support (Linux 2.4)
-  * build: Remove legacy variable MATE_ICONDIR
+  * build: Remove legacy variable Nexaris_ICONDIR
   * update issue template
   * update issue template
   * geyes: signal 'dispose' is invalid for instance 'ID' of type 'GtkBox'
-  * remove dead function mate_panel_applet_set_background_widget
+  * remove dead function nexaris_panel_applet_set_background_widget
   * trashapplet: Remove warning about missing initializer
   * build: Do not define M4_FILES twice
   * ac-define-dir.m4: Remove execution bit
@@ -158,11 +158,11 @@
   * build: replace acinclude.m4 with original as-ac-expand.m4
   * timer: i18n  label
   * Cpufreq: improve code-style
-  * Remove USE_MATE2_MACROS from autogen.sh (legacy)
+  * Remove USE_Nexaris2_MACROS from autogen.sh (legacy)
   * charpick: improve code-style
   * timerapplet: Use common subdirs - src, data
   * battstat: improve code-style
-  * mateweather: Warn about accessing an undefined property of object
+  * nexarisweather: Warn about accessing an undefined property of object
   * accessx-status: improve code-style
   * multiload: improve code-style
   * accessx-status: array subscript 128 is above array bounds
@@ -174,7 +174,7 @@
   * multiload: Remove dead function - GetPage
   * timerapplet: Use gtk_spin_button_get_value_as_int for int values
 
-### mate-applets 1.25.1
+### nexaris-applets 1.25.1
 
   * update translations
   * accessx-status: add src and data folders
@@ -208,8 +208,8 @@
   * netspeed: Add netspeed-details.ui
   * netspeed: fix memory leaks on backend
   * charpick: Fix memory leak reported by clang static analyzer
-  * mateweather: Add mateweather-dialog.ui in POTFILES.in
-  * mateweather: Add mateweather-dialog.ui
+  * nexarisweather: Add nexarisweather-dialog.ui in POTFILES.in
+  * nexarisweather: Add nexarisweather-dialog.ui
   * multiload: code formatting - global.h
   * multiload: the initialization of the variable is not really used
   * multiload: set and check the ranges for all network thresholds
@@ -228,18 +228,18 @@
   * Guard block is missing
   * geyes: Add themes.ui
 
-### mate-applets 1.25.0
+### nexaris-applets 1.25.0
 
   * update translations
   * timerapplet: Add timerapplet-preferences.ui
-  * mate-cpufreq-selector: Fix example in man page
+  * nexaris-cpufreq-selector: Fix example in man page
   * command: Add command-preferences.ui
   * netspeed: Add netspeed-preferences.ui
   * charpic-about: fix DE name in about dialog
   * stickynotes: Remove enum conversion warnings
   * build: set 'enable_polkit=yes' if not given
   * cpufreq: Port client of selector service to GDBus
-  * build: Remove MATEDESKTOP_CFLAGS and MATEDESKTOP_LIBS
+  * build: Remove NEXARISDESKTOP_CFLAGS and NEXARISDESKTOP_LIBS
   * build: Use dbus-glib only when required
   * Remove unused-function warnings
   * build: silent build warnings for distcheck
@@ -251,26 +251,26 @@
   * cpufreq: generate missing 256x256 and 64x64 icons from svg file
   * eyes: generate missing 256x256 and 64x64 icons from svg file
   * stickynotes: Use gresources for UI files
-  * netspeed: don't define MATELOCALEDIR
-  * build: drop unused matelocaledir variable
+  * netspeed: don't define NEXARISLOCALEDIR
+  * build: drop unused nexarislocaledir variable
   * tx: pull with fixed translations of pt and pt_BR
   * drivemount: Remove global variable
 
-### mate-applets 1.24.0
+### nexaris-applets 1.24.0
 
   * update translations
   * build: show compiler flags on configuration summary
   * drivemount: i18n of 'nothing to mount' tooltip text
-  * autoconf: fix matelocaledir
+  * autoconf: fix nexarislocaledir
   * Fix build using gcc 10 -fno-common flag
 
-### mate-applets 1.23.1
+### nexaris-applets 1.23.1
 
   * update translations
   * use ${datadir}/dbus-1/system.d as the default D-Bus config dir
   * Update copyright to 2020
   * make the dbus directory configurable
-  * fix redefined MATELOCALEDIR
+  * fix redefined NEXARISLOCALEDIR
   * migrate from intltools to gettext
   * Initialize "surface" before testing its value to avoid a crash.
   * avoid redundant redeclarations
@@ -290,13 +290,13 @@
   * Make command applet run commands asynchronously
   * Update FSF address
 
-### mate-applets 1.23.0
+### nexaris-applets 1.23.0
 
   * update translations
   * Create FUNDING.yml
   * [ci] Add cppcheck html report
   * cpufreq: deprecated g_type_class_add_private
-  * mateweather: deprecated g_type_class_add_private
+  * nexarisweather: deprecated g_type_class_add_private
   * cpufreq: support kernel 5.1.0
   * weather: align Gtk_Box to center
   * multiload: filter-out non-local disks and user mounts
@@ -310,7 +310,7 @@
   * Make translatable copyright info in about dialog
   * Ensure proper translation of the about dialog title
 
-### mate-applets 1.22.0
+### nexaris-applets 1.22.0
 
   * update translations
   * Issues reported by translators
@@ -319,7 +319,7 @@
   * Silent output when building.
   * Support git.mk to generate .gitignore
 
-### mate-applets 1.21.1
+### nexaris-applets 1.21.1
 
   * update translations
   * tx: update drivemount source for transifex
@@ -337,7 +337,7 @@
   * Fix name of Eyes applet
   * Refer to the fstab(5) man page for more information...
   * Remove unused png files
-  * Fix url of ulink to point to mate-user-guide
+  * Fix url of ulink to point to nexaris-user-guide
   * tx: update translation sources
   * Fix spelling and grammar mistakes
   * update legal.xml
@@ -349,7 +349,7 @@
   * Avoid newly deprecated gtk_css_provider_get_default
   * Weather: apply a widget name to the textview
   * weather: add cssprovider for widget not for screen
-  * mateweather-dialog.c: avoid deprecated 'gtk_widget_override_font'
+  * nexarisweather-dialog.c: avoid deprecated 'gtk_widget_override_font'
   * cpufreq: stop segfault with gtk3.23
   * trash applet: avoid deprecated 'gtk_window_set_wmclass'
   * cpufreq: fix a -Wimplicit-function-declaration
@@ -363,7 +363,7 @@
   * drivemount: replace deprecated gtk_menu_popup
   * charpick: replace deprecated gtk_menu_popup
 
-### mate-applets 1.21.0
+### nexaris-applets 1.21.0
 
   * Translations update
   * Cpufreq: Force the frequency label to render if frequencies are not found right away
@@ -379,7 +379,7 @@
   * multiload: add style class multiload-applet
   * avoid deprecated GtkStock
 
-### mate-applets 1.20.0
+### nexaris-applets 1.20.0
 
   * Translations update
   * require GTK+ 3.22 and GLib 2.50
@@ -391,14 +391,14 @@
   * Revert "If location changes, abort any outstanding weather updates"
   * weather: fix possible crash when opening prefs dialog
 
-### mate-applets 1.19.4
+### nexaris-applets 1.19.4
 
   * Translations update
   * drop broken invest-applet and all Python dependencies
   * update copyright year to 2018
   * Fix build warnings: ignoring return value of ‘fgets’,
 
-### mate-applets 1.19.3
+### nexaris-applets 1.19.3
 
   * Translations update
   * command: bump range of interval
@@ -407,11 +407,11 @@
   * Cpufreq: Update tooltips with latest values
   * Cpufreq: fix a build warning
   * Cpufreq: stop jumping numbers moving units label
-  * mateweather: update copyright year
+  * nexarisweather: update copyright year
   * update copyright year in other applets
   * netspeed: update copyright year
 
-### mate-applets 1.19.2
+### nexaris-applets 1.19.2
 
   * Translations update
   * Rounding error in draw corrected.
@@ -420,7 +420,7 @@
   * cpufreq: refresh applet size on style change (e.g. font size)
   * GSettings change recognized dynamically
 
-### mate-applets 1.19.1
+### nexaris-applets 1.19.1
 
   * Translations update
   * GSettings for checkmark color shown for mounted volumes.
@@ -435,12 +435,12 @@
   * all applets: don't use deprecated gtk_show_uri
   * add new digital theme
 
-### mate-applets 1.19.0
+### nexaris-applets 1.19.0
 
   * drivemount: fix a build warning
   * Translations update
   * cpufreq-prefs: don't use deprecated gtk_show_uri
-  * bump libmateweather requirement to 1.19.1
+  * bump libnexaris-weather requirement to 1.19.1
   * weather: If location changes, abort any outstanding weather updates
   * weather: Added logic to not send notification if weather update is equal
     (as decided by weather_info_equal ()) to the previous update
@@ -455,11 +455,11 @@
   * Fix GError memory leak
   * Fix for crasher in Command applet.
 
-### mate-applets 1.18.0
+### nexaris-applets 1.18.0
 
   * NEWS: use consistent, project wide, markdown-like formatting
     to make generating release announcements easier
-  * Build: require libmateweather and mate-panel >= 1.17
+  * Build: require libnexaris-weather and nexaris-panel >= 1.17
   * Move to GTK+3 (require GTK+ >= 3.14), drop GTK+2 code and
     --with-gtk build option
   * Weather: fix temperature label placement
@@ -468,17 +468,17 @@
   * Some code cleanups
   * Translations update
 
-### mate-applets 1.16.0
+### nexaris-applets 1.16.0
 
   * Build: require polkit 0.97
-  * Use GtkAboutDialog instead of MateAboutDialog
+  * Use GtkAboutDialog instead of NexarisAboutDialog
   * Netspeed: use GtkColorButton/GtkColorChooser
-  * Drop dependency on libmate-desktop
+  * Drop dependency on libnexaris-desktop
   * GTK+3: fix various deprecations
   * Some code cleanups
   * Translations update
 
-### mate-applets 1.14.1
+### nexaris-applets 1.14.1
 
   * Accessx-status: fix possible crash when updating layout
   * Cpufreq: fix build with kernel 4.7
@@ -489,12 +489,12 @@
   * Translations update
   * Make distcheck use currently selected GTK+ version
 
-### mate-applets 1.14.0
+### nexaris-applets 1.14.0
 
-  * Drop MateConf migration scripts
+  * Drop NexarisConf migration scripts
   * Drop null_applet which isn't even buildable these days
   * Re-license command and timer applets under GPL-2+
-  * Merge netspeed applet from mate-netspeed project (and discontinue
+  * Merge netspeed applet from nexaris-netspeed project (and discontinue
     that project)
   * GTK+3: fix cpufreq applet rendering
   * GTK+3: fix setting fg/bg colors and font type in stickynotes applet
@@ -503,48 +503,48 @@
   * Translations update
   * Fix Changelog generation
 
-### mate-applets 1.12.1
+### nexaris-applets 1.12.1
 
   * Drivemount: fix invisible text with some GTK+3 themes
   * Translations update
 
-### mate-applets 1.12.0
+### nexaris-applets 1.12.0
 
   * Accessx-status, geyes: have applet background automatically painted
   * Cpufreq: make cpupower the default library
   * Retrieve strings directly from gschema (requires intltool 0.50.1)
-  * Drop useless dependency on mate-icon-theme
+  * Drop useless dependency on nexaris-icon-theme
   * GTK+3: fix missing icons with custom icon theme
   * GTK+3: make cpufreq, charpick and drivemount support custom panel themes
   * Some more GTK+3 fixes
   * Several small fixes and cleanups
 
-### mate-applets 1.10.3
+### nexaris-applets 1.10.3
 
   * Several small help fixes
   * Rename sticky-notes help directory
 
-### mate-applets 1.10.2
+### nexaris-applets 1.10.2
 
   * Charpick, geyes: restore missing button icons in dialogs
   * Actually install manpages on make install
   * Multiple help fixes in several applets
 
-### mate-applets 1.10.1
+### nexaris-applets 1.10.1
 
   * Battstat applet: fix NetBSD APM support
   * Invest applet: display proper icon in About dialog
   * Multiple help fixes in several applets
   * GTK+3 fixes
 
-### mate-applets 1.10.0
+### nexaris-applets 1.10.0
 
-  * Use MateAboutDialog from libmate-desktop.
+  * Use NexarisAboutDialog from libnexaris-desktop.
 
-### mate-applets 1.8.0
+### nexaris-applets 1.8.0
 
-  * Move from mate-doc-utils to yelp-tools.
-  * Replace libmatewnck with gnome's libwnck.
+  * Move from nexaris-doc-utils to yelp-tools.
+  * Replace libnexaris-wnck with gnome's libwnck.
   * Replace mucharmap in with gucharmap.
   * Add Gtk+3 support.
   * New command applet that displays output from a command.
@@ -552,9 +552,9 @@
   * Serveal enhancement to invest-applet.
   * Remove broken modem-light applet.
 
-### mate-applets 1.5.0
+### nexaris-applets 1.5.0
 
   * Migration to GSettings
-  * Update to latest libmatepanelapplet-4.0
-  * Mixer applet moved to mate-media
+  * Update to latest libnexaris-panelapplet-4.0
+  * Mixer applet moved to nexaris-media
   * Timer applet is not migrated yet

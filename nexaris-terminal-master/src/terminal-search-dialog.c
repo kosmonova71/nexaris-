@@ -1,7 +1,7 @@
 /*
  * Copyright © 2005 Paolo Maggi
  * Copyright © 2010 Red Hat (Red Hat author: Behdad Esfahbod)
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -27,8 +27,13 @@
 #include "terminal-intl.h"
 #include "terminal-util.h"
 
+#include <gdk/gdkkeysyms.h>
+
 #define PCRE2_CODE_UNIT_WIDTH 0
 #include <pcre2.h>
+
+#define HISTORY_MIN_ITEM_LEN 3
+#define HISTORY_LENGTH 10
 
 static GQuark
 get_quark (void)
@@ -57,6 +62,13 @@ typedef struct _TerminalSearchDialogPrivate
 	GtkWidget *wrap_around_checkbutton;
 	GtkWidget *find_button;
 
+	/* Search history, most recent first */
+	GList *history;
+	GtkWidget *completion_popover;
+	GtkWidget *completion_list;
+	gboolean completion_selecting;
+	gboolean completion_visible;
+
 	/* Cached regex */
 	VteRegex *regex;
 	guint32 regex_compile_flags;
@@ -69,12 +81,23 @@ typedef struct
 } SearchDialogResponse;
 
 static void update_sensitivity (TerminalSearchDialogPrivate *priv);
+static void update_completion (TerminalSearchDialogPrivate *priv);
 static void cancel_button_clicked_cb (GtkButton *button,
                                       TerminalSearchDialogPrivate *priv);
 static gboolean close_request_cb (GtkWindow *window,
                                   gpointer   user_data);
 static void find_button_clicked_cb (GtkButton *button,
                                     TerminalSearchDialogPrivate *priv);
+static void completion_row_activate_cb (GtkListBox                *box,
+                                        GtkListBoxRow             *row,
+                                        TerminalSearchDialogPrivate *priv);
+static void completion_popover_closed_cb (GtkPopover *popover,
+                                          gpointer    user_data);
+static gboolean completion_key_pressed_cb (GtkEventControllerKey *controller,
+                                           guint                   keyval,
+                                           guint                   keycode,
+                                           GdkModifierType         state,
+                                           gpointer                user_data);
 static void terminal_search_dialog_private_destroy (TerminalSearchDialogPrivate *priv);
 
 static void
@@ -82,6 +105,7 @@ search_entry_changed_cb (GtkEditable *editable G_GNUC_UNUSED,
                          TerminalSearchDialogPrivate *priv)
 {
 	update_sensitivity (priv);
+	update_completion (priv);
 }
 
 static void
@@ -127,6 +151,31 @@ terminal_search_dialog_new (GtkWindow   *parent)
 	gtk_widget_set_size_request (entry, 300, -1);
 	gtk_grid_attach (GTK_GRID (grid), entry, 1, 0, 1, 1);
 	priv->search_text_entry = entry;
+
+	priv->completion_list = gtk_list_box_new ();
+	gtk_list_box_set_selection_mode (GTK_LIST_BOX (priv->completion_list),
+	                                 GTK_SELECTION_SINGLE);
+	g_signal_connect (priv->completion_list, "row-activated",
+	                  G_CALLBACK (completion_row_activate_cb), priv);
+
+	priv->completion_popover = gtk_popover_new ();
+	gtk_widget_set_parent (priv->completion_popover, entry);
+	gtk_popover_set_position (GTK_POPOVER (priv->completion_popover),
+	                          GTK_POS_BOTTOM);
+	gtk_popover_set_has_arrow (GTK_POPOVER (priv->completion_popover), FALSE);
+	gtk_popover_set_child (GTK_POPOVER (priv->completion_popover),
+	                       priv->completion_list);
+	g_signal_connect (priv->completion_popover, "closed",
+	                  G_CALLBACK (completion_popover_closed_cb), priv);
+
+	{
+		GtkEventController *key_controller;
+
+		key_controller = gtk_event_controller_key_new ();
+		g_signal_connect (key_controller, "key-pressed",
+		                  G_CALLBACK (completion_key_pressed_cb), priv);
+		gtk_widget_add_controller (entry, key_controller);
+	}
 
 	priv->match_case_checkbutton = gtk_check_button_new_with_label (_("Match case"));
 	gtk_grid_attach (GTK_GRID (grid), priv->match_case_checkbutton, 0, 1, 2, 1);
@@ -224,7 +273,198 @@ terminal_search_dialog_private_destroy (TerminalSearchDialogPrivate *priv)
 	if (priv->regex)
 		vte_regex_unref (priv->regex);
 
+	g_list_free_full (priv->history, g_free);
+
 	g_free (priv);
+}
+
+/* GTK4 removed GtkEntryCompletion; the find dialog's search history is
+ * shown in a GtkPopover list anchored to the entry instead.  Semantics
+ * match the old completion: prefix match, offered once HISTORY_MIN_ITEM_LEN
+ * characters are typed, most recent HISTORY_LENGTH entries kept. */
+
+static void
+completion_row_activate_cb (GtkListBox       *box G_GNUC_UNUSED,
+                            GtkListBoxRow    *row,
+                            TerminalSearchDialogPrivate *priv)
+{
+	const char *text;
+
+	text = g_object_get_data (G_OBJECT (row), "completion-text");
+	if (text == NULL)
+		return;
+
+	priv->completion_selecting = TRUE;
+	gtk_editable_set_text (GTK_EDITABLE (priv->search_text_entry), text);
+	priv->completion_selecting = FALSE;
+
+	gtk_popover_popdown (GTK_POPOVER (priv->completion_popover));
+}
+
+static int
+completion_selected_index (TerminalSearchDialogPrivate *priv)
+{
+	GtkListBoxRow *row;
+
+	row = gtk_list_box_get_selected_row (GTK_LIST_BOX (priv->completion_list));
+	return row != NULL ? gtk_list_box_row_get_index (row) : -1;
+}
+
+static void
+completion_popover_closed_cb (GtkPopover *popover G_GNUC_UNUSED,
+                              gpointer    user_data)
+{
+	TerminalSearchDialogPrivate *priv = user_data;
+
+	priv->completion_visible = FALSE;
+}
+
+static gboolean
+completion_key_pressed_cb (GtkEventControllerKey *controller G_GNUC_UNUSED,
+                           guint                   keyval,
+                           guint                   keycode G_GNUC_UNUSED,
+                           GdkModifierType         state G_GNUC_UNUSED,
+                           gpointer                user_data)
+{
+	TerminalSearchDialogPrivate *priv = user_data;
+	GtkListBox *list;
+	GtkListBoxRow *row;
+	int index, count;
+
+	if (priv->completion_popover == NULL || !priv->completion_visible)
+		return FALSE;
+
+	list = GTK_LIST_BOX (priv->completion_list);
+
+	switch (keyval)
+	{
+	case GDK_KEY_Down:
+	case GDK_KEY_Up:
+		index = completion_selected_index (priv);
+		if (keyval == GDK_KEY_Down)
+			index = index < 0 ? 0 : index + 1;
+		else
+			index = index <= 0 ? 0 : index - 1;
+
+		for (count = 0; gtk_list_box_get_row_at_index (list, count) != NULL; count++)
+			;
+		if (index >= count)
+			index = count - 1;
+		if (index < 0)
+			return TRUE;
+
+		gtk_list_box_unselect_all (list);
+		row = gtk_list_box_get_row_at_index (list, index);
+		gtk_list_box_select_row (list, row);
+		return TRUE;
+	case GDK_KEY_Return:
+	case GDK_KEY_KP_Enter:
+		row = gtk_list_box_get_selected_row (list);
+		if (row != NULL)
+		{
+			completion_row_activate_cb (list, row, priv);
+			return TRUE;
+		}
+		return FALSE;
+	case GDK_KEY_Escape:
+		gtk_popover_popdown (GTK_POPOVER (priv->completion_popover));
+		return TRUE;
+	default:
+		return FALSE;
+	}
+}
+
+static void
+update_completion (TerminalSearchDialogPrivate *priv)
+{
+	const char *text;
+	g_autofree char *prefix = NULL;
+	GtkWidget *child;
+	GList *l;
+	guint n = 0;
+
+	if (priv->completion_selecting || priv->completion_popover == NULL)
+		return;
+
+	text = gtk_editable_get_text (GTK_EDITABLE (priv->search_text_entry));
+
+	while ((child = gtk_widget_get_first_child (priv->completion_list)) != NULL)
+		gtk_widget_unparent (child);
+
+	if (priv->history == NULL ||
+	    g_utf8_strlen (text, -1) < HISTORY_MIN_ITEM_LEN)
+	{
+		gtk_popover_popdown (GTK_POPOVER (priv->completion_popover));
+		return;
+	}
+
+	prefix = g_utf8_strdown (text, -1);
+
+	for (l = priv->history; l != NULL; l = l->next)
+	{
+		const char *item = l->data;
+		g_autofree char *item_down = g_utf8_strdown (item, -1);
+		GtkWidget *row, *label;
+
+		if (!g_str_has_prefix (item_down, prefix))
+			continue;
+
+		row = gtk_list_box_row_new ();
+		label = gtk_label_new (item);
+		gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+		gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
+		gtk_label_set_single_line_mode (GTK_LABEL (label), TRUE);
+		gtk_widget_set_margin_start (label, 6);
+		gtk_widget_set_margin_end (label, 6);
+		gtk_widget_set_margin_top (label, 3);
+		gtk_widget_set_margin_bottom (label, 3);
+		gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), label);
+		g_object_set_data_full (G_OBJECT (row), "completion-text",
+		                        g_strdup (item), g_free);
+		gtk_list_box_append (GTK_LIST_BOX (priv->completion_list), row);
+
+		if (++n >= HISTORY_LENGTH)
+			break;
+	}
+
+	if (n == 0)
+		gtk_popover_popdown (GTK_POPOVER (priv->completion_popover));
+	else if (!priv->completion_visible)
+	{
+		priv->completion_visible = TRUE;
+		gtk_popover_popup (GTK_POPOVER (priv->completion_popover));
+	}
+}
+
+static void
+history_entry_insert (GList       **history,
+                      const char   *text)
+{
+	GList *l;
+
+	if (g_utf8_strlen (text, -1) <= HISTORY_MIN_ITEM_LEN)
+		return;
+
+	/* remove the text from the history if it was already present */
+	for (l = *history; l != NULL; l = l->next)
+	{
+		if (strcmp (l->data, text) == 0)
+		{
+			*history = g_list_delete_link (*history, l);
+			g_free (l->data);
+			break;
+		}
+	}
+
+	while (g_list_length (*history) >= HISTORY_LENGTH)
+	{
+		GList *last = g_list_last (*history);
+
+		*history = g_list_delete_link (*history, last);
+		g_free (last->data);
+	}
+
+	*history = g_list_prepend (*history, g_strdup (text));
 }
 
 static void
@@ -259,14 +499,18 @@ static void
 cancel_button_clicked_cb (GtkButton *button G_GNUC_UNUSED,
                           TerminalSearchDialogPrivate *priv)
 {
+	gtk_popover_popdown (GTK_POPOVER (priv->completion_popover));
 	gtk_widget_set_visible (GTK_WIDGET (priv->dialog), FALSE);
 }
 
 static gboolean
 close_request_cb (GtkWindow *window G_GNUC_UNUSED,
-                  gpointer   user_data G_GNUC_UNUSED)
+                  gpointer   user_data)
 {
 	/* The search dialog is reused; hide instead of destroying. */
+	TerminalSearchDialogPrivate *priv = TERMINAL_SEARCH_DIALOG_GET_PRIVATE (user_data);
+
+	gtk_popover_popdown (GTK_POPOVER (priv->completion_popover));
 	gtk_widget_set_visible (GTK_WIDGET (user_data), FALSE);
 	return TRUE;
 }
@@ -282,6 +526,8 @@ find_button_clicked_cb (GtkButton *button G_GNUC_UNUSED,
 	if (*str == '\0')
 		return;
 
+	history_entry_insert (&priv->history, str);
+
 	response = g_object_get_qdata (G_OBJECT (priv->dialog),
 	                               g_quark_from_static_string ("GT:response"));
 	if (response && response->callback)
@@ -289,6 +535,7 @@ find_button_clicked_cb (GtkButton *button G_GNUC_UNUSED,
 		                    GTK_RESPONSE_ACCEPT,
 		                    response->user_data);
 
+	gtk_popover_popdown (GTK_POPOVER (priv->completion_popover));
 	gtk_widget_set_visible (GTK_WIDGET (priv->dialog), FALSE);
 }
 

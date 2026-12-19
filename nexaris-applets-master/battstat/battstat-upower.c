@@ -321,7 +321,7 @@ error_dialog (const char *fmt , ...)
                             G_CALLBACK (gtk_widget_destroy),
                             G_OBJECT (dialog));
 
-  gtk_widget_show_all (dialog);
+  gtk_widget_set_visible (dialog, TRUE);
 }
 
 #endif /* HAVE_UPOWER */

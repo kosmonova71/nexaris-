@@ -1,0 +1,20 @@
+[Applet Factory]
+Id=ClockAppletFactory
+InProcess=@IN_PROCESS@
+Location=@LOCATION@
+Name=Clock Applet Factory
+Description=Factory for clock applet
+
+[ClockApplet]
+Name=Clock
+Description=Get the current time and date
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=nexaris-panel-clock
+NexarisComponentId=OAFIID:Nexaris_ClockApplet;
+Platforms=X11;Wayland;
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-panel
+X-Nexaris-Bugzilla-Component=clock
+X-Nexaris-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-OtherBinaries=clock-applet
+

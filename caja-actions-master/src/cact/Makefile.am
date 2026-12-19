@@ -36,7 +36,7 @@ egg_platform_defines = -DEGG_SM_CLIENT_BACKEND_XSMP
 AM_CPPFLAGS += \
 	-I $(top_srcdir)				\
 	-I $(top_srcdir)/src				\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"		\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"		\
 	-DG_LOG_DOMAIN=\"${NA_LOGDOMAIN_CACT}\"		\
 	-DPKGUIDIR=\"$(ui_datadir)\"			\
 	$(egg_platform_defines)				\

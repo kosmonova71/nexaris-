@@ -59,19 +59,19 @@ static const GtkToggleActionEntry stickynotes_applet_menu_toggle_actions[] =
 
 /* Sticky Notes applet factory */
 static gboolean
-stickynotes_applet_factory (MatePanelApplet *mate_panel_applet,
+stickynotes_applet_factory (NexarisPanelApplet *nexaris_panel_applet,
                             const gchar     *iid,
                             gpointer         data)
 {
     if (!strcmp (iid, "StickyNotesApplet")) {
         if (!stickynotes)
-            stickynotes_applet_init (mate_panel_applet);
+            stickynotes_applet_init (nexaris_panel_applet);
 
-        mate_panel_applet_set_flags (mate_panel_applet, MATE_PANEL_APPLET_EXPAND_MINOR);
+        nexaris_panel_applet_set_flags (nexaris_panel_applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
         /* Add applet to linked list of all applets */
         stickynotes->applets = g_list_append (stickynotes->applets,
-                                              stickynotes_applet_new (mate_panel_applet));
+                                              stickynotes_applet_new (nexaris_panel_applet));
 
         stickynotes_applet_update_menus ();
         stickynotes_applet_update_tooltips ();
@@ -161,7 +161,7 @@ stickynotes_destroy (GtkWidget *widget,
 
 /* Create and initalize global sticky notes instance */
 void
-stickynotes_applet_init (MatePanelApplet *mate_panel_applet)
+stickynotes_applet_init (NexarisPanelApplet *nexaris_panel_applet)
 {
     cairo_t *cr;
     gint size, scale;
@@ -174,17 +174,17 @@ stickynotes_applet_init (MatePanelApplet *mate_panel_applet)
     stickynotes->applets = NULL;
     stickynotes->last_timeout_data = 0;
 
-    size = mate_panel_applet_get_size (mate_panel_applet);
-    scale = gtk_widget_get_scale_factor (GTK_WIDGET (mate_panel_applet));
+    size = nexaris_panel_applet_get_size (nexaris_panel_applet);
+    scale = gtk_widget_get_scale_factor (GTK_WIDGET (nexaris_panel_applet));
 
 #ifndef ENABLE_IN_PROCESS
     g_set_application_name (_("Sticky Notes"));
-    gtk_window_set_default_icon_name ("mate-sticky-notes-applet");
+    gtk_window_set_default_icon_name ("nexaris-sticky-notes-applet");
 #endif
 
     stickynotes->icon_normal =
         gtk_icon_theme_load_surface (gtk_icon_theme_get_default (),
-                                     "mate-sticky-notes-applet",
+                                     "nexaris-sticky-notes-applet",
                                      size, scale, NULL, 0, NULL);
 
     stickynotes->icon_prelight =
@@ -214,7 +214,7 @@ stickynotes_applet_init (MatePanelApplet *mate_panel_applet)
      * In wayland we do not have access to global screen dimensions
      */
 
-    screen = gtk_widget_get_screen (GTK_WIDGET (mate_panel_applet));
+    screen = gtk_widget_get_screen (GTK_WIDGET (nexaris_panel_applet));
 #ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (gdk_screen_get_display (screen)))
         screen_height = HeightOfScreen (gdk_x11_screen_get_xscreen (screen)) / scale;
@@ -288,7 +288,7 @@ stickynotes_applet_init_prefs (void)
 
     g_signal_connect (stickynotes->w_prefs, "response",
                       G_CALLBACK (preferences_response_cb), NULL);
-    mateapplets_compat_connect_delete_event (stickynotes->w_prefs,
+    nexarisapplets_compat_connect_delete_event (stickynotes->w_prefs,
                       G_CALLBACK (preferences_delete_cb), NULL);
     g_signal_connect_swapped (stickynotes->w_prefs_width, "value-changed",
                               G_CALLBACK (preferences_save_cb), NULL);
@@ -379,7 +379,7 @@ stickynotes_applet_init_prefs (void)
 
 /* Create a Sticky Notes applet */
 StickyNotesApplet *
-stickynotes_applet_new (MatePanelApplet *mate_panel_applet)
+stickynotes_applet_new (NexarisPanelApplet *nexaris_panel_applet)
 {
     AtkObject *atk_obj;
 
@@ -387,7 +387,7 @@ stickynotes_applet_new (MatePanelApplet *mate_panel_applet)
     StickyNotesApplet *applet = g_new (StickyNotesApplet, 1);
 
     /* Initialize Sticky Notes Applet */
-    applet->w_applet = GTK_WIDGET (mate_panel_applet);
+    applet->w_applet = GTK_WIDGET (nexaris_panel_applet);
     applet->w_image = gtk_image_new ();
     applet->destroy_all_dialog = NULL;
     applet->prelighted = FALSE;
@@ -395,14 +395,14 @@ stickynotes_applet_new (MatePanelApplet *mate_panel_applet)
     applet->menu_tip = NULL;
 
     /* Expand the applet for Fitts' law complience. */
-    mate_panel_applet_set_flags (mate_panel_applet,
-                                 MATE_PANEL_APPLET_EXPAND_MINOR);
+    nexaris_panel_applet_set_flags (nexaris_panel_applet,
+                                 Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
     /* Add the applet icon */
-    gtk_container_add (GTK_CONTAINER (mate_panel_applet),
+    gtk_container_add (GTK_CONTAINER (nexaris_panel_applet),
                                       applet->w_image);
-    applet->panel_size = mate_panel_applet_get_size (mate_panel_applet);
-    applet->panel_orient = mate_panel_applet_get_orient (mate_panel_applet);
+    applet->panel_size = nexaris_panel_applet_get_size (nexaris_panel_applet);
+    applet->panel_orient = nexaris_panel_applet_get_orient (nexaris_panel_applet);
     stickynotes_applet_update_icon (applet);
 
     /* Add the popup menu */
@@ -417,11 +417,11 @@ stickynotes_applet_new (MatePanelApplet *mate_panel_applet)
                                          stickynotes_applet_menu_toggle_actions,
                                          G_N_ELEMENTS (stickynotes_applet_menu_toggle_actions),
                                          applet);
-    mateapplets_panel_setup_menu_from_resource (mate_panel_applet,
+    nexarisapplets_panel_setup_menu_from_resource (nexaris_panel_applet,
                                                 GRESOURCE "menu.xml",
                                                 applet->action_group);
 
-    if (mate_panel_applet_get_locked_down (mate_panel_applet)) {
+    if (nexaris_panel_applet_get_locked_down (nexaris_panel_applet)) {
         GtkAction *action;
 
         action = gtk_action_group_get_action (applet->action_group,
@@ -455,7 +455,7 @@ stickynotes_applet_new (MatePanelApplet *mate_panel_applet)
     atk_object_set_name (atk_obj, _("Sticky Notes"));
 
     /* Show the applet */
-    gtk_widget_show_all (applet->w_applet);
+    gtk_widget_set_visible (applet->w_applet, TRUE);
 
     return applet;
 }

@@ -3,7 +3,7 @@
  * Copyright (C) 2003 Novell, Inc.
  * Copyright (C) 2003-2004 Red Hat, Inc.
  * Copyright (C) 2005 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -87,7 +87,7 @@ launch_prefs_on_window (GtkWindow *window)
 {
         char *argv [2];
 
-        argv [0] = g_build_filename (BINDIR, "mate-file-share-properties", NULL);
+        argv [0] = g_build_filename (BINDIR, "nexaris-file-share-properties", NULL);
         argv [1] = NULL;
 
         launch_process (argv, window);
@@ -270,7 +270,7 @@ void
 caja_module_initialize (GTypeModule *module)
 {
         caja_user_share_register_type (module);
-        bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+        bindtextdomain (GETTEXT_PACKAGE, NexarisLOCALEDIR);
         bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 }
 

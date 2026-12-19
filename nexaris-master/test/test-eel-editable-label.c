@@ -50,7 +50,7 @@ main (int argc, char* argv[])
 
 	gtk_window_set_default_size (GTK_WINDOW (window), 300, 300);
 
-	gtk_widget_show_all (window);
+	gtk_widget_set_visible (window, TRUE);
 
 	gtk_main ();
 

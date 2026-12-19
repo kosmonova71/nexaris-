@@ -1,4 +1,4 @@
-project('mate-backgrounds',
+project('nexaris-backgrounds',
   version : '1.28.0',
   meson_version: '>= 0.41.0'
   )
@@ -7,8 +7,8 @@ i18n = import('i18n')
 
 prefix = get_option('prefix')
 datadir = join_paths(prefix, get_option('datadir'))
-backgrounddir = join_paths(datadir, 'backgrounds', 'mate')
-metadatadir = join_paths(datadir, 'mate-background-properties')
+backgrounddir = join_paths(datadir, 'backgrounds', 'nexaris')
+metadatadir = join_paths(datadir, 'nexaris-background-properties')
 
 conf = configuration_data()
 conf.set('datadir', datadir)

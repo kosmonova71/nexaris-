@@ -24,7 +24,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -133,11 +133,11 @@ init_options( void )
 	GOptionGroup *type_group;
 	GOptionGroup *misc_group;
 
-	context = g_option_context_new( _( "Output the Caja-Actions MateConf schemas on stdout." ));
+	context = g_option_context_new( _( "Output the Caja-Actions NexarisConf schemas on stdout." ));
 	g_option_context_set_translation_domain( context, GETTEXT_PACKAGE );
 
 	g_option_context_set_summary( context, _(
-			"As of version 3.1.0, MateConf as an I/O provider is deprecated.\n"
+			"As of version 3.1.0, NexarisConf as an I/O provider is deprecated.\n"
 			"This program is no more maintained." ));
 
 #ifdef ENABLE_NLS

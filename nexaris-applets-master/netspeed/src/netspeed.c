@@ -16,7 +16,7 @@
  *
  *  Netspeed Applet was writen by Jörgen Scheibengruber <mfcn@gmx.de>
  *
- *  MATE Netspeed Applet migrated by Stefano Karapetsas <stefano@karapetsas.com>
+ *  Nexaris Netspeed Applet migrated by Stefano Karapetsas <stefano@karapetsas.com>
  */
 
 #ifdef HAVE_CONFIG_H
@@ -25,8 +25,8 @@
 
 #include <math.h>
 #include <gtk/gtk.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 #include <glib.h>
 #include <glib/gi18n-lib.h>
 #include <gio/gio.h>
@@ -47,22 +47,22 @@ static const char* const dev_type_icon [DEV_UNKNOWN + 1] = {
     "network-wired",             /* DEV_ETHERNET */
     "network-wireless",          /* DEV_WIRELESS */
     "modem",                     /* DEV_PPP */
-    "mate-netspeed-plip",        /* DEV_PLIP */
-    "mate-netspeed-plip",        /* DEV_SLIP */
+    "nexaris-netspeed-plip",        /* DEV_PLIP */
+    "nexaris-netspeed-plip",        /* DEV_SLIP */
     "network-workgroup",         /* DEV_UNKNOWN */
 };
 
 static const char* wireless_quality_icon [] = {
-    "mate-netspeed-wireless-25",
-    "mate-netspeed-wireless-50",
-    "mate-netspeed-wireless-75",
-    "mate-netspeed-wireless-100"
+    "nexaris-netspeed-wireless-25",
+    "nexaris-netspeed-wireless-50",
+    "nexaris-netspeed-wireless-75",
+    "nexaris-netspeed-wireless-100"
 };
 
 static const char IN_ICON[] = "go-down";
 static const char OUT_ICON[] = "go-up";
 static const char ERROR_ICON[] = "dialog-error";
-static const char LOGO_ICON[] = "mate-netspeed-applet";
+static const char LOGO_ICON[] = "nexaris-netspeed-applet";
 
 /* How many old in out values do we store?
  * The value actually shown in the applet is the average
@@ -80,7 +80,7 @@ static const char LOGO_ICON[] = "mate-netspeed-applet";
  */
 struct _NetspeedApplet
 {
-    MatePanelApplet  parent;
+    NexarisPanelApplet  parent;
 
     GtkWidget       *box;
     GtkWidget       *pix_box;
@@ -185,7 +185,7 @@ change_icons (NetspeedApplet *netspeed)
     cairo_surface_t *dev, *down;
     cairo_surface_t *in_arrow, *out_arrow;
     gint icon_scale;
-    gint icon_size = mate_panel_applet_get_size (MATE_PANEL_APPLET (netspeed)) - 8;
+    gint icon_size = nexaris_panel_applet_get_size (Nexaris_PANEL_APPLET (netspeed)) - 8;
 
     /* FIXME: Not all network icons include a high enough resolution, so to make them all
      * consistent, we cap them at 48px.*/
@@ -224,15 +224,15 @@ change_icons (NetspeedApplet *netspeed)
     cairo_surface_destroy (out_arrow);
 
     if (netspeed->devinfo && netspeed->devinfo->running) {
-        gtk_widget_show (netspeed->in_box);
-        gtk_widget_show (netspeed->out_box);
+        gtk_widget_set_visible (netspeed->in_box, TRUE);
+        gtk_widget_set_visible (netspeed->out_box, TRUE);
     } else {
         cairo_t *cr;
         cairo_surface_t *copy;
         gint down_coords;
 
-        gtk_widget_hide (netspeed->in_box);
-        gtk_widget_hide (netspeed->out_box);
+        gtk_widget_set_visible (netspeed->in_box, FALSE);
+        gtk_widget_set_visible (netspeed->out_box, FALSE);
 
         /* We're not allowed to modify "dev" */
         copy = cairo_surface_create_similar (dev,
@@ -259,10 +259,10 @@ change_icons (NetspeedApplet *netspeed)
     }
 
     if (netspeed->show_icon) {
-        gtk_widget_show (netspeed->dev_pix);
+        gtk_widget_set_visible (netspeed->dev_pix, TRUE);
         gtk_image_set_from_surface (GTK_IMAGE (netspeed->dev_pix), dev);
     } else {
-        gtk_widget_hide (netspeed->dev_pix);
+        gtk_widget_set_visible (netspeed->dev_pix, FALSE);
     }
 
     cairo_surface_destroy (dev);
@@ -273,17 +273,17 @@ change_icons (NetspeedApplet *netspeed)
  * or just the sum
  */
 static void
-applet_change_size_or_orient (MatePanelApplet *applet,
+applet_change_size_or_orient (NexarisPanelApplet *applet,
                               int              arg1,
                               NetspeedApplet  *netspeed)
 {
     int size;
-    MatePanelAppletOrient orient;
+    NexarisPanelAppletOrient orient;
 
     g_assert (netspeed);
 
-    size = mate_panel_applet_get_size (applet);
-    orient = mate_panel_applet_get_orient (applet);
+    size = nexaris_panel_applet_get_size (applet);
+    orient = nexaris_panel_applet_get_orient (applet);
 
     g_object_ref (netspeed->pix_box);
     g_object_ref (netspeed->in_pix);
@@ -311,7 +311,7 @@ applet_change_size_or_orient (MatePanelApplet *applet,
         gtk_widget_destroy (netspeed->box);
     }
 
-    if (orient == MATE_PANEL_APPLET_ORIENT_LEFT || orient == MATE_PANEL_APPLET_ORIENT_RIGHT) {
+    if (orient == Nexaris_PANEL_APPLET_ORIENT_LEFT || orient == Nexaris_PANEL_APPLET_ORIENT_RIGHT) {
         netspeed->box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
         netspeed->speed_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
         if (size > 64) {
@@ -360,9 +360,9 @@ applet_change_size_or_orient (MatePanelApplet *applet,
     }
     gtk_box_pack_start (GTK_BOX (netspeed->box), netspeed->speed_box, TRUE, TRUE, 0);
 
-    gtk_widget_show_all (netspeed->box);
+    gtk_widget_set_visible (netspeed->box, TRUE);
     if (!netspeed->show_icon) {
-        gtk_widget_hide (netspeed->dev_pix);
+        gtk_widget_set_visible (netspeed->dev_pix, FALSE);
     }
     gtk_container_add (GTK_CONTAINER (netspeed), netspeed->box);
 
@@ -376,9 +376,9 @@ change_quality_icon (NetspeedApplet *netspeed)
 {
     if (netspeed->devinfo->type == DEV_WIRELESS &&
         netspeed->devinfo->up && netspeed->show_quality_icon) {
-        gtk_widget_show (netspeed->qual_pix);
+        gtk_widget_set_visible (netspeed->qual_pix, TRUE);
     } else {
-        gtk_widget_hide (netspeed->qual_pix);
+        gtk_widget_set_visible (netspeed->qual_pix, FALSE);
     }
 }
 
@@ -502,7 +502,6 @@ redraw_graph (NetspeedApplet *netspeed,
               cairo_t        *cr)
 {
     GtkWidget *da = GTK_WIDGET (netspeed->drawingarea);
-    GtkStyleContext *stylecontext = gtk_widget_get_style_context (da);
     GdkWindow *real_window = gtk_widget_get_window (da);
     GdkPoint in_points[GRAPH_VALUES], out_points[GRAPH_VALUES];
     PangoLayout *layout;
@@ -574,7 +573,10 @@ redraw_graph (NetspeedApplet *netspeed,
     layout = gtk_widget_create_pango_layout (da, NULL);
     pango_layout_set_markup (layout, text, -1);
     g_free (text);
-    gtk_render_layout (stylecontext, cr, 3, 2, layout);
+    cairo_save (cr);
+    cairo_translate (cr, 3, 2);
+    pango_cairo_show_layout (cr, layout);
+    cairo_restore (cr);
     g_object_unref (G_OBJECT (layout));
 
     text = bps_to_string (0.0, netspeed->show_bits);
@@ -583,7 +585,10 @@ redraw_graph (NetspeedApplet *netspeed,
     pango_layout_set_markup (layout, text, -1);
     pango_layout_get_pixel_extents (layout, NULL, &logical_rect);
     g_free (text);
-    gtk_render_layout (stylecontext, cr, 3, h - 4 - logical_rect.height, layout);
+    cairo_save (cr);
+    cairo_translate (cr, 3, h - 4 - logical_rect.height);
+    pango_cairo_show_layout (cr, layout);
+    cairo_restore (cr);
     g_object_unref (G_OBJECT (layout));
 }
 
@@ -735,12 +740,12 @@ fill_details_dialog (NetspeedApplet *netspeed)
         }
         if (string != NULL) {
             gtk_label_set_text (GTK_LABEL (netspeed->ipv6_text), string->str);
-            gtk_widget_show (netspeed->ipv6_box);
+            gtk_widget_set_visible (netspeed->ipv6_box, TRUE);
         }
         g_string_free (string, TRUE);
         g_slist_free_full (ipv6_address_list, g_free);
     } else {
-        gtk_widget_hide (netspeed->ipv6_box);
+        gtk_widget_set_visible (netspeed->ipv6_box, FALSE);
     }
 
     if (netspeed->devinfo->type == DEV_WIRELESS) {
@@ -777,13 +782,13 @@ fill_details_dialog (NetspeedApplet *netspeed)
                             netspeed->devinfo->connected_time > 0 ? text : _("na"));
         g_free (text);
 
-        gtk_widget_show (netspeed->netlink_box);
+        gtk_widget_set_visible (netspeed->netlink_box, TRUE);
 #else
-        gtk_widget_hide (netspeed->netlink_box);
+        gtk_widget_set_visible (netspeed->netlink_box, FALSE);
 #endif /* HAVE_NL */
-        gtk_widget_show (netspeed->wireless_box);
+        gtk_widget_set_visible (netspeed->wireless_box, TRUE);
     } else {
-        gtk_widget_hide (netspeed->wireless_box);
+        gtk_widget_set_visible (netspeed->wireless_box, FALSE);
     }
 }
 
@@ -990,9 +995,9 @@ netspeed_applet_display_help (GtkWidget   *dialog,
     char *uri;
 
     if (section)
-        uri = g_strdup_printf ("help:mate-netspeed-applet/%s", section);
+        uri = g_strdup_printf ("help:nexaris-netspeed-applet/%s", section);
     else
-        uri = g_strdup ("help:mate-netspeed-applet");
+        uri = g_strdup ("help:nexaris-netspeed-applet");
 
     ret = gtk_show_uri_on_window (NULL,
                                   uri,
@@ -1012,7 +1017,7 @@ netspeed_applet_display_help (GtkWidget   *dialog,
 
         gtk_window_set_resizable (GTK_WINDOW (error_dialog), FALSE);
         gtk_window_set_screen (GTK_WINDOW (error_dialog), gtk_widget_get_screen (dialog));
-        gtk_widget_show (error_dialog);
+        gtk_widget_set_visible (error_dialog, TRUE);
         g_error_free (error);
     }
 }
@@ -1044,12 +1049,12 @@ about_cb (GtkAction *action,
     };
 
     GtkWidget *about = g_object_new (GTK_TYPE_ABOUT_DIALOG,
-                           "program-name", _("MATE Netspeed"),
-                           "title", _("About MATE Netspeed"),
+                           "program-name", _("Nexaris Netspeed"),
+                           "title", _("About Nexaris Netspeed"),
                            "version", VERSION,
                            "copyright", _("Copyright \xc2\xa9 2002-2003 Jörgen Scheibengruber\n"
                                           "Copyright \xc2\xa9 2011-2014 Stefano Karapetsas\n"
-                                          "Copyright \xc2\xa9 2015-2021 MATE developers"),
+                                          "Copyright \xc2\xa9 2015-2021 Nexaris developers"),
                            "comments", _("A little applet that displays some information on the traffic on the specified network device"),
                            "authors", authors,
                            "documenters", NULL,
@@ -1060,7 +1065,7 @@ about_cb (GtkAction *action,
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 static void
@@ -1093,7 +1098,7 @@ settings_cb (GtkAction      *action,
     netspeed->preferences = netspeed_preferences_new (netspeed);
     g_signal_connect (netspeed->preferences, "destroy",
                       G_CALLBACK (netspeed_applet_destroy_preferences), netspeed);
-    gtk_widget_show_all (netspeed->preferences);
+    gtk_widget_set_visible (netspeed->preferences, TRUE);
 }
 
 static void
@@ -1251,7 +1256,7 @@ static const GtkActionEntry netspeed_applet_menu_actions [] = {
  * text changes. Only if the label wants to grow, we give
  * permission. This will eventually result in the maximal
  * size of the applet and prevents the icons and labels from
- * "jumping around" in the mate_panel which looks uggly
+ * "jumping around" in the nexaris_panel which looks uggly
  */
 static void
 label_size_allocate_cb (GtkWidget      *widget,
@@ -1266,7 +1271,7 @@ label_size_allocate_cb (GtkWidget      *widget,
     if (!netspeed->labels_dont_shrink)
         return;
 
-    width = gtk_widget_get_allocated_width (widget);
+    width = gtk_widget_get_width (widget);
     if (width <= netspeed->width)
         gtk_widget_set_size_request (widget, netspeed->width, -1);
     else {
@@ -1514,7 +1519,7 @@ showsum_settings_changed (GSettings      *settings,
                           NetspeedApplet *netspeed)
 {
     netspeed->show_sum = g_settings_get_boolean (settings, key);
-    applet_change_size_or_orient (MATE_PANEL_APPLET (netspeed), -1, netspeed);
+    applet_change_size_or_orient (Nexaris_PANEL_APPLET (netspeed), -1, netspeed);
     change_icons (netspeed);
 }
 
@@ -1573,7 +1578,7 @@ device_settings_changed (GSettings      *settings,
 /* The "main" function of the applet
  */
 static gboolean
-netspeed_applet_factory (MatePanelApplet *applet,
+netspeed_applet_factory (NexarisPanelApplet *applet,
                          const gchar     *iid,
                          gpointer         data)
 {
@@ -1590,7 +1595,7 @@ netspeed_applet_factory (MatePanelApplet *applet,
     glibtop_init ();
 
 #ifndef ENABLE_IN_PROCESS
-    g_set_application_name (_("MATE Netspeed"));
+    g_set_application_name (_("Nexaris Netspeed"));
     gtk_window_set_default_icon_name (LOGO_ICON);
 #endif
 
@@ -1603,7 +1608,7 @@ netspeed_applet_factory (MatePanelApplet *applet,
         netspeed->out_graph[i] = -1;
     }
 
-    netspeed->settings = mate_panel_applet_settings_new (applet, "org.mate.panel.applet.netspeed");
+    netspeed->settings = nexaris_panel_applet_settings_new (applet, "org.nexaris.panel.applet.netspeed");
 
     /* Get stored settings from gsettings
      */
@@ -1690,17 +1695,17 @@ netspeed_applet_factory (MatePanelApplet *applet,
     init_quality_surfaces (netspeed);
 
     applet_change_size_or_orient (applet, -1, netspeed);
-    gtk_widget_show_all (GTK_WIDGET (applet));
+    gtk_widget_set_visible (GTK_WIDGET (applet), TRUE);
     update_applet (netspeed);
 
-    mate_panel_applet_set_flags (applet, MATE_PANEL_APPLET_EXPAND_MINOR);
+    nexaris_panel_applet_set_flags (applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
     /* GTK4: *_event vfuncs are gone; use the compat event connects. */
-    mateapplets_compat_connect_button_press (GTK_WIDGET (netspeed),
+    nexarisapplets_compat_connect_button_press (GTK_WIDGET (netspeed),
                                              G_CALLBACK (netspeed_applet_button_press_event), NULL);
-    mateapplets_compat_connect_enter_notify (GTK_WIDGET (netspeed),
+    nexarisapplets_compat_connect_enter_notify (GTK_WIDGET (netspeed),
                                              G_CALLBACK (netspeed_applet_enter_notify_event), NULL);
-    mateapplets_compat_connect_leave_notify (GTK_WIDGET (netspeed),
+    nexarisapplets_compat_connect_leave_notify (GTK_WIDGET (netspeed),
                                              G_CALLBACK (netspeed_applet_leave_notify_event), NULL);
 
     netspeed->timeout_id = g_timeout_add (REFRESH_TIME,
@@ -1771,14 +1776,14 @@ netspeed_applet_factory (MatePanelApplet *applet,
                                   G_N_ELEMENTS (netspeed_applet_menu_actions),
                                   netspeed);
 
-    mateapplets_panel_setup_menu_from_resource (applet,
+    nexarisapplets_panel_setup_menu_from_resource (applet,
                                                 NETSPEED_RESOURCE_PATH "netspeed-menu.xml",
                                                 action_group);
 
     atk_obj = gtk_widget_get_accessible (GTK_WIDGET (applet));
 
     if (GTK_IS_ACCESSIBLE (atk_obj)) {
-        atk_object_set_name (atk_obj, _("MATE Netspeed"));
+        atk_object_set_name (atk_obj, _("Nexaris Netspeed"));
         atk_object_set_description (atk_obj,
              _("A little applet that displays some information on the traffic on the specified network device"));
     }

@@ -2,7 +2,7 @@
  *
  * msd-ldsm-dialog.c
  * Copyright (C) Chris Coulson 2009 <chrisccoulson@googlemail.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * msd-ldsm-dialog.c is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -23,7 +23,7 @@
 
 #include "msd-ldsm-dialog.h"
 
-#define SETTINGS_SCHEMA "org.mate.SettingsDaemon.plugins.housekeeping"
+#define SETTINGS_SCHEMA "org.nexaris.SettingsDaemon.plugins.housekeeping"
 #define SETTINGS_IGNORE_PATHS "ignore-paths"
 
 enum
@@ -42,6 +42,7 @@ struct MsdLdsmDialogPrivate
         GtkWidget *primary_label;
         GtkWidget *secondary_label;
         GtkWidget *ignore_check_button;
+        GtkWidget *action_box;
         gboolean other_usable_partitions;
         gboolean other_partitions;
         gboolean has_trash;
@@ -50,7 +51,15 @@ struct MsdLdsmDialogPrivate
         gchar *mount_path;
 };
 
-G_DEFINE_TYPE_WITH_PRIVATE (MsdLdsmDialog, msd_ldsm_dialog, GTK_TYPE_DIALOG);
+enum
+{
+        MSD_LDSM_DIALOG_RESPONSE_SIGNAL,
+        MSD_LDSM_DIALOG_LAST_SIGNAL
+};
+
+static guint ldsm_dialog_signals[MSD_LDSM_DIALOG_LAST_SIGNAL];
+
+G_DEFINE_TYPE_WITH_PRIVATE (MsdLdsmDialog, msd_ldsm_dialog, GTK_TYPE_WINDOW);
 
 static const gchar*
 msd_ldsm_dialog_get_checkbutton_text (MsdLdsmDialog *dialog)
@@ -250,6 +259,10 @@ msd_ldsm_dialog_init (MsdLdsmDialog *dialog)
         gtk_widget_set_hexpand (text_vbox, TRUE);
         gtk_widget_set_vexpand (text_vbox, TRUE);
         gtk_box_append (GTK_BOX (main_vbox), hbox);
+
+        dialog->priv->action_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+        gtk_widget_set_halign (dialog->priv->action_box, GTK_ALIGN_END);
+        gtk_box_append (GTK_BOX (main_vbox), dialog->priv->action_box);
         gtk_widget_set_margin_start (main_vbox, 5);
         gtk_widget_set_margin_end (main_vbox, 5);
         gtk_widget_set_margin_top (main_vbox, 5);
@@ -360,6 +373,13 @@ msd_ldsm_dialog_class_init (MsdLdsmDialogClass *klass)
         object_class->set_property = msd_ldsm_dialog_set_property;
         object_class->get_property = msd_ldsm_dialog_get_property;
 
+        ldsm_dialog_signals[MSD_LDSM_DIALOG_RESPONSE_SIGNAL] =
+                g_signal_new ("response",
+                              G_TYPE_FROM_CLASS (klass),
+                              G_SIGNAL_RUN_LAST,
+                              0, NULL, NULL, NULL,
+                              G_TYPE_NONE, 1, G_TYPE_INT);
+
         g_object_class_install_property (object_class,
                                          PROP_OTHER_USABLE_PARTITIONS,
                                          g_param_spec_boolean ("other-usable-partitions",
@@ -409,6 +429,42 @@ msd_ldsm_dialog_class_init (MsdLdsmDialogClass *klass)
                                                               G_PARAM_WRITABLE | G_PARAM_CONSTRUCT_ONLY));
 }
 
+static void
+ldsm_dialog_button_clicked_cb (GtkButton     *button,
+                               MsdLdsmDialog *dialog)
+{
+        gint response_id = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (button),
+                                                              "response-id"));
+
+        g_signal_emit (dialog, ldsm_dialog_signals[MSD_LDSM_DIALOG_RESPONSE_SIGNAL],
+                       0, response_id);
+}
+
+static GtkWidget *
+ldsm_dialog_add_button (MsdLdsmDialog *dialog,
+                        const gchar   *label,
+                        const gchar   *icon_name,
+                        gint           response_id)
+{
+        GtkWidget *button;
+        GtkWidget *box;
+        GtkWidget *image;
+
+        button = gtk_button_new ();
+        box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+        image = gtk_image_new_from_icon_name (icon_name);
+        gtk_image_set_pixel_size (GTK_IMAGE (image), 16);
+        gtk_box_append (GTK_BOX (box), image);
+        gtk_box_append (GTK_BOX (box), gtk_label_new (label));
+        gtk_button_set_child (GTK_BUTTON (button), box);
+        g_object_set_data (G_OBJECT (button), "response-id",
+                           GINT_TO_POINTER (response_id));
+        g_signal_connect (button, "clicked",
+                          G_CALLBACK (ldsm_dialog_button_clicked_cb), dialog);
+        gtk_box_append (GTK_BOX (dialog->priv->action_box), button);
+        return button;
+}
+
 MsdLdsmDialog*
 msd_ldsm_dialog_new (gboolean     other_usable_partitions,
                      gboolean     other_partitions,
@@ -420,7 +476,6 @@ msd_ldsm_dialog_new (gboolean     other_usable_partitions,
 {
         MsdLdsmDialog *dialog;
         GtkWidget *button_empty_trash, *button_ignore, *button_analyze;
-        GtkWidget *empty_trash_image, *analyze_image, *ignore_image;
         gchar *primary_text, *primary_text_markup;
         const gchar *secondary_text, *checkbutton_text;
 
@@ -435,43 +490,23 @@ msd_ldsm_dialog_new (gboolean     other_usable_partitions,
 
         /* Add some buttons */
         if (dialog->priv->has_trash) {
-                GtkWidget *box;
-                button_empty_trash = gtk_dialog_add_button (GTK_DIALOG (dialog),
-                                                            _("Empty Trash"),
-                                                            MSD_LDSM_DIALOG_RESPONSE_EMPTY_TRASH);
-                empty_trash_image = gtk_image_new_from_icon_name ("edit-clear");
-                gtk_image_set_pixel_size (GTK_IMAGE (empty_trash_image), 16);
-                box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-                gtk_box_append (GTK_BOX (box), empty_trash_image);
-                gtk_box_append (GTK_BOX (box), gtk_label_new (_("Empty Trash")));
-                gtk_button_set_child (GTK_BUTTON (button_empty_trash), box);
+                button_empty_trash = ldsm_dialog_add_button (dialog,
+                                                             _("Empty Trash"),
+                                                             "edit-clear",
+                                                             MSD_LDSM_DIALOG_RESPONSE_EMPTY_TRASH);
         }
 
         if (display_baobab) {
-                GtkWidget *box;
-                button_analyze = gtk_dialog_add_button (GTK_DIALOG (dialog),
-                                                        _("Examine…"),
-                                                        MSD_LDSM_DIALOG_RESPONSE_ANALYZE);
-                analyze_image = gtk_image_new_from_icon_name ("mate-disk-usage-analyzer");
-                gtk_image_set_pixel_size (GTK_IMAGE (analyze_image), 16);
-                box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-                gtk_box_append (GTK_BOX (box), analyze_image);
-                gtk_box_append (GTK_BOX (box), gtk_label_new (_("Examine…")));
-                gtk_button_set_child (GTK_BUTTON (button_analyze), box);
+                button_analyze = ldsm_dialog_add_button (dialog,
+                                                         _("Examine…"),
+                                                         "nexaris-disk-usage-analyzer",
+                                                         MSD_LDSM_DIALOG_RESPONSE_ANALYZE);
         }
 
-        button_ignore = gtk_dialog_add_button (GTK_DIALOG (dialog),
-                                               _("Ignore"),
-                                               GTK_RESPONSE_CANCEL);
-        {
-                GtkWidget *box;
-                ignore_image = gtk_image_new_from_icon_name ("process-stop");
-                gtk_image_set_pixel_size (GTK_IMAGE (ignore_image), 16);
-                box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-                gtk_box_append (GTK_BOX (box), ignore_image);
-                gtk_box_append (GTK_BOX (box), gtk_label_new (_("Ignore")));
-                gtk_button_set_child (GTK_BUTTON (button_ignore), box);
-        }
+        button_ignore = ldsm_dialog_add_button (dialog,
+                                                _("Ignore"),
+                                                "process-stop",
+                                                GTK_RESPONSE_CANCEL);
 
         gtk_window_set_default_widget (GTK_WINDOW (dialog), button_ignore);
 

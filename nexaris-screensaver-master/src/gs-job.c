@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2004-2006 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -68,12 +68,6 @@ struct GSJobPrivate
 };
 
 G_DEFINE_TYPE_WITH_PRIVATE (GSJob, gs_job, G_TYPE_OBJECT)
-
-static char *
-widget_get_id_string (GtkWidget *widget)
-{
-	return NULL;
-}
 
 static void
 gs_job_class_init (GSJobClass *klass)
@@ -483,7 +477,7 @@ gs_job_start (GSJob *job)
 	}
 
 	char *final_command = NULL;
-	GSettings *settings = g_settings_new ("org.mate.screensaver");
+	GSettings *settings = g_settings_new ("org.nexaris.screensaver");
 	GVariant *args_dict = g_settings_get_value (settings, "screensaver-arguments");
 
 	if (args_dict)

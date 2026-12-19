@@ -25,7 +25,7 @@ requires+=(
 	gtk4-devel
 	libSM-devel
 	make
-	mate-common
+	nexaris-common
 	redhat-rpm-config
 	vte291-devel
 )

@@ -149,18 +149,17 @@ clock_deps = [
   gtk_dep,
   glib_dep,
   gio_dep,
-  mateweather_dep,
-  mate_desktop_dep,
+  nexarisweather_dep,
+  nexaris_desktop_dep,
   m_dep,
-] + libmate_panel_applet_deps
+] + libnexaris_panel_applet_deps
 
 if have_eds
   clock_deps += eds_deps
 endif
 
-if have_x11
-  clock_deps += x11_dep
-endif
+# X11 disabled - Wayland is the primary backend
+# clock_deps += x11_dep  # disabled for Wayland-only build
 
 if have_wayland
   clock_deps += wayland_deps
@@ -168,12 +167,13 @@ endif
 
 clock_inc_dirs = [
   include_directories('.'),
-  libmate_panel_applet_inc,
+  libnexaris_panel_applet_inc,
 ]
 
 clock_c_args = [
-  '-DMATELOCALEDIR="@0@"'.format(mate_panel_localedir),
-  '-DMATEWEATHER_I_KNOW_THIS_IS_UNSTABLE',
+  '-DNEXARISLOCALEDIR="@0@"'.format(nexaris_panel_localedir),
+  '-DNEXARISWEATHER_I_KNOW_THIS_IS_UNSTABLE',
+  '-DNexarisWEATHER_I_KNOW_THIS_IS_UNSTABLE',
 ] + disable_deprecated_flags
 
 if clock_inprocess
@@ -182,64 +182,64 @@ if clock_inprocess
     include_directories: clock_inc_dirs,
     dependencies: clock_deps,
     c_args: clock_c_args,
-    link_with: [libmate_panel_applet_lib, libsystem_timezone],
+    link_with: [libnexaris_panel_applet_lib, libsystem_timezone],
     install: true,
-    install_dir: mate_panel_pkglibdir,
+    install_dir: nexaris_panel_pkglibdir,
   )
   clock_applet_in_process = 'true'
-  clock_applet_location = join_paths(mate_panel_pkglibdir, 'libclock-applet.so')
+  clock_applet_location = join_paths(nexaris_panel_pkglibdir, 'libclock-applet.so')
 else
   clock_applet = executable('clock-applet',
     clock_sources,
     include_directories: clock_inc_dirs,
     dependencies: clock_deps,
     c_args: clock_c_args,
-    link_with: [libmate_panel_applet_lib, libsystem_timezone],
+    link_with: [libnexaris_panel_applet_lib, libsystem_timezone],
     install: true,
-    install_dir: mate_panel_libexecdir,
+    install_dir: nexaris_panel_libexecdir,
   )
   clock_applet_in_process = 'false'
-  clock_applet_location = join_paths(mate_panel_libexecdir, 'clock-applet')
+  clock_applet_location = join_paths(nexaris_panel_libexecdir, 'clock-applet')
 endif
 
 # applet registration file
 clock_applet_desktop_in = configure_file(
-  input: 'org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in',
-  output: 'org.mate.panel.ClockApplet.mate-panel-applet.desktop.in',
+  input: 'org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in.in',
+  output: 'org.nexaris.panel.ClockApplet.nexaris-panel-applet.desktop.in',
   configuration: {
     'IN_PROCESS': clock_applet_in_process,
     'LOCATION': clock_applet_location,
-    'VERSION': mate_panel_version,
+    'VERSION': nexaris_panel_version,
   },
 )
 
 clock_applet_desktop = i18n.merge_file(
   input: clock_applet_desktop_in,
-  output: 'org.mate.panel.ClockApplet.mate-panel-applet',
+  output: 'org.nexaris.panel.ClockApplet.nexaris-panel-applet',
   type: 'desktop',
   po_dir: '../../po',
   install: true,
-  install_dir: mate_panel_appletsdir,
+  install_dir: nexaris_panel_appletsdir,
 )
 
 if not clock_inprocess
   clock_service = configure_file(
-    input: 'org.mate.panel.applet.ClockAppletFactory.service.in',
-    output: 'org.mate.panel.applet.ClockAppletFactory.service',
+    input: 'org.nexaris.panel.applet.ClockAppletFactory.service.in',
+    output: 'org.nexaris.panel.applet.ClockAppletFactory.service',
     configuration: {
       'LOCATION': clock_applet_location,
     },
   )
   install_data(clock_service,
-    install_dir: join_paths(mate_panel_datadir, 'dbus-1', 'services'),
+    install_dir: join_paths(nexaris_panel_datadir, 'dbus-1', 'services'),
   )
 endif
 
 # gsettings schema
 clock_gschema = configure_file(
-  input: 'org.mate.panel.applet.clock.gschema.xml.in',
-  output: 'org.mate.panel.applet.clock.gschema.xml',
-  configuration: {'GETTEXT_PACKAGE': mate_panel_gettext_package},
+  input: 'org.nexaris.panel.applet.clock.gschema.xml.in',
+  output: 'org.nexaris.panel.applet.clock.gschema.xml',
+  configuration: {'GETTEXT_PACKAGE': nexaris_panel_gettext_package},
 )
 
-install_data(clock_gschema, install_dir: mate_panel_schemadir)
+install_data(clock_gschema, install_dir: nexaris_panel_schemadir)

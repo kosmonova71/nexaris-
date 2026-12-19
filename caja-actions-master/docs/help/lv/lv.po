@@ -1203,8 +1203,8 @@ msgstr "GNOME dokumentācijas projekts"
 
 #. (itstool) path: publisher/publishername
 #: C/articleinfo.xml:40
-msgid "MATE Documentation Project"
-msgstr "MATE dokumentācijas projekts"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris dokumentācijas projekts"
 
 #. (itstool) path: author/firstname
 #: C/articleinfo.xml:45
@@ -4976,8 +4976,8 @@ msgstr "Priekšnoteikumu pārbaude"
 #. (itstool) path: para/productname
 #. (itstool) path: phrase/productname
 #: C/cact-starting.xml:413 C/cact-starting.xml:417 C/cact-starting.xml:678
-msgid "MateDialog"
-msgstr "MateDialog"
+msgid "NexarisDialog"
+msgstr "NexarisDialog"
 
 #. (itstool) path: formalpara/para
 #: C/cact-starting.xml:412
@@ -5783,14 +5783,14 @@ msgid ""
 "written by Frederic Ruaudel (<email>grumz@grumz.net</email>) and Rodrigo "
 "Moya (<email>rodrigo@gnome-db.org</email>). It has been thoroughly improved "
 "by Pierre Wieser (<email>pwieser@trychlos.org</email>) and Wolfgang Ulbrich "
-"(<email>mate@raveit.de</email>). It is currently maintained by MATE "
+"(<email>mate@raveit.de</email>). It is currently maintained by Nexaris "
 "developers."
 msgstr ""
 "Pirmo <productname>Caja-Actions</productname> versiju sākotnēji uzrakstīja "
 "Frederic Ruaudel (<email>grumz@grumz.net</email>) un Rodrigo Moya (<email>"
 "rodrigo@gnome-db.org</email>). To pamatīgi uzlaboja Pierre Wieser (<email>"
 "pwieser@trychlos.org</email>) un Wolfgang Ulbrich (<email>mate@raveit.de</"
-"email>). Pašlaik to uztur MATE izstrādātāji."
+"email>). Pašlaik to uztur Nexaris izstrādātāji."
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:205
@@ -5810,7 +5810,7 @@ msgid ""
 "To report a bug or make a suggestion regarding <productname>Caja-"
 "Actions</productname>, the <application>Caja-Actions Configuration "
 "Tool</application> or this manual, follow the directions in the <ulink "
-"url=\"help:nexaris-user-guide#feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide#feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>, or you may prefer, at your convenience, directly open a bug or"
 " a request for enhancement in <ulink url=\"https://github.com/nexaris-"
 "desktop/caja-actions/issues\" type=\"http\">Bugzilla website</ulink>."
@@ -5818,7 +5818,7 @@ msgstr ""
 "Lai ziņotu par kļūdu vai ieteiktu uzlabojumu <productname>Caja-Actions</"
 "productname>, <application>Caja-Actions konfigurēšanas rīkam</application> "
 "vai šai rokasgrāmatai, izpildiet norādījumus <ulink url=\"help:nexaris-user-"
-"guide#feedback\" type=\"help\">MATE atsauksmju lapā</ulink> vai, ja ērtāk, "
+"guide#feedback\" type=\"help\">Nexaris atsauksmju lapā</ulink> vai, ja ērtāk, "
 "tieši iesniedziet kļūdas ziņojumu vai uzlabojuma pieprasījumu <ulink "
 "url=\"https://github.com/nexaris-desktop/caja-actions/issues\" type=\"http\">"
 "Bugzilla tīmekļa vietnē</ulink>."
@@ -5848,12 +5848,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:17
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Šī rokasgrāmata ir daļa no MATE rokasgrāmatu kolekcijas, kas izplatīta "
+"Šī rokasgrāmata ir daļa no Nexaris rokasgrāmatu kolekcijas, kas izplatīta "
 "saskaņā ar GFDL. Ja vēlaties izplatīt šo rokasgrāmatu atsevišķi no "
 "kolekcijas, to var izdarīt, pievienojot rokasgrāmatai licences kopiju, kā "
 "aprakstīts licences 6. sadaļā."
@@ -5862,14 +5862,14 @@ msgstr ""
 #: C/legalnotice.xml:24
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Daudzi nosaukumi, ko uzņēmumi lieto savu produktu un pakalpojumu "
-"atšķiršanai, ir reģistrēti kā preču zīmes. Ja šādi nosaukumi ir minēti MATE "
-"dokumentācijā un MATE dokumentācijas projekta dalībniekiem ir zināms par šīm "
+"atšķiršanai, ir reģistrēti kā preču zīmes. Ja šādi nosaukumi ir minēti Nexaris "
+"dokumentācijā un Nexaris dokumentācijas projekta dalībniekiem ir zināms par šīm "
 "preču zīmēm, nosaukumi ir rakstīti ar lielajiem burtiem vai ar lielo "
 "sākumburtu."
 

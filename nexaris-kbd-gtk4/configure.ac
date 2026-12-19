@@ -1,12 +1,12 @@
 dnl ***************************************************************************
-dnl *** configure.in for libmatekbd                                        ***
+dnl *** configure.in for libnexaris-kbd                                        ***
 dnl ***************************************************************************
-m4_define([libmatekbd_major_version], [1])
-m4_define([libmatekbd_minor_version], [28])
-m4_define([libmatekbd_micro_version], [0])
-m4_define([libmatekbd_version],[libmatekbd_major_version.libmatekbd_minor_version.libmatekbd_micro_version])
+m4_define([libnexaris-kbd_major_version], [1])
+m4_define([libnexaris-kbd_minor_version], [28])
+m4_define([libnexaris-kbd_micro_version], [0])
+m4_define([libnexaris-kbd_version],[libnexaris-kbd_major_version.libnexaris-kbd_minor_version.libnexaris-kbd_micro_version])
 
-AC_INIT([libmatekbd], [libmatekbd_version], [https://github.com/mate-desktop/libmatekbd])
+AC_INIT([libnexaris-kbd], [libnexaris-kbd_version], [https://github.com/nexaris-desktop/libnexaris-kbd])
 AC_PREREQ(2.59)
 
 VERSION_INFO=6:0:2
@@ -28,8 +28,8 @@ AC_SUBST([GDK_REQUIRED])
 AC_SUBST([GTK_REQUIRED])
 AC_SUBST([LIBXKLAVIER_REQUIRED])
 
-MATE_COMMON_INIT
-MATE_COMPILE_WARNINGS
+Nexaris_COMMON_INIT
+nexaris_COMPILE_WARNINGS
 
 AC_PROG_CC
 AC_STDC_HEADERS
@@ -121,11 +121,11 @@ GOBJECT_INTROSPECTION_CHECK([0.6.7])
 
 AC_CONFIG_FILES([
 Makefile
-libmatekbd.pc
-libmatekbdui.pc
+libnexaris-kbd.pc
+libnexaris-kbdui.pc
 po/Makefile.in
-libmatekbd/Makefile
-libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml
+libnexaris-kbd/Makefile
+libnexaris-kbd/org.nexaris.peripherals-keyboard-xkb.gschema.xml
 test/Makefile
 ])
 AC_OUTPUT

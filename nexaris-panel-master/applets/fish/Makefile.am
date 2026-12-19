@@ -1,10 +1,10 @@
 AM_CPPFLAGS = \
-	$(LIBMATE_PANEL_APPLET_CFLAGS) \
+	$(LIBNexaris_PANEL_APPLET_CFLAGS) \
 	$(FISH_CFLAGS) \
 	-I$(srcdir) \
-	-I$(srcdir)/../../libmate-panel-applet \
-	-I$(top_builddir)/libmate-panel-applet \
-	-DMATELOCALEDIR=\""$(datadir)/locale"\" \
+	-I$(srcdir)/../../libnexaris-panel-applet \
+	-I$(top_builddir)/libnexaris-panel-applet \
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\" \
 	-DFISH_ICONDIR=\""$(fishbitmapsdir)"\" \
 	$(DISABLE_DEPRECATED_CFLAGS)
 
@@ -15,9 +15,9 @@ FISH_SOURCES = \
 	$(BUILT_SOURCES)
 
 FISH_LDADD = \
-	../../libmate-panel-applet/libmate-panel-applet-4.la \
+	../../libnexaris-panel-applet/libnexaris-panel-applet-4.la \
 	$(FISH_LIBS) \
-	$(LIBMATE_PANEL_APPLET_LIBS)
+	$(LIBNexaris_PANEL_APPLET_LIBS)
 
 if FISH_INPROCESS
 APPLET_IN_PROCESS = true
@@ -39,9 +39,9 @@ fish_applet_LDADD = $(FISH_LDADD)
 fish_applet_CFLAGS = $(AM_CFLAGS)
 endif
 
-appletdir       = $(datadir)/mate-panel/applets
-applet_in_files = org.mate.panel.FishApplet.mate-panel-applet.desktop.in
-applet_DATA     = $(applet_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletdir       = $(datadir)/nexaris-panel/applets
+applet_in_files = org.nexaris.panel.FishApplet.nexaris-panel-applet.desktop.in
+applet_DATA     = $(applet_in_files:.nexaris-panel-applet.desktop.in=.nexaris-panel-applet)
 
 $(applet_in_files): $(applet_in_files).in Makefile
 	$(AM_V_GEN)sed \
@@ -53,18 +53,18 @@ $(applet_in_files): $(applet_in_files).in Makefile
 $(applet_DATA): $(applet_in_files)
 	$(AM_V_GEN) $(MSGFMT) --desktop --keyword= --keyword=Name --keyword=Description --template $< -d $(top_srcdir)/po -o $@
 
-service_in_files = org.mate.panel.applet.FishAppletFactory.service.in
+service_in_files = org.nexaris.panel.applet.FishAppletFactory.service.in
 if !FISH_INPROCESS
 servicedir       = $(datadir)/dbus-1/services
 service_DATA     = $(service_in_files:.service.in=.service)
 
-org.mate.panel.applet.FishAppletFactory.service: $(service_in_files)
+org.nexaris.panel.applet.FishAppletFactory.service: $(service_in_files)
 	$(AM_V_GEN)sed \
 		-e "s|\@LOCATION\@|$(APPLET_LOCATION)|" \
 		$< > $@
 endif
 
-fishbitmapsdir = $(datadir)/mate-panel/fish
+fishbitmapsdir = $(datadir)/nexaris-panel/fish
 fishbitmaps_DATA = \
 	wanda.png \
 	fishanim.png \
@@ -85,14 +85,14 @@ BUILT_SOURCES = 		\
 	fish-resources.c	\
 	fish-resources.h
 
-fish_gschemas_in = org.mate.panel.applet.fish.gschema.xml.in
+fish_gschemas_in = org.nexaris.panel.applet.fish.gschema.xml.in
 gsettings_SCHEMAS = $(fish_gschemas_in:.xml.in=.xml)
 @GSETTINGS_RULES@
 
 EXTRA_DIST = \
 	wanda.svg \
 	$(fishbitmaps_DATA) \
-	org.mate.panel.FishApplet.mate-panel-applet.desktop.in.in \
+	org.nexaris.panel.FishApplet.nexaris-panel-applet.desktop.in.in \
 	$(service_in_files) \
 	$(ui_FILES)	\
 	fish.gresource.xml \

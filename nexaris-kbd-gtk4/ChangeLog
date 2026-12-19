@@ -151,7 +151,7 @@ Date:   Thu Aug 31 21:39:38 2023 +0200
 
     tx: update resources
 
- libmatekbd.pot | 20 ++++++++++----------
+ libnexaris-kbd.pot | 20 ++++++++++----------
  1 file changed, 10 insertions(+), 10 deletions(-)
 
 commit 5d976574dc0486a1527f94565faaf68d694309e8
@@ -294,10 +294,10 @@ commit b4ce5ae43ec16541656be4acdd3ead4e45515b76
 Author: zhuyaliang <15132211195@163.com>
 Date:   Thu Jul 13 15:45:59 2023 +0800
 
-    Fix pkg-config --libs libmatekbdui errors
-    https://github.com/mate-desktop/mate-control-center/issues/707
+    Fix pkg-config --libs libnexaris-kbdui errors
+    https://github.com/nexaris-desktop/nexaris-control-center/issues/707
 
- libmatekbd/meson.build | 2 ++
+ libnexaris-kbd/meson.build | 2 ++
  1 file changed, 2 insertions(+)
 
 commit aa2e7876d6c1518e2a2419755e9d618e9be61ec6
@@ -306,7 +306,7 @@ Date:   Thu Jun 1 20:38:12 2023 +0800
 
     Add meson compilation support
 
- libmatekbd/meson.build | 160 +++++++++++++++++++++++++++++++++++++++++++++++++
+ libnexaris-kbd/meson.build | 160 +++++++++++++++++++++++++++++++++++++++++++++++++
  meson.build            |  59 ++++++++++++++++++
  meson_options.txt      |   6 ++
  po/meson.build         |   3 +
@@ -319,34 +319,34 @@ Date:   Mon May 29 16:53:10 2023 +0800
 
     Use correct version information for dynamic libraries
 
- libmatekbd/Makefile.am | 2 +-
+ libnexaris-kbd/Makefile.am | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 commit 6ed4fc61cc782528b89fe5703450ba33c65188c5
 Author: rbuj <robert.buj@gmail.com>
 Date:   Mon Nov 8 14:32:54 2021 +0100
 
-    matekbd-keyboard-drawing: fix memory leak
+    nexariskbd-keyboard-drawing: fix memory leak
 
- libmatekbd/matekbd-keyboard-drawing.c | 3 +++
+ libnexaris-kbd/nexariskbd-keyboard-drawing.c | 3 +++
  1 file changed, 3 insertions(+)
 
 commit 9e881bb329cd7561c8c35987952aaa80e0d5c6b8
 Author: rbuj <robert.buj@gmail.com>
 Date:   Thu Oct 28 14:48:05 2021 +0200
 
-    matekbd-keyboard-drawing-test: -Wmissing-field-initializers
+    nexariskbd-keyboard-drawing-test: -Wmissing-field-initializers
 
- test/matekbd-keyboard-drawing-test.c | 2 +-
+ test/nexariskbd-keyboard-drawing-test.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 commit ec4b95db16a8728b4c972bf4045a286b7f041498
 Author: rbuj <robert.buj@gmail.com>
 Date:   Fri Jan 28 11:26:20 2022 +0100
 
-    matekbd-keyboard-drawing: fix memory leak
+    nexariskbd-keyboard-drawing: fix memory leak
 
- libmatekbd/matekbd-keyboard-drawing.c | 17 ++++++++++-------
+ libnexaris-kbd/nexariskbd-keyboard-drawing.c | 17 ++++++++++-------
  1 file changed, 10 insertions(+), 7 deletions(-)
 
 commit 27ba0c85ae8284a8edfdbf8cda52e99100b7185b
@@ -355,10 +355,10 @@ Date:   Sun Oct 24 15:25:27 2021 +0200
 
     Use GLib's new g_clear_signal_handler() function to simplify code
 
- libmatekbd/matekbd-desktop-config.c   | 13 ++++++++++---
- libmatekbd/matekbd-indicator-config.c | 13 ++++++++++---
- libmatekbd/matekbd-keyboard-config.c  | 13 ++++++++++---
- libmatekbd/matekbd-status.c           | 13 +++++++++++++
+ libnexaris-kbd/nexariskbd-desktop-config.c   | 13 ++++++++++---
+ libnexaris-kbd/nexariskbd-indicator-config.c | 13 ++++++++++---
+ libnexaris-kbd/nexariskbd-keyboard-config.c  | 13 ++++++++++---
+ libnexaris-kbd/nexariskbd-status.c           | 13 +++++++++++++
  4 files changed, 43 insertions(+), 9 deletions(-)
 
 commit 86f35430ef224a01842a731ab0977f3356e6f1b0
@@ -367,9 +367,9 @@ Date:   Sun Oct 24 15:21:27 2021 +0200
 
     Signal handler IDs are gulong, not int
 
- libmatekbd/matekbd-desktop-config.h   | 2 +-
- libmatekbd/matekbd-indicator-config.h | 2 +-
- libmatekbd/matekbd-keyboard-config.h  | 2 +-
+ libnexaris-kbd/nexariskbd-desktop-config.h   | 2 +-
+ libnexaris-kbd/nexariskbd-indicator-config.h | 2 +-
+ libnexaris-kbd/nexariskbd-keyboard-config.h  | 2 +-
  3 files changed, 3 insertions(+), 3 deletions(-)
 
 commit d5344a2f90d41a6d4a2585909a7100dfc60a08c2
@@ -531,7 +531,7 @@ Date:   Sat Oct 29 15:39:06 2022 +0200
 
     tx: update resource
 
- libmatekbd.pot | 128 ++++++++++++++++++++++++++++-----------------------------
+ libnexaris-kbd.pot | 128 ++++++++++++++++++++++++++++-----------------------------
  1 file changed, 64 insertions(+), 64 deletions(-)
 
 commit b1621e3edf4d61a8266cc5f2ca5dcd7e12112616
@@ -559,13 +559,13 @@ Date:   Wed Oct 27 17:42:42 2021 +0200
 
     Use a blank line at most
 
- libmatekbd/matekbd-indicator-config.c | 1 -
- libmatekbd/matekbd-indicator.c        | 3 ---
- libmatekbd/matekbd-keyboard-drawing.c | 8 --------
- libmatekbd/matekbd-keyboard-drawing.h | 2 --
- libmatekbd/matekbd-status.c           | 2 --
- libmatekbd/matekbd-util.h             | 1 -
- test/matekbd-keyboard-drawing-test.c  | 1 -
+ libnexaris-kbd/nexariskbd-indicator-config.c | 1 -
+ libnexaris-kbd/nexariskbd-indicator.c        | 3 ---
+ libnexaris-kbd/nexariskbd-keyboard-drawing.c | 8 --------
+ libnexaris-kbd/nexariskbd-keyboard-drawing.h | 2 --
+ libnexaris-kbd/nexariskbd-status.c           | 2 --
+ libnexaris-kbd/nexariskbd-util.h             | 1 -
+ test/nexariskbd-keyboard-drawing-test.c  | 1 -
  7 files changed, 18 deletions(-)
 
 commit 02ae9cf74a9fc17929584a4d95560b2ad2abe826
@@ -731,7 +731,7 @@ Date:   Fri Apr 23 13:34:33 2021 +0200
     
     Sadly, there is a limit for free builds at docker.com
     See discussion
-    https://github.com/orgs/mate-desktop/teams/core-team/discussions/25
+    https://github.com/orgs/nexaris-desktop/teams/core-team/discussions/25
 
  .travis.yml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
@@ -740,7 +740,7 @@ commit 01ff58dfc264ccaf7d8cabf42d6e8e6229ae5d21
 Author: raveit65 <mate@raveit.de>
 Date:   Mon Mar 8 16:08:13 2021 +0100
 
-    travis: build with mate-common-1.24.2 from repos
+    travis: build with nexaris-common-1.24.2 from repos
 
  .build.yml | 11 -----------
  1 file changed, 11 deletions(-)
@@ -803,7 +803,7 @@ commit f16b6959136ae13413b0a5f7386180bf8ee25f2d
 Author: rbuj <robert.buj@gmail.com>
 Date:   Mon Nov 16 08:25:35 2020 +0100
 
-    Remove USE_MATE2_MACROS from autogen.sh (legacy)
+    Remove USE_Nexaris2_MACROS from autogen.sh (legacy)
 
  autogen.sh | 1 -
  1 file changed, 1 deletion(-)
@@ -949,7 +949,7 @@ Date:   Tue Aug 18 14:23:41 2020 +0200
 
     tx: update resource
 
- libmatekbd.pot | 126 ++++++++++++++++++++++++++++-----------------------------
+ libnexaris-kbd.pot | 126 ++++++++++++++++++++++++++++-----------------------------
  1 file changed, 63 insertions(+), 63 deletions(-)
 
 commit eee90309b842019d63dae406e92187bbfbbdf3eb
@@ -958,8 +958,8 @@ Date:   Wed Aug 12 14:37:21 2020 +0200
 
     Remove unused macros
 
- libmatekbd/matekbd-indicator-config.c | 2 --
- libmatekbd/matekbd-keyboard-drawing.c | 2 --
+ libnexaris-kbd/nexariskbd-indicator-config.c | 2 --
+ libnexaris-kbd/nexariskbd-keyboard-drawing.c | 2 --
  2 files changed, 4 deletions(-)
 
 commit 680308c45a67bc2eaa578cf50c60f47f6287a56c
@@ -1007,7 +1007,7 @@ Date:   Sun May 24 12:49:21 2020 +0200
 
  Makefile.am            |   2 +
  git.mk                 | 400 +++++++++++++++++++++++++++++++++++++++++++++++++
- libmatekbd/Makefile.am |   2 +
+ libnexaris-kbd/Makefile.am |   2 +
  test/Makefile.am       |   4 +-
  4 files changed, 407 insertions(+), 1 deletion(-)
 
@@ -1075,30 +1075,30 @@ Date:   Tue Apr 7 23:24:14 2020 +0200
  README                                             |    1 +
  autogen.sh                                         |   25 +
  configure.ac                                       |  147 +
- libmatekbd.pc.in                                   |   11 +
- libmatekbd.pot                                     |  440 +++
- libmatekbd/Makefile.am                             |  153 ++
- libmatekbd/matekbd-config-private.h                |   72 +
- libmatekbd/matekbd-desktop-config.c                |  312 +++
- libmatekbd/matekbd-desktop-config.h                |   91 +
- libmatekbd/matekbd-indicator-config.c              |  341 +++
- libmatekbd/matekbd-indicator-config.h              |   91 +
- libmatekbd/matekbd-indicator-marshal.list          |    1 +
- libmatekbd/matekbd-indicator.c                     |  918 +++++++
- libmatekbd/matekbd-indicator.h                     |   80 +
- libmatekbd/matekbd-keyboard-config.c               |  794 ++++++
- libmatekbd/matekbd-keyboard-config.h               |  123 +
- libmatekbd/matekbd-keyboard-drawing-marshal.list   |    2 +
- libmatekbd/matekbd-keyboard-drawing.c              | 2901 ++++++++++++++++++++
- libmatekbd/matekbd-keyboard-drawing.h              |  212 ++
- libmatekbd/matekbd-status.c                        |  866 ++++++
- libmatekbd/matekbd-status.h                        |   72 +
- libmatekbd/matekbd-util.c                          |  132 +
- libmatekbd/matekbd-util.h                          |   36 +
- ...rg.mate.peripherals-keyboard-xkb.gschema.xml.in |  124 +
- .../org.mate.peripherals.keyboard.gresource.xml    |   22 +
- libmatekbd/show-layout.ui                          |   92 +
- libmatekbdui.pc.in                                 |   11 +
+ libnexaris-kbd.pc.in                                   |   11 +
+ libnexaris-kbd.pot                                     |  440 +++
+ libnexaris-kbd/Makefile.am                             |  153 ++
+ libnexaris-kbd/nexariskbd-config-private.h                |   72 +
+ libnexaris-kbd/nexariskbd-desktop-config.c                |  312 +++
+ libnexaris-kbd/nexariskbd-desktop-config.h                |   91 +
+ libnexaris-kbd/nexariskbd-indicator-config.c              |  341 +++
+ libnexaris-kbd/nexariskbd-indicator-config.h              |   91 +
+ libnexaris-kbd/nexariskbd-indicator-marshal.list          |    1 +
+ libnexaris-kbd/nexariskbd-indicator.c                     |  918 +++++++
+ libnexaris-kbd/nexariskbd-indicator.h                     |   80 +
+ libnexaris-kbd/nexariskbd-keyboard-config.c               |  794 ++++++
+ libnexaris-kbd/nexariskbd-keyboard-config.h               |  123 +
+ libnexaris-kbd/nexariskbd-keyboard-drawing-marshal.list   |    2 +
+ libnexaris-kbd/nexariskbd-keyboard-drawing.c              | 2901 ++++++++++++++++++++
+ libnexaris-kbd/nexariskbd-keyboard-drawing.h              |  212 ++
+ libnexaris-kbd/nexariskbd-status.c                        |  866 ++++++
+ libnexaris-kbd/nexariskbd-status.h                        |   72 +
+ libnexaris-kbd/nexariskbd-util.c                          |  132 +
+ libnexaris-kbd/nexariskbd-util.h                          |   36 +
+ ...rg.nexaris.peripherals-keyboard-xkb.gschema.xml.in |  124 +
+ .../org.nexaris.peripherals.keyboard.gresource.xml    |   22 +
+ libnexaris-kbd/show-layout.ui                          |   92 +
+ libnexaris-kbdui.pc.in                                 |   11 +
  makepot                                            |    7 +
  po/ChangeLog                                       |  772 ++++++
  po/LINGUAS                                         |  156 ++
@@ -1262,7 +1262,7 @@ Date:   Tue Apr 7 23:24:14 2020 +0200
  po/zh_TW.po                                        |  232 ++
  po/zu.po                                           |  229 ++
  test/Makefile.am                                   |   25 +
- test/matekbd-indicator-test.c                      |   73 +
- test/matekbd-keyboard-drawing-test.c               |  283 ++
- test/matekbd-status-test.c                         |   60 +
+ test/nexariskbd-indicator-test.c                      |   73 +
+ test/nexariskbd-keyboard-drawing-test.c               |  283 ++
+ test/nexariskbd-status-test.c                         |   60 +
  203 files changed, 47112 insertions(+)

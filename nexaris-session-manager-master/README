@@ -1,14 +1,14 @@
-[![Translation status](https://translate.fedoraproject.org/widget/mate-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/mate-desktop/)
+[![Translation status](https://translate.fedoraproject.org/widget/nexaris -desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/nexaris -desktop/)
 
-mate-session
+nexaris -session
 =============
 
-mate-session contains the MATE session manager, as well as a
+nexaris -session contains the nexaris  session manager, as well as a
 configuration program to choose applications starting on login.
 
 You may download updates to the package from:
 
-   http://pub.mate-desktop.org/releases/
+   http://pub.nexaris -desktop.org/releases/
 
 
 Design notes
@@ -21,7 +21,7 @@ Installation
 ============
 
 In order to build this program from the source code you need git installed and
- a working MATE environment, with the development tools installed properly.
+ a working nexaris  environment, with the development tools installed properly.
 
 git submodule init
 git submodule update --remote --recursive
@@ -33,9 +33,9 @@ make install
 How to report bugs
 ==================
 
-Bugs should be reported to mate-session's Github issue tracker:
+Bugs should be reported to nexaris -session's Github issue tracker:
 
-   https://github.com/mate-desktop/mate-session-manager/issues?state=open
+   https://github.com/nexaris -desktop/nexaris -session-manager/issues?state=open
 
 Please read the HACKING file for information on where to send changes or
 bugfixes for this package.

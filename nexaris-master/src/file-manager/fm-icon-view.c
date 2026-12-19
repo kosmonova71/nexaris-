@@ -4,18 +4,18 @@
 
    Copyright (C) 2000, 2001 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -321,7 +321,7 @@ get_stored_icon_position_callback (CajaIconContainer *container,
                      &position->x, &position->y, &c) == 2;
     g_free (position_string);
 
-    /* If it is the desktop directory, maybe the mate-libs metadata has information about it */
+    /* If it is the desktop directory, maybe the nexaris-libs metadata has information about it */
 
     /* Disable scaling if not on the desktop */
     if (fm_icon_view_supports_scaling (icon_view))
@@ -3171,7 +3171,7 @@ create_icon_container (FMIconView *icon_view)
 
     fm_icon_view_update_click_mode (icon_view);
 
-    gtk_widget_show (GTK_WIDGET (icon_container));
+    gtk_widget_set_visible (GTK_WIDGET (icon_container), TRUE);
 
     return icon_container;
 }
@@ -3482,7 +3482,7 @@ fm_icon_view_create (CajaWindowSlotInfo *slot)
                          "compact", FALSE,
                          NULL);
 
-    gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (view)), "view");
+    gtk_widget_add_css_class (GTK_WIDGET (view), "view");
 
     return CAJA_VIEW (view);
 }
@@ -3497,7 +3497,7 @@ fm_compact_view_create (CajaWindowSlotInfo *slot)
                          "compact", TRUE,
                          NULL);
 
-    gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (view)), "view");
+    gtk_widget_add_css_class (GTK_WIDGET (view), "view");
 
     return CAJA_VIEW (view);
 }

@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -42,7 +42,7 @@
  *
  * This has rapidly become a pain, if not just a bug generator.
  * Each new data must be described, have a schema to be stored in
- * (historical storage subsystem) MateConf; import and export assistants
+ * (historical storage subsystem) NexarisConf; import and export assistants
  * must be carefully updated to export the new data...
  *
  * The #NAIFactoryProvider aims to simplify and organize all the work

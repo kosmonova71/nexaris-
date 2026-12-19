@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2005 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -96,7 +96,7 @@ gs_debug_init (gboolean debug,
 
 	if (debug && to_file)
 	{
-		const char path [50] = "mate_screensaver_debug_XXXXXX";
+		const char path [50] = "nexaris_screensaver_debug_XXXXXX";
 		int        fd;
 
 		fd = g_file_open_tmp (path, NULL, NULL);

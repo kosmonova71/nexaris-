@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<interface>
+  <requires lib="gtk+" version="4.0" />
+  <object class="GtkAdjustment" id="timeout_adjustment">
+    <property name="lower">0</property>
+    <property name="upper">300000</property>
+    <property name="value">7000</property>
+    <property name="step_increment">1000</property>
+    <property name="page_increment">5000</property>
+  </object>
+  <object class="GtkWindow" id="dialog">
+    <property name="title" translatable="yes">Notification Settings</property>
+    <property name="resizable">False</property>
+    <property name="icon_name">nexaris-notification-properties</property>
+    <child>
+      <object class="GtkBox">
+        <property name="can_focus">False</property>
+        <property name="orientation">vertical</property>
+        <property name="spacing">12</property>
+        <child>
+          <object class="GtkFrame">
+            <property name="visible">True</property>
+            <property name="can_focus">False</property>
+            <child>
+              <object class="GtkBox">
+                <property name="visible">True</property>
+                <property name="can_focus">False</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="visible">True</property>
+                    <property name="can_focus">False</property>
+                    <property name="margin_top">6</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkGrid">
+                        <property name="visible">True</property>
+                        <property name="can_focus">False</property>
+                        <property name="row_spacing">6</property>
+                        <property name="column_spacing">12</property>
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="visible">True</property>
+                            <property name="can_focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="label" translatable="yes">_Theme:</property>
+                            <property name="use_underline">True</property>
+                            <property name="mnemonic_widget">theme_combo</property>
+                          </object>
+</child>
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="visible">True</property>
+                            <property name="can_focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="label" translatable="yes">P_osition:</property>
+                            <property name="use_underline">True</property>
+                            <property name="mnemonic_widget">position_combo</property>
+                          </object>
+</child>
+                        <child>
+                          <object class="GtkLabel" id="monitor_label">
+                            <property name="visible">True</property>
+                            <property name="can_focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="label" translatable="yes">_Monitor:</property>
+                            <property name="use_underline">True</property>
+                            <property name="mnemonic_widget">monitor_combo</property>
+                          </object>
+</child>
+                        <child>
+                          <object class="GtkDropDown" id="theme_combo">
+                            <property name="visible">True</property>
+                            <property name="can_focus">False</property>
+                            <property name="hexpand">True</property>
+                          </object>
+</child>
+                        <child>
+                          <object class="GtkDropDown" id="position_combo">
+                            <property name="visible">True</property>
+                            <property name="can_focus">False</property>
+                            <property name="hexpand">True</property>
+                          </object>
+</child>
+                        <child>
+                          <object class="GtkDropDown" id="monitor_combo">
+                            <property name="visible">True</property>
+                            <property name="can_focus">False</property>
+                            <property name="hexpand">True</property>
+                          </object>
+</child>
+                      <property name="hexpand">True</property></object>
+                      </child>
+                    <child>
+                      <object class="GtkCheckButton" id="use_active_check">
+                        <property name="label" translatable="yes">Use Active Monitor</property>
+                        <property name="visible">True</property>
+                        <property name="can_focus">True</property>
+                        <property name="receives_default">False</property>
+                        <property name="halign">start</property>
+                        <property name="hexpand">True</property></object>
+                      </child>
+                    <child>
+                      <object class="GtkCheckButton" id="do_not_disturb_check">
+                        <property name="label" translatable="yes">Enable Do Not Disturb</property>
+                        <property name="visible">True</property>
+                        <property name="can_focus">True</property>
+                        <property name="receives_default">False</property>
+                        <property name="halign">start</property>
+                        <property name="hexpand">True</property></object>
+                      </child>
+                    <child>
+                      <object class="GtkCheckButton" id="history_enabled_check">
+                        <property name="label" translatable="yes">Enable Notification History</property>
+                        <property name="visible">True</property>
+                        <property name="can_focus">True</property>
+                        <property name="receives_default">False</property>
+                        <property name="halign">start</property>
+                        <property name="tooltip_text" translatable="yes">When enabled, notifications are stored for later viewing. When disabled, no notification history is kept for privacy. Note: This only controls Nexaris's notification storage; system logs may still contain notification data.</property>
+                      <property name="hexpand">True</property></object>
+                      </child>
+                  </object>
+                </child>
+              <property name="orientation">vertical</property><property name="vexpand">True</property></object>
+            </child>
+            <property name="label" translatable="yes">General Options</property>
+          <property name="hexpand">True</property></object>
+          </child>
+        <child>
+          <object class="GtkFrame">
+            <property name="visible">True</property>
+            <property name="can_focus">False</property>
+            <child>
+              <object class="GtkBox">
+                <property name="visible">True</property>
+                <property name="can_focus">False</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="visible">True</property>
+                    <property name="can_focus">False</property>
+                    <property name="margin_top">6</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkGrid">
+                        <property name="visible">True</property>
+                        <property name="can_focus">False</property>
+                        <property name="row_spacing">6</property>
+                        <property name="column_spacing">12</property>
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="visible">True</property>
+                            <property name="can_focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="label" translatable="yes">_Timeout (ms):</property>
+                            <property name="use_underline">True</property>
+                            <property name="mnemonic_widget">timeout_spin</property>
+                          </object>
+</child>
+                        <child>
+                          <object class="GtkSpinButton" id="timeout_spin">
+                            <property name="visible">True</property>
+                            <property name="can_focus">True</property>
+                            <property name="adjustment">timeout_adjustment</property>
+                            <property name="climb_rate">1000</property>
+                            <property name="digits">0</property>
+                            <property name="numeric">True</property>
+                            <property name="value">7000</property>
+                            <property name="tooltip_text" translatable="yes">Default timeout for notifications in milliseconds. Use 0 for no timeout (persistent).</property>
+                          </object>
+</child>
+                      <property name="hexpand">True</property></object>
+                      </child>
+                    <child>
+                      <object class="GtkCheckButton" id="enable_persistence_check">
+                        <property name="label" translatable="yes">Allow Persistent Notifications</property>
+                        <property name="visible">True</property>
+                        <property name="can_focus">True</property>
+                        <property name="receives_default">False</property>
+                        <property name="halign">start</property>
+                        <property name="tooltip_text" translatable="yes">Allow applications to create notifications that don't disappear automatically</property>
+                      <property name="hexpand">True</property></object>
+                      </child>
+                    <child>
+                      <object class="GtkCheckButton" id="show_countdown_check">
+                        <property name="label" translatable="yes">Show Countdown Timer</property>
+                        <property name="visible">True</property>
+                        <property name="can_focus">True</property>
+                        <property name="receives_default">False</property>
+                        <property name="halign">start</property>
+                        <property name="tooltip_text" translatable="yes">Show countdown timer on all timed notifications (not just those with actions)</property>
+                      <property name="hexpand">True</property></object>
+                      </child>
+                    <child>
+                      <object class="GtkCheckButton" id="force_display_check">
+                        <property name="label" translatable="yes">Force Display All Notifications</property>
+                        <property name="visible">True</property>
+                        <property name="can_focus">True</property>
+                        <property name="receives_default">False</property>
+                        <property name="halign">start</property>
+                        <property name="tooltip_text" translatable="yes">Show all notifications regardless of urgency, fullscreen, or screensaver state. Do Not Disturb still takes precedence.</property>
+                      <property name="hexpand">True</property></object>
+                      </child>
+                  </object>
+                </child>
+              <property name="orientation">vertical</property><property name="vexpand">True</property></object>
+            </child>
+            <property name="label" translatable="yes">Timeout &amp; Behavior</property>
+          <property name="hexpand">True</property></object>
+          </child>
+      <child>
+          <object class="GtkBox">
+            <property name="can_focus">False</property>
+            <child>
+              <object class="GtkButton" id="button1">
+                <property name="label" translatable="yes">_Preview</property>
+                <property name="visible">True</property>
+                <property name="can_focus">True</property>
+                <property name="use_underline">True</property>
+                <property name="icon_name">nexaris-notification-properties</property><property name="hexpand">True</property></object>
+              </child>
+            <child>
+              <object class="GtkButton" id="button2">
+                <property name="label" translatable="yes">_Close</property>
+                <property name="visible">True</property>
+                <property name="can_focus">True</property>
+                <property name="use_underline">True</property>
+                <property name="icon_name">window-close</property><property name="hexpand">True</property></object>
+              </child>
+          <property name="orientation">horizontal</property><property name="halign">end</property></object>
+          </child>
+        </object>
+    </child>
+  <property name="default-width">480</property></object>
+</interface>

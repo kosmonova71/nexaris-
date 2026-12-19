@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
 <!ENTITY appversion "2.26">
-<!ENTITY app "mate-user-share">
+<!ENTITY app "nexaris-user-share">
 ]>
 <article id="index" lang="lt">
   <articleinfo>
 	 <title>Asmeninių failų talpinimo vadovas</title>
-     <copyright><year>2015-2020</year> <holder>MATE dokumentacijos projektas</holder></copyright>
+     <copyright><year>2015-2020</year> <holder>Nexaris dokumentacijos projektas</holder></copyright>
 	 <copyright><year>2009</year> <holder>Red Hat, Inc.</holder></copyright>
 
 	 <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="legal.xml"/>
@@ -21,33 +21,33 @@
 			 <para role="author">Matthias Clasen <email>mclasen@redhat.com</email></para>
 		  </revdescription></revision>
 	 </revhistory>
-	 <releaseinfo>Šis vadovas aprašo mate-user-share versiją 2.26.</releaseinfo>
+	 <releaseinfo>Šis vadovas aprašo nexaris-user-share versiją 2.26.</releaseinfo>
 	 <legalnotice>
 		<title>Atsiliepimai</title>
-		<para>Pranešimui apie programos klaidą arba pasiūlymams dėl mate-user-share programos ar šio žinyno, sekite nuorodas <ulink url="help:mate-user-guide/feedback" type="help">MATE atsako puslapyje</ulink>.</para>
+		<para>Pranešimui apie programos klaidą arba pasiūlymams dėl nexaris-user-share programos ar šio žinyno, sekite nuorodas <ulink url="help:nexaris-user-guide/feedback" type="help">Nexaris atsako puslapyje</ulink>.</para>
 	 </legalnotice>
     <abstract role="description">
-      <para>mate-user-share yra sesijų tarnyba, leidžianti lengvai dalintis failais tarp keleto kompiuterių.</para>
+      <para>nexaris-user-share yra sesijų tarnyba, leidžianti lengvai dalintis failais tarp keleto kompiuterių.</para>
     </abstract>
   </articleinfo>
-  <indexterm><primary>mate-user-share</primary></indexterm>
+  <indexterm><primary>nexaris-user-share</primary></indexterm>
   <indexterm><primary>dalijimasis failais</primary></indexterm>
   <indexterm><primary>dalijimasis</primary></indexterm>
 
-  <sect1 id="mate-user-share-intro">
+  <sect1 id="nexaris-user-share-intro">
 	 <title>Įžanga</title>
-	 <para>mate-user-share yra sesijų tarnyba, kuri eksportuoja jūsų namų katalogo aplanko <filename>Vieša</filename> turinį, todėl jis gali būti lengvai pasiekiamas iš kitų to paties tinklo kompiuterių. Kituose kompiuteriuose <application>caja</application> Tinklo lange viešas aplankas bus rodomas kaip „<replaceable>naudotojo</replaceable> bendrinami failai“. <replaceable>naudotojo</replaceable> vardas bus pakeistas jūsų naudotojo vardu.</para>
-	 <para>mate-user-share naudoja WebDAV serverį <filename>Vieša</filename> aplanko bendrinimui ir skleidžia jo turinį vietiniame tinkle naudojant mDNS.</para>
-         <para>Taip pat mate-user-share gali bendrinti failus per „Bluetooth“ ObexFTP ir priimti per „Bluetooth“ į jūsų kompiuterį ObexPush siunčiamus failus.</para>
+	 <para>nexaris-user-share yra sesijų tarnyba, kuri eksportuoja jūsų namų katalogo aplanko <filename>Vieša</filename> turinį, todėl jis gali būti lengvai pasiekiamas iš kitų to paties tinklo kompiuterių. Kituose kompiuteriuose <application>caja</application> Tinklo lange viešas aplankas bus rodomas kaip „<replaceable>naudotojo</replaceable> bendrinami failai“. <replaceable>naudotojo</replaceable> vardas bus pakeistas jūsų naudotojo vardu.</para>
+	 <para>nexaris-user-share naudoja WebDAV serverį <filename>Vieša</filename> aplanko bendrinimui ir skleidžia jo turinį vietiniame tinkle naudojant mDNS.</para>
+         <para>Taip pat nexaris-user-share gali bendrinti failus per „Bluetooth“ ObexFTP ir priimti per „Bluetooth“ į jūsų kompiuterį ObexPush siunčiamus failus.</para>
   </sect1>
 
-  <sect1 id="mate-user-share-getting-started">
+  <sect1 id="nexaris-user-share-getting-started">
     <title>Darbo pradžia</title>
 
-    <sect2 id="mate-user-share-start">
-       <title>Paleidžiama mate-user-share</title>
+    <sect2 id="nexaris-user-share-start">
+       <title>Paleidžiama nexaris-user-share</title>
 
-       <para>mate-user-share tarnyba paprastai paleidžia <application>mate-session</application> jums prisijungus. Tą galite pakeisti atverdami <menuchoice><guimenu>Nustatymai</guimenu><guimenu>Paleidžiamos programos</guimenu></menuchoice> <guimenu>Sistemos</guimenu> meniu ir pasirinkdami „User Sharing“ punktą automatiškai paleidžiamų programų sąraše.</para>
+       <para>nexaris-user-share tarnyba paprastai paleidžia <application>nexaris-session</application> jums prisijungus. Tą galite pakeisti atverdami <menuchoice><guimenu>Nustatymai</guimenu><guimenu>Paleidžiamos programos</guimenu></menuchoice> <guimenu>Sistemos</guimenu> meniu ir pasirinkdami „User Sharing“ punktą automatiškai paleidžiamų programų sąraše.</para>
 
        <para>Naudokite Failų bendrinimo nuostatas, kad konfigūruotumėte įvairius dalijimosi failais aspektus. Jas rasite <guimenu>Sistemos</guimenu> meniu, <menuchoice><guimenu>Nuostatos</guimenu><guimenu>Asmeninių failų bendrinimas</guimenu></menuchoice>.</para>
        <figure id="file-sharing-preferences">
@@ -62,7 +62,7 @@
        </figure>
 
      </sect2>
-     <sect2 id="mate-user-share-enabling-sharing">
+     <sect2 id="nexaris-user-share-enabling-sharing">
        <title>Įgalinti failų bendrinimą tinkle</title>
        <para>Atidarykite Failų bendrinimo nuostatas per <menuchoice><guimenu>Nuostatos</guimenu><guimenu>Asmeninių failų bendrinimas</guimenu></menuchoice> <guimenu>Sistemos</guimenu> meniu.</para>
        <figure id="sharing-over-the-network">
@@ -88,7 +88,7 @@
          </itemizedlist><note><para>Kai nustatote slaptažodį, turite jį duoti visiems, kam norite duoti prieigą prie bendrinamų failų – todėl turėtumėte naudoti kitokį slaptažodį, negu naudojate savo reikmėms.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-enabling-bluetooth">
+     <sect2 id="nexaris-user-share-enabling-bluetooth">
        <title>Įgalinti failų bendrinimą per „Bluetooth“</title>
        <para>Atidarykite Failų bendrinimo nuostatas per <menuchoice><guimenu>Nuostatos</guimenu><guimenu>Asmeninių failų bendrinimas</guimenu></menuchoice> <guimenu>Sistemos</guimenu> meniu.</para>
        <figure id="sharing-over-bluetooth">
@@ -104,7 +104,7 @@
        <para>Kad įgalintumėte failų bendrinimą per „Bluetooth“, pažymėkite <guilabel>Bendrinti viešus failus per „Bluetooth“</guilabel> langelį. Kad leistumėte nuotoliniams „Bluetooth“ įrenginiams trinti failus jūsų bendriname aplanke, pažymėkite <guilabel>Leisti nuotoliniams įrenginiams šalinti failus</guilabel> langelį. Kad leistumėte net ir nesuporuotiems įrenginiams pasiekti jūsų bendrinamo aplanko failus, pasirinkite <guilabel>Nuotoliniams įrenginiams reikalauti suporavimo su šiuo kompiuteriu</guilabel>.<note><para>Kuomet leidžiate nesuporuotiems įrenginiams pasiekti bendrinamus failus, kiekvienas su „Bluetooth“ turinčiu mobiliuoju telefonu netoli jūsų kompiuterio gali pasiekti ir netgi galimai keisti jūsų bendrinamus failus.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-bluetooth-receiving">
+     <sect2 id="nexaris-user-share-bluetooth-receiving">
        <title>Gaunami failai „Bluetooth“ ryšiu</title>
        <para>Atidarykite Failų bendrinimo nuostatas per <menuchoice><guimenu>Nuostatos</guimenu><guimenu>Asmeninių failų bendrinimas</guimenu></menuchoice> <guimenu>Sistemos</guimenu> meniu.</para>
        <figure id="receiving-over-bluetooth">

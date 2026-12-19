@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja-actions package.
 # Aleksey Kabanov <ak099@mail.ru>, 2021
 # Victor Kukshiev <andrey0bolkonsky@gmail.com>, 2021
@@ -114,11 +114,11 @@ msgstr ""
 msgid ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 The MATE developers"
+"Copyright © 2021 The Nexaris developers"
 msgstr ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 The MATE developers"
+"Copyright © 2021 The Nexaris developers"
 
 #: src/core/na-about.c:99
 msgid "Caja-Actions"
@@ -162,8 +162,8 @@ msgstr ""
 "Артём Котлубай <artemkotlubai@yandex.ru>"
 
 #: src/core/na-desktop-environment.c:39
-msgid "MATE desktop"
-msgstr "Рабочий стол MATE"
+msgid "Nexaris desktop"
+msgstr "Рабочий стол Nexaris"
 
 #: src/core/na-desktop-environment.c:40
 msgid "KDE desktop"
@@ -822,8 +822,8 @@ msgid "Write error in I/O provider."
 msgstr "Ошибка записи в провайдере ввода / вывода."
 
 #: src/core/na-io-provider.c:1436
-msgid "Unable to delete MateConf schemas."
-msgstr "Не удалось удалить схемы MateConf."
+msgid "Unable to delete NexarisConf schemas."
+msgstr "Не удалось удалить схемы NexarisConf."
 
 #: src/core/na-io-provider.c:1440
 msgid "Unable to delete configuration."
@@ -1787,9 +1787,9 @@ msgstr ""
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: src/cact/cact.desktop.in:13
-msgid "caja;actions;configuration;tool;settings;MATE;filebrowser;"
+msgid "caja;actions;configuration;tool;settings;Nexaris;filebrowser;"
 msgstr ""
-"caja;actions;configuration;tool;settings;MATE;filebrowser;конфигурация;настройки;"
+"caja;actions;configuration;tool;settings;Nexaris;filebrowser;конфигурация;настройки;"
 
 #. Translators: The action <label> is about to be exported
 #: src/cact/cact-export-ask.c:401
@@ -3947,15 +3947,15 @@ msgid "Output the menu schemas"
 msgstr "Вывод схемы меню"
 
 #: src/utils/na-print-schemas.c:136
-msgid "Output the Caja-Actions MateConf schemas on stdout."
-msgstr "Вывести Caja-Actions MateConf схемы на стандартный вывод."
+msgid "Output the Caja-Actions NexarisConf schemas on stdout."
+msgstr "Вывести Caja-Actions NexarisConf схемы на стандартный вывод."
 
 #: src/utils/na-print-schemas.c:140
 msgid ""
-"As of version 3.1.0, MateConf as an I/O provider is deprecated.\n"
+"As of version 3.1.0, NexarisConf as an I/O provider is deprecated.\n"
 "This program is no more maintained."
 msgstr ""
-"Начиная с версии 3.1.0 MateConf как провайдер ввода / вывода устарел.\n"
+"Начиная с версии 3.1.0 NexarisConf как провайдер ввода / вывода устарел.\n"
 "Эта программа больше не поддерживается."
 
 #: src/utils/na-print-schemas.c:159

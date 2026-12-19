@@ -410,11 +410,11 @@
       <formalpara>
         <title>Checking for prerequisites</title>
         <para>
-          This action will require <productname>MateDialog</productname>.
+          This action will require <productname>NexarisDialog</productname>.
         </para>
       </formalpara>
       <para>
-        <productname>MateDialog</productname> is a program which will allow you to create a graphical
+        <productname>NexarisDialog</productname> is a program which will allow you to create a graphical
         user interface from a command-line.
       </para>
       <para>
@@ -675,7 +675,7 @@
             <textobject>
               <phrase>
                 Shows the result of the execution of your first action.
-                This is <productname>MateDialog</productname> dialog box, displaying the URI of the selected item.
+                This is <productname>NexarisDialog</productname> dialog box, displaying the URI of the selected item.
               </phrase>
             </textobject>
           </mediaobject>

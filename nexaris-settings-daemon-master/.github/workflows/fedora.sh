@@ -28,12 +28,12 @@ requires+=(
 	libayatana-appindicator-gtk4-devel
 	libSM-devel
 	libcanberra-devel
-	libmatekbd-devel
-	libmatemixer-devel
+	libnexaris-kbd-devel
+	libnexaris-mixer-devel
 	libnotify-devel
 	make
-	mate-common
-	mate-desktop-devel
+	nexaris-common
+	nexaris-desktop-devel
 	nss-devel
 	polkit-devel
 	pulseaudio-libs-devel

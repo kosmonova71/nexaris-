@@ -22,19 +22,19 @@ SUBDIRS = docs sounds $(APMDIR)
 
 DIST_SUBDIRS = docs sounds apmlib
 
-applet_in_files = org.mate.applets.BattstatApplet.mate-panel-applet.desktop.in
-service_in_files = org.mate.panel.applet.BattstatAppletFactory.service.in
-gschema_in_files = org.mate.panel.applet.battstat.gschema.xml.in
+applet_in_files = org.nexaris.applets.BattstatApplet.nexaris-panel-applet.desktop.in
+service_in_files = org.nexaris.panel.applet.BattstatAppletFactory.service.in
+gschema_in_files = org.nexaris.panel.applet.battstat.gschema.xml.in
 
 AM_CPPFLAGS =					\
 	${WARN_CFLAGS}				\
-	$(MATE_APPLETS4_CFLAGS)			\
+	$(Nexaris_APPLETS4_CFLAGS)			\
 	$(LIBNOTIFY_CFLAGS)			\
 	$(UPOWER_CFLAGS)			\
 	$(APMINC)				\
 	$(ACPIINC)				\
 	-DG_LOG_DOMAIN=\"battstat_applet\"	\
-	-DBATTSTAT_RESOURCE_PATH=\""/org/mate/mate-applets/battstat/"\" \
+	-DBATTSTAT_RESOURCE_PATH=\""/org/nexaris/nexaris-applets/battstat/"\" \
 	$(NULL)
 
 BUILT_SOURCES =			\
@@ -56,7 +56,7 @@ APPLET_SOURCES =		\
 	$(NULL)
 
 APPLET_LIBS =			\
-	$(MATE_APPLETS4_LIBS)	\
+	$(Nexaris_APPLETS4_LIBS)	\
 	$(LIBNOTIFY_LIBS)	\
 	$(APMLIB)		\
 	$(UPOWER_LIBS)		\
@@ -64,14 +64,14 @@ APPLET_LIBS =			\
 	$(NULL)
 
 if ENABLE_IN_PROCESS
-APPLET_LOCATION = $(pkglibdir)/libmate-battstat-applet.so
+APPLET_LOCATION = $(pkglibdir)/libnexaris-battstat-applet.so
 
-pkglib_LTLIBRARIES = libmate-battstat-applet.la
-nodist_libmate_battstat_applet_la_SOURCES = $(BUILT_SOURCES)
-libmate_battstat_applet_la_SOURCES = $(APPLET_SOURCES)
-libmate_battstat_applet_la_CFLAGS = $(AM_CFLAGS)
-libmate_battstat_applet_la_LDFLAGS = -module -avoid-version
-libmate_battstat_applet_la_LIBADD = $(APPLET_LIBS)
+pkglib_LTLIBRARIES = libnexaris-battstat-applet.la
+nodist_libnexaris_battstat_applet_la_SOURCES = $(BUILT_SOURCES)
+libnexaris_battstat_applet_la_SOURCES = $(APPLET_SOURCES)
+libnexaris_battstat_applet_la_CFLAGS = $(AM_CFLAGS)
+libnexaris_battstat_applet_la_LDFLAGS = -module -avoid-version
+libnexaris_battstat_applet_la_LIBADD = $(APPLET_LIBS)
 
 else !ENABLE_IN_PROCESS
 APPLET_LOCATION = $(libexecdir)/battstat-applet
@@ -100,8 +100,8 @@ battstat-resources.h: battstat-resources.gresource.xml $(shell $(GLIB_COMPILE_RE
 gsettings_SCHEMAS = $(gschema_in_files:.xml.in=.xml)
 @GSETTINGS_RULES@
 
-appletdir       = $(datadir)/mate-panel/applets
-applet_DATA     = $(applet_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletdir       = $(datadir)/nexaris-panel/applets
+applet_DATA     = $(applet_in_files:.nexaris-panel-applet.desktop.in=.nexaris-panel-applet)
 
 $(applet_in_files): $(applet_in_files).in Makefile
 	$(AM_V_GEN)sed \

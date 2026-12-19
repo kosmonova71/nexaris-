@@ -16,7 +16,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2018-09-27 15:25+0000\n"
 "Last-Translator: Stéphane PETRUS <stephane.petrus@mailfence.com>, 2021\n"
-"Language-Team: French (https://app.transifex.com/mate/teams/13566/fr/)\n"
+"Language-Team: French (https://app.transifex.com/nexaris/teams/13566/fr/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -27,8 +27,8 @@ msgstr ""
 msgctxt "_"
 msgid "translator-credits"
 msgstr ""
-"Contributeurs au projet MATE :\n"
-"Voir https://www.transifex.com/mate/teams/13566/fr/\n"
+"Contributeurs au projet Nexaris :\n"
+"Voir https://www.transifex.com/nexaris/teams/13566/fr/\n"
 "\n"
 "Contributeurs au projet GNOME :\n"
 "Vincent Renardias <vincent@ldsol.com>, 1998-2000.\n"
@@ -56,8 +56,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:18
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>Projet de documentation MATE</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Projet de documentation Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:22
@@ -77,8 +77,8 @@ msgstr "<year>2004</year> <holder>Michiel Sikkes</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:46 C/index.docbook:99
-msgid "MATE Documentation Project"
-msgstr "Le projet de documentation MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Le projet de documentation Nexaris"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -89,11 +89,11 @@ msgstr "GNOME Documentation Project"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:55
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>Nexaris Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Desktop</orgname> </affiliation>"
 msgstr ""
-"<firstname>MATE équipe de documentation </firstname> <surname/> "
-"<affiliation> <orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>Nexaris équipe de documentation </firstname> <surname/> "
+"<affiliation> <orgname>Nexaris Desktop</orgname> </affiliation>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:62
@@ -119,8 +119,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:98
-msgid "MATE Documentation Team"
-msgstr "Équipe de documentation MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Équipe de documentation Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:94
@@ -174,12 +174,12 @@ msgstr "Votre avis"
 #: C/index.docbook:123
 msgid ""
 "To report a bug or make a suggestion regarding the Panel Trash applet or "
-"this manual, follow the directions in the <ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"this manual, follow the directions in the <ulink url=\"help:nexaris-user-"
+"guide/feedback\" type=\"help\">Nexaris Feedback Page</ulink>."
 msgstr ""
 "Pour signaler un bug ou faire une suggestion en rapport avec l'applet "
 "Corbeille du tableau de bord ou ce manuel, suivez les instructions de <ulink"
-" url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+" url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 
 #. (itstool) path: article/indexterm
@@ -258,10 +258,10 @@ msgstr ""
 #: C/index.docbook:165
 msgid ""
 "For more information on working with the panel, see the <ulink type=\"help\""
-" url=\"help:mate-user-guide/panels\">Desktop User Guide</ulink>."
+" url=\"help:nexaris-user-guide/panels\">Desktop User Guide</ulink>."
 msgstr ""
 "Pour plus d'informations sur le fonctionnement du tableau de bord, consultez"
-" le <ulink type=\"help\" url=\"help:mate-user-guide/panels\">Guide "
+" le <ulink type=\"help\" url=\"help:nexaris-user-guide/panels\">Guide "
 "d'utilisation du bureau</ulink>."
 
 #. (itstool) path: sect1/title
@@ -363,12 +363,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Ce manuel fait partie de la collection de manuels MATE distribués selon les "
+"Ce manuel fait partie de la collection de manuels Nexaris distribués selon les "
 "termes de la licence de documentation libre GNU. Si vous souhaitez "
 "distribuer ce manuel indépendamment de la collection, vous devez joindre un "
 "exemplaire de la licence au document, comme indiqué dans la section 6 de "
@@ -378,15 +378,15 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "La plupart des noms utilisés par les entreprises pour distinguer leurs "
 "produits et services sont des marques déposées. Lorsque ces noms "
-"apparaissent dans la documentation MATE et que les membres du projet de "
-"Documentation MATE sont informés de l'existence de ces marques déposées, "
+"apparaissent dans la documentation Nexaris et que les membres du projet de "
+"Documentation Nexaris sont informés de l'existence de ces marques déposées, "
 "soit ces noms entiers, soit leur première lettre est en majuscule."
 
 #. (itstool) path: listitem/para

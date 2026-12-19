@@ -3,7 +3,7 @@
  * Copyright (C) 2001-2003 Bastien Nocera <hadess@hadess.net>
  * Copyright (C) 2006-2007 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2008 Jens Granseuer <jensgr@gmx.net>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -31,6 +31,13 @@
 #include <X11/XKBlib.h>
 #include <X11/extensions/XKB.h>
 #include <gdk/gdkkeysyms.h>
+#endif
+
+/* Wayland-only build (configure --enable-x11 is off by default):
+ * compile out the X11 code paths.  They are all guarded by
+ * GDK_WINDOWING_X11 and already unreachable on Wayland displays. */
+#ifndef ENABLE_X11
+#undef GDK_WINDOWING_X11
 #endif
 
 #include "eggaccelerators.h"
@@ -101,7 +108,7 @@ grab_key_real_on_display (Display  *dpy,
  * all combinations of the ignored modifiers and those actually used
  * for the binding (if any).
  *
- * inspired by all_combinations from mate-panel/mate-panel/global-keys.c
+ * inspired by all_combinations from nexaris-panel/nexaris-panel/global-keys.c
  *
  * This may generate X errors.  The correct way to use this is like:
  *

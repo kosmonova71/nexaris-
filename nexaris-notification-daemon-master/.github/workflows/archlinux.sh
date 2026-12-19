@@ -16,7 +16,7 @@ requires=(
 	clang  # Build with clang on Archlinux
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-notification-daemon
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris-notification-daemon
 requires+=(
 	autoconf-archive
 	gcc
@@ -27,8 +27,8 @@ requires+=(
 	libnotify
 	libwnck3
 	make
-	mate-common
-	mate-panel
+	nexaris-common
+	nexaris-panel
 	python
 	which
 )

@@ -1,5 +1,5 @@
 /*
- * MATE CPUFreq Applet
+ * Nexaris CPUFreq Applet
  * Copyright (C) 2004 Carlos Garcia Campos <carlosgc@gnome.org>
  *
  *  This library is free software; you can redistribute it and/or
@@ -16,7 +16,7 @@
  *  License along with this library; if not, write to the Free
  *  Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
  *
- * Authors : Carlos García Campos <carlosgc@gnome.org>
+ * Authors : Carlos Garcï¿½a Campos <carlosgc@gnome.org>
  */
 
 #ifdef HAVE_CONFIG_H
@@ -355,7 +355,7 @@ cpufreq_prefs_dialog_response_cb (CPUFreqPrefs *prefs,
 
     if (response == GTK_RESPONSE_HELP) {
         gtk_show_uri_on_window (GTK_WINDOW (prefs->priv->dialog),
-                                "help:mate-cpufreq-applet/cpufreq-applet-prefs",
+                                "help:nexaris-cpufreq-applet/cpufreq-applet-prefs",
                                 gtk_get_current_event_time (),
                                 &error);
 
@@ -374,9 +374,9 @@ static void
 cpufreq_prefs_dialog_update_visibility (CPUFreqPrefs *prefs)
 {
     if (cpufreq_utils_get_n_cpus () > 1)
-        gtk_widget_show (prefs->priv->monitor_settings_frame);
+        gtk_widget_set_visible (prefs->priv->monitor_settings_frame, TRUE);
     else
-        gtk_widget_hide (prefs->priv->monitor_settings_frame);
+        gtk_widget_set_visible (prefs->priv->monitor_settings_frame, FALSE);
 }
 
 static void
@@ -600,5 +600,5 @@ cpufreq_preferences_dialog_run (CPUFreqPrefs *prefs,
     cpufreq_prefs_dialog_update_visibility (prefs);
     cpufreq_prefs_dialog_update (prefs);
 
-    gtk_widget_show (prefs->priv->dialog);
+    gtk_widget_set_visible (prefs->priv->dialog, TRUE);
 }

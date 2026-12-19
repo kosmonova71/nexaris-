@@ -1,5 +1,5 @@
 project(
-  'mate-applets',
+  'nexaris-applets',
   'c',
   version: '1.28.1',
   meson_version: '>= 0.56.0',
@@ -10,33 +10,35 @@ project(
   ],
 )
 
-mate_applets_version = meson.project_version()
+nexaris_applets_version = meson.project_version()
 
-mate_applets_prefix = get_option('prefix')
-mate_applets_datadir = join_paths(mate_applets_prefix, get_option('datadir'))
-mate_applets_libexecdir = join_paths(mate_applets_prefix, get_option('libexecdir'))
-mate_applets_pkglibdir = join_paths(mate_applets_prefix, get_option('libdir'), 'mate-panel')
-mate_applets_localedir = join_paths(mate_applets_prefix, get_option('localedir'))
-mate_applets_schemadir = join_paths(mate_applets_datadir, 'glib-2.0', 'schemas')
-mate_applets_applet_location = join_paths(mate_applets_libexecdir, 'APPLETSUBDIR')
+nexaris_applets_prefix = get_option('prefix')
+nexaris_applets_datadir = join_paths(nexaris_applets_prefix, get_option('datadir'))
+nexaris_applets_libexecdir = join_paths(nexaris_applets_prefix, get_option('libexecdir'))
+nexaris_applets_pkglibdir = join_paths(nexaris_applets_prefix, get_option('libdir'), 'nexaris-panel')
+nexaris_applets_localedir = join_paths(nexaris_applets_prefix, get_option('localedir'))
+nexaris_applets_schemadir = join_paths(nexaris_applets_datadir, 'glib-2.0', 'schemas')
+nexaris_applets_applet_location = join_paths(nexaris_applets_libexecdir, 'APPLETSUBDIR')
 
 cc = meson.get_compiler('c')
 
-# This tree is the GTK4 port of mate-applets.  The GTK3 build remains
+# This tree is the GTK4 port of nexaris-applets.  The GTK3 build remains
 # available through the autotools build system (configure.ac /
 # Makefile.am), which is left untouched.
 
 config_h = configuration_data()
-config_h.set_quoted('GETTEXT_PACKAGE', 'mate-applets')
+config_h.set_quoted('GETTEXT_PACKAGE', 'nexaris-applets')
 config_h.set_quoted('PACKAGE', meson.project_name())
 config_h.set_quoted('PACKAGE_NAME', meson.project_name())
-config_h.set_quoted('PACKAGE_STRING', '@0@ @1@'.format(meson.project_name(), mate_applets_version))
+config_h.set_quoted('PACKAGE_STRING', '@0@ @1@'.format(meson.project_name(), nexaris_applets_version))
 config_h.set_quoted('PACKAGE_TARNAME', meson.project_name())
-config_h.set_quoted('PACKAGE_URL', 'https://mate-desktop.org')
-config_h.set_quoted('PACKAGE_VERSION', mate_applets_version)
-config_h.set_quoted('VERSION', mate_applets_version)
-config_h.set_quoted('MATELOCALEDIR', mate_applets_localedir)
-config_h.set_quoted('DATADIR', mate_applets_datadir)
+config_h.set_quoted('PACKAGE_URL', 'https://nexaris-desktop.org')
+config_h.set_quoted('PACKAGE_VERSION', nexaris_applets_version)
+config_h.set_quoted('VERSION', nexaris_applets_version)
+config_h.set_quoted('NEXARISLOCALEDIR', nexaris_applets_localedir)
+config_h.set_quoted('NexarisLOCALEDIR', nexaris_applets_localedir)
+config_h.set_quoted('NEXARISLOCALEDIR', nexaris_applets_localedir)
+config_h.set_quoted('DATADIR', nexaris_applets_datadir)
 config_h.set('ENABLE_NLS', 1)
 config_h.set('STDC_HEADERS', 1)
 
@@ -104,7 +106,7 @@ gio_unix_dep = dependency('gio-unix-2.0')
 glib_dep = dependency('glib-2.0')
 libxml_dep = dependency('libxml-2.0')
 
-panel_applet_dep = dependency('libmatepanelapplet-4.0')
+panel_applet_dep = dependency('libnexaris-panelapplet-4.0')
 
 dependency_names = []
 foreach d : [gtk_dep, gio_dep, gio_unix_dep, glib_dep, libxml_dep, panel_applet_dep]
@@ -139,8 +141,8 @@ endif
 json_glib_dep = dependency('json-glib-1.0', required: false)
 soup_dep = dependency('libsoup-3.0', required: false)
 
-mateweather_dep = dependency('mateweather', required: false)
-mate_desktop_dep = dependency('mate-desktop-2.0', required: false)
+nexarisweather_dep = dependency('nexarisweather', required: false)
+nexaris_desktop_dep = dependency('nexaris-desktop-2.0', required: false)
 libwnck_dep = dependency('libwnck-4.0', required: false)
 
 dbus_glib_dep = dependency('dbus-glib-1', required: false)
@@ -151,11 +153,11 @@ endif
 
 # X11 is kept for the applets that are inherently X11 (accessx-status
 # uses XKB; trash/stickynotes have X11-only code paths gated behind
-# GDK_WINDOWING_X11, which the GTK4 compat header disables).
+# GDK_WINDOWING_X11, which the GTK4 compat header disables). Applets
+# that link x11 are skipped entirely when libX11 is absent rather than
+# failing at link time.
 x11_dep = dependency('x11', required: false)
-if not x11_dep.found()
-  x11_dep = declare_dependency(link_args: ['-lX11'])
-endif
+have_x11 = x11_dep.found()
 
 configure_file(output: 'config.h', configuration: config_h)
 
@@ -167,20 +169,20 @@ compat_inc = include_directories('gtk4-compat', '.')
 
 # Force-include the compat header for every C file in this project so
 # GTK3 API call sites keep compiling while being mapped onto GTK4.
-compat_header = files('gtk4-compat/mateapplets-gtk4-compat.h')
+compat_header = files('gtk4-compat/nexarisapplets-gtk4-compat.h')
 add_project_arguments(
-  '-include', join_paths(meson.project_source_root(), 'gtk4-compat', 'mateapplets-gtk4-compat.h'),
+  '-include', join_paths(meson.project_source_root(), 'gtk4-compat', 'nexarisapplets-gtk4-compat.h'),
   '-I' + meson.current_build_dir(),
   '-DHAVE_CONFIG_H',
   language: 'c',
 )
 
 compat_lib = static_library(
-  'mateapplets-compat',
+  'nexarisapplets-compat',
   [
-    'gtk4-compat/mateapplets-ui-manager-gtk4.c',
-    'gtk4-compat/mateapplets-menu-compat.c',
-    'gtk4-compat/mateapplets-panel-menu.c',
+    'gtk4-compat/nexarisapplets-ui-manager-gtk4.c',
+    'gtk4-compat/nexarisapplets-menu-compat.c',
+    'gtk4-compat/nexarisapplets-panel-menu.c',
   ],
   include_directories: compat_inc,
   dependencies: [gtk_dep, libxml_dep, panel_applet_dep],
@@ -199,13 +201,13 @@ compat_dep = declare_dependency(
 # applet's meson.build repeats the same small boilerplate:
 #   - optional gresource bundle compiled in via gnome.compile_resources
 #   - libexec binary linking the GTK4 compat layer
-#   - .mate-panel-applet desktop file, D-Bus service file and
+#   - .nexaris-panel-applet desktop file, D-Bus service file and
 #     gsettings schema installed under the standard locations
 #
 # The substitution values mirror the autotools rules:
 #   @APPLET_LOCATION@  -> <libexecdir>/<applet-binary>
 #   @APPLET_IN_PROCESS@ -> false (all applets here are out-of-process)
-#   @GETTEXT_PACKAGE@   -> mate-applets
+#   @GETTEXT_PACKAGE@   -> nexaris-applets
 
 subdir('timerapplet')
 subdir('command')
@@ -215,8 +217,11 @@ subdir('drivemount')
 if gucharmap_dep.found()
   subdir('charpick')
 endif
-subdir('accessx-status')
-subdir('stickynotes')
+if have_x11
+  subdir('accessx-status')
+  # stickynotes includes <X11/Xatom.h> unconditionally
+  subdir('stickynotes')
+endif
 subdir('invest-applet')
 if upower_dep.found()
   subdir('battstat')
@@ -226,8 +231,8 @@ if libgtop_dep.found()
   subdir('multiload')
   subdir('netspeed')
 endif
-if mateweather_dep.found()
-  subdir('mateweather')
+if nexarisweather_dep.found()
+  subdir('nexarisweather')
 endif
 
 # Compile the installed gsettings schemas after install.
@@ -236,11 +241,12 @@ gnome.post_install(glib_compile_schemas: true)
 
 summary({
   'libgtop applets (multiload, netspeed)': libgtop_dep.found(),
-  'mateweather applet': mateweather_dep.found(),
+  'nexarisweather applet': nexarisweather_dep.found(),
   'libnotify': libnotify_dep.found(),
   'upower (battstat)': upower_dep.found(),
   'gucharmap (charpick)': gucharmap_dep.found(),
   'json-glib/libsoup (invest)': json_glib_dep.found() and soup_dep.found(),
   'polkit/dbus-glib': dbus_glib_dep.found() and polkit_dep.found(),
   'libwnck (stickynotes)': libwnck_dep.found(),
-}, section: 'mate-applets')
+  'libX11 (accessx-status, stickynotes)': have_x11,
+}, section: 'nexaris-applets')

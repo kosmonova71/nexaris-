@@ -1,6 +1,6 @@
 /* copy-theme-dialog.c
  * Copyright (C) 2008 John Millikin <jmillikin@gmail.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -213,19 +213,20 @@ copy_theme_dialog_init (CopyThemeDialog *dlg)
 	gtk_box_pack_start (GTK_BOX (progress_vbox),
 	                    dlg->priv->progress, FALSE, FALSE, 0);
 
-	dlg->priv->current = gtk_label_new ("");
-	gtk_box_pack_start (GTK_BOX (progress_vbox),
-	                    dlg->priv->current, FALSE, FALSE, 0);
-	gtk_widget_set_halign (dlg->priv->current, GTK_ALIGN_START);
+  dlg->priv->current = gtk_label_new ("");
+  gtk_box_pack_start (GTK_BOX (progress_vbox),
+                      dlg->priv->current, FALSE, FALSE, 0);
+  gtk_widget_set_halign (dlg->priv->current, GTK_ALIGN_START);
 
-	gtk_dialog_add_button (GTK_DIALOG (dlg),
-	                       "gtk-cancel", GTK_RESPONSE_CANCEL);
+  gtk_dialog_add_action_widget (GTK_DIALOG (dlg),
+                                gtk_button_new_from_icon_name ("process-stop"),
+                                GTK_RESPONSE_CANCEL);
 
-	gtk_window_set_title (GTK_WINDOW (dlg),
-	                      _("Copying themes"));
-	gtk_container_set_border_width (GTK_CONTAINER (dlg), 6);
+  gtk_window_set_title (GTK_WINDOW (dlg),
+                        _("Copying themes"));
+  gtk_container_set_border_width (GTK_CONTAINER (dlg), 6);
 
-	gtk_widget_show_all (dialog_vbox);
+  gtk_widget_set_visible (dialog_vbox, TRUE);
 }
 
 static void
@@ -256,28 +257,23 @@ add_file_to_dialog (gpointer data, gpointer user_data)
 		priv->total_files++;
 	}
 
-	else
-	{
-		GtkWidget *dialog;
-		gchar *uri;
+ 	else
+ 	{
+ 		GtkAlertDialog *alert_dialog;
+ 		gchar *uri;
+ 		gchar *message;
 
-		dialog = gtk_message_dialog_new (GTK_WINDOW (user_data),
-		                                 GTK_DIALOG_MODAL,
-		                                 GTK_MESSAGE_ERROR,
-		                                 GTK_BUTTONS_OK,
-		                                 _("Invalid screensaver theme"));
-		uri = g_file_get_uri (file);
-		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-		        _("%s does not appear to be a valid screensaver theme."),
-		        uri);
-		g_free (uri);
-		gtk_window_set_title (GTK_WINDOW (dialog), "");
-		gtk_window_set_icon_name (GTK_WINDOW (dialog), "preferences-desktop-screensaver");
+ 		uri = g_file_get_uri (file);
+ 		message = g_strdup_printf (_("%s does not appear to be a valid screensaver theme."), uri);
+ 		g_free (uri);
 
-		gtk_dialog_run (GTK_DIALOG (dialog));
-		gtk_widget_destroy (dialog);
-	}
-}
+ 		alert_dialog = gtk_alert_dialog_new (_("Invalid screensaver theme"));
+ 		gtk_alert_dialog_set_detail (alert_dialog, message);
+ 		gtk_alert_dialog_show (alert_dialog, GTK_WINDOW (user_data));
+ 		g_object_unref (alert_dialog);
+ 		g_free (message);
+ 	}
+ }
 
 static void
 single_copy_complete (GObject *source_object, GAsyncResult *res,
@@ -400,7 +396,7 @@ timeout_display_dialog (gpointer data)
 		CopyThemeDialog *dialog = COPY_THEME_DIALOG (data);
 		if (!copy_finished (dialog))
 		{
-			gtk_widget_show (GTK_WIDGET (dialog));
+			gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 
 			g_signal_connect (dialog, "response",
 			                  G_CALLBACK (copy_theme_dialog_response),
@@ -413,7 +409,7 @@ timeout_display_dialog (gpointer data)
 void
 copy_theme_dialog_begin (CopyThemeDialog *dialog)
 {
-	gtk_widget_hide (GTK_WIDGET (dialog));
+	gtk_widget_set_visible (GTK_WIDGET (dialog), FALSE);
 
 	/* If the copy operation takes more than half a second to
 	 * complete, display the dialog.
@@ -498,16 +494,16 @@ create_titled_label (GtkGrid    *grid,
 	gtk_widget_set_halign (*title_widget, GTK_ALIGN_END);
 	gtk_widget_set_valign (*title_widget, GTK_ALIGN_START);
 
-	gtk_grid_attach (grid, *title_widget,
+  gtk_grid_attach (grid, *title_widget,
 	                 0, row, 1, 1);
-	gtk_widget_show (*title_widget);
+	gtk_widget_set_visible (*title_widget, TRUE);
 
-	*label_text_widget = gtk_label_new ("");
-	gtk_label_set_ellipsize (GTK_LABEL (*label_text_widget), PANGO_ELLIPSIZE_END);
-	gtk_widget_set_hexpand (*label_text_widget, TRUE);
-	gtk_grid_attach (grid, *label_text_widget,
-	                 1, row, 1, 1);
-	gtk_widget_show (*label_text_widget);
-	gtk_widget_set_halign (*label_text_widget, GTK_ALIGN_START);
-	gtk_widget_set_valign (*label_text_widget, GTK_ALIGN_START);
+ 	*label_text_widget = gtk_label_new ("");
+ 	gtk_label_set_ellipsize (GTK_LABEL (*label_text_widget), PANGO_ELLIPSIZE_END);
+ 	gtk_widget_set_hexpand (*label_text_widget, TRUE);
+ 	gtk_grid_attach (grid, *label_text_widget,
+ 	                 1, row, 1, 1);
+ 	gtk_widget_set_visible (*label_text_widget, TRUE);
+ 	gtk_widget_set_halign (*label_text_widget, GTK_ALIGN_START);
+ 	gtk_widget_set_valign (*label_text_widget, GTK_ALIGN_START);
 }

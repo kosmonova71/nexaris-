@@ -9,8 +9,8 @@
 #include <glib.h>
 #include <gtk/gtk.h>
 #include <gio/gio.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 #include <math.h>
 
 #include "global.h"
@@ -411,7 +411,7 @@ load_graph_new (MultiloadApplet *ma, guint n, const gchar *label,
                 const gchar *name, LoadGraphDataFunc get_data)
 {
     LoadGraph *g;
-    MatePanelAppletOrient orient;
+    NexarisPanelAppletOrient orient;
 
     g = g_new0 (LoadGraph, 1);
     g->visible = visible;
@@ -420,7 +420,7 @@ load_graph_new (MultiloadApplet *ma, guint n, const gchar *label,
     g->id = id;
     g->speed = speed;
     g->size = size;
-    g->pixel_size = mate_panel_applet_get_size (ma->applet);
+    g->pixel_size = nexaris_panel_applet_get_size (ma->applet);
     g->tooltip_update = FALSE;
     g->multiload = ma;
 
@@ -428,17 +428,17 @@ load_graph_new (MultiloadApplet *ma, guint n, const gchar *label,
 
     g->box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 
-    orient = mate_panel_applet_get_orient (g->multiload->applet);
+    orient = nexaris_panel_applet_get_orient (g->multiload->applet);
     switch (orient)
     {
-    case MATE_PANEL_APPLET_ORIENT_UP:
-    case MATE_PANEL_APPLET_ORIENT_DOWN:
+    case Nexaris_PANEL_APPLET_ORIENT_UP:
+    case Nexaris_PANEL_APPLET_ORIENT_DOWN:
     {
         g->orient = FALSE;
         break;
     }
-    case MATE_PANEL_APPLET_ORIENT_LEFT:
-    case MATE_PANEL_APPLET_ORIENT_RIGHT:
+    case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+    case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
     {
         g->orient = TRUE;
         break;
@@ -483,7 +483,7 @@ load_graph_new (MultiloadApplet *ma, guint n, const gchar *label,
                       G_CALLBACK(load_graph_leave_cb), g);
 
     gtk_box_pack_start (GTK_BOX (g->box), g->disp, TRUE, TRUE, 0);
-    gtk_widget_show_all(g->box);
+    gtk_widget_set_visible (g->box, TRUE);
 
     return g;
 }

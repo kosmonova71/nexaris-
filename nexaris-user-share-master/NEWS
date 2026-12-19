@@ -1,22 +1,22 @@
-### mate-user-share 1.28.0
+### nexaris-user-share 1.28.0
 
   * Translations update
   * fix warnings in Galician and Lithuanian translations
 
-### mate-user-share 1.27.0
+### nexaris-user-share 1.27.0
 
   * Translations update
   * tx: update resource
   * tx: migrate config file
   * ci: drop -Wunused-parameter compiler cflag from debian build
 
-### mate-user-share 1.26.0
+### nexaris-user-share 1.26.0
 
   * Translations update
   * update copyright to 2021
-  * use MATE_COMPILE_WARNINGS from mate-common
+  * use Nexaris_COMPILE_WARNINGS from nexaris-common
 
-### mate-user-share 1.24.0
+### nexaris-user-share 1.24.0
 
   * Translations update
   * Update copyright to 2020
@@ -26,7 +26,7 @@
   * Let Description in .caja-extension be translatable
   * migrate from intltool to gettext
 
-### mate-user-share 1.23.0
+### nexaris-user-share 1.23.0
 
   * Translations update
   * silent output
@@ -37,13 +37,13 @@
   * Fix HTTPD config notice
   * help: update copyright
 
-### mate-user-share 1.22.0
+### nexaris-user-share 1.22.0
 
   * Translations update
   * Use the same legal.xml file
   * Initialize Travis CI support
 
-### mate-user-share 1.21.0
+### nexaris-user-share 1.21.0
 
   * Translations update
   * caja-share-bar: avoid deprecated 'g_type_class_add_private'
@@ -54,18 +54,18 @@
   * file-share-properties.ui: avoid deprecated:
   * update transifex config with branch specific resoures
 
-### mate-user-share 1.20.0
+### nexaris-user-share 1.20.0
 
   * Translations update
   * require GTK+ 3.22 and GLib 2.50
 
-### mate-user-share 1.19.0
+### nexaris-user-share 1.19.0
 
   * build: use correct macros to fix cross-build
   * don't use deprecated gtk_show_uri
   * Translations update
 
-### mate-user-share 1.18.0
+### nexaris-user-share 1.18.0
 
   * NEWS: use consistent, project wide, markdown-like formatting to make
     generating release announcements easier
@@ -73,38 +73,38 @@
   * Move to GTK+3 (require GTK+ >= 3.14), drop GTK+2 code and --with-gtk
     build option
 
-### mate-user-share 1.16.0
+### nexaris-user-share 1.16.0
 
   * Build: use 'm4' dir for m4 macros, like in other projects
   * GTK+3: port from libunique to GtkApplication
   * Make distcheck use currently selected GTK+ version
   * Translations update
 
-### mate-user-share 1.14.0
+### nexaris-user-share 1.14.0
 
-  * Drop MateConf migration script
+  * Drop NexarisConf migration script
   * Don't translate Keywords field in .desktop files
   * GTK+3: fix some deprecations
   * Translations update
   * Fix Changelog generation
 
-### mate-user-share 1.12.0
+### nexaris-user-share 1.12.0
 
   * Switch to org.gnome.SessionManager (used for BT services start/stop)
   * Drop useless dependency on dbus-1
   * Drop Apache 2.0 support
   * Some more cleanups
 
-### mate-user-share 1.10.0
+### nexaris-user-share 1.10.0
 
   * Add GTK3 support
 
-### mate-user-share 1.8.0
+### nexaris-user-share 1.8.0
 
   * Restore user-guide and port it to yelp.
   * Disable bluetooth by default.
 
-### mate-user-share 1.7.0
+### nexaris-user-share 1.7.0
 
   * Add support for Apache 2.4
   * Add manpage

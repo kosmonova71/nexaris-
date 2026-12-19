@@ -2,7 +2,7 @@
  * vim: set ts=8 sts=8 sw=8 expandtab:
  *
  * Copyright (C) 2007 David Zeuthen <david@fubar.dk>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -41,7 +41,7 @@
 #include "msd-datetime-mechanism.h"
 #include "msd-datetime-generated.h"
 
-#define MSD_DATETIME_DBUS_NAME "org.mate.SettingsDaemon.DateTimeMechanism"
+#define MSD_DATETIME_DBUS_NAME "org.nexaris.SettingsDaemon.DateTimeMechanism"
 #define MSD_DATETIME_DBUS_PATH "/"
 
 enum {
@@ -52,7 +52,7 @@ enum {
 
 struct MsdDatetimeMechanismPrivate
 {
-        MateSettingsDateTimeMechanism *skeleton;
+        NexarisSettingsDateTimeMechanism *skeleton;
         guint                          bus_name_id;
         GMainLoop                     *loop;
         PolkitAuthority               *auth;
@@ -61,32 +61,32 @@ struct MsdDatetimeMechanismPrivate
 static GParamSpec *properties[LAST_PROP] = { NULL };
 
 static void     msd_datetime_mechanism_dispose (GObject     *object);
-static gboolean msd_datetime_mechanism_can_set_timezone_handler (MateSettingsDateTimeMechanism *object,
+static gboolean msd_datetime_mechanism_can_set_timezone_handler (NexarisSettingsDateTimeMechanism *object,
                                                                  GDBusMethodInvocation         *invocation,
                                                                  gpointer                       user_data);
-static gboolean msd_datetime_mechanism_get_timezone_handler (MateSettingsDateTimeMechanism *object,
+static gboolean msd_datetime_mechanism_get_timezone_handler (NexarisSettingsDateTimeMechanism *object,
                                                              GDBusMethodInvocation         *invocation,
                                                              gpointer                       user_data);
-static gboolean msd_datetime_mechanism_set_timezone_handler (MateSettingsDateTimeMechanism *object,
+static gboolean msd_datetime_mechanism_set_timezone_handler (NexarisSettingsDateTimeMechanism *object,
                                                              GDBusMethodInvocation         *invocation,
                                                              const gchar                   *arg_zonefile,
                                                              gpointer                       user_data);
 
-static gboolean msd_datetime_mechanism_adjust_time_handler (MateSettingsDateTimeMechanism *object,
+static gboolean msd_datetime_mechanism_adjust_time_handler (NexarisSettingsDateTimeMechanism *object,
                                                             GDBusMethodInvocation         *invocation,
                                                             gint64                         arg_seconds_to_add,
                                                             gpointer                       user_data);
-static gboolean msd_datetime_mechanism_can_set_time_handler (MateSettingsDateTimeMechanism *object,
+static gboolean msd_datetime_mechanism_can_set_time_handler (NexarisSettingsDateTimeMechanism *object,
                                                              GDBusMethodInvocation         *invocation,
                                                              gpointer                       user_data);
-static gboolean msd_datetime_mechanism_get_hardware_clock_using_utc_handler (MateSettingsDateTimeMechanism *object,
+static gboolean msd_datetime_mechanism_get_hardware_clock_using_utc_handler (NexarisSettingsDateTimeMechanism *object,
                                                                              GDBusMethodInvocation         *invocation,
                                                                              gpointer                       user_data);
-static gboolean msd_datetime_mechanism_set_hardware_clock_using_utc_handler (MateSettingsDateTimeMechanism *object,
+static gboolean msd_datetime_mechanism_set_hardware_clock_using_utc_handler (NexarisSettingsDateTimeMechanism *object,
                                                                              GDBusMethodInvocation         *invocation,
                                                                              gboolean                       arg_is_using_utc,
                                                                              gpointer                       user_data);
-static gboolean msd_datetime_mechanism_set_time_handler (MateSettingsDateTimeMechanism *object,
+static gboolean msd_datetime_mechanism_set_time_handler (NexarisSettingsDateTimeMechanism *object,
                                                          GDBusMethodInvocation         *invocation,
                                                          gint64                         arg_seconds_since_epoch,
                                                          gpointer                       user_data);
@@ -164,7 +164,7 @@ msd_datetime_mechanism_error_get_type (void)
 }
 
 static gboolean
-msd_datetime_mechanism_adjust_time_handler (MateSettingsDateTimeMechanism *object,
+msd_datetime_mechanism_adjust_time_handler (NexarisSettingsDateTimeMechanism *object,
                                             GDBusMethodInvocation         *invocation,
                                             gint64                         seconds_to_add,
                                             gpointer                       user_data)
@@ -189,7 +189,7 @@ msd_datetime_mechanism_adjust_time_handler (MateSettingsDateTimeMechanism *objec
         }
 
         if (!_check_polkit_for_action (mechanism,
-                                       "org.mate.settingsdaemon.datetimemechanism.settime",
+                                       "org.nexaris.settingsdaemon.datetimemechanism.settime",
                                        g_dbus_method_invocation_get_sender (invocation),
                                        &error)) {
                 g_dbus_method_invocation_return_gerror (invocation, error);
@@ -203,7 +203,7 @@ msd_datetime_mechanism_adjust_time_handler (MateSettingsDateTimeMechanism *objec
                 g_dbus_method_invocation_return_gerror (invocation, error);
                 g_error_free (error);
         } else {
-                mate_settings_date_time_mechanism_complete_adjust_time (object, invocation);
+                nexaris_settings_date_time_mechanism_complete_adjust_time (object, invocation);
         }
 
         return ret;
@@ -250,7 +250,7 @@ check_can_do (MsdDatetimeMechanism  *mechanism,
 
 
 static gboolean
-msd_datetime_mechanism_can_set_time_handler (MateSettingsDateTimeMechanism *object,
+msd_datetime_mechanism_can_set_time_handler (NexarisSettingsDateTimeMechanism *object,
                                              GDBusMethodInvocation         *invocation,
                                              gpointer                       user_data)
 {
@@ -262,7 +262,7 @@ msd_datetime_mechanism_can_set_time_handler (MateSettingsDateTimeMechanism *obje
         mechanism = MSD_DATETIME_MECHANISM (user_data);
 
         value = check_can_do (mechanism,
-                              "org.mate.settingsdaemon.datetimemechanism.settime",
+                              "org.nexaris.settingsdaemon.datetimemechanism.settime",
                               g_dbus_method_invocation_get_sender (invocation),
                               &error);
         if (error != NULL) {
@@ -270,7 +270,7 @@ msd_datetime_mechanism_can_set_time_handler (MateSettingsDateTimeMechanism *obje
                 g_error_free (error);
                 ret = FALSE;
         } else {
-                mate_settings_date_time_mechanism_complete_can_set_time (object, invocation, value);
+                nexaris_settings_date_time_mechanism_complete_can_set_time (object, invocation, value);
                 ret = TRUE;
         }
 
@@ -278,7 +278,7 @@ msd_datetime_mechanism_can_set_time_handler (MateSettingsDateTimeMechanism *obje
 }
 
 static gboolean
-msd_datetime_mechanism_can_set_timezone_handler (MateSettingsDateTimeMechanism *object,
+msd_datetime_mechanism_can_set_timezone_handler (NexarisSettingsDateTimeMechanism *object,
                                                  GDBusMethodInvocation         *invocation,
                                                  gpointer                       user_data)
 {
@@ -289,7 +289,7 @@ msd_datetime_mechanism_can_set_timezone_handler (MateSettingsDateTimeMechanism *
 
         mechanism = MSD_DATETIME_MECHANISM (user_data);
         value = check_can_do (mechanism,
-                              "org.mate.settingsdaemon.datetimemechanism.settimezone",
+                              "org.nexaris.settingsdaemon.datetimemechanism.settimezone",
                               g_dbus_method_invocation_get_sender (invocation),
                               &error);
         if (error != NULL) {
@@ -297,7 +297,7 @@ msd_datetime_mechanism_can_set_timezone_handler (MateSettingsDateTimeMechanism *
                 g_error_free (error);
                 ret = FALSE;
         } else {
-                mate_settings_date_time_mechanism_complete_can_set_timezone (object, invocation, value);
+                nexaris_settings_date_time_mechanism_complete_can_set_timezone (object, invocation, value);
                 ret = TRUE;
         }
 
@@ -305,7 +305,7 @@ msd_datetime_mechanism_can_set_timezone_handler (MateSettingsDateTimeMechanism *
 }
 
 static gboolean
-msd_datetime_mechanism_get_hardware_clock_using_utc_handler (MateSettingsDateTimeMechanism *object,
+msd_datetime_mechanism_get_hardware_clock_using_utc_handler (NexarisSettingsDateTimeMechanism *object,
                                                              GDBusMethodInvocation         *invocation,
                                                              gpointer                       user_data G_GNUC_UNUSED)
 {
@@ -354,12 +354,12 @@ msd_datetime_mechanism_get_hardware_clock_using_utc_handler (MateSettingsDateTim
                 return FALSE;
         }
         g_strfreev (lines);
-        mate_settings_date_time_mechanism_complete_get_hardware_clock_using_utc (object, invocation, is_utc);
+        nexaris_settings_date_time_mechanism_complete_get_hardware_clock_using_utc (object, invocation, is_utc);
         return TRUE;
 }
 
 static gboolean
-msd_datetime_mechanism_get_timezone_handler (MateSettingsDateTimeMechanism *object,
+msd_datetime_mechanism_get_timezone_handler (NexarisSettingsDateTimeMechanism *object,
                                              GDBusMethodInvocation         *invocation,
                                              gpointer                       user_data G_GNUC_UNUSED)
 {
@@ -372,13 +372,13 @@ msd_datetime_mechanism_get_timezone_handler (MateSettingsDateTimeMechanism *obje
 
         tz = system_timezone_find ();
 
-        mate_settings_date_time_mechanism_complete_get_timezone (object, invocation, tz);
+        nexaris_settings_date_time_mechanism_complete_get_timezone (object, invocation, tz);
 
         return TRUE;
 }
 
 static gboolean
-msd_datetime_mechanism_set_hardware_clock_using_utc_handler (MateSettingsDateTimeMechanism *object,
+msd_datetime_mechanism_set_hardware_clock_using_utc_handler (NexarisSettingsDateTimeMechanism *object,
                                                              GDBusMethodInvocation         *invocation,
                                                              gboolean                       using_utc,
                                                              gpointer                       user_data)
@@ -388,7 +388,7 @@ msd_datetime_mechanism_set_hardware_clock_using_utc_handler (MateSettingsDateTim
 
         mechanism = MSD_DATETIME_MECHANISM (user_data);
         if (!_check_polkit_for_action (mechanism,
-                                       "org.mate.settingsdaemon.datetimemechanism.configurehwclock",
+                                       "org.nexaris.settingsdaemon.datetimemechanism.configurehwclock",
                                        g_dbus_method_invocation_get_sender (invocation),
                                        &error)) {
                 g_dbus_method_invocation_return_gerror (invocation, error);
@@ -429,12 +429,12 @@ msd_datetime_mechanism_set_hardware_clock_using_utc_handler (MateSettingsDateTim
                 }
 
         }
-        mate_settings_date_time_mechanism_complete_set_hardware_clock_using_utc (object, invocation);
+        nexaris_settings_date_time_mechanism_complete_set_hardware_clock_using_utc (object, invocation);
         return TRUE;
 }
 
 static gboolean
-msd_datetime_mechanism_set_time_handler (MateSettingsDateTimeMechanism *object,
+msd_datetime_mechanism_set_time_handler (NexarisSettingsDateTimeMechanism *object,
                                          GDBusMethodInvocation         *invocation,
                                          gint64                         arg_seconds_since_epoch,
                                          gpointer                       user_data)
@@ -450,7 +450,7 @@ msd_datetime_mechanism_set_time_handler (MateSettingsDateTimeMechanism *object,
         g_debug ("SetTime(%ld) called", arg_seconds_since_epoch);
 
         if (!_check_polkit_for_action (mechanism,
-                                       "org.mate.settingsdaemon.datetimemechanism.settime",
+                                       "org.nexaris.settingsdaemon.datetimemechanism.settime",
                                        g_dbus_method_invocation_get_sender (invocation),
                                        &error)) {
                 g_dbus_method_invocation_return_gerror (invocation, error);
@@ -466,13 +466,13 @@ msd_datetime_mechanism_set_time_handler (MateSettingsDateTimeMechanism *object,
                 g_dbus_method_invocation_return_gerror (invocation, error);
                 g_error_free (error);
         } else {
-                mate_settings_date_time_mechanism_complete_set_time (object, invocation);
+                nexaris_settings_date_time_mechanism_complete_set_time (object, invocation);
         }
         return ret;
 }
 
 static gboolean
-msd_datetime_mechanism_set_timezone_handler (MateSettingsDateTimeMechanism *object,
+msd_datetime_mechanism_set_timezone_handler (NexarisSettingsDateTimeMechanism *object,
                                              GDBusMethodInvocation         *invocation,
                                              const gchar                   *zonefile,
                                              gpointer                       user_data)
@@ -485,7 +485,7 @@ msd_datetime_mechanism_set_timezone_handler (MateSettingsDateTimeMechanism *obje
         g_debug ("SetTimezone('%s') called", zonefile);
 
         if (!_check_polkit_for_action (mechanism,
-                                       "org.mate.settingsdaemon.datetimemechanism.settimezone",
+                                       "org.nexaris.settingsdaemon.datetimemechanism.settimezone",
                                        g_dbus_method_invocation_get_sender (invocation),
                                        &error)) {
                 g_dbus_method_invocation_return_gerror (invocation, error);
@@ -513,7 +513,7 @@ msd_datetime_mechanism_set_timezone_handler (MateSettingsDateTimeMechanism *obje
                 return FALSE;
         }
 
-        mate_settings_date_time_mechanism_complete_set_timezone (object, invocation);
+        nexaris_settings_date_time_mechanism_complete_set_timezone (object, invocation);
         return TRUE;
 }
 
@@ -650,7 +650,7 @@ static void
 msd_datetime_mechanism_init (MsdDatetimeMechanism *mechanism)
 {
         mechanism->priv = msd_datetime_mechanism_get_instance_private (mechanism);
-        mechanism->priv->skeleton = mate_settings_date_time_mechanism_skeleton_new ();
+        mechanism->priv->skeleton = nexaris_settings_date_time_mechanism_skeleton_new ();
 }
 
 static void

@@ -22,7 +22,7 @@
 #include <config.h>
 #endif
 
-#define MATEWEATHER_I_KNOW_THIS_IS_UNSTABLE
+#define NexarisWEATHER_I_KNOW_THIS_IS_UNSTABLE
 #include "weather-priv.h"
 
 #include "parser.h"
@@ -32,8 +32,8 @@
 #include <libxml/xmlreader.h>
 
 /**
- * mateweather_parser_get_value:
- * @parser: a #MateWeatherParser
+ * nexarisweather_parser_get_value:
+ * @parser: a #NexarisWeatherParser
  *
  * Gets the text of the element whose start tag @parser is pointing to.
  * Leaves @parser pointing at the next node after the element's end tag.
@@ -42,7 +42,7 @@
  * string, or %NULL if the node is empty.
  **/
 char *
-mateweather_parser_get_value (MateWeatherParser *parser)
+nexarisweather_parser_get_value (NexarisWeatherParser *parser)
 {
     char *value;
 
@@ -74,8 +74,8 @@ mateweather_parser_get_value (MateWeatherParser *parser)
 }
 
 /**
- * mateweather_parser_get_localized_value:
- * @parser: a #MateWeatherParser
+ * nexarisweather_parser_get_localized_value:
+ * @parser: a #NexarisWeatherParser
  *
  * Looks at the name of the element @parser is currently pointing to, and
  * returns the content of either that node, or a following node with
@@ -87,7 +87,7 @@ mateweather_parser_get_value (MateWeatherParser *parser)
  * libxml-allocated string, or %NULL if the node is empty.
  **/
 char *
-mateweather_parser_get_localized_value (MateWeatherParser *parser)
+nexarisweather_parser_get_localized_value (NexarisWeatherParser *parser)
 {
     const char *this_language;
     int best_match = INT_MAX;
@@ -153,17 +153,17 @@ mateweather_parser_get_localized_value (MateWeatherParser *parser)
     return name;
 }
 
-MateWeatherParser *
-mateweather_parser_new (gboolean use_regions)
+NexarisWeatherParser *
+nexarisweather_parser_new (gboolean use_regions)
 {
-    MateWeatherParser *parser;
+    NexarisWeatherParser *parser;
     int i, keep_going;
     char *filename;
     char *tagname, *format;
     time_t now;
     struct tm tm;
 
-    parser = g_slice_new0 (MateWeatherParser);
+    parser = g_slice_new0 (NexarisWeatherParser);
     parser->use_regions = use_regions;
     parser->locales = g_get_language_names ();
 
@@ -171,9 +171,9 @@ mateweather_parser_new (gboolean use_regions)
      * directory. This is used by the test suite to load from the source
      * tree before installation.
      */
-    const char *location_dir = g_getenv ("MATEWEATHER_XML_LOCATION_DIR");
+    const char *location_dir = g_getenv ("NexarisWEATHER_XML_LOCATION_DIR");
     if (!location_dir)
-	location_dir = MATEWEATHER_XML_LOCATION_DIR;
+	location_dir = NexarisWEATHER_XML_LOCATION_DIR;
 
     /* First try to load a locale-specific XML. It's much faster. */
     filename = NULL;
@@ -211,7 +211,7 @@ mateweather_parser_new (gboolean use_regions)
 
     /* check the name and format */
     tagname = (char *) xmlTextReaderName (parser->xml);
-    keep_going = tagname && !strcmp (tagname, "mateweather");
+    keep_going = tagname && !strcmp (tagname, "nexarisweather");
     xmlFree (tagname);
 
     if (!keep_going)
@@ -237,14 +237,14 @@ mateweather_parser_new (gboolean use_regions)
     return parser;
 
 error_out:
-    mateweather_parser_free (parser);
+    nexarisweather_parser_free (parser);
     return NULL;
 }
 
 void
-mateweather_parser_free (MateWeatherParser *parser)
+nexarisweather_parser_free (NexarisWeatherParser *parser)
 {
     if (parser->xml)
 	xmlFreeTextReader (parser->xml);
-    g_slice_free (MateWeatherParser, parser);
+    g_slice_free (NexarisWeatherParser, parser);
 }

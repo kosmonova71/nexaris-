@@ -47,8 +47,8 @@
 #endif
 #include <sys/types.h>
 #include <sys/stat.h>
-#define MATE_DESKTOP_USE_UNSTABLE_API
-#include <libmate-desktop/mate-bg.h>
+#define Nexaris_DESKTOP_USE_UNSTABLE_API
+#include <libnexaris-desktop/nexaris-bg.h>
 
 #include <eel/eel-gtk-extensions.h>
 #include <eel/eel-gtk-macros.h>
@@ -660,7 +660,9 @@ get_desktop_manager_selection (GdkDisplay *display)
         }
     }
 #endif /* GDK_WINDOWING_X11 */
-    selection_widget = gtk_invisible_new_for_screen (gdk_display_get_default_screen (display));
+    /* GTK4 removed GtkInvisible; an unshown GtkWindow serves as the
+     * selection placeholder with the same lifecycle. */
+    selection_widget = gtk_window_new ();
     /* We need this for gdk_x11_get_server_time() */
     gtk_widget_add_events (selection_widget, GDK_PROPERTY_CHANGE_MASK);
 
@@ -751,7 +753,7 @@ caja_application_create_desktop_windows (CajaApplication *application)
                           G_CALLBACK (desktop_unrealize_cb), selection_widget);
 
         /* We realize it immediately so that the CAJA_DESKTOP_WINDOW_ID
-           property is set so mate-settings-daemon doesn't try to set the
+           property is set so nexaris-settings-daemon doesn't try to set the
            background. And we do a gdk_display_flush() to be sure X gets it. */
         gtk_widget_realize (GTK_WIDGET (window));
         gdk_display_flush (display);
@@ -796,7 +798,7 @@ caja_application_close_all_navigation_windows (CajaApplication *self)
 
         if (CAJA_IS_NAVIGATION_WINDOW (window))
         {
-            gtk_widget_hide (GTK_WIDGET (window));
+            gtk_widget_set_visible (GTK_WIDGET (window), FALSE);
         }
     }
 
@@ -930,7 +932,7 @@ caja_application_close_all_spatial_windows (void)
 
         if (CAJA_IS_SPATIAL_WINDOW (window))
         {
-            gtk_widget_hide (GTK_WIDGET (window));
+            gtk_widget_set_visible (GTK_WIDGET (window), FALSE);
         }
     }
 
@@ -1117,7 +1119,7 @@ desktop_changed_callback (gpointer user_data)
     CajaApplication *application;
 
     application = CAJA_APPLICATION (user_data);
-    if (g_settings_get_boolean (mate_background_preferences, MATE_BG_KEY_SHOW_DESKTOP))
+    if (g_settings_get_boolean (nexaris_background_preferences, Nexaris_BG_KEY_SHOW_DESKTOP))
     {
         caja_application_open_desktop (application);
     }
@@ -1505,27 +1507,12 @@ caja_application_get_session_data (CajaApplication *self)
         xmlNewProp (win_node, (const xmlChar *) "type", CAJA_IS_NAVIGATION_WINDOW (window) ? (const xmlChar *) "navigation" : (const xmlChar *) "spatial");
 
         if (CAJA_IS_NAVIGATION_WINDOW (window)) { /* spatial windows store their state as file metadata */
-            GdkWindow *gdk_window;
-
             tmp = eel_gtk_window_get_geometry_string (GTK_WINDOW (window));
             xmlNewProp (win_node, (const xmlChar *) "geometry", (const xmlChar *) tmp);
             g_free (tmp);
 
-            gdk_window = gtk_widget_get_window (GTK_WIDGET (window));
-
-            if (gdk_window &&
-                gdk_window_get_state (gdk_window) & GDK_WINDOW_STATE_MAXIMIZED) {
+            if (gtk_window_is_maximized (GTK_WINDOW (window))) {
                 xmlNewProp (win_node, (const xmlChar *) "maximized", (const xmlChar *) "TRUE");
-            }
-
-            if (gdk_window &&
-                gdk_window_get_state (gdk_window) & GDK_WINDOW_STATE_STICKY) {
-                xmlNewProp (win_node, (const xmlChar *) "sticky", (const xmlChar *) "TRUE");
-            }
-
-            if (gdk_window &&
-                gdk_window_get_state (gdk_window) & GDK_WINDOW_STATE_ABOVE) {
-                xmlNewProp (win_node, (const xmlChar *) "keep-above", (const xmlChar *) "TRUE");
             }
         }
 
@@ -1931,9 +1918,9 @@ caja_application_select (CajaApplication *self,
 static gboolean
 running_in_mate (void)
 {
-    return (g_strcmp0 (g_getenv ("XDG_CURRENT_DESKTOP"), "MATE") == 0)
-        || (g_strcmp0 (g_getenv ("XDG_SESSION_DESKTOP"), "mate") == 0)
-        || (g_strcmp0 (g_getenv ("DESKTOP_SESSION"), "mate") == 0);
+    return (g_strcmp0 (g_getenv ("XDG_CURRENT_DESKTOP"), "Nexaris") == 0)
+        || (g_strcmp0 (g_getenv ("XDG_SESSION_DESKTOP"), "nexaris") == 0)
+        || (g_strcmp0 (g_getenv ("DESKTOP_SESSION"), "nexaris") == 0);
 }
 
 static gboolean
@@ -2022,7 +2009,7 @@ caja_application_local_command_line (GApplication *application,
     }
 
     if (version) {
-        g_print ("MATE caja " PACKAGE_VERSION "\n");
+        g_print ("Nexaris caja " PACKAGE_VERSION "\n");
         goto out;
     }
 
@@ -2149,7 +2136,7 @@ load_custom_css (GtkCssProvider *provider,
                    filename, error->message);
         g_error_free (error);
     } else {
-        gtk_style_context_add_provider_for_screen (gdk_screen_get_default (),
+        gtk_style_context_add_provider_for_display (gdk_display_get_default (),
                                                    GTK_STYLE_PROVIDER (provider),
                                                    priority);
     }
@@ -2174,7 +2161,7 @@ reload_theme_css (GtkSettings    *settings,
     if (g_file_test (path, G_FILE_TEST_EXISTS))
         load_custom_css (provider, css_theme_name, GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
     else /* just empty the provider */
-        gtk_css_provider_load_from_data (provider, "", 0, NULL);
+        gtk_css_provider_load_from_string (provider, "");
 
     g_free (path);
     g_free (css_theme_name);
@@ -2209,8 +2196,8 @@ init_desktop (CajaApplication *self)
     caja_desktop_link_monitor_get ();
 
     if (!self->priv->no_desktop &&
-        !g_settings_get_boolean (mate_background_preferences,
-                     MATE_BG_KEY_SHOW_DESKTOP)) {
+        !g_settings_get_boolean (nexaris_background_preferences,
+                     Nexaris_BG_KEY_SHOW_DESKTOP)) {
         self->priv->no_desktop = TRUE;
     }
 
@@ -2225,7 +2212,7 @@ init_desktop (CajaApplication *self)
     }
 
     /* Monitor the preference to show or hide the desktop */
-    g_signal_connect_swapped (mate_background_preferences, "changed::" MATE_BG_KEY_SHOW_DESKTOP,
+    g_signal_connect_swapped (nexaris_background_preferences, "changed::" Nexaris_BG_KEY_SHOW_DESKTOP,
                   G_CALLBACK (desktop_changed_callback),
                   self);
 }
@@ -2376,7 +2363,7 @@ caja_application_startup (GApplication *app)
 
         exit_with_last_window = g_settings_get_boolean (caja_preferences,
                                 CAJA_PREFERENCES_EXIT_WITH_LAST_WINDOW);
-        /*Keep this inside the running as mate/not as root block */
+        /*Keep this inside the running as nexaris/not as root block */
         /*So other desktop don't get unkillable caja instances holding open */
         instance = g_application_get_default ();
         if (exit_with_last_window == FALSE){
@@ -2420,7 +2407,7 @@ CajaApplication *
 caja_application_new (void)
 {
         return g_object_new (CAJA_TYPE_APPLICATION,
-                    "application-id", "org.mate.Caja",
+                    "application-id", "org.nexaris.Caja",
                     "register-session", TRUE,
                     "flags", G_APPLICATION_HANDLES_OPEN,
                      NULL);

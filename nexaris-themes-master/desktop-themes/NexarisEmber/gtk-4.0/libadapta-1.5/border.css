@@ -1,0 +1,49 @@
+/* NexarisEmber borders and selection styling for GTK4/libAdapta. */
+#login_window.background {
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 6px;
+  border-color: #4d3a29;
+}
+
+#login_window.background #user_image_border {
+  border-style: solid;
+  border-width: 2px;
+  border-color: #ff8a3c;
+}
+
+#login_window.background #prompt_entry {
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 4px;
+  border-color: #4d3a29;
+}
+
+#login_window.background #buttonbox_frame {
+  border-style: none;
+}
+
+#login_window.background #prompt_entry:focus {
+  border-color: #ff8a3c;
+  border-width: 2px;
+}
+
+view, textview {
+  border: 1px solid #4d3a29;
+  border-radius: 6px;
+  background-color: #1c130d;
+}
+
+row:selected, .view:selected {
+  background-color: alpha(#d64516, 0.55);
+  color: #fff4e6;
+}
+
+separator {
+  background-color: #4d3a29;
+}
+
+#login_window.background .selected {
+  background-color: #d64516;
+  color: #fff4e6;
+}

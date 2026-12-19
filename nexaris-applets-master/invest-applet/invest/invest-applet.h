@@ -1,6 +1,6 @@
 /*
- * MATE Invest Applet - Main applet header
- * Copyright (C) 2025 MATE developers
+ * Nexaris Invest Applet - Main applet header
+ * Copyright (C) 2025 Nexaris developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,7 +22,7 @@
 
 #include <glib.h>
 #include <gtk/gtk.h>
-#include <mate-panel-applet.h>
+#include <nexaris-panel-applet.h>
 #include <libsoup/soup.h>
 
 G_BEGIN_DECLS
@@ -31,7 +31,7 @@ typedef struct _InvestApplet InvestApplet;
 typedef struct _InvestAppletClass InvestAppletClass;
 
 struct _InvestApplet {
-    MatePanelApplet parent;
+    NexarisPanelApplet parent;
 
     GtkWidget *label;
     GtkWidget *direction_icon; /* icon for stock price going up/down/neutral */
@@ -60,7 +60,7 @@ struct _InvestApplet {
 };
 
 struct _InvestAppletClass {
-    MatePanelAppletClass parent_class;
+    NexarisPanelAppletClass parent_class;
 };
 
 #define INVEST_TYPE_APPLET (invest_applet_get_type())

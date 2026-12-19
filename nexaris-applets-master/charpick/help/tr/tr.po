@@ -14,7 +14,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2018-09-27 15:10+0000\n"
 "Last-Translator: Gurbuzguven <6mehmet6@gmail.com>, 2021\n"
-"Language-Team: Turkish (https://app.transifex.com/mate/teams/13566/tr/)\n"
+"Language-Team: Turkish (https://app.transifex.com/nexaris-/teams/13566/tr/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -30,7 +30,7 @@ msgstr ""
 "Görkem Çetin <gorkem@gelecek.com.tr>, 2002/2003.\n"
 "Barış Çicek <baris@teamforce.name.tr>, 2004, 2008, 2009.\n"
 "Muhammet Kara <muhammet.k@gmail.com>, 2011.\n"
-"MATE projesine katkıda bulunanlar:\n"
+"nexaris- projesine katkıda bulunanlar:\n"
 "hsngrms <dead-bodies-everywhere@hotmail.com>, 2012\n"
 "mauron, 2012, 2013, 2014\n"
 "Atilla Öntaş <tarakbumba@gmail.com>, 2014\n"
@@ -51,8 +51,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year><holder>MATE Belgelendirme Projesi</holder>"
+msgid "<year>2015-2021</year> <holder>nexaris- Documentation Project</holder>"
+msgstr "<year>2015-2021</year><holder>nexaris- Belgelendirme Projesi</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -81,8 +81,8 @@ msgstr "<year>2000</year><holder>Dan Mueth</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:49 C/index.docbook:110
-msgid "MATE Documentation Project"
-msgstr "MATE Belgelendirme Projesi"
+msgid "nexaris- Documentation Project"
+msgstr "nexaris- Belgelendirme Projesi"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -94,8 +94,8 @@ msgstr "GNOME Belgelendirme Projesi"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:58
-msgid "<firstname>MATE Documentation Team</firstname> <surname/>"
-msgstr "<firstname>MATE Belgelendirme Takımı</firstname> <surname/>"
+msgid "<firstname>nexaris- Documentation Team</firstname> <surname/>"
+msgstr "<firstname>nexaris- Belgelendirme Takımı</firstname> <surname/>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:62
@@ -144,8 +144,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:109
-msgid "MATE Documentation Team"
-msgstr "MATE Belgelendirme Takımı"
+msgid "nexaris- Documentation Team"
+msgstr "nexaris- Belgelendirme Takımı"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:105
@@ -255,7 +255,7 @@ msgstr "Geri bildirim"
 msgid ""
 "To report a bug or make a suggestion regarding the Character Palette "
 "application or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris--user-guide/feedback\" type=\"help\">nexaris- Feedback "
 "Page</ulink>."
 msgstr ""
 
@@ -634,13 +634,13 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
 "Bu kılavuz, GFDL (GNU Özgür Belgelendirme Lisansı) kapsamında yayınlanan "
-"MATE kılavuzları koleksiyonunun bir parçasıdır. Bu kılavuzu koleksiyondan "
+"nexaris- kılavuzları koleksiyonunun bir parçasıdır. Bu kılavuzu koleksiyondan "
 "ayrı bir biçimde dağıtmak istiyorsanız, lisansın 6. bölümünde açıklandığı "
 "gibi kılavuza lisansın bir kopyasını ilave ederek yapabilirsiniz."
 
@@ -648,14 +648,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Firmalar tarafından ürün ve hizmetlerinin ayırt edilmeleri için "
 "kullandıkları isimlerin birçoğu tescilli marka olarak ayrılmıştır. Bu "
-"isimlerin MATE belgelendirilmesinde yer alması ve MATE Belgelendirme Projesi"
+"isimlerin nexaris- belgelendirilmesinde yer alması ve nexaris- Belgelendirme Projesi"
 " mensupları bu tescilli markalardan haberdar edildikleri durumda, isimlerin "
 "ilk harfi ya da tamamı büyük harflerle yazılır."
 

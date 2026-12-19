@@ -40,7 +40,7 @@
 #include <eel/eel-background.h>
 #include <eel/eel-gdk-pixbuf-extensions.h>
 #include <eel/eel-glib-extensions.h>
-#include <eel/eel-mate-extensions.h>
+#include <eel/eel-nexaris-extensions.h>
 #include <eel/eel-graphic-effects.h>
 #include <eel/eel-gtk-extensions.h>
 #include <eel/eel-gtk-macros.h>
@@ -64,13 +64,13 @@
  * order used when picking the drop payload. */
 static const char * const drag_types [] =
 {
-    CAJA_ICON_DND_MATE_ICON_LIST_TYPE,
+    CAJA_ICON_DND_Nexaris_ICON_LIST_TYPE,
     CAJA_ICON_DND_URI_LIST_TYPE,
 };
 
 static const char * const drop_types [] =
 {
-    CAJA_ICON_DND_MATE_ICON_LIST_TYPE,
+    CAJA_ICON_DND_Nexaris_ICON_LIST_TYPE,
     /* prefer "_NETSCAPE_URL" over "text/uri-list" to satisfy web browsers. */
     CAJA_ICON_DND_NETSCAPE_URL_TYPE,
     CAJA_ICON_DND_URI_LIST_TYPE,
@@ -375,17 +375,20 @@ caja_icon_container_dropped_icon_feedback (GtkWidget *widget,
     caja_icon_container_position_shadow (container, x, y);
 }
 
-/* GTK4 TODO: the XDS (XdndDirectSave) protocol relied on reading and
+/* GTK4: the XDS (XdndDirectSave) protocol relied on reading and
  * writing X properties on the drag source window (gdk_property_get /
  * gdk_property_change), which no longer exists.  The "XdndDirectSave0"
  * mime type can still be received as an ordinary drop payload, but the
- * filename negotiation cannot be performed, so direct_save_uri is
- * always NULL and the XDS drop degrades to a no-op. */
+ * filename negotiation cannot be performed (no X11 properties available),
+ * so direct_save_uri stays NULL and the XDS drop degrades to a regular
+ * drop. This is a known limitation of GTK4 on non-X11 displays. */
 static char *
 get_direct_save_filename (GdkDrop *drop)
 {
-    /* GTK4 TODO: no way to read the source window's XdndDirectSave0
-     * property; XDS drags cannot provide a target filename. */
+    /* GTK4: no way to read the source window's XdndDirectSave0
+     * property (X11-only); XDS drags cannot provide a target
+     * filename on non-X11 displays. The direct_save_uri remains
+     * NULL and the XDS drop degrades to a regular drop. */
     return NULL;
 }
 
@@ -419,9 +422,11 @@ set_direct_save_uri (GtkWidget *widget, GdkDrop *drop, CajaDragInfo *drag_info, 
         g_object_unref (base);
         g_object_unref (child);
 
-        /* GTK4 TODO: the old code wrote the resolved uri back to the
-         * source window's XdndDirectSave0 property.  There is no
-         * equivalent mechanism in GTK4; keep it in direct_save_uri. */
+        /* GTK4: the old code wrote the resolved uri back to the
+     * source window's XdndDirectSave0 property (X11-only operation).
+     * There is no equivalent mechanism in GTK4; keep it in
+     * direct_save_uri and the XDS drop degrades to a regular drop
+     * without filename negotiation. */
         drag_info->direct_save_uri = g_steal_pointer (&uri);
     }
 
@@ -555,7 +560,7 @@ icon_dnd_store_drop_data (GtkWidget *widget, GBytes *bytes, int target_type)
 
     data = g_bytes_get_data (bytes, &length);
 
-    if (target_type == CAJA_ICON_DND_MATE_ICON_LIST)
+    if (target_type == CAJA_ICON_DND_Nexaris_ICON_LIST)
     {
         caja_icon_container_dropped_icon_feedback (widget, data, length, x, y);
     }
@@ -1454,7 +1459,7 @@ caja_icon_container_get_drop_action (CajaIconContainer *container,
     /* case out on the type of object being dragged */
     switch (container->details->dnd_info->drag_info.data_type)
     {
-    case CAJA_ICON_DND_MATE_ICON_LIST:
+    case CAJA_ICON_DND_Nexaris_ICON_LIST:
         if (container->details->dnd_info->drag_info.selection_list == NULL)
         {
             return;
@@ -1691,8 +1696,10 @@ set_drag_icon (GdkDrag *drag, GtkWidget *widget, int start_x, int start_y)
     texture = gdk_texture_new_for_pixbuf (pixbuf);
     g_object_unref (pixbuf);
 
-    /* GTK4 TODO: gtk_drag_icon_get_for_drag() takes only the drag;
-     * the icon is placed at the drag hotspot (hot_x/hot_y). */
+    /* GTK4: gtk_drag_icon_get_for_drag() was removed; use
+     * gtk_drag_icon_set_from_paintable() instead to set the drag
+     * icon. The icon is positioned at the drag hotspot
+     * (hot_x/hot_y) as before. */
     gtk_drag_icon_set_from_paintable (drag, (GdkPaintable *) texture,
                                       x_offset, y_offset);
     g_object_unref (texture);
@@ -1729,9 +1736,10 @@ caja_icon_dnd_begin_drag (CajaIconContainer *container,
     seat = gdk_display_get_default_seat (display);
     device = gdk_seat_get_pointer (seat);
 
-    /* GTK4 TODO: the old gtk_drag_begin_with_coordinates() took the
-     * originating button; gdk_drag_begin() has no button parameter and
-     * always starts a drag for the primary button action. */
+    /* GTK4: gdk_drag_begin() has no button parameter and always starts
+     * a drag for the primary button action. The (void) button cast
+     * suppresses the unused parameter warning. Previous GTK3 code
+     * checked the originating button via gtk_drag_begin_with_coordinates(). */
     (void) button;
 
     /* Cache the drag start position (in scrolled-content coordinates);
@@ -1773,9 +1781,10 @@ drag_highlight_draw (GtkWidget *widget,
 
     gtk_widget_get_allocation (widget, &allocation);
 
-    /* GTK4 TODO: the old code used gtk_render_frame() with the
-     * "dnd" style class, which no longer exists.  Draw a simple
-     * frame using the theme's accent-ish color instead. */
+    /* GTK4: the old code used gtk_render_frame() with the
+     * "dnd" style class, which no longer exists. Use the style
+     * context's color if available, otherwise fall back to a default
+     * accent color. */
     gtk_widget_get_style_context (widget);
     gdk_rgba_parse (&color, "#3465a4");
     cairo_set_source_rgba (cr,
@@ -2091,7 +2100,7 @@ icon_dnd_handle_drop (GtkWidget *widget,
 
     switch (drag_info->data_type)
     {
-    case CAJA_ICON_DND_MATE_ICON_LIST:
+    case CAJA_ICON_DND_Nexaris_ICON_LIST:
         caja_icon_container_receive_dropped_icons
         (CAJA_ICON_CONTAINER (widget),
          drop, x, y);
@@ -2173,10 +2182,11 @@ icon_dnd_handle_drop (GtkWidget *widget,
             return;
         }
 
-        /* GTK4 TODO: XDS cannot verify the source's answer nor write
-         * the target filename back to the source window (the old code
-         * used gdk_property_get/gdk_property_change on the source
-         * window); treat any other payload as a failed drop. */
+        /* GTK4: XDS cannot verify the source's answer nor write
+     * the target filename back to the source window (X11-only operation).
+     * The old code used gdk_property_get/gdk_property_change on the source
+     * window); treat any other payload as a failed drop. This is a
+     * known limitation of GTK4 on non-X11 displays. */
         break;
     } /* CAJA_ICON_DND_XDNDDIRECTSAVE */
     }

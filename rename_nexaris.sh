@@ -1,26 +1,26 @@
 #!/bin/bash
 set -euo pipefail
 
-MATE_DIR="/home/shadowyfigure/MATE"
+Nexaris_DIR="/home/shadowyfigure/nexaris"
 
-echo "=== Renaming Mate to Nexaris ==="
+echo "=== Renaming Nexaris to Nexaris ==="
 
 # Directory rename map: old_name -> new_name
 declare -A RENAME_DIRS=(
-    ["libmateweather-gtk4"]="nexaris-weather-gtk4"
-    ["libmatekbd-gtk4"]="nexaris-kbd-gtk4"
-    ["mate-menus"]="nexaris-menus"
+    ["libnexaris-weather-gtk4"]="nexaris-weather-gtk4"
+    ["libnexaris-kbd-gtk4"]="nexaris-kbd-gtk4"
+    ["nexaris-menus"]="nexaris-menus"
     ["caja-master"]="nexaris-master"
     ["caja-extensions-master"]="nexaris-extensions-master"
-    ["mate-polkit-master"]="nexaris-polkit-master"
-    ["mate-notification-daemon-master"]="nexaris-notification-daemon-master"
+    ["nexaris-polkit-master"]="nexaris-polkit-master"
+    ["nexaris-notification-daemon-master"]="nexaris-notification-daemon-master"
 )
 
 # Rename directories
 for old_name in "${!RENAME_DIRS[@]}"; do
     new_name="${RENAME_DIRS[$old_name]}"
-    old_path="${MATE_DIR}/${old_name}"
-    new_path="${MATE_DIR}/${new_name}"
+    old_path="${Nexaris_DIR}/${old_name}"
+    new_path="${Nexaris_DIR}/${new_name}"
     
     if [ ! -d "$old_path" ]; then
         echo "SKIP: ${old_name} not found"
@@ -44,21 +44,21 @@ echo "Updating meson.build project names..."
 
 # List of directories and their old/new project names
 PROJECT_UPDATES=(
-    "nexaris-weather-gtk4:libmateweather-gtk4"
-    "nexaris-kbd-gtk4:libmatekbd-gtk4"
-    "nexaris-menus:mate-menus"
+    "nexaris-weather-gtk4:libnexaris-weather-gtk4"
+    "nexaris-kbd-gtk4:libnexaris-kbd-gtk4"
+    "nexaris-menus:nexaris-menus"
     "nexaris-master:caja-master"
     "nexaris-extensions-master:caja-extensions-master"
-    "nexaris-polkit-master:mate-polkit-master"
-    "nexaris-notification-daemon-master:mate-notification-daemon-master"
+    "nexaris-polkit-master:nexaris-polkit-master"
+    "nexaris-notification-daemon-master:nexaris-notification-daemon-master"
 )
 
 for proj_update in "${PROJECT_UPDATES[@]}"; do
     dir_name="${proj_update%%:*}"
     old_proj="${proj_update##*:}"
-    new_proj="${old_proj/mate/nexaris}"
+    new_proj="${old_proj/nexaris/nexaris}"
     
-    dir_path="${MATE_DIR}/${dir_name}"
+    dir_path="${Nexaris_DIR}/${dir_name}"
     if [ ! -d "$dir_path" ]; then
         echo "SKIP: ${dir_name} not found"
         continue
@@ -90,7 +90,7 @@ done
 
 echo "=== Meson.build updates complete ==="
 
-# Update file contents: replace "Mate" with "Nexaris" 
+# Update file contents: replace "Nexaris" with "Nexaris" 
 echo "Updating file contents..."
 
 # Common patterns to replace in C source/header files
@@ -98,9 +98,9 @@ find . -type f \( -name "*.c" -o -name "*.h" -o -name "*.md" -o -name "*.xml" -o
     # Skip .git directory
     echo "$fpath" | grep -q '\.git' && continue
     
-    # Replace MATE with Nexaris (case sensitive)
-    # Also replace mate_ with nexaris_
-    # Also replace mate- with nexaris-
+    # Replace Nexaris with Nexaris (case sensitive)
+    # Also replace nexaris_ with nexaris_
+    # Also replace nexaris- with nexaris-
     
     # Create temp file for modified content
     tmp=$(mktemp)
@@ -108,10 +108,10 @@ find . -type f \( -name "*.c" -o -name "*.h" -o -name "*.md" -o -name "*.xml" -o
     # Read file and replace
     content=$(cat "$fpath")
     
-    # Replace MATE with Nexaris (but not in words like "mate" that are part of other words)
-    # Only replace standalone "MATE" or "Mate" 
+    # Replace Nexaris with Nexaris (but not in words like "nexaris" that are part of other words)
+    # Only replace standalone "Nexaris" or "Nexaris" 
     new_content=$(echo "$content" | \
-        sed 's/\bMATE\b/Nexaris/g' | \
+        sed 's/\bNexaris\b/Nexaris/g' | \
         sed 's/\bmate\b/nexaris/g')
     
     if [ "$new_content" != "$content" ]; then

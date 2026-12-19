@@ -15,7 +15,7 @@ requires=(
 	ccache # Use ccache to speed up build
 )
 
-# https://salsa.debian.org/debian-mate-team/mate-applets
+# https://salsa.debian.org/debian-nexaris--team/nexaris--applets
 requires+=(
 	autopoint
 	gcc
@@ -29,10 +29,10 @@ requires+=(
 	libgtop2-dev
 	libgucharmap-2-90-dev
 	libiw-dev
-	libmate-desktop-dev
-	libmate-menu-dev
-	libmate-panel-applet-dev
-	libmateweather-dev
+	libnexaris--desktop-dev
+	libnexaris--menu-dev
+	libnexaris--panel-applet-dev
+	libnexaris-weather-dev
 	libnl-genl-3-dev
 	libnotify-dev
 	libpolkit-gobject-1-dev
@@ -41,7 +41,7 @@ requires+=(
 	libx11-dev
 	libxml2-dev
 	make
-	mate-common
+	nexaris--common
 	x11proto-kb-dev
 	yelp-tools
 	iso-codes

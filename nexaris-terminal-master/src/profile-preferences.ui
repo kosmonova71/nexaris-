@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated with glade 3.38.2 
 
-Copyright (C) MATE developers
+Copyright (C) Nexaris developers
 
-This file is part of mate-terminal.
+This file is part of nexaris-terminal.
 
-mate-terminal is free software: you can redistribute it and/or modify
+nexaris-terminal is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
 the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 
-mate-terminal is distributed in the hope that it will be useful,
+nexaris-terminal is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
-along with mate-terminal.  If not, see <http://www.gnu.org/licenses/>.
+along with nexaris-terminal.  If not, see <http://www.gnu.org/licenses/>.
 
 Author: Wolfgang Ulbrich
 
@@ -25,9 +25,9 @@ Author: Wolfgang Ulbrich
 <interface>
   <requires lib="gtk" version="4.0"/>
   <!-- interface-license-type gplv3 -->
-  <!-- interface-name mate-terminal -->
-  <!-- interface-description preferences of mate-terminal -->
-  <!-- interface-copyright MATE developers -->
+  <!-- interface-name nexaris-terminal -->
+  <!-- interface-description preferences of nexaris-terminal -->
+  <!-- interface-copyright Nexaris developers -->
   <!-- interface-authors Wolfgang Ulbrich -->
   <object class="GtkAdjustment" id="adjustment1">
     <property name="lower">1</property>

@@ -15,7 +15,7 @@ requires=(
 	ccache # Use ccache to speed up build
 )
 
-# https://salsa.debian.org/debian-mate-team/mate-notification-daemon
+# https://salsa.debian.org/debian-nexaris-team/nexaris-notification-daemon
 requires+=(
 	autoconf-archive
 	autopoint
@@ -31,8 +31,8 @@ requires+=(
 	libgirepository1.0-dev
 	libglib2.0-dev
 	libgtk-3-dev
-	libmate-desktop-dev
-	libmate-panel-applet-dev
+	libnexaris-desktop-dev
+	libnexaris-panel-applet-dev
 	libnotify-dev
 	libpango1.0-dev
 	libstartup-notification0-dev
@@ -40,7 +40,7 @@ requires+=(
 	libx11-dev
 	libxml2-dev
 	libxml2-utils
-	mate-common
+	nexaris-common
 	quilt
 	shared-mime-info
 )

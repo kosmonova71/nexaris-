@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2026 MATE Developers
+ * Copyright (C) 2026 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -26,7 +26,7 @@
 #include <sys/un.h>
 #include <unistd.h>
 
-/* Same framing as mate-panel/panel-force-quit.c and the xfw-lite
+/* Same framing as nexaris-panel/panel-force-quit.c and the xfw-lite
  * shim: a 4-byte little-endian payload length followed by the JSON
  * payload.  16 MiB covers wayfire's XFW_IPC_MAX_FRAME with margin. */
 #define MSD_IPC_MAX_FRAME (16 * 1024 * 1024)

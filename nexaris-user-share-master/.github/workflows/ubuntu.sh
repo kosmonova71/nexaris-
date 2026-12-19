@@ -30,7 +30,7 @@ requires+=(
 	libselinux1-dev
 	libxt-dev
 	make
-	mate-common
+	nexaris-common
 	pkg-config
 	quilt
 	yelp-tools

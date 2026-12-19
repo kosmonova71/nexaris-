@@ -231,7 +231,7 @@ calendar_client_config_get_icaltimezone (CalendarClient *client)
     location = calendar_client_config_get_timezone (client->priv->calendar_settings);
 
   if (!location) {
-    /* MATE panel doesn't store timezone in GSettings
+    /* Nexaris panel doesn't store timezone in GSettings
      * Since libical timezone lookup often fails, just use UTC
      * The display code will handle local time conversion */
     return i_cal_timezone_get_utc_timezone ();
@@ -438,7 +438,7 @@ calendar_client_new (GSettings *settings)
 {
   CalendarClient *client = g_object_new (CALENDAR_TYPE_CLIENT, NULL);
 
-  /* Use the provided MATE panel settings instead of Evolution settings */
+  /* Use the provided Nexaris panel settings instead of Evolution settings */
   if (settings) {
     client->priv->calendar_settings = g_object_ref (settings);
   } else {

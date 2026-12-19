@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -35,7 +35,7 @@
 #include <glib/gi18n.h>
 #include <gio/gio.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-a11y-settings-manager.h"
 
 struct MsdA11ySettingsManagerPrivate
@@ -84,9 +84,9 @@ msd_a11y_settings_manager_start (MsdA11ySettingsManager *manager,
                                  GError                **error)
 {
         g_debug ("Starting a11y_settings manager");
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
-	manager->priv->interface_settings = g_settings_new ("org.mate.interface");
+	manager->priv->interface_settings = g_settings_new ("org.nexaris.interface");
 	manager->priv->a11y_apps_settings = g_settings_new ("org.gnome.desktop.a11y.applications");
 
 	g_signal_connect (G_OBJECT (manager->priv->a11y_apps_settings), "changed",
@@ -100,7 +100,7 @@ msd_a11y_settings_manager_start (MsdA11ySettingsManager *manager,
 	    g_settings_get_boolean (manager->priv->a11y_apps_settings, "screen-reader-enabled"))
 		g_settings_set_boolean (manager->priv->interface_settings, "accessibility", TRUE);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
         return TRUE;
 }
 

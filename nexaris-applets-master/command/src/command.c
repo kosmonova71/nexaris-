@@ -2,7 +2,7 @@
  *
  * Copyright (C) 2013-2014 Stefano Karapetsas
  *
- * This file is part of MATE Applets.
+ * This file is part of Nexaris Applets.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -30,8 +30,8 @@
 #include <gio/gio.h>
 #include <gtk/gtk.h>
 
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 #include "ma-command.h"
 
 /* Applet constants */
@@ -39,7 +39,7 @@
 #define ERROR_OUTPUT   "#"
 
 /* GSettings constants */
-#define COMMAND_SCHEMA "org.mate.panel.applet.command"
+#define COMMAND_SCHEMA "org.nexaris.panel.applet.command"
 #define COMMAND_KEY    "command"
 #define INTERVAL_KEY   "interval"
 #define SHOW_ICON_KEY  "show-icon"
@@ -56,7 +56,7 @@
 
 typedef struct
 {
-    MatePanelApplet   *applet;
+    NexarisPanelApplet   *applet;
 
     GSettings         *settings;
 
@@ -124,7 +124,7 @@ settings_command_changed (GSettings *settings, gchar *key, CommandApplet *comman
 }
 
 static void
-command_applet_destroy (MatePanelApplet *applet_widget, CommandApplet *command_applet)
+command_applet_destroy (NexarisPanelApplet *applet_widget, CommandApplet *command_applet)
 {
     g_assert (command_applet);
 
@@ -164,7 +164,7 @@ command_about_callback (GtkAction *action, CommandApplet *command_applet)
                           "title", _("About Command Applet"),
                           "version", VERSION,
                           "copyright", _("Copyright \xc2\xa9 2013-2014 Stefano Karapetsas\n"
-                                         "Copyright \xc2\xa9 2015-2021 MATE developers"),
+                                         "Copyright \xc2\xa9 2015-2021 Nexaris developers"),
                           "authors", authors,
                           "comments", _("Shows the output of a command"),
                           "translator-credits", _("translator-credits"),
@@ -173,7 +173,7 @@ command_about_callback (GtkAction *action, CommandApplet *command_applet)
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 static void
@@ -243,7 +243,7 @@ command_settings_callback (GtkAction *action, CommandApplet *command_applet)
     builder = gtk_builder_new ();
     gtk_builder_set_translation_domain (builder, GETTEXT_PACKAGE);
     gtk_builder_add_from_resource (builder,
-                                   "/org/mate/mate-applets/command/command-preferences.ui",
+                                   "/org/nexaris/nexaris-applets/command/command-preferences.ui",
                                    NULL);
 
     dialog = GET_DIALOG ("preferences_dialog");
@@ -279,7 +279,7 @@ command_settings_callback (GtkAction *action, CommandApplet *command_applet)
 
     g_object_unref (builder);
 
-    gtk_widget_show_all (GTK_WIDGET (dialog));
+    gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 }
 
 static void
@@ -449,7 +449,7 @@ command_execute (CommandApplet *command_applet)
 }
 
 static gboolean
-command_applet_fill (MatePanelApplet* applet)
+command_applet_fill (NexarisPanelApplet* applet)
 {
     CommandApplet *command_applet;
     AtkObject *atk_widget;
@@ -459,11 +459,11 @@ command_applet_fill (MatePanelApplet* applet)
     gtk_window_set_default_icon_name (APPLET_ICON);
 #endif
 
-    mate_panel_applet_set_flags (applet, MATE_PANEL_APPLET_EXPAND_MINOR);
+    nexaris_panel_applet_set_flags (applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
     command_applet = g_malloc0(sizeof(CommandApplet));
     command_applet->applet = applet;
-    command_applet->settings = mate_panel_applet_settings_new (applet, COMMAND_SCHEMA);
+    command_applet->settings = nexaris_panel_applet_settings_new (applet, COMMAND_SCHEMA);
 
     command_applet->interval = g_settings_get_int (command_applet->settings, INTERVAL_KEY);
     command_applet->cmdline = g_settings_get_string (command_applet->settings, COMMAND_KEY);
@@ -487,7 +487,7 @@ command_applet_fill (MatePanelApplet* applet)
     gtk_container_add (GTK_CONTAINER (applet),
                        GTK_WIDGET (command_applet->box));
 
-    gtk_widget_show_all (GTK_WIDGET (command_applet->applet));
+    gtk_widget_set_visible (GTK_WIDGET (command_applet->applet), TRUE);
 
     g_signal_connect (command_applet->applet, "destroy",
                       G_CALLBACK (command_applet_destroy),
@@ -525,16 +525,16 @@ command_applet_fill (MatePanelApplet* applet)
     gtk_action_group_set_translation_domain (action_group, GETTEXT_PACKAGE);
     gtk_action_group_add_actions (action_group, applet_menu_actions,
                                   G_N_ELEMENTS (applet_menu_actions), command_applet);
-    mateapplets_panel_setup_menu (command_applet->applet, ui, action_group);
+    nexarisapplets_panel_setup_menu (command_applet->applet, ui, action_group);
 
     /* first command execution */
     command_execute (command_applet);
     return TRUE;
 }
 
-/* this function, called by mate-panel, will create the applet */
+/* this function, called by nexaris-panel, will create the applet */
 static gboolean
-command_factory (MatePanelApplet* applet, const char* iid, gpointer data)
+command_factory (NexarisPanelApplet* applet, const char* iid, gpointer data)
 {
     gboolean retval = FALSE;
 
@@ -544,7 +544,7 @@ command_factory (MatePanelApplet* applet, const char* iid, gpointer data)
     return retval;
 }
 
-/* needed by mate-panel applet library */
+/* needed by nexaris-panel applet library */
 PANEL_APPLET_FACTORY ("CommandAppletFactory",
                       PANEL_TYPE_APPLET,
                       "Command applet",

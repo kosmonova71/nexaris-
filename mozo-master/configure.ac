@@ -1,7 +1,7 @@
 dnl -*- Mode: autoconf -*-
 dnl Process this file with autoconf to produce a configure script.
 AC_PREREQ(2.58)
-AC_INIT(mozo, 1.28.0, https://mate-desktop.org)
+AC_INIT(mozo, 1.28.0, https://nexaris--desktop.org)
 m4_ifdef([AM_SILENT_RULES],[AM_SILENT_RULES([yes])])
 AC_CONFIG_SRCDIR(mozo.in)
 AC_CONFIG_HEADERS([config.h])
@@ -22,7 +22,7 @@ AM_GNU_GETTEXT([external])
 
 AM_PATH_PYTHON(3.5)
 
-PKG_CHECK_MODULES(MOZO, libmate-menu >= 1.21.0 pygobject-3.0)
+PKG_CHECK_MODULES(MOZO, libnexaris--menu >= 1.21.0 pygobject-3.0)
 
 AC_ARG_ENABLE(icon-update, AS_HELP_STRING([--disable-icon-update],
 					[Disable icon cache update]))

@@ -9,10 +9,10 @@ themesdir = $(pkgdatadir)/themes
 AM_CPPFLAGS =							\
 	-I.							\
 	-I$(srcdir)						\
-	-DMATEMENU_I_KNOW_THIS_IS_UNSTABLE			\
-	$(MATE_SCREENSAVER_CFLAGS)				\
-	$(MATE_SCREENSAVER_DIALOG_CFLAGS)			\
-	$(MATE_SCREENSAVER_CAPPLET_CFLAGS)			\
+	-DNEXARISMENU_I_KNOW_THIS_IS_UNSTABLE			\
+	$(Nexaris_SCREENSAVER_CFLAGS)				\
+	$(Nexaris_SCREENSAVER_DIALOG_CFLAGS)			\
+	$(Nexaris_SCREENSAVER_CAPPLET_CFLAGS)			\
 	$(DISABLE_DEPRECATED_CFLAGS)				\
 	-DPREFIX=\""$(prefix)"\"				\
 	-DBINDIR=\""$(bindir)"\"				\
@@ -20,30 +20,30 @@ AM_CPPFLAGS =							\
 	-DLIBEXECDIR=\""$(libexecdir)"\"			\
 	-DDATADIR=\""$(datadir)"\"				\
 	-DSYSCONFDIR=\""$(sysconfdir)"\"			\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"			\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"			\
 	-DPKGLIBEXECDIR=\""$(pkglibexecdir)"\"			\
 	-DSAVERDIR=\""$(saverdir)"\"				\
 	-DTHEMESDIR=\""$(themesdir)"\"				\
 	-DGTKBUILDERDIR=\"$(pkgdatadir)\"			\
-	-DPAM_SERVICE_NAME=\""mate-screensaver"\"		\
+	-DPAM_SERVICE_NAME=\""nexaris-screensaver"\"		\
 	$(WARN_CFLAGS)						\
 	$(AUTH_CFLAGS)						\
 	$(DEBUG_CFLAGS)						\
 	$(DBUS_CFLAGS)						\
-	$(LIBMATEKBDUI_CFLAGS)					\
+	$(LIBNEXARISKBDUI_CFLAGS)					\
 	$(LIBNOTIFY_CFLAGS)					\
 	$(SYSTEMD_CFLAGS)					\
 	$(LIBELOGIND_CFLAGS)					\
 	$(NULL)
 
 bin_PROGRAMS = \
-	mate-screensaver		\
-	mate-screensaver-command	\
-	mate-screensaver-preferences	\
+	nexaris-screensaver		\
+	nexaris-screensaver-command	\
+	nexaris-screensaver-preferences	\
 	$(NULL)
 
 bin_SCRIPTS = \
-	mate-screensaver-configure	\
+	nexaris-screensaver-configure	\
 	$(NULL)
 
 libexec_PROGRAMS = \
@@ -57,17 +57,17 @@ noinst_PROGRAMS = 	\
 	$(NULL)
 
 desktopdir = $(sysconfdir)/xdg/autostart
-desktop_in_files = mate-screensaver.desktop.in
+desktop_in_files = nexaris-screensaver.desktop.in
 desktop_DATA = $(desktop_in_files:.desktop.in=.desktop)
 $(desktop_DATA): $(desktop_in_files)
 	$(AM_V_GEN) $(MSGFMT) --desktop --keyword= --keyword=Name --keyword=Comment --keyword=Keywords --template $< -d $(top_srcdir)/po -o $@
 
-mate_screensaver_command_SOURCES = 	\
-	mate-screensaver-command.c	\
+nexaris_screensaver_command_SOURCES = 	\
+	nexaris-screensaver-command.c	\
 	$(NULL)
 
-mate_screensaver_command_LDADD =	\
-	$(MATE_SCREENSAVER_COMMAND_LIBS)	\
+nexaris_screensaver_command_LDADD =	\
+	$(Nexaris_SCREENSAVER_COMMAND_LIBS)	\
 	$(NULL)
 
 AUTH_SOURCES = 			\
@@ -85,7 +85,7 @@ test_fade_SOURCES = 			\
 	$(NULL)
 
 test_fade_LDADD =			\
-	$(MATE_SCREENSAVER_LIBS)	\
+	$(Nexaris_SCREENSAVER_LIBS)	\
 	$(SAVER_LIBS)			\
 	$(NULL)
 
@@ -99,7 +99,7 @@ test_passwd_SOURCES = 			\
 	$(NULL)
 
 test_passwd_LDADD =			\
-	$(MATE_SCREENSAVER_DIALOG_LIBS)\
+	$(Nexaris_SCREENSAVER_DIALOG_LIBS)\
 	$(AUTH_LIBS)			\
 	$(NULL)
 
@@ -119,7 +119,7 @@ test_watcher_SOURCES =			\
 	$(NULL)
 
 test_watcher_LDADD =			\
-	$(MATE_SCREENSAVER_LIBS)	\
+	$(Nexaris_SCREENSAVER_LIBS)	\
 	$(SAVER_LIBS)			\
 	$(NULL)
 
@@ -138,7 +138,7 @@ test_window_SOURCES =			\
 	$(NULL)
 
 test_window_LDADD =			\
-	$(MATE_SCREENSAVER_LIBS)	\
+	$(Nexaris_SCREENSAVER_LIBS)	\
 	$(SAVER_LIBS)			\
 	$(NULL)
 
@@ -154,9 +154,9 @@ gs-marshal.c: gs-marshal.list
 gs-marshal.h: gs-marshal.list
 	@GLIB_GENMARSHAL@ $< --prefix=gs_marshal --header > $@
 
-mate_screensaver_SOURCES =	\
-	mate-screensaver.c	\
-	mate-screensaver.h	\
+nexaris_screensaver_SOURCES =	\
+	nexaris-screensaver.c	\
+	nexaris-screensaver.h	\
 	gs-monitor.c		\
 	gs-monitor.h		\
 	gs-watcher.h		\
@@ -181,24 +181,24 @@ mate_screensaver_SOURCES =	\
 	$(BUILT_SOURCES)	\
 	$(NULL)
 
-mate_screensaver_LDADD =		\
-	$(MATE_SCREENSAVER_LIBS)	\
+nexaris_screensaver_LDADD =		\
+	$(Nexaris_SCREENSAVER_LIBS)	\
 	$(SAVER_LIBS)			\
 	$(SYSTEMD_LIBS)			\
 	$(LIBELOGIND_LIBS)		\
 	$(NULL)
 
-mate_screensaver_LDFLAGS = -export-dynamic
+nexaris_screensaver_LDFLAGS = -export-dynamic
 
-mate-screensaver-preferences-resources.h mate-screensaver-preferences-resources.c: $(srcdir)/../data/org.mate.screensaver.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(srcdir)/../data $(srcdir)/../data/org.mate.screensaver.gresource.xml)
+nexaris-screensaver-preferences-resources.h nexaris-screensaver-preferences-resources.c: $(srcdir)/../data/org.nexaris.screensaver.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(srcdir)/../data $(srcdir)/../data/org.nexaris.screensaver.gresource.xml)
 	$(AM_V_GEN) XMLLINT=$(XMLLINT) $(GLIB_COMPILE_RESOURCES) --target $@ --sourcedir $(srcdir)/../data --generate --c-name screensaver $<
 
-nodist_mate_screensaver_preferences_SOURCES = \
-	mate-screensaver-preferences-resources.h \
-	mate-screensaver-preferences-resources.c \
+nodist_nexaris_screensaver_preferences_SOURCES = \
+	nexaris-screensaver-preferences-resources.h \
+	nexaris-screensaver-preferences-resources.c \
 	$(NULL)
-mate_screensaver_preferences_SOURCES =	\
-	mate-screensaver-preferences.c	\
+nexaris_screensaver_preferences_SOURCES =	\
+	nexaris-screensaver-preferences.c	\
 	copy-theme-dialog.c		\
 	copy-theme-dialog.h		\
 	gs-theme-manager.c		\
@@ -211,22 +211,22 @@ mate_screensaver_preferences_SOURCES =	\
 	subprocs.h			\
 	$(NULL)
 
-mate_screensaver_preferences_LDADD =	\
-	$(MATE_SCREENSAVER_CAPPLET_LIBS)	\
+nexaris_screensaver_preferences_LDADD =	\
+	$(Nexaris_SCREENSAVER_CAPPLET_LIBS)	\
 	$(NULL)
 
 EXTRA_DIST =				\
 	debug-screensaver.sh		\
 	gs-marshal.list			\
-	mate-screensaver.desktop.in	\
-	mate-screensaver-configure	\
+	nexaris-screensaver.desktop.in	\
+	nexaris-screensaver-configure	\
 	$(NULL)
 
 CLEANFILES = 				\
 	$(desktop_DATA) 		\
-	mate-screensaver.desktop.in	\
-	mate-screensaver-preferences-resources.h \
-	mate-screensaver-preferences-resources.c \
+	nexaris-screensaver.desktop.in	\
+	nexaris-screensaver-preferences-resources.h \
+	nexaris-screensaver-preferences-resources.c \
 	$(BUILT_SOURCES)
 
 MAINTAINERCLEANFILES =			\

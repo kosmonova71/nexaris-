@@ -1,7 +1,7 @@
 NULL =
 AM_CPPFLAGS =						\
 	$(DISABLE_DEPRECATED_CPPFLAGS)			\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"		\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"		\
 	-I$(top_srcdir)					\
 	-I$(top_builddir)				\
 	$(NULL)
@@ -15,7 +15,7 @@ caja_extensiondir=$(CAJA_EXTENSION_DIR)
 caja_extension_LTLIBRARIES=libcaja-av.la
 
 resources_built_sources = caja-av-resources.h caja-av-resources.c
-$(resources_built_sources): org.mate.caja.extensions.totemproperties.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(srcdir) $(srcdir)/org.mate.caja.extensions.totemproperties.gresource.xml)
+$(resources_built_sources): org.nexaris.caja.extensions.totemproperties.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(srcdir) $(srcdir)/org.nexaris.caja.extensions.totemproperties.gresource.xml)
 	$(AM_V_GEN) XMLLINT=$(XMLLINT) $(GLIB_COMPILE_RESOURCES) --target $@ --sourcedir $(srcdir) --generate --c-name totemproperties $<
 
 libcaja_av_la_SOURCES =					\
@@ -57,7 +57,7 @@ endif
 
 EXTRA_DIST =						\
 	ui/properties.ui				\
-	org.mate.caja.extensions.totemproperties.gresource.xml \
+	org.nexaris.caja.extensions.totemproperties.gresource.xml \
 	$(NULL)
 
 CLEANFILES =						\

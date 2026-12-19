@@ -10,7 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2018-09-27 15:09+0000\n"
 "Last-Translator: green <usergreen@users.osdn.me>, 2024\n"
-"Language-Team: Japanese (https://app.transifex.com/mate/teams/13566/ja/)\n"
+"Language-Team: Japanese (https://app.transifex.com/nexaris/teams/13566/ja/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -33,7 +33,7 @@ msgstr ""
 "松澤 二郎 \n"
 "Green, alias usergreen\n"
 "日本GNOMEユーザー会 http://www.gnome.gr.jp/\n"
-"MATE 文書化チーム https://www.transifex.com/mate/ "
+"Nexaris 文書化チーム https://www.transifex.com/nexaris/ "
 
 #. (itstool) path: articleinfo/title
 #: C/index.docbook:21
@@ -49,8 +49,8 @@ msgstr "バッテリ充電モニタは、バッテリの現在の充電量を表
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>MATE 文書化プロジェクト</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Nexaris 文書化プロジェクト</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -80,8 +80,8 @@ msgstr "<year>1999年</year> <year>2000年</year> <holder>Jorgen Pehrson</holder
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:62 C/index.docbook:133
-msgid "MATE Documentation Project"
-msgstr "MATE 文書化プロジェクト"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris 文書化プロジェクト"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -92,8 +92,8 @@ msgstr "GNOME 文書化プロジェクト"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:71
-msgid "<firstname>MATE Documentation Team</firstname> <surname/>"
-msgstr "<firstname>MATE 文書化プロジェクト</firstname> <surname/>"
+msgid "<firstname>Nexaris Documentation Team</firstname> <surname/>"
+msgstr "<firstname>Nexaris 文書化プロジェクト</firstname> <surname/>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:75
@@ -146,8 +146,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:132
-msgid "MATE Documentation Team"
-msgstr "MATE 文書化チーム"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris 文書化チーム"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:128
@@ -238,11 +238,11 @@ msgstr "フィードバック"
 #: C/index.docbook:186
 msgid ""
 "To report a bug or make a suggestion regarding the Battery Charge Monitor "
-"applet or this manual, follow the directions in the <ulink url=\"help:mate-"
-"user-guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"applet or this manual, follow the directions in the <ulink url=\"help:nexaris-"
+"user-guide/feedback\" type=\"help\">Nexaris Feedback Page</ulink>."
 msgstr ""
-"バッテリ充電モニタ・アプレットやこのマニュアルに関する不具合や提案を報告するには、<ulink url=\"help:mate-user-"
-"guide/feedback\" type=\"help\">MATE フィードバック・ページ</ulink>の方法に従ってください。"
+"バッテリ充電モニタ・アプレットやこのマニュアルに関する不具合や提案を報告するには、<ulink url=\"help:nexaris-user-"
+"guide/feedback\" type=\"help\">Nexaris フィードバック・ページ</ulink>の方法に従ってください。"
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:194
@@ -394,9 +394,9 @@ msgstr "<xref linkend=\"battstat-troubleshooting\"/>;"
 #. (itstool) path: listitem/para
 #: C/index.docbook:294
 msgid ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE mailing "
+"<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">Nexaris mailing "
 "lists</ulink>"
-msgstr "<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE メーリングリスト</ulink>"
+msgstr "<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">Nexaris メーリングリスト</ulink>"
 
 #. (itstool) path: sect1/title
 #: C/index.docbook:306
@@ -507,8 +507,8 @@ msgstr ""
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:361
-msgid "The compact view is the default view for the monitor as of MATE 2.12."
-msgstr "簡易表示は、MATE 2.12 版の標準表示となっています。"
+msgid "The compact view is the default view for the monitor as of Nexaris 2.12."
+msgstr "簡易表示は、Nexaris 2.12 版の標準表示となっています。"
 
 #. (itstool) path: varlistentry/term
 #: C/index.docbook:367
@@ -548,11 +548,11 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/index.docbook:368
 msgid ""
-"The expanded view is old look from previous versions of MATE. It has the "
+"The expanded view is old look from previous versions of Nexaris. It has the "
 "larger graphic for the battery as well as a separate graphic to indicate "
 "what state the battery is in. <_:figure-1/>"
 msgstr ""
-"拡張表示は、以前のバージョンのMATEに見られた古めかしい表示です。これは、バッテリの大きなグラフィックに加えて、バッテリ状態を示す別のグラフィックも表示します。<_:figure-1/>"
+"拡張表示は、以前のバージョンのNexarisに見られた古めかしい表示です。これは、バッテリの大きなグラフィックに加えて、バッテリ状態を示す別のグラフィックも表示します。<_:figure-1/>"
 
 #. (itstool) path: varlistentry/term
 #: C/index.docbook:388
@@ -629,11 +629,11 @@ msgid ""
 "The following information may be useful for troubleshooting what is wrong "
 "with your battery monitor. It is by no means exhaustive. If you find a bug "
 "with the Battery Charge Monitor (that is not caused by bad information being"
-" reported by ACPI), please <ulink url=\"http://bugzilla.mate.org/\">report "
+" reported by ACPI), please <ulink url=\"http://bugzilla.nexaris.org/\">report "
 "it</ulink>."
 msgstr ""
 "以下の情報は、お使いのバッテリモニタのトラブルシューティングに役立つかもしれません。ただし、余すところなく解説しているわけではありません。バッテリ充電モニタのバグ（ACPIによって報告された間違った情報が原因ではない場合のみ）を見つけた場合は、ぜひ<ulink"
-" url=\"http://bugzilla.mate.org/\">報告してください</ulink>。"
+" url=\"http://bugzilla.nexaris.org/\">報告してください</ulink>。"
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:452
@@ -799,10 +799,10 @@ msgid ""
 "Select <guimenuitem>Configuration Editor</guimenuitem> from the "
 "<guimenu>Applications</guimenu> menu, under <guisubmenu>System "
 "Tools</guisubmenu>. Search for the key value "
-"<prompt>OAFIID:MATE_BattstatApplet</prompt> which should be located in the "
+"<prompt>OAFIID:Nexaris_BattstatApplet</prompt> which should be located in the "
 "path <filename>/apps/panel/applets</filename>."
 msgstr ""
-"<guisubmenu>システムツール</guisubmenu>の<guimenu>アプリケーション</guimenu>メニューから<guimenuitem>設定エディタ</guimenuitem>を選択します。<prompt>OAFIID:MATE_BattstatApplet</prompt>"
+"<guisubmenu>システムツール</guisubmenu>の<guimenu>アプリケーション</guimenu>メニューから<guimenuitem>設定エディタ</guimenuitem>を選択します。<prompt>OAFIID:Nexaris_BattstatApplet</prompt>"
 " キーの値を検索してください。これは、 <filename>/apps/panel/applets</filename> のパスにあります。"
 
 #. (itstool) path: sect2/para
@@ -843,25 +843,25 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"本文書は GFDL の下で配布されているその他の MATE マニュアル集の一部です。これらのマニュアルとは別に本文書を別個に配布する場合は、GFDL "
+"本文書は GFDL の下で配布されているその他の Nexaris マニュアル集の一部です。これらのマニュアルとは別に本文書を別個に配布する場合は、GFDL "
 "の第6節で説明しているように、そのマニュアル集に対してライセンスの複製を添付してください。"
 
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
-"企業が自らの製品とサービスを区別する目的で使用する名称の多くは、登録商標であると主張しています。こうした名称が MATE "
-"の文書の中に記載されていて、この登録商標が MATE "
+"企業が自らの製品とサービスを区別する目的で使用する名称の多くは、登録商標であると主張しています。こうした名称が Nexaris "
+"の文書の中に記載されていて、この登録商標が Nexaris "
 "文書化プロジェクトのメンバーによって了解されている箇所については、名称を大文字または頭文字を大文字で表示しています。"
 
 #. (itstool) path: listitem/para

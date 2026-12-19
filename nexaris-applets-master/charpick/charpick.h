@@ -7,8 +7,8 @@
 #include <glib/gi18n-lib.h>
 #include <gtk/gtk.h>
 #include <gio/gio.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 
 #define NO_LAST_INDEX -1
 
@@ -60,7 +60,7 @@ void add_edit_dialog_create (charpick_data *curr_data,
 void set_atk_name_description (GtkWidget         *widget,
                                const char        *name,
                                const char        *description);
-gboolean key_writable (MatePanelApplet *applet,
+gboolean key_writable (NexarisPanelApplet *applet,
                        const char *key);
 
 #endif	/* __CHARPICK_H__ */

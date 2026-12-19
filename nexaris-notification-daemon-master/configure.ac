@@ -3,7 +3,7 @@ dnl Process this file with autoconf to create configure.
 dnl ################################################################
 dnl # Initialize autoconf
 dnl ################################################################
-AC_INIT([mate-notification-daemon], [1.29.0], [https://mate-desktop.org])
+AC_INIT([nexaris-notification-daemon], [1.29.0], [https://nexaris-desktop.org])
 AC_PREREQ(2.63)
 
 AC_CONFIG_HEADERS([config.h])
@@ -30,13 +30,13 @@ if test "x$NOTIFICATION_DAEMON_DEVEL_VERSION" != "x0"; then
 fi
 
 AC_DEFINE_UNQUOTED(NOTIFICATION_DAEMON_MAJOR_VERSION, $NOTIFICATION_DAEMON_MAJOR_VERSION,
-	[mate-notification-daemon major version.])
+	[nexaris-notification-daemon major version.])
 AC_DEFINE_UNQUOTED(NOTIFICATION_DAEMON_MINOR_VERSION, $NOTIFICATION_DAEMON_MINOR_VERSION,
-	[mate-notification-daemon minor version.])
+	[nexaris-notification-daemon minor version.])
 AC_DEFINE_UNQUOTED(NOTIFICATION_DAEMON_MICRO_VERSION, $NOTIFICATION_DAEMON_MICRO_VERSION,
-	[mate-notification-daemon micro version.])
+	[nexaris-notification-daemon micro version.])
 AC_DEFINE_UNQUOTED(NOTIFICATION_DAEMON_VERSION, "$NOTIFICATION_DAEMON_VERSION",
-	[mate-notification-daemon version.])
+	[nexaris-notification-daemon version.])
 
 dnl ################################################################
 dnl # Initialize automake
@@ -61,8 +61,8 @@ AC_TYPE_SIZE_T
 dnl ---------------------------------------------------------------------------
 dnl Warning flags
 dnl ---------------------------------------------------------------------------
-MATE_MAINTAINER_MODE_DEFINES
-MATE_COMPILE_WARNINGS
+Nexaris_MAINTAINER_MODE_DEFINES
+nexaris_COMPILE_WARNINGS
 
 dnl ---------------------------------------------------------------------------
 dnl Initialize Libtool
@@ -80,7 +80,7 @@ AM_GNU_GETTEXT_VERSION([0.19.8])
 AM_GNU_GETTEXT_REQUIRE_VERSION([0.19.8])
 AM_CONDITIONAL([USE_NLS], [test "x${USE_NLS}" = "xyes"])
 
-AC_SUBST([GETTEXT_PACKAGE], [mate-notification-daemon])
+AC_SUBST([GETTEXT_PACKAGE], [nexaris-notification-daemon])
 AC_DEFINE([GETTEXT_PACKAGE], [PACKAGE_TARNAME], [Define to the gettext package name.])
 
 
@@ -132,14 +132,23 @@ pkg_modules="
 "
 PKG_CHECK_MODULES(NOTIFICATION_DAEMON, $pkg_modules)
 
+AC_ARG_ENABLE([applet],
+              [AS_HELP_STRING([--disable-applet],
+                              [Do not build the notification area panel applet (GTK3 GtkUIManager, not yet ported)])],
+              [enable_applet=$enableval],
+              [enable_applet=no])
+AM_CONDITIONAL([ENABLE_APPLET], [test "x$enable_applet" = "xyes"])
+
 dnl ---------------------------------------------------------------------------
-dnl Requirements for panel applet
+dnl Requirements for panel applet (only when enabled)
 dnl ---------------------------------------------------------------------------
-LIBPANEL4_REQUIRED=1.17.0
-LIBMATE_DESKTOP_REQUIRED=1.17.0
-PKG_CHECK_MODULES(NOTIFICATION_APPLET, mate-desktop-2.0 >= $LIBMATE_DESKTOP_REQUIRED libmatepanelapplet-4.0 >= $LIBPANEL4_REQUIRED gtk4 >= $GTK_REQUIRED glib-2.0 >= $REQ_GLIB_VERSION)
-AC_SUBST(NOTIFICATION_APPLET_CFLAGS)
-AC_SUBST(NOTIFICATION_APPLET_LIBS)
+if test "x$enable_applet" = "xyes"; then
+  LIBPANEL4_REQUIRED=1.17.0
+  LIBNexaris_DESKTOP_REQUIRED=1.17.0
+  PKG_CHECK_MODULES(NOTIFICATION_APPLET, nexaris-desktop-2.0 >= $LIBNexaris_DESKTOP_REQUIRED libnexaris-panelapplet-4.0 >= $LIBPANEL4_REQUIRED gtk4 >= $GTK_REQUIRED glib-2.0 >= $REQ_GLIB_VERSION)
+  AC_SUBST(NOTIFICATION_APPLET_CFLAGS)
+  AC_SUBST(NOTIFICATION_APPLET_LIBS)
+fi
 
 dnl Will call AC_SUBSET on NOTIFICATION_DAEMON_* below after appending X11 and Wayland flags
 
@@ -202,13 +211,6 @@ if test "x$have_x11" != "xyes" -a "x$have_wayland" != "xyes"; then
   AC_MSG_ERROR([At least one backend must be enabled (--enable-x11 or --enable-wayland)])
 fi
 
-AC_ARG_ENABLE([applet],
-              [AS_HELP_STRING([--disable-applet],
-                              [Do not build the notification area panel applet (GTK3 GtkUIManager, not yet ported)])],
-              [enable_applet=$enableval],
-              [enable_applet=no])
-AM_CONDITIONAL([ENABLE_APPLET], [test "x$enable_applet" = "xyes"])
-
 AC_ARG_ENABLE([in-process],
               [AS_HELP_STRING([--enable-in-process],
                               [Build do not disturb applet in-process so it can be used in wayland])],
@@ -217,7 +219,7 @@ AC_ARG_ENABLE([in-process],
 
 # Automake conditional on whether to build in-process
 AM_CONDITIONAL([ENABLE_IN_PROCESS], [test "x$enable_in_process" = "xyes"])
-# Automake value expected to be substitued in .mate-panel-apple.* for the value of "InProcess"
+# Automake value expected to be substitued in .nexaris-panel-apple.* for the value of "InProcess"
 AS_IF([test "x$enable_in_process" = "xyes"],
       [AC_SUBST([ENABLE_IN_PROCESS], [true])],
       [AC_SUBST([ENABLE_IN_PROCESS], [false])])
@@ -227,8 +229,8 @@ AS_IF([test "x$enable_in_process" = "xyes"],
 
 # Convenience C define selecting the right applet factory
 AS_IF([test "x$enable_in_process" = "xyes"],
-      [factory=MATE_PANEL_APPLET_IN_PROCESS_FACTORY],
-      [factory=MATE_PANEL_APPLET_OUT_PROCESS_FACTORY])
+      [factory=Nexaris_PANEL_APPLET_IN_PROCESS_FACTORY],
+      [factory=Nexaris_PANEL_APPLET_OUT_PROCESS_FACTORY])
 AC_DEFINE_UNQUOTED([PANEL_APPLET_FACTORY], [$factory], [Panel applet factory])
 
 AC_SUBST(NOTIFICATION_DAEMON_CFLAGS)
@@ -286,8 +288,8 @@ AS_AC_EXPAND(LIBEXECDIR, $libexecdir)
 
 # Get the applet location
 AS_IF([test "x$enable_in_process" = "xyes"],
-      [AS_AC_EXPAND(APPLET_LOCATION, $libdir/mate-notification-daemon/libmate-notification-applet.so)],
-      [AS_AC_EXPAND(APPLET_LOCATION, $libexecdir/mate-notification-applet)])
+      [AS_AC_EXPAND(APPLET_LOCATION, $libdir/nexaris-notification-daemon/libnexaris-notification-applet.so)],
+      [AS_AC_EXPAND(APPLET_LOCATION, $libexecdir/nexaris-notification-applet)])
 
 AC_ARG_WITH(dbus-sys, [  --with-dbus-sys=<dir>   where D-BUS system.d directory is])
 AC_ARG_WITH(dbus-services, [  --with-dbus-services=<dir>   where D-BUS services directory is])
@@ -322,11 +324,11 @@ AM_CONDITIONAL([ICON_UPDATE], [test -n "$UPDATE_ICON_CACHE"])
 AC_CONFIG_FILES([
 Makefile
 data/Makefile
-data/mate-notification-daemon.desktop.in
-data/org.freedesktop.mate.Notifications.service
-data/org.mate.applets.MateNotificationApplet.desktop.in
-data/org.mate.NotificationDaemon.gschema.xml
-data/org.mate.panel.applet.MateNotificationAppletFactory.service
+data/nexaris-notification-daemon.desktop.in
+data/org.freedesktop.nexaris.Notifications.service
+data/org.nexaris.applets.NexarisNotificationApplet.desktop.in
+data/org.nexaris.NotificationDaemon.gschema.xml
+data/org.nexaris.panel.applet.NexarisNotificationAppletFactory.service
 po/Makefile.in
 src/Makefile
 src/daemon/Makefile

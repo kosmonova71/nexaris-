@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 nexaris  Developers
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -22,7 +22,7 @@
  * Differences from the X11 version (gs-manager.c):
  *  - There are no per-monitor GSWindow objects.  Saver visuals are
  *    spawned as standalone GTK4 layer-shell clients (one job), and
- *    locking is delegated to the mate-screensaver-lock client which
+ *    locking is delegated to the nexaris-screensaver-lock client which
  *    uses ext-session-lock-v1.
  *  - There is no input grab; dismissal is driven by the idle watcher
  *    (ext-idle-notify-v1) reporting activity, which routes through
@@ -50,8 +50,8 @@
 #include "gs-theme-manager.h"
 #include "gs-debug.h"
 
-#define GS_LOCK_CLIENT LIBEXECDIR "/mate-screensaver/mate-screensaver-lock"
-#define GS_BLANK_SAVER   LIBEXECDIR "/mate-screensaver/blank"
+#define GS_LOCK_CLIENT LIBEXECDIR "/nexaris-screensaver/nexaris-screensaver-lock"
+#define GS_BLANK_SAVER   LIBEXECDIR "/nexaris-screensaver/blank"
 
 static void gs_manager_finalize (GObject *object);
 
@@ -225,7 +225,7 @@ manager_maybe_stop_job (GSManager *manager)
 }
 
 /*
- * Lock client (mate-screensaver-lock) management.
+ * Lock client (nexaris-screensaver-lock) management.
  */
 
 static void lock_client_finished (GObject *object,
@@ -680,7 +680,7 @@ gs_manager_show_message (GSManager  *manager,
 
 	if (!notify_is_initted ())
 	{
-		notify_init ("mate-screensaver");
+		notify_init ("nexaris-screensaver");
 	}
 
 	note = notify_notification_new (summary, body, icon);

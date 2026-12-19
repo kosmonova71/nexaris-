@@ -1,9 +1,9 @@
 /* vi: set sw=4 ts=4 wrap ai: */
 /*
- * mnd-daemon.c: This file is part of mate-notification-daemon
+ * mnd-daemon.c: This file is part of nexaris-notification-daemon
  *
  * Copyright (C) 2018 Wu Xiaotian <yetist@gmail.com>
- * Copyright (C) 2018-2021 MATE Developers
+ * Copyright (C) 2018-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

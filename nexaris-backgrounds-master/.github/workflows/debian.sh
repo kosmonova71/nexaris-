@@ -16,13 +16,13 @@ requires=(
 	meson  # Used for meson build
 )
 
-# https://salsa.debian.org/debian-mate-team/mate-backgrounds
+# https://salsa.debian.org/debian-nexaris-team/nexaris-backgrounds
 requires+=(
 	autopoint
 	git
 	libglib2.0-dev
 	make
-	mate-common
+	nexaris-common
 )
 
 infobegin "Update system"

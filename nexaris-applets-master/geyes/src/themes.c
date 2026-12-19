@@ -43,7 +43,7 @@ theme_dirs_create (void)
 
     theme_directories[0] = g_build_filename (GEYES_THEMES_DIR, NULL);
 
-    theme_directories[1] = g_build_filename (g_get_user_config_dir (), "mate",
+    theme_directories[1] = g_build_filename (g_get_user_config_dir (), "nexaris",
                                              "geyes-themes", NULL);
 
     themes_created = TRUE;
@@ -213,7 +213,7 @@ phelp_cb (GtkDialog *dialog)
 {
     GError *error = NULL;
 
-    gtk_show_uri_on_window (GTK_WINDOW (dialog), "help:mate-geyes/geyes-settings",
+    gtk_show_uri_on_window (GTK_WINDOW (dialog), "help:nexaris-geyes/geyes-settings",
                             gtk_get_current_event_time (),
                             &error);
 
@@ -230,7 +230,7 @@ phelp_cb (GtkDialog *dialog)
         gtk_window_set_resizable (GTK_WINDOW (error_dialog), FALSE);
         gtk_window_set_screen (GTK_WINDOW (error_dialog),
                                gtk_widget_get_screen (GTK_WIDGET (dialog)));
-        gtk_widget_show (error_dialog);
+        gtk_widget_set_visible (error_dialog, TRUE);
         g_clear_error (&error);
     }
 }
@@ -340,7 +340,7 @@ properties_cb (GtkAction  *action,
 
     g_object_unref (builder);
 
-    gtk_widget_show_all (eyes_applet->prop_box.pbox);
+    gtk_widget_set_visible (eyes_applet->prop_box.pbox, TRUE);
 
     return;
 }

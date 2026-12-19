@@ -13,8 +13,8 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2026-06-26 03:17+0000\n"
 "Last-Translator: Andika Triwidada <andika@gmail.com>\n"
-"Language-Team: Indonesian <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets-battstat/id/>\n"
+"Language-Team: Indonesian <https://translate.fedoraproject.org/projects/nexaris-"
+"desktop/applications/nexaris-applets-battstat/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -41,8 +41,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>Projek Dokumentasi MATE</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Projek Dokumentasi Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -72,8 +72,8 @@ msgstr "<year>1999</year> <year>2000</year> <holder>Jorgen Pehrson</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:62 C/index.docbook:133
-msgid "MATE Documentation Project"
-msgstr "Projek Dokumentasi MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Projek Dokumentasi Nexaris"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -84,8 +84,8 @@ msgstr "Projek Dokumentasi GNOME"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:71
-msgid "<firstname>MATE Documentation Team</firstname> <surname/>"
-msgstr "<firstname>Dokumentasi Tim MATE </firstname> <surname/>"
+msgid "<firstname>Nexaris Documentation Team</firstname> <surname/>"
+msgstr "<firstname>Dokumentasi Tim Nexaris </firstname> <surname/>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:75
@@ -133,8 +133,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:132
-msgid "MATE Documentation Team"
-msgstr "Tim Dokumentasi MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Tim Dokumentasi Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:128
@@ -229,8 +229,8 @@ msgstr "Umpan balik"
 #: C/index.docbook:186
 msgid ""
 "To report a bug or make a suggestion regarding the Battery Charge Monitor "
-"applet or this manual, follow the directions in the <ulink url=\"help:mate-"
-"user-guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"applet or this manual, follow the directions in the <ulink url=\"help:nexaris-"
+"user-guide/feedback\" type=\"help\">Nexaris Feedback Page</ulink>."
 msgstr ""
 
 #. (itstool) path: article/indexterm
@@ -368,9 +368,9 @@ msgstr "<xref linkend=\"battstat-troubleshooting\"/>;"
 #. (itstool) path: listitem/para
 #: C/index.docbook:294
 msgid ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE mailing "
+"<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">Nexaris mailing "
 "lists</ulink>"
-msgstr "<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE milis</ulink>"
+msgstr "<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">Nexaris milis</ulink>"
 
 #. (itstool) path: sect1/title
 #: C/index.docbook:306
@@ -469,7 +469,7 @@ msgstr ""
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:361
-msgid "The compact view is the default view for the monitor as of MATE 2.12."
+msgid "The compact view is the default view for the monitor as of Nexaris 2.12."
 msgstr ""
 
 #. (itstool) path: varlistentry/term
@@ -505,7 +505,7 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/index.docbook:368
 msgid ""
-"The expanded view is old look from previous versions of MATE. It has the "
+"The expanded view is old look from previous versions of Nexaris. It has the "
 "larger graphic for the battery as well as a separate graphic to indicate "
 "what state the battery is in. <_:figure-1/>"
 msgstr ""
@@ -580,7 +580,7 @@ msgid ""
 "The following information may be useful for troubleshooting what is wrong "
 "with your battery monitor. It is by no means exhaustive. If you find a bug "
 "with the Battery Charge Monitor (that is not caused by bad information being"
-" reported by ACPI), please <ulink url=\"http://bugzilla.mate.org/\">report "
+" reported by ACPI), please <ulink url=\"http://bugzilla.nexaris.org/\">report "
 "it</ulink>."
 msgstr ""
 
@@ -709,7 +709,7 @@ msgid ""
 "Select <guimenuitem>Configuration Editor</guimenuitem> from the "
 "<guimenu>Applications</guimenu> menu, under <guisubmenu>System "
 "Tools</guisubmenu>. Search for the key value "
-"<prompt>OAFIID:MATE_BattstatApplet</prompt> which should be located in the "
+"<prompt>OAFIID:Nexaris_BattstatApplet</prompt> which should be located in the "
 "path <filename>/apps/panel/applets</filename>."
 msgstr ""
 
@@ -750,12 +750,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Manual ini adalah bagian dari suatu koleksi manual MATE yang disebarkan di "
+"Manual ini adalah bagian dari suatu koleksi manual Nexaris yang disebarkan di "
 "bawah GDFL. Bila Anda ingin menyebarkan manual ini secara terpisah dari "
 "koleksi, Anda dapat melakukannya dengan menambahkan salinan lisensi ke "
 "manual, sebagaimana dijelaskan di bagian 6 dari lisensi."
@@ -764,15 +764,15 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Banyak nama yang dipakai oleh perusahaan-perusahaan untuk membedakan produk "
 "dan layanan mereka diklaim sebagai merek dagang. Ketika nama-nama tersebut "
-"muncul di dalam sebarang dokumentasi MATE, and anggota Projek Dokumentasi "
-"MATE disadarkan atas merek dagang tersebut, maka nama-nama akan ditulis "
+"muncul di dalam sebarang dokumentasi Nexaris, and anggota Projek Dokumentasi "
+"Nexaris disadarkan atas merek dagang tersebut, maka nama-nama akan ditulis "
 "dalam huruf besar atau huruf awal huruf besar."
 
 #. (itstool) path: listitem/para

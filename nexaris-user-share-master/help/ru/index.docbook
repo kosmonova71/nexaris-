@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
 <!ENTITY appversion "2.26">
-<!ENTITY app "mate-user-share">
+<!ENTITY app "nexaris-user-share">
 ]>
 <article id="index" lang="ru">
   <articleinfo>
 	 <title>Руководство по общему доступу к личным файлам</title>
-     <copyright><year>2015—2020</year> <holder>Проект документирования MATE</holder></copyright>
+     <copyright><year>2015—2020</year> <holder>Проект документирования Nexaris</holder></copyright>
 	 <copyright><year>2009</year> <holder>Red Hat, Inc.</holder></copyright>
 
 	 <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="legal.xml"/>
@@ -21,13 +21,13 @@
 			 <para role="author">Matthias Clasen <email>mclasen@redhat.com</email></para>
 		  </revdescription></revision>
 	 </revhistory>
-	 <releaseinfo>В этом руководстве описывается версия 2.26 программы mate-user-share.</releaseinfo>
+	 <releaseinfo>В этом руководстве описывается версия 2.26 программы nexaris-user-share.</releaseinfo>
 	 <legalnotice>
 		<title>Обратная связь</title>
-		<para>Чтобы сообщить об ошибке или внести предложение относительно Программы mate-user-share или этого руководства, следуйте указаниям на <ulink url="help:mate-user-guide/feedback" type="help">Странице обратной связи MATE</ulink>.</para>
+		<para>Чтобы сообщить об ошибке или внести предложение относительно Программы nexaris-user-share или этого руководства, следуйте указаниям на <ulink url="help:nexaris-user-guide/feedback" type="help">Странице обратной связи Nexaris</ulink>.</para>
 	 </legalnotice>
     <abstract role="description">
-      <para>mate-user-share - это сеансовая служба, которая позволяет легко обмениваться файлами между несколькими компьютерами.</para>
+      <para>nexaris-user-share - это сеансовая служба, которая позволяет легко обмениваться файлами между несколькими компьютерами.</para>
     </abstract>
   
     <othercredit class="translator">
@@ -43,24 +43,24 @@
       <holder>Алексей Кабанов</holder>
     </copyright>
   </articleinfo>
-  <indexterm><primary>mate-user-share</primary></indexterm>
+  <indexterm><primary>nexaris-user-share</primary></indexterm>
   <indexterm><primary>файлы общего доступа</primary></indexterm>
   <indexterm><primary>общий доступ</primary></indexterm>
 
-  <sect1 id="mate-user-share-intro">
+  <sect1 id="nexaris-user-share-intro">
 	 <title>Введение</title>
-	 <para>mate-user-share - это сеансовая служба, которая экспортирует содержимое папки <filename>Общедоступные</filename> вашего домашнего каталога, чтобы к нему можно было легко получить доступ с других компьютеров той же локальной сети. На других компьютерах общая папка появится с названием типа «Название-папки на <replaceable>user</replaceable>» в окне «Сеть» приложения <application>caja</application>, где <replaceable>user</replaceable> будет заменён на ваше имя пользователя.</para>
-	 <para>mate-user-share использует сервер WebDAV для создания доступа к папке <filename>Общедоступные</filename> и объявляет ресурс общего доступа в локальной сети с использованием MDNS.</para>
-         <para>Кроме того, mate-user-share может сделать файлы общедоступными через Bluetooth посредством ObexFTP, и также получать файлы, которые отправляются на ваш компьютер по Bluetooth, используя ObexPush.</para>
+	 <para>nexaris-user-share - это сеансовая служба, которая экспортирует содержимое папки <filename>Общедоступные</filename> вашего домашнего каталога, чтобы к нему можно было легко получить доступ с других компьютеров той же локальной сети. На других компьютерах общая папка появится с названием типа «Название-папки на <replaceable>user</replaceable>» в окне «Сеть» приложения <application>caja</application>, где <replaceable>user</replaceable> будет заменён на ваше имя пользователя.</para>
+	 <para>nexaris-user-share использует сервер WebDAV для создания доступа к папке <filename>Общедоступные</filename> и объявляет ресурс общего доступа в локальной сети с использованием MDNS.</para>
+         <para>Кроме того, nexaris-user-share может сделать файлы общедоступными через Bluetooth посредством ObexFTP, и также получать файлы, которые отправляются на ваш компьютер по Bluetooth, используя ObexPush.</para>
   </sect1>
 
-  <sect1 id="mate-user-share-getting-started">
+  <sect1 id="nexaris-user-share-getting-started">
     <title>Начало работы</title>
 
-    <sect2 id="mate-user-share-start">
-       <title>Запуск mate-user-share</title>
+    <sect2 id="nexaris-user-share-start">
+       <title>Запуск nexaris-user-share</title>
 
-       <para>Служба mate-user-share обычно загружается при запуске <application>mate-session</application> при входе в систему. Вы можете изменить это, открыв <menuchoice><guimenu>Параметры</guimenu><guimenu>Запускаемые приложения</guimenu></menuchoice> в <guimenu>системном</guimenu> меню, и изменить «Общий доступ к личным файлам» в списке запускаемых программ.</para>
+       <para>Служба nexaris-user-share обычно загружается при запуске <application>nexaris-session</application> при входе в систему. Вы можете изменить это, открыв <menuchoice><guimenu>Параметры</guimenu><guimenu>Запускаемые приложения</guimenu></menuchoice> в <guimenu>системном</guimenu> меню, и изменить «Общий доступ к личным файлам» в списке запускаемых программ.</para>
 
        <para>Для настройки различных аспектов общего доступа к файлам используйте параметры общего доступа к файлам, которые можно найти в <guimenu>системном</guimenu> меню в разделе <menuchoice><guimenu>Параметры</guimenu><guimenu>Общий доступ к личным файлам</guimenu></menuchoice>.</para>
        <figure id="file-sharing-preferences">
@@ -75,7 +75,7 @@
        </figure>
 
      </sect2>
-     <sect2 id="mate-user-share-enabling-sharing">
+     <sect2 id="nexaris-user-share-enabling-sharing">
        <title>Включение общего доступа к файлам по сети</title>
        <para>Открыть параметры общего доступа к личным файлам можно с помощью раздела <menuchoice><guimenu>Параметры</guimenu><guimenu>Общий доступ к личным файлам</guimenu></menuchoice> в <guimenu>системном</guimenu> меню.</para>
        <figure id="sharing-over-the-network">
@@ -101,7 +101,7 @@
          </itemizedlist> <note><para>Когда вы установите пароль, то должны предоставить его всем пользователям, которым хотите дать доступ к общим файлам. Поэтому вы должны использовать пароль, который отличается от других паролей, что вы пользуете.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-enabling-bluetooth">
+     <sect2 id="nexaris-user-share-enabling-bluetooth">
        <title>Включение общего доступа к файлам через Bluetooth</title>
        <para>Открыть параметры общего доступа к личным файлам можно с помощью раздела <menuchoice><guimenu>Параметры</guimenu><guimenu>Общий доступ к личным файлам</guimenu></menuchoice> в <guimenu>системном</guimenu> меню.</para>
        <figure id="sharing-over-bluetooth">
@@ -117,7 +117,7 @@
        <para>Чтобы включить общий доступ к файлам через Bluetooth, отметьте параметр <guilabel>Общий доступ к файлам через Bluetooth</guilabel>. Чтобы разрешить удаленным устройствам Bluetooth удалять файлы в общей папке, отметьте пункт <guilabel>Разрешить удалённым устройствам удалять файлы</guilabel>. Чтобы разрешить удалённым Bluetooth-устройствам доступ к вашим общим файлам, даже если они не сопряжены с вашим компьютером, отметьте пункт <guilabel>Требовать от удалённых устройств соединения с компьютером</guilabel>. <note><para>Когда вы разрешаете удалённым устройствам доступ к вашим общим файлам, любой, у кого есть сотовый телефон с поддержкой Bluetooth рядом с вашим компьютером, может получить доступ и, возможно, даже изменить ваши файлы общего доступа.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-bluetooth-receiving">
+     <sect2 id="nexaris-user-share-bluetooth-receiving">
        <title>Получение файлов по Bluetooth</title>
        <para>Открыть параметры общего доступа к личным файлам можно с помощью раздела <menuchoice><guimenu>Параметры</guimenu><guimenu>Общий доступ к личным файлам</guimenu></menuchoice> в <guimenu>системном</guimenu> меню.</para>
        <figure id="receiving-over-bluetooth">

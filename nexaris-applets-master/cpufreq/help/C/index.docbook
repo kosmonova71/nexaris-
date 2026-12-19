@@ -6,8 +6,8 @@
 ]>
 <!-- 
       (Do not remove this comment block.)
-  Maintained by the MATE Documentation Project
-  http://wiki.mate-desktop.org/dev-doc:doc-team-guide
+  Maintained by the Nexaris Documentation Project
+  http://wiki.nexaris-desktop.org/dev-doc:doc-team-guide
   Template version: 2.0 beta
   Template last modified Feb 06, 2003
 -->
@@ -23,7 +23,7 @@
 	</abstract>
 	<copyright>
 	  <year>2015-2021</year>
-	  <holder>MATE Documentation Project</holder>
+	  <holder>Nexaris Documentation Project</holder>
 	</copyright>
 	<copyright>
 	  <year>2005</year>
@@ -42,7 +42,7 @@
    -->
 
 	 <publisher role="maintainer"> 
-		<publishername>MATE Documentation Project</publishername> 
+		<publishername>Nexaris Documentation Project</publishername> 
 	 </publisher>
 	 <publisher>
 		<publishername>GNOME Documentation Project</publishername>
@@ -52,10 +52,10 @@
 
 	 <authorgroup> 
             <author>
-	       <firstname>MATE Documentation Team</firstname>
+	       <firstname>Nexaris Documentation Team</firstname>
 	       <surname></surname>
 	       <affiliation>
-                  <orgname>MATE Desktop</orgname>
+                  <orgname>Nexaris Desktop</orgname>
 	       </affiliation>
             </author>
             <author>
@@ -95,8 +95,8 @@
 	     <revnumber>&applet; Applet Manual V0.6</revnumber>
 	     <date>July 2015</date>
 	     <revdescription>
-	      <para role="author">MATE Documentation Team</para>
-	      <para role="publisher">MATE Documentation Project</para>
+	      <para role="author">Nexaris Documentation Team</para>
+	      <para role="publisher">Nexaris Documentation Project</para>
 	     </revdescription>
 	   </revision>
 	   <revision>
@@ -130,8 +130,8 @@
 		<title>Feedback</title>
 		<para>
 		   To report a bug or make a suggestion regarding the &applet; applet or
-		   this manual, follow the directions in the <ulink url="help:mate-user-guide/feedback"
-		   type="help">MATE Feedback Page</ulink>.
+		   this manual, follow the directions in the <ulink url="help:nexaris-user-guide/feedback"
+		   type="help">Nexaris Feedback Page</ulink>.
 	        </para>
 	     </legalnotice>
 
@@ -202,7 +202,7 @@
    instance of &applet; for each CPU that you want to monitor if you are in a
    multiprocessor (SMP) system.</para>
 
-   <sect2 id="mate-cpufreq-icons">
+   <sect2 id="nexaris-cpufreq-icons">
      <title>Understanding the Icons</title>
      <para>
        The &applet; has a series of icons that graphically represent the current
@@ -270,10 +270,10 @@
       </informaltable>
    </sect2>
    
-   <sect2 id="mate-cpufreq-selector">
+   <sect2 id="nexaris-cpufreq-selector">
       <title>Frequency and Governor Selector</title>
       <warning><para>The Frequency Selector functionality may not be available
-      on your MATE Desktop by default. Please consult your system
+      on your Nexaris Desktop by default. Please consult your system
       administrator, vendor documentation, or the documentation that came with
       this software.</para></warning>
       <para>
@@ -388,7 +388,7 @@
 	    <para>
 	     This option allows you to choose how much information is shown in
 	     the frequency selector dropdown
-	     (see <xref linkend="mate-cpufreq-selector"/>). You can select to
+	     (see <xref linkend="nexaris-cpufreq-selector"/>). You can select to
 	     display <guilabel>Frequencies</guilabel>,
 	     <guilabel>Governors</guilabel> or both <guilabel>Frequencies and
 	     Governors</guilabel>.

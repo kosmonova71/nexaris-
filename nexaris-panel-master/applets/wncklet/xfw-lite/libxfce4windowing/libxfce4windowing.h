@@ -4,7 +4,7 @@
  * (which wayfire provides) plus a single dummy workspace.
  *
  * This is NOT libxfce4windowing: it implements only the subset of the
- * xfw API that mate-panel's wncklet Wayland backend uses, with the
+ * xfw API that nexaris-panel's wncklet Wayland backend uses, with the
  * same type/function/signal names so call sites compile unchanged.
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
@@ -142,7 +142,12 @@ XfwWorkspaceManager *xfw_screen_get_workspace_manager (XfwScreen *screen);
 GList *xfw_screen_get_seats (XfwScreen *screen);
 GList *xfw_screen_get_monitors (XfwScreen *screen);
 gboolean xfw_screen_get_show_desktop (XfwScreen *screen);
-gboolean xfw_screen_set_show_desktop (XfwScreen *screen, gboolean show);
+void xfw_screen_set_show_desktop_async (XfwScreen *screen, gboolean show,
+                                        GCancellable *cancellable,
+                                        GAsyncReadyCallback callback,
+                                        gpointer user_data);
+gboolean xfw_screen_set_show_desktop_async_finish (GAsyncResult *res,
+                                                   GError **error);
 
 /* XfwWindow */
 const gchar *xfw_window_get_name (XfwWindow *window);
@@ -161,16 +166,34 @@ gboolean xfw_window_start_move (XfwWindow *window, GError **error);
 gboolean xfw_window_start_resize (XfwWindow *window, GError **error);
 gboolean xfw_window_set_geometry (XfwWindow *window, const GdkRectangle *rect, GError **error);
 gboolean xfw_window_set_button_geometry (XfwWindow *window, GdkSurface *relative_to, const GdkRectangle *rect, GError **error);
-gboolean xfw_window_move_to_workspace (XfwWindow *window, XfwWorkspace *workspace, GError **error);
+void xfw_window_move_to_workspace_async (XfwWindow *window,
+                                         XfwWorkspace *workspace,
+                                         GCancellable *cancellable,
+                                         GAsyncReadyCallback callback,
+                                         gpointer user_data);
+gboolean xfw_window_move_to_workspace_async_finish (GAsyncResult *res,
+                                                    GError **error);
 gboolean xfw_window_set_minimized (XfwWindow *window, gboolean is_minimized, GError **error);
 gboolean xfw_window_set_maximized (XfwWindow *window, gboolean is_maximized, GError **error);
 gboolean xfw_window_set_fullscreen (XfwWindow *window, gboolean is_fullscreen, GError **error);
 gboolean xfw_window_set_skip_pager (XfwWindow *window, gboolean is_skip_pager, GError **error);
 gboolean xfw_window_set_skip_tasklist (XfwWindow *window, gboolean is_skip_tasklist, GError **error);
-gboolean xfw_window_set_pinned (XfwWindow *window, gboolean is_pinned, GError **error);
+void xfw_window_set_pinned_async (XfwWindow *window, gboolean is_pinned,
+                                  GCancellable *cancellable,
+                                  GAsyncReadyCallback callback,
+                                  gpointer user_data);
+gboolean xfw_window_set_pinned_async_finish (GAsyncResult *res, GError **error);
 gboolean xfw_window_set_shaded (XfwWindow *window, gboolean is_shaded, GError **error);
-gboolean xfw_window_set_above (XfwWindow *window, gboolean is_above, GError **error);
-gboolean xfw_window_set_below (XfwWindow *window, gboolean is_below, GError **error);
+void xfw_window_set_above_async (XfwWindow *window, gboolean is_above,
+                                 GCancellable *cancellable,
+                                 GAsyncReadyCallback callback,
+                                 gpointer user_data);
+gboolean xfw_window_set_above_async_finish (GAsyncResult *res, GError **error);
+void xfw_window_set_below_async (XfwWindow *window, gboolean is_below,
+                                 GCancellable *cancellable,
+                                 GAsyncReadyCallback callback,
+                                 gpointer user_data);
+gboolean xfw_window_set_below_async_finish (GAsyncResult *res, GError **error);
 gboolean xfw_window_is_active (XfwWindow *window);
 gboolean xfw_window_is_minimized (XfwWindow *window);
 gboolean xfw_window_is_maximized (XfwWindow *window);
@@ -205,7 +228,12 @@ XfwWorkspaceCapabilities xfw_workspace_get_capabilities (XfwWorkspace *workspace
 XfwWorkspaceState xfw_workspace_get_state (XfwWorkspace *workspace);
 guint xfw_workspace_get_number (XfwWorkspace *workspace);
 XfwWorkspaceGroup *xfw_workspace_get_workspace_group (XfwWorkspace *workspace);
-gboolean xfw_workspace_activate (XfwWorkspace *workspace, GError **error);
+void xfw_workspace_activate_async (XfwWorkspace *workspace,
+                                   GCancellable *cancellable,
+                                   GAsyncReadyCallback callback,
+                                   gpointer user_data);
+gboolean xfw_workspace_activate_async_finish (GAsyncResult *res,
+                                              GError **error);
 XfwWorkspace *xfw_workspace_get_neighbor (XfwWorkspace *workspace, XfwDirection direction);
 
 /* XfwWorkspaceGroup */

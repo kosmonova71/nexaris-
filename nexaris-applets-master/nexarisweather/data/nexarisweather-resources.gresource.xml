@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+    <gresource prefix="/org/nexaris/nexaris-applets/nexarisweather">
+        <file compressed="true">nexarisweather-applet-menu.xml</file>
+        <file compressed="true">nexarisweather-dialog.ui</file>
+    </gresource>
+</gresources>

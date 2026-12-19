@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-screensaver package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-screensaver package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -13,87 +13,87 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-screensaver 1.26.0\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org/\n"
+"Project-Id-Version: nexaris-screensaver 1.26.0\n"
+"Report-Msgid-Bugs-To: https://nexaris-desktop.org/\n"
 "POT-Creation-Date: 2022-10-29 15:32+0200\n"
 "PO-Revision-Date: 2018-03-11 21:02+0000\n"
 "Last-Translator: Alessandro Volturno <alelvb@inwind.it>, 2024\n"
-"Language-Team: Italian (https://app.transifex.com/mate/teams/13566/it/)\n"
+"Language-Team: Italian (https://app.transifex.com/nexaris/teams/13566/it/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: it\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: data/mate-screensaver-preferences.desktop.in:3
-#: src/mate-screensaver.desktop.in.in:4
+#: data/nexaris-screensaver-preferences.desktop.in:3
+#: src/nexaris-screensaver.desktop.in.in:4
 msgid "Screensaver"
 msgstr "Salvaschermo"
 
-#: data/mate-screensaver-preferences.desktop.in:4
+#: data/nexaris-screensaver-preferences.desktop.in:4
 msgid "Set your screensaver preferences"
 msgstr "Imposta le preferenze del salvaschermo"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate-screensaver-preferences.desktop.in:12
-msgid "MATE;screensaver;preferences;"
-msgstr "MATE;screensaver;preferences;"
+#: data/nexaris-screensaver-preferences.desktop.in:12
+msgid "NEXARIS;screensaver;preferences;"
+msgstr "NEXARIS;screensaver;preferences;"
 
-#: data/mate-screensaver-preferences.ui:20
+#: data/nexaris-screensaver-preferences.ui:20
 msgid "Screensaver Preview"
 msgstr "Anteprima del salvaschermo"
 
-#: data/mate-screensaver-preferences.ui:59
+#: data/nexaris-screensaver-preferences.ui:59
 msgid "<b>Screensaver preview</b>"
 msgstr "<b>Anteprima del salvaschermo</b>"
 
-#: data/mate-screensaver-preferences.ui:168
+#: data/nexaris-screensaver-preferences.ui:168
 msgid "Screensaver Preferences"
 msgstr "Preferenze del salvaschermo"
 
-#: data/mate-screensaver-preferences.ui:203
+#: data/nexaris-screensaver-preferences.ui:203
 msgid "Power _Management"
 msgstr "Gestione dell'ali_mentazione"
 
-#: data/mate-screensaver-preferences.ui:219
+#: data/nexaris-screensaver-preferences.ui:219
 msgid "_Preview"
 msgstr "Ante_prima"
 
-#: data/mate-screensaver-preferences.ui:279
+#: data/nexaris-screensaver-preferences.ui:279
 msgid "_Screensaver theme:"
 msgstr "Tema del _salvaschermo:"
 
-#: data/mate-screensaver-preferences.ui:397
+#: data/nexaris-screensaver-preferences.ui:397
 msgid "Regard the computer as _idle after:"
 msgstr "Considerare il computer come _inattivo dopo:"
 
-#: data/mate-screensaver-preferences.ui:440
+#: data/nexaris-screensaver-preferences.ui:440
 msgid "_Activate screensaver when computer is idle"
 msgstr "_Avviare il salvaschermo quando il computer è inattivo"
 
-#: data/mate-screensaver-preferences.ui:455
+#: data/nexaris-screensaver-preferences.ui:455
 msgid "_Lock screen when screensaver is active"
 msgstr "B_loccare lo schermo quando il salvaschermo è attivo"
 
-#: data/mate-screensaver-preferences.ui:477
+#: data/nexaris-screensaver-preferences.ui:477
 msgid "Background picture for lock screen:"
 msgstr "Immagine di sfondo della schermata di blocco:"
 
-#: data/mate-screensaver-preferences.ui:496
+#: data/nexaris-screensaver-preferences.ui:496
 msgid "Select Background Image"
 msgstr "Seleziona l'immagine per lo sfondo"
 
-#: data/mate-screensaver-preferences.ui:522
+#: data/nexaris-screensaver-preferences.ui:522
 msgid "<b>Warning: the screen will not be locked for the root user.</b>"
 msgstr "<b>Attenzione: lo schermo non verrà bloccato per l'utente root.</b>"
 
-#: data/mate-screensaver.directory.desktop.in:3
+#: data/nexaris-screensaver.directory.desktop.in:3
 msgid "Screensavers"
 msgstr "Salvaschermi"
 
-#: data/mate-screensaver.directory.desktop.in:4
-#: data/org.mate.screensaver.gschema.xml.in:25
+#: data/nexaris-screensaver.directory.desktop.in:4
+#: data/org.nexaris.screensaver.gschema.xml.in:25
 msgid "Screensaver themes"
 msgstr "Temi del salvaschermo"
 
@@ -141,31 +141,31 @@ msgstr "<b>Lasciare un messaggio per %R:</b>"
 msgid "_Save"
 msgstr "_Salva"
 
-#: data/org.mate.screensaver.gschema.xml.in:10
+#: data/org.nexaris.screensaver.gschema.xml.in:10
 msgid "Activate when idle"
 msgstr "Attivare quando inattivo"
 
-#: data/org.mate.screensaver.gschema.xml.in:11
+#: data/org.nexaris.screensaver.gschema.xml.in:11
 msgid "Set this to TRUE to activate the screensaver when the session is idle."
 msgstr ""
 "Impostare a \"true\" per attivare il salvaschermo quando la sessione è "
 "inattiva."
 
-#: data/org.mate.screensaver.gschema.xml.in:15
+#: data/org.nexaris.screensaver.gschema.xml.in:15
 msgid "Lock on activation"
 msgstr "Blocca all'attivazione"
 
-#: data/org.mate.screensaver.gschema.xml.in:16
+#: data/org.nexaris.screensaver.gschema.xml.in:16
 msgid "Set this to TRUE to lock the screen when the screensaver goes active."
 msgstr ""
 "Impostare a \"true\" per bloccare lo schermo quando il salvaschermo viene "
 "avviato."
 
-#: data/org.mate.screensaver.gschema.xml.in:20
+#: data/org.nexaris.screensaver.gschema.xml.in:20
 msgid "Screensaver theme selection mode"
 msgstr "Modalità di selezione del tema del salvaschermo"
 
-#: data/org.mate.screensaver.gschema.xml.in:21
+#: data/org.nexaris.screensaver.gschema.xml.in:21
 msgid ""
 "The selection mode used by screensaver. May be \"blank-only\" to enable the "
 "screensaver without using any theme on activation, \"single\" to enable "
@@ -179,7 +179,7 @@ msgstr ""
 " (specificato nella chiave \"themes\") e \"random\" per abilitare il "
 "salvaschermo utilizzando all'attivazione un tema scelto a caso."
 
-#: data/org.mate.screensaver.gschema.xml.in:26
+#: data/org.nexaris.screensaver.gschema.xml.in:26
 msgid ""
 "This key specifies the list of themes to be used by the screensaver. It's "
 "ignored when \"mode\" key is \"blank-only\", should provide the theme name "
@@ -191,11 +191,11 @@ msgstr ""
 "nome del tema quando \"mode\" vale \"single\" e dovrebbe fornire un elenco "
 "di temi quando \"mode\" vale \"random\"."
 
-#: data/org.mate.screensaver.gschema.xml.in:30
+#: data/org.nexaris.screensaver.gschema.xml.in:30
 msgid "Time before power management baseline"
 msgstr "Tempo prima della soglia del gestore energetico"
 
-#: data/org.mate.screensaver.gschema.xml.in:31
+#: data/org.nexaris.screensaver.gschema.xml.in:31
 msgid ""
 "The number of seconds of inactivity before signalling to power management. "
 "This key is set and maintained by the session power management agent."
@@ -204,21 +204,21 @@ msgstr ""
 "dell'alimentazione. Questa chiave è impostata e mantenuta dall'agente "
 "gestione di alimentazione della sessione."
 
-#: data/org.mate.screensaver.gschema.xml.in:35
+#: data/org.nexaris.screensaver.gschema.xml.in:35
 msgid "Time before theme change"
 msgstr "Tempo prima del cambio tema"
 
-#: data/org.mate.screensaver.gschema.xml.in:36
+#: data/org.nexaris.screensaver.gschema.xml.in:36
 msgid "The number of minutes to run before changing the screensaver theme."
 msgstr ""
 "Il numero di minuti di esecuzione prima di cambiare il tema del "
 "salvaschermo."
 
-#: data/org.mate.screensaver.gschema.xml.in:40
+#: data/org.nexaris.screensaver.gschema.xml.in:40
 msgid "Time before locking"
 msgstr "Tempo prima del blocco"
 
-#: data/org.mate.screensaver.gschema.xml.in:41
+#: data/org.nexaris.screensaver.gschema.xml.in:41
 msgid ""
 "The number of minutes after screensaver activation before locking the "
 "screen."
@@ -226,11 +226,11 @@ msgstr ""
 "Il numero di minuti dopo l'avvio del salvaschermo prima di bloccare lo "
 "schermo."
 
-#: data/org.mate.screensaver.gschema.xml.in:45
+#: data/org.nexaris.screensaver.gschema.xml.in:45
 msgid "Allow embedding a keyboard into the window"
 msgstr "Consente l'inserimento di una tastiera nella finestra"
 
-#: data/org.mate.screensaver.gschema.xml.in:46
+#: data/org.nexaris.screensaver.gschema.xml.in:46
 msgid ""
 "Set this to TRUE to allow embedding a keyboard into the window when trying "
 "to unlock. The \"keyboard_command\" key must be set with the appropriate "
@@ -240,11 +240,11 @@ msgstr ""
 "finestra quando si prova a sbloccare. La chiave \"keyboard_command\" deve "
 "essere impostata con il comando appropriato."
 
-#: data/org.mate.screensaver.gschema.xml.in:50
+#: data/org.nexaris.screensaver.gschema.xml.in:50
 msgid "Embedded keyboard command"
 msgstr "Comando della tastiera integrata"
 
-#: data/org.mate.screensaver.gschema.xml.in:51
+#: data/org.nexaris.screensaver.gschema.xml.in:51
 msgid ""
 "The command that will be run, if the \"embedded_keyboard_enabled\" key is "
 "set to TRUE, to embed a keyboard widget into the window. This command should"
@@ -256,11 +256,11 @@ msgstr ""
 "Questo comando dovrebbe implementare una interfaccia di plug XEMBED e "
 "fornire come output uno XID di finestra sullo standard output."
 
-#: data/org.mate.screensaver.gschema.xml.in:55
+#: data/org.nexaris.screensaver.gschema.xml.in:55
 msgid "Allow logout"
 msgstr "Consentire la disconnessione"
 
-#: data/org.mate.screensaver.gschema.xml.in:56
+#: data/org.nexaris.screensaver.gschema.xml.in:56
 msgid ""
 "Set this to TRUE to offer an option in the unlock dialog to allow logging "
 "out after a delay. The delay is specified in the \"logout_delay\" key."
@@ -269,11 +269,11 @@ msgstr ""
 " effettuare la disconnessione dopo un certo intervallo di tempo. Tale "
 "intervallo è specificato nella chiave \"logout_delay\"."
 
-#: data/org.mate.screensaver.gschema.xml.in:60
+#: data/org.nexaris.screensaver.gschema.xml.in:60
 msgid "Time before logout option"
 msgstr "Tempo prima dell'opzione di disconnessione"
 
-#: data/org.mate.screensaver.gschema.xml.in:61
+#: data/org.nexaris.screensaver.gschema.xml.in:61
 msgid ""
 "The number of minutes after the screensaver activation before a logout "
 "option will appear in the unlock dialog. This key has effect only if the "
@@ -284,11 +284,11 @@ msgstr ""
 "Questa chiave ha effetto solo se la chiave \"logout_enable\" è impostata a "
 "\"true\"."
 
-#: data/org.mate.screensaver.gschema.xml.in:65
+#: data/org.nexaris.screensaver.gschema.xml.in:65
 msgid "Logout command"
 msgstr "Comando di logout"
 
-#: data/org.mate.screensaver.gschema.xml.in:66
+#: data/org.nexaris.screensaver.gschema.xml.in:66
 msgid ""
 "The command to invoke when the logout button is clicked. This command should"
 " simply log the user out without any interaction. This key has effect only "
@@ -299,11 +299,11 @@ msgstr ""
 "interazione. Questa chiave ha effetto solo se la chiave \"logout_enable\" è "
 "impostata a \"true\"."
 
-#: data/org.mate.screensaver.gschema.xml.in:70
+#: data/org.nexaris.screensaver.gschema.xml.in:70
 msgid "Allow user switching"
 msgstr "Consenti il cambio dell'utente"
 
-#: data/org.mate.screensaver.gschema.xml.in:71
+#: data/org.nexaris.screensaver.gschema.xml.in:71
 msgid ""
 "Set this to TRUE to offer an option in the unlock dialog to switch to a "
 "different user account."
@@ -311,19 +311,19 @@ msgstr ""
 "Impostare a \"true\" per fornire un'opzione nel dialogo di sblocco con cui "
 "passare ad un diverso account utente."
 
-#: data/org.mate.screensaver.gschema.xml.in:75
+#: data/org.nexaris.screensaver.gschema.xml.in:75
 msgid "Theme for lock dialog"
 msgstr "Tema per la finestra di dialogo di blocco"
 
-#: data/org.mate.screensaver.gschema.xml.in:76
+#: data/org.nexaris.screensaver.gschema.xml.in:76
 msgid "Theme to use for the lock dialog"
 msgstr "Tema da usare per la finestra di dialogo di blocco"
 
-#: data/org.mate.screensaver.gschema.xml.in:80
+#: data/org.nexaris.screensaver.gschema.xml.in:80
 msgid "Format for time on lock dialog"
 msgstr "Formato per l'ora nella finestra di dialogo di blocco"
 
-#: data/org.mate.screensaver.gschema.xml.in:81
+#: data/org.nexaris.screensaver.gschema.xml.in:81
 msgid ""
 "Format to display the time on lock dialog. Default is 'locale' which uses "
 "default format for current locale. Custom values should be set according to "
@@ -334,11 +334,11 @@ msgstr ""
 "corrente. I valori personalizzati dovrebbero essere impostati in conformità "
 "a g-date-time-format. Provate %R per il formato 24H."
 
-#: data/org.mate.screensaver.gschema.xml.in:85
+#: data/org.nexaris.screensaver.gschema.xml.in:85
 msgid "Format for date on lock dialog"
 msgstr "Formato per la data nella finestra di dialogo di blocco"
 
-#: data/org.mate.screensaver.gschema.xml.in:86
+#: data/org.nexaris.screensaver.gschema.xml.in:86
 msgid ""
 "Format to display the date on lock dialog. Default is 'locale' which uses "
 "default format for current locale. Custom values should be set according to "
@@ -349,22 +349,22 @@ msgstr ""
 "corrente. I valori personalizzati dovrebbero essere impostati in conformità "
 "a g-date-time-format. Provate %F per il formato data ISO 8601."
 
-#: data/org.mate.screensaver.gschema.xml.in:90
+#: data/org.nexaris.screensaver.gschema.xml.in:90
 msgid "Allow the session status message to be displayed"
 msgstr "Consenti di mostrare i messaggi di stato della sessione"
 
-#: data/org.mate.screensaver.gschema.xml.in:91
+#: data/org.nexaris.screensaver.gschema.xml.in:91
 msgid ""
 "Allow the session status message to be displayed when the screen is locked."
 msgstr ""
 "Consente di mostrare i messaggi di stato della sessione quando lo schermo è "
 "bloccato."
 
-#: data/org.mate.screensaver.gschema.xml.in:95
+#: data/org.nexaris.screensaver.gschema.xml.in:95
 msgid "Picture Filename"
 msgstr "Nome del file immagine"
 
-#: data/org.mate.screensaver.gschema.xml.in:96
+#: data/org.nexaris.screensaver.gschema.xml.in:96
 msgid "File to use for the background image."
 msgstr "File da usare come immagine di sfondo."
 
@@ -375,22 +375,22 @@ msgstr "Mostra una sequenza di immagini del cosmo"
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: savers/cosmos-slideshow.desktop.in.in:12
-msgid "MATE;screensaver;slideshow;cosmos;"
-msgstr "MATE;screensaver;slideshow;cosmos;"
+msgid "NEXARIS;screensaver;slideshow;cosmos;"
+msgstr "NEXARIS;screensaver;slideshow;cosmos;"
 
 #: savers/footlogo-floaters.desktop.in.in:3
-msgid "Floating MATE"
-msgstr "MATE fluttuante"
+msgid "Floating NEXARIS"
+msgstr "NEXARIS fluttuante"
 
 #: savers/footlogo-floaters.desktop.in.in:4
-msgid "Bubbles the MATE logo around the screen"
-msgstr "Fa rimbalzare il logo di MATE sullo schermo"
+msgid "Bubbles the NEXARIS logo around the screen"
+msgstr "Fa rimbalzare il logo di NEXARIS sullo schermo"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: savers/footlogo-floaters.desktop.in.in:12
-msgid "MATE;screensaver;logo;bubbles;"
-msgstr "MATE;screensaver;logo;bubbles;"
+msgid "NEXARIS;screensaver;logo;bubbles;"
+msgstr "NEXARIS;screensaver;logo;bubbles;"
 
 #: savers/gnomelogo-floaters.desktop.in.in:3
 msgid "Floating GNOME"
@@ -403,8 +403,8 @@ msgstr "Fa rimbalzare il logo di GNOME sullo schermo"
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: savers/gnomelogo-floaters.desktop.in.in:12
-msgid "MATE;screensaver;GNOME;logo;bubbles;"
-msgstr "MATE;screensaver;GNOME;logo;bubbles;"
+msgid "NEXARIS;screensaver;GNOME;logo;bubbles;"
+msgstr "NEXARIS;screensaver;GNOME;logo;bubbles;"
 
 #: savers/personal-slideshow.desktop.in.in:3
 msgid "Pictures folder"
@@ -417,8 +417,8 @@ msgstr "Mostra una sequenza dalla propria cartella Immagini"
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: savers/personal-slideshow.desktop.in.in:12
-msgid "MATE;screensaver;custom;slideshow;pictures;folder;"
-msgstr "MATE;screensaver;custom;slideshow;pictures;folder;"
+msgid "NEXARIS;screensaver;custom;slideshow;pictures;folder;"
+msgstr "NEXARIS;screensaver;custom;slideshow;pictures;folder;"
 
 #: savers/popsquares.desktop.in.in:3
 msgid "Pop art squares"
@@ -431,8 +431,8 @@ msgstr "Una griglia in stile Pop-art di colori pulsanti."
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: savers/popsquares.desktop.in.in:12
-msgid "MATE;screensaver;grid;pulsing;colors;"
-msgstr "MATE;screensaver;grid;pulsing;colors;"
+msgid "NEXARIS;screensaver;grid;pulsing;colors;"
+msgstr "NEXARIS;screensaver;grid;pulsing;colors;"
 
 #: savers/popsquares.c:50 savers/floaters.c:1161
 #, c-format
@@ -535,50 +535,50 @@ msgstr "Sembra che %s non sia un tema di salvaschermo valido."
 msgid "Copying file: %u of %u"
 msgstr "Copia dei file: %u di %u"
 
-#: src/mate-screensaver-command.c:61
+#: src/nexaris-screensaver-command.c:61
 msgid "Causes the screensaver to exit gracefully"
 msgstr "Causa l'uscita non forzata del salvaschermo"
 
-#: src/mate-screensaver-command.c:65
+#: src/nexaris-screensaver-command.c:65
 msgid "Query the state of the screensaver"
 msgstr "Interroga lo stato del salvaschermo"
 
-#: src/mate-screensaver-command.c:69
+#: src/nexaris-screensaver-command.c:69
 msgid "Query the length of time the screensaver has been active"
 msgstr "Interroga l'intervallo di tempo di esecuzione del salvaschermo"
 
-#: src/mate-screensaver-command.c:73
+#: src/nexaris-screensaver-command.c:73
 msgid "Tells the running screensaver process to lock the screen immediately"
 msgstr ""
 "Comunica al processo di salvaschermo in esecuzione di bloccare "
 "immediatamente lo schermo"
 
-#: src/mate-screensaver-command.c:77
+#: src/nexaris-screensaver-command.c:77
 msgid "Tells the running screensaver process to unlock the screen immediately"
 msgstr ""
 "Comunica al processo di salvaschermo in esecuzione di sbloccare "
 "immediatamente lo schermo"
 
-#: src/mate-screensaver-command.c:81
+#: src/nexaris-screensaver-command.c:81
 msgid "If the screensaver is active then switch to another graphics demo"
 msgstr ""
 "Se il salvaschermo è in esecuzione passa ad un'altra dimostrazione grafica"
 
-#: src/mate-screensaver-command.c:85
+#: src/nexaris-screensaver-command.c:85
 msgid "Turn the screensaver on (blank the screen)"
 msgstr "Avvia il salvaschermo (cancella lo schermo)"
 
-#: src/mate-screensaver-command.c:89
+#: src/nexaris-screensaver-command.c:89
 msgid "If the screensaver is active then deactivate it (un-blank the screen)"
 msgstr ""
 "Se il salvaschermo è in esecuzione lo arresta (riattivazione dello schermo)"
 
-#: src/mate-screensaver-command.c:93
+#: src/nexaris-screensaver-command.c:93
 msgid "Poke the running screensaver to simulate user activity"
 msgstr ""
 "Invia al salvaschermo in esecuzione una segnalazione di attività dell'utente"
 
-#: src/mate-screensaver-command.c:97
+#: src/nexaris-screensaver-command.c:97
 msgid ""
 "Inhibit the screensaver from activating.  Command blocks while inhibit is "
 "active."
@@ -586,164 +586,164 @@ msgstr ""
 "Inibisci l'avvio del salvaschermo. I comandi sono bloccati mentre "
 "l'inibizione è attiva."
 
-#: src/mate-screensaver-command.c:101
+#: src/nexaris-screensaver-command.c:101
 msgid "The calling application that is inhibiting the screensaver"
 msgstr "L'applicazione chiamante che sta inibendo il salvaschermo"
 
-#: src/mate-screensaver-command.c:105
+#: src/nexaris-screensaver-command.c:105
 msgid "The reason for inhibiting the screensaver"
 msgstr "Il motivo dell'inibizione del salvaschermo"
 
-#: src/mate-screensaver-command.c:109 src/mate-screensaver-dialog.c:59
-#: src/mate-screensaver.c:56
+#: src/nexaris-screensaver-command.c:109 src/nexaris-screensaver-dialog.c:59
+#: src/nexaris-screensaver.c:56
 msgid "Version of this application"
 msgstr "Versione di questa applicazione"
 
-#: src/mate-screensaver-command.c:359
+#: src/nexaris-screensaver-command.c:359
 #, c-format
 msgid "The screensaver is %s\n"
 msgstr "Il salvaschermo è %s\n"
 
-#: src/mate-screensaver-command.c:359
+#: src/nexaris-screensaver-command.c:359
 msgid "active"
 msgstr "in esecuzione"
 
-#: src/mate-screensaver-command.c:359
+#: src/nexaris-screensaver-command.c:359
 msgid "inactive"
 msgstr "arrestato"
 
-#: src/mate-screensaver-command.c:375
+#: src/nexaris-screensaver-command.c:375
 msgid "The screensaver is not inhibited\n"
 msgstr "Il salvaschermo non è inibito\n"
 
-#: src/mate-screensaver-command.c:383
+#: src/nexaris-screensaver-command.c:383
 msgid "The screensaver is being inhibited by:\n"
 msgstr "Il salvaschermo è inibito da:\n"
 
-#: src/mate-screensaver-command.c:418
+#: src/nexaris-screensaver-command.c:418
 #, c-format
 msgid "The screensaver has been active for %d seconds.\n"
 msgstr "Il salvaschermo è stato in esecuzione per %d secondi.\n"
 
-#: src/mate-screensaver-command.c:424
+#: src/nexaris-screensaver-command.c:424
 msgid "The screensaver is not currently active.\n"
 msgstr "l salvaschermo non è attivo al momento.\n"
 
-#: src/mate-screensaver-dialog.c:58
+#: src/nexaris-screensaver-dialog.c:58
 msgid "Show debugging output"
 msgstr "Mostra le informazioni di debug"
 
-#: src/mate-screensaver-dialog.c:60
+#: src/nexaris-screensaver-dialog.c:60
 msgid "Show the logout button"
 msgstr "Mostra il pulsante per terminare la sessione"
 
-#: src/mate-screensaver-dialog.c:61
+#: src/nexaris-screensaver-dialog.c:61
 msgid "Command to invoke from the logout button"
 msgstr "Comando da invocare premendo il pulsante di fine sessione"
 
-#: src/mate-screensaver-dialog.c:62
+#: src/nexaris-screensaver-dialog.c:62
 msgid "Show the switch user button"
 msgstr "Mostra il pulsante cambia utente"
 
-#: src/mate-screensaver-dialog.c:63
+#: src/nexaris-screensaver-dialog.c:63
 msgid "Message to show in the dialog"
 msgstr "Il messaggio da mostrare nella finestra di dialogo"
 
-#: src/mate-screensaver-dialog.c:63 src/mate-screensaver-dialog.c:64
+#: src/nexaris-screensaver-dialog.c:63 src/nexaris-screensaver-dialog.c:64
 msgid "MESSAGE"
 msgstr "MESSAGGIO"
 
-#: src/mate-screensaver-dialog.c:64
+#: src/nexaris-screensaver-dialog.c:64
 msgid "Not used"
 msgstr "Non usato"
 
-#: src/mate-screensaver-dialog.c:167 src/mate-screensaver-dialog.c:168
-#: src/mate-screensaver-dialog.c:169 src/gs-auth-pam.c:723
+#: src/nexaris-screensaver-dialog.c:167 src/nexaris-screensaver-dialog.c:168
+#: src/nexaris-screensaver-dialog.c:169 src/gs-auth-pam.c:723
 msgid "Username:"
 msgstr "Nome utente:"
 
-#: src/mate-screensaver-dialog.c:170 src/mate-screensaver-dialog.c:171
+#: src/nexaris-screensaver-dialog.c:170 src/nexaris-screensaver-dialog.c:171
 #: src/gs-auth-pam.c:145
 msgid "Password:"
 msgstr "Password:"
 
-#: src/mate-screensaver-dialog.c:172
+#: src/nexaris-screensaver-dialog.c:172
 msgid "You are required to change your password immediately (password aged)"
 msgstr ""
 "È necessario cambiare immediatamente la propria password (password scaduta)"
 
-#: src/mate-screensaver-dialog.c:173
+#: src/nexaris-screensaver-dialog.c:173
 msgid "You are required to change your password immediately (root enforced)"
 msgstr ""
 "È necessario cambiare immediatamente la propria password (imposto da root)"
 
-#: src/mate-screensaver-dialog.c:174
+#: src/nexaris-screensaver-dialog.c:174
 msgid "Your account has expired; please contact your system administrator"
 msgstr "Il vostro account è scaduto; contattare l'amministratore di sistema"
 
-#: src/mate-screensaver-dialog.c:175
+#: src/nexaris-screensaver-dialog.c:175
 msgid "No password supplied"
 msgstr "Nessuna password fornita"
 
-#: src/mate-screensaver-dialog.c:176
+#: src/nexaris-screensaver-dialog.c:176
 msgid "Password unchanged"
 msgstr "Password non modificata"
 
-#: src/mate-screensaver-dialog.c:177
+#: src/nexaris-screensaver-dialog.c:177
 msgid "Can not get username"
 msgstr "Impossibile ottenere il nome utente"
 
-#: src/mate-screensaver-dialog.c:178
+#: src/nexaris-screensaver-dialog.c:178
 msgid "Retype new UNIX password:"
 msgstr "Digitare di nuovo la nuova password UNIX:"
 
-#: src/mate-screensaver-dialog.c:179
+#: src/nexaris-screensaver-dialog.c:179
 msgid "Enter new UNIX password:"
 msgstr "Inserire la nuova password UNIX:"
 
-#: src/mate-screensaver-dialog.c:180
+#: src/nexaris-screensaver-dialog.c:180
 msgid "(current) UNIX password:"
 msgstr "Password UNIX (attuale):"
 
-#: src/mate-screensaver-dialog.c:181
+#: src/nexaris-screensaver-dialog.c:181
 msgid "Error while changing NIS password."
 msgstr "Errore durante la modifica della password NIS."
 
-#: src/mate-screensaver-dialog.c:182
+#: src/nexaris-screensaver-dialog.c:182
 msgid "You must choose a longer password"
 msgstr "È necessario scegliere una password più lunga."
 
-#: src/mate-screensaver-dialog.c:183
+#: src/nexaris-screensaver-dialog.c:183
 msgid "Password has been already used. Choose another."
 msgstr "La password è già stata usata. Sceglierne un'altra."
 
-#: src/mate-screensaver-dialog.c:184
+#: src/nexaris-screensaver-dialog.c:184
 msgid "You must wait longer to change your password"
 msgstr ""
 "È necessario attendere ancora prima di poter cambiare la propria password"
 
-#: src/mate-screensaver-dialog.c:185
+#: src/nexaris-screensaver-dialog.c:185
 msgid "Sorry, passwords do not match"
 msgstr "Spiacenti, le password non coincidono"
 
-#: src/mate-screensaver-dialog.c:256
+#: src/nexaris-screensaver-dialog.c:256
 msgid "Checking..."
 msgstr "Controllo..."
 
-#: src/mate-screensaver-dialog.c:302 src/gs-auth-pam.c:458
+#: src/nexaris-screensaver-dialog.c:302 src/gs-auth-pam.c:458
 msgid "Authentication failed."
 msgstr "Autenticazione non riuscita."
 
-#: src/mate-screensaver-preferences.c:455
+#: src/nexaris-screensaver-preferences.c:455
 msgid "Blank screen"
 msgstr "Schermo vuoto"
 
-#: src/mate-screensaver-preferences.c:461
+#: src/nexaris-screensaver-preferences.c:461
 msgid "Random"
 msgstr "Casuale"
 
-#: src/mate-screensaver-preferences.c:951
-#: src/mate-screensaver-preferences.c:961
+#: src/nexaris-screensaver-preferences.c:951
+#: src/nexaris-screensaver-preferences.c:961
 #, c-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -751,10 +751,10 @@ msgstr[0] "%d ora"
 msgstr[1] "%d ore"
 msgstr[2] "%d ore"
 
-#: src/mate-screensaver-preferences.c:954
-#: src/mate-screensaver-preferences.c:963
-#: src/mate-screensaver-preferences.c:975
-#: src/mate-screensaver-preferences.c:990
+#: src/nexaris-screensaver-preferences.c:954
+#: src/nexaris-screensaver-preferences.c:963
+#: src/nexaris-screensaver-preferences.c:975
+#: src/nexaris-screensaver-preferences.c:990
 #, c-format
 msgid "%d minute"
 msgid_plural "%d minutes"
@@ -762,7 +762,7 @@ msgstr[0] "%d minuto"
 msgstr[1] "%d minuti"
 msgstr[2] "%d minuti"
 
-#: src/mate-screensaver-preferences.c:957
+#: src/nexaris-screensaver-preferences.c:957
 #, c-format
 msgid "%d second"
 msgid_plural "%d seconds"
@@ -770,54 +770,54 @@ msgstr[0] "%d secondo"
 msgstr[1] "%d secondi"
 msgstr[2] "%d secondi"
 
-#: src/mate-screensaver-preferences.c:965
-#: src/mate-screensaver-preferences.c:1013
-#: src/mate-screensaver-preferences.c:1023
+#: src/nexaris-screensaver-preferences.c:965
+#: src/nexaris-screensaver-preferences.c:1013
+#: src/nexaris-screensaver-preferences.c:1023
 #, c-format
 msgid "%s %s"
 msgstr "%s %s"
 
-#: src/mate-screensaver-preferences.c:1010
+#: src/nexaris-screensaver-preferences.c:1010
 #, c-format
 msgid "%s %s %s"
 msgstr "%s %s %s"
 
-#: src/mate-screensaver-preferences.c:1016
-#: src/mate-screensaver-preferences.c:1030
-#: src/mate-screensaver-preferences.c:1056
+#: src/nexaris-screensaver-preferences.c:1016
+#: src/nexaris-screensaver-preferences.c:1030
+#: src/nexaris-screensaver-preferences.c:1056
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/mate-screensaver-preferences.c:1071
+#: src/nexaris-screensaver-preferences.c:1071
 msgid "Never"
 msgstr "Mai"
 
-#: src/mate-screensaver-preferences.c:1632
+#: src/nexaris-screensaver-preferences.c:1632
 msgid "Could not load the main interface"
 msgstr "Non è stato possibile caricare l'interfaccia principale"
 
-#: src/mate-screensaver-preferences.c:1634
+#: src/nexaris-screensaver-preferences.c:1634
 msgid "Please make sure that the screensaver is properly installed"
 msgstr "Assicurarsi che il salvaschermo sia installato in modo corretto"
 
-#: src/mate-screensaver.c:57
+#: src/nexaris-screensaver.c:57
 msgid "Don't become a daemon"
 msgstr "Non diventare un demone"
 
-#: src/mate-screensaver.c:58
+#: src/nexaris-screensaver.c:58
 msgid "Enable debugging code"
 msgstr "Abilitare il codice di debug"
 
-#: src/mate-screensaver.desktop.in.in:5
+#: src/nexaris-screensaver.desktop.in.in:5
 msgid "Launch screensaver and locker program"
 msgstr "Lancia il programma per il salvaschermo e per il blocco dello schermo"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: src/mate-screensaver.desktop.in.in:12
-msgid "MATE;screensaver;locker;"
-msgstr "MATE;screensaver;locker;"
+#: src/nexaris-screensaver.desktop.in.in:12
+msgid "NEXARIS;screensaver;locker;"
+msgstr "NEXARIS;screensaver;locker;"
 
 #: src/gs-auth-pam.c:388
 #, c-format

@@ -5,7 +5,7 @@ interfaces_DATA = share-dialog.ui
 
 AM_CPPFLAGS =					\
 	$(DISABLE_DEPRECATED_CPPFLAGS)		\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"	\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"	\
 	-I$(top_builddir)			\
 	$(NULL)
 

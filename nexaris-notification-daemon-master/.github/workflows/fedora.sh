@@ -15,7 +15,7 @@ requires=(
 	ccache # Use ccache to speed up build
 )
 
-# https://src.fedoraproject.org/cgit/rpms/mate-notification-daemon.git
+# https://src.fedoraproject.org/cgit/rpms/nexaris-notification-daemon.git
 requires+=(
 	autoconf-archive
 	desktop-file-utils
@@ -26,9 +26,9 @@ requires+=(
 	libwnck3-devel
 	libxml2-devel
 	make
-	mate-common
-	mate-desktop-devel
-	mate-panel-devel
+	nexaris-common
+	nexaris-desktop-devel
+	nexaris-panel-devel
 )
 
 infobegin "Update system"

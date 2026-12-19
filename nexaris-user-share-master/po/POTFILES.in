@@ -2,10 +2,10 @@
 # Please keep this file sorted alphabetically.
 data/file-share-properties.ui
 data/libcaja-user-share.desktop.in.in
-data/mate-user-share-properties.desktop.in
-data/mate-user-share-obexftp.desktop.in.in
-data/mate-user-share-obexpush.desktop.in.in
-data/mate-user-share-webdav.desktop.in.in
+data/nexaris-user-share-properties.desktop.in
+data/nexaris-user-share-obexftp.desktop.in.in
+data/nexaris-user-share-obexpush.desktop.in.in
+data/nexaris-user-share-webdav.desktop.in.in
 src/caja-share-bar.c
 src/share-extension.c
 src/file-share-properties.c

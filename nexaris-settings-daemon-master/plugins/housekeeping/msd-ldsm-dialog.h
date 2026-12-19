@@ -2,7 +2,7 @@
  *
  * msd-ldsm-dialog.c
  * Copyright (C) Chris Coulson 2009 <chrisccoulson@googlemail.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * msd-ldsm-dialog.c is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -47,12 +47,12 @@ typedef struct _MsdLdsmDialog MsdLdsmDialog;
 
 struct _MsdLdsmDialogClass
 {
-        GtkDialogClass parent_class;
+        GtkWindowClass parent_class;
 };
 
 struct _MsdLdsmDialog
 {
-        GtkDialog parent_instance;
+        GtkWindow parent_instance;
         MsdLdsmDialogPrivate *priv;
 };
 

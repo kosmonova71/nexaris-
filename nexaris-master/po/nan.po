@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
@@ -9,11 +9,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: caja 1.29.0\n"
-"Report-Msgid-Bugs-To: https://github.com/mate-desktop/caja/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/nexaris-desktop/caja/issues\n"
 "POT-Creation-Date: 2025-07-05 02:05+1000\n"
 "PO-Revision-Date: 2018-03-11 14:48+0000\n"
 "Last-Translator: Tan, Kian-ting, 2025\n"
-"Language-Team: Chinese (Min Nan) (https://app.transifex.com/mate/teams/13566/nan/)\n"
+"Language-Team: Chinese (Min Nan) (https://app.transifex.com/nexaris/teams/13566/nan/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -299,17 +299,17 @@ msgid "Caja"
 msgstr "Caja"
 
 #: data/caja.appdata.xml.in.in:8
-msgid "File manager for the MATE desktop environment"
-msgstr "MATE桌面環境ê檔案管理員"
+msgid "File manager for the Nexaris desktop environment"
+msgstr "Nexaris桌面環境ê檔案管理員"
 
 #: data/caja.appdata.xml.in.in:10
 msgid ""
-"Caja is the official file manager for the MATE desktop. It allows for "
+"Caja is the official file manager for the Nexaris desktop. It allows for "
 "browsing directories, as well as previewing files and launching applications"
 " associated with them. It is also responsible for handling the icons on the "
-"MATE desktop. It works on local and remote file systems."
+"Nexaris desktop. It works on local and remote file systems."
 msgstr ""
-"Caja是MATE桌面ê檔案管理員，伊ē當瀏覽檔案，先看māi檔案內容，以及啟動關聯ê應用程式。伊mā負責處理MATE桌面ê標á。運作佇本地kap遠距離ê檔案系統。"
+"Caja是Nexaris桌面ê檔案管理員，伊ē當瀏覽檔案，先看māi檔案內容，以及啟動關聯ê應用程式。伊mā負責處理Nexaris桌面ê標á。運作佇本地kap遠距離ê檔案系統。"
 
 #: data/caja.appdata.xml.in.in:16
 msgid ""
@@ -375,8 +375,8 @@ msgstr "用檔案管理器瀏覽檔案系統"
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: data/caja-browser.desktop.in.in:15
-msgid "files;browser;manager;MATE;"
-msgstr "檔案;瀏覽;管理員;MATE;"
+msgid "files;browser;manager;Nexaris;"
+msgstr "檔案;瀏覽;管理員;Nexaris;"
 
 #: data/caja-computer.desktop.in.in:3 libcaja-private/caja-desktop-link.c:114
 #: src/caja-places-sidebar.c:512
@@ -391,8 +391,8 @@ msgstr "瀏覽通tuì tsit臺電腦取得ê，所有本地kap遠距離ê磁碟ka
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: data/caja-computer.desktop.in.in:14
-msgid "browse;disks;folders;local;remote;computer;MATE;"
-msgstr "瀏覽;磁碟;資料giap-á;本地;遠距離;電腦;MATE;"
+msgid "browse;disks;folders;local;remote;computer;Nexaris;"
+msgstr "瀏覽;磁碟;資料giap-á;本地;遠距離;電腦;Nexaris;"
 
 #: data/caja.desktop.in.in:4
 msgid "File Manager"
@@ -409,8 +409,8 @@ msgstr "改變檔案瀏覽器視窗ê行為kap外觀"
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: data/caja-file-management-properties.desktop.in.in:13
-msgid "file;manager;change;properties;behaviour;appearance;windows;MATE;"
-msgstr "檔案;管理器;改變;性質;行為;外觀;視窗;MATE;"
+msgid "file;manager;change;properties;behaviour;appearance;windows;Nexaris;"
+msgstr "檔案;管理器;改變;性質;行為;外觀;視窗;Nexaris;"
 
 #: src/file-manager/fm-icon-container.c:354
 msgid "detached: %.7s"
@@ -897,26 +897,26 @@ msgstr "開你ê個人資料giap-á"
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: data/caja-home.desktop.in.in:14
-msgid "home;personal;folder;open;MATE;"
-msgstr "厝ê資料giap-á;個人;資料giap-á;拍開;MATE;"
+msgid "home;personal;folder;open;Nexaris;"
+msgstr "厝ê資料giap-á;個人;資料giap-á;拍開;Nexaris;"
 
 #: data/caja.xml.in:5
 msgid "Saved search"
 msgstr "儲存ê tshiau-tshuē"
 
-#: data/mate-network-scheme.desktop.in.in:3 src/caja-places-sidebar.c:852
+#: data/nexaris-network-scheme.desktop.in.in:3 src/caja-places-sidebar.c:852
 msgid "Network"
 msgstr "網路"
 
-#: data/mate-network-scheme.desktop.in.in:4 src/caja-window-menus.c:948
+#: data/nexaris-network-scheme.desktop.in.in:4 src/caja-window-menus.c:948
 msgid "Browse bookmarked and local network locations"
 msgstr "瀏覽冊籤kap本地網路ê位置"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate-network-scheme.desktop.in.in:14
-msgid "bookmarks;browse;local;network;locations;MATE;"
-msgstr "冊籤;瀏覽;本地;網路;位置;MATE;"
+#: data/nexaris-network-scheme.desktop.in.in:14
+msgid "bookmarks;browse;local;network;locations;Nexaris;"
+msgstr "冊籤;瀏覽;本地;網路;位置;Nexaris;"
 
 #: eel/eel-canvas.c:1290 eel/eel-canvas.c:1291
 msgid "X"
@@ -3316,11 +3316,11 @@ msgid "Redo change owner of %d item"
 msgid_plural "Redo change owner of %d items"
 msgstr[0] "重頭改變 %d ê項目ê所有人"
 
-#: libcaja-private/org.mate.caja.gschema.xml:77
+#: libcaja-private/org.nexaris.caja.gschema.xml:77
 msgid "Where to position newly open tabs in browser windows."
 msgstr "Beh kā瀏覽器新拍開ê分頁khǹg佇佗位"
 
-#: libcaja-private/org.mate.caja.gschema.xml:78
+#: libcaja-private/org.nexaris.caja.gschema.xml:78
 msgid ""
 "If set to \"after-current-tab\", then new tabs are inserted after the "
 "current tab. If set to \"end\", then new tabs are appended to the end of the"
@@ -3328,21 +3328,21 @@ msgid ""
 msgstr ""
 "若準設做「after-current-tab」，新ê分頁就ē插佇tsit-má ê分頁ê後壁。若準設做「end」，新ê分頁就ē tuè佇分頁列單ê尾。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:82
+#: libcaja-private/org.nexaris.caja.gschema.xml:82
 msgid "Switch tabs with [ctrl] + [tab]"
 msgstr "用 [ctrl] + [tab] 切分頁"
 
-#: libcaja-private/org.mate.caja.gschema.xml:83
+#: libcaja-private/org.nexaris.caja.gschema.xml:83
 msgid ""
 "If true, it enables the ability to switch tabs using [ctrl + tab] and [ctrl "
 "+ shift + tab]."
 msgstr "若設做真，ē增加用 [ctrl + tab] 與 [ctrl + shift + tab] 切分頁ê能力。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:87
+#: libcaja-private/org.nexaris.caja.gschema.xml:87
 msgid "Caja will exit when last window destroyed."
 msgstr "Caja 會佇上尾ê視窗關掉ê時結束。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:88
+#: libcaja-private/org.nexaris.caja.gschema.xml:88
 msgid ""
 "If set to true, then Caja will exit when all windows are destroyed. This is "
 "the default setting. If set to false, it can be started without any window, "
@@ -3351,11 +3351,11 @@ msgstr ""
 "若設做 true，Caja 會佇逐ê視窗關掉ê時結束。這是預設的設定。若設做 false，它通佇無拍開任何視窗ê情形啟動，án-ne "
 "ē成做daemon（佇後壁pháng ê程序），來監控媒體自動掛佇檔案系統，猶是hiáng相siâng ê工課。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:92
+#: libcaja-private/org.nexaris.caja.gschema.xml:92
 msgid "Enables the classic Caja behavior, where all windows are browsers"
 msgstr "啟用傳統ê Caja行為，án-ne逐ê視窗lóng是瀏覽器。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:93
+#: libcaja-private/org.nexaris.caja.gschema.xml:93
 msgid ""
 "If set to true, then all Caja windows will be browser windows. This is how "
 "Nautilus used to behave before version 2.6, and some people prefer this "
@@ -3363,41 +3363,41 @@ msgid ""
 msgstr ""
 "若是設做true，所有ê Caja 視窗就lóng是瀏覽器視窗。Tse是Nautilus佇2.6版進前所用ê行為，一寡儂kah意tsit款ê。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:97
+#: libcaja-private/org.nexaris.caja.gschema.xml:97
 msgid "Always use the location entry, instead of the pathbar"
 msgstr "一直用位置列，mài用路徑列"
 
-#: libcaja-private/org.mate.caja.gschema.xml:98
+#: libcaja-private/org.nexaris.caja.gschema.xml:98
 msgid ""
 "If set to true, then Caja browser windows will always use a textual input "
 "entry for the location toolbar, instead of the pathbar."
 msgstr "若設做true，Caja瀏覽器ê視窗ē一直用文字輸入ê框仔，做位置ê家私條á，毋是路徑列。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:102
+#: libcaja-private/org.nexaris.caja.gschema.xml:102
 msgid "Whether to ask for confirmation when deleting files, or emptying Trash"
 msgstr "Thâi掉檔案，á是清掉回收桶á時，敢著確認"
 
-#: libcaja-private/org.mate.caja.gschema.xml:103
+#: libcaja-private/org.nexaris.caja.gschema.xml:103
 msgid ""
 "If set to true, then Caja will ask for confirmation when you attempt to "
 "delete files, or empty the Trash."
 msgstr "若設做true，Caja就ē佇lí beh試thâi檔案，á是清回收桶á ê時， 行確認。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:107
+#: libcaja-private/org.nexaris.caja.gschema.xml:107
 msgid "Whether to ask for confirmation when moving files to the Trash"
 msgstr "若beh suá檔案kàu回收桶á ê時，kám著確認"
 
-#: libcaja-private/org.mate.caja.gschema.xml:108
+#: libcaja-private/org.nexaris.caja.gschema.xml:108
 msgid ""
 "If set to true, then Caja will ask for confirmation when you attempt to move"
 " files to the Trash."
 msgstr "若設做true，Caja就ē佇lí beh試kā檔案suá kàu回收桶á ê時， 行確認。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:112
+#: libcaja-private/org.nexaris.caja.gschema.xml:112
 msgid "Whether to enable immediate deletion"
 msgstr "Kám beh啟用連鞭thâi掉ê功能"
 
-#: libcaja-private/org.mate.caja.gschema.xml:113
+#: libcaja-private/org.nexaris.caja.gschema.xml:113
 msgid ""
 "If set to true, then Caja will have a feature allowing you to delete a file "
 "immediately and in-place, instead of moving it to the trash. This feature "
@@ -3405,11 +3405,11 @@ msgid ""
 msgstr ""
 "若設做 true，Caja就ē有功能，允准lí連鞭佇現地thâi掉檔案，bē suá kàu回收桶á。Tsit ê功能ē真危險，用ê時請細膩。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:118
+#: libcaja-private/org.nexaris.caja.gschema.xml:118
 msgid "When to show preview text in icons"
 msgstr "Tang時佇標á顯示文字"
 
-#: libcaja-private/org.mate.caja.gschema.xml:119
+#: libcaja-private/org.nexaris.caja.gschema.xml:119
 msgid ""
 "Speed tradeoff for when to show a preview of text file contents in the "
 "file's icon. If set to \"always\" then always show previews, even if the "
@@ -3420,11 +3420,11 @@ msgstr ""
 "先看文字檔案ê內容佇檔案ê標á ê速度衡量。若設做「一直」，標á ē一直先顯示，就算資料giap-á佇遠距離ê服侍器。若設做「Kan-"
 "ta本地」，Kan-ta本地檔案系統ê標á tsiah先顯示。若設做「lóng無愛」，就buē讀先顯示ê資料。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:124
+#: libcaja-private/org.nexaris.caja.gschema.xml:124
 msgid "When to show number of items in a folder"
 msgstr "Tang時顯示資料giap-á 內底有guā tsē項目"
 
-#: libcaja-private/org.mate.caja.gschema.xml:125
+#: libcaja-private/org.nexaris.caja.gschema.xml:125
 msgid ""
 "Speed tradeoff for when to show the number of items in a folder. If set to "
 "\"always\" then always show item counts, even if the folder is on a remote "
@@ -3434,21 +3434,21 @@ msgstr ""
 "tang時顯示資料giap-á內ê項目數量ê速度權衡。Nā設做「一直」，就ē一直顯示項目數額，就算資料giap-á佇遠距離ê服侍器。Nā設做「Kan-"
 "ta本地」，就kan-ta顯示本地檔案系統ê項目數額。Nā設做「mài」，兩爿lóng buē siàu項目。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:129
+#: libcaja-private/org.nexaris.caja.gschema.xml:129
 msgid "Type of click used to launch/open files"
 msgstr "用來啟動抑是拍開檔案ê點滑鼠ê類型"
 
-#: libcaja-private/org.mate.caja.gschema.xml:130
+#: libcaja-private/org.nexaris.caja.gschema.xml:130
 msgid ""
 "Possible values are \"single\" to launch files on a single click, or "
 "\"double\" to launch them on a double click."
 msgstr "通接受ê值是「single」：點tsi̍t ê就ē啟動檔案，抑是「double」：點兩ê啟動檔案。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:134
+#: libcaja-private/org.nexaris.caja.gschema.xml:134
 msgid "What to do with executable text files when activated"
 msgstr "若啟動通執行ê文字檔，beh做siánn物"
 
-#: libcaja-private/org.mate.caja.gschema.xml:135
+#: libcaja-private/org.nexaris.caja.gschema.xml:135
 msgid ""
 "What to do with executable text files when they are activated (single or "
 "double clicked). Possible values are \"launch\" to launch them as programs, "
@@ -3460,32 +3460,32 @@ msgstr ""
 "「ask」：先佇對話框á問按tsuánn做；\n"
 "「display」：當做文字檔顯示。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:139
+#: libcaja-private/org.nexaris.caja.gschema.xml:139
 msgid "Show the package installer for unknown MIME types"
 msgstr "予毋知影êMIME type顯示軟體包裹ê安裝器"
 
-#: libcaja-private/org.mate.caja.gschema.xml:140
+#: libcaja-private/org.nexaris.caja.gschema.xml:140
 msgid ""
 "Whether to show the user a package installer dialog in case an unknown MIME "
 "type is opened, in order to search for an application to handle it."
 msgstr "若拍開tsi̍t ê毋知影ê MIME type，敢beh顯示軟體包裹安裝ê對話盒á，來tshuē處理tse ê應用軟體。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:144
+#: libcaja-private/org.nexaris.caja.gschema.xml:144
 msgid "Use extra mouse button events in Caja' browser window"
 msgstr "佇Caja瀏覽器視窗，用另外ê滑鼠鈕á ê事件"
 
-#: libcaja-private/org.mate.caja.gschema.xml:145
+#: libcaja-private/org.nexaris.caja.gschema.xml:145
 msgid ""
 "For users with mice that have \"Forward\" and \"Back\" buttons, this key "
 "will determine if any action is taken inside of Caja when either is pressed."
 msgstr ""
 "予滑鼠有「進前」kap「退後」鈕 á ê使用者用，tsit ê khí ê決定，其中tsi̍t ê鈕á tshi̍h落ê時，Caja內底敢會執行行動。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:149
+#: libcaja-private/org.nexaris.caja.gschema.xml:149
 msgid "Mouse button to activate the \"Forward\" command in browser window"
 msgstr "佇瀏覽器視窗啟動「進前」指令ê滑鼠鈕á"
 
-#: libcaja-private/org.mate.caja.gschema.xml:150
+#: libcaja-private/org.nexaris.caja.gschema.xml:150
 msgid ""
 "For users with mice that have buttons for \"Forward\" and \"Back\", this key"
 " will set which button activates the \"Forward\" command in a browser "
@@ -3494,11 +3494,11 @@ msgstr ""
 "Nā使用者ê滑鼠有「進前」kap「退後」ê鈕á，tsit ê khí ē設定tó tsi̍t ê鈕á啟動瀏覽器內ê「進前」指令。可能ê數值佇6 kap "
 "14之間。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:154
+#: libcaja-private/org.nexaris.caja.gschema.xml:154
 msgid "Mouse button to activate the \"Back\" command in browser window"
 msgstr "佇瀏覽器視窗內，啟動「退後」指令ê滑鼠鈕á"
 
-#: libcaja-private/org.mate.caja.gschema.xml:155
+#: libcaja-private/org.nexaris.caja.gschema.xml:155
 msgid ""
 "For users with mice that have buttons for \"Forward\" and \"Back\", this key"
 " will set which button activates the \"Back\" command in a browser window. "
@@ -3507,11 +3507,11 @@ msgstr ""
 "Nā使用者ê滑鼠有「進前」kap「退後」ê鈕á，tsit ê khí ē設定tó tsi̍t ê鈕á啟動瀏覽器內ê「退後」指令。可能ê數值佇6 kap "
 "14之間。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:160
+#: libcaja-private/org.nexaris.caja.gschema.xml:160
 msgid "When to show thumbnails of image files"
 msgstr "Tang時顯示圖片ê縮影"
 
-#: libcaja-private/org.mate.caja.gschema.xml:161
+#: libcaja-private/org.nexaris.caja.gschema.xml:161
 msgid ""
 "Speed tradeoff for when to show an image file as a thumbnail. If set to "
 "\"always\" then always thumbnail, even if the folder is on a remote server. "
@@ -3522,11 +3522,11 @@ msgstr ""
 "Tang時顯示影像檔案ê縮影ê速度權衡。Nā設做「一直」，就ē一直顯示縮影，就算資料giap-á佇遠距離ê服侍器。Nā設做「Kan-"
 "ta本地」，就kan-ta顯示本地檔案系統ê縮影。Nā設做「mài」，就lóng buē顯示縮影，kan-ta用一般ê標á。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:165
+#: libcaja-private/org.nexaris.caja.gschema.xml:165
 msgid "Maximum image size for thumbnailing"
 msgstr "縮影 ê sài-suh上限"
 
-#: libcaja-private/org.mate.caja.gschema.xml:166
+#: libcaja-private/org.nexaris.caja.gschema.xml:166
 msgid ""
 "Images over this size (in bytes) won't be thumbnailed. The purpose of this "
 "setting is to avoid thumbnailing large images that may take a long time to "
@@ -3535,11 +3535,11 @@ msgstr ""
 "超過tsit ê sài-suh（單位：位元組）ê影像bē產生縮影。Tsit ê設定目的是避免替大張影像產生，因為可能開siunn "
 "tsē時間載入，á是用siunn tsē記憶體。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:171
+#: libcaja-private/org.nexaris.caja.gschema.xml:171
 msgid "Whether to preview sounds when mousing over an icon"
 msgstr "若滑鼠指標suá kàu標á面頂，敢beh先聽聲音"
 
-#: libcaja-private/org.mate.caja.gschema.xml:172
+#: libcaja-private/org.nexaris.caja.gschema.xml:172
 msgid ""
 "Speed tradeoff for when to preview a sound file when mousing over a files "
 "icon. If set to \"always\" then always plays the sound, even if the file is "
@@ -3549,32 +3549,32 @@ msgstr ""
 "滑鼠指標佇檔案ê標á頂ê時，先播放聲音檔案ê速度權衡。若設做「一直」，ē一直放送，就算資料giap-á佇遠距離ê服侍器。若設做「Kan-"
 "ta本地」，Kan-ta kā本地檔案系統ê聲音檔先播放。若設做「lóng無愛」，就buē先播放聲音檔。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:176
+#: libcaja-private/org.nexaris.caja.gschema.xml:176
 msgid "Show advanced permissions in the file property dialog"
 msgstr "佇檔案特性對話盒á內，顯示進階ê權限"
 
-#: libcaja-private/org.mate.caja.gschema.xml:177
+#: libcaja-private/org.nexaris.caja.gschema.xml:177
 msgid ""
 "If set to true, then Caja lets you edit and display file permissions in a "
 "more unix-like way, accessing some more esoteric options."
 msgstr ""
 "Nā設做「true」，Caja ē予lí編輯kap顯示檔案ê權限，用koh khah sîng unix ê方式，接近使用khah專業ê選項。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:181
+#: libcaja-private/org.nexaris.caja.gschema.xml:181
 msgid "Show folders first in windows"
 msgstr "顯示資料giap-á佇視窗來"
 
-#: libcaja-private/org.mate.caja.gschema.xml:182
+#: libcaja-private/org.nexaris.caja.gschema.xml:182
 msgid ""
 "If set to true, then Caja shows folders prior to showing files in the icon "
 "and list views."
 msgstr "Nā設做「true」，Caja ē佇標á kap列單ê展示模式內底，kā資料giap-á展示佇檔案頭前。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:189
+#: libcaja-private/org.nexaris.caja.gschema.xml:189
 msgid "Default sort order"
 msgstr "預設ê排列方式"
 
-#: libcaja-private/org.mate.caja.gschema.xml:190
+#: libcaja-private/org.nexaris.caja.gschema.xml:190
 msgid ""
 "The default sort-order for items in all view modes. Possible values are: - "
 "\"manually\": In icon- and compact-view modes, lets the user place and "
@@ -3623,11 +3623,11 @@ msgid ""
 "setting (above)."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:220
+#: libcaja-private/org.nexaris.caja.gschema.xml:220
 msgid "Reverse sort order in new windows"
 msgstr "佇新ê視窗顛倒排列"
 
-#: libcaja-private/org.mate.caja.gschema.xml:221
+#: libcaja-private/org.nexaris.caja.gschema.xml:221
 msgid ""
 "If true, files in new windows will be sorted in reverse order. ie, if sorted"
 " by name, then instead of sorting the files from \"a\" to \"z\", they will "
@@ -3637,76 +3637,76 @@ msgstr ""
 "Nā設做「true」，佇新ê視窗ê檔案ē顛倒排。就是：nā用名排，毋是照「a」kàu「z」排，是照「z」kàu「a」排；nā照sài-"
 "suh排，ē用sài-suh愈下底愈細ê方式排，毋是愈下底愈大ê方法排。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:225
+#: libcaja-private/org.nexaris.caja.gschema.xml:225
 msgid "Caja uses the users home folder as the desktop"
 msgstr "Caja kā使用者ê厝ê目錄當做桌面"
 
-#: libcaja-private/org.mate.caja.gschema.xml:226
+#: libcaja-private/org.nexaris.caja.gschema.xml:226
 msgid ""
 "If set to true, then Caja will use the user's home folder as the desktop. If"
 " it is false, then it will use ~/Desktop as the desktop."
 msgstr "Nā設做「true」，Caja ē用使用者ê厝ê目錄當做桌面。Nā無，會用 ~/Desktop 當做桌面。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:230
+#: libcaja-private/org.nexaris.caja.gschema.xml:230
 msgid "Custom Background"
 msgstr "自訂êpueking"
 
-#: libcaja-private/org.mate.caja.gschema.xml:231
+#: libcaja-private/org.nexaris.caja.gschema.xml:231
 msgid "Whether a custom default folder background has been set."
 msgstr "敢有自訂預設ê資料giap-á ê背景"
 
-#: libcaja-private/org.mate.caja.gschema.xml:235
+#: libcaja-private/org.nexaris.caja.gschema.xml:235
 msgid "Default Background Color"
 msgstr "標準ê背景色彩"
 
-#: libcaja-private/org.mate.caja.gschema.xml:236
+#: libcaja-private/org.nexaris.caja.gschema.xml:236
 msgid ""
 "Color for the default folder background. Only used if background_set is "
 "true."
 msgstr "予預設ê資料giap-á背景用ê色彩。Kan-ta佇background_set是true ê時陣用。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:240
+#: libcaja-private/org.nexaris.caja.gschema.xml:240
 msgid "Default Background Filename"
 msgstr "預設ê背景ê檔案名"
 
-#: libcaja-private/org.mate.caja.gschema.xml:241
+#: libcaja-private/org.nexaris.caja.gschema.xml:241
 msgid ""
 "Uri of the default folder background. Only used if background_set is true."
 msgstr "預設ê資料giap-á背景ê URI，Kan-ta佇background_set是true ê時陣用。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:245
+#: libcaja-private/org.nexaris.caja.gschema.xml:245
 msgid "Custom Side Pane Background Set"
 msgstr "自訂ê邊格仔ê背景已經設"
 
-#: libcaja-private/org.mate.caja.gschema.xml:246
+#: libcaja-private/org.nexaris.caja.gschema.xml:246
 msgid "Whether a custom default side pane background has been set."
 msgstr "敢有設自訂ê邊格仔ê背景"
 
-#: libcaja-private/org.mate.caja.gschema.xml:250
+#: libcaja-private/org.nexaris.caja.gschema.xml:250
 msgid "Default Side Pane Background Color"
 msgstr "預設ê邊格仔ê背景色彩"
 
-#: libcaja-private/org.mate.caja.gschema.xml:251
+#: libcaja-private/org.nexaris.caja.gschema.xml:251
 msgid ""
 "Filename for the default side pane background. Only used if "
 "side_pane_background_set is true."
 msgstr "預設邊格仔背景ê檔案名。Kan-ta佇side_pane_background_set是true ê時用。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:255
+#: libcaja-private/org.nexaris.caja.gschema.xml:255
 msgid "Default Side Pane Background Filename"
 msgstr "預設ê邊格仔背景ê檔案名"
 
-#: libcaja-private/org.mate.caja.gschema.xml:256
+#: libcaja-private/org.nexaris.caja.gschema.xml:256
 msgid ""
 "Uri of the default side pane background. Only used if "
 "side_pane_background_set is true."
 msgstr "預設邊格仔背景ê URI。Kan-ta佇side_pane_background_set是true ê時用。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:265
+#: libcaja-private/org.nexaris.caja.gschema.xml:265
 msgid "Default folder viewer"
 msgstr "預設ê資料giap-á展示模式"
 
-#: libcaja-private/org.mate.caja.gschema.xml:266
+#: libcaja-private/org.nexaris.caja.gschema.xml:266
 msgid ""
 "When a folder is visited this viewer is used unless you have selected "
 "another view for that particular folder. Possible values are \"list-view\", "
@@ -3715,21 +3715,21 @@ msgstr ""
 "若是入去看資料giap-á，tsit-ê展示模式ē使用，除非你揀別ê展示模式看特定ê資料giap-á。可憐ê值有「list-"
 "view」（列單展示）、「icon-view」（標á展示）、「compact-view」（密tsa̍t展示）。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:270
+#: libcaja-private/org.nexaris.caja.gschema.xml:270
 msgid "Date Format"
 msgstr "日期ê格式"
 
-#: libcaja-private/org.mate.caja.gschema.xml:271
+#: libcaja-private/org.nexaris.caja.gschema.xml:271
 msgid ""
 "The format of file dates. Possible values are \"locale\", \"iso\", and "
 "\"informal\"."
 msgstr "檔案日期ê格式。可能ê值有「locale」（在地）、「iso」kap「informal」（非正式）。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:275
+#: libcaja-private/org.nexaris.caja.gschema.xml:275
 msgid "Whether to show hidden files"
 msgstr "Kám beh顯示tshàng起來ê檔案"
 
-#: libcaja-private/org.mate.caja.gschema.xml:276
+#: libcaja-private/org.nexaris.caja.gschema.xml:276
 msgid ""
 "If set to true, then hidden files are shown by default in the file manager. "
 "Hidden files are either dotfiles or listed in the folder's .hidden file."
@@ -3737,47 +3737,47 @@ msgstr ""
 "Nā設做「true」，tshàng起來ê檔案預設佇檔案管理器ē當看。Tshàng起來ê檔案是名用 . 起頭ê，á是佇資料giap-á ê "
 ".hidden檔案內底列出ê。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:280
+#: libcaja-private/org.nexaris.caja.gschema.xml:280
 msgid "Whether to show backup files"
 msgstr "Kám beh顯示備份ê檔案"
 
-#: libcaja-private/org.mate.caja.gschema.xml:281
+#: libcaja-private/org.nexaris.caja.gschema.xml:281
 msgid ""
 "If set to true, then backup files are shown by default in the file manager. "
 "Backup files are backup files ending with a tilde (~)."
 msgstr "Nā設做「true」，備份ê檔案預設佇檔案管理器ē當看。備份ê檔案，是名ê尾溜是~ ê備份檔案。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:286
+#: libcaja-private/org.nexaris.caja.gschema.xml:286
 msgid "Whether to show file sizes with IEC units"
 msgstr "Kám beh用IEC單位展示文件ê sài-suh。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:287
+#: libcaja-private/org.nexaris.caja.gschema.xml:287
 msgid ""
 "If set to true, file sizes are shown using IEC (base 1024) units with "
 "\"KiB\" style suffixes, instead of default with SI units."
 msgstr "Nā設做「true」，檔案ê sài-suh ē用IEC（1024 進位）做單位，字尾ê風格ná「KiB」，毋是用預設ê SI單位。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:291
+#: libcaja-private/org.nexaris.caja.gschema.xml:291
 msgid "Whether to show icons in list view"
 msgstr "Kám beh佇列單展示來展示標á"
 
-#: libcaja-private/org.mate.caja.gschema.xml:292
+#: libcaja-private/org.nexaris.caja.gschema.xml:292
 msgid "If set to true, show file icons in list view."
 msgstr "若設做「true」，ē展示標á佇列單展示。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:296
+#: libcaja-private/org.nexaris.caja.gschema.xml:296
 msgid "Whether to show desktop notifications"
 msgstr "Kám beh 展示佇桌面ê通知"
 
-#: libcaja-private/org.mate.caja.gschema.xml:297
+#: libcaja-private/org.nexaris.caja.gschema.xml:297
 msgid "If set to true, Caja will show desktop notifications."
 msgstr " 若設做「true」，Caja ē展示桌面ê通知。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:304
+#: libcaja-private/org.nexaris.caja.gschema.xml:304
 msgid "List of possible captions on icons"
 msgstr "標á頂ē當出現ê說明文字ê列單"
 
-#: libcaja-private/org.mate.caja.gschema.xml:305
+#: libcaja-private/org.nexaris.caja.gschema.xml:305
 msgid ""
 "A list of captions below an icon in the icon view and the desktop. The "
 "actual number of captions shown depends on the zoom level. Some possible "
@@ -3789,53 +3789,53 @@ msgstr ""
 "suh）、「type」（類型）、「date_modified」（修改ê日期）、「date_created」（建立ê日期）、「date_changed」（改變ê日期）、「date_accessed」（接近使用ê日期）、「owner」（所有人）、「group」（群組）、「permissions」（權限）、「octal_permissions」（八進位ê權限）kap「mime_type」（MIME"
 " 類型）。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:313
+#: libcaja-private/org.nexaris.caja.gschema.xml:313
 msgid "Use tighter layout in new windows"
 msgstr "佇新視窗kā標á排khah密"
 
-#: libcaja-private/org.mate.caja.gschema.xml:314
+#: libcaja-private/org.nexaris.caja.gschema.xml:314
 msgid "If true, icons will be laid out tighter by default in new windows."
 msgstr "Nā設做「true」，新ê視窗會kā標á排予khah密。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:318
+#: libcaja-private/org.nexaris.caja.gschema.xml:318
 msgid "Put labels beside icons"
 msgstr "Kā標簽貼佇標á邊"
 
-#: libcaja-private/org.mate.caja.gschema.xml:323
+#: libcaja-private/org.nexaris.caja.gschema.xml:323
 msgid "Display the git branch with directory name"
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:324
+#: libcaja-private/org.nexaris.caja.gschema.xml:324
 msgid "If true, git branch name will be displayed."
 msgstr ""
 
-#: libcaja-private/org.mate.caja.gschema.xml:319
+#: libcaja-private/org.nexaris.caja.gschema.xml:319
 msgid ""
 "If true, labels will be placed beside icons rather than underneath them."
 msgstr " Nā設做「true」，標籤。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:323
+#: libcaja-private/org.nexaris.caja.gschema.xml:323
 msgid "Default icon zoom level"
 msgstr "標á預設ê放大縮小ê等級"
 
-#: libcaja-private/org.mate.caja.gschema.xml:324
+#: libcaja-private/org.nexaris.caja.gschema.xml:324
 msgid "Default zoom level used by the icon view."
 msgstr "標á顯示模式所用ê，預設ê放大縮小等級"
 
-#: libcaja-private/org.mate.caja.gschema.xml:328
+#: libcaja-private/org.nexaris.caja.gschema.xml:328
 msgid "Default Thumbnail Icon Size"
 msgstr "預設ê縮小圖sài-suh"
 
-#: libcaja-private/org.mate.caja.gschema.xml:329
+#: libcaja-private/org.nexaris.caja.gschema.xml:329
 msgid "The default size of an icon for a thumbnail in the icon view."
 msgstr "佇標á顯示模式ê縮小圖ê預設sài-suh。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:333
-#: libcaja-private/org.mate.caja.gschema.xml:452
+#: libcaja-private/org.nexaris.caja.gschema.xml:333
+#: libcaja-private/org.nexaris.caja.gschema.xml:452
 msgid "Text Ellipsis Limit"
 msgstr "文字省略ê限制"
 
-#: libcaja-private/org.mate.caja.gschema.xml:334
+#: libcaja-private/org.nexaris.caja.gschema.xml:334
 msgid ""
 "A string specifying how parts of overlong file names should be replaced by "
 "ellipses, depending on the zoom level. Each of the list entries is of the "
@@ -3861,157 +3861,157 @@ msgstr ""
 "tsuā，就kā kiu hōo短。其他ê伸kiu ê等級就mài kiu hōo短。通用ê伸kiu "
 "ê等級：smallest（33%）、smaller（50%）、small（66%）、large（150%）、larger（200%）、largest（400%）"
 
-#: libcaja-private/org.mate.caja.gschema.xml:359
+#: libcaja-private/org.nexaris.caja.gschema.xml:359
 msgid "Default compact view zoom level"
 msgstr "預設ê ba̍t-tsa̍t ê顯示模式ê放大縮小等級"
 
-#: libcaja-private/org.mate.caja.gschema.xml:360
+#: libcaja-private/org.nexaris.caja.gschema.xml:360
 msgid "Default zoom level used by the compact view."
 msgstr "ba̍t-tsa̍t ê顯示模式所用ê，預設ê放大縮小等級"
 
-#: libcaja-private/org.mate.caja.gschema.xml:364
+#: libcaja-private/org.nexaris.caja.gschema.xml:364
 msgid "All columns have same width"
 msgstr "逐ê欄lóng有kāng款ê闊度"
 
-#: libcaja-private/org.mate.caja.gschema.xml:365
+#: libcaja-private/org.nexaris.caja.gschema.xml:365
 msgid ""
 "If this preference is set, all columns in the compact view have the same "
 "width. Otherwise, the width of each column is determined seperately."
 msgstr "若是tsit ê偏愛ê項目有設定，佇ba̍t-tsa̍t模式ê逐ê欄就ē有kâng款ê闊度。A̍h無，逐ê欄ê闊度ē分開決定。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:372
+#: libcaja-private/org.nexaris.caja.gschema.xml:372
 msgid "Default list zoom level"
 msgstr "預設ê列單放大縮小sài-suh"
 
-#: libcaja-private/org.mate.caja.gschema.xml:373
+#: libcaja-private/org.nexaris.caja.gschema.xml:373
 msgid "Default zoom level used by the list view."
 msgstr "預設ê列單顯示模式用ê放大縮小等級。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:377
+#: libcaja-private/org.nexaris.caja.gschema.xml:377
 msgid "Default list of columns visible in the list view"
 msgstr "佇列單顯示模式內，預設通看ê欄ê列單"
 
-#: libcaja-private/org.mate.caja.gschema.xml:378
+#: libcaja-private/org.nexaris.caja.gschema.xml:378
 msgid "Default list of columns visible in the list view."
 msgstr "佇列單顯示模式內，預設通看ê欄ê列單。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:382
+#: libcaja-private/org.nexaris.caja.gschema.xml:382
 msgid "Default column order in the list view"
 msgstr "佇列單顯示模式內，預設ê欄ê次序。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:383
+#: libcaja-private/org.nexaris.caja.gschema.xml:383
 msgid "Default column order in the list view."
 msgstr "佇列單顯示模式內，預設ê欄ê次序。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:394
+#: libcaja-private/org.nexaris.caja.gschema.xml:394
 msgid "Only show folders in the tree side pane"
 msgstr "Kan-ta佇樹ê邊框仔顯示。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:395
+#: libcaja-private/org.nexaris.caja.gschema.xml:395
 msgid ""
 "If set to true, Caja will only show folders in the tree side pane. Otherwise"
 " it will show both folders and files."
 msgstr "Nā設做「true」，Caja ē干焦佇樹ê邊框仔，顯示資料giap-á。無，伊ē同時顯示資料giap-á kap檔案。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:402
+#: libcaja-private/org.nexaris.caja.gschema.xml:402
 msgid "Desktop font"
 msgstr "桌面ê字體"
 
-#: libcaja-private/org.mate.caja.gschema.xml:403
+#: libcaja-private/org.nexaris.caja.gschema.xml:403
 msgid "The font description used for the icons on the desktop."
 msgstr "Hōo桌面頂ê標á用ê字型描述"
 
-#: libcaja-private/org.mate.caja.gschema.xml:407
+#: libcaja-private/org.nexaris.caja.gschema.xml:407
 msgid "Home icon visible on desktop"
 msgstr "Hōo「個人資料giap-á」佇桌面頂顯示"
 
-#: libcaja-private/org.mate.caja.gschema.xml:408
+#: libcaja-private/org.nexaris.caja.gschema.xml:408
 msgid ""
 "If this is set to true, an icon linking to the home folder will be put on "
 "the desktop."
 msgstr "Nā設做「true」，桌面頂ê有標á連結kàu「厝ê目錄」。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:412
+#: libcaja-private/org.nexaris.caja.gschema.xml:412
 msgid "Computer icon visible on desktop"
 msgstr "佇桌面頂顯示「電腦」標á"
 
-#: libcaja-private/org.mate.caja.gschema.xml:413
+#: libcaja-private/org.nexaris.caja.gschema.xml:413
 msgid ""
 "If this is set to true, an icon linking to the computer location will be put"
 " on the desktop."
 msgstr "Nā設做「true」，桌面頂ê有標á連結kàu電腦ê位。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:417
+#: libcaja-private/org.nexaris.caja.gschema.xml:417
 msgid "Trash icon visible on desktop"
 msgstr "佇桌面頂顯示「回收桶á」標á"
 
-#: libcaja-private/org.mate.caja.gschema.xml:418
+#: libcaja-private/org.nexaris.caja.gschema.xml:418
 msgid ""
 "If this is set to true, an icon linking to the trash will be put on the "
 "desktop."
 msgstr "Nā設做「true」，桌面頂ê有標á連結kàu「回收桶á」。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:422
+#: libcaja-private/org.nexaris.caja.gschema.xml:422
 msgid "Show mounted volumes on the desktop"
 msgstr "佇桌面頂顯示掛佇這臺電腦ê檔案系統分區。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:423
+#: libcaja-private/org.nexaris.caja.gschema.xml:423
 msgid ""
 "If this is set to true, icons linking to mounted volumes will be put on the "
 "desktop."
 msgstr "Nā設做「true」，桌面頂ē有標á連結kàu掛佇檔案系統ê分區(volume)。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:427
+#: libcaja-private/org.nexaris.caja.gschema.xml:427
 msgid "Network Servers icon visible on the desktop"
 msgstr "佇桌面頂顯示「服侍器」標á"
 
-#: libcaja-private/org.mate.caja.gschema.xml:428
+#: libcaja-private/org.nexaris.caja.gschema.xml:428
 msgid ""
 "If this is set to true, an icon linking to the Network Servers view will be "
 "put on the desktop."
 msgstr "Nā設做「true」，桌面頂ē有標á連結kàu顯示網路服侍器。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:432
+#: libcaja-private/org.nexaris.caja.gschema.xml:432
 msgid "Desktop computer icon name"
 msgstr "桌面電腦標á ê名"
 
-#: libcaja-private/org.mate.caja.gschema.xml:433
+#: libcaja-private/org.nexaris.caja.gschema.xml:433
 msgid ""
 "This name can be set if you want a custom name for the computer icon on the "
 "desktop."
 msgstr "若lí想beh自訂桌面頂ê「電腦」標á ê名，通佇tsia設定。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:437
+#: libcaja-private/org.nexaris.caja.gschema.xml:437
 msgid "Desktop home icon name"
 msgstr "桌面「厝ê目錄」標á ê名"
 
-#: libcaja-private/org.mate.caja.gschema.xml:438
+#: libcaja-private/org.nexaris.caja.gschema.xml:438
 msgid ""
 "This name can be set if you want a custom name for the home icon on the "
 "desktop."
 msgstr "若lí想beh自訂桌面頂ê「厝ê目錄」標á ê名，通佇tsia設定。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:442
+#: libcaja-private/org.nexaris.caja.gschema.xml:442
 msgid "Desktop trash icon name"
 msgstr "桌面「回收桶á」標á ê名"
 
-#: libcaja-private/org.mate.caja.gschema.xml:443
+#: libcaja-private/org.nexaris.caja.gschema.xml:443
 msgid ""
 "This name can be set if you want a custom name for the trash icon on the "
 "desktop."
 msgstr "若lí想beh自訂桌面頂ê「回收桶á」標á ê名，通佇tsia設定。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:447
+#: libcaja-private/org.nexaris.caja.gschema.xml:447
 msgid "Network servers icon name"
 msgstr "網路服侍器標á ê名"
 
-#: libcaja-private/org.mate.caja.gschema.xml:448
+#: libcaja-private/org.nexaris.caja.gschema.xml:448
 msgid ""
 "This name can be set if you want a custom name for the network servers icon "
 "on the desktop."
 msgstr "若lí想beh自訂桌面頂ê「網路服侍器」標á ê名，通佇tsia設定。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:453
+#: libcaja-private/org.nexaris.caja.gschema.xml:453
 msgid ""
 "An integer specifying how parts of overlong file names should be replaced by"
 " ellipses on the desktop. If the number is larger than 0, the file name will"
@@ -4021,97 +4021,97 @@ msgstr ""
 "Tsi̍t ê整數，指定傷長ê檔案ê名ê部份按nuá用刪節號取代。Nā數字khah大0，檔案ê名bē當超過所寫êtsuā數。若數字是0猶是koh "
 "khah細，buē限制顯示ê tsuā數。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:460
+#: libcaja-private/org.nexaris.caja.gschema.xml:460
 msgid "The geometry string for a navigation window."
 msgstr "導覽視窗ê幾何字串。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:461
+#: libcaja-private/org.nexaris.caja.gschema.xml:461
 msgid ""
 "A string containing the saved geometry and coordinates string for navigation"
 " windows."
 msgstr "Tsi̍t ê字串包含儲存ê幾何kap座標字串，hōo導覽ê視窗用。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:465
+#: libcaja-private/org.nexaris.caja.gschema.xml:465
 msgid "Whether the navigation window should be maximized."
 msgstr "導覽視窗kám beh上大化。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:466
+#: libcaja-private/org.nexaris.caja.gschema.xml:466
 msgid "Whether the navigation window should be maximized by default."
 msgstr "預設kám beh kā導覽視窗上大化。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:470
+#: libcaja-private/org.nexaris.caja.gschema.xml:470
 msgid "Width of the side pane"
 msgstr "邊格仔ê闊度"
 
-#: libcaja-private/org.mate.caja.gschema.xml:471
+#: libcaja-private/org.nexaris.caja.gschema.xml:471
 msgid "The default width of the side pane in new windows."
 msgstr "佇新視窗內底，邊格仔預設ê闊度。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:475
+#: libcaja-private/org.nexaris.caja.gschema.xml:475
 msgid "Show toolbar in new windows"
 msgstr "顯示家私條仔佇新視窗"
 
-#: libcaja-private/org.mate.caja.gschema.xml:476
+#: libcaja-private/org.nexaris.caja.gschema.xml:476
 msgid "If set to true, newly opened windows will have toolbars visible."
 msgstr "Nā設做「true」，新拍開ê視窗ē有家私條仔通看。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:480
+#: libcaja-private/org.nexaris.caja.gschema.xml:480
 msgid "Show location bar in new windows"
 msgstr "顯示位置條仔佇新視窗"
 
-#: libcaja-private/org.mate.caja.gschema.xml:481
+#: libcaja-private/org.nexaris.caja.gschema.xml:481
 msgid ""
 "If set to true, newly opened windows will have the location bar visible."
 msgstr "Nā設做「true」，新拍開ê視窗ē有位置條á通看著。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:485
+#: libcaja-private/org.nexaris.caja.gschema.xml:485
 msgid "Show status bar in new windows"
 msgstr "顯示狀態條仔佇新視窗"
 
-#: libcaja-private/org.mate.caja.gschema.xml:486
+#: libcaja-private/org.nexaris.caja.gschema.xml:486
 msgid "If set to true, newly opened windows will have the status bar visible."
 msgstr "Nā設做「true」，新拍開ê視窗ē有狀態條仔通看著。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:490
+#: libcaja-private/org.nexaris.caja.gschema.xml:490
 msgid "Show side pane in new windows"
 msgstr "顯示邊格仔佇新ê視窗"
 
-#: libcaja-private/org.mate.caja.gschema.xml:491
+#: libcaja-private/org.nexaris.caja.gschema.xml:491
 msgid "If set to true, newly opened windows will have the side pane visible."
 msgstr "Nā設做「true」，新拍開ê視窗ē有邊格仔通看著。"
 
-#: libcaja-private/org.mate.caja.gschema.xml:513
+#: libcaja-private/org.nexaris.caja.gschema.xml:513
 msgid "Side pane view"
 msgstr "`"
 
-#: libcaja-private/org.mate.caja.gschema.xml:514
+#: libcaja-private/org.nexaris.caja.gschema.xml:514
 msgid "The side pane view to show in newly opened windows."
 msgstr "新拍開ê視窗內底邊格仔beh顯示ê模式"
 
-#: libcaja-private/org.mate.caja.gschema.xml:521
+#: libcaja-private/org.nexaris.caja.gschema.xml:521
 msgid "List of extensions in disabled state."
 msgstr "停用狀態ê擴充功能列單"
 
-#: libcaja-private/org.mate.caja.gschema.xml:522
+#: libcaja-private/org.nexaris.caja.gschema.xml:522
 msgid "This list contains the extensions that are currently de-activated."
 msgstr "Tsit ê列單包含tsit-má無用著ê擴充功能。"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:5
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:5
 msgid "Whether to automatically mount media"
 msgstr "Kám beh自動kā媒體掛佇檔案系統"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:6
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:6
 msgid ""
 "If set to true, then Caja will automatically mount media such as user-"
 "visible hard disks and removable media on start-up and media insertion."
 msgstr ""
 "Nā設做「true」，Caja ē自動佇媒體啟動kap插入ê時陣，kā掛佇檔案系統，比論用者通看ê硬碟，kap ē當徙走ê(removable)媒體。"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:10
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:10
 msgid "Whether to automatically open a folder for automounted media"
 msgstr "Kám beh kā自動掛佇檔案系統ê媒體用ê資料giap-á，自動拍開。"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:11
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:11
 msgid ""
 "If set to true, then Caja will automatically open a folder when media is "
 "automounted. This only applies to media where no known x-content/* type was "
@@ -4121,22 +4121,22 @@ msgstr ""
 "Nā設做「true」，Caja e佇自動kā媒體掛佇檔案系統ê時，自動拍開伊ê資料giap-á。Tse kan-ta用佇偵測bē tio̍h所知影ê "
 "x-content/* 類型ê媒體；Nā佇媒體內底有偵測著所知影ê x-content 類型，ē執行使用者通設定ê動作。"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:15
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:15
 msgid "Never prompt or autorun/autostart programs when media are inserted"
 msgstr "媒體插入ê時，mài顯示提示á是自動啟動程式"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:16
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:16
 msgid ""
 "If set to true, then Caja will never prompt nor autorun/autostart programs "
 "when a medium is inserted."
 msgstr "Nā設做「true」，Caja ê"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:20
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:20
 msgid ""
 "List of x-content/* types where the preferred application will be launched"
 msgstr "Beh執行khah偏愛ê應用程式ê x-content/* 種類ê列單"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:21
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:21
 msgid ""
 "List of x-content/* types for which the user have chosen to start an "
 "application in the preference capplet. The preferred application for the "
@@ -4145,11 +4145,11 @@ msgstr ""
 "使用者tī偏愛ê capplet中，揀beh執行應用程式ê x-content/* 種類ê列單。佇插入符合tsiah "
 "ê種類ê媒體ê時陣，用tī所提供ê種類ê偏愛應用程式ē啟動。"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:25
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:25
 msgid "List of x-content/* types set to \"Do Nothing\""
 msgstr "設做「Lóng mài做」ê x-content/* 類型ê列單"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:26
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:26
 msgid ""
 "List of x-content/* types for which the user have chosen \"Do Nothing\" in "
 "the preference capplet. No prompt will be shown nor will any matching "
@@ -4158,11 +4158,11 @@ msgstr ""
 "使用者tī偏愛ê capplet中，揀「Lóng mài做」ê x-content/* 種類ê列單。佇插入符合tsiah "
 "ê種類ê媒體ê時陣，buē顯示提示，mā buē執行符合ê應用程式。"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:30
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:30
 msgid "List of x-content/* types set to \"Open Folder\""
 msgstr "設做「拍開資料giap-á」ê x-content/* 類型ê列單"
 
-#: libcaja-private/org.mate.media-handling.gschema.xml:31
+#: libcaja-private/org.nexaris.media-handling.gschema.xml:31
 msgid ""
 "List of x-content/* types for which the user have chosen \"Open Folder\" in "
 "the preferences capplet. A folder window will be opened on insertion of "
@@ -4171,62 +4171,62 @@ msgstr ""
 "使用者tī偏愛ê capplet中，揀「拍開資料giap-á」ê x-content/* 種類ê列單。佇插入符合tsiah "
 "ê種類ê媒體ê時陣，ē拍開資料giap-á ê視窗。"
 
-#: mate-submodules/libegg/eggdesktopfile.c:168
+#: nexaris-submodules/libegg/eggdesktopfile.c:168
 msgid "File is not a valid .desktop file"
 msgstr "檔案毋是有效ê .desktop 檔案"
 
-#: mate-submodules/libegg/eggdesktopfile.c:193
+#: nexaris-submodules/libegg/eggdesktopfile.c:193
 #, c-format
 msgid "Unrecognized desktop file Version '%s'"
 msgstr "Buē當辨別ê桌面檔案「%s」版"
 
-#: mate-submodules/libegg/eggdesktopfile.c:975
+#: nexaris-submodules/libegg/eggdesktopfile.c:975
 #, c-format
 msgid "Starting %s"
 msgstr "啟動%s"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1117
+#: nexaris-submodules/libegg/eggdesktopfile.c:1117
 msgid "Application does not accept documents on command line"
 msgstr "應用程式m̄接受用命令列拍開文件。"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1185
+#: nexaris-submodules/libegg/eggdesktopfile.c:1185
 #, c-format
 msgid "Unrecognized launch option: %d"
 msgstr "Bē當辨別ê啟動選項：%d"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1401
+#: nexaris-submodules/libegg/eggdesktopfile.c:1401
 msgid "Can't pass document URIs to a 'Type=Link' desktop entry"
 msgstr "Buē當kā文件ê URI傳到「Type=Link」ê桌面項目"
 
-#: mate-submodules/libegg/eggdesktopfile.c:1422
+#: nexaris-submodules/libegg/eggdesktopfile.c:1422
 msgid "Not a launchable item"
 msgstr "毋是通啟動ê項目"
 
-#: mate-submodules/libegg/eggsmclient.c:233
+#: nexaris-submodules/libegg/eggsmclient.c:233
 msgid "Disable connection to session manager"
 msgstr "關掉kàu階段管理器ê連結。"
 
-#: mate-submodules/libegg/eggsmclient.c:238
+#: nexaris-submodules/libegg/eggsmclient.c:238
 msgid "Specify file containing saved configuration"
 msgstr "指定包含儲存ê設定ê檔案"
 
-#: mate-submodules/libegg/eggsmclient.c:238
+#: nexaris-submodules/libegg/eggsmclient.c:238
 msgid "FILE"
 msgstr "檔案"
 
-#: mate-submodules/libegg/eggsmclient.c:243
+#: nexaris-submodules/libegg/eggsmclient.c:243
 msgid "Specify session management ID"
 msgstr "指定階段管理ID"
 
-#: mate-submodules/libegg/eggsmclient.c:243
+#: nexaris-submodules/libegg/eggsmclient.c:243
 msgid "ID"
 msgstr "ID"
 
-#: mate-submodules/libegg/eggsmclient.c:269
+#: nexaris-submodules/libegg/eggsmclient.c:269
 msgid "Session management options:"
 msgstr "階段管理器ê選項："
 
-#: mate-submodules/libegg/eggsmclient.c:270
+#: nexaris-submodules/libegg/eggsmclient.c:270
 msgid "Show session management options"
 msgstr "顯示階段管理ê選項"
 

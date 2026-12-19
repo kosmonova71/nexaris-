@@ -1,13 +1,13 @@
 AUTOMAKE_OPTIONS = subdir-objects
 
 AM_CPPFLAGS =							\
-	$(LIBMATE_PANEL_APPLET_CFLAGS)				\
+	$(LIBNexaris_PANEL_APPLET_CFLAGS)				\
 	$(WNCKLET_CFLAGS)					\
 	-I$(top_builddir)					\
 	-I$(top_builddir)/applets/wncklet			\
-	-I$(top_srcdir)/libmate-panel-applet				\
-	-I$(top_builddir)/libmate-panel-applet			\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"	\
+	-I$(top_srcdir)/libnexaris-panel-applet				\
+	-I$(top_builddir)/libnexaris-panel-applet			\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"	\
 	$(DISABLE_DEPRECATED_CFLAGS)
 
 AM_CFLAGS = $(WARN_CFLAGS)
@@ -28,9 +28,9 @@ WNCKLET_SOURCES = \
 
 
 WNCKLET_LDADD =						\
-	../../libmate-panel-applet/libmate-panel-applet-4.la	\
+	../../libnexaris-panel-applet/libnexaris-panel-applet-4.la	\
 	$(WNCKLET_LIBS)					\
-	$(LIBMATE_PANEL_APPLET_LIBS)
+	$(LIBNexaris_PANEL_APPLET_LIBS)
 
 if ENABLE_X11
 WNCKLET_LDADD += \
@@ -73,9 +73,9 @@ wnck_applet_LDADD = $(WNCKLET_LDADD)
 wnck_applet_CFLAGS = $(AM_CFLAGS)
 endif
 
-appletdir       = $(datadir)/mate-panel/applets
-applet_in_files = org.mate.panel.Wncklet.mate-panel-applet.desktop.in
-applet_DATA     = $(applet_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletdir       = $(datadir)/nexaris-panel/applets
+applet_in_files = org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in
+applet_DATA     = $(applet_in_files:.nexaris-panel-applet.desktop.in=.nexaris-panel-applet)
 
 $(applet_in_files): $(applet_in_files).in Makefile
 	$(AM_V_GEN)sed \
@@ -87,12 +87,12 @@ $(applet_in_files): $(applet_in_files).in Makefile
 $(applet_DATA): $(applet_in_files)
 	$(AM_V_GEN) $(MSGFMT) --desktop --keyword= --keyword=Name --keyword=Description --template $< -d $(top_srcdir)/po -o $@
 
-service_in_files = org.mate.panel.applet.WnckletFactory.service.in
+service_in_files = org.nexaris.panel.applet.WnckletFactory.service.in
 if !WNCKLET_INPROCESS
 servicedir       = $(datadir)/dbus-1/services
 service_DATA     = $(service_in_files:.service.in=.service)
 
-org.mate.panel.applet.WnckletFactory.service: $(service_in_files)
+org.nexaris.panel.applet.WnckletFactory.service: $(service_in_files)
 	$(AM_V_GEN)sed \
 		-e "s|\@LOCATION\@|$(APPLET_LOCATION)|" \
 		$< > $@
@@ -120,15 +120,15 @@ BUILT_SOURCES = 		\
 	wncklet-resources.h
 
 wncklet_gschemas_in = \
-	org.mate.panel.applet.window-list.gschema.xml.in \
-	org.mate.panel.applet.window-list-previews.gschema.xml.in \
-	org.mate.panel.applet.workspace-switcher.gschema.xml.in
+	org.nexaris.panel.applet.window-list.gschema.xml.in \
+	org.nexaris.panel.applet.window-list-previews.gschema.xml.in \
+	org.nexaris.panel.applet.workspace-switcher.gschema.xml.in
 gsettings_SCHEMAS = $(wncklet_gschemas_in:.xml.in=.xml)
 
 @GSETTINGS_RULES@
 
 EXTRA_DIST = \
-	org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in \
+	org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in \
 	$(service_in_files) \
 	$(wncklet_gschemas_in) \
 	$(ui_FILES) \

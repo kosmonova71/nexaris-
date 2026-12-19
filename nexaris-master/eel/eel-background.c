@@ -4,7 +4,7 @@
 
    Copyright (C) 2000 Eazel, Inc.
    Copyright (C) 2012 Jasmine Hassan <jasmine.aura@gmail.com>
-   Copyright (C) 2012-2021 The MATE developers
+   Copyright (C) 2012-2021 The Nexaris developers
 
    This program is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
@@ -34,9 +34,9 @@
 #include <math.h>
 #include <stdio.h>
 
-/* GTK4: GdkScreen/GdkWindow were removed.  libmate-desktop's GTK4 stub
+/* GTK4: GdkScreen/GdkWindow were removed.  libnexaris-desktop's GTK4 stub
  * already typedefs GdkScreen -> GdkDisplay and GdkWindow -> GdkSurface
- * (see mate-bg.h), so the remaining code can keep using those names.
+ * (see nexaris-bg.h), so the remaining code can keep using those names.
  * The X11-only bits below are guarded; GDK_WINDOWING_X11 is defined by
  * gdk/gdkconfig.h when the X11 backend was compiled in. */
 #ifdef GDK_WINDOWING_X11
@@ -51,7 +51,7 @@
 #include "eel-lib-self-check-functions.h"
 /* NOTE: caja-gtk4-compat.h is intentionally NOT included here: it defines
  * its own GdkWindow/GdkPoint types which conflict with the GdkWindow ->
- * GdkSurface alias provided by libmate-desktop's mate-bg.h. */
+ * GdkSurface alias provided by libnexaris-desktop's nexaris-bg.h. */
 /* GTK4: eel-canvas.h still includes gtk/gtk-a11y.h (ATK), which is gone
  * in GTK4; it is no longer needed here anyway (the EelCanvas special-case
  * in eel_background_set_up_widget() was removed). */
@@ -70,13 +70,13 @@ struct EelBackgroundPrivate
 {
     GtkWidget *widget;
     GtkWidget *front_widget;
-    MateBG *bg;
+    NexarisBG *bg;
     char *color;
 
     /* Realized data: */
     cairo_surface_t *bg_surface;
     gboolean unset_root_surface;
-    MateBGCrossfade *fade;
+    NexarisBGCrossfade *fade;
     int bg_entire_width;
     int bg_entire_height;
     GdkRGBA default_color;
@@ -123,7 +123,7 @@ free_background_surface (EelBackground *self)
            If set as root background it will be killed next time the
            background is changed.
            GTK4 TODO: root-window surfaces only exist on X11; the
-           libmate-desktop GTK4 stub never produces one, so this is
+           libnexaris-desktop GTK4 stub never produces one, so this is
            only reachable on an X11 build. */
 #ifdef GDK_WINDOWING_X11
         if (GDK_IS_X11_DISPLAY (gdk_display_get_default ()) &&
@@ -214,23 +214,23 @@ make_color_inactive (EelBackground *self,
 gchar *
 eel_bg_get_desktop_color (EelBackground *self)
 {
-    MateBGColorType type;
+    NexarisBGColorType type;
     GdkRGBA    primary, secondary;
     char      *start_color, *color_spec;
     gboolean   use_gradient = TRUE;
     gboolean   is_horizontal = FALSE;
 
-    mate_bg_get_color (self->details->bg, &type, &primary, &secondary);
+    nexaris_bg_get_color (self->details->bg, &type, &primary, &secondary);
 
-    if (type == MATE_BG_COLOR_V_GRADIENT)
+    if (type == Nexaris_BG_COLOR_V_GRADIENT)
     {
         is_horizontal = FALSE;
     }
-    else if (type == MATE_BG_COLOR_H_GRADIENT)
+    else if (type == Nexaris_BG_COLOR_H_GRADIENT)
     {
         is_horizontal = TRUE;
     }
-    else	/* implicit (type == MATE_BG_COLOR_SOLID) */
+    else	/* implicit (type == Nexaris_BG_COLOR_SOLID) */
     {
         use_gradient = FALSE;
     }
@@ -266,13 +266,13 @@ set_image_properties (EelBackground *self)
     {
         c = self->details->default_color;
         make_color_inactive (self, &c);
-        mate_bg_set_color (self->details->bg, MATE_BG_COLOR_SOLID, &c, NULL);
+        nexaris_bg_set_color (self->details->bg, Nexaris_BG_COLOR_SOLID, &c, NULL);
     }
     else if (!eel_gradient_is_gradient (self->details->color))
     {
         eel_gdk_rgba_parse_with_white_default (&c, self->details->color);
         make_color_inactive (self, &c);
-        mate_bg_set_color (self->details->bg, MATE_BG_COLOR_SOLID, &c, NULL);
+        nexaris_bg_set_color (self->details->bg, Nexaris_BG_COLOR_SOLID, &c, NULL);
     }
     else
     {
@@ -290,9 +290,9 @@ set_image_properties (EelBackground *self)
         g_free (spec);
 
         if (eel_gradient_is_horizontal (self->details->color)) {
-            mate_bg_set_color (self->details->bg, MATE_BG_COLOR_H_GRADIENT, &c1, &c2);
+            nexaris_bg_set_color (self->details->bg, Nexaris_BG_COLOR_H_GRADIENT, &c1, &c2);
         } else {
-            mate_bg_set_color (self->details->bg, MATE_BG_COLOR_V_GRADIENT, &c1, &c2);
+            nexaris_bg_set_color (self->details->bg, Nexaris_BG_COLOR_V_GRADIENT, &c1, &c2);
         }
     }
 }
@@ -446,16 +446,8 @@ eel_background_ensure_realized (EelBackground *self)
 {
     int width, height;
     GdkWindow *window;
-    GtkStyleContext *style;
 
-    /* Set the default color */
-    style = gtk_widget_get_style_context (self->details->widget);
-    gtk_style_context_save (style);
-    gtk_style_context_set_state (style, GTK_STATE_FLAG_NORMAL);
-    if (self->details->use_base) {
-        /* GTK4: GTK_STYLE_CLASS_VIEW is gone; classes are plain strings. */
-        gtk_style_context_add_class (style, "view");
-    }
+    /* Set the default color (see the fallback below). */
 
     /* GTK4 TODO: GTK_STYLE_PROPERTY_BACKGROUND_COLOR /
      * gtk_style_context_get() are gone, and there is no public API to
@@ -465,8 +457,6 @@ eel_background_ensure_realized (EelBackground *self)
     self->details->default_color.green = 1.0;
     self->details->default_color.blue = 1.0;
     self->details->default_color.alpha = 1.0;
-
-    gtk_style_context_restore (style);
 
     /* If the window size is the same as last time, don't update */
     drawable_get_adjusted_size (self, &width, &height);
@@ -481,7 +471,7 @@ eel_background_ensure_realized (EelBackground *self)
     set_image_properties (self);
 
     window = eel_background_get_widget_surface (self->details->widget);
-    self->details->bg_surface = mate_bg_create_surface (self->details->bg,
+    self->details->bg_surface = nexaris_bg_create_surface (self->details->bg,
         						/* window is a GdkSurface (GdkWindow alias) */
         						(GdkWindow *) window, width, height,
         						self->details->is_desktop);
@@ -502,7 +492,7 @@ eel_background_draw (GtkWidget *widget,
     int width, height;
 
     if (self->details->fade != NULL &&
-        mate_bg_crossfade_is_started (self->details->fade))
+        nexaris_bg_crossfade_is_started (self->details->fade))
     {
         return;
     }
@@ -535,7 +525,7 @@ set_root_surface (EelBackground *self,
                   GdkScreen     *screen)
 {
     eel_background_ensure_realized (self);
-    /* GTK4: GdkScreen is GdkDisplay (libmate-desktop compat typedef) */
+    /* GTK4: GdkScreen is GdkDisplay (libnexaris-desktop compat typedef) */
     GdkDisplay *display = (GdkDisplay *) screen;
 
     if (self->details->use_common_surface) {
@@ -545,20 +535,20 @@ set_root_surface (EelBackground *self,
         drawable_get_adjusted_size (self, &width, &height);
 #ifdef GDK_WINDOWING_X11
         if ((GDK_IS_X11_DISPLAY (display)) && (self->details->bg_surface == NULL))
-            self->details->bg_surface = mate_bg_create_surface (self->details->bg, window,
+            self->details->bg_surface = nexaris_bg_create_surface (self->details->bg, window,
                                                                 width, height, TRUE);
 #endif
     }
 #ifdef GDK_WINDOWING_X11
     if ((GDK_IS_X11_DISPLAY (display)) && (self->details->bg_surface != NULL))
-        mate_bg_set_surface_as_root (screen, self->details->bg_surface);
+        nexaris_bg_set_surface_as_root (screen, self->details->bg_surface);
 #endif
 }
 
 static void
 init_fade (EelBackground *self)
 {
-    GSettings *mate_background_preferences;
+    GSettings *nexaris_background_preferences;
     GtkWidget *widget = self->details->widget;
     gboolean do_fade;
 
@@ -566,10 +556,10 @@ init_fade (EelBackground *self)
         return;
     }
 
-    mate_background_preferences = g_settings_new ("org.mate.background");
-    do_fade = g_settings_get_boolean (mate_background_preferences,
-                                      MATE_BG_KEY_BACKGROUND_FADE);
-    g_object_unref (mate_background_preferences);
+    nexaris_background_preferences = g_settings_new ("org.nexaris.background");
+    do_fade = g_settings_get_boolean (nexaris_background_preferences,
+                                      Nexaris_BG_KEY_BACKGROUND_FADE);
+    g_object_unref (nexaris_background_preferences);
 
     if (!do_fade) {
     	return;
@@ -586,7 +576,7 @@ init_fade (EelBackground *self)
         if (width == self->details->bg_entire_width &&
             height == self->details->bg_entire_height)
         {
-            self->details->fade = mate_bg_crossfade_new (width, height);
+            self->details->fade = nexaris_bg_crossfade_new (width, height);
             g_signal_connect_swapped (self->details->fade,
                                       "finished",
                                       G_CALLBACK (free_fade),
@@ -594,26 +584,26 @@ init_fade (EelBackground *self)
         }
     }
 
-    if (self->details->fade != NULL && !mate_bg_crossfade_is_started (self->details->fade))
+    if (self->details->fade != NULL && !nexaris_bg_crossfade_is_started (self->details->fade))
     {
         if (self->details->bg_surface == NULL)
         {
             cairo_surface_t *start_surface;
             /* GTK4: GdkScreen -> GdkDisplay */
-            start_surface = mate_bg_get_surface_from_root (
+            start_surface = nexaris_bg_get_surface_from_root (
                 (GdkScreen *) gtk_widget_get_display (widget));
-            mate_bg_crossfade_set_start_surface (self->details->fade, start_surface);
+            nexaris_bg_crossfade_set_start_surface (self->details->fade, start_surface);
             cairo_surface_destroy (start_surface);
         }
         else
         {
-            mate_bg_crossfade_set_start_surface (self->details->fade, self->details->bg_surface);
+            nexaris_bg_crossfade_set_start_surface (self->details->fade, self->details->bg_surface);
         }
     }
 }
 
 static void
-on_fade_finished (MateBGCrossfade *fade,
+on_fade_finished (NexarisBGCrossfade *fade,
                   GdkWindow       *window,
 		  gpointer         user_data)
 {
@@ -632,14 +622,14 @@ fade_to_surface (EelBackground   *self,
                  cairo_surface_t *surface)
 {
     if (self->details->fade == NULL ||
-        !mate_bg_crossfade_set_end_surface (self->details->fade, surface))
+        !nexaris_bg_crossfade_set_end_surface (self->details->fade, surface))
     {
         return FALSE;
     }
 
-    if (!mate_bg_crossfade_is_started (self->details->fade))
+    if (!nexaris_bg_crossfade_is_started (self->details->fade))
     {
-        mate_bg_crossfade_start_widget (self->details->fade, widget);
+        nexaris_bg_crossfade_start_widget (self->details->fade, widget);
 
         if (self->details->is_desktop)
         {
@@ -649,7 +639,7 @@ fade_to_surface (EelBackground   *self,
         }
     }
 
-    return mate_bg_crossfade_is_started (self->details->fade);
+    return nexaris_bg_crossfade_is_started (self->details->fade);
 }
 
 static void
@@ -720,7 +710,7 @@ widget_queue_background_change (GtkWidget *widget,
 }
 
 static void
-eel_background_changed (MateBG *bg,
+eel_background_changed (NexarisBG *bg,
                         gpointer user_data)
 {
     EelBackground *self = EEL_BACKGROUND (user_data);
@@ -730,7 +720,7 @@ eel_background_changed (MateBG *bg,
 }
 
 static void
-eel_background_transitioned (MateBG *bg, gpointer user_data)
+eel_background_transitioned (NexarisBG *bg, gpointer user_data)
 {
     EelBackground *self = EEL_BACKGROUND (user_data);
 
@@ -739,7 +729,7 @@ eel_background_transitioned (MateBG *bg, gpointer user_data)
 }
 
 /* GTK4: GdkScreen is gone; these callbacks now run on GdkDisplay
- * (the libmate-desktop GdkScreen typedef makes the signatures compatible). */
+ * (the libnexaris-desktop GdkScreen typedef makes the signatures compatible). */
 static void
 screen_size_changed (GdkScreen *screen, EelBackground *background)
 {
@@ -985,7 +975,7 @@ eel_background_init (EelBackground *self)
 {
     self->details = eel_background_get_instance_private(self);
 
-    self->details->bg = mate_bg_new ();
+    self->details->bg = nexaris_bg_new ();
     self->details->default_color.red = 1.0;
     self->details->default_color.green = 1.0;
     self->details->default_color.blue = 1.0;
@@ -1010,7 +1000,7 @@ eel_background_is_set (EelBackground *self)
     g_assert (EEL_IS_BACKGROUND (self));
 
     return self->details->color != NULL ||
-           mate_bg_get_filename (self->details->bg) != NULL;
+           nexaris_bg_get_filename (self->details->bg) != NULL;
 }
 
 /**
@@ -1088,7 +1078,7 @@ eel_background_is_dark (EelBackground *self)
     GdkMonitor *monitor = eel_background_get_monitor_at_index (display, 0);
     gdk_monitor_get_geometry (monitor, &rect);
 
-    return mate_bg_is_dark (self->details->bg, rect.width, rect.height);
+    return nexaris_bg_is_dark (self->details->bg, rect.width, rect.height);
 }
 
 gchar *
@@ -1096,7 +1086,7 @@ eel_background_get_image_uri (EelBackground *self)
 {
     g_return_val_if_fail (EEL_IS_BACKGROUND (self), NULL);
 
-    const gchar *filename = mate_bg_get_filename (self->details->bg);
+    const gchar *filename = nexaris_bg_get_filename (self->details->bg);
 
     if (filename) {
         return g_filename_to_uri (filename, NULL, NULL);
@@ -1117,7 +1107,7 @@ eel_bg_set_image_uri_helper (EelBackground *self,
         filename = g_strdup ("");    /* GSettings expects a string, not NULL */
     }
 
-    mate_bg_set_filename (self->details->bg, filename);
+    nexaris_bg_set_filename (self->details->bg, filename);
     g_free (filename);
 
     if (emit_signal)
@@ -1147,9 +1137,9 @@ eel_bg_set_image_uri_and_color (EelBackground *self,
                                 const gchar   *color)
 {
     if (self->details->is_desktop &&
-        !mate_bg_get_draw_background (self->details->bg))
+        !nexaris_bg_get_draw_background (self->details->bg))
     {
-        mate_bg_set_draw_background (self->details->bg, TRUE);
+        nexaris_bg_set_draw_background (self->details->bg, TRUE);
     }
 
     eel_bg_set_image_uri_helper (self, image_uri, FALSE);
@@ -1162,10 +1152,10 @@ eel_bg_set_image_uri_and_color (EelBackground *self,
 
 void
 eel_bg_set_placement (EelBackground   *self,
-		      MateBGPlacement  placement)
+		      NexarisBGPlacement  placement)
 {
     if (self->details->bg)
-        mate_bg_set_placement (self->details->bg,
+        nexaris_bg_set_placement (self->details->bg,
         		       placement);
 }
 
@@ -1174,7 +1164,7 @@ eel_bg_save_to_gsettings (EelBackground *self,
 			  GSettings     *settings)
 {
     if (self->details->bg)
-        mate_bg_save_to_gsettings (self->details->bg,
+        nexaris_bg_save_to_gsettings (self->details->bg,
         			   settings);
 }
 
@@ -1185,19 +1175,19 @@ eel_bg_load_from_gsettings (EelBackground *self,
     char *picture_filename;
 
     picture_filename = g_settings_get_string (settings,
-                                              MATE_BG_KEY_PICTURE_FILENAME);
+                                              Nexaris_BG_KEY_PICTURE_FILENAME);
     if ((*picture_filename != '\0') &&
         !g_file_test (picture_filename, G_FILE_TEST_EXISTS))
     {
         *picture_filename = '\0';
         g_settings_set_string (settings,
-                               MATE_BG_KEY_PICTURE_FILENAME,
+                               Nexaris_BG_KEY_PICTURE_FILENAME,
                                picture_filename);
     }
     g_free (picture_filename);
 
     if (self->details->bg)
-        mate_bg_load_from_gsettings (self->details->bg,
+        nexaris_bg_load_from_gsettings (self->details->bg,
         			     settings);
 }
 
@@ -1207,7 +1197,7 @@ eel_bg_load_from_system_gsettings (EelBackground *self,
 				   gboolean       apply)
 {
     if (self->details->bg)
-        mate_bg_load_from_system_gsettings (self->details->bg,
+        nexaris_bg_load_from_system_gsettings (self->details->bg,
         				    settings,
         				    apply);
 }
@@ -1219,7 +1209,7 @@ eel_background_set_dropped_image (EelBackground *self,
                                   const gchar   *image_uri)
 {
     /* Currently, we only support tiled images. So we set the placement. */
-    mate_bg_set_placement (self->details->bg, MATE_BG_PLACEMENT_TILED);
+    nexaris_bg_set_placement (self->details->bg, Nexaris_BG_PLACEMENT_TILED);
 
     eel_bg_set_image_uri_and_color (self, action, image_uri, NULL);
 }

@@ -57,7 +57,7 @@ caja_clipboard_set_up_text_view (GtkTextView *target)
 }
 
 /* ------------------------------------------------------------------ */
-/* Parsing of the "x-special/mate-copied-files" clipboard payload      */
+/* Parsing of the "x-special/nexaris-copied-files" clipboard payload      */
 /* ------------------------------------------------------------------ */
 
 static GList *

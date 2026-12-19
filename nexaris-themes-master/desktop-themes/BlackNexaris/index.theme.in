@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=BlackNexaris
+Comment=A clean dark theme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=BlackNexaris
+MetacityTheme=BlackNexaris
+IconTheme=nexaris
+CursorTheme=nexaris
+CursorSize=24
+NotificationTheme=coco
+

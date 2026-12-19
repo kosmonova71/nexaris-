@@ -1,7 +1,7 @@
 SUMMARY
 -------
 
-MATE CPUFreq Applet is a CPU Frequency Scaling Monitor for MATE Panel. 
+Nexaris CPUFreq Applet is a CPU Frequency Scaling Monitor for Nexaris Panel. 
 
 FEATURES
 --------
@@ -12,7 +12,7 @@ FEATURES
 PREREQUISITES
 -------------
 
- - MATE Panel libraries
+ - Nexaris Panel libraries
 
    
 FREQUENCY SELECTOR

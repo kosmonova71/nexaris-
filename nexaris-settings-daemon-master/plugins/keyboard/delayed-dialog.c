@@ -1,6 +1,6 @@
 /*
  * Copyright © 2006 Novell, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -25,6 +25,13 @@
 #ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
 #include <X11/Xlib.h>
+#endif
+
+/* Wayland-only build (configure --enable-x11 is off by default):
+ * compile out the X11 code paths.  They are all guarded by
+ * GDK_WINDOWING_X11 and already unreachable on Wayland displays. */
+#ifndef ENABLE_X11
+#undef GDK_WINDOWING_X11
 #endif
 
 #include "delayed-dialog.h"
@@ -54,7 +61,7 @@ msd_delayed_show_dialog (GtkWidget *dialog)
 
         if (!GDK_IS_X11_DISPLAY (display))
         {
-                gtk_widget_show (dialog);
+                gtk_widget_set_visible (dialog, TRUE);
                 return;
         }
 
@@ -66,11 +73,11 @@ msd_delayed_show_dialog (GtkWidget *dialog)
         selection_atom = XInternAtom (xdisplay, "WM_S0", True);
         if (selection_atom &&
             XGetSelectionOwner (xdisplay, selection_atom) != None) {
-                gtk_widget_show (dialog);
+                gtk_widget_set_visible (dialog, TRUE);
                 return;
         }
 #else
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
         return;
 #endif
 
@@ -88,7 +95,7 @@ show_all_pending_dialogs (void)
         GSList *l;
 
         for (l = dialogs; l; l = l->next)
-                gtk_widget_show (l->data);
+                gtk_widget_set_visible (l->data, TRUE);
         g_slist_free (dialogs);
         dialogs = NULL;
 

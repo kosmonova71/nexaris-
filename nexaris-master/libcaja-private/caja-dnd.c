@@ -5,18 +5,18 @@
 
    Copyright (C) 2000, 2001 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -82,7 +82,7 @@ static const struct
     CajaIconDndTargetType type;
 } caja_target_type_map[] =
 {
-    { CAJA_ICON_DND_MATE_ICON_LIST_TYPE, CAJA_ICON_DND_MATE_ICON_LIST },
+    { CAJA_ICON_DND_Nexaris_ICON_LIST_TYPE, CAJA_ICON_DND_Nexaris_ICON_LIST },
     { CAJA_ICON_DND_URI_LIST_TYPE,      CAJA_ICON_DND_URI_LIST },
     { CAJA_ICON_DND_NETSCAPE_URL_TYPE,  CAJA_ICON_DND_NETSCAPE_URL },
     { CAJA_ICON_DND_COLOR_TYPE,         CAJA_ICON_DND_COLOR },
@@ -418,7 +418,7 @@ caja_drag_build_selection_list (const char *data,
             result = g_list_prepend (result, item);
             if (p >= oldp + size || *p != '\n')
             {
-                g_warning ("Invalid x-special/mate-icon-list data received: "
+                g_warning ("Invalid x-special/nexaris-icon-list data received: "
                            "missing newline character.");
                 break;
             }
@@ -439,7 +439,7 @@ caja_drag_build_selection_list (const char *data,
                                           &item->icon_width, &item->icon_height) == 4;
         if (!item->got_icon_position)
         {
-            g_warning ("Invalid x-special/mate-icon-list data received: "
+            g_warning ("Invalid x-special/nexaris-icon-list data received: "
                        "invalid icon position specification.");
         }
 
@@ -448,7 +448,7 @@ caja_drag_build_selection_list (const char *data,
         p = memchr (p, '\r', size);
         if (p == NULL || (p + 1 >= oldp + size) || p[1] != '\n')
         {
-            g_warning ("Invalid x-special/mate-icon-list data received: "
+            g_warning ("Invalid x-special/nexaris-icon-list data received: "
                        "missing newline character.");
             if (p == NULL)
             {
@@ -684,7 +684,7 @@ caja_drag_default_drop_action_for_icons (GdkDrop *drop,
 
     /*
      * Check for trash URI.  We do a find_directory for any Trash directory.
-     * Passing 0 permissions as mate-vfs would override the permissions
+     * Passing 0 permissions as nexaris-vfs would override the permissions
      * passed with 700 while creating .Trash directory
      */
     if (eel_uri_is_trash (target_uri_string))
@@ -808,12 +808,12 @@ caja_drag_default_drop_action_for_uri_list (GdkDrop *drop,
     }
 }
 
-/* Encode a "x-special/mate-icon-list" selection.
+/* Encode a "x-special/nexaris-icon-list" selection.
    Along with the URIs of the dragged files, this encodes
    the location and size of each icon relative to the cursor.
 */
 static void
-add_one_mate_icon (const char *uri, int x, int y, int w, int h,
+add_one_nexaris_icon (const char *uri, int x, int y, int w, int h,
                    gpointer data)
 {
     GString *result;
@@ -829,7 +829,7 @@ add_one_mate_icon (const char *uri, int x, int y, int w, int h,
  */
 #ifdef THIS_WAS_REALLY_BROKEN
 static gboolean
-is_path_that_mate_uri_list_extract_filenames_can_parse (const char *path)
+is_path_that_nexaris_uri_list_extract_filenames_can_parse (const char *path)
 {
     if (path == NULL || path [0] == '\0')
     {
@@ -864,7 +864,7 @@ is_path_that_mate_uri_list_extract_filenames_can_parse (const char *path)
 
 /* Encode a "text/plain" selection; this is a broken URL -- just
  * "file:" with a path after it (no escaping or anything). We are
- * trying to make the old mate_uri_list_extract_filenames function
+ * trying to make the old nexaris_uri_list_extract_filenames function
  * happy, so this is coded to its idiosyncrasises.
  */
 static void
@@ -877,7 +877,7 @@ add_one_compatible_uri (const char *uri, int x, int y, int w, int h, gpointer da
     /* For URLs that do not have a file: scheme, there's no harm
      * in passing the real URL. But for URLs that do have a file:
      * scheme, we have to send a URL that will work with the old
-     * mate-libs function or nothing will be able to understand
+     * nexaris-libs function or nothing will be able to understand
      * it.
      */
     if (!eel_istr_has_prefix (uri, "file:"))
@@ -892,10 +892,10 @@ add_one_compatible_uri (const char *uri, int x, int y, int w, int h, gpointer da
         local_path = g_filename_from_uri (uri, NULL, NULL);
 
         /* Check for characters that confuse the old
-         * mate_uri_list_extract_filenames implementation, and just leave
+         * nexaris_uri_list_extract_filenames implementation, and just leave
          * out any paths with those in them.
          */
-        if (is_path_that_mate_uri_list_extract_filenames_can_parse (local_path))
+        if (is_path_that_nexaris_uri_list_extract_filenames_can_parse (local_path))
         {
             g_string_append (result, "file:");
             g_string_append (result, local_path);
@@ -933,9 +933,9 @@ caja_drag_data_get_bytes (const char *mime_type,
 
     switch (target_type)
     {
-    case CAJA_ICON_DND_MATE_ICON_LIST:
+    case CAJA_ICON_DND_Nexaris_ICON_LIST:
         result = g_string_new (NULL);
-        (* each_selected_item_iterator) (add_one_mate_icon, container_context, result);
+        (* each_selected_item_iterator) (add_one_nexaris_icon, container_context, result);
         break;
 
     case CAJA_ICON_DND_URI_LIST:
@@ -1394,7 +1394,7 @@ caja_drag_selection_includes_special_link (GList *selection_list)
  * match is picked from the drop's advertised formats. */
 static const char * const slot_proxy_mime_types[] =
 {
-    CAJA_ICON_DND_MATE_ICON_LIST_TYPE,
+    CAJA_ICON_DND_Nexaris_ICON_LIST_TYPE,
     CAJA_ICON_DND_NETSCAPE_URL_TYPE,
     CAJA_ICON_DND_URI_LIST_TYPE,
     "text/uri",
@@ -1502,7 +1502,7 @@ slot_proxy_read_finished (GObject      *source_object,
     {
         drag_info->have_valid_data = FALSE;
     }
-    else if (drag_info->info == CAJA_ICON_DND_MATE_ICON_LIST)
+    else if (drag_info->info == CAJA_ICON_DND_Nexaris_ICON_LIST)
     {
         const char *data;
         gsize length;
@@ -1560,7 +1560,7 @@ drag_info_clear (CajaDragSlotProxyInfo *drag_info)
 {
     if (drag_info->have_data)
     {
-        if (drag_info->info == CAJA_ICON_DND_MATE_ICON_LIST)
+        if (drag_info->info == CAJA_ICON_DND_Nexaris_ICON_LIST)
         {
             caja_drag_destroy_selection_list (drag_info->data.selection_list);
         }
@@ -1630,7 +1630,7 @@ slot_proxy_get_action (GtkWidget               *widget,
     if (drag_info->have_data &&
             drag_info->have_valid_data)
     {
-        if (drag_info->info == CAJA_ICON_DND_MATE_ICON_LIST)
+        if (drag_info->info == CAJA_ICON_DND_Nexaris_ICON_LIST)
         {
             caja_drag_default_drop_action_for_icons (drop, target_uri,
                     drag_info->data.selection_list,
@@ -1876,7 +1876,7 @@ slot_proxy_handle_drop (GtkWidget             *widget,
     success = FALSE;
     if (target_slot != NULL && target_view != NULL)
     {
-        if (drag_info->info == CAJA_ICON_DND_MATE_ICON_LIST)
+        if (drag_info->info == CAJA_ICON_DND_Nexaris_ICON_LIST)
         {
             GList *uri_list;
 

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=NexarisEmber
+Comment=Warm ember theme with matching menu icon and background
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=NexarisEmber
+IconTheme=NexarisEmber
+CursorTheme=nexaris
+CursorSize=24

@@ -1,0 +1,9 @@
+#include <nexaris -desktop-item.h>
+#include <nexaris -bg.h>
+#include <nexaris -desktop-thumbnail.h>
+#include <nexaris -rr-labeler.h>
+
+nexaris _desktop_item_get_type
+nexaris _bg_get_type
+nexaris _desktop_thumbnail_factory_get_type
+nexaris _rr_labeler_get_type

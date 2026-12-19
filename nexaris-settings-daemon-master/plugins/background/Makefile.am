@@ -21,22 +21,22 @@ test_background_SOURCES = 		\
 	$(NULL)
 
 test_background_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon		\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-I$(top_srcdir)/nexaris-settings-daemon		\
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	$(AM_CPPFLAGS)
 
 test_background_CFLAGS =		\
 	$(SETTINGS_PLUGIN_CFLAGS)	\
-	$(MATE_DESKTOP_CFLAGS)		\
+	$(Nexaris_DESKTOP_CFLAGS)		\
 	$(GTK_LAYER_SHELL_CFLAGS)	\
 	$(WAYLAND_CLIENT_CFLAGS)	\
 	$(AM_CFLAGS)			\
 	$(WARN_CFLAGS)
 
 test_background_LDADD =		\
-	$(top_builddir)/mate-settings-daemon/libmsd-profile.la	\
+	$(top_builddir)/nexaris-settings-daemon/libmsd-profile.la	\
 	$(SETTINGS_PLUGIN_LIBS)	\
-	$(MATE_DESKTOP_LIBS)		\
+	$(Nexaris_DESKTOP_LIBS)		\
 	$(X11_LIBS) \
 	$(GTK_LAYER_SHELL_LIBS) \
 	$(WAYLAND_CLIENT_LIBS) \
@@ -55,16 +55,16 @@ libbackground_la_SOURCES = 		\
 	$(NULL)
 
 libbackground_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon		\
+	-I$(top_srcdir)/nexaris-settings-daemon		\
 	-I$(top_srcdir)/plugins/background/libbackground   \
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	$(GTK_LAYER_SHELL_CFLAGS) \
 	$(WAYLAND_CLIENT_CFLAGS) \
 	$(AM_CPPFLAGS)
 
 libbackground_la_CFLAGS =		\
 	$(SETTINGS_PLUGIN_CFLAGS)	\
-	$(MATE_DESKTOP_CFLAGS)		\
+	$(Nexaris_DESKTOP_CFLAGS)		\
 	$(GTK_LAYER_SHELL_CFLAGS)	\
 	$(WAYLAND_CLIENT_CFLAGS)	\
 	$(AM_CFLAGS)			\
@@ -76,17 +76,17 @@ libbackground_la_LDFLAGS = 		\
 
 libbackground_la_LIBADD  = 		\
 	$(SETTINGS_PLUGIN_LIBS)		\
-	$(MATE_DESKTOP_LIBS)		\
+	$(Nexaris_DESKTOP_LIBS)		\
 	$(X11_LIBS)			\
 	$(GTK_LAYER_SHELL_LIBS)		\
 	$(WAYLAND_CLIENT_LIBS)		\
 	$(NULL)
 
 plugin_in_files = 		\
-	background.mate-settings-plugin.desktop.in	\
+	background.nexaris-settings-plugin.desktop.in	\
 	$(NULL)
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = 			\
 	$(plugin_in_files)	\

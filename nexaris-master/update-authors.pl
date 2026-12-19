@@ -62,7 +62,7 @@ sub GetCurrentAuthors {
 }
 
 sub GetNewAuthors {
-  my @authors = `git log --pretty="%an <%ae>" --since "2012-01-01" -- . "_.h" "_.c" | sort | uniq | sed 's/@/%/g' | sed '/^mate-i18n.*/d'`;
+  my @authors = `git log --pretty="%an <%ae>" --since "2012-01-01" -- . "_.h" "_.c" | sort | uniq | sed 's/@/%/g' | sed '/^nexaris-i18n.*/d'`;
   chomp @authors;
   return ReplaceAuthors(@authors);
 }

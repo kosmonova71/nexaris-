@@ -23,14 +23,14 @@ libkeyboard_la_SOURCES = 	\
 	$(NULL)
 
 libkeyboard_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon		\
+	-I$(top_srcdir)/nexaris-settings-daemon		\
 	-DDATADIR=\""$(pkgdatadir)"\"	\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	$(AM_CPPFLAGS)
 
 libkeyboard_la_CFLAGS =			\
 	$(SETTINGS_PLUGIN_CFLAGS)	\
-	$(MATE_DESKTOP_CFLAGS)		\
+	$(Nexaris_DESKTOP_CFLAGS)		\
 	$(AM_CFLAGS)			\
 	$(WARN_CFLAGS)			\
 	$(NULL)
@@ -41,17 +41,17 @@ libkeyboard_la_LDFLAGS = 	\
 
 libkeyboard_la_LIBADD  = 	\
 	$(SETTINGS_PLUGIN_LIBS)	\
-	$(MATE_DESKTOP_LIBS)	\
+	$(Nexaris_DESKTOP_LIBS)	\
 	$(X11_LIBS)		\
 	$(XINPUT_LIBS)		\
 	$(top_builddir)/plugins/common/libcommon.la \
 	$(NULL)
 
 plugin_in_files = 		\
-	keyboard.mate-settings-plugin.desktop.in	\
+	keyboard.nexaris-settings-plugin.desktop.in	\
 	$(NULL)
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = 			\
 	$(icons_DATA)		\
@@ -76,6 +76,6 @@ if ENABLE_KEYBOARD_XKB
 libkeyboard_la_SOURCES += \
 	msd-keyboard-xkb.h	\
 	msd-keyboard-xkb.c
-libkeyboard_la_CFLAGS += $(LIBMATEKBDUI_CFLAGS)
-libkeyboard_la_LIBADD += $(LIBMATEKBDUI_LIBS)
+libkeyboard_la_CFLAGS += $(LIBNEXARISKBDUI_CFLAGS)
+libkeyboard_la_LIBADD += $(LIBNEXARISKBDUI_LIBS)
 endif

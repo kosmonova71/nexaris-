@@ -1,11 +1,11 @@
 man_MANS = \
-    mate-charpick-applet.1    \
-    mate-cpufreq-selector.1   \
-    mate-drivemount-applet.1  \
-    mate-geyes-applet.1       \
-    mate-invest-applet.1      \
-    mateweather.1             \
-    mate-multiload-applet.1
+    nexaris--charpick-applet.1    \
+    nexaris--cpufreq-selector.1   \
+    nexaris--drivemount-applet.1  \
+    nexaris--geyes-applet.1       \
+    nexaris--invest-applet.1      \
+    nexaris-weather.1             \
+    nexaris--multiload-applet.1
 
 EXTRA_DIST = $(man_MANS)
 

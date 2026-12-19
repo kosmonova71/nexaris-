@@ -34,7 +34,7 @@
 
 #include <gtk/gtk.h>
 
-#include <libmate-desktop/mate-desktop-item.h>
+#include <libnexaris-desktop/nexaris-desktop-item.h>
 #include <gio/gio.h>
 
 #include <errno.h>
@@ -44,11 +44,11 @@
 #include <stdlib.h> /* for atoi */
 #include <sys/stat.h>
 
-#define COT_SCHEMA "org.mate.caja-open-terminal"
+#define COT_SCHEMA "org.nexaris.caja-open-terminal"
 #define COT_DESKTOP_KEY "desktop-opens-home-dir"
-#define CAJA_SCHEMA "org.mate.caja.preferences"
+#define CAJA_SCHEMA "org.nexaris.caja.preferences"
 #define CAJA_DESKTOP_KEY "desktop-is-home-dir"
-#define TERM_SCHEMA "org.mate.applications-terminal"
+#define TERM_SCHEMA "org.nexaris.applications-terminal"
 #define TERM_EXEC_KEY "exec"
 
 static void caja_open_terminal_instance_init (CajaOpenTerminal      *cvs);
@@ -176,7 +176,7 @@ default_terminal_application (void)
 
 	if (result == NULL || strlen (result) == 0) {
 		g_free (result);
-		result = g_strdup ("mate-terminal");
+		result = g_strdup ("nexaris-terminal");
 	}
 
 	return result;
@@ -312,7 +312,7 @@ open_terminal_callback (CajaMenuItem *item,
 	gchar **argv, *terminal_exec;
 	gchar *working_directory;
 	gchar *dfile;
-	MateDesktopItem *ditem;
+	NexarisDesktopItem *ditem;
 
 	(void) item;
 
@@ -347,8 +347,8 @@ open_terminal_callback (CajaMenuItem *item,
 			g_assert_not_reached ();
 	}
 
-	if (g_str_has_prefix (terminal_exec, "mate-terminal")) {
-		dfile = lookup_in_data_dirs ("applications/mate-terminal.desktop");
+	if (g_str_has_prefix (terminal_exec, "nexaris-terminal")) {
+		dfile = lookup_in_data_dirs ("applications/nexaris-terminal.desktop");
 	} else {
 		dfile = NULL;
 	}
@@ -384,11 +384,11 @@ open_terminal_callback (CajaMenuItem *item,
 			}
 		}
 
-		ditem = mate_desktop_item_new_from_file (dfile, 0, NULL);
+		ditem = nexaris_desktop_item_new_from_file (dfile, 0, NULL);
 
-		mate_desktop_item_set_string (ditem, "Exec", terminal_exec);
-		mate_desktop_item_launch (ditem, NULL, MATE_DESKTOP_ITEM_LAUNCH_USE_CURRENT_DIR, NULL);
-		mate_desktop_item_unref (ditem);
+		nexaris_desktop_item_set_string (ditem, "Exec", terminal_exec);
+		nexaris_desktop_item_launch (ditem, NULL, Nexaris_DESKTOP_ITEM_LAUNCH_USE_CURRENT_DIR, NULL);
+		nexaris_desktop_item_unref (ditem);
 		g_free (dfile);
 
 		if (orig_cwd != -1) {

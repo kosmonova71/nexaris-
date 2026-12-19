@@ -1,6 +1,6 @@
 SUBDIRS = icons
 
-bin_SCRIPTS = mate-wm
+bin_SCRIPTS = nexaris-wm
 
 uidir = $(pkgdatadir)
 ui_DATA = \
@@ -11,15 +11,15 @@ hwcompatdir = $(pkgdatadir)
 hwcompat_DATA = hardware-compatibility
 
 xsessiondir = $(datadir)/xsessions
-xsession_in_files = mate.desktop.in
+xsession_in_files = nexaris.desktop.in
 xsession_DATA = $(xsession_in_files:.desktop.in=.desktop)
 
 desktopdir = $(datadir)/applications
-desktop_in_files = mate-session-properties.desktop.in mate-wm.desktop.in
-desktop_DATA = mate-session-properties.desktop
+desktop_in_files = nexaris-session-properties.desktop.in nexaris-wm.desktop.in
+desktop_DATA = nexaris-session-properties.desktop
 
-if USE_MATE_WM
-desktop_DATA += mate-wm.desktop
+if USE_Nexaris_WM
+desktop_DATA += nexaris-wm.desktop
 endif
 
 %.desktop: %.desktop.in Makefile
@@ -29,12 +29,12 @@ else
 	$(AM_V_GEN) sed '/^# Translators/d' < $< > $@
 endif
 
-gsettingsschema_in_files = org.mate.session.gschema.xml.in
+gsettingsschema_in_files = org.nexaris.session.gschema.xml.in
 gsettings_SCHEMAS = $(gsettingsschema_in_files:.xml.in=.xml)
 @GSETTINGS_RULES@
 
 EXTRA_DIST =					\
-	mate-wm					\
+	nexaris-wm					\
 	$(xsession_in_files)			\
 	$(gsettingsschema_in_files)		\
 	$(hwcompat_DATA)			\

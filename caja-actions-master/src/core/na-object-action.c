@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -454,7 +454,7 @@ icontext_is_candidate( NAIContext *object, guint target, GList *selection )
  *  is obsoleted and should be moved to a new profile
  *
  * actions read from .desktop already have iversion=3 (cf. desktop_read_start)
- * so v1 actions may only come from xml or mateconf
+ * so v1 actions may only come from xml or nexarismconf
  *
  * returns the newly defined profile
  */

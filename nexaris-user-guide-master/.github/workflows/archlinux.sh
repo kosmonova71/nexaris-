@@ -16,14 +16,14 @@ requires=(
 	clang  # Build with clang on Archlinux
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-user-guide
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris-user-guide
 requires+=(
 	autoconf-archive
 	gcc
 	git
 	itstool
 	make
-	mate-common
+	nexaris-common
 	which
 	yelp
 	yelp-tools

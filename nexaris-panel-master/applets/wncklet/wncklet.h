@@ -26,12 +26,12 @@
 
 #include <glib.h>
 #include <gtk/gtk.h>
-#include <mate-panel-applet.h>
+#include <nexaris-panel-applet.h>
 
 #define WNCK_I_KNOW_THIS_IS_UNSTABLE
 #include <libwnck/libwnck.h>
 
-#define WNCKLET_RESOURCE_PATH "/org/mate/panel/applet/wncklet/"
+#define WNCKLET_RESOURCE_PATH "/org/nexaris/panel/applet/wncklet/"
 
 #ifdef __cplusplus
 extern "C" {

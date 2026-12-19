@@ -1,11 +1,11 @@
 dnl -*- mode: m4 -*-
 
 AC_PREREQ(2.60)
-AC_INIT([mate-screensaver],
+AC_INIT([nexaris-screensaver],
         [1.28.1],
-        [https://mate-desktop.org/])
+        [https://nexaris-desktop.org/])
 
-AC_CONFIG_SRCDIR(src/mate-screensaver.c)
+AC_CONFIG_SRCDIR(src/nexaris-screensaver.c)
 AC_CONFIG_MACRO_DIR([m4])
 
 AM_INIT_AUTOMAKE([1.9 no-dist-gzip dist-xz check-news])
@@ -14,8 +14,8 @@ m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
 AC_CONFIG_HEADERS(config.h)
 
 AM_MAINTAINER_MODE
-MATE_DEBUG_CHECK([no])
-MATE_COMPILE_WARNINGS
+Nexaris_DEBUG_CHECK([no])
+nexaris_COMPILE_WARNINGS
 
 AC_PROG_CC
 AM_PROG_CC_C_O
@@ -33,7 +33,7 @@ ACLOCAL="$ACLOCAL $ACLOCAL_FLAGS"
 AM_GNU_GETTEXT_VERSION([0.19.8])
 AM_GNU_GETTEXT([external])
 
-GETTEXT_PACKAGE=mate-screensaver
+GETTEXT_PACKAGE=nexaris-screensaver
 AC_SUBST(GETTEXT_PACKAGE)
 AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE, "$GETTEXT_PACKAGE", [Name of default gettext domain])
 
@@ -69,9 +69,9 @@ fi
 GLIB_REQUIRED_VERSION=2.58.0
 GTK_REQUIRED_VERSION=4.0.0
 X11_REQUIRED_VERSION=1.0
-LIBMATE_MENU_REQUIRED_VERSION=1.21.0
-MATE_DESKTOP_REQUIRED_VERSION=1.17.0
-LIBMATEKBDUI_REQUIRED_VERSION=1.17.0
+LIBNexaris_MENU_REQUIRED_VERSION=1.21.0
+Nexaris_DESKTOP_REQUIRED_VERSION=1.17.0
+LIBNEXARISKBDUI_REQUIRED_VERSION=1.17.0
 
 AC_CHECK_HEADERS(unistd.h)
 AC_CHECK_HEADERS(crypt.h sys/select.h)
@@ -81,38 +81,38 @@ AC_CHECK_FUNCS(getresuid)
 AC_TYPE_UID_T
 
 AC_CHECK_FUNCS([setresuid setenv unsetenv clearenv])
-PKG_CHECK_MODULES(MATE_SCREENSAVER,
+PKG_CHECK_MODULES(Nexaris_SCREENSAVER,
         x11 >= $X11_REQUIRED_VERSION
         xscrnsaver
         gtk+-3.0 >= $GTK_REQUIRED_VERSION
         dbus-glib-1 >= $DBUS_REQUIRED_VERSION
         gio-2.0 >= $GLIB_REQUIRED_VERSION
-        mate-desktop-2.0 >= $MATE_DESKTOP_REQUIRED_VERSION
-        libmate-menu >= $LIBMATE_MENU_REQUIRED_VERSION)
-AC_SUBST(MATE_SCREENSAVER_CFLAGS)
-AC_SUBST(MATE_SCREENSAVER_LIBS)
+        nexaris-desktop-2.0 >= $Nexaris_DESKTOP_REQUIRED_VERSION
+        libnexaris-menu >= $LIBNexaris_MENU_REQUIRED_VERSION)
+AC_SUBST(Nexaris_SCREENSAVER_CFLAGS)
+AC_SUBST(Nexaris_SCREENSAVER_LIBS)
 
-PKG_CHECK_MODULES(MATE_SCREENSAVER_DIALOG,
+PKG_CHECK_MODULES(Nexaris_SCREENSAVER_DIALOG,
         gio-2.0 >= $GLIB_REQUIRED_VERSION
         gthread-2.0
         gtk+-3.0 >= $GTK_REQUIRED_VERSION
-        mate-desktop-2.0 >= $MATE_DESKTOP_REQUIRED_VERSION)
-AC_SUBST(MATE_SCREENSAVER_DIALOG_CFLAGS)
-AC_SUBST(MATE_SCREENSAVER_DIALOG_LIBS)
+        nexaris-desktop-2.0 >= $Nexaris_DESKTOP_REQUIRED_VERSION)
+AC_SUBST(Nexaris_SCREENSAVER_DIALOG_CFLAGS)
+AC_SUBST(Nexaris_SCREENSAVER_DIALOG_LIBS)
 
-PKG_CHECK_MODULES(MATE_SCREENSAVER_CAPPLET,
+PKG_CHECK_MODULES(Nexaris_SCREENSAVER_CAPPLET,
         gio-2.0 >= $GLIB_REQUIRED_VERSION
         gtk+-3.0 >= $GTK_REQUIRED_VERSION
-        mate-desktop-2.0 >= $MATE_DESKTOP_REQUIRED_VERSION
-        libmate-menu >= $LIBMATE_MENU_REQUIRED_VERSION)
-AC_SUBST(MATE_SCREENSAVER_CAPPLET_CFLAGS)
-AC_SUBST(MATE_SCREENSAVER_CAPPLET_LIBS)
+        nexaris-desktop-2.0 >= $Nexaris_DESKTOP_REQUIRED_VERSION
+        libnexaris-menu >= $LIBNexaris_MENU_REQUIRED_VERSION)
+AC_SUBST(Nexaris_SCREENSAVER_CAPPLET_CFLAGS)
+AC_SUBST(Nexaris_SCREENSAVER_CAPPLET_LIBS)
 
-PKG_CHECK_MODULES(MATE_SCREENSAVER_COMMAND,
+PKG_CHECK_MODULES(Nexaris_SCREENSAVER_COMMAND,
         gobject-2.0 >= $GLIB_REQUIRED_VERSION
         dbus-glib-1 >= $DBUS_REQUIRED_VERSION)
-AC_SUBST(MATE_SCREENSAVER_COMMAND_CFLAGS)
-AC_SUBST(MATE_SCREENSAVER_COMMAND_LIBS)
+AC_SUBST(Nexaris_SCREENSAVER_COMMAND_CFLAGS)
+AC_SUBST(Nexaris_SCREENSAVER_COMMAND_LIBS)
 
 AC_PATH_XTRA
 
@@ -140,7 +140,7 @@ fi
 # Solaris requires libresolv for daemon()
 case "$host" in
 	*-*-solaris*)
-		AC_CHECK_LIB(resolv, daemon, [MATE_SCREENSAVER_LIBS="$MATE_SCREENSAVER_LIBS -lresolv"])
+		AC_CHECK_LIB(resolv, daemon, [Nexaris_SCREENSAVER_LIBS="$Nexaris_SCREENSAVER_LIBS -lresolv"])
 	;;
 esac
 
@@ -148,9 +148,9 @@ esac
 
 SAVER_MODULES="gthread-2.0 gtk+-3.0 >= $GTK_REQUIRED_VERSION gobject-2.0 >= $GLIB_REQUIRED_VERSION"
 
-PKG_CHECK_MODULES(MATE_SCREENSAVER_SAVER, $SAVER_MODULES)
-AC_SUBST(MATE_SCREENSAVER_SAVER_CFLAGS)
-AC_SUBST(MATE_SCREENSAVER_SAVER_LIBS)
+PKG_CHECK_MODULES(Nexaris_SCREENSAVER_SAVER, $SAVER_MODULES)
+AC_SUBST(Nexaris_SCREENSAVER_SAVER_CFLAGS)
+AC_SUBST(Nexaris_SCREENSAVER_SAVER_LIBS)
 
 # Find out where the session service file goes
 # The sad sed hack is recomended by section 27.10 of the automake manual.
@@ -175,11 +175,11 @@ AC_SUBST(PAM_PREFIX)
 
 # Desktop entry handling
 
-PKG_CHECK_MODULES(LIB_MATE_MENU,
+PKG_CHECK_MODULES(LIB_Nexaris_MENU,
         gtk+-3.0 >= $GTK_REQUIRED_VERSION)
 
-AC_SUBST(LIB_MATE_MENU_CFLAGS)
-AC_SUBST(LIB_MATE_MENU_LIBS)
+AC_SUBST(LIB_Nexaris_MENU_CFLAGS)
+AC_SUBST(LIB_Nexaris_MENU_LIBS)
 
 dnl ---------------------------------------------------------------------------
 dnl - Where should we put documentation ?
@@ -188,9 +188,9 @@ AC_ARG_WITH(doc-dir,
               [AS_HELP_STRING([--with-doc-dir=<dir>],
               [directory to install documentation])])
 if ! test -z "$with_doc_dir"; then
-   DOCDIR="$with_doc_dir/mate-screensaver-$VERSION"
+   DOCDIR="$with_doc_dir/nexaris-screensaver-$VERSION"
 else
-   DOCDIR="$datadir/doc/mate-screensaver-$VERSION"
+   DOCDIR="$datadir/doc/nexaris-screensaver-$VERSION"
 fi
 AC_SUBST(DOCDIR)
 
@@ -884,7 +884,7 @@ fi
 if test x$enable_authentication_scheme = xhelper -a x$have_passwd_helper = xno ; then
     builtin_helper=yes
     have_passwd_helper=yes
-    AC_DEFINE_UNQUOTED(PASSWD_HELPER_PROGRAM, [PKGLIBEXECDIR "/mate-screensaver-pam-helper"], [Full pathname of password helper application])
+    AC_DEFINE_UNQUOTED(PASSWD_HELPER_PROGRAM, [PKGLIBEXECDIR "/nexaris-screensaver-pam-helper"], [Full pathname of password helper application])
 fi
 if test x$enable_authentication_scheme = xbsdauth -a x$have_bsdauth = xno ; then
 	AC_MSG_ERROR(bsd_auth(3) support requested but not available)
@@ -994,18 +994,18 @@ AM_CONDITIONAL(WITH_ELOGIND, [test "x$use_elogind" = "xyes"])
 AC_SUBST(WITH_ELOGIND)
 
 dnl ---------------------------------------------------------------------------
-dnl libmatekbd
+dnl libnexaris-kbd
 dnl ---------------------------------------------------------------------------
 
-have_libmatekbdui=no
+have_libnexaris-kbdui=no
 AC_ARG_WITH(kbd-layout-indicator,[  --without-kbd-layout-indicator         disable keyboard layout indicator],
             [with_kbd_layout_indicator="$withval"],[with_kbd_layout_indicator=yes])
 if test x$with_kbd_layout_indicator != xno; then
-  PKG_CHECK_MODULES(LIBMATEKBDUI, libmatekbdui >= $LIBMATEKBDUI_REQUIRED_VERSION, have_libmatekbdui=yes, have_libmatekbdui=no)
+  PKG_CHECK_MODULES(LIBNEXARISKBDUI, libnexaris-kbdui >= $LIBNEXARISKBDUI_REQUIRED_VERSION, have_libnexaris-kbdui=yes, have_libnexaris-kbdui=no)
 fi
-if test "x$have_libmatekbdui" = "xyes"; then
-  AC_SUBST(LIBMATEKBDUI_CFLAGS)
-  AC_SUBST(LIBMATEKBDUI_LIBS)
+if test "x$have_libnexaris-kbdui" = "xyes"; then
+  AC_SUBST(LIBNEXARISKBDUI_CFLAGS)
+  AC_SUBST(LIBNEXARISKBDUI_LIBS)
   AC_DEFINE(WITH_KBD_LAYOUT_INDICATOR, 1, [Define if keyboard layout indicator should be built])
 fi
 
@@ -1110,23 +1110,23 @@ SLIDESHOW_COSMOS_DIR="${EXPANDED_DATADIR}/backgrounds/cosmos"
 
 AC_SUBST(SLIDESHOW_COSMOS_DIR)
 
-FLOATERS_FOOT_LOGO_IMAGE="${EXPANDED_DATADIR}/pixmaps/mate-logo-white.svg"
+FLOATERS_FOOT_LOGO_IMAGE="${EXPANDED_DATADIR}/pixmaps/nexaris-logo-white.svg"
 AC_SUBST(FLOATERS_FOOT_LOGO_IMAGE)
 FLOATERS_FOOT_GNOME_LOGO_IMAGE="${EXPANDED_DATADIR}/pixmaps/gnome-logo-white.svg"
 AC_SUBST(FLOATERS_FOOT_GNOME_LOGO_IMAGE)
 
 # Menu stuff
 
-MATE_SCREENSAVER_THEMES_DIR="${EXPANDED_DATADIR}/applications/screensavers"
-AC_SUBST(MATE_SCREENSAVER_THEMES_DIR)
+Nexaris_SCREENSAVER_THEMES_DIR="${EXPANDED_DATADIR}/applications/screensavers"
+AC_SUBST(Nexaris_SCREENSAVER_THEMES_DIR)
 
 # Special directories
 # Used for .pc.in file
 
-privlibexecdir='${libexecdir}'/mate-screensaver
+privlibexecdir='${libexecdir}'/nexaris-screensaver
 AC_SUBST(privlibexecdir)
 
-privdatadir='${datadir}'/mate-screensaver
+privdatadir='${datadir}'/nexaris-screensaver
 AC_SUBST(privdatadir)
 
 themesdir='${datadir}'/applications/screensavers
@@ -1139,16 +1139,16 @@ AC_CONFIG_FILES([
 Makefile
 po/Makefile.in
 src/Makefile
-src/mate-screensaver.desktop.in
+src/nexaris-screensaver.desktop.in
 data/Makefile
-data/mate-screensavers.menu
-data/mate-screensaver.pc
-data/org.mate.ScreenSaver.service
+data/nexaris-screensavers.menu
+data/nexaris-screensaver.pc
+data/org.nexaris.ScreenSaver.service
 data/images/Makefile
 data/images/cosmos/Makefile
 savers/Makefile
 doc/Makefile
-doc/mate-screensaver.xml
+doc/nexaris-screensaver.xml
 helper/Makefile
 ])
 AC_OUTPUT
@@ -1171,7 +1171,7 @@ Configure summary:
     compiler .....................: ${CC}
     cflags .......................: ${CFLAGS}
     Warning flags ................: ${WARN_CFLAGS}
-    Base libs ....................: ${MATE_SCREENSAVER_LIBS}
+    Base libs ....................: ${Nexaris_SCREENSAVER_LIBS}
     Extension libs ...............: ${SAVER_LIBS}
     Maintainer mode ..............: ${USE_MAINTAINER_MODE}
     Docs enabled .................: ${enable_docbook_docs}

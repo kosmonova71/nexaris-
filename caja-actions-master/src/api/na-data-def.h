@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -82,7 +82,7 @@ G_BEGIN_DECLS
  * @mandatory:        whether this data must be not null and not empty
  *                    when we are testing for validity of an object.
  * @localizable:      whether this is a localizable data when serializing or exporting.
- * @mateconf_entry:      same entry is also used for MateConf-based XML docs.
+ * @nexarismconf_entry:      same entry is also used for NexarisConf-based XML docs.
  * @desktop_entry:    entry in .desktop files.
  * @option_short:     the short version of a command-line parameter in caja-actions-new,
  *                    or 0.
@@ -112,7 +112,7 @@ typedef struct {
 	gboolean   comparable;
 	gboolean   mandatory;
 	gboolean   localizable;
-	gchar     *mateconf_entry;
+	gchar     *nexarismconf_entry;
 	gchar     *desktop_entry;
 	gchar      option_short;
 	gchar     *option_long;

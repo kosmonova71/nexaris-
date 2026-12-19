@@ -36,7 +36,7 @@ ui_datadir = $(pkgdatadir)/ui
 AM_CPPFLAGS += \
 	-I $(top_srcdir)					\
 	-I $(top_srcdir)/src					\
-	-DMATELOCALEDIR=\""$(datadir)/locale"\"			\
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\"			\
 	-DPKGLIBDIR=\""$(pkglibdir)"\"				\
 	-DPKGLIBEXECDIR=\""$(pkglibexecdir)"\"			\
 	-DSYSCONFDIR=\"$(sysconfdir)\"				\

@@ -1,6 +1,7 @@
-### mate-notification-daemon 1.29.0
+### nexaris-notification-daemon 1.29.0
 
   * update translations
+  * capplet: load the bundled GTK4 UI resource and initialize GTK before creating widgets
   * daemon: Fix use-after-free crash in idle reposition timeout
   * daemon: Fix crash when monitor is disconnected
   * history: Add enable/disable toggle
@@ -21,23 +22,23 @@
   * Add also theme name
   * Add notification-box CSS class
 
-### mate-notification-daemon 1.28.3
+### nexaris-notification-daemon 1.28.3
 
   * ci:fix faraday version issue blocking Travis deployment
 
-### mate-notification-daemon 1.28.2
+### nexaris-notification-daemon 1.28.2
 
   * ci: fix known "edge" deployment issue
   * Update daemon.c remove exit / replace with gtk_main_quit
   * Try to fix start of travis build process
 
-### mate-notification-daemon 1.28.1
+### nexaris-notification-daemon 1.28.1
 
   * Try and fix Travis deploy
   * daemon: Properly update the set of monitors when it changes
   * ci: use ubuntu jammy as docker
 
-### mate-notification-daemon 1.28.0
+### nexaris-notification-daemon 1.28.0
 
   * Translations update
   * Fix positioning on Wayland when output is not at position 0, 0
@@ -45,19 +46,19 @@
   * applet: Do not override the process' text domain
   * applet: Actually use translations
 
-### mate-notification-daemon 1.27.1
+### nexaris-notification-daemon 1.27.1
 
   * Translations update
   * wayland: do not attempt to connect to x11 screensaver
   * Wayland: Allow building do not disturb applet in process
   * Auto-start m-n-d with session
   * Only exit on idle when explicitly requested
-  * Fix potential crash if org.mate.ScreenSaver doesn't respond
+  * Fix potential crash if org.nexaris.ScreenSaver doesn't respond
   * Fix build warnings about missing field initializer
   * mnd-daemon: fix memory leak
   * daemon: fix memory leak
 
-### mate-notification-daemon 1.27.0
+### nexaris-notification-daemon 1.27.0
 
   * Translations update
   * configure.ac: The macro 'AC_HELP_STRING' is obsolete
@@ -70,30 +71,30 @@
   * theme: remove whitespaces before #define, #ifdef, and #endif
   * Add AssumedAppArmorLabel to dbus service file
 
-### mate-notification-daemon 1.26.0
+### nexaris-notification-daemon 1.26.0
 
   * Translations update
   * Update copyright to 2021
 
-### mate-notification-daemon 1.25.1
+### nexaris-notification-daemon 1.25.1
 
   * Translations update
   * daemon: g_memdup is dreprecated from glib 2.68
   * engines.c: fix memory leak
-  * mate-notification-properties.c: fix memory leaks
+  * nexaris-notification-properties.c: fix memory leaks
   * Remove shadow warnings [-Wshadow]
-  * travis: build with mate-common-1.24.2 from repos
+  * travis: build with nexaris-common-1.24.2 from repos
   * build: allow users to disable gettext support (--disable-nls)
   * Use notify_stack_destroy() instead of g_clear_object() for stacks (which are not GObjects)]
   * update resource for transifex
   * Update copyright to 2021
   * update issue template
   * applet: Resize icon size with panel
-  * mate-notification-applet: avoid segfault after removing the applet
+  * nexaris-notification-applet: avoid segfault after removing the applet
   * Group common constants in a single file
   * Add Do Not Disturb Applet
   * build: Fix make distcheck
-  * Remove USE_MATE2_MACROS from autogen.sh (legacy)
+  * Remove USE_Nexaris2_MACROS from autogen.sh (legacy)
   * Formatting
   * Use C-style comments
   * Remove NOTIFICATION_DAEMON_* from src/themes/standard/Makefile.am
@@ -108,7 +109,7 @@
   * Support --enable-x11 and --enable-wayland
   * Include directory in warning message when failed to open themes
 
-### mate-notification-daemon 1.25.0
+### nexaris-notification-daemon 1.25.0
 
   * Translations update
   * add git.mk to generate .gitignore
@@ -117,28 +118,28 @@
   * build: silent build warnings for distcheck
   * Filter-out img elements from notification body
   * The body of a notification may also contain hyperlinks
-  * build: do not override the default value for MATE_COMPILE_WARNINGS
-  * Rewrite mate-notification-properties.ui from scratch
+  * build: do not override the default value for Nexaris_COMPILE_WARNINGS
+  * Rewrite nexaris-notification-properties.ui from scratch
   * daemon: Remove warning about GTimeVal deprecation
   * build: Remove generated files
 
-### mate-notification-daemon 1.24.0
+### nexaris-notification-daemon 1.24.0
 
   * bump version
 
-### mate-notification-daemon 1.23.1
+### nexaris-notification-daemon 1.23.1
 
   * Translations update
   * migrate from intltools to gettext
-  * Use gresource for mate-notification-properties.ui
+  * Use gresource for nexaris-notification-properties.ui
   * Use WARN_CFLAGS which are only set with --enable-compiler-warnings
   * Fix decoding the hints dictionary.
-  * mate-notification-properties: initialize do-not-disturb checkbox
-  * mate-notification-properties: Add do-not-disturb checkbox
+  * nexaris-notification-properties: initialize do-not-disturb checkbox
+  * nexaris-notification-properties: Add do-not-disturb checkbox
   * daemon.c: check for do-not-disturb and skip notification
   * add do-not-disturb setting
 
-### mate-notification-daemon 1.23.0
+### nexaris-notification-daemon 1.23.0
 
   * Translations update
   * Remove trailing whitespaces
@@ -146,14 +147,14 @@
   * [ci] Add cppcheck html report
   * [ci] Enable Clang Static Analyzer
 
-### mate-notification-daemon 1.22.0
+### nexaris-notification-daemon 1.22.0
 
   * Translations update
   * initial travis-CI support
   * disable deprecation warnings for distcheck
   * Avoid compile warning for g_type_class_add_private
 
-### mate-notification-daemon 1.21.0
+### nexaris-notification-daemon 1.21.0
 
   * Translations update
   * Drop dbus-glib dependence
@@ -164,17 +165,17 @@
   * Fix some gdk deprecations
   * src/daemon/daemon.c: Replace deprecated gvfs-open call by "gio open" from libglib2.0-bin.
 
-### mate-notification-daemon 1.20.0
+### nexaris-notification-daemon 1.20.0
 
   * Translations update
   * require GTK+ 3.22 and GLib 2.50
 
-### mate-notification-daemon 1.19.1
+### nexaris-notification-daemon 1.19.1
 
   * Translations update
   * WidthOfScreen and HeightOfScreen implementation
 
-### mate-notification-daemon 1.19.0
+### nexaris-notification-daemon 1.19.0
 
   * Translations update
   * gtk 3.22: avoid deprecated gdk_screen_get_monitor... functions:
@@ -184,7 +185,7 @@
   * unescape URI-encode paths for icon files
   * Restore Polish translation credits from GNOME
 
-### mate-notification-daemon 1.18.0
+### nexaris-notification-daemon 1.18.0
 
   * NEWS: use consistent, project wide, markdown-like formatting
     to make generating release announcements easier
@@ -193,12 +194,12 @@
   * Themes: fix some pie countdown issues
   * Translations update
 
-### mate-notification-daemon 1.16.1
+### nexaris-notification-daemon 1.16.1
 
   * Fix markup parsing
   * Translations update
 
-### mate-notification-daemon 1.16.0
+### nexaris-notification-daemon 1.16.0
 
   * Build: use 'm4' dir instead of 'macros' for m4 macros, like
     in other projects
@@ -209,16 +210,16 @@
   * Fix various GTK+ deprecations
   * Translations update
 
-### mate-notification-daemon 1.14.1
+### nexaris-notification-daemon 1.14.1
 
   * Translations update
   * themes: make text translatable
   * Save some RAM in NotifyTimeout
   * Coco, Nodoka: set notification window type
 
-### mate-notification-daemon 1.14.0
+### nexaris-notification-daemon 1.14.0
 
-  * Drop MateConf migration script
+  * Drop NexarisConf migration script
   * GTK+3: explicitly wrap notification text at 50 characters
   * GTK+3: stop reversing fg/bg colors in slider theme (use colors
     from current GTK+ theme as is)
@@ -227,36 +228,36 @@
   * Translations update
   * Add Changelog generation
 
-### mate-notification-daemon 1.12.1
+### nexaris-notification-daemon 1.12.1
 
   * Fix crash due to regression
   * GTK+3 fixes
   * Translations update
 
-### mate-notification-daemon 1.12.0
+### nexaris-notification-daemon 1.12.0
 
   * Retrieve strings directly from gschema (requires intltool 0.50.1)
   * Fix height and visibility of themes in gtk3
   * Multiple theme fixes
   * Some more fixes and cleanups
 
-### mate-notification-daemon 1.10.2
+### nexaris-notification-daemon 1.10.2
 
   * Standard theme: fix crash when clicking on close button
   * Properties: remove useless help button
   * Fix build with GLib 2.36
   * Some more bugfixes
 
-### mate-notification-daemon 1.10.1
+### nexaris-notification-daemon 1.10.1
 
   * Don't crash on notifications from Rhythmbox
   * Some more bugfixes
   * Translations update
 
-### mate-notification-daemon 1.10.0
+### nexaris-notification-daemon 1.10.0
 
   * Bugfixes
 
-### mate-notification-daemon 1.8.0
+### nexaris-notification-daemon 1.8.0
 
   * Switch to libwnck

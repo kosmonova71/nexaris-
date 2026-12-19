@@ -12,12 +12,12 @@ data/caja-file-management-properties.ui
 data/caja-folder-handler.desktop.in.in
 data/caja-home.desktop.in.in
 data/caja.xml.in
-data/mate-network-scheme.desktop.in.in
+data/nexaris-network-scheme.desktop.in.in
 eel/eel-canvas.c
 eel/eel-editable-label.c
 eel/eel-glib-extensions.c
 eel/eel-gtk-extensions.c
-eel/eel-mate-extensions.c
+eel/eel-nexaris-extensions.c
 eel/eel-stock-dialogs.c
 eel/eel-vfs-extensions.c
 libcaja-extension/caja-column.c
@@ -52,9 +52,9 @@ libcaja-private/caja-search-directory-file.c
 libcaja-private/caja-tree-view-drag-dest.c
 libcaja-private/caja-undostack-manager.c
 libcaja-private/caja-vfs-file.c
-libcaja-private/org.mate.caja.gschema.xml
-libcaja-private/org.mate.media-handling.gschema.xml
-mate-submodules/libegg/eggdesktopfile.c
+libcaja-private/org.nexaris.caja.gschema.xml
+libcaja-private/org.nexaris.media-handling.gschema.xml
+nexaris-submodules/libegg/eggdesktopfile.c
 src/caja-application.c
 src/caja-autorun-software.c
 src/caja-bookmarks-sidebar.c

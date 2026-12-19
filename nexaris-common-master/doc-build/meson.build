@@ -15,8 +15,8 @@ doc_data.set('prefix', prefix)
 doc_data.set('datarootdir', datadir )
 doc_data.set('datadir', datadir)
 configure_file(
-  input : 'mate-doc-common.in',
-  output : 'mate-doc-common',
+  input : 'nexaris-doc-common.in',
+  output : 'nexaris-doc-common',
   configuration : doc_data,
   install : true,
   install_mode: ['rwxr-xr-x', 'root', 'root'],

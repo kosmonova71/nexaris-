@@ -1,0 +1,9 @@
+<schemalist gettext-domain="Nexaris-desktop">
+  <schema id="org.nexaris.accessibility-startup" path="/org/nexaris/desktop/accessibility/startup/">
+    <key name="exec-ats" type="as">
+      <default>[]</default>
+      <summary>Startup Assistive Technology Applications</summary>
+      <description>List of assistive technology applications to start when logging into the Nexaris desktop.</description>
+    </key>
+  </schema>
+</schemalist>

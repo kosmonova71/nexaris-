@@ -13,8 +13,8 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2026-07-11 10:18+0000\n"
 "Last-Translator: Jim Spentzos <jimspentzos2000@gmail.com>\n"
-"Language-Team: Greek <https://translate.fedoraproject.org/projects/mate-"
-"desktop/applications/mate-applets-accessx-status/el/>\n"
+"Language-Team: Greek <https://translate.fedoraproject.org/projects/nexaris-"
+"desktop/applications/nexaris-applets-accessx-status/el/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -26,10 +26,10 @@ msgstr ""
 msgctxt "_"
 msgid "translator-credits"
 msgstr ""
-"Ελληνική μεταφραστική ομάδα MATE\n"
+"Ελληνική μεταφραστική ομάδα Nexaris\n"
 " Αλέξανδρος Μουχτσής <alexandros@gnugr.org>\n"
 "\n"
-"Για περισσότερες πληροφορίες, επισκεφθείτε την σελίδα http://www.mate.gr/"
+"Για περισσότερες πληροφορίες, επισκεφθείτε την σελίδα http://www.nexaris.gr/"
 
 #. (itstool) path: articleinfo/title
 #: C/index.docbook:20
@@ -47,8 +47,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:24
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>Έργο Τεκμηρίωσης MATE</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Έργο Τεκμηρίωσης Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:28
@@ -63,8 +63,8 @@ msgstr "<year>2003</year> <holder>Sun Microsystems</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:46 C/index.docbook:98
-msgid "MATE Documentation Project"
-msgstr "Έργο Τεκμηρίωσης MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Έργο Τεκμηρίωσης Nexaris"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -75,8 +75,8 @@ msgstr "Έργο τεκμηρίωσης GNOME"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:55
-msgid "<firstname>MATE Documentation Project</firstname> <surname/>"
-msgstr "<firstname>Έργο Τεκμηρίωσης MATE</firstname> <surname/>"
+msgid "<firstname>Nexaris Documentation Project</firstname> <surname/>"
+msgstr "<firstname>Έργο Τεκμηρίωσης Nexaris</firstname> <surname/>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:59
@@ -104,8 +104,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:96
-msgid "MATE Documentation Team"
-msgstr "Ομάδα τεκμηρίωσης MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Ομάδα τεκμηρίωσης Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:92
@@ -176,12 +176,12 @@ msgstr "Ανάδραση"
 msgid ""
 "To report a bug or make a suggestion regarding the Keyboard Accessibility "
 "Monitor applet or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 "Για να αναφέρετε ένα σφάλμα ή να κάνετε μια πρόταση σχετικά με την "
 "μικροεφαρμογή Οθόνη προσβασιμότητας πληκτρολογίου ή αυτό το εγχειρίδιο, "
-"ακολουθήστε τις οδηγίες στη σελίδα ανάδρασης MATE."
+"ακολουθήστε τις οδηγίες στη σελίδα ανάδρασης Nexaris."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:139
@@ -242,10 +242,10 @@ msgstr ""
 #: C/index.docbook:163
 msgid ""
 "For more on using keyboard accessibility features, see the <ulink "
-"url=\"help:mate-access-guide\">Desktop Accessibility Guide</ulink>."
+"url=\"help:nexaris-access-guide\">Desktop Accessibility Guide</ulink>."
 msgstr ""
 "Για περισσότερες πληροφορίες σχετικά με τη χρήση των δυνατοτήτων "
-"πληκτρολογίου, δείτε το <ulink url=\"help:mate-access-guide\">Οδηγός "
+"πληκτρολογίου, δείτε το <ulink url=\"help:nexaris-access-guide\">Οδηγός "
 "προσβασιμότητας επιφάνειας εργασίας</ulink>."
 
 #. (itstool) path: sect2/title
@@ -579,12 +579,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Αυτή η τεκμηρίωση είναι μέρος της συλλογής τεκμηρίωσης του MATE όπως "
+"Αυτή η τεκμηρίωση είναι μέρος της συλλογής τεκμηρίωσης του Nexaris όπως "
 "διανέμεται υπό τους όρους του GFDL. Εάν επιθυμείτε να διανείμετε αυτή την "
 "τεκμηρίωση ξεχωριστά από την συλλογή, μπορείτε να το κάνετε εάν η τεκμηρίωση"
 " συνοδεύεται από αντίγραφο της άδειας (GFDL) όπως περιγράφεται στον τομέα 6 "
@@ -594,14 +594,14 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Πολλά από τα ονόματα που χρησιμοποιούνται από εταιρίες για να ξεχωρίσουν τα "
 "προϊόντα και τις υπηρεσίες είναι σήματα κατατεθέν. Όπου αυτά τα ονόματα "
-"εμφανίζονται στην τεκμηρίωση MATE, και τα μέλη της ομάδας τεκμηρίωσης MATE "
+"εμφανίζονται στην τεκμηρίωση Nexaris, και τα μέλη της ομάδας τεκμηρίωσης Nexaris "
 "έχουν γνώση αυτών, τότε αυτά αναγράφονται με κεφαλαίους χαρακτήρες ή με "
 "αρχικούς κεφαλαίους χαρακτήρες."
 

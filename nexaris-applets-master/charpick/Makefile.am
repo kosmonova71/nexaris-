@@ -2,16 +2,16 @@ NULL =
 
 SUBDIRS = help
 
-applet_in_files = org.mate.applets.CharpickerApplet.mate-panel-applet.desktop.in
-service_in_files = org.mate.panel.applet.CharpickerAppletFactory.service.in
-gschema_in_files = org.mate.panel.applet.charpick.gschema.xml.in
+applet_in_files = org.nexaris.applets.CharpickerApplet.nexaris-panel-applet.desktop.in
+service_in_files = org.nexaris.panel.applet.CharpickerAppletFactory.service.in
+gschema_in_files = org.nexaris.panel.applet.charpick.gschema.xml.in
 
 AM_CPPFLAGS =			\
 	-I.			\
 	-I$(srcdir)		\
-	-DCHARPICK_RESOURCE_PATH=\""/org/mate/mate-applets/charpick/"\"	\
+	-DCHARPICK_RESOURCE_PATH=\""/org/nexaris/nexaris-applets/charpick/"\"	\
 	${WARN_CFLAGS}		\
-	$(MATE_APPLETS4_CFLAGS)	\
+	$(Nexaris_APPLETS4_CFLAGS)	\
 	$(GUCHARMAP_CFLAGS)	\
 	$(NULL)
 
@@ -26,27 +26,27 @@ APPLET_SOURCES =		\
 	$(NULL)
 
 APPLET_LIBS =			\
-	$(MATE_APPLETS4_LIBS)	\
+	$(Nexaris_APPLETS4_LIBS)	\
 	$(GUCHARMAP_LIBS)	\
 	$(NULL)
 
 if ENABLE_IN_PROCESS
-APPLET_LOCATION = $(pkglibdir)/libmate-charpick-applet.so
+APPLET_LOCATION = $(pkglibdir)/libnexaris-charpick-applet.so
 
-pkglib_LTLIBRARIES = libmate-charpick-applet.la
-nodist_libmate_charpick_applet_la_SOURCES = $(BUILT_SOURCES)
-libmate_charpick_applet_la_SOURCES = $(APPLET_SOURCES)
-libmate_charpick_applet_la_CFLAGS = $(AM_CFLAGS)
-libmate_charpick_applet_la_LDFLAGS = -module -avoid-version
-libmate_charpick_applet_la_LIBADD = $(APPLET_LIBS)
+pkglib_LTLIBRARIES = libnexaris-charpick-applet.la
+nodist_libnexaris_charpick_applet_la_SOURCES = $(BUILT_SOURCES)
+libnexaris_charpick_applet_la_SOURCES = $(APPLET_SOURCES)
+libnexaris_charpick_applet_la_CFLAGS = $(AM_CFLAGS)
+libnexaris_charpick_applet_la_LDFLAGS = -module -avoid-version
+libnexaris_charpick_applet_la_LIBADD = $(APPLET_LIBS)
 else !ENABLE_IN_PROCESS
-APPLET_LOCATION = $(libexecdir)/mate-charpick-applet
+APPLET_LOCATION = $(libexecdir)/nexaris-charpick-applet
 
-libexec_PROGRAMS = mate-charpick-applet
-nodist_mate_charpick_applet_SOURCES = $(BUILT_SOURCES)
-mate_charpick_applet_SOURCES = $(APPLET_SOURCES)
-mate_charpick_applet_CFLAGS = $(AM_CFLAGS)
-mate_charpick_applet_LDADD = $(APPLET_LIBS)
+libexec_PROGRAMS = nexaris-charpick-applet
+nodist_nexaris_charpick_applet_SOURCES = $(BUILT_SOURCES)
+nexaris_charpick_applet_SOURCES = $(APPLET_SOURCES)
+nexaris_charpick_applet_CFLAGS = $(AM_CFLAGS)
+nexaris_charpick_applet_LDADD = $(APPLET_LIBS)
 
 servicedir = $(datadir)/dbus-1/services
 service_DATA = $(service_in_files:.service.in=.service)
@@ -63,8 +63,8 @@ charpick-resources.c: charpick-resources.gresource.xml $(shell $(GLIB_COMPILE_RE
 charpick-resources.h: charpick-resources.gresource.xml $(shell $(GLIB_COMPILE_RESOURCES) --sourcedir=$(srcdir) --generate-dependencies $(srcdir)/charpick-resources.gresource.xml)
 	$(AM_V_GEN)$(GLIB_COMPILE_RESOURCES) --target=$@ --sourcedir=$(srcdir) --generate --c-name charpick $<
 
-appletdir       = $(datadir)/mate-panel/applets
-applet_DATA     = $(applet_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletdir       = $(datadir)/nexaris-panel/applets
+applet_DATA     = $(applet_in_files:.nexaris-panel-applet.desktop.in=.nexaris-panel-applet)
 
 $(applet_in_files): $(applet_in_files).in Makefile
 	$(AM_V_GEN)sed \

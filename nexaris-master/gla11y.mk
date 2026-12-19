@@ -8,7 +8,7 @@ a11y_verbose_0 = @echo "  A11Y    " $@;
 a11y_verbose_1 = 
 
 
-# gla11y is the mate-common GTK3 UI-XML accessibility checker.  It is not
+# gla11y is the nexaris-common GTK3 UI-XML accessibility checker.  It is not
 # available for the GTK4 port (the GtkUIManager layer is stubbed anyway),
 # so skip the check when the tool was not found.
 all-local: $(GLA11Y_OUTPUT)

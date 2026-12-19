@@ -5,9 +5,9 @@ m4_define(mt_version, mt_major_version.mt_minor_version.mt_micro_version)
 
 m4_define(mt_api_version, 0)
 
-AC_INIT([mate-terminal],[mt_version],
-        [https://github.com/mate-desktop/mate-terminal/issues],
-        [mate-terminal], [https://mate-desktop.org])
+AC_INIT([nexaris-terminal],[mt_version],
+        [https://github.com/nexaris-desktop/nexaris-terminal/issues],
+        [nexaris-terminal], [https://nexaris-desktop.org])
 AC_CONFIG_SRCDIR([src/terminal.c])
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_MACRO_DIR([m4])
@@ -26,10 +26,10 @@ if test -z "$enable_maintainer_mode"; then
 fi
 AM_MAINTAINER_MODE([enable])
 
-MATE_COMMON_INIT
-MATE_DEBUG_CHECK([no])
-MATE_COMPILE_WARNINGS
-#MATE_MAINTAINER_MODE_DEFINES
+Nexaris_COMMON_INIT
+Nexaris_DEBUG_CHECK([no])
+nexaris_COMPILE_WARNINGS
+#Nexaris_MAINTAINER_MODE_DEFINES
 
 AC_C_BIGENDIAN
 
@@ -139,16 +139,16 @@ AM_GNU_GETTEXT_VERSION([0.19.8])
 AM_GNU_GETTEXT_REQUIRE_VERSION([0.19.8])
 AM_GNU_GETTEXT([external])
 
-GETTEXT_PACKAGE=mate-terminal
+GETTEXT_PACKAGE=nexaris-terminal
 AC_SUBST([GETTEXT_PACKAGE])
 AC_DEFINE_UNQUOTED([GETTEXT_PACKAGE],["$GETTEXT_PACKAGE"],[Gettext package])
 
 AC_CONFIG_FILES([
 Makefile
-mate-terminal.appdata.xml.in
-mate-terminal.desktop.in
+nexaris-terminal.appdata.xml.in
+nexaris-terminal.desktop.in
 src/Makefile
-src/org.mate.terminal.gschema.xml
+src/org.nexaris.terminal.gschema.xml
 src/terminal-version.h
 help/Makefile
 po/Makefile.in

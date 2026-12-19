@@ -178,7 +178,7 @@ caja_navigation_window_slot_update_query_editor (CajaWindowSlot *slot)
         }
 
         caja_window_slot_add_extra_location_widget (slot, query_editor);
-        gtk_widget_show (query_editor);
+        gtk_widget_set_visible (query_editor, TRUE);
         caja_query_editor_grab_focus (CAJA_QUERY_EDITOR (query_editor));
     }
 

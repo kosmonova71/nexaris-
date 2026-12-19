@@ -56,6 +56,7 @@ enum
 };
 
 typedef struct FMTreeModelDetails FMTreeModelDetails;
+typedef struct TreeNode TreeNode;
 
 typedef struct
 {
@@ -78,7 +79,7 @@ void               fm_tree_model_set_show_hidden_files     (FMTreeModel *model,
 void               fm_tree_model_set_show_only_directories (FMTreeModel *model,
         gboolean           show_only_directories);
 CajaFile *     fm_tree_model_iter_get_file             (FMTreeModel *model,
-        GtkTreeIter       *iter);
+        TreeNode          *node);
 void               fm_tree_model_add_root_uri              (FMTreeModel *model,
         const char        *root_uri,
         const char        *display_name,
@@ -101,5 +102,19 @@ GMount *         fm_tree_model_get_mount_for_root_node_file
  CajaFile *file);
 void             fm_tree_model_set_highlight_for_files    (FMTreeModel *model,
         GList *files);
+
+/* GTK4 support functions */
+typedef struct _FMTreeNodeItem FMTreeNodeItem;
+
+GtkTreeListModel * fm_tree_model_create_tree_list_model (FMTreeModel *model);
+TreeNode *        fm_tree_node_item_get_node             (FMTreeNodeItem *item);
+const char *      fm_tree_node_item_get_label            (FMTreeNodeItem *item);
+gboolean           fm_tree_model_file_get_row             (GtkTreeListModel *tree_list_model,
+        GtkTreeListRow **row,
+        CajaFile *file);
+GIcon *            fm_tree_model_get_icon_for_file        (FMTreeModel *model,
+        CajaFile *file);
+const char *       fm_tree_model_get_display_name         (FMTreeModel *model,
+        CajaFile *file);
 
 #endif /* FM_TREE_MODEL_H */

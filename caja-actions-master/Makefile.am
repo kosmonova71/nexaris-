@@ -5,7 +5,7 @@
 # Copyright (C) 2006-2008 Frederic Ruaudel and others (see AUTHORS)
 # Copyright (C) 2009-2012 Pierre Wieser and others (see AUTHORS)
 # Copyright (C) 2012-2020 Wolfgang Ulbrich and others (see AUTHORS)
-# Copyright (C) 2021 MATE Developers
+# Copyright (C) 2021 Nexaris Developers
 #
 # Caja-Actions is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General  Public  License  as
@@ -61,7 +61,7 @@ EXTRA_DIST = \
 	gtk-doc.make				\
 	$(NULL)
 
-# Though the Mate doc says to add these files to DISTCLEANFILES, the
+# Though the Nexaris doc says to add these files to DISTCLEANFILES, the
 # Automake manual states that distclean target should not remove any
 # distributed files (but leave a clean distribution)
 MAINTAINERCLEANFILES = \

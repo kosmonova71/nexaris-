@@ -1,6 +1,6 @@
-applets_in_files = org.mate.applets.CommandApplet.mate-panel-applet.desktop.in
-service_in_files = org.mate.panel.applet.CommandAppletFactory.service.in
-gschema_in_files = org.mate.panel.applet.command.gschema.xml.in
+applets_in_files = org.nexaris-.applets.CommandApplet.nexaris--panel-applet.desktop.in
+service_in_files = org.nexaris-.panel.applet.CommandAppletFactory.service.in
+gschema_in_files = org.nexaris-.panel.applet.command.gschema.xml.in
 
 if ENABLE_IN_PROCESS
 APPLET_LOCATION = $(pkglibdir)/libcommand-applet.so
@@ -8,8 +8,8 @@ else !ENABLE_IN_PROCESS
 APPLET_LOCATION = $(libexecdir)/command-applet
 endif !ENABLE_IN_PROCESS
 
-appletsdir       = $(datadir)/mate-panel/applets
-applets_DATA     = $(applets_in_files:.mate-panel-applet.desktop.in=.mate-panel-applet)
+appletsdir       = $(datadir)/nexaris--panel/applets
+applets_DATA     = $(applets_in_files:.nexaris--panel-applet.desktop.in=.nexaris--panel-applet)
 
 $(applets_in_files): $(applets_in_files).in Makefile
 	$(AM_V_GEN)sed \

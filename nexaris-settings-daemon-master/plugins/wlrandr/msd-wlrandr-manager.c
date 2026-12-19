@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2026 MATE Developers
+ * Copyright (C) 2026 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -29,8 +29,8 @@
 #include <gdk/wayland/gdkwayland.h>
 #include <libnotify/notify.h>
 
-#define MATE_DESKTOP_USE_UNSTABLE_API
-#include <libmate-desktop/mate-desktop-utils.h>
+#define Nexaris_DESKTOP_USE_UNSTABLE_API
+#include <libnexaris-desktop/nexaris-desktop-utils.h>
 
 #include "msd-status-icon.h"
 
@@ -39,7 +39,7 @@
 
 #include "msd-wlrandr-manager.h"
 
-#define CONF_SCHEMA                                    "org.mate.SettingsDaemon.plugins.wlrandr"
+#define CONF_SCHEMA                                    "org.nexaris.SettingsDaemon.plugins.wlrandr"
 #define CONF_KEY_SHOW_NOTIFICATION_ICON                "show-notification-icon"
 #define CONF_KEY_TURN_ON_EXTERNAL_MONITORS_AT_STARTUP  "turn-on-external-monitors-at-startup"
 #define CONF_KEY_DEFAULT_CONFIGURATION_FILE            "default-configuration-file"
@@ -53,15 +53,15 @@
 #define MSD_WLRANDR_ICON_NAME   "msd-wlrandr"
 
 /* executable of the control center's display configuration capplet */
-#define MSD_WLRANDR_DISPLAY_CAPPLET  "mate-display-properties"
+#define MSD_WLRANDR_DISPLAY_CAPPLET  "nexaris-display-properties"
 
 #define CONFIG_INTENDED_BASENAME "monitors-wayland.xml"
 #define CONFIG_BACKUP_BASENAME   "monitors-wayland.xml.backup"
 
 #define WLR_OUTPUT_MANAGER_VERSION 4
 
-#define MSD_DBUS_PATH  "/org/mate/SettingsDaemon"
-#define MSD_DBUS_NAME  "org.mate.SettingsDaemon"
+#define MSD_DBUS_PATH  "/org/nexaris/SettingsDaemon"
+#define MSD_DBUS_NAME  "org.nexaris.SettingsDaemon"
 
 #define MSD_WLRANDR_DBUS_NAME  MSD_DBUS_NAME ".WLRANDR"
 #define MSD_WLRANDR_DBUS_NAME_2  MSD_WLRANDR_DBUS_NAME "_2"
@@ -69,7 +69,7 @@
 
 static const gchar introspection_xml[] =
 "<node>"
-"  <interface name='org.mate.SettingsDaemon.WLRANDR'>"
+"  <interface name='org.nexaris.SettingsDaemon.WLRANDR'>"
 "    <method name='GetConfiguration'>"
 "      <arg name='configuration' type='a(ssbiiidbb(iiii)a(iiii))' direction='out'/>"
 "    </method>"
@@ -82,7 +82,7 @@ static const gchar introspection_xml[] =
 "    </signal>"
 "  </interface>"
 ""
-"  <interface name='org.mate.SettingsDaemon.WLRANDR_2'>"
+"  <interface name='org.nexaris.SettingsDaemon.WLRANDR_2'>"
 "    <method name='GetConfiguration'>"
 "      <arg name='configuration' type='a(ssbiiidbb(iiii)a(iiii))' direction='out'/>"
 "    </method>"
@@ -2426,7 +2426,7 @@ run_display_capplet (MsdWlrandrManager *manager)
 {
         GError *error = NULL;
 
-        if (!mate_gdk_spawn_command_line_on_screen ((GdkScreen *) gdk_display_get_default (),
+        if (!nexaris_gdk_spawn_command_line_on_screen ((GdkScreen *) gdk_display_get_default (),
                                                     MSD_WLRANDR_DISPLAY_CAPPLET, &error)) {
                 g_warning ("Could not spawn %s: %s", MSD_WLRANDR_DISPLAY_CAPPLET, error->message);
                 g_error_free (error);
@@ -2839,7 +2839,7 @@ msd_wlrandr_manager_start (MsdWlrandrManager *manager, GError **error)
 
         priv->settings = g_settings_new (CONF_SCHEMA);
 
-        notify_init ("mate-settings-daemon");
+        notify_init ("nexaris-settings-daemon");
 
         priv->registry = wl_display_get_registry (priv->display);
         wl_registry_add_listener (priv->registry, &registry_listener, manager);

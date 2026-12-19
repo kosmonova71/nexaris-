@@ -427,7 +427,7 @@ build_grid (GtkWidget *container,
     gtk_grid_attach (GTK_GRID (grid), label, 0, row, 1, 1);
     gtk_size_group_add_widget (label_size_group, label);
 
-    gtk_widget_show_all (grid);
+    gtk_widget_set_visible (grid, TRUE);
     return grid;
 }
 
@@ -484,7 +484,7 @@ build_grid:
 
     gtk_box_pack_start (GTK_BOX (box), grid, FALSE, TRUE, 0);
 
-    gtk_widget_show_all (GTK_WIDGET (box));
+    gtk_widget_set_visible (GTK_WIDGET (box), TRUE);
 }
 
 static void

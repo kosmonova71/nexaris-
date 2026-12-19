@@ -198,12 +198,10 @@ caja_notebook_button_press_cb (GtkGestureClick *gesture,
 static void
 caja_notebook_init (CajaNotebook *notebook)
 {
-    GtkStyleContext *context;
     GtkGesture *click_gesture;
     GtkEventController *scroll_controller;
 
-    context = gtk_widget_get_style_context (GTK_WIDGET (notebook));
-    gtk_style_context_add_class (context, "caja-notebook");
+    gtk_widget_add_css_class (GTK_WIDGET (notebook), "caja-notebook");
 
     gtk_notebook_set_scrollable (GTK_NOTEBOOK (notebook), TRUE);
     gtk_notebook_set_show_border (GTK_NOTEBOOK (notebook), FALSE);
@@ -303,15 +301,15 @@ caja_notebook_sync_loading (CajaNotebook *notebook,
 
     if (slot->allow_stop)
     {
-        gtk_widget_hide (icon);
-        gtk_widget_show (spinner);
+        gtk_widget_set_visible (icon, FALSE);
+        gtk_widget_set_visible (spinner, TRUE);
         gtk_spinner_start (GTK_SPINNER (spinner));
     }
     else
     {
         gtk_spinner_stop (GTK_SPINNER (spinner));
-        gtk_widget_hide (spinner);
-        gtk_widget_show (icon);
+        gtk_widget_set_visible (spinner, FALSE);
+        gtk_widget_set_visible (icon, TRUE);
     }
 }
 
@@ -372,7 +370,7 @@ build_tab_label (CajaNotebook *nb, CajaWindowSlot *slot)
     /* set hbox spacing and label padding (see below) so that there's an
      * equal amount of space around the label */
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 4);
-    gtk_widget_show (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
 
     /* setup load feedback */
     spinner = gtk_spinner_new ();
@@ -396,7 +394,7 @@ build_tab_label (CajaNotebook *nb, CajaWindowSlot *slot)
     gtk_widget_set_margin_bottom (label, 0);
 
     gtk_box_pack_start (GTK_BOX (hbox), label, TRUE, TRUE, 0);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     /* setup close button */
     close_button = gtk_button_new ();
@@ -413,10 +411,10 @@ build_tab_label (CajaNotebook *nb, CajaWindowSlot *slot)
                              G_CALLBACK (close_button_clicked_cb), slot, 0);
 
     gtk_button_set_child (GTK_BUTTON (close_button), image);
-    gtk_widget_show (image);
+    gtk_widget_set_visible (image, TRUE);
 
     gtk_box_pack_start (GTK_BOX (hbox), close_button, FALSE, FALSE, 0);
-    gtk_widget_show (close_button);
+    gtk_widget_set_visible (close_button, TRUE);
 
     drag_info = g_new0 (CajaDragSlotProxyInfo, 1);
     drag_info->target_slot = slot;

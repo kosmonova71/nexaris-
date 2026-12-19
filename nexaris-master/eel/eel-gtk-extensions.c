@@ -6,18 +6,18 @@
 
    Copyright (C) 1999, 2000, 2001 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -32,7 +32,7 @@
 
 #include "eel-gdk-pixbuf-extensions.h"
 #include "eel-glib-extensions.h"
-#include "eel-mate-extensions.h"
+#include "eel-nexaris-extensions.h"
 #include "eel-marshal.h"
 #include "eel-string.h"
 
@@ -42,7 +42,7 @@
 #include <math.h>
 
 /* Used for window size sanity-checking. The sizes are big enough to
- * prevent at least normal-sized mate panels from obscuring the window.
+ * prevent at least normal-sized nexaris panels from obscuring the window.
  */
 #define MINIMUM_ON_SCREEN_WIDTH		100
 #define MINIMUM_ON_SCREEN_HEIGHT	100
@@ -65,7 +65,12 @@ eel_gtk_window_get_geometry_string (GtkWindow *window)
 
     g_return_val_if_fail (GTK_IS_WINDOW (window), NULL);
 
-    gtk_window_get_default_size (window, &w, &h);
+    w = gtk_widget_get_width (GTK_WIDGET (window));
+    h = gtk_widget_get_height (GTK_WIDGET (window));
+    if (w <= 0 || h <= 0)
+    {
+        gtk_window_get_default_size (window, &w, &h);
+    }
 
     str = g_strdup_printf ("%dx%d+0+0", w, h);
 
@@ -361,7 +366,7 @@ eel_image_menu_item_new_from_icon (const gchar *icon_name,
     GSettings *icon_settings;
     GtkWidget *box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
 
-    icon_settings = g_settings_new ("org.mate.interface");
+    icon_settings = g_settings_new ("org.nexaris.interface");
     if ((icon_name) && (g_settings_get_boolean (icon_settings, "menus-have-icons")))
         /*Load the icon if user has icons in menus turned on*/
         icon = gtk_image_new_from_icon_name (icon_name);

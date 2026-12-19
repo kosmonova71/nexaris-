@@ -48,7 +48,7 @@ extern "C" {
         char *display_location_label;      /* Display this location with the foo view. */
         gboolean single_view;
         CajaView * (*create) (CajaWindowSlotInfo *slot);
-        /* MATECOMPONENTTODO: More args here */
+        /* NexarisCOMPONENTTODO: More args here */
         gboolean (*supports_uri) (const char *uri,
                                   GFileType file_type,
                                   const char *mime_type);

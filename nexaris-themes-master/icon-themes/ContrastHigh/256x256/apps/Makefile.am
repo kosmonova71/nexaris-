@@ -58,11 +58,11 @@ icon_DATA= \
 	libreoffice-math.png \
 	libreoffice-startcenter.png \
 	libreoffice-writer.png \
-	mate-brightness-applet.png \
-	mate-desktop.png \
-	mate-logo-icon-transparent.png \
-	mate-power-manager.png \
-	mate-netspeed-applet.png \
+	nexaris-brightness-applet.png \
+	nexaris-desktop.png \
+	nexaris-logo-icon-transparent.png \
+	nexaris-power-manager.png \
+	nexaris-netspeed-applet.png \
 	miro.png \
 	multimedia-volume-control.png \
 	palimpsest.png \

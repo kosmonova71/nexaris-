@@ -1,5 +1,5 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*- */
-/* Copyright (C) 2021-2024 MATE Developers
+/* Copyright (C) 2021-2024 nexaris  Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
  *
- * Authors: MATE Developers
+ * Authors: nexaris  Developers
  */
 
 #include "config.h"
@@ -683,21 +683,21 @@ set_info_text_and_icon (GSWindow   *window,
     GtkWidget *secondary_label;
 
     hbox_content = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
-    gtk_widget_show (hbox_content);
+    gtk_widget_set_visible (hbox_content, TRUE);
 
     image = gtk_image_new_from_icon_name (icon_name, GTK_ICON_SIZE_DIALOG);
-    gtk_widget_show (image);
+    gtk_widget_set_visible (image, TRUE);
     gtk_box_pack_start (GTK_BOX (hbox_content), image, FALSE, FALSE, 0);
     gtk_widget_set_valign (image, GTK_ALIGN_START);
 
     vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
-    gtk_widget_show (vbox);
+    gtk_widget_set_visible (vbox, TRUE);
     gtk_box_pack_start (GTK_BOX (hbox_content), vbox, FALSE, FALSE, 0);
 
     primary_markup = g_strdup_printf ("<b>%s</b>", primary_text);
     primary_label = gtk_label_new (primary_markup);
     g_free (primary_markup);
-    gtk_widget_show (primary_label);
+    gtk_widget_set_visible (primary_label, TRUE);
     gtk_label_set_use_markup (GTK_LABEL (primary_label), TRUE);
     gtk_label_set_line_wrap (GTK_LABEL (primary_label), TRUE);
     gtk_widget_set_halign (primary_label, GTK_ALIGN_START);
@@ -707,7 +707,7 @@ set_info_text_and_icon (GSWindow   *window,
         secondary_markup = g_strdup_printf ("<small>%s</small>", secondary_text);
         secondary_label = gtk_label_new (secondary_markup);
         g_free (secondary_markup);
-        gtk_widget_show (secondary_label);
+        gtk_widget_set_visible (secondary_label, TRUE);
         gtk_label_set_use_markup (GTK_LABEL (secondary_label), TRUE);
         gtk_label_set_line_wrap (GTK_LABEL (secondary_label), TRUE);
         gtk_widget_set_halign (secondary_label, GTK_ALIGN_START);
@@ -733,7 +733,7 @@ static gboolean
 info_bar_timeout (GSWindow *window)
 {
     window->priv->info_bar_timer_id = 0;
-    gtk_widget_hide (window->priv->info_bar);
+    gtk_widget_set_visible (window->priv->info_bar, FALSE);
 
     return FALSE;
 }
@@ -751,7 +751,7 @@ gs_window_show_message (GSWindow   *window,
                             summary,
                             body);
 
-    gtk_widget_show (window->priv->info_bar);
+    gtk_widget_set_visible (window->priv->info_bar, TRUE);
 
     if (window->priv->info_bar_timer_id > 0)
     {
@@ -769,7 +769,7 @@ gs_window_show (GSWindow *window)
 {
     g_return_if_fail (GS_IS_WINDOW (window));
 
-    gtk_widget_show (GTK_WIDGET (window));
+    gtk_widget_set_visible (GTK_WIDGET (window), TRUE);
 }
 
 /* Hide the window */
@@ -964,7 +964,7 @@ static void
 lock_plug_added (GtkWidget *widget,
                  GSWindow  *window)
 {
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
 }
 
 /* Lock plug removed */
@@ -972,7 +972,7 @@ static gboolean
 lock_plug_removed (GtkWidget *widget,
                    GSWindow  *window)
 {
-    gtk_widget_hide (widget);
+    gtk_widget_set_visible (widget, FALSE);
     gtk_container_remove (GTK_CONTAINER (window->priv->vbox), GTK_WIDGET (window->priv->lock_box));
     window->priv->lock_box = NULL;
 
@@ -984,7 +984,7 @@ static void
 keyboard_plug_added (GtkWidget *widget,
                      GSWindow  *window)
 {
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
 }
 
 /* Keyboard plug removed */
@@ -992,7 +992,7 @@ static gboolean
 keyboard_plug_removed (GtkWidget *widget,
                        GSWindow  *window)
 {
-    gtk_widget_hide (widget);
+    gtk_widget_set_visible (widget, FALSE);
     gtk_container_remove (GTK_CONTAINER (window->priv->vbox), GTK_WIDGET (window->priv->keyboard_socket));
     return TRUE;
 }
@@ -1243,7 +1243,7 @@ create_lock_socket (GSWindow *window,
     window->priv->lock_box = gtk_grid_new ();
     gtk_widget_set_halign (GTK_WIDGET (window->priv->lock_box), GTK_ALIGN_CENTER);
     gtk_widget_set_valign (GTK_WIDGET (window->priv->lock_box), GTK_ALIGN_CENTER);
-    gtk_widget_show (window->priv->lock_box);
+    gtk_widget_set_visible (window->priv->lock_box, TRUE);
     gtk_box_pack_start (GTK_BOX (window->priv->vbox), window->priv->lock_box, TRUE, TRUE, 0);
 
     gtk_container_add (GTK_CONTAINER (window->priv->lock_box), window->priv->lock_socket);
@@ -1259,6 +1259,18 @@ create_lock_socket (GSWindow *window,
 
     /* Wayland: add ID to layer surface */
     zwlr_layer_surface_v1_set_exclusive_zone (window->priv->layer_surface, 0);
+
+    /* Set layer anchors to make the background fill the screen */
+    gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
+    gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
+    gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_TOP, TRUE);
+    gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
+
+    /* Set margins to 0 so the window fills the screen */
+    gtk_layer_set_margin (window, GTK_LAYER_SHELL_EDGE_LEFT, 0);
+    gtk_layer_set_margin (window, GTK_LAYER_SHELL_EDGE_RIGHT, 0);
+    gtk_layer_set_margin (window, GTK_LAYER_SHELL_EDGE_TOP, 0);
+    gtk_layer_set_margin (window, GTK_LAYER_SHELL_EDGE_BOTTOM, 0);
 
     if (window->priv->keyboard_enabled)
     {
@@ -1326,7 +1338,7 @@ shake_dialog (GSWindow *window)
 
         while (gtk_events_pending ())
         {
-            gtk_main_iteration ();
+            g_main_context_iteration (NULL, TRUE);
         }
 
         g_usleep (10000);
@@ -1356,7 +1368,7 @@ popdown_dialog (GSWindow *window)
 {
     gs_window_dialog_finish (window);
 
-    gtk_widget_show (window->priv->drawing_area);
+    gtk_widget_set_visible (window->priv->drawing_area, TRUE);
 
     gs_window_clear (window);
     set_invisible_cursor (gtk_widget_get_window (GTK_WIDGET (window)), TRUE);

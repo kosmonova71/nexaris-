@@ -1,6 +1,6 @@
-AC_INIT([mate-backgrounds],
+AC_INIT([nexaris-backgrounds],
 	[1.28.0],
-	[http://www.mate-desktop.org])
+	[http://www.nexaris-desktop.org])
 m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
 AM_INIT_AUTOMAKE([1.9 no-dist-gzip dist-xz tar-ustar check-news])
 

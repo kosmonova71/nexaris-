@@ -6,19 +6,19 @@ applets/clock/clock.ui
 applets/clock/clock-location.c
 applets/clock/clock-location-tile.c
 applets/clock/clock-utils.c
-applets/clock/org.mate.panel.applet.clock.gschema.xml.in
-applets/clock/org.mate.panel.ClockApplet.mate-panel-applet.desktop.in.in
+applets/clock/org.nexaris .panel.applet.clock.gschema.xml.in
+applets/clock/org.nexaris .panel.ClockApplet.nexaris -panel-applet.desktop.in.in
 applets/fish/fish.c
 applets/fish/fish.ui
-applets/fish/org.mate.panel.applet.fish.gschema.xml.in
-applets/fish/org.mate.panel.FishApplet.mate-panel-applet.desktop.in.in
+applets/fish/org.nexaris .panel.applet.fish.gschema.xml.in
+applets/fish/org.nexaris .panel.FishApplet.nexaris -panel-applet.desktop.in.in
 applets/notification_area/main.c
 applets/notification_area/notification-area-preferences-dialog.ui
-applets/notification_area/org.mate.panel.applet.notification-area.gschema.xml.in
-applets/notification_area/org.mate.panel.NotificationAreaApplet.mate-panel-applet.desktop.in.in
-applets/wncklet/org.mate.panel.applet.window-list.gschema.xml.in
-applets/wncklet/org.mate.panel.applet.workspace-switcher.gschema.xml.in
-applets/wncklet/org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in
+applets/notification_area/org.nexaris .panel.applet.notification-area.gschema.xml.in
+applets/notification_area/org.nexaris .panel.NotificationAreaApplet.nexaris -panel-applet.desktop.in.in
+applets/wncklet/org.nexaris .panel.applet.window-list.gschema.xml.in
+applets/wncklet/org.nexaris .panel.applet.workspace-switcher.gschema.xml.in
+applets/wncklet/org.nexaris .panel.Wncklet.nexaris -panel-applet.desktop.in.in
 applets/wncklet/showdesktop.c
 applets/wncklet/wayland-backend.c
 applets/wncklet/window-list.c
@@ -27,45 +27,45 @@ applets/wncklet/window-menu.c
 applets/wncklet/wncklet.c
 applets/wncklet/workspace-switcher.c
 applets/wncklet/workspace-switcher.ui
-data/org.mate.panel.gschema.xml.in
-data/org.mate.panel.menubar.gschema.xml.in
-data/org.mate.panel.object.gschema.xml.in
-data/org.mate.panel.toplevel.gschema.xml.in
-mate-panel/mate-submodules/libegg/eggdesktopfile.c
-mate-panel/mate-submodules/libegg/eggsmclient.c
-mate-panel/libpanel-util/panel-gtk.c
-mate-panel/libpanel-util/panel-error.c
-mate-panel/libpanel-util/panel-icon-chooser.c
-mate-panel/libpanel-util/panel-launch.c
-mate-panel/libpanel-util/panel-show.c
-mate-panel/applet.c
-mate-panel/button-widget.c
-mate-panel/drawer.c
-mate-panel/mate-desktop-item-edit.c
-mate-panel/mate-panel.desktop.in
-mate-panel/launcher.c
-mate-panel/main.c
-mate-panel/menu.c
-mate-panel/panel-action-button.c
-mate-panel/panel-addto.c
-mate-panel/panel-applet-frame.c
-mate-panel/panel-bindings.c
-mate-panel/panel-context-menu.c
-mate-panel/panel-ditem-editor.c
-mate-panel/panel-ditem-editor-dialog.ui
-mate-panel/panel-frame.c
-mate-panel/panel-menu-bar.c
-mate-panel/panel-menu-button.c
-mate-panel/panel-menu-items.c
-mate-panel/panel-profile.c
-mate-panel/panel-properties-dialog.c
-mate-panel/panel-properties-dialog.ui
-mate-panel/panel-run-dialog.c
-mate-panel/panel-run-dialog.ui
-mate-panel/panel-separator.c
-mate-panel/panel-shell.c
-mate-panel/panel-stock-icons.c
-mate-panel/panel-toplevel.c
-mate-panel/panel-util.c
-mate-panel/panel.c
-libmate-panel-applet/mate-panel-applet.c
+data/org.nexaris .panel.gschema.xml.in
+data/org.nexaris .panel.menubar.gschema.xml.in
+data/org.nexaris .panel.object.gschema.xml.in
+data/org.nexaris .panel.toplevel.gschema.xml.in
+nexaris -panel/nexaris -submodules/libegg/eggdesktopfile.c
+nexaris -panel/nexaris -submodules/libegg/eggsmclient.c
+nexaris -panel/libpanel-util/panel-gtk.c
+nexaris -panel/libpanel-util/panel-error.c
+nexaris -panel/libpanel-util/panel-icon-chooser.c
+nexaris -panel/libpanel-util/panel-launch.c
+nexaris -panel/libpanel-util/panel-show.c
+nexaris -panel/applet.c
+nexaris -panel/button-widget.c
+nexaris -panel/drawer.c
+nexaris -panel/nexaris -desktop-item-edit.c
+nexaris -panel/nexaris -panel.desktop.in
+nexaris -panel/launcher.c
+nexaris -panel/main.c
+nexaris -panel/menu.c
+nexaris -panel/panel-action-button.c
+nexaris -panel/panel-addto.c
+nexaris -panel/panel-applet-frame.c
+nexaris -panel/panel-bindings.c
+nexaris -panel/panel-context-menu.c
+nexaris -panel/panel-ditem-editor.c
+nexaris -panel/panel-ditem-editor-dialog.ui
+nexaris -panel/panel-frame.c
+nexaris -panel/panel-menu-bar.c
+nexaris -panel/panel-menu-button.c
+nexaris -panel/panel-menu-items.c
+nexaris -panel/panel-profile.c
+nexaris -panel/panel-properties-dialog.c
+nexaris -panel/panel-properties-dialog.ui
+nexaris -panel/panel-run-dialog.c
+nexaris -panel/panel-run-dialog.ui
+nexaris -panel/panel-separator.c
+nexaris -panel/panel-shell.c
+nexaris -panel/panel-stock-icons.c
+nexaris -panel/panel-toplevel.c
+nexaris -panel/panel-util.c
+nexaris -panel/panel.c
+libnexaris -panel-applet/nexaris -panel-applet.c

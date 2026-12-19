@@ -155,7 +155,7 @@ append_label (GtkWidget *vbox,
     gtk_widget_set_can_focus (label, FALSE);
 
     gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     return label;
 }
@@ -440,7 +440,7 @@ load_finished (CajaImagePropertiesPage *page)
 #ifdef HAVE_EXEMPI
         append_xmpdata_string (page->details->xmp, page);
 #endif /*HAVE_EXEMPI*/
-        gtk_widget_show_all (page->details->grid);
+        gtk_widget_set_visible (page->details->grid, TRUE);
     }
     else
     {
@@ -617,7 +617,7 @@ load_location (CajaImagePropertiesPage *page,
 
 #ifdef HAVE_EXEMPI
     {
-        /* Current Exempi does not support setting custom IO to be able to use Mate-vfs */
+        /* Current Exempi does not support setting custom IO to be able to use Nexaris-vfs */
         /* So it will only work with local files. Future version might remove this limitation */
         XmpFilePtr xf;
         char *localname;
@@ -673,7 +673,7 @@ caja_image_properties_page_init (CajaImagePropertiesPage *page)
                         page->details->vbox,
                         FALSE, TRUE, 2);
 
-    gtk_widget_show_all (GTK_WIDGET (page));
+    gtk_widget_set_visible (GTK_WIDGET (page), TRUE);
 }
 
 static gboolean

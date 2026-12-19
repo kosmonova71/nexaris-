@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
 <!ENTITY appversion "2.26">
-<!ENTITY app "mate-user-share">
+<!ENTITY app "nexaris-user-share">
 ]>
 <article id="index" lang="sr">
   <articleinfo>
@@ -24,7 +24,7 @@
 	 <releaseinfo>Ово упуство је написано за мејтово корисничко дељење 2.26.</releaseinfo>
 	 <legalnotice>
 		<title>Примедбе</title>
-		<para>Да пријавите грешку или да дате предлог у вези програма мејтовог корисничког дељења или овог упутства, пратите смернице на <ulink url="help:mate-user-guide/feedback" type="help">Мејтовој страни за примедбе</ulink>.</para>
+		<para>Да пријавите грешку или да дате предлог у вези програма мејтовог корисничког дељења или овог упутства, пратите смернице на <ulink url="help:nexaris-user-guide/feedback" type="help">Мејтовој страни за примедбе</ulink>.</para>
 	 </legalnotice>
     <abstract role="description">
       <para>Мејтово корисничко дељење је услуга сесије која омогућује лако дељење датотека између неколико рачунара.</para>
@@ -34,17 +34,17 @@
   <indexterm><primary>дељење датотека</primary></indexterm>
   <indexterm><primary>дељење</primary></indexterm>
 
-  <sect1 id="mate-user-share-intro">
+  <sect1 id="nexaris-user-share-intro">
 	 <title>Увод</title>
 	 <para>мејтово-корисничко-дељење је услуга сесије која извози садржај фасцикле <filename>Јавно</filename> у вашу личну фасциклу, тако да им се може лако приступити са других рачунара у истој локалној мрежи. На осталим рачунарима, дељена фасцикла ће се појавити са називом попут „<replaceable>корисничке</replaceable> дељене датотеке“ у <application>цајином</application> прозору мреже, где ће <replaceable>корисник</replaceable> бити замењен вашим корисничким именом.</para>
 	 <para>мејтово-корисничко-дељење користи ВебДАВ сервер за дељење <filename>Јавне</filename> фасцикле, и упозорава о дељењу на локалној мрежи користећи мДНС.</para>
          <para>Уз то, мејтово-корисничко-дељење може да учини дељене датотеке доступним путем ОбексФТП-а преко Блутута, и да прими датотеке које су послате ка вашем рачунару путем Блутута путем ОбексГурања.</para>
   </sect1>
 
-  <sect1 id="mate-user-share-getting-started">
+  <sect1 id="nexaris-user-share-getting-started">
     <title>Први кораци</title>
 
-    <sect2 id="mate-user-share-start">
+    <sect2 id="nexaris-user-share-start">
        <title>Покретање мејтовог-корисничког-дељења</title>
 
        <para>Услуга мејтовог-корисничког-дељења се обично покреће  <application>мејтовом сесијом</application> када се пријавите. Ово можете да измените отваривши <menuchoice><guimenu>Поставке</guimenu><guimenu>Почетни програми</guimenu></menuchoice> у изборнику <guimenu>Систем</guimenu>, и изменивши унос „Корисничко дељење“ на списку почетних програма.</para>
@@ -62,7 +62,7 @@
        </figure>
 
      </sect2>
-     <sect2 id="mate-user-share-enabling-sharing">
+     <sect2 id="nexaris-user-share-enabling-sharing">
        <title>Омогућавање дељења датотека преко мреже</title>
        <para>Отворите поставке дељења датотека користећи <menuchoice><guimenu>Поставке</guimenu><guimenu>Дељење личних датотека</guimenu></menuchoice> у изборнику <guimenu>Систем</guimenu>.</para>
        <figure id="sharing-over-the-network">
@@ -88,7 +88,7 @@
          </itemizedlist> <note><para>Када поставите лозинку, треба да дате лозинку свим корисницима за које желите да имају приступ дељеним датотекама. Исто тако, треба да користите лозинку која се разликује од других лозинки које користите.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-enabling-bluetooth">
+     <sect2 id="nexaris-user-share-enabling-bluetooth">
        <title>Омогућавање дељења датотека преко Блутута</title>
        <para>Отворите поставке дељења датотека користећи <menuchoice><guimenu>Поставке</guimenu><guimenu>Дељење личних датотека</guimenu></menuchoice> у изборнику <guimenu>Систем</guimenu>.</para>
        <figure id="sharing-over-bluetooth">
@@ -104,7 +104,7 @@
        <para>Да омогућите дељење датотека путем Блутута, користите поље за избор <guilabel>Дели јавне датотеке путем Блутута</guilabel>. Да дозволите удаљеним Блутут уређајима да бришу датотеке у вашој дељеној фасцикли, користите поље за избор <guilabel>Дозволи удаљеним уређајима да бришу датотеке</guilabel>. Да омогућите удаљеним Блутут уређајима приступ дељеним датотекама чак и када нису повезани са рачунаром, користите поље за избор <guilabel>Захтевај да се удаљени уређаји упарују са овим рачунаром</guilabel>. <note><para>Када дозволите несвезаним удаљеним уређајима да приступе вашим дељеним датотекама, свако ко има Блутут мобилни телефон у близини вашег рачунара може приступити и чак и да изменити ваше дељене датотеке.</para></note></para>
      </sect2>
 
-     <sect2 id="mate-user-share-bluetooth-receiving">
+     <sect2 id="nexaris-user-share-bluetooth-receiving">
        <title>Пријем датотека преко Блутута</title>
        <para>Отворите поставке дељења датотека користећи <menuchoice><guimenu>Поставке</guimenu><guimenu>Дељење личних датотека</guimenu></menuchoice> у изборнику <guimenu>Систем</guimenu>.</para>
        <figure id="receiving-over-bluetooth">

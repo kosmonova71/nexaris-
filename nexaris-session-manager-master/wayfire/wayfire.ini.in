@@ -1,10 +1,10 @@
-# MATE default Wayfire configuration.
+# Nexaris default Wayfire configuration.
 #
-# This is the system template installed by mate-session-manager at
-# /usr/share/mate-session-manager/wayfire.ini. On the first Wayland login it is
-# copied to ~/.config/mate/wayfire/wayfire.ini, which you can edit freely; the system
+# This is the system template installed by Nexaris-session-manager at
+# /usr/share/nexaris-session-manager/wayfire.ini. On the first Wayland login it is
+# copied to ~/.config/Nexaris/wayfire/wayfire.ini, which you can edit freely; the system
 # template is never overwritten again. To go back to the defaults, simply remove
-# ~/.config/mate/wayfire/wayfire.ini.
+# ~/.config/Nexaris/wayfire/wayfire.ini.
 # See the Wayfire documentation for a complete reference:
 # https://github.com/WayfireWM/wayfire/wiki/Configuration
 
@@ -31,7 +31,6 @@ plugins = \
   oswitch \
   place \
   resize \
-  session-lock \
   shortcuts-inhibit \
   switcher \
   window-rules \
@@ -49,7 +48,7 @@ vheight = 1
 # Prefer client-side decoration or server-side decoration
 preferred_decoration_mode = client
 
-# MATE dialogs are not forced to be modal.
+# Nexaris dialogs are not forced to be modal.
 all_dialogs_modal = false
 
 # Mouse bindings ---------------------------------------------------------------
@@ -77,12 +76,12 @@ modifier = <super> <alt>
 # environment (also fixes the slow startup of Gtk+3 applications).
 0_env = dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY
 
-# The MATE session.  Run while the session does, then kill this compositor so
+# The Nexaris session.  Run while the session does, then kill this compositor so
 # the display manager sees the session end and returns to the login screen.
-session = mate-session; killall wayfire
+session = nexaris-session; killall wayfire
 
-# The background and panel are managed by MATE itself (the GTK4-port
-# mate-settings-daemon draws the desktop background and mate-panel
+# The background and panel are managed by Nexaris itself (the GTK4-port
+# Nexaris-settings-daemon draws the desktop background and Nexaris-panel
 # provides the panel), so do not start the wf-shell clients
 # (wf-background crashes: Fedora's wayfire has no background plugin).
 autostart_wf_shell = false
@@ -93,7 +92,7 @@ autostart_wf_shell = false
 
 # Start a terminal
 binding_terminal = <ctrl> <alt> KEY_T
-command_terminal = mate-terminal
+command_terminal = nexaris-terminal
 # Wayfire's command plugin groups bindings into four compounds
 # (regular/repeatable/always/release); every command_* key must have a
 # sibling binding in each compound or wayfire logs compound-option
@@ -102,25 +101,14 @@ always_binding_terminal =
 release_binding_terminal =
 repeatable_binding_terminal =
 
-# Start the MATE run dialog
+# Start the Nexaris run dialog
 binding_launcher = <alt> KEY_F2
-command_launcher = mate-panel --run-dialog
+command_launcher = nexaris-panel --run-dialog
 always_binding_launcher =
 release_binding_launcher =
 repeatable_binding_launcher =
 
-# Lock the screen. mate-screensaver-command talks to the mate-screensaver
-# daemon (autostarted by mate-session), which engages the
-# mate-screensaver-lock client through ext-session-lock-v1; locking only
-# works on compositors that implement that protocol (wayfire's
-# session-lock plugin does).
-binding_lock = <super> KEY_L
-command_lock = mate-screensaver-command --lock
-always_binding_lock =
-release_binding_lock =
-repeatable_binding_lock =
-
-# Log out (mate-session-quit is not part of this build; mate-session
+# Log out (nexaris-session-quit is not part of this build; nexaris-session
 # owns org.gnome.SessionManager and its Logout method does the same)
 binding_logout = <ctrl> <alt> KEY_DELETE
 command_logout = gdbus call --session --dest org.gnome.SessionManager --object-path /org/gnome/SessionManager --method org.gnome.SessionManager.Logout uint32:0
@@ -128,11 +116,11 @@ always_binding_logout =
 release_binding_logout =
 repeatable_binding_logout =
 
-# Take a screenshot (mate-screenshot is not part of this build; grim is
+# Take a screenshot (Nexaris-screenshot is not part of this build; grim is
 # the wlroots screenshot tool — install the 'grim' package for this
 # binding to work)
 binding_screenshot = KEY_PRINT
-command_screenshot = grim /tmp/mate-screenshot.png
+command_screenshot = grim /tmp/Nexaris-screenshot.png
 always_binding_screenshot =
 release_binding_screenshot =
 repeatable_binding_screenshot =
@@ -197,7 +185,28 @@ toggle = <super> KEY_I
 
 # Idle -------------------------------------------------------------------------
 
-# MATE handles idle notification itself (via ext-idle-notify), so do not let
+# Nexaris handles idle notification itself (via ext-idle-notify), so do not let
 # Wayfire turn off the display on its own.
 [idle]
 dpms_timeout = 0
+
+# Input -------------------------------------------------------------------------
+
+# Physical keyboard configuration owned by Wayfire (the compositor), applied at
+# session start and on every GSettings change by the nexaris-settings-daemon
+# keyboard plugin. XKB layout/variant/options select the physical keymap;
+# kb_repeat_delay (ms) and kb_repeat_rate (chars/sec) control autorepeat;
+# kb_numlock_default_state sets the initial NumLock LED state.
+#
+# Nexaris keyboard settings live in the GSettings schemas
+# org.nexaris.peripherals-keyboard (repeat/rate/delay/numlock) and
+# org.nexaris.peripherals-keyboard-xkb.kbd (layout/model/options); the msd
+# keyboard plugin bridges them onto these wayfire input/* options.
+# See https://github.com/WayfireWM/wayfire/wiki/Configuration#input
+[input]
+xkb_layout = au
+xkb_variant =
+xkb_options = grp:win_space_toggle
+kb_repeat_delay = 400
+kb_repeat_rate = 40
+kb_numlock_default_state = true

@@ -229,6 +229,7 @@ static const GDBusInterfaceVTable vtable = {
 static void apply_profile_locked(GSettings *settings, const gchar *profile) {
   gboolean hc = FALSE, sm = FALSE, cf = FALSE, ts = FALSE;
   gboolean va = FALSE, sn = FALSE, osk = FALSE, sk = FALSE, sl = FALSE, bk = FALSE, sr = FALSE;
+  gboolean profile_found = FALSE;
 
   for (guint i = 0; i < N_PROFILES; i++) {
     if (g_strcmp0(profiles[i].name, profile) == 0) {
@@ -243,8 +244,14 @@ static void apply_profile_locked(GSettings *settings, const gchar *profile) {
       sl = profiles[i].slow_keys;
       bk = profiles[i].bounce_keys;
       sr = profiles[i].screen_reader;
+      profile_found = TRUE;
       break;
     }
+  }
+
+  if (!profile_found) {
+    g_warning("Unknown accessibility profile '%s', ignoring", profile);
+    return;
   }
 
   g_settings_set_boolean(settings, "high-contrast", hc);
@@ -273,7 +280,7 @@ static void on_bus_acquired(GDBusConnection *connection,
       NEXARIS_ACCESSIBILITY_PATH, self->node_info->interfaces[0],
       &vtable, self, NULL, &error);
   if (error != NULL) {
-    g_warning("Failed to register accessibility object: %s", error->message);
+    g_critical("Failed to register accessibility object: %s", error->message);
     g_error_free(error);
   } else {
     self->registered = TRUE;

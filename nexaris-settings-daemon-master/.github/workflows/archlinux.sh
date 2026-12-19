@@ -16,7 +16,7 @@ requires=(
 	clang  # Build with clang on Archlinux
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-settings-daemon
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris-settings-daemon
 requires+=(
 	autoconf-archive
 	dbus-glib
@@ -27,12 +27,12 @@ requires+=(
 	gtk-layer-shell
 	libayatana-appindicator
 	libcanberra
-	libmatekbd
-	libmatemixer
+	libnexaris-kbd
+	libnexaris-mixer
 	libnotify
 	make
-	mate-common
-	mate-desktop
+	nexaris-common
+	nexaris-desktop
 	nss
 	polkit
 	python-packaging

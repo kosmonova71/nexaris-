@@ -98,6 +98,21 @@ activate_back_or_forward_menu_item (GtkMenuItem *menu_item,
     caja_navigation_window_back_or_forward (window, back, index, should_open_in_new_tab ());
 }
 
+/* GTK4: GSimpleAction callbacks for navigation history */
+static void
+activate_back_action_callback (GSimpleAction *action, GVariant *parameter, CajaNavigationWindow *window)
+{
+    int index = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (action), "nav-index"));
+    caja_navigation_window_back_or_forward (window, TRUE, index, should_open_in_new_tab ());
+}
+
+static void
+activate_forward_action_callback (GSimpleAction *action, GVariant *parameter, CajaNavigationWindow *window)
+{
+    int index = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (action), "nav-index"));
+    caja_navigation_window_back_or_forward (window, FALSE, index, should_open_in_new_tab ());
+}
+
 static void
 activate_back_menu_item_callback (GtkMenuItem *menu_item, CajaNavigationWindow *window)
 {
@@ -136,7 +151,7 @@ fill_menu (CajaNavigationWindow *window,
         if (menu_item) {
             list_void = FALSE;
             g_object_set_data (G_OBJECT (menu_item), "user_data", GINT_TO_POINTER (index));
-            gtk_widget_show (GTK_WIDGET (menu_item));
+            gtk_widget_set_visible (GTK_WIDGET (menu_item), TRUE);
             g_signal_connect_object (menu_item, "activate",
                                      back
                                      ? G_CALLBACK (activate_back_menu_item_callback)
@@ -203,6 +218,66 @@ show_menu_callback (GtkMenuToolButton *button,
     }
 }
 
+/* GTK4: populate_menu implementation for dynamic menu population */
+static void
+caja_navigation_action_populate_menu (GtkAction *action, GMenu *menu)
+{
+    CajaNavigationAction *naction = CAJA_NAVIGATION_ACTION (action);
+    CajaNavigationActionPrivate *p = naction->priv;
+    CajaNavigationWindow *window = p->window;
+    CajaNavigationWindowSlot *slot;
+    GList *list;
+    int index;
+
+    if (!window)
+        return;
+
+    slot = CAJA_NAVIGATION_WINDOW_SLOT (CAJA_WINDOW (window)->details->active_pane->active_slot);
+    if (!slot)
+        return;
+
+    list = (p->direction == CAJA_NAVIGATION_DIRECTION_BACK) ? slot->back_list : slot->forward_list;
+    index = 0;
+
+    while (list != NULL)
+    {
+        CajaBookmark *bookmark = CAJA_BOOKMARK (list->data);
+        const gchar *name = caja_bookmark_get_name (bookmark);
+        if (name)
+        {
+            gchar *action_name = g_strdup_printf ("nav-history-%d-%d", p->direction, index);
+            GSimpleAction *history_action = g_simple_action_new (action_name, NULL);
+            g_signal_connect (history_action, "activate",
+                              G_CALLBACK (p->direction == CAJA_NAVIGATION_DIRECTION_BACK
+                                          ? activate_back_action_callback
+                                          : activate_forward_action_callback),
+                              window);
+            
+            /* Add action to the UI manager's action group */
+            if (action->group && action->group->manager)
+            {
+                g_action_map_add_action (G_ACTION_MAP (action->group->manager->win_actions),
+                                         G_ACTION (history_action));
+            }
+            
+            g_menu_append (menu, name, action_name);
+            g_object_set_data (G_OBJECT (history_action), "nav-index", GINT_TO_POINTER (index));
+            g_object_unref (history_action);
+            g_free (action_name);
+        }
+        list = g_list_next (list);
+        ++index;
+    }
+
+    if (index == 0)
+    {
+        /* Empty history - add a placeholder item (no action) */
+        GMenuItem *empty_item = g_menu_item_new (_("folder removed"), NULL);
+        g_menu_append_item (menu, empty_item);
+        g_object_unref (empty_item);
+    }
+}
+
 static gboolean
 proxy_button_press_event_cb (GtkButton *button,
                              GdkEventButton *event,
@@ -236,21 +311,10 @@ connect_proxy (GtkAction *action, GtkWidget *proxy)
     {
         CajaNavigationAction *naction = CAJA_NAVIGATION_ACTION (action);
         GtkWidget *button = GTK_MENU_TOOL_BUTTON (proxy);
-        GtkWidget *menu;
         GtkWidget *child;
-
-        /* set an empty menu, so the arrow button becomes sensitive */
-        menu = gtk_menu_new ();
-
-        gtk_menu_set_reserve_toggle_size (GTK_MENU (menu), FALSE);
-
-        gtk_menu_tool_button_set_menu (button, menu);
 
         gtk_menu_tool_button_set_arrow_tooltip_text (button,
                 naction->priv->arrow_tooltip);
-
-        g_signal_connect (proxy, "show-menu",
-                          G_CALLBACK (show_menu_callback), action);
 
         /* Make sure that middle click works. Note that there is some code duplication
          * between here and caja-window-menus.c */
@@ -270,8 +334,6 @@ disconnect_proxy (GtkAction *action, GtkWidget *proxy)
     if (GTK_IS_MENU_TOOL_BUTTON (proxy))
     {
         GtkWidget *child;
-
-        g_signal_handlers_disconnect_by_func (proxy, G_CALLBACK (show_menu_callback), action);
 
         child = eel_gtk_menu_tool_button_get_button (GTK_MENU_TOOL_BUTTON (proxy));
         g_signal_handlers_disconnect_by_func (child, G_CALLBACK (proxy_button_press_event_cb), NULL);
@@ -357,6 +419,7 @@ caja_navigation_action_class_init (CajaNavigationActionClass *class)
     action_class->toolbar_item_type = GTK_TYPE_MENU_TOOL_BUTTON;
     action_class->connect_proxy = connect_proxy;
     action_class->disconnect_proxy = disconnect_proxy;
+    action_class->populate_menu = caja_navigation_action_populate_menu;
 
     g_object_class_install_property (object_class,
                                      PROP_ARROW_TOOLTIP,

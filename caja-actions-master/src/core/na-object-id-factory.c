@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -51,7 +51,7 @@ NADataDef data_def_id [] = {
 				TRUE,
 				"NAObjectId identifier",
 				"Internal identifier of the NAObjectId object. " \
-				"Historically a UUID used as a MateConf directory (thus ASCII, case insensitive), " \
+				"Historically a UUID used as a NexarisConf directory (thus ASCII, case insensitive), " \
 				"it is also the basename of the .desktop file (thus UTF-8, case sensitive).",
 				NA_DATA_TYPE_STRING,
 				"",

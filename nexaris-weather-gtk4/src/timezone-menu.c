@@ -22,7 +22,7 @@
 #include <config.h>
 #endif
 
-#define MATEWEATHER_I_KNOW_THIS_IS_UNSTABLE
+#define NexarisWEATHER_I_KNOW_THIS_IS_UNSTABLE
 #include "timezone-menu.h"
 #include "weather-priv.h"
 
@@ -30,12 +30,12 @@
 
 /**
  * SECTION:timezone-menu
- * @Title: MateWeatherTimezoneMenu
+ * @Title: NexarisWeatherTimezoneMenu
  *
- * A #GtkDropDown-based widget for choosing a #MateWeatherTimezone
+ * A #GtkDropDown-based widget for choosing a #NexarisWeatherTimezone
  */
 
-G_DEFINE_TYPE (MateWeatherTimezoneMenu, mateweather_timezone_menu, GTK_TYPE_BOX)
+G_DEFINE_TYPE (NexarisWeatherTimezoneMenu, nexarisweather_timezone_menu, GTK_TYPE_BOX)
 
 enum {
     PROP_0,
@@ -59,7 +59,7 @@ struct _TimezoneMenuItem {
     GObject parent;
 
     gchar *text;
-    MateWeatherTimezone *zone;
+    NexarisWeatherTimezone *zone;
     gboolean selectable;
 };
 
@@ -74,7 +74,7 @@ static void get_property (GObject *object, guint prop_id,
 			  GValue *value, GParamSpec *pspec);
 
 static void dropdown_selected (GtkDropDown *dropdown, GParamSpec *pspec,
-			       MateWeatherTimezoneMenu *menu);
+			       NexarisWeatherTimezoneMenu *menu);
 static void item_setup (GtkSignalListItemFactory *factory,
 			GtkListItem             *list_item,
 			gpointer                 user_data);
@@ -82,7 +82,7 @@ static void item_bind (GtkSignalListItemFactory *factory,
 		       GtkListItem             *list_item,
 		       gpointer                 user_data);
 
-static GListStore *mateweather_timezone_model_new (MateWeatherLocation *top);
+static GListStore *nexarisweather_timezone_model_new (NexarisWeatherLocation *top);
 
 static void
 timezone_menu_item_init (TimezoneMenuItem *item)
@@ -96,7 +96,7 @@ timezone_menu_item_finalize (GObject *object)
 
     g_free (item->text);
     if (item->zone)
-	mateweather_timezone_unref (item->zone);
+	nexarisweather_timezone_unref (item->zone);
 
     G_OBJECT_CLASS (timezone_menu_item_parent_class)->finalize (object);
 }
@@ -111,20 +111,20 @@ timezone_menu_item_class_init (TimezoneMenuItemClass *klass)
 
 static TimezoneMenuItem *
 timezone_menu_item_new (const char          *text,
-			MateWeatherTimezone *zone,
+			NexarisWeatherTimezone *zone,
 			gboolean             selectable)
 {
     TimezoneMenuItem *item;
 
     item = g_object_new (TIMEZONE_MENU_ITEM_TYPE, NULL);
     item->text = g_strdup (text);
-    item->zone = zone ? mateweather_timezone_ref (zone) : NULL;
+    item->zone = zone ? nexarisweather_timezone_ref (zone) : NULL;
     item->selectable = selectable;
     return item;
 }
 
 static void
-mateweather_timezone_menu_init (MateWeatherTimezoneMenu *menu)
+nexarisweather_timezone_menu_init (NexarisWeatherTimezoneMenu *menu)
 {
     GtkWidget *dropdown;
     GtkListItemFactory *button_factory, *list_factory;
@@ -158,16 +158,16 @@ mateweather_timezone_menu_init (MateWeatherTimezoneMenu *menu)
 static void
 finalize (GObject *object)
 {
-    MateWeatherTimezoneMenu *menu = MATEWEATHER_TIMEZONE_MENU (object);
+    NexarisWeatherTimezoneMenu *menu = NexarisWEATHER_TIMEZONE_MENU (object);
 
     if (menu->zone)
-	mateweather_timezone_unref (menu->zone);
+	nexarisweather_timezone_unref (menu->zone);
 
-    G_OBJECT_CLASS (mateweather_timezone_menu_parent_class)->finalize (object);
+    G_OBJECT_CLASS (nexarisweather_timezone_menu_parent_class)->finalize (object);
 }
 
 static void
-mateweather_timezone_menu_class_init (MateWeatherTimezoneMenuClass *timezone_menu_class)
+nexarisweather_timezone_menu_class_init (NexarisWeatherTimezoneMenuClass *timezone_menu_class)
 {
     GObjectClass *object_class = G_OBJECT_CLASS (timezone_menu_class);
 
@@ -180,7 +180,7 @@ mateweather_timezone_menu_class_init (MateWeatherTimezoneMenuClass *timezone_men
 	object_class, PROP_TOP,
 	g_param_spec_pointer ("top",
 			      "Top Location",
-			      "The MateWeatherLocation whose children will be used to fill in the menu",
+			      "The NexarisWeatherLocation whose children will be used to fill in the menu",
 			      G_PARAM_WRITABLE | G_PARAM_CONSTRUCT_ONLY));
     g_object_class_install_property (
 	object_class, PROP_TZID,
@@ -199,16 +199,16 @@ set_property (GObject *object, guint prop_id,
     case PROP_TOP: {
 	GListStore *model;
 
-	model = mateweather_timezone_model_new (g_value_get_pointer (value));
-	gtk_drop_down_set_model (GTK_DROP_DOWN (MATEWEATHER_TIMEZONE_MENU (object)->dropdown),
+	model = nexarisweather_timezone_model_new (g_value_get_pointer (value));
+	gtk_drop_down_set_model (GTK_DROP_DOWN (NexarisWEATHER_TIMEZONE_MENU (object)->dropdown),
 				 G_LIST_MODEL (model));
 	g_object_unref (model);
-	gtk_drop_down_set_selected (GTK_DROP_DOWN (MATEWEATHER_TIMEZONE_MENU (object)->dropdown), 0);
+	gtk_drop_down_set_selected (GTK_DROP_DOWN (NexarisWEATHER_TIMEZONE_MENU (object)->dropdown), 0);
 	break;
     }
 
     case PROP_TZID:
-	mateweather_timezone_menu_set_tzid (MATEWEATHER_TIMEZONE_MENU (object),
+	nexarisweather_timezone_menu_set_tzid (NexarisWEATHER_TIMEZONE_MENU (object),
 					     g_value_get_string (value));
 	break;
     default:
@@ -221,11 +221,11 @@ static void
 get_property (GObject *object, guint prop_id,
 	      GValue *value, GParamSpec *pspec)
 {
-    MateWeatherTimezoneMenu *menu = MATEWEATHER_TIMEZONE_MENU (object);
+    NexarisWeatherTimezoneMenu *menu = NexarisWEATHER_TIMEZONE_MENU (object);
 
     switch (prop_id) {
     case PROP_TZID:
-	g_value_set_string (value, mateweather_timezone_menu_get_tzid (menu));
+	g_value_set_string (value, nexarisweather_timezone_menu_get_tzid (menu));
 	break;
     default:
 	G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -236,7 +236,7 @@ get_property (GObject *object, guint prop_id,
 static void
 dropdown_selected (GtkDropDown           *dropdown,
 		   GParamSpec            *pspec,
-		   MateWeatherTimezoneMenu *menu)
+		   NexarisWeatherTimezoneMenu *menu)
 {
     guint pos;
     GListModel *model;
@@ -270,8 +270,8 @@ dropdown_selected (GtkDropDown           *dropdown,
     menu->last_selected = pos;
 
     if (menu->zone)
-	mateweather_timezone_unref (menu->zone);
-    menu->zone = item->zone ? mateweather_timezone_ref (item->zone) : NULL;
+	nexarisweather_timezone_unref (menu->zone);
+    menu->zone = item->zone ? nexarisweather_timezone_ref (item->zone) : NULL;
     g_object_unref (item);
 
     g_object_notify (G_OBJECT (menu), "tzid");
@@ -294,28 +294,28 @@ append_offset (GString *desc, int offset)
 }
 
 static char *
-get_offset (MateWeatherTimezone *zone)
+get_offset (NexarisWeatherTimezone *zone)
 {
     GString *desc;
 
     desc = g_string_new (NULL);
-    append_offset (desc, mateweather_timezone_get_offset (zone));
-    if (mateweather_timezone_has_dst (zone)) {
+    append_offset (desc, nexarisweather_timezone_get_offset (zone));
+    if (nexarisweather_timezone_has_dst (zone)) {
 	g_string_append (desc, " / ");
-	append_offset (desc, mateweather_timezone_get_dst_offset (zone));
+	append_offset (desc, nexarisweather_timezone_get_dst_offset (zone));
     }
     return g_string_free (desc, FALSE);
 }
 
 static void
-insert_location (GListStore *store, MateWeatherTimezone *zone, const char *loc_name)
+insert_location (GListStore *store, NexarisWeatherTimezone *zone, const char *loc_name)
 {
     char *name, *offset;
     TimezoneMenuItem *item;
 
     offset = get_offset (zone);
     name = g_strdup_printf ("%s <small>(%s)</small>",
-                            loc_name ? loc_name : mateweather_timezone_get_name (zone),
+                            loc_name ? loc_name : nexarisweather_timezone_get_name (zone),
                             offset);
     item = timezone_menu_item_new (name, zone, TRUE);
     g_list_store_append (store, item);
@@ -325,27 +325,27 @@ insert_location (GListStore *store, MateWeatherTimezone *zone, const char *loc_n
 }
 
 static void
-insert_locations (GListStore *store, MateWeatherLocation *loc)
+insert_locations (GListStore *store, NexarisWeatherLocation *loc)
 {
     int i;
 
-    if (mateweather_location_get_level (loc) < MATEWEATHER_LOCATION_COUNTRY) {
-	MateWeatherLocation **children;
+    if (nexarisweather_location_get_level (loc) < NexarisWEATHER_LOCATION_COUNTRY) {
+	NexarisWeatherLocation **children;
 
-	children = mateweather_location_get_children (loc);
+	children = nexarisweather_location_get_children (loc);
 	for (i = 0; children[i]; i++)
 	    insert_locations (store, children[i]);
-	mateweather_location_free_children (loc, children);
+	nexarisweather_location_free_children (loc, children);
     } else {
-	MateWeatherTimezone **zones;
+	NexarisWeatherTimezone **zones;
 	TimezoneMenuItem *item;
 
-	zones = mateweather_location_get_timezones (loc);
+	zones = nexarisweather_location_get_timezones (loc);
 	if (zones[1]) {
 	    /* A location with several timezones gets a non-selectable
 	     * header row followed by the zones themselves.
 	     */
-	    item = timezone_menu_item_new (mateweather_location_get_name (loc),
+	    item = timezone_menu_item_new (nexarisweather_location_get_name (loc),
 					   NULL, FALSE);
 	    g_list_store_append (store, item);
 	    g_object_unref (item);
@@ -354,19 +354,19 @@ insert_locations (GListStore *store, MateWeatherLocation *loc)
 		insert_location (store, zones[i], NULL);
 	    }
 	} else if (zones[0]) {
-	    insert_location (store, zones[0], mateweather_location_get_name (loc));
+	    insert_location (store, zones[0], nexarisweather_location_get_name (loc));
 	}
 
-	mateweather_location_free_timezones (loc, zones);
+	nexarisweather_location_free_timezones (loc, zones);
     }
 }
 
 static GListStore *
-mateweather_timezone_model_new (MateWeatherLocation *top)
+nexarisweather_timezone_model_new (NexarisWeatherLocation *top)
 {
     GListStore *store;
     char *unknown;
-    MateWeatherTimezone *utc;
+    NexarisWeatherTimezone *utc;
     TimezoneMenuItem *item;
 
     store = g_list_store_new (TIMEZONE_MENU_ITEM_TYPE);
@@ -377,10 +377,10 @@ mateweather_timezone_model_new (MateWeatherLocation *top)
     g_object_unref (item);
     g_free (unknown);
 
-    utc = mateweather_timezone_get_utc ();
+    utc = nexarisweather_timezone_get_utc ();
     if (utc) {
 	insert_location (store, utc, NULL);
-	mateweather_timezone_unref (utc);
+	nexarisweather_timezone_unref (utc);
     }
 
     insert_locations (store, top);
@@ -419,41 +419,41 @@ item_bind (GtkSignalListItemFactory *factory,
 }
 
 /**
- * mateweather_timezone_menu_new:
+ * nexarisweather_timezone_menu_new:
  * @top: the top-level location for the menu.
  *
- * Creates a new #MateWeatherTimezoneMenu.
+ * Creates a new #NexarisWeatherTimezoneMenu.
  *
  * @top will normally be a location returned from
- * mateweather_location_new_world(), but you can create a menu that
+ * nexarisweather_location_new_world(), but you can create a menu that
  * contains the timezones from a smaller set of locations if you want.
  *
- * Return value: the new #MateWeatherTimezoneMenu
+ * Return value: the new #NexarisWeatherTimezoneMenu
  **/
 GtkWidget *
-mateweather_timezone_menu_new (MateWeatherLocation *top)
+nexarisweather_timezone_menu_new (NexarisWeatherLocation *top)
 {
-    return g_object_new (MATEWEATHER_TYPE_TIMEZONE_MENU,
+    return g_object_new (NexarisWEATHER_TYPE_TIMEZONE_MENU,
 			 "top", top,
 			 NULL);
 }
 
 /**
- * mateweather_timezone_menu_set_tzid:
- * @menu: a #MateWeatherTimezoneMenu
+ * nexarisweather_timezone_menu_set_tzid:
+ * @menu: a #NexarisWeatherTimezoneMenu
  * @tzid: (allow-none): a tzdata id (eg, "America/New_York")
  *
  * Sets @menu to the given @tzid. If @tzid is %NULL, sets @menu to
  * "Unknown".
  **/
 void
-mateweather_timezone_menu_set_tzid (MateWeatherTimezoneMenu *menu,
+nexarisweather_timezone_menu_set_tzid (NexarisWeatherTimezoneMenu *menu,
 				    const char           *tzid)
 {
     GListModel *model;
     guint i, n_items;
 
-    g_return_if_fail (MATEWEATHER_IS_TIMEZONE_MENU (menu));
+    g_return_if_fail (NexarisWEATHER_IS_TIMEZONE_MENU (menu));
 
     if (!tzid) {
 	gtk_drop_down_set_selected (GTK_DROP_DOWN (menu->dropdown), 0);
@@ -470,7 +470,7 @@ mateweather_timezone_menu_set_tzid (MateWeatherTimezoneMenu *menu,
 	    continue;
 
 	if (item->zone &&
-	    !strcmp (mateweather_timezone_get_tzid (item->zone), tzid)) {
+	    !strcmp (nexarisweather_timezone_get_tzid (item->zone), tzid)) {
 	    gtk_drop_down_set_selected (GTK_DROP_DOWN (menu->dropdown), i);
 	    g_object_unref (item);
 	    return;
@@ -480,8 +480,8 @@ mateweather_timezone_menu_set_tzid (MateWeatherTimezoneMenu *menu,
 }
 
 /**
- * mateweather_timezone_menu_get_tzid:
- * @menu: a #MateWeatherTimezoneMenu
+ * nexarisweather_timezone_menu_get_tzid:
+ * @menu: a #NexarisWeatherTimezoneMenu
  *
  * Gets @menu's timezone id.
  *
@@ -489,11 +489,11 @@ mateweather_timezone_menu_set_tzid (MateWeatherTimezoneMenu *menu,
  * is selected.
  **/
 const char *
-mateweather_timezone_menu_get_tzid (MateWeatherTimezoneMenu *menu)
+nexarisweather_timezone_menu_get_tzid (NexarisWeatherTimezoneMenu *menu)
 {
-    g_return_val_if_fail (MATEWEATHER_IS_TIMEZONE_MENU (menu), NULL);
+    g_return_val_if_fail (NexarisWEATHER_IS_TIMEZONE_MENU (menu), NULL);
 
     if (!menu->zone)
 	return NULL;
-    return mateweather_timezone_get_tzid (menu->zone);
+    return nexarisweather_timezone_get_tzid (menu->zone);
 }

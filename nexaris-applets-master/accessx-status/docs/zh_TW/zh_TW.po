@@ -14,7 +14,7 @@ msgstr ""
 "PO-Revision-Date: 2026-08-05 08:48+0000\n"
 "Last-Translator: Alang Hsu <alang.hsu@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <https://translate.fedoraproject.org/"
-"projects/mate-desktop/applications/mate-applets-accessx-status/zh_TW/>\n"
+"projects/nexaris-desktop/applications/nexaris-applets-accessx-status/zh_TW/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -44,8 +44,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:24
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>MATE 文件專案</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Nexaris 文件專案</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:28
@@ -60,8 +60,8 @@ msgstr "<year>2003</year> <holder>Sun Microsystems</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:46 C/index.docbook:98
-msgid "MATE Documentation Project"
-msgstr "MATE 文件專案"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris 文件專案"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -72,7 +72,7 @@ msgstr "GNOME 文件專案"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:55
-msgid "<firstname>MATE Documentation Project</firstname> <surname/>"
+msgid "<firstname>Nexaris Documentation Project</firstname> <surname/>"
 msgstr ""
 
 #. (itstool) path: authorgroup/author
@@ -96,8 +96,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:96
-msgid "MATE Documentation Team"
-msgstr "MATE 文件團隊"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris 文件團隊"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:92
@@ -158,7 +158,7 @@ msgstr "回饋"
 msgid ""
 "To report a bug or make a suggestion regarding the Keyboard Accessibility "
 "Monitor applet or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 
@@ -211,7 +211,7 @@ msgstr ""
 #: C/index.docbook:163
 msgid ""
 "For more on using keyboard accessibility features, see the <ulink "
-"url=\"help:mate-access-guide\">Desktop Accessibility Guide</ulink>."
+"url=\"help:nexaris-access-guide\">Desktop Accessibility Guide</ulink>."
 msgstr ""
 
 #. (itstool) path: sect2/title
@@ -486,25 +486,25 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"本手冊是以 GFDL 散布的 MATE 手冊彙集的一部分。如果您想從彙集單獨散布本手冊，"
+"本手冊是以 GFDL 散布的 Nexaris 手冊彙集的一部分。如果您想從彙集單獨散布本手冊，"
 "可以如授權條款第 6 節所述，在手冊中加上授權條款的副本。"
 
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
-"許多公司用來區分其產品與服務的名稱均被主張為商標。凡這些名稱出現在任何 MATE "
-"文件中，且 MATE 文件專案成員已得知這些商標時，這些名稱會以大寫字母或首字母大"
+"許多公司用來區分其產品與服務的名稱均被主張為商標。凡這些名稱出現在任何 Nexaris "
+"文件中，且 Nexaris 文件專案成員已得知這些商標時，這些名稱會以大寫字母或首字母大"
 "寫呈現。"
 
 #. (itstool) path: listitem/para

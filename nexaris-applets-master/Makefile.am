@@ -4,11 +4,11 @@ if BUILD_GTOP_APPLETS
 gtop_SUBDIRS = $(gtop_applets)
 endif
 
-libmateweather_applets = \
-	mateweather
+libnexaris-weather_applets = \
+	nexarisweather
 
-if BUILD_LIBMATEWEATHER_APPLETS
-libmateweather_SUBDIRS = $(libmateweather_applets)
+if BUILD_LIBNEXARISWEATHER_APPLETS
+libnexaris-weather_SUBDIRS = $(libnexaris-weather_applets)
 endif
 
 if BUILD_BATTSTAT_APPLET
@@ -43,7 +43,7 @@ SUBDIRS = \
 	po \
 	$(always_built_SUBDIRS) \
 	$(gtop_SUBDIRS) \
-	$(libmateweather_SUBDIRS) \
+	$(libnexaris-weather_SUBDIRS) \
 	man	\
 	$(battstat_SUBDIR) \
 	$(accessx_status_SUBDIR) \
@@ -58,7 +58,7 @@ DIST_SUBDIRS = \
 	geyes \
 	battstat \
 	multiload \
-	mateweather \
+	nexarisweather \
 	man \
 	accessx-status \
 	stickynotes \

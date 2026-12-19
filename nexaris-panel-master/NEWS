@@ -1,10 +1,15 @@
-### mate-panel 1.29.2
+### nexaris-panel 1.29.2
 
   * Translations update from Fedora Weblate (#1564)
+  * Build: fix compile of the nexaris-panel classic sources (panel-toplevel.c
+    restore + symbol renames, missing panel-force-quit.h and
+    panel-action-protocol.h includes, panel-applets-manager-dbus.h
+    include path, NexarisLOCALEDIR fallback, libnexaris-weather unstable-API
+    macro for the clock applet)
 
-### mate-panel 1.29.1
+### nexaris-panel 1.29.1
 
-  * Build: Depend on mate-desktop 1.29.1
+  * Build: Depend on nexaris-desktop 1.29.1
   * wayland/tasklist: report task button geometry to the compositor
   * wncklet: Rebuild Wayland tasklist context menu to match Marco's
   * wayland/tasklist: hide skip-tasklist windows
@@ -59,8 +64,8 @@
   * fix memleaks
   * Use gint64 to track UNIX timestamps
   * clock: Add DBus 'activate' callback
-  * libmate-panel-applet: Bump library version to 2:0:0
-  * libmate-panel-applet: Register 'Activate' DBus method
+  * libnexaris-panel-applet: Bump library version to 2:0:0
+  * libnexaris-panel-applet: Register 'Activate' DBus method
   * wl-window-list: ensure same behavior with and without show desktop applet in panel
   * wncklet: fix preview window positioning for right & down
   * wayland-window-list: prevent overflow on panel restart and user changes of available space
@@ -93,16 +98,16 @@
   * panel-menu-button.c: apply a name to the main menu button
   * Clock Applet: Add scrollbar to Locations lists when the lists get too long
   * github-actions: Add missing dependency on Arch
-  * github-actions: Update mate-desktop dependency
+  * github-actions: Update nexaris-desktop dependency
   * github-actions: Cache ccache per-job
   * vgithub-actions: Use better grouping
   * github-actions: Further improve cppcheck accuracy
   * github-actions: Improve cppcheck accuracy
   * github-actions: Add clang build
   * github-actions: Tentatively re-enable ArchLinux upgrade
-  * github-actions: Split mate-desktop deps for clarity
+  * github-actions: Split nexaris-desktop deps for clarity
   * github-actions: Add some comments
-  * github actions: Cache mate-desktop build
+  * github actions: Cache nexaris-desktop build
   * github actions: Add an ArchLinux container build
   * github actions: Only run distcheck on Debian
   * travis-ci: Disable Debian Testing
@@ -122,21 +127,21 @@
   * wncklet: Remove unused attributes
   * wncklet: Remove icon loader function from window list applet
 
-### mate-panel 1.29.0
+### nexaris-panel 1.29.0
 
   * Bump version to 1.29.0
 
-### mate-panel 1.28.1
+### nexaris-panel 1.28.1
 
-  * Build: require mate-desktop 1.28.2
-  * [ci]  use mate-desktop 1.28.2 upon which this depends
-  * Use MateImageMenuItem properly
+  * Build: require nexaris-desktop 1.28.2
+  * [ci]  use nexaris-desktop 1.28.2 upon which this depends
+  * Use NexarisImageMenuItem properly
 
-### mate-panel 1.28.0
+### nexaris-panel 1.28.0
 
   * update translations
 
-### mate-panel 1.27.3
+### nexaris-panel 1.27.3
 
   * update translations
   * Revert "Add "center-stick" capability applets on the panel"
@@ -156,7 +161,7 @@
   * wncklet: Remove double assignment
   * Reduce scope of variables
   * Remove unused member PanelAction::type
-  * Optimize mate_panel_applet_settings_get_g*list()
+  * Optimize nexaris_panel_applet_settings_get_g*list()
   * clock: Simplify sort_locations_by_time()
   * Do not perform useless incoherent NULL check
   * Reorder array index limit check
@@ -169,20 +174,20 @@
   * Force-quit/x11: Fix misalignment of popup with multimonitors
   * Hidpi x11: center panel force-quit popup window
 
-### mate-panel 1.27.2
+### nexaris-panel 1.27.2
 
   * update translations
-  * libmate-panel-applet: don't use panel plug to find the screen
+  * libnexaris-panel-applet: don't use panel plug to find the screen
   * wayland-tasklist: really set maximum label width
   * wayland tasklist:  fit buttons to tasklist, limit button size, hide contents as necessary
   * notification-area: stop warning on removal
-  * Update org.mate.panel.object schema descriptions
+  * Update org.nexaris.panel.object schema descriptions
   * button-widget.c: replace tabs with 4 spaces
   * Wayland: Fix blurry rendering of panel launcher icons
   * Wayland: ensure tasklist buttons get widget name
   * wayland: stop tasklist overflowing over other applets
   * Clock applet/wayland: position calendar window same as in x11
-  * libmate-panel-applet/Makefile.am: Fix build with gettext 0.22
+  * libnexaris-panel-applet/Makefile.am: Fix build with gettext 0.22
   * Fix distribution of applet service files
   * Wayland, Tray applet: allow in-process applet to load, using SNI only (#1372)
   * Wayland, hidpi: do not scale buttons in wayland (#1370)
@@ -191,13 +196,13 @@
   * applets/wncklet/wayland-backend: Add basic context menu (#1276)
   * panel-run-dialog: Add accelerator keys for "list of known applications" (#1359)
 
-### mate-panel 1.27.1
+### nexaris-panel 1.27.1
 
   * update translations
   * Clock Applet: Update date/time and weather after resume from sleep mode
   * Update window-list.c
   * Update window-list.ui
-  * Update org.mate.panel.applet.window-list.gschema.xml.in
+  * Update org.nexaris.panel.applet.window-list.gschema.xml.in
   * wncklet: center previews when scaling is enabled
   * wncklet: fix incorrect preview positions for multiple monitors
   * wncklet: disable preview centering when scaling is enabled
@@ -221,7 +226,7 @@
   * clock: cast from function call of type 'gdouble' to non-matching type
   * wncklet: do not exceed workspace number when setting n_rows
 
-### mate-panel 1.27.0
+### nexaris-panel 1.27.0
 
   * update translations
   * wncklet: The values stored in the wrapper hash table are incorrect
@@ -252,16 +257,16 @@
   * fix show window thumbnails check button
   * adapt ui file to reverted window-list.c
   * Updated installation instructions ; added missing build dependency
-  * fix mate-desktop-item-edit executable
+  * fix nexaris-desktop-item-edit executable
 
-### mate-panel 1.26.0
+### nexaris-panel 1.26.0
 
   * update translations
   * Use absolute path g_get_home_dir replaces "~/"
   * Fix clock applet add location crash
   * Add the function of monitor panel launcher files
 
-### mate-panel 1.25.3
+### nexaris-panel 1.25.3
 
   * update translations
   * update copyright to 2021
@@ -293,24 +298,24 @@
   * wncklet: variable is assigned a value that is never used
   * wncklet: missing breaks on switch cases
 
-### mate-panel 1.25.2
+### nexaris-panel 1.25.2
 
   * update translations
   * Signal name is 'value-changed' for GtkSpinButton
   * applet: Avoid a NULL pointer dereference
-  * mate-panel-applet.h: tabs to spaces
-  * remove function calls to  mate_panel_applet_set_background_widget
+  * nexaris-panel-applet.h: tabs to spaces
+  * remove function calls to  nexaris_panel_applet_set_background_widget
   * window-list: remove intermediate steps to get scaled thumbnail
   * window-list: Get thumbnail size and scale in preview_window_thumbnail
   * cppcheck warning: The if condition is the same as the previous one
   * update issue template
   * window-list: Render thumbnails as cairo surfaces
   * panel-applets-manager: Boilerplate
-  * mate-panel-applet-factory: format code
-  * mate-panel-applet-factory: Boilerplate
+  * nexaris-panel-applet-factory: format code
+  * nexaris-panel-applet-factory: Boilerplate
   * fish: Do not to include the math.h library to get the PI value
   * Fix solid color controls after disabling compositor
-  * mate-panel-applet: Boilerplate
+  * nexaris-panel-applet: Boilerplate
   * Fix applet background for transparency
   * Don't enable transparency slider if not supported
   * Don't try to use transparent color if not supported
@@ -321,7 +326,7 @@
   * Drop background compositing
   * wncklet: function declaration isn't a prototype
   * configure: remove warning about option 'subdir-objects' is disabled
-  * Remove USE_MATE2_MACROS from autogen.sh (legacy)
+  * Remove USE_Nexaris2_MACROS from autogen.sh (legacy)
   * Use g_task... replace obsolete function g_ simple....
   * Show label about options not available on Wayland
   * Disable controls not applicable to Wayland
@@ -342,7 +347,7 @@
   * Remove variableScope warnings reported by cppcheck
   * wncklet: Check the length of the pixel data for empty thumbnails
 
-### mate-panel 1.25.1
+### nexaris-panel 1.25.1
 
   * sync with transifex
   * Handle locked down settings better when dropping an image URI
@@ -371,7 +376,7 @@
   * clock: Fix list iteration
   * panel-lockdown: Fix leaking string array
   * panel-menu-items: Fix leaking string
-  * mate-panel-applet: Fix leaking GVariantBuilder
+  * nexaris-panel-applet: Fix leaking GVariantBuilder
   * launcher: Fix leaking strings
   * clock: Fix leaking cairo surface
   * Clarify meaning of panel reset option
@@ -390,7 +395,7 @@
   * panel-util: switch to generic header for --disable-x11
   * add git.mk to generate .gitignore
 
-### mate-panel 1.25.0
+### nexaris-panel 1.25.0
 
   * sync with transifex
   * libegg: use git submodule
@@ -402,19 +407,19 @@
                         and bind its active property to sensitivity state
                         of GtkSpinButton
   * build: silent build warnings for distcheck
-  * use default MATE_COMPILE_WARNINGS level
+  * use default Nexaris_COMPILE_WARNINGS level
   * update icons
   * button-widget: Fix memory leak
   * Do not collect the translation for Icon
   * Enable applications in addto menu (fixes 1055) (#1056)
   * Remove warnings: function declaration isn’t a prototype
 
-### mate-panel 1.24.0
+### nexaris-panel 1.24.0
 
   * update translations
   * build: show warning flags on configure summary
 
-### mate-panel 1.23.3
+### nexaris-panel 1.23.3
 
   * update translations
   * Avoid double a11y description on panel toplevels
@@ -424,19 +429,19 @@
   * status-notifier: Render menu items as cairo surface
   * status-notifier: Render icons as cairo surface
   * na-tray: increase min_icon_size value
-  * fix mate-panel can not find mo file
+  * fix nexaris-panel can not find mo file
   * migrate from intltool to gettext
   * build: %.gschema.xml files were already generated by autogen.sh
   * pull from transifex with fixed greek language
 
-### mate-panel 1.23.2
+### nexaris-panel 1.23.2
 
   * update translations
   * fish: Use a higher resolution image for Wanda the Fish
   * Fetch clock formats using LC_TIME (as opposed to LANGUAGE)
   * Change the panel menu descriptions to better identify them
   * Load layouts from absolute paths
-  * Set compiler debug flags using MATE_DEBUG_CHECK
+  * Set compiler debug flags using Nexaris_DEBUG_CHECK
   * sn-item: avoid 'g_type_class_add_private'
   * notification_area/main: avoid 'g_type_class_add_private'
   * na-tray: avoid 'g_type_class_add_private'
@@ -457,7 +462,7 @@
   * Use monitor size instead of screen size in panel-toplevel.c
   * Add panel_multimonitor_get_bounds ()
 
-### mate-panel 1.23.1
+### nexaris-panel 1.23.1
 
   * update translations
   * Wayland support for panel-toplevel.c
@@ -466,10 +471,10 @@
   * Wayland support for panel-profile.c
   * Wayland support for main.c
   * Wayland support for panel-applet-container.c
-  * Fix out-of-process applets on X11 by fixing mate-panel-applet.c
-  * Wayland support for mate-panel-applet.c
+  * Fix out-of-process applets on X11 by fixing nexaris-panel-applet.c
+  * Wayland support for nexaris-panel-applet.c
   * Wayland support for libegg
-  * In mate-panel-applet-factory.c, only set screen when used
+  * In nexaris-panel-applet-factory.c, only set screen when used
   * Make system-tray X11-only
   * Make panel-struts X11-only
   * Reinit panel-multimonitor when screen is changed
@@ -483,11 +488,11 @@
   * Strings resistance
   * Fix Makefile.am to install in a given prefix path
   * Error in the correct place when applets are loaded on a platform they don't support
-  * Add supported platform values to *.mate-panel-applet files
+  * Add supported platform values to *.nexaris-panel-applet files
   * Load and store what platforms applets support
   * panel-addto support disabling applets
   * Panel addto Wayland support
-  * Add MATE_PANEL_APPLET_LIB_PREFIX environment variable
+  * Add Nexaris_PANEL_APPLET_LIB_PREFIX environment variable
   * Switch out wayland protocols for gtk-layer-shell dependency
   * Update FSF address
   * revert menu-bar: transfer focus correctly on alt-F1
@@ -495,8 +500,8 @@
   * Create FUNDING.yml
   * fix reloading the default layout after panel reset
   * fix random crashes on panel reset
-  * [mate-panel] Avoid deprecated g_type_class_add_private
-  * [libmate-panel-applet] Avoid deprecated g_type_class_add_private
+  * [nexaris-panel] Avoid deprecated g_type_class_add_private
+  * [libnexaris-panel-applet] Avoid deprecated g_type_class_add_private
   * Set compressed="true" for gresource text files
   * panel-toplevel: Clarify calculation precedence for '&' and '?'
   * button-widget: Clarify calculation precedence for '&' and '?'
@@ -505,7 +510,7 @@
   * window-list: Show window previews on hover
   * Fix panel applet keyboard focus trap
 
-### mate-panel 1.23.0
+### nexaris-panel 1.23.0
 
   * update translations
   * add volume-applet to fedora layout
@@ -522,13 +527,13 @@
   * GdkRectangle monitor -> monitor_geom
   * Change panel_toplevel_get_monitor_geometry to fill in a GdkRectangle instead of 4 ints
 
-### mate-panel 1.22.0
+### nexaris-panel 1.22.0
 
   * update translations
   * Ensure proper translation of the about dialog title
   * Make translatable the copyright in about dialog
   * Fix last menu with gtk_menu_popup and failure to follow panel theme
-  * mate-panel-applet.c: replace deprecated gtk_menu_popup
+  * nexaris-panel-applet.c: replace deprecated gtk_menu_popup
   * Properly align button menu positions on vertical panels
   * initial travis-CI support
   * fix crash on removing tray
@@ -542,16 +547,16 @@
   * Clock: Wayland support
   * wncklet: Error if compiling without X11 support
   * Notification area: error if compiling without X11 support
-  * applet.c: Remove unused mate_panel_applet_position_menu ()
+  * applet.c: Remove unused nexaris_panel_applet_position_menu ()
 
-### mate-panel 1.21.4
+### nexaris-panel 1.21.4
 
   * update translations
-  * libmate-panel-applet: Add comments in headers to explain Wayland behavior
-  * libmate-panel-applet: mate-panel-applet.c Wayland support
-  * libmate-panel-applet: Applet factory Wayland support
-  * libmate-panel-applet: Error if panel-plug is built without X11
-  * libmate-panel-applet: Stop X11 specific files from building on Wayland
+  * libnexaris-panel-applet: Add comments in headers to explain Wayland behavior
+  * libnexaris-panel-applet: nexaris-panel-applet.c Wayland support
+  * libnexaris-panel-applet: Applet factory Wayland support
+  * libnexaris-panel-applet: Error if panel-plug is built without X11
+  * libnexaris-panel-applet: Stop X11 specific files from building on Wayland
   * eggsmclient: avoid deprecated 'g_type_class_add_private'
   * clock: set  horizontal padding for clock-button
   * panel-config-global: avoid deprecated 'g_settings_list_keys'
@@ -561,7 +566,7 @@
   * README: don't mention dbus-glib which is not needed anymore
   * Clock: Fix weather icon size selection for panel height
   * Clock: ensure weather icon resizes with panel
-  * Tray: Fix too-wide icon spacing after mate-polkit has been used w sni
+  * Tray: Fix too-wide icon spacing after nexaris-polkit has been used w sni
   * clock: force no button vertical padding and margin
   * disable deprecation warnings for distcheck
   * Disallow building without X11 support
@@ -578,12 +583,12 @@
   * Remove legacy X11 package detection
   * panel-gtk: Fix memory leaks
 
-### mate-panel 1.21.3
+### nexaris-panel 1.21.3
 
   * update translations
   * Use make functions for HELP_LINGUAS
   * Check if manager->proxy is NULL
-  * Migrate mate-panel from dbus-glib to gdbus
+  * Migrate nexaris-panel from dbus-glib to gdbus
   * notification-area-preferences-dialog.ui: avoid GtkButton:use-stock
   * Fix GdkSeat warning
   * Ensure alt-F1 can show the menu even if no menu applet on panel
@@ -598,7 +603,7 @@
   * Clock applet help: Add Show week numbers in calendar
   * Clock applet help: Fix speed unit for meters per second
 
-### mate-panel 1.21.2
+### nexaris-panel 1.21.2
 
   * sync with transifex
   * menu-bar: transfer focus correctly on alt-F1
@@ -608,7 +613,7 @@
   * applets: Guard against GTK scale-factor fixes on GtkSocket
   * window-list: Skip setting size hints until WnckTasklist has items to show.
   * applets: Fix runtime error messages
-  * mate-panel-applet: setup_x_error_handler for in-process applets too
+  * nexaris-panel-applet: setup_x_error_handler for in-process applets too
   * GTK 3.23: fix applet size allocation
   * fish: avoid deprecated 'gtk_window_set_wmclass'
   * Tray: simplify force-redraw, use code that actually works
@@ -619,7 +624,7 @@
   * na-tray-child: remove na_tray_child_size_allocate
   * panel-menu-button: replace deprecated gtk_menu_popup
   * na-tray-child: replace deprecated gdk_error_trap_push/pop functions
-  * libmate-panel-applet: replace deprecated gdk_error_trap functions
+  * libnexaris-panel-applet: replace deprecated gdk_error_trap functions
   * panel-xutils: replace deprecated gdk_error_trap functions
   * panel-util: replace deprecated gdk_flush
   * main: replace deprecated gdk_flush
@@ -632,12 +637,12 @@
   * Panel-gtk.c: Show menu icons only when "menus-have-icons" is set
   * workspace-switcher: provide themed fallback color
 
-### mate-panel 1.21.1
+### nexaris-panel 1.21.1
 
   * Translations update
-  * update mate-menus requiremnt
+  * update nexaris-menus requiremnt
   * panel-menu-button.c: Force use basename for compare
-  * Support new mate-menus api
+  * Support new nexaris-menus api
   * Convert launcher icons to cairo surfaces
   * fix rendering and removal of in-process applets on unexpanded panel
   * applet.c: avoid deprecated GtkImageMenuItem
@@ -648,7 +653,7 @@
   * fish: Install fish animations in fish-specific directory
   * fish: drop wanda image from gresource
 
-### mate-panel 1.21.0
+### nexaris-panel 1.21.0
 
   * Translations update
   * css: use parsing-error signal to warn on bad css file or image
@@ -670,7 +675,7 @@
   * panel-test-applets.ui: avoid deprecated:
   * window-list.ui: avoid GtkVBox and GtkButton:use-stock
   * workspace-switcher.ui: avoid deprecated GtkButton:use-stock
-  * Theme: show applet handles on non-MATE themes
+  * Theme: show applet handles on non-Nexaris themes
   * panel-properties-dialog.ui: avoid GtkButton:use-stock and GtkImage:stock
   * fish.ui: avoid deprecated:
   * clock.ui: avoid deprecated:
@@ -694,10 +699,10 @@
   * Scale monitor geometries down to device pixels to support multiple monitors in HiDPI
   * Drawer cleanup and fix arrow behavior
 
-### mate-panel 1.20.0
+### nexaris-panel 1.20.0
 
   * Translations update
-  * Added gir for mate_panel_applet_set_size_hints()
+  * Added gir for nexaris_panel_applet_set_size_hints()
   * panel-stock-icons.c: Fix warnings in ~/.xsession-errors
   * Fix run dialog show-program-list enabling
   * require GTK+ 3.22 and GLib 2.50
@@ -708,11 +713,11 @@
   * background: reword warning about unsupported background-image value
   * set the "document-properties" icon in "Edit Menus"
 
-### mate-panel 1.19.6
+### nexaris-panel 1.19.6
 
   * Support panel auto-scaling for HiDPI displays
 
-### mate-panel 1.19.5
+### nexaris-panel 1.19.5
 
   * Translations update
   * bump minimum required libwnck version to 3.4.6
@@ -734,7 +739,7 @@
   * status-notifier: fix failure to show icon for missing icon
   * Spelling: apps, … spaced comma
 
-### mate-panel 1.19.4
+### nexaris-panel 1.19.4
 
   * Translations update
   * WidthOfScreen and HeightOfScreen implementation
@@ -748,7 +753,7 @@
   * panel-applet-frame-dbus.c: comment out never used code block
   * panel-toplevel: remove duplicate break statement
   * status-notifier: remove duplicate check found by cppcheck
-  * status-notifier: hide mate-polkit icon if passive
+  * status-notifier: hide nexaris-polkit icon if passive
   * Apply position fix on popup to GTK 3.20 and earlier
   * GTK 3.22 status notifier: reposition menu when size changes
   * GTK 3.22/status-notifer Fix menu position if size changed since last shown
@@ -761,7 +766,7 @@
   * gtk 3.22: avoid deprecated gdk_screen_get_monitor... functions:
   * Add a gsettings key to enable/disable SNI Support (#600)
 
-### mate-panel 1.19.3
+### nexaris-panel 1.19.3
 
   * Translations update
   * wncklet: stop segfaults, warnings on removing in-process switcher, window-list
@@ -769,17 +774,17 @@
   * Fish: stop all warnings on removing when built in-process
   * Clock: fix removal warnings when in-process applet removed
   * clock: stop segfault on removing applet when built in-process
-  * libmate-panel-applet: fix typos in id->factory_id rename
-  * libmate-panel-applet: Only declare _panel_applet_shlib_factory() when needed
-  * libmate-panel-applet: fix error in unregistering dbus object
-  * libmate-panel-applet: fix build warning
-  * libmate-panel-applet: fix introspection
-  * libmate-panel-applet: unown bus name and unregister dbus object
-  * libmate-panel-applet GTK 3.14/3.16: fix custom bg w alpha
-  * libmate-panel-applet: include dummy variable in factory for certian applets
-  * libmate-panel-applet: fix bg rendering for in-process applets
+  * libnexaris-panel-applet: fix typos in id->factory_id rename
+  * libnexaris-panel-applet: Only declare _panel_applet_shlib_factory() when needed
+  * libnexaris-panel-applet: fix error in unregistering dbus object
+  * libnexaris-panel-applet: fix build warning
+  * libnexaris-panel-applet: fix introspection
+  * libnexaris-panel-applet: unown bus name and unregister dbus object
+  * libnexaris-panel-applet GTK 3.14/3.16: fix custom bg w alpha
+  * libnexaris-panel-applet: include dummy variable in factory for certian applets
+  * libnexaris-panel-applet: fix bg rendering for in-process applets
   * libpanel-applet/panel-applet.h: Rename id to factory_id for factory
-  * limatepanel-applet: add panel-applet-private.h
+  * linexarispanel-applet: add panel-applet-private.h
   * don't use GtkPlug/GtkSocket for in process applets
   * make it possible to get applet widget
   * libpanel-applet: add panel_applet_factory_get_applet_widget
@@ -797,7 +802,7 @@
   * avoid deprecated gdk_display_get_screen
   * don't use deprecated gtk_show_uri
 
-### mate-panel 1.19.2
+### nexaris-panel 1.19.2
 
   * Translations update
   * avoid deprecated gdk_screen_get_number
@@ -808,7 +813,7 @@
   * clock: fix hovering over timezone text, causes panel to scale beyond screen limit
   * GTK 3.18+ fix transparent default panel bg
 
-### mate-panel 1.19.1
+### nexaris-panel 1.19.1
 
   * Translations update
   * menu: restore focus after drag-n-dropping menuitem outside
@@ -828,7 +833,7 @@
   * action-button: disconnect from GSettings when applet is removed
   * remove a needless glib check
 
-### mate-panel 1.19.0
+### nexaris-panel 1.19.0
 
   * Translations update
   * status-notifier: fix crash on unknown signal name
@@ -838,7 +843,7 @@
   * Run dialog: Add option to reverse history view
   * Run dialog: Fix wrong history len with max size 1
   * Run dialog: Allow changing history size
-  * doc: drop ancient MateConf references
+  * doc: drop ancient NexarisConf references
   * Run dialog: Fix wrong history order
   * status-notifier: Do not hide passive items
   * update copyright year to 2017
@@ -859,12 +864,12 @@
   * status-notifier: Plug a memory leak
   * notification area: Fix memory leak sorting items
 
-### mate-panel 1.18.0
+### nexaris-panel 1.18.0
 
   * NEWS: use consistent, project wide, markdown-like formatting
     to make generating release announcements easier
-  * Build: require libmate-menu >= 1.10 and dconf >= 0.13.4
-  * Build: require libmateweather and libmate-desktop >= 1.17
+  * Build: require libnexaris-menu >= 1.10 and dconf >= 0.13.4
+  * Build: require libnexaris-weather and libnexaris-desktop >= 1.17
   * Move to GTK+3 (require GTK+ >= 3.14), drop GTK+2 code and
     --with-gtk build option
   * Launchers: add desktop actions support for additional launch
@@ -877,7 +882,7 @@
   * Some code cleanups
   * Translations update
 
-### mate-panel 1.16.1
+### nexaris-panel 1.16.1
 
   * Clock applet: mark current day in the calendar
   * Clock applet: update tooltip only when new text is different
@@ -887,30 +892,30 @@
   * GTK+3: fix showing icon at mouse cursor on launcher drag-n-drop
   * GTK+3: fix a heap of runtime warnings
 
-### mate-panel 1.16.0
+### nexaris-panel 1.16.0
 
-  * Use GtkAboutDialog instead of MateAboutDialog
+  * Use GtkAboutDialog instead of NexarisAboutDialog
   * GTK+3: use GtkColorButton/GtkColorChooser in properties dialog
   * GTK+3: fix a lot of deprecations
   * Some more fixes and cleanups
   * Translations update
 
-### mate-panel 1.14.2
+### nexaris-panel 1.14.2
 
   * Some fixes for opensuse.layout
   * Some more fixes and cleanups
   * Translations update
   * Make distcheck use currently selected GTK+ version
 
-### mate-panel 1.14.1
+### nexaris-panel 1.14.1
 
   * Fix missing focus for panel widgets (needed for Orca to work)
   * Some more fixes and cleanups
   * Translations update
 
-### mate-panel 1.14.0
+### nexaris-panel 1.14.0
 
-  * Drop MateConf migration script
+  * Drop NexarisConf migration script
   * Add separate "Delete" button in reload applet dialog, and
     make "Don't Reload" button do what it says (it won't delete
     applet permanently now)
@@ -928,7 +933,7 @@
   * Translations update
   * Add Changelog generation
 
-### mate-panel 1.12.2
+### nexaris-panel 1.12.2
 
   * Drawer applet: fix occasional stretching of drawer's panel
     over the entire screen
@@ -936,12 +941,12 @@
   * GTK+3: fix infinite loop with some themes
   * Some more fixes
 
-### mate-panel 1.12.1
+### nexaris-panel 1.12.1
 
   * GTK+3: fix background in some themes
   * Some more fixes
 
-### mate-panel 1.12.0
+### nexaris-panel 1.12.0
 
   * Require xrandr 1.3
   * Add option to enable/disable week numbers in calendar
@@ -952,7 +957,7 @@
   * Multiple GTK+3 fixes
   * Some more fixes and cleanups
 
-### mate-panel 1.10.1
+### nexaris-panel 1.10.1
 
   * Fish and clock applets: help fixes
   * Drawer applet: fix opening after adding applets to it
@@ -961,7 +966,7 @@
   * Some code cleanup
   * Translations updates
 
-### mate-panel 1.10.0
+### nexaris-panel 1.10.0
 
   * Gtk3, Fix deprecated use of gdk pointer api
   * Gtk3, Port all GtkStyle to GtkStyleContext
@@ -979,20 +984,20 @@
   * Use gtk icon cache instead of custom one
   * Several small fixes by monsta
 
-### mate-panel 1.8.0
+### nexaris-panel 1.8.0
 
-  * Added support for multiple layouts, stored in $(datadir)/mate-panel/layouts
+  * Added support for multiple layouts, stored in $(datadir)/nexaris-panel/layouts
   * Added --layout parameter
   * Add hook to support run dialog and main menu opening with metacity
   * Switch to libwnck
-  * Use yelp-tools instead of mate-doc-utils
+  * Use yelp-tools instead of nexaris-doc-utils
 
-### mate-panel 1.6.0
+### nexaris-panel 1.6.0
 
   * add --run-dialog option to open run dialog
   * migration to gsettings
   * panel-menu-button: supports changed notify for new "has-arrow" key
   * clock applet: removed evolution support
   * default layout: default panel layout is loaded from
-    $(datadir)/mate-panel/panel-default-layout.mate. You can ovverride it by
-    providing $(datadir)/mate-panel/panel-default-layout.dist.
+    $(datadir)/nexaris-panel/panel-default-layout.nexaris. You can ovverride it by
+    providing $(datadir)/nexaris-panel/panel-default-layout.dist.

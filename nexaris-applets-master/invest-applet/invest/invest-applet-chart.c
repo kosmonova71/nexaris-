@@ -1,6 +1,6 @@
 /*
- * MATE Invest Applet - Chart functionality
- * Copyright (C) 2025 MATE developers
+ * Nexaris Invest Applet - Chart functionality
+ * Copyright (C) 2025 Nexaris developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,8 +24,8 @@
 #include <json-glib/json-glib.h>
 #include <libsoup/soup.h>
 #include <cairo/cairo.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 #include "invest-applet-chart.h"
 
 typedef struct _StockChartData StockChartData;
@@ -138,7 +138,7 @@ invest_chart_show (InvestChart *chart)
     g_signal_connect (chart->window, "key-press-event", G_CALLBACK (chart_window_key_press), chart);
 
     gtk_widget_set_can_focus (chart->window, TRUE);
-    gtk_widget_show_all (chart->window);
+    gtk_widget_set_visible (chart->window, TRUE);
 
     fetch_chart_data (chart);
 }

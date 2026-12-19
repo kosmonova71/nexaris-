@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja-actions package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
@@ -22,7 +22,7 @@ msgstr ""
 "POT-Creation-Date: 2022-10-29 15:29+0200\n"
 "PO-Revision-Date: 2021-02-27 13:10+0000\n"
 "Last-Translator: dsafsadf <heneral@gmail.com>, 2025\n"
-"Language-Team: Ukrainian (https://app.transifex.com/mate/teams/13566/uk/)\n"
+"Language-Team: Ukrainian (https://app.transifex.com/nexaris/teams/13566/uk/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -102,11 +102,11 @@ msgstr "Графічний інтерфейс для створення та р�
 msgid ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 The MATE developers"
+"Copyright © 2021 The Nexaris developers"
 msgstr ""
 "Авторське право © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Авторське право © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Авторське право © 2021 The MATE developers"
+"Авторське право © 2021 The Nexaris developers"
 
 #: src/core/na-about.c:99
 msgid "Caja-Actions"
@@ -121,8 +121,8 @@ msgstr ""
 "Юрій Яновський <lytvyn349@ukr.net>"
 
 #: src/core/na-desktop-environment.c:39
-msgid "MATE desktop"
-msgstr "Стільниця MATE"
+msgid "Nexaris desktop"
+msgstr "Стільниця Nexaris"
 
 #: src/core/na-desktop-environment.c:40
 msgid "KDE desktop"
@@ -769,8 +769,8 @@ msgid "Write error in I/O provider."
 msgstr "Помилка запису в постачальнику вводу/виводу."
 
 #: src/core/na-io-provider.c:1436
-msgid "Unable to delete MateConf schemas."
-msgstr "Не вдалося видалити схеми MateConf."
+msgid "Unable to delete NexarisConf schemas."
+msgstr "Не вдалося видалити схеми NexarisConf."
 
 #: src/core/na-io-provider.c:1440
 msgid "Unable to delete configuration."
@@ -1722,8 +1722,8 @@ msgstr "Налаштуйте елементи, які будуть додані 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: src/cact/cact.desktop.in:13
-msgid "caja;actions;configuration;tool;settings;MATE;filebrowser;"
-msgstr "caja;actions;configuration;tool;settings;MATE;filebrowser;"
+msgid "caja;actions;configuration;tool;settings;Nexaris;filebrowser;"
+msgstr "caja;actions;configuration;tool;settings;Nexaris;filebrowser;"
 
 #. Translators: The action <label> is about to be exported
 #: src/cact/cact-export-ask.c:401
@@ -3854,15 +3854,15 @@ msgid "Output the menu schemas"
 msgstr "Вивести схеми меню"
 
 #: src/utils/na-print-schemas.c:136
-msgid "Output the Caja-Actions MateConf schemas on stdout."
-msgstr "Вивести схеми Caja-Actions MateConf на stdout."
+msgid "Output the Caja-Actions NexarisConf schemas on stdout."
+msgstr "Вивести схеми Caja-Actions NexarisConf на stdout."
 
 #: src/utils/na-print-schemas.c:140
 msgid ""
-"As of version 3.1.0, MateConf as an I/O provider is deprecated.\n"
+"As of version 3.1.0, NexarisConf as an I/O provider is deprecated.\n"
 "This program is no more maintained."
 msgstr ""
-"Починаючи з версії 3.1.0, MateConf як провайдер вводу/виводу застарів.\n"
+"Починаючи з версії 3.1.0, NexarisConf як провайдер вводу/виводу застарів.\n"
 "Ця програма більше не підтримується."
 
 #: src/utils/na-print-schemas.c:159

@@ -10,7 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2018-09-27 15:08+0000\n"
 "Last-Translator: Transifex Bot <>, 2026\n"
-"Language-Team: Norwegian Nynorsk (https://app.transifex.com/mate/teams/13566/nn/)\n"
+"Language-Team: Norwegian Nynorsk (https://app.transifex.com/nexaris/teams/13566/nn/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -40,7 +40,7 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:24
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
 msgstr ""
 
 #. (itstool) path: articleinfo/copyright
@@ -56,8 +56,8 @@ msgstr "<year>2003</year> <holder>Sun Microsystems</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:46 C/index.docbook:98
-msgid "MATE Documentation Project"
-msgstr "MATE Dokumentasjonsprosjekt"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris Dokumentasjonsprosjekt"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -68,8 +68,8 @@ msgstr "GNOME Dokumentasjonsprosjekt"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:55
-msgid "<firstname>MATE Documentation Project</firstname> <surname/>"
-msgstr "<firstname>MATE Dokumentasjonsprosjekt</firstname><surname/>"
+msgid "<firstname>Nexaris Documentation Project</firstname> <surname/>"
+msgstr "<firstname>Nexaris Dokumentasjonsprosjekt</firstname><surname/>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:59
@@ -97,8 +97,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:96
-msgid "MATE Documentation Team"
-msgstr "MATE Dokumentasjonslag"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris Dokumentasjonslag"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:92
@@ -168,12 +168,12 @@ msgstr "Tilbakemelding"
 msgid ""
 "To report a bug or make a suggestion regarding the Keyboard Accessibility "
 "Monitor applet or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 "For å seie ifrå om programfeil eller sende framlegg om miniprogrammet for "
 "tastaturtilgjengesynaren eller denne brukarrettleiinga, følg rettleiinga på "
-"<ulink url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Sida for "
+"<ulink url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Sida for "
 "tilbakemelding</ulink>."
 
 #. (itstool) path: article/indexterm
@@ -235,10 +235,10 @@ msgstr ""
 #: C/index.docbook:163
 msgid ""
 "For more on using keyboard accessibility features, see the <ulink "
-"url=\"help:mate-access-guide\">Desktop Accessibility Guide</ulink>."
+"url=\"help:nexaris-access-guide\">Desktop Accessibility Guide</ulink>."
 msgstr ""
 "For å lese vidare om tastaturtilgjengefunksjonane, sjå <ulink "
-"url=\"help:mate-access-guide\">Rettleiinga for skrivebordtilgjenge</ulink>."
+"url=\"help:nexaris-access-guide\">Rettleiinga for skrivebordtilgjenge</ulink>."
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:167
@@ -564,7 +564,7 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
@@ -574,8 +574,8 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""

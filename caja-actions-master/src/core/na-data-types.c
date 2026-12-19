@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -36,8 +36,8 @@
 
 typedef struct {
 	guint  type;
-	gchar *mateconf_dump_key;
-	gchar *mateconf_secondary_key;
+	gchar *nexarismconf_dump_key;
+	gchar *nexarismconf_secondary_key;
 }
 	FactoryType;
 
@@ -53,10 +53,10 @@ static FactoryType st_factory_type[] = {
 };
 
 /**
- * na_data_types_get_mateconf_dump_key:
+ * na_data_types_get_nexarismconf_dump_key:
  * @type: the FactoryData type.
  *
- * Returns: the MateConf key suitable for this type.
+ * Returns: the NexarisConf key suitable for this type.
  *
  * The returned key is owned by the factory data management system, and
  * should not be released by the caller.
@@ -64,15 +64,15 @@ static FactoryType st_factory_type[] = {
  * Since: 2.30
  */
 const gchar *
-na_data_types_get_mateconf_dump_key( guint type )
+na_data_types_get_nexarismconf_dump_key( guint type )
 {
-	static const gchar *thisfn = "na_data_types_get_mateconf_dump_key";
+	static const gchar *thisfn = "na_data_types_get_nexarismconf_dump_key";
 	FactoryType *str;
 
 	str = st_factory_type;
 	while( str->type ){
 		if( str->type == type ){
-			return( str->mateconf_dump_key );
+			return( str->nexarismconf_dump_key );
 		}
 		str++;
 	}

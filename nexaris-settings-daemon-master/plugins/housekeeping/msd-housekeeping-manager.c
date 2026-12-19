@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2008 Michael J. Chudobiak <mjc@avtechpulse.com>
  * Copyright (C) 2012 Jasmine Hassan <jasmine.aura@gmail.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@
 #include <glib/gstdio.h>
 #include <string.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-housekeeping-manager.h"
 #include "msd-disk-space.h"
 
@@ -34,7 +34,7 @@
 #define INTERVAL_TWO_MINUTES 2*60
 
 /* Thumbnail cleaner */
-#define THUMB_CACHE_SCHEMA	"org.mate.thumbnail-cache"
+#define THUMB_CACHE_SCHEMA	"org.nexaris.thumbnail-cache"
 #define THUMB_CACHE_KEY_AGE	"maximum-age"
 #define THUMB_CACHE_KEY_SIZE	"maximum-size"
 
@@ -179,7 +179,7 @@ purge_thumbnail_cache (MsdHousekeepingManager *manager)
         path = g_build_filename (g_get_user_cache_dir (),
                                  "thumbnails",
                                  "fail",
-                                 "mate-thumbnail-factory",
+                                 "nexaris-thumbnail-factory",
                                  NULL);
         files = read_dir_for_purge (path, files);
         g_free (path);
@@ -243,7 +243,7 @@ msd_housekeeping_manager_start (MsdHousekeepingManager *manager,
                                 GError                **error)
 {
         g_debug ("Starting housekeeping manager");
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         /* Clean once, a few minutes after start-up */
         do_cleanup_soon (manager);
@@ -252,7 +252,7 @@ msd_housekeeping_manager_start (MsdHousekeepingManager *manager,
         manager->long_term_cb = g_timeout_add_seconds (INTERVAL_ONCE_A_DAY,
                                       (GSourceFunc) do_cleanup,
                                       manager);
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }

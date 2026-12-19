@@ -35,7 +35,7 @@
 #include <glib/gi18n.h>
 
 #include <eel/eel-glib-extensions.h>
-#include <eel/eel-mate-extensions.h>
+#include <eel/eel-nexaris-extensions.h>
 #include <eel/eel-stock-dialogs.h>
 #include <eel/eel-string.h>
 
@@ -158,7 +158,7 @@ forget_history_if_confirmed (CajaWindow *window)
                                          "edit-clear", RESPONSE_FORGET,
                                          GTK_WINDOW (window));
 
-    gtk_widget_show (GTK_WIDGET (dialog));
+    gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 
     g_signal_connect (dialog, "response",
                       G_CALLBACK (forget_history_if_yes), NULL);
@@ -1026,11 +1026,9 @@ caja_navigation_window_initialize_actions (CajaNavigationWindow *window)
                                  action);
     g_object_unref (action);
 
-    /* GTK4: CajaViewAsAction is a plain GObject, not a GtkAction, so it
-     * cannot be registered with the action-group shim (doing so writes
-     * past the instance). The "ViewAs" toolitem is skipped until the
-     * toolbar shim can host custom widgets; the View-menu "View as"
-     * entries use the separate view_as_action_group. */
+    /* GTK4: CajaViewAsAction is a plain GObject; the toolbar uses
+     * caja_view_as_action_create_combo() directly.  View-menu entries
+     * continue to use the separate view_as_action_group. */
     G_GNUC_END_IGNORE_DEPRECATIONS;
 
     ui_manager = caja_window_get_ui_manager (CAJA_WINDOW (window));

@@ -354,7 +354,7 @@
 2008-02-15  Luca Ferretti  <elle.uca@libero.it>
 
 	* it.po: Updated Italian translation.
-	* libmatekbd.pot: Removed, this file shouldn't be on svn.
+	* libnexaris-kbd.pot: Removed, this file shouldn't be on svn.
 
 2008-02-15  Gil Forcada  <gforcada@gnome.org>
 
@@ -378,7 +378,7 @@
 
 2008-02-07  Artur Flinta  <aflinta@svn.gnome.org>
 
-	* pl.po: Updated Polish translation by MATE PL Team.
+	* pl.po: Updated Polish translation by Nexaris PL Team.
 
 2008-02-03  Takeshi AIHANA <takeshi.aihana@gmail.com>
 
@@ -563,7 +563,7 @@
 
 2007-07-04  Artur Flinta  <aflinta@svn.gnome.org>
 
-	* pl.po: Updated Polish translation by MATE PL Team.
+	* pl.po: Updated Polish translation by Nexaris PL Team.
 
 2007-06-27  Clytie Siddall <clytie@riverland.net.au>
 
@@ -701,7 +701,7 @@
 2007-03-25  Leonardo Ferreira Fontenelle  <leonardof@svn.gnome.org>
 
 	* pt_BR.po: Added Brazilian Portuguese translation (with 23 messages
-	from mate-applets).
+	from nexaris-applets).
 
 2007-03-22  Josep Puigdemont i Casamajó  <josep.puigdemont@gmail.com>
 

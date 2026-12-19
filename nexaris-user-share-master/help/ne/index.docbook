@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
 <!ENTITY appversion "2.26">
-<!ENTITY app "mate-user-share">
+<!ENTITY app "nexaris-user-share">
 ]>
 <article id="index" lang="ne">
   <articleinfo>
 	 <title lang="en">Personal File Sharing Manual</title>
      <copyright lang="en">
        <year>2015-2020</year>
-       <holder>MATE Documentation Project</holder>
+       <holder>Nexaris Documentation Project</holder>
      </copyright>
 	 <copyright lang="en">
 		<year>2009</year>
@@ -34,41 +34,41 @@
 		  </revdescription>
 		</revision>
 	 </revhistory>
-	 <releaseinfo lang="en">This manual describes version 2.26 of mate-user-share.</releaseinfo>
+	 <releaseinfo lang="en">This manual describes version 2.26 of nexaris-user-share.</releaseinfo>
 	 <legalnotice>
 		<title lang="en">Feedback</title>
-		<para lang="en">To report a bug or make a suggestion regarding the mate-user-share application or this manual, follow the directions in the <ulink url="help:mate-user-guide/feedback" type="help">MATE Feedback Page</ulink>.</para>
+		<para lang="en">To report a bug or make a suggestion regarding the nexaris-user-share application or this manual, follow the directions in the <ulink url="help:nexaris-user-guide/feedback" type="help">Nexaris Feedback Page</ulink>.</para>
 	 </legalnotice>
     <abstract role="description">
-      <para lang="en">mate-user-share is a session service that enables easy sharing of files
+      <para lang="en">nexaris-user-share is a session service that enables easy sharing of files
       between several computers.</para>
     </abstract>
   </articleinfo>
-  <indexterm lang="en"><primary>mate-user-share</primary></indexterm>
+  <indexterm lang="en"><primary>nexaris-user-share</primary></indexterm>
   <indexterm lang="en"><primary>file sharing</primary></indexterm>
   <indexterm lang="en"><primary>sharing</primary></indexterm>
 
-  <sect1 id="mate-user-share-intro">
+  <sect1 id="nexaris-user-share-intro">
 	 <title>परिचय</title>
 	 <para lang="en">
-		mate-user-share is a session service that exports the contents of the <filename>Public</filename> folder in your home directory, so that they can easily be accessed from other computers on the same local network. On the other computers, the shared folder will appear with a name like '<replaceable>user</replaceable>'s shared files' in the <application>caja</application> Network window, where <replaceable>user</replaceable> will be replaced by your user name.
+		nexaris-user-share is a session service that exports the contents of the <filename>Public</filename> folder in your home directory, so that they can easily be accessed from other computers on the same local network. On the other computers, the shared folder will appear with a name like '<replaceable>user</replaceable>'s shared files' in the <application>caja</application> Network window, where <replaceable>user</replaceable> will be replaced by your user name.
 	 </para>
 	 <para lang="en">
-		mate-user-share uses a WebDAV server to share the <filename>Public</filename> folder, and advertises the share on the local network using mDNS.
+		nexaris-user-share uses a WebDAV server to share the <filename>Public</filename> folder, and advertises the share on the local network using mDNS.
 	 </para>
          <para lang="en">
-		Additionally, mate-user-share can make the shared files available via ObexFTP over Bluetooth, and receive files that are sent to your computer via Bluetooth via ObexPush.
+		Additionally, nexaris-user-share can make the shared files available via ObexFTP over Bluetooth, and receive files that are sent to your computer via Bluetooth via ObexPush.
          </para>
   </sect1>
 
-  <sect1 id="mate-user-share-getting-started">
+  <sect1 id="nexaris-user-share-getting-started">
     <title lang="en">Getting started</title>
 
-    <sect2 id="mate-user-share-start">
-       <title lang="en">Starting mate-user-share</title>
+    <sect2 id="nexaris-user-share-start">
+       <title lang="en">Starting nexaris-user-share</title>
 
        <para lang="en">
-         The mate-user-share service is normally started by <application>mate-session</application> when you log in. You can change this by opening <menuchoice><guimenu>Preferences</guimenu><guimenu>Startup Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, and modifying the 'User Sharing' entry in the list of startup programs.
+         The nexaris-user-share service is normally started by <application>nexaris-session</application> when you log in. You can change this by opening <menuchoice><guimenu>Preferences</guimenu><guimenu>Startup Applications</guimenu></menuchoice> in the <guimenu>System</guimenu> menu, and modifying the 'User Sharing' entry in the list of startup programs.
        </para>
 
        <para lang="en">
@@ -87,7 +87,7 @@
        </figure>
 
      </sect2>
-     <sect2 id="mate-user-share-enabling-sharing">
+     <sect2 id="nexaris-user-share-enabling-sharing">
        <title lang="en">Enabling file sharing over the network</title>
        <para lang="en">
          Open the File Sharing Preferences using
@@ -131,7 +131,7 @@
        </para>
      </sect2>
 
-     <sect2 id="mate-user-share-enabling-bluetooth">
+     <sect2 id="nexaris-user-share-enabling-bluetooth">
        <title lang="en">Enabling file sharing over Bluetooth</title>
        <para lang="en">
          Open the File Sharing Preferences using
@@ -156,7 +156,7 @@
        </para>
      </sect2>
 
-     <sect2 id="mate-user-share-bluetooth-receiving">
+     <sect2 id="nexaris-user-share-bluetooth-receiving">
        <title lang="en">Receiving Files over Bluetooth</title>
        <para lang="en">
          Open the File Sharing Preferences using

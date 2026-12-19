@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -38,7 +38,7 @@
  * Rationale:
  *
  * Up to v 1.10.x, actions are exported as config_uuid.schemas. These
- * are actually full MateConf schema exports of the form :
+ * are actually full NexarisConf schema exports of the form :
  *  <schemalist>
  *   <schema>
  *    <key>/schemas/apps/caja-actions/..../uuid/label</key>
@@ -46,11 +46,11 @@
  *
  * I don't know why Frederic had chosen to export as schema. But this
  * implies that :
- * - if all actions are imported via mateconftool-2 --install-schema-file,
+ * - if all actions are imported via nexarismconftool-2 --install-schema-file,
  *   then the schema will be repeated once for each imported action (as
  *   schema is attached here to the uuid), which is obviously a waste
  *   of resources
- * - it seems that MateConfClient refuses to delete only the 'applyto' key
+ * - it seems that NexarisConfClient refuses to delete only the 'applyto' key
  *   when there is a corresponding schema key ..? (to be confirmed)
  *
  * Considering exporting schemas, we have two goals with this :
@@ -58,7 +58,7 @@
  * - keep the compatibility with previous mode
  *
  * which means exporting the minimal schema file which can be imported
- * with v1.10 and previous series., and via mateconftool-2 --install-schema-file.
+ * with v1.10 and previous series., and via nexarismconftool-2 --install-schema-file.
  */
 
 #include "base-assistant.h"

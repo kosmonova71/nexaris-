@@ -1,5 +1,5 @@
 project(
-  'mate-terminal', 'c',
+  'nexaris-terminal', 'c',
   version: '1.28.3',
   meson_version: '>=0.47.0',
   license: 'GPL2',
@@ -22,7 +22,7 @@ config_h.set_quoted('PACKAGE', package_name, description: 'Name of package')
 config_h.set_quoted('PACKAGE_NAME', package_name, description: 'Define to the full name of this package.')
 config_h.set_quoted('PACKAGE_STRING', package_string, description: 'Define to the full name and version of this package.')
 config_h.set_quoted('PACKAGE_VERSION', package_version, description: 'Define to the version of this package.')
-config_h.set_quoted('PACKAGE_URL', 'https://mate-desktop.org', description: 'Define to the home page for this package.')
+config_h.set_quoted('PACKAGE_URL', 'https://nexaris-desktop.org', description: 'Define to the home page for this package.')
 config_h.set_quoted('GETTEXT_PACKAGE', package_name, description: 'Gettext package')
 config_h.set_quoted('VERSION', package_version, description: 'Name of package')
 
@@ -132,12 +132,16 @@ vte_dep = dependency('vte-2.91-gtk4', version: vte_req)
 dconf_dep = dependency('dconf', version: dconf_req)
 sm_dep = dependency('sm', version: sm_req, required: false)
 
+# libAdapta theming support (XApp soft-fork of libadwaita)
+libadapta_dep = dependency('libadapta-1.5', required: false)
+
 term_deps = [
   vte_dep,
   glib_dep,
   gio_dep,
   gtk_dep,
   dconf_dep,
+  libadapta_dep,
 ]
 
 build_skey = false
@@ -151,9 +155,9 @@ ice_dep = dependency('ice', version: ice_req, required: false)
 if get_option('sm') and sm_dep.found() and ice_dep.found()
   build_sm = true
   config_h.set('HAVE_SMCLIENT', 1)
-  mate_submodules_dep = dependency('mate-submodules', version: '1.24.0',
-    fallback: ['mate-submodules', 'mate_submodules_dep'])
-  term_deps += [mate_submodules_dep]
+  nexaris_submodules_dep = dependency('nexaris-submodules', version: '1.24.0',
+    fallback: ['nexaris-submodules', 'nexaris_submodules_dep'])
+  term_deps += [nexaris_submodules_dep]
 endif
 
 configure_file(
@@ -171,14 +175,14 @@ desktop_in = configuration_data()
 desktop_in.set('VERSION', meson.project_version())
 
 desktop_file_configured = configure_file(
-  input: 'mate-terminal.desktop.in.in',
-  output: 'mate-terminal.desktop.in',
+  input: 'nexaris-terminal.desktop.in.in',
+  output: 'nexaris-terminal.desktop.in',
   configuration: desktop_in,
 )
 
 desktop_file = i18n.merge_file(
   input: desktop_file_configured,
-  output: 'mate-terminal.desktop',
+  output: 'nexaris-terminal.desktop',
   type: 'desktop',
   po_dir: join_paths(srcdir, 'po'),
   install: true,
@@ -199,17 +203,17 @@ if desktop_file_validate.found()
   )
 endif
 
-install_man('mate-terminal.1')
+install_man('nexaris-terminal.1')
 
 appdata_file_configured = configure_file(
-  input: 'mate-terminal.appdata.xml.in.in',
-  output: 'mate-terminal.appdata.xml.in',
+  input: 'nexaris-terminal.appdata.xml.in.in',
+  output: 'nexaris-terminal.appdata.xml.in',
   configuration: config_h,
 )
 
 appdata_file = i18n.merge_file(
   input: appdata_file_configured,
-  output: 'mate-terminal.appdata.xml',
+  output: 'nexaris-terminal.appdata.xml',
   type: 'xml',
   po_dir: join_paths(srcdir, 'po'),
   install: true,
@@ -233,14 +237,14 @@ if appstream_util.found()
 endif
 
 install_data(
-  'mate-terminal.wrapper',
+  'nexaris-terminal.wrapper',
   install_mode: 'rwxr-xr-x',
   install_dir: get_option('bindir')
   )
 
 summary = [
   '',
-  'mate-terminal-@0@:'.format(meson.project_version()),
+  'nexaris-terminal-@0@:'.format(meson.project_version()),
   '',
   '	prefix:                   @0@'.format(prefix),
   '	source code location:     @0@'.format(srcdir),

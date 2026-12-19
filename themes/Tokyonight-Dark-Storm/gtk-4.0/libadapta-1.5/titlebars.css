@@ -1,0 +1,36 @@
+/* titlebars.css - libAdapta titlebar styles for GTK4 */
+
+/* Window title */
+.titlebar {
+  background-color: #24282c;
+  color: #f8f8f2;
+  min-height: 30px;
+}
+
+/* Close button */
+.button.close {
+  color: #f8f8f2;
+  margin: 4px 4px 4px 0;
+}
+
+/* Minimize button */
+.button.minimize {
+  color: #f8f8f2;
+  margin: 4px 2px 4px 0;
+}
+
+/* Maximize button */
+.button.maximize {
+  color: #f8f8f2;
+  margin: 4px 2px 4px 0;
+}
+
+/* Focused window title */
+.titlebar.active {
+  background-color: #2c323a;
+}
+
+/* Empty space (drag area) */
+.titlebar.empty {
+  background: transparent;
+}

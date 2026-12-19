@@ -84,12 +84,11 @@ endif
 
 wncklet_deps = [
   gtk_dep,
-  mate_desktop_dep,
-] + wncklet_deps_with_wnck + libmate_panel_applet_deps
+  nexaris_desktop_dep,
+] + wncklet_deps_with_wnck + libnexaris_panel_applet_deps
 
-if have_x11
-  wncklet_deps += x11_dep
-endif
+# X11 disabled - Wayland is the primary backend
+# wncklet_deps += x11_dep  # disabled for Wayland-only build
 
 if have_wncklet_wayland
   wncklet_deps += [wayland_deps[1]]
@@ -97,7 +96,7 @@ endif
 
 wncklet_inc_dirs = [
   include_directories('.'),
-  libmate_panel_applet_inc,
+  libnexaris_panel_applet_inc,
 ]
 
 if have_wncklet_wayland
@@ -105,7 +104,7 @@ if have_wncklet_wayland
 endif
 
 wncklet_c_args = [
-  '-DMATELOCALEDIR="@0@"'.format(mate_panel_localedir),
+  '-DNEXARISLOCALEDIR="@0@"'.format(nexaris_panel_localedir),
 ] + disable_deprecated_flags
 
 if wncklet_inprocess
@@ -114,71 +113,71 @@ if wncklet_inprocess
     include_directories: wncklet_inc_dirs,
     dependencies: wncklet_deps,
     c_args: wncklet_c_args,
-    link_with: libmate_panel_applet_lib,
+    link_with: libnexaris_panel_applet_lib,
     install: true,
-    install_dir: mate_panel_pkglibdir,
+    install_dir: nexaris_panel_pkglibdir,
   )
   wncklet_applet_in_process = 'true'
-  wncklet_applet_location = join_paths(mate_panel_pkglibdir, 'libwnck-applet.so')
+  wncklet_applet_location = join_paths(nexaris_panel_pkglibdir, 'libwnck-applet.so')
 else
   wncklet_applet = executable('wnck-applet',
     wncklet_sources,
     include_directories: wncklet_inc_dirs,
     dependencies: wncklet_deps,
     c_args: wncklet_c_args,
-    link_with: libmate_panel_applet_lib,
+    link_with: libnexaris_panel_applet_lib,
     install: true,
-    install_dir: mate_panel_libexecdir,
+    install_dir: nexaris_panel_libexecdir,
   )
   wncklet_applet_in_process = 'false'
-  wncklet_applet_location = join_paths(mate_panel_libexecdir, 'wnck-applet')
+  wncklet_applet_location = join_paths(nexaris_panel_libexecdir, 'wnck-applet')
 endif
 
 # applet registration file
 wncklet_applet_desktop_in = configure_file(
-  input: 'org.mate.panel.Wncklet.mate-panel-applet.desktop.in.in',
-  output: 'org.mate.panel.Wncklet.mate-panel-applet.desktop.in',
+  input: 'org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in.in',
+  output: 'org.nexaris.panel.Wncklet.nexaris-panel-applet.desktop.in',
   configuration: {
     'IN_PROCESS': wncklet_applet_in_process,
     'LOCATION': wncklet_applet_location,
-    'VERSION': mate_panel_version,
+    'VERSION': nexaris_panel_version,
   },
 )
 
 wncklet_applet_desktop = i18n.merge_file(
   input: wncklet_applet_desktop_in,
-  output: 'org.mate.panel.Wncklet.mate-panel-applet',
+  output: 'org.nexaris.panel.Wncklet.nexaris-panel-applet',
   type: 'desktop',
   po_dir: '../../po',
   install: true,
-  install_dir: mate_panel_appletsdir,
+  install_dir: nexaris_panel_appletsdir,
 )
 
 if not wncklet_inprocess
   wncklet_service = configure_file(
-    input: 'org.mate.panel.applet.WnckletFactory.service.in',
-    output: 'org.mate.panel.applet.WnckletFactory.service',
+    input: 'org.nexaris.panel.applet.WnckletFactory.service.in',
+    output: 'org.nexaris.panel.applet.WnckletFactory.service',
     configuration: {
       'LOCATION': wncklet_applet_location,
     },
   )
   install_data(wncklet_service,
-    install_dir: join_paths(mate_panel_datadir, 'dbus-1', 'services'),
+    install_dir: join_paths(nexaris_panel_datadir, 'dbus-1', 'services'),
   )
 endif
 
 # gsettings schemas
 foreach schema : [
-    'org.mate.panel.applet.window-list',
-    'org.mate.panel.applet.window-list-previews',
-    'org.mate.panel.applet.workspace-switcher',
+    'org.nexaris.panel.applet.window-list',
+    'org.nexaris.panel.applet.window-list-previews',
+    'org.nexaris.panel.applet.workspace-switcher',
   ]
   install_data(
     configure_file(
       input: schema + '.gschema.xml.in',
       output: schema + '.gschema.xml',
-      configuration: {'GETTEXT_PACKAGE': mate_panel_gettext_package},
+      configuration: {'GETTEXT_PACKAGE': nexaris_panel_gettext_package},
     ),
-    install_dir: mate_panel_schemadir,
+    install_dir: nexaris_panel_schemadir,
   )
 endforeach

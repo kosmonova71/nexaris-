@@ -2,7 +2,7 @@
  *
  * written by Olaf Kirch <okir@suse.de>
  * xscreensaver, Copyright (c) 1993-2004 Jamie Zawinski <jwz@jwz.org>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * Permission to use, copy, modify, distribute, and sell this software and its
  * documentation for any purpose is hereby granted without fee, provided that
@@ -13,7 +13,7 @@
  * implied warranty.
  */
 
-/* The idea here is to be able to run mate-screensaver-dialog without any setuid bits.
+/* The idea here is to be able to run nexaris-screensaver-dialog without any setuid bits.
  * Password verification happens through an external program that you feed
  * your password to on stdin.  The external command is invoked with a user
  * name argument.
@@ -125,7 +125,7 @@ ext_run (const char *user,
                 }
 
                 /* Helper is invoked as helper service-name [user] */
-                execlp (PASSWD_HELPER_PROGRAM, PASSWD_HELPER_PROGRAM, "mate-screensaver", user, NULL);
+                execlp (PASSWD_HELPER_PROGRAM, PASSWD_HELPER_PROGRAM, "nexaris-screensaver", user, NULL);
                 if (verbose)
                 {
                         g_message ("%s: %s", PASSWD_HELPER_PROGRAM, g_strerror (errno));

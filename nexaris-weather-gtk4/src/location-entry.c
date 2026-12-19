@@ -22,20 +22,20 @@
 #include <config.h>
 #endif
 
-#define MATEWEATHER_I_KNOW_THIS_IS_UNSTABLE
+#define NexarisWEATHER_I_KNOW_THIS_IS_UNSTABLE
 #include "location-entry.h"
 
 #include <string.h>
 
 /**
  * SECTION:location-entry
- * @Title: MateWeatherLocationEntry
+ * @Title: NexarisWeatherLocationEntry
  *
  * A subclass of #GtkEntry that provides autocompletion on
- * #MateWeatherLocation<!-- -->s
+ * #NexarisWeatherLocation<!-- -->s
  */
 
-G_DEFINE_TYPE (MateWeatherLocationEntry, mateweather_location_entry, GTK_TYPE_ENTRY)
+G_DEFINE_TYPE (NexarisWeatherLocationEntry, nexarisweather_location_entry, GTK_TYPE_ENTRY)
 
 enum {
     PROP_0,
@@ -59,7 +59,7 @@ struct _LocationEntryItem {
 
     gchar *display_name;
     gchar *compare_name;
-    MateWeatherLocation *location;
+    NexarisWeatherLocation *location;
 };
 
 G_DEFINE_TYPE (LocationEntryItem, location_entry_item, G_TYPE_OBJECT)
@@ -67,16 +67,16 @@ G_DEFINE_TYPE (LocationEntryItem, location_entry_item, G_TYPE_OBJECT)
 #define LOCATION_ENTRY_ITEM_TYPE (location_entry_item_get_type ())
 #define LOCATION_ENTRY_ITEM(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), LOCATION_ENTRY_ITEM_TYPE, LocationEntryItem))
 
-static void mateweather_location_entry_build_model (MateWeatherLocationEntry *entry,
-						 MateWeatherLocation *top);
+static void nexarisweather_location_entry_build_model (NexarisWeatherLocationEntry *entry,
+						 NexarisWeatherLocation *top);
 static void set_property (GObject *object, guint prop_id,
 			  const GValue *value, GParamSpec *pspec);
 static void get_property (GObject *object, guint prop_id,
 			  GValue *value, GParamSpec *pspec);
 
-static void     entry_changed (MateWeatherLocationEntry *entry);
-static void     completion_update_visibility (MateWeatherLocationEntry *entry);
-static void     set_location_internal (MateWeatherLocationEntry *entry,
+static void     entry_changed (NexarisWeatherLocationEntry *entry);
+static void     completion_update_visibility (NexarisWeatherLocationEntry *entry);
+static void     set_location_internal (NexarisWeatherLocationEntry *entry,
 				       LocationEntryItem   *item);
 static void     location_entry_item_setup (GtkSignalListItemFactory *factory,
 					   GtkListItem             *list_item,
@@ -86,12 +86,12 @@ static void     location_entry_item_bind (GtkSignalListItemFactory *factory,
 					  gpointer                 user_data);
 static void     location_entry_list_activated (GtkListView             *view,
 					       guint                   pos,
-					       MateWeatherLocationEntry *entry);
+					       NexarisWeatherLocationEntry *entry);
 static gboolean location_entry_key_pressed (GtkEventControllerKey    *controller,
 					    guint                   keyval,
 					    guint                   keycode,
 					    GdkModifierType         state,
-					    MateWeatherLocationEntry *entry);
+					    NexarisWeatherLocationEntry *entry);
 
 static gboolean matcher (const char *key, LocationEntryItem *item);
 
@@ -108,7 +108,7 @@ location_entry_item_finalize (GObject *object)
     g_free (item->display_name);
     g_free (item->compare_name);
     if (item->location)
-	mateweather_location_unref (item->location);
+	nexarisweather_location_unref (item->location);
 
     G_OBJECT_CLASS (location_entry_item_parent_class)->finalize (object);
 }
@@ -124,19 +124,19 @@ location_entry_item_class_init (LocationEntryItemClass *klass)
 static LocationEntryItem *
 location_entry_item_new (const char           *display_name,
 			 const char           *compare_name,
-			 MateWeatherLocation  *location)
+			 NexarisWeatherLocation  *location)
 {
     LocationEntryItem *item;
 
     item = g_object_new (LOCATION_ENTRY_ITEM_TYPE, NULL);
     item->display_name = g_strdup (display_name);
     item->compare_name = g_strdup (compare_name);
-    item->location = location ? mateweather_location_ref (location) : NULL;
+    item->location = location ? nexarisweather_location_ref (location) : NULL;
     return item;
 }
 
 static void
-mateweather_location_entry_init (MateWeatherLocationEntry *entry)
+nexarisweather_location_entry_init (NexarisWeatherLocationEntry *entry)
 {
     GtkWidget *scrolled, *popover;
     GtkListItemFactory *factory;
@@ -177,37 +177,37 @@ mateweather_location_entry_init (MateWeatherLocationEntry *entry)
 }
 
 static void
-mateweather_location_entry_dispose (GObject *object)
+nexarisweather_location_entry_dispose (GObject *object)
 {
-    MateWeatherLocationEntry *entry = MATEWEATHER_LOCATION_ENTRY (object);
+    NexarisWeatherLocationEntry *entry = NexarisWEATHER_LOCATION_ENTRY (object);
 
     if (entry->popup) {
 	gtk_widget_unparent (entry->popup);
 	entry->popup = NULL;
     }
 
-    G_OBJECT_CLASS (mateweather_location_entry_parent_class)->dispose (object);
+    G_OBJECT_CLASS (nexarisweather_location_entry_parent_class)->dispose (object);
 }
 
 static void
 finalize (GObject *object)
 {
-    MateWeatherLocationEntry *entry = MATEWEATHER_LOCATION_ENTRY (object);
+    NexarisWeatherLocationEntry *entry = NexarisWEATHER_LOCATION_ENTRY (object);
 
     if (entry->location)
-	mateweather_location_unref (entry->location);
+	nexarisweather_location_unref (entry->location);
     if (entry->top)
-	mateweather_location_unref (entry->top);
+	nexarisweather_location_unref (entry->top);
 
-    G_OBJECT_CLASS (mateweather_location_entry_parent_class)->finalize (object);
+    G_OBJECT_CLASS (nexarisweather_location_entry_parent_class)->finalize (object);
 }
 
 static void
-mateweather_location_entry_class_init (MateWeatherLocationEntryClass *location_entry_class)
+nexarisweather_location_entry_class_init (NexarisWeatherLocationEntryClass *location_entry_class)
 {
     GObjectClass *object_class = G_OBJECT_CLASS (location_entry_class);
 
-    object_class->dispose = mateweather_location_entry_dispose;
+    object_class->dispose = nexarisweather_location_entry_dispose;
     object_class->finalize = finalize;
     object_class->set_property = set_property;
     object_class->get_property = get_property;
@@ -217,13 +217,13 @@ mateweather_location_entry_class_init (MateWeatherLocationEntryClass *location_e
 	object_class, PROP_TOP,
 	g_param_spec_pointer ("top",
 			      "Top Location",
-			      "The MateWeatherLocation whose children will be used to fill in the entry",
+			      "The NexarisWeatherLocation whose children will be used to fill in the entry",
 			      G_PARAM_WRITABLE | G_PARAM_CONSTRUCT_ONLY));
     g_object_class_install_property (
 	object_class, PROP_LOCATION,
 	g_param_spec_pointer ("location",
 			      "Location",
-			      "The selected MateWeatherLocation",
+			      "The selected NexarisWeatherLocation",
 			      G_PARAM_READWRITE));
 }
 
@@ -233,11 +233,11 @@ set_property (GObject *object, guint prop_id,
 {
     switch (prop_id) {
     case PROP_TOP:
-	mateweather_location_entry_build_model (MATEWEATHER_LOCATION_ENTRY (object),
+	nexarisweather_location_entry_build_model (NexarisWEATHER_LOCATION_ENTRY (object),
 					     g_value_get_pointer (value));
 	break;
     case PROP_LOCATION:
-	mateweather_location_entry_set_location (MATEWEATHER_LOCATION_ENTRY (object),
+	nexarisweather_location_entry_set_location (NexarisWEATHER_LOCATION_ENTRY (object),
 					      g_value_get_pointer (value));
 	break;
     default:
@@ -250,7 +250,7 @@ static void
 get_property (GObject *object, guint prop_id,
 	      GValue *value, GParamSpec *pspec)
 {
-    MateWeatherLocationEntry *entry = MATEWEATHER_LOCATION_ENTRY (object);
+    NexarisWeatherLocationEntry *entry = NexarisWEATHER_LOCATION_ENTRY (object);
 
     switch (prop_id) {
     case PROP_LOCATION:
@@ -263,7 +263,7 @@ get_property (GObject *object, guint prop_id,
 }
 
 static void
-entry_changed (MateWeatherLocationEntry *entry)
+entry_changed (NexarisWeatherLocationEntry *entry)
 {
     entry->custom_text = TRUE;
 
@@ -276,7 +276,7 @@ entry_changed (MateWeatherLocationEntry *entry)
 }
 
 static void
-completion_update_visibility (MateWeatherLocationEntry *entry)
+completion_update_visibility (NexarisWeatherLocationEntry *entry)
 {
     guint n_items;
 
@@ -300,7 +300,7 @@ completion_update_visibility (MateWeatherLocationEntry *entry)
 }
 
 static void
-completion_select (MateWeatherLocationEntry *entry, guint pos)
+completion_select (NexarisWeatherLocationEntry *entry, guint pos)
 {
     GtkScrollInfo *scroll;
 
@@ -314,7 +314,7 @@ completion_select (MateWeatherLocationEntry *entry, guint pos)
 }
 
 static void
-completion_accept (MateWeatherLocationEntry *entry, guint pos)
+completion_accept (NexarisWeatherLocationEntry *entry, guint pos)
 {
     GObject *obj;
 
@@ -336,7 +336,7 @@ location_entry_key_pressed (GtkEventControllerKey *controller,
 			    guint                  keyval,
 			    guint                  keycode,
 			    GdkModifierType        state,
-			    MateWeatherLocationEntry *entry)
+			    NexarisWeatherLocationEntry *entry)
 {
     guint n_items, pos;
 
@@ -389,7 +389,7 @@ location_entry_key_pressed (GtkEventControllerKey *controller,
 static void
 location_entry_list_activated (GtkListView            *view,
 			       guint                  pos,
-			       MateWeatherLocationEntry *entry)
+			       NexarisWeatherLocationEntry *entry)
 {
     completion_accept (entry, pos);
 }
@@ -424,15 +424,15 @@ location_entry_item_bind (GtkSignalListItemFactory *factory,
 }
 
 static void
-set_location_internal (MateWeatherLocationEntry *entry,
+set_location_internal (NexarisWeatherLocationEntry *entry,
 		       LocationEntryItem   *item)
 {
     if (entry->location)
-	mateweather_location_unref (entry->location);
+	nexarisweather_location_unref (entry->location);
 
     entry->suppress_popup = TRUE;
     if (item) {
-	entry->location = mateweather_location_ref (item->location);
+	entry->location = nexarisweather_location_ref (item->location);
 	gtk_editable_set_text (GTK_EDITABLE (entry), item->display_name);
 	entry->custom_text = FALSE;
     } else {
@@ -447,22 +447,22 @@ set_location_internal (MateWeatherLocationEntry *entry,
 }
 
 /**
- * mateweather_location_entry_set_location:
- * @entry: a #MateWeatherLocationEntry
- * @loc: (allow-none): a #MateWeatherLocation in @entry, or %NULL to
+ * nexarisweather_location_entry_set_location:
+ * @entry: a #NexarisWeatherLocationEntry
+ * @loc: (allow-none): a #NexarisWeatherLocation in @entry, or %NULL to
  * clear @entry
  *
  * Sets @entry's location to @loc, and updates the text of the
  * entry accordingly.
  **/
 void
-mateweather_location_entry_set_location (MateWeatherLocationEntry *entry,
-				      MateWeatherLocation      *loc)
+nexarisweather_location_entry_set_location (NexarisWeatherLocationEntry *entry,
+				      NexarisWeatherLocation      *loc)
 {
     guint i, n_items;
     LocationEntryItem *item;
 
-    g_return_if_fail (MATEWEATHER_IS_LOCATION_ENTRY (entry));
+    g_return_if_fail (NexarisWEATHER_IS_LOCATION_ENTRY (entry));
 
     if (!entry->model) {
 	set_location_internal (entry, NULL);
@@ -484,49 +484,49 @@ mateweather_location_entry_set_location (MateWeatherLocationEntry *entry,
 }
 
 /**
- * mateweather_location_entry_get_location:
- * @entry: a #MateWeatherLocationEntry
+ * nexarisweather_location_entry_get_location:
+ * @entry: a #NexarisWeatherLocationEntry
  *
  * Gets the location that was set by a previous call to
- * mateweather_location_entry_set_location() or was selected by the user.
+ * nexarisweather_location_entry_set_location() or was selected by the user.
  *
  * Return value: (transfer full) (allow-none): the selected location
  * (which you must unref when you are done with it), or %NULL if no
  * location is selected.
  **/
-MateWeatherLocation *
-mateweather_location_entry_get_location (MateWeatherLocationEntry *entry)
+NexarisWeatherLocation *
+nexarisweather_location_entry_get_location (NexarisWeatherLocationEntry *entry)
 {
-    g_return_val_if_fail (MATEWEATHER_IS_LOCATION_ENTRY (entry), NULL);
+    g_return_val_if_fail (NexarisWEATHER_IS_LOCATION_ENTRY (entry), NULL);
 
     if (entry->location)
-	return mateweather_location_ref (entry->location);
+	return nexarisweather_location_ref (entry->location);
     else
 	return NULL;
 }
 
 /**
- * mateweather_location_entry_has_custom_text:
- * @entry: a #MateWeatherLocationEntry
+ * nexarisweather_location_entry_has_custom_text:
+ * @entry: a #NexarisWeatherLocationEntry
  *
  * Checks whether or not @entry's text has been modified by the user.
  * Note that this does not mean that no location is associated with @entry.
- * mateweather_location_entry_get_location() should be used for this.
+ * nexarisweather_location_entry_get_location() should be used for this.
  *
  * Return value: %TRUE if @entry's text was modified by the user, or %FALSE if
  * it's set to the default text of a location.
  **/
 gboolean
-mateweather_location_entry_has_custom_text (MateWeatherLocationEntry *entry)
+nexarisweather_location_entry_has_custom_text (NexarisWeatherLocationEntry *entry)
 {
-    g_return_val_if_fail (MATEWEATHER_IS_LOCATION_ENTRY (entry), FALSE);
+    g_return_val_if_fail (NexarisWEATHER_IS_LOCATION_ENTRY (entry), FALSE);
 
     return entry->custom_text;
 }
 
 /**
- * mateweather_location_entry_set_city:
- * @entry: a #MateWeatherLocationEntry
+ * nexarisweather_location_entry_set_city:
+ * @entry: a #NexarisWeatherLocationEntry
  * @city_name: (allow-none): the city name, or %NULL
  * @code: the METAR station code
  *
@@ -538,17 +538,17 @@ mateweather_location_entry_has_custom_text (MateWeatherLocationEntry *entry)
  * %FALSE otherwise.
  **/
 gboolean
-mateweather_location_entry_set_city (MateWeatherLocationEntry *entry,
+nexarisweather_location_entry_set_city (NexarisWeatherLocationEntry *entry,
 				  const char            *city_name,
 				  const char            *code)
 {
     guint i, n_items;
     LocationEntryItem *item;
-    MateWeatherLocation *cmploc;
+    NexarisWeatherLocation *cmploc;
     const char *cmpcode;
     char *cmpname;
 
-    g_return_val_if_fail (MATEWEATHER_IS_LOCATION_ENTRY (entry), FALSE);
+    g_return_val_if_fail (NexarisWEATHER_IS_LOCATION_ENTRY (entry), FALSE);
     g_return_val_if_fail (code != NULL, FALSE);
 
     if (!entry->model) {
@@ -568,14 +568,14 @@ mateweather_location_entry_set_city (MateWeatherLocationEntry *entry,
 	    continue;
 	}
 
-	cmpcode = mateweather_location_get_code (cmploc);
+	cmpcode = nexarisweather_location_get_code (cmploc);
 	if (!cmpcode || strcmp (cmpcode, code) != 0) {
 	    g_object_unref (item);
 	    continue;
 	}
 
 	if (city_name) {
-	    cmpname = mateweather_location_get_city_name (cmploc);
+	    cmpname = nexarisweather_location_get_city_name (cmploc);
 	    if (!cmpname || strcmp (cmpname, city_name) != 0) {
 		g_free (cmpname);
 		g_object_unref (item);
@@ -596,20 +596,20 @@ mateweather_location_entry_set_city (MateWeatherLocationEntry *entry,
 
 static void
 fill_location_entry_model (GListStore         *store,
-			   MateWeatherLocation *loc,
+			   NexarisWeatherLocation *loc,
 			   const char          *parent_display_name,
 			   const char          *parent_compare_name)
 {
-    MateWeatherLocation **children;
+    NexarisWeatherLocation **children;
     char *display_name, *compare_name;
     int i;
 
-    children = mateweather_location_get_children (loc);
+    children = nexarisweather_location_get_children (loc);
 
-    switch (mateweather_location_get_level (loc)) {
-    case MATEWEATHER_LOCATION_WORLD:
-    case MATEWEATHER_LOCATION_REGION:
-    case MATEWEATHER_LOCATION_ADM2:
+    switch (nexarisweather_location_get_level (loc)) {
+    case NexarisWEATHER_LOCATION_WORLD:
+    case NexarisWEATHER_LOCATION_REGION:
+    case NexarisWEATHER_LOCATION_ADM2:
 	/* Ignore these levels of hierarchy; just recurse, passing on
 	 * the names from the parent node.
 	 */
@@ -620,19 +620,19 @@ fill_location_entry_model (GListStore         *store,
 	}
 	break;
 
-    case MATEWEATHER_LOCATION_COUNTRY:
+    case NexarisWEATHER_LOCATION_COUNTRY:
 	/* Recurse, initializing the names to the country name */
 	for (i = 0; children[i]; i++) {
 	    fill_location_entry_model (store, children[i],
-				       mateweather_location_get_name (loc),
-				       mateweather_location_get_sort_name (loc));
+				       nexarisweather_location_get_name (loc),
+				       nexarisweather_location_get_sort_name (loc));
 	}
 	break;
 
-    case MATEWEATHER_LOCATION_ADM1:
+    case NexarisWEATHER_LOCATION_ADM1:
 	/* Recurse, adding the ADM1 name to the country name */
-	display_name = g_strdup_printf ("%s, %s", mateweather_location_get_name (loc), parent_display_name);
-	compare_name = g_strdup_printf ("%s, %s", mateweather_location_get_sort_name (loc), parent_compare_name);
+	display_name = g_strdup_printf ("%s, %s", nexarisweather_location_get_name (loc), parent_display_name);
+	compare_name = g_strdup_printf ("%s, %s", nexarisweather_location_get_sort_name (loc), parent_compare_name);
 
 	for (i = 0; children[i]; i++) {
 	    fill_location_entry_model (store, children[i],
@@ -643,19 +643,19 @@ fill_location_entry_model (GListStore         *store,
 	g_free (compare_name);
 	break;
 
-    case MATEWEATHER_LOCATION_CITY:
+    case NexarisWEATHER_LOCATION_CITY:
 	if (children[0] && children[1]) {
 	    /* If there are multiple (<location>) children, add a line
 	     * for each of them.
 	     */
 	    for (i = 0; children[i]; i++) {
 		display_name = g_strdup_printf ("%s (%s), %s",
-						mateweather_location_get_name (loc),
-						mateweather_location_get_name (children[i]),
+						nexarisweather_location_get_name (loc),
+						nexarisweather_location_get_name (children[i]),
 						parent_display_name);
 		compare_name = g_strdup_printf ("%s (%s), %s",
-						mateweather_location_get_sort_name (loc),
-						mateweather_location_get_sort_name (children[i]),
+						nexarisweather_location_get_sort_name (loc),
+						nexarisweather_location_get_sort_name (children[i]),
 						parent_compare_name);
 
 		g_list_store_append (store,
@@ -672,10 +672,10 @@ fill_location_entry_model (GListStore         *store,
 	     * location-with-no-city case below.
 	     */
 	    display_name = g_strdup_printf ("%s, %s",
-					    mateweather_location_get_name (loc),
+					    nexarisweather_location_get_name (loc),
 					    parent_display_name);
 	    compare_name = g_strdup_printf ("%s, %s",
-					    mateweather_location_get_sort_name (loc),
+					    nexarisweather_location_get_sort_name (loc),
 					    parent_compare_name);
 
 	    g_list_store_append (store,
@@ -688,15 +688,15 @@ fill_location_entry_model (GListStore         *store,
 	}
 	break;
 
-    case MATEWEATHER_LOCATION_WEATHER_STATION:
+    case NexarisWEATHER_LOCATION_WEATHER_STATION:
 	/* <location> with no parent <city>, or <city> with a single
 	 * child <location>.
 	 */
 	display_name = g_strdup_printf ("%s, %s",
-					mateweather_location_get_name (loc),
+					nexarisweather_location_get_name (loc),
 					parent_display_name);
 	compare_name = g_strdup_printf ("%s, %s",
-					mateweather_location_get_sort_name (loc),
+					nexarisweather_location_get_sort_name (loc),
 					parent_compare_name);
 
 	g_list_store_append (store,
@@ -709,13 +709,13 @@ fill_location_entry_model (GListStore         *store,
 	break;
     }
 
-    mateweather_location_free_children (loc, children);
+    nexarisweather_location_free_children (loc, children);
 }
 
 static gboolean
 location_entry_filter (gpointer item, gpointer user_data)
 {
-    MateWeatherLocationEntry *entry = user_data;
+    NexarisWeatherLocationEntry *entry = user_data;
     const char *key;
 
     key = gtk_editable_get_text (GTK_EDITABLE (entry));
@@ -723,16 +723,16 @@ location_entry_filter (gpointer item, gpointer user_data)
 }
 
 static void
-mateweather_location_entry_build_model (MateWeatherLocationEntry *entry,
-				     MateWeatherLocation *top)
+nexarisweather_location_entry_build_model (NexarisWeatherLocationEntry *entry,
+				     NexarisWeatherLocation *top)
 {
     GListStore *store;
     GtkCustomFilter *filter;
     GtkFilterListModel *filter_model;
     GtkSingleSelection *selection;
 
-    g_return_if_fail (MATEWEATHER_IS_LOCATION_ENTRY (entry));
-    entry->top = mateweather_location_ref (top);
+    g_return_if_fail (NexarisWEATHER_IS_LOCATION_ENTRY (entry));
+    entry->top = nexarisweather_location_ref (top);
 
     store = g_list_store_new (LOCATION_ENTRY_ITEM_TYPE);
     fill_location_entry_model (store, top, NULL, NULL);
@@ -834,21 +834,21 @@ matcher (const char *key, LocationEntryItem *item)
 }
 
 /**
- * mateweather_location_entry_new:
+ * nexarisweather_location_entry_new:
  * @top: the top-level location for the entry.
  *
- * Creates a new #MateWeatherLocationEntry.
+ * Creates a new #NexarisWeatherLocationEntry.
  *
  * @top will normally be a location returned from
- * mateweather_location_new_world(), but you can create an entry that
+ * nexarisweather_location_new_world(), but you can create an entry that
  * only accepts a smaller set of locations if you want.
  *
- * Return value: the new #MateWeatherLocationEntry
+ * Return value: the new #NexarisWeatherLocationEntry
  **/
 GtkWidget *
-mateweather_location_entry_new (MateWeatherLocation *top)
+nexarisweather_location_entry_new (NexarisWeatherLocation *top)
 {
-    return g_object_new (MATEWEATHER_TYPE_LOCATION_ENTRY,
+    return g_object_new (NexarisWEATHER_TYPE_LOCATION_ENTRY,
 			 "top", top,
 			 NULL);
 }

@@ -1,20 +1,20 @@
-[![Translation status](https://translate.fedoraproject.org/widget/mate-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/mate-desktop/)
+[![Translation status](https://translate.fedoraproject.org/widget/nexaris-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/nexaris-desktop/)
 
-mate-user-guide
+nexaris-user-guide
 ===============
 
 This package contains documents which will be packaged together and
-shipped as mate-user-guide in the core MATE distribution.  They should 
-be documents targeted for end-users of MATE and have general MATE
+shipped as nexaris-user-guide in the core Nexaris distribution.  They should 
+be documents targeted for end-users of Nexaris and have general Nexaris
 applicability.
 
-The MATE Documentation Team is responsible for this documentation.
+The Nexaris Documentation Team is responsible for this documentation.
 
-MDT homepage: https://wiki.mate-desktop.org/#!pages/dev-doc.md
+MDT homepage: https://wiki.nexaris-desktop.org/#!pages/dev-doc.md
 
 
 Reporting Problems
 ------------------
 
 If you find problems in this documentation, please report issues here:
-https://github.com/mate-desktop/mate-user-guide/issues
+https://github.com/nexaris-desktop/nexaris-user-guide/issues

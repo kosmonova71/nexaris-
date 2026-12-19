@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -55,7 +55,7 @@ NADataDef data_def_item [] = {
 	 * (cf. nagp_writer_write_start(), cadp_writer_write_start())
 	 * it is not instantiated because we never need to have an actual value
 	 * (actually being determined at runtime by object class)
-	 * it is just left here to be able to define the corresponding MateConf schema
+	 * it is just left here to be able to define the corresponding NexarisConf schema
 	 * and to export it as XML
 	 */
 	{ NAFO_DATA_TYPE,
@@ -394,11 +394,11 @@ NADataDef data_def_item [] = {
 	/* this integer version number is introduced with .desktop files and obsoletes
 	 * the previous string version number which was only set on actions
 	 * we so have: "1.0" < "1.1" < "2.0" < 3
-	 * Also note that iversion=3 is only written in MateConf, while .desktop files
+	 * Also note that iversion=3 is only written in NexarisConf, while .desktop files
 	 * do not have this key.
 	 * Only when version will need to be incremented again, we will write a version
 	 * key in .desktop files (probably 1 or 2), and increment this iversion to 4.
-	 * As this version number will not be the same in .desktop and in MateConf, it
+	 * As this version number will not be the same in .desktop and in NexarisConf, it
 	 * is marked as not automatically writable: it has to be written specifically
 	 * by each i/o provider.
 	 */

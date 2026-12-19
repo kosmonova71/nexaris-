@@ -20,8 +20,8 @@
 #include <config.h>
 #include <math.h>
 #include <stdlib.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 #include "geyes.h"
 
 #define UPDATE_TIMEOUT 100
@@ -196,7 +196,7 @@ about_cb (GtkAction  *action,
         "Arjan Scherpenisse <acscherp@wins.uva.nl>",
         "Telsa Gwynne <hobbit@aloss.ukuu.org.uk>",
         N_("Sun GNOME Documentation Team <gdocteam@sun.com>"),
-        N_("MATE Documentation Team"),
+        N_("Nexaris Documentation Team"),
         NULL
     };
 
@@ -210,19 +210,19 @@ about_cb (GtkAction  *action,
                            "program-name",       _("Eyes"),
                            "title",              _("About Eyes"),
                            "version",            VERSION,
-                           "comments",           _("A goofy set of eyes for the MATE "
+                           "comments",           _("A goofy set of eyes for the Nexaris "
                                                    "panel. They follow your mouse."),
                            "copyright",          _("Copyright \xC2\xA9 1999 Dave Camp\n"
-                                                   "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                                                   "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
                            "authors",            authors,
                            "documenters",        documenters,
                            "translator-credits", _("translator-credits"),
-                           "logo-icon-name",     "mate-eyes-applet",
+                           "logo-icon-name",     "nexaris-eyes-applet",
                            NULL);
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 static gboolean
@@ -267,7 +267,7 @@ setup_eyes (EyesApplet *eyes_applet)
                                      eyes_applet->eye_width,
                                      eyes_applet->eye_height);
 
-        gtk_widget_show (eyes_applet->eyes[i]);
+        gtk_widget_set_visible (eyes_applet->eyes[i], TRUE);
 
         gtk_box_pack_start (GTK_BOX (eyes_applet->hbox), eyes_applet->eyes[i],
                             TRUE, TRUE, 0);
@@ -291,7 +291,7 @@ setup_eyes (EyesApplet *eyes_applet)
                   eyes_applet->eye_height / 2);
 
     }
-    gtk_widget_show (eyes_applet->hbox);
+    gtk_widget_set_visible (eyes_applet->hbox, TRUE);
 }
 
 void
@@ -306,14 +306,14 @@ destroy_eyes (EyesApplet *eyes_applet)
 }
 
 static EyesApplet*
-create_eyes (MatePanelApplet *applet)
+create_eyes (NexarisPanelApplet *applet)
 {
     EyesApplet *eyes_applet = g_new0 (EyesApplet, 1);
 
     eyes_applet->applet = applet;
     eyes_applet->vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     eyes_applet->settings =
-        mate_panel_applet_settings_new (applet,
+        nexaris_panel_applet_settings_new (applet,
                                         GEYES_SETTINGS_SCHEMA);
     gtk_container_add (GTK_CONTAINER (applet), eyes_applet->vbox);
     return eyes_applet;
@@ -367,7 +367,7 @@ help_cb (GtkAction  *action,
 {
     GError *error = NULL;
 
-    gtk_show_uri_on_window (NULL, "help:mate-geyes",
+    gtk_show_uri_on_window (NULL, "help:nexaris-geyes",
                             gtk_get_current_event_time (),
                             &error);
 
@@ -384,7 +384,7 @@ help_cb (GtkAction  *action,
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
         gtk_window_set_screen (GTK_WINDOW (dialog),
                                gtk_widget_get_screen (GTK_WIDGET (eyes_applet->applet)));
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
         g_clear_error (&error);
     }
 }
@@ -416,7 +416,7 @@ set_atk_name_description (GtkWidget   *widget,
 }
 
 static gboolean
-geyes_applet_fill (MatePanelApplet *applet)
+geyes_applet_fill (NexarisPanelApplet *applet)
 {
     EyesApplet *eyes_applet;
     GtkActionGroup *action_group;
@@ -424,9 +424,9 @@ geyes_applet_fill (MatePanelApplet *applet)
 
 #ifndef ENABLE_IN_PROCESS
     g_set_application_name (_("Eyes"));
-    gtk_window_set_default_icon_name ("mate-eyes-applet");
+    gtk_window_set_default_icon_name ("nexaris-eyes-applet");
 #endif
-    mate_panel_applet_set_flags (applet, MATE_PANEL_APPLET_EXPAND_MINOR);
+    nexaris_panel_applet_set_flags (applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
     eyes_applet = create_eyes (applet);
 
@@ -441,11 +441,11 @@ geyes_applet_fill (MatePanelApplet *applet)
                                   G_N_ELEMENTS (geyes_applet_menu_actions),
                                   eyes_applet);
 
-    mateapplets_panel_setup_menu_from_resource (eyes_applet->applet,
+    nexarisapplets_panel_setup_menu_from_resource (eyes_applet->applet,
                                                 GEYES_RESOURCE_PATH "geyes-applet-menu.xml",
                                                 action_group);
 
-    if (mate_panel_applet_get_locked_down (eyes_applet->applet)) {
+    if (nexaris_panel_applet_get_locked_down (eyes_applet->applet)) {
         GtkAction *action;
 
         action = gtk_action_group_get_action (action_group, "Props");
@@ -462,7 +462,7 @@ geyes_applet_fill (MatePanelApplet *applet)
                       G_CALLBACK (destroy_cb),
                       eyes_applet);
 
-    gtk_widget_show_all (GTK_WIDGET (eyes_applet->applet));
+    gtk_widget_set_visible (GTK_WIDGET (eyes_applet->applet), TRUE);
 
     /* setup here and not in create eyes so the destroy signal is set so
      * that when there is an error within loading the theme
@@ -474,7 +474,7 @@ geyes_applet_fill (MatePanelApplet *applet)
 }
 
 static gboolean
-geyes_applet_factory (MatePanelApplet *applet,
+geyes_applet_factory (NexarisPanelApplet *applet,
                       const gchar     *iid,
                       gpointer         data)
 {

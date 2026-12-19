@@ -28,7 +28,7 @@
 
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
-#include <mate-panel-compat.h>
+#include <nexaris-panel-compat.h>
 #include <gdk/wayland/gdkwayland.h>
 #include <libxfce4windowing/libxfce4windowing.h>
 
@@ -81,12 +81,6 @@ container_get_children (GtkWidget *container)
 	     child = gtk_widget_get_next_sibling (child))
 		children = g_list_prepend (children, child);
 	return g_list_reverse (children);
-}
-
-static void
-container_children_free (GList *children)
-{
-	g_list_free (children);
 }
 
 /* gtk_box_pack_start() equivalent; GTK4 has no expand/fill/padding args,
@@ -223,9 +217,9 @@ update_task_state (ToplevelTask *task)
 	if (task->button)
 	{
 		if (task->urgent)
-			gtk_style_context_add_class (gtk_widget_get_style_context (task->button), "urgent");
+			gtk_widget_add_css_class (task->button, "urgent");
 		else
-			gtk_style_context_remove_class (gtk_widget_get_style_context (task->button), "urgent");
+			gtk_widget_remove_css_class (task->button, "urgent");
 
 		gtk_widget_set_name (task->button,
 				     task->active ? "tasklist-button active" : "tasklist-button");
@@ -675,9 +669,9 @@ group_task_child_state_changed (GroupTask *group)
 	group->minimized = minimized;
 
 	if (urgent)
-		gtk_style_context_add_class (gtk_widget_get_style_context (group->button), "urgent");
+		gtk_widget_add_css_class (group->button, "urgent");
 	else
-		gtk_style_context_remove_class (gtk_widget_get_style_context (group->button), "urgent");
+		gtk_widget_remove_css_class (group->button, "urgent");
 
 	gtk_widget_set_name (group->button,
 			     active ? "tasklist-button active" : "tasklist-button");
@@ -1120,7 +1114,7 @@ static void
 cm_on_above (GtkButton *button, ToplevelTask *task)
 {
 	if (task)
-		xfw_window_set_above (task->window, !xfw_window_is_above (task->window), NULL);
+		xfw_window_set_above_async (task->window, !xfw_window_is_above (task->window), NULL, NULL, NULL);
 }
 
 static void
@@ -1130,7 +1124,7 @@ cm_on_stick (GtkButton *button, gpointer data)
 	gboolean pin = GPOINTER_TO_INT (data);
 
 	if (task)
-		xfw_window_set_pinned (task->window, pin, NULL);
+		xfw_window_set_pinned_async (task->window, pin, NULL, NULL, NULL);
 }
 
 static void
@@ -1140,7 +1134,7 @@ cm_on_move_to_workspace (GtkButton *button, gpointer data)
 	XfwWorkspace *ws = g_object_get_data (G_OBJECT (button), "target_workspace");
 
 	if (task && ws)
-		xfw_window_move_to_workspace (task->window, ws, NULL);
+		xfw_window_move_to_workspace_async (task->window, ws, NULL, NULL, NULL);
 }
 
 static void
@@ -1186,7 +1180,6 @@ static void
 cm_submenu_popover_map (GtkWidget *popover, CmSubmenuData *sd)
 {
 	GtkWidget *box = gtk_popover_get_child (GTK_POPOVER (popover));
-	GtkWidget *child;
 	GList *l;
 	XfwWorkspaceManager *manager;
 	XfwWindowCapabilities caps;
@@ -1260,8 +1253,6 @@ context_menu_update (ContextMenu *menu, TasklistManager *tasklist,
 {
 	XfwWindow *window = task->window;
 	XfwWindowCapabilities caps = xfw_window_get_capabilities (window);
-	XfwWorkspaceManager *manager = tasklist->screen ?
-		xfw_screen_get_workspace_manager (tasklist->screen) : NULL;
 	XfwWorkspace *current = context_menu_current_workspace (tasklist->screen, window);
 	gboolean pinned = xfw_window_is_pinned (window);
 	gboolean shaded = xfw_window_is_shaded (window);
@@ -1480,7 +1471,7 @@ tasklist_remove_window (TasklistManager *tasklist, XfwWindow *window)
 			 *and leave a little space so the buttons don't push other applets off the panel
 			 */
 			parent_box = gtk_widget_get_ancestor ((outer_box), GTK_TYPE_BOX);
-			tasklist_width = MAX(gtk_widget_get_allocated_width (parent_box), tasklist_width) ;
+			tasklist_width = MAX(gtk_widget_get_width (parent_box), tasklist_width) ;
 			button_space = (tasklist_width / buttons) * 0.75;
 			button_space = MIN(button_space, full_button_width);
 			adjust_buttons (GTK_WIDGET (tasklist->list), button_space, buttons, NULL);
@@ -2128,16 +2119,16 @@ toplevel_task_new (TasklistManager *tasklist, XfwWindow *window)
 	 */
 	whole_panel_box = GTK_WIDGET (gtk_widget_get_root (GTK_WIDGET (tasklist->outer_box)));
 	parent_box = gtk_widget_get_ancestor(GTK_WIDGET (tasklist->outer_box), GTK_TYPE_BOX);
-	if (gtk_widget_get_allocated_width (parent_box) > 1)
+	if (gtk_widget_get_width (parent_box) > 1)
 	{
-		tasklist_width = gtk_widget_get_allocated_width (parent_box);
+		tasklist_width = gtk_widget_get_width (parent_box);
 	}
 	else
 	{
-		tasklist_width = MAX(gtk_widget_get_allocated_width (parent_box), tasklist_width);
+		tasklist_width = MAX(gtk_widget_get_width (parent_box), tasklist_width);
 	}
 
-	panel_width = gtk_widget_get_allocated_width (whole_panel_box);
+	panel_width = gtk_widget_get_width (whole_panel_box);
 
 	/*on startup we get an allocated with of zero, so start with 1/3 the panel width
 	 *as a sane default
@@ -2167,13 +2158,13 @@ toplevel_task_new (TasklistManager *tasklist, XfwWindow *window)
 	adjust_buttons (GTK_WIDGET (tasklist->list), button_space, buttons, task);
 
 	/*Reset the tasklist width after button adjustments*/
-	if (gtk_widget_get_allocated_width (parent_box) > 1)
+	if (gtk_widget_get_width (parent_box) > 1)
 	{
-		tasklist_width = gtk_widget_get_allocated_width (parent_box);
+		tasklist_width = gtk_widget_get_width (parent_box);
 	}
 	else
 	{
-		tasklist_width = MAX(gtk_widget_get_allocated_width (parent_box), tasklist_width);
+		tasklist_width = MAX(gtk_widget_get_width (parent_box), tasklist_width);
 	}
 	return task;
 }
@@ -2338,7 +2329,7 @@ tasklist_rebuild (TasklistManager *tasklist)
 			int button_space;
 
 			parent_box = gtk_widget_get_ancestor (tasklist->outer_box, GTK_TYPE_BOX);
-			tasklist_width = MAX (gtk_widget_get_allocated_width (parent_box),
+			tasklist_width = MAX (gtk_widget_get_width (parent_box),
 					      tasklist_width);
 			button_space = (tasklist_width / visible) * 0.75;
 			button_space = MIN (button_space, full_button_width);

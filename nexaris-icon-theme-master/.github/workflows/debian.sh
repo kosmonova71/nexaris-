@@ -15,7 +15,7 @@ requires=(
 	ccache # Use ccache to speed up build
 )
 
-# https://salsa.debian.org/debian-mate-team/mate-icon-theme
+# https://salsa.debian.org/debian-nexaris-team/nexaris-icon-theme
 requires+=(
 	autopoint
 	git
@@ -24,7 +24,7 @@ requires+=(
 	imagemagick
 	librsvg2-bin
 	make
-	mate-common
+	nexaris-common
 )
 
 infobegin "Update system"

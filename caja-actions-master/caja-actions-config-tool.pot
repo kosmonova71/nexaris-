@@ -666,7 +666,7 @@ msgstr ""
 #. (itstool) path: publisher/publishername
 #: C/articleinfo.xml:40
 #: C/index.docbook:40
-msgid "MATE Documentation Project"
+msgid "Nexaris Documentation Project"
 msgstr ""
 
 #. (itstool) path: author/firstname
@@ -3967,7 +3967,7 @@ msgstr ""
 #: C/cact-starting.xml:413
 #: C/cact-starting.xml:417
 #: C/cact-starting.xml:678
-msgid "MateDialog"
+msgid "NexarisDialog"
 msgstr ""
 
 #. (itstool) path: formalpara/para
@@ -4799,12 +4799,12 @@ msgstr ""
 
 #. (itstool) path: formalpara/para
 #: C/index.docbook:412
-msgid "This action will require <productname>MateDialog</productname>."
+msgid "This action will require <productname>NexarisDialog</productname>."
 msgstr ""
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:416
-msgid "<productname>MateDialog</productname> is a program which will allow you to create a graphical user interface from a command-line."
+msgid "<productname>NexarisDialog</productname> is a program which will allow you to create a graphical user interface from a command-line."
 msgstr ""
 
 #. (itstool) path: sect2/para
@@ -4994,7 +4994,7 @@ msgstr ""
 
 #. (itstool) path: screenshot/mediaobject
 #: C/index.docbook:671
-msgid "<imageobject> <imagedata fileref=\"figures/start-matedialog-result.png\" format=\"PNG\"/> </imageobject> <textobject> <phrase> Shows the result of the execution of your first action. This is <productname>MateDialog</productname> dialog box, displaying the URI of the selected item. </phrase> </textobject>"
+msgid "<imageobject> <imagedata fileref=\"figures/start-matedialog-result.png\" format=\"PNG\"/> </imageobject> <textobject> <phrase> Shows the result of the execution of your first action. This is <productname>NexarisDialog</productname> dialog box, displaying the URI of the selected item. </phrase> </textobject>"
 msgstr ""
 
 #. (itstool) path: sect1/title
@@ -6263,7 +6263,7 @@ msgstr ""
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:196
-msgid "The first version of <productname>Caja-Actions</productname> was initially written by Frederic Ruaudel (<email>grumz@grumz.net</email>) and Rodrigo Moya (<email>rodrigo@gnome-db.org</email>). It has been thoroughly improved by Pierre Wieser (<email>pwieser@trychlos.org</email>) and Wolfgang Ulbrich (<email>mate@raveit.de</email>). It is currently maintained by MATE developers."
+msgid "The first version of <productname>Caja-Actions</productname> was initially written by Frederic Ruaudel (<email>grumz@grumz.net</email>) and Rodrigo Moya (<email>rodrigo@gnome-db.org</email>). It has been thoroughly improved by Pierre Wieser (<email>pwieser@trychlos.org</email>) and Wolfgang Ulbrich (<email>mate@raveit.de</email>). It is currently maintained by Nexaris developers."
 msgstr ""
 
 #. (itstool) path: sect1/para
@@ -6273,7 +6273,7 @@ msgstr ""
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:211
-msgid "To report a bug or make a suggestion regarding <productname>Caja-Actions</productname>, the <application>Caja-Actions Configuration Tool</application> or this manual, follow the directions in the <ulink url=\"help:nexaris-user-guide#feedback\" type=\"help\">MATE Feedback Page</ulink>, or you may prefer, at your convenience, directly open a bug or a request for enhancement in <ulink url=\"https://github.com/nexaris-desktop/caja-actions/issues\" type=\"http\">Bugzilla website</ulink>."
+msgid "To report a bug or make a suggestion regarding <productname>Caja-Actions</productname>, the <application>Caja-Actions Configuration Tool</application> or this manual, follow the directions in the <ulink url=\"help:nexaris-user-guide#feedback\" type=\"help\">Nexaris Feedback Page</ulink>, or you may prefer, at your convenience, directly open a bug or a request for enhancement in <ulink url=\"https://github.com/nexaris-desktop/caja-actions/issues\" type=\"http\">Bugzilla website</ulink>."
 msgstr ""
 
 #. (itstool) path: appendix/simpara
@@ -6319,12 +6319,12 @@ msgstr ""
 
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:17
-msgid "This manual is part of a collection of MATE manuals distributed under the GFDL. If you want to distribute this manual separately from the collection, you can do so by adding a copy of the license to the manual, as described in section 6 of the license."
+msgid "This manual is part of a collection of Nexaris manuals distributed under the GFDL. If you want to distribute this manual separately from the collection, you can do so by adding a copy of the license to the manual, as described in section 6 of the license."
 msgstr ""
 
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:24
-msgid "Many of the names used by companies to distinguish their products and services are claimed as trademarks. Where those names appear in any MATE documentation, and the members of the MATE Documentation Project are made aware of those trademarks, then the names are in capital letters or initial capital letters."
+msgid "Many of the names used by companies to distinguish their products and services are claimed as trademarks. Where those names appear in any Nexaris documentation, and the members of the Nexaris Documentation Project are made aware of those trademarks, then the names are in capital letters or initial capital letters."
 msgstr ""
 
 #. (itstool) path: listitem/para

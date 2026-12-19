@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2026 MATE Developers
+ * Copyright (C) 2026 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -36,16 +36,53 @@
 
 #include <gtk4-layer-shell.h>
 
-#define MATE_DESKTOP_USE_UNSTABLE_API
-#include <libmate-desktop/mate-bg.h>
+#define Nexaris_DESKTOP_USE_UNSTABLE_API
+#include <libnexaris-desktop/nexaris-bg.h>
 
 #include "msd-background-manager-wayland.h"
+
+static cairo_surface_t *
+nexaris_pixbuf_to_cairo_surface (const GdkPixbuf *pixbuf)
+{
+    cairo_surface_t *surface;
+    const guchar *src;
+    guchar *dst;
+    int sw, sh, src_stride, dst_stride, row, col;
+    gboolean has_alpha;
+
+    if (pixbuf == NULL)
+        return NULL;
+    sw = gdk_pixbuf_get_width (pixbuf);
+    sh = gdk_pixbuf_get_height (pixbuf);
+    if (sw <= 0 || sh <= 0)
+        return NULL;
+    surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32, sw, sh);
+    dst = cairo_image_surface_get_data (surface);
+    dst_stride = cairo_image_surface_get_stride (surface);
+    src = gdk_pixbuf_get_pixels (pixbuf);
+    src_stride = gdk_pixbuf_get_rowstride (pixbuf);
+    has_alpha = gdk_pixbuf_get_has_alpha (pixbuf);
+    for (row = 0; row < sh; row++)
+    {
+        const guchar *sp = src + row * src_stride;
+        guint32 *dp = (guint32 *) (dst + row * dst_stride);
+        for (col = 0; col < sw; col++)
+        {
+            const guchar *px = sp + col * gdk_pixbuf_get_n_channels (pixbuf);
+            guint a = has_alpha ? px[3] : 255;
+            dp[col] = (a << 24) | (((guint) px[0] * a / 255) << 16) |
+                      (((guint) px[1] * a / 255) << 8) | ((guint) px[2] * a / 255);
+        }
+    }
+    cairo_surface_mark_dirty (surface);
+    return surface;
+}
 
 struct _MsdBackgroundManagerWayland
 {
 	GdkDisplay   *display;
 	GSettings    *settings;
-	MateBG       *bg;
+	NexarisBG       *bg;
 	GPtrArray    *monitor_windows;
 	gboolean      caja_desktop_active;
 };
@@ -89,7 +126,7 @@ get_current_time (void)
 static gboolean
 caja_desktop_is_showing (MsdBackgroundManagerWayland *manager)
 {
-	return g_settings_get_boolean (manager->settings, MATE_BG_KEY_SHOW_DESKTOP);
+	return g_settings_get_boolean (manager->settings, Nexaris_BG_KEY_SHOW_DESKTOP);
 }
 
 static gboolean
@@ -220,7 +257,7 @@ start_or_continue_fade (MsdBackgroundManagerWayland *manager,
 	GSource *source;
 
 	fade_enabled = g_settings_get_boolean (manager->settings,
-					       MATE_BG_KEY_BACKGROUND_FADE);
+					       Nexaris_BG_KEY_BACKGROUND_FADE);
 	animations_enabled = !animations_are_disabled (mw);
 
 	if (!fade_enabled || !animations_enabled || mw->surface == NULL) {
@@ -280,12 +317,12 @@ render_surface_at_size (MsdBackgroundManagerWayland *manager,
 		return;
 	}
 
-	mate_bg_draw (manager->bg, pixbuf, NULL, FALSE);
+	nexaris_bg_draw (manager->bg, pixbuf, NULL, FALSE);
 
 	new_surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32,
 						  width, height);
 	cr = cairo_create (new_surface);
-	gdk_cairo_set_source_pixbuf (cr, pixbuf, 0, 0);
+	{ cairo_surface_t *nexaris_src = nexaris_pixbuf_to_cairo_surface (pixbuf); cairo_set_source_surface (cr, nexaris_src, 0, 0); cairo_surface_destroy (nexaris_src); }
 	cairo_paint (cr);
 	cairo_destroy (cr);
 
@@ -754,7 +791,7 @@ create_monitor_window (MsdBackgroundManagerWayland *manager,
 
 	gtk_layer_init_for_window (GTK_WINDOW (window));
 	gtk_layer_set_layer (GTK_WINDOW (window), GTK_LAYER_SHELL_LAYER_BACKGROUND);
-	gtk_layer_set_namespace (GTK_WINDOW (window), "mate-background");
+	gtk_layer_set_namespace (GTK_WINDOW (window), "nexaris-background");
 	gtk_layer_set_monitor (GTK_WINDOW (window), monitor);
 	for (i = 0; i < GTK_LAYER_SHELL_EDGE_ENTRY_NUMBER; i++)
 		gtk_layer_set_anchor (GTK_WINDOW (window), i, TRUE);
@@ -911,7 +948,7 @@ on_monitors_changed (GListModel                    *model G_GNUC_UNUSED,
 }
 
 static void
-on_bg_changed (MateBG                       *bg G_GNUC_UNUSED,
+on_bg_changed (NexarisBG                       *bg G_GNUC_UNUSED,
 	       MsdBackgroundManagerWayland *manager)
 {
 	if (manager->caja_desktop_active)
@@ -925,7 +962,7 @@ static gboolean
 settings_change_event_idle_cb (MsdBackgroundManagerWayland *manager)
 {
 	g_debug ("msd-background-wayland: applying settings change");
-	mate_bg_load_from_preferences (manager->bg);
+	nexaris_bg_load_from_preferences (manager->bg);
 	return FALSE;
 }
 
@@ -956,8 +993,8 @@ msd_background_manager_wayland_new (GError **error)
 	manager->display = display;
 	manager->monitor_windows = g_ptr_array_new ();
 
-	manager->settings = g_settings_new (MATE_BG_SCHEMA);
-	manager->bg = mate_bg_new ();
+	manager->settings = g_settings_new (Nexaris_BG_SCHEMA);
+	manager->bg = nexaris_bg_new ();
 
 	g_signal_connect (manager->bg, "changed",
 			  G_CALLBACK (on_bg_changed), manager);
@@ -979,7 +1016,7 @@ msd_background_manager_wayland_new (GError **error)
 			 g_list_model_get_n_items (monitors));
 	}
 
-	mate_bg_load_from_gsettings (manager->bg, manager->settings);
+	nexaris_bg_load_from_gsettings (manager->bg, manager->settings);
 
 	rebuild_monitor_windows (manager);
 	redraw_all (manager);

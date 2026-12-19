@@ -35,23 +35,22 @@
 #include <glib/gi18n.h>
 #include <glib-object.h>
 #include <gtk/gtk.h>
-#include <mate-panel-compat.h>
-#include <mate-panel-dialog.h>
-#include <gdk/gdkkeysyms.h>
+#include <nexaris-panel-compat.h>
+#include <nexaris-panel-dialog.h>
 #include <gio/gio.h>
 
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 
 #define FISH_APPLET(o) \
 	(G_TYPE_CHECK_INSTANCE_CAST((o), fish_applet_get_type(), FishApplet))
 #define FISH_IS_APPLET(o) \
 	(G_TYPE_CHECK_INSTANCE_TYPE((o), FISH_TYPE_APPLET))
 
-#define FISH_ICON "mate-panel-fish"
-#define FISH_RESOURCE_PATH "/org/mate/panel/applet/fish/"
+#define FISH_ICON "nexaris-panel-fish"
+#define FISH_RESOURCE_PATH "/org/nexaris/panel/applet/fish/"
 
-#define FISH_SCHEMA      "org.mate.panel.applet.fish"
+#define FISH_SCHEMA      "org.nexaris.panel.applet.fish"
 #define FISH_NAME_KEY    "name"
 #define FISH_IMAGE_KEY   "image"
 #define FISH_COMMAND_KEY "command"
@@ -59,11 +58,11 @@
 #define FISH_SPEED_KEY   "speed"
 #define FISH_ROTATE_KEY  "rotate"
 
-#define LOCKDOWN_SCHEMA                       "org.mate.lockdown"
+#define LOCKDOWN_SCHEMA                       "org.nexaris.lockdown"
 #define LOCKDOWN_DISABLE_COMMAND_LINE_KEY     "disable-command-line"
 
 typedef struct {
-	MatePanelApplet        applet;
+	NexarisPanelApplet        applet;
 
 	GSettings         *settings;
 	GSettings         *lockdown_settings;
@@ -75,7 +74,7 @@ typedef struct {
 	gdouble            speed;
 	gboolean           rotate;
 
-	MatePanelAppletOrient  orientation;
+	NexarisPanelAppletOrient  orientation;
 
 	GtkWidget         *frame_box;
 	GtkWidget         *drawing_area;
@@ -115,7 +114,7 @@ typedef struct {
 } FishApplet;
 
 typedef struct {
-	MatePanelAppletClass klass;
+	NexarisPanelAppletClass klass;
 } FishAppletClass;
 
 static gboolean load_fish_image          (FishApplet *fish);
@@ -154,16 +153,16 @@ static void show_help_error_dialog(FishApplet* fish, GError* error)
 
 	primary = g_markup_printf_escaped (
 			_("Could not display help document '%s'"),
-			"mate-fish");
-	dialog = mate_panel_message_dialog_new (
+			"nexaris-fish");
+	dialog = nexaris_panel_message_dialog_new (
 			NULL,
 			GTK_MESSAGE_ERROR,
 			primary);
 
-	mate_panel_message_dialog_set_secondary_text (
+	nexaris_panel_message_dialog_set_secondary_text (
 				dialog,
 				error->message);
-	mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+	nexaris_panel_dialog_add_button (Nexaris_PANEL_DIALOG (dialog),
 				      _("_Close"), NULL, GTK_RESPONSE_CLOSE);
 	g_signal_connect (dialog, "response",
 			  G_CALLBACK (gtk_window_destroy),
@@ -203,7 +202,7 @@ static void show_help(FishApplet* fish, const char* link_id)
 {
 	char           *uri;
 	GtkUriLauncher *launcher;
-#define FISH_HELP_DOC "mate-fish"
+#define FISH_HELP_DOC "nexaris-fish"
 
 	if (link_id)
 		uri = g_strdup_printf ("help:%s/%s", FISH_HELP_DOC, link_id);
@@ -586,7 +585,7 @@ static void display_about_dialog(GSimpleAction* action, GVariant* param, FishApp
 		"comments", descr,
 		"copyright", _("Copyright \xc2\xa9 1998-2002 Free Software Foundation, Inc.\n"
 		               "Copyright \xc2\xa9 2002-2005 Vincent Untz\n"
-		               "Copyright \xc2\xa9 2012-2021 MATE developers"),
+		               "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
 		"documenters", documenters,
 		"logo-icon-name", FISH_ICON,
 		"translator-credits", _("translator-credits"),
@@ -627,10 +626,10 @@ static void something_fishy_going_on(FishApplet* fish, const char* message)
 {
 	GtkWidget *dialog;
 
-	dialog = mate_panel_message_dialog_new (NULL,
+	dialog = nexaris_panel_message_dialog_new (NULL,
 					 GTK_MESSAGE_ERROR,
 					 message);
-	mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+	nexaris_panel_dialog_add_button (Nexaris_PANEL_DIALOG (dialog),
 				      _("_Close"), NULL, GTK_RESPONSE_CLOSE);
 
 	g_signal_connect (dialog, "response",
@@ -848,21 +847,21 @@ static void display_fortune_dialog(FishApplet* fish)
 		GdkMonitor *monitor;
 		GdkRectangle monitor_geom;
 
-		fish->fortune_dialog = mate_panel_dialog_new (NULL, "");
+		fish->fortune_dialog = nexaris_panel_dialog_new (NULL, "");
 
-		mate_panel_dialog_add_button (MATE_PANEL_DIALOG (fish->fortune_dialog),
+		nexaris_panel_dialog_add_button (Nexaris_PANEL_DIALOG (fish->fortune_dialog),
 					      _("_Speak again"), NULL,
 					      FISH_RESPONSE_SPEAK);
 
-		mate_panel_dialog_add_button (MATE_PANEL_DIALOG (fish->fortune_dialog),
+		nexaris_panel_dialog_add_button (Nexaris_PANEL_DIALOG (fish->fortune_dialog),
 					      _("_Close"), "window-close",
 					      GTK_RESPONSE_CLOSE);
 
 		gtk_window_set_icon_name (GTK_WINDOW (fish->fortune_dialog),
 					  FISH_ICON);
 
-		mate_panel_dialog_set_default_response (
-			MATE_PANEL_DIALOG (fish->fortune_dialog), GTK_RESPONSE_CLOSE);
+		nexaris_panel_dialog_set_default_response (
+			Nexaris_PANEL_DIALOG (fish->fortune_dialog), GTK_RESPONSE_CLOSE);
 
 		g_signal_connect (fish->fortune_dialog, "close-request",
 				  G_CALLBACK (gtk_window_destroy), NULL);
@@ -927,7 +926,7 @@ static void display_fortune_dialog(FishApplet* fish)
 		gtk_label_set_xalign (GTK_LABEL (fish->fortune_cmd_label), 0.0);
 		gtk_label_set_yalign (GTK_LABEL (fish->fortune_cmd_label), 0.5);
 
-		vbox = mate_panel_dialog_get_content (MATE_PANEL_DIALOG (fish->fortune_dialog));
+		vbox = nexaris_panel_dialog_get_content (Nexaris_PANEL_DIALOG (fish->fortune_dialog));
 		gtk_box_append (GTK_BOX (vbox),
 				fish->fortune_label);
 
@@ -1264,8 +1263,8 @@ static void rotate_changed_notify(GSettings* settings, gchar* key, FishApplet* f
 		return;
 	fish->rotate = value;
 
-	if (fish->orientation == MATE_PANEL_APPLET_ORIENT_LEFT ||
-	    fish->orientation == MATE_PANEL_APPLET_ORIENT_RIGHT)
+	if (fish->orientation == Nexaris_PANEL_APPLET_ORIENT_LEFT ||
+	    fish->orientation == Nexaris_PANEL_APPLET_ORIENT_RIGHT)
 		update_pixmap (fish);
 
 	if (fish->rotate_toggle &&
@@ -1288,9 +1287,9 @@ static void fish_disable_commande_line_notify(GSettings* settings, gchar* key, F
 
 static void setup_gsettings(FishApplet* fish)
 {
-	MatePanelApplet *applet = (MatePanelApplet *) fish;
+	NexarisPanelApplet *applet = (NexarisPanelApplet *) fish;
 
-	fish->settings = mate_panel_applet_settings_new (applet, FISH_SCHEMA);
+	fish->settings = nexaris_panel_applet_settings_new (applet, FISH_SCHEMA);
 	fish->lockdown_settings = g_settings_new (LOCKDOWN_SCHEMA);
 
 	g_signal_connect (fish->settings,
@@ -1389,8 +1388,8 @@ static void update_pixmap(FishApplet* fish)
 		return;
 
 	if (fish->rotate &&
-	    (fish->orientation == MATE_PANEL_APPLET_ORIENT_LEFT ||
-	     fish->orientation == MATE_PANEL_APPLET_ORIENT_RIGHT))
+	    (fish->orientation == Nexaris_PANEL_APPLET_ORIENT_LEFT ||
+	     fish->orientation == Nexaris_PANEL_APPLET_ORIENT_RIGHT))
 		rotate = TRUE;
 
 	pixbuf_width  = gdk_pixbuf_get_width  (fish->pixbuf);
@@ -1398,8 +1397,8 @@ static void update_pixmap(FishApplet* fish)
 
 	prev_requisition = fish->requisition;
 
-	if (fish->orientation == MATE_PANEL_APPLET_ORIENT_UP ||
-	    fish->orientation == MATE_PANEL_APPLET_ORIENT_DOWN) {
+	if (fish->orientation == Nexaris_PANEL_APPLET_ORIENT_UP ||
+	    fish->orientation == Nexaris_PANEL_APPLET_ORIENT_DOWN) {
 		height = widget_height;
 		width  = pixbuf_width * ((gdouble) height / pixbuf_height);
 		fish->requisition.width = width / fish->n_frames;
@@ -1459,7 +1458,7 @@ static void update_pixmap(FishApplet* fish)
 	}
 
 	if (rotate) {
-		if (fish->orientation == MATE_PANEL_APPLET_ORIENT_RIGHT) {
+		if (fish->orientation == Nexaris_PANEL_APPLET_ORIENT_RIGHT) {
 			cairo_matrix_translate (&matrix, pixbuf_width - 1, 0);
 			cairo_matrix_rotate (&matrix, G_PI_2);
 		} else {
@@ -1506,9 +1505,9 @@ static void fish_applet_snapshot(GtkWidget* widget, GtkSnapshot* snapshot, FishA
 	src_y = 0;
 
 	if (fish->rotate) {
-		if (fish->orientation == MATE_PANEL_APPLET_ORIENT_RIGHT)
+		if (fish->orientation == Nexaris_PANEL_APPLET_ORIENT_RIGHT)
 			src_y += ((height * (fish->n_frames - 1 - fish->current_frame)) / fish->n_frames);
-		else if (fish->orientation == MATE_PANEL_APPLET_ORIENT_LEFT)
+		else if (fish->orientation == Nexaris_PANEL_APPLET_ORIENT_LEFT)
 			src_y += ((height * fish->current_frame) / fish->n_frames);
 		else
 			src_x += ((width * fish->current_frame) / fish->n_frames);
@@ -1538,7 +1537,7 @@ static void fish_applet_resize(GtkDrawingArea* area, int width, int height, Fish
 	g_idle_add (update_pixmap_in_idle, fish);
 }
 
-static void fish_applet_change_orient(MatePanelApplet* applet, MatePanelAppletOrient orientation)
+static void fish_applet_change_orient(NexarisPanelApplet* applet, NexarisPanelAppletOrient orientation)
 {
 	FishApplet *fish = (FishApplet *) applet;
 
@@ -1555,12 +1554,12 @@ static void change_water(FishApplet* fish)
 {
 	GtkWidget *dialog;
 
-	dialog = mate_panel_message_dialog_new (
+	dialog = nexaris_panel_message_dialog_new (
 			NULL, GTK_MESSAGE_INFO,
 			_("The water needs changing"));
-	mate_panel_message_dialog_set_secondary_text (dialog,
+	nexaris_panel_message_dialog_set_secondary_text (dialog,
 						      _("Look at today's date!"));
-	mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+	nexaris_panel_dialog_add_button (Nexaris_PANEL_DIALOG (dialog),
 				      _("_OK"), NULL, GTK_RESPONSE_OK);
 	g_signal_connect (dialog, "response",
 			  G_CALLBACK (gtk_window_destroy),
@@ -1711,7 +1710,7 @@ static void setup_fish_widget(FishApplet* fish)
 
 static void fish_setup_menu(FishApplet* fish)
 {
-	MatePanelApplet *applet = (MatePanelApplet *) fish;
+	NexarisPanelApplet *applet = (NexarisPanelApplet *) fish;
 	GSimpleActionGroup *actions;
 	GSimpleAction     *action;
 	GMenu             *menu;
@@ -1719,7 +1718,7 @@ static void fish_setup_menu(FishApplet* fish)
 
 	actions = g_simple_action_group_new ();
 
-	locked_down = mate_panel_applet_get_locked_down (applet);
+	locked_down = nexaris_panel_applet_get_locked_down (applet);
 	if (!locked_down) {
 		action = g_simple_action_new ("preferences", NULL);
 		g_signal_connect (action, "activate",
@@ -1748,7 +1747,7 @@ static void fish_setup_menu(FishApplet* fish)
 		g_menu_append (menu, _("_Preferences"), "fish.preferences");
 	g_menu_append (menu, _("_Help"), "fish.help");
 	g_menu_append (menu, _("_About"), "fish.about");
-	mate_panel_applet_setup_menu (applet, G_MENU_MODEL (menu));
+	nexaris_panel_applet_setup_menu (applet, G_MENU_MODEL (menu));
 
 	g_object_unref (menu);
 	g_object_unref (actions);
@@ -1756,9 +1755,9 @@ static void fish_setup_menu(FishApplet* fish)
 
 static gboolean fish_applet_fill(FishApplet* fish)
 {
-	MatePanelApplet* applet = (MatePanelApplet*) fish;
+	NexarisPanelApplet* applet = (NexarisPanelApplet*) fish;
 
-	fish->orientation = mate_panel_applet_get_orient (applet);
+	fish->orientation = nexaris_panel_applet_get_orient (applet);
 
 	setup_gsettings (fish);
 
@@ -1796,7 +1795,7 @@ static gboolean fish_applet_fill(FishApplet* fish)
 	return TRUE;
 }
 
-static gboolean fishy_factory(MatePanelApplet* applet, const char* iid, gpointer data)
+static gboolean fishy_factory(NexarisPanelApplet* applet, const char* iid, gpointer data)
 {
 	gboolean retval = FALSE;
 
@@ -1860,7 +1859,7 @@ static void fish_applet_instance_init(FishApplet* fish, FishAppletClass* klass)
 	fish->speed    = 0.0;
 	fish->rotate   = FALSE;
 
-	fish->orientation = MATE_PANEL_APPLET_ORIENT_UP;
+	fish->orientation = Nexaris_PANEL_APPLET_ORIENT_UP;
 
 	fish->frame_box     = NULL;
 	fish->drawing_area  = NULL;
@@ -1898,12 +1897,12 @@ static void fish_applet_instance_init(FishApplet* fish, FishAppletClass* klass)
 
 	fish->april_fools = FALSE;
 
-	mate_panel_applet_set_flags (MATE_PANEL_APPLET (fish), MATE_PANEL_APPLET_EXPAND_MINOR);
+	nexaris_panel_applet_set_flags (Nexaris_PANEL_APPLET (fish), Nexaris_PANEL_APPLET_EXPAND_MINOR);
 }
 
 static void fish_applet_class_init(FishAppletClass* klass)
 {
-	MatePanelAppletClass* applet_class = (MatePanelAppletClass*) klass;
+	NexarisPanelAppletClass* applet_class = (NexarisPanelAppletClass*) klass;
 	GObjectClass *gobject_class        = (GObjectClass *) klass;
 
 	parent_class = g_type_class_peek_parent(klass);
@@ -1922,7 +1921,7 @@ static GType fish_applet_get_type(void)
 	if (!type)
 	{
 		static const GTypeInfo info = {
-			sizeof(MatePanelAppletClass),
+			sizeof(NexarisPanelAppletClass),
 			NULL, NULL,
 			(GClassInitFunc) fish_applet_class_init,
 			NULL, NULL,
@@ -1939,7 +1938,7 @@ static GType fish_applet_get_type(void)
 }
 
 #ifdef FISH_INPROCESS
-	MATE_PANEL_APPLET_IN_PROCESS_FACTORY("FishAppletFactory", fish_applet_get_type(), "That-stupid-fish", fishy_factory, NULL)
+	Nexaris_PANEL_APPLET_IN_PROCESS_FACTORY("FishAppletFactory", fish_applet_get_type(), "That-stupid-fish", fishy_factory, NULL)
 #else
-	MATE_PANEL_APPLET_OUT_PROCESS_FACTORY("FishAppletFactory", fish_applet_get_type(), "That-stupid-fish", fishy_factory, NULL)
+	Nexaris_PANEL_APPLET_OUT_PROCESS_FACTORY("FishAppletFactory", fish_applet_get_type(), "That-stupid-fish", fishy_factory, NULL)
 #endif

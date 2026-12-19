@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-backgrounds package.
+# Copyright (C) YEAR nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-backgrounds package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -9,12 +9,12 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-backgrounds 1.26.0\n"
-"Report-Msgid-Bugs-To: http://www.mate-desktop.org\n"
+"Project-Id-Version: nexaris-backgrounds 1.26.0\n"
+"Report-Msgid-Bugs-To: http://www.nexaris-desktop.org\n"
 "POT-Creation-Date: 2022-10-29 15:33+0200\n"
 "PO-Revision-Date: 2018-03-11 16:27+0000\n"
 "Last-Translator: Wenbin Lv <wenbin816@gmail.com>, 2022\n"
-"Language-Team: Chinese (China) (https://app.transifex.com/mate/teams/13566/zh_CN/)\n"
+"Language-Team: Chinese (China) (https://app.transifex.com/nexaris/teams/13566/zh_CN/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -22,125 +22,125 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. From http://code.google.com/p/gnome-colors/
-#: abstract/mate-abstract.xml.in.in:6
+#: abstract/nexaris-abstract.xml.in.in:6
 msgid "Arc"
 msgstr "弧线"
 
-#: abstract/mate-abstract.xml.in.in:15
+#: abstract/nexaris-abstract.xml.in.in:15
 msgid "Flow"
 msgstr "涌动"
 
-#: abstract/mate-abstract.xml.in.in:25
+#: abstract/nexaris-abstract.xml.in.in:25
 msgid "Gulp"
 msgstr "畅饮"
 
-#: abstract/mate-abstract.xml.in.in:34
+#: abstract/nexaris-abstract.xml.in.in:34
 msgid "Silk"
 msgstr "丝绸"
 
-#: abstract/mate-abstract.xml.in.in:43
+#: abstract/nexaris-abstract.xml.in.in:43
 msgid "Spring"
 msgstr "春天"
 
-#: abstract/mate-abstract.xml.in.in:52
+#: abstract/nexaris-abstract.xml.in.in:52
 msgid "Waves"
 msgstr "波浪"
 
-#: abstract/mate-abstract.xml.in.in:61 abstract/mate-abstract.xml.in.in:70
-#: abstract/mate-abstract.xml.in.in:79
+#: abstract/nexaris-abstract.xml.in.in:61 abstract/nexaris-abstract.xml.in.in:70
+#: abstract/nexaris-abstract.xml.in.in:79
 msgid "Something slowly gets clear"
 msgstr "初见端倪"
 
-#: desktop/mate-desktop.xml.in.in:5
+#: desktop/nexaris-desktop.xml.in.in:5
 msgid "No Desktop Background"
 msgstr "无桌面背景"
 
-#: desktop/mate-desktop.xml.in.in:13
-msgid "Float into MATE"
-msgstr "浮现于 MATE"
+#: desktop/nexaris-desktop.xml.in.in:13
+msgid "Float into nexaris"
+msgstr "浮现于 nexaris"
 
-#: desktop/mate-desktop.xml.in.in:19
+#: desktop/nexaris-desktop.xml.in.in:19
 msgid "Green Traditional"
 msgstr "经典绿"
 
-#: desktop/mate-desktop.xml.in.in:25
+#: desktop/nexaris-desktop.xml.in.in:25
 msgid "Stripes"
 msgstr "条纹"
 
-#: desktop/mate-desktop.xml.in.in:34
-msgid "MATE Stripes Dark"
-msgstr "暗色 MATE 条纹"
+#: desktop/nexaris-desktop.xml.in.in:34
+msgid "nexaris Stripes Dark"
+msgstr "暗色 nexaris 条纹"
 
-#: desktop/mate-desktop.xml.in.in:43
-msgid "MATE Stripes Light"
-msgstr "浅色 MATE 条纹"
+#: desktop/nexaris-desktop.xml.in.in:43
+msgid "nexaris Stripes Light"
+msgstr "浅色 nexaris 条纹"
 
-#: desktop/mate-desktop.xml.in.in:52
-msgid "Ubuntu MATE Cold"
-msgstr "Ubuntu MATE 冷色"
+#: desktop/nexaris-desktop.xml.in.in:52
+msgid "Ubuntu nexaris Cold"
+msgstr "Ubuntu nexaris 冷色"
 
-#: desktop/mate-desktop.xml.in.in:58
-msgid "Ubuntu MATE Dark"
-msgstr "Ubuntu MATE 暗色"
+#: desktop/nexaris-desktop.xml.in.in:58
+msgid "Ubuntu nexaris Dark"
+msgstr "Ubuntu nexaris 暗色"
 
-#: desktop/mate-desktop.xml.in.in:64
-msgid "Ubuntu MATE Radioactive"
-msgstr "Ubuntu MATE 辐射"
+#: desktop/nexaris-desktop.xml.in.in:64
+msgid "Ubuntu nexaris Radioactive"
+msgstr "Ubuntu nexaris 辐射"
 
-#: desktop/mate-desktop.xml.in.in:70
-msgid "Ubuntu MATE Warm"
-msgstr "Ubuntu MATE 暖色"
+#: desktop/nexaris-desktop.xml.in.in:70
+msgid "Ubuntu nexaris Warm"
+msgstr "Ubuntu nexaris 暖色"
 
 #. Translators: This is the name of a desktop background image that shows an
 #. orange/red flower.
 #. You might want to translate it into the equivalent words of your language
-#: nature/mate-nature.xml.in.in:7
+#: nature/nexaris-nature.xml.in.in:7
 msgid "Fresh Flower"
 msgstr "鲜花"
 
 #. Translators: This is the name of a desktop background image that shows a
 #. green meadow.
 #. You might want to translate it into the equivalent words of your language
-#: nature/mate-nature.xml.in.in:15
+#: nature/nexaris-nature.xml.in.in:15
 msgid "Green Meadow"
 msgstr "绿草"
 
-#: nature/mate-nature.xml.in.in:21
+#: nature/nexaris-nature.xml.in.in:21
 msgid "Aqua"
 msgstr "水"
 
-#: nature/mate-nature.xml.in.in:27
+#: nature/nexaris-nature.xml.in.in:27
 msgid "Dune"
 msgstr "沙丘"
 
-#: nature/mate-nature.xml.in.in:33
+#: nature/nexaris-nature.xml.in.in:33
 msgid "Storm"
 msgstr "风暴"
 
-#: nature/mate-nature.xml.in.in:39
+#: nature/nexaris-nature.xml.in.in:39
 msgid "Two Wings"
 msgstr "双翼"
 
-#: nature/mate-nature.xml.in.in:45
+#: nature/nexaris-nature.xml.in.in:45
 msgid "Lady Bird"
 msgstr "瓢虫"
 
-#: nature/mate-nature.xml.in.in:51
+#: nature/nexaris-nature.xml.in.in:51
 msgid "Blinds"
 msgstr "百叶窗"
 
-#: nature/mate-nature.xml.in.in:57
+#: nature/nexaris-nature.xml.in.in:57
 msgid "Rain Drops"
 msgstr "雨露"
 
-#: nature/mate-nature.xml.in.in:63
+#: nature/nexaris-nature.xml.in.in:63
 msgid "Yellow Flower"
 msgstr "黄花"
 
-#: nature/mate-nature.xml.in.in:69
+#: nature/nexaris-nature.xml.in.in:69
 msgid "Garden"
 msgstr "花园"
 
-#: nature/mate-nature.xml.in.in:75
+#: nature/nexaris-nature.xml.in.in:75
 msgid "Wood"
 msgstr "木纹"

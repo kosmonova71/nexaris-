@@ -5,18 +5,18 @@
 
    Copyright (C) 1999, 2000, 2001 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -45,8 +45,8 @@ GSettings *caja_compact_view_preferences;
 GSettings *caja_list_view_preferences;
 GSettings *caja_extension_preferences;
 
-GSettings *mate_background_preferences;
-GSettings *mate_lockdown_preferences;
+GSettings *nexaris_background_preferences;
+GSettings *nexaris_lockdown_preferences;
 
 /*
  * Public functions
@@ -88,16 +88,16 @@ caja_global_preferences_init (void)
 
     initialized = TRUE;
 
-    caja_preferences = g_settings_new("org.mate.caja.preferences");
-    caja_media_preferences = g_settings_new("org.mate.media-handling");
-    caja_window_state = g_settings_new("org.mate.caja.window-state");
-    caja_icon_view_preferences = g_settings_new("org.mate.caja.icon-view");
-    caja_compact_view_preferences = g_settings_new("org.mate.caja.compact-view");
-    caja_desktop_preferences = g_settings_new("org.mate.caja.desktop");
-    caja_tree_sidebar_preferences = g_settings_new("org.mate.caja.sidebar-panels.tree");
-    caja_list_view_preferences = g_settings_new("org.mate.caja.list-view");
-    caja_extension_preferences = g_settings_new("org.mate.caja.extensions");
+    caja_preferences = g_settings_new("org.nexaris.caja.preferences");
+    caja_media_preferences = g_settings_new("org.nexaris.media-handling");
+    caja_window_state = g_settings_new("org.nexaris.caja.window-state");
+    caja_icon_view_preferences = g_settings_new("org.nexaris.caja.icon-view");
+    caja_compact_view_preferences = g_settings_new("org.nexaris.caja.compact-view");
+    caja_desktop_preferences = g_settings_new("org.nexaris.caja.desktop");
+    caja_tree_sidebar_preferences = g_settings_new("org.nexaris.caja.sidebar-panels.tree");
+    caja_list_view_preferences = g_settings_new("org.nexaris.caja.list-view");
+    caja_extension_preferences = g_settings_new("org.nexaris.caja.extensions");
 
-    mate_background_preferences = g_settings_new("org.mate.background");
-    mate_lockdown_preferences = g_settings_new("org.mate.lockdown");
+    nexaris_background_preferences = g_settings_new("org.nexaris.background");
+    nexaris_lockdown_preferences = g_settings_new("org.nexaris.lockdown");
 }

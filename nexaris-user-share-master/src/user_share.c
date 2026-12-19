@@ -2,7 +2,7 @@
 
 /*
  *  Copyright (C) 2004-2008 Red Hat, Inc.
- *  Copyright (C) 2012-2021 MATE Developers
+ *  Copyright (C) 2012-2021 Nexaris Developers
  *
  *  Caja is free software; you can redistribute it and/or
  *  modify it under the terms of the GNU General Public License as
@@ -55,15 +55,15 @@
 static guint disabled_timeout_tag = 0;
 static GSettings* settings;
 
-#define GSETTINGS_SCHEMA "org.mate.FileSharing"
+#define GSETTINGS_SCHEMA "org.nexaris.FileSharing"
 #define GSETTINGS_KEY_FILE_SHARING_ENABLED "enabled"
 #define GSETTINGS_KEY_FILE_SHARING_REQUIRE_PASSWORD "require-password"
 
 #ifdef HAVE_BLUETOOTH
-/* MATE Session */
-#define MATE_SESSION_DBUS_NAME      "org.gnome.SessionManager"
-#define MATE_SESSION_DBUS_OBJECT    "/org/gnome/SessionManager"
-#define MATE_SESSION_DBUS_INTERFACE "org.gnome.SessionManager"
+/* Nexaris Session */
+#define Nexaris_SESSION_DBUS_NAME      "org.gnome.SessionManager"
+#define Nexaris_SESSION_DBUS_OBJECT    "/org/gnome/SessionManager"
+#define Nexaris_SESSION_DBUS_INTERFACE "org.gnome.SessionManager"
 
 static GDBusProxy *session_proxy = NULL;
 static gboolean has_console = TRUE;
@@ -155,9 +155,9 @@ session_init (void)
 	session_proxy = g_dbus_proxy_new_for_bus_sync (G_BUS_TYPE_SESSION,
 						       G_DBUS_PROXY_FLAGS_NONE,
 						       NULL,
-						       MATE_SESSION_DBUS_NAME,
-						       MATE_SESSION_DBUS_OBJECT,
-						       MATE_SESSION_DBUS_INTERFACE,
+						       Nexaris_SESSION_DBUS_NAME,
+						       Nexaris_SESSION_DBUS_OBJECT,
+						       Nexaris_SESSION_DBUS_INTERFACE,
 						       NULL,
 						       &error);
 	if (session_proxy == NULL) {
@@ -392,7 +392,7 @@ acquire_instance_lock (void)
 		g_free (rt);
 		rt = g_strdup (g_get_tmp_dir ());
 	}
-	path = g_build_filename (rt, "mate-user-share.lock", NULL);
+	path = g_build_filename (rt, "nexaris-user-share.lock", NULL);
 	g_free (rt);
 
 	instance_fd = open (path, O_RDWR | O_CREAT, 0600);
@@ -412,14 +412,14 @@ main (int argc, char **argv)
 {
 	GSettings *settings;
 
-	bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+	bindtextdomain (GETTEXT_PACKAGE, NexarisLOCALEDIR);
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 	textdomain (GETTEXT_PACKAGE);
 
 	gtk_init (&argc, &argv);
 
 	if (g_strcmp0 (g_get_real_name (), "root") == 0) {
-		g_warning ("mate-user-share cannot be started as root for security reasons.");
+		g_warning ("nexaris-user-share cannot be started as root for security reasons.");
 		return 1;
 	}
 

@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-user-share package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-user-share package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -12,12 +12,12 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-user-share 1.26.0\n"
+"Project-Id-Version: nexaris-user-share 1.26.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-10-29 15:25+0200\n"
 "PO-Revision-Date: 2018-03-12 09:11+0000\n"
 "Last-Translator: Wenbin Lv <wenbin816@gmail.com>, 2022\n"
-"Language-Team: Chinese (China) (https://app.transifex.com/mate/teams/13566/zh_CN/)\n"
+"Language-Team: Chinese (China) (https://app.transifex.com/nexaris/teams/13566/zh_CN/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -92,45 +92,45 @@ msgstr "用户共享"
 msgid "Integrates with user-share"
 msgstr "集成于用户共享"
 
-#: data/mate-user-share-properties.desktop.in:3 src/caja-share-bar.c:100
+#: data/nexaris-user-share-properties.desktop.in:3 src/caja-share-bar.c:100
 msgid "Personal File Sharing"
 msgstr "个人文件共享"
 
-#: data/mate-user-share-properties.desktop.in:4
+#: data/nexaris-user-share-properties.desktop.in:4
 msgid "Preferences for sharing of files"
 msgstr "文件共享选项"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate-user-share-properties.desktop.in:13
+#: data/nexaris-user-share-properties.desktop.in:13
 msgid ""
-"MATE;personal;file;sharing;preferences;properties;settings;WebDAV;ObexFTP;"
+"NEXARIS;personal;file;sharing;preferences;properties;settings;WebDAV;ObexFTP;"
 msgstr ""
-"MATE;personal;file;sharing;preferences;properties;settings;WebDAV;ObexFTP;个人;文件;分享;首选项;属性;设置;"
+"NEXARIS;personal;file;sharing;preferences;properties;settings;WebDAV;ObexFTP;个人;文件;分享;首选项;属性;设置;"
 
-#: data/mate-user-share-obexftp.desktop.in.in:3
+#: data/nexaris-user-share-obexftp.desktop.in.in:3
 msgid "Personal File Sharing obexftp"
 msgstr "通过 ObexFTP 共享个人文件"
 
-#: data/mate-user-share-obexftp.desktop.in.in:4
-#: data/mate-user-share-obexpush.desktop.in.in:4
-#: data/mate-user-share-webdav.desktop.in.in:4
+#: data/nexaris-user-share-obexftp.desktop.in.in:4
+#: data/nexaris-user-share-obexpush.desktop.in.in:4
+#: data/nexaris-user-share-webdav.desktop.in.in:4
 msgid "Launch Personal File Sharing if enabled"
 msgstr "如果已启用则启动个人文件共享"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/mate-user-share-obexftp.desktop.in.in:6
-#: data/mate-user-share-obexpush.desktop.in.in:6
-#: data/mate-user-share-webdav.desktop.in.in:6
+#: data/nexaris-user-share-obexftp.desktop.in.in:6
+#: data/nexaris-user-share-obexpush.desktop.in.in:6
+#: data/nexaris-user-share-webdav.desktop.in.in:6
 msgid "share;files;bluetooth;obex;http;network;copy;send;"
 msgstr "share;files;bluetooth;obex;http;network;copy;send;分享;文件;蓝牙;网络;复制;发送;"
 
-#: data/mate-user-share-obexpush.desktop.in.in:3
+#: data/nexaris-user-share-obexpush.desktop.in.in:3
 msgid "Personal File Sharing obexpush"
 msgstr "通过 Obex Push 共享个人文件"
 
-#: data/mate-user-share-webdav.desktop.in.in:3
+#: data/nexaris-user-share-webdav.desktop.in.in:3
 msgid "Personal File Sharing webdav"
 msgstr "通过 WebDAV 共享个人文件"
 

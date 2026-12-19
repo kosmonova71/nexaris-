@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nexaris On-Screen Keyboard
+Comment=On-screen keyboard for Wayfire
+Exec=nexaris-osk
+Icon=nexaris-osk
+Terminal=false
+Categories=Utility;Accessibility;
+StartupNotify=false
+X-GNOME-Autostart-enabled=false

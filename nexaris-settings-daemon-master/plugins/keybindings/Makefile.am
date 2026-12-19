@@ -14,9 +14,9 @@ libkeybindings_la_SOURCES = 		\
 	$(NULL)
 
 libkeybindings_la_CPPFLAGS = \
-	-I$(top_srcdir)/mate-settings-daemon		\
+	-I$(top_srcdir)/nexaris-settings-daemon		\
 	-I$(top_srcdir)/plugins/common			\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\" \
 	$(AM_CPPFLAGS)
 
 libkeybindings_la_CFLAGS =		\
@@ -36,10 +36,10 @@ libkeybindings_la_LIBADD  = 		\
 	$(NULL)
 
 plugin_in_files = 		\
-	keybindings.mate-settings-plugin.desktop.in	\
+	keybindings.nexaris-settings-plugin.desktop.in	\
 	$(NULL)
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = 			\
 	$(plugin_in_files)	\

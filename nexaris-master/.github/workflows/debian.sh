@@ -27,15 +27,15 @@ requires=(
 	libglib2.0-dev
 	libgtk-4-dev
 	libgtk-layer-shell-dev
-	libmate-desktop-dev
+	libnexaris-desktop-dev
 	libnotify-dev
 	libpango1.0-dev
 	libselinux1-dev
 	libstartup-notification0-dev
 	libx11-dev
 	libxml2-dev
-	mate-common
-	mate-desktop
+	nexaris-common
+	nexaris-desktop
 	python3-lxml
 	quilt
 	shared-mime-info

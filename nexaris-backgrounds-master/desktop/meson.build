@@ -1,5 +1,5 @@
 # replace @datadir@ and translate
-metadata = 'mate-desktop.xml'
+metadata = 'nexaris-desktop.xml'
 i18n.merge_file(
   input: configure_file(
     input: metadata + '.in.in',
@@ -14,14 +14,14 @@ i18n.merge_file(
   )
 
 backgrounds = [
-  'Float-into-MATE.png',
+  'Float-into-nexaris.png',
   'GreenTraditional.jpg',
-  'MATE-Stripes-Dark.png',
-  'MATE-Stripes-Light.png',
+  'nexaris-Stripes-Dark.png',
+  'nexaris-Stripes-Light.png',
   'Stripes.png',
-  'Ubuntu-Mate-Cold-no-logo.png',
-  'Ubuntu-Mate-Dark-no-logo.png',
-  'Ubuntu-Mate-Radioactive-no-logo.png',
-  'Ubuntu-Mate-Warm-no-logo.png',
+  'Ubuntu-nexaris-Cold-no-logo.png',
+  'Ubuntu-nexaris-Dark-no-logo.png',
+  'Ubuntu-nexaris-Radioactive-no-logo.png',
+  'Ubuntu-nexaris-Warm-no-logo.png',
 ]
 install_data(backgrounds, install_dir: join_paths(backgrounddir, 'desktop'))

@@ -2,14 +2,14 @@
  * Copyright © 2001 Havoc Pennington
  * Copyright © 2002 Mathias Hasselmann
  * Copyright © 2008 Christian Persch
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
- * Mate-terminal is free software; you can redistribute it and/or modify
+ * Nexaris-terminal is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 3 of the License, or
  * (at your option) any later version.
  *
- * Mate-terminal is distributed in the hope that it will be useful,
+ * Nexaris-terminal is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -727,7 +727,7 @@ terminal_profile_gsettings_notify_cb (GSettings *settings,
 	 * so we don't go into an infinite loop.
 	 */
 	equal = values_equal (pspec, &value, &priv->properties[pspec->param_id]);
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
 	_TERMINAL_DEBUG_IF (TERMINAL_DEBUG_PROFILE)
 	{
 		if (!equal)

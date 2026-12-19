@@ -12,7 +12,7 @@ bin_PROGRAMS = \
 AM_CPPFLAGS = \
 	-I$(top_srcdir) \
 	-I$(top_builddir)/libcaja-private \
-	-I$(top_srcdir)/mate-submodules \
+	-I$(top_srcdir)/nexaris-submodules \
 	$(CORE_CFLAGS) \
 	$(WARN_CFLAGS) \
 	$(EXIF_CFLAGS) \
@@ -20,7 +20,7 @@ AM_CPPFLAGS = \
 	-DDATADIR=\""$(datadir)"\" \
 	-DLIBDIR=\""$(libdir)"\" \
 	-DCAJA_DATADIR=\""$(datadir)/caja"\" \
-	-DMATELOCALEDIR=\""$(datadir)/locale"\" \
+	-DNEXARISLOCALEDIR=\""$(datadir)/locale"\" \
 	-DCAJA_PIXMAPDIR=\""$(datadir)/pixmaps/caja"\" \
 	-DPREFIX=\""$(prefix)"\" \
 	-DSYSCONFDIR=\""$(sysconfdir)"\" \

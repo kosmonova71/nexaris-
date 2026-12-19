@@ -978,7 +978,7 @@ init_common (gsize job_size,
 
 		screen = gtk_widget_get_screen (GTK_WIDGET (parent_window));
 		/*common->screen_num = gdk_x11_screen_get_screen_number (screen);*
-		 *https://discourse.ubuntu.com/t/porting-mate-apps-to-wayland/12670
+		 *https://discourse.ubuntu.com/t/porting-nexaris-apps-to-wayland/12670
          *Screen number is always 0 with >GTK 3.22 so we can just use zero here
          */
          common->screen_num = 0;
@@ -1145,11 +1145,11 @@ do_run_simple_dialog (gpointer _data)
 	}
 
 	/* Run it. */
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
         result = gtk_dialog_run (GTK_DIALOG (dialog));
 
 	while ((result == GTK_RESPONSE_NONE || result == GTK_RESPONSE_DELETE_EVENT) && data->ignore_close_box) {
-		gtk_widget_show (GTK_WIDGET (dialog));
+		gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 		result = gtk_dialog_run (GTK_DIALOG (dialog));
 	}
 
@@ -1333,7 +1333,7 @@ should_confirm_trash (void)
 	GSettings *prefs;
 	gboolean confirm_trash;
 
-	prefs = g_settings_new ("org.mate.caja.preferences");
+	prefs = g_settings_new ("org.nexaris.caja.preferences");
 	confirm_trash = g_settings_get_boolean (prefs, CAJA_PREFERENCES_CONFIRM_TRASH);
 	g_object_unref (prefs);
 	return confirm_trash;
@@ -1345,7 +1345,7 @@ should_confirm_move_to_trash (void)
 	GSettings *prefs;
 	gboolean confirm_trash;
 
-	prefs = g_settings_new ("org.mate.caja.preferences");
+	prefs = g_settings_new ("org.nexaris.caja.preferences");
 	confirm_trash = g_settings_get_boolean (prefs, CAJA_PREFERENCES_CONFIRM_MOVE_TO_TRASH);
 	g_object_unref (prefs);
 	return confirm_trash;
@@ -4809,7 +4809,7 @@ caja_file_operations_copy (GList *files,
 	if (relative_item_points != NULL &&
 	    relative_item_points->len > 0) {
 		job->icon_positions =
-			g_memdup (relative_item_points->data,
+			g_memdup2 (relative_item_points->data,
 				  sizeof (GdkPoint) * relative_item_points->len);
 		job->n_icon_positions = relative_item_points->len;
 	}
@@ -5371,7 +5371,7 @@ caja_file_operations_move (GList *files,
 	if (relative_item_points != NULL &&
 	    relative_item_points->len > 0) {
 		job->icon_positions =
-			g_memdup (relative_item_points->data,
+			g_memdup2 (relative_item_points->data,
 				  sizeof (GdkPoint) * relative_item_points->len);
 		job->n_icon_positions = relative_item_points->len;
 	}
@@ -5689,7 +5689,7 @@ caja_file_operations_link (GList *files,
 	if (relative_item_points != NULL &&
 	    relative_item_points->len > 0) {
 		job->icon_positions =
-			g_memdup (relative_item_points->data,
+			g_memdup2 (relative_item_points->data,
 				  sizeof (GdkPoint) * relative_item_points->len);
 		job->n_icon_positions = relative_item_points->len;
 	}
@@ -5729,7 +5729,7 @@ caja_file_operations_duplicate (GList *files,
 	if (relative_item_points != NULL &&
 	    relative_item_points->len > 0) {
 		job->icon_positions =
-			g_memdup (relative_item_points->data,
+			g_memdup2 (relative_item_points->data,
 				  sizeof (GdkPoint) * relative_item_points->len);
 		job->n_icon_positions = relative_item_points->len;
 	}
@@ -6465,7 +6465,7 @@ caja_file_operations_new_file (GtkWidget *parent_view,
 		job->position = *target_point;
 		job->has_position = TRUE;
 	}
-	job->src_data = g_memdup (initial_contents, length);
+	job->src_data = g_memdup2 (initial_contents, length);
 	job->length = length;
 	job->filename = g_strdup (target_filename);
 

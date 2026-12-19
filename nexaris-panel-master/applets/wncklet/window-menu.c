@@ -30,10 +30,9 @@
 #endif
 
 #include <string.h>
-#include <mate-panel-applet.h>
+#include <nexaris-panel-applet.h>
 
 #include <glib/gi18n.h>
-#include <gdk/gdkkeysyms.h>
 
 #ifdef HAVE_X11
 #include <gdk/x11/gdkx.h>
@@ -50,14 +49,10 @@
 #include "wayland-window-menu.h"
 #endif /* WNCKLET_HAVE_WAYLAND */
 
-#ifndef HAVE_X11
-#define GDK_IS_X11_DISPLAY(object)        !(G_TYPE_CHECK_INSTANCE_TYPE ((object), GDK_TYPE_WAYLAND_DISPLAY))
-#endif
-
 #include "wncklet.h"
 #include "window-menu.h"
 
-#define WINDOW_MENU_ICON "mate-panel-window-menu"
+#define WINDOW_MENU_ICON "nexaris-panel-window-menu"
 
 typedef struct {
 	GtkWidget* applet;
@@ -66,12 +61,12 @@ typedef struct {
 	WnckHandle* wnck_handle;
 #endif
 	int size;
-	MatePanelAppletOrient orient;
+	NexarisPanelAppletOrient orient;
 } WindowMenu;
 
 static void window_menu_help(GSimpleAction* action, GVariant* param, WindowMenu* window_menu)
 {
-	wncklet_display_help(window_menu->applet, "mate-user-guide", "panel-windowselector", WINDOW_MENU_ICON);
+	wncklet_display_help(window_menu->applet, "nexaris-user-guide", "panel-windowselector", WINDOW_MENU_ICON);
 }
 
 static void window_menu_about(GSimpleAction* action, GVariant* param, WindowMenu* window_menu)
@@ -100,7 +95,7 @@ static void window_menu_about(GSimpleAction* action, GVariant* param, WindowMenu
 		               "Copyright \xc2\xa9 2001 Free Software Foundation, Inc.\n"
 		               "Copyright \xc2\xa9 2003 Sun Microsystems, Inc.\n"
 		               "Copyright \xc2\xa9 2011 Perberos\n"
-		               "Copyright \xc2\xa9 2012-2021 MATE developers"),
+		               "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
 		"documenters", documenters,
 		"icon-name", WINDOW_MENU_ICON,
 		"logo-icon-name", WINDOW_MENU_ICON,
@@ -124,7 +119,7 @@ static void window_menu_destroy(GtkWidget* widget, WindowMenu* window_menu)
 	g_free(window_menu);
 }
 
-gboolean window_menu_applet_fill(MatePanelApplet* applet)
+gboolean window_menu_applet_fill(NexarisPanelApplet* applet)
 {
 	WindowMenu* window_menu;
 	GSimpleActionGroup *actions;
@@ -137,9 +132,9 @@ gboolean window_menu_applet_fill(MatePanelApplet* applet)
 	gtk_widget_set_name (window_menu->applet, "window-menu-applet-button");
 	gtk_widget_set_tooltip_text(window_menu->applet, _("Window Selector"));
 
-	mate_panel_applet_set_flags(applet, MATE_PANEL_APPLET_EXPAND_MINOR);
-	window_menu->size = mate_panel_applet_get_size(applet);
-	window_menu->orient = mate_panel_applet_get_orient(applet);
+	nexaris_panel_applet_set_flags(applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
+	window_menu->size = nexaris_panel_applet_get_size(applet);
+	window_menu->orient = nexaris_panel_applet_get_orient(applet);
 
 	g_signal_connect(window_menu->applet, "destroy", G_CALLBACK(window_menu_destroy), window_menu);
 
@@ -162,7 +157,7 @@ gboolean window_menu_applet_fill(MatePanelApplet* applet)
 	menu = g_menu_new ();
 	g_menu_append (menu, _("_Help"), "windowmenu.help");
 	g_menu_append (menu, _("_About"), "windowmenu.about");
-	mate_panel_applet_setup_menu (MATE_PANEL_APPLET (window_menu->applet), G_MENU_MODEL (menu));
+	nexaris_panel_applet_setup_menu (Nexaris_PANEL_APPLET (window_menu->applet), G_MENU_MODEL (menu));
 	g_object_unref (menu);
 	g_object_unref (actions);
 

@@ -24,7 +24,7 @@ requires+=(
 	libcaja-extension-dev
 	libgirepository1.0-dev
 	make
-	mate-common
+	nexaris--common
 	python3-dev
 	python-gi-dev
 	quilt

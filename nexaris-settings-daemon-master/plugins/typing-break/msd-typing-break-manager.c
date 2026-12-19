@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -41,10 +41,10 @@
 #include <gtk/gtk.h>
 #include <gio/gio.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-typing-break-manager.h"
 
-#define MATE_BREAK_SCHEMA "org.mate.typing-break"
+#define Nexaris_BREAK_SCHEMA "org.nexaris.typing-break"
 
 struct _MsdTypingBreakManager
 {
@@ -90,7 +90,7 @@ static void
 setup_typing_break (MsdTypingBreakManager *manager,
                     gboolean               enabled)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         if (! enabled) {
                 if (manager->typing_monitor_pid != 0) {
@@ -106,7 +106,7 @@ setup_typing_break (MsdTypingBreakManager *manager,
 
         if (manager->typing_monitor_pid == 0) {
                 GError  *error;
-                char    *argv[] = { "mate-typing-monitor", "-n", NULL };
+                char    *argv[] = { "nexaris-typing-monitor", "-n", NULL };
                 gboolean res;
 
                 error = NULL;
@@ -134,7 +134,7 @@ setup_typing_break (MsdTypingBreakManager *manager,
                                                              manager);
         }
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 }
 
 static void
@@ -160,9 +160,9 @@ msd_typing_break_manager_start (MsdTypingBreakManager *manager,
         gboolean     enabled;
 
         g_debug ("Starting typing_break manager");
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
-        manager->settings = g_settings_new (MATE_BREAK_SCHEMA);
+        manager->settings = g_settings_new (Nexaris_BREAK_SCHEMA);
 
         g_signal_connect (manager->settings,
                           "changed::enabled",
@@ -178,7 +178,7 @@ msd_typing_break_manager_start (MsdTypingBreakManager *manager,
                                                manager);
         }
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }

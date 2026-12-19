@@ -1,11 +1,11 @@
-AC_INIT([mate-user-guide], [1.28.0], [https://github.com/mate-desktop/mate-user-guide/issues/new])
+AC_INIT([nexaris-user-guide], [1.28.0], [https://github.com/nexaris-desktop/nexaris-user-guide/issues/new])
 AM_INIT_AUTOMAKE([1.11 dist-xz no-dist-gzip])
 AC_CONFIG_MACRO_DIRS([m4])
 AM_SILENT_RULES([yes])
 
 AM_MAINTAINER_MODE([enable])
 
-GETTEXT_PACKAGE="mate-user-guide"
+GETTEXT_PACKAGE="nexaris-user-guide"
 AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE, "$GETTEXT_PACKAGE", [The gettext translation domain])
 AC_SUBST(GETTEXT_PACKAGE)
 
@@ -18,9 +18,9 @@ YELP_HELP_INIT
 
 AC_CONFIG_FILES([
 Makefile
-mate-user-guide.desktop.in
+nexaris-user-guide.desktop.in
 po/Makefile.in
-mate-user-guide/Makefile
+nexaris-user-guide/Makefile
 ])
 AC_OUTPUT
 

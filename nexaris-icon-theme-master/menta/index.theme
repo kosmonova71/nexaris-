@@ -1,7 +1,7 @@
 [Icon Theme]
 Name=Menta
 Comment=Menta Theme
-Inherits=mate
+Inherits=nexaris
 Example=folder
 
 # KDE Specific Stuff

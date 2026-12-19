@@ -51,7 +51,7 @@ static gboolean
 is_link_mime_type (const char *mime_type)
 {
     if (mime_type != NULL &&
-            (g_ascii_strcasecmp (mime_type, "application/x-mate-app-info") == 0 ||
+            (g_ascii_strcasecmp (mime_type, "application/x-nexaris-app-info") == 0 ||
              g_ascii_strcasecmp (mime_type, "application/x-desktop") == 0))
     {
         return TRUE;
@@ -514,15 +514,15 @@ caja_link_get_link_icon_from_desktop (GKeyFile *key_file)
     type = g_key_file_get_string (key_file, MAIN_GROUP, "Type", NULL);
     if (g_strcmp0 (type, "Application") == 0)
     {
-        icon = g_strdup ("mate-fs-executable");
+        icon = g_strdup ("nexaris-fs-executable");
     }
     else if (g_strcmp0 (type, "Link") == 0)
     {
-        icon = g_strdup ("mate-dev-symlink");
+        icon = g_strdup ("nexaris-dev-symlink");
     }
     else if (g_strcmp0 (type, "FSDevice") == 0)
     {
-        icon = g_strdup ("mate-dev-harddisk");
+        icon = g_strdup ("nexaris-dev-harddisk");
     }
     else if (g_strcmp0 (type, "Directory") == 0)
     {
@@ -531,11 +531,11 @@ caja_link_get_link_icon_from_desktop (GKeyFile *key_file)
     else if (g_strcmp0 (type, "Service") == 0 ||
              g_strcmp0 (type, "ServiceType") == 0)
     {
-        icon = g_strdup ("mate-fs-web");
+        icon = g_strdup ("nexaris-fs-web");
     }
     else
     {
-        icon = g_strdup ("mate-fs-regular");
+        icon = g_strdup ("nexaris-fs-regular");
     }
     g_free (type);
 
@@ -625,7 +625,7 @@ caja_link_get_link_info_given_file_contents (const char  *file_contents,
     *is_foreign = FALSE;
     only_show_in = g_key_file_get_string_list (key_file, MAIN_GROUP,
                    "OnlyShowIn", NULL, NULL);
-    if (only_show_in && !string_array_contains (only_show_in, "MATE"))
+    if (only_show_in && !string_array_contains (only_show_in, "Nexaris"))
     {
         *is_foreign = TRUE;
     }
@@ -633,7 +633,7 @@ caja_link_get_link_info_given_file_contents (const char  *file_contents,
 
     not_show_in = g_key_file_get_string_list (key_file, MAIN_GROUP,
                   "NotShowIn", NULL, NULL);
-    if (not_show_in && string_array_contains (not_show_in, "MATE"))
+    if (not_show_in && string_array_contains (not_show_in, "Nexaris"))
     {
         *is_foreign = TRUE;
     }

@@ -6,7 +6,7 @@
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <gtk/gtk.h>
 #include <gio/gio.h>
-#include <mate-panel-applet.h>
+#include <nexaris-panel-applet.h>
 
 G_BEGIN_DECLS
 
@@ -155,7 +155,7 @@ struct _LoadGraph {
 
 struct _MultiloadApplet
 {
-    MatePanelApplet *applet;
+    NexarisPanelApplet *applet;
 
     GSettings *settings;
 

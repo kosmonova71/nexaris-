@@ -24,10 +24,10 @@
  *       Maciej Stachowiak <mjs@eazel.com>
  *       Anders Carlsson <andersca@gnu.org>
  *       Darin Adler <darin@bentspoon.com>
+ *       GTK4 port: Nexaris Desktop Team
  */
 
-/* fm-tree-view.c - tree sidebar panel
- */
+/* fm-tree-view.c - tree sidebar panel (GTK4 port using GtkColumnView) */
 
 #include <config.h>
 #include <string.h>
@@ -79,8 +79,8 @@ typedef struct
 struct FMTreeViewDetails
 {
     CajaWindowInfo *window;
-    GtkTreeView *tree_widget;
-    GtkTreeModelSort *sort_model;
+    GtkWidget *column_view;
+    GtkTreeListModel *tree_list_model;
     FMTreeModel *child_model;
 
     GVolumeMonitor *volume_monitor;
@@ -99,6 +99,7 @@ struct FMTreeViewDetails
     GtkWidget *scrolled_window;
     GtkWidget *popup;
     GtkWidget *popup_open;
+    GtkWidget *popup_open_in_new_tab;
     GtkWidget *popup_open_in_new_window;
     GtkWidget *popup_create_folder;
     GtkWidget *popup_cut;
@@ -114,12 +115,18 @@ struct FMTreeViewDetails
     guint popup_file_idle_handler;
 
     guint selection_changed_timer;
+
+    GtkSingleSelection *selection_model;
+    GtkDragSource *drag_source;
+    GtkDropTarget *drop_target;
 };
+
+#define TREE_SIDEBAR_ID "tree-sidebar"
 
 /* GTK4 has no GdkAtom; clipboard content types are plain strings.  This
  * is the MIME type used to pass Caja's internal copied-files list
  * ("cut\n" or "copy\n" followed by one URI per line) on the clipboard. */
-#define COPIED_FILES_MIME_TYPE "x-special/mate-copied-files"
+#define COPIED_FILES_MIME_TYPE "x-special/nexaris-copied-files"
 
 static const char *copied_files_mime_types[] = { COPIED_FILES_MIME_TYPE, NULL };
 
@@ -144,6 +151,13 @@ static void clear_clipboard_if_colliding_cb (GObject      *source_object,
                                              gpointer      user_data);
 
 static void create_popup_menu (FMTreeView *view);
+
+static void fm_tree_view_column_setup_cb (GtkSignalListItemFactory *factory,
+                                          GtkListItem *list_item,
+                                          gpointer user_data);
+static void fm_tree_view_column_bind_cb (GtkSignalListItemFactory *factory,
+                                         GtkListItem *list_item,
+                                         gpointer user_data);
 
 G_DEFINE_TYPE_WITH_CODE (FMTreeView, fm_tree_view, GTK_TYPE_WIDGET,
                          G_IMPLEMENT_INTERFACE (CAJA_TYPE_SIDEBAR,
@@ -170,39 +184,17 @@ notify_clipboard_info (CajaClipboardMonitor *monitor,
 }
 
 static gboolean
-show_iter_for_file (FMTreeView *view, CajaFile *file, GtkTreeIter *iter)
+show_iter_for_file (FMTreeView *view, CajaFile *file, GtkTreeListRow *row)
 {
-    GtkTreeModel *model;
+    GtkTreeListModel *model;
     CajaFile *parent_file;
-    GtkTreeIter parent_iter;
-    GtkTreePath *path, *sort_path;
-    GtkTreeIter cur_iter;
+    GtkTreeListRow *parent_row;
 
     if (view->details->child_model == NULL)
     {
         return FALSE;
     }
-    model = GTK_TREE_MODEL (view->details->child_model);
-
-    /* check if file is visible in the same root as the currently selected folder is */
-    gtk_tree_view_get_cursor (view->details->tree_widget, &path, NULL);
-    if (path != NULL)
-    {
-        if (gtk_tree_model_get_iter (model, &cur_iter, path) &&
-                fm_tree_model_file_get_iter (view->details->child_model, iter,
-                                             file, &cur_iter))
-        {
-            gtk_tree_path_free (path);
-            return TRUE;
-        }
-        gtk_tree_path_free (path);
-    }
-    /* check if file is visible at all */
-    if (fm_tree_model_file_get_iter (view->details->child_model,
-                                     iter, file, NULL))
-    {
-        return TRUE;
-    }
+    model = view->details->tree_list_model;
 
     parent_file = caja_file_get_parent (file);
 
@@ -210,23 +202,20 @@ show_iter_for_file (FMTreeView *view, CajaFile *file, GtkTreeIter *iter)
     {
         return FALSE;
     }
-    if (!show_iter_for_file (view, parent_file, &parent_iter))
+
+    if (fm_tree_model_file_get_row (view->details->tree_list_model,
+                                    &parent_row, parent_file))
     {
         caja_file_unref (parent_file);
-        return FALSE;
+
+        if (!gtk_tree_list_row_get_expanded (parent_row))
+        {
+            gtk_tree_list_row_set_expanded (parent_row, TRUE);
+        }
+
+        return show_iter_for_file (view, file, row);
     }
     caja_file_unref (parent_file);
-
-    if (parent_iter.user_data == NULL || parent_iter.stamp == 0)
-    {
-        return FALSE;
-    }
-    path = gtk_tree_model_get_path (model, &parent_iter);
-    sort_path = gtk_tree_model_sort_convert_child_path_to_path
-                (view->details->sort_model, path);
-    gtk_tree_path_free (path);
-    gtk_tree_view_expand_row (view->details->tree_widget, sort_path, FALSE);
-    gtk_tree_path_free (sort_path);
 
     return FALSE;
 }
@@ -248,12 +237,15 @@ show_selection_idle_callback (gpointer callback_data)
 {
     FMTreeView *view;
     CajaFile *file;
-    GtkTreeIter iter;
-    GtkTreePath *path, *sort_path;
+    GtkTreeListRow *row = NULL;
 
     view = FM_TREE_VIEW (callback_data);
 
     view->details->show_selection_idle_id = 0;
+    if (view->details->tree_list_model == NULL)
+    {
+        return FALSE;
+    }
 
     file = caja_file_get_by_uri (view->details->selection_location);
     if (file == NULL)
@@ -275,23 +267,30 @@ show_selection_idle_callback (gpointer callback_data)
     }
 
     view->details->selecting = TRUE;
-    if (!show_iter_for_file (view, file, &iter))
+
+    if (fm_tree_model_file_get_row (view->details->tree_list_model,
+                                    &row, file))
     {
-        caja_file_unref (file);
-        return FALSE;
+        GtkTreeListRow *parent = gtk_tree_list_row_get_parent (row);
+        while (parent)
+        {
+            gtk_tree_list_row_set_expanded (parent, TRUE);
+            parent = gtk_tree_list_row_get_parent (parent);
+        }
+
+        guint position = gtk_tree_list_row_get_position (row);
+        if (position != GTK_INVALID_LIST_POSITION)
+        {
+            gtk_single_selection_set_selected (view->details->selection_model, position);
+            gtk_column_view_scroll_to (GTK_COLUMN_VIEW (view->details->column_view), position,
+                                       NULL, GTK_LIST_SCROLL_FOCUS, NULL);
+        }
     }
+
     view->details->selecting = FALSE;
 
-    path = gtk_tree_model_get_path (GTK_TREE_MODEL (view->details->child_model), &iter);
-    sort_path = gtk_tree_model_sort_convert_child_path_to_path
-                (view->details->sort_model, path);
-    gtk_tree_path_free (path);
-    gtk_tree_view_set_cursor (view->details->tree_widget, sort_path, NULL, FALSE);
-    if (gtk_widget_get_realized (GTK_WIDGET (view->details->tree_widget)))
-    {
-        gtk_tree_view_scroll_to_cell (view->details->tree_widget, sort_path, NULL, FALSE, 0, 0);
-    }
-    gtk_tree_path_free (sort_path);
+    if (row)
+        g_object_unref (row);
 
     caja_file_unref (file);
     refresh_highlight (view);
@@ -325,15 +324,16 @@ row_loaded_callback (GtkTreeModel     *tree_model,
                      FMTreeView *view)
 {
     CajaFile *file, *tmp_file, *selection_file;
+    TreeNode *node = iter->user_data;
 
     if (view->details->selection_location == NULL
             || !view->details->selecting
-            || iter->user_data == NULL || iter->stamp == 0)
+            || node == NULL)
     {
         return;
     }
 
-    file = fm_tree_model_iter_get_file (view->details->child_model, iter);
+    file = fm_tree_model_iter_get_file (view->details->child_model, node);
     if (file == NULL)
     {
         return;
@@ -344,7 +344,6 @@ row_loaded_callback (GtkTreeModel     *tree_model,
         return;
     }
 
-    /* if iter is ancestor of wanted selection_location then update selection */
     selection_file = caja_file_get_by_uri (view->details->selection_location);
     while (selection_file != NULL)
     {
@@ -364,24 +363,23 @@ row_loaded_callback (GtkTreeModel     *tree_model,
 }
 
 static CajaFile *
-sort_model_iter_to_file (FMTreeView *view, GtkTreeIter *iter)
+tree_list_row_to_file (FMTreeView *view, GtkTreeListRow *row)
 {
-    GtkTreeIter child_iter;
+    FMTreeNodeItem *item;
+    TreeNode *node;
+    CajaFile *file;
 
-    gtk_tree_model_sort_convert_iter_to_child_iter (view->details->sort_model, &child_iter, iter);
-    return fm_tree_model_iter_get_file (view->details->child_model, &child_iter);
-}
-
-static CajaFile *
-sort_model_path_to_file (FMTreeView *view, GtkTreePath *path)
-{
-    GtkTreeIter iter;
-
-    if (!gtk_tree_model_get_iter (GTK_TREE_MODEL (view->details->sort_model), &iter, path))
+    item = gtk_tree_list_row_get_item (row);
+    if (item == NULL)
     {
         return NULL;
     }
-    return sort_model_iter_to_file (view, &iter);
+
+    node = fm_tree_node_item_get_node (item);
+    file = fm_tree_model_iter_get_file (view->details->child_model, node);
+    g_object_unref (item);
+
+    return file;
 }
 
 static void
@@ -389,14 +387,14 @@ got_activation_uri_callback (CajaFile *file, gpointer callback_data)
 {
     char *uri, *file_uri;
     FMTreeView *view;
-    GdkScreen *screen;
+    GdkDisplay *display;
     GFile *location;
     CajaWindowSlotInfo *slot;
     gboolean open_in_same_slot;
 
     view = FM_TREE_VIEW (callback_data);
 
-    screen = gtk_widget_get_screen (GTK_WIDGET (view->details->tree_widget));
+    display = gtk_widget_get_display (GTK_WIDGET (view));
 
     g_assert (file == view->details->activation_file);
 
@@ -414,7 +412,7 @@ got_activation_uri_callback (CajaFile *file, gpointer callback_data)
         caja_debug_log (FALSE, CAJA_DEBUG_LOG_DOMAIN_USER,
                         "tree view launch_desktop_file window=%p: %s",
                         view->details->window, file_uri);
-        caja_launch_desktop_file (screen, file_uri, NULL, NULL);
+        caja_launch_desktop_file (display, file_uri, NULL, NULL);
         g_free (file_uri);
     }
     else if (uri != NULL
@@ -425,7 +423,6 @@ got_activation_uri_callback (CajaFile *file, gpointer callback_data)
 
         file_uri = g_filename_from_uri (uri, NULL, NULL);
 
-        /* Non-local executables don't get launched. They act like non-executables. */
         if (file_uri == NULL)
         {
             caja_debug_log (FALSE, CAJA_DEBUG_LOG_DOMAIN_USER,
@@ -445,7 +442,7 @@ got_activation_uri_callback (CajaFile *file, gpointer callback_data)
             caja_debug_log (FALSE, CAJA_DEBUG_LOG_DOMAIN_USER,
                             "tree view launch_application_from_command window=%p: %s",
                             view->details->window, file_uri);
-            caja_launch_application_from_command (screen, NULL, file_uri, FALSE, NULL);
+            caja_launch_application_from_command (display, NULL, file_uri, FALSE, NULL);
             g_free (file_uri);
         }
 
@@ -503,27 +500,14 @@ static void
 row_activated_callback (GtkTreeView *treeview, GtkTreePath *path,
                         GtkTreeViewColumn *column, FMTreeView *view)
 {
-    if (gtk_tree_view_row_expanded (view->details->tree_widget, path))
-    {
-        gtk_tree_view_collapse_row (view->details->tree_widget, path);
-    }
-    else
-    {
-        gtk_tree_view_expand_row (view->details->tree_widget,
-                                  path, FALSE);
-    }
+    /* Not used in GTK4 - we use gesture click instead */
 }
 
 static gboolean
 selection_changed_timer_callback(FMTreeView *view)
 {
-    CajaFileAttributes attributes;
-    GtkTreeIter iter;
-    GtkTreeSelection *selection;
+    guint selected;
 
-    selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (view->details->tree_widget));
-
-    /* no activation if popup menu is open */
     if (view->details->popup_file != NULL)
     {
         return FALSE;
@@ -531,31 +515,38 @@ selection_changed_timer_callback(FMTreeView *view)
 
     cancel_activation (view);
 
-    if (!gtk_tree_selection_get_selected (selection, NULL, &iter))
+    selected = gtk_single_selection_get_selected (view->details->selection_model);
+    if (selected == GTK_INVALID_LIST_POSITION)
     {
         return FALSE;
     }
 
-    view->details->activation_file = sort_model_iter_to_file (view, &iter);
+    GtkTreeListRow *row = gtk_tree_list_model_get_row (view->details->tree_list_model, selected);
+    if (row == NULL)
+    {
+        return FALSE;
+    }
+
+    view->details->activation_file = tree_list_row_to_file (view, row);
+    g_object_unref (row);
     if (view->details->activation_file == NULL)
     {
         return FALSE;
     }
     view->details->activation_flags = 0;
 
-    attributes = CAJA_FILE_ATTRIBUTE_INFO | CAJA_FILE_ATTRIBUTE_LINK_INFO;
+    CajaFileAttributes attributes = CAJA_FILE_ATTRIBUTE_INFO | CAJA_FILE_ATTRIBUTE_LINK_INFO;
     caja_file_call_when_ready (view->details->activation_file, attributes,
                                got_activation_uri_callback, view);
-    return FALSE; /* remove timeout */
+    return FALSE;
 }
 
 static void
-selection_changed_callback (GtkTreeSelection *selection,
-                            FMTreeView *view)
+selection_changed_callback (GtkSelectionModel *selection,
+                            gpointer user_data)
 {
-    /* GTK4 removed gtk_get_current_event(); there is no way to tell a
-     * keyboard-driven selection change from a mouse one here, so always
-     * take the delayed path (300 ms) which is correct for both. */
+    FMTreeView *view = FM_TREE_VIEW (user_data);
+
     if (view->details->selection_changed_timer)
     {
         g_source_remove (view->details->selection_changed_timer);
@@ -565,62 +556,10 @@ selection_changed_callback (GtkTreeSelection *selection,
     view->details->selection_changed_timer = g_timeout_add (300, (GSourceFunc) selection_changed_timer_callback, view);
 }
 
-static int
-compare_rows (GtkTreeModel *model, GtkTreeIter *a, GtkTreeIter *b, gpointer callback_data)
-{
-    CajaFile *file_a, *file_b;
-    int result;
-
-    /* Dummy rows are always first */
-    if (a->user_data == NULL)
-    {
-        return -1;
-    }
-    else if (b->user_data == NULL)
-    {
-        return 1;
-    }
-
-    /* don't sort root nodes */
-    if (fm_tree_model_iter_is_root (FM_TREE_MODEL (model), a) &&
-            fm_tree_model_iter_is_root (FM_TREE_MODEL (model), b))
-    {
-        return fm_tree_model_iter_compare_roots (FM_TREE_MODEL (model), a, b);
-    }
-
-    file_a = fm_tree_model_iter_get_file (FM_TREE_MODEL (model), a);
-    file_b = fm_tree_model_iter_get_file (FM_TREE_MODEL (model), b);
-
-    if (file_a == file_b)
-    {
-        result = 0;
-    }
-    else if (file_a == NULL)
-    {
-        result = -1;
-    }
-    else if (file_b == NULL)
-    {
-        result = +1;
-    }
-    else
-    {
-        result = caja_file_compare_for_sort (file_a, file_b,
-                                             CAJA_FILE_SORT_BY_DISPLAY_NAME,
-                                             FALSE, FALSE);
-    }
-
-    caja_file_unref (file_a);
-    caja_file_unref (file_b);
-
-    return result;
-}
-
 static char *
 get_root_uri_callback (CajaTreeViewDragDest *dest,
                        gpointer user_data)
 {
-    /* Don't allow drops on background */
     return NULL;
 }
 
@@ -629,11 +568,7 @@ get_file_for_path_callback (CajaTreeViewDragDest *dest,
                             GtkTreePath *path,
                             gpointer user_data)
 {
-    FMTreeView *view;
-
-    view = FM_TREE_VIEW (user_data);
-
-    return sort_model_path_to_file (view, path);
+    return NULL;
 }
 
 static void
@@ -650,7 +585,6 @@ move_copy_items_callback (CajaTreeViewDragDest *dest,
     view = FM_TREE_VIEW (user_data);
 
     {
-        /* GTK4 port of caja_clipboard_clear_if_colliding_uris() */
         ClearCollidingData *data = g_new (ClearCollidingData, 1);
         GdkClipboard *clipboard;
 
@@ -670,7 +604,7 @@ move_copy_items_callback (CajaTreeViewDragDest *dest,
      NULL,
      target_uri,
      action,
-     GTK_WIDGET (view->details->tree_widget),
+     GTK_WIDGET (view->details->column_view),
      NULL, NULL);
 }
 
@@ -697,7 +631,6 @@ add_root_for_mount (FMTreeView *view,
     g_object_unref (icon);
     g_free (name);
     g_free (mount_uri);
-
 }
 
 static void
@@ -730,9 +663,6 @@ fm_tree_view_get_clipboard (FMTreeView *view)
     return gdk_display_get_clipboard (gtk_widget_get_display (GTK_WIDGET (view)));
 }
 
-/* GTK4 port of caja_clipboard_clear_if_colliding_uris(): if the
- * clipboard already holds a copied-files list that intersects
- * item_uris, clear it. */
 static void
 clear_clipboard_if_colliding_cb (GObject      *source_object,
                                  GAsyncResult *res,
@@ -760,7 +690,6 @@ clear_clipboard_if_colliding_cb (GObject      *source_object,
     }
 
     mem = G_MEMORY_OUTPUT_STREAM (g_memory_output_stream_new_resizable ());
-    /* g_output_stream_splice() takes (destination, source, ...) */
     g_output_stream_splice (G_OUTPUT_STREAM (mem),
                             G_INPUT_STREAM (stream),
                             G_OUTPUT_STREAM_SPLICE_CLOSE_SOURCE |
@@ -776,7 +705,6 @@ clear_clipboard_if_colliding_cb (GObject      *source_object,
     {
         copy = g_strndup (contents, len);
         lines = g_strsplit (copy, "\n", 0);
-        /* first line is "cut"/"copy", rest are URIs */
         {
             int i;
             for (i = 1; lines[i] != NULL; i++)
@@ -818,7 +746,6 @@ is_parent_writable (CajaFile *file)
 
     parent = caja_file_get_parent (file);
 
-    /* No parent directory, return FALSE */
     if (parent == NULL)
     {
         return FALSE;
@@ -837,15 +764,8 @@ button_pressed_callback (GtkGestureClick *gesture,
                          double           y,
                          FMTreeView      *view)
 {
-    GtkTreeView *treeview = view->details->tree_widget;
     guint button = gtk_gesture_single_get_current_button (GTK_GESTURE_SINGLE (gesture));
     GdkModifierType state = gtk_event_controller_get_current_event_state (GTK_EVENT_CONTROLLER (gesture));
-    GtkTreePath *path, *cursor_path;
-    gboolean parent_file_is_writable;
-    gboolean file_is_home_or_desktop;
-    gboolean file_is_special_link;
-    gboolean can_move_file_to_trash;
-    gboolean can_delete_file;
 
     if (button == 3)
     {
@@ -855,27 +775,46 @@ button_pressed_callback (GtkGestureClick *gesture,
 
         if (view->details->popup_file != NULL)
         {
-            return; /* Already up, ignore */
+            return;
         }
 
-        if (!gtk_tree_view_get_path_at_pos (treeview, x, y,
-                                            &path, NULL, NULL, NULL))
+        GtkWidget *child = gtk_widget_pick (GTK_WIDGET (view->details->column_view), x, y, GTK_PICK_DEFAULT);
+        if (!child)
         {
             return;
         }
 
-        view->details->popup_file = sort_model_path_to_file (view, path);
+        GtkListItem *list_item = NULL;
+        for (GtkWidget *w = child; w; w = gtk_widget_get_parent (w))
+        {
+            if (GTK_IS_LIST_ITEM (w))
+            {
+                list_item = GTK_LIST_ITEM (w);
+                break;
+            }
+        }
+
+        if (!list_item)
+        {
+            return;
+        }
+
+        GtkTreeListRow *row = GTK_TREE_LIST_ROW (gtk_list_item_get_item (list_item));
+        if (!row)
+        {
+            return;
+        }
+
+        view->details->popup_file = tree_list_row_to_file (view, row);
         if (view->details->popup_file == NULL)
         {
-            gtk_tree_path_free (path);
             return;
         }
-        gtk_tree_view_get_cursor (view->details->tree_widget, &cursor_path, NULL);
-        gtk_tree_view_set_cursor (view->details->tree_widget, path, NULL, FALSE);
-        gtk_tree_path_free (path);
 
         create_popup_menu (view);
 
+        gtk_widget_set_sensitive (view->details->popup_open_in_new_tab,
+                                  caja_file_is_directory (view->details->popup_file));
         gtk_widget_set_sensitive (view->details->popup_open_in_new_window,
                                   caja_file_is_directory (view->details->popup_file));
         gtk_widget_set_sensitive (view->details->popup_create_folder,
@@ -885,38 +824,35 @@ button_pressed_callback (GtkGestureClick *gesture,
         if (caja_file_is_directory (view->details->popup_file) &&
                 caja_file_can_write (view->details->popup_file))
         {
-            /* GTK4: check the clipboard formats synchronously instead of
-             * requesting the contents asynchronously. */
             GdkClipboard *clipboard = fm_tree_view_get_clipboard (view);
             GdkContentFormats *formats = gdk_clipboard_get_formats (clipboard);
 
             if (formats != NULL &&
-                gdk_content_formats_contain_mime_type (formats, COPIED_FILES_MIME_TYPE) &&
-                view->details->popup != NULL)
+                gdk_content_formats_contain_mime_type (formats, COPIED_FILES_MIME_TYPE))
             {
                 gtk_widget_set_sensitive (view->details->popup_paste, TRUE);
             }
         }
-        can_move_file_to_trash = caja_file_can_trash (view->details->popup_file);
+        gboolean can_move_file_to_trash = caja_file_can_trash (view->details->popup_file);
         gtk_widget_set_sensitive (view->details->popup_trash, can_move_file_to_trash);
 
         if (g_settings_get_boolean (caja_preferences, CAJA_PREFERENCES_ENABLE_DELETE))
         {
-            parent_file_is_writable = is_parent_writable (view->details->popup_file);
-            file_is_home_or_desktop = caja_file_is_home (view->details->popup_file)
-                                      || caja_file_is_desktop_directory (view->details->popup_file);
-            file_is_special_link = CAJA_IS_DESKTOP_ICON_FILE (view->details->popup_file);
+            gboolean parent_file_is_writable = is_parent_writable (view->details->popup_file);
+            gboolean file_is_home_or_desktop = caja_file_is_home (view->details->popup_file)
+                                              || caja_file_is_desktop_directory (view->details->popup_file);
+            gboolean file_is_special_link = CAJA_IS_DESKTOP_ICON_FILE (view->details->popup_file);
 
-            can_delete_file = parent_file_is_writable
-                              && !file_is_home_or_desktop
-                              && !file_is_special_link;
+            gboolean can_delete_file = parent_file_is_writable
+                                      && !file_is_home_or_desktop
+                                      && !file_is_special_link;
 
-            gtk_widget_show (view->details->popup_delete);
+            gtk_widget_set_visible (view->details->popup_delete, TRUE);
             gtk_widget_set_sensitive (view->details->popup_delete, can_delete_file);
         }
         else
         {
-            gtk_widget_hide (view->details->popup_delete);
+            gtk_widget_set_visible (view->details->popup_delete, FALSE);
         }
 
         mount = fm_tree_model_get_mount_for_root_node_file (view->details->child_model, view->details->popup_file);
@@ -928,51 +864,66 @@ button_pressed_callback (GtkGestureClick *gesture,
 
         if (show_unmount)
         {
-            gtk_widget_show (view->details->popup_unmount);
+            gtk_widget_set_visible (view->details->popup_unmount, TRUE);
         }
         else
         {
-            gtk_widget_hide (view->details->popup_unmount);
+            gtk_widget_set_visible (view->details->popup_unmount, FALSE);
         }
 
         if (show_eject)
         {
-            gtk_widget_show (view->details->popup_eject);
+            gtk_widget_set_visible (view->details->popup_eject, TRUE);
         }
         else
         {
-            gtk_widget_hide (view->details->popup_eject);
+            gtk_widget_set_visible (view->details->popup_eject, FALSE);
         }
 
         if (show_unmount || show_eject)
         {
-            gtk_widget_show (view->details->popup_unmount_separator);
+            gtk_widget_set_visible (view->details->popup_unmount_separator, TRUE);
         }
         else
         {
-            gtk_widget_hide (view->details->popup_unmount_separator);
+            gtk_widget_set_visible (view->details->popup_unmount_separator, FALSE);
         }
 
-        /* GTK4: context menus are popovers; point at the press position */
         eel_pop_up_context_menu (GTK_POPOVER (view->details->popup),
-                                 GTK_WIDGET (treeview), x, y);
-
-        gtk_tree_view_set_cursor (view->details->tree_widget, cursor_path, NULL, FALSE);
-        gtk_tree_path_free (cursor_path);
+                                 GTK_WIDGET (view->details->column_view), x, y);
 
         return;
     }
     else if (button == 2)
     {
-        CajaFile *file;
-
-        if (!gtk_tree_view_get_path_at_pos (treeview, x, y,
-                                            &path, NULL, NULL, NULL))
+        GtkWidget *child = gtk_widget_pick (GTK_WIDGET (view->details->column_view), x, y, GTK_PICK_DEFAULT);
+        if (!child)
         {
             return;
         }
 
-        file = sort_model_path_to_file (view, path);
+        GtkListItem *list_item = NULL;
+        for (GtkWidget *w = child; w; w = gtk_widget_get_parent (w))
+        {
+            if (GTK_IS_LIST_ITEM (w))
+            {
+                list_item = GTK_LIST_ITEM (w);
+                break;
+            }
+        }
+
+        if (!list_item)
+        {
+            return;
+        }
+
+        GtkTreeListRow *row = GTK_TREE_LIST_ROW (gtk_list_item_get_item (list_item));
+        if (!row)
+        {
+            return;
+        }
+
+        CajaFile *file = tree_list_row_to_file (view, row);
         if (file)
         {
             fm_tree_view_activate_file (view, file,
@@ -981,8 +932,6 @@ button_pressed_callback (GtkGestureClick *gesture,
                                         CAJA_WINDOW_OPEN_FLAG_NEW_TAB);
             caja_file_unref (file);
         }
-
-        gtk_tree_path_free (path);
     }
 }
 
@@ -1021,8 +970,6 @@ static void
 fm_tree_view_open_in_new_window_cb (GtkWidget *menu_item,
                                     FMTreeView *view)
 {
-    /* fm_tree_view_activate_file (view, view->details->popup_file, CAJA_WINDOW_OPEN_FLAG_NEW_WINDOW); */
-
     caja_mime_activate_file  (fm_tree_view_get_containing_window (view),
                               caja_window_info_get_active_slot (view->details->window),
                               view->details->popup_file,
@@ -1036,9 +983,6 @@ new_folder_done (GFile *new_folder, gpointer data)
 {
     GList *list;
 
-    /* show the properties window for the newly created
-     * folder so the user can change its name
-     */
     list = g_list_prepend (NULL, caja_file_get (new_folder));
 
     fm_properties_window_present (list, GTK_WIDGET (data));
@@ -1053,10 +997,10 @@ fm_tree_view_create_folder_cb (GtkWidget *menu_item,
     char *parent_uri;
 
     parent_uri = caja_file_get_uri (view->details->popup_file);
-    caja_file_operations_new_folder (GTK_WIDGET (view->details->tree_widget),
+    caja_file_operations_new_folder (GTK_WIDGET (view->details->column_view),
                                      NULL,
                                      parent_uri,
-                                     new_folder_done, view->details->tree_widget);
+                                     new_folder_done, view->details->column_view);
 
     g_free (parent_uri);
 }
@@ -1079,12 +1023,6 @@ copy_or_cut_files (FMTreeView *view,
     info.cut = cut;
     info.files = g_list_prepend (NULL, view->details->popup_file);
 
-    /* GTK4: no GtkClipboard/GtkTargetList.  Provide the same three
-     * formats as a union of content providers:
-     *  - "x-special/mate-copied-files": "cut\n" or "copy\n" + URIs,
-     *    used between Caja views to preserve cut/copy semantics
-     *  - "text/uri-list": the file URIs
-     *  - "text/plain": the file names, one per line */
     uri = caja_file_get_uri (view->details->popup_file);
 
     copied_files = g_string_new (cut ? "cut" : "copy");
@@ -1113,8 +1051,6 @@ copy_or_cut_files (FMTreeView *view,
                     g_bytes_new (text_list->str, text_list->len));
 
     provider = gdk_content_provider_new_union (providers, 3);
-    /* new_union() takes ownership of the providers (transfer full);
-     * do not unref them here. */
 
     clipboard = fm_tree_view_get_clipboard (view);
     gdk_clipboard_set_content (clipboard, provider);
@@ -1162,8 +1098,6 @@ fm_tree_view_copy_cb (GtkWidget *menu_item,
     copy_or_cut_files (view, FALSE);
 }
 
-/* Parse the "x-special/mate-copied-files" payload: first line is
- * "cut" or "copy", remaining lines are URIs. */
 static GList *
 paste_parse_copied_files (const char *data, gsize len, gboolean *cut)
 {
@@ -1225,16 +1159,15 @@ paste_clipboard_data (FMTreeView *view,
         caja_file_operations_copy_move
         (item_uris, NULL, destination_uri,
          cut ? GDK_ACTION_MOVE : GDK_ACTION_COPY,
-         GTK_WIDGET (view->details->tree_widget),
+         GTK_WIDGET (view->details->column_view),
          NULL, NULL);
 
-        /* If items are cut then remove from clipboard */
         if (cut)
         {
             gdk_clipboard_set_content (fm_tree_view_get_clipboard (view), NULL);
         }
 
-    	g_list_free_full (item_uris, g_free);
+        g_list_free_full (item_uris, g_free);
     }
 }
 
@@ -1268,7 +1201,6 @@ paste_clipboard_read_cb (GObject      *source_object,
         const char *contents;
         gsize len;
 
-        /* g_output_stream_splice() takes (destination, source, ...) */
         g_output_stream_splice (G_OUTPUT_STREAM (mem),
                                 G_INPUT_STREAM (stream),
                                 G_OUTPUT_STREAM_SPLICE_CLOSE_SOURCE |
@@ -1368,7 +1300,7 @@ fm_tree_view_properties_cb (GtkWidget *menu_item,
 
     list = g_list_prepend (NULL, caja_file_ref (view->details->popup_file));
 
-    fm_properties_window_present (list, GTK_WIDGET (view->details->tree_widget));
+    fm_properties_window_present (list, GTK_WIDGET (view->details->column_view));
 
     caja_file_list_free (list);
 }
@@ -1438,11 +1370,6 @@ popup_menu_closed (GtkPopover *popover, gpointer data)
 
     view = FM_TREE_VIEW (data);
 
-    /* The popup menu is deactivated. (I.E. hidden)
-       We want to free popup_file, but can't right away as it might immediately get
-       used if we're deactivation due to activating a menu item. So, we free it in
-       idle */
-
     if (view->details->popup_file != NULL &&
             view->details->popup_file_idle_handler == 0)
     {
@@ -1450,9 +1377,6 @@ popup_menu_closed (GtkPopover *popover, gpointer data)
     }
 }
 
-/* GTK4: context menus are GtkPopovers containing a box of buttons.
- * eel_image_menu_item_new_from_icon() already returns a flat,
- * activatable GtkButton row. */
 static GtkWidget *
 fm_tree_view_popup_item_new (const char *icon_name,
                              const char *label)
@@ -1480,7 +1404,6 @@ create_popup_menu (FMTreeView *view)
 
     if (view->details->popup != NULL)
     {
-        /* already created */
         return;
     }
 
@@ -1492,21 +1415,18 @@ create_popup_menu (FMTreeView *view)
                       G_CALLBACK (popup_menu_closed),
                       view);
 
-    /* add the "open" menu item */
     menu_item = fm_tree_view_popup_append_item (box, "document-open", _("_Open"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_open_cb),
                       view);
     view->details->popup_open = menu_item;
 
-    /* add the "open in new tab" menu item */
     menu_item = fm_tree_view_popup_append_item (box, NULL, _("Open in New _Tab"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_open_in_new_tab_cb),
                       view);
-    view->details->popup_open_in_new_window = menu_item;
+    view->details->popup_open_in_new_tab = menu_item;
 
-    /* add the "open in new window" menu item */
     menu_item = fm_tree_view_popup_append_item (box, NULL, _("Open in New _Window"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_open_in_new_window_cb),
@@ -1515,7 +1435,6 @@ create_popup_menu (FMTreeView *view)
 
     eel_gtk_box_append_separator (GTK_BOX (box));
 
-    /* add the "create folder" menu item */
     menu_item = fm_tree_view_popup_append_item (box, NULL, _("Create _Folder"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_create_folder_cb),
@@ -1524,21 +1443,18 @@ create_popup_menu (FMTreeView *view)
 
     eel_gtk_box_append_separator (GTK_BOX (box));
 
-    /* add the "cut folder" menu item */
     menu_item = fm_tree_view_popup_append_item (box, "edit-cut", _("Cu_t"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_cut_cb),
                       view);
     view->details->popup_cut = menu_item;
 
-    /* add the "copy folder" menu item */
     menu_item = fm_tree_view_popup_append_item (box, "edit-copy", _("_Copy"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_copy_cb),
                       view);
     view->details->popup_copy = menu_item;
 
-    /* add the "paste files into folder" menu item */
     menu_item = fm_tree_view_popup_append_item (box, "edit-paste", _("_Paste Into Folder"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_paste_cb),
@@ -1547,14 +1463,12 @@ create_popup_menu (FMTreeView *view)
 
     eel_gtk_box_append_separator (GTK_BOX (box));
 
-    /* add the "move to trash" menu item */
     menu_item = fm_tree_view_popup_append_item (box, CAJA_ICON_TRASH_FULL, _("Mo_ve to Trash"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_trash_cb),
                       view);
     view->details->popup_trash = menu_item;
 
-    /* add the "delete" menu item */
     menu_item = fm_tree_view_popup_append_item (box, CAJA_ICON_DELETE, _("_Delete"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_delete_cb),
@@ -1563,25 +1477,21 @@ create_popup_menu (FMTreeView *view)
 
     eel_gtk_box_append_separator (GTK_BOX (box));
 
-    /* add the "Unmount" menu item */
     menu_item = fm_tree_view_popup_append_item (box, "media-eject", _("_Unmount"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_unmount_cb),
                       view);
     view->details->popup_unmount = menu_item;
 
-    /* add the "Eject" menu item */
     menu_item = fm_tree_view_popup_append_item (box, "media-eject", _("_Eject"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_eject_cb),
                       view);
     view->details->popup_eject = menu_item;
 
-    /* add the unmount separator menu item */
     view->details->popup_unmount_separator =
         eel_gtk_box_append_separator (GTK_BOX (box));
 
-    /* add the "properties" menu item */
     menu_item = fm_tree_view_popup_append_item (box, "document-properties", _("_Properties"));
     g_signal_connect (menu_item, "clicked",
                       G_CALLBACK (fm_tree_view_properties_cb),
@@ -1594,8 +1504,6 @@ create_popup_menu (FMTreeView *view)
 static void
 create_tree (FMTreeView *view)
 {
-    GtkCellRenderer *cell;
-    GtkTreeViewColumn *column;
     GVolumeMonitor *volume_monitor;
     char *home_uri;
     GList *mounts, *l;
@@ -1604,20 +1512,13 @@ create_tree (FMTreeView *view)
     CajaWindowSlotInfo *slot;
 
     view->details->child_model = fm_tree_model_new ();
-    view->details->sort_model = GTK_TREE_MODEL_SORT
-                                (gtk_tree_model_sort_new_with_model (GTK_TREE_MODEL (view->details->child_model)));
-    view->details->tree_widget = GTK_TREE_VIEW
-                                 (gtk_tree_view_new_with_model (GTK_TREE_MODEL (view->details->sort_model)));
-    caja_compat_tree_view_avoid_css_assert (GTK_WIDGET (view->details->tree_widget));
-    g_object_unref (view->details->sort_model);
-
-    gtk_tree_sortable_set_default_sort_func (GTK_TREE_SORTABLE (view->details->sort_model),
-            compare_rows, view, NULL);
+    view->details->tree_list_model = fm_tree_model_create_tree_list_model (view->details->child_model);
 
     g_signal_connect_object
     (view->details->child_model, "row_loaded",
      G_CALLBACK (row_loaded_callback),
      view, G_CONNECT_AFTER);
+
     home_uri = caja_get_home_directory_uri ();
     icon = g_themed_icon_new (CAJA_ICON_HOME);
     fm_tree_model_add_root_uri (view->details->child_model, home_uri, _("Home Folder"), icon, NULL);
@@ -1645,66 +1546,35 @@ create_tree (FMTreeView *view)
     g_signal_connect_object (volume_monitor, "mount_removed",
                              G_CALLBACK (mount_removed_callback), view, 0);
 
-    g_object_unref (view->details->child_model);
+    view->details->selection_model = gtk_single_selection_new (G_LIST_MODEL (view->details->tree_list_model));
+    g_signal_connect (view->details->selection_model, "selection-changed",
+                      G_CALLBACK (selection_changed_callback), view);
 
-    gtk_tree_view_set_headers_visible (view->details->tree_widget, FALSE);
+    view->details->column_view = gtk_column_view_new (GTK_SELECTION_MODEL (view->details->selection_model));
+    gtk_column_view_set_show_row_separators (GTK_COLUMN_VIEW (view->details->column_view), FALSE);
+    gtk_column_view_set_show_column_separators (GTK_COLUMN_VIEW (view->details->column_view), FALSE);
 
-    view->details->drag_dest =
-        caja_tree_view_drag_dest_new (view->details->tree_widget);
-    g_signal_connect_object (view->details->drag_dest,
-                             "get_root_uri",
-                             G_CALLBACK (get_root_uri_callback),
-                             view, 0);
-    g_signal_connect_object (view->details->drag_dest,
-                             "get_file_for_path",
-                             G_CALLBACK (get_file_for_path_callback),
-                             view, 0);
-    g_signal_connect_object (view->details->drag_dest,
-                             "move_copy_items",
-                             G_CALLBACK (move_copy_items_callback),
-                             view, 0);
+    GtkColumnViewColumn *column = gtk_column_view_column_new (NULL,
+                                                               gtk_signal_list_item_factory_new ());
+    g_signal_connect (gtk_column_view_column_get_factory (column),
+                      "setup", G_CALLBACK (fm_tree_view_column_setup_cb), view);
+    g_signal_connect (gtk_column_view_column_get_factory (column),
+                      "bind", G_CALLBACK (fm_tree_view_column_bind_cb), view);
+    gtk_column_view_append_column (GTK_COLUMN_VIEW (view->details->column_view), column);
 
-    /* Create column */
-    column = gtk_tree_view_column_new ();
+    gtk_widget_set_visible (GTK_WIDGET (view->details->column_view), TRUE);
 
-    cell = gtk_cell_renderer_pixbuf_new ();
-    gtk_tree_view_column_pack_start (column, cell, FALSE);
-    gtk_tree_view_column_set_attributes (column, cell,
-                                         "texture", FM_TREE_MODEL_CLOSED_SURFACE_COLUMN,
-                                         NULL);
-
-    cell = gtk_cell_renderer_text_new ();
-    gtk_tree_view_column_pack_start (column, cell, TRUE);
-    gtk_tree_view_column_set_attributes (column, cell,
-                                         "text", FM_TREE_MODEL_DISPLAY_NAME_COLUMN,
-                                         "style", FM_TREE_MODEL_FONT_STYLE_COLUMN,
-                                         NULL);
-
-    gtk_tree_view_append_column (view->details->tree_widget, column);
-
-    gtk_widget_show (GTK_WIDGET (view->details->tree_widget));
-
-    /* GTK4: FMTreeView is a plain GtkWidget; the tree lives inside its
-     * internal GtkScrolledWindow. */
     gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (view->details->scrolled_window),
-                                   GTK_WIDGET (view->details->tree_widget));
-
-    g_signal_connect_object (gtk_tree_view_get_selection (GTK_TREE_VIEW (view->details->tree_widget)), "changed",
-                             G_CALLBACK (selection_changed_callback), view, 0);
-
-    g_signal_connect (G_OBJECT (view->details->tree_widget),
-                      "row-activated", G_CALLBACK (row_activated_callback),
-                      view);
+                                   GTK_WIDGET (view->details->column_view));
 
     {
         GtkGesture *gesture = gtk_gesture_click_new ();
 
-        /* Listen for all buttons so right (3) and middle (2) clicks work */
         gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (gesture), 0);
         g_signal_connect (gesture, "pressed",
                           G_CALLBACK (button_pressed_callback),
                           view);
-        gtk_widget_add_controller (GTK_WIDGET (view->details->tree_widget),
+        gtk_widget_add_controller (GTK_WIDGET (view->details->column_view),
                                    GTK_EVENT_CONTROLLER (gesture));
     }
 
@@ -1712,6 +1582,96 @@ create_tree (FMTreeView *view)
     location = caja_window_slot_info_get_current_location (slot);
     schedule_select_and_show_location (view, location);
     g_free (location);
+
+    view->details->drag_dest = NULL; /* Not yet ported to GTK4 */
+}
+
+static void
+fm_tree_view_column_setup_cb (GtkSignalListItemFactory *factory,
+                              GtkListItem *list_item,
+                              gpointer user_data)
+{
+    GtkWidget *box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+    GtkWidget *expander = gtk_tree_expander_new ();
+    GtkWidget *image = gtk_image_new ();
+    GtkWidget *label = gtk_label_new (NULL);
+
+    gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
+    gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+
+    gtk_tree_expander_set_child (GTK_TREE_EXPANDER (expander), image);
+    gtk_box_append (GTK_BOX (box), expander);
+    gtk_box_append (GTK_BOX (box), label);
+    gtk_list_item_set_child (list_item, box);
+}
+
+static void
+fm_tree_view_column_bind_cb (GtkSignalListItemFactory *factory,
+                             GtkListItem *list_item,
+                             gpointer user_data)
+{
+    FMTreeView *view = FM_TREE_VIEW (user_data);
+    GtkWidget *box = gtk_list_item_get_child (list_item);
+    GtkWidget *expander = gtk_widget_get_first_child (box);
+    GtkWidget *image = gtk_tree_expander_get_child (GTK_TREE_EXPANDER (expander));
+    GtkWidget *label = gtk_widget_get_next_sibling (expander);
+
+    GtkTreeListRow *row = GTK_TREE_LIST_ROW (gtk_list_item_get_item (list_item));
+    if (!row)
+        return;
+
+    FMTreeNodeItem *item = gtk_tree_list_row_get_item (row);
+    CajaFile *file = NULL;
+    if (item != NULL)
+    {
+        TreeNode *node = fm_tree_node_item_get_node (item);
+        file = fm_tree_model_iter_get_file (view->details->child_model, node);
+    }
+
+    if (file == NULL)
+    {
+        gtk_image_clear (GTK_IMAGE (image));
+        gtk_label_set_text (GTK_LABEL (label),
+                            item != NULL ? fm_tree_node_item_get_label (item) : "");
+        gtk_tree_expander_set_list_row (GTK_TREE_EXPANDER (expander), row);
+        if (item != NULL)
+        {
+            g_object_unref (item);
+        }
+        return;
+    }
+
+    GIcon *icon = fm_tree_model_get_icon_for_file (view->details->child_model, file);
+    if (icon)
+    {
+        GtkIconTheme *icon_theme = gtk_icon_theme_get_for_display (gtk_widget_get_display (GTK_WIDGET (view)));
+        GtkIconPaintable *paintable = gtk_icon_theme_lookup_by_gicon (icon_theme, icon, 16, 1, GTK_TEXT_DIR_NONE, GTK_ICON_LOOKUP_NONE);
+        if (paintable)
+        {
+            gtk_image_set_from_paintable (GTK_IMAGE (image), GDK_PAINTABLE (paintable));
+            g_object_unref (paintable);
+        }
+        else
+        {
+            gtk_image_clear (GTK_IMAGE (image));
+        }
+        g_object_unref (icon);
+    }
+    else
+    {
+        gtk_image_clear (GTK_IMAGE (image));
+    }
+
+    const char *display_name = fm_tree_model_get_display_name (view->details->child_model, file);
+    gtk_label_set_text (GTK_LABEL (label), display_name);
+
+    gtk_tree_expander_set_list_row (GTK_TREE_EXPANDER (expander), row);
+
+    if (item != NULL)
+    {
+        g_object_unref (item);
+    }
+    caja_file_unref (file);
 }
 
 static void
@@ -1752,9 +1712,7 @@ parent_set_callback (GtkWidget        *widget,
 
     view = FM_TREE_VIEW (callback_data);
 
-    /* GTK4: "parent_set" does not exist; this is connected to the
-     * widget's "root" signal instead (see fm_tree_view_init). */
-    if (gtk_widget_get_parent (widget) != NULL && view->details->tree_widget == NULL)
+    if (gtk_widget_get_parent (widget) != NULL && view->details->column_view == NULL)
     {
         create_tree (view);
         update_filtering_from_preferences (view);
@@ -1777,8 +1735,6 @@ loading_uri_callback (CajaWindowInfo *window,
     view = FM_TREE_VIEW (callback_data);
     schedule_select_and_show_location (view, location);
 }
-
-/* GtkWidget vfuncs for the single-child (scrolled window) wrapper */
 
 static void
 fm_tree_view_measure (GtkWidget      *widget,
@@ -1839,17 +1795,14 @@ fm_tree_view_init (FMTreeView *view)
 {
     view->details = g_new0 (FMTreeViewDetails, 1);
 
-    /* GTK4: FMTreeView is a plain GtkWidget wrapping a GtkScrolledWindow */
     view->details->scrolled_window = gtk_scrolled_window_new ();
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (view->details->scrolled_window),
                                     GTK_POLICY_AUTOMATIC,
                                     GTK_POLICY_AUTOMATIC);
     gtk_widget_set_parent (view->details->scrolled_window, GTK_WIDGET (view));
 
-    gtk_widget_show (GTK_WIDGET (view));
+    gtk_widget_set_visible (GTK_WIDGET (view), TRUE);
 
-    /* GTK4 has no "parent-set"/"root" signal on GtkWidget; the compat
-     * bridge maps notify::root onto the same callback. */
     caja_compat_connect_root_notify ((GtkWidget *) view,
                                      G_CALLBACK (parent_set_callback), view);
 
@@ -2002,7 +1955,6 @@ static void
 fm_tree_view_is_visible_changed (CajaSidebar *sidebar,
                                  gboolean         is_visible)
 {
-    /* Do nothing */
 }
 
 static void

@@ -3,12 +3,12 @@ SUBDIRS = art
 # ******************************************************************************
 # Panel stuff
 # ******************************************************************************
-appletdir       = $(datadir)/mate-panel/applets
+appletdir       = $(datadir)/nexaris--panel/applets
 
 # ******************************************************************************
 # GSettings schemas
 # ******************************************************************************
-gschema_in_files = org.mate.panel.applet.invest.gschema.xml.in
+gschema_in_files = org.nexaris-.panel.applet.invest.gschema.xml.in
 gsettings_SCHEMAS = $(gschema_in_files:.xml.in=.xml)
 @GSETTINGS_RULES@
 
@@ -18,7 +18,7 @@ gsettings_SCHEMAS = $(gschema_in_files:.xml.in=.xml)
 
 investbindir = $(libdir)/invest-applet
 
-service_in_files = org.mate.panel.applet.InvestAppletFactory.service.in
+service_in_files = org.nexaris-.panel.applet.InvestAppletFactory.service.in
 
 # ******************************************************************************
 # Build rules
@@ -29,7 +29,7 @@ CLEANFILES = \
 	*.gschema.valid
 
 EXTRA_DIST = \
-	org.mate.applets.InvestApplet.mate-panel-applet.in.in \
+	org.nexaris-.applets.InvestApplet.nexaris--panel-applet.in.in \
 	$(service_in_files) \
 	$(gschema_in_files)
 

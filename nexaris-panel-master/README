@@ -1,15 +1,15 @@
-[![Translation status](https://translate.fedoraproject.org/widget/mate-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/mate-desktop/)
+[![Translation status](https://translate.fedoraproject.org/widget/nexaris-desktop/svg-badge.svg)](https://translate.fedoraproject.org/engage/nexaris-desktop/)
 
-mate-panel
+nexaris-panel
 ===========
 
-mate-panel contains the MATE panel, the libmate-panel-applet library and
+nexaris-panel contains the Nexaris panel, the libnexaris-panel-applet library and
 several applets:
 
-  + the MATE panel is the area on your desktop from which you can run
+  + the Nexaris panel is the area on your desktop from which you can run
     applications and applets, and perform other tasks.
 
-  + the libmate-panel-applet library allows to develop small applications
+  + the libnexaris-panel-applet library allows to develop small applications
     which may be embedded in the panel. These are called applets.
     Documentation for the API is available with gtk-doc.
 
@@ -19,15 +19,15 @@ several applets:
 
 You may download updates to the package from:
 
-   http://pub.mate-desktop.org/releases/
+   http://pub.nexaris-desktop.org/releases/
 
-mate-panel is a fork of gnome-panel.
+nexaris-panel is a fork of gnome-panel.
 
 Installation
 ============
 
 See the file 'INSTALL'. If you are not using a released version of
-mate-panel (for example, if you checked out the code from git), you
+nexaris-panel (for example, if you checked out the code from git), you
 first need to run :
 
 git submodule init
@@ -37,18 +37,18 @@ git submodule update
 Build dependencies
 ==================
 
-On Ubuntu MATE 18.04 (daily 2018-01-30)
+On Ubuntu Nexaris 18.04 (daily 2018-01-30)
 build-essential
 autopoint
-mate-common
+nexaris-common
 libglib2.0-dev
 yelp-tools
 gobject-introspection
 libgtk-3-dev
-libmate-desktop-dev
-libmate-menu-dev
+libnexaris-desktop-dev
+libnexaris-menu-dev
 libwnck-3-dev
-libmateweather-dev
+libnexaris-weather-dev
 
 For work-in-progress Wayland support
 gtk-layer-shell (https://github.com/wmww/gtk-layer-shell)
@@ -56,9 +56,9 @@ gtk-layer-shell (https://github.com/wmww/gtk-layer-shell)
 How to report bugs
 ==================
 
-Bugs should be reported to the MATE bug tracking system:
+Bugs should be reported to the Nexaris bug tracking system:
 
-   https://github.com/mate-desktop/mate-panel/issues
+   https://github.com/nexaris-desktop/nexaris-panel/issues
 
 You will need to create an account for yourself.
 

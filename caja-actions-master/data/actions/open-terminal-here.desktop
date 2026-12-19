@@ -2,9 +2,9 @@
 [Desktop Entry]
 Type=Action
 TargetLocation=true
-Icon[en_US]=/usr/share/icons/mate/24x24/apps/nexaris-terminal.png
-Icon[en]=/usr/share/icons/mate/24x24/apps/nexaris-terminal.png
-Icon[C]=/usr/share/icons/mate/24x24/apps/nexaris-terminal.png
+Icon[en_US]=/usr/share/icons/nexaris/24x24/apps/nexaris-terminal.png
+Icon[en]=/usr/share/icons/nexaris/24x24/apps/nexaris-terminal.png
+Icon[C]=/usr/share/icons/nexaris/24x24/apps/nexaris-terminal.png
 Tooltip[en_US]=Open a terminal if the current location
 Tooltip[en]=Open a terminal if the current location
 Tooltip[C]=Open a terminal if the current location

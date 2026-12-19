@@ -16,7 +16,7 @@ requires=(
 	clang  # Build with clang on Archlinux
 )
 
-# https://gitlab.archlinux.org/archlinux/packaging/packages/mate-user-share
+# https://gitlab.archlinux.org/archlinux/packaging/packages/nexaris-user-share
 requires+=(
 	autoconf-archive
 	caja
@@ -30,7 +30,7 @@ requires+=(
 	libcanberra
 	libnotify
 	make
-	mate-common
+	nexaris-common
 	mod_dnssd
 	which
 	yelp-tools

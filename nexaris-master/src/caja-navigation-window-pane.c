@@ -273,7 +273,7 @@ location_button_create (CajaNavigationWindowPane *pane)
     GtkWidget *button;
 
     image = gtk_image_new_from_icon_name ("gtk-edit");
-    gtk_widget_show (image);
+    gtk_widget_set_visible (image, TRUE);
 
     button = g_object_new (GTK_TYPE_TOGGLE_BUTTON,
                    "focus-on-click", FALSE,
@@ -439,7 +439,7 @@ notebook_popup_menu_show (CajaNavigationWindowPane *pane,
     gtk_menu_shell_append (GTK_MENU_SHELL (popup),
                            item);
 
-    gtk_widget_show_all (popup);
+    gtk_widget_set_visible (popup, TRUE);
 
     /* TODO is this correct? */
     gtk_menu_attach_to_widget (GTK_MENU (popup),
@@ -593,7 +593,7 @@ notebook_page_added_cb (GtkNotebook *notebook,
     gtk_notebook_set_show_tabs (notebook,
                                 gtk_notebook_get_n_pages (notebook) > 1);
 
-    gtk_widget_show (GTK_WIDGET (wpane->window));
+    gtk_widget_set_visible (GTK_WIDGET (wpane->window), TRUE);
 
     if (from_new_window)
     {
@@ -841,7 +841,7 @@ caja_navigation_window_pane_setup (CajaNavigationWindowPane *pane)
     gtk_container_set_border_width (GTK_CONTAINER (hbox), 4);
     gtk_box_pack_start (GTK_BOX (pane->widget), hbox,
                         FALSE, FALSE, 0);
-    gtk_widget_show (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
 
     /* the header size group ensures that the location bar has the same height as the sidebar header */
     header_size_group = CAJA_NAVIGATION_WINDOW (CAJA_WINDOW_PANE (pane)->window)->details->header_size_group;
@@ -849,10 +849,10 @@ caja_navigation_window_pane_setup (CajaNavigationWindowPane *pane)
 
     pane->location_button = location_button_create (pane);
     gtk_box_pack_start (GTK_BOX (hbox), pane->location_button, FALSE, FALSE, 0);
-    gtk_widget_show (pane->location_button);
+    gtk_widget_set_visible (pane->location_button, TRUE);
 
     pane->path_bar = g_object_new (CAJA_TYPE_PATH_BAR, NULL);
-    gtk_widget_show (pane->path_bar);
+    gtk_widget_set_visible (pane->path_bar, TRUE);
 
     g_signal_connect_object (pane->path_bar, "path_clicked",
                              G_CALLBACK (path_bar_location_changed_callback), pane, 0);
@@ -920,7 +920,7 @@ caja_navigation_window_pane_setup (CajaNavigationWindowPane *pane)
 
     gtk_notebook_set_show_tabs (GTK_NOTEBOOK (pane->notebook), FALSE);
     gtk_notebook_set_show_border (GTK_NOTEBOOK (pane->notebook), FALSE);
-    gtk_widget_show (pane->notebook);
+    gtk_widget_set_visible (pane->notebook, TRUE);
     gtk_container_set_border_width (GTK_CONTAINER (pane->notebook), 0);
 
     /* Ensure that the view has some minimal size and that other parts
@@ -976,21 +976,21 @@ caja_navigation_window_pane_set_bar_mode (CajaNavigationWindowPane *pane,
     {
 
     case CAJA_BAR_PATH:
-        gtk_widget_show (pane->path_bar);
-        gtk_widget_hide (pane->navigation_bar);
-        gtk_widget_hide (pane->search_bar);
+        gtk_widget_set_visible (pane->path_bar, TRUE);
+        gtk_widget_set_visible (pane->navigation_bar, FALSE);
+        gtk_widget_set_visible (pane->search_bar, FALSE);
         break;
 
     case CAJA_BAR_NAVIGATION:
-        gtk_widget_show (pane->navigation_bar);
-        gtk_widget_hide (pane->path_bar);
-        gtk_widget_hide (pane->search_bar);
+        gtk_widget_set_visible (pane->navigation_bar, TRUE);
+        gtk_widget_set_visible (pane->path_bar, FALSE);
+        gtk_widget_set_visible (pane->search_bar, FALSE);
         break;
 
     case CAJA_BAR_SEARCH:
-        gtk_widget_show (pane->search_bar);
-        gtk_widget_hide (pane->path_bar);
-        gtk_widget_hide (pane->navigation_bar);
+        gtk_widget_set_visible (pane->search_bar, TRUE);
+        gtk_widget_set_visible (pane->path_bar, FALSE);
+        gtk_widget_set_visible (pane->navigation_bar, FALSE);
         break;
     }
 
@@ -1038,7 +1038,7 @@ void
 caja_navigation_window_pane_hide_location_bar (CajaNavigationWindowPane *pane, gboolean save_preference)
 {
     pane->temporary_location_bar = FALSE;
-    gtk_widget_hide(pane->location_bar);
+    gtk_widget_set_visible (pane->location_bar, FALSE);
     caja_navigation_window_update_show_hide_menu_items(
         CAJA_NAVIGATION_WINDOW (CAJA_WINDOW_PANE (pane)->window));
     if (save_preference)
@@ -1050,7 +1050,7 @@ caja_navigation_window_pane_hide_location_bar (CajaNavigationWindowPane *pane, g
 void
 caja_navigation_window_pane_show_location_bar (CajaNavigationWindowPane *pane, gboolean save_preference)
 {
-    gtk_widget_show(pane->location_bar);
+    gtk_widget_set_visible (pane->location_bar, TRUE);
     caja_navigation_window_update_show_hide_menu_items(CAJA_NAVIGATION_WINDOW (CAJA_WINDOW_PANE (pane)->window));
     if (save_preference)
     {
@@ -1083,7 +1083,7 @@ caja_navigation_window_pane_show (CajaWindowPane *pane)
 {
     CajaNavigationWindowPane *npane = CAJA_NAVIGATION_WINDOW_PANE (pane);
 
-    gtk_widget_show (npane->widget);
+    gtk_widget_set_visible (npane->widget, TRUE);
 }
 
 /* either called due to slot change, or due to location change in the current slot. */

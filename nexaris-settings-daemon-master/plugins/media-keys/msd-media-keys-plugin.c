@@ -2,7 +2,7 @@
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2014 Michal Ratajsky <michal.ratajsky@gmail.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -26,11 +26,11 @@
 #include <glib/gi18n-lib.h>
 #include <glib-object.h>
 
-#ifdef HAVE_LIBMATEMIXER
-#include <libmatemixer/matemixer.h>
+#ifdef HAVE_LIBNexarisMIXER
+#include <libnexaris-mixer/nexarismixer.h>
 #endif
 
-#include "mate-settings-plugin.h"
+#include "nexaris-settings-plugin.h"
 #include "msd-media-keys-plugin.h"
 #include "msd-media-keys-manager.h"
 
@@ -39,7 +39,7 @@ struct _MsdMediaKeysPluginPrivate
         MsdMediaKeysManager *manager;
 };
 
-MATE_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MsdMediaKeysPlugin, msd_media_keys_plugin)
+Nexaris_SETTINGS_PLUGIN_REGISTER_WITH_PRIVATE (MsdMediaKeysPlugin, msd_media_keys_plugin)
 
 static void
 msd_media_keys_plugin_init (MsdMediaKeysPlugin *plugin)
@@ -66,15 +66,15 @@ msd_media_keys_plugin_dispose (GObject *object)
 }
 
 static void
-impl_activate (MateSettingsPlugin *plugin)
+impl_activate (NexarisSettingsPlugin *plugin)
 {
         gboolean res;
         GError  *error = NULL;
 
         g_debug ("Activating media_keys plugin");
 
-#ifdef HAVE_LIBMATEMIXER
-        mate_mixer_init ();
+#ifdef HAVE_LIBNexarisMIXER
+        nexaris_mixer_init ();
 #endif
         res = msd_media_keys_manager_start (MSD_MEDIA_KEYS_PLUGIN (plugin)->priv->manager, &error);
         if (! res) {
@@ -84,7 +84,7 @@ impl_activate (MateSettingsPlugin *plugin)
 }
 
 static void
-impl_deactivate (MateSettingsPlugin *plugin)
+impl_deactivate (NexarisSettingsPlugin *plugin)
 {
         g_debug ("Deactivating media_keys plugin");
         msd_media_keys_manager_stop (MSD_MEDIA_KEYS_PLUGIN (plugin)->priv->manager);
@@ -94,7 +94,7 @@ static void
 msd_media_keys_plugin_class_init (MsdMediaKeysPluginClass *klass)
 {
         GObjectClass            *object_class = G_OBJECT_CLASS (klass);
-        MateSettingsPluginClass *plugin_class = MATE_SETTINGS_PLUGIN_CLASS (klass);
+        NexarisSettingsPluginClass *plugin_class = Nexaris_SETTINGS_PLUGIN_CLASS (klass);
 
         object_class->dispose = msd_media_keys_plugin_dispose;
 

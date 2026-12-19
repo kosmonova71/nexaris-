@@ -29,8 +29,8 @@
 
 /* Mime type of the clipboard target that carries the list of copied
  * files ("copy"/"cut" marker line followed by one uri per line).
- * Replaces the GTK3 "x-special/mate-copied-files" GdkAtom. */
-#define CAJA_COPIED_FILES_MIME_TYPE "x-special/mate-copied-files"
+ * Replaces the GTK3 "x-special/nexaris-copied-files" GdkAtom. */
+#define CAJA_COPIED_FILES_MIME_TYPE "x-special/nexaris-copied-files"
 
 /* GTK4 port note: the GTK3 versions of these functions merged Cut/Copy/
  * Paste/Select All GtkAction entries into the window's GtkUIManager when

@@ -1,6 +1,7 @@
 ### mozo 1.28.0
 
   * Translations update
+  * Use the installed applications and settings menu files in the GTK4 build
 
 ### mozo 1.27.0
 
@@ -26,7 +27,7 @@
   * Translations update
   * i18n: Do not collect the translation for Icon
   * Skip Collection directory
-  * Remove USE_MATE2_MACROS from autogen.sh (legacy)
+  * Remove USE_nexaris-2_MACROS from autogen.sh (legacy)
   * add meson build files to EXTRA_DIST
 
 ### mozo 1.24.0
@@ -72,7 +73,7 @@
 
   * Translations update
   * drop acinclude.m4 which is not needed anymore
-  * Support new mate-menus api
+  * Support new nexaris--menus api
   * just reindent python code
 
 ### mozo 1.20.0

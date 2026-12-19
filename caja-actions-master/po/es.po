@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR Nexaris Desktop Environment team
 # This file is distributed under the same license as the caja-actions package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
@@ -21,7 +21,7 @@ msgstr ""
 "POT-Creation-Date: 2022-10-29 15:29+0200\n"
 "PO-Revision-Date: 2021-02-27 13:10+0000\n"
 "Last-Translator: Toni Estévez <toni.estevez@gmail.com>, 2025\n"
-"Language-Team: Spanish (https://app.transifex.com/mate/teams/13566/es/)\n"
+"Language-Team: Spanish (https://app.transifex.com/nexaris/teams/13566/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -105,11 +105,11 @@ msgstr ""
 msgid ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 The MATE developers"
+"Copyright © 2021 The Nexaris developers"
 msgstr ""
 "Copyright © 2009-2012 Pierre Wieser <pwieser@trychlos.org>\n"
 "Copyright © 2013-2020 Wolfgang Ulbrich <mate@raveit.de>\n"
-"Copyright © 2021 Los desarrolladores de MATE"
+"Copyright © 2021 Los desarrolladores de Nexaris"
 
 #: src/core/na-about.c:99
 msgid "Caja-Actions"
@@ -125,8 +125,8 @@ msgstr ""
 "Pablo Gonzalo del Campo <pablodc@bigfoot.com>, 2002-2003"
 
 #: src/core/na-desktop-environment.c:39
-msgid "MATE desktop"
-msgstr "Escritorio MATE"
+msgid "Nexaris desktop"
+msgstr "Escritorio Nexaris"
 
 #: src/core/na-desktop-environment.c:40
 msgid "KDE desktop"
@@ -786,8 +786,8 @@ msgid "Write error in I/O provider."
 msgstr "Error de escritura en el proveedor de E/S."
 
 #: src/core/na-io-provider.c:1436
-msgid "Unable to delete MateConf schemas."
-msgstr "No se pudieron borrar los esquemas de MateConf."
+msgid "Unable to delete NexarisConf schemas."
+msgstr "No se pudieron borrar los esquemas de NexarisConf."
 
 #: src/core/na-io-provider.c:1440
 msgid "Unable to delete configuration."
@@ -1750,9 +1750,9 @@ msgstr ""
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: src/cact/cact.desktop.in:13
-msgid "caja;actions;configuration;tool;settings;MATE;filebrowser;"
+msgid "caja;actions;configuration;tool;settings;Nexaris;filebrowser;"
 msgstr ""
-"caja;acciones;configuración;herramienta;ajustes;MATE;gestor;navegador;"
+"caja;acciones;configuración;herramienta;ajustes;Nexaris;gestor;navegador;"
 
 #. Translators: The action <label> is about to be exported
 #: src/cact/cact-export-ask.c:401
@@ -3919,15 +3919,15 @@ msgid "Output the menu schemas"
 msgstr "Mostrar la salida de los esquemas del menú"
 
 #: src/utils/na-print-schemas.c:136
-msgid "Output the Caja-Actions MateConf schemas on stdout."
-msgstr "Mostrar la salida del esquema de MateConf de Caja Actions en stdout."
+msgid "Output the Caja-Actions NexarisConf schemas on stdout."
+msgstr "Mostrar la salida del esquema de NexarisConf de Caja Actions en stdout."
 
 #: src/utils/na-print-schemas.c:140
 msgid ""
-"As of version 3.1.0, MateConf as an I/O provider is deprecated.\n"
+"As of version 3.1.0, NexarisConf as an I/O provider is deprecated.\n"
 "This program is no more maintained."
 msgstr ""
-"Desde la versión 3.1.0, MateConf es un proveedor de E/S obsoleto.\n"
+"Desde la versión 3.1.0, NexarisConf es un proveedor de E/S obsoleto.\n"
 "Este programa ya no está mantenido."
 
 #: src/utils/na-print-schemas.c:159

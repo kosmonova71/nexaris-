@@ -1,4 +1,4 @@
-/* GTK4 compatibility helpers for mate-notification-daemon theme engines */
+/* GTK4 compatibility helpers for nexaris-notification-daemon theme engines */
 #ifndef MND_THEME_COMPAT_H
 #define MND_THEME_COMPAT_H
 
@@ -7,6 +7,56 @@
 #include <gdk-pixbuf/gdk-pixbuf.h>
 
 G_BEGIN_DECLS
+
+/* gtk_image_*_from_pixbuf() are deprecated in GTK4; go through a
+ * paintable memory texture instead. */
+static inline GdkTexture *
+mnd_texture_from_pixbuf (GdkPixbuf *pixbuf)
+{
+	GdkMemoryFormat format;
+	gsize rowstride, size;
+	guchar *copy;
+	GBytes *bytes;
+	GdkTexture *texture;
+
+	if (pixbuf == NULL)
+		return NULL;
+
+	format = gdk_pixbuf_get_has_alpha (pixbuf) ? GDK_MEMORY_R8G8B8A8
+	                                            : GDK_MEMORY_R8G8B8;
+	rowstride = gdk_pixbuf_get_rowstride (pixbuf);
+	size = rowstride * gdk_pixbuf_get_height (pixbuf);
+	copy = g_memdup2 (gdk_pixbuf_get_pixels (pixbuf), size);
+	bytes = g_bytes_new_take (copy, size);
+	texture = gdk_memory_texture_new (gdk_pixbuf_get_width (pixbuf),
+	                                  gdk_pixbuf_get_height (pixbuf),
+	                                  format, bytes, rowstride);
+	g_bytes_unref (bytes);
+	return texture;
+}
+
+static inline GtkWidget *
+mnd_image_new_from_pixbuf (GdkPixbuf *pixbuf)
+{
+	GdkTexture *texture = mnd_texture_from_pixbuf (pixbuf);
+	GtkWidget *image = texture ? gtk_image_new_from_paintable (GDK_PAINTABLE (texture))
+	                           : gtk_image_new ();
+
+	g_clear_pointer (&texture, g_object_unref);
+	return image;
+}
+#define gtk_image_new_from_pixbuf mnd_image_new_from_pixbuf
+
+static inline void
+mnd_image_set_from_pixbuf (GtkImage *image, GdkPixbuf *pixbuf)
+{
+	GdkTexture *texture = mnd_texture_from_pixbuf (pixbuf);
+
+	gtk_image_set_from_paintable (image,
+	                              texture ? GDK_PAINTABLE (texture) : NULL);
+	g_clear_pointer (&texture, g_object_unref);
+}
+#define gtk_image_set_from_pixbuf mnd_image_set_from_pixbuf
 
 /* ---- display / monitor helpers ---- */
 
@@ -65,30 +115,53 @@ mnd_display_get_monitor_at_point (GdkDisplay *display, int x, int y)
 
 /* ---- style helpers ----
  * GTK4 no longer exposes computed "background-color" through
- * GtkStyleContext.  Return fixed approximations of the classic MATE
+ * GtkStyleContext.  Return fixed approximations of the classic Nexaris
  * notification colors (white body, bluish selected stripe). */
+
+/* gtk_style_context_lookup_color() is deprecated in GTK4 but is still the
+ * only way to resolve a theme's CSS colors for custom cairo drawing.
+ * Callers set the desired state on the context beforehand, so the lookup
+ * resolves the color for that state. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+static inline gboolean
+mnd_style_context_lookup_color (GtkStyleContext *context,
+                                const char      *color_name,
+                                GdkRGBA         *color)
+{
+    return gtk_style_context_lookup_color (context, color_name, color);
+}
+#pragma GCC diagnostic pop
 
 static inline void
 mnd_get_background_color (GtkStyleContext *context,
                           GtkStateFlags    state,
                           GdkRGBA         *color)
 {
-	(void) context;
+	(void) state; /* the caller already applied it to the context */
 
 	if (state & GTK_STATE_FLAG_SELECTED)
 	{
+		/* Prefer an accent color; otherwise the selected-state
+		 * background (themes style :selected differently). */
+		if (mnd_style_context_lookup_color (context, "accent-color", color) ||
+		    mnd_style_context_lookup_color (context, "background-color", color))
+			return;
+
 		color->red   = 0.55;
 		color->green = 0.70;
 		color->blue  = 0.90;
 		color->alpha = 1.0;
+		return;
 	}
-	else
-	{
-		color->red   = 1.0;
-		color->green = 1.0;
-		color->blue  = 1.0;
-		color->alpha = 1.0;
-	}
+
+	if (mnd_style_context_lookup_color (context, "background-color", color))
+		return;
+
+	color->red   = 1.0;
+	color->green = 1.0;
+	color->blue  = 1.0;
+	color->alpha = 1.0;
 }
 
 /* ---- icon loading: GIcon/name -> GdkPixbuf ---- */
@@ -156,23 +229,20 @@ mnd_box_pack (GtkBox     *box,
 {
 	gtk_box_append (box, child);
 
+	/* GTK3 semantics: expand controls whether the child receives extra
+	 * space; fill controls whether it fills that space or keeps its
+	 * natural size aligned to the start. */
+	gtk_widget_set_hexpand (child, expand);
+	gtk_widget_set_vexpand (child, expand);
+	gtk_widget_set_halign  (child, fill ? GTK_ALIGN_FILL : GTK_ALIGN_START);
+	gtk_widget_set_valign  (child, fill ? GTK_ALIGN_FILL : GTK_ALIGN_START);
+
 	if (padding > 0)
 	{
 		gtk_widget_set_margin_start  (child, padding);
 		gtk_widget_set_margin_end    (child, padding);
 		gtk_widget_set_margin_top    (child, padding);
 		gtk_widget_set_margin_bottom (child, padding);
-	}
-
-	if (expand)
-	{
-		gtk_widget_set_hexpand (child, TRUE);
-		gtk_widget_set_vexpand (child, TRUE);
-	}
-	else if (!fill)
-	{
-		gtk_widget_set_halign (child, GTK_ALIGN_FILL);
-		gtk_widget_set_valign (child, GTK_ALIGN_FILL);
 	}
 }
 
@@ -345,8 +415,44 @@ mnd_theme_connect_draw (GtkWidget *widget, GCallback callback, gpointer data)
 
 #define g_signal_connect_draw mnd_theme_connect_draw
 
-#endif /* MND_THEME_COMPAT_H */
+
+/* GtkStyleContext state handling has no GTK4 replacement; the calls
+ * are still needed for custom drawing, so wrap the deprecated APIs
+ * once here instead of at every call site. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+static inline GtkStyleContext *
+mnd_widget_get_style_context (GtkWidget *widget)
+{
+    return gtk_widget_get_style_context (widget);
+}
+
+static inline void
+mnd_style_context_save (GtkStyleContext *context)
+{
+    gtk_style_context_save (context);
+}
+
+static inline void
+mnd_style_context_restore (GtkStyleContext *context)
+{
+    gtk_style_context_restore (context);
+}
+
+static inline void
+mnd_style_context_set_state (GtkStyleContext *context,
+                                   GtkStateFlags    flags)
+{
+    gtk_style_context_set_state (context, flags);
+}
+#pragma GCC diagnostic pop
+#define gtk_widget_get_style_context mnd_widget_get_style_context
+#define gtk_style_context_save mnd_style_context_save
+#define gtk_style_context_restore mnd_style_context_restore
+#define gtk_style_context_set_state mnd_style_context_set_state
 
 #define gtk_widget_shape_combine_region(w, r) ((void) 0)
 #define gtk_widget_set_app_paintable(w, b)    ((void) 0)
 #define gtk_style_context_get_color(c, s, col) gtk_style_context_get_color (c, col)
+
+#endif /* MND_THEME_COMPAT_H */

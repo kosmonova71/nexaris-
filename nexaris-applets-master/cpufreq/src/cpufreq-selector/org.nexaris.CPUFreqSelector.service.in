@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.nexaris.CPUFreqSelector
+Exec=@BINDIR@/nexaris-cpufreq-selector
+User=root

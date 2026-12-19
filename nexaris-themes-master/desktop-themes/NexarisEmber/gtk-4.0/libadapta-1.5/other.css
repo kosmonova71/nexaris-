@@ -1,0 +1,50 @@
+/* Additional NexarisEmber GTK4/libAdapta widget styling. */
+#login_window.background #panel_window.background,
+#login_window.background #panel_window.background menubar separator {
+  background-color: #2e2118;
+  color: #f5e9dc;
+  background-image: none;
+}
+
+menubar {
+  background-color: #2e2118;
+  color: #f5e9dc;
+}
+
+menu {
+  background-color: #2e2118;
+  color: #f5e9dc;
+  border: 1px solid #4d3a29;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+menuitem:hover {
+  background-color: #4a3524;
+}
+
+popover, dialog {
+  background-color: #2e2118;
+  color: #f5e9dc;
+}
+
+scrollbar slider {
+  background-color: #6b4a33;
+  border-radius: 6px;
+}
+
+scrollbar slider:hover {
+  background-color: #ff8a3c;
+}
+
+switch:checked {
+  background-color: #d64516;
+}
+
+progressbar > progress {
+  background-color: #ff8a3c;
+}
+
+#login_window.background .osk-toggle {
+  margin: 4px;
+}

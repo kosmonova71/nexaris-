@@ -22,7 +22,7 @@
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
- *   Rodrigo Moya <rodrigo@nexaris-db.org>
+ *   Rodrigo Moya <rodrigo@Nexarisdb.org>
  *   Pierre Wieser <pwieser@trychlos.org>
  *   ... and many others (see AUTHORS)
  */
@@ -87,7 +87,7 @@ typedef enum {
 }
 	NADataType;
 
-const gchar *na_data_types_get_mateconf_dump_key( guint type );
+const gchar *na_data_types_get_nexarismconf_dump_key( guint type );
 
 G_END_DECLS
 

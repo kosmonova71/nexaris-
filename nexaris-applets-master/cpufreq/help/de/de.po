@@ -13,7 +13,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:31+0100\n"
 "PO-Revision-Date: 2018-09-27 15:10+0000\n"
 "Last-Translator: Transifex Bot <>, 2026\n"
-"Language-Team: German (https://app.transifex.com/mate/teams/13566/de/)\n"
+"Language-Team: German (https://app.transifex.com/nexaris/teams/13566/de/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -46,8 +46,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:24
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>Mate-Dokumentationsprojekt</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Nexaris-Dokumentationsprojekt</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:28
@@ -62,8 +62,8 @@ msgstr ""
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:45 C/index.docbook:99
-msgid "MATE Documentation Project"
-msgstr "MATE-Dokumentationsprojekt"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris-Dokumentationsprojekt"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -74,11 +74,11 @@ msgstr "GNOME-Dokumentationsprojekt"
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:54
 msgid ""
-"<firstname>MATE Documentation Team</firstname> <surname/> <affiliation> "
-"<orgname>MATE Desktop</orgname> </affiliation>"
+"<firstname>Nexaris Documentation Team</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris Desktop</orgname> </affiliation>"
 msgstr ""
-"<firstname>MATE-Dokumentationsteam</firstname> <surname/> <affiliation> "
-"<orgname>MATE-Arbeitsumgebung</orgname> </affiliation>"
+"<firstname>Nexaris-Dokumentationsteam</firstname> <surname/> <affiliation> "
+"<orgname>Nexaris-Arbeitsumgebung</orgname> </affiliation>"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:61
@@ -98,8 +98,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:98
-msgid "MATE Documentation Team"
-msgstr "MATE-Dokumentationsteam"
+msgid "Nexaris Documentation Team"
+msgstr "Nexaris-Dokumentationsteam"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:94
@@ -154,7 +154,7 @@ msgstr "Rückmeldungen"
 msgid ""
 "To report a bug or make a suggestion regarding the CPU Frequency Scaling "
 "Monitor applet or this manual, follow the directions in the <ulink "
-"url=\"help:mate-user-guide/feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide/feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>."
 msgstr ""
 
@@ -395,7 +395,7 @@ msgstr ""
 #. (itstool) path: warning/para
 #: C/index.docbook:275
 msgid ""
-"The Frequency Selector functionality may not be available on your MATE "
+"The Frequency Selector functionality may not be available on your Nexaris "
 "Desktop by default. Please consult your system administrator, vendor "
 "documentation, or the documentation that came with this software."
 msgstr ""
@@ -604,7 +604,7 @@ msgstr ""
 #: C/index.docbook:388
 msgid ""
 "This option allows you to choose how much information is shown in the "
-"frequency selector dropdown (see <xref linkend=\"mate-cpufreq-selector\"/>)."
+"frequency selector dropdown (see <xref linkend=\"nexaris-cpufreq-selector\"/>)."
 " You can select to display <guilabel>Frequencies</guilabel>, "
 "<guilabel>Governors</guilabel> or both <guilabel>Frequencies and "
 "Governors</guilabel>. <_:figure-1/>"
@@ -636,12 +636,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Das vorliegende Handbuch ist Teil einer Reihe von MATE-Handbüchern, die "
+"Das vorliegende Handbuch ist Teil einer Reihe von Nexaris-Handbüchern, die "
 "unter der GFDL verteilt werden. Wenn Sie dieses Handbuch separat verteilen "
 "möchten, können Sie dies tun, indem Sie dem Handbuch eine Kopie der Lizenz, "
 "wie in Abschnitt 6 der Lizenz beschrieben, hinzufügen."
@@ -650,15 +650,15 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Bei vielen der von Firmen zur Unterscheidung ihrer Produkte und "
 "Dienstleistungen verwendeten Namen handelt es sich um Marken. An den "
-"Stellen, an denen derartige Namen in einer MATE-Dokumentation vorkommen und "
-"wenn die Mitglieder des MATE Documentation Project über diese Marken "
+"Stellen, an denen derartige Namen in einer Nexaris-Dokumentation vorkommen und "
+"wenn die Mitglieder des Nexaris Documentation Project über diese Marken "
 "informiert wurden, sind die Namen in Grossbuchstaben oder mit großen "
 "Anfangsbuchstaben geschrieben."
 

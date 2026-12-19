@@ -22,7 +22,7 @@ requires+=(
 	libgtk2.0-dev
 	libxml-parser-perl
 	make
-	mate-common
+	nexaris-common
 	pkg-config
 )
 

@@ -90,3 +90,9 @@ nexaris-kbd-gtk4/test/Makefile
 *.swp
 *~
 .DS_Store
+
+# sudo-build leftovers and generated pkgconfig files in source trees
+.libs.rootbak/
+*.pc
+nexaris-settings-daemon-master/plugins/wlrandr/wlrandr.nexaris-settings-plugin
+nexaris-settings-daemon-master/data/org.nexaris.SettingsDaemon.service

@@ -1,7 +1,7 @@
 /* Wncklet applet Wayland workspace backend */
 
 /*
- * Copyright (C) 2026 MATE Desktop Team
+ * Copyright (C) 2026 Nexaris Desktop Team
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as

@@ -15,7 +15,7 @@ msgstr ""
 "POT-Creation-Date: 2021-01-16 12:30+0100\n"
 "PO-Revision-Date: 2018-09-27 15:09+0000\n"
 "Last-Translator: Stéphane PETRUS <stephane.petrus@mailfence.com>, 2021\n"
-"Language-Team: French (https://app.transifex.com/mate/teams/13566/fr/)\n"
+"Language-Team: French (https://app.transifex.com/nexaris/teams/13566/fr/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -26,8 +26,8 @@ msgstr ""
 msgctxt "_"
 msgid "translator-credits"
 msgstr ""
-"Contributeurs au projet MATE :\n"
-"Voir https://www.transifex.com/mate/teams/13566/fr/\n"
+"Contributeurs au projet Nexaris :\n"
+"Voir https://www.transifex.com/nexaris/teams/13566/fr/\n"
 "\n"
 "Contributeurs au projet GNOME :\n"
 "Vincent Renardias <vincent@ldsol.com>, 1998-2000.\n"
@@ -57,8 +57,8 @@ msgstr ""
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:27
-msgid "<year>2015-2021</year> <holder>MATE Documentation Project</holder>"
-msgstr "<year>2015-2021</year> <holder>Projet de documentation MATE</holder>"
+msgid "<year>2015-2021</year> <holder>Nexaris Documentation Project</holder>"
+msgstr "<year>2015-2021</year> <holder>Projet de documentation Nexaris</holder>"
 
 #. (itstool) path: articleinfo/copyright
 #: C/index.docbook:31
@@ -88,8 +88,8 @@ msgstr "<year>1999</year> <year>2000</year> <holder>Jorgen Pehrson</holder>"
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
 #: C/index.docbook:62 C/index.docbook:133
-msgid "MATE Documentation Project"
-msgstr "Le projet de documentation MATE"
+msgid "Nexaris Documentation Project"
+msgstr "Le projet de documentation Nexaris"
 
 #. (itstool) path: publisher/publishername
 #. (itstool) path: revdescription/para
@@ -100,8 +100,8 @@ msgstr "GNOME Documentation Project"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:71
-msgid "<firstname>MATE Documentation Team</firstname> <surname/>"
-msgstr "Équipe de documentation MATE"
+msgid "<firstname>Nexaris Documentation Team</firstname> <surname/>"
+msgstr "Équipe de documentation Nexaris"
 
 #. (itstool) path: authorgroup/author
 #: C/index.docbook:75
@@ -154,8 +154,8 @@ msgstr ""
 
 #. (itstool) path: revdescription/para
 #: C/index.docbook:132
-msgid "MATE Documentation Team"
-msgstr "Équipe de documentation MATE"
+msgid "Nexaris Documentation Team"
+msgstr "Équipe de documentation Nexaris"
 
 #. (itstool) path: revhistory/revision
 #: C/index.docbook:128
@@ -250,13 +250,13 @@ msgstr "Votre avis"
 #: C/index.docbook:186
 msgid ""
 "To report a bug or make a suggestion regarding the Battery Charge Monitor "
-"applet or this manual, follow the directions in the <ulink url=\"help:mate-"
-"user-guide/feedback\" type=\"help\">MATE Feedback Page</ulink>."
+"applet or this manual, follow the directions in the <ulink url=\"help:nexaris-"
+"user-guide/feedback\" type=\"help\">Nexaris Feedback Page</ulink>."
 msgstr ""
 "Pour rapporter un bogue ou faire une suggestion concernant l'applet de "
 "Contrôle de charge batterie ou ce manuel, suivez les indications de la page "
-"de <ulink url=\"help:mate-user-guide/feedback\" type=\"help\">retours "
-"MATE</ulink>."
+"de <ulink url=\"help:nexaris-user-guide/feedback\" type=\"help\">retours "
+"Nexaris</ulink>."
 
 #. (itstool) path: article/indexterm
 #: C/index.docbook:194
@@ -427,11 +427,11 @@ msgstr "<xref linkend=\"battstat-troubleshooting\"/> ;"
 #. (itstool) path: listitem/para
 #: C/index.docbook:294
 msgid ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">MATE mailing "
+"<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">Nexaris mailing "
 "lists</ulink>"
 msgstr ""
-"<ulink url=\"http://ml.mate-desktop.org/listinfo/\">listes de diffusion "
-"MATE</ulink>"
+"<ulink url=\"http://ml.nexaris-desktop.org/listinfo/\">listes de diffusion "
+"Nexaris</ulink>"
 
 #. (itstool) path: sect1/title
 #: C/index.docbook:306
@@ -549,8 +549,8 @@ msgstr ""
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:361
-msgid "The compact view is the default view for the monitor as of MATE 2.12."
-msgstr "La vue compacte est la vue par défaut du moniteur pour MATE 2.12."
+msgid "The compact view is the default view for the monitor as of Nexaris 2.12."
+msgstr "La vue compacte est la vue par défaut du moniteur pour Nexaris 2.12."
 
 #. (itstool) path: varlistentry/term
 #: C/index.docbook:367
@@ -590,11 +590,11 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/index.docbook:368
 msgid ""
-"The expanded view is old look from previous versions of MATE. It has the "
+"The expanded view is old look from previous versions of Nexaris. It has the "
 "larger graphic for the battery as well as a separate graphic to indicate "
 "what state the battery is in. <_:figure-1/>"
 msgstr ""
-"La vue agrandie est une ancienne version des versions précédentes de MATE. "
+"La vue agrandie est une ancienne version des versions précédentes de Nexaris. "
 "Elle comporte le graphique le plus grand pour la batterie ainsi qu'un "
 "graphique séparé pour indiquer l'état de la batterie. <_:figure-1/>"
 
@@ -693,14 +693,14 @@ msgid ""
 "The following information may be useful for troubleshooting what is wrong "
 "with your battery monitor. It is by no means exhaustive. If you find a bug "
 "with the Battery Charge Monitor (that is not caused by bad information being"
-" reported by ACPI), please <ulink url=\"http://bugzilla.mate.org/\">report "
+" reported by ACPI), please <ulink url=\"http://bugzilla.nexaris.org/\">report "
 "it</ulink>."
 msgstr ""
 "Les informations suivantes pourront être utiles pour déterminer ce qui ne va"
 " pas avec votre moniteur de batterie. Celles-ci ne sont en aucun cas "
 "exhaustives. Si vous trouvez un bogue avec le moniteur de charge de batterie"
 " (qui n'est pas dû à de mauvaises informations retournées par ACPI), "
-"veuillez <ulink url=\"http://bugzilla.mate.org/\">le rapporter</ulink>."
+"veuillez <ulink url=\"http://bugzilla.nexaris.org/\">le rapporter</ulink>."
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:452
@@ -878,13 +878,13 @@ msgid ""
 "Select <guimenuitem>Configuration Editor</guimenuitem> from the "
 "<guimenu>Applications</guimenu> menu, under <guisubmenu>System "
 "Tools</guisubmenu>. Search for the key value "
-"<prompt>OAFIID:MATE_BattstatApplet</prompt> which should be located in the "
+"<prompt>OAFIID:Nexaris_BattstatApplet</prompt> which should be located in the "
 "path <filename>/apps/panel/applets</filename>."
 msgstr ""
 "Sélectionnez <guimenuitem>Éditeur de configuration</guimenuitem> depuis le "
 "menu <guimenu>Applications</guimenu>, dans <guisubmenu>Outils "
 "système</guisubmenu>. Recherchez la valeur de clé "
-"<prompt>OAFIID:MATE_BattstatApplet</prompt> dont le chemin devrait se situer"
+"<prompt>OAFIID:Nexaris_BattstatApplet</prompt> dont le chemin devrait se situer"
 " dans l'arborescence <filename>/apps/panel/applets</filename>."
 
 #. (itstool) path: sect2/para
@@ -932,12 +932,12 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legal.xml:12
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"Ce manuel fait partie de la collection de manuels MATE distribués selon les "
+"Ce manuel fait partie de la collection de manuels Nexaris distribués selon les "
 "termes de la licence de documentation libre GNU. Si vous souhaitez "
 "distribuer ce manuel indépendamment de la collection, vous devez joindre un "
 "exemplaire de la licence au document, comme indiqué dans la section 6 de "
@@ -947,15 +947,15 @@ msgstr ""
 #: C/legal.xml:19
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "La plupart des noms utilisés par les entreprises pour distinguer leurs "
 "produits et services sont des marques déposées. Lorsque ces noms "
-"apparaissent dans la documentation MATE et que les membres du projet de "
-"Documentation MATE sont informés de l'existence de ces marques déposées, "
+"apparaissent dans la documentation Nexaris et que les membres du projet de "
+"Documentation Nexaris sont informés de l'existence de ces marques déposées, "
 "soit ces noms entiers, soit leur première lettre est en majuscule."
 
 #. (itstool) path: listitem/para

@@ -15,13 +15,13 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  MATE_PANEL_DEP: 1.29.1
+  Nexaris_PANEL_DEP: 1.29.1
   CONFIGURE_FLAGS: --enable-compile-warnings=maximum
   CFLAGS: -g -O2 -Werror=pointer-arith -Werror=implicit-function-declaration
   JOBS: 2
   DEBUG: 1
-  # Useful URL: https://github.com/mate-desktop/debian-packages
-  # Useful URL: https://salsa.debian.org/debian-mate-team/mate-panel
+  # Useful URL: https://github.com/nexaris-desktop/debian-packages
+  # Useful URL: https://salsa.debian.org/debian-nexaris-team/nexaris-panel
   DEB_LIBRARY_DEPS: |
     libatk1.0-dev
     libcairo2-dev
@@ -31,17 +31,17 @@ env:
     libgtk-4-dev
     libgtk-layer-shell-dev
     libice-dev
-    libmate-desktop-dev
-    libmate-menu-dev
-    libmateweather-dev
+    libnexaris-desktop-dev
+    libnexaris-menu-dev
+    libnexaris-weather-dev
     libpango1.0-dev
     libsm-dev
     libsoup-3.0-dev
     libx11-dev
     libxfce4windowing-0-dev
     libxrandr-dev
-  # mate-desktop dependencies
-  DEB_LIBRARY_DEPS_MATE_DESKTOP: |
+  # nexaris-desktop dependencies
+  DEB_LIBRARY_DEPS_Nexaris_DESKTOP: |
     libgirepository1.0-dev
   DEB_BUILD_DEPS: |
     ccache
@@ -53,18 +53,18 @@ env:
     gtk-doc-tools
     lsb-release
     make
-    mate-common
+    nexaris-common
     meson
     yelp-tools
-  # mate-desktop dependencies
-  DEB_BUILD_DEPS_MATE_DESKTOP: |
+  # nexaris-desktop dependencies
+  DEB_BUILD_DEPS_Nexaris_DESKTOP: |
     iso-codes
     gobject-introspection
   # TODO
   DEB_SCAN_BUILD_DEPS: |
     clang
     clang-tools
-  # Useful URL: https://git.archlinux.org/svntogit/community.git/tree/mate-panel
+  # Useful URL: https://git.archlinux.org/svntogit/community.git/tree/nexaris-panel
   ARCH_BUILD_DEPS: |
     ccache
     autoconf-archive
@@ -76,18 +76,18 @@ env:
     gtk-layer-shell
     itstool
     libcanberra
-    libmateweather
+    libnexaris-weather
     libsm
     libxfce4windowing
     make
-    mate-common
-    mate-desktop
-    mate-menus
+    nexaris-common
+    nexaris-desktop
+    nexaris-menus
     meson
     which
     yelp-tools
-  # mate-desktop dependencies
-  ARCH_BUILD_DEPS_MATE_DESKTOP: |
+  # nexaris-desktop dependencies
+  ARCH_BUILD_DEPS_Nexaris_DESKTOP: |
     iso-codes
     gobject-introspection
 
@@ -119,16 +119,16 @@ jobs:
       # Speed up build with ccache
       CC: ccache ${{matrix.cc}}
       CXX: ccache ${{matrix.cxx}}
-      # root install path for the mate-desktop dependency
-      MATE_DESKTOP_INSTALL_PATH: ${{github.workspace}}/mate-desktop-install
+      # root install path for the nexaris-desktop dependency
+      Nexaris_DESKTOP_INSTALL_PATH: ${{github.workspace}}/nexaris-desktop-install
 
     steps:
       # We can't *extend* the environment in 'env' directly, so use GITHUB_ENV
       # output variable to do so.
       - name: Setup environment
         run: |
-          echo "PATH=${MATE_DESKTOP_INSTALL_PATH}/bin:${PATH}" >> "$GITHUB_ENV"
-          echo "PKG_CONFIG_PATH=${MATE_DESKTOP_INSTALL_PATH}/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
+          echo "PATH=${Nexaris_DESKTOP_INSTALL_PATH}/bin:${PATH}" >> "$GITHUB_ENV"
+          echo "PKG_CONFIG_PATH=${Nexaris_DESKTOP_INSTALL_PATH}/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
 
       # Debugging
       - name: Show environment
@@ -141,8 +141,8 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install --assume-yes --no-install-recommends \
-            ${DEB_BUILD_DEPS} ${DEB_BUILD_DEPS_MATE_DESKTOP} \
-            ${DEB_LIBRARY_DEPS} ${DEB_LIBRARY_DEPS_MATE_DESKTOP}
+            ${DEB_BUILD_DEPS} ${DEB_BUILD_DEPS_Nexaris_DESKTOP} \
+            ${DEB_LIBRARY_DEPS} ${DEB_LIBRARY_DEPS_Nexaris_DESKTOP}
 
       # For ArchLinux
       - name: Install dependencies
@@ -152,12 +152,12 @@ jobs:
         # https://wiki.archlinux.org/title/System_maintenance#Partial_upgrades_are_unsupported
         run: |
           pacman --noconfirm -Syu
-          pacman --noconfirm -S ${ARCH_BUILD_DEPS} ${ARCH_BUILD_DEPS_MATE_DESKTOP}
+          pacman --noconfirm -S ${ARCH_BUILD_DEPS} ${ARCH_BUILD_DEPS_Nexaris_DESKTOP}
 
       # Checkout the repository
       - uses: actions/checkout@v3
         with:
-          path: mate-panel
+          path: nexaris-panel
           submodules: true
 
       # Setup ccache cache
@@ -166,56 +166,56 @@ jobs:
         with:
           key: ${{ github.job }}-${{ matrix.container }}-${{ matrix.cc }}
 
-      # Cache the build of the mate-desktop dependency
-      - name: Cache mate-desktop v${{env.MATE_PANEL_DEP}} dependency
+      # Cache the build of the nexaris-desktop dependency
+      - name: Cache nexaris-desktop v${{env.Nexaris_PANEL_DEP}} dependency
         uses: actions/cache@v3
-        id: cache-mate-desktop
+        id: cache-nexaris-desktop
         with:
-          path: ${{env.MATE_DESKTOP_INSTALL_PATH}}
+          path: ${{env.Nexaris_DESKTOP_INSTALL_PATH}}
           # We try and be as specific as possible not to use the wrongly cached
           # build, as this is a *binary*.
-          key: ${{runner.os}}-${{runner.arch}}-${{matrix.container}}-build-mate-desktop-${{env.MATE_PANEL_DEP}}
+          key: ${{runner.os}}-${{runner.arch}}-${{matrix.container}}-build-nexaris-desktop-${{env.Nexaris_PANEL_DEP}}
 
-      # Checkout mate-desktop dep, if not already cached
-      - name: Checkout mate-desktop v${{env.MATE_PANEL_DEP}}
+      # Checkout nexaris-desktop dep, if not already cached
+      - name: Checkout nexaris-desktop v${{env.Nexaris_PANEL_DEP}}
         uses: actions/checkout@v3
-        if: ${{ steps.cache-mate-desktop.outputs.cache-hit != 'true' }}
+        if: ${{ steps.cache-nexaris-desktop.outputs.cache-hit != 'true' }}
         with:
-          repository: mate-desktop/mate-desktop
-          ref: v${{env.MATE_PANEL_DEP}}
-          path: mate-desktop
+          repository: nexaris-desktop/nexaris-desktop
+          ref: v${{env.Nexaris_PANEL_DEP}}
+          path: nexaris-desktop
           submodules: true
 
-      # Build and install mate-desktop dep, if not already cached
-      - name: Install mate-desktop v${{env.MATE_PANEL_DEP}}
-        if: ${{ steps.cache-mate-desktop.outputs.cache-hit != 'true' }}
+      # Build and install nexaris-desktop dep, if not already cached
+      - name: Install nexaris-desktop v${{env.Nexaris_PANEL_DEP}}
+        if: ${{ steps.cache-nexaris-desktop.outputs.cache-hit != 'true' }}
         run: |
-          cd mate-desktop
+          cd nexaris-desktop
           NOCONFIGURE=1 ./autogen.sh
-          { ./configure --prefix="${MATE_DESKTOP_INSTALL_PATH}" || { cat config.log; exit 1; } ; }
+          { ./configure --prefix="${Nexaris_DESKTOP_INSTALL_PATH}" || { cat config.log; exit 1; } ; }
           make -j ${{ env.JOBS }}
           make -j ${{ env.JOBS }} install
 
-      # Follows regular mate-panel build and test steps
+      # Follows regular nexaris-panel build and test steps
 
       - name: Configure
         run: |
-          cd mate-panel
+          cd nexaris-panel
           NOCONFIGURE=1 ./autogen.sh
           { ./configure ${CONFIGURE_FLAGS} --with-in-process-applets=${{matrix.in-process}} || { cat config.log; exit 1; } ; }
 
       - name: Build
-        run: make -C mate-panel -j ${{ env.JOBS }}
+        run: make -C nexaris-panel -j ${{ env.JOBS }}
 
       - name: Run Tests
-        run: make -C mate-panel -j ${{ env.JOBS }} check
+        run: make -C nexaris-panel -j ${{ env.JOBS }} check
 
       - name: Run distcheck
         # We only run distcheck on one container, because it takes time and
         # doesn't seem so useful to repeat everywhere -- it mostly checks the
         # build system itself, rather than the build.
         if: ${{ startsWith(matrix.container, 'debian:') }}
-        run: make -C mate-panel -j ${{ env.JOBS }} distcheck
+        run: make -C nexaris-panel -j ${{ env.JOBS }} distcheck
 
   # Do we need the real build for cppcheck run?  I don't think so
   cppcheck:
@@ -232,7 +232,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install --assume-yes --no-install-recommends \
-            cppcheck ${DEB_LIBRARY_DEPS} ${DEB_LIBRARY_DEPS_MATE_DESKTOP}
+            cppcheck ${DEB_LIBRARY_DEPS} ${DEB_LIBRARY_DEPS_Nexaris_DESKTOP}
 
       # - define relevant configuration I can think of
       #   - X11-related stuff
@@ -259,7 +259,7 @@ jobs:
             -DHAVE_WAYLAND
             -DCLOCK_INPROCESS -DFISH_INPROCESS -DNOTIFICATION_AREA_INPROCESS -DWNCKLET_INPROCESS
             -DHAVE_LANGINFO_H -DHAVE_NL_LANGINFO
-            -DGETTEXT_PACKAGE="mate-panel"
+            -DGETTEXT_PACKAGE="nexaris-panel"
             -D__STDC_VERSION__=201112 -D_Noreturn=__attribute__((__noreturn__))
           packages: >
             gdk-pixbuf-2.0
@@ -267,7 +267,7 @@ jobs:
             gmodule-2.0
             gtk4
             ice
-            mate-desktop-2.0
+            nexaris-desktop-2.0
             sm
         run: |
           cppcheck --enable="$checks"                       \
@@ -275,5 +275,5 @@ jobs:
             $defines                                        \
             $(pkg-config --cflags-only-I $packages)         \
             -i gtk-layer-shell-build                        \
-            -i mate-panel/mate-submodules/                  \
+            -i nexaris-panel/nexaris-submodules/                  \
             .

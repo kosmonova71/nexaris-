@@ -1,5 +1,5 @@
 icondir = $(datadir)/icons/hicolor/22x22/apps
-icon_DATA = mate-obex-server.png
+icon_DATA = nexaris-obex-server.png
 
 EXTRA_DIST = $(icon_DATA)
 

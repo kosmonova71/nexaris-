@@ -1,1 +1,1 @@
-subdir('mate-panel-applet')
+subdir('nexaris-panel-applet')

@@ -30,7 +30,7 @@ requires+=(
 	libnotify-devel
 	libselinux-devel
 	make
-	mate-common
+	nexaris-common
 	redhat-rpm-config
 	yelp-tools
 )

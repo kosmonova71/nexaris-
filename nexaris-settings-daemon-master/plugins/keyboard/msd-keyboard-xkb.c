@@ -3,7 +3,7 @@
  * Copyright (C) 2001 Udaltsoft
  *
  * Written by Sergey V. Oudaltsov <svu@users.sourceforge.net>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -32,21 +32,21 @@
 #include <gtk/gtk.h>
 #include <gio/gio.h>
 
-#include <libmatekbd/matekbd-status.h>
-#include <libmatekbd/matekbd-status-icon.h>
-#include <libmatekbd/matekbd-keyboard-drawing.h>
-#include <libmatekbd/matekbd-desktop-config.h>
-#include <libmatekbd/matekbd-keyboard-config.h>
-#include <libmatekbd/matekbd-util.h>
+#include <libnexaris-kbd/nexariskbd-status.h>
+#include <libnexaris-kbd/nexariskbd-status-icon.h>
+#include <libnexaris-kbd/nexariskbd-keyboard-drawing.h>
+#include <libnexaris-kbd/nexariskbd-desktop-config.h>
+#include <libnexaris-kbd/nexariskbd-keyboard-config.h>
+#include <libnexaris-kbd/nexariskbd-util.h>
 
 #include "msd-keyboard-xkb.h"
 #include "delayed-dialog.h"
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 
 #define GTK_RESPONSE_PRINT 2
 
-#define MATEKBD_DESKTOP_SCHEMA "org.mate.peripherals-keyboard-xkb.general"
-#define MATEKBD_KBD_SCHEMA "org.mate.peripherals-keyboard-xkb.kbd"
+#define NexarisKBD_DESKTOP_SCHEMA "org.nexaris.peripherals-keyboard-xkb.general"
+#define NexarisKBD_KBD_SCHEMA "org.nexaris.peripherals-keyboard-xkb.kbd"
 
 #define KNOWN_FILES_KEY "known-file-list"
 #define DISABLE_INDICATOR_KEY "disable-indicator"
@@ -60,18 +60,18 @@ static GSettings* settings_kbd;
 static XklEngine* xkl_engine;
 static XklConfigRegistry* xkl_registry = NULL;
 
-static MatekbdDesktopConfig current_desktop_config;
-static MatekbdKeyboardConfig current_kbd_config;
+static NexariskbdDesktopConfig current_desktop_config;
+static NexariskbdKeyboardConfig current_kbd_config;
 
 /* never terminated */
-static MatekbdKeyboardConfig initial_sys_kbd_config;
+static NexariskbdKeyboardConfig initial_sys_kbd_config;
 
 static gboolean inited_ok = FALSE;
 
 static PostActivationCallback pa_callback = NULL;
 static void *pa_callback_user_data = NULL;
 
-static MatekbdStatus* icon = NULL;
+static NexariskbdStatus* icon = NULL;
 
 static GHashTable* preview_dialogs = NULL;
 
@@ -79,7 +79,7 @@ static Atom caps_lock;
 static Atom num_lock;
 static Atom scroll_lock;
 
-static MatekbdStatusIcon* indicator_icons[3];
+static NexariskbdStatusIcon* indicator_icons[3];
 static const gchar* indicator_on_icon_names[] = {
 	"kbd-scrolllock-on",
 	"kbd-numlock-on",
@@ -130,7 +130,7 @@ activation_error (void)
 						     vendor,
 						     release,
 						     "xprop -root | grep XKB",
-						     "gsettings list-keys org.mate.peripherals-keyboard-xkb.kbd");
+						     "gsettings list-keys org.nexaris.peripherals-keyboard-xkb.kbd");
 	g_signal_connect (dialog, "response",
 			  G_CALLBACK (gtk_window_destroy), NULL);
 	msd_delayed_show_dialog (dialog);
@@ -145,14 +145,14 @@ apply_desktop_settings (void)
 		return;
 
 	msd_keyboard_manager_apply_settings (manager);
-	matekbd_desktop_config_load_from_gsettings (&current_desktop_config);
+	nexariskbd_desktop_config_load_from_gsettings (&current_desktop_config);
 	/* again, probably it would be nice to compare things
 	   before activating them */
-	matekbd_desktop_config_activate (&current_desktop_config);
+	nexariskbd_desktop_config_activate (&current_desktop_config);
 
 	show_leds = g_settings_get_boolean (settings_desktop, DUPLICATE_LEDS_KEY);
 	for (i = G_N_ELEMENTS (indicator_icons); --i >= 0;) {
-		matekbd_status_icon_set_visible (indicator_icons[i],
+		nexariskbd_status_icon_set_visible (indicator_icons[i],
 						  show_leds);
 	}
 }
@@ -172,7 +172,7 @@ popup_menu_launch_capplet (void)
 	GdkAppLaunchContext *context;
 	GError *error = NULL;
 
-	info = g_app_info_create_from_commandline ("mate-keyboard-properties", NULL, 0, &error);
+	info = g_app_info_create_from_commandline ("nexaris-keyboard-properties", NULL, 0, &error);
 
 	if (info != NULL) {
 		context = gdk_display_get_app_launch_context (gdk_display_get_default ());
@@ -207,7 +207,7 @@ popup_menu_show_layout (void)
 	gpointer p = g_hash_table_lookup (preview_dialogs,
 					  GINT_TO_POINTER
 					  (xkl_state->group));
-	gchar **group_names = matekbd_status_get_group_names ();
+	gchar **group_names = nexariskbd_status_get_group_names ();
 
 	if (xkl_state->group < 0
 	    || xkl_state->group >= g_strv_length (group_names)) {
@@ -221,7 +221,7 @@ popup_menu_show_layout (void)
 	}
 
 	dialog =
-	    matekbd_keyboard_drawing_new_dialog (xkl_state->group,
+	    nexariskbd_keyboard_drawing_new_dialog (xkl_state->group,
 					      group_names
 					      [xkl_state->group]);
 	g_signal_connect (dialog, "destroy",
@@ -235,8 +235,8 @@ static void
 popup_menu_set_group_action (const char *action, gpointer data)
 {
 	gint group_number = atoi (action);
-	MatekbdStatusIcon *icon G_GNUC_UNUSED = data;
-	XklEngine *engine = matekbd_status_get_xkl_engine ();
+	NexariskbdStatusIcon *icon G_GNUC_UNUSED = data;
+	XklEngine *engine = nexariskbd_status_get_xkl_engine ();
 	XklState st;
 	Window cur;
 
@@ -260,7 +260,7 @@ popup_menu_set_group_action (const char *action, gpointer data)
 }
 
 static void
-menu_item_activated_cb (MatekbdStatusIcon *status_icon,
+menu_item_activated_cb (NexariskbdStatusIcon *status_icon,
                         const char       *action,
                         gpointer          data G_GNUC_UNUSED)
 {
@@ -274,29 +274,29 @@ menu_item_activated_cb (MatekbdStatusIcon *status_icon,
 }
 
 static void
-status_icon_popup_menu_cb (MatekbdStatusIcon *status_icon,
+status_icon_popup_menu_cb (NexariskbdStatusIcon *status_icon,
                            guint              button G_GNUC_UNUSED,
                            guint              time G_GNUC_UNUSED,
                            gpointer            data G_GNUC_UNUSED)
 {
-	MatekbdStatusIconMenu *menu = matekbd_status_icon_menu_new ();
-	MatekbdStatusIconMenuItem *layouts_item;
-	MatekbdStatusIconMenu *groups_menu;
-	gchar **current_name = matekbd_status_get_group_names ();
+	NexariskbdStatusIconMenu *menu = nexariskbd_status_icon_menu_new ();
+	NexariskbdStatusIconMenuItem *layouts_item;
+	NexariskbdStatusIconMenu *groups_menu;
+	gchar **current_name = nexariskbd_status_get_group_names ();
 	int i = 0;
 
-	layouts_item = matekbd_status_icon_menu_append (menu, _("_Layouts"),
+	layouts_item = nexariskbd_status_icon_menu_append (menu, _("_Layouts"),
 							NULL, NULL);
-	groups_menu = matekbd_status_icon_menu_item_submenu (layouts_item);
+	groups_menu = nexariskbd_status_icon_menu_item_submenu (layouts_item);
 
-	matekbd_status_icon_menu_append (menu, _("Keyboard _Preferences"),
+	nexariskbd_status_icon_menu_append (menu, _("Keyboard _Preferences"),
 					 NULL, "capplet");
-	matekbd_status_icon_menu_append (menu, _("Show _Current Layout"),
+	nexariskbd_status_icon_menu_append (menu, _("Show _Current Layout"),
 					 NULL, "show-layout");
 
 	for (i = 0; *current_name; i++, current_name++) {
 		char *action = g_strdup_printf ("group:%d", i);
-		gchar *image_file = matekbd_status_get_image_filename (i);
+		gchar *image_file = nexariskbd_status_get_image_filename (i);
 		const char *icon_name = NULL;
 
 		if (image_file != NULL) {
@@ -316,12 +316,12 @@ status_icon_popup_menu_cb (MatekbdStatusIcon *status_icon,
 			g_free (image_file);
 		}
 
-		matekbd_status_icon_menu_append (groups_menu, *current_name,
+		nexariskbd_status_icon_menu_append (groups_menu, *current_name,
 						 icon_name, action);
 		g_free (action);
 	}
 
-	matekbd_status_icon_set_menu (status_icon, menu);
+	nexariskbd_status_icon_set_menu (status_icon, menu);
 }
 
 static void
@@ -334,13 +334,13 @@ show_hide_icon (void)
 				return;
 
 			xkl_debug (150, "Creating new icon\n");
-			icon = matekbd_status_new ();
-			g_signal_connect (matekbd_status_get_icon (icon),
+			icon = nexariskbd_status_new ();
+			g_signal_connect (nexariskbd_status_get_icon (icon),
 					  "popup-menu",
 					  G_CALLBACK
 					  (status_icon_popup_menu_cb),
 					  NULL);
-			g_signal_connect (matekbd_status_get_icon (icon),
+			g_signal_connect (nexariskbd_status_get_icon (icon),
 					  "menu-item-activated",
 					  G_CALLBACK
 					  (menu_item_activated_cb),
@@ -357,13 +357,13 @@ show_hide_icon (void)
 }
 
 static gboolean
-try_activating_xkb_config_if_new (MatekbdKeyboardConfig *
+try_activating_xkb_config_if_new (NexariskbdKeyboardConfig *
 				  current_sys_kbd_config)
 {
 	/* Activate - only if different! */
-	if (!matekbd_keyboard_config_equals
+	if (!nexariskbd_keyboard_config_equals
 	    (&current_kbd_config, current_sys_kbd_config)) {
-		if (matekbd_keyboard_config_activate (&current_kbd_config)) {
+		if (nexariskbd_keyboard_config_activate (&current_kbd_config)) {
 			if (pa_callback != NULL) {
 				(*pa_callback) (pa_callback_user_data);
 				return TRUE;
@@ -399,7 +399,7 @@ filter_xkb_config (void)
 	item = xkl_config_item_new ();
 	while (*lv) {
 		xkl_debug (100, "Checking [%s]\n", *lv);
-		if (matekbd_keyboard_config_split_items (*lv, &lname, &vname)) {
+		if (nexariskbd_keyboard_config_split_items (*lv, &lname, &vname)) {
 			gboolean should_be_dropped = FALSE;
 			g_snprintf (item->name, sizeof (item->name), "%s",
 				    lname);
@@ -435,17 +435,17 @@ filter_xkb_config (void)
 static void
 apply_xkb_settings (void)
 {
-	MatekbdKeyboardConfig current_sys_kbd_config;
+	NexariskbdKeyboardConfig current_sys_kbd_config;
 
 	if (!inited_ok)
 		return;
 
-	matekbd_keyboard_config_init (&current_sys_kbd_config, xkl_engine);
+	nexariskbd_keyboard_config_init (&current_sys_kbd_config, xkl_engine);
 
-	matekbd_keyboard_config_load_from_gsettings (&current_kbd_config,
+	nexariskbd_keyboard_config_load_from_gsettings (&current_kbd_config,
 					      &initial_sys_kbd_config);
 
-	matekbd_keyboard_config_load_from_x_current (&current_sys_kbd_config,
+	nexariskbd_keyboard_config_load_from_x_current (&current_sys_kbd_config,
 						  NULL);
 
 	if (!try_activating_xkb_config_if_new (&current_sys_kbd_config)) {
@@ -465,7 +465,7 @@ apply_xkb_settings (void)
 		xkl_debug (100,
 			   "Actual KBD configuration was not changed: redundant notification\n");
 
-	matekbd_keyboard_config_term (&current_sys_kbd_config);
+	nexariskbd_keyboard_config_term (&current_sys_kbd_config);
 	show_hide_icon ();
 }
 
@@ -483,8 +483,8 @@ msd_keyboard_xkb_analyze_sysconfig (void)
 	if (!inited_ok)
 		return;
 
-	matekbd_keyboard_config_init (&initial_sys_kbd_config, xkl_engine);
-	matekbd_keyboard_config_load_from_x_initial (&initial_sys_kbd_config,
+	nexariskbd_keyboard_config_init (&initial_sys_kbd_config, xkl_engine);
+	nexariskbd_keyboard_config_load_from_x_initial (&initial_sys_kbd_config,
 						  NULL);
 }
 
@@ -573,7 +573,7 @@ msd_keyboard_update_indicator_icons (void)
 	xkl_debug (160, "Indicators state: %d\n", new_state);
 
 	for (i = G_N_ELEMENTS (indicator_icons); --i >= 0;) {
-		matekbd_status_icon_set_from_icon_name (indicator_icons[i],
+		nexariskbd_status_icon_set_from_icon_name (indicator_icons[i],
 						    (new_state & (1 << i))
 						    ?
 						    indicator_on_icon_names
@@ -602,7 +602,7 @@ msd_keyboard_xkb_init (MsdKeyboardManager * kbd_manager)
 {
 	int i;
 	Display *display = GDK_DISPLAY_XDISPLAY(gdk_display_get_default());
-	mate_settings_profile_start (NULL);
+	nexaris_settings_profile_start (NULL);
 
 	gtk_icon_theme_add_search_path (gtk_icon_theme_get_for_display
 						 (gdk_display_get_default ()),
@@ -614,35 +614,35 @@ msd_keyboard_xkb_init (MsdKeyboardManager * kbd_manager)
 
 	for (i = G_N_ELEMENTS (indicator_icons); --i >= 0;) {
 		indicator_icons[i] =
-		    matekbd_status_icon_new_from_icon_name
+		    nexariskbd_status_icon_new_from_icon_name
 		    (indicator_off_icon_names[i]);
 	}
 
 	msd_keyboard_update_indicator_icons ();
 
 	manager = kbd_manager;
-	mate_settings_profile_start ("xkl_engine_get_instance");
+	nexaris_settings_profile_start ("xkl_engine_get_instance");
 	xkl_engine = xkl_engine_get_instance (display);
-	mate_settings_profile_end ("xkl_engine_get_instance");
+	nexaris_settings_profile_end ("xkl_engine_get_instance");
 	if (xkl_engine) {
 		inited_ok = TRUE;
 
-		settings_desktop = g_settings_new (MATEKBD_DESKTOP_SCHEMA);
-		settings_kbd = g_settings_new (MATEKBD_KBD_SCHEMA);
+		settings_desktop = g_settings_new (NexarisKBD_DESKTOP_SCHEMA);
+		settings_kbd = g_settings_new (NexarisKBD_KBD_SCHEMA);
 
-		matekbd_desktop_config_init (&current_desktop_config,
+		nexariskbd_desktop_config_init (&current_desktop_config,
 		                             xkl_engine);
-		matekbd_keyboard_config_init (&current_kbd_config,
+		nexariskbd_keyboard_config_init (&current_kbd_config,
 		                              xkl_engine);
 
 		xkl_engine_backup_names_prop (xkl_engine);
 		msd_keyboard_xkb_analyze_sysconfig ();
 
-		matekbd_desktop_config_start_listen (&current_desktop_config,
+		nexariskbd_desktop_config_start_listen (&current_desktop_config,
 		                                     G_CALLBACK (apply_desktop_settings_cb),
 		                                     NULL);
 
-		matekbd_keyboard_config_start_listen (&current_kbd_config,
+		nexariskbd_keyboard_config_start_listen (&current_kbd_config,
 		                                      G_CALLBACK (apply_xkb_settings_cb),
 		                                      NULL);
 
@@ -683,22 +683,22 @@ msd_keyboard_xkb_init (MsdKeyboardManager * kbd_manager)
 				  G_CALLBACK
 				  (msd_keyboard_state_changed), NULL);
 
-		mate_settings_profile_start ("xkl_engine_start_listen");
+		nexaris_settings_profile_start ("xkl_engine_start_listen");
 		xkl_engine_start_listen (xkl_engine,
 					 XKLL_MANAGE_LAYOUTS |
 					 XKLL_MANAGE_WINDOW_STATES);
-		mate_settings_profile_end ("xkl_engine_start_listen");
+		nexaris_settings_profile_end ("xkl_engine_start_listen");
 
-		mate_settings_profile_start ("apply_desktop_settings");
+		nexaris_settings_profile_start ("apply_desktop_settings");
 		apply_desktop_settings ();
-		mate_settings_profile_end ("apply_desktop_settings");
-		mate_settings_profile_start ("apply_xkb_settings");
+		nexaris_settings_profile_end ("apply_desktop_settings");
+		nexaris_settings_profile_start ("apply_xkb_settings");
 		apply_xkb_settings ();
-		mate_settings_profile_end ("apply_xkb_settings");
+		nexaris_settings_profile_end ("apply_xkb_settings");
 	}
 	preview_dialogs = g_hash_table_new (g_direct_hash, g_direct_equal);
 
-	mate_settings_profile_end (NULL);
+	nexaris_settings_profile_end (NULL);
 }
 
 void

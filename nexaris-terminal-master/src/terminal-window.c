@@ -2,14 +2,14 @@
  * Copyright © 2001 Havoc Pennington
  * Copyright © 2002 Red Hat, Inc.
  * Copyright © 2007, 2008, 2009 Christian Persch
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
- * Mate-terminal is free software; you can redistribute it and/or modify
+ * Nexaris-terminal is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 3 of the License, or
  * (at your option) any later version.
  *
- * Mate-terminal is distributed in the hope that it will be useful,
+ * Nexaris-terminal is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -124,8 +124,6 @@ struct _TerminalWindowPrivate
     /* Width and height of the padding around the geometry widget. */
     int old_padding_width;
     int old_padding_height;
-
-    void *old_geometry_widget; /* only used for pointer value as it may be freed */
 
     GtkWidget *confirm_close_dialog;
     GtkWidget *search_find_dialog;
@@ -936,7 +934,7 @@ terminal_window_update_copy_sensitivity (TerminalScreen *screen,
 
     if (can_copy && priv->copy_selection)
 #if VTE_CHECK_VERSION (0, 50, 0)
-        vte_terminal_copy_clipboard_format (VTE_TERMINAL(screen), VTE_FORMAT_TEXT);
+        vte_terminal_copy_clipboard_format (VTE_TERMINAL (screen), VTE_FORMAT_TEXT);
 #else
         vte_terminal_copy_clipboard(VTE_TERMINAL(screen));
 #endif
@@ -1317,8 +1315,6 @@ popup_clipboard_formats_received_cb (GdkClipboard *clipboard,
                  gdk_content_formats_contain_mime_type (formats, "TEXT"));
     can_paste_uris = formats != NULL &&
                      gdk_content_formats_contain_mime_type (formats, "text/uri-list");
-    if (formats != NULL)
-        gdk_content_formats_unref (formats);
 
     if (!gtk_widget_get_realized (GTK_WIDGET (screen)))
     {
@@ -1482,7 +1478,7 @@ screen_close_cb (TerminalScreen *screen,
 
 /*****************************************/
 
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
 static void
 terminal_window_size_allocate_cb (GtkWidget *widget,
                                   GtkAllocation *allocation)
@@ -1493,7 +1489,7 @@ terminal_window_size_allocate_cb (GtkWidget *widget,
                            allocation->width, allocation->height,
                            allocation->x, allocation->y);
 }
-#endif /* MATE_ENABLE_DEBUG */
+#endif /* Nexaris_ENABLE_DEBUG */
 
 static void
 terminal_window_realize (GtkWidget *widget)
@@ -2450,14 +2446,14 @@ terminal_window_init (TerminalWindow *window)
                       G_CALLBACK(terminal_window_fullscreen_notify_cb),
                       NULL);
 
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
     _TERMINAL_DEBUG_IF (TERMINAL_DEBUG_GEOMETRY)
     {
         g_signal_connect_after (window, "size-allocate", G_CALLBACK (terminal_window_size_allocate_cb), NULL);
     }
 #endif
 
-    gtk_widget_add_css_class (GTK_WIDGET (window), "mate-terminal");
+    gtk_widget_add_css_class (GTK_WIDGET (window), "nexaris-terminal");
 
     gtk_window_set_title (GTK_WINDOW (window), _("Terminal"));
 
@@ -2472,7 +2468,7 @@ terminal_window_init (TerminalWindow *window)
     gtk_notebook_set_scrollable (GTK_NOTEBOOK (priv->notebook), TRUE);
     gtk_notebook_set_show_border (GTK_NOTEBOOK (priv->notebook), FALSE);
     gtk_notebook_set_show_tabs (GTK_NOTEBOOK (priv->notebook), FALSE);
-    gtk_notebook_set_group_name (GTK_NOTEBOOK (priv->notebook), I_("mate-terminal-window"));
+    gtk_notebook_set_group_name (GTK_NOTEBOOK (priv->notebook), I_("nexaris-terminal-window"));
     {
         GtkGesture *gesture = gtk_gesture_click_new ();
         gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (gesture), 0);
@@ -2524,8 +2520,6 @@ terminal_window_init (TerminalWindow *window)
     priv->old_chrome_height = -1;
     priv->old_padding_width = -1;
     priv->old_padding_height = -1;
-
-    priv->old_geometry_widget = NULL;
 
     /* Create the action group ("win" namespace) and shortcut controller */
     priv->action_group = g_simple_action_group_new ();
@@ -2714,7 +2708,7 @@ terminal_window_init (TerminalWindow *window)
     gtk_window_group_add_window (window_group, GTK_WINDOW (window));
     g_object_unref (window_group);
 
-    terminal_util_set_unique_role (GTK_WINDOW (window), "mate-terminal-window");
+    terminal_util_set_unique_role (GTK_WINDOW (window), "nexaris-terminal-window");
 }
 
 static void
@@ -3181,7 +3175,7 @@ terminal_window_update_icon (TerminalWindow *window)
     if (icon != NULL && icon[0] != '\0')
         terminal_window_set_icon (window, icon);
     else
-        gtk_window_set_icon_name (GTK_WINDOW (window), MATE_TERMINAL_ICON_NAME);
+        gtk_window_set_icon_name (GTK_WINDOW (window), Nexaris_TERMINAL_ICON_NAME);
 }
 
 GtkWidget *
@@ -3474,8 +3468,7 @@ notebook_popup_key_cb (GtkEventControllerKey *controller,
         return FALSE;
 
     focus_widget = gtk_root_get_focus (gtk_widget_get_root (GTK_WIDGET (window)));
-    /* Only respond if the notebook is the actual focus */
-    if (focus_widget != priv->notebook)
+    if (focus_widget == NULL || focus_widget != priv->notebook)
         return FALSE;
 
     page_num = gtk_notebook_get_current_page (notebook);
@@ -3771,7 +3764,6 @@ void
 terminal_window_update_geometry (TerminalWindow *window)
 {
     TerminalWindowPrivate *priv = window->priv;
-    GtkWidget *widget;
     GtkBorder padding;
     GtkRequisition vbox_request;
     int grid_width, grid_height;
@@ -3780,8 +3772,6 @@ terminal_window_update_geometry (TerminalWindow *window)
 
     if (priv->active_screen == NULL)
         return;
-
-    widget = GTK_WIDGET (priv->active_screen);
 
     /* We set geometry hints from the active term; best thing
      * I can think of to do. Other option would be to try to
@@ -3812,13 +3802,6 @@ terminal_window_update_geometry (TerminalWindow *window)
     _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY, "chrome: %dx%d px\n",
                            chrome_width, chrome_height);
 
-    priv->old_geometry_widget = widget;
-    {
-        _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY,
-                               "[window %p] hints: increment unchanged, not setting\n",
-                               window);
-    }
-
     /* We need these for the size calculation in terminal_window_update_size(),
      * so we set them unconditionally. */
     priv->old_char_width = char_width;
@@ -3832,7 +3815,7 @@ terminal_window_update_geometry (TerminalWindow *window)
 static void
 file_new_window_callback (GSimpleAction *action,
 					   GVariant *parameter,
-                          TerminalWindow *window)
+                            TerminalWindow *window)
 {
     TerminalWindowPrivate *priv = window->priv;
     TerminalApp *app;
@@ -3931,7 +3914,7 @@ confirm_close_window_or_tab (TerminalWindow *window,
     GtkBuilder *builder;
     TerminalWindowPrivate *priv = window->priv;
     GtkWidget *dialog;
-    gboolean has_processes;
+    gboolean has_processes = FALSE;
     int n_tabs;
     char *confirm_msg;
 
@@ -4021,52 +4004,63 @@ file_close_window_callback (GSimpleAction *action,
 }
 
 #ifdef ENABLE_SAVE
-static void
-save_contents_dialog_on_response (GtkDialog *dialog, gint response_id, gpointer terminal)
+typedef struct
 {
-    GtkWindow *parent;
-    gchar *filename_uri = NULL;
-    GFile *file;
-    GOutputStream *stream;
-    GError *error = NULL;
+	VteTerminal *terminal;
+	GtkWindow   *parent;
+} SaveContentsData;
 
-    if (response_id != GTK_RESPONSE_ACCEPT)
-    {
-        gtk_window_destroy (GTK_WINDOW (dialog));
-        return;
-    }
+static void
+save_contents_dialog_open_cb (GObject      *source,
+                              GAsyncResult *result,
+                              gpointer      user_data)
+{
+	SaveContentsData *data = user_data;
+	GFile *file;
+	GOutputStream *stream;
+	GError *error = NULL;
 
-    parent = (GtkWindow*) gtk_widget_get_ancestor (GTK_WIDGET (terminal), GTK_TYPE_WINDOW);
-    filename_uri = gtk_file_chooser_get_uri (GTK_FILE_CHOOSER (dialog));
+	file = gtk_file_dialog_save_finish (GTK_FILE_DIALOG (source), result, &error);
+	if (error != NULL)
+	{
+		if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+			terminal_util_show_error_dialog (data->parent, NULL, error,
+			                                 "%s", _("Could not save contents"));
+		g_error_free (error);
+		goto out;
+	}
 
-    gtk_window_destroy (GTK_WINDOW (dialog));
+	if (file != NULL)
+	{
+		stream = G_OUTPUT_STREAM (g_file_replace (file, NULL, FALSE,
+		                                        G_FILE_CREATE_NONE, NULL, &error));
 
-    if (filename_uri == NULL)
-        return;
+		if (stream)
+		{
+			/* FIXME
+			 * Should be replaced with the async version when vte implements that.
+			 */
+			vte_terminal_write_contents_sync (data->terminal, stream,
+			                                  VTE_WRITE_DEFAULT,
+			                                  NULL, &error);
+			g_object_unref (stream);
+		}
 
-    file = g_file_new_for_uri (filename_uri);
-    stream = G_OUTPUT_STREAM (g_file_replace (file, NULL, FALSE, G_FILE_CREATE_NONE, NULL, &error));
+		if (error != NULL)
+		{
+			terminal_util_show_error_dialog (data->parent, NULL, error,
+			                                 "%s", _("Could not save contents"));
+			g_error_free (error);
+		}
 
-    if (stream)
-    {
-        /* FIXME
-         * Should be replaced with the async version when vte implements that.
-         */
-        vte_terminal_write_contents_sync (terminal, stream,
-                                          VTE_WRITE_DEFAULT,
-                                          NULL, &error);
-        g_object_unref (stream);
-    }
+		g_object_unref (file);
+	}
 
-    if (error)
-    {
-        terminal_util_show_error_dialog (parent, NULL, error,
-                                         "%s", _("Could not save contents"));
-        g_error_free (error);
-    }
-
-    g_object_unref(file);
-    g_free(filename_uri);
+out:
+	g_object_unref (data->terminal);
+	g_object_unref (data->parent);
+	g_object_unref (source);
+	g_free (data);
 }
 #endif /* ENABLE_SAVE */
 
@@ -4076,9 +4070,11 @@ file_save_contents_callback (GSimpleAction *action,
                              TerminalWindow *window)
 {
 #ifdef ENABLE_SAVE
-    GtkWidget *dialog = NULL;
     TerminalWindowPrivate *priv = window->priv;
     VteTerminal *terminal;
+    GtkFileDialog *dialog;
+    GFile *desktop;
+    SaveContentsData *data;
 
     if (!priv->active_screen)
         return;
@@ -4086,25 +4082,24 @@ file_save_contents_callback (GSimpleAction *action,
     terminal = VTE_TERMINAL (priv->active_screen);
     g_return_if_fail (VTE_IS_TERMINAL (terminal));
 
-    dialog = gtk_file_chooser_dialog_new (_("Save as..."),
-                                          GTK_WINDOW(window),
-                                          GTK_FILE_CHOOSER_ACTION_SAVE,
-                                          "gtk-cancel", GTK_RESPONSE_CANCEL,
-                                          "gtk-save", GTK_RESPONSE_ACCEPT,
-                                          NULL);
+    dialog = gtk_file_dialog_new ();
+    gtk_file_dialog_set_title (dialog, _("Save as..."));
+    gtk_file_dialog_set_accept_label (dialog, _("_Save"));
+    gtk_file_dialog_set_modal (dialog, TRUE);
 
-    gtk_file_chooser_set_do_overwrite_confirmation (GTK_FILE_CHOOSER (dialog), TRUE);
-    /* XXX where should we save to? */
-    gtk_file_chooser_set_current_folder (GTK_FILE_CHOOSER (dialog), g_get_user_special_dir (G_USER_DIRECTORY_DESKTOP));
+    desktop = g_file_new_for_path (g_get_user_special_dir (G_USER_DIRECTORY_DESKTOP));
+    if (desktop != NULL)
+    {
+        gtk_file_dialog_set_initial_folder (dialog, desktop);
+        g_object_unref (desktop);
+    }
 
-    gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW(window));
-    gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
-    gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
+    data = g_new0 (SaveContentsData, 1);
+    data->terminal = g_object_ref (terminal);
+    data->parent = GTK_WINDOW (g_object_ref (window));
 
-    g_signal_connect (dialog, "response", G_CALLBACK (save_contents_dialog_on_response), terminal);
-    g_signal_connect (dialog, "close-request", G_CALLBACK (terminal_util_dialog_response_on_delete), NULL);
-
-    gtk_window_present (GTK_WINDOW (dialog));
+    gtk_file_dialog_save (dialog, GTK_WINDOW (window), NULL,
+                          save_contents_dialog_open_cb, data);
 #endif /* ENABLE_SAVE */
 }
 
@@ -4209,8 +4204,10 @@ edit_paste_callback (GSimpleAction *action,
     if (data->uris_as_paths)
     {
         GdkContentFormats *formats = gdk_clipboard_get_formats (clipboard);
-        if (formats != NULL &&
-            gdk_content_formats_contain_mime_type (formats, "text/uri-list"))
+        gboolean has_uris = formats != NULL &&
+            gdk_content_formats_contain_mime_type (formats, "text/uri-list");
+
+        if (has_uris)
         {
             gdk_clipboard_read_value_async (clipboard, G_TYPE_STRV,
                                             G_PRIORITY_DEFAULT, NULL,
@@ -4846,19 +4843,19 @@ help_about_callback (GSimpleAction *action,
 
     licence_text = terminal_util_get_licence_text ();
 
-    comments = g_strdup_printf (_("MATE Terminal is a terminal emulator for the MATE Desktop Environment.\nPowered by Virtual TErminal %d.%d.%d"),
+    comments = g_strdup_printf (_("Nexaris Terminal is a terminal emulator for the Nexaris Desktop Environment.\nPowered by Virtual TErminal %d.%d.%d"),
                                 vte_get_major_version (), vte_get_minor_version (), vte_get_micro_version ());
 
     gtk_show_about_dialog (GTK_WINDOW (window),
-                           "program-name", _("MATE Terminal"),
+                           "program-name", _("Nexaris Terminal"),
                            "version", VERSION,
-                           "title", _("About MATE Terminal"),
+                           "title", _("About Nexaris Terminal"),
                            "copyright", _("Copyright \xc2\xa9 2002–2004 Havoc Pennington\n"
                                           "Copyright \xc2\xa9 2003–2004, 2007 Mariano Suárez-Alvarez\n"
                                           "Copyright \xc2\xa9 2006 Guilherme de S. Pastore\n"
                                           "Copyright \xc2\xa9 2007–2010 Christian Persch\n"
                                           "Copyright \xc2\xa9 2011 Perberos\n"
-                                          "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                                          "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
                            "comments", comments,
                            "authors", array_strv,
                            "artists", artists,
@@ -4866,7 +4863,7 @@ help_about_callback (GSimpleAction *action,
                            "license", licence_text,
                            "wrap-license", TRUE,
                            "translator-credits", _("translator-credits"),
-                           "logo-icon-name", MATE_TERMINAL_ICON_NAME,
+                           "logo-icon-name", Nexaris_TERMINAL_ICON_NAME,
                            "website", PACKAGE_URL,
                            NULL);
 
@@ -4893,7 +4890,7 @@ terminal_window_save_state (TerminalWindow *window,
                             priv->menubar_visible);
 
     g_key_file_set_string (key_file, group, TERMINAL_CONFIG_WINDOW_PROP_ROLE,
-                           "mate-terminal");
+                           "nexaris-terminal");
 
     if (priv->icon)
         g_key_file_set_string (key_file, group, TERMINAL_CONFIG_WINDOW_PROP_ICON,

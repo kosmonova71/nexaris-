@@ -3,7 +3,7 @@
 ##########################################################
 requires:
   archlinux:
-    # Useful URL: https://git.archlinux.org/svntogit/community.git/tree/mate-panel
+    # Useful URL: https://git.archlinux.org/svntogit/community.git/tree/nexaris -panel
     - autoconf-archive
     - clang
     - gcc
@@ -12,22 +12,22 @@ requires:
     - gtk-layer-shell
     - itstool
     - libcanberra
-    - libmateweather
+    - libnexaris weather
     - libsm
     - make
-    - mate-common
-    - mate-desktop
-    - mate-menus
+    - nexaris -common
+    - nexaris -desktop
+    - nexaris -menus
     - meson
     - which
     - yelp-tools
-    # mate-desktop dependencies
+    # nexaris -desktop dependencies
     - iso-codes
     - gobject-introspection
 
   debian:
-    # Useful URL: https://github.com/mate-desktop/debian-packages
-    # Useful URL: https://salsa.debian.org/debian-mate-team/mate-panel
+    # Useful URL: https://github.com/nexaris -desktop/debian-packages
+    # Useful URL: https://salsa.debian.org/debian-nexaris -team/nexaris -panel
     - autoconf-archive
     - autopoint
     - clang
@@ -45,9 +45,9 @@ requires:
     - libgtk-4-dev
     - libgtk-layer-shell-dev
     - libice-dev
-    - libmate-desktop-dev
-    - libmate-menu-dev
-    - libmateweather-dev
+    - libnexaris -desktop-dev
+    - libnexaris -menu-dev
+    - libnexaris weather-dev
     - libpango1.0-dev
     - libsm-dev
     - libsoup-3.0-dev
@@ -55,16 +55,16 @@ requires:
     - libxrandr-dev
     - lsb-release
     - make
-    - mate-common
+    - nexaris -common
     - meson
     - yelp-tools
-    # mate-desktop dependencies
+    # nexaris -desktop dependencies
     - iso-codes
     - gobject-introspection
     - libgirepository1.0-dev
 
   fedora:
-    # Useful URL: https://src.fedoraproject.org/cgit/rpms/mate-panel.git
+    # Useful URL: https://src.fedoraproject.org/cgit/rpms/nexaris -panel.git
     - autoconf-archive
     - clang-analyzer
     - clang
@@ -76,15 +76,15 @@ requires:
     - gtk4-devel
     - gtk-layer-shell-devel
     - libSM-devel
-    - libmateweather-devel
+    - libnexaris weather-devel
     - make
-    - mate-common
-    - mate-desktop-devel
-    - mate-menus-devel
+    - nexaris -common
+    - nexaris -desktop-devel
+    - nexaris -menus-devel
     - meson
     - redhat-rpm-config
     - yelp-tools
-    # mate-desktop dependencies
+    # nexaris -desktop dependencies
     - iso-codes-devel
     - gobject-introspection-devel
 
@@ -105,9 +105,9 @@ requires:
     - libgtk-4-dev
     - libgtk-layer-shell-dev
     - libice-dev
-    - libmate-desktop-dev
-    - libmate-menu-dev
-    - libmateweather-dev
+    - libnexaris -desktop-dev
+    - libnexaris -menu-dev
+    - libnexaris weather-dev
     - libpango1.0-dev
     - libsm-dev
     - libsoup-3.0-dev
@@ -115,10 +115,10 @@ requires:
     - libxrandr-dev
     - lsb-release
     - make
-    - mate-common
+    - nexaris -common
     - meson
     - yelp-tools
-    # mate-desktop dependencies
+    # nexaris -desktop dependencies
     - iso-codes
     - gobject-introspection
     - libgirepository1.0-dev
@@ -140,17 +140,17 @@ variables:
     -enable-checker alpha.unix.cstring.OutOfBounds
     -enable-checker alpha.core.FixedAddr
     -enable-checker security.insecureAPI.strcpy"'
-  - MATE_DESKTOP_VERSION=1.28.2
+  - nexaris _DESKTOP_VERSION=1.28.2
 
 before_scripts:
 
 build_scripts:
   - cd ${START_DIR}
-  - if [ ! -f mate-desktop-${MATE_DESKTOP_VERSION}.tar.xz ];then
-  -     curl -Ls -o mate-desktop-${MATE_DESKTOP_VERSION}.tar.xz https://github.com/mate-desktop/mate-desktop/releases/download/v${MATE_DESKTOP_VERSION}/mate-desktop-${MATE_DESKTOP_VERSION}.tar.xz
+  - if [ ! -f nexaris -desktop-${nexaris _DESKTOP_VERSION}.tar.xz ];then
+  -     curl -Ls -o nexaris -desktop-${nexaris _DESKTOP_VERSION}.tar.xz https://github.com/nexaris -desktop/nexaris -desktop/releases/download/v${nexaris _DESKTOP_VERSION}/nexaris -desktop-${nexaris _DESKTOP_VERSION}.tar.xz
   - fi
-  - tar xf mate-desktop-${MATE_DESKTOP_VERSION}.tar.xz
-  - cd mate-desktop-${MATE_DESKTOP_VERSION}
+  - tar xf nexaris -desktop-${nexaris _DESKTOP_VERSION}.tar.xz
+  - cd nexaris -desktop-${nexaris _DESKTOP_VERSION}
   - if [ ${DISTRO_NAME} == "debian" -o ${DISTRO_NAME} == "ubuntu" ];then
   -     ./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --libexecdir=/usr/lib/x86_64-linux-gnu
   - else
@@ -197,10 +197,10 @@ releases:
   prerelease: false
   checksum: true
   file_glob: true
-  files: mate-panel-*.tar.xz
+  files: nexaris -panel-*.tar.xz
   github_release:
     tags: true
     overwrite: true
     base_version: 1.20.0
     notify_servers:
-      - https://release.mate-desktop.org/release
+      - https://release.nexaris -desktop.org/release

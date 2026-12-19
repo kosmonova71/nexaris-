@@ -1,2 +1,2 @@
-subdir('mate-clock')
-subdir('mate-fish')
+subdir('nexaris-clock')
+subdir('nexaris-fish')

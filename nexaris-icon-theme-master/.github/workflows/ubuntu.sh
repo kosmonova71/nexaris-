@@ -15,7 +15,7 @@ requires=(
 	ccache # Use ccache to speed up build
 )
 
-# https://git.launchpad.net/ubuntu/+source/mate-icon-theme/tree/debian/control
+# https://git.launchpad.net/ubuntu/+source/nexaris-icon-theme/tree/debian/control
 requires+=(
 	autopoint
 	git
@@ -24,7 +24,7 @@ requires+=(
 	inkscape
 	librsvg2-bin
 	make
-	mate-common
+	nexaris-common
 )
 
 infobegin "Update system"

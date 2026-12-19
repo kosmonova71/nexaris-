@@ -17,7 +17,7 @@ echo ""
 echo "Checking for GTK3 references that should be GTK4-only..."
 if command -v grep &>/dev/null; then
     # Search in the nexaris source tree for GTK3 API usage
-    GREP_RESULTS=$(rg -n 'gtk3' /home/shadowyfigure/MATE --glob '!*.png' --glob '!*.jpg' --glob '!*.svg' 2>/dev/null | head -20)
+    GREP_RESULTS=$(rg -n 'gtk3' /home/shadowyfigure/nexaris  --glob '!*.png' --glob '!*.jpg' --glob '!*.svg' 2>/dev/null | head -20)
     if [ -n "$GREP_RESULTS" ]; then
         echo "GTK3 references found (may need GTK4 port):"
         echo "$GREP_RESULTS"
@@ -41,7 +41,7 @@ DEPRECATED_APIS=(("gtk_socket_new" "Use GtkSocket deprecated")
 for api in "${DEPRECATED_APIS[@]}"; do
     name="${api[0]}"
     description="${api[1]}"
-    count=$(rg -c "$name" /home/shadowyfigure/MATE 2>/dev/null || echo 0)
+    count=$(rg -c "$name" /home/shadowyfigure/nexaris  2>/dev/null || echo 0)
     if [ "$count" -gt 0 ]; then
         echo "  $name: found $count occurrences - $description"
     fi

@@ -1,0 +1,19 @@
+[Applet Factory]
+Id=FishAppletFactory
+InProcess=@IN_PROCESS@
+Location=@LOCATION@
+Name=Wanda Factory
+Description=From Whence That Stupid Fish Came
+
+[FishApplet]
+Name=Fish
+Description=Display a swimming fish or another animated creature
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=nexaris-panel-fish
+NexarisComponentId=OAFIID:Nexaris_FishApplet;
+Platforms=X11;Wayland;
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-panel
+X-Nexaris-Bugzilla-Component=fish
+X-Nexaris-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-OtherBinaries=fish-applet-2

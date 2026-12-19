@@ -2,7 +2,7 @@
  *
  * Copyright © 2001 Ximian, Inc.
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -50,7 +50,7 @@
 #include <libnotify/notify.h>
 #endif /* HAVE_LIBNOTIFY */
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-a11y-keyboard-manager.h"
 #ifdef HAVE_LIBATSPI
 # include "msd-a11y-keyboard-atspi.h"
@@ -58,7 +58,7 @@
 #include "msd-a11y-preferences-dialog.h"
 #include "msd-status-icon.h"
 
-#define CONFIG_SCHEMA "org.mate.accessibility-keyboard"
+#define CONFIG_SCHEMA "org.nexaris.accessibility-keyboard"
 #ifdef HAVE_LIBATSPI
 # define KEY_CAPSLOCK_BEEP_ENABLED "capslock-beep-enable"
 #endif
@@ -95,8 +95,8 @@ struct MsdA11yKeyboardManagerPrivate
 #endif /* HAVE_LIBNOTIFY */
 };
 
-/* Keep in sync with the org.mate.accessibility-keyboard.TogglekeysBackend
- * enum from the org.mate.accessibility-keyboard schema. */
+/* Keep in sync with the org.nexaris.accessibility-keyboard.TogglekeysBackend
+ * enum from the org.nexaris.accessibility-keyboard schema. */
 typedef enum
 {
         TOGGLEKEYS_BACKEND_XKB,
@@ -199,11 +199,11 @@ set_int (GSettings      *settings,
 {
         int pre_val = g_settings_get_int (settings, key);
         g_settings_set_int (settings, key, val);
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
         if (val != pre_val) {
                 g_warning ("%s changed", key);
         }
-#endif /* MATE_ENABLE_DEBUG */
+#endif /* Nexaris_ENABLE_DEBUG */
         return val != pre_val;
 }
 
@@ -216,12 +216,12 @@ set_bool (GSettings      *settings,
         gboolean pre_val = g_settings_get_boolean (settings, key);
 
         g_settings_set_boolean (settings, key, bval ? TRUE : FALSE);
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
         if (bval != pre_val) {
                 g_debug ("%s changed", key);
                 return TRUE;
         }
-#endif /* MATE_ENABLE_DEBUG */
+#endif /* Nexaris_ENABLE_DEBUG */
         return (bval != pre_val);
 }
 
@@ -254,7 +254,7 @@ set_server_from_settings (MsdA11yKeyboardManager *manager)
         gboolean         enable_accessX;
         GdkDisplay      *display;
 
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         desc = get_xkb_desc_rec (manager);
         if (!desc) {
@@ -384,7 +384,7 @@ set_server_from_settings (MsdA11yKeyboardManager *manager)
 
         XSync (GDK_DISPLAY_XDISPLAY(display), FALSE);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 }
 
 static gboolean
@@ -419,7 +419,7 @@ ax_response_callback (MsdA11yKeyboardManager *manager,
 
         case GTK_RESPONSE_HELP: {
                 GtkUriLauncher *launcher;
-                launcher = gtk_uri_launcher_new ("help:mate-user-guide/goscustaccess-6");
+                launcher = gtk_uri_launcher_new ("help:nexaris-user-guide/goscustaccess-6");
                 if (gtk_uri_launcher_can_launch (launcher,
                                                  parent ? GTK_WINDOW (parent) : NULL)) {
                         gtk_uri_launcher_launch (launcher,
@@ -627,7 +627,7 @@ ax_slowkeys_warning_post_dialog (MsdA11yKeyboardManager *manager,
                     "for the Slow Keys feature, which affects the way your keyboard works.");
 
         if (manager->priv->slowkeys_alert != NULL) {
-                gtk_widget_show (manager->priv->slowkeys_alert);
+                gtk_widget_set_visible (manager->priv->slowkeys_alert, TRUE);
                 return;
         }
 
@@ -661,7 +661,7 @@ ax_slowkeys_warning_post_dialog (MsdA11yKeyboardManager *manager,
                           "response",
                           G_CALLBACK (ax_slowkeys_response),
                           manager);
-        gtk_widget_show (manager->priv->slowkeys_alert);
+        gtk_widget_set_visible (manager->priv->slowkeys_alert, TRUE);
 
         g_object_add_weak_pointer (G_OBJECT (manager->priv->slowkeys_alert),
                                    (gpointer*) &manager->priv->slowkeys_alert);
@@ -766,7 +766,7 @@ ax_stickykeys_warning_post_dialog (MsdA11yKeyboardManager *manager,
                   "This turns off the Sticky Keys feature, which affects the way your keyboard works.");
 
         if (manager->priv->stickykeys_alert != NULL) {
-                gtk_widget_show (manager->priv->stickykeys_alert);
+                gtk_widget_set_visible (manager->priv->stickykeys_alert, TRUE);
                 return;
         }
 
@@ -800,7 +800,7 @@ ax_stickykeys_warning_post_dialog (MsdA11yKeyboardManager *manager,
                           "response",
                           G_CALLBACK (ax_stickykeys_response),
                           manager);
-        gtk_widget_show (manager->priv->stickykeys_alert);
+        gtk_widget_set_visible (manager->priv->stickykeys_alert, TRUE);
 
         g_object_add_weak_pointer (G_OBJECT (manager->priv->stickykeys_alert),
                                    (gpointer*) &manager->priv->stickykeys_alert);
@@ -1092,7 +1092,7 @@ x11_events_thread (gpointer user_data)
 
         event_mask = XkbControlsNotifyMask;
         event_mask |= XkbIndicatorStateNotifyMask;
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
         event_mask |= XkbAccessXNotifyMask;
 #endif
         if (xkb_ok)
@@ -1186,7 +1186,7 @@ start_a11y_keyboard_idle_cb (MsdA11yKeyboardManager *manager)
 {
 
         g_debug ("Starting a11y_keyboard manager");
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         manager->priv->settings = g_settings_new (CONFIG_SCHEMA);
 
@@ -1217,7 +1217,7 @@ start_a11y_keyboard_idle_cb (MsdA11yKeyboardManager *manager)
         maybe_show_status_icon (manager);
 
  out:
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return FALSE;
 }
@@ -1226,19 +1226,19 @@ gboolean
 msd_a11y_keyboard_manager_start (MsdA11yKeyboardManager *manager,
                                  GError                **error)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
 #ifdef GDK_WINDOWING_X11
         if (!GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
                 g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
                              "X11 display is required for the a11y_keyboard plugin");
-                mate_settings_profile_end (NULL);
+                nexaris_settings_profile_end (NULL);
                 return FALSE;
         }
 #else
         g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
                      "The a11y_keyboard plugin was built without X11 support");
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
         return FALSE;
 #endif /* GDK_WINDOWING_X11 */
 
@@ -1248,7 +1248,7 @@ msd_a11y_keyboard_manager_start (MsdA11yKeyboardManager *manager,
                          (GSourceFunc) start_a11y_keyboard_idle_cb, manager,
                          NULL);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }
@@ -1367,7 +1367,7 @@ on_status_icon_activate (MsdStatusIcon          *status_icon G_GNUC_UNUSED,
 static void
 msd_a11y_keyboard_manager_ensure_status_icon (MsdA11yKeyboardManager *manager)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         if (!manager->priv->status_icon) {
 
@@ -1378,7 +1378,7 @@ msd_a11y_keyboard_manager_ensure_status_icon (MsdA11yKeyboardManager *manager)
                                   manager);
         }
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 }
 
 static void

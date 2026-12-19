@@ -5,7 +5,7 @@ dnl ===========================================================================
 m4_define(gdkpixbuf_minver,            2.36.5)
 m4_define(glib_minver,                 2.58.1)
 m4_define(gio_minver,                  2.50.0)
-m4_define(mate_desktop_minver,         1.17.3)
+m4_define(nexaris_desktop_minver,         1.17.3)
 m4_define(pango_minver,                1.1.2)
 m4_define(gtk_minver,                  4.10.0)
 m4_define(xml_minver,                  2.4.7)
@@ -23,9 +23,9 @@ m4_define(caja_extension_revision, 0)
 
 AC_INIT([caja],
         [1.29.1],
-        [https://github.com/mate-desktop/caja/issues],
+        [https://github.com/nexaris-desktop/caja/issues],
         [caja],
-        [https://mate-desktop.org])
+        [https://nexaris-desktop.org])
 
 dnl ---------------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ AC_CONFIG_SRCDIR(src)
 AC_CONFIG_HEADERS(config.h)
 AC_CONFIG_MACRO_DIR([m4])
 
-MATE_COMPILE_WARNINGS
+nexaris_COMPILE_WARNINGS
 
 AM_INIT_AUTOMAKE([1.9 tar-ustar dist-xz no-dist-gzip check-news])
 m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
@@ -43,7 +43,7 @@ AC_SUBST([ACLOCAL_AMFLAGS], ["\${ACLOCAL_FLAGS}"])
 AC_SUBST(GDKPIXBUF_REQUIRED, [gdkpixbuf_minver])
 AC_SUBST(GLIB_REQUIRED, [glib_minver])
 AC_SUBST(GIO_REQUIRED, [gio_minver])
-AC_SUBST(MATE_DESKTOP_REQUIRED, [mate_desktop_minver])
+AC_SUBST(Nexaris_DESKTOP_REQUIRED, [nexaris_desktop_minver])
 AC_SUBST(PANGO_REQUIRED, [pango_minver])
 AC_SUBST(GTK_REQUIRED, [gtk_minver])
 AC_SUBST(XML_REQUIRED, [xml_minver])
@@ -72,7 +72,7 @@ AC_CHECK_LIB(m, floor)
 PKG_CHECK_MODULES(ALL, [
     gdk-pixbuf-2.0 >= gdkpixbuf_minver
     glib-2.0 >= glib_minver
-    mate-desktop-2.0 >= mate_desktop_minver
+    nexaris-desktop-2.0 >= nexaris_desktop_minver
     gthread-2.0
     gio-unix-2.0
     gio-2.0 >= gio_minver
@@ -270,7 +270,7 @@ AC_SUBST(LIBCAJA_EXTENSION_LIBS)
 
 dnl core caja
 PKG_CHECK_MODULES(GMODULE, gmodule-2.0, [GMODULE_ADD="gmodule-2.0"],[GMODULE_ADD=""])
-CORE_MODULES="glib-2.0 $GMODULE_ADD mate-desktop-2.0 gthread-2.0 gio-2.0 gio-unix-2.0 libxml-2.0 gtk4"
+CORE_MODULES="glib-2.0 $GMODULE_ADD nexaris-desktop-2.0 gthread-2.0 gio-2.0 gio-unix-2.0 libxml-2.0 gtk4"
 CORE_CFLAGS="`$PKG_CONFIG --cflags $CORE_MODULES`"
 AC_SUBST(CORE_CFLAGS)
 CORE_LIBS="`$PKG_CONFIG --libs $CORE_MODULES`"
@@ -309,8 +309,8 @@ AM_CONDITIONAL([ICON_UPDATE], [test -n "$UPDATE_ICON_CACHE"])
 
 AC_CONFIG_FILES([
 Makefile
-mate-submodules/Makefile
-mate-submodules/libegg/Makefile
+nexaris-submodules/Makefile
+nexaris-submodules/libegg/Makefile
 data/Makefile
 data/caja.appdata.xml.in
 data/icons/Makefile

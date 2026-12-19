@@ -1,4 +1,4 @@
-# Examples: https://github.com/mate-desktop/python-caja/tree/master/examples
+# Examples: https://github.com/nexaris--desktop/python-caja/tree/master/examples
 
 import os
 import subprocess

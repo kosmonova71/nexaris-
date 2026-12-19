@@ -1,0 +1,19 @@
+[Applet Factory]
+Id=NexarisWeatherAppletFactory
+InProcess=@APPLET_IN_PROCESS@
+Location=@APPLET_LOCATION@
+Name=Mateweather Applet Factory
+Description=Factory for creating the weather applet.
+
+[NexarisWeatherApplet]
+Name=Weather Report
+Description=Monitor the current weather conditions, and forecasts
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=weather-storm
+NexarisComponentId=OAFIID:Nexaris_NexarisWeatherApplet
+Platforms=X11;Wayland;
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-applets
+X-Nexaris-Bugzilla-Component=nexarisweather
+X-Nexaris-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-OtherBinaries=nexarisweather-applet-2

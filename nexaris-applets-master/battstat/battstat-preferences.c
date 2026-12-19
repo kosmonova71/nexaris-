@@ -1,5 +1,5 @@
 /* -*- Mode: C; tab-width: 2; indent-tabs-mode: t; c-basic-offset: 2 -*- */
-/* battstat        A MATE battery meter for laptops.
+/* battstat        A Nexaris battery meter for laptops.
  * Copyright (C) 2000 by Jörgen Pehrson <jp@spektr.eu.org>
  *
  *  This program is free software; you can redistribute it and/or modify
@@ -164,7 +164,7 @@ response_cb (GtkDialog *dialog,
   if (id == GTK_RESPONSE_HELP)
     battstat_show_help (self->battstat, "battstat-appearance");
   else
-    gtk_widget_hide (GTK_WIDGET (dialog));
+    gtk_widget_set_visible (GTK_WIDGET (dialog), FALSE);
 }
 
 static void
@@ -263,7 +263,7 @@ battstat_preferences_init (BattstatPreferences *dialog)
 {
   gtk_widget_init_template (GTK_WIDGET (dialog));
 
-  mateapplets_compat_connect_delete_event (dialog,
+  nexarisapplets_compat_connect_delete_event (dialog,
                     G_CALLBACK (gtk_widget_hide_on_delete), NULL);
 
   g_object_bind_property (dialog->check_text, "active",

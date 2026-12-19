@@ -1,7 +1,7 @@
 SUBDIRS =			\
 	po				\
-	mate-panel		\
-	libmate-panel-applet		\
+	nexaris-panel		\
+	libnexaris-panel-applet		\
 	applets			\
 	doc			\
 	help			\
@@ -34,16 +34,16 @@ EXTRA_DIST = \
 	data/meson.build \
 	doc/meson.build \
 	doc/reference/meson.build \
-	doc/reference/mate-panel-applet/meson.build \
+	doc/reference/nexaris-panel-applet/meson.build \
 	help/meson.build \
-	help/mate-clock/meson.build \
-	help/mate-fish/meson.build \
+	help/nexaris-clock/meson.build \
+	help/nexaris-fish/meson.build \
 	icons/meson.build \
-	libmate-panel-applet/meson.build \
+	libnexaris-panel-applet/meson.build \
 	man/meson.build \
-	mate-panel/meson.build \
-	mate-panel/libmate-panel-applet-private/meson.build \
-	mate-panel/libpanel-util/meson.build \
+	nexaris-panel/meson.build \
+	nexaris-panel/libnexaris-panel-applet-private/meson.build \
+	nexaris-panel/libpanel-util/meson.build \
 	po/meson.build
 
 CLEANFILES = \

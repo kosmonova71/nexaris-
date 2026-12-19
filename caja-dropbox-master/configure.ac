@@ -1,6 +1,6 @@
 # Initialization
 
-AC_INIT([caja-dropbox], [1.28.0], [https://mate-desktop.org])
+AC_INIT([caja-dropbox], [1.28.0], [https://nexaris--desktop.org])
 
 AM_INIT_AUTOMAKE([1.9 tar-ustar dist-xz foreign no-dist-gzip])
 m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
@@ -11,7 +11,7 @@ AC_PREFIX_DEFAULT(/usr)
 AC_CONFIG_HEADERS(config.h)
 AC_CONFIG_MACRO_DIRS([m4])
 
-MATE_COMPILE_WARNINGS
+nexaris_COMPILE_WARNINGS
 
 # gettext
 GETTEXT_PACKAGE=AC_PACKAGE_NAME

@@ -2,7 +2,7 @@
 
 /*
  *  Copyright (C) 2004-2008 Red Hat, Inc.
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  *  Caja is free software; you can redistribute it and/or
  *  modify it under the terms of the GNU General Public License as
@@ -34,7 +34,7 @@
 #include "user_share-common.h"
 #include "user_share-private.h"
 
-#define GSETTINGS_SCHEMA "org.mate.FileSharing"
+#define GSETTINGS_SCHEMA "org.nexaris.FileSharing"
 
 static DBusGConnection *connection = NULL;
 static DBusGProxy *manager_proxy = NULL;

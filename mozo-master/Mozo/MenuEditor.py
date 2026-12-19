@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #   Mozo Menu Editor - Simple fd.o Compliant Menu Editor
 #   Copyright (C) 2006  Travis Watkins, Heinrich Wendel
-#   Copyright (C) 2012-2021 MATE Developers
+#   Copyright (C) 2012-2021 nexaris- Developers
 #
 #   This library is free software; you can redistribute it and/or
 #   modify it under the terms of the GNU Library General Public
@@ -23,8 +23,8 @@ import xml.dom.minidom
 import xml.parsers.expat
 import locale
 import gi
-gi.require_version('MateMenu', '2.0')
-from gi.repository import MateMenu, GLib, Gio
+gi.require_version('NexarisMenu', '2.0')
+from gi.repository import NexarisMenu, GLib, Gio
 from Mozo import util
 
 class Menu:
@@ -42,17 +42,17 @@ class MenuEditor(object):
         self.__undo = []
         self.__redo = []
         self.applications = Menu()
-        self.applications.tree = MateMenu.Tree.new('mate-applications.menu', MateMenu.TreeFlags.SHOW_EMPTY|MateMenu.TreeFlags.INCLUDE_EXCLUDED|MateMenu.TreeFlags.INCLUDE_NODISPLAY|MateMenu.TreeFlags.SHOW_ALL_SEPARATORS|MateMenu.TreeFlags.SORT_DISPLAY_NAME)
-        self.applications.visible_tree = MateMenu.Tree.new('mate-applications.menu', MateMenu.TreeFlags.SORT_DISPLAY_NAME)
-        self.applications.tree.sort_key = MateMenu.TreeFlags.SORT_DISPLAY_NAME
-        self.applications.visible_tree.sort_key = MateMenu.TreeFlags.SORT_DISPLAY_NAME
+        self.applications.tree = NexarisMenu.Tree.new('nexaris-applications.menu', NexarisMenu.TreeFlags.SHOW_EMPTY|NexarisMenu.TreeFlags.INCLUDE_EXCLUDED|NexarisMenu.TreeFlags.INCLUDE_NODISPLAY|NexarisMenu.TreeFlags.SHOW_ALL_SEPARATORS|NexarisMenu.TreeFlags.SORT_DISPLAY_NAME)
+        self.applications.visible_tree = NexarisMenu.Tree.new('nexaris-applications.menu', NexarisMenu.TreeFlags.SORT_DISPLAY_NAME)
+        self.applications.tree.sort_key = NexarisMenu.TreeFlags.SORT_DISPLAY_NAME
+        self.applications.visible_tree.sort_key = NexarisMenu.TreeFlags.SORT_DISPLAY_NAME
         self.applications.tree.connect('changed', self.menuChanged)
 
         self.settings = Menu()
-        self.settings.tree = MateMenu.Tree.new('mate-settings.menu', MateMenu.TreeFlags.SHOW_EMPTY|MateMenu.TreeFlags.INCLUDE_EXCLUDED|MateMenu.TreeFlags.INCLUDE_NODISPLAY|MateMenu.TreeFlags.SHOW_ALL_SEPARATORS|MateMenu.TreeFlags.SORT_DISPLAY_NAME)
-        self.settings.visible_tree = MateMenu.Tree.new('mate-settings.menu', MateMenu.TreeFlags.SORT_DISPLAY_NAME)
-        self.settings.tree.sort_key = MateMenu.TreeFlags.SORT_DISPLAY_NAME
-        self.settings.visible_tree.sort_key = MateMenu.TreeFlags.SORT_DISPLAY_NAME
+        self.settings.tree = NexarisMenu.Tree.new('nexaris-settings.menu', NexarisMenu.TreeFlags.SHOW_EMPTY|NexarisMenu.TreeFlags.INCLUDE_EXCLUDED|NexarisMenu.TreeFlags.INCLUDE_NODISPLAY|NexarisMenu.TreeFlags.SHOW_ALL_SEPARATORS|NexarisMenu.TreeFlags.SORT_DISPLAY_NAME)
+        self.settings.visible_tree = NexarisMenu.Tree.new('nexaris-settings.menu', NexarisMenu.TreeFlags.SORT_DISPLAY_NAME)
+        self.settings.tree.sort_key = NexarisMenu.TreeFlags.SORT_DISPLAY_NAME
+        self.settings.visible_tree.sort_key = NexarisMenu.TreeFlags.SORT_DISPLAY_NAME
         self.settings.tree.connect('changed', self.menuChanged)
         self.load()
         self.__loadMenus()
@@ -132,11 +132,11 @@ class MenuEditor(object):
     def revertTree(self, menu):
         item_iter = menu.iter()
         item_type = item_iter.next()
-        while item_type != MateMenu.TreeItemType.INVALID:
-            if item_type == MateMenu.TreeItemType.DIRECTORY:
+        while item_type != NexarisMenu.TreeItemType.INVALID:
+            if item_type == NexarisMenu.TreeItemType.DIRECTORY:
                 item = item_iter.get_directory()
                 self.revertTree(item)
-            elif item_type == MateMenu.TreeItemType.ENTRY:
+            elif item_type == NexarisMenu.TreeItemType.ENTRY:
                 item = item_iter.get_entry()
                 self.revertItem(item)
             item_type = item_iter.next()
@@ -260,8 +260,8 @@ class MenuEditor(object):
         else:
             item_iter = parent.iter()
             item_type = item_iter.next()
-            while item_type != MateMenu.TreeItemType.INVALID:
-                if item_type == MateMenu.TreeItemType.DIRECTORY:
+            while item_type != NexarisMenu.TreeItemType.INVALID:
+                if item_type == NexarisMenu.TreeItemType.DIRECTORY:
                     item = item_iter.get_directory()
                     if item.get_menu_id() != 'Collection':
                         yield (item, self.__isVisible(item))
@@ -273,17 +273,17 @@ class MenuEditor(object):
         item_iter = item.iter()
         item_type = item_iter.next()
 
-        while item_type != MateMenu.TreeItemType.INVALID:
+        while item_type != NexarisMenu.TreeItemType.INVALID:
             item = None
-            if item_type == MateMenu.TreeItemType.DIRECTORY:
+            if item_type == NexarisMenu.TreeItemType.DIRECTORY:
                 item = item_iter.get_directory()
-            elif item_type == MateMenu.TreeItemType.ENTRY:
+            elif item_type == NexarisMenu.TreeItemType.ENTRY:
                 item = item_iter.get_entry()
-            elif item_type == MateMenu.TreeItemType.HEADER:
+            elif item_type == NexarisMenu.TreeItemType.HEADER:
                 item = item_iter.get_header()
-            elif item_type == MateMenu.TreeItemType.ALIAS:
+            elif item_type == NexarisMenu.TreeItemType.ALIAS:
                 item = item_iter.get_alias()
-            elif item_type == MateMenu.TreeItemType.SEPARATOR:
+            elif item_type == NexarisMenu.TreeItemType.SEPARATOR:
                 item = item_iter.get_separator()
             if item:
                 contents.append(item)
@@ -292,20 +292,20 @@ class MenuEditor(object):
 
     def getItems(self, menu):
         for item in self.getContents(menu):
-            if isinstance(item, MateMenu.TreeSeparator):
+            if isinstance(item, NexarisMenu.TreeSeparator):
                 yield(item, True)
             else:
-                if isinstance(item, MateMenu.TreeEntry) and item.get_desktop_file_id()[-19:] == '-usercustom.desktop':
+                if isinstance(item, NexarisMenu.TreeEntry) and item.get_desktop_file_id()[-19:] == '-usercustom.desktop':
                      continue
                 yield (item, self.__isVisible(item))
 
     def canRevert(self, item):
-        if isinstance(item, MateMenu.TreeEntry):
+        if isinstance(item, NexarisMenu.TreeEntry):
             if util.getItemPath(item.get_desktop_file_id()) is not None:
                 path = util.getUserItemPath()
                 if os.path.isfile(os.path.join(path, item.get_desktop_file_id())):
                     return True
-        elif isinstance(item, MateMenu.TreeDirectory):
+        elif isinstance(item, NexarisMenu.TreeDirectory):
             if item.get_desktop_file_path():
                 file_id = os.path.split(item.get_desktop_file_path())[1]
             else:
@@ -318,7 +318,7 @@ class MenuEditor(object):
 
     def setVisible(self, item, visible):
         dom = self.__getMenu(item).dom
-        if isinstance(item, MateMenu.TreeEntry):
+        if isinstance(item, NexarisMenu.TreeEntry):
             self.__addUndo([self.__getMenu(item), item])
             menu_xml = self.__getXmlMenu(self.__getPath(item.get_parent()), dom.documentElement, dom)
             if visible:
@@ -327,12 +327,12 @@ class MenuEditor(object):
             else:
                 self.__addXmlFilename(menu_xml, dom, item.get_desktop_file_id(), 'Exclude')
             self.__addXmlTextElement(menu_xml, 'AppDir', util.getUserItemPath(), dom)
-        elif isinstance(item, MateMenu.TreeDirectory):
+        elif isinstance(item, NexarisMenu.TreeDirectory):
             self.__addUndo([self.__getMenu(item), item])
             item_iter = item.iter()
             first_child_type = item_iter.next()
             #don't mess with it if it's empty
-            if first_child_type == MateMenu.TreeItemType.INVALID:
+            if first_child_type == NexarisMenu.TreeItemType.INVALID:
                 return
             menu_xml = self.__getXmlMenu(self.__getPath(item), dom.documentElement, dom)
             for node in self.__getXmlNodesByName(['Deleted', 'NotDeleted'], menu_xml):
@@ -516,13 +516,13 @@ class MenuEditor(object):
                         file_path = util.getDirectoryPath(item[1])
                 else:
                     continue
-            elif isinstance(item, MateMenu.TreeDirectory):
+            elif isinstance(item, NexarisMenu.TreeDirectory):
                 if item.get_desktop_file_path() is None:
                     continue
                 file_path = os.path.join(util.getUserDirectoryPath(), os.path.split(item.get_desktop_file_path())[1])
                 if not os.path.isfile(file_path):
                     file_path = item.get_desktop_file_path()
-            elif isinstance(item, MateMenu.TreeEntry):
+            elif isinstance(item, NexarisMenu.TreeEntry):
                 file_path = os.path.join(util.getUserItemPath(), item.get_desktop_file_id())
                 if not os.path.isfile(file_path):
                     file_path = item.get_desktop_file_path()
@@ -565,8 +565,8 @@ class MenuEditor(object):
 
         item_iter = parent.iter()
         item_type = item_iter.next()
-        while item_type != MateMenu.TreeItemType.INVALID:
-            if item_type == MateMenu.TreeItemType.DIRECTORY:
+        while item_type != NexarisMenu.TreeItemType.INVALID:
+            if item_type == NexarisMenu.TreeItemType.DIRECTORY:
                 item = item_iter.get_directory()
                 if item.get_menu_id() == menu_id:
                     return item
@@ -576,7 +576,7 @@ class MenuEditor(object):
             item_type = item_iter.next()
 
     def __isVisible(self, item):
-        if isinstance(item, MateMenu.TreeEntry):
+        if isinstance(item, NexarisMenu.TreeEntry):
             app_info = Gio.DesktopAppInfo.new(item.get_desktop_file_id())
             if app_info is None:
                 return not item.get_is_excluded()
@@ -586,7 +586,7 @@ class MenuEditor(object):
             root = self.applications.visible_tree.get_root_directory()
         elif menu == self.settings:
             root = self.settings.visible_tree.get_root_directory()
-        if isinstance(item, MateMenu.TreeDirectory):
+        if isinstance(item, NexarisMenu.TreeDirectory):
             if self.__findMenu(item.get_menu_id(), root) is None:
                 return False
         return True
@@ -774,11 +774,11 @@ class MenuEditor(object):
                     layout.parseMenuname(item[1])
                 elif item[0] == 'Item':
                     layout.parseFilename(item[1])
-            elif isinstance(item, MateMenu.TreeDirectory):
+            elif isinstance(item, NexarisMenu.TreeDirectory):
                 layout.parseMenuname(item.get_menu_id())
-            elif isinstance(item, MateMenu.TreeEntry):
+            elif isinstance(item, NexarisMenu.TreeEntry):
                 layout.parseFilename(item.get_desktop_file_id())
-            elif isinstance(item, MateMenu.TreeSeparator):
+            elif isinstance(item, NexarisMenu.TreeSeparator):
                 layout.parseSeparator()
         layout.order.append(['Merge', 'files'])
         return layout

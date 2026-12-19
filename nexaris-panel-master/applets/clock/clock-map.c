@@ -5,8 +5,8 @@
 #include <cairo.h>
 #include <sys/time.h>
 #include <gtk/gtk.h>
-#include <mate-panel-compat.h>
-#include "mate-panel-compat.h"
+#include <nexaris-panel-compat.h>
+#include "nexaris-panel-compat.h"
 #include <math.h>
 
 #include "clock.h"

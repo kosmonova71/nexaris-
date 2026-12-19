@@ -1,5 +1,5 @@
-#ifndef MATE_APPLETS_MULTILOAD_AUTOSCALER_H
-#define MATE_APPLETS_MULTILOAD_AUTOSCALER_H
+#ifndef Nexaris_APPLETS_MULTILOAD_AUTOSCALER_H
+#define Nexaris_APPLETS_MULTILOAD_AUTOSCALER_H
 
 #include <glib.h>
 
@@ -19,4 +19,4 @@ struct _AutoScaler
 G_GNUC_INTERNAL void    autoscaler_init    (AutoScaler *that, gint64  interval, guint64 floor);
 G_GNUC_INTERNAL guint64 autoscaler_get_max (AutoScaler *that, guint64 current);
 
-#endif /* MATE_APPLETS_MULTILOAD_AUTOSCALER_H */
+#endif /* Nexaris_APPLETS_MULTILOAD_AUTOSCALER_H */

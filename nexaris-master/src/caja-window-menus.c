@@ -76,6 +76,7 @@
 #define PACKAGE_URL ""
 #endif
 
+#undef GTK_UI_MANAGER_MENUITEM
 #define GTK_UI_MANAGER_MENUITEM GTK_UI_MANAGER_MENU
 #define GTK_TOGGLE_ACTION(obj) ((GtkToggleAction *) (obj))
 #define GTK_ACTIVATABLE(obj) ((GtkWidget *) (obj))
@@ -88,6 +89,7 @@ caja_gtk4_noop_menu_item_set_always_show_image (GtkWidget *item,
 {
     (void) item; (void) always_show;
 }
+#undef gtk_image_menu_item_set_always_show_image
 #define gtk_image_menu_item_set_always_show_image \
     caja_gtk4_noop_menu_item_set_always_show_image
 
@@ -96,6 +98,7 @@ caja_gtk4_noop_menu_item_set_image (GtkWidget *item, GtkWidget *image)
 {
     (void) item; (void) image;
 }
+#undef gtk_image_menu_item_set_image
 #define gtk_image_menu_item_set_image caja_gtk4_noop_menu_item_set_image
 
 static inline void
@@ -331,7 +334,7 @@ action_connect_to_server_callback (GtkAction *action,
 
     dialog = caja_connect_server_dialog_new (window);
 
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
 }
 
 static void
@@ -690,8 +693,8 @@ action_caja_manual_callback (GtkAction *action,
      * returns gboolean instead. */
     if (!gtk_show_uri_on_window (GTK_WINDOW (window),
                                  CAJA_IS_DESKTOP_WINDOW (window)
-                                    ? "help:mate-user-guide"
-                                    : "help:mate-user-guide/goscaja-1",
+                                    ? "help:nexaris-user-guide"
+                                    : "help:nexaris-user-guide/goscaja-1",
                                  gtk_get_current_event_time ()))
     {
         GtkWidget *dialog;
@@ -706,7 +709,7 @@ action_caja_manual_callback (GtkAction *action,
                           NULL);
 
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
     }
 }
 
@@ -863,7 +866,7 @@ connect_proxy_cb (GtkUIManager *manager,
         if (icon != NULL)
         {
             widget = gtk_image_new_from_surface (icon);
-            gtk_widget_show (widget);
+            gtk_widget_set_visible (widget, TRUE);
             gtk_tool_button_set_icon_widget (GTK_TOOL_BUTTON (proxy),
                                              widget);
         }
@@ -1197,6 +1200,11 @@ add_extension_menu_items (CajaWindow *window,
 
         G_GNUC_BEGIN_IGNORE_DEPRECATIONS;
         action = caja_action_from_menu_item (item, GTK_WIDGET (window));
+        if (action == NULL)
+        {
+            g_clear_object (&menu);
+            continue;
+        }
         gtk_action_group_add_action_with_accel (action_group, action, NULL);
         action_name = gtk_action_get_name (action);
         G_GNUC_END_IGNORE_DEPRECATIONS;

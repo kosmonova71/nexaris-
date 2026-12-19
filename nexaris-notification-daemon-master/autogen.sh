@@ -4,7 +4,7 @@
 srcdir=`dirname $0`
 test -z "$srcdir" && srcdir=.
 
-PKG_NAME="mate-notification-daemon"
+PKG_NAME="nexaris-notification-daemon"
 
 (test -f $srcdir/configure.ac) || {
     echo -n "**Error**: Directory "\`$srcdir\'" does not look like the"
@@ -12,9 +12,9 @@ PKG_NAME="mate-notification-daemon"
     exit 1
 }
 
-which mate-autogen || {
-    echo "You need to install mate-common from the MATE Git"
+which nexaris-autogen || {
+    echo "You need to install nexaris-common from the Nexaris Git"
     exit 1
 }
 
-. mate-autogen
+. nexaris-autogen

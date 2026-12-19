@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
+# Copyright (C) YEAR nexaris- Desktop Environment team
 # This file is distributed under the same license as the caja-dropbox package.
 # Junghee Lee <daemul72@gmail.com>, 2021
 # 김인수 <simmon@nplob.com>, 2026.
@@ -9,11 +9,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: caja-dropbox 1.26.0\n"
-"Report-Msgid-Bugs-To: https://mate-desktop.org\n"
+"Report-Msgid-Bugs-To: https://nexaris--desktop.org\n"
 "POT-Creation-Date: 2022-10-29 15:35+0200\n"
 "PO-Revision-Date: 2026-06-16 10:10+0000\n"
 "Last-Translator: 김인수 <simmon@nplob.com>\n"
-"Language-Team: Korean <https://translate.fedoraproject.org/projects/mate-"
+"Language-Team: Korean <https://translate.fedoraproject.org/projects/nexaris--"
 "desktop/caja-dropbox/ko/>\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
@@ -84,8 +84,8 @@ msgid "Caja Dropbox"
 msgstr "Caja Dropbox"
 
 #: data/caja-dropbox.desktop.in:5
-msgid "File Synchronizer For Mate"
-msgstr "Mate용 파일 동기화"
+msgid "File Synchronizer For nexaris-"
+msgstr "nexaris-용 파일 동기화"
 
 #: data/caja-dropbox.desktop.in:6
 msgid "Installs and launches proprietary Dropbox cloud software"

@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR MATE Desktop Environment team
-# This file is distributed under the same license as the mate-user-guide package.
+# Copyright (C) YEAR Nexaris Desktop Environment team
+# This file is distributed under the same license as the nexaris-user-guide package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
@@ -9,26 +9,26 @@
 # 
 msgid ""
 msgstr ""
-"Project-Id-Version: mate-user-guide 1.26.0\n"
-"Report-Msgid-Bugs-To: https://github.com/mate-desktop/mate-user-guide/issues/new\n"
+"Project-Id-Version: nexaris-user-guide 1.26.0\n"
+"Report-Msgid-Bugs-To: https://github.com/nexaris-desktop/nexaris-user-guide/issues/new\n"
 "POT-Creation-Date: 2022-10-29 15:30+0200\n"
 "PO-Revision-Date: 2018-03-12 09:05+0000\n"
 "Last-Translator: Brian P. Dung <brianp.dung@gmail.com>, 2018\n"
-"Language-Team: Vietnamese (https://app.transifex.com/mate/teams/13566/vi/)\n"
+"Language-Team: Vietnamese (https://app.transifex.com/nexaris/teams/13566/vi/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: mate-user-guide.desktop.in.in:4
+#: nexaris-user-guide.desktop.in.in:4
 msgid "Help"
 msgstr "Hỗ trợ "
 
-#: mate-user-guide.desktop.in.in:5
-msgid "Get help with MATE"
-msgstr "Trợ giúp về MATE"
+#: nexaris-user-guide.desktop.in.in:5
+msgid "Get help with Nexaris"
+msgstr "Trợ giúp về Nexaris"
 
-#: mate-user-guide.desktop.in.in:6
+#: nexaris-user-guide.desktop.in.in:6
 msgid "documentation;information;manual;"
 msgstr ""

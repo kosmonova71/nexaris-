@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2004-2006 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -29,7 +29,7 @@
 #include <glib.h>
 #include <glib-object.h>
 
-#include "mate-screensaver.h"
+#include "nexaris-screensaver.h"
 
 #include "gs-manager.h"
 #include "gs-watcher.h"
@@ -218,7 +218,7 @@ static void listener_lock_cb(GSListener* listener, GSMonitor* monitor)
 static void listener_quit_cb(GSListener* listener, GSMonitor* monitor)
 {
 	gs_listener_set_active(monitor->priv->listener, FALSE);
-	mate_screensaver_quit();
+	nexaris_screensaver_quit();
 }
 
 static void listener_cycle_cb(GSListener* listener, GSMonitor* monitor)

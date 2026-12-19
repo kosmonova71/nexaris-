@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -47,7 +47,7 @@
 
 #include <gio/gio.h>
 
-#include "mate-settings-profile.h"
+#include "nexaris-settings-profile.h"
 #include "msd-mouse-manager.h"
 #include "msd-mouse-wayfire.h"
 #include "msd-input-helper.h"
@@ -59,13 +59,13 @@
 #define KEY_ACCEL_PROFILE                "accel-profile"
 
 /* Mouse settings */
-#define MATE_MOUSE_SCHEMA                "org.mate.peripherals-mouse"
+#define Nexaris_MOUSE_SCHEMA                "org.nexaris.peripherals-mouse"
 #define KEY_MOUSE_LOCATE_POINTER         "locate-pointer"
 #define KEY_MOUSE_NATURAL_SCROLL         "natural-scroll"
 #define KEY_MIDDLE_BUTTON_EMULATION      "middle-button-enabled"
 
 /* Touchpad settings */
-#define MATE_TOUCHPAD_SCHEMA             "org.mate.peripherals-touchpad"
+#define Nexaris_TOUCHPAD_SCHEMA             "org.nexaris.peripherals-touchpad"
 #define KEY_TOUCHPAD_DISABLE_W_TYPING    "disable-while-typing"
 #define KEY_TOUCHPAD_TWO_FINGER_CLICK    "two-finger-click"
 #define KEY_TOUCHPAD_THREE_FINGER_CLICK  "three-finger-click"
@@ -81,7 +81,7 @@
 #define KEY_TOUCHPAD_ENABLED             "touchpad-enabled"
 
 #if 0   /* FIXME need to fork (?) mousetweaks for this to work */
-#define MATE_MOUSE_A11Y_SCHEMA           "org.mate.accessibility-mouse"
+#define Nexaris_MOUSE_A11Y_SCHEMA           "org.nexaris.accessibility-mouse"
 #define KEY_MOUSE_A11Y_DWELL_ENABLE      "dwell-enable"
 #define KEY_MOUSE_A11Y_DELAY_ENABLE      "delay-enable"
 #endif
@@ -1776,14 +1776,14 @@ set_mousetweaks_daemon (MsdMouseManager *manager,
                         GtkWidget *dialog;
 
                         GSettings *settings;
-                        settings = g_settings_new (MATE_MOUSE_A11Y_SCHEMA);
+                        settings = g_settings_new (Nexaris_MOUSE_A11Y_SCHEMA);
                         if (dwell_enable)
                                 g_settings_set_boolean (settings,
-                                                        MATE_MOUSE_A11Y_KEY_DWELL_ENABLE,
+                                                        Nexaris_MOUSE_A11Y_KEY_DWELL_ENABLE,
                                                         FALSE);
                         else if (delay_enable)
                                 g_settings_set_boolean (settings,
-                                                        MATE_MOUSE_A11Y_KEY_DELAY_ENABLE,
+                                                        Nexaris_MOUSE_A11Y_KEY_DELAY_ENABLE,
                                                         FALSE);
                         g_object_unref (settings);
 
@@ -1919,10 +1919,10 @@ msd_mouse_manager_init (MsdMouseManager *manager)
 static gboolean
 msd_mouse_manager_idle_cb (MsdMouseManager *manager)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
-        manager->priv->settings_mouse = g_settings_new (MATE_MOUSE_SCHEMA);
-        manager->priv->settings_touchpad = g_settings_new (MATE_TOUCHPAD_SCHEMA);
+        manager->priv->settings_mouse = g_settings_new (Nexaris_MOUSE_SCHEMA);
+        manager->priv->settings_touchpad = g_settings_new (Nexaris_TOUCHPAD_SCHEMA);
 
         g_signal_connect (manager->priv->settings_mouse, "changed",
                           G_CALLBACK (mouse_callback), manager);
@@ -1952,7 +1952,7 @@ msd_mouse_manager_idle_cb (MsdMouseManager *manager)
                                                         KEY_MOUSE_A11Y_DELAY_ENABLE));
 #endif
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return FALSE;
 }
@@ -1961,20 +1961,20 @@ gboolean
 msd_mouse_manager_start (MsdMouseManager *manager,
                          GError         **error)
 {
-        mate_settings_profile_start (NULL);
+        nexaris_settings_profile_start (NULL);
 
         /* X11 sessions need XInput; Wayland sessions push settings to
          * the compositor over IPC instead, so they can start
          * regardless. */
         if (display_is_x11 () && !supports_xinput_devices ()) {
                 g_debug ("XInput is not supported, not applying any settings");
-                mate_settings_profile_end (NULL);
+                nexaris_settings_profile_end (NULL);
                 return TRUE;
         }
 
         g_idle_add ((GSourceFunc) msd_mouse_manager_idle_cb, manager);
 
-        mate_settings_profile_end (NULL);
+        nexaris_settings_profile_end (NULL);
 
         return TRUE;
 }

@@ -6,7 +6,7 @@ msgstr ""
 "POT-Creation-Date: 2010-03-23 23:18+0000\n"
 "PO-Revision-Date: 2010-03-26 09:29+0200\n"
 "Last-Translator: Marios Zindilis <m.zindilis@dmajor.org>\n"
-"Language-Team: Greek <team@mate.gr>\n"
+"Language-Team: Greek <team@nexaris-.gr>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -40,8 +40,8 @@ msgid "Terrence Hall"
 msgstr "Terrence Hall"
 
 #: C/invest-applet.xml:49(publishername)
-msgid "MATE Documentation Project"
-msgstr "Έργο τεκμηρίωσης του Mate"
+msgid "nexaris- Documentation Project"
+msgstr "Έργο τεκμηρίωσης του nexaris-"
 
 #: C/invest-applet.xml:2(para)
 msgid ""
@@ -62,12 +62,12 @@ msgstr ""
 
 #: C/invest-applet.xml:12(para)
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in "
 "section 6 of the license."
 msgstr ""
-"Αυτή η τεκμηρίωση είναι μέρος της συλλογής τεκμηρίωσης του MATE όπως "
+"Αυτή η τεκμηρίωση είναι μέρος της συλλογής τεκμηρίωσης του nexaris- όπως "
 "διανέμεται υπό τους όρους του GFDL. Εάν επιθυμείτε να διανείμετε αυτή την "
 "τεκμηρίωση ξεχωριστά από την συλλογή, μπορείτε να το κάνετε εάν η τεκμηρίωση "
 "συνοδεύεται από αντίγραφο της άδειας (GFDL) όπως περιγράφεται στον τομέα 6 "
@@ -76,14 +76,14 @@ msgstr ""
 #: C/invest-applet.xml:19(para)
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
 "Πολλά από τα ονόματα που χρησιμοποιούνται από εταιρίες για να ξεχωρίσουν τα "
 "προϊόντα και τις υπηρεσίες είναι σήματα κατατεθέντα. Όπου αυτά τα ονόματα "
-"εμφανίζονται στην τεκμηρίωση MATE,και τα μέλη της ομάδας τεκμηρίωσης MATE "
+"εμφανίζονται στην τεκμηρίωση nexaris-,και τα μέλη της ομάδας τεκμηρίωσης nexaris- "
 "έχουν γνώση αυτών, τότε αυτά αναγράφονται με κεφαλαίους χαρακτήρες ή με "
 "αρχικούς κεφαλαίους χαρακτήρες."
 
@@ -141,8 +141,8 @@ msgstr ""
 "1/>"
 
 #: C/invest-applet.xml:61(surname)
-msgid "MATE Documentation Team"
-msgstr "Ομάδα Τεκμηρίωσης MATE"
+msgid "nexaris- Documentation Team"
+msgstr "Ομάδα Τεκμηρίωσης nexaris-"
 
 #: C/invest-applet.xml:64(firstname)
 msgid "Terrence"
@@ -171,13 +171,13 @@ msgstr "Aνάδραση"
 #: C/invest-applet.xml:102(para)
 msgid ""
 "To report a bug or make a suggestion regarding the Invest application or "
-"this manual, follow the directions in the <ulink url=\"help:mate-feedback"
-"\" type=\"help\">MATE Feedback Page</ulink>."
+"this manual, follow the directions in the <ulink url=\"help:nexaris--feedback"
+"\" type=\"help\">nexaris- Feedback Page</ulink>."
 msgstr ""
 "Για να αναφέρετε ένα σφάλμα ή να κάνετε μια πρόταση σχετικά με το "
 "<application>Invest.</application>  ή αυτή την τεκμηρίωση, ακολουθήστε τις "
-"οδηγίες που περιγράφονται στη σελίδα <ulink url=\"help:mate-feedback\" "
-"type=\"help\">ανάδρασης MATE </ulink>."
+"οδηγίες που περιγράφονται στη σελίδα <ulink url=\"help:nexaris--feedback\" "
+"type=\"help\">ανάδρασης nexaris- </ulink>."
 
 #: C/invest-applet.xml:111(para)
 msgid "User manual for Invest"
@@ -197,11 +197,11 @@ msgstr "Εισαγωγή"
 
 #: C/invest-applet.xml:130(para)
 msgid ""
-"The <application>Invest</application> MATE panel applet downloads current "
+"The <application>Invest</application> nexaris- panel applet downloads current "
 "stock quotes from Yahoo! Finance and displays the quotes in a drop-down list."
 msgstr ""
 "Η μικροεφαρμογή <application>Invest</application> στον πίνακα εφαρμογών του "
-"MATE λαμβάνει τις τιμές των μετοχών από το Yahoo! Finance και τις εμφανίζει "
+"nexaris- λαμβάνει τις τιμές των μετοχών από το Yahoo! Finance και τις εμφανίζει "
 "σε μία αναπτυσσόμενη λίστα."
 
 #: C/invest-applet.xml:133(para)
@@ -246,14 +246,14 @@ msgstr "Προσθήκη του Invest στον πίνακα εφαρμογών"
 
 #: C/invest-applet.xml:184(para)
 msgid ""
-"To add <application>Invest</application> to a MATE panel, right-click on "
+"To add <application>Invest</application> to a nexaris- panel, right-click on "
 "the panel, then choose <guilabel>Add to Panel</guilabel>. Select "
 "<application>Invest</application> in the <guilabel>Add to Panel</guilabel> "
 "dialog, then click <guilabel>OK</guilabel>. Click <guilabel>Close</guilabel> "
 "when finished."
 msgstr ""
 "Για να προσθέσετε την μικροεφαρμογή <application>Invest</application> στον "
-"πίνακα εφαρμογών του MATE,κάντε δεξί-κλικ στον πίνακα και κατόπιν επιλέξτε "
+"πίνακα εφαρμογών του nexaris-,κάντε δεξί-κλικ στον πίνακα και κατόπιν επιλέξτε "
 "<guimenuitem>Προσθήκη στον πίνακα εφαρμογών</guimenuitem>.Επιλέξτε "
 "<application>Invest</application> στο διάλογο  <application>Προσθήκηστον "
 "πίνακα εφαρμογών</application>,και στο τέλος επιβεβαιώστε πιέζοντας το "
@@ -266,11 +266,11 @@ msgstr "Αφαίρεση Invest από τον πίνακα εφαρμογών"
 
 #: C/invest-applet.xml:188(para)
 msgid ""
-"To remove <application>Invest</application> from a MATE panel, right-click "
+"To remove <application>Invest</application> from a nexaris- panel, right-click "
 "on the icon, then choose <guilabel>Remove From Panel</guilabel>."
 msgstr ""
 "Για να αφερέσετε την μικροεφαρμογή <application>Invest</application> από τον "
-"πίνακα εφαρμογών του MATE,κάντε δεξί-κλικ στο εικονίδιο στον πίνακα "
+"πίνακα εφαρμογών του nexaris-,κάντε δεξί-κλικ στο εικονίδιο στον πίνακα "
 "εφαρμογών,και κατόπιν  επιλέξτε <guilabel>Αφαίρεση από τον πίνακα εφαρμογών</"
 "guilabel>."
 
@@ -280,11 +280,11 @@ msgstr "Περισσότερες πληροφορίες"
 
 #: C/invest-applet.xml:192(para)
 msgid ""
-"More information about the MATE panel can be found in the <ulink url="
-"\"help:user-guide?panels\" type=\"help\">MATE Panel documentation</ulink>."
+"More information about the nexaris- panel can be found in the <ulink url="
+"\"help:user-guide?panels\" type=\"help\">nexaris- Panel documentation</ulink>."
 msgstr ""
-"Περισσότερες πληροφορίες σχετικά με τον πίνακα εφαρμογών του MATE μπορείτε "
-"να βρείτε στο <ulink url=\"help:user-guide?panels\" type=\"help\">MATE "
+"Περισσότερες πληροφορίες σχετικά με τον πίνακα εφαρμογών του nexaris- μπορείτε "
+"να βρείτε στο <ulink url=\"help:user-guide?panels\" type=\"help\">nexaris- "
 "Panel documentation</ulink>."
 
 #: C/invest-applet.xml:201(title)
@@ -567,8 +567,8 @@ msgstr ""
 #: C/invest-applet.xml:0(None)
 msgid "translator-credits"
 msgstr ""
-"Ελληνική μεταφραστική ομάδα MATE\n"
+"Ελληνική μεταφραστική ομάδα nexaris-\n"
 " Tom Tryfonidis <tomtryf@gmail.com>\n"
 "\n"
-"Για περισσότερα δείτε http://www.mate.gr/"
+"Για περισσότερα δείτε http://www.nexaris-.gr/"
 

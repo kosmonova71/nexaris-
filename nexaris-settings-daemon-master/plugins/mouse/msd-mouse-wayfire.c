@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2026 MATE Developers
+ * Copyright (C) 2026 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -50,7 +50,7 @@ enum {
 };
 
 static gfloat
-mate_accel_to_wayfire (gdouble motion_acceleration)
+nexaris_accel_to_wayfire (gdouble motion_acceleration)
 {
         if (motion_acceleration == -1.0)
                 return 0.0f;
@@ -102,9 +102,9 @@ msd_mouse_wayfire_apply_settings (GSettings *mouse,
                                 g_settings_get_boolean (touchpad, KEY_TOUCHPAD_NATURAL_SCROLL) ? "true" : "false");
 
         g_string_append_printf (opts, "\"input/mouse_cursor_speed\":\"%.3f\",",
-                                mate_accel_to_wayfire (g_settings_get_double (mouse, KEY_MOTION_ACCELERATION)));
+                                nexaris_accel_to_wayfire (g_settings_get_double (mouse, KEY_MOTION_ACCELERATION)));
         g_string_append_printf (opts, "\"input/touchpad_cursor_speed\":\"%.3f\",",
-                                mate_accel_to_wayfire (g_settings_get_double (touchpad, KEY_MOTION_ACCELERATION)));
+                                nexaris_accel_to_wayfire (g_settings_get_double (touchpad, KEY_MOTION_ACCELERATION)));
         g_string_append_printf (opts, "\"input/mouse_accel_profile\":\"%s\",",
                                 accel_profile_to_wayfire (g_settings_get_enum (mouse, KEY_ACCEL_PROFILE)));
         g_string_append_printf (opts, "\"input/touchpad_accel_profile\":\"%s\",",

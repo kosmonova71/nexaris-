@@ -1,6 +1,6 @@
 # Simplified Chinese translations to invest applet.
 # Copyright (C) 2008, 2009, 2010 Free Software Foundation, Inc.
-# This file is distributed under the same license as the mate-applets package.
+# This file is distributed under the same license as the nexaris--applets package.
 #
 # Aron Xu <happyaron.xu@gmail.com>, 2008, 2009.
 # TeliuTe <teliute@163.com>, 2009.
@@ -8,7 +8,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: invest.mate-3.0\n"
+"Project-Id-Version: invest.nexaris--3.0\n"
 "POT-Creation-Date: 2010-07-13 12:45+0000\n"
 "PO-Revision-Date: 2010-07-20 13:40+0800\n"
 "Last-Translator: YunQiang Su <wzssyqa@gmail.com>\n"
@@ -42,8 +42,8 @@ msgid "Terrence Hall"
 msgstr "Terrence Hall"
 
 #: C/invest-applet.xml:49(publishername)
-msgid "MATE Documentation Project"
-msgstr "MATE 文档项目"
+msgid "nexaris- Documentation Project"
+msgstr "nexaris- 文档项目"
 
 #: C/invest-applet.xml:2(para)
 msgid ""
@@ -62,24 +62,24 @@ msgstr ""
 
 #: C/invest-applet.xml:12(para)
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of nexaris- manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in "
 "section 6 of the license."
 msgstr ""
-"本手册是在 GFDL 许可之下分发的 MATE 手册集合的一部分。如果想要单独分发此手"
+"本手册是在 GFDL 许可之下分发的 nexaris- 手册集合的一部分。如果想要单独分发此手"
 "册，可以在手册中添加该许可证的一份副本然后分发，如该许可证的第 6 部分所述。"
 
 #: C/invest-applet.xml:19(para)
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any nexaris- "
+"documentation, and the members of the nexaris- Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
-"各个公司使用的许多用于区别它们产品和服务的名称都声明为商标。在所有的 MATE 文"
-"档以及 MATE 文档项目的成员中，这些名称都是以全大写字母或首字母大写显示，从而"
+"各个公司使用的许多用于区别它们产品和服务的名称都声明为商标。在所有的 nexaris- 文"
+"档以及 nexaris- 文档项目的成员中，这些名称都是以全大写字母或首字母大写显示，从而"
 "表明它们是商标。"
 
 #: C/invest-applet.xml:35(para)
@@ -133,8 +133,8 @@ msgstr ""
 "以下含义：<placeholder-1/>"
 
 #: C/invest-applet.xml:61(surname)
-msgid "MATE Documentation Team"
-msgstr "MATE 文档小组"
+msgid "nexaris- Documentation Team"
+msgstr "nexaris- 文档小组"
 
 #: C/invest-applet.xml:64(firstname)
 msgid "Terrence"
@@ -163,11 +163,11 @@ msgstr "反馈"
 #: C/invest-applet.xml:102(para)
 msgid ""
 "To report a bug or make a suggestion regarding the Invest application or "
-"this manual, follow the directions in the <ulink url=\"help:mate-feedback"
-"\" type=\"help\">MATE Feedback Page</ulink>."
+"this manual, follow the directions in the <ulink url=\"help:nexaris--feedback"
+"\" type=\"help\">nexaris- Feedback Page</ulink>."
 msgstr ""
 "要报告关于 Invest 或使用手册中的缺陷，或者提出建议，请参照 <ulink url="
-"\"help:mate-feedback\" type=\"help\">MATE 反馈页</ulink> 上的指导。"
+"\"help:nexaris--feedback\" type=\"help\">nexaris- 反馈页</ulink> 上的指导。"
 
 #: C/invest-applet.xml:111(para)
 msgid "User manual for Invest"
@@ -187,7 +187,7 @@ msgstr "介绍"
 
 #: C/invest-applet.xml:130(para)
 msgid ""
-"The <application>Invest</application> MATE panel applet downloads current "
+"The <application>Invest</application> nexaris- panel applet downloads current "
 "stock quotes from Yahoo! Finance and displays the quotes in a drop-down list."
 msgstr ""
 "<application>投资</application> 面板小程序从 Yahoo! 财经下载当前股票报价，并"
@@ -235,7 +235,7 @@ msgstr "添加投资小程序到面板上"
 
 #: C/invest-applet.xml:184(para)
 msgid ""
-"To add <application>Invest</application> to a MATE panel, right-click on "
+"To add <application>Invest</application> to a nexaris- panel, right-click on "
 "the panel, then choose <guilabel>Add to Panel</guilabel>. Select "
 "<application>Invest</application> in the <guilabel>Add to Panel</guilabel> "
 "dialog, then click <guilabel>OK</guilabel>. Click <guilabel>Close</guilabel> "
@@ -252,7 +252,7 @@ msgstr "从面板上删除投资小程序"
 
 #: C/invest-applet.xml:188(para)
 msgid ""
-"To remove <application>Invest</application> from a MATE panel, right-click "
+"To remove <application>Invest</application> from a nexaris- panel, right-click "
 "on the icon, then choose <guilabel>Remove From Panel</guilabel>."
 msgstr ""
 "要从面板上删除 <application>投资</application> 小程序，在图标上点右键，然后"
@@ -264,11 +264,11 @@ msgstr "更多相关信息"
 
 #: C/invest-applet.xml:192(para)
 msgid ""
-"More information about the MATE panel can be found in the <ulink url="
-"\"help:user-guide?panels\" type=\"help\">MATE Panel documentation</ulink>."
+"More information about the nexaris- panel can be found in the <ulink url="
+"\"help:user-guide?panels\" type=\"help\">nexaris- Panel documentation</ulink>."
 msgstr ""
 "更多相关信息，请参阅：<ulink url=\"help:user-guide?panels\" type=\"help"
-"\">MATE 面板小程序文档</ulink>。"
+"\">nexaris- 面板小程序文档</ulink>。"
 
 #: C/invest-applet.xml:201(title)
 msgid "Using Invest"

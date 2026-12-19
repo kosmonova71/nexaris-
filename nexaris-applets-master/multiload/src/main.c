@@ -1,4 +1,4 @@
-/* MATE multiload panel applet
+/* Nexaris multiload panel applet
  * (C) 1997 The Free Software Foundation
  *
  * Authors: Tim P. Gerla
@@ -24,8 +24,8 @@
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <gio/gio.h>
 #include <gio/gdesktopappinfo.h>
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
 
 #include "global.h"
 
@@ -46,7 +46,7 @@ about_cb (GtkAction       *action,
     {
         "Chee Bin HOH <cbhoh@gnome.org>",
         N_("Sun GNOME Documentation Team <gdocteam@sun.com>"),
-        N_("MATE Documentation Team"),
+        N_("Nexaris Documentation Team"),
         NULL
     };
 
@@ -61,7 +61,7 @@ about_cb (GtkAction       *action,
     "title",                 _("About System Monitor"),
     "version",               VERSION,
     "copyright",             _("Copyright \xc2\xa9 1999-2005 Free Software Foundation and others\n"
-                               "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                               "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
     "comments",              _("A system load monitor capable of displaying graphs "
                                "for CPU, ram, and swap space use, plus network "
                                "traffic."),
@@ -73,7 +73,7 @@ about_cb (GtkAction       *action,
 
     g_signal_connect_swapped (about, "response",
                               G_CALLBACK (gtk_widget_destroy), about);
-    gtk_widget_show (about);
+    gtk_widget_set_visible (about, TRUE);
 }
 
 static void
@@ -83,7 +83,7 @@ help_cb (GtkAction       *action,
     GError *error = NULL;
 
     gtk_show_uri_on_window (NULL,
-                            "help:mate-multiload",
+                            "help:nexaris-multiload",
                             gtk_get_current_event_time (),
                             &error);
 
@@ -111,7 +111,7 @@ start_procman (MultiloadApplet *ma)
 
     monitor = g_settings_get_string (ma->settings, "system-monitor");
     if (monitor == NULL)
-        monitor = g_strdup ("mate-system-monitor.desktop");
+        monitor = g_strdup ("nexaris-system-monitor.desktop");
 
     screen = gtk_widget_get_screen (GTK_WIDGET (ma->applet));
     appinfo = g_desktop_app_info_new (monitor);
@@ -125,7 +125,7 @@ start_procman (MultiloadApplet *ma)
         g_object_unref (appinfo);
     }
     else {
-        app_info = g_app_info_create_from_commandline ("mate-system-monitor",
+        app_info = g_app_info_create_from_commandline ("nexaris-system-monitor",
                                                        _("Start system-monitor"),
                                                        G_APP_INFO_CREATE_NONE,
                                                        &error);
@@ -149,7 +149,7 @@ start_procman (MultiloadApplet *ma)
                                          GTK_MESSAGE_ERROR,
                                          GTK_BUTTONS_OK,
                                          _("There was an error executing '%s': %s"),
-                                         "mate-system-monitor",
+                                         "nexaris-system-monitor",
                                          error->message);
 
         g_signal_connect (dialog, "response",
@@ -159,7 +159,7 @@ start_procman (MultiloadApplet *ma)
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
         gtk_window_set_screen (GTK_WINDOW (dialog), screen);
 
-        gtk_widget_show (dialog);
+        gtk_widget_set_visible (dialog, TRUE);
 
         g_error_free (error);
     }
@@ -173,7 +173,7 @@ start_procman_cb (GtkAction       *action,
 }
 
 static void
-multiload_change_size_cb(MatePanelApplet *applet, gint size, gpointer data)
+multiload_change_size_cb(NexarisPanelApplet *applet, gint size, gpointer data)
 {
     MultiloadApplet *ma = (MultiloadApplet *)data;
 
@@ -183,11 +183,11 @@ multiload_change_size_cb(MatePanelApplet *applet, gint size, gpointer data)
 }
 
 static void
-multiload_change_orient_cb(MatePanelApplet *applet, gint arg1, gpointer data)
+multiload_change_orient_cb(NexarisPanelApplet *applet, gint arg1, gpointer data)
 {
     MultiloadApplet *ma = data;
     multiload_applet_refresh((MultiloadApplet *)data);
-    gtk_widget_show (GTK_WIDGET (ma->applet));
+    gtk_widget_set_visible (GTK_WIDGET (ma->applet), TRUE);
     return;
 }
 
@@ -416,7 +416,7 @@ void
 multiload_applet_refresh(MultiloadApplet *ma)
 {
     guint i;
-    MatePanelAppletOrient orientation;
+    NexarisPanelAppletOrient orientation;
 
     /* stop and free the old graphs */
     for (i = 0; i < graph_n; i++)
@@ -434,10 +434,10 @@ multiload_applet_refresh(MultiloadApplet *ma)
     if (ma->box)
         gtk_widget_destroy(ma->box);
 
-    orientation = mate_panel_applet_get_orient(ma->applet);
+    orientation = nexaris_panel_applet_get_orient(ma->applet);
 
-    if ( (orientation == MATE_PANEL_APPLET_ORIENT_UP) ||
-        (orientation == MATE_PANEL_APPLET_ORIENT_DOWN) ) {
+    if ( (orientation == Nexaris_PANEL_APPLET_ORIENT_UP) ||
+        (orientation == Nexaris_PANEL_APPLET_ORIENT_DOWN) ) {
         ma->box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
     }
     else
@@ -455,11 +455,11 @@ multiload_applet_refresh(MultiloadApplet *ma)
                            ma->graphs[i]->main_widget,
                            TRUE, TRUE, 1);
         if (ma->graphs[i]->visible) {
-            gtk_widget_show_all (ma->graphs[i]->main_widget);
+            gtk_widget_set_visible (ma->graphs[i]->main_widget, TRUE);
         load_graph_start(ma->graphs[i]);
         }
     }
-    gtk_widget_show (ma->box);
+    gtk_widget_set_visible (ma->box, TRUE);
 
     return;
 }
@@ -481,16 +481,14 @@ static const GtkActionEntry multiload_menu_actions [] = {
 
 /* create a box and stuff the load graphs inside of it */
 static gboolean
-multiload_applet_new(MatePanelApplet *applet, const gchar *iid, gpointer data)
+multiload_applet_new(NexarisPanelApplet *applet, const gchar *iid, gpointer data)
 {
-    GtkStyleContext *context;
     MultiloadApplet *ma;
     GSettings *lockdown_settings;
     GtkActionGroup *action_group;
     AtkObject      *atk_obj;
 
-    context = gtk_widget_get_style_context (GTK_WIDGET (applet));
-    gtk_style_context_add_class (context, "multiload-applet");
+    gtk_widget_add_css_class (GTK_WIDGET (applet), "multiload-applet");
 
     ma = g_new0(MultiloadApplet, 1);
 
@@ -505,8 +503,8 @@ multiload_applet_new(MatePanelApplet *applet, const gchar *iid, gpointer data)
     gtk_window_set_default_icon_name ("utilities-system-monitor");
 #endif
 
-    ma->settings = mate_panel_applet_settings_new (applet, "org.mate.panel.applet.multiload");
-    mate_panel_applet_set_flags (applet, MATE_PANEL_APPLET_EXPAND_MINOR);
+    ma->settings = nexaris_panel_applet_settings_new (applet, "org.nexaris.panel.applet.multiload");
+    nexaris_panel_applet_set_flags (applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
     action_group = gtk_action_group_new ("Multiload Applet Actions");
     gtk_action_group_set_translation_domain (action_group, GETTEXT_PACKAGE);
@@ -514,20 +512,20 @@ multiload_applet_new(MatePanelApplet *applet, const gchar *iid, gpointer data)
                                   multiload_menu_actions,
                                   G_N_ELEMENTS (multiload_menu_actions),
                                   ma);
-    mateapplets_panel_setup_menu_from_resource (applet,
+    nexarisapplets_panel_setup_menu_from_resource (applet,
                                                 MULTILOAD_RESOURCE_PATH "multiload-applet-menu.xml",
                                                 action_group);
 
-    if (mate_panel_applet_get_locked_down (applet)) {
+    if (nexaris_panel_applet_get_locked_down (applet)) {
         GtkAction *action;
 
         action = gtk_action_group_get_action (action_group, "MultiLoadProperties");
         gtk_action_set_visible (action, FALSE);
     }
 
-    lockdown_settings = g_settings_new ("org.mate.lockdown");
+    lockdown_settings = g_settings_new ("org.nexaris.lockdown");
     if (g_settings_get_boolean (lockdown_settings, "disable-command-line") ||
-        mate_panel_applet_get_locked_down (applet)) {
+        nexaris_panel_applet_get_locked_down (applet)) {
         GtkAction *action;
 
         /* When the panel is locked down or when the command line is inhibited,
@@ -562,13 +560,13 @@ multiload_applet_new(MatePanelApplet *applet, const gchar *iid, gpointer data)
 
     multiload_applet_refresh (ma);
 
-    gtk_widget_show(GTK_WIDGET(applet));
+    gtk_widget_set_visible (GTK_WIDGET(applet), TRUE);
 
     return TRUE;
 }
 
 static gboolean
-multiload_factory (MatePanelApplet *applet,
+multiload_factory (NexarisPanelApplet *applet,
                    const gchar *iid,
                    gpointer data)
 {

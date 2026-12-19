@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,46 +19,46 @@
  *
  */
 
-#ifndef __MATE_XSETTINGS_PLUGIN_H__
-#define __MATE_XSETTINGS_PLUGIN_H__
+#ifndef __Nexaris_XSETTINGS_PLUGIN_H__
+#define __Nexaris_XSETTINGS_PLUGIN_H__
 
 #include <glib.h>
 #include <glib-object.h>
 #include <gmodule.h>
 
-#include "mate-settings-plugin.h"
+#include "nexaris-settings-plugin.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#define MATE_TYPE_XSETTINGS_PLUGIN                (mate_xsettings_plugin_get_type ())
-#define MATE_XSETTINGS_PLUGIN(o)                  (G_TYPE_CHECK_INSTANCE_CAST ((o), MATE_TYPE_XSETTINGS_PLUGIN, MateXSettingsPlugin))
-#define MATE_XSETTINGS_PLUGIN_CLASS(k)            (G_TYPE_CHECK_CLASS_CAST((k), MATE_TYPE_XSETTINGS_PLUGIN, MateXSettingsPluginClass))
-#define MATE_IS_XSETTINGS_PLUGIN(o)               (G_TYPE_CHECK_INSTANCE_TYPE ((o), MATE_TYPE_XSETTINGS_PLUGIN))
-#define MATE_IS_XSETTINGS_PLUGIN_CLASS(k)         (G_TYPE_CHECK_CLASS_TYPE ((k), MATE_TYPE_XSETTINGS_PLUGIN))
-#define MATE_XSETTINGS_PLUGIN_GET_CLASS(o)        (G_TYPE_INSTANCE_GET_CLASS ((o), MATE_TYPE_XSETTINGS_PLUGIN, MateXSettingsPluginClass))
+#define Nexaris_TYPE_XSETTINGS_PLUGIN                (nexaris_xsettings_plugin_get_type ())
+#define Nexaris_XSETTINGS_PLUGIN(o)                  (G_TYPE_CHECK_INSTANCE_CAST ((o), Nexaris_TYPE_XSETTINGS_PLUGIN, NexarisXSettingsPlugin))
+#define Nexaris_XSETTINGS_PLUGIN_CLASS(k)            (G_TYPE_CHECK_CLASS_CAST((k), Nexaris_TYPE_XSETTINGS_PLUGIN, NexarisXSettingsPluginClass))
+#define Nexaris_IS_XSETTINGS_PLUGIN(o)               (G_TYPE_CHECK_INSTANCE_TYPE ((o), Nexaris_TYPE_XSETTINGS_PLUGIN))
+#define Nexaris_IS_XSETTINGS_PLUGIN_CLASS(k)         (G_TYPE_CHECK_CLASS_TYPE ((k), Nexaris_TYPE_XSETTINGS_PLUGIN))
+#define Nexaris_XSETTINGS_PLUGIN_GET_CLASS(o)        (G_TYPE_INSTANCE_GET_CLASS ((o), Nexaris_TYPE_XSETTINGS_PLUGIN, NexarisXSettingsPluginClass))
 
-typedef struct MateXSettingsPluginPrivate MateXSettingsPluginPrivate;
-
-typedef struct
-{
-        MateSettingsPlugin          parent;
-        MateXSettingsPluginPrivate *priv;
-} MateXSettingsPlugin;
+typedef struct NexarisXSettingsPluginPrivate NexarisXSettingsPluginPrivate;
 
 typedef struct
 {
-        MateSettingsPluginClass parent_class;
-} MateXSettingsPluginClass;
+        NexarisSettingsPlugin          parent;
+        NexarisXSettingsPluginPrivate *priv;
+} NexarisXSettingsPlugin;
 
-GType   mate_xsettings_plugin_get_type            (void) G_GNUC_CONST;
+typedef struct
+{
+        NexarisSettingsPluginClass parent_class;
+} NexarisXSettingsPluginClass;
+
+GType   nexaris_xsettings_plugin_get_type            (void) G_GNUC_CONST;
 
 /* All the plugins must implement this function */
-G_MODULE_EXPORT GType register_mate_settings_plugin (GTypeModule *module);
+G_MODULE_EXPORT GType register_nexaris_settings_plugin (GTypeModule *module);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* __MATE_XSETTINGS_PLUGIN_H__ */
+#endif /* __Nexaris_XSETTINGS_PLUGIN_H__ */

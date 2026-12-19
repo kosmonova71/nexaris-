@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*- */
 /*
- * clock.c: the MATE clock applet
+ * clock.c: the Nexaris clock applet
  *
  * Copyright (C) 1997-2003 Free Software Foundation, Inc.
  *
@@ -42,15 +42,14 @@
 #include <math.h>
 #include <locale.h>
 
-#include <mate-panel-applet.h>
-#include <mate-panel-applet-gsettings.h>
-#include <mate-panel-compat.h>
-#include <mate-panel-dialog.h>
+#include <nexaris-panel-applet.h>
+#include <nexaris-panel-applet-gsettings.h>
+#include <nexaris-panel-compat.h>
+#include <nexaris-panel-dialog.h>
 
 #include <glib/gi18n.h>
 
 #include <gtk/gtk.h>
-#include <gdk/gdkkeysyms.h>
 #include <gio/gio.h>
 
 #if defined (CLOCK_INPROCESS) && defined (HAVE_WAYLAND)
@@ -63,22 +62,19 @@
 #endif
 #endif
 
-#ifdef HAVE_X11
-#include <gdk/x11/gdkx.h>
-#endif
-
-#ifndef HAVE_X11
 #ifdef HAVE_GTK4
 #include <gdk/wayland/gdkwayland.h>
 #else
+#ifdef HAVE_X11
+#include <gdk/x11/gdkx.h>
+#else
 #include <gdk/gdkwayland.h>
 #endif
-#define GDK_IS_X11_DISPLAY(object)        !(G_TYPE_CHECK_INSTANCE_TYPE ((object), GDK_TYPE_WAYLAND_DISPLAY))
 #endif
 
-#include <libmateweather/mateweather-prefs.h>
-#include <libmateweather/location-entry.h>
-#include <libmateweather/timezone-menu.h>
+#include <libnexaris-weather/nexarisweather-prefs.h>
+#include <libnexaris-weather/location-entry.h>
+#include <libnexaris-weather/timezone-menu.h>
 
 #include "clock.h"
 
@@ -153,8 +149,8 @@ struct _ClockData {
         GtkWidget *prefs_location_edit_button;
         GtkWidget *prefs_location_remove_button;
 
-        MateWeatherLocationEntry *location_entry;
-        MateWeatherTimezoneMenu *zone_combo;
+        NexarisWeatherLocationEntry *location_entry;
+        NexarisWeatherTimezoneMenu *zone_combo;
 
         GtkWidget *time_settings_button;
         GtkWidget *calendar;
@@ -191,7 +187,7 @@ struct _ClockData {
         time_t             current_time;
         char              *timeformat;
         guint              timeout;
-        MatePanelAppletOrient  orient;
+        NexarisPanelAppletOrient  orient;
         int                size;
         int                old_width;
         int                old_height;
@@ -250,8 +246,8 @@ static void display_about_dialog      (GSimpleAction *action, GVariant *param,
                                        ClockData  *cd);
 static void position_calendar_popup   (ClockData  *cd);
 static void update_orient (ClockData *cd);
-static void applet_change_orient (MatePanelApplet       *applet,
-                                  MatePanelAppletOrient  orient,
+static void applet_change_orient (NexarisPanelApplet       *applet,
+                                  NexarisPanelAppletOrient  orient,
                                   ClockData         *cd);
 
 static void edit_hide (GtkWidget *unused, ClockData *cd);
@@ -400,7 +396,7 @@ get_itime (time_t current_time)
 /* adapted from panel-toplevel.c */
 static int
 calculate_minimum_height (GtkWidget        *widget,
-                          MatePanelAppletOrient orientation)
+                          NexarisPanelAppletOrient orientation)
 {
         GtkStyleContext *style_context;
         PangoFontDescription *font_desc;
@@ -433,8 +429,8 @@ calculate_minimum_height (GtkWidget        *widget,
         style_context = panel_widget_get_style_context (widget);
         panel_style_context_get_padding (style_context, &padding);
 
-        if (orientation == MATE_PANEL_APPLET_ORIENT_UP
-            || orientation == MATE_PANEL_APPLET_ORIENT_DOWN) {
+        if (orientation == Nexaris_PANEL_APPLET_ORIENT_UP
+            || orientation == Nexaris_PANEL_APPLET_ORIENT_DOWN) {
                 thickness = padding.top + padding.bottom;
         } else {
                 thickness = padding.left + padding.right;
@@ -907,20 +903,20 @@ create_calendar (ClockData *cd)
         char      *prefs_path;
         char      *fallback_path = NULL;
 
-        prefs_path = mate_panel_applet_get_preferences_path (MATE_PANEL_APPLET (cd->applet));
+        prefs_path = nexaris_panel_applet_get_preferences_path (Nexaris_PANEL_APPLET (cd->applet));
 
         /* Provide a fallback preferences path in case the applet doesn't
          * provide one. This happens when running outside the actual panel,
-         * like in mate-panel-test-applets */
+         * like in nexaris-panel-test-applets */
         if (!prefs_path || !prefs_path[0]) {
-                fallback_path = g_strdup ("/org/mate/panel/applets/clock/");
+                fallback_path = g_strdup ("/org/nexaris/panel/applets/clock/");
                 g_free (prefs_path);
                 prefs_path = fallback_path;
         }
 
         window = calendar_window_new (&cd->current_time,
                                       prefs_path,
-                                      cd->orient == MATE_PANEL_APPLET_ORIENT_UP,
+                                      cd->orient == Nexaris_PANEL_APPLET_ORIENT_UP,
                                       cd->settings);
         g_free (prefs_path);
 
@@ -950,7 +946,7 @@ create_calendar (ClockData *cd)
 
         /*Name this window so the default theme can be overridden in panel theme,
         otherwise default GtkWindow bg will be pulled in and override transparency */
-        gtk_widget_set_name(window, "MatePanelPopupWindow");
+        gtk_widget_set_name(window, "NexarisPanelPopupWindow");
 
         return window;
 }
@@ -958,139 +954,6 @@ create_calendar (ClockData *cd)
 static void
 position_calendar_popup (ClockData *cd)
 {
-#if defined(HAVE_X11) && defined(GDK_WINDOWING_X11)
-        if (GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
-        {
-                int             button_w, button_h;
-                int             x, y;
-                int             w, h;
-                gboolean        found_monitor = FALSE;
-                GdkRectangle    monitor;
-                GdkDisplay     *display;
-                GdkSurface     *toplevel_surface;
-                GtkWidget      *toplevel;
-                Display        *xdpy;
-                Window          popup_xid;
-
-                display = gtk_widget_get_display (GTK_WIDGET (cd->calendar_popup));
-                xdpy = panel_x11_display_get_xdisplay (display);
-
-                /* position of the panel button in root coordinates */
-                toplevel = gtk_widget_get_ancestor (cd->panel_button, GTK_TYPE_WINDOW);
-                toplevel_surface = gtk_widget_get_native (toplevel) != NULL
-                                   ? gtk_native_get_surface (gtk_widget_get_native (toplevel))
-                                   : NULL;
-                x = y = 0;
-                if (toplevel_surface != NULL && GDK_IS_X11_SURFACE (toplevel_surface))
-                {
-                        Window child;
-                        int rx, ry;
-                        XTranslateCoordinates (xdpy,
-                                               panel_x11_surface_get_xid (toplevel_surface),
-                                               DefaultRootWindow (xdpy),
-                                               0, 0, &rx, &ry, &child);
-                        x = rx;
-                        y = ry;
-                }
-
-                {
-                        graphene_rect_t bounds;
-                        if (gtk_widget_compute_bounds (cd->panel_button, toplevel, &bounds))
-                        {
-                                x += (int) graphene_rect_get_x (&bounds);
-                                y += (int) graphene_rect_get_y (&bounds);
-                        }
-                }
-
-                w = gtk_widget_get_width (cd->calendar_popup);
-                h = gtk_widget_get_height (cd->calendar_popup);
-                if (w <= 1 || h <= 1)
-                {
-                        int min_w, nat_w, min_h, nat_h;
-                        gtk_widget_measure (cd->calendar_popup, GTK_ORIENTATION_HORIZONTAL, -1,
-                                            &min_w, &nat_w, NULL, NULL);
-                        gtk_widget_measure (cd->calendar_popup, GTK_ORIENTATION_VERTICAL, -1,
-                                            &min_h, &nat_h, NULL, NULL);
-                        w = nat_w > 1 ? nat_w : min_w;
-                        h = nat_h > 1 ? nat_h : min_h;
-                }
-
-                button_w = gtk_widget_get_width (cd->panel_button);
-                button_h = gtk_widget_get_height (cd->panel_button);
-
-                {
-                        GListModel *monitors = gdk_display_get_monitors (display);
-                        guint i, n_monitors = monitors ? g_list_model_get_n_items (monitors) : 0;
-                        for (i = 0; i < n_monitors; i++) {
-                                GdkMonitor *mon = g_list_model_get_item (monitors, i);
-                                GdkRectangle geom;
-                                gdk_monitor_get_geometry (mon, &geom);
-                                monitor = geom;
-                                g_object_unref (mon);
-                                if (x >= monitor.x && x <= monitor.x + monitor.width &&
-                                    y >= monitor.y && y <= monitor.y + monitor.height) {
-                                        found_monitor = TRUE;
-                                        break;
-                                }
-                        }
-                }
-
-                if (!found_monitor) {
-                        GListModel *monitors = gdk_display_get_monitors (display);
-                        monitor.x = 0;
-                        monitor.y = 0;
-                        monitor.width = 1024;
-                        monitor.height = 768;
-                        if (monitors && g_list_model_get_n_items (monitors) > 0) {
-                                GdkMonitor *mon = g_list_model_get_item (monitors, 0);
-                                GdkRectangle geom;
-                                gdk_monitor_get_geometry (mon, &geom);
-                                monitor.x = geom.x;
-                                monitor.y = geom.y;
-                                monitor.width = geom.width;
-                                monitor.height = geom.height;
-                                g_object_unref (mon);
-                        }
-                }
-
-                /* Based on panel orientation, position the popup. */
-                switch (cd->orient) {
-                case MATE_PANEL_APPLET_ORIENT_RIGHT:
-                        x += button_w;
-                        if ((y + h) > monitor.y + monitor.height)
-                                y -= (y + h) - (monitor.y + monitor.height);
-                        break;
-                case MATE_PANEL_APPLET_ORIENT_LEFT:
-                        x -= w;
-                        if ((y + h) > monitor.y + monitor.height)
-                                y -= (y + h) - (monitor.y + monitor.height);
-                        break;
-                case MATE_PANEL_APPLET_ORIENT_DOWN:
-                        y += button_h;
-                        if ((x + w) > monitor.x + monitor.width)
-                                x -= (x + w) - (monitor.x + monitor.width);
-                        break;
-                case MATE_PANEL_APPLET_ORIENT_UP:
-                        y -= h;
-                        if ((x + w) > monitor.x + monitor.width)
-                                x -= (x + w) - (monitor.x + monitor.width);
-                        break;
-                }
-
-                {
-                        GdkSurface *surface = gtk_native_get_surface (
-                                gtk_widget_get_native (GTK_WIDGET (cd->calendar_popup)));
-                        if (surface != NULL && GDK_IS_X11_SURFACE (surface))
-                        {
-                                popup_xid = panel_x11_surface_get_xid (surface);
-                                XMoveWindow (xdpy, popup_xid, x, y);
-                                XFlush (xdpy);
-                        }
-                }
-                gtk_window_set_gravity (GTK_WINDOW (cd->calendar_popup), GDK_GRAVITY_NORTH_WEST);
-        }
-#endif
-
 #if defined(CLOCK_INPROCESS) && defined(HAVE_WAYLAND) && defined(GDK_WINDOWING_WAYLAND)
         if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
         {
@@ -1182,22 +1045,22 @@ position_calendar_popup (ClockData *cd)
                 /*Same placement rules as the X11 path, in output
                  *coordinates, clamped to the monitor*/
                 switch (cd->orient) {
-                case MATE_PANEL_APPLET_ORIENT_RIGHT:
+                case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
                         x += button_w;
                         if ((y + h) > mon_geom.y + mon_geom.height)
                                 y -= (y + h) - (mon_geom.y + mon_geom.height);
                         break;
-                case MATE_PANEL_APPLET_ORIENT_LEFT:
+                case Nexaris_PANEL_APPLET_ORIENT_LEFT:
                         x -= w;
                         if ((y + h) > mon_geom.y + mon_geom.height)
                                 y -= (y + h) - (mon_geom.y + mon_geom.height);
                         break;
-                case MATE_PANEL_APPLET_ORIENT_DOWN:
+                case Nexaris_PANEL_APPLET_ORIENT_DOWN:
                         y += button_h;
                         if ((x + w) > mon_geom.x + mon_geom.width)
                                 x -= (x + w) - (mon_geom.x + mon_geom.width);
                         break;
-                case MATE_PANEL_APPLET_ORIENT_UP:
+                case Nexaris_PANEL_APPLET_ORIENT_UP:
                         y -= h;
                         if ((x + w) > mon_geom.x + mon_geom.width)
                                 x -= (x + w) - (mon_geom.x + mon_geom.width);
@@ -1596,7 +1459,7 @@ toggle_calendar (GtkWidget *button,
 }
 
 static gboolean
-clock_applet_activate (MatePanelApplet *applet,
+clock_applet_activate (NexarisPanelApplet *applet,
                        const gchar     *action,
                        guint32          timestamp,
                        ClockData       *cd)
@@ -1779,14 +1642,14 @@ create_clock_widget (ClockData *cd)
 
         cd->props = NULL;
         cd->orient = -1;
-        cd->size = mate_panel_applet_get_size (MATE_PANEL_APPLET (cd->applet));
+        cd->size = nexaris_panel_applet_get_size (Nexaris_PANEL_APPLET (cd->applet));
 
         update_panel_weather (cd);
 
         /* Refresh the clock so that it paints its first state */
         refresh_clock_timeout (cd);
-        applet_change_orient (MATE_PANEL_APPLET (cd->applet),
-                              mate_panel_applet_get_orient (MATE_PANEL_APPLET (cd->applet)),
+        applet_change_orient (Nexaris_PANEL_APPLET (cd->applet),
+                              nexaris_panel_applet_get_orient (Nexaris_PANEL_APPLET (cd->applet)),
                               cd);
 }
 
@@ -1826,10 +1689,10 @@ update_orient (ClockData *cd)
         min_width = calculate_minimum_width (cd->panel_button, text);
         alloc_width = gtk_widget_get_width (cd->panel_button);
 
-        if (cd->orient == MATE_PANEL_APPLET_ORIENT_LEFT &&
+        if (cd->orient == Nexaris_PANEL_APPLET_ORIENT_LEFT &&
             min_width > alloc_width)
                 new_angle = 270;
-        else if (cd->orient == MATE_PANEL_APPLET_ORIENT_RIGHT &&
+        else if (cd->orient == Nexaris_PANEL_APPLET_ORIENT_RIGHT &&
                  min_width > alloc_width)
                 new_angle = 90;
         else
@@ -1843,8 +1706,8 @@ update_orient (ClockData *cd)
 
 /* this is when the panel orientation changes */
 static void
-applet_change_orient (MatePanelApplet       *applet,
-                      MatePanelAppletOrient  orient,
+applet_change_orient (NexarisPanelApplet       *applet,
+                      NexarisPanelAppletOrient  orient,
                       ClockData         *cd)
 {
         GtkOrientation o;
@@ -1855,16 +1718,16 @@ applet_change_orient (MatePanelApplet       *applet,
         cd->orient = orient;
 
         switch (cd->orient) {
-        case MATE_PANEL_APPLET_ORIENT_RIGHT:
+        case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
                 o = GTK_ORIENTATION_VERTICAL;
                 break;
-        case MATE_PANEL_APPLET_ORIENT_LEFT:
+        case Nexaris_PANEL_APPLET_ORIENT_LEFT:
                 o = GTK_ORIENTATION_VERTICAL;
                 break;
-        case MATE_PANEL_APPLET_ORIENT_DOWN:
+        case Nexaris_PANEL_APPLET_ORIENT_DOWN:
                 o = GTK_ORIENTATION_HORIZONTAL;
                 break;
-        case MATE_PANEL_APPLET_ORIENT_UP:
+        case Nexaris_PANEL_APPLET_ORIENT_UP:
                 o = GTK_ORIENTATION_HORIZONTAL;
                 break;
         default:
@@ -1892,8 +1755,8 @@ panel_button_pixels_changed (ClockData *cd, int width, int height)
         cd->old_width = width;
         cd->old_height = height;
 
-        if (cd->orient == MATE_PANEL_APPLET_ORIENT_LEFT ||
-            cd->orient == MATE_PANEL_APPLET_ORIENT_RIGHT)
+        if (cd->orient == Nexaris_PANEL_APPLET_ORIENT_LEFT ||
+            cd->orient == Nexaris_PANEL_APPLET_ORIENT_RIGHT)
                 new_size = width;
         else
                 new_size = height;
@@ -2065,12 +1928,12 @@ set_time_callback (ClockData *cd, GError *error)
         GtkWidget *window;
 
         if (error) {
-                GtkWidget *dialog = mate_panel_message_dialog_new (NULL,
+                GtkWidget *dialog = nexaris_panel_message_dialog_new (NULL,
                                                                    GTK_MESSAGE_ERROR,
                                                                    _("Failed to set the system time"));
 
-                mate_panel_message_dialog_set_secondary_text (dialog, error->message);
-                mate_panel_dialog_add_button (MATE_PANEL_DIALOG (dialog),
+                nexaris_panel_message_dialog_set_secondary_text (dialog, error->message);
+                nexaris_panel_dialog_add_button (Nexaris_PANEL_DIALOG (dialog),
                                               _("_Close"), "window-close",
                                               GTK_RESPONSE_CLOSE);
                 g_signal_connect (dialog, "response",
@@ -2425,7 +2288,7 @@ show_temperature_changed (GSettings    *settings,
 }
 
 static void
-weather_icon_updated_cb (MatePanelApplet *applet,
+weather_icon_updated_cb (NexarisPanelApplet *applet,
                              gint icon_size,
                              gpointer       data)
 {
@@ -2438,7 +2301,7 @@ weather_icon_updated_cb (MatePanelApplet *applet,
 
         theme = gtk_icon_theme_get_for_display (gtk_widget_get_display (GTK_WIDGET (cd->applet)));
 
-        icon_size = mate_panel_applet_get_size (MATE_PANEL_APPLET (cd->applet));
+        icon_size = nexaris_panel_applet_get_size (Nexaris_PANEL_APPLET (cd->applet));
         icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (cd->applet));
         /*Iterate through the icon sizes so they can be kept sharp*/
         if (icon_size < 22)
@@ -2487,7 +2350,7 @@ location_weather_updated_cb (ClockLocation *location,
 
         theme = gtk_icon_theme_get_for_display (gtk_widget_get_display (GTK_WIDGET (cd->applet)));
 
-        icon_size = mate_panel_applet_get_size (MATE_PANEL_APPLET (cd->applet));
+        icon_size = nexaris_panel_applet_get_size (Nexaris_PANEL_APPLET (cd->applet));
         icon_scale = gtk_widget_get_scale_factor (GTK_WIDGET (cd->applet));
 
         /*Iterate through the icon sizes so they can be kept sharp*/
@@ -2683,7 +2546,7 @@ cities_changed (GSettings    *settings,
 
         context = g_markup_parse_context_new (&location_parser, 0, &data, NULL);
 
-        cur = mate_panel_applet_settings_get_gslist (settings, key);
+        cur = nexaris_panel_applet_settings_get_gslist (settings, key);
 
         for (l = cur; l; l = l->next) {
                 char *str = l->data;
@@ -2813,7 +2676,7 @@ show_week_changed (GSettings    *settings,
 static void
 setup_gsettings (ClockData *cd)
 {
-        cd->settings = mate_panel_applet_settings_new (MATE_PANEL_APPLET (cd->applet), CLOCK_SCHEMA);
+        cd->settings = nexaris_panel_applet_settings_new (Nexaris_PANEL_APPLET (cd->applet), CLOCK_SCHEMA);
 
         g_signal_connect (cd->settings, "changed::" KEY_FORMAT, G_CALLBACK (format_changed), cd);
         g_signal_connect (cd->settings, "changed::" KEY_SHOW_SECONDS, G_CALLBACK (show_seconds_changed), cd);
@@ -2968,11 +2831,11 @@ setup_monitor_for_resume (ClockData *cd)
 }
 
 static gboolean
-fill_clock_applet (MatePanelApplet *applet)
+fill_clock_applet (NexarisPanelApplet *applet)
 {
         ClockData      *cd;
 
-        mate_panel_applet_set_flags (applet, MATE_PANEL_APPLET_EXPAND_MINOR);
+        nexaris_panel_applet_set_flags (applet, Nexaris_PANEL_APPLET_EXPAND_MINOR);
 
         cd = g_new0 (ClockData, 1);
         cd->fixed_width = -1;
@@ -3015,7 +2878,7 @@ fill_clock_applet (MatePanelApplet *applet)
                 GMenu             *menu = g_menu_new ();
                 GMenu             *section;
                 gboolean           locked_down =
-                        mate_panel_applet_get_locked_down (MATE_PANEL_APPLET (cd->applet));
+                        nexaris_panel_applet_get_locked_down (Nexaris_PANEL_APPLET (cd->applet));
 
 #define CLOCK_ADD_ACTION(name, cb)                                     \
         action = g_simple_action_new (name, NULL);                      \
@@ -3050,7 +2913,7 @@ fill_clock_applet (MatePanelApplet *applet)
 
                 gtk_widget_insert_action_group (GTK_WIDGET (cd->applet),
                                                 "clock", G_ACTION_GROUP (actions));
-                mate_panel_applet_setup_menu (MATE_PANEL_APPLET (cd->applet),
+                nexaris_panel_applet_setup_menu (Nexaris_PANEL_APPLET (cd->applet),
                                                G_MENU_MODEL (menu));
                 g_object_unref (menu);
                 g_object_unref (actions);
@@ -3143,7 +3006,7 @@ save_cities_store (ClockData *cd)
         }
 
         locs = g_slist_reverse (locs);
-        mate_panel_applet_settings_set_gslist (cd->settings, KEY_CITIES, locs);
+        nexaris_panel_applet_settings_set_gslist (cd->settings, KEY_CITIES, locs);
         g_slist_free_full (locs, g_free);
 }
 
@@ -3162,11 +3025,11 @@ run_prefs_edit_save (GtkButton *button, ClockData *cd)
         const gchar *timezone, *weather_code;
         gchar *city, *name;
 
-        MateWeatherLocation *gloc;
+        NexarisWeatherLocation *gloc;
         gfloat lat = 0;
         gfloat lon = 0;
 
-        timezone = mateweather_timezone_menu_get_tzid (cd->zone_combo);
+        timezone = nexarisweather_timezone_menu_get_tzid (cd->zone_combo);
         if (!timezone) {
                 edit_hide (NULL, cd);
                 return;
@@ -3176,13 +3039,13 @@ run_prefs_edit_save (GtkButton *button, ClockData *cd)
         weather_code = NULL;
         name = NULL;
 
-        gloc = mateweather_location_entry_get_location (cd->location_entry);
+        gloc = nexarisweather_location_entry_get_location (cd->location_entry);
         if (gloc) {
-                city = mateweather_location_get_city_name (gloc);
-                weather_code = mateweather_location_get_code (gloc);
+                city = nexarisweather_location_get_city_name (gloc);
+                weather_code = nexarisweather_location_get_code (gloc);
         }
 
-        if (mateweather_location_entry_has_custom_text (cd->location_entry)) {
+        if (nexarisweather_location_entry_has_custom_text (cd->location_entry)) {
                 name = gtk_editable_get_chars (GTK_EDITABLE (cd->location_entry), 0, -1);
         }
 
@@ -3291,10 +3154,10 @@ static void
 fill_timezone_combo_from_location (ClockData *cd, ClockLocation *loc)
 {
         if (loc != NULL) {
-                mateweather_timezone_menu_set_tzid (cd->zone_combo,
+                nexarisweather_timezone_menu_set_tzid (cd->zone_combo,
                                                  clock_location_get_timezone (loc));
         } else {
-                mateweather_timezone_menu_set_tzid (cd->zone_combo, NULL);
+                nexarisweather_timezone_menu_set_tzid (cd->zone_combo, NULL);
         }
 }
 
@@ -3307,7 +3170,7 @@ location_update_ok_sensitivity (ClockData *cd)
 
         ok_button = _clock_get_widget (cd, "edit-location-ok-button");
 
-        timezone = mateweather_timezone_menu_get_tzid (cd->zone_combo);
+        timezone = nexarisweather_timezone_menu_get_tzid (cd->zone_combo);
         name = gtk_editable_get_chars (GTK_EDITABLE (cd->location_entry), 0, -1);
 
         if (timezone && name && name[0] != '\0') {
@@ -3322,27 +3185,27 @@ location_update_ok_sensitivity (ClockData *cd)
 static void
 location_changed (GObject *object, GParamSpec *param, ClockData *cd)
 {
-        MateWeatherLocationEntry *entry = MATEWEATHER_LOCATION_ENTRY (object);
-        MateWeatherLocation *gloc;
-        MateWeatherTimezone *zone;
+        NexarisWeatherLocationEntry *entry = NexarisWEATHER_LOCATION_ENTRY (object);
+        NexarisWeatherLocation *gloc;
+        NexarisWeatherTimezone *zone;
         gboolean latlon_valid;
         double latitude = 0.0, longitude = 0.0;
 
-        gloc = mateweather_location_entry_get_location (entry);
+        gloc = nexarisweather_location_entry_get_location (entry);
 
-        latlon_valid = gloc && mateweather_location_has_coords (gloc);
+        latlon_valid = gloc && nexarisweather_location_has_coords (gloc);
         if (latlon_valid)
-                mateweather_location_get_coords (gloc, &latitude, &longitude);
+                nexarisweather_location_get_coords (gloc, &latitude, &longitude);
         update_coords (cd, latlon_valid, latitude, longitude);
 
-        zone = gloc ? mateweather_location_get_timezone (gloc) : NULL;
+        zone = gloc ? nexarisweather_location_get_timezone (gloc) : NULL;
         if (zone)
-                mateweather_timezone_menu_set_tzid (cd->zone_combo, mateweather_timezone_get_tzid (zone));
+                nexarisweather_timezone_menu_set_tzid (cd->zone_combo, nexarisweather_timezone_get_tzid (zone));
         else
-                mateweather_timezone_menu_set_tzid (cd->zone_combo, NULL);
+                nexarisweather_timezone_menu_set_tzid (cd->zone_combo, NULL);
 
         if (gloc)
-                mateweather_location_unref (gloc);
+                nexarisweather_location_unref (gloc);
 }
 
 static void
@@ -3366,8 +3229,8 @@ edit_clear (ClockData *cd)
         GtkWidget *lon_combo = _clock_get_widget (cd, "edit-location-longitude-combo");
 
         /* clear out the old data */
-        mateweather_location_entry_set_location (cd->location_entry, NULL);
-        mateweather_timezone_menu_set_tzid (cd->zone_combo, NULL);
+        nexarisweather_location_entry_set_location (cd->location_entry, NULL);
+        nexarisweather_timezone_menu_set_tzid (cd->zone_combo, NULL);
 
         gtk_editable_set_text (GTK_EDITABLE (lat_entry), "");
         gtk_editable_set_text (GTK_EDITABLE (lon_entry), "");
@@ -3429,7 +3292,7 @@ static void
 prefs_help (GtkWidget *widget, ClockData *cd)
 {
         clock_utils_display_help (cd->prefs_window,
-                                  "mate-clock", "clock-settings");
+                                  "nexaris-clock", "clock-settings");
 }
 
 static void
@@ -3492,7 +3355,7 @@ edit_tree_row (ClockData *cd, ClockLocation *loc)
 
         edit_clear (cd);
 
-        mateweather_location_entry_set_city (cd->location_entry,
+        nexarisweather_location_entry_set_city (cd->location_entry,
                                           clock_location_get_city (loc),
                                           clock_location_get_weather_code (loc));
         name = clock_location_get_name (loc);
@@ -3700,7 +3563,7 @@ fill_prefs_window (ClockData *cd)
 
         for (i = 0; temperatures[i] != -1; i++)
                 gtk_string_list_append (model,
-                                        mateweather_prefs_get_temp_display_name (temperatures[i]));
+                                        nexarisweather_prefs_get_temp_display_name (temperatures[i]));
 
         clock_drop_down_set_model (widget, G_LIST_MODEL (model));
         g_object_unref (model);
@@ -3717,7 +3580,7 @@ fill_prefs_window (ClockData *cd)
 
         for (i = 0; speeds[i] != -1; i++)
                 gtk_string_list_append (model,
-                                        mateweather_prefs_get_speed_display_name (speeds[i]));
+                                        nexarisweather_prefs_get_speed_display_name (speeds[i]));
 
         clock_drop_down_set_model (widget, G_LIST_MODEL (model));
         g_object_unref (model);
@@ -3743,7 +3606,7 @@ ensure_prefs_window_is_created (ClockData *cd)
         GtkWidget *location_name_label;
         GtkWidget *timezone_label;
         GtkSingleSelection *selection;
-        MateWeatherLocation *world;
+        NexarisWeatherLocation *world;
 
         if (cd->prefs_window)
                 return;
@@ -3802,10 +3665,10 @@ ensure_prefs_window_is_created (ClockData *cd)
 
         edit_ok_button = _clock_get_widget (cd, "edit-location-ok-button");
 
-        world = mateweather_location_new_world (FALSE);
+        world = nexarisweather_location_new_world (FALSE);
 
         location_box = _clock_get_widget (cd, "edit-location-name-box");
-        cd->location_entry = MATEWEATHER_LOCATION_ENTRY (mateweather_location_entry_new (world));
+        cd->location_entry = NexarisWEATHER_LOCATION_ENTRY (nexarisweather_location_entry_new (world));
         gtk_widget_set_visible (GTK_WIDGET (cd->location_entry), TRUE);
         gtk_box_append (GTK_BOX (location_box), GTK_WIDGET (cd->location_entry));
         gtk_label_set_mnemonic_widget (GTK_LABEL (location_name_label),
@@ -3817,7 +3680,7 @@ ensure_prefs_window_is_created (ClockData *cd)
                           G_CALLBACK (location_name_changed), cd);
 
         zone_box = _clock_get_widget (cd, "edit-location-timezone-box");
-        cd->zone_combo = MATEWEATHER_TIMEZONE_MENU (mateweather_timezone_menu_new (world));
+        cd->zone_combo = NexarisWEATHER_TIMEZONE_MENU (nexarisweather_timezone_menu_new (world));
         gtk_widget_set_visible (GTK_WIDGET (cd->zone_combo), TRUE);
         gtk_box_append (GTK_BOX (zone_box), GTK_WIDGET (cd->zone_combo));
         gtk_label_set_mnemonic_widget (GTK_LABEL (timezone_label),
@@ -3826,7 +3689,7 @@ ensure_prefs_window_is_created (ClockData *cd)
         g_signal_connect (cd->zone_combo, "notify::tzid",
                           G_CALLBACK (location_timezone_changed), cd);
 
-        mateweather_location_unref (world);
+        nexarisweather_location_unref (world);
 
         coords_combo_init (_clock_get_widget (cd, "edit-location-latitude-combo"),
                            _("North"), _("South"));
@@ -3916,7 +3779,7 @@ static void
 display_help_dialog (GSimpleAction *action, GVariant *param,
                      ClockData *cd)
 {
-        clock_utils_display_help (cd->applet, "mate-clock", NULL);
+        clock_utils_display_help (cd->applet, "nexaris-clock", NULL);
 }
 
 static void display_about_dialog(GSimpleAction *action, GVariant *param, ClockData *cd)
@@ -3938,7 +3801,7 @@ static void display_about_dialog(GSimpleAction *action, GVariant *param, ClockDa
                 "authors", authors,
                 "comments", _("The Clock displays the current time and date"),
                 "copyright", _("Copyright \xc2\xa9 1998-2004 Free Software Foundation, Inc.\n"
-                               "Copyright \xc2\xa9 2012-2021 MATE developers"),
+                               "Copyright \xc2\xa9 2012-2021 Nexaris developers"),
                 "documenters", documenters,
                 "logo-icon-name", CLOCK_ICON,
                 "translator-credits", _("translator-credits"),
@@ -3952,7 +3815,7 @@ static void display_about_dialog(GSimpleAction *action, GVariant *param, ClockDa
 }
 
 static gboolean
-clock_factory (MatePanelApplet *applet,
+clock_factory (NexarisPanelApplet *applet,
                const char  *iid,
                gpointer     data)
 {
@@ -3965,13 +3828,13 @@ clock_factory (MatePanelApplet *applet,
 }
 
 #ifdef CLOCK_INPROCESS
-MATE_PANEL_APPLET_IN_PROCESS_FACTORY ("ClockAppletFactory",
+Nexaris_PANEL_APPLET_IN_PROCESS_FACTORY ("ClockAppletFactory",
                                  PANEL_TYPE_APPLET,
                                  "ClockApplet",
                                  clock_factory,
                                  NULL)
 #else
-MATE_PANEL_APPLET_OUT_PROCESS_FACTORY ("ClockAppletFactory",
+Nexaris_PANEL_APPLET_OUT_PROCESS_FACTORY ("ClockAppletFactory",
                                   PANEL_TYPE_APPLET,
                                   "ClockApplet",
                                   clock_factory,

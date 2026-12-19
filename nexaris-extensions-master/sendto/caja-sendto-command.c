@@ -653,7 +653,7 @@ caja_sendto_create_ui (void)
 	gint pack_type;
 
 	builder = gtk_builder_new ();
-	if (gtk_builder_add_from_resource (builder, "/org/mate/caja/extensions/sendto/caja-sendto.ui", &error) == 0) {
+	if (gtk_builder_add_from_resource (builder, "/org/nexaris/caja/extensions/sendto/caja-sendto.ui", &error) == 0) {
 		g_warning ("Could not parse UI definition: %s", error->message);
 		g_error_free (error);
 	}
@@ -958,7 +958,7 @@ int main (int argc, char **argv)
 	GError *error = NULL;
 
 #ifdef ENABLE_NLS
-	bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+	bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 	textdomain (GETTEXT_PACKAGE);
 #endif /* ENABLE_NLS */
@@ -974,7 +974,7 @@ int main (int argc, char **argv)
 	g_option_context_free (context);
 	gtk_init ();
 
-	settings = g_settings_new ("org.mate.Caja.Sendto");
+	settings = g_settings_new ("org.nexaris.Caja.Sendto");
 	caja_sendto_init ();
 	if (caja_sendto_plugin_init () == FALSE) {
 		GtkWidget *error_dialog, *box, *label, *button;

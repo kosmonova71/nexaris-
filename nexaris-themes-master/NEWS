@@ -1,3 +1,11 @@
+### Unreleased
+
+  * themes: add NexarisEmber theme with matching menu icon and wallpaper
+  * build: install GTK4 and libAdapta theme assets with the theme package
+  * gtk4: fix invalid libAdapta CSS and style titlebars and window controls
+  * lightdm: add GTK3 greeter styling for GTK3 theme variants
+  * gdm: add an opt-in GNOME Shell greeter styling extension
+
 ### 3.22.26 (GTK 3.22)
 
   * Re-release after fixing ci
@@ -15,8 +23,8 @@
   * Traditional*: Fix selectors for toolbar buttons (#302)
   * Fix headerbar rendering in GNOME 1.41 apps
   * Fix button states of charpick-applet with Yaru themes
-  * BLACKMATE: fix dictionary applet in panel
-  * BlackMATE: fix issues with tasklist, charpick buttons
+  * BLACKNexaris: fix dictionary applet in panel
+  * BlackNexaris: fix issues with tasklist, charpick buttons
 
 ### 3.22.23 (GTK 3.22)
 
@@ -32,7 +40,7 @@
   * i18n: icon theme ContrastHigh
   * Set gtk-print-preview-command in settings.ini
   * Remove the execution bit
-  * Remove USE_MATE2_MACROS from autogen.sh (legacy)
+  * Remove USE_Nexaris2_MACROS from autogen.sh (legacy)
   * Green-Submarine: Use procedural adaptive-sized icons
   * Blue-submarine: Use procedural adaptive-sized icons
   * gtk-widgets.css: Add the missing .context-menu class
@@ -45,23 +53,23 @@
 
   * Translations update
   * GreenLaguna: add selectable metacity theme with borders
-  * BlackMATE: Restore 1px border metacity theme for the composited case
-  * BlackMATE: add selectable metacity theme with borders
+  * BlackNexaris: Restore 1px border metacity theme for the composited case
+  * BlackNexaris: add selectable metacity theme with borders
   * Submarine: add metacity themes with huge borders
   * Menta: add selectable metacity theme with borders
   * Change url project's website
   * GreenSubmarine: use menta icon theme
-  * BlackMATE: provide enough border to resize windows with recent changes elsewhere
+  * BlackNexaris: provide enough border to resize windows with recent changes elsewhere
   * GreenLaguna: add metacity-theme-3.xml version back
   * include GtkStock icons directly in HCI
   * all themes: adjustments for headerbars
-  * Update mate-desktop icon for ContrastHigh theme
+  * Update nexaris-desktop icon for ContrastHigh theme
   * Remove unused icons
   * Menta: metacity-3, rounded corners for modal-dialogs
   * Menta: improve GtkSwitch
   * Menta: improve metacity-theme-3
   * menta: GtkSwich, disable on/off characters
-  * Rename gnome-power-manager.png to mate-power-manager.png
+  * Rename gnome-power-manager.png to nexaris-power-manager.png
 
 ### 3.22.19 (GTK 3.22)
 
@@ -69,7 +77,7 @@
   * add Travis-CI support
   * TOK/TG: fix menubar view for LibreOffice
   * Menta metacity: synchronize frame_geometry
-  * BlackMATE: fix invisible checkboxes in Firefox content when userChrome.css is used
+  * BlackNexaris: fix invisible checkboxes in Firefox content when userChrome.css is used
   * Trad. and Menta themes: fix menu accelerator
   * submarine: fix font-color headerbar button.default
   * Trad. and GreenLaguna: fix lightdm-gtk panel
@@ -96,7 +104,7 @@
   * all themes: xrandr-applet menu styling
   * Submarine/GreenLaguna: fix bg of foo-scroll-area
   * Menta themes: fix background size for windows-control icons
-  * all themes: Mate Panel: Fix align with CheckBoxes in applet popup menu
+  * all themes: Nexaris Panel: Fix align with CheckBoxes in applet popup menu
   * Menta themes: use icons with best resolution
   * HighContrast: use HC icon-theme
   * Fix more HighContrast themes visibility with metacity
@@ -110,8 +118,8 @@
 3.22.16 (GTK 3.22)
 
     Menta themes: use black cursor theme
-    BlackMATE: Fix for Google Chrome/Chromium
-    BlackMATE: Fix some runtime warnings
+    BlackNexaris: Fix for Google Chrome/Chromium
+    BlackNexaris: Fix some runtime warnings
     add black cursor theme
     cursor theme: use HIDIPI cursors
     All themes: some improvements for WebKitGtk2
@@ -129,10 +137,10 @@
   * submarine themes: remove padding from caja-sidebar treeview
   * all themes caja: remove right-border from scrolledwindow.frame
   * Menta metacity themes: remove left/right-border for maximised windows
-  * BlackMATE: write the border on scrollbar trough
+  * BlackNexaris: write the border on scrollbar trough
   * all themes: remove right-border from scrolledwindow.frame
   * submarine themes: fix fg color of button.suggested-action in headerbars
-  * BlackMATE: Workaround for Yelp/Lireoffice/Firefox scrollbar issue
+  * BlackNexaris: Workaround for Yelp/Lireoffice/Firefox scrollbar issue
   * Revert "Gtk+-3.20 all themes: fix redraw issue with yelp"
 
 3.22.14 (GTK 3.22)
@@ -143,10 +151,10 @@
   * Gtk+-3.20 submarine: set font color for spinbutton entry
   * Gtk+-3.20 submarine themes: fix a jumpin button in headerbar of gitg
   * Gtk+-3.20 submarine themes: setup dnd for caja-icon-view
-  * Gtk+-3.20 T. themes: fix double border in mate-volume-control notebook
+  * Gtk+-3.20 T. themes: fix double border in nexaris-volume-control notebook
   * Gtk+-3.20 Submarine themes: fix focus state of pluma-statusbar-button
   * Gtk+-3.20 Most themes: style menuitem accelerator hover
-  * All themes: change syntax for loading panel-grid image for mate-1.20
+  * All themes: change syntax for loading panel-grid image for nexaris-1.20
   * Gtk+-3.20 submarine themes: set top borderradius for .titlebar > headerbar
   * Gtk+-3.20 Most Themes: fix padding of primary/secondary image in GtkEntry
   * Gtk+-3.20 TRAD themes: fix color of grey-out arrows in menus
@@ -169,20 +177,20 @@
   * Gtk+-3.20 BlackMate: some panel clock fixes
   * TOK/TG: caja: solid color to the notebook header border
   * Gtk+-3.20 Menta themes: use a hardcoded bg color for tooltips
-  * BlackMATE: CSD apps-match noncomposited headerbar to square window border
+  * BlackNexaris: CSD apps-match noncomposited headerbar to square window border
 
 3.22.12 (GTK 3.22)
 
-  * BlackMATE: more CSD app fixes
-  * BlackMATE fixes for CSD apps
+  * BlackNexaris: more CSD app fixes
+  * BlackNexaris fixes for CSD apps
   * sync with transifex
   * Gtk+-3.20 Menta themes: change colors for panel applet buttons
   * Gtk+-3.20 Menta themes: change transition timining for menubar menuitem
   * Gtk+-3.20 Menta themes: use normal menubar menuitems styling for the panel
   * Gtk+-3.20 Menta themes: remove transition effect from menuitems
-  * TOK/TG: mate-terminal: solid color to the notebook header border
-  * Gtk+-3.20 BlackMATE: fix fontcolor in url bar of google chrome
-  * Gtk+-3.20 BlackMATE: change menuitem accelerator font color
+  * TOK/TG: nexaris-terminal: solid color to the notebook header border
+  * Gtk+-3.20 BlackNexaris: fix fontcolor in url bar of google chrome
+  * Gtk+-3.20 BlackNexaris: change menuitem accelerator font color
   * TOK/TG: xfce4-terminal: solid color to the notebook header border
   * TOK/TG: Remove gradient from notebook header
   * Restore Polish translation credits from GNOME
@@ -193,17 +201,17 @@
 3.22.11 (GTK 3.22)
 
   * Translations update
-  * BlackMATE: fully style noncomposited m-s-d OSD
-  * BlackMATE: support new msd-osd-window-solid style class for non-composited OSD case
-  * BlackMATE: make caja renaming labels more readable
+  * BlackNexaris: fully style noncomposited m-s-d OSD
+  * BlackNexaris: support new msd-osd-window-solid style class for non-composited OSD case
+  * BlackNexaris: make caja renaming labels more readable
   * ContrastHighInverse: Fix Caja rename labels when theme actually applied
   * cursor: add color-picker cursor image
-  * GTK+-3.20 submarine themes: improve mate- and mintmenu
-  * Gtk+-3.20 menta themes: fixes for mate- and mint-menu
+  * GTK+-3.20 submarine themes: improve nexaris- and mintmenu
+  * Gtk+-3.20 menta themes: fixes for nexaris- and mint-menu
   * Gtk+-3.20 Traditional themes: improve some dialog windows
-  * Traditional themes: don't draw a bg for mate-indicator-applet
+  * Traditional themes: don't draw a bg for nexaris-indicator-applet
   * Gtk+-3.20 most themes: fix bg color in list-view of caja inactive-pane
-  * Gtk+-3.20 all themes: add new css name matekbd-keyboard-drawing
+  * Gtk+-3.20 all themes: add new css name nexariskbd-keyboard-drawing
   * metacity submarine themes: fix innerborder if metacity or compiz WM is used
   * TOK/TG: xfce4-terminal: gradient color to the notebook header border
   * TOK/TG: make padding in notebook tabs 2 pixels bigger
@@ -216,32 +224,32 @@
 3.22.9 (GTK 3.22)
 
   * Gtk+-3.20 Menta themes: don't make any different between backdrop and normal state
-  * Gtk+-3.20 most themes: mate-panel hide button modification
+  * Gtk+-3.20 most themes: nexaris-panel hide button modification
   * TOK/TG: caja: set gradient color to the notebook header border
-  * Gtk+-3.20 submarine themes: mate-panel hide button modifications
+  * Gtk+-3.20 submarine themes: nexaris-panel hide button modifications
   * TOK/TG: Fixes borders in xfce4-terminal tabs and probably more applications
-  * Gtk+-3.20 all themes: improvements for mate-menu
+  * Gtk+-3.20 all themes: improvements for nexaris-menu
   * Gtk+-3.20 all themes: better way to style keyboard layouts
-  * TOK/TG: mate-terminal: set gradient color to the notebook header border
-  * Gtk+-3.20 Traditional: set color to the notebook header border in mate-terminal
-  * Gtk+-3.20 Menta themes: sort mate-applications.css
+  * TOK/TG: nexaris-terminal: set gradient color to the notebook header border
+  * Gtk+-3.20 Traditional: set color to the notebook header border in nexaris-terminal
+  * Gtk+-3.20 Menta themes: sort nexaris-applications.css
   * Menta themes: set color to the notebook header border
   * TOK/TG: New colors in panel grid
-  * Gtk+-3.20 all themes: style mate-keyboard-layout-viewer
+  * Gtk+-3.20 all themes: style nexaris-keyboard-layout-viewer
   * Traditional themes - use applet handles from Menta
 
 3.22.8 (GTK 3.22)
 
-  * TOK/TG: mate-terminal: use border in header tab instead notebook
+  * TOK/TG: nexaris-terminal: use border in header tab instead notebook
   * Fix distcheck
   * Gtk+-3.20 ContrastHighInverse: add missing assets to avoid a runtime warning
   * Menta themes: eliminate wrong border-color for lockscreen
   * Gtk+-3.20 submarine: eliminate wrong border-color for lockscreen
-  * GreenLaguna: correct notebook tab borders in mate-terminal
-  * Submarine themes: correct notebook tab borders in mate-terminal
-  * Gtk+-3.20 Menta themes: correct notebook header borders in mate-terminal
+  * GreenLaguna: correct notebook tab borders in nexaris-terminal
+  * Submarine themes: correct notebook tab borders in nexaris-terminal
+  * Gtk+-3.20 Menta themes: correct notebook header borders in nexaris-terminal
   * GreenSubmarine: fix a typo
-  * Traditional themes: drop some lines in mate-terminal for a better look
+  * Traditional themes: drop some lines in nexaris-terminal for a better look
   * Translations update
   * Gtk+-3.20 Most themes: don't use a border for terminal notebook
   * Traditional themes: print dialog improvements
@@ -261,7 +269,7 @@
   * Gtk+-3.20 Submarine: set color for dim-labels at list rows
   * Traditional themes: set more border colors in checked notebook tabs
   * Gtk+-3.20 submarine themes set a padding on statusbars
-  * Gtk+-3.20: fix jumping button in mate-font-viewer toolbar
+  * Gtk+-3.20: fix jumping button in nexaris-font-viewer toolbar
   * Gtk+-3.20 submarine themes: improve headerbars and popover menus
   * Gtk+-3.20 submarine themes: set a padding for gedit statusbar
   * Gtk+-3.20 Menta themes: add missing border-image for button.fat:checked in filezilla and atril
@@ -273,7 +281,7 @@
   * Gtk+-3.22 Submarine themes: some notebook improvements
   * Gtk+-3.22 Submarine themes: re-work borders for frames
   * Gtk+-3.20 Submarine themes: fix previous commit for rubberband
-  * Gtk+-3.20 submarine themes: fix rubberband for mate-screenshot
+  * Gtk+-3.20 submarine themes: fix rubberband for nexaris-screenshot
   * TOK theme: fix a typo
   * Gtk+-3.20 submarine themes: fix toolbar label color
   * Traditional themes: use gradient color on active tabs
@@ -297,7 +305,7 @@
   * GTK+-3.20 Traditional themes: fix border-radius of dialog-action-area linked single button
   * GTK+-3.20 Submarine themes: fix border-radius of dialog-action-area linked single button
   * GTK+-3.20 Submarine themes: more outline fixes
-  * BlackMATE: Fix disappearing focus of flat buttons
+  * BlackNexaris: Fix disappearing focus of flat buttons
 
 3.22.6 (GTK 3.22)
 
@@ -305,7 +313,7 @@
   * GTK+-3.20 GreenLaguna: enable outlines
   * GTK+-3.20 TG theme: enable outlines and some focus fixes
   * GTK+-3.20 TOK theme: enable outlines and some focus fixes
-  * GTK+-3.20 BlackMATE: enable focus highlights and outlines
+  * GTK+-3.20 BlackNexaris: enable focus highlights and outlines
   * Gtk+-3.20 Submarine themes: enable outlines and some focus fixes
   * GTK+-3.20 Menta themes: enable outlines and some focus fixes
   * GTK+-3.20 submarine themes: use a border for scrolledwindows in preferences dialog windows
@@ -327,13 +335,13 @@
   * GTK+-3.20 BlackMate: start fixing wrong syntax for 3.20
   * GTK+-3.20 Most themes: fix remaining wrong syntax for 3.20
   * Most themes: Specify a monospace font family
-  * GTK3.22  BlackMATE Specify a monospace font family
+  * GTK3.22  BlackNexaris Specify a monospace font family
   * GTK+-3.20 Menta themes: support lightdm-greeter-2.0
   * GTK+-3.20 submarine themes: adjust colors for lightdm style
   * GTK+-3.20 submarine themes: use a dark style for lock-dialog from screensaver
   * Most themes: gray out images in disabled buttons and menuitems
-  * GTK+-3.20 Submarine themes: a few adjustments for mate-menu
-  * Gtk+-3.20 TOK themes: mate-panel, adjust padding for main menu
+  * GTK+-3.20 Submarine themes: a few adjustments for nexaris-menu
+  * Gtk+-3.20 TOK themes: nexaris-panel, adjust padding for main menu
   * GTK+-3.20 Submarine themes: drop non working box-shadow for lightdm login_window
   * GTK+-3.20 most themes: adjust fg color of days in GtkCalendar
   * Gtk+-3.20 Submarine themes: improve GtkCalendar for clock applet
@@ -360,8 +368,8 @@
   * GTK+-3.20 GreenLaguna: improvements for GtkNotebook
   * GTK+-3.20 Menta themes: GtkNotebook improvements
   * GTK+-3.20 Submarine themes: GtkNotebook improvements and more
-  * GTK+-3.20 TOK themes: fix tabs in mate-terminal
-  * GTK+-3.20 Menta themes: fix tabs in mate-terminal
+  * GTK+-3.20 TOK themes: fix tabs in nexaris-terminal
+  * GTK+-3.20 Menta themes: fix tabs in nexaris-terminal
 
 
 3.22.1 (GTK 3.22)
@@ -378,7 +386,7 @@
   * GTK+-3.20 TOK themes: style treeview progressbar
   * GTK+-3.20 submarine themes: style treeview progressbar
   * GTK+-3.20 Menta themes: style treeview progressbars
-  * GTK+-3.20 BlackMATE: fix treeview progressbars
+  * GTK+-3.20 BlackNexaris: fix treeview progressbars
   * GTK+-3.20 TOK themes: style pavu-control
   * GTK+-3.20 GreenLaguna: style pavu-control
   * Gtk+-3.20 Submarine themes: style pavu-control
@@ -390,13 +398,13 @@
 3.22.0 (GTK 3.22)
 
   * Translations update
-  * GTK+-3.22 BlackMATE: Fix font warning
+  * GTK+-3.22 BlackNexaris: Fix font warning
   * GTK+-3.22 TOK themes: fix deprecacted 'one color stop with linear-gradient' and fonts setiings
   * GTK+-3.22 GreenLaguna: fix deprecacted 'one color stop with linear-gradient' and fonts setiings
   * GTK+-3.22 Submarine themes: fix deprecacted 'one color stop with linear-gradient' and fonts setiings
   * GTK+-3.22 Menta themes: fix deprecated one color stop with linear-gradient()
   * GTK+-3.22 Menta themes: fix font deprecations
-  * GTK+-3.22 BlackMATE: fix font, deprecation errors
+  * GTK+-3.22 BlackNexaris: fix font, deprecation errors
 
 3.20.9 (GTK 3.20)
 
@@ -404,27 +412,27 @@
   * GTK+-3.20 most themes: add support for OSD mediakeys windows
   * GTK+-3.20 TOK themes: kill a unwanted border on nemo desktop window
   * GTK+-3.20 TOK themes: use same colors for text selection in atril if window isn't focused
-  * GTK+-3.20 BlackMATE: fix broken text selection in atril
+  * GTK+-3.20 BlackNexaris: fix broken text selection in atril
   * GTK+-3 TOK themes: fix hover fg color in combobox menu
   * GTK+-3.20 most themes: use node 'paper' for GtkPrintUnixDialog
   * GTK+-3.20 most themes: fix text selection in atril
-  * GTK+-3.20 BlackMATE: Fix "paper" widget in print dialogs
-  * GTK+-3.20 submarine themes: fixes for atril toolbar, caja and mate-keyboard-properties
+  * GTK+-3.20 BlackNexaris: Fix "paper" widget in print dialogs
+  * GTK+-3.20 submarine themes: fixes for atril toolbar, caja and nexaris-keyboard-properties
   * GTK+-3.20 Menta themes: fix wrong bg color of notebook in wifi password dialog, nm-applet
   * GTK+-3.20 TOK themes: fix wrong bg color of notebook in wifi password dialog, nm-applet
   * GTK+-3.20 Submarine themes: fix wrong bg color of notebook in wifi password dialog, nm-applet
-  * GTK+-3.20 BlackMATE: fix wrong bg color of notebook in wifi password dialog, nm-applet
-  * GTK+-3.20 BlackMATE: consistant panel menus
-  * GTK+-3.20 BlackMATE: fix panel right-click menu size
+  * GTK+-3.20 BlackNexaris: fix wrong bg color of notebook in wifi password dialog, nm-applet
+  * GTK+-3.20 BlackNexaris: consistant panel menus
+  * GTK+-3.20 BlackNexaris: fix panel right-click menu size
   * Menta themes metacity: increase border size
   * Menta themes metacity: adjust buttons for frame_geometry normal
-  * GTK+-3.20 BlackMATE: fix Firefox scrollbar sliders
+  * GTK+-3.20 BlackNexaris: fix Firefox scrollbar sliders
 
 3.20.8 (GTK 3.20)
 
   * GTK+-3.20 TOK themes: adjust nemo pathbar
   * GTK+-3.20 TOK themes: fix GtkScale API breakage with stable gtk+
-  * BlackMATE: support new MSD OSD style class
+  * BlackNexaris: support new MSD OSD style class
   * GTK+-3.20 most themes: fix bg color of scrolledwindow junction in nemo treeview
   * HighContrast metacity: fix color of of buttons
   * GTK+-3.20 Submarine themes: fix pathbar in nemo
@@ -435,7 +443,7 @@
   * GTK+-3-20 Green-Submarine: darken menuitem arrow hover color
   * GTK+-3-20 Green-Submarine: some color correction for panel applets
   * GTK+-3.20 Submarine themes: fix hover fg color of panel menubar
-  * GTK+-3.20 BlackMate: a few adjustments for caja + clean up of mate-applications
+  * GTK+-3.20 BlackMate: a few adjustments for caja + clean up of nexaris-applications
     caja combobox views
     sidebar scrollbar button
     drop old selectors from nautilus
@@ -447,8 +455,8 @@
   * GTK+-3.20 Menta themes: fix GtkScale API breakage with stable gtk+
   * GTK+-3 BlueMenta: add missing scale_trough_border color definition
   * Menta themes metacity: fix button geometry for all windows
-  * BlackMATE :use a text shadow on mate-panel
-  * GTK+-3.20 Submarine themes: use a text-shadow for mate-panel
+  * BlackNexaris :use a text shadow on nexaris-panel
+  * GTK+-3.20 Submarine themes: use a text-shadow for nexaris-panel
   * GTK+-3.20 Submarine themes: add icon-shadow to GtkExpander and shadows for image and label of clock-applet
   * GTK+-3.20 Menta themes: fix tooltips for WM decoration and firefox
   * GTK+-3.20 Menta themes: improve GtkCalendar and GtkExpander
@@ -465,12 +473,12 @@
 
   * Translations update
   * GTK+-3.20 all themes: add settings for yumex-dnf
-  * GTK+-3.20 BlackMATE: fix wrong stackswitcher node
+  * GTK+-3.20 BlackNexaris: fix wrong stackswitcher node
   * GTK+-3.20 Submarine themes: fix scrollbar bg in firefox websites
-  * GTK+-3.20 BlackMATE: add simple support for spinbuttons and OSD spinbuttons
-  * GTK+-3.20 BlackMATE: some more corrections for 3.20
+  * GTK+-3.20 BlackNexaris: add simple support for spinbuttons and OSD spinbuttons
+  * GTK+-3.20 BlackNexaris: some more corrections for 3.20
   * GTK+-3.20 BlackMate: adjust list row syntax for 3.20
-  * GTK+-3.20 BlackMATE: fix OSD settings
+  * GTK+-3.20 BlackNexaris: fix OSD settings
   * GTK+-3.20 Blackmate: fix headerbar and .titlebar
   * GTK+-3.20 GreenLaguna: fix fg color of firefox tooltips
   * GTK+-3.20 GreenLaguna: style meld and buttons in infobar
@@ -481,7 +489,7 @@
   * GTK+-3.20 Menta themes: style meld
   * GTK+-3.20 Submarine themes: more styling for meld
   * GTK+-3.20 Submarine themes: add settings for meld + button bg adjustments
-  * GTK+-3.20 some themes: style UI tab of mate-appearance-properties
+  * GTK+-3.20 some themes: style UI tab of nexaris-appearance-properties
   * GTK+-3.20 TOK themes: adjust menu arrows
   * GTK+-3.20 GreenLaguna: edited makefile
   * GTK+-3.20 GreenLaguna: adjust check and radio buttons for menus
@@ -492,7 +500,7 @@
   * GTK+-3.20 Menta themes: adjust scrollbars for firefox
   * GreenLaguna metacity: remove borders from max window
   * Submarine themes metacity: remove borders from max window
-  * BlackMATE metacity: remove borders from max window
+  * BlackNexaris metacity: remove borders from max window
   * Menta themes: add metacity-theme-2.xml file
   * GTK+-3.20 TOK themes: make preview windows in wnckpager more visible
   * GTK+-3.20 GreenLaguna: make preview windows in wnckpager more visible
@@ -505,7 +513,7 @@
 
 3.20.6 (GTK 3.20)
 
-  * GTK+-3.20 BlackMATE: adjust tooltips
+  * GTK+-3.20 BlackNexaris: adjust tooltips
   * GTK+-3.20 TOK themes: adjust tooltips
   * GTK+-3.20 ContrastHighInverse: adjust tooltips
   * GTK+-3.20 GreenLaguna: re-work tooltips
@@ -526,7 +534,7 @@
   * GTK+-3.20 BlackMate little adjustement for scrollbars
   * GTK+-3.20 BlackMate: re-work menus
   * GTK+-3.20 BlackMate: fix some general parameter
-  * GTK+-3.20 BlackMate: use a padding for menubar menuitem from mate-panel
+  * GTK+-3.20 BlackMate: use a padding for menubar menuitem from nexaris-panel
   * GTK+-3.20 BlackMate: fix fg color of text selection in firefox
   * GTK+-3.20 Submarine themes: more adjustments for gtk+-3.20
   * GTK+-3.20 Menta themes: more adjustments for gtk+-3.20
@@ -539,8 +547,8 @@
   * GTK+-3.20 TOK themes: style nemo-preferences dialog
   * GTK+-3.20 TOK themes: add stack-switcher support
   * GTK+-3.20 TOK themes: some corrections for scrolledwindow and primary-toolbar button
-  * GTK+-3.20 BlackMATE: Correct bg of active treeview cells
-  * GTK+-3.20 BlackMATE: match stacksidebar to placessidebar
+  * GTK+-3.20 BlackNexaris: Correct bg of active treeview cells
+  * GTK+-3.20 BlackNexaris: match stacksidebar to placessidebar
   * GTK+-3.20 TOK themes: some improvements for filechooser dialog window
   * GTK+-3.18 TOK themes: fix button jummping in spinbuttons of color selection
   * GTK+-3.20 TOK themes: remove the scrollbar color from scrolledwindow
@@ -561,8 +569,8 @@
   * GTK+-3.20 Menta themes: correct some fg colors in gnome-weather-pages
   * GTK+-3.20 Menta themes: fix fg color of flat buttons in rhythmbox
   * Gtk+-3.20 ContrastHighInverse: fix notebook bg color of the look-screen
-  * GTK+-3.20 Menta themes: style mate-screensaver lock-screen
-  * GTK+-3.20 submarine themes: style mate-screensaver lock-screen
+  * GTK+-3.20 Menta themes: style nexaris-screensaver lock-screen
+  * GTK+-3.20 submarine themes: style nexaris-screensaver lock-screen
   * GTK+-3.20 submarine themes: fix jumping buttons in parole-mediaplayer inline-toolbar
   * GTK+-3.20 submarine themes: adjust OSD, gnome-weather, rhythmbox
     and cleanup gnome-applications
@@ -570,16 +578,16 @@
   * GTK+-3.20 Menta themes: reduce border-radius of panel buttons
   * GTK+-3.20 BlackMate: Fix non-composited CSD windows
   * GTK+-3.20 BlackMate: adjust window-controls settings
-  * GTK+-3.20 BlackMate: use Mate logo as spinner animation
+  * GTK+-3.20 BlackMate: use Nexaris logo as spinner animation
   * GTK+-3.20 Submarine themes: simplify linked path-bar
-  * GTK 3.20 BlackMate: correct for recent mate-panel changes
+  * GTK 3.20 BlackMate: correct for recent nexaris-panel changes
   * ship a HighContrast metacity-theme-1.xml
   * drop ContrastHigh theme, gtk+ ship that already
 
 
 3.20.4 (GTK 3.20)
 
-  * GTK+-3.20 Menta themes: add styling for mate-mixer GUI
+  * GTK+-3.20 Menta themes: add styling for nexaris-mixer GUI
   * GTK+-3.20 Menta themes: reduce size of menubars and menuitems
   * GTK+-3.20 Menta themes: reduce size of reduce size of actionbar
   * GTK+-3.20 Menta themes: fix buttons in rhythmbox
@@ -607,7 +615,7 @@
   * GTK+-3.20 Submarine themes: adjust caja and pluma
   * GTK+-3.20 Submarine themes: adjust notebooks
   * GTk+-3.20 most themes: fix text bg of credits in GtkAbout windows
-  * GTK+-3.20 all themes:update wnckpager to follow latest mate-panel changes
+  * GTK+-3.20 all themes:update wnckpager to follow latest nexaris-panel changes
 
 3.20.3 (GTK 3.20)
 
@@ -631,7 +639,7 @@
 3.20.0 (GTK 3.20)
 
   * port BlueMenta to gtk+-3.20
-  * port BlackMATE to gtk+-3.20
+  * port BlackNexaris to gtk+-3.20
   * port GreenSubmarine to gtk+-3.20
 
 1.12.2 (GTK 3.18)
@@ -648,7 +656,7 @@
   * GTK3 submarine themes: adjust notebook tabs in pluma text area
   * GTK3 submarine themes: change border color in GtkNotebook
   * GTK3: submarine themes: fix padding for GtkToggleButton.button:hover
-  * GTK3 black-mate, green-laguna: button size fix for gnome-mplayer
+  * GTK3 black-nexaris, green-laguna: button size fix for gnome-mplayer
   * GTK3: submarine themes: adjustments for some media players + vitual-manager
   * Gtk+-3.18 menta themes: improve previous GtkFileChooser pathbar commit
   * Gtk3 menta themes: adjust nemo toolbar again
@@ -658,15 +666,15 @@
   * GTK3 Menta themes: reduce vertical size of nemo primary toolbar
   * Gtk+-3.18 most themes: workaround for broken first/last-child logic with
     linked buttons in pathbar with gtk+-3.18
-  * GTK3: Menta themes: fix mate-panel separator background
-  * GTK3: BlackMATE, GreenLaguna: fix Nautilus desktop window background transparency
+  * GTK3: Menta themes: fix nexaris-panel separator background
+  * GTK3: BlackNexaris, GreenLaguna: fix Nautilus desktop window background transparency
 
 1.12.1 (GTK 3.18)
 
   * add emerald themes for Submarine themes
   * add emerald theme for BlueMenta/Menta
-  * GTK3 all themes: adjust mate-panel-applet-slider style class
-  * Gtk3 most themes: adjust panel to follow latest changes in mate-panel
+  * GTK3 all themes: adjust nexaris-panel-applet-slider style class
+  * Gtk3 most themes: adjust panel to follow latest changes in nexaris-panel
   * some more improvements, see git log
 
 1.12.0 (GTK 3.18)
@@ -710,8 +718,8 @@
   * add new style classes settings for ContrastHigh themes
   * restore progressbars for traditional themes
   * improvements for traditional themes
-  * BlackMATE: re-work caja styling a bit
-  * improvements for BlackMATE theme
+  * BlackNexaris: re-work caja styling a bit
+  * improvements for BlackNexaris theme
   * improvements for Greenlaguna theme
   * submarine themes: don't use dark colors for math calculators
   * improvements for submarine themes
@@ -731,13 +739,13 @@
   * re-work of GreenLaguna GTK3
   * improvements for traditional themes GTK+-3.16
   * improvements for BlackMate GTK+-3.16
-  * more styling for mate GTK3 applications
+  * more styling for nexaris GTK3 applications
   * add a whitlist for window-controls menu-close button for csd apps
-  * use mate logo for spinner animation
+  * use nexaris logo for spinner animation
 
 1.10.0
   * adjustments for GTK3-3.16
-  * a lot of improvements for mate GTK3 applications
+  * a lot of improvements for nexaris GTK3 applications
   * disable usage of symbolic icons
   * use regular icons for window controls
   * disable spinner animation to avoid high cpu load
@@ -769,7 +777,7 @@
 1.9.0
   * BlueMenta: Add GTK 3.12 support
   * Menta: Add GTK 3.12 support
-  * BlackMATE: Add GTK 3.12 support
+  * BlackNexaris: Add GTK 3.12 support
   * GreenLaguna: Add GTK 3.12 support
 
 1.8.0

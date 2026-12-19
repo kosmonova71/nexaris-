@@ -13,7 +13,7 @@ ICON_FILES = 			\
 	msd-xrandr.svg
 
 install-data-local:
-	$(mkinstalldirs) $(DESTDIR)$(sysconfdir)/mate-settings-daemon/xrandr
+	$(mkinstalldirs) $(DESTDIR)$(sysconfdir)/nexaris-settings-daemon/xrandr
 	$(mkinstalldirs) $(DESTDIR)$(icondir)/16x16/$(context)
 	$(mkinstalldirs) $(DESTDIR)$(icondir)/22x22/$(context)
 	$(mkinstalldirs) $(DESTDIR)$(icondir)/24x24/$(context)
@@ -52,16 +52,16 @@ libxrandr_la_SOURCES = 		\
 	msd-xrandr-manager.c
 
 libxrandr_la_CPPFLAGS =						\
-	-I$(top_srcdir)/mate-settings-daemon			\
+	-I$(top_srcdir)/nexaris-settings-daemon			\
 	-I$(top_srcdir)/plugins/common				\
 	-DBINDIR=\"$(bindir)\"					\
-	-DMATE_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\"	\
+	-DNexaris_SETTINGS_LOCALEDIR=\""$(datadir)/locale"\"	\
 	$(AM_CPPFLAGS)
 
 libxrandr_la_CFLAGS =			\
 	$(SETTINGS_PLUGIN_CFLAGS)	\
 	$(LIBNOTIFY_CFLAGS)		\
-	$(MATE_DESKTOP_CFLAGS)		\
+	$(Nexaris_DESKTOP_CFLAGS)		\
 	$(AM_CFLAGS)			\
 	$(WARN_CFLAGS)
 
@@ -72,14 +72,14 @@ libxrandr_la_LIBADD  =			\
 	$(top_builddir)/plugins/common/libcommon.la	\
 	$(SETTINGS_PLUGIN_LIBS)		\
 	$(LIBNOTIFY_LIBS)		\
-	$(MATE_DESKTOP_LIBS)		\
+	$(Nexaris_DESKTOP_LIBS)		\
 	$(X11_LIBS)			\
 	$(NULL)
 
 plugin_in_files =			\
-	xrandr.mate-settings-plugin.desktop.in
+	xrandr.nexaris-settings-plugin.desktop.in
 
-plugin_DATA = $(plugin_in_files:.mate-settings-plugin.desktop.in=.mate-settings-plugin)
+plugin_DATA = $(plugin_in_files:.nexaris-settings-plugin.desktop.in=.nexaris-settings-plugin)
 
 EXTRA_DIST = $(plugin_in_files) $(ICON_FILES)
 CLEANFILES = $(plugin_DATA)

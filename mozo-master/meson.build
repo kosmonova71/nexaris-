@@ -7,8 +7,8 @@ i18n = import('i18n')
 python = import('python')
 py3 = find_program('python3', required:true)
 
-dependency('libmate-menu', version: '>= 1.21.0')
-dependency('pygobject-3.0')
+dependency('libnexaris-menu', version: '>= 1.21.0')
+dependency('pygobject-3.0', required: false)
 
 prefix = get_option('prefix')
 datadir = join_paths(prefix, get_option('datadir'))

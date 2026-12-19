@@ -1,38 +1,38 @@
 # Nexaris DE Migration Toolkit - Renaming Map
 # Phase 2-4: Project identity and build-system renaming
 
-# This file maps MATE origin names to Nexaris identity names
-# Format: MATE origin -> Nexaris identity
+# This file maps nexaris  origin names to Nexaris identity names
+# Format: nexaris  origin -> Nexaris identity
 
 # ===== SESSION AND SERVICE COMPONENTS =====
-mate-session-manager: nexaris-session
-mate-panel: nexaris-panel
-mate-settings-daemon: nexaris-settings-daemon
-mate-control-center: nexaris-control-center
-mate-notification-daemon: nexaris-notifications
-mate-screensaver: nexaris-lock
-mate-applets: nexaris-applets
+nexaris -session-manager: nexaris-session
+nexaris -panel: nexaris-panel
+nexaris -settings-daemon: nexaris-settings-daemon
+nexaris -control-center: nexaris-control-center
+nexaris -notification-daemon: nexaris-notifications
+nexaris -screensaver: nexaris-lock
+nexaris -applets: nexaris-applets
 
 # ===== CORE LIBRARIES AND UTILITIES =====
-mate-menus: nexaris-menus
-mate-backgrounds: nexaris-backgrounds
-mate-themes: nexaris-themes
-mate-terminal: Nexaris Terminal
+nexaris -menus: nexaris-menus
+nexaris -backgrounds: nexaris-backgrounds
+nexaris -themes: nexaris-themes
+nexaris -terminal: Nexaris Terminal
 
 # ===== WAYFIRE INTEGRATION =====
 # Marco retired - use Wayfire as the compositor
 marco: Wayfire (integrated compositor; no separate package)
 
 # ===== DE-SPECIFIC =====
-mate-desktop: nexaris-shell
+nexaris -desktop: nexaris-shell
 
 # ===== TOOLKIT AND DEPENDENCIES =====
-libmatekbd: nexaris-kbd (if needed for GTK4 runtime)
+libnexaris kbd: nexaris-kbd (if needed for GTK4 runtime)
 libwnck-gtk4: nexaris-wnck (GTK4 fork; own repo)
 
 # ===== TRANSLATION AND BRANDING =====
-# gettext domains: "mate-*" -> "nexaris-*"
-# Old: "org.mate" -> New: "org.nexaris"
+# gettext domains: "nexaris -*" -> "nexaris-*"
+# Old: "org.nexaris " -> New: "org.nexaris"
 
 # ===== D-BUS SERVICE NAMES =====
 # Old: org.nexaris.* -> New: org.nexaris.*
@@ -41,17 +41,17 @@ libwnck-gtk4: nexaris-wnck (GTK4 fork; own repo)
 # Old: org.nexaris.* -> New: org.nexaris.*
 
 # ===== CONFIGURATION PATHS =====
-# Old: ~/.config/mate/ -> New: ~/.config/nexaris/
-# Old: ~/.local/share/mate/ -> New: ~/.local/share/nexaris/
-# Old: /usr/share/mate/ -> New: /usr/share/nexaris/
-# Old: /usr/libexec/mate/ -> New: /usr/libexec/nexaris/
+# Old: ~/.config/nexaris / -> New: ~/.config/nexaris/
+# Old: ~/.local/share/nexaris / -> New: ~/.local/share/nexaris/
+# Old: /usr/share/nexaris / -> New: /usr/share/nexaris/
+# Old: /usr/libexec/nexaris / -> New: /usr/libexec/nexaris/
 
 # ===== REPOSITORY NAMES =====
-# Old: mate-panel -> New: nexaris-panel
-# Old: mate-session -> New: nexaris-session
-# Old: mate-settings-daemon -> New: nexaris-settings-daemon
-# Old: mate-control-center -> New: nexaris-control-center
-# Old: mate-desktop -> New: nexaris-shell
+# Old: nexaris -panel -> New: nexaris-panel
+# Old: nexaris -session -> New: nexaris-session
+# Old: nexaris -settings-daemon -> New: nexaris-settings-daemon
+# Old: nexaris -control-center -> New: nexaris-control-center
+# Old: nexaris -desktop -> New: nexaris-shell
 # Old: marco -> Wayfire (retired; use compositor)
 
 # ===== RPM PACKAGE NAMES (Phase 8) =====
@@ -70,8 +70,8 @@ libwnck-gtk4: nexaris-wnck (GTK4 fork; own repo)
 
 # ===== NOT TO BE SIMPLY RENAMED (require GTK4/Wayland port) =====
 # caja -> Nexaris Files (requires GTK4 widget porting)
-# mate-terminal -> Nexaris Terminal (already GTK4+Wayland ported)
-# mate-control-center -> Nexaris Control Center (already GTK4 ported)
+# nexaris -terminal -> Nexaris Terminal (already GTK4+Wayland ported)
+# nexaris -control-center -> Nexaris Control Center (already GTK4 ported)
 
 # ===== TO BE RETIRED =====
 # marco -> Wayfire (compositor handles window management)

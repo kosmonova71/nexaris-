@@ -4,18 +4,18 @@
 
    Copyright (C) 2000 Eazel, Inc.
 
-   The Mate Library is free software; you can redistribute it and/or
+   The Nexaris Library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public License as
    published by the Free Software Foundation; either version 2 of the
    License, or (at your option) any later version.
 
-   The Mate Library is distributed in the hope that it will be useful,
+   The Nexaris Library is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
    Library General Public License for more details.
 
    You should have received a copy of the GNU Library General Public
-   License along with the Mate Library; see the file COPYING.LIB.  If not,
+   License along with the Nexaris Library; see the file COPYING.LIB.  If not,
    write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
    Boston, MA 02110-1301, USA.
 
@@ -202,7 +202,7 @@ eel_dialog_add_button (GtkDialog   *dialog,
     gtk_button_set_icon_name (GTK_BUTTON (button), icon_name);
 
     gtk_button_set_use_underline (GTK_BUTTON (button), TRUE);
-    gtk_style_context_add_class (gtk_widget_get_style_context (button), "text-button");
+    gtk_widget_add_css_class (button, "text-button");
     gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button, response_id);
     gtk_window_set_default_widget (GTK_WINDOW (dialog), button);
 
@@ -304,7 +304,7 @@ timed_wait_callback (gpointer callback_data)
                                  TIMED_WAIT_MINIMUM_DIALOG_WIDTH,
                                  -1);
     wait->dialog_creation_time = g_get_monotonic_time ();
-    gtk_widget_show (GTK_WIDGET (dialog));
+    gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 
     /* FIXME bugzilla.eazel.com 2441:
      * Could parent here, but it's complicated because we
@@ -457,11 +457,11 @@ eel_run_simple_dialog (GtkWidget *parent, gboolean ignore_close_box,
     va_end (button_title_args);
 
     /* Run it. */
-    gtk_widget_show (dialog);
+    gtk_widget_set_visible (dialog, TRUE);
     result = gtk_dialog_run (GTK_DIALOG (dialog));
     while ((result == GTK_RESPONSE_NONE || result == GTK_RESPONSE_DELETE_EVENT) && ignore_close_box)
     {
-        gtk_widget_show (GTK_WIDGET (dialog));
+        gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
         result = gtk_dialog_run (GTK_DIALOG (dialog));
     }
 	gtk_widget_destroy (dialog);
@@ -508,7 +508,7 @@ show_message_dialog (const char *primary_text,
         eel_gtk_message_dialog_set_details_label (GTK_MESSAGE_DIALOG (dialog),
 						  details_text);
     }
-    gtk_widget_show (GTK_WIDGET (dialog));
+    gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 
     g_signal_connect (dialog, "response",
 			  G_CALLBACK (gtk_widget_destroy), NULL);
@@ -611,7 +611,7 @@ eel_show_yes_no_dialog (const char *primary_text,
                                          no_label, GTK_RESPONSE_CANCEL,
                                          yes_label, GTK_RESPONSE_YES,
                                          GTK_WINDOW (parent));
-    gtk_widget_show (GTK_WIDGET (dialog));
+    gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
     return dialog;
 }
 

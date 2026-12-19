@@ -1077,8 +1077,8 @@ msgstr "GNOME 文件專案"
 
 #. (itstool) path: publisher/publishername
 #: C/articleinfo.xml:40
-msgid "MATE Documentation Project"
-msgstr "MATE 文件專案"
+msgid "Nexaris Documentation Project"
+msgstr "Nexaris 文件專案"
 
 #. (itstool) path: author/firstname
 #: C/articleinfo.xml:45
@@ -4646,8 +4646,8 @@ msgstr "檢查必要條件"
 #. (itstool) path: para/productname
 #. (itstool) path: phrase/productname
 #: C/cact-starting.xml:413 C/cact-starting.xml:417 C/cact-starting.xml:678
-msgid "MateDialog"
-msgstr "MateDialog"
+msgid "NexarisDialog"
+msgstr "NexarisDialog"
 
 #. (itstool) path: formalpara/para
 #: C/cact-starting.xml:412
@@ -5399,13 +5399,13 @@ msgid ""
 "written by Frederic Ruaudel (<email>grumz@grumz.net</email>) and Rodrigo "
 "Moya (<email>rodrigo@gnome-db.org</email>). It has been thoroughly improved "
 "by Pierre Wieser (<email>pwieser@trychlos.org</email>) and Wolfgang Ulbrich "
-"(<email>mate@raveit.de</email>). It is currently maintained by MATE "
+"(<email>mate@raveit.de</email>). It is currently maintained by Nexaris "
 "developers."
 msgstr ""
 "<productname>Caja-Actions</productname> 的第一個版本最初由 Frederic Ruaudel"
 "（<email>grumz@grumz.net</email>）與 Rodrigo Moya（<email>rodrigo@gnome-"
 "db.org</email>）編寫。它由 Pierre Wieser（<email>pwieser@trychlos.org</email>"
-"）與 Wolfgang Ulbrich（<email>mate@raveit.de</email>）徹底改進。目前由 MATE "
+"）與 Wolfgang Ulbrich（<email>mate@raveit.de</email>）徹底改進。目前由 Nexaris "
 "開發者維護。"
 
 #. (itstool) path: sect1/para
@@ -5426,14 +5426,14 @@ msgid ""
 "To report a bug or make a suggestion regarding <productname>Caja-"
 "Actions</productname>, the <application>Caja-Actions Configuration "
 "Tool</application> or this manual, follow the directions in the <ulink "
-"url=\"help:nexaris-user-guide#feedback\" type=\"help\">MATE Feedback "
+"url=\"help:nexaris-user-guide#feedback\" type=\"help\">Nexaris Feedback "
 "Page</ulink>, or you may prefer, at your convenience, directly open a bug or"
 " a request for enhancement in <ulink url=\"https://github.com/nexaris-"
 "desktop/caja-actions/issues\" type=\"http\">Bugzilla website</ulink>."
 msgstr ""
 "若要回報 <productname>Caja-Actions</productname>、<application>Caja-Actions "
 "Configuration Tool</application> 或本手冊的臭蟲或提出建議，請遵循 <ulink "
-"url=\"help:nexaris-user-guide#feedback\" type=\"help\">MATE 意見回饋頁面</ulink>"
+"url=\"help:nexaris-user-guide#feedback\" type=\"help\">Nexaris 意見回饋頁面</ulink>"
 "中的指示，或依您的方便直接在 <ulink url=\"https://github.com/nexaris-desktop/"
 "caja-actions/issues\" type=\"http\">Bugzilla 網站</ulink>中開啟臭蟲或功能增強"
 "請求。"
@@ -5461,25 +5461,25 @@ msgstr ""
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:17
 msgid ""
-"This manual is part of a collection of MATE manuals distributed under the "
+"This manual is part of a collection of Nexaris manuals distributed under the "
 "GFDL. If you want to distribute this manual separately from the collection, "
 "you can do so by adding a copy of the license to the manual, as described in"
 " section 6 of the license."
 msgstr ""
-"本手冊是以 GFDL 散布的 MATE 手冊彙集的一部分。如果您想從彙集單獨散布本手冊，"
+"本手冊是以 GFDL 散布的 Nexaris 手冊彙集的一部分。如果您想從彙集單獨散布本手冊，"
 "可以如授權條款第 6 節所述，在手冊中加上授權條款的副本。"
 
 #. (itstool) path: legalnotice/para
 #: C/legalnotice.xml:24
 msgid ""
 "Many of the names used by companies to distinguish their products and "
-"services are claimed as trademarks. Where those names appear in any MATE "
-"documentation, and the members of the MATE Documentation Project are made "
+"services are claimed as trademarks. Where those names appear in any Nexaris "
+"documentation, and the members of the Nexaris Documentation Project are made "
 "aware of those trademarks, then the names are in capital letters or initial "
 "capital letters."
 msgstr ""
-"許多公司用來區分其產品與服務的名稱均被主張為商標。凡這些名稱出現在任何 MATE "
-"文件中，且 MATE 文件專案成員已得知這些商標時，這些名稱會以大寫字母或首字母大"
+"許多公司用來區分其產品與服務的名稱均被主張為商標。凡這些名稱出現在任何 Nexaris "
+"文件中，且 Nexaris 文件專案成員已得知這些商標時，這些名稱會以大寫字母或首字母大"
 "寫呈現。"
 
 #. (itstool) path: listitem/para

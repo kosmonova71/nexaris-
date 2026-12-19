@@ -2,7 +2,7 @@ NULL =
 
 AM_CPPFLAGS =			\
 	$(WARN_FLAGS)		\
-	$(MATE_APPLETS4_CFLAGS)	\
+	$(nexaris-_APPLETS4_CFLAGS)	\
 	$(LIBSOUP_CFLAGS)	\
 	$(JSON_GLIB_CFLAGS)	\
 	-I$(srcdir)		\
@@ -17,7 +17,7 @@ APPLET_SOURCES =	\
 	$(NULL)
 
 APPLET_LIBS =			\
-	$(MATE_APPLETS4_LIBS)	\
+	$(nexaris-_APPLETS4_LIBS)	\
 	$(LIBSOUP_LIBS)		\
 	$(JSON_GLIB_LIBS)	\
 	$(NULL)

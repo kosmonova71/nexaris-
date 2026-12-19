@@ -1,14 +1,14 @@
 /*
  * Copyright © 2002 Red Hat, Inc.
  * Copyright © 2008 Christian Persch
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
- * Mate-terminal is free software; you can redistribute it and/or modify
+ * Nexaris-terminal is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 3 of the License, or
  * (at your option) any later version.
  *
- * Mate-terminal is distributed in the hope that it will be useful,
+ * Nexaris-terminal is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -380,7 +380,7 @@ terminal_encoding_is_valid (TerminalEncoding *encoding)
 	                  (converted != NULL) &&
 	                  (strcmp (converted, ascii_sample) == 0);
 
-#ifdef MATE_ENABLE_DEBUG
+#ifdef Nexaris_ENABLE_DEBUG
 	_TERMINAL_DEBUG_IF (TERMINAL_DEBUG_ENCODINGS)
 	{
 		if (!encoding->valid)
@@ -463,7 +463,7 @@ static void
 help_button_clicked_cb (GtkWidget *button,
                         GtkWindow  *window)
 {
-	terminal_util_show_help ("mate-terminal-encoding-add", window);
+	terminal_util_show_help ("nexaris-terminal-encoding-add", window);
 }
 
 static GtkSelectionModel *

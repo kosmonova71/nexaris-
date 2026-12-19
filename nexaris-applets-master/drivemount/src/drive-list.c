@@ -72,7 +72,7 @@ drive_list_init (DriveList *self)
     self->mounts = g_hash_table_new (NULL, NULL);
     self->orientation = GTK_ORIENTATION_HORIZONTAL;
     self->layout_tag = 0;
-    self->settings = g_settings_new ("org.mate.drivemount");
+    self->settings = g_settings_new ("org.nexaris.drivemount");
     self->icon_size = 24;
     self->relief = GTK_RELIEF_NORMAL;
 
@@ -357,7 +357,7 @@ add_volume (DriveList *self,
     drive_button_set_size (DRIVE_BUTTON (button), self->icon_size);
     gtk_container_add (GTK_CONTAINER (self), button);
     drive_list_track_add (self, button);
-    gtk_widget_show (button);
+    gtk_widget_set_visible (button, TRUE);
     queue_relayout (self);
 }
 
@@ -404,7 +404,7 @@ add_mount (DriveList *self,
     drive_button_set_size (DRIVE_BUTTON (button), self->icon_size);
     gtk_container_add (GTK_CONTAINER (self), button);
     drive_list_track_add (self, button);
-    gtk_widget_show (button);
+    gtk_widget_set_visible (button, TRUE);
     queue_relayout (self);
 }
 

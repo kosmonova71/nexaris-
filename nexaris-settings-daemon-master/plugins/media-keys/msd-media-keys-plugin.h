@@ -2,7 +2,7 @@
  *
  * Copyright (C) 2007 William Jon McCann <mccann@jhu.edu>
  * Copyright (C) 2014 Michal Ratajsky <michal.ratajsky@gmail.com>
- * Copyright (C) 2012-2021 MATE Developers
+ * Copyright (C) 2012-2021 Nexaris Developers
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -27,7 +27,7 @@
 #include <glib-object.h>
 #include <gmodule.h>
 
-#include "mate-settings-plugin.h"
+#include "nexaris-settings-plugin.h"
 
 G_BEGIN_DECLS
 
@@ -44,19 +44,19 @@ typedef struct _MsdMediaKeysPluginPrivate  MsdMediaKeysPluginPrivate;
 
 struct _MsdMediaKeysPlugin
 {
-        MateSettingsPlugin          parent;
+        NexarisSettingsPlugin          parent;
         MsdMediaKeysPluginPrivate  *priv;
 };
 
 struct _MsdMediaKeysPluginClass
 {
-        MateSettingsPluginClass     parent_class;
+        NexarisSettingsPluginClass     parent_class;
 };
 
 GType msd_media_keys_plugin_get_type (void) G_GNUC_CONST;
 
 /* All the plugins must implement this function */
-G_MODULE_EXPORT GType register_mate_settings_plugin (GTypeModule *module);
+G_MODULE_EXPORT GType register_nexaris_settings_plugin (GTypeModule *module);
 
 G_END_DECLS
 
