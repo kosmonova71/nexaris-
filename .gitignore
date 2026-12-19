@@ -3,6 +3,7 @@ builddir/
 builddir_gtk4/
 builddir_installer/
 **/builddir*/
+build-*/
 
 # Staged / packaged artifacts
 stage/
@@ -50,7 +51,8 @@ nexaris-menus/
 libwnck-gtk4/
 nexaris-control-center-master/
 nexaris-repos/
-**/nexaris--submodules/
+**/nexaris-submodules/
+**/subprojects/nexaris-submodules/
 
 # nexaris-kbd-gtk4 autotools build artifacts (in-tree)
 nexaris-kbd-gtk4/Makefile
