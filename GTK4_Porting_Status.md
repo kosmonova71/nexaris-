@@ -162,7 +162,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | Nexaristerminal | ✅ links | ✅ verified | ✅ | known regressions: geometry hints, window-move restore |
 | Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11-specific plugins gated; keyboard/mouse settings and wlrandr/clipboard/background have Wayland paths |
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination is implemented; interactive DnD source paths ported (icon-container world-coord drop position, Ctrl+F search shortcut); GtkUIManager edge cases and other workflows still need verification |
-| Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr path | GTK4 build skips Marco-only window-theme previews when Marco is unavailable; 6 capplet dirs unported |
+| Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout (wayfire) | GTK4 build skips Marco-only window-theme previews when Marco is unavailable; 6 capplet dirs unported; display dialog modernized (GtkBox sections, bottom actions, read-only banner) and current-monitor header uses GtkFrame (no GtkEventBox in GTK 4.24) |
 | **marco** | ❌ removed from workspace | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction; staged binaries remain |
 | Nexarispolkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; AppIndicator disabled (GTK3-only lib) |
 | libNexarismixer | ✅ builds | n/a (lib) | n/a | no GTK dep; built for Nexarismedia |
@@ -178,15 +178,15 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | Nexarismedia | ❌ GTK3, never built | — | — | `gtk+-3.0`; tray icon needs SNI path |
 | Nexarispower-manager | ❌ GTK3, never built | — | — | `gtk+-3.0`; policykit agent + tray pieces |
 | caja-actions | ❌ GTK3, never built | — | — | ~70k C; needs GUI-surface inventory first |
-| nexaris-accessibility | ✅ links | ✅ verified | ✅ n/a (session service) | Central accessibility manager (D-Bus `org.nexaris.Accessibility`), GSettings schema `org.Nexaris.accessibility`, GTK4 settings dialog `nexaris-accessibility`; built and functionally verified (properties, profiles, get/set) |
+| nexaris-accessibility | ✅ links | ✅ verified | ✅ n/a (session service) | Central accessibility manager (D-Bus `org.nexaris.Accessibility`), GSettings schema `org.nexaris.accessibility`, GTK4 settings dialog `nexaris-accessibility`; built and functionally verified (properties, profiles, get/set) |
 
 ## Nexarissaccessibility — accessibility framework
 
 New component `nexaris-accessibility-master`, added to `install.sh`. A GTK4-native, Wayland-integrated accessibility subsystem independent of GNOME Shell and Desktop desktop infrastructure, following the Nexaris Accessibility subsystem architecture.
 
-- **Central service**: `nexaris-accessibility-manager` owns the session bus name `org.nexaris.Accessibility` at `/org/nexaris/Accessibility` and exposes 15 readwrite properties (vision, hearing, keyboard, screen-reader), 4 methods (`SetProfile`, `GetProfile`, `ListProfiles`, `ApplyProfile`), and a `SettingsChanged` signal. All state is backed by the GSettings schema `org.Nexaris.accessibility` (single source of truth), so the settings dialog and the D-Bus service stay in sync.
+- **Central service**: `nexaris-accessibility-manager` owns the session bus name `org.nexaris.Accessibility` at `/org/nexaris/Accessibility` and exposes 15 readwrite properties (vision, hearing, keyboard, screen-reader), 4 methods (`SetProfile`, `GetProfile`, `ListProfiles`, `ApplyProfile`), and a `SettingsChanged` signal. All state is backed by the GSettings schema `org.nexaris.accessibility` (single source of truth), so the settings dialog and the D-Bus service stay in sync.
 - **Settings dialog**: `nexaris-accessibility` is a GTK4-native window (Vision / Hearing / Keyboard / Screen Reader sections with switches and a magnifier-factor spin button), installed as `nexaris-accessibility.desktop`.
-- **GSettings schema**: `org.Nexaris.accessibility` at `/org/Nexaris/desktop/accessibility/` with keys for high-contrast, screen-magnifier (+ factor), color-filters (+ type), text-scaling, visual-alerts, speech-notifications, on-screen-keyboard, sticky-keys, slow-keys, bounce-keys, screen-reader (+ engine), and active-profile.
+- **GSettings schema**: `org.nexaris.accessibility` at `/org/nexaris/desktop/accessibility/` with keys for high-contrast, screen-magnifier (+ factor), color-filters (+ type), text-scaling, visual-alerts, speech-notifications, on-screen-keyboard, sticky-keys, slow-keys, bounce-keys, screen-reader (+ engine), and active-profile.
 - **AT-SPI2**: the standard `org.a11y.Bus` D-Bus infrastructure is preserved so existing assistive technology (e.g. Orca) works with GTK4 `GtkAccessible` widgets.
 - **Build**: Meson, links `glib-2.0`/`gio-2.0`/`gtk4`, zero warnings, `meson test` passes, `gnome.post_install(glib_compile_schemas: true)` compiles the schema at install time. Registered in `install.sh` (depends only on system GTK4/GLib).
 
@@ -322,7 +322,11 @@ styling remains opt-in and was not runtime-tested.
 **Resolved**: the GTK4-capable-xfw blocker was bypassed with the
 in-tree `xfw-lite` shim described above — no external dependency.
 
-### Audit fix pass (2026-12-17)
+### Panel menu bar port (2026-12-29)
+
+- `nexaris-panel-master/nexaris-panel/menu.c`: Replaced `gtk_widget_show()`/`gtk_widget_hide()` with `gtk_widget_set_visible()` for the menu bar and related widgets (12 sites). This is part of the deprecation cleanup to ensure GTK4 compatibility and consistent visible/invisible state management.
+- Fixed misleading indentation in `NORMALIZE()` macro that affected menu item layout calculations.
+- Verified: `nexaris-panel` builds clean with `-Denable-x11=auto` (X11 + Wayland) and with X11 disabled under GTK4.
 
 - **clock.c include-guard repair**: an uncommitted edit had left
   `#ifdef HAVE_GTK4`/`#else` wrapping ~1000 lines of shared code
@@ -363,6 +367,28 @@ in-tree `xfw-lite` shim described above — no external dependency.
   `--restart-gdm` (was automatic and killed the session), added
   `--no-deps`, and removed identity alias entries.
 
+### Screenshot bindings — swappy annotation editor (2026-12-23)
+
+- `wayfire.ini.in` `[command]`: Print now runs
+  `nexaris-screenshot region` (was a silent `grim` dump to
+  `/tmp/Nexaris-screenshot.png` that did nothing because grim was not
+  installed). Shift+Print = `fullscreen`, Ctrl+Print = `window`.
+- New `wayfire/nexaris-screenshot` helper (installed to bindir via
+  `wayfire/meson.build`, exec bit restored by `meson_post_install.py`):
+  `grim` capture piped into `swappy -f -` for annotation (brush, shapes,
+  text, blur; Ctrl+S saves to ~/Pictures, Ctrl+C copies). Region mode
+  uses `slurp` for mouse selection; window mode queries
+  `window-rules/get-focused-view` over `$WAYFIRE_SOCKET` IPC
+  (python3, same length-prefixed JSON protocol as
+  `test-wayland-session.sh`) for the focused view's geometry.
+- `install.sh` dnf package list gained `grim`, `slurp`, `swappy`,
+  `wl-clipboard` (satty is not packaged for Fedora; swappy is the
+  wlroots-native annotator).
+- Verified: meson setup generates `wayfire/nexaris-screenshot` and the
+  updated `wayfire.ini`; `sh -n` + embedded-python syntax clean;
+  post-install chmod produces a 0755 binary. Runtime capture not yet
+  exercised in a live session.
+
 ### Control-center Wayland port — X11 removed (2026-12-17)
 
 Full Wayland port of `nexaris-control-center-master`: every X11
@@ -376,10 +402,32 @@ dependency and code path is gone; the tree builds and links with no
   mouse); without it both fall back to the settings-daemon D-Bus
   services, so the build works either way.
 - **display capplet**: deleted `xrandr-capplet.c` (2649 lines of
-  XRandR/Xlib), `nexaris-display-properties-install-systemwide.c`, and
-  `org.nexaris.randr.policy` — the wlrandr capplet is now the only
-  backend and `main()` lives in `wlrandr-capplet.c`. Removed the
-  install-systemwide man page.
+  XRandR/Xlib) — the wlrandr capplet is now the only backend and
+  `main()` lives in `wlrandr-capplet.c`. The "Make Default"
+  (system-wide) feature was later reinstated for the wlrandr backend:
+  the wlrandr plugin gained a `SaveConfiguration` D-Bus method that
+  persists the live outputs to `~/.config/monitors-wayland.xml`, and
+  `nexaris-display-properties-install-systemwide` +
+  `org.nexaris.randr.policy` were recreated so the capplet can install
+  that file to the plugin's `default-configuration-file` path
+  (`/etc/monitors-wayland.xml`) via pkexec. The daemon already reads
+  that file as a fallback when no per-user configuration matches.
+- **display backend (read-only, wayfire)**: wayfire 0.10 does not expose
+  `zwlr_output_manager_v1` or a Nexaris output protocol, so the wlrandr
+  proxy backend and the settings daemon report zero screens. A read-only
+  `wl_output` backend (`display-backend-wlout.c`, selected automatically
+  when no output-management protocol is present) lists the real outputs
+  (position, current/preferred modes, scale, transform, name) but refuses
+  apply/save; the capplet shows a read-only notice and disables the
+  configuration controls. Fractional scaling (`wp_fractional_scale_v1`)
+  is not captured by the integer `wl_output.scale`, so logical sizes can
+  differ slightly from GDK on such compositors — acceptable for
+  read-only detection; full-control setups still use the protocol/wlrandr
+  backends. The display dialog was modernized (GtkBox sections, bottom
+  action area, read-only banner that disables the configuration controls)
+  and its current-monitor header uses GtkFrame because the GTK 4.24
+  runtime provides no GtkEventBox (the previous widget could not be
+  instantiated).
 - **mouse capplet**: deleted the entire XInput/Xlib half of
   `msd-input-helper.c` (~180 lines: `supports_xinput_devices`,
   `device_is_touchpad`, `device_is_driven_by_libinput`, the X11 branches
@@ -412,6 +460,121 @@ dependency and code path is gone; the tree builds and links with no
   test` 2/2 pass, installed to `stage/usr`. The residual `libX11` etc.
   in `ldd` output come from GTK4/GDK itself (its X11 backend), not
   from control-center code.
+
+### Control-center empty under non-Nexaris sessions (2026-12-22)
+
+Every capplet `.desktop` file carries `OnlyShowIn=Nexaris`, so
+launching `nexaris-control-center` with `XDG_CURRENT_DESKTOP=GNOME`
+(e.g. from a GNOME session) produced a nearly empty shell — only
+entries without `OnlyShowIn` (GNOME Settings, Firewall, etc.)
+appeared. Two fixes:
+
+- `nexaris-menus/libmenu/desktop-entries.c` — `OnlyShowIn`/`NotShowIn`
+  filtering now treats `XDG_CURRENT_DESKTOP` as the colon-separated
+  list the XDG spec defines. Previously the whole env string was
+  compared verbatim (directory entries via `key_file_get_show_in`,
+  desktop entries via `g_desktop_app_info_get_show_in`, which takes a
+  single desktop name — now called per list element, OR-ed).
+- `nexaris-control-center-master/shell/control-center.c` —
+  `ensure_nexaris_in_current_desktop()` appends `Nexaris` to
+  `XDG_CURRENT_DESKTOP` at startup when missing, so the Nexaris
+  control center always lists its own capplets even when launched
+  from another desktop's session.
+
+Verified live on a GNOME Wayland session: with
+`XDG_CURRENT_DESKTOP=GNOME` the shell now shows all groups and
+capplets (Displays, Mouse, Keyboard Shortcuts, System Information,
+Time And Date, Network Proxy, Appearance, Accessibility, About Me,
+Preferred Applications, etc.). `system-info` was enabled by adding
+`libgtop2-devel` + `libudisks2-devel` (the Fedora name for the
+`udisks2.pc` provider) to `install.sh`'s dnf package list; verified
+installed and listed in the shell on 2026-12-22.
+
+### Capplet launches + embedded Appearance page (2026-12-22)
+
+Two stacked bugs made capplet tiles appear but do nothing when
+clicked, plus a prototype that embeds a capplet inside the shell:
+
+- `shell/tile.c` — the `GtkGestureClick` used the default bubble
+  propagation phase, so `GtkButton`'s own gesture claimed the
+  sequence first: `pressed` fired but `released` never did, no
+  `SINGLE_CLICK` activation was emitted, and `GtkButton::clicked`
+  produced `DOUBLE_CLICK` which the shell ignores. The gesture's
+  propagation phase is now `GTK_PHASE_CAPTURE`.
+- `nexaris-desktop-master/libnexaris-desktop/nexaris-desktop-item.c` —
+  the xdg-activation block passed `g_listenv()` output straight to
+  `g_spawn_async`, but GLib 2.90's `g_listenv()` returns bare variable
+  *names*, not `NAME=value` strings, so spawned capplets got an empty
+  environment and failed with "Failed to open display" (broadway
+  fallback). Fixed by rebuilding `KEY=value` strings via `g_getenv()`.
+- **Embedded capplet prototype**: the Appearance capplet can now run
+  as a page inside the control-center window instead of a separate
+  process. `capplets/appearance/appearance-page.[ch]` factors the
+  capplet init/shutdown out of `appearance-main.c` (shared by the
+  standalone binary) and exposes `appearance_page_create()`, which
+  returns the `main_notebook` detached from its dialog. The shell
+  compiles the appearance sources + gresource into
+  `nexaris-control-center` (`shell/embedded-page.[ch]`, registry in
+  `embedded_pages[]`), wraps the right-hand pane in a `GtkStack`
+  ("launchers" vs "embedded"), and shows a Back button + scrolled
+  page when a registered tile is activated. Verified live: the
+  Appearance notebook (Theme/Background/Fonts/Interface tabs) renders
+  inside the shell window.
+- `capplets/common/theme-thumbnail.c` — the thumbnail-factory fork
+  child inherited the parent's Wayland connection when the capplet is
+  embedded (the shell is already GTK-initialized, unlike the
+  standalone capplet where the fork happens before `gtk_init`). The
+  child's `gtk_init()` reused the parent's `wl_display`, so both
+  processes allocated wayland object ids on one connection →
+  `wl_compositor.create_surface` "invalid arguments" → compositor
+  killed the connection and the shell exited. The child now calls
+  `gdk_display_close()` on the inherited display before `gtk_init()`
+  so it opens a fresh connection. (Other `g_listenv()` call sites in
+  libnexaris-desktop already re-fetch values via `g_getenv()`.)
+
+Follow-up fixes verified with real pointer clicks on 2026-12-22:
+
+- `shell/app-resizer.c` — **the right pane never rendered at all.**
+  `AppResizer` is a plain `GtkWidget` (not a `GtkContainer`) that
+  parents its content `GtkBox` manually; its `snapshot` vfunc drew only
+  the selection highlight and never called
+  `gtk_widget_snapshot_child()`, so every category section, tile,
+  icon, and label in the pane was invisible (widgets still received
+  input, which is why clicks "worked" but nothing appeared). The
+  snapshot now renders the child first. This was the actual cause of
+  the "click does nothing / can't see what's supposed to be there"
+  reports — not the gesture fix.
+- `gtk_widget_compute_bounds(widget, NULL, ...)` is invalid on GTK
+  4.24 (NULL target → critical + garbage bounds). Two call sites
+  fixed: `app-shell.c` `handle_group_clicked` now sums
+  `gtk_widget_get_height()` of preceding sections for the scroll
+  offset (category clicks previously never scrolled), and
+  `themed-icon.c` snapshot now uses `gtk_widget_get_width/height()`
+  (icons previously never drew even once the pane rendered).
+- Left sidebar removed: `layout_shell()` still builds the
+  filter/groups/common-tasks widgets for internal bookkeeping but
+  passes `NULL` as the left pane to `shell_window_set_contents()`
+  (which now accepts NULL), so the window shows only the category
+  sections. Window default size is computed from the tile grid
+  (`cur_num_cols * SIZING_TILE_WIDTH + 100`, 80% screen height)
+  instead of the fixed 975x600.
+- Real-click `SINGLE_CLICK` activation verified end-to-end: tile
+  gesture fires, `tile_activated_cb` runs, registered caplets hit
+  `embedded_page_show_for_tile()`, unregistered ones spawn with a
+  working environment.
+
+Still prototype-grade: only Appearance is registered for embedding,
+the page is recreated on each activation, and thumbnail-factory
+children linger until the shell exits.
+
+Focused launch for separate capplets needs no extra work: capplet
+`.desktop` files carry `StartupNotify=true`, the launch path mints an
+xdg-activation token via `GdkAppLaunchContext` and passes it as
+`XDG_ACTIVATION_TOKEN` (verified in a spawned child's environment via
+strace), GTK >= 4.14 redeems it automatically on the first toplevel,
+and `cc-exit-shell-on-action-start` defaults to false so the shell
+stays open. True `transient_for`/taskbar grouping across processes is
+not possible on Wayland.
 
 ## marco — GTK4 build links; frame layer ported to raw X11
 
