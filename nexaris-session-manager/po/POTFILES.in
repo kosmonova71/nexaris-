@@ -1,0 +1,18 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/org.nexaris.session.gschema.xml.in
+data/Nexaris.desktop.in
+data/Nexaris-wm.desktop.in
+data/gsm-inhibit-dialog.ui
+data/Nexaris-session-properties.desktop.in
+data/session-properties.ui
+Nexaris-submodules/libegg/eggdesktopfile.c
+Nexaris-session/gsm-inhibit-dialog.c
+Nexaris-session/gsm-logout-dialog.c
+Nexaris-session/gsm-manager.c
+Nexaris-session/gsm-xsmp-client.c
+Nexaris-session/gsm-xsmp-server.c
+Nexaris-session/gsm-util.c
+Nexaris-session/main.c
+tools/Nexaris-session-inhibit.c
+tools/Nexaris-session-save.c

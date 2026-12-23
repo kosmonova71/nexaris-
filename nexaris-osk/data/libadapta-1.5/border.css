@@ -1,0 +1,16 @@
+/* border.css - libAdapta styles for Nexaris On-Screen Keyboard borders */
+.o-sk-keyboard osk-key {
+    border-style: solid;
+    border-width: 1px;
+    border-color: #555555;
+    border-radius: 4px;
+}
+
+.o-sk-keyboard osk-key:focus {
+    outline: 2px solid #0078d7;
+    outline-offset: 2px;
+}
+
+.o-sk-keyboard osk-key:focus-visible {
+    border-color: #0078d7;
+}

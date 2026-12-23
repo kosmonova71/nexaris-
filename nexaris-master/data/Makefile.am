@@ -37,10 +37,10 @@ else
 endif
 
 servicedir = $(datadir)/dbus-1/services
-service_in_files = org.nexaris.freedesktop.FileManager1.service.in
+service_in_files = org.freedesktop.FileManager1.service.in
 service_DATA = $(service_in_files:.service.in=.service)
 
-org.nexaris.freedesktop.FileManager1.service: org.nexaris.freedesktop.FileManager1.service.in Makefile
+org.freedesktop.FileManager1.service: org.freedesktop.FileManager1.service.in Makefile
 	$(AM_V_GEN) sed -e "s|\@bindir\@|$(bindir)|" $< > $@
 
 cajadatadir = $(datadir)/caja

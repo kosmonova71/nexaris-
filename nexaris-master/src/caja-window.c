@@ -62,8 +62,6 @@
 
 #define MAX_HISTORY_ITEMS 50
 
-#define EXTRA_VIEW_WIDGETS_BACKGROUND "#a7c6e1"
-
 /* dock items */
 
 #define CAJA_MENU_PATH_EXTRA_VIEWER_PLACEHOLDER	"/MenuBar/View/View Choices/Extra Viewer"
@@ -131,18 +129,6 @@ caja_window_init (CajaWindow *window)
     GtkWidget *menu;
     GtkWidget *statusbar;
 
-    static const gchar css_custom[] =
-      "#caja-extra-view-widget {"
-      "  background-color: " EXTRA_VIEW_WIDGETS_BACKGROUND ";"
-      "}";
-
-    GtkCssProvider *provider = gtk_css_provider_new ();
-    gtk_css_provider_load_from_string (provider, css_custom);
-    gtk_style_context_add_provider_for_display (gdk_display_get_default (),
-                                                GTK_STYLE_PROVIDER (provider),
-                                                GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-
-    g_object_unref (provider);
     window->details = caja_window_get_instance_private (window);
 
     window->details->panes = NULL;

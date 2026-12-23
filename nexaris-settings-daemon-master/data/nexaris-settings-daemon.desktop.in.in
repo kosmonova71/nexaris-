@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Nexaris Settings Daemon
-Exec=@LIBEXECDIR@/nexaris-settings-daemon
-OnlyShowIn=Nexaris;
-X-Nexaris-Autostart-Phase=Initialization
-X-Nexaris-Autostart-Notify=true
-X-Nexaris-AutoRestart=true
-NoDisplay=true

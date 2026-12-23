@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Nexaris Debug (full)
+Comment=Full Nexaris session with verbose Wayfire logging
+Exec=/usr/share/nexaris-session-manager/start-nexaris-debug.sh -d -c /usr/share/nexaris-session-manager/wayfire.ini
+TryExec=/usr/share/nexaris-session-manager/start-nexaris-debug.sh
+Type=Application
+DesktopNames=Nexaris
+X-GDM-SessionRegisters=true
+Keywords=debug;wayfire;full;

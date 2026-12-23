@@ -1,0 +1,27 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+# When adding a file here, make sure that the entry point in the API of this
+# file calls _Nexaris_desktop_init_i18n ()
+libNexaris-desktop/display-name.c
+libNexaris-desktop/Nexaris-desktop-item.c
+libNexaris-desktop/Nexaris-desktop-utils.c
+libNexaris-desktop/Nexaris-languages.c
+schemas/org.nexaris.accessibility-keyboard.gschema.xml
+schemas/org.nexaris.accessibility-startup.gschema.xml
+schemas/org.nexaris.applications-at-mobility.gschema.xml
+schemas/org.nexaris.applications-at-visual.gschema.xml
+schemas/org.nexaris.applications-browser.gschema.xml
+schemas/org.nexaris.applications-calculator.gschema.xml
+schemas/org.nexaris.applications-messenger.gschema.xml
+schemas/org.nexaris.applications-office.gschema.xml
+schemas/org.nexaris.applications-terminal.gschema.xml
+schemas/org.nexaris.background.gschema.xml.in
+schemas/org.nexaris.debug.gschema.xml
+schemas/org.nexaris.file-views.gschema.xml
+schemas/org.nexaris.interface.gschema.xml
+schemas/org.nexaris.lockdown.gschema.xml
+schemas/org.nexaris.sound.gschema.xml
+schemas/org.nexaris.thumbnail-cache.gschema.xml
+schemas/org.nexaris.thumbnailers.gschema.xml
+schemas/org.nexaris.typing-break.gschema.xml
+

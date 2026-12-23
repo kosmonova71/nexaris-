@@ -54,6 +54,10 @@ nexaris-repos/
 **/nexaris-submodules/
 **/subprojects/nexaris-submodules/
 
+# Generated GObject introspection outputs (Nexaris keyboard library)
+nexaris-kbd-gtk4/libnexaris-kbd/Nexari*.gir
+nexaris-kbd-gtk4/libnexaris-kbd/Nexari*.typelib
+
 # nexaris-kbd-gtk4 autotools build artifacts (in-tree)
 nexaris-kbd-gtk4/Makefile
 nexaris-kbd-gtk4/Makefile.in

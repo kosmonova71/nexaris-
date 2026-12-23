@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# Nexaris Desktop Installer (GTK4)
+# Builds all GTK4 components in dependency order and installs them to a prefix.
+#
+# Usage: ./install.sh [options]
+#
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,74 +20,30 @@ if [[ "$(id -u)" -eq 0 && -n "${SUDO_USER:-}" && "${SUDO_USER}" != "root" ]]; th
 fi
 
 PREFIX="/usr"
-BUILD_TYPE="release"
-SKIP_UNAVAILABLE=false
-NO_INSTALL=false
-NO_TESTS=false
-NO_DEPS=false
-RESTART_GDM=false
-KEEP_GOING=false
-DRY_RUN=false
-WITH_DOCUMENTATION=false
-LIST_ONLY=false
+BUILD_TYPE="debugoptimized"
 JOBS="$(nproc)"
-declare -a ONLY_PROJECTS=()
-declare -a failed_projects=() skipped_projects=()
-built_count=0
+DRY_RUN=false
+NO_TESTS=false
+NO_INSTALL=false
+NO_DEPS=false
+KEEP_GOING=false
+SKIP_UNAVAILABLE=false
+RESTART_GDM=false
+LIST_ONLY=false
+WITH_DOCUMENTATION=false
+ONLY_PROJECTS=()
 
-usage() {
-    cat <<'EOF'
-Usage: ./install.sh [options]
-
-Builds and installs the local Nexaris desktop projects in dependency order.
-
-Options:
-  --prefix PATH          Installation prefix (default: /usr)
-  --buildtype TYPE       Meson build type: debug, debugoptimized, release,
-                         plain, or minsize (default: release)
-  --with-documentation   Build GTK-Doc documentation where supported
-  --no-tests             Skip Meson test suites after each build
-  --no-install           Build and test only; do not install or refresh caches
-  --no-deps              Skip the dnf dependency install step
-  --restart-gdm          When installing to /usr as root, restart GDM so the
-                         greeter rescans wayland-sessions (ends the current
-                         graphical session; off by default)
-  --keep-going           Continue building remaining projects after a failure
-  --skip-unavailable     Skip projects with no source/build system and
-                         continue; build failures still fail
-  --jobs N               Parallel jobs for meson/autotools builds
-                         (default: nproc)
-  --list                 List selected projects in dependency order and exit
-  --only PROJECT         Build only PROJECT (repeatable). Projects are still
-                         processed in dependency order, but unlisted projects
-                         are skipped entirely — their deps must already be
-                         installed for the build to succeed.
-  --dry-run              Print commands without building or installing
-  -h, --help             Show this help
-
-Examples:
-  sudo ./install.sh
-  sudo ./install.sh --prefix=/opt/nexaris-gtk4 --buildtype=debugoptimized
-  ./install.sh --no-install --only nexaris-panel-master   # build+test one component
-  ./install.sh --keep-going                            # build everything, report all failures
-  ./install.sh --list                                  # list projects in build order
-EOF
-}
-
-log() {
-    printf '\n==> %s\n' "$*"
-}
-
-print_summary() {
-    log "Summary: $built_count built, ${#skipped_projects[@]} skipped, ${#failed_projects[@]} failed"
-    if ((${#skipped_projects[@]})); then
-        printf '  skipped: %s\n' "${skipped_projects[*]}"
-    fi
-}
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
 
 fail() {
     printf 'ERROR: %s\n' "$*" >&2
     exit 1
+}
+
+log() {
+    printf '%s\n' "$*"
 }
 
 run() {
@@ -96,9 +57,9 @@ run() {
 
 # Run a command that writes outside the build tree (install steps, dnf,
 # cache refresh) with sudo when not root. Builds and tests always run
-# unprivileged so builddir_installer/ and .libs/ stay owned by the
-# invoking user; a whole-script sudo re-exec poisons them root-owned and
-# every later unprivileged build fails with PermissionError.
+# unprivileged so builddir_installer/ and .libs/ stay owned by the invoking
+# user; a whole-script sudo re-exec poisons them root-owned and every later
+# unprivileged build fails with PermissionError.
 run_root() {
     if [[ "$(id -u)" -eq 0 ]] || [[ -w "$(dirname -- "$PREFIX")" ]]; then
         run "$@"
@@ -106,6 +67,36 @@ run_root() {
         run sudo "$@"
     fi
 }
+
+usage() {
+    cat <<'EOF'
+Usage: ./install.sh [options]
+
+Builds and installs all GTK4 Nexaris components in dependency order.
+
+Options:
+  --prefix PATH           Installation prefix (default: /usr)
+  --buildtype TYPE        Meson buildtype (default: debugoptimized)
+  --with-documentation    Enable gtk-doc
+  --no-tests              Skip test suites
+  --no-install            Build and test only, do not install
+  --no-deps               Skip dnf dependency installation
+  --restart-gdm           Restart GDM after system install (PREFIX=/usr, root only)
+  --keep-going            Continue building after a project failure
+  --skip-unavailable      Skip projects whose source/build system is missing
+  --jobs N                Parallel build jobs
+  --list                  List projects in dependency order and exit
+  --only NAME...       Build only the named project(s) (repeatable or
+                         space-separated). Dependencies must already be
+                         built/installed for the selected prefix.
+  --dry-run               Print commands without executing
+  -h, --help              Show this help
+EOF
+}
+
+# ---------------------------------------------------------------------------
+# Argument parsing
+# ---------------------------------------------------------------------------
 
 while (($#)); do
     case "$1" in
@@ -170,8 +161,12 @@ while (($#)); do
             ;;
         --only)
             (($# >= 2)) || fail "--only requires a project name"
-            ONLY_PROJECTS+=("$2")
-            shift 2
+            shift
+            [[ "$1" == --* ]] && fail "--only requires a project name"
+            while (($# >= 1)) && [[ "$1" != --* ]]; do
+                ONLY_PROJECTS+=("$1")
+                shift
+            done
             ;;
         --only=*)
             [[ -n "${1#*=}" ]] || fail "--only requires a project name"
@@ -198,41 +193,58 @@ case "$BUILD_TYPE" in
 esac
 
 [[ "$JOBS" =~ ^[0-9]+$ ]] && ((JOBS >= 1)) || fail "Invalid jobs value: $JOBS (positive integer expected)"
-
 [[ -n "$PREFIX" ]] || fail "--prefix requires a path"
 [[ "$PREFIX" == /* ]] || fail "Installation prefix must be an absolute path"
 
-# Components are ordered by dependency. GTK4-specific forks are used where the
-# classic source tree has not yet been ported.
+# ---------------------------------------------------------------------------
+# Project list (dependency order) and aliases
+# ---------------------------------------------------------------------------
+
 projects=(
-    "nexaris-common-master"
+    "nexaris-common"
+    "nexaris-themes"
     "nexaris-weather-gtk4"
-    "nexaris-desktop-master"
+    "nexaris-desktop"
     "nexaris-menus"
-    "nexaris-panel-master"
-    "nexaris-applets-master"
-    "nexaris-session-manager-master"
+    "nexaris-panel"
+    "nexaris-applets"
+    "nexaris-session-manager"
     "nexaris-libmixer"
-    "nexaris-settings-daemon-master"
-    "nexaris-accessibility-master"
-    "nexaris-master"
-    "nexaris-extensions-master"
-    "nexaris-terminal-master"
-    "nexaris-control-center-master"
-    "nexaris-osk-master"
-    "nexaris-polkit-master"
-    "nexaris-notification-daemon-master"
-    "mozo-master"
-    "python-caja-master"
+    "nexaris-settings-daemon"
+    "nexaris-accessibility"
+    "nexaris-keyring"
+    "nexaris"
+    "nexaris-extensions"
+    "caja-dropbox"
+    "nexaris-user-share"
+    "nexaris-terminal"
+    "nexaris-control-center"
+    "nexaris-osk"
+    "nexaris-polkit"
+    "nexaris-notification-daemon"
+    "mozo"
+    "python-caja"
 )
 
-# Legacy pre-rename names accepted for --only (directories were renamed
-# nexaris-* -> nexaris-*; the old spellings remain convenient in scripts/docs).
 declare -A project_aliases=(
     [libnexarisweather-gtk4]="nexaris-weather-gtk4"
-    [caja-master]="nexaris-master"
-    [libnexarismixer-master]="nexaris-libmixer"
+    [caja]="nexaris"
+    [libnexarismixer]="nexaris-libmixer"
 )
+
+# Some component directories kept their historical name after the rename.
+# Map the canonical project name to the source directory so install.sh and
+# the build dirs stay consistent.
+declare -A project_dirs=(
+    [nexaris]="nexaris-master"
+    [mozo]="mozo-master"
+    [python-caja]="python-caja-master"
+    [caja-dropbox]="caja-dropbox-master"
+)
+
+project_dir() {
+    printf '%s\n' "${project_dirs[$1]:-$1}"
+}
 
 all_projects=("${projects[@]}")
 
@@ -271,10 +283,10 @@ if [[ "$LIST_ONLY" == true ]]; then
     exit 0
 fi
 
-# Builds/tests run as the invoking user (a sudo invocation is re-exec'd
-# as SUDO_USER above) and only install steps escalate (see run_root).
-# Installing to a prefix the user cannot write therefore requires sudo
-# to be available; staged prefixes under the home tree need neither.
+# ---------------------------------------------------------------------------
+# Environment / build prerequisites
+# ---------------------------------------------------------------------------
+
 if [[ "$DRY_RUN" != true ]] && [[ "$LIST_ONLY" != true ]] && [[ "$NO_INSTALL" != true ]] && [[ "$(id -u)" -ne 0 ]]; then
     if [[ ! -w "$(dirname -- "$PREFIX")" ]] && ! command -v sudo >/dev/null 2>&1; then
         fail "Installing outside a user prefix requires root; install sudo or use sudo directly"
@@ -296,10 +308,129 @@ project_available() {
     [[ -x "$directory/autogen.sh" ]]
 }
 
+# Keep shared-library lookups usable by Python-based install scripts.
+export LD_LIBRARY_PATH="$PREFIX/lib64:$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+# Stage prefix must be visible to pkg-config during builds so that
+# already-built dependencies can be found.
+export PKG_CONFIG_PATH="$SCRIPT_DIR/stage/usr/lib64/pkgconfig:$SCRIPT_DIR/stage/usr/lib/pkgconfig:$SCRIPT_DIR/stage/usr/share/pkgconfig:$PREFIX/lib/pkgconfig:$PREFIX/lib64/pkgconfig:$PREFIX/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+# Vendored dependency packages unpacked under local-rpms/ must be visible.
+if [[ -d "$SCRIPT_DIR/local-rpms/usr/lib64/pkgconfig" ]]; then
+    export PKG_CONFIG_PATH="$SCRIPT_DIR/local-rpms/usr/lib64/pkgconfig:$SCRIPT_DIR/local-rpms/usr/lib/pkgconfig:$SCRIPT_DIR/local-rpms/usr/share/pkgconfig:$PKG_CONFIG_PATH"
+fi
+if [[ -d "$SCRIPT_DIR/local-tools/lib64/pkgconfig" ]]; then
+    export PKG_CONFIG_PATH="$SCRIPT_DIR/local-tools/lib64/pkgconfig:$SCRIPT_DIR/local-tools/share/pkgconfig:$PKG_CONFIG_PATH"
+fi
+# Autotools components source nexaris-autogen and need the nexaris-*.m4 macros.
+export PATH="$PREFIX/bin:$SCRIPT_DIR/stage/usr/bin:$SCRIPT_DIR/nexaris-common/macros:$PATH"
+export ACLOCAL_PATH="$SCRIPT_DIR/nexaris-common/macros:$PREFIX/share/aclocal:$SCRIPT_DIR/stage/usr/share/aclocal${ACLOCAL_PATH:+:$ACLOCAL_PATH}"
+
+# ---------------------------------------------------------------------------
+# Sudo credential priming
+# ---------------------------------------------------------------------------
+# Install steps escalate per-command via run_root.  Prime the sudo timestamp
+# once here and keep it alive for the whole run: builds routinely exceed the
+# default ~5 minute timestamp timeout, which is what caused a second password
+# prompt in the middle of installs.  With the keepalive every sudo call hits
+# a fresh timestamp, so the user is asked at most once.
+sudo_keepalive_pid=""
+if [[ "$DRY_RUN" != true && "$NO_INSTALL" != true && "$(id -u)" -ne 0 ]] &&
+   [[ ! -w "$(dirname -- "$PREFIX")" ]] && command -v sudo >/dev/null 2>&1; then
+    if sudo -v; then
+        # 'sudo -n' only succeeds when timestamps are recorded; if the admin
+        # disabled them (timeout 0) the keepalive would just add prompts.
+        if sudo -n true 2>/dev/null; then
+            ( while sleep 240; do sudo -v 2>/dev/null || break; done ) &
+            sudo_keepalive_pid=$!
+        fi
+    fi
+fi
+if [[ -n "$sudo_keepalive_pid" ]]; then
+    trap 'kill "$sudo_keepalive_pid" 2>/dev/null || true' EXIT
+fi
+
+# ---------------------------------------------------------------------------
+# Dependency installation
+# ---------------------------------------------------------------------------
+
+log "Installing build tools and Nexaris dependencies with dnf"
+# shellcheck disable=SC2206
+packages=(
+    autoconf-archive
+    automake
+    cairo-gobject-devel
+    dconf-devel
+    dbus-glib-devel
+    desktop-file-utils
+    expat-devel
+    gcc
+    gcc-c++
+    git
+    gobject-introspection-devel
+    grim
+    gtk4-layer-shell-devel
+    gtk4-devel
+    iso-codes-devel
+    itstool
+    json-glib-devel
+    libSM-devel
+    libcanberra-devel
+    libexif-devel
+    libgtop2-devel
+    libnotify-devel
+    libsecret-devel
+    libselinux-devel
+    libsoup3-devel
+    startup-notification-devel
+    libudisks2-devel
+    libX11-devel
+    libXdamage-devel
+    libXext-devel
+    libXinerama-devel
+    libXrandr-devel
+    libXtst-devel
+    make
+    meson
+    ninja-build
+    pkgconf-pkg-config
+    openssl-devel
+    pam-devel
+    polkit-devel
+    pulseaudio-libs-devel
+    python3
+    python3-docutils
+    python3-gobject-devel
+    redhat-rpm-config
+    slurp
+    swappy
+    vte291-gtk4-devel
+    wayfire
+    wayland-devel
+    wayland-protocols-devel
+    wl-clipboard
+    xorg-x11-proto-devel
+)
+
+if [[ "$NO_DEPS" == true ]]; then
+    log "Skipping dnf dependency install (--no-deps)"
+elif [[ "$(id -u)" -eq 0 ]]; then
+    run dnf install -y "${packages[@]}"
+elif [[ "$NO_INSTALL" != true && "$PREFIX" == "/usr" ]] && command -v sudo >/dev/null 2>&1; then
+    run_root dnf install -y "${packages[@]}"
+else
+    log "Skipping dnf dependency install (not root); using existing system packages"
+fi
+
+require_command meson
+require_command ninja
+require_command make
+require_command pkg-config
+
+# ---------------------------------------------------------------------------
+# Per-project meson options
+# ---------------------------------------------------------------------------
+
 meson_options() {
-    local directory="$1"
-    local project
-    project="$(basename "$directory")"
+    local project="$1"
     local gtk_doc_opt=disabled
     if [[ "$WITH_DOCUMENTATION" == true ]]; then
         gtk_doc_opt=enabled
@@ -310,9 +441,9 @@ meson_options() {
     )
 
     case "$project" in
-        libnexarisweather-gtk4|nexaris-weather-gtk4)
+        nexaris-weather-gtk4)
             ;;
-        nexaris-desktop-master)
+        nexaris-desktop)
             options+=(
                 -Dgtk-doc="$WITH_DOCUMENTATION"
                 -Dintrospection=false
@@ -330,7 +461,7 @@ meson_options() {
                 -Dtests=true
             )
             ;;
-        nexaris-panel-master)
+        nexaris-panel)
             options+=(
                 -Dgtk-doc="$gtk_doc_opt"
                 -Dhelp=disabled
@@ -344,7 +475,7 @@ meson_options() {
                 -Din-process-applets=all
             )
             ;;
-        nexaris-session-manager-master)
+        nexaris-session-manager)
             options+=(
                 -Denable-deprecation-flags=true
                 -Dstartup-notification=enabled
@@ -352,13 +483,13 @@ meson_options() {
                 -Ddefault-compositor=wayfire
             )
             ;;
-        nexaris-terminal-master)
+        nexaris-terminal)
             options+=(
                 -Dskey=false
                 -Dsm=true
             )
             ;;
-        nexaris-control-center-master)
+        nexaris-control-center)
             # Matches the verified builddir_gtk4 configuration: the
             # wayland option gates nexaris-wayland-protocols (not installed),
             # accountsservice is an optional extra.
@@ -367,7 +498,7 @@ meson_options() {
                 -Dwayland=disabled
             )
             ;;
-        nexaris-applets-master)
+        nexaris-applets)
             # GTK4 port; deps come from the staged tree plus system
             # libgtop/upower/json-glib/soup development packages.
             ;;
@@ -380,30 +511,38 @@ meson_options() {
     printf '%s\n' "${options[@]}"
 }
 
+# ---------------------------------------------------------------------------
+# Build functions
+# ---------------------------------------------------------------------------
+
 configure_meson_project() {
-    local directory="$1"
-    local build_dir="$2"
-    shift 2
+    local project="$1"
+    local directory="$2"
+    local build_dir="$3"
+    shift 3
     local -a command=(meson setup "$build_dir" "$directory" --wipe)
     while IFS= read -r option; do
         command+=("$option")
-    done < <(meson_options "$directory")
+    done < <(meson_options "$project")
     command+=("$@")
     run "${command[@]}"
 }
 
 build_meson_project() {
-    local directory="$1"
-    local build_dir="$2"
+    local project="$1"
+    local directory="$2"
+    local build_dir="$3"
     log "Building $(basename "$directory")"
-    # Explicit status checks: under --keep-going these functions run with
-    # errexit suppressed, so a failed step must return nonzero itself.
     run meson compile -C "$build_dir" --jobs="$JOBS" || return 1
     if [[ "$NO_TESTS" == false ]]; then
         run meson test -C "$build_dir" --print-errorlogs --num-processes="$JOBS" || return 1
     fi
     if [[ "$NO_INSTALL" == false ]]; then
         run_root meson install -C "$build_dir" || return 1
+        # 'meson install' runs as root for system prefixes and leaves
+        # root-owned files inside the build dir; hand them back so later
+        # unprivileged builds do not fail the preflight ownership check.
+        run_root chown -R "$(id -un):$(id -gn)" "$build_dir" || true
     fi
 }
 
@@ -428,13 +567,18 @@ build_autotools_project() {
         fi
         if [[ "$NO_INSTALL" == false ]]; then
             run_root make install || exit 1
+            # 'make install' runs as root for system prefixes and leaves
+            # root-owned artifacts (.libs/, *.la, ...) in the source tree;
+            # hand them back so later unprivileged builds keep working.
+            run_root chown -R "$(id -un):$(id -gn)" . || true
         fi
     )
 }
 
 build_project() {
-    local directory="$1"
-    shift
+    local project="$1"
+    local directory="$2"
+    shift 2
     local build_dir="$directory/builddir_installer"
 
     if ! [[ -d "$directory" ]]; then
@@ -443,8 +587,8 @@ build_project() {
     fi
 
     if check_meson_project "$directory"; then
-        configure_meson_project "$directory" "$build_dir" "$@" || return 1
-        build_meson_project "$directory" "$build_dir" || return 1
+        configure_meson_project "$project" "$directory" "$build_dir" "$@" || return 1
+        build_meson_project "$project" "$directory" "$build_dir" || return 1
     elif [[ -x "$directory/autogen.sh" ]]; then
         build_autotools_project "$directory" "$@" || return 1
     else
@@ -453,117 +597,37 @@ build_project() {
     fi
 }
 
-# Keep shared-library lookups usable by Python-based install scripts.
-export LD_LIBRARY_PATH="$PREFIX/lib64:$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-# Stage prefix must be visible to pkg-config during builds so that
-# already-built dependencies (e.g. nexaris-desktop, nexarisweather) can be found.
-export PKG_CONFIG_PATH="$SCRIPT_DIR/stage/usr/lib64/pkgconfig:$SCRIPT_DIR/stage/usr/lib/pkgconfig:$SCRIPT_DIR/stage/usr/share/pkgconfig:$PREFIX/lib/pkgconfig:$PREFIX/lib64/pkgconfig:$PREFIX/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
-# Vendored dependency packages unpacked under local-rpms/ (e.g. libsoup3
-# -devel, wayfire) must be visible to meson/pkg-config during builds.
-if [[ -d "$SCRIPT_DIR/local-rpms/usr/lib64/pkgconfig" ]]; then
-    export PKG_CONFIG_PATH="$SCRIPT_DIR/local-rpms/usr/lib64/pkgconfig:$SCRIPT_DIR/local-rpms/usr/lib/pkgconfig:$SCRIPT_DIR/local-rpms/usr/share/pkgconfig:$PKG_CONFIG_PATH"
-fi
-if [[ -d "$SCRIPT_DIR/local-tools/lib64/pkgconfig" ]]; then
-    export PKG_CONFIG_PATH="$SCRIPT_DIR/local-tools/lib64/pkgconfig:$SCRIPT_DIR/local-tools/share/pkgconfig:$PKG_CONFIG_PATH"
-fi
-# Autotools components source nexaris-autogen and need the nexaris-*.m4
-# macros at autoreconf time. Prefer the installed copies in the prefix,
-# but always fall back to the in-tree nexaris-common macros dir so
-# --no-install and --only builds work without a prior install.
-export PATH="$PREFIX/bin:$SCRIPT_DIR/stage/usr/bin:$SCRIPT_DIR/nexaris-common-master/macros:$PATH"
-export ACLOCAL_PATH="$SCRIPT_DIR/nexaris-common-master/macros:$PREFIX/share/aclocal:$SCRIPT_DIR/stage/usr/share/aclocal${ACLOCAL_PATH:+:$ACLOCAL_PATH}"
+# ---------------------------------------------------------------------------
+# Preflight
+# ---------------------------------------------------------------------------
 
-log "Installing build tools and Nexaris dependencies with dnf"
-# shellcheck disable=SC2206
-packages=(
-    autoconf-archive
-    automake
-    cairo-gobject-devel
-    dconf-devel
-    dbus-glib-devel
-    desktop-file-utils
-    expat-devel
-    gcc
-    gcc-c++
-    git
-    gobject-introspection-devel
-    gtk4-layer-shell-devel
-    gtk4-devel
-    iso-codes-devel
-    itstool
-    json-glib-devel
-    libSM-devel
-    libcanberra-devel
-    libexif-devel
-    #libnexarismixer-devel
-    libnotify-devel
-    libsecret-devel
-    libselinux-devel
-    libsoup3-devel
-    startup-notification-devel
-    libX11-devel
-    libXdamage-devel
-    libXext-devel
-    libXinerama-devel
-    libXrandr-devel
-    libXtst-devel
-    make
-   # nexaris-common
-    meson
-    ninja-build
-    pkgconf-pkg-config
-    pam-devel
-    polkit-devel
-    pulseaudio-libs-devel
-    python3
-    python3-gobject-devel
-    redhat-rpm-config
-    vte291-gtk4-devel
-    wayfire
-    wayland-devel
-    wayland-protocols-devel
-    xorg-x11-proto-devel
-)
+built_count=0
+declare -a skipped_projects=()
+declare -a failed_projects=()
 
-if [[ "$NO_DEPS" == true ]]; then
-    log "Skipping dnf dependency install (--no-deps)"
-elif [[ "$(id -u)" -eq 0 ]]; then
-    run dnf install -y "${packages[@]}"
-elif [[ "$NO_INSTALL" != true && "$PREFIX" == "/usr" ]] && command -v sudo >/dev/null 2>&1; then
-    run_root dnf install -y "${packages[@]}"
-else
-    log "Skipping dnf dependency install (not root); using existing system packages"
-fi
-require_command meson
-require_command ninja
-require_command make
-require_command pkg-config
-
-log "Configuring and building ${#projects[@]} local projects"
-
-# Preflight: report every unavailable selected project up front instead
-# of aborting mid-build on the first missing one. With
-# --skip-unavailable they are skipped below; build failures are never
-# masked as "skipped".
+# Report every unavailable selected project up front instead of aborting
+# mid-build on the first missing one.
 unavailable_projects=()
 for project in "${projects[@]}"; do
-    project_available "$SCRIPT_DIR/$project" || unavailable_projects+=("$project")
+    project_available "$SCRIPT_DIR/$(project_dir "$project")" || unavailable_projects+=("$project")
 done
 if ((${#unavailable_projects[@]})) && [[ "$SKIP_UNAVAILABLE" != true ]]; then
     fail "Unavailable project(s): ${unavailable_projects[*]} (use --skip-unavailable to continue without them)"
 fi
 
-# Preflight: builds run under sudo leave root-owned artifacts behind
-# (builddir_installer/, autotools .libs/), after which unprivileged
-# rebuilds die with opaque meson/make PermissionErrors on every project.
-# Detect unwritable artifacts up front and name the fix.
+# Preflight: builds run under sudo leave root-owned artifacts behind, after
+# which unprivileged rebuilds die with opaque meson/make PermissionErrors.
 if [[ "$(id -u)" -ne 0 ]]; then
     unwritable_projects=()
     for project in "${projects[@]}"; do
-        directory="$SCRIPT_DIR/$project"
+        directory="$SCRIPT_DIR/$(project_dir "$project")"
         [[ -d "$directory" ]] || continue
         build_dir="$directory/builddir_installer"
         if [[ -d "$build_dir" ]] && [[ -n "$(find "$build_dir" \! -writable -print -quit 2>/dev/null)" ]]; then
+            unwritable_projects+=("$directory")
+            continue
+        fi
+        if [[ -n "$(find "$directory" -user root -print -quit 2>/dev/null)" ]]; then
             unwritable_projects+=("$directory")
             continue
         fi
@@ -573,12 +637,16 @@ if [[ "$(id -u)" -ne 0 ]]; then
         fi
     done
     if ((${#unwritable_projects[@]})); then
-        fail "Unwritable build artifacts from a previous root/sudo build in: ${unwritable_projects[*]}. Reclaim them with: sudo chown -R \"$(id -un)\" ${unwritable_projects[*]}"
+        fail "Unwritable or root-owned build artifacts from a previous root/sudo build in: ${unwritable_projects[*]}. Reclaim them with: sudo chown -R \"$(id -un)\" ${unwritable_projects[*]}"
     fi
 fi
 
+# ---------------------------------------------------------------------------
+# Build loop
+# ---------------------------------------------------------------------------
+
 for project in "${projects[@]}"; do
-    directory="$SCRIPT_DIR/$project"
+    directory="$SCRIPT_DIR/$(project_dir "$project")"
     if [[ "$SKIP_UNAVAILABLE" == true ]] && ! project_available "$directory"; then
         skipped_projects+=("$project")
         log "SKIPPED: $project (source or build system unavailable)"
@@ -586,19 +654,26 @@ for project in "${projects[@]}"; do
     fi
     log "Preparing $project"
     if [[ "$KEEP_GOING" == true ]]; then
-        if build_project "$directory"; then
+        if build_project "$project" "$directory"; then
             built_count=$((built_count + 1))
         else
             failed_projects+=("$project")
             log "FAILED: $project (continuing)"
         fi
     else
-        build_project "$directory"
+        build_project "$project" "$directory"
         built_count=$((built_count + 1))
     fi
 done
 
-print_summary
+# ---------------------------------------------------------------------------
+# Summary
+# ---------------------------------------------------------------------------
+
+log "Summary: $built_count built, ${#skipped_projects[@]} skipped, ${#failed_projects[@]} failed"
+if ((${#skipped_projects[@]})); then
+    printf '  skipped: %s\n' "${skipped_projects[*]}"
+fi
 if ((${#failed_projects[@]})); then
     printf 'ERROR: %d project(s) failed: %s\n' "${#failed_projects[@]}" "${failed_projects[*]}" >&2
     exit 1
@@ -608,6 +683,10 @@ if [[ "$NO_INSTALL" == true ]]; then
     log "Build and test complete (--no-install: nothing installed)"
     exit 0
 fi
+
+# ---------------------------------------------------------------------------
+# Post-install housekeeping
+# ---------------------------------------------------------------------------
 
 log "Refreshing desktop database and icon cache"
 if command -v update-desktop-database >/dev/null 2>&1 &&
@@ -620,19 +699,15 @@ if command -v gtk-update-icon-cache >/dev/null 2>&1 &&
 fi
 
 # Ensure the Wayland session launcher and desktop file are on the install
-# prefix so the display manager can list the Nexaris session. meson install
-# already places these under $PREFIX; this is a belt-and-suspenders copy in
-# case the launcher was built into a separate staging tree.
+# prefix so the display manager can list the Nexaris session.
 if [[ -x "$PREFIX/bin/startnexariswayland" ]]; then
     :
-elif [[ -x "$SCRIPT_DIR/nexaris-session-manager-master/builddir_installer/wayfire/startnexariswayland" ]]; then
-    run_root install -m 0755 "$SCRIPT_DIR/nexaris-session-manager-master/builddir_installer/wayfire/startnexariswayland" "$PREFIX/bin/startnexariswayland"
+elif [[ -x "$SCRIPT_DIR/nexaris-session-manager/builddir_installer/wayfire/startnexariswayland" ]]; then
+    run_root install -m 0755 "$SCRIPT_DIR/nexaris-session-manager/builddir_installer/wayfire/startnexariswayland" "$PREFIX/bin/startnexariswayland"
 fi
 
 # When installing to the system prefix as root with --restart-gdm, restart
-# GDM so the greeter rescans the wayland-sessions directory and the Nexaris
-# session appears at the login screen. (Restarting GDM ends the current
-# graphical session, so it is opt-in.)
+# GDM so the greeter rescans the wayland-sessions directory.
 if [[ "$RESTART_GDM" == true ]] && [[ "$(id -u)" -eq 0 ]] && [[ "$PREFIX" == /usr ]] && command -v systemctl >/dev/null 2>&1; then
     if systemctl is-active --quiet gdm 2>/dev/null; then
         log "Restarting GDM to refresh the session list"

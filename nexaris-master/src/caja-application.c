@@ -2184,6 +2184,23 @@ init_icons_and_styles (void)
     g_signal_connect_data (settings, "notify::gtk-theme-name", G_CALLBACK (reload_theme_css),
                            provider, (GClosureNotify) g_object_unref, 0);
 
+    /* style for the extra-view widgets embedded in caja windows; must be
+     * registered here (before any window exists) — adding a provider while
+     * a window is still in instance-init crashes GTK4's style cascade
+     * (gtk_widget_get_scale_factor on an unrooted widget). */
+    {
+        static const gchar extra_view_css[] =
+          "#caja-extra-view-widget {"
+          "  background-color: #a7c6e1;"
+          "}";
+        GtkCssProvider *extra_view_provider = gtk_css_provider_new ();
+        gtk_css_provider_load_from_string (extra_view_provider, extra_view_css);
+        gtk_style_context_add_provider_for_display (gdk_display_get_default (),
+                                                    GTK_STYLE_PROVIDER (extra_view_provider),
+                                                    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+        g_object_unref (extra_view_provider);
+    }
+
     /* initialize search path for custom icons */
     gtk_icon_theme_append_search_path (gtk_icon_theme_get_default (),
                        CAJA_DATADIR G_DIR_SEPARATOR_S "icons");

@@ -1,0 +1,28 @@
+/* other.css - libAdapta styles for Nexaris On-Screen Keyboard additional states */
+.o-sk-keyboard osk-key.o-sk-numlock {
+    opacity: 0.5;
+}
+
+.o-sk-keyboard osk-key.o-sk-capslock {
+    text-transform: uppercase;
+}
+
+.o-sk-keyboard osk-key.o-sk-shift-active {
+    background-color: #ff9800;
+    color: white;
+}
+
+.o-sk-keyboard osk-key.o-sk-ctrl-active {
+    background-color: #607d8b;
+    color: white;
+}
+
+.o-sk-keyboard osk-key.o-sk-alt-active {
+    background-color: #c0392b;
+    color: white;
+}
+
+.o-sk-keyboard osk-key.o-sk-super-active {
+    background-color: #8e44ad;
+    color: white;
+}

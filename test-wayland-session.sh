@@ -219,12 +219,6 @@ cp "$WAYFIRE_INI" "$XDG_CONFIG_HOME/Nexaris/wayfire/wayfire.ini"
 case "$MODE" in
     --headless)
         export WLR_BACKENDS=headless
-        # Do not force WLR_RENDERER=pixman: the headless backend can use
-        # GLES2 through surfaceless EGL when a GPU is present, and wlroots
-        # falls back to pixman automatically when it is not. Forcing pixman
-        # makes wayfire reject the GLES2-only plugins (invert, switcher)
-        # and downgrades animate. Set WLR_RENDERER=pixman explicitly to
-        # test the software path.
         ;;
     --headless-inner)
         # nested inside cage: run wayfire as a wayland client of the cage
@@ -538,19 +532,28 @@ run_gtk4_apps_scenario() {
     launch_window_scenario accessibility accessibility nexaris-accessibility || failures=1
     launch_window_scenario menu "main menu" mozo || failures=1
     launch_window_scenario display-properties "monitor preferences" nexaris-display-properties || failures=1
-    launch_window_scenario keyboard-properties "keyboard preferences" nexaris-keyboard-properties || failures=1
-    launch_window_scenario mouse-properties "mouse preferences" nexaris-mouse-properties || failures=1
-    if gsettings list-schemas | grep -Fqx org.nexaris.Marco.general; then
-        launch_window_scenario appearance-properties "appearance preferences" nexaris-appearance-properties || failures=1
-        launch_window_scenario keybinding-properties "keyboard shortcuts" nexaris-keybinding-properties || failures=1
-        launch_window_scenario window-properties "window preferences" nexaris-window-properties || failures=1
+    # capplets/keyboard was dropped from the GTK4 tree; only run it if a
+    # staged binary is actually installed. Check $STAGE explicitly: a stale
+    # pre-port binary left in /usr/bin must not satisfy the guard.
+    if [[ -x "$STAGE/bin/nexaris-keyboard-properties" ]]; then
+        launch_window_scenario keyboard-properties "keyboard preferences" "$STAGE/bin/nexaris-keyboard-properties" || failures=1
     else
-        echo "SKIP: appearance, keybinding, and window capplets require the removed Marco settings schema"
+        echo "SKIP: nexaris-keyboard-properties is not installed"
+    fi
+    launch_window_scenario mouse-properties "mouse preferences" nexaris-mouse-properties || failures=1
+    launch_window_scenario appearance-properties "appearance preferences" nexaris-appearance-properties || failures=1
+    launch_window_scenario keybinding-properties "keyboard shortcuts" nexaris-keybinding-properties || failures=1
+    # nexaris-window-properties was a marco capplet; marco was removed from
+    # the workspace, so only run it if a staged binary is actually installed.
+    if [[ -x "$STAGE/bin/nexaris-window-properties" ]]; then
+        launch_window_scenario window-properties "window preferences" "$STAGE/bin/nexaris-window-properties" || failures=1
+    else
+        echo "SKIP: nexaris-window-properties is not installed"
     fi
     launch_window_scenario notification-properties notification nexaris-notification-properties || failures=1
     launch_window_scenario network-properties "network proxy" nexaris-network-properties || failures=1
-    if command -v nexaris-system-info >/dev/null; then
-        launch_window_scenario system-info "system information" nexaris-system-info || failures=1
+    if [[ -x "$STAGE/bin/nexaris-system-info" ]]; then
+        launch_window_scenario system-info "system information" "$STAGE/bin/nexaris-system-info" || failures=1
     else
         echo "SKIP: nexaris-system-info is not installed"
     fi
@@ -601,9 +604,15 @@ setsid dbus-run-session -- bash -c '
 SESSION_PID=$!
 
 # setsid may fork, so the launcher PID can disappear while wayfire keeps
-# running; track the compositor by its command line instead.
+# running; track the session by its command line instead. The compositor's
+# own "wayfire -c ..." cmdline only exists after the setsid → dbus-run-session
+# → bash -c → exec chain finishes, so matching it alone makes wait_for_session
+# declare a startup failure (and SIGTERM the compositor mid-launch) whenever
+# it polls inside that window. dbus-run-session keeps the dbus-address path
+# in its argv for the whole session, so it covers the pre-exec window too.
 wayfire_running() {
-    pgrep -f "wayfire -c $XDG_CONFIG_HOME/Nexaris/wayfire/wayfire.ini" >/dev/null 2>&1
+    pgrep -f "wayfire -c $XDG_CONFIG_HOME/Nexaris/wayfire/wayfire.ini" >/dev/null 2>&1 ||
+        pgrep -f "$TEST_HOME/dbus-address" >/dev/null 2>&1
 }
 
 stop_wayfire() {

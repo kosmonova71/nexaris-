@@ -1,4 +1,0 @@
-[D-BUS Service]
-Name=org.freedesktop.Notifications
-Exec=@LIBEXECDIR@/nexaris-notification-daemon --idle-exit
-AssumedAppArmorLabel=unconfined

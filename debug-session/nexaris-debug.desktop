@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Nexaris Debug (minimal)
+Comment=Minimal Wayfire session - compositor/input test only
+Exec=/usr/share/nexaris-session-manager/start-nexaris-debug.sh -d -c /usr/share/nexaris-session-manager/wayfire-debug.ini
+TryExec=/usr/share/nexaris-session-manager/start-nexaris-debug.sh
+Type=Application
+DesktopNames=Nexaris
+X-GDM-SessionRegisters=true
+Keywords=debug;wayfire;minimal;

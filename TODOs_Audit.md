@@ -102,7 +102,7 @@ This audit documents all remaining TODOs, known gaps, and follow-up work items f
 ### nexaris-accessibility
 - [x] GTK4 links, verified (verified).
 - [x] Central accessibility manager (D-Bus org.nexaris.Accessibility) at /org/nexaris/Accessibility and exposes 15 readwrite properties (vision, hearing, keyboard, screen-reader), 4 methods (SetProfile, GetProfile, ListProfiles, ApplyProfile), and a SettingsChanged signal.
-- [x] GSettings schema org.Nexaris.desktop.accessibility at /org/Nexaris/desktop/accessibility/ with keys for high-contrast, screen-magnifier (+ factor), color-filters (+ type), text-scaling, visual-alerts, speech-notifications, on-screen-keyboard, sticky-keys, slow-keys, bounce-keys, screen-reader (+ engine), and active-profile.
+- [x] GSettings schema org.nexaris.desktop.accessibility at /org/nexaris/desktop/accessibility/ with keys for high-contrast, screen-magnifier (+ factor), color-filters (+ type), text-scaling, visual-alerts, speech-notifications, on-screen-keyboard, sticky-keys, slow-keys, bounce-keys, screen-reader (+ engine), and active-profile.
 - [x] AT-SPI2: the standard org.a11y.Bus D-Bus infrastructure is preserved so existing assistive technology (e.g. Orca) works with GTK4 GtkAccessible widgets.
 - [ ] Roadmap phases 2-9 (AT-SPI2 integration, keyboard accessibility, Nexaris OSK, screen magnifier, Orca/speech, visual contrast, Wayfire compositor integration, automated accessibility testing) remain future work.
 

@@ -1,0 +1,33 @@
+/* general.css - libAdapta styles for Nexaris On-Screen Keyboard */
+.o-sk-keyboard {
+    background-color: #1e1e1e;
+    color: #d0d0d0;
+}
+
+.o-sk-keyboard osk-key {
+    background-color: #2d2d2d;
+    border: 1px solid #555555;
+    border-radius: 4px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 2px;
+}
+
+.o-sk-keyboard osk-key:active {
+    background-color: #0078d7;
+    color: white;
+}
+
+.o-sk-keyboard osk-mod-active {
+    background-color: #ff9800;
+    color: white;
+}
+
+.o-sk-keyboard osk-key:hover {
+    border-color: #ffffff;
+}
+
+/* Window background */
+window.o-sk-keyboard {
+    background-color: #1e1e1e;
+}

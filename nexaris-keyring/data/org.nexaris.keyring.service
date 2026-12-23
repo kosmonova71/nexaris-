@@ -1,0 +1,10 @@
+<!DOCTYPE hwdb SYSTEM "hwdb.dtd">
+<component provider="Nexaris">
+  <service>
+    <name>org.freedesktop.secret.service</name>
+    <description>Nexaris Keyring Service</description>
+    <exec>/usr/libexec/nexaris-keyring</exec>
+    <icon>password</icon>
+    <category>Security</category>
+  </service>
+</component>

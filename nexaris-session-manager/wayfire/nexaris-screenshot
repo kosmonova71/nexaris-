@@ -1,0 +1,105 @@
+#!/bin/sh
+# Nexaris screenshot helper.
+#
+# Captures the screen with grim and pipes the image into swappy, which
+# opens an annotation editor (brush, shapes, text, blur). The result can
+# be saved to the user's Pictures directory or copied to the clipboard.
+#
+# Usage: nexaris-screenshot [region|fullscreen|window]
+#   region      (default) drag-select an area with the mouse (slurp)
+#   fullscreen  capture all outputs at once
+#   window      capture the focused window (geometry via wayfire IPC)
+#
+# Requires: grim, slurp, swappy, wl-clipboard; python3 for window mode.
+
+set -eu
+
+mode="${1:-region}"
+
+notify() {
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -a nexaris-screenshot "Screenshot" "$1" 2>/dev/null || true
+    fi
+}
+
+# Prints "x,y WxH" for the focused view, or fails.
+focused_window_geometry() {
+    socket="${WAYFIRE_SOCKET:-}"
+    if [ -z "$socket" ] && [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
+        socket="$XDG_RUNTIME_DIR/wayfire-$WAYLAND_DISPLAY-.socket"
+    fi
+    [ -S "$socket" ] || return 1
+    python3 - "$socket" <<'PY'
+import json
+import socket
+import struct
+import sys
+
+path = sys.argv[1]
+request = json.dumps(
+    {"method": "window-rules/get-focused-view", "data": {}}
+).encode()
+
+with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
+    conn.settimeout(3)
+    conn.connect(path)
+    conn.sendall(struct.pack("<I", len(request)) + request)
+
+    header = b""
+    while len(header) < 4:
+        chunk = conn.recv(4 - len(header))
+        if not chunk:
+            sys.exit(1)
+        header += chunk
+    (size,) = struct.unpack("<I", header)
+    payload = b""
+    while len(payload) < size:
+        chunk = conn.recv(size - len(payload))
+        if not chunk:
+            sys.exit(1)
+        payload += chunk
+
+response = json.loads(payload)
+if not isinstance(response, dict) or response.get("error"):
+    sys.exit(1)
+
+info = response.get("info")
+if not isinstance(info, dict):
+    sys.exit(1)
+
+geometry = info.get("geometry") or info.get("bbox")
+if not isinstance(geometry, dict):
+    sys.exit(1)
+
+x = int(round(float(geometry["x"])))
+y = int(round(float(geometry["y"])))
+width = int(round(float(geometry["width"])))
+height = int(round(float(geometry["height"])))
+if width <= 0 or height <= 0:
+    sys.exit(1)
+
+print(f"{x},{y} {width}x{height}")
+PY
+}
+
+case "$mode" in
+    region)
+        geometry="$(slurp -o -c '#ff0000ff' 2>/dev/null)" || exit 0
+        [ -n "$geometry" ] || exit 0
+        grim -g "$geometry" -t ppm - | swappy -f -
+        ;;
+    fullscreen)
+        grim -t ppm - | swappy -f -
+        ;;
+    window)
+        if ! geometry="$(focused_window_geometry)"; then
+            notify "No focused window to capture"
+            exit 1
+        fi
+        grim -g "$geometry" -t ppm - | swappy -f -
+        ;;
+    *)
+        echo "usage: nexaris-screenshot [region|fullscreen|window]" >&2
+        exit 2
+        ;;
+esac

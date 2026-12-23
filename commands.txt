@@ -1,0 +1,48 @@
+Here are the remaining commands:
+
+Remove stale notification-daemon leftovers:
+
+sudo rm -rf nexaris-notification-daemon-master/src/themes/*/.libs.devin-old
+Clean reinstall (removes stale mate-*.mo files and old build dirs):
+
+rm -rf stage
+./install.sh --prefix=$PWD/stage/usr
+Full system install (to /usr, requires root):
+
+sudo ./install.sh
+Which one did you want? If you meant something else — e.g. the command to run the staged session — that's:
+
+source ./nexaris-env.sh
+./test-wayland-session.sh
+
+sudo chown -R "shadowyfigure" \
+  /home/shadowyfigure/nexaris/nexaris-common-master \
+  /home/shadowyfigure/nexaris/nexaris-weather-gtk4 \
+  /home/shadowyfigure/nexaris/nexaris-desktop-master \
+  /home/shadowyfigure/nexaris/nexaris-menus \
+  /home/shadowyfigure/nexaris/nexaris-panel-master \
+  /home/shadowyfigure/nexaris/nexaris-applets-master \
+  /home/shadowyfigure/nexaris/nexaris-session-manager-master \
+  /home/shadowyfigure/nexaris/nexaris-accessibility-master \
+  /home/shadowyfigure/nexaris/nexaris-terminal-master \
+  /home/shadowyfigure/nexaris/nexaris-control-center-master \
+  /home/shadowyfigure/nexaris/nexaris-osk-master \
+  /home/shadowyfigure/nexaris/nexaris-polkit-master \
+  /home/shadowyfigure/nexaris/mozo-master
+
+./test-wayland-session.sh --nested
+./test-wayland-session.sh --drm
+
+sudo cp /usr/bin/nexaris-session /usr/bin/nexaris-accessibility \
+        /usr/bin/nexaris-accessibility-manager stage/usr/bin/
+
+./test-wayland-session.sh --nested --test workspaces
+
+
+cd ~/nexaris && sudo ./install.sh \
+  --only nexaris-desktop-master \
+  --only nexaris-panel-master \
+  --no-tests
+
+
+

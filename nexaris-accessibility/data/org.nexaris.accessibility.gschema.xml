@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="nexaris-accessibility">
+
+  <schema id="org.nexaris.accessibility" path="/org/nexaris/desktop/accessibility/">
+    <key name="enable" type="b">
+      <default>false</default>
+      <summary>Enable Accessibility</summary>
+      <description>Whether accessibility features are enabled globally.</description>
+    </key>
+
+    <!-- Vision -->
+    <key name="high-contrast" type="b">
+      <default>false</default>
+      <summary>High Contrast</summary>
+      <description>Use high contrast colours system-wide.</description>
+    </key>
+    <key name="screen-magnifier" type="b">
+      <default>false</default>
+      <summary>Screen Magnifier</summary>
+      <description>Enable compositor-level screen magnification.</description>
+    </key>
+    <key name="magnifier-factor" type="d">
+      <default>1.5</default>
+      <range min="1.0" max="8.0"/>
+      <summary>Magnifier Factor</summary>
+      <description>Screen magnification factor applied by the compositor.</description>
+    </key>
+    <key name="color-filters" type="b">
+      <default>false</default>
+      <summary>Colour Filters</summary>
+      <description>Apply colour filters to the display output.</description>
+    </key>
+    <key name="color-filter-type" type="s">
+      <default>'none'</default>
+      <summary>Colour Filter Type</summary>
+      <description>The colour filter to apply. One of: none, invert, grayscale, sepia, high-contrast.</description>
+    </key>
+    <key name="text-scaling" type="b">
+      <default>false</default>
+      <summary>Text Scaling</summary>
+      <description>Enable system-wide text scaling.</description>
+    </key>
+
+    <!-- Hearing -->
+    <key name="visual-alerts" type="b">
+      <default>false</default>
+      <summary>Visual Sound Alerts</summary>
+      <description>Show visual alerts for system sounds.</description>
+    </key>
+    <key name="speech-notifications" type="b">
+      <default>false</default>
+      <summary>Speech Notifications</summary>
+      <description>Speak desktop notifications using the screen reader.</description>
+    </key>
+
+    <!-- Keyboard -->
+    <key name="on-screen-keyboard" type="b">
+      <default>false</default>
+      <summary>On-Screen Keyboard</summary>
+      <description>Show the on-screen keyboard.</description>
+    </key>
+    <key name="sticky-keys" type="b">
+      <default>false</default>
+      <summary>Sticky Keys</summary>
+      <description>Press modifier keys one at a time instead of simultaneously.</description>
+    </key>
+    <key name="slow-keys" type="b">
+      <default>false</default>
+      <summary>Slow Keys</summary>
+      <description>Delay key acceptance until a key is held for a set period.</description>
+    </key>
+    <key name="bounce-keys" type="b">
+      <default>false</default>
+      <summary>Bounce Keys</summary>
+      <description>Ignore rapid repeated presses of the same key.</description>
+    </key>
+
+    <!-- Screen reader -->
+    <key name="screen-reader" type="b">
+      <default>false</default>
+      <summary>Screen Reader</summary>
+      <description>Enable the screen reader (Orca via AT-SPI2).</description>
+    </key>
+    <key name="screen-reader-engine" type="s">
+      <default>'orca'</default>
+      <summary>Screen Reader Engine</summary>
+      <description>The assistive technology used for screen reading.</description>
+    </key>
+
+    <!-- Profiles -->
+    <key name="active-profile" type="s">
+      <default>'default'</default>
+      <summary>Active Accessibility Profile</summary>
+      <description>The currently active accessibility profile.</description>
+    </key>
+  </schema>
+
+</schemalist>
