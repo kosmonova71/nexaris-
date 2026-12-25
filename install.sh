@@ -32,6 +32,8 @@ RESTART_GDM=false
 LIST_ONLY=false
 WITH_DOCUMENTATION=false
 WIPE=false
+RECONFIGURE=false
+NO_SUDO_KEEPALIVE=false
 ONLY_PROJECTS=()
 
 # ---------------------------------------------------------------------------
@@ -88,6 +90,8 @@ Options:
   --jobs N                Parallel build jobs
   --list                  List projects in dependency order and exit
   --wipe                  Force a clean meson reconfigure (wipe build dir)
+  --reconfigure           Force meson setup --reconfigure without wiping
+  --no-sudo-keepalive     Disable the background sudo timestamp keepalive
   --only NAME...       Build only the named project(s) (repeatable or
                          space-separated). Dependencies must already be
                          built/installed for the selected prefix.
@@ -163,6 +167,14 @@ while (($#)); do
             ;;
         --wipe|--force-reconfigure)
             WIPE=true
+            shift
+            ;;
+        --reconfigure)
+            RECONFIGURE=true
+            shift
+            ;;
+        --no-sudo-keepalive)
+            NO_SUDO_KEEPALIVE=true
             shift
             ;;
         --only)
@@ -300,12 +312,30 @@ if ((${#ONLY_PROJECTS[@]})); then
         [[ "$found" == true ]] || fail "Unknown project: $name (valid: ${all_projects[*]})"
     done
     projects=("${filtered_projects[@]}")
+
+    # Warn when --only skips projects that appear earlier in dependency order
+    # (likely dependencies of a selected project).
+    if [[ "${#projects[@]}" -lt "${#all_projects[@]}" ]]; then
+        declare -A selected=()
+        for p in "${projects[@]}"; do selected["$p"]=1; done
+        missing_deps=()
+        for p in "${projects[@]}"; do
+            for dep in "${all_projects[@]}"; do
+                [[ "$dep" == "$p" ]] && break
+                [[ -v selected["$dep"] ]] || missing_deps+=("$dep (needed by $p)")
+            done
+        done
+        if ((${#missing_deps[@]})); then
+            printf 'NOTE: --only skips likely dependencies: %s\n' "${missing_deps[*]}" >&2
+            printf '      Build them first or pass --only for each.\n' >&2
+        fi
+    fi
 fi
 
 if [[ "$LIST_ONLY" == true ]]; then
     printf 'Projects in dependency order (%d):\n' "${#projects[@]}"
     for i in "${!projects[@]}"; do
-        printf '%3d. %s\n' "$((i + 1))" "${projects[$i]}"
+        printf '%3d. %s  (dir: %s)\n' "$((i + 1))" "${projects[$i]}" "$(project_dir "${projects[$i]}")"
     done
     exit 0
 fi
@@ -360,7 +390,7 @@ export ACLOCAL_PATH="$SCRIPT_DIR/nexaris-common/macros:$PREFIX/share/aclocal:$SC
 # prompt in the middle of installs.  With the keepalive every sudo call hits
 # a fresh timestamp, so the user is asked at most once.
 sudo_keepalive_pid=""
-if [[ "$DRY_RUN" != true && "$NO_INSTALL" != true && "$(id -u)" -ne 0 ]] &&
+if [[ "$NO_SUDO_KEEPALIVE" != true && "$DRY_RUN" != true && "$NO_INSTALL" != true && "$(id -u)" -ne 0 ]] &&
    [[ ! -w "$(dirname -- "$PREFIX")" ]] && command -v sudo >/dev/null 2>&1; then
     if sudo -v; then
         # 'sudo -n' only succeeds when timestamps are recorded; if the admin
@@ -557,8 +587,8 @@ configure_meson_project() {
         # Build dir already configured: reconfigure in place to pick up
         # option/source changes while preserving incremental build state.
         # Only wipe when explicitly requested (first run never wipes since
-        # there is nothing to wipe).
-        if [[ "$WIPE" == true ]]; then
+        # there is nothing to wipe). --reconfigure overrides --wipe.
+        if [[ "$WIPE" == true && "$RECONFIGURE" != true ]]; then
             run meson setup --wipe "$build_dir" "$directory" "${options[@]}" "${extra[@]}"
         else
             run meson setup --reconfigure "$build_dir" "$directory" "${options[@]}" "${extra[@]}"
