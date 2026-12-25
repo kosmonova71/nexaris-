@@ -1,4 +1,10 @@
-# Nexaris GTK4 Porting - Comprehensive TODO Audit
+## Completed this pass (2026-12-25)
+
+- `gtk_widget_show_all` → `gtk_widget_set_visible(..., TRUE)` sweep across polkit, user-share, caja, caja-actions (12+ sites).
+- time-admin already uses GtkDropDown (no GtkEntryCompletion).
+- `nexaris-display-settings`: fixed the temporary-configuration confirmation flow (double-free/re-apply on Keep/Revert, timeout committing while the dialog was still open), removed the blocking callback that re-applied freed arrays, preserved an existing primary output in layout normalization, fixed the canvas lookup for the scrolled-window parent, and switched the mirror control to the GTK4 `GtkCheckButton` API (`GtkCheckButton` is not a `GtkToggleButton` in GTK 4.24). Clean rebuild produces zero warnings and the app runs under Wayland with no Gtk-CRITICALs.
+
+---
 
 ## Executive Summary
 This audit documents all remaining TODOs, known gaps, and follow-up work items for the Nexaris GTK4/Wayland port based on the GTK4_Porting_Status.md (verified status as of 2026-12-05) and TODO.md. The port is largely complete with most components building and running under Wayland, but several high-priority items remain.

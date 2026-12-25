@@ -131,10 +131,15 @@ feature gaps.
   handling and the status/indicator widgets use a private X
   connection under `#ifdef GDK_WINDOWING_X11`; no Wayland backend.
 - **Nexariscontrol-center capplets**: appearance, display,
-  keybindings, keyboard, mouse, time-admin (+ common lib) are built;
-  about-me, accessibility, default-applications, and network are now
-  enabled as GTK4 builds; system-info remains dependency-gated,
-  while windows and typing-break remain X11-only and excluded. Fixes applied this pass: accessibility (GdkScreen→GdkMonitor), default-applications (Display/monitor struct), network (StatusIcon removed, NM D-Bus skeleton), typing-break deleted. Unported remaining: none (all 6 capplets now GTK4-capable or deleted).
+  keybindings, keyboard, mouse, time-admin (+ common lib) are built
+  under GTK4; about-me, accessibility, default-applications, and network
+  are enabled as GTK4 builds but are not GTK4-native (still rely on
+  deprecated GTK3 APIs in gtk/deprecated/); system-info remains
+  dependency-gated on libgtop-2.0 + udisks2; windows remains X11-only
+  and excluded; typing-break is deleted. Deprecation cleanup is
+  incomplete: GtkTreeView/GtkListStore/GtkTreeModel/GtkTreeSelection/
+  GtkEntryCompletion and gtk_widget_show/hide remain in ported capplets.
+  No capplet is yet free of deprecated GTK3 API usage.
 - **caja spatial windows**: geometry autosave and window-state
   tracking now use GTK4 size/maximized notifications and deferred
   geometry persistence; maximized state is stored with spatial metadata.
