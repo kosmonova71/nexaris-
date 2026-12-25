@@ -28,9 +28,6 @@
 #include <gtk/gtk.h>
 #include <nexaris-panel-applet.h>
 
-#define WNCK_I_KNOW_THIS_IS_UNSTABLE
-#include <libwnck/libwnck.h>
-
 #define WNCKLET_RESOURCE_PATH "/org/nexaris/panel/applet/wncklet/"
 
 #ifdef __cplusplus
@@ -39,7 +36,11 @@ extern "C" {
 
 void wncklet_display_help(GtkWidget* widget, const char* doc_id, const char* link_id, const char* icon_name);
 
+#ifdef HAVE_X11
+#define WNCK_I_KNOW_THIS_IS_UNSTABLE
+#include <libwnck/libwnck.h>
 WnckScreen* wncklet_get_screen(WnckHandle* handle, GtkWidget* applet);
+#endif /* HAVE_X11 */
 
 void wncklet_connect_while_alive(gpointer object, const char* signal, GCallback func, gpointer func_data, gpointer alive_object);
 

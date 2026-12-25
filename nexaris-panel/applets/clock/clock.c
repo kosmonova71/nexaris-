@@ -427,7 +427,15 @@ calculate_minimum_height (GtkWidget        *widget,
         pango_font_description_free (font_desc);
 
         style_context = panel_widget_get_style_context (widget);
-        panel_style_context_get_padding (style_context, &padding);
+        if (style_context != NULL) {
+                panel_style_context_get_padding (style_context, &padding);
+        } else {
+                /* Fallback padding if style context is not available */
+                padding.top = 0;
+                padding.bottom = 0;
+                padding.left = 0;
+                padding.right = 0;
+        }
 
         if (orientation == Nexaris_PANEL_APPLET_ORIENT_UP
             || orientation == Nexaris_PANEL_APPLET_ORIENT_DOWN) {

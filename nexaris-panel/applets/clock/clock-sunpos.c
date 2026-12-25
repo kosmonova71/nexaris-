@@ -42,8 +42,8 @@
 
 #define NORMALIZE(x)                            \
   do {                                          \
-    while ((x)>360) (x)-=360;                   \
-    while ((x)<0)   (x)+=360;                   \
+    while ((x) > 360) (x)-=360;                   \
+    while ((x) < 0)   (x)+=360;                   \
   } while (0)
 
 #define DEG_TO_RADS(x) \

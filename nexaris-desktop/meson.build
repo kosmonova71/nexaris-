@@ -145,7 +145,7 @@ if libstartup_dep.found() and enable_startup_notification.enabled()
 endif
 config_h.set('HAVE_STARTUP_NOTIFICATION', false)
 config_h.set('HAVE_SYSTEMD', libsystemd_dep.found())
-if get_option('introspection')
+if get_option('introspection') or get_option('gtk-doc')
     gnome = import('gnome')
 endif
 i18n = import('i18n')

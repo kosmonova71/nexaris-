@@ -8,7 +8,7 @@
 #   GNOME / GDM
 #   Wayfire
 #   Nexaris GTK4 source and installation
-#   libmate libraries and development components
+#   Nexaris GTK4 libraries and development components
 #   User configuration
 #
 # Usage:
@@ -37,11 +37,11 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 echo "======================================"
-echo " Nexaris DE - Legacy MATE Uninstaller"
+echo " Nexaris DE - Legacy Uninstaller"
 echo "======================================"
 echo
 
-# Legacy MATE desktop packages.
+# Legacy desktop packages.
 REMOVE_PATTERNS=(
     mate-session-manager
     mate-panel
@@ -74,11 +74,11 @@ mapfile -t PACKAGES < <(
     printf '%s\n' "${PACKAGES[@]}" | sort -u
 )
 
-echo "Legacy MATE packages detected:"
+echo "Legacy packages detected:"
 echo
 
 if [[ ${#PACKAGES[@]} -eq 0 ]]; then
-    echo "No matching legacy MATE packages found."
+    echo "No matching legacy packages found."
 else
     printf '  %s\n' "${PACKAGES[@]}"
 fi
@@ -88,14 +88,14 @@ echo "Nexaris and GNOME protection:"
 echo "  GNOME / GDM"
 echo "  Wayfire"
 echo "  Nexaris GTK4"
-echo "  libmate development libraries"
+echo "  Nexaris GTK4 libraries"
 echo "  User configuration"
 echo
 
 # Old session files.
 SESSION_FILES=(
-    /usr/share/wayland-sessions/mate-wayland.desktop
-    /usr/share/xsessions/mate.desktop
+    /usr/share/wayland-sessions/nexaris-wayland.desktop
+    /usr/share/xsessions/nexaris.desktop
 )
 
 echo "Legacy session files:"
@@ -118,14 +118,14 @@ fi
 echo "WARNING: Review the package list before proceeding."
 echo "DNF may remove additional dependent packages."
 echo
-read -r -p "Type REMOVE-MATE to continue: " CONFIRM
+read -r -p "Type REMOVE-NEXARIS to continue: " CONFIRM
 
-if [[ "$CONFIRM" != "REMOVE-MATE" ]]; then
+if [[ "$CONFIRM" != "REMOVE-NEXARIS" ]]; then
     echo "Cancelled."
     exit 0
 fi
 
-BACKUP="/root/nexaris-mate-removal-backup-$(date +%Y%m%d-%H%M%S)"
+BACKUP="/root/nexaris-removal-backup-$(date +%Y%m%d-%H%M%S)"
 
 mkdir -p "$BACKUP"
 
@@ -141,12 +141,12 @@ echo "Backup location: $BACKUP"
 
 if [[ ${#PACKAGES[@]} -gt 0 ]]; then
     echo
-    echo "Removing legacy MATE packages..."
+    echo "Removing legacy packages..."
     dnf remove --noautoremove "${PACKAGES[@]}"
 fi
 
 echo
-echo "Removing obsolete MATE session entries..."
+echo "Removing obsolete session entries..."
 
 for file in "${SESSION_FILES[@]}"; do
     if [[ -f "$file" ]]; then
@@ -156,7 +156,7 @@ done
 
 echo
 echo "======================================"
-echo " Legacy MATE removal completed"
+echo " Legacy removal completed"
 echo "======================================"
 echo
 echo "GNOME / GDM and Nexaris were preserved."

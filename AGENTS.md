@@ -14,8 +14,7 @@
   `Nexaris Desktop GTK4 Migration Plan` are **superseded** (kept for history).
 - `install.sh` — builds all GTK4 components in dependency order
   (Fedora/dnf), including `nexaris-kbd-gtk4` and
-  `nexaris-control-center-master`. Still-GTK3 components are skipped
-  unless `--with-gtk3` (or `--only <name>`) is passed.
+  `nexaris-control-center-master`.
 - `nexaris-env.sh` — source to get PATH/PKG_CONFIG_PATH/XDG_* for the staged
   install in `stage/` + `local-rpms/`.
 - `test-wayland-session.sh` — boots a headless/nested Wayland test session.
@@ -304,9 +303,6 @@ removed from `wayfire.ini.in`, and lock entry points fall back to
 xscreensaver only if installed. See `GTK4_Porting_Status.md` →
 "Screensaver/lock removal".
 All GTK3-only and X11-only project directories have been removed from this workspace.
-To rebuild GTK3/X11 support, restore the project sources from the upstream
-Nexaris repositories (github.com/Nexarisdesktop) — `--with-gtk3` is accepted by
-`install.sh` but is currently a no-op since `gtk3_projects` is empty.
 Hard-blocked: None (all previously
 hard-blocked X11-only projects have been removed from the workspace).
 Full per-component notes: `GTK4_Porting_Status.md` → "Workspace-wide GTK4

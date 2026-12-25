@@ -49,7 +49,7 @@ gschemas.compiled
 # Nested git checkouts (versioned independently)
 nexaris-menus/
 libwnck-gtk4/
-nexaris-control-center-master/
+nexaris-control-center/
 nexaris-repos/
 **/nexaris-submodules/
 **/subprojects/nexaris-submodules/

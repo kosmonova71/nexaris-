@@ -706,6 +706,18 @@ elif [[ -x "$SCRIPT_DIR/nexaris-session-manager/builddir_installer/wayfire/start
     run_root install -m 0755 "$SCRIPT_DIR/nexaris-session-manager/builddir_installer/wayfire/startnexariswayland" "$PREFIX/bin/startnexariswayland"
 fi
 
+# Bare-metal helper: install the minimal Wayfire debug launcher and config so
+# a session can be started without a display manager on bare hardware.
+if [[ -f "$SCRIPT_DIR/debug-session/start-nexaris-debug.sh" ]]; then
+    run_root install -d "$PREFIX/share/nexaris-session-manager"
+    run_root install -m 0755 "$SCRIPT_DIR/debug-session/start-nexaris-debug.sh" "$PREFIX/share/nexaris-session-manager/start-nexaris-debug.sh"
+    run_root install -m 0644 "$SCRIPT_DIR/debug-session/wayfire-debug.ini" "$PREFIX/share/nexaris-session-manager/wayfire-debug.ini"
+    if [[ -f "$SCRIPT_DIR/debug-session/nexaris-debug.desktop" ]]; then
+        run_root install -d "$PREFIX/share/applications"
+        run_root install -m 0644 "$SCRIPT_DIR/debug-session/nexaris-debug.desktop" "$PREFIX/share/applications/nexaris-debug.desktop"
+    fi
+fi
+
 # When installing to the system prefix as root with --restart-gdm, restart
 # GDM so the greeter rescans the wayland-sessions directory.
 if [[ "$RESTART_GDM" == true ]] && [[ "$(id -u)" -eq 0 ]] && [[ "$PREFIX" == /usr ]] && command -v systemctl >/dev/null 2>&1; then
