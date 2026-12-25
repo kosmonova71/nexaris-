@@ -31,6 +31,7 @@ SKIP_UNAVAILABLE=false
 RESTART_GDM=false
 LIST_ONLY=false
 WITH_DOCUMENTATION=false
+WIPE=false
 ONLY_PROJECTS=()
 
 # ---------------------------------------------------------------------------
@@ -86,6 +87,7 @@ Options:
   --skip-unavailable      Skip projects whose source/build system is missing
   --jobs N                Parallel build jobs
   --list                  List projects in dependency order and exit
+  --wipe                  Force a clean meson reconfigure (wipe build dir)
   --only NAME...       Build only the named project(s) (repeatable or
                          space-separated). Dependencies must already be
                          built/installed for the selected prefix.
@@ -157,6 +159,10 @@ while (($#)); do
             ;;
         --list)
             LIST_ONLY=true
+            shift
+            ;;
+        --wipe|--force-reconfigure)
+            WIPE=true
             shift
             ;;
         --only)
@@ -231,6 +237,26 @@ declare -A project_aliases=(
     [libnexarisweather-gtk4]="nexaris-weather-gtk4"
     [caja]="nexaris"
     [libnexarismixer]="nexaris-libmixer"
+    # Historical '-master' suffixed names kept as aliases so '--only
+    # nexaris-desktop-master' (and friends from commands.txt) still work.
+    [nexaris-common-master]="nexaris-common"
+    [nexaris-themes-master]="nexaris-themes"
+    [nexaris-display-settings-master]="nexaris-display-settings"
+    [nexaris-desktop-master]="nexaris-desktop"
+    [nexaris-menus-master]="nexaris-menus"
+    [nexaris-panel-master]="nexaris-panel"
+    [nexaris-applets-master]="nexaris-applets"
+    [nexaris-session-manager-master]="nexaris-session-manager"
+    [nexaris-settings-daemon-master]="nexaris-settings-daemon"
+    [nexaris-accessibility-master]="nexaris-accessibility"
+    [nexaris-keyring-master]="nexaris-keyring"
+    [nexaris-terminal-master]="nexaris-terminal"
+    [nexaris-control-center-master]="nexaris-control-center"
+    [nexaris-osk-master]="nexaris-osk"
+    [nexaris-polkit-master]="nexaris-polkit"
+    [nexaris-notification-daemon-master]="nexaris-notification-daemon"
+    [python-caja-master]="python-caja"
+    [caja-dropbox-master]="caja-dropbox"
 )
 
 # Some component directories kept their historical name after the rename.
@@ -521,12 +547,25 @@ configure_meson_project() {
     local directory="$2"
     local build_dir="$3"
     shift 3
-    local -a command=(meson setup "$build_dir" "$directory" --wipe)
+    local -a options=()
     while IFS= read -r option; do
-        command+=("$option")
+        options+=("$option")
     done < <(meson_options "$project")
-    command+=("$@")
-    run "${command[@]}"
+    local -a extra=("$@")
+
+    if [[ -d "$build_dir" && -f "$build_dir/meson-info/intro.json" ]]; then
+        # Build dir already configured: reconfigure in place to pick up
+        # option/source changes while preserving incremental build state.
+        # Only wipe when explicitly requested (first run never wipes since
+        # there is nothing to wipe).
+        if [[ "$WIPE" == true ]]; then
+            run meson setup --wipe "$build_dir" "$directory" "${options[@]}" "${extra[@]}"
+        else
+            run meson setup --reconfigure "$build_dir" "$directory" "${options[@]}" "${extra[@]}"
+        fi
+    else
+        run meson setup "$build_dir" "$directory" "${options[@]}" "${extra[@]}"
+    fi
 }
 
 build_meson_project() {
