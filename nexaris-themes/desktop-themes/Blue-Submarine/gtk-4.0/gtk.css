@@ -1,0 +1,14 @@
+/* Native GTK4 entry point for the Blue-Submarine theme. */
+/* Defines the palette shared by libAdapta and native GTK4 apps, */
+/* then imports the libAdapta stylesheets. */
+
+@define-color theme_base_color #FFF;
+@define-color theme_bg_color #CBD5D9;
+@define-color theme_selected_bg_color #255880;
+@define-color theme_text_color #1A1A1A;
+@define-color theme_fg_color #101010;
+@define-color theme_selected_fg_color #ffffff;
+
+@import url("libadapta-1.5/general.css");
+@import url("libadapta-1.5/other.css");
+@import url("libadapta-1.5/border.css");

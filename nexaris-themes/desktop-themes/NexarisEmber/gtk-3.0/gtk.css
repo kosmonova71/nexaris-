@@ -1,3 +1,5 @@
+@import url("nexaris-lightdm.css");
+
 @define-color theme_bg_color #241a13;
 @define-color theme_fg_color #f5e9dc;
 @define-color theme_base_color #1c130d;

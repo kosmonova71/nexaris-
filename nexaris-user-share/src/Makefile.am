@@ -1,4 +1,7 @@
 
+AUTOMAKE_OPTIONS = subdir-objects
+INCLUDES = $(AM_CPPFLAGS)
+
 MARSHALFILES = marshal.c marshal.h
 BUILT_SOURCES = $(MARSHALFILES)
 
@@ -55,8 +58,10 @@ nexaris_user_share_SOURCES += \
 	obexftp.c		\
 	obexftp.h		\
 	obexpush.c		\
-	obexpush.h
-nexaris_user_share_LDADD += $(BLUETOOTH_LIBS)
+	obexpush.h		\
+	../../nexaris-libs/nexaris-sni/nexaris-sni-status-icon.c
+nexaris_user_share_LDADD += $(BLUETOOTH_LIBS) $(DBUSMENU_LIBS)
+nexaris_user_share_CPPFLAGS = $(DBUSMENU_CFLAGS) -I$(top_srcdir)/../nexaris-libs/nexaris-sni
 endif
 
 nexaris_file_share_properties_SOURCES =	\

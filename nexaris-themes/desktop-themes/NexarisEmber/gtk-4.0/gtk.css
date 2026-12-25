@@ -1,0 +1,14 @@
+/* Native GTK4 entry point for the NexarisEmber theme. */
+/* Defines the palette shared by libAdapta and native GTK4 apps, */
+/* then imports the libAdapta stylesheets. */
+
+@define-color theme_base_color #1c130d;
+@define-color theme_bg_color #241a13;
+@define-color theme_selected_bg_color #d64516;
+@define-color theme_text_color #f5e9dc;
+@define-color theme_fg_color #f5e9dc;
+@define-color theme_selected_fg_color #fff4e6;
+
+@import url("libadapta-1.5/general.css");
+@import url("libadapta-1.5/other.css");
+@import url("libadapta-1.5/border.css");

@@ -945,23 +945,8 @@ typedef enum
 #define gtk_window_set_skip_pager_hint(window, hint) ((void) 0)
 #define gtk_window_set_keep_above(window, setting) ((void) 0)
 
-/* GtkStatusIcon was removed in GTK4 (replaced by StatusNotifierItem
- * via libayatana-appindicator or similar).  Keep the API compiling as
- * no-ops; the tray icon will simply not appear until this is ported. */
-#ifndef POLKITNEXARIS_GTK4_STATUS_ICON
-typedef struct _GtkStatusIcon GtkStatusIcon;
-static inline GtkStatusIcon *
-nexariscc_compat_status_icon_new_from_icon_name (const char *icon_name)
-{
-    (void) icon_name;
-    return NULL;
-}
-static inline void nexariscc_compat_status_icon_set_tooltip_text (GtkStatusIcon *icon, const char *tooltip) { (void) icon; (void) tooltip; }
-static inline void nexariscc_compat_status_icon_set_visible (GtkStatusIcon *icon, gboolean visible) { (void) icon; (void) visible; }
-#define gtk_status_icon_new_from_icon_name nexariscc_compat_status_icon_new_from_icon_name
-#define gtk_status_icon_set_tooltip_text    nexariscc_compat_status_icon_set_tooltip_text
-#define gtk_status_icon_set_visible         nexariscc_compat_status_icon_set_visible
-#endif
+/* GtkStatusIcon was removed in GTK4.  Tray icons use the shared
+ * nexaris-sni StatusNotifierItem implementation directly. */
 
 /* ATK was removed in GTK4; GtkAccessible replaces it.  Map the small
  * set of atk_object_* calls used in the port onto GtkAccessible

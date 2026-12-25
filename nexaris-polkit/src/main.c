@@ -29,11 +29,7 @@
 #include <glib/gi18n.h>
 #include <polkitagent/polkitagent.h>
 
-#if defined(HAVE_AYATANA_APPINDICATOR)
-# include <libayatana-appindicator/app-indicator.h>
-#elif defined(HAVE_UBUNTU_APPINDICATOR)
-# include <libappindicator/app-indicator.h>
-#endif
+#include "nexaris-sni-status-icon.h"
 
 #include "polkitnexarislistener.h"
 
@@ -52,11 +48,7 @@ static PolkitSubject *session = NULL;
 /* the current set of temporary authorizations */
 static GList *current_temporary_authorizations = NULL;
 
-#if defined(HAVE_AYATANA_APPINDICATOR) || defined(HAVE_UBUNTU_APPINDICATOR)
-static AppIndicator *app_indicator = NULL;
-#else
-static GtkStatusIcon *status_icon = NULL;
-#endif
+static NexarisSniStatusIcon *status_icon = NULL;
 
 static GDBusProxy      *sm_proxy;
 static GDBusProxy      *client_proxy = NULL;
@@ -91,30 +83,28 @@ revoke_tmp_authz (void)
                                                     NULL);
 }
 
-#if defined(HAVE_AYATANA_APPINDICATOR) || defined(HAVE_UBUNTU_APPINDICATOR)
 static void
-on_menu_item_activate (GtkMenuItem *menu_item,
-                       gpointer     user_data)
-{
-  revoke_tmp_authz ();
-}
-#else
-static void
-on_status_icon_activate (GtkStatusIcon *status_icon,
-                         gpointer       user_data)
+on_status_icon_activate (NexarisSniStatusIcon *status_icon,
+                         gpointer               user_data)
 {
   revoke_tmp_authz ();
 }
 
 static void
-on_status_icon_popup_menu (GtkStatusIcon *status_icon,
-                           guint          button,
-                           guint          activate_time,
-                           gpointer       user_data)
+on_status_icon_popup_menu (NexarisSniStatusIcon *status_icon,
+                           guint                  button,
+                           guint                  activate_time,
+                           gpointer               user_data)
 {
   revoke_tmp_authz ();
 }
-#endif
+
+static void
+on_menu_item_activate (const char *action,
+                       gpointer    user_data)
+{
+  revoke_tmp_authz ();
+}
 
 static void
 update_temporary_authorization_icon_real (void)
@@ -152,39 +142,10 @@ update_temporary_authorization_icon_real (void)
   if (current_temporary_authorizations != NULL)
     {
       /* show icon */
-#if defined(HAVE_AYATANA_APPINDICATOR) || defined(HAVE_UBUNTU_APPINDICATOR)
-      if (app_indicator == NULL)
-        {
-          GtkWidget *item, *menu;
-
-          app_indicator = app_indicator_new ("nexaris-polkit",
-                                             "dialog-password",
-                                             APP_INDICATOR_CATEGORY_SYSTEM_SERVICES);
-
-          item = gtk_menu_item_new_with_label (_("Drop all elevated privileges"));
-          g_signal_connect (item,
-                            "activate",
-                            G_CALLBACK (on_menu_item_activate),
-                            NULL);
-          menu = gtk_menu_new ();
-          gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
-          gtk_widget_show_all (menu);
-
-          app_indicator_set_menu (app_indicator,
-                                  GTK_MENU (menu));
-          app_indicator_set_status (app_indicator,
-                                    APP_INDICATOR_STATUS_ACTIVE);
-        }
-      else
-        /*Reshow icon from existing appindicator */
-        app_indicator_set_status (app_indicator,
-				    APP_INDICATOR_STATUS_ACTIVE);
-
-#else
       if (status_icon == NULL)
         {
-          status_icon = gtk_status_icon_new_from_icon_name ("dialog-password");
-          gtk_status_icon_set_tooltip_text (status_icon,
+          status_icon = nexaris_sni_status_icon_new_from_icon_name ("dialog-password");
+          nexaris_sni_status_icon_set_tooltip_text (status_icon,
                                             _("Click the icon to drop all elevated privileges"));
           g_signal_connect (status_icon,
                             "activate",
@@ -194,27 +155,30 @@ update_temporary_authorization_icon_real (void)
                             "popup-menu",
                             G_CALLBACK (on_status_icon_popup_menu),
                             NULL);
+          g_signal_connect (status_icon,
+                            "menu-item-activated",
+                            G_CALLBACK (on_menu_item_activate),
+                            NULL);
+
+          NexarisSniStatusIconMenu *menu = nexaris_sni_status_icon_menu_new ();
+          nexaris_sni_status_icon_menu_append (menu,
+                                          _("Drop all elevated privileges"),
+                                          NULL,
+                                          "revoke");
+          nexaris_sni_status_icon_set_menu (status_icon, menu);
         }
-#endif
+      else
+        nexaris_sni_status_icon_set_visible (status_icon, TRUE);
     }
   else
     {
       /* hide icon */
-#if defined(HAVE_AYATANA_APPINDICATOR) || defined(HAVE_UBUNTU_APPINDICATOR)
-      if (app_indicator != NULL)
-        {
-          /* keep the app_indicator, hide the icon or it won't come back*/
-          app_indicator_set_status (app_indicator,
-				    APP_INDICATOR_STATUS_PASSIVE);
-        }
-#else
       if (status_icon != NULL)
         {
-          gtk_status_icon_set_visible (status_icon, FALSE);
+          nexaris_sni_status_icon_set_visible (status_icon, FALSE);
           g_object_unref (status_icon);
           status_icon = NULL;
         }
-#endif
     }
 }
 

@@ -3,6 +3,7 @@ po_dir = join_paths(meson.source_root(), 'po')
 
 source_files = files(
   '../polkitnexaris-compat.c',
+  '../../nexaris-libs/nexaris-sni/nexaris-sni-status-icon.c',
   'main.c',
   'polkitnexarisauthenticationdialog.c',
   'polkitnexarisauthenticator.c',
@@ -23,9 +24,10 @@ executable('polkit-nexaris-authentication-agent-1',
     gtk_dep,
     agent_dep,
     gobject_dep,
-    appindicator_dep
+    dbusmenu_dep,
+    gdkpixbuf_dep
   ],
-  include_directories : config_inc,
+  include_directories : [config_inc, sni_inc],
   c_args : c_args + ['-DPOLKIT_AGENT_I_KNOW_API_IS_SUBJECT_TO_CHANGE'] + ['-DHAVE_CONFIG_H'],
   install : true,
   install_dir: libexecdir

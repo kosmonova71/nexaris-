@@ -1,0 +1,14 @@
+/* Native GTK4 entry point for the Menta theme. */
+/* Defines the palette shared by libAdapta and native GTK4 apps, */
+/* then imports the libAdapta stylesheets. */
+
+@define-color theme_base_color #f7f7f7;
+@define-color theme_bg_color #d4d4d4;
+@define-color theme_selected_bg_color #accd8a;
+@define-color theme_text_color #2c2c2c;
+@define-color theme_fg_color #2c2c2c;
+@define-color theme_selected_fg_color #3E473E;
+
+@import url("libadapta-1.5/general.css");
+@import url("libadapta-1.5/other.css");
+@import url("libadapta-1.5/border.css");

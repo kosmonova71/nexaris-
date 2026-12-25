@@ -32,7 +32,6 @@
 #include <libnotify/notify.h>
 #include <dbus/dbus-glib.h>
 #include <dbus/dbus-glib-lowlevel.h>
-#include <canberra.h>
 
 #include <string.h>
 
@@ -40,6 +39,7 @@
 #include "obexpush.h"
 #include "user_share-common.h"
 #include "user_share-private.h"
+#include "nexaris-sni-status-icon.h"
 
 #define DBUS_TYPE_G_STRING_VARIANT_HASHTABLE (dbus_g_type_get_map ("GHashTable", G_TYPE_STRING, G_TYPE_STRING))
 
@@ -51,7 +51,7 @@ static DBusGProxy *server_proxy = NULL;
 static AcceptSetting accept_setting = -1;
 static gboolean show_notifications = FALSE;
 
-static GtkStatusIcon *statusicon = NULL;
+static NexarisSniStatusIcon *statusicon = NULL;
 static guint num_notifications = 0;
 
 static void
@@ -59,7 +59,7 @@ hide_statusicon (void)
 {
 	num_notifications--;
 	if (num_notifications == 0)
-		gtk_status_icon_set_visible (statusicon, FALSE);
+		nexaris_sni_status_icon_set_visible (statusicon, FALSE);
 }
 
 static void
@@ -74,18 +74,11 @@ notification_launch_action_on_file_cb (NotifyNotification *notification,
 				       const char *action,
 				       const char *file_uri)
 {
-	GdkScreen *screen;
 	GAppLaunchContext *ctx;
-	GTimeVal val;
 
 	g_assert (action != NULL);
 
-	g_get_current_time (&val);
-
-	ctx = G_APP_LAUNCH_CONTEXT (gdk_app_launch_context_new ());
-	screen = gdk_screen_get_default ();
-	gdk_app_launch_context_set_screen (GDK_APP_LAUNCH_CONTEXT (ctx), screen);
-	gdk_app_launch_context_set_timestamp (GDK_APP_LAUNCH_CONTEXT (ctx), val.tv_sec);
+	ctx = g_app_launch_context_new ();
 
 	/* We launch the file viewer for the file */
 	if (g_str_equal (action, "display") != FALSE) {
@@ -113,6 +106,8 @@ notification_launch_action_on_file_cb (NotifyNotification *notification,
 		g_free (parent_uri);
 	}
 
+	g_object_unref (ctx);
+
 	notify_notification_close (notification, NULL);
 	/* No need to call hide_statusicon(), closing the notification
 	 * will call the close callback */
@@ -123,7 +118,6 @@ show_notification (const char *filename)
 {
 	char *file_uri, *notification_text, *display, *mime_type;
 	NotifyNotification *notification;
-	ca_context *ctx;
 	GAppInfo *app;
 
 	file_uri = g_filename_to_uri (filename, NULL, NULL);
@@ -162,22 +156,16 @@ show_notification (const char *filename)
 		g_warning ("failed to send notification\n");
 	}
 	g_free (notification_text);
-
-	/* Now we do the audio notification */
-	ctx = ca_gtk_context_get ();
-	ca_context_play (ctx, 0,
-			 CA_PROP_EVENT_ID, "complete-download",
-			 CA_PROP_EVENT_DESCRIPTION, _("File reception complete"),
-			 NULL);
 }
 
 static void
 show_icon (void)
 {
 	if (statusicon == NULL) {
-		statusicon = gtk_status_icon_new_from_icon_name ("nexaris-obex-server");
+		statusicon = nexaris_sni_status_icon_new_from_icon_name ("nexaris-obex-server");
+		nexaris_sni_status_icon_set_tooltip_text (statusicon, _("Nexaris file receiver"));
 	} else {
-		gtk_status_icon_set_visible (statusicon, TRUE);
+		nexaris_sni_status_icon_set_visible (statusicon, TRUE);
 	}
 	num_notifications++;
 }

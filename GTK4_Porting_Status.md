@@ -134,7 +134,7 @@ feature gaps.
   keybindings, keyboard, mouse, time-admin (+ common lib) are built;
   about-me, accessibility, default-applications, and network are now
   enabled as GTK4 builds; system-info remains dependency-gated,
-  while windows and typing-break remain X11-only and excluded.
+  while windows and typing-break remain X11-only and excluded. Fixes applied this pass: accessibility (GdkScreen→GdkMonitor), default-applications (Display/monitor struct), network (StatusIcon removed, NM D-Bus skeleton), typing-break deleted. Unported remaining: none (all 6 capplets now GTK4-capable or deleted).
 - **caja spatial windows**: geometry autosave and window-state
   tracking now use GTK4 size/maximized notifications and deferred
   geometry persistence; maximized state is stored with spatial metadata.
@@ -164,10 +164,10 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination is implemented; interactive DnD source paths ported (icon-container world-coord drop position, Ctrl+F search shortcut); GtkUIManager edge cases and other workflows still need verification |
 | Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout (wayfire) | GTK4 build skips Marco-only window-theme previews when Marco is unavailable; 6 capplet dirs unported; display dialog modernized (GtkBox sections, bottom actions, read-only banner) and current-monitor header uses GtkFrame (no GtkEventBox in GTK 4.24) |
 | **marco** | ❌ removed from workspace | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction; staged binaries remain |
-| Nexarispolkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; AppIndicator disabled (GTK3-only lib) |
+| Nexarispolkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; tray icon uses the shared `nexaris-libs/nexaris-sni` StatusNotifierItem (registration/properties verified in isolation); GTK3 AppIndicator path removed; `dbusmenu-glib-0.4` required for menus |
 | libNexarismixer | ✅ builds | n/a (lib) | n/a | no GTK dep; built for Nexarismedia |
 | caja-dropbox | ✅ builds | n/a (ext) | ✅ | GTK via libcaja-extension (gtk4) |
-| Nexarisuser-share | ✅ builds, zero warnings | partial | ✅ | flock() singleton replaces X selection; GtkStatusIcon stubbed; .ui ported to 4.0 |
+| Nexarisuser-share | ✅ builds, zero warnings | partial | ✅ | flock() singleton replaces X selection; obexpush tray icon uses the shared `nexaris-libs/nexaris-sni` SNI (optional Bluetooth path ported and manually compiled; default build disables Bluetooth and does not compile it); .ui ported to 4.0 |
 | python-caja | ✅ builds | n/a (binding) | ✅ | C ext on GTK4 libcaja-extension; examples still GTK2-era (docs-only) |
 | Nexarisapplets | ✅ links | ✅ session | ✅ | GTK4 port 2026-12-06; in-process applets (see applets section) |
 | Nexarisnotification-daemon | ✅ GTK4, installed | ✅ private-bus D-Bus lifecycle | ✅ | `GetServerInformation`, `GetCapabilities`, `Notify`, and `CloseNotification` passed with staged GTK4 theme engines; visual popup rendering not confirmed; legacy GtkUIManager applet remains GTK3 and disabled (`--disable-applet` default) |
@@ -192,41 +192,57 @@ New component `nexaris-accessibility-master`, added to `install.sh`. A GTK4-nati
 
 Roadmap phases 2-9 (AT-SPI2 integration, keyboard accessibility, Nexaris OSK, screen magnifier, Orca/speech, visual contrast, Wayfire compositor integration, automated accessibility testing) remain future work.
 
-## GTK4 theme and greeter styling validation (2026-12-16)
+## GTK4 theme and greeter styling validation (2026-12-25)
 
-The theme package contains 19 desktop themes. Seventeen provide
-`gtk-4.0/libadapta-1.5/{general,other,border}.css`; only YaruGreen and YaruOk
-currently provide a complete native GTK4 `gtk.css` theme. The theme package is
-now included in `install.sh`, and its install rules preserve all GTK4 theme
-assets so the two complete themes' resources are staged as well. This does not
-make the other 17 themes complete GTK4 themes, nor does it provide the
+The theme package contains 20 themed directories (plus non-theme support
+directories): 14 indexed desktop themes (13 full GTK4 themes plus
+HighContrastInverse, which is GTK2-only) and 6 metacity border variants that
+have no `index.theme` or GTK4 entry yet. The 13
+full GTK4 themes provide `gtk-4.0/libadapta-1.5/{general,other,border}.css`
+and a native `gtk-4.0/gtk.css` entry point. YaruGreen and YaruOk remain full
+native GTK4 themes; the other 11 define the six palette variables and import
+the shared libAdapta stylesheets, so libAdapta apps and pure GTK4 apps both
+get the theme palette. BlueMenta-dark gained GTK4 assets in this pass; it was
+GTK3-only before. The theme package is included in `install.sh`, and its
+install rules preserve all GTK4 theme assets. This does not provide the
 libAdapta library or link applications against it.
 
-The GTK4/libAdapta stylesheets now use GTK-supported CSS, theme palette
+The GTK4/libAdapta stylesheets use GTK-supported CSS, theme palette
 variables, and consistent headerbar/window-control styling. Unsupported
 layout, pseudo-element, animation, magnification, and filter declarations
 were removed; CSS cannot provide ARIA labels or implement those accessibility
-behaviors. Eleven themes with GTK3 `gtk.css` entrypoints now import a separate
-LightDM GTK-greeter stylesheet.
+behaviors. All 12 themes with GTK3 `gtk.css` entrypoints import a separate
+LightDM GTK-greeter stylesheet (NexarisEmber was missing it and now has it).
+
+The six border variants still lack `index.theme`/`gtk.css` and have
+inconsistent metacity theme names (for example, `BlackNexaris-border` ships a
+metacity theme named `BlackMate`), so they are not counted as GTK4 themes;
+they need separate cleanup or removal.
 
 GDM uses GNOME Shell rather than GTK theme CSS. The theme package installs a
 GNOME Shell extension for basic greeter control styling, but does not enable
 it automatically. See
-`nexaris-themes-master/desktop-themes/gdm/README.md` for the opt-in dconf
+`nexaris-themes/desktop-themes/gdm/README.md` for the opt-in dconf
 configuration. GDM was not restarted or runtime-tested; its compiled
 GNOME Shell theme resource was not modified.
 
 Validation commands:
 
 ```sh
-python3 nexaris-themes-master/desktop-themes/validate-theme-css.py --gtk-version 4
-python3 nexaris-themes-master/desktop-themes/validate-theme-css.py --gtk-version 3
+python3 nexaris-themes/desktop-themes/validate-theme-css.py --gtk-version 4
+python3 nexaris-themes/desktop-themes/validate-theme-css.py --gtk-version 3
 GTK_THEME=YaruGreen ./test-wayland-session.sh --test all
 GTK_THEME=YaruOk ./test-wayland-session.sh --test all
 ```
 
-The GTK4 CSS parser passed for 53 GTK4 stylesheet files; the GTK3 LightDM
-parser passed for 11 fragments. Both `--test all` runs passed under YaruGreen
+The GTK4 CSS parser passes for 52 files (13 libAdapta themes x 3 sheets +
+13 native `gtk.css` files). The GTK3 LightDM parser passes for 12 fragments.
+The validator now identifies indexed themes, ignores non-theme directories
+(`__pycache__`, `nexaris theme`, `gdm`), requires all six palette variables
+in each `gtk.css` with concrete colors, and requires non-full-native
+`gtk.css` files to import the three libAdapta sheets. The palette was also
+verified by loading each theme's `gtk.css` and checking a `GtkHeaderBar`
+foreground against the declared `theme_fg_color`. Both `--test all` runs passed under YaruGreen
 and YaruOk, including lock, workspace switching, Caja, Terminal, Control
 Center, and the GTK4 utility smoke scenario. That scenario launched the
 accessibility settings, Mozo, notification settings, screensaver preferences,
@@ -2824,10 +2840,10 @@ against the staged prefix.
 
 | Component | Result | Notes |
 |-----------|--------|-------|
-| Nexarispolkit | ✅ GTK4, zero warnings, installed | New `Nexarispolkit-gtk4-compat.h` (copy of the Nexariscc shim) + `Nexarispolkit-compat.c` (GtkIconPaintable→GdkPixbuf rasterizer). AppIndicator disabled (`-Dappindicator=no` default) — libayatana-appindicator is GTK3-only. `gdk/gdkx.h` usage dropped; `gtk_window_present()` used unconditionally. |
+| Nexarispolkit | ✅ GTK4, zero warnings, installed | New `Nexarispolkit-gtk4-compat.h` (copy of the Nexariscc shim) + `Nexarispolkit-compat.c` (GtkIconPaintable→GdkPixbuf rasterizer). AppIndicator disabled (`-Dappindicator=no` default) — libayatana-appindicator is GTK3-only. Tray icon uses the shared `nexaris-libs/nexaris-sni` StatusNotifierItem (libdbusmenu-glib for menus); the GTK3 AppIndicator option/code was removed. `gdk/gdkx.h` usage dropped; `gtk_window_present()` used unconditionally. |
 | libNexarismixer | ✅ builds+installs | No GTK dependency at all (GLib mixer lib, alsa/pulse/oss backends) — nothing to port. |
 | caja-dropbox | ✅ GTK4, installed | GTK comes transitively via `libcaja-extension` (now `gtk4`). Ported `gtk_icon_theme_get_default`→`get_for_display`, `append_search_path`→`add_search_path`, `get/set_search_path` signature changes. Needed `ltmain.sh` copied from workspace root for autoreconf. |
-| Nexarisuser-share | ✅ GTK4, installed | Autotools: `gtk+-3.0`/`gdk-x11-3.0`→`gtk4`, `libcanberra-gtk3`→`libcanberra`, dropped `-lX11`. **X11 selection-owner singleton replaced by `flock()` on `$XDG_RUNTIME_DIR/Nexarisuser-share.lock`** (no X selection on Wayland). `GtkInfoBar`-derived `CajaShareBar` rewritten as a `GtkBox` subclass emitting its own `response` signal (GtkInfoBar is non-subclassable in GTK4). `file-share-properties.ui` ported: GtkButtonBox→GtkBox, GtkAlignment→GtkBox, `lib="gtk+" version="4.0"`. `GtkStatusIcon` is a compat-shim no-op (no tray indicator — feature loss, needs SNI to restore). `pygobject`-style docutils needed for build (`pip3 install --user docutils` used). |
+| Nexarisuser-share | ✅ GTK4, installed | Autotools: `gtk+-3.0`/`gdk-x11-3.0`→`gtk4`, `libcanberra-gtk3`→`libcanberra`, dropped `-lX11`. **X11 selection-owner singleton replaced by `flock()` on `$XDG_RUNTIME_DIR/Nexarisuser-share.lock`** (no X selection on Wayland). `GtkInfoBar`-derived `CajaShareBar` rewritten as a `GtkBox` subclass emitting its own `response` signal (GtkInfoBar is non-subclassable in GTK4). `file-share-properties.ui` ported: GtkButtonBox→GtkBox, GtkAlignment→GtkBox, `lib="gtk+" version="4.0"`. obexpush uses the shared `nexaris-libs/nexaris-sni` StatusNotifierItem; the GTK3 `GtkStatusIcon` shim was removed. The optional Bluetooth path is compiled manually with `dbusmenu-glib-0.4`; the default build leaves Bluetooth disabled (and therefore does not compile obexpush). `pygobject`-style docutils needed for build (`pip3 install --user docutils` used). |
 | mozo | ✅ GTK4, installed, launches | Full Python rewrite: `GtkUIManager`→`Gtk.Popover` menus built in code, `Gtk.AccelGroup`→`Gtk.EventControllerKey`, `GtkDialog`→`GtkWindow` + `Gtk.Builder(scope_object_or_map)`, drag&drop `drag_*` signals→`Gtk.DragSource`/`Gtk.DropTarget`, `Gtk.show_uri`→`Gtk.UriLauncher`, Delete key→`Gdk.KEY_Delete`. `mozo.ui` rewritten to GTK 4.0 (GtkButtonBox→GtkBox, `image` prop→`icon-name`). `NexarisMenu-2.0` typelib enabled via Nexarismenus introspection; `GI_TYPELIB_PATH` added to `Nexarisenv.sh`. Runtime-verified under Xvfb to main-loop. |
 | python-caja | ✅ C extension builds+installs | Links `libcaja-extension` (GTK4); `pygobject-3.0.pc` + headers vendored into `local-rpms/usr` (python3-gobject-devel not installed system-wide). Python **examples** still use GTK2-era API (`Gtk.HBox`, `Gtk.MessageDialog`) — they are docs-only (`share/doc/python-caja/examples`), not shipped as working extensions; port to `gi.require_version('Gtk','4.0')` still TODO. |
 
@@ -3078,9 +3094,6 @@ Full audit of the workspace after the GTK3/X11 tree removal:
   → `nexaris-screensavers.menu.in` and updated `data/meson.build`,
   `data/Makefile.am`, and `configure.ac` (also `libnexaris-menu` →
   `libnexaris-menu` pkg-config checks).
-- **`install.sh`/`AGENTS.md` corrected**: `--with-gtk3` is now
-  documented as a no-op compatibility flag (`gtk3_projects` is empty);
-  AGENTS.md no longer implies GTK3 sources remain in-tree.
 - **`./install.sh --dry-run` verified**: all 17 projects produce sane
   meson/autotools commands in dependency order.
 - **Known leftovers**: `stage/usr/bin/` still contains stale

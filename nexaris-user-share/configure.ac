@@ -55,6 +55,9 @@ BLUETOOTH_PKG="nexaris-bluetooth-1.0 >= 1.2.0"
 AC_ARG_ENABLE(bluetooth, AS_HELP_STRING([--disable-bluetooth],[compile without bluetooth support]),,enable_bluetooth=no)
 AS_IF([test "x$enable_bluetooth" = "xyes"],[
  PKG_CHECK_MODULES(BLUETOOTH, $BLUETOOTH_PKG)
+ PKG_CHECK_MODULES(DBUSMENU, dbusmenu-glib-0.4 >= 0.4)
+ AC_SUBST(DBUSMENU_CFLAGS)
+ AC_SUBST(DBUSMENU_LIBS)
  AC_DEFINE(HAVE_BLUETOOTH, 1, [Set to true if nexaris-bluetooth support is available])
 ],[
  BLUETOOTH_PKG=""
@@ -63,11 +66,11 @@ AS_IF([test "x$enable_bluetooth" = "xyes"],[
 AM_CONDITIONAL(USE_BLUETOOTH, [test "$enable_bluetooth" = "yes"])
 
 GLIB_REQUIRED_VERSION=2.50.0
-GTK_REQUIRED_VERSION=3.22.0
+GTK_REQUIRED_VERSION=4.0
 
 dnl ==========================================================================
 
-PKG_CHECK_MODULES(USER_SHARE, glib-2.0 >= $GLIB_REQUIRED_VERSION gio-2.0 gtk4 >= $GTK_REQUIRED_VERSION libnotify >= 0.7.0 libcanberra $BLUETOOTH_PKG)
+PKG_CHECK_MODULES(USER_SHARE, glib-2.0 >= $GLIB_REQUIRED_VERSION gio-2.0 gtk4 >= $GTK_REQUIRED_VERSION libnotify >= 0.7.0 $BLUETOOTH_PKG)
 AC_SUBST(USER_SHARE_CFLAGS)
 AC_SUBST(USER_SHARE_LIBS)
 
