@@ -203,7 +203,7 @@ caja_user_share_get_location_widget (CajaLocationWidgetProvider *iface,
 			  G_CALLBACK (bar_response_cb),
 			  window);
 
-	gtk_widget_show_all (bar);
+	gtk_widget_set_visible (bar, TRUE);
 
 	return bar;
 }

@@ -418,7 +418,7 @@ initialize_window( NAImporterAsk *editor, GtkWindow *toplevel )
 	gtk_toggle_button_set_active( GTK_TOGGLE_BUTTON( button ), editor->private->parms->keep_choice );
 
 	na_gtk_utils_restore_window_position( toplevel, NA_IPREFS_IMPORT_ASK_USER_WSP );
-	gtk_widget_show_all( GTK_WIDGET( toplevel ));
+	gtk_widget_set_visible (GTK_WIDGET (toplevel), TRUE);
 }
 
 static void

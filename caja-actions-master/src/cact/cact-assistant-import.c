@@ -806,7 +806,7 @@ prepare_importdone( CactAssistantImport *window, GtkAssistant *assistant, GtkWid
 
 	g_object_set( G_OBJECT( window ), BASE_PROP_WARN_ON_ESCAPE, FALSE, NULL );
 	gtk_assistant_set_page_complete( assistant, page, TRUE );
-	gtk_widget_show_all( page );
+	gtk_widget_set_visible (page, TRUE);
 }
 
 static void

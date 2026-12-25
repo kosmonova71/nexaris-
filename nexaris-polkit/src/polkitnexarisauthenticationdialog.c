@@ -1246,7 +1246,7 @@ polkit_nexaris_authentication_dialog_run_until_response_for_prompt (PolkitNexari
   dialog->priv->is_running = TRUE;
 
   gtk_widget_set_no_show_all (dialog->priv->grid_password, FALSE);
-  gtk_widget_show_all (dialog->priv->grid_password);
+  gtk_widget_set_visible (dialog->priv->grid_password, TRUE);
 
   response = gtk_dialog_run (GTK_DIALOG (dialog));
 

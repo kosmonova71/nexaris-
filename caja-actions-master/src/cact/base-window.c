@@ -905,7 +905,7 @@ do_show_widgets( BaseWindow *window )
 
 		g_debug( "%s: window=%p (%s)", thisfn, ( void * ) window, G_OBJECT_TYPE_NAME( window ));
 
-		gtk_widget_show_all( GTK_WIDGET( window->private->gtk_toplevel ));
+		gtk_widget_set_visible (GTK_WIDGET (window->private->gtk_toplevel), TRUE);
 	}
 }
 

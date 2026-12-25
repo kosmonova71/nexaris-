@@ -556,13 +556,13 @@ on_base_all_widgets_showed( CactAssistantExport *window, gpointer user_data )
 		gtk_tree_path_free( path );
 
 		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_ACTIONS_SELECTION );
-		gtk_widget_show_all( page );
+		gtk_widget_set_visible (page, TRUE);
 
 		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FOLDER_SELECTION );
-		gtk_widget_show_all( page );
+		gtk_widget_set_visible (page, TRUE);
 
 		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FORMAT_SELECTION );
-		gtk_widget_show_all( page );
+		gtk_widget_set_visible (page, TRUE);
 	}
 }
 
@@ -884,7 +884,7 @@ assist_prepare_exportdone( CactAssistantExport *window, GtkAssistant *assistant,
 
 	gtk_assistant_set_page_complete( assistant, page, TRUE );
 	g_object_set( G_OBJECT( window ), BASE_PROP_WARN_ON_ESCAPE, FALSE, NULL );
-	gtk_widget_show_all( page );
+	gtk_widget_set_visible (page, TRUE);
 }
 
 static void

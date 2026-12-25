@@ -305,7 +305,6 @@ session_request (PolkitAgentSession *session,
       modified_request = g_strdup (request);
     }
 
-  gtk_widget_show_all (GTK_WIDGET (authenticator->dialog));
   gtk_window_present (GTK_WINDOW (authenticator->dialog));
 
   password = polkit_nexaris_authentication_dialog_run_until_response_for_prompt (POLKIT_Nexaris_AUTHENTICATION_DIALOG (authenticator->dialog),
@@ -355,7 +354,6 @@ session_show_info (PolkitAgentSession *session,
   polkit_nexaris_authentication_dialog_set_info_message (POLKIT_Nexaris_AUTHENTICATION_DIALOG (authenticator->dialog), s);
   g_free (s);
 
-  gtk_widget_show_all (GTK_WIDGET (authenticator->dialog));
   gtk_window_present (GTK_WINDOW (authenticator->dialog));
 }
 
@@ -380,7 +378,6 @@ do_initiate (gpointer user_data)
   PolkitIdentity *identity;
   gint num_tries;
 
-  gtk_widget_show_all (GTK_WIDGET (authenticator->dialog));
   gtk_window_present (GTK_WINDOW (authenticator->dialog));
   if (!polkit_nexaris_authentication_dialog_run_until_user_is_selected (POLKIT_Nexaris_AUTHENTICATION_DIALOG (authenticator->dialog)))
     {
