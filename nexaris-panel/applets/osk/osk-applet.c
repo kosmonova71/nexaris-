@@ -71,6 +71,15 @@ _on_button_clicked (GtkButton *button, gpointer user_data)
   _launch_osk ();
 }
 
+static gboolean
+osk_factory (NexarisPanelApplet *applet, const gchar *iid, gpointer user_data)
+{
+  (void) applet;
+  (void) user_data;
+
+  return g_strcmp0 (iid, "OSKApplet") == 0;
+}
+
 /* Applet class initialization */
 static void
 osk_applet_class_init (OskAppletClass *klass)
@@ -101,3 +110,6 @@ osk_applet_init (OskApplet *applet)
   /* Pack button into applet */
   gtk_widget_set_parent (applet->button, GTK_WIDGET (applet));
 }
+
+Nexaris_PANEL_APPLET_IN_PROCESS_FACTORY ("OSKAppletFactory",
+  osk_applet_get_type (), "On-Screen Keyboard", osk_factory, NULL)
