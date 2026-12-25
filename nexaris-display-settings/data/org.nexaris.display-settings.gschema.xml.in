@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema path="/org/nexaris/display-settings/" id="org.nexaris.display-settings">
+    <key name="last-configuration" type="a{sa{sv}}">
+      <default>[]</default>
+      <summary>Last applied display configuration</summary>
+      <description>Serialised output head configuration keyed by head name, restored on startup.</description>
+    </key>
+    <key name="profiles" type="aa{sa{sv}}">
+      <default>[]</default>
+      <summary>Saved display profiles</summary>
+      <description>Named display configurations that can be restored later.</description>
+    </key>
+    <key name="profile-names" type="as">
+      <default>[]</default>
+      <summary>Names of saved display profiles</summary>
+      <description>Ordered list of saved display profile names.</description>
+    </key>
+  </schema>
+</schemalist>

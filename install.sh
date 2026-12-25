@@ -203,6 +203,7 @@ esac
 projects=(
     "nexaris-common"
     "nexaris-themes"
+    "nexaris-display-settings"
     "nexaris-weather-gtk4"
     "nexaris-desktop"
     "nexaris-menus"

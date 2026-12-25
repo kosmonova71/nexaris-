@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Display Settings
+GenericName=Display Settings
+Comment=Configure monitors, resolution, and display layout
+Exec=nexaris-display-settings
+Icon=preferences-system-display
+Terminal=false
+Type=Application
+Categories=Settings;DesktopSettings;X-Nexaris-Settings;
+OnlyShowIn=Nexaris;
+StartupNotify=true
+Keywords=monitor;display;resolution;hdmi;screen;
