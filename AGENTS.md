@@ -293,7 +293,7 @@ Component directories at the repo root (verified status in
 `install.sh` covers every buildable component. Ported and
 verified: **nexaris-applets-master**, **nexaris-notification-daemon-master** (daemon +
 themes; panel applet disabled), **nexaris-polkit-master**, **nexaris-libnexaris-mixer** (no
-GTK dep), **caja-dropbox-master**, **nexaris-user-share-master**, **mozo-master**,
+GTK dep), **caja-dropbox-master**, **nexaris-user-share-master**, **mozo**,
 **python-caja-master** (C extension; examples still GTK2-era docs-only).
 **nexaris-screensaver-master was removed from the build (2026-12-19)**:
 GDM is the sole login screen and there is no in-session lock client.

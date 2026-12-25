@@ -237,7 +237,7 @@ declare -A project_aliases=(
 # the build dirs stay consistent.
 declare -A project_dirs=(
     [nexaris]="nexaris-master"
-    [mozo]="mozo-master"
+    [mozo]="mozo"
     [python-caja]="python-caja-master"
     [caja-dropbox]="caja-dropbox-master"
 )

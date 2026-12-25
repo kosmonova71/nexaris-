@@ -28,7 +28,7 @@ sudo chown -R "shadowyfigure" \
   /home/shadowyfigure/nexaris/nexaris-control-center-master \
   /home/shadowyfigure/nexaris/nexaris-osk-master \
   /home/shadowyfigure/nexaris/nexaris-polkit-master \
-  /home/shadowyfigure/nexaris/mozo-master
+  /home/shadowyfigure/nexaris/mozo
 
 ./test-wayland-session.sh --nested
 ./test-wayland-session.sh --drm
