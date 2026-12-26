@@ -216,10 +216,6 @@ esac
 [[ -n "$PREFIX" ]] || fail "--prefix requires a path"
 [[ "$PREFIX" == /* ]] || fail "Installation prefix must be an absolute path"
 
-if [[ "$WIPE" == true && "$RECONFIGURE" == true ]]; then
-    printf 'NOTE: --reconfigure takes precedence over --wipe\n' >&2
-fi
-
 # ---------------------------------------------------------------------------
 # Project list (dependency order) and aliases
 # ---------------------------------------------------------------------------
@@ -326,6 +322,12 @@ if [[ "$LIST_ONLY" == true ]]; then
         printf '%3d. %s  (dir: %s)\n' "$((i + 1))" "${projects[$i]}" "$(project_dir "${projects[$i]}")"
     done
     exit 0
+fi
+
+# Report the --wipe/--reconfigure precedence here (after the --list early
+# exit) so the note only shows when a build will actually run.
+if [[ "$WIPE" == true && "$RECONFIGURE" == true ]]; then
+    printf 'NOTE: --reconfigure takes precedence over --wipe\n' >&2
 fi
 
 # The project list is in build order, but not every earlier project is a
@@ -580,7 +582,7 @@ configure_meson_project() {
     done < <(meson_options "$project")
     local -a extra=("$@")
 
-    if [[ -d "$build_dir" && -f "$build_dir/meson-info/intro.json" ]]; then
+    if [[ -d "$build_dir" ]] && { [[ -f "$build_dir/meson-info/intro.json" ]] || [[ -f "$build_dir/meson-info/meson-info.json" ]]; }; then
         # Build dir already configured: reconfigure in place to pick up
         # option/source changes while preserving incremental build state.
         # Only wipe when explicitly requested (first run never wipes since
