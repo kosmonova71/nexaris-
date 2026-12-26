@@ -895,6 +895,18 @@ on_show_widgets_class_handler( BaseWindow *window )
 }
 
 static void
+show_widget_recursive (GtkWidget *widget)
+{
+    gtk_widget_set_visible (widget, TRUE);
+    for (GtkWidget *child = gtk_widget_get_first_child (widget);
+         child != NULL;
+         child = gtk_widget_get_next_sibling (child))
+    {
+        show_widget_recursive (child);
+    }
+}
+
+static void
 do_show_widgets( BaseWindow *window )
 {
 	static const gchar *thisfn = "base_window_do_show_widgets";
@@ -905,7 +917,7 @@ do_show_widgets( BaseWindow *window )
 
 		g_debug( "%s: window=%p (%s)", thisfn, ( void * ) window, G_OBJECT_TYPE_NAME( window ));
 
-		gtk_widget_set_visible (GTK_WIDGET (window->private->gtk_toplevel), TRUE);
+		show_widget_recursive (GTK_WIDGET (window->private->gtk_toplevel));
 	}
 }
 

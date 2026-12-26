@@ -1179,6 +1179,8 @@ static GtkWidget *modtime_row_create_widgets(CajaQueryEditorRow *row)
     gtk_box_pack_start(GTK_BOX(hbox), combo, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(hbox), duration_combo, FALSE, FALSE, 0);
     gtk_widget_set_visible (hbox, TRUE);
+    gtk_widget_set_visible (combo, TRUE);
+    gtk_widget_set_visible (duration_combo, TRUE);
 
     gtk_box_pack_start(GTK_BOX(row->hbox), hbox, FALSE, FALSE, 0);
 
@@ -1369,6 +1371,8 @@ static GtkWidget *size_row_create_widgets(CajaQueryEditorRow *row)
     gtk_box_pack_start(GTK_BOX(hbox), combo, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(hbox), size_combo, FALSE, FALSE, 0);
     gtk_widget_set_visible (hbox, TRUE);
+    gtk_widget_set_visible (combo, TRUE);
+    gtk_widget_set_visible (size_combo, TRUE);
 
     gtk_box_pack_start(GTK_BOX(row->hbox), hbox, FALSE, FALSE, 0);
 

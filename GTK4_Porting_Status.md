@@ -167,7 +167,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | Nexaristerminal | ✅ links | ✅ verified | ✅ | known regressions: geometry hints, window-move restore |
 | Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11-specific plugins gated; keyboard/mouse settings and wlrandr/clipboard/background have Wayland paths |
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination is implemented; interactive DnD source paths ported (icon-container world-coord drop position, Ctrl+F search shortcut); GtkUIManager edge cases and other workflows still need verification |
-| Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout (wayfire) | GTK4 build skips Marco-only window-theme previews when Marco is unavailable; 6 capplet dirs unported; display dialog modernized (GtkBox sections, bottom actions, read-only banner) and current-monitor header uses GtkFrame (no GtkEventBox in GTK 4.24) |
+| Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout (wayfire) | All capplet dirs wired into build; appearance, display, keybindings, keyboard, mouse, time-admin GTK4-ported under GTK4; about-me, accessibility, default-applications, network, system-info build under GTK4 but still use deprecated GTK3 APIs (not GTK4-native); windows excluded (X11/marco); typing-break deleted. Deprecation cleanup incomplete: GtkTreeView/GtkListStore/GtkEntryCompletion/gtk_widget_show/hide remain in ported capplets. No capplet is yet free of deprecated GTK3 API usage. |
 | **marco** | ❌ removed from workspace | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction; staged binaries remain |
 | Nexarispolkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; tray icon uses the shared `nexaris-libs/nexaris-sni` StatusNotifierItem (registration/properties verified in isolation); GTK3 AppIndicator path removed; `dbusmenu-glib-0.4` required for menus |
 | libNexarismixer | ✅ builds | n/a (lib) | n/a | no GTK dep; built for Nexarismedia |
@@ -1504,14 +1504,14 @@ unavailable; other appearance previews continue to build.
   GTK2 APIs GTK4 removed (GdkWindow/GDK_WINDOW_XID, window filters, GdkScreen).
   `NexarisRRLabeler` ported to GTK4/Wayland using `gtk-layer-shell` for monitor label overlays.
 
-**Excluded from build** (documented in `capplets/meson.build` /
-`meson.build`):
+**Build status by capplet** (all are wired into `capplets/meson.build`; none excluded solely for GTK3):
 
-- `font-viewer/` — separate GNOME-descendants app, not a capplet.
-- `about-me`, `accessibility`, `default-applications`, `network`,
-  `system-info`, `windows` — excluded earlier for
-  missing deps (gtop, udisks2, accountsservice, xscrnsaver).
-  (`time-admin` was ported and added to the build 2026-12-09.)
+- **GTK4-ported**: appearance, display, keybindings, keyboard, mouse, time-admin (+ common lib)
+- **GTK4 build, not GTK4-native** (still use deprecated GTK3 APIs): about-me, accessibility, default-applications, network
+- **Dependency-gated**: system-info (libgtop-2.0 + udisks2, `required: false`)
+- **Excluded**: windows (X11/marco-dependent, removed from build), font-viewer (not a capplet), typing-break (deleted)
+
+(`time-admin` was ported and added to the build 2026-12-09.)
 
 **UI-file fixes applied** to the built capplets' `.ui` files:
 `internal-child="vbox"/"action_area"` → plain children,
@@ -1606,9 +1606,11 @@ gone (insertion order kept).
 
 ## Not started
 
-- Remaining unported Nexariscontrol-center capplets: about-me,
-  accessibility, default-applications, network, system-info,
-  time-admin, windows, typing-break.
+- Remaining GTK4-native port work for Nexariscontrol-center capplets: about-me,
+  accessibility, default-applications, network, system-info (still use
+  deprecated GTK3 APIs; wired into GTK4 build but not GTK4-native).
+  windows excluded (X11/marco); typing-break deleted.
+  (`time-admin` was ported and added to the build 2026-12-09.)
 - libNexarisweather per-locale `Locations.<lang>.xml` generation
   (`po-locations/` not vendored).
 
@@ -2871,20 +2873,20 @@ against the staged prefix.
 
 | Component | Size | Blockers / notes |
 |-----------|------|------------------|
-| Nexarisnotification-daemon | ✅ GTK4 daemon+themes+properties, installed | Wayland-only (`gtk4-layer-shell-0` vendored; X11/libwnck dropped). `GdkScreen`→`GdkDisplay`/`GdkListModel` monitors; `gtk_main`→`GMainLoop`; event signals→`GtkGestureClick`/`EventControllerMotion`; icon loading via new `mnd-gtk4-compat` (paintable→pixbuf rasterizer). All 4 theme engines ported via shared `src/themes/mnd-theme-compat.h` (box-pack/container/show_all/allocation shims; window draw→`GtkOverlay`+`GtkDrawingArea` keeping cairo code; `configure_event`→`resize`, `map_event`→`map`; style-context bg color→fixed Nexaris-ish colors since GTK4 can't query computed bg). `Nexarisnotification-properties.ui` rewritten to GTK4 (GtkDialog→GtkWindow, ButtonBox→Box, Alignment→Box, action-widgets→clicked handlers). **Panel applet (`Nexarisnotification-applet`, GtkUIManager-based) NOT ported — disabled by default via new `--disable-applet`/`--enable-applet` configure flag.** Known losses: window shaping (`shape_combine_region` no-op), exact theme bg colors, ATK descriptions, `gtk_window_move` (layer-shell handles positioning). |
-| Nexarissensors-applet | ~8.5k C | GtkTreeView/GtkTreeStore settings dialog + applet; needs full list-view port. libgtop/libupower headers already vendored in `local-rpms`. |
+| Nexarisensors-applet | ~8.5k C | GtkTreeView/GtkTreeStore settings dialog + applet; needs full list-view port. libgtop/libupower headers already vendored in `local-rpms`. |
 | eom | ~35.6k C | Uses `libpeas-gtk-1.0` (GTK3-only — plugins can't port without a GTK4 libpeas-gtk), `gtk+-unix-print-3.0` (removed in GTK4 — printing gone), GtkTreeView thumbnail browser. Largest port; plugin architecture is the hard blocker. |
 | Nexarismedia | ~14.7k C | Nexarisvolume-control applet; `libcanberra-gtk3`→drop to `libcanberra`, `gdk-wayland-3.0` dep gone in GTK4, `GtkStatusIcon` usage, libNexarismixer now built. |
 | Nexarispower-manager | ~22.6k C | meson `gtk+-3.0`; also has policykit agent + tray icon pieces. |
-| caja-actions | ~70k C (incl. tools/docs) | largest; needs inventory of real GUI surface first. |
+| caja-actions | ~70k C (incl. tools/docs) | largest; needs inventory of real GUI surface first. GTK4 visibility fix applied (show_widget_recursive + per-child calls); full GUI port pending. |
 
-These six GTK3 components are excluded from default `install.sh` runs
-(they are listed under `gtk3_projects` and only build with
-`--with-gtk3` or when named explicitly via `--only`), so a full run no
-longer installs GTK3 binaries into the GTK4 stage.
+These components remain on GTK3 and are not part of the default GTK4 `install.sh` run. They are listed in `install.sh` only when explicitly selected via `--only` (dependency order permitting).
 
-| Nexariscontrol-center capplets | 8 dirs | about-me, accessibility, default-applications, network, system-info, time-admin, windows, typing-break still unported (reuse `Nexariscc-gtk4-compat.h` pattern). |
-| Nexarisrr (libNexaris-desktop) | small | RandR is X11-only; `wlrandr` covers Wayland — deprioritized per status notes. |
+### GTK4 build, not yet GTK4-native (control-center capplets)
+
+| Component | Size | Blockers / notes |
+|-----------|------|------------------|
+| Nexariscontrol-center capplets | 8 dirs | about-me, accessibility, default-applications, network, system-info build under GTK4 but still use deprecated GTK3 APIs (not GTK4-native); appearance, display, keybindings, keyboard, mouse, time-admin GTK4-ported; windows excluded (X11/marco); typing-break deleted. Remaining work: GtkTreeView/GtkListStore/GtkEntryCompletion/gtk_widget_show/hide deprecation cleanup. |
+| Nexarisrr (libNexaris-desktop) | small | RandR is X11-only; `wlrandr` covers Wayland — deprioritized per status notes. Part of libNexaris-desktop which builds under GTK4. |
 
 ### Blocked / needs a decision
 
@@ -3513,3 +3515,30 @@ backend, and `gtk_info_bar_*`/`g_simple_async_result_*` sites.
   `gschemas.compiled` regenerated.
 - `nexaris-screensaver-master/` source tree retained but unbuilt;
   delete it if the port is abandoned.
+
+## Caja GTK4 visibility fix (2026-12-26)
+
+GTK4's `gtk_widget_set_visible()` on a container is NOT recursive like
+the removed `gtk_widget_show_all()`, so children packed into a container
+whose parent is set visible may remain invisible. Audited caja for this
+pattern and fixed two sites:
+
+- **caja-actions-master/src/cact/base-window.c**: added a
+  `show_widget_recursive()` helper that calls
+  `gtk_widget_set_visible(widget, TRUE)` on a widget and recurses into
+  all its children via `gtk_widget_get_first_child()` /
+  `gtk_widget_get_next_sibling()`. `do_show_widgets()` now calls
+  `show_widget_recursive()` on the toplevel instead of setting visibility
+  on the toplevel alone.
+- **nexaris-master/src/caja-query-editor.c**:
+  `modtime_row_create_widgets()` and `size_row_create_widgets()` now call
+  `gtk_widget_set_visible(combo, TRUE)` and
+  `gtk_widget_set_visible(duration_combo|size_combo, TRUE)` on each child
+  combo box right after `gtk_widget_set_visible(hbox, TRUE)`, so the
+  combo boxes actually render under GTK4.
+
+Same class of fix as the panel menu bar
+(`gtk_widget_show()`/`hide()` → `gtk_widget_set_visible()` at
+`nexaris-panel-master/nexaris-panel/menu.c`, 12 sites): any code ported
+from `gtk_widget_show_all()` needs per-child visibility calls rather than
+a single container call.
