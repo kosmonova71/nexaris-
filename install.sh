@@ -91,10 +91,12 @@ Options:
   --list                  List projects in dependency order and exit
   --wipe                  Force a clean meson reconfigure (wipe build dir)
   --reconfigure           Force meson setup --reconfigure without wiping
+                         (overrides --wipe)
   --no-sudo-keepalive     Disable the background sudo timestamp keepalive
   --only NAME...       Build only the named project(s) (repeatable or
                          space-separated). Dependencies must already be
-                         built/installed for the selected prefix.
+                         built/installed for the selected prefix; they are
+                         not rebuilt automatically.
   --dry-run               Print commands without executing
   -h, --help              Show this help
 EOF
@@ -214,6 +216,10 @@ esac
 [[ -n "$PREFIX" ]] || fail "--prefix requires a path"
 [[ "$PREFIX" == /* ]] || fail "Installation prefix must be an absolute path"
 
+if [[ "$WIPE" == true && "$RECONFIGURE" == true ]]; then
+    printf 'NOTE: --reconfigure takes precedence over --wipe\n' >&2
+fi
+
 # ---------------------------------------------------------------------------
 # Project list (dependency order) and aliases
 # ---------------------------------------------------------------------------
@@ -312,24 +318,6 @@ if ((${#ONLY_PROJECTS[@]})); then
         [[ "$found" == true ]] || fail "Unknown project: $name (valid: ${all_projects[*]})"
     done
     projects=("${filtered_projects[@]}")
-
-    # Warn when --only skips projects that appear earlier in dependency order
-    # (likely dependencies of a selected project).
-    if [[ "${#projects[@]}" -lt "${#all_projects[@]}" ]]; then
-        declare -A selected=()
-        for p in "${projects[@]}"; do selected["$p"]=1; done
-        missing_deps=()
-        for p in "${projects[@]}"; do
-            for dep in "${all_projects[@]}"; do
-                [[ "$dep" == "$p" ]] && break
-                [[ -v selected["$dep"] ]] || missing_deps+=("$dep (needed by $p)")
-            done
-        done
-        if ((${#missing_deps[@]})); then
-            printf 'NOTE: --only skips likely dependencies: %s\n' "${missing_deps[*]}" >&2
-            printf '      Build them first or pass --only for each.\n' >&2
-        fi
-    fi
 fi
 
 if [[ "$LIST_ONLY" == true ]]; then
@@ -338,6 +326,15 @@ if [[ "$LIST_ONLY" == true ]]; then
         printf '%3d. %s  (dir: %s)\n' "$((i + 1))" "${projects[$i]}" "$(project_dir "${projects[$i]}")"
     done
     exit 0
+fi
+
+# The project list is in build order, but not every earlier project is a
+# dependency of a later one, so avoid guessing which skipped projects are
+# required. Warn only that the rest are skipped.
+if [[ "${#projects[@]}" -lt "${#all_projects[@]}" ]]; then
+    printf 'NOTE: --only builds %d of %d projects; everything else is skipped.\n' \
+        "${#projects[@]}" "${#all_projects[@]}" >&2
+    printf '      Build the rest first (or add them to --only) if this build needs them.\n' >&2
 fi
 
 # ---------------------------------------------------------------------------
@@ -620,6 +617,9 @@ build_autotools_project() {
     local directory="$1"
     shift
     log "Building $(basename "$directory")"
+    local build_dir="$directory/builddir_installer"
+    local stamp="$build_dir/.autotools-config"
+    local config="$PREFIX|$*|CC=${CC-}|CXX=${CXX-}|CFLAGS=${CFLAGS-}|CXXFLAGS=${CXXFLAGS-}|LDFLAGS=${LDFLAGS-}"
     (
         cd "$directory" || exit 1
         if [[ ! -x ./autogen.sh ]]; then
@@ -627,13 +627,31 @@ build_autotools_project() {
             exit 1
         fi
         run ./autogen.sh "--prefix=$PREFIX" "$@" || exit 1
-        # Remove stale build artifacts (in particular libtool .la files whose
-        # recorded libdir/rpath may belong to a previous prefix) so the link
-        # step regenerates them against the current configure values.
-        run make clean || exit 1
-        run make -j"$JOBS" || exit 1
+        if [[ "$DRY_RUN" != true ]]; then
+            mkdir -p "$build_dir"
+        fi
+        if [[ -f "$stamp" ]] && [[ "$(cat "$stamp")" == "$config" ]]; then
+            # Same prefix and toolchain as the last successful build: the
+            # generated build files are current, so keep objects and let
+            # make rebuild incrementally instead of wiping everything.
+            log "  Incremental build (configuration unchanged)"
+            run make -j"$JOBS" || exit 1
+        elif [[ -f "$stamp" ]]; then
+            # Prefix, flags, or toolchain changed: drop stale objects and
+            # libtool .la files so links regenerate against the new values.
+            log "  Clean build (configuration changed)"
+            run make clean || exit 1
+            run make -j"$JOBS" || exit 1
+        else
+            log "  Clean build (no existing build)"
+            run make clean || exit 1
+            run make -j"$JOBS" || exit 1
+        fi
         if [[ "$NO_TESTS" == false ]]; then
             run make check || exit 1
+        fi
+        if [[ "$DRY_RUN" != true ]]; then
+            printf '%s\n' "$config" > "$stamp"
         fi
         if [[ "$NO_INSTALL" == false ]]; then
             run_root make install || exit 1
