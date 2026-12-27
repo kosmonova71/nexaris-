@@ -1912,6 +1912,8 @@ X11 paths intact for dual-backend systems.
 - **`caja-autorun.c` `is_shift_pressed()`**: `XkbGetState()` path
   `#ifdef`'d; returns FALSE on Wayland (no equivalent without
   libei/portal — media-key autorun is X11-only for now).
+  (Superseded by a later pass — see "Caja — X11 removal completed"
+  below, which ports it to `gdk_device_get_modifier_state()`.)
 - **`caja-mime-actions.c`**: XID lookup for the packagekit
   `InstallMimeTypes` call is `#ifdef`'d (xid stays 0 off X11).
 - **`configure.ac`**: `x11` removed from required `CORE_MODULES`;
