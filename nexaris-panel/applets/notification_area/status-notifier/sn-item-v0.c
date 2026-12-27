@@ -687,6 +687,8 @@ update_property (SnItemV0            *v0,
   proxy = G_DBUS_PROXY (v0->proxy);
   item = SN_ITEM (v0);
 
+  /* hold a ref across the async call; every update_* callback unrefs */
+  g_object_ref (v0);
   g_dbus_connection_call (g_dbus_proxy_get_connection (proxy),
                           sn_item_get_bus_name (item),
                           sn_item_get_object_path (item),
@@ -707,16 +709,23 @@ update_title (GObject      *source_object,
   gboolean cancelled;
 
   variant = get_property (source_object, res, user_data, &cancelled);
-  if (cancelled)
-    return;
-
   v0 = SN_ITEM_V0 (user_data);
+
+  /* cancelled, or the item was disposed while the Get was in flight
+   * (cancellable is cleared in dispose) */
+  if (cancelled || v0->cancellable == NULL)
+    {
+      g_clear_pointer (&variant, g_variant_unref);
+      g_object_unref (v0);
+      return;
+    }
 
   g_free (v0->title);
   v0->title = g_variant_dup_string (variant, NULL);
   g_clear_pointer (&variant, g_variant_unref);
 
   queue_update (v0);
+  g_object_unref (v0);
 }
 
 static void
@@ -735,16 +744,23 @@ update_icon_name (GObject      *source_object,
   gboolean cancelled;
 
   variant = get_property (source_object, res, user_data, &cancelled);
-  if (cancelled)
-    return;
-
   v0 = SN_ITEM_V0 (user_data);
+
+  /* cancelled, or the item was disposed while the Get was in flight
+   * (cancellable is cleared in dispose) */
+  if (cancelled || v0->cancellable == NULL)
+    {
+      g_clear_pointer (&variant, g_variant_unref);
+      g_object_unref (v0);
+      return;
+    }
 
   g_free (v0->icon_name);
   v0->icon_name = g_variant_dup_string (variant, NULL);
   g_clear_pointer (&variant, g_variant_unref);
 
   queue_update (v0);
+  g_object_unref (v0);
 }
 
 static void
@@ -757,16 +773,23 @@ update_icon_pixmap (GObject      *source_object,
   gboolean cancelled;
 
   variant = get_property (source_object, res, user_data, &cancelled);
-  if (cancelled)
-    return;
-
   v0 = SN_ITEM_V0 (user_data);
+
+  /* cancelled, or the item was disposed while the Get was in flight
+   * (cancellable is cleared in dispose) */
+  if (cancelled || v0->cancellable == NULL)
+    {
+      g_clear_pointer (&variant, g_variant_unref);
+      g_object_unref (v0);
+      return;
+    }
 
   g_clear_pointer (&v0->icon_pixmap, icon_pixmap_free);
   v0->icon_pixmap = icon_pixmap_new (variant);
   g_clear_pointer (&variant, g_variant_unref);
 
   queue_update (v0);
+  g_object_unref (v0);
 }
 
 static void
@@ -786,16 +809,23 @@ update_overlay_icon_name (GObject      *source_object,
   gboolean cancelled;
 
   variant = get_property (source_object, res, user_data, &cancelled);
-  if (cancelled)
-    return;
-
   v0 = SN_ITEM_V0 (user_data);
+
+  /* cancelled, or the item was disposed while the Get was in flight
+   * (cancellable is cleared in dispose) */
+  if (cancelled || v0->cancellable == NULL)
+    {
+      g_clear_pointer (&variant, g_variant_unref);
+      g_object_unref (v0);
+      return;
+    }
 
   g_free (v0->overlay_icon_name);
   v0->overlay_icon_name = g_variant_dup_string (variant, NULL);
   g_clear_pointer (&variant, g_variant_unref);
 
   queue_update (v0);
+  g_object_unref (v0);
 }
 
 static void
@@ -808,16 +838,23 @@ update_overlay_icon_pixmap (GObject      *source_object,
   gboolean cancelled;
 
   variant = get_property (source_object, res, user_data, &cancelled);
-  if (cancelled)
-    return;
-
   v0 = SN_ITEM_V0 (user_data);
+
+  /* cancelled, or the item was disposed while the Get was in flight
+   * (cancellable is cleared in dispose) */
+  if (cancelled || v0->cancellable == NULL)
+    {
+      g_clear_pointer (&variant, g_variant_unref);
+      g_object_unref (v0);
+      return;
+    }
 
   g_clear_pointer (&v0->overlay_icon_pixmap, icon_pixmap_free);
   v0->overlay_icon_pixmap = icon_pixmap_new (variant);
   g_clear_pointer (&variant, g_variant_unref);
 
   queue_update (v0);
+  g_object_unref (v0);
 }
 
 static void
@@ -837,16 +874,23 @@ update_attention_icon_name (GObject      *source_object,
   gboolean cancelled;
 
   variant = get_property (source_object, res, user_data, &cancelled);
-  if (cancelled)
-    return;
-
   v0 = SN_ITEM_V0 (user_data);
+
+  /* cancelled, or the item was disposed while the Get was in flight
+   * (cancellable is cleared in dispose) */
+  if (cancelled || v0->cancellable == NULL)
+    {
+      g_clear_pointer (&variant, g_variant_unref);
+      g_object_unref (v0);
+      return;
+    }
 
   g_free (v0->attention_icon_name);
   v0->attention_icon_name = g_variant_dup_string (variant, NULL);
   g_clear_pointer (&variant, g_variant_unref);
 
   queue_update (v0);
+  g_object_unref (v0);
 }
 
 static void
@@ -859,16 +903,23 @@ update_attention_icon_pixmap (GObject      *source_object,
   gboolean cancelled;
 
   variant = get_property (source_object, res, user_data, &cancelled);
-  if (cancelled)
-    return;
-
   v0 = SN_ITEM_V0 (user_data);
+
+  /* cancelled, or the item was disposed while the Get was in flight
+   * (cancellable is cleared in dispose) */
+  if (cancelled || v0->cancellable == NULL)
+    {
+      g_clear_pointer (&variant, g_variant_unref);
+      g_object_unref (v0);
+      return;
+    }
 
   icon_pixmap_free (v0->attention_icon_pixmap);
   v0->attention_icon_pixmap = icon_pixmap_new (variant);
   g_clear_pointer (&variant, g_variant_unref);
 
   queue_update (v0);
+  g_object_unref (v0);
 }
 
 static void
@@ -888,16 +939,23 @@ update_tooltip (GObject      *source_object,
   gboolean cancelled;
 
   variant = get_property (source_object, res, user_data, &cancelled);
-  if (cancelled)
-    return;
-
   v0 = SN_ITEM_V0 (user_data);
+
+  /* cancelled, or the item was disposed while the Get was in flight
+   * (cancellable is cleared in dispose) */
+  if (cancelled || v0->cancellable == NULL)
+    {
+      g_clear_pointer (&variant, g_variant_unref);
+      g_object_unref (v0);
+      return;
+    }
 
   sn_tooltip_free (v0->tooltip);
   v0->tooltip = sn_tooltip_new (variant);
   g_clear_pointer (&variant, g_variant_unref);
 
   queue_update (v0);
+  g_object_unref (v0);
 }
 
 static void
@@ -1012,6 +1070,8 @@ get_all_cb (GObject      *source_object,
   gchar *key;
   GVariant *value;
 
+  v0 = SN_ITEM_V0 (user_data);
+
   error = NULL;
   properties = g_dbus_connection_call_finish (G_DBUS_CONNECTION (source_object),
                                               res, &error);
@@ -1019,15 +1079,23 @@ get_all_cb (GObject      *source_object,
   if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
     {
       g_error_free (error);
+      g_object_unref (v0);
       return;
     }
-
-  v0 = SN_ITEM_V0 (user_data);
 
   if (error)
     {
       g_warning ("%s", error->message);
       g_error_free (error);
+      g_object_unref (v0);
+      return;
+    }
+
+  /* the item was disposed while GetAll was in flight */
+  if (v0->cancellable == NULL)
+    {
+      g_variant_unref (properties);
+      g_object_unref (v0);
       return;
     }
 
@@ -1091,6 +1159,7 @@ get_all_cb (GObject      *source_object,
       g_warning ("Invalid Status Notifier Item (%s, %s)",
                  bus_name, object_path);
 
+      g_object_unref (v0);
       return;
     }
 
@@ -1111,6 +1180,8 @@ get_all_cb (GObject      *source_object,
 
   update (v0);
   sn_item_emit_ready (SN_ITEM (v0));
+
+  g_object_unref (v0);
 }
 
 static void
@@ -1122,25 +1193,31 @@ proxy_ready_cb (GObject      *source_object,
   SnItemV0Gen *proxy;
   GError *error;
 
+  v0 = SN_ITEM_V0 (user_data);
   error = NULL;
   proxy = sn_item_v0_gen_proxy_new_for_bus_finish (res, &error);
 
-  if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  if (error != NULL)
     {
+      if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+        g_warning ("%s", error->message);
       g_error_free (error);
+      g_object_unref (v0);
       return;
     }
 
-  v0 = SN_ITEM_V0 (user_data);
+  /* the item was disposed while the proxy was being created */
+  if (v0->cancellable == NULL)
+    {
+      g_object_unref (proxy);
+      g_object_unref (v0);
+      return;
+    }
+
   v0->proxy = proxy;
 
-  if (error)
-    {
-      g_warning ("%s", error->message);
-      g_error_free (error);
-      return;
-    }
-
+  /* get_all_cb holds its own ref on v0 */
+  g_object_ref (v0);
   g_dbus_connection_call (g_dbus_proxy_get_connection (G_DBUS_PROXY (proxy)),
                           sn_item_get_bus_name (SN_ITEM (v0)),
                           sn_item_get_object_path (SN_ITEM (v0)),
@@ -1149,6 +1226,8 @@ proxy_ready_cb (GObject      *source_object,
                           G_VARIANT_TYPE ("(a{sv})"),
                           G_DBUS_CALL_FLAGS_NONE, -1,
                           v0->cancellable, get_all_cb, v0);
+
+  g_object_unref (v0);
 }
 
 static void
@@ -1163,6 +1242,8 @@ sn_item_v0_constructed (GObject *object)
   G_OBJECT_CLASS (sn_item_v0_parent_class)->constructed (object);
 
   v0->cancellable = g_cancellable_new ();
+  /* proxy_ready_cb holds this ref until the proxy is created (or fails) */
+  g_object_ref (v0);
   sn_item_v0_gen_proxy_new_for_bus (G_BUS_TYPE_SESSION,
                                     G_DBUS_PROXY_FLAGS_NONE,
                                     sn_item_get_bus_name (item),
@@ -1257,7 +1338,12 @@ context_menu_cb (GObject      *source_object,
 
   v0 = SN_ITEM_V0 (user_data);
 
-  sn_item_v0_gen_call_context_menu_finish (v0->proxy, res, NULL);
+  if (v0->proxy != NULL)
+    sn_item_v0_gen_call_context_menu_finish (v0->proxy, res, NULL);
+  else
+    g_dbus_connection_call_finish (G_DBUS_CONNECTION (source_object), res, NULL);
+
+  g_object_unref (v0);
 }
 
 static void
@@ -1269,6 +1355,10 @@ sn_item_v0_context_menu (SnItem *item,
 
   v0 = SN_ITEM_V0 (item);
 
+  if (v0->proxy == NULL)
+    return;
+
+  g_object_ref (v0);
   sn_item_v0_gen_call_context_menu (v0->proxy, x, y, NULL,
                                     context_menu_cb, v0);
 }
@@ -1282,7 +1372,12 @@ activate_cb (GObject      *source_object,
 
   v0 = SN_ITEM_V0 (user_data);
 
-  sn_item_v0_gen_call_activate_finish (v0->proxy, res, NULL);
+  if (v0->proxy != NULL)
+    sn_item_v0_gen_call_activate_finish (v0->proxy, res, NULL);
+  else
+    g_dbus_connection_call_finish (G_DBUS_CONNECTION (source_object), res, NULL);
+
+  g_object_unref (v0);
 }
 
 static void
@@ -1294,6 +1389,10 @@ sn_item_v0_activate (SnItem *item,
 
   v0 = SN_ITEM_V0 (item);
 
+  if (v0->proxy == NULL)
+    return;
+
+  g_object_ref (v0);
   sn_item_v0_gen_call_activate (v0->proxy, x, y, NULL,
                                 activate_cb, v0);
 }
@@ -1307,7 +1406,12 @@ secondary_activate_cb (GObject      *source_object,
 
   v0 = SN_ITEM_V0 (user_data);
 
-  sn_item_v0_gen_call_secondary_activate_finish (v0->proxy, res, NULL);
+  if (v0->proxy != NULL)
+    sn_item_v0_gen_call_secondary_activate_finish (v0->proxy, res, NULL);
+  else
+    g_dbus_connection_call_finish (G_DBUS_CONNECTION (source_object), res, NULL);
+
+  g_object_unref (v0);
 }
 
 static void
@@ -1319,6 +1423,10 @@ sn_item_v0_secondary_activate (SnItem *item,
 
   v0 = SN_ITEM_V0 (item);
 
+  if (v0->proxy == NULL)
+    return;
+
+  g_object_ref (v0);
   sn_item_v0_gen_call_secondary_activate (v0->proxy, x, y, NULL,
                                           secondary_activate_cb, v0);
 }
@@ -1332,7 +1440,12 @@ scroll_cb (GObject      *source_object,
 
   v0 = SN_ITEM_V0 (user_data);
 
-  sn_item_v0_gen_call_scroll_finish (v0->proxy, res, NULL);
+  if (v0->proxy != NULL)
+    sn_item_v0_gen_call_scroll_finish (v0->proxy, res, NULL);
+  else
+    g_dbus_connection_call_finish (G_DBUS_CONNECTION (source_object), res, NULL);
+
+  g_object_unref (v0);
 }
 
 static void
@@ -1344,6 +1457,9 @@ sn_item_v0_scroll (SnItem            *item,
   const gchar *tmp;
 
   v0 = SN_ITEM_V0 (item);
+
+  if (v0->proxy == NULL)
+    return;
 
   switch (orientation)
     {
@@ -1357,6 +1473,7 @@ sn_item_v0_scroll (SnItem            *item,
         break;
     }
 
+  g_object_ref (v0);
   sn_item_v0_gen_call_scroll (v0->proxy, delta, tmp, NULL, scroll_cb, v0);
 }
 

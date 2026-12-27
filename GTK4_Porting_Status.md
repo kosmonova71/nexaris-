@@ -210,7 +210,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | Nexarisuser-share | ✅ builds, zero warnings | partial | ✅ | flock() singleton replaces X selection; obexpush tray icon uses the shared `nexaris-libs/nexaris-sni` SNI (optional Bluetooth path ported and manually compiled; default build disables Bluetooth and does not compile it); .ui ported to 4.0 |
 | python-caja | ✅ builds | n/a (binding) | ✅ | C ext on GTK4 libcaja-extension; examples still GTK2-era (docs-only) |
 | Nexarisapplets | ✅ links | ✅ session | ✅ | GTK4 port 2026-12-06; in-process applets (see applets section) |
-| Nexarisnotification-daemon | ✅ GTK4, installed | ✅ private-bus D-Bus lifecycle | ✅ | `GetServerInformation`, `GetCapabilities`, `Notify`, and `CloseNotification` passed with staged GTK4 theme engines; visual popup rendering not confirmed; panel applet ported to GTK4 (`GSimpleActionGroup`/`GMenu` + `GtkPopover` history) and built in-process, now enabled by default |
+| Nexarisnotification-daemon | ✅ GTK4, installed | ✅ private-bus D-Bus lifecycle + popup window creation under headless Wayland | ✅ | `GetServerInformation`, `GetCapabilities`, `Notify`, and `CloseNotification` passed with staged GTK4 theme engines; layer-shell visual rendering still unconfirmed (cage lacks wlr-layer-shell); panel applet ported to GTK4 (`GSimpleActionGroup`/`GMenu` + `GtkPopover` history) and built in-process, now enabled by default |
 | mozo | ✅ GTK4, launches | ✅ Xvfb smoke | ✅ | menu editor rewritten to GTK4 (`Gtk.Popover`/`DragSource`); `NexarisMenu-2.0` typelib via Nexarismenus introspection |
 | Nexarissensors-applet | ❌ GTK3, never built | — | — | gated behind `install.sh --with-gtk3`; GTK4 porting in progress |
 | caja-extensions | ✅ all 9 modules build+load | ✅ extension init verified under cage | ✅ | share, sendto (gio plugins), gksu, and audio-video-properties ported to GTK4; all extension .so + .caja-extension desktop files staged; runtime load verified — `caja_module_setup` now dedupes CAJA_EXTENSION_DIRS vs compiled-in dir (was double-loading every extension); sendto upnp/pidgin/gajim providers disabled (missing gupnp/dbus-glib at build); extension context-menu/toolbar items now render (2026-12-27: `caja_action_from_menu_item`/`caja_toolbar_action_from_menu_item` implemented on the compat GtkAction bridge) |
@@ -3660,6 +3660,362 @@ into a `GMenuModel` (3 sections; actions `notif.do-not-disturb`,
 `notif.history-enabled`, `notif.show-history`, `notif.clear-history`,
 `notif.mark-all-read`, `notif.preferences`, `notif.about`).
 
+## Notification-daemon crash/warning fix pass (2026-12-28)
+
+Runtime smoke test (private D-Bus session + headless `cage` Wayland +
+`Notify`/`GetCapabilities` over `gdbus`) exposed several real bugs, all
+fixed:
+
+- **`daemon.c`**: `monitor_id` in the notify path was used uninitialized
+  when "use active monitor" was set and the pointer was over no surface —
+  now initialized to `NULL` with a fallback to the last stack.
+- **`stack.c`**: `NotifyStack` stored `GdkMonitor`/`GdkDisplay` as
+  borrowed pointers — a hot-unplugged monitor could be finalized leaving
+  a dangling pointer (and a recycled `GdkMonitor` address could
+  false-match in `on_monitors_changed`). Stacks now hold refs, released
+  in `notify_stack_destroy`; all public stack entry points gained NULL
+  guards and `notify_stack_new` validates the monitor.
+- **`daemon.c` finalize**: `daemon->gsettings` was never unreffed and its
+  `changed::` handlers never disconnected — leak plus a latent UAF;
+  now disconnected and cleared in `notify_daemon_finalize`.
+- **`wayland.c`**: `wayland_move_notification` dereferenced a NULL
+  `GdkSurface`/`GdkMonitor` (possible before the surface is mapped) —
+  now guarded with a first-monitor fallback (GTK4 has no
+  `gdk_display_get_primary_monitor`). Margins are clamped to >= 0 and
+  the non-anchored edge margin is reset each call so a stack-side flip
+  can't leave a stale margin. Both layer-shell entry points now no-op
+  when `gtk_layer_is_supported()` is false, eliminating ~10
+  "not a layer surface" warnings per notification on compositors
+  without wlr-layer-shell (e.g. headless cage).
+- **All four theme engines** (`standard`, `coco`, `nodoka`, `slider`):
+  `g_signal_connect(win, "resize", ...)` targeted a signal `GtkWindow`
+  doesn't have in GTK4 — every notification logged
+  `signal 'resize' is invalid for instance ... of type 'GtkWindow'` and
+  `windata->width/height` were never updated. Reconnected to the real
+  `GtkDrawingArea::resize` signal on each theme's overlay draw area;
+  `update_spacers` now receives `windata->win` (the widget carrying the
+  `windata` data) instead of the draw area.
+- **Dead/incorrect handlers removed**: slider's `on_window_map`
+  (wrong GTK4 signature, empty), `on_window_realize` and
+  `on_composited_changed` (unused); coco's duplicate `on_configure_event`
+  connect+function and nodoka's unused `on_composited_changed`.
+- **Missing returns**: `gboolean` draw callbacks in coco/nodoka/slider
+  fell off the end without returning (return value is discarded by the
+  `mnd_theme_connect_draw` bridge, but the warnings are now clean).
+
+Verified: `make` builds warning-free in the touched files; the
+bwrap+cage smoke test shows the name owned, `Notify` accepted,
+`GetCapabilities` returns the capability list, zero `resize`/layer-shell
+critical-warnings, and a clean SIGTERM shutdown. Layer-shell anchoring
+itself still needs a real wayfire session to confirm visually.
+
+## Session-manager + settings-daemon fix pass (2026-12-28, this pass)
+
+Audit of `nexaris-session-manager` and `nexaris-settings-daemon`
+Wayland paths found and fixed:
+
+- **`gs-idle-monitor.c`**: `dispose` destroyed `wl_display`,
+  `wl_notifier` and `wl_seat` *before* the `watches` hash — but
+  `idle_monitor_watch_free` still needs those protocol objects to
+  destroy its `zwp_idle_inhibit`/`ext_idle_notification` resources,
+  leaving use-after-free on the wayland objects during teardown.
+  Watch hash is now cleared first; `wl_seat` is also NULLed on the
+  dispatch-failure path so a later notify doesn't dereference it.
+- **`gsm-manager.c`**: the Wayland bounded-confirmation timer
+  (`gsm-dialog-timeout`, armed in `show_logout_dialog` /
+  `show_shutdown_dialog` for `GSM_MANAGER_CONFIRM_DIALOG_TIMEOUT`s)
+  was only disarmed in `logout_dialog_response` /
+  `confirm_dialog_timeout`. `gsm_get_dialog()` can destroy a
+  still-open `current_dialog` *without* emitting `response`, leaving
+  the timer armed with a dangling `GtkWidget *` → UAF on the next
+  fire. New `logout_dialog_destroyed` handler on `"destroy"` removes
+  the pending source; verified `GtkWidget::destroy` still exists and
+  fires under GTK4/cage.
+- **`plugins/common/msd-wayfire-ipc.c`** (settings-daemon): the IPC
+  client used blocking `connect`/`send`/`recv` with no timeout — a
+  wedged compositor socket could freeze the daemon's main loop
+  indefinitely. Now: `SO_SNDTIMEO`/`SO_RCVTIMEO` (2 s) on every
+  socket, a `send_all` loop for partial writes, `$WAYFIRE_SOCKET`
+  honoured first (matching `msd-background-manager-wayland.c`), and
+  all `wayfire-*.socket` candidates tried in order so a stale socket
+  file from a dead session can't shadow the live one.
+  `msd_wayfire_ipc_available` now probes with a real `connect`
+  instead of trusting file existence.
+- Reviewed and left alone: `msd-clipboard-manager-wayland.c`
+  (wlr-data-control cache/reoffer logic is sound; the synchronous
+  `source_write_all` can stall dispatch up to 10 s per mime when a
+  target app doesn't drain the pipe — bounded and rare, noted only),
+  `gsm-inhibit-dialog.c` (no timers; Wayland window snapshot returns
+  NULL pending a screencast portal — known TODO),
+  `gsm-logout-dialog.c` (`current_dialog` static is correctly
+  cleared via its `destroy` handler).
+
+Verified: `ninja -C nexaris-session-manager/builddir_installer`
+clean; `make -C nexaris-settings-daemon/plugins/common` clean (no
+new warnings). Runtime behaviour of the dialog-timer path needs a
+live Wayland session to exercise.
+
+## Session-manager tail + libNexaris-desktop fix pass (2026-12-28, this pass)
+
+Continuation of the core/session audit:
+
+- **`gsm-util.c`**: removed a `g_signal_connect(dialog, "close", ...)`
+  in `gsm_util_dialog_run` — `GtkDialog::close` does not exist in
+  GTK4 (replaced by `GtkWindow::close-request`), so every call logged
+  an invalid-signal critical. Termination is already covered by the
+  `"response"`/`"destroy"` handlers.
+- **`gsm-presence.c` finalize**: unref `screensaver_proxy`,
+  `bus_proxy`, `bus_connection` and unregister the presence D-Bus
+  object (`dbus_g_connection_unregister_g_object`) — previously all
+  leaked, leaving the bus dispatching to a finalized object.
+- **`gsm-session-save.c`**: `g_hash_table_lookup(discard_hash, ...)`
+  ran with `discard_hash == NULL` on the error-cleanup path
+  (`gsm_session_clear_saved_session(tmp_dir, NULL)`) → GLib
+  critical; now guarded.
+- **`gsm-autostart-app.c`**: `g_file_monitor_file` can return NULL —
+  `g_signal_connect` on it logged criticals; guarded. The
+  `condition_monitor` was cancelled but never unreffed both when
+  replaced in `setup_condition_monitor` and in `dispose` → leaked
+  `GFileMonitor` + stale signal connection; now unreffed and NULLed.
+- **`nexaris-rr-labeler.c`** (libNexaris-desktop): `"draw"` was
+  connected on the label `GtkWindow`, which has no such signal in
+  GTK4 (only `GtkDrawingArea::draw` does) — every label window logged
+  an invalid-signal critical and the colored screen-identification
+  frame/fill never painted. Restructured to a `GtkOverlay` with a
+  `GtkDrawingArea` underlay carrying the draw callback; the label is
+  centered on top. Also guarded `setup_from_config` against
+  `num_outputs == 0`, which hit `g_assert` in `make_palette` and
+  would abort the process for an empty RandR config.
+- **`nexaris-desktop-item.c`**: `make_environment_for_screen` silently
+  dropped the display variable when the inherited environment had no
+  `DISPLAY`/`WAYLAND_DISPLAY` entry (`display_index` stayed -1) —
+  children launched without a display. Now appends the variable in
+  that case.
+
+Verified: `meson compile -C nexaris-desktop/builddir_installer` and
+`ninja -C nexaris-session-manager/builddir_installer` clean. The
+rr-labeler fix needs a live RandR/Wayland session to confirm the
+label windows paint correctly.
+
+## nexaris-panel wncklet fix pass (2026-12-28, this pass)
+
+Audit of the Wayland-specific panel applet code (`wncklet/` —
+`xfw-lite/`, `wayland-backend.c`, `wayland-workspace.c`,
+`window-list.c`, `workspace-switcher.c`, `window-menu.c`,
+`showdesktop.c`):
+
+- **`xfw-lite/xfw-lite.c`**: `xfw_window_finalize` dropped
+  `window->app` without removing the window from `app->windows`, so
+  the application kept a list of dangling `XfwWindow *` pointers —
+  `xfw_application_get_windows` (used for window menus) would hand
+  out freed objects. Added `xfw_application_remove_window` (defined
+  next to `xfw_application_add_window`) and call it before dropping
+  the app ref.
+- **`wayland-backend.c`**
+  `tasklist_manager_disconnected_from_widget`: the deferred-finalize
+  path (tasklist widget destroyed while `ToplevelTask` buttons may
+  still finalize later via their own `GDestroyNotify`) could double-
+  unref `task->window` and dereference the already-freed `tasklist`
+  from `toplevel_task_disconnected_from_widget`. Remaining tasks now
+  get `g_signal_handlers_disconnect_by_data(window, task)` +
+  `g_object_unref(window)` + `task->window = NULL` /
+  `task->tasklist = NULL` up front, so the deferred notify only frees
+  the `ToplevelTask` itself; the `tasks` GList nodes are freed with
+  `g_list_free` (tasks are already unlinked via `tasklist = NULL`).
+
+Audited clean: `wayland-workspace.c` (pager) disconnects every
+signal it installs and `xfw_screen_get_workspace_manager` returns a
+borrowed pointer owned by the screen — correctly not unreffed;
+`window_skip_tasklist_changed` uses `g_signal_handler_find` dedup;
+`on_idle_timeout` returning TRUE is correct idle-monitor semantics;
+no remaining GTK3-era signal connects (`draw`, `expose-event`,
+`size-allocate`, `*_event` widgets) outside already-fixed code —
+remaining connects are `"destroy"` (still valid in GTK4) and
+GTK4-native controller/tick-callback APIs.
+
+Verified: `ninja -C nexaris-panel/builddir_installer` clean
+(`libwnck-applet.so` + panel + applets). Window open/close and
+workspace switching still need a live Wayfire session to exercise
+the toplevel/IPC paths end-to-end.
+
+## nexaris-panel remaining-appets fix pass (2026-12-28, this pass)
+
+Continuation of the applet audit — `notification_area/` (status-
+notifier host/item/menu), `clock/`, `fish/`, `osk/`,
+`quick-settings/`:
+
+- **`status-notifier/sn-item-v0.c`** — systemic async UAF: every
+  `GDBusProxy`/`GDBusConnection` async callback used the `SnItemV0 *`
+  as `user_data` with no ref, and `dispose` clears `proxy`/
+  `cancellable`, so a callback dispatched after teardown dereferenced
+  freed memory or a NULL proxy. Now every call site holds a ref
+  (`constructed`→`proxy_ready_cb`→`get_all_cb`, `update_property`→
+  the 8 `update_*` callbacks, and the 4 action calls
+  Activate/ContextMenu/SecondaryActivate/Scroll), each callback
+  unrefs on every exit, and disposed-but-alive objects are detected
+  via `v0->cancellable == NULL`. The four action entry points also
+  bail when `v0->proxy == NULL` (previously a click before `GetAll`
+  completed crashed on a NULL proxy).
+- **`status-notifier/sn-host-v0.c`** — same pattern for the watcher
+  host: `proxy_ready_cb`/`register_host_cb` now hold refs and detect
+  dispose via `bus_name_id == 0` (only cleared in `dispose`, unlike
+  `cancellable` which `name_vanished_cb` also clears).
+- **`status-notifier/sn-dbus-menu.c`** — same pattern for
+  `proxy_ready_cb`/`get_layout_cb` (disposed detected via
+  `cancellable == NULL || proxy == NULL`); `activate_cb`/`map_cb`/
+  `unmap_cb`/`update_layout` now guard `menu->proxy == NULL` instead
+  of calling sync methods on NULL; `need_update` in `map_cb` is now
+  initialized (was read uninitialized on D-Bus error).
+- **`main.c` (notification area)** — `na_tray_applet_realize` was not
+  idempotent: an unrealize/remap cycle leaked the `GtkBuilder`,
+  `GSettings`, and action group. Realize now returns early once
+  `priv->actions` exists. `priv->dialog` is freed in `dispose`.
+- **`fish/fish.c`** — added a `disposed` flag (set in `dispose`,
+  `drawing_area` NULLed there too). `update_pixmap_in_idle` now holds
+  a ref and bails when disposed (previously a resize→idle could fire
+  on a dead applet); `fish_file_dialog_finish`/`show_help_finish`
+  hold refs and skip UI work when disposed; the `GtkFileDialog` itself
+  was never unreffed (leak per open).
+- **`clock/clock.c` + `set-timezone.c`** — real UAF: `set_time()`
+  passed raw `ClockData *cd` as async `user_data` to
+  `set_system_time_async`; if the applet was destroyed while the
+  SetTime D-Bus call was in flight, `set_time_callback` dereferenced
+  freed `cd`. Added a `SetTimeCall` guard (linked from
+  `cd->set_time_calls`): `destroy_clock` marks all pending calls dead
+  and detaches them; the wrapped callback no-ops when dead; the
+  `notify` frees the guard and unlinks it only while `cd` lives.
+  Also fixed `set_time_async` silently returning when the datetime
+  daemon proxy is unavailable — the callback now runs with a
+  `G_IO_ERROR_FAILED` so the set-time window doesn't stay stuck.
+- **`clock/calendar-window.c`** — four unguarded idle/timeout
+  callbacks (`calendar_update`, `focus_task_entry_idle`,
+  `hide_task_entry_idle`, `refresh_once`) now hold refs on their
+  target and unref on dispatch; `priv->task_entry` is NULLed in
+  `dispose` so the EDS callbacks can't touch a finalized child.
+
+Audited clean: `na-grid.c`/`na-host.c`/`na-item.c` (host lifetime is
+bounded by grid realize/unrealize; signal connections use
+`g_signal_connect_object`), `sn-dbus-menu-item.c`,
+`gf-sn-watcher-v0.c` (already refs across its recheck call),
+`calendar-sources.c`/`system-timezone.c`/`clock-map.c`/
+`clock-face.c` (timeout sources all have destroy notifies or are
+removed in finalize), `osk-applet.c`, `quick-settings-applet.c`
+(structurally fine — its Wi-Fi/Bluetooth/night-light/DND controls
+are unimplemented stubs that only `g_info` log; noted, not changed).
+
+Verified: `ninja -C nexaris-panel/builddir_installer` clean — all
+applet `.so`s relink. The notification-area async fixes want a live
+session with real StatusNotifierItems (e.g. nm-applet, blueman) to
+exercise register/unregister churn; the clock set-time path needs
+polkit authorization to fully verify.
+
+## nexaris-menus fix pass (2026-12-28, this pass)
+
+Full audit of `libmenu/` (`nexarismenu-tree.c`, `menu-layout.c`,
+`entry-directories.c`, `desktop-entries.c`, `menu-monitor.c`,
+`menu-util.c`):
+
+- **`menu-layout.c`** — real UAF in `menu_layout_invoke_monitors`:
+  the idle callback iterated `nr->monitors` while calling each
+  monitor's callback with no protection. A callback that drops the
+  last reference on the layout tree frees `nr->monitors` mid-loop
+  (dangling `GSList` links), and `menu_layout_node_root_remove_
+  entries_monitor` called re-entrantly frees the `monitor` struct
+  and its list link out from under the iterator. Now the root node
+  is ref'd for the duration of the dispatch, iteration runs over a
+  `g_slist_copy`, and every `MenuLayoutNodeEntriesMonitor` carries a
+  refcount (mirroring `menu-monitor.c`'s pending-event design): the
+  dispatcher holds a ref on each monitor across its callback, and
+  `remove_entries_monitor`/root teardown unref instead of `g_free`.
+  Removed-but-pending monitors may still fire once — same semantics
+  as `menu-monitor.c`'s queued notifies.
+
+Audited clean: `menu-monitor.c` (pending events already refcounted;
+`g_source_destroy` in finalize covers the idle handler),
+`entry-directories.c` (`cached_dir` refcounting, monitor notify
+user_data lifetime, `cached_dir_lookup` never returns NULL for
+absolute paths), `nexarismenu-tree.c` finalize/`force_recanonicalize`
+ordering (menu-file monitors removed before tree teardown; the
+WITH_COLLECTION `emit_changed_signal` idle is `g_source_remove`d in
+finalize; iter contents are ref'd), `desktop-entries.c`
+(`OnlyShowIn`/`NotShowIn`, `GDesktopAppInfo`/`GKeyFile` ownership),
+`menu-util.c` (debug dump only), `util/test-menu-spec.c`.
+
+Verified: `ninja -C nexaris-menus/builddir_installer` clean;
+`meson test -C nexaris-menus/builddir` — 1/1 `nexaris-menu-testing`
+passes (note: `meson test` must run against `builddir`, not
+`builddir_installer` — the latter was configured with Meson 1.12.1
+and the installed meson is 1.13.1).
+
+## nexaris-master (caja) lifetime fix pass (2026-12-28, this pass)
+
+- **`libcaja-private/caja-icon-container.c`** — the big one: the GTK3
+  `GtkWidgetClass.destroy` vfunc held ALL pending-source cleanup
+  (`rubberband_info.timer_id`, `idle_id` redo-layout,
+  `stretch_idle_id`, `align_idle_id`, `selection_changed_id`,
+  `size_allocation_count_id`, `typeselect_flush_timeout`). GTK4
+  removed the vfunc, so `destroy()` was dead code and `finalize()`
+  only removed the a11y idle handler — every other armed
+  idle/timeout carried a raw `container` pointer and would fire on
+  freed memory (rubberband mid-drag on window close, layout idle,
+  type-ahead flush, etc.). All `g_source_remove` calls moved into
+  `finalize()`; `keyboard_icon_reveal_timer_id` is now also removed
+  (it was missing even from the GTK3 destroy path). The dead
+  `destroy()` was deleted.
+- Same file — `selection_changed_id` was re-armed unconditionally in
+  `icon_destroy`: a second selected-icon removal before the idle
+  fired orphaned the first source id (untracked callback + the
+  orphaned fire clobbers the newer id to 0). Now guarded by
+  `== 0`, matching the stretch/align scheduler pattern.
+- Same file — `popup_menu()` was dead code (GTK3 "popup-menu"
+  keybinding gone): Shift+F10 and the Menu key now route to it from
+  `key_press_event`, restoring keyboard context menus on the icon
+  canvas.
+- **`libcaja-private/caja-ui-manager-gtk4.c`** — two real UAFs in the
+  GtkAction compat layer: toolbar `button ->clicked-> action` and
+  `GSimpleAction ->activate-> action` connections held raw `GtkAction`
+  pointers with no disconnect; an action finalized while its proxy
+  widget lived would be activated/dereferenced after free. Both now
+  use `g_signal_connect_object` (auto-disconnect on action death).
+- **Preference-signal hardening (~30 sites)** — every
+  `g_signal_connect_swapped (immortal_GSettings, "changed::…", cb,
+  mortal_object)` across `src/` and `libcaja-private/` (navigation
+  window, pathbar, sidebars, window-menus, all three directory views,
+  desktop icon view, desktop links/monitor/directory, icon container
+  constructor) converted to `g_signal_connect_object (…, G_CONNECT_SWAPPED)`.
+  Audit showed these were *already* covered by matching
+  `g_signal_handlers_disconnect_by_func` calls in each object's
+  dispose/finalize, so this is defense-in-depth that removes the
+  whole bug class (and the manual disconnects remain as harmless
+  no-ops).
+
+Audited clean: `caja-menu-compat.c` (popover parenting/refcounting
+correct; noted `CAJA_MENU_ATTACH_KEY` stores a raw attach-widget
+pointer — narrow dangling window if the anchor dies between
+attach_to_widget and popup), `caja-directory-background.c` and
+`caja-information-panel.c` (already disconnect on teardown via weak
+notify/finalize), `caja-progress-info.c` (already disconnects in
+`progress_widget_data_free`), all `g_idle_add`/`g_timeout_add` sites
+in icon-container (guarded or removed in unrealize), clipboard/trash
+monitor connections (handler ids disconnected in dispose),
+`ui_manager_flush_action_sync` (`sync_idle` removed in finalize),
+shortcut tuples (weak pointers + model rebuild).
+
+Not fixed (noted): `grab_notify_cb` is dead — GTK4 has no
+grab-notify equivalent, so rubberband selection isn't explicitly
+stopped when a modal dialog grabs (the rubberband timeout keeps
+running; verify behavior live). `gtk_callback_action_new
+(shortcut_func, action, NULL)` in `shortcut_for_action` still holds
+a raw action pointer, but `ui_manager_refresh_shortcuts` rebuilds
+the model synchronously on every action/group change, so the
+exposure window is theoretical.
+
+Verified: `make -j$(nproc)` clean in `nexaris-master` (autotools);
+all touched objects recompiled and `src/.libs/caja` relinked. The
+icon-container finalize path and Shift+F10/Menu-key menu want a
+live session to exercise (close a window mid-rubberband; keyboard
+context menu on desktop icons).
+
 ## Wayland media keys (2026-12-27)
 
 The msd `media-keys` plugin is `X11Only=true` and stays that way: Wayland
@@ -3775,3 +4131,139 @@ load, register their services, and drive the compositor, but not their
 on-screen rendering. A visible nested/DRM session is still needed to
 confirm pixels.
 
+
+## nexaris-terminal lifetime fix pass (2026-12-28, this pass)
+
+Deep audit of the GTK4 port (terminal-window/screen/app/profile/
+accels/util + skey-popup, tab-label, info-bar, search-dialog,
+screen-container). The port is generally careful — async clipboard
+reads hold refs (`PasteData`, `TerminalScreenDropRead`), dialog slots
+are cleared on destroy/unrealize, and the accel-editor rewrite uses
+`unrealize` correctly. Three real lifetime bugs fixed:
+
+- **`src/skey-popup.c`** — `SkeyData->screen` was a borrowed pointer.
+  The S/Key/OTP challenge dialog is modal to the window but not the
+  screen: closing the tab (or the whole window's screen container)
+  while the dialog is open leaves `data->screen` dangling, and
+  clicking OK then calls `vte_terminal_feed_child()` on a finalized
+  `VteTerminal`. `SkeyData` now owns a ref on the screen.
+- **`src/terminal-screen.c`** — `profile_forgotten_callback` runs
+  inside the old profile's `"forgotten"` emission;
+  `terminal_screen_set_profile()` drops the screen's ref, which can
+  be the last one (profile already removed from the app hash), so the
+  profile could finalize mid-emission. The callback now holds a ref
+  across `terminal_screen_set_profile()`.
+- **`builddir_installer` reconfigured** — the directory was generated
+  with Meson 1.12.1 vs installed 1.13.1 (same mismatch noted for
+  nexaris-menus); `meson setup --reconfigure` fixed it, matching the
+  `-Dskey=false -Dsm=true` options `install.sh` passes.
+
+Audited clean: `terminal-window.c` (popup-info refcounting, paste
+async, tab move/remove, confirm-close dialog, notebook gesture),
+`terminal-app.c` (profile/manage/new-profile dialog slot cleanup on
+"destroy" — GtkWidget::destroy does fire for these dialogs),
+`terminal-accels.c` (keybinding store, capture entry is static),
+`terminal-profile.c` (save idle removed in finalize), DnD drop paths
+(custom MIME async reads ref screen+drop), `terminal-util.c`
+PropertyChange bindings (object outlives widget in all uses —
+profile editor is destroyed on the profile's "forgotten" signal
+before it can finalize).
+
+Verified: `meson compile -C builddir_installer` clean (after
+reconfigure), `meson test` 1/1 pass; `builddir_clean` (skey enabled)
+also compiles the touched files warning-free.
+
+## nexaris-control-center lifetime fix pass (2026-12-28, this pass)
+
+The control-center shell can embed the appearance and display capplets
+in-process (`shell/embedded-page.c`), so their `AppearanceData`/`App`
+state is freed when the page widget is destroyed — while global async
+machinery (thumbnail factory, theme-change registry, Wayland backend
+callbacks) may still hold raw pointers into it. That made this the
+highest-UAF-density component audited so far. Standalone capplets quit
+their main loop on close, so pending sources die with the process.
+
+Fixed:
+
+- **`shell/control-center.c`** — `activate()` built a full
+  `AppShellData` (menu tree + all categories/tiles) on *every*
+  activation even when an existing window was merely re-presented;
+  the duplicate was never stored or freed. Construction moved into
+  the no-window branch.
+- **`shell/app-shell.c`** — `nexarismenu_tree_changed_callback`
+  unreffed `app_data->tree` inside the tree's own `"changed"`
+  emission; with the app hash ref already dropped that can be the
+  last ref → finalize mid-emission. Callback now holds a ref.
+- **`capplets/about-me/e-image-chooser.c`** — async
+  `gdk_drop_read_value_async` used the chooser as unref'd
+  `user_data`; now refs/unrefs.
+- **`capplets/common/theme-thumbnail.c` + `.h`** — new
+  `theme_thumbnail_cancel_data()`: drops queued `ThemeQueueItem`s and
+  clears func/user_data/destroy on the in-flight request so
+  `message_from_child()` discards the reply. `func` call in
+  `message_from_child` is now NULL-guarded.
+- **`capplets/appearance/appearance-page.c`** —
+  `appearance_page_data_free()` calls `theme_thumbnail_cancel_data()`
+  before shutdown.
+- **`capplets/common/mate-theme-info.c` + `.h`** — new
+  `nexaris_theme_info_unregister_theme_change()`; the global
+  `callbacks` list previously grew forever holding raw
+  `AppearanceData *` (leak + UAF on theme change after page destroy).
+- **`capplets/appearance/appearance-themes.c` / `appearance-style.c`** —
+  `themes_shutdown()`/`style_shutdown()` unregister their
+  `theme_changed_on_disk_cb`/`changed_on_disk_cb`.
+- **`capplets/display/wlrandr-capplet.c`** — untracked
+  `g_idle_add(confirm_configuration, app)` now stored in
+  `app->confirm_idle` and removed in `display_page_free_notify()`.
+- **`capplets/display/display-backend-protocol.c`** — pending
+  `ProtocolApply` (compositor round-trip) had no owner tracking:
+  `protocol_free` during an in-flight apply left the wl-proxy
+  listener able to call `done(error, app)` on freed `App`. The apply
+  now records `owner`; `protocol_free` destroys the configuration
+  proxies without invoking `done`.
+- **`capplets/display/scrollarea.c`** — auto-scroll idle
+  (`scroll_idle`) was never stopped on dispose; `stop_scrolling()`
+  now runs in `foo_scroll_area_dispose`.
+
+Audited clean: `bookmark-agent.c` (monitor lifecycle), `search-bar.c`
+(timeout removed in finalize), `display-backend-wlout.c` /
+`display-labeler.c` (sources removed in free/hide), `time-admin`
+(timers removed in QuitApp), `mouse` double-click test (static ids,
+process-lifetime), `file-transfer-dialog.c` (ref'd dialog), compat
+header coverage for scroll/chooser/event APIs.
+
+Note: `font-viewer/` is GTK3-era and **not built** (absent from
+`meson.build` subdirs) — its `button-release-event` connect and
+GtkIconView usage are dead code, not port bugs.
+
+Verified: `meson compile -C builddir_installer` clean (52 targets,
+only pre-existing deprecation warnings).
+
+## nexaris-weather-gtk4 lifetime fix pass (2026-12-28, this pass)
+
+`WeatherInfo` is a plain `g_malloc`'d struct (not a GObject) passed as
+raw `user_data` to every async soup/libsoup-pixbuf callback. Callers
+(`weather_info_free` in the clock applet's location setup and the
+nexarisweather applet) could free it while METAR/IWIN/MetOffice/BOM/WX
+requests or the two-stage radar pixbuf decode were still in flight —
+the classic async-UAF. `wx_finish` was the worst case: it dereferences
+`info->radar` on the success path with no cancel guard.
+
+Fix: `WeatherInfo` gained a `ref_count`. `weather_info_free()` is now
+refcount-decrement semantics (public API and all call sites
+unchanged); each `*_start_open()` takes a ref before issuing its soup
+request and the matching `*_finish` drops it after `request_done()`.
+`weather_info_clone()` resets `ref_count` and NULLs the memmove-copied
+`soup_session` pointer (clones never fetch — previously a latent
+double-unref). Also removed a stray `g_print` of the whole BOM forecast
+in `weather-bom.c`.
+
+Also reconfigured `builddir_installer` (Meson 1.12.1 → 1.13.1, same
+mismatch as nexaris-menus/nexaris-terminal).
+
+Audited clean: `location-entry.c`/`timezone-menu.c` (GObject dispose
+paths correct), `nexarisweather-location.c`/`timezone.c`/`prefs.c`/
+`xml.c`/`parser.c` (no async or network), sun/moon/metar math.
+
+Verified: `meson compile -C builddir_installer` clean, warning-free in
+touched files; `meson test` 1/1 pass.

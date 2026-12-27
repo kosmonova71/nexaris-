@@ -1810,13 +1810,13 @@ fm_tree_view_init (FMTreeView *view)
 
     view->details->selecting = FALSE;
 
-    g_signal_connect_swapped (caja_preferences,
+    g_signal_connect_object (caja_preferences,
                               "changed::" CAJA_PREFERENCES_SHOW_HIDDEN_FILES,
                               G_CALLBACK(filtering_changed_callback),
-                              view);
-    g_signal_connect_swapped (caja_tree_sidebar_preferences,
+                              view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_tree_sidebar_preferences,
                               "changed::" CAJA_PREFERENCES_TREE_SHOW_ONLY_DIRECTORIES,
-                              G_CALLBACK (filtering_changed_callback), view);
+                              G_CALLBACK (filtering_changed_callback), view, G_CONNECT_SWAPPED);
     view->details->popup_file = NULL;
 
     view->details->clipboard_handler_id =

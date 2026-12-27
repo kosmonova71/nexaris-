@@ -47,6 +47,13 @@
 
 static GtkBuilder* builder;
 static GSettings* settings;
+static GtkWidget *prefs_window = NULL;
+
+static void
+prefs_window_weak_notify (gpointer data, GObject *where_the_object_was)
+{
+	prefs_window = NULL;
+}
 
 
 static void
@@ -97,6 +104,11 @@ update_ui (void)
 {
     GSettings *settings;
     gboolean enabled;
+
+    /* The GSettings "changed" callbacks can fire after the preferences
+     * window has been destroyed; the widgets are gone by then. */
+    if (prefs_window == NULL)
+	return;
 #ifdef HAVE_BLUETOOTH
     gboolean bluetooth_enabled, bluetooth_write_enabled, require_pairing_enabled;
     gboolean bluetooth_obexpush_enabled, bluetooth_obexpush_notify;
@@ -441,13 +453,14 @@ help_button_clicked (GtkButton *button, GtkWidget *window)
 
 	if (gtk_show_uri_on_window (GTK_WINDOW (window), "help:nexaris-user-share", gtk_get_current_event_time (), &error) == FALSE) {
 		GtkWidget *dialog;
+		const char *reason = error != NULL ? error->message : NULL;
 
-		dialog = error_dialog (_("Could not display the help contents."), error->message, GTK_WINDOW (window));
+		dialog = error_dialog (_("Could not display the help contents."), reason, GTK_WINDOW (window));
 		g_signal_connect (G_OBJECT (dialog), "response", G_CALLBACK
-				  (gtk_widget_destroy), error_dialog);
+				  (gtk_widget_destroy), dialog);
 		gtk_window_present (GTK_WINDOW (dialog));
 
-		g_error_free (error);
+		g_clear_error (&error);
 	}
 }
 
@@ -487,6 +500,9 @@ create_window (void)
     }
 
     window = GTK_WIDGET (gtk_builder_get_object (builder, "user_share_dialog"));
+
+    prefs_window = window;
+    g_object_weak_ref (G_OBJECT (window), prefs_window_weak_notify, NULL);
 
     settings = g_settings_new (GSETTINGS_SCHEMA);
 

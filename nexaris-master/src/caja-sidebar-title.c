@@ -138,10 +138,10 @@ caja_sidebar_title_init (CajaSidebarTitle *sidebar_title)
      * directly here. */
     update_title_font (sidebar_title);
 
-    g_signal_connect_swapped (caja_preferences,
+    g_signal_connect_object (caja_preferences,
                               "changed::" CAJA_PREFERENCES_SHOW_DIRECTORY_ITEM_COUNTS,
                               G_CALLBACK(update_more_info),
-                              sidebar_title);
+                              sidebar_title, G_CONNECT_SWAPPED);
 }
 
 /* destroy by throwing away private storage */

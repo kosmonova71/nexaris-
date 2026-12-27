@@ -111,6 +111,7 @@ typedef struct {
 	GIOChannel        *io_channel;
 
 	gboolean           april_fools;
+	gboolean           disposed;
 } FishApplet;
 
 typedef struct {
@@ -190,12 +191,14 @@ static void show_help_finish(GObject* source, GAsyncResult* result, gpointer dat
 
 	if (!gtk_uri_launcher_launch_finish (GTK_URI_LAUNCHER (source),
 					     result, &error)) {
-		if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+		if (!fish->disposed &&
+		    !g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
 			show_help_error_dialog (fish, error);
 		g_error_free (error);
 	}
 
 	g_object_unref (source);
+	g_object_unref (fish);
 }
 
 static void show_help(FishApplet* fish, const char* link_id)
@@ -210,6 +213,7 @@ static void show_help(FishApplet* fish, const char* link_id)
 		uri = g_strdup_printf ("help:%s", FISH_HELP_DOC);
 
 	launcher = gtk_uri_launcher_new (uri);
+	g_object_ref (fish);
 	gtk_uri_launcher_launch (launcher, NULL, NULL,
 				 show_help_finish, fish);
 	g_free (uri);
@@ -265,6 +269,13 @@ static void fish_file_dialog_finish(GObject* source, GAsyncResult* result, gpoin
 		    !g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
 			g_warning ("Failed to choose fish image: %s", error->message);
 		g_clear_error (&error);
+		g_object_unref (fish);
+		return;
+	}
+
+	if (fish->disposed) {
+		g_object_unref (file);
+		g_object_unref (fish);
 		return;
 	}
 
@@ -281,6 +292,7 @@ static void fish_file_dialog_finish(GObject* source, GAsyncResult* result, gpoin
 	}
 
 	g_object_unref (file);
+	g_object_unref (fish);
 }
 
 static void fish_file_dialog_open(FishApplet* fish)
@@ -314,11 +326,13 @@ static void fish_file_dialog_open(FishApplet* fish)
 	g_object_unref (file);
 	g_free (path);
 
+	g_object_ref (fish);
 	gtk_file_dialog_open (dialog,
 			      parent ? GTK_WINDOW (parent) : NULL,
 			      NULL,
 			      fish_file_dialog_finish,
 			      fish);
+	g_object_unref (dialog);
 }
 
 static void command_value_changed(GtkEntry* entry, FishApplet *fish)
@@ -1357,13 +1371,22 @@ static gboolean load_fish_image(FishApplet* fish)
 static gboolean
 update_pixmap_in_idle (gpointer data)
 {
-	update_pixmap (FISH_APPLET (data));
+	FishApplet *fish = FISH_APPLET (data);
+
+	if (fish->disposed)
+	{
+		g_object_unref (fish);
+		return FALSE;
+	}
+
+	update_pixmap (fish);
+	g_object_unref (fish);
 	return FALSE;
 }
 
 static void update_pixmap(FishApplet* fish)
 {
-	GtkWidget     *widget = fish->drawing_area;
+	GtkWidget     *widget;
 	GtkRequisition prev_requisition;
 	int            widget_width;
 	int            widget_height;
@@ -1376,6 +1399,10 @@ static void update_pixmap(FishApplet* fish)
 	cairo_matrix_t matrix;
 	cairo_pattern_t *pattern;
 
+	if (fish->disposed || fish->drawing_area == NULL)
+		return;
+
+	widget = fish->drawing_area;
 	widget_width = gtk_widget_get_width (widget);
 	widget_height = gtk_widget_get_height (widget);
 
@@ -1534,6 +1561,7 @@ static void fish_applet_resize(GtkDrawingArea* area, int width, int height, Fish
 
 	fish->prev_width = width;
 	fish->prev_height = height;
+	g_object_ref (fish);
 	g_idle_add (update_pixmap_in_idle, fish);
 }
 
@@ -1811,6 +1839,9 @@ static void fish_applet_dispose (GObject *object)
 {
 	FishApplet* fish = (FishApplet*) object;
 
+	fish->disposed = TRUE;
+	fish->drawing_area = NULL;
+
 	if (fish->settings != NULL)
 		g_signal_handlers_disconnect_by_data (fish->settings,
 					  fish);
@@ -1896,6 +1927,7 @@ static void fish_applet_instance_init(FishApplet* fish, FishAppletClass* klass)
 	fish->io_channel = NULL;
 
 	fish->april_fools = FALSE;
+	fish->disposed   = FALSE;
 
 	nexaris_panel_applet_set_flags (Nexaris_PANEL_APPLET (fish), Nexaris_PANEL_APPLET_EXPAND_MINOR);
 }

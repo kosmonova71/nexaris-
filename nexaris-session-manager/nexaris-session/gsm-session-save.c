@@ -190,7 +190,8 @@ gsm_session_clear_one_client (const char *filename,
                 if (!discard_exec)
                         goto out;
 
-                if (g_hash_table_lookup (discard_hash, discard_exec))
+                if (discard_hash != NULL
+                    && g_hash_table_lookup (discard_hash, discard_exec))
                         goto out;
 
                 if (!g_shell_parse_argv (discard_exec, &argc, &argv, NULL))

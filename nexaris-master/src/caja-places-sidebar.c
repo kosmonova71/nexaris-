@@ -3766,9 +3766,9 @@ caja_places_sidebar_init (CajaPlacesSidebar *sidebar)
     eel_gtk_tree_view_set_activate_on_single_click (sidebar->tree_view,
             TRUE);
 
-    g_signal_connect_swapped (caja_preferences, "changed::" CAJA_PREFERENCES_DESKTOP_IS_HOME_DIR,
+    g_signal_connect_object (caja_preferences, "changed::" CAJA_PREFERENCES_DESKTOP_IS_HOME_DIR,
                               G_CALLBACK(desktop_location_changed_callback),
-                              sidebar);
+                              sidebar, G_CONNECT_SWAPPED);
 
     g_signal_connect_object (caja_trash_monitor_get (),
                              "trash_state_changed",

@@ -223,10 +223,10 @@ caja_desktop_link_new (CajaDesktopLinkType type)
         link->details->activation_location = g_file_new_for_path (g_get_home_dir ());
         link->details->icon = g_themed_icon_new (CAJA_ICON_HOME);
 
-        g_signal_connect_swapped (caja_desktop_preferences,
+        g_signal_connect_object (caja_desktop_preferences,
                                   "changed::" CAJA_PREFERENCES_DESKTOP_HOME_NAME,
                                   G_CALLBACK (home_name_changed),
-                                  link);
+                                  link, G_CONNECT_SWAPPED);
 
         break;
 
@@ -237,10 +237,10 @@ caja_desktop_link_new (CajaDesktopLinkType type)
         /* TODO: This might need a different icon: */
         link->details->icon = g_themed_icon_new (CAJA_ICON_COMPUTER);
 
-        g_signal_connect_swapped (caja_desktop_preferences,
+        g_signal_connect_object (caja_desktop_preferences,
                                   "changed::" CAJA_PREFERENCES_DESKTOP_COMPUTER_NAME,
                                   G_CALLBACK (computer_name_changed),
-                                  link);
+                                  link, G_CONNECT_SWAPPED);
 
         break;
 
@@ -250,10 +250,10 @@ caja_desktop_link_new (CajaDesktopLinkType type)
         link->details->activation_location = g_file_new_for_uri (EEL_TRASH_URI);
         link->details->icon = caja_trash_monitor_get_icon ();
 
-        g_signal_connect_swapped (caja_desktop_preferences,
+        g_signal_connect_object (caja_desktop_preferences,
                                   "changed::" CAJA_PREFERENCES_DESKTOP_TRASH_NAME,
                                   G_CALLBACK (trash_name_changed),
-                                  link);
+                                  link, G_CONNECT_SWAPPED);
         link->details->signal_handler_obj = G_OBJECT (caja_trash_monitor_get ());
         link->details->signal_handler =
             g_signal_connect_object (caja_trash_monitor_get (), "trash_state_changed",
@@ -266,10 +266,10 @@ caja_desktop_link_new (CajaDesktopLinkType type)
         link->details->activation_location = g_file_new_for_uri ("network:///");
         link->details->icon = g_themed_icon_new (CAJA_ICON_NETWORK);
 
-        g_signal_connect_swapped (caja_desktop_preferences,
+        g_signal_connect_object (caja_desktop_preferences,
                                   "changed::" CAJA_PREFERENCES_DESKTOP_NETWORK_NAME,
                                   G_CALLBACK (network_name_changed),
-                                  link);
+                                  link, G_CONNECT_SWAPPED);
         break;
 
     default:

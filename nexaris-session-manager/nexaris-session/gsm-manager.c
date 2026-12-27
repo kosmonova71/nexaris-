@@ -3799,6 +3799,26 @@ logout_dialog_response (GsmLogoutDialog *logout_dialog,
         }
 }
 
+static void
+logout_dialog_destroyed (GtkWidget *dialog,
+                         gpointer   user_data)
+{
+        guint timeout_id;
+
+        /* The dialog can be torn down without a "response" emission
+         * (e.g. gsm_get_dialog() destroying a still-open current_dialog),
+         * which would leave the bounded-confirmation timer armed with a
+         * dangling widget pointer. */
+        timeout_id = GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (dialog),
+                                                          "gsm-dialog-timeout"));
+        if (timeout_id > 0) {
+                g_source_remove (timeout_id);
+                g_object_set_data (G_OBJECT (dialog),
+                                   "gsm-dialog-timeout",
+                                   GUINT_TO_POINTER (0));
+        }
+}
+
 static gboolean
 confirm_dialog_timeout (GtkWidget *dialog)
 {
@@ -3877,6 +3897,10 @@ show_shutdown_dialog (GsmManager *manager)
                           "response",
                           G_CALLBACK (logout_dialog_response),
                           manager);
+        g_signal_connect (dialog,
+                          "destroy",
+                          G_CALLBACK (logout_dialog_destroyed),
+                          NULL);
 
         g_debug ("GsmManager: showing shutdown confirmation dialog");
 
@@ -3922,6 +3946,10 @@ show_logout_dialog (GsmManager *manager)
                           "response",
                           G_CALLBACK (logout_dialog_response),
                           manager);
+        g_signal_connect (dialog,
+                          "destroy",
+                          G_CALLBACK (logout_dialog_destroyed),
+                          NULL);
 
         g_debug ("GsmManager: showing logout confirmation dialog");
 

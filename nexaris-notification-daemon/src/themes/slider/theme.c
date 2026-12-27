@@ -243,10 +243,6 @@ static void paint_window (GtkWidget  *widget,
 	cairo_surface_destroy(surface);
 }
 
-static gboolean on_window_map(GtkWidget* widget, GdkEvent* event, WindowData* windata)
-{
-}
-
 static gboolean
 on_draw (GtkWidget  *widget,
 	 cairo_t    *cr,
@@ -254,6 +250,7 @@ on_draw (GtkWidget  *widget,
 {
 	paint_window (widget, cr, windata);
 
+	return FALSE;
 }
 
 static void destroy_windata(WindowData* windata)
@@ -280,18 +277,6 @@ static void on_configure_event(GtkWidget *widget, int width, int height, WindowD
 
 }
 
-static void on_window_realize(GtkWidget* widget, WindowData* windata)
-{
-	/* Nothing */
-}
-
-static void on_composited_changed(GtkWidget* window, WindowData* windata)
-{
-	windata->composited = TRUE;
-
-	gtk_widget_queue_draw (windata->win);
-}
-
 static void
 close_button_clicked_cb(GtkButton* button, GtkWidget* win)
 {
@@ -315,10 +300,6 @@ GtkWindow* create_notification(UrlClickedCb url_clicked)
 	win = gtk_window_new();
 	gtk_window_set_resizable(GTK_WINDOW(win), FALSE);
 	gtk_widget_set_app_paintable(win, TRUE);
-	g_signal_connect(G_OBJECT(win), "map", G_CALLBACK(on_window_map), windata);
-
-	g_signal_connect(G_OBJECT(win), "realize", G_CALLBACK(on_window_realize), windata);
-
 	windata->win = win;
 
 	windata->composited = TRUE;
@@ -327,8 +308,6 @@ GtkWindow* create_notification(UrlClickedCb url_clicked)
 	gtk_window_set_type_hint(GTK_WINDOW(win), GDK_WINDOW_TYPE_HINT_NOTIFICATION);
 
 	g_object_set_data_full(G_OBJECT(win), "windata", windata, (GDestroyNotify) destroy_windata);
-
-	g_signal_connect(G_OBJECT(win), "resize", G_CALLBACK(on_configure_event), windata);
 
 	main_vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
 	gtk_widget_set_visible (main_vbox, TRUE);
@@ -341,6 +320,7 @@ GtkWindow* create_notification(UrlClickedCb url_clicked)
 		gtk_overlay_add_overlay (GTK_OVERLAY (overlay), draw_area);
 		gtk_window_set_child (GTK_WINDOW (win), overlay);
 		mnd_theme_connect_draw (draw_area, G_CALLBACK (on_draw), windata);
+		g_signal_connect (draw_area, "resize", G_CALLBACK (on_configure_event), windata);
 	}
 	gtk_widget_set_margin_start (main_vbox, 12); gtk_widget_set_margin_end (main_vbox, 12); gtk_widget_set_margin_top (main_vbox, 12); gtk_widget_set_margin_bottom (main_vbox, 12);
 
@@ -720,6 +700,7 @@ on_countdown_draw (GtkWidget *widget, cairo_t *cr, WindowData *windata)
 {
 	paint_countdown (widget, cr, windata);
 
+	return FALSE;
 }
 
 static void create_pie_countdown(WindowData* windata)

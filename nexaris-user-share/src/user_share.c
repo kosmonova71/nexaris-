@@ -53,7 +53,6 @@
 #include <unistd.h>
 
 static guint disabled_timeout_tag = 0;
-static GSettings* settings;
 
 #define GSETTINGS_SCHEMA "org.nexaris.FileSharing"
 #define GSETTINGS_KEY_FILE_SHARING_ENABLED "enabled"
@@ -99,7 +98,7 @@ obex_services_start (void)
 	    obexftp_up ();
 	}
 
-	g_object_unref (client);
+	g_object_unref (settings);
 }
 
 static void
@@ -188,6 +187,7 @@ default_adapter_changed (GObject    *gobject,
 	} else {
 		bluetoothd_enabled = FALSE;
 	}
+	g_free (adapter);
 
 	/* Were we called as init, or as a callback */
 	if (gobject != NULL) {
@@ -214,18 +214,18 @@ static gboolean
 file_sharing_enabled (void)
 {
 	gboolean enabled = TRUE;
-	settings = g_settings_new (GSETTINGS_SCHEMA);
+	GSettings *sharing_settings = g_settings_new (GSETTINGS_SCHEMA);
 
 #ifdef HAVE_BLUETOOTH
-	if (g_settings_get_boolean (settings, FILE_SHARING_ENABLED) == FALSE &&
-	    g_settings_get_boolean (settings, FILE_SHARING_BLUETOOTH_ENABLED) == FALSE &&
-	    g_settings_get_boolean (settings, FILE_SHARING_BLUETOOTH_OBEXPUSH_ENABLED) == FALSE)
+	if (g_settings_get_boolean (sharing_settings, FILE_SHARING_ENABLED) == FALSE &&
+	    g_settings_get_boolean (sharing_settings, FILE_SHARING_BLUETOOTH_ENABLED) == FALSE &&
+	    g_settings_get_boolean (sharing_settings, FILE_SHARING_BLUETOOTH_OBEXPUSH_ENABLED) == FALSE)
 #else /* HAVE_BLUETOOTH */
-	if (g_settings_get_boolean (settings, FILE_SHARING_ENABLED) == FALSE)
+	if (g_settings_get_boolean (sharing_settings, FILE_SHARING_ENABLED) == FALSE)
 #endif /* HAVE_BLUETOOTH */
 		enabled = FALSE;
 
-	g_object_unref (settings);
+	g_object_unref (sharing_settings);
 
 	return enabled;
 }
@@ -241,6 +241,8 @@ migrate_old_configuration (void)
 	if (g_file_test (old_config_dir, G_FILE_TEST_IS_DIR))
 		g_rename (old_config_dir, new_config_dir);
 
+	g_free (old_config_dir);
+	g_free (new_config_dir);
 }
 
 static void

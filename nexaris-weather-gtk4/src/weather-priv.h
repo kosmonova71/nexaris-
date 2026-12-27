@@ -101,10 +101,18 @@ struct _WeatherInfo {
     GdkPixbufAnimation *radar;
     SoupSession *session;
     gint requests_pending;
+    guint ref_count; /* owned by caller + one per in-flight async request */
 
     WeatherInfoFunc finish_cb;
     gpointer cb_data;
 };
+
+static inline WeatherInfo *
+weather_info_ref (WeatherInfo *info)
+{
+    info->ref_count++;
+    return info;
+}
 
 /*
  * Enum -> string conversions.

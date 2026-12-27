@@ -491,6 +491,7 @@ _weather_info_fill (WeatherInfo *info,
     if (!info) {
     	info = g_new0 (WeatherInfo, 1);
     	info->requests_pending = 0;
+    	info->ref_count = 1;
     	info->location = weather_location_clone (location);
     } else {
         location = info->location;
@@ -586,6 +587,8 @@ weather_info_clone (const WeatherInfo *info)
 
     /* move everything */
     memmove (clone, info, sizeof (WeatherInfo));
+    clone->ref_count = 1;
+    clone->session = NULL; /* borrowed by memmove; clones never fetch */
 
     /* special moves */
     clone->location = weather_location_clone (info->location);
@@ -616,6 +619,13 @@ weather_info_free (WeatherInfo *info)
 {
     if (!info)
         return;
+
+    /* Async request callbacks hold their own ref; only release the
+     * object once the last one is gone. */
+    if (info->ref_count > 1) {
+        info->ref_count--;
+        return;
+    }
 
     weather_info_abort (info);
     if (info->session)

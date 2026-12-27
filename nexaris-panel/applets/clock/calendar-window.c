@@ -205,13 +205,17 @@ static gboolean calendar_update(gpointer user_data)
 {
 	GtkCalendar *calendar = user_data;
 	calendar_mark_today(calendar);
+	g_object_unref (calendar);
 	return G_SOURCE_REMOVE;
 }
 
 static void calendar_month_changed_cb(GtkCalendar *calendar, gpointer user_data)
 {
 	gtk_calendar_clear_marks(calendar);
-	g_idle_add_full (G_PRIORITY_DEFAULT_IDLE, calendar_update, calendar, NULL);
+	/* the idle callback may outlive the widget; keep it alive */
+	g_object_ref (calendar);
+	g_idle_add_full (G_PRIORITY_DEFAULT_IDLE, calendar_update, calendar,
+	                 (GDestroyNotify) g_object_unref);
 
 #ifdef HAVE_EDS
 	/* Update calendar client when date changes */
@@ -374,6 +378,7 @@ hide_task_entry_idle (gpointer user_data)
 	if (calwin->priv->task_entry) {
 		gtk_widget_set_visible (calwin->priv->task_entry, FALSE);
 	}
+	g_object_unref (calwin);
 	return FALSE; /* Remove the idle source */
 }
 
@@ -384,6 +389,7 @@ focus_task_entry_idle (gpointer user_data)
 	if (calwin->priv->task_entry && gtk_widget_get_visible (calwin->priv->task_entry)) {
 		gtk_widget_grab_focus (calwin->priv->task_entry);
 	}
+	g_object_unref (calwin);
 	return FALSE; /* Remove the idle source */
 }
 
@@ -402,6 +408,7 @@ add_task (CalendarWindow *calwin)
 		gtk_widget_grab_focus (calwin->priv->task_entry);
 
 		/* Also try to grab focus in idle callback in case immediate focus fails */
+		g_object_ref (calwin);
 		g_idle_add (focus_task_entry_idle, calwin);
 	}
 }
@@ -593,6 +600,7 @@ calendar_window_dispose (GObject *object)
 		/* Client is owned by ClockData, don't unref it */
 		calwin->priv->client = NULL;
 	}
+	calwin->priv->task_entry = NULL;
 #endif
 
 	if (calwin->priv->settings)
@@ -716,6 +724,7 @@ refresh_once (gpointer user_data)
 		handle_appointments_changed (calwin);
 		handle_tasks_changed (calwin);
 	}
+	g_object_unref (calwin);
 }
 #endif
 
@@ -727,6 +736,7 @@ calendar_window_refresh (CalendarWindow *calwin)
 #ifdef HAVE_EDS
 	/* Reload evolution calendar data after a small delay to not slow down the UI */
 	if (calwin->priv->client) {
+		g_object_ref (calwin);
 		g_timeout_add_once (100, refresh_once, calwin);
 	}
 
@@ -1209,6 +1219,7 @@ create_task_list (CalendarWindow *calwin,
 	calendar_window_frame_append_child (frame, *scrolled_window);
 
 	/* Hide task entry after all show operations are complete */
+	g_object_ref (calwin);
 	g_idle_add (hide_task_entry_idle, calwin);
 
 	*tree_view = list;

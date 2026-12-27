@@ -792,15 +792,9 @@ gsm_util_dialog_run_destroy_cb (GtkDialog *dialog,
         g_main_loop_quit (data->loop);
 }
 
-static void
-gsm_util_dialog_run_close_cb (GtkDialog *dialog,
-                              gpointer   user_data)
-{
-        GsmDialogRunData *data = user_data;
-
-        data->response = GTK_RESPONSE_DELETE_EVENT;
-        g_main_loop_quit (data->loop);
-}
+/* GTK4 removed GtkDialog::close; window close requests surface as
+ * "response" (GTK_RESPONSE_DELETE_EVENT) or "destroy", both already
+ * handled above. */
 
 /* GTK4 removed gtk_dialog_run(); this is a minimal replacement that
  * behaves the same way: presents the dialog modally and blocks until
@@ -819,8 +813,6 @@ gsm_util_dialog_run (GtkDialog *dialog)
                           G_CALLBACK (gsm_util_dialog_run_response_cb), &data);
         g_signal_connect (dialog, "destroy",
                           G_CALLBACK (gsm_util_dialog_run_destroy_cb), &data);
-        g_signal_connect (dialog, "close",
-                          G_CALLBACK (gsm_util_dialog_run_close_cb), &data);
 
         gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
         if (!gtk_widget_get_visible (GTK_WIDGET (dialog))) {

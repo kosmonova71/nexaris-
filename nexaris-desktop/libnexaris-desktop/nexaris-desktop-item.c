@@ -1790,14 +1790,24 @@ make_environment_for_screen (GdkScreen  *screen,
 			display_index = i;
 	}
 
+	/* The inherited environment may not carry the display variable at
+	 * all (e.g. WAYLAND_DISPLAY unset); make room for it in that case
+	 * so the child still receives a usable display. */
+	if (display_index < 0)
+		env_len++;
+
 	retval = g_new (char *, env_len + 1);
 	retval [env_len] = NULL;
 
-	for (i = 0; i < env_len; i++)
-		if (i == display_index)
+	for (i = 0; i < env_len; i++) {
+		if (i == display_index) {
 			retval [i] = g_strconcat (display_var, "=", display_name, NULL);
-		else
+		} else if (display_index < 0 && i == env_len - 1) {
+			retval [i] = g_strconcat (display_var, "=", display_name, NULL);
+		} else {
 			retval [i] = g_strdup (envp[i]);
+		}
+	}
 
 	g_assert (i == env_len);
 

@@ -402,7 +402,8 @@ _display_get_monitor (GdkDisplay *display, int i)
 		return NULL;
 
 	monitor = g_list_model_get_item (monitors, i);
-	g_object_unref (monitor);
+	if (monitor != NULL)
+		g_object_unref (monitor); /* borrowed pointer; the monitor list owns it */
 
 	return monitor;
 }
@@ -476,7 +477,8 @@ static void on_monitors_changed(GdkDisplay* display, GdkMonitor* monitor, Notify
 					/* skip removing the window from the old stack since it will try
 					 * to unrealize the window.
 					 * And the stack is going away anyhow. */
-					notify_stack_add_window (new_stacks[target_idx], l->data, TRUE);
+					if (new_stacks[target_idx] != NULL)
+						notify_stack_add_window (new_stacks[target_idx], l->data, TRUE);
 				}
 
 				g_list_free(windows);
@@ -594,7 +596,8 @@ static void on_popup_location_changed(GSettings *settings, gchar *key, NotifyDae
 	{
 		NotifyStack* stack;
 		stack = nscreen->stacks[i];
-		notify_stack_set_location(stack, stack_location);
+		if (stack != NULL)
+			notify_stack_set_location(stack, stack_location);
 	}
 }
 
@@ -698,6 +701,12 @@ static void notify_daemon_finalize(GObject* object)
 	}
 
 	remove_exit_timeout(daemon);
+
+	if (daemon->gsettings != NULL)
+	{
+		g_signal_handlers_disconnect_by_data (daemon->gsettings, daemon);
+		g_clear_object (&daemon->gsettings);
+	}
 
 	g_hash_table_destroy(daemon->monitored_window_hash);
 	g_hash_table_destroy(daemon->idle_reposition_notify_ids);
@@ -1819,7 +1828,7 @@ static gboolean notify_daemon_notify_handler(NotifyDaemonNotifications *object, 
 	}
 	else
 	{
-		GdkMonitor *monitor_id;
+		GdkMonitor *monitor_id = NULL;
 		GdkDisplay *display;
 		GdkSeat *seat;
 		GdkDevice *pointer;
@@ -1860,7 +1869,8 @@ static gboolean notify_daemon_notify_handler(NotifyDaemonNotifications *object, 
 		}
 
 		int mon_num = monitor_id != NULL ? _gtk_get_monitor_num (monitor_id) : -1;
-		if (mon_num >= 0 && mon_num < (int) daemon->screen->n_stacks)
+		if (mon_num >= 0 && mon_num < (int) daemon->screen->n_stacks &&
+		    daemon->screen->stacks[mon_num] != NULL)
 		{
 			notify_stack_add_window (daemon->screen->stacks[mon_num], nw, new_notification);
 		}

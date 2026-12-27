@@ -116,7 +116,7 @@ auth_data_new (PolkitNexarisListener *listener,
   data->listener = g_object_ref (listener);
   data->authenticator = g_object_ref (authenticator);
   data->task = g_object_ref (task);
-  data->cancellable = g_object_ref (cancellable);
+  data->cancellable = cancellable != NULL ? g_object_ref (cancellable) : NULL;
   return data;
 }
 
@@ -163,8 +163,10 @@ authenticator_completed (PolkitNexarisAuthenticator *authenticator,
                                POLKIT_ERROR_CANCELLED,
                                _("Authentication dialog was dismissed by the user"));
     }
-
-  g_task_return_boolean (data->task, TRUE);
+  else
+    {
+      g_task_return_boolean (data->task, TRUE);
+    }
   g_object_unref (data->task);
 
   maybe_initiate_next_authenticator (data->listener);

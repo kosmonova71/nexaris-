@@ -168,6 +168,8 @@ create_label_window (NexarisRRLabeler *labeler, NexarisRROutputInfo *output, Gdk
 {
 	GtkWidget *window;
 	GtkWidget *widget;
+	GtkWidget *overlay;
+	GtkWidget *draw_area;
 	char *str;
 	char *display_name;
 	GdkRGBA black = { 0, 0, 0, 1.0 };
@@ -183,11 +185,11 @@ create_label_window (NexarisRRLabeler *labeler, NexarisRROutputInfo *output, Gdk
 	/* This is semi-dangerous.  The color is part of the labeler->palette
 	 * array.  Note that in nexaris_rr_labeler_finalize(), we are careful to
 	 * free the palette only after we free the windows.
+	 *
+	 * GTK4 only emits "draw" on GtkDrawingArea, so the colored
+	 * background is painted by an underlay drawing area inside an
+	 * overlay; the label sits on top of it.
 	 */
-	g_object_set_data (G_OBJECT (window), "color", color);
-
-	g_signal_connect (window, "draw",
-			  G_CALLBACK (label_window_draw_event_cb), labeler);
 
 	if (nexaris_rr_config_get_clone (labeler->priv->config)) {
 		/* Keep this string in sync with nexaris-control-center/capplets/display/xrandr-capplet.c:get_display_name() */
@@ -215,7 +217,21 @@ create_label_window (NexarisRRLabeler *labeler, NexarisRROutputInfo *output, Gdk
 	 */
 	set_override_color (widget, &black);
 
-	gtk_window_set_child (GTK_WINDOW (window), widget);
+	/* Paint the colored frame/fill behind the label. */
+	draw_area = gtk_drawing_area_new ();
+	gtk_widget_set_hexpand (draw_area, TRUE);
+	gtk_widget_set_vexpand (draw_area, TRUE);
+	g_object_set_data (G_OBJECT (draw_area), "color", color);
+	g_signal_connect (draw_area, "draw",
+			  G_CALLBACK (label_window_draw_event_cb), labeler);
+
+	overlay = gtk_overlay_new ();
+	gtk_overlay_set_child (GTK_OVERLAY (overlay), draw_area);
+	gtk_widget_set_halign (widget, GTK_ALIGN_CENTER);
+	gtk_widget_set_valign (widget, GTK_ALIGN_CENTER);
+	gtk_overlay_add_overlay (GTK_OVERLAY (overlay), widget);
+
+	gtk_window_set_child (GTK_WINDOW (window), overlay);
 
 	nexaris_rr_output_info_get_geometry (output, &x, &y, NULL, NULL);
 	gdk_monitor_get_geometry (monitor, &geometry);
@@ -277,6 +293,9 @@ static void
 setup_from_config (NexarisRRLabeler *labeler)
 {
 	labeler->priv->num_outputs = count_outputs (labeler->priv->config);
+
+	if (labeler->priv->num_outputs == 0)
+		return;
 
 	make_palette (labeler);
 

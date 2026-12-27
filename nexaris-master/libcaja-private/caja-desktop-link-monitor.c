@@ -349,9 +349,9 @@ create_link_and_add_preference (CajaDesktopLink   **link_ref,
     }
 
     detailed_signal = g_strconcat ("changed::", preference_key, NULL);
-    g_signal_connect_swapped (caja_desktop_preferences,
+    g_signal_connect_object (caja_desktop_preferences,
                               detailed_signal,
-                              callback, callback_data);
+                              callback, callback_data, G_CONNECT_SWAPPED);
     g_free (detailed_signal);
 }
 
@@ -410,10 +410,10 @@ caja_desktop_link_monitor_init (gpointer object, gpointer klass)
     }
     g_list_free (mounts);
 
-    g_signal_connect_swapped (caja_desktop_preferences,
+    g_signal_connect_object (caja_desktop_preferences,
                               "changed::" CAJA_PREFERENCES_DESKTOP_VOLUMES_VISIBLE,
                               G_CALLBACK (desktop_volumes_visible_changed),
-                              monitor);
+                              monitor, G_CONNECT_SWAPPED);
 
     monitor->details->mount_id =
         g_signal_connect_object (monitor->details->volume_monitor, "mount_added",

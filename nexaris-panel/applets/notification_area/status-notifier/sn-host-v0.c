@@ -194,23 +194,29 @@ register_host_cb (GObject      *source_object,
   SnHostV0 *v0;
   gchar **items;
 
+  v0 = SN_HOST_V0 (user_data);
+
   error = NULL;
   sn_watcher_v0_gen_call_register_host_finish (SN_WATCHER_V0_GEN (source_object),
                                                res, &error);
 
-  if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  /* the host was disposed while the call was in flight
+   * (bus_name_id is only cleared in dispose) */
+  if (v0->bus_name_id == 0 ||
+      g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
     {
-      g_error_free (error);
+      if (error != NULL)
+        g_error_free (error);
+      g_object_unref (v0);
       return;
     }
-
-  v0 = SN_HOST_V0 (user_data);
 
   if (error)
     {
       g_warning ("%s", error->message);
       g_error_free (error);
 
+      g_object_unref (v0);
       return;
     }
 
@@ -228,6 +234,8 @@ register_host_cb (GObject      *source_object,
   }
 
   g_strfreev (items);
+
+  g_object_unref (v0);
 }
 
 static void
@@ -239,28 +247,41 @@ proxy_ready_cb (GObject      *source_object,
   SnWatcherV0Gen *watcher;
   SnHostV0 *v0;
 
+  v0 = SN_HOST_V0 (user_data);
   error = NULL;
   watcher = sn_watcher_v0_gen_proxy_new_finish (res, &error);
 
-  if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  /* the host was disposed while the proxy was being created
+   * (bus_name_id is only cleared in dispose) */
+  if (v0->bus_name_id == 0 ||
+      g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
     {
-      g_error_free (error);
+      if (watcher != NULL)
+        g_object_unref (watcher);
+      if (error != NULL)
+        g_error_free (error);
+      g_object_unref (v0);
       return;
     }
-
-  v0 = SN_HOST_V0 (user_data);
-  v0->watcher = watcher;
 
   if (error)
     {
       g_warning ("%s", error->message);
       g_error_free (error);
-
+      if (watcher != NULL)
+        g_object_unref (watcher);
+      g_object_unref (v0);
       return;
     }
 
+  v0->watcher = watcher;
+
+  /* register_host_cb holds its own ref on v0 */
+  g_object_ref (v0);
   sn_watcher_v0_gen_call_register_host (v0->watcher, v0->object_path,
                                         v0->cancellable, register_host_cb, v0);
+
+  g_object_unref (v0);
 }
 
 static void
@@ -276,6 +297,8 @@ name_appeared_cb (GDBusConnection *connection,
   g_assert (v0->cancellable == NULL);
   v0->cancellable = g_cancellable_new ();
 
+  /* proxy_ready_cb holds this ref until the watcher proxy is created */
+  g_object_ref (v0);
   sn_watcher_v0_gen_proxy_new (connection, G_DBUS_PROXY_FLAGS_NONE,
                                SN_WATCHER_BUS_NAME, SN_WATCHER_OBJECT_PATH,
                                v0->cancellable, proxy_ready_cb, user_data);

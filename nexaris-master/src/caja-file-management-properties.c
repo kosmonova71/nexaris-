@@ -1266,10 +1266,10 @@ caja_file_management_properties_dialog_setup (GtkBuilder *builder, GtkWindow *wi
     caja_file_management_properties_dialog_setup_media_page (builder);
     caja_file_management_properties_dialog_setup_extension_page (builder);
 
-    g_signal_connect_swapped (caja_media_preferences,
+    g_signal_connect_object (caja_media_preferences,
                               "changed::" CAJA_PREFERENCES_MEDIA_AUTORUN_NEVER,
                               G_CALLBACK(caja_file_management_properties_dialog_update_media_sensitivity),
-                              builder);
+                              builder, G_CONNECT_SWAPPED);
 
     /* UI callbacks */
     dialog = GTK_WIDGET (gtk_builder_get_object (builder, "file_management_dialog"));

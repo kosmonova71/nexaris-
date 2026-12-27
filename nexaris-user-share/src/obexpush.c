@@ -57,8 +57,11 @@ static guint num_notifications = 0;
 static void
 hide_statusicon (void)
 {
-	num_notifications--;
-	if (num_notifications == 0)
+	/* Transfers can report completion/cancellation more than once
+	 * (or without a matching start); keep the count sane. */
+	if (num_notifications > 0)
+		num_notifications--;
+	if (num_notifications == 0 && statusicon != NULL)
 		nexaris_sni_status_icon_set_visible (statusicon, FALSE);
 }
 
@@ -222,10 +225,11 @@ device_is_authorised (const char *bdaddr)
 				       &props, G_TYPE_INVALID) != FALSE)
 		{
 			GValue *value;
-			gboolean bonded;
+			gboolean bonded = FALSE;
 
 			value = g_hash_table_lookup (props, "Paired");
-			bonded = g_value_get_boolean (value);
+			if (value != NULL)
+				bonded = g_value_get_boolean (value);
 			g_message ("%s is %s", bdaddr, bonded ? "bonded" : "not bonded");
 
 			if (bonded) {
@@ -235,7 +239,9 @@ device_is_authorised (const char *bdaddr)
 				retval = TRUE;
 				break;
 			}
+			g_hash_table_destroy (props);
 		}
+		g_object_unref (device);
 		g_object_unref(adapter);
 	}
 
@@ -340,8 +346,12 @@ transfer_completed_cb (DBusGProxy *session,
 
 	g_message ("file finish transfer: %s", filename);
 
-	if (filename == NULL)
+	if (filename == NULL) {
+		/* Rejected transfers never got a filename but still called
+		 * show_icon() in transfer_started_cb - keep the count sane. */
+		hide_statusicon ();
 		return;
+	}
 
 	settings = g_settings_new (GSETTINGS_SCHEMA);
 	display_notify = g_settings_get_boolean (settings, FILE_SHARING_BLUETOOTH_OBEXPUSH_NOTIFY);
@@ -361,8 +371,9 @@ cancelled_cb (DBusGProxy *session,
 {
 	//FIXME implement properly, we never actually finished the transfer
 	g_message ("transfered was cancelled by the sender");
+	/* transfer_completed_cb() already accounts for the status icon
+	 * (directly or via the notification's "closed" signal). */
 	transfer_completed_cb (session, user_data);
-	hide_statusicon ();
 }
 
 static void

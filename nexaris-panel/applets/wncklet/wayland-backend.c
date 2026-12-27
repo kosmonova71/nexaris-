@@ -1548,7 +1548,10 @@ tasklist_manager_disconnected_from_widget (TasklistManager *tasklist)
 
 	/* free any remaining tasks not removed by window-closed;
 	 * toplevel_task_disconnected_from_widget (GDestroyNotify) handles freeing
-	 * as buttons finalize, so just disconnect signal handlers here for safety */
+	 * as buttons finalize, so just disconnect signal handlers here for safety.
+	 * A button may still be referenced elsewhere and finalize later; NULL
+	 * out window/tasklist so that deferred notify doesn't double-unref the
+	 * window or dereference the freed tasklist. */
 	{
 		GList *t;
 		for (t = tasklist->tasks; t != NULL; t = t->next)
@@ -1558,7 +1561,9 @@ tasklist_manager_disconnected_from_widget (TasklistManager *tasklist)
 			{
 				g_signal_handlers_disconnect_by_data (task->window, task);
 				g_object_unref (task->window);
+				task->window = NULL;
 			}
+			task->tasklist = NULL;
 		}
 	}
 
@@ -1605,6 +1610,11 @@ tasklist_manager_disconnected_from_widget (TasklistManager *tasklist)
 		g_free (tasklist->context_menu);
 		tasklist->context_menu = NULL;
 	}
+
+	/* Remaining nodes may point at tasks freed later by their button's
+	 * destroy notify; only the list links need releasing here. */
+	g_list_free (tasklist->tasks);
+	tasklist->tasks = NULL;
 
 	g_free (tasklist);
 }

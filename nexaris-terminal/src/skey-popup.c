@@ -42,6 +42,7 @@ typedef struct
 static void
 skey_data_free (SkeyData *data)
 {
+	g_object_unref (data->screen);
 	g_free (data->seed);
 	g_free (data);
 }
@@ -230,7 +231,7 @@ terminal_skey_do_popup (GtkWindow *window,
 	data->hash = hash;
 	data->seq = seq;
 	data->seed = seed;
-	data->screen = screen;
+	data->screen = g_object_ref (screen);
 
 	g_signal_connect_data (ok_button, "clicked",
 	                       G_CALLBACK (skey_challenge_ok_cb),

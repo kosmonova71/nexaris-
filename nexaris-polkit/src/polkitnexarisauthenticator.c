@@ -176,14 +176,24 @@ get_desc_for_action (PolkitAuthority *authority,
   return result;
 }
 
-static void
-on_dialog_deleted (GtkWidget *widget,
-                   GdkEvent  *event,
-                   gpointer   user_data)
+static gboolean
+on_dialog_close_request (GtkWindow  *window,
+                         gpointer    user_data)
 {
   PolkitNexarisAuthenticator *authenticator = POLKIT_Nexaris_AUTHENTICATOR (user_data);
 
-  polkit_nexaris_authenticator_cancel (authenticator);
+  /* GTK4: GtkWindow::close-request replaces delete-event.  If the
+   * dialog is mid-run, cancel the authentication - the CANCEL response
+   * hides the window, so veto the close to avoid destroying a widget
+   * the authenticator still owns. */
+  if (polkit_nexaris_authentication_dialog_cancel
+        (POLKIT_Nexaris_AUTHENTICATION_DIALOG (authenticator->dialog)))
+    {
+      polkit_nexaris_authenticator_cancel (authenticator);
+      return TRUE;
+    }
+
+  return FALSE;
 }
 
 static void
@@ -259,8 +269,8 @@ polkit_nexaris_authenticator_new (const gchar     *action_id,
                              authenticator->details,
                              authenticator->users);
   g_signal_connect (authenticator->dialog,
-                    "delete-event",
-                    G_CALLBACK (on_dialog_deleted),
+                    "close-request",
+                    G_CALLBACK (on_dialog_close_request),
                     authenticator);
   g_signal_connect (authenticator->dialog,
                     "notify::selected-user",

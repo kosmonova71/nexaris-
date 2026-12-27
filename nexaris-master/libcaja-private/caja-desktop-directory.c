@@ -526,9 +526,9 @@ caja_desktop_directory_init (CajaDesktopDirectory *desktop)
 
     update_desktop_directory (CAJA_DESKTOP_DIRECTORY (desktop));
 
-    g_signal_connect_swapped (caja_preferences, "changed::" CAJA_PREFERENCES_DESKTOP_IS_HOME_DIR,
+    g_signal_connect_object (caja_preferences, "changed::" CAJA_PREFERENCES_DESKTOP_IS_HOME_DIR,
                               G_CALLBACK(desktop_directory_changed_callback),
-                              desktop);
+                              desktop, G_CONNECT_SWAPPED);
 }
 
 static void

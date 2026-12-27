@@ -182,15 +182,15 @@ caja_navigation_window_init (CajaNavigationWindow *window)
     caja_navigation_window_allow_back (window, FALSE);
     caja_navigation_window_allow_forward (window, FALSE);
 
-    g_signal_connect_swapped (caja_preferences,
+    g_signal_connect_object (caja_preferences,
                               "changed::" CAJA_PREFERENCES_ALWAYS_USE_LOCATION_ENTRY,
                               G_CALLBACK(always_use_location_entry_changed),
-                              window);
+                              window, G_CONNECT_SWAPPED);
 
-    g_signal_connect_swapped (caja_preferences,
+    g_signal_connect_object (caja_preferences,
                               "changed::" CAJA_PREFERENCES_ALWAYS_USE_BROWSER,
                               G_CALLBACK(always_use_browser_changed),
-                              window);
+                              window, G_CONNECT_SWAPPED);
 }
 
 static void

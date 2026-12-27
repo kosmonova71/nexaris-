@@ -3543,26 +3543,26 @@ fm_list_view_init (FMListView *list_view)
 
     create_and_set_up_tree_view (list_view);
 
-    g_signal_connect_swapped (caja_preferences,
+    g_signal_connect_object (caja_preferences,
                               "changed::" CAJA_PREFERENCES_DEFAULT_SORT_ORDER,
                               G_CALLBACK (default_sort_order_changed_callback),
-                              list_view);
-    g_signal_connect_swapped (caja_preferences,
+                              list_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_preferences,
                               "changed::" CAJA_PREFERENCES_DEFAULT_SORT_IN_REVERSE_ORDER,
                               G_CALLBACK (default_sort_order_changed_callback),
-                              list_view);
-    g_signal_connect_swapped (caja_list_view_preferences,
+                              list_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_list_view_preferences,
                               "changed::" CAJA_PREFERENCES_LIST_VIEW_DEFAULT_ZOOM_LEVEL,
                               G_CALLBACK (default_zoom_level_changed_callback),
-                              list_view);
-    g_signal_connect_swapped (caja_list_view_preferences,
+                              list_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_list_view_preferences,
                               "changed::" CAJA_PREFERENCES_LIST_VIEW_DEFAULT_VISIBLE_COLUMNS,
                               G_CALLBACK (default_visible_columns_changed_callback),
-                              list_view);
-    g_signal_connect_swapped (caja_list_view_preferences,
+                              list_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_list_view_preferences,
                               "changed::" CAJA_PREFERENCES_LIST_VIEW_DEFAULT_COLUMN_ORDER,
                               G_CALLBACK (default_column_order_changed_callback),
-                              list_view);
+                              list_view, G_CONNECT_SWAPPED);
 
     fm_list_view_click_policy_changed (FM_DIRECTORY_VIEW (list_view));
 

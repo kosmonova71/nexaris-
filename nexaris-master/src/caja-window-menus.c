@@ -1092,9 +1092,9 @@ caja_window_initialize_menus (CajaWindow *window)
     gtk_toggle_action_set_active (GTK_TOGGLE_ACTION (action),
                                   g_settings_get_boolean (caja_preferences, CAJA_PREFERENCES_SHOW_HIDDEN_FILES));
     g_signal_handlers_unblock_by_func (action, action_show_hidden_files_callback, window);
-    g_signal_connect_swapped (caja_preferences, "changed::" CAJA_PREFERENCES_SHOW_HIDDEN_FILES,
+    g_signal_connect_object (caja_preferences, "changed::" CAJA_PREFERENCES_SHOW_HIDDEN_FILES,
                               G_CALLBACK(show_hidden_files_preference_callback),
-                              window);
+                              window, G_CONNECT_SWAPPED);
 
     action = gtk_action_group_get_action (action_group, CAJA_ACTION_SHOW_BACKUP_FILES);
     g_signal_handlers_block_by_func (action, action_show_backup_files_callback, window);
@@ -1103,9 +1103,9 @@ caja_window_initialize_menus (CajaWindow *window)
     G_GNUC_END_IGNORE_DEPRECATIONS;
     g_signal_handlers_unblock_by_func (action, action_show_backup_files_callback, window);
 
-    g_signal_connect_swapped (caja_preferences, "changed::" CAJA_PREFERENCES_SHOW_BACKUP_FILES,
+    g_signal_connect_object (caja_preferences, "changed::" CAJA_PREFERENCES_SHOW_BACKUP_FILES,
                               G_CALLBACK(show_backup_files_preference_callback),
-                              window);
+                              window, G_CONNECT_SWAPPED);
 
     window->details->ui_manager = gtk_ui_manager_new ();
     ui_manager = window->details->ui_manager;

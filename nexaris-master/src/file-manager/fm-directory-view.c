@@ -2100,28 +2100,28 @@ fm_directory_view_init (FMDirectoryView *view)
 
 	gtk_widget_set_visible (GTK_WIDGET (view), TRUE);
 
-	g_signal_connect_swapped (caja_preferences,
+	g_signal_connect_object (caja_preferences,
 							  "changed::" CAJA_PREFERENCES_ENABLE_DELETE,
-							  G_CALLBACK (schedule_update_menus_callback), view);
-	g_signal_connect_swapped (caja_icon_view_preferences,
+							  G_CALLBACK (schedule_update_menus_callback), view, G_CONNECT_SWAPPED);
+	g_signal_connect_object (caja_icon_view_preferences,
 							  "changed::" CAJA_PREFERENCES_ICON_VIEW_CAPTIONS,
 							  G_CALLBACK(text_attribute_names_changed_callback),
-							  view);
-	g_signal_connect_swapped (caja_preferences,
+							  view, G_CONNECT_SWAPPED);
+	g_signal_connect_object (caja_preferences,
 							  "changed::" CAJA_PREFERENCES_SHOW_IMAGE_FILE_THUMBNAILS,
 							  G_CALLBACK (image_display_policy_changed_callback),
-							  view);
-	g_signal_connect_swapped (caja_preferences,
+							  view, G_CONNECT_SWAPPED);
+	g_signal_connect_object (caja_preferences,
 							  "changed::" CAJA_PREFERENCES_CLICK_POLICY,
 							  G_CALLBACK(click_policy_changed_callback),
-							  view);
-	g_signal_connect_swapped (caja_preferences,
+							  view, G_CONNECT_SWAPPED);
+	g_signal_connect_object (caja_preferences,
 							  "changed::" CAJA_PREFERENCES_SORT_DIRECTORIES_FIRST,
 							  G_CALLBACK(sort_directories_first_changed_callback),
-							  view);
-	g_signal_connect_swapped (nexaris_lockdown_preferences,
+							  view, G_CONNECT_SWAPPED);
+	g_signal_connect_object (nexaris_lockdown_preferences,
 							  "changed::" CAJA_PREFERENCES_LOCKDOWN_COMMAND_LINE,
-							  G_CALLBACK (schedule_update_menus), view);
+							  G_CALLBACK (schedule_update_menus), view, G_CONNECT_SWAPPED);
 
 	/* Update undo actions stuff and connect signals from the undostack manager */
 	view->details->undo_active = FALSE;

@@ -152,6 +152,14 @@ gs_idle_monitor_dispose (GObject *object)
 
         monitor = GS_IDLE_MONITOR (object);
 
+        /* Destroy the watches first: each watch owns protocol objects
+         * (ext_idle_notification_v1 proxies, XSync alarms) tied to the
+         * display connections torn down below. */
+        if (monitor->watches != NULL) {
+                g_hash_table_destroy (monitor->watches);
+                monitor->watches = NULL;
+        }
+
 #ifdef HAVE_WAYLAND
         if (monitor->wl_source_id != 0) {
                 g_source_remove (monitor->wl_source_id);
@@ -177,11 +185,6 @@ gs_idle_monitor_dispose (GObject *object)
                 monitor->xdisplay = NULL;
         }
 #endif /* GDK_WINDOWING_X11 */
-
-        if (monitor->watches != NULL) {
-                g_hash_table_destroy (monitor->watches);
-                monitor->watches = NULL;
-        }
 
         G_OBJECT_CLASS (gs_idle_monitor_parent_class)->dispose (object);
 }
@@ -355,6 +358,7 @@ wl_dispatch_source_cb (GIOChannel   *source,
                 wl_display_disconnect (monitor->wl_display);
                 monitor->wl_display = NULL;
                 monitor->wl_notifier = NULL;
+                monitor->wl_seat = NULL;
                 return G_SOURCE_REMOVE;
         }
 
@@ -364,6 +368,7 @@ wl_dispatch_source_cb (GIOChannel   *source,
                 wl_display_disconnect (monitor->wl_display);
                 monitor->wl_display = NULL;
                 monitor->wl_notifier = NULL;
+                monitor->wl_seat = NULL;
                 return G_SOURCE_REMOVE;
         }
 

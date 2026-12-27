@@ -547,22 +547,22 @@ fm_desktop_icon_view_init (FMDesktopIconView *desktop_icon_view)
 
     default_zoom_level_changed (desktop_icon_view);
 
-    g_signal_connect_swapped (caja_icon_view_preferences,
+    g_signal_connect_object (caja_icon_view_preferences,
                               "changed::" CAJA_PREFERENCES_ICON_VIEW_DEFAULT_ZOOM_LEVEL,
                               G_CALLBACK (default_zoom_level_changed),
-                              desktop_icon_view);
+                              desktop_icon_view, G_CONNECT_SWAPPED);
 
-    g_signal_connect_swapped (caja_desktop_preferences,
+    g_signal_connect_object (caja_desktop_preferences,
                               "changed::" CAJA_PREFERENCES_DESKTOP_FONT,
                               G_CALLBACK (font_changed_callback),
-                              desktop_icon_view);
+                              desktop_icon_view, G_CONNECT_SWAPPED);
 
     fm_desktop_icon_view_update_icon_container_fonts (desktop_icon_view);
 
-    g_signal_connect_swapped (nexaris_lockdown_preferences,
+    g_signal_connect_object (nexaris_lockdown_preferences,
                               "changed::" CAJA_PREFERENCES_LOCKDOWN_COMMAND_LINE,
                               G_CALLBACK (fm_directory_view_update_menus),
-                              desktop_icon_view);
+                              desktop_icon_view, G_CONNECT_SWAPPED);
 
 }
 

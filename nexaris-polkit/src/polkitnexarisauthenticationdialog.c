@@ -91,7 +91,7 @@ user_dropdown_selected (GtkDropDown *dropdown,
 
   selected = gtk_drop_down_get_selected (dropdown);
 
-  if (selected == 0)
+  if (selected == GTK_INVALID_LIST_POSITION || selected == 0)
     {
       g_clear_pointer (&dialog->priv->selected_user, g_free);
       gtk_widget_set_sensitive (dialog->priv->prompt_label, FALSE);
@@ -224,7 +224,7 @@ get_user_icon (char *username)
   struct passwd *passwd;
 
   passwd = getpwnam (username);
-  if (passwd->pw_dir != NULL)
+  if (passwd != NULL && passwd->pw_dir != NULL)
     {
       gchar *path;
       path = g_strdup_printf ("%s/.face", passwd->pw_dir);
@@ -399,6 +399,8 @@ user_dropdown_bind (GtkSignalListItemFactory *factory,
   label = gtk_widget_get_next_sibling (image);
 
   item = gtk_list_item_get_item (list_item);
+  if (item == NULL)
+    return;
   user_item = USER_ITEM (item);
 
   g_object_get (item, "icon", &icon, NULL);
@@ -1125,7 +1127,8 @@ polkit_nexaris_authentication_dialog_new (const gchar    *action_id,
   gtk_window_set_resizable (window, FALSE);
   gtk_window_set_keep_above (window, TRUE);
   gtk_window_set_title (window, _("Authenticate"));
-  g_signal_connect (dialog, "close", G_CALLBACK (gtk_widget_hide), NULL);
+  /* Window close is handled by the authenticator's "close-request"
+   * handler, which cancels the pending authentication. */
 
   return GTK_WIDGET (dialog);
 }

@@ -340,6 +340,8 @@ setup_condition_monitor (GsmAutostartApp *app)
 
         if (priv->condition_monitor != NULL) {
                 g_file_monitor_cancel (priv->condition_monitor);
+                g_object_unref (priv->condition_monitor);
+                priv->condition_monitor = NULL;
         }
 
         if (priv->condition_settings != NULL) {
@@ -378,9 +380,11 @@ setup_condition_monitor (GsmAutostartApp *app)
                 file = g_file_new_for_path (file_path);
                 priv->condition_monitor = g_file_monitor_file (file, 0, NULL, NULL);
 
-                g_signal_connect (priv->condition_monitor, "changed",
-                                  G_CALLBACK (if_exists_condition_cb),
-                                  app);
+                if (priv->condition_monitor != NULL) {
+                        g_signal_connect (priv->condition_monitor, "changed",
+                                          G_CALLBACK (if_exists_condition_cb),
+                                          app);
+                }
 
                 g_object_unref (file);
                 g_free (file_path);
@@ -395,9 +399,11 @@ setup_condition_monitor (GsmAutostartApp *app)
                 file = g_file_new_for_path (file_path);
                 priv->condition_monitor = g_file_monitor_file (file, 0, NULL, NULL);
 
-                g_signal_connect (priv->condition_monitor, "changed",
-                                  G_CALLBACK (unless_exists_condition_cb),
-                                  app);
+                if (priv->condition_monitor != NULL) {
+                        g_signal_connect (priv->condition_monitor, "changed",
+                                          G_CALLBACK (unless_exists_condition_cb),
+                                          app);
+                }
 
                 g_object_unref (file);
                 g_free (file_path);
@@ -657,6 +663,8 @@ gsm_autostart_app_dispose (GObject *object)
 
         if (priv->condition_monitor) {
                 g_file_monitor_cancel (priv->condition_monitor);
+                g_object_unref (priv->condition_monitor);
+                priv->condition_monitor = NULL;
         }
 
         G_OBJECT_CLASS (gsm_autostart_app_parent_class)->dispose (object);

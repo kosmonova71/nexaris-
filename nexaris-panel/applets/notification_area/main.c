@@ -320,6 +320,12 @@ na_tray_applet_realize (GtkWidget *widget)
   if (parent_class_realize)
     parent_class_realize (widget);
 
+  /* GTK4 widgets can be unrealized and re-realized (e.g. when the
+   * panel reparents applets); only do one-time setup once or the
+   * builder/settings/action-group would leak on each cycle */
+  if (applet->priv->actions != NULL)
+    return;
+
   applet->priv->actions = g_simple_action_group_new ();
 
   action = g_simple_action_new ("preferences", NULL);
@@ -366,6 +372,7 @@ na_tray_applet_dispose (GObject *object)
 #endif
 
   g_clear_object (&NA_TRAY_APPLET (object)->priv->builder);
+  g_clear_pointer (&NA_TRAY_APPLET (object)->priv->dialog, g_free);
 
   G_OBJECT_CLASS (na_tray_applet_parent_class)->dispose (object);
 }

@@ -284,9 +284,9 @@ caja_path_bar_init (CajaPathBar *path_bar)
 
     desktop_is_home = g_file_equal (path_bar->home_path, path_bar->desktop_path);
 
-    g_signal_connect_swapped (caja_preferences, "changed::" CAJA_PREFERENCES_DESKTOP_IS_HOME_DIR,
+    g_signal_connect_object (caja_preferences, "changed::" CAJA_PREFERENCES_DESKTOP_IS_HOME_DIR,
                               G_CALLBACK(desktop_location_changed_callback),
-                              path_bar);
+                              path_bar, G_CONNECT_SWAPPED);
 
     g_signal_connect_swapped (path_bar->up_slider_button, "clicked", G_CALLBACK (caja_path_bar_scroll_up), path_bar);
     g_signal_connect_swapped (path_bar->down_slider_button, "clicked", G_CALLBACK (caja_path_bar_scroll_down), path_bar);

@@ -45,6 +45,7 @@ bom_finish (GObject *source, GAsyncResult *result, gpointer data)
         g_warning ("Failed to get BOM forecast data: %s.\n", error->message);
         request_done (info, error);
         g_error_free (error);
+        weather_info_free (info);
         return;
     }
 
@@ -64,8 +65,8 @@ bom_finish (GObject *source, GAsyncResult *result, gpointer data)
         info->forecast = g_strndup (response_body, len);
 
     g_bytes_unref (bytes);
-    g_print ("%s\n",  info->forecast);
     request_done (info, NULL);
+    weather_info_free (info);
 }
 
 void
@@ -81,6 +82,7 @@ bom_start_open (WeatherInfo *info)
 			   loc->zone + 1);
 
     msg = soup_message_new ("GET", url);
+    weather_info_ref (info);
     soup_session_send_and_read_async (info->session, msg, G_PRIORITY_DEFAULT,
                                       NULL, bom_finish, info);
     g_free (url);

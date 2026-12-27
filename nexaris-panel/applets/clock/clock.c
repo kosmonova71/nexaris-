@@ -118,6 +118,12 @@
 
 typedef struct _ClockData ClockData;
 
+typedef struct {
+        ClockData *cd;
+        GSList    *link;   /* node in cd->set_time_calls; NULL once cd is gone */
+        gboolean   dead;
+} SetTimeCall;
+
 struct _ClockData {
         /* widgets */
         GtkWidget *applet;
@@ -214,6 +220,10 @@ struct _ClockData {
         const gchar *weather_icon_name;
 
         GDBusProxy *system_manager_proxy;
+
+        /* in-flight SetTime D-Bus calls; guards keep the callback
+         * from touching this (freed) ClockData */
+        GSList *set_time_calls;
 
 #ifdef HAVE_EDS
         CalendarClient *calendar_client;
@@ -820,6 +830,19 @@ destroy_clock (GtkWidget * widget, ClockData *cd)
         }
         cd->calendar_popup = NULL;
         cd->calendar_popup_destroying = FALSE;
+
+        if (cd->set_time_calls) {
+                GSList *l;
+
+                for (l = cd->set_time_calls; l != NULL; l = l->next) {
+                        SetTimeCall *call = l->data;
+
+                        call->dead = TRUE;
+                        call->link = NULL;
+                }
+                g_slist_free (cd->set_time_calls);
+                cd->set_time_calls = NULL;
+        }
 
         g_free (cd->timeformat);
 
@@ -1958,11 +1981,34 @@ set_time_callback (ClockData *cd, GError *error)
 }
 
 static void
+set_time_call_cb (SetTimeCall *call, GError *error)
+{
+        if (call->dead)
+                return;
+
+        set_time_callback (call->cd, error);
+}
+
+static void
+set_time_call_free (gpointer data)
+{
+        SetTimeCall *call = data;
+
+        /* link is only non-NULL while cd is still alive; destroy_clock
+         * detaches and marks every pending call before freeing cd */
+        if (call->link != NULL)
+                call->cd->set_time_calls = g_slist_remove (call->cd->set_time_calls, call);
+
+        g_free (call);
+}
+
+static void
 set_time (GtkWidget *widget, ClockData *cd)
 {
         struct tm t;
         time_t tim;
         guint year, month, day;
+        SetTimeCall *call;
 
         time (&tim);
         /* sets t.isdst -- we could set it to -1 to have mktime() guess the
@@ -1981,7 +2027,12 @@ set_time (GtkWidget *widget, ClockData *cd)
 
         tim = mktime (&t);
 
-        set_system_time_async (tim, (GFunc)set_time_callback, cd, NULL);
+        call = g_new0 (SetTimeCall, 1);
+        call->cd = cd;
+        call->link = g_slist_prepend (cd->set_time_calls, call);
+        cd->set_time_calls = call->link;
+
+        set_system_time_async (tim, (GFunc)set_time_call_cb, call, set_time_call_free);
 }
 
 static void

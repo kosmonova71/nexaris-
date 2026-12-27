@@ -231,6 +231,7 @@ notify_stack_new (NotifyDaemon       *daemon,
 
         g_assert (daemon != NULL);
         g_assert (display != NULL && GDK_IS_DISPLAY (display));
+        g_return_val_if_fail (monitor != NULL && GDK_IS_MONITOR (monitor), NULL);
         monitors = gdk_display_get_monitors (display);
         g_assert (monitors != NULL);
         n_monitors = (int) g_list_model_get_n_items (monitors);
@@ -239,8 +240,8 @@ notify_stack_new (NotifyDaemon       *daemon,
 
         stack = g_new0 (NotifyStack, 1);
         stack->daemon = daemon;
-        stack->display = display;
-        stack->monitor = monitor;
+        stack->display = g_object_ref (display);
+        stack->monitor = g_object_ref (monitor);
         stack->location = location;
 
         return stack;
@@ -263,6 +264,8 @@ notify_stack_destroy (NotifyStack *stack)
         }
 
         g_list_free (stack->windows);
+        g_clear_object (&stack->monitor);
+        g_clear_object (&stack->display);
         g_free (stack);
 }
 
@@ -270,6 +273,7 @@ void
 notify_stack_set_location (NotifyStack        *stack,
                            NotifyStackLocation location)
 {
+        g_return_if_fail (stack != NULL);
         stack->location = location;
 }
 
@@ -392,6 +396,8 @@ static gboolean update_position_idle(NotifyStack* stack)
 
 void notify_stack_queue_update_position(NotifyStack* stack)
 {
+	g_return_if_fail (stack != NULL);
+
 	if (stack->update_id != 0)
 	{
 		return;
@@ -404,6 +410,9 @@ void notify_stack_add_window(NotifyStack* stack, GtkWindow* nw, gboolean new_not
 {
 	GtkRequisition  req;
 	gint            x, y;
+
+	g_return_if_fail (stack != NULL);
+	g_return_if_fail (nw != NULL);
 
 	gtk_widget_get_preferred_size(GTK_WIDGET(nw), NULL, &req);
 	notify_stack_shift_notifications(stack, nw, NULL, req.width, req.height + NOTIFY_STACK_SPACING, &x, &y);
@@ -419,6 +428,8 @@ void notify_stack_add_window(NotifyStack* stack, GtkWindow* nw, gboolean new_not
 void notify_stack_remove_window(NotifyStack* stack, GtkWindow* nw)
 {
 	GList* remove_l = NULL;
+
+	g_return_if_fail (stack != NULL);
 
 	notify_stack_shift_notifications(stack, nw, &remove_l, 0, 0, NULL, NULL);
 

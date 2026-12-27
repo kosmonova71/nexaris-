@@ -424,7 +424,7 @@ caja_python_object_update_file_info (CajaInfoProvider 		*provider,
 									 py_handle,
 									 pyg_boxed_new(G_TYPE_CLOSURE, update_complete, TRUE, TRUE),
 									 pygobject_new((GObject*)file));
-		*handle = (void *) ((PyGBoxed *) py_handle)->boxed;
+		*handle = h;
 	}
 	else if (PyObject_HasAttrString(object->instance, "update_file_info"))
 	{
@@ -482,10 +482,16 @@ caja_python_object_instance_init (CajaPythonObject *object)
 static void
 caja_python_object_finalize (GObject *object)
 {
+  PyGILState_STATE state;
+
   	debug_enter();
 
+	/* Py_DECREF requires the GIL; the object may be finalized from
+	 * any thread (e.g. GTK widget teardown). */
+	state = pyg_gil_state_ensure ();
 	if (((CajaPythonObject *)object)->instance != NULL)
 		Py_DECREF(((CajaPythonObject *)object)->instance);
+	pyg_gil_state_release (state);
 }
 
 static void

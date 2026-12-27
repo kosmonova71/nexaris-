@@ -656,6 +656,7 @@ on_draw (GtkWidget *widget, cairo_t *cr, WindowData *windata)
 {
 	paint_window (widget, cr, windata);
 
+	return FALSE;
 }
 
 /* Event handlers */
@@ -664,16 +665,9 @@ static void configure_event_cb(GtkWidget *nw, int width, int height, WindowData 
 	windata->width = width;
 	windata->height = height;
 
-	update_spacers(nw);
+	update_spacers(windata->win);
 	gtk_widget_queue_draw(nw);
 
-}
-
-static void on_composited_changed (GtkWidget* window, WindowData* windata)
-{
-	windata->composited = TRUE;
-
-	gtk_widget_queue_draw (window);
 }
 
 static gboolean
@@ -775,9 +769,6 @@ create_notification(UrlClickedCb url_clicked)
 	g_object_set_data_full(G_OBJECT(win), "windata", windata,
 						   (GDestroyNotify)destroy_windata);
 
-	g_signal_connect(G_OBJECT(win), "resize",
-					 G_CALLBACK(configure_event_cb), windata);
-
 	main_vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
 	gtk_widget_set_visible (main_vbox, TRUE);
 
@@ -798,6 +789,7 @@ create_notification(UrlClickedCb url_clicked)
 		gtk_overlay_add_overlay (GTK_OVERLAY (overlay), draw_area);
 		gtk_window_set_child (GTK_WINDOW (win), overlay);
 		mnd_theme_connect_draw (draw_area, G_CALLBACK (on_draw), windata);
+		g_signal_connect (draw_area, "resize", G_CALLBACK (configure_event_cb), windata);
 	}
 
 	windata->top_spacer = gtk_image_new();

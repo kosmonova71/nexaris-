@@ -1198,9 +1198,16 @@ profile_forgotten_callback (TerminalProfile *profile,
 {
 	TerminalProfile *new_profile;
 
+	/* Keep |profile| alive until the "forgotten" emission completes:
+	 * terminal_screen_set_profile() drops the screen's ref, which may
+	 * be the last one. */
+	g_object_ref (profile);
+
 	new_profile = terminal_app_get_profile_for_new_term (terminal_app_get ());
 	g_assert (new_profile != NULL);
 	terminal_screen_set_profile (screen, new_profile);
+
+	g_object_unref (profile);
 }
 
 void

@@ -3424,38 +3424,38 @@ fm_icon_view_init (FMIconView *icon_view)
         setup_sound_preview = TRUE;
     }
 
-    g_signal_connect_swapped (caja_preferences,
+    g_signal_connect_object (caja_preferences,
                               "changed::" CAJA_PREFERENCES_DEFAULT_SORT_ORDER,
                               G_CALLBACK (default_sort_order_changed_callback),
-                              icon_view);
-    g_signal_connect_swapped (caja_preferences,
+                              icon_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_preferences,
                               "changed::" CAJA_PREFERENCES_DEFAULT_SORT_IN_REVERSE_ORDER,
                               G_CALLBACK (default_sort_in_reverse_order_changed_callback),
-                              icon_view);
-    g_signal_connect_swapped (caja_icon_view_preferences,
+                              icon_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_icon_view_preferences,
                               "changed::" CAJA_PREFERENCES_ICON_VIEW_DEFAULT_USE_TIGHTER_LAYOUT,
                               G_CALLBACK (default_use_tighter_layout_changed_callback),
-                              icon_view);
-    g_signal_connect_swapped (caja_icon_view_preferences,
+                              icon_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_icon_view_preferences,
                               "changed::" CAJA_PREFERENCES_ICON_VIEW_DEFAULT_ZOOM_LEVEL,
                               G_CALLBACK (default_zoom_level_changed_callback),
-                              icon_view);
-    g_signal_connect_swapped (caja_icon_view_preferences,
+                              icon_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_icon_view_preferences,
                               "changed::" CAJA_PREFERENCES_ICON_VIEW_LABELS_BESIDE_ICONS,
                               G_CALLBACK (labels_beside_icons_changed_callback),
-                              icon_view);
-    g_signal_connect_swapped (caja_icon_view_preferences,
+                              icon_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_icon_view_preferences,
                               "changed::" CAJA_PREFERENCES_ICON_VIEW_DISPLAY_GIT_BRANCH,
                               G_CALLBACK (display_git_branch_changed_callback),
-                              icon_view);
-    g_signal_connect_swapped (caja_compact_view_preferences,
+                              icon_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_compact_view_preferences,
                               "changed::" CAJA_PREFERENCES_COMPACT_VIEW_DEFAULT_ZOOM_LEVEL,
                               G_CALLBACK (default_zoom_level_changed_callback),
-                              icon_view);
-    g_signal_connect_swapped (caja_compact_view_preferences,
+                              icon_view, G_CONNECT_SWAPPED);
+    g_signal_connect_object (caja_compact_view_preferences,
                               "changed::" CAJA_PREFERENCES_COMPACT_VIEW_ALL_COLUMNS_SAME_WIDTH,
                               G_CALLBACK (all_columns_same_width_changed_callback),
-                              icon_view);
+                              icon_view, G_CONNECT_SWAPPED);
 
     g_signal_connect_object (get_icon_container (icon_view), "handle_netscape_url",
                              G_CALLBACK (icon_view_handle_netscape_url), icon_view, 0);

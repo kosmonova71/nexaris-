@@ -211,8 +211,16 @@ set_time_async (SetTimeCallbackData *data)
 	GDBusProxy *proxy;
 
 	proxy = get_bus_proxy ();
-	if (proxy == NULL)
+	if (proxy == NULL) {
+		/* report the failure instead of silently dropping the
+		 * request, which would leave callers waiting forever */
+		GError *error = g_error_new (G_IO_ERROR, G_IO_ERROR_FAILED,
+					     "Unable to contact datetime settings daemon");
+		if (data->callback)
+			data->callback (data->data, error);
+		g_error_free (error);
 		return;
+	}
 
 	data->ref_count++;
 	if (strcmp (data->call, "SetTime") == 0)

@@ -1127,6 +1127,7 @@ static void xfw_screen_sync_views_async (XfwScreen *screen);
 static void xfw_screen_ipc_refresh_async (XfwScreen *screen);
 
 static void xfw_window_finalize (GObject *object);
+static void xfw_application_remove_window (XfwApplication *app, XfwWindow *window);
 static void xfw_application_finalize (GObject *object);
 static void xfw_workspace_finalize (GObject *object);
 static void xfw_workspace_group_finalize (GObject *object);
@@ -1370,6 +1371,10 @@ xfw_window_finalize (GObject *object)
 
 	if (window->handle)
 		zwlr_foreign_toplevel_handle_v1_destroy (window->handle);
+	/* app->windows holds borrowed pointers; detach before dropping
+	 * the app ref or the application keeps a dangling XfwWindow. */
+	if (window->app)
+		xfw_application_remove_window (window->app, window);
 	g_clear_object (&window->app);
 	g_free (window->title);
 	g_free (window->app_id);
@@ -1685,6 +1690,14 @@ gboolean
 xfw_application_icon_is_fallback (XfwApplication *app)
 {
 	return TRUE;
+}
+
+static void
+xfw_application_remove_window (XfwApplication *app, XfwWindow *window)
+{
+	if (app == NULL)
+		return;
+	app->windows = g_list_remove (app->windows, window);
 }
 
 GList *

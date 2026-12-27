@@ -518,6 +518,7 @@ metar_finish (GObject *source, GAsyncResult *result, gpointer data)
                    error->message);
         request_done (info, error);
         g_error_free (error);
+        weather_info_free (info);
         return;
     }
 
@@ -558,6 +559,7 @@ metar_finish (GObject *source, GAsyncResult *result, gpointer data)
     info->valid = success;
     request_done (info, NULL);
     g_bytes_unref(bytes);
+    weather_info_free (info);
 }
 
 /* Read current conditions and fill in info structure */
@@ -588,6 +590,7 @@ metar_start_open (WeatherInfo *info)
     msg = soup_message_new_from_encoded_form (
         "GET", "https://aviationweather.gov/api/data/dataserver",
         query);
+    weather_info_ref (info);
     soup_session_send_and_read_async (info->session, msg, G_PRIORITY_DEFAULT,
                                       NULL, metar_finish, info);
 

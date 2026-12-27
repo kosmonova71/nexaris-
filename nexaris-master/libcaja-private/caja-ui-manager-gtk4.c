@@ -1156,7 +1156,7 @@ ui_manager_register_action (GtkUIManager *manager, GtkAction *action)
     else
         gaction = g_simple_action_new (action->gaction_name, NULL);
     g_simple_action_set_enabled (gaction, action->sensitive);
-    g_signal_connect (gaction, "activate", G_CALLBACK (gaction_activate_cb), action);
+    g_signal_connect_object (gaction, "activate", G_CALLBACK (gaction_activate_cb), action, 0);
     g_hash_table_insert (manager->gactions, g_strdup (action->gaction_name), gaction);
     g_action_map_add_action (G_ACTION_MAP (manager->win_actions), G_ACTION (gaction));
     action_sync_gaction (action);
@@ -1553,8 +1553,8 @@ toolbar_add_toolitem (GtkUIManager *manager, GtkWidget *box, UiNode *node)
         gtk_button_set_label (GTK_BUTTON (button),
                               ui_action_label (manager, node->action));
     gtk_widget_set_sensitive (button, action->sensitive);
-    g_signal_connect_swapped (button, "clicked",
-                              G_CALLBACK (gtk_action_activate), action);
+    g_signal_connect_object (button, "clicked",
+                              G_CALLBACK (gtk_action_activate), action, G_CONNECT_SWAPPED);
     action->proxies = g_list_append (action->proxies, button);
     toolbar_mark_managed (button, action);
     gtk_box_append (GTK_BOX (box), button);

@@ -47,6 +47,7 @@ wx_finish (GObject *source, GAsyncResult *result, gpointer data)
         g_warning ("Failed to get radar map image: %s.\n", error->message);
         request_done (info, error);
         g_error_free (error);
+        weather_info_free (info);
         return;
     }
     if (animation != NULL) {
@@ -57,6 +58,7 @@ wx_finish (GObject *source, GAsyncResult *result, gpointer data)
     }
 
     request_done (info, NULL);
+    weather_info_free (info);
 }
 
 static void
@@ -74,9 +76,12 @@ wx_got_chunk (GObject *source, GAsyncResult *result, gpointer data)
         g_warning ("Failed to get radar map image: %s.\n", error->message);
         g_error_free (error);
         request_done (info, error);
+        weather_info_free (info);
         return;
     }
 
+    /* The request ref is handed to the pixbuf decode, which releases
+     * it in wx_finish. */
     gdk_pixbuf_animation_new_from_stream_async (istream, NULL, wx_finish, data);
 }
 
@@ -108,6 +113,7 @@ wx_start_open (WeatherInfo *info)
 	return;
     }
 
+    weather_info_ref (info);
     soup_session_send_async (info->session, msg, G_PRIORITY_DEFAULT, NULL,
                              wx_got_chunk, info);
     g_free (url);

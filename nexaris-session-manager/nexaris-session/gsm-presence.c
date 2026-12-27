@@ -502,6 +502,23 @@ gsm_presence_finalize (GObject *object)
                 priv->idle_monitor = NULL;
         }
 
+        if (priv->screensaver_proxy != NULL) {
+                g_object_unref (priv->screensaver_proxy);
+                priv->screensaver_proxy = NULL;
+        }
+
+        if (priv->bus_proxy != NULL) {
+                g_object_unref (priv->bus_proxy);
+                priv->bus_proxy = NULL;
+        }
+
+        if (priv->bus_connection != NULL) {
+                dbus_g_connection_unregister_g_object (priv->bus_connection,
+                                                        G_OBJECT (presence));
+                dbus_g_connection_unref (priv->bus_connection);
+                priv->bus_connection = NULL;
+        }
+
         G_OBJECT_CLASS (gsm_presence_parent_class)->finalize (object);
 }
 

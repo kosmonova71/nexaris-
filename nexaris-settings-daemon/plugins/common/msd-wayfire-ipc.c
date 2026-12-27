@@ -23,6 +23,7 @@
 #include <errno.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <sys/time.h>
 #include <sys/un.h>
 #include <unistd.h>
 
@@ -75,19 +76,33 @@ msd_wayfire_json_escape (const gchar *str)
     return g_string_free (out, FALSE);
 }
 
-/* Locate the wayfire IPC socket: $XDG_RUNTIME_DIR/wayfire-*.socket.
- * Returns a newly allocated socket path or NULL. */
-static gchar *
-find_wayfire_socket (void)
+/* Bound every IPC round trip: a wedged compositor must not be able to
+ * block the settings daemon's main loop indefinitely. */
+#define MSD_IPC_TIMEOUT_SEC 2
+
+/* Collect candidate Wayfire IPC socket paths: $WAYFIRE_SOCKET first
+ * (exported by wayfire for its clients), then every wayfire-*.socket
+ * in $XDG_RUNTIME_DIR.  Multiple matches are possible when a stale
+ * socket from a previous session is still on disk, so callers must
+ * try each candidate until one connects. */
+static GPtrArray *
+wayfire_socket_candidates (void)
 {
+    GPtrArray *candidates;
+    const gchar *env;
     const gchar *runtime_dir;
     GDir        *dir;
     const gchar *name;
-    gchar       *result = NULL;
+
+    candidates = g_ptr_array_new_with_free_func (g_free);
+
+    env = g_getenv ("WAYFIRE_SOCKET");
+    if (env != NULL && env[0] != '\0')
+        g_ptr_array_add (candidates, g_strdup (env));
 
     runtime_dir = g_getenv ("XDG_RUNTIME_DIR");
     if (runtime_dir == NULL || runtime_dir[0] == '\0')
-        return NULL;
+        return candidates;
 
     dir = g_dir_open (runtime_dir, 0, NULL);
     if (dir != NULL)
@@ -97,49 +112,94 @@ find_wayfire_socket (void)
             if (g_str_has_prefix (name, "wayfire-") &&
                 g_str_has_suffix (name, ".socket"))
             {
-                result = g_build_filename (runtime_dir, name, NULL);
-                break;
+                gchar *path = g_build_filename (runtime_dir, name, NULL);
+                guint  i;
+
+                for (i = 0; i < candidates->len; i++)
+                    if (strcmp (candidates->pdata[i], path) == 0)
+                        break;
+                if (i == candidates->len)
+                    g_ptr_array_add (candidates, path);
+                else
+                    g_free (path);
             }
         }
         g_dir_close (dir);
     }
 
-    return result;
+    return candidates;
+}
+
+static int
+ipc_connect (const gchar *path)
+{
+    struct sockaddr_un addr;
+    struct timeval     tv;
+    gint               fd;
+
+    memset (&addr, 0, sizeof (addr));
+    addr.sun_family = AF_UNIX;
+    if (strlen (path) >= sizeof (addr.sun_path))
+        return -1;
+    strcpy (addr.sun_path, path);
+
+    fd = socket (AF_UNIX, SOCK_STREAM, 0);
+    if (fd < 0)
+        return -1;
+
+    if (connect (fd, (struct sockaddr *) &addr, sizeof (addr)) < 0)
+    {
+        close (fd);
+        return -1;
+    }
+
+    tv.tv_sec = MSD_IPC_TIMEOUT_SEC;
+    tv.tv_usec = 0;
+    setsockopt (fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof (tv));
+    setsockopt (fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof (tv));
+
+    return fd;
+}
+
+static gboolean
+ipc_send_all (gint fd, const gchar *buf, gsize len)
+{
+    gsize sent = 0;
+
+    while (sent < len)
+    {
+        gssize n = send (fd, buf + sent, len - sent, 0);
+
+        if (n > 0)
+        {
+            sent += (gsize) n;
+            continue;
+        }
+        if (n < 0 && errno == EINTR)
+            continue;
+        return FALSE;
+    }
+
+    return TRUE;
 }
 
 static gboolean
 ipc_round_trip (const gchar *path, const gchar *request, gchar **response)
 {
-    struct sockaddr_un addr;
-    gint                fd;
     guint32             len;
     gchar              *buf;
     gssize              n;
     guint32             rlen;
     guint32             off;
-
-    memset (&addr, 0, sizeof (addr));
-    addr.sun_family = AF_UNIX;
-    if (strlen (path) >= sizeof (addr.sun_path))
-        return FALSE;
-    strcpy (addr.sun_path, path);
-
-    fd = socket (AF_UNIX, SOCK_STREAM, 0);
-    if (fd < 0)
-        return FALSE;
-
-    if (connect (fd, (struct sockaddr *) &addr, sizeof (addr)) < 0)
-    {
-        close (fd);
-        return FALSE;
-    }
+    gint                fd;
 
     len = (guint32) strlen (request);
     if (len == 0 || len > MSD_IPC_MAX_FRAME)
-    {
-        close (fd);
         return FALSE;
-    }
+
+    fd = ipc_connect (path);
+    if (fd < 0)
+        return FALSE;
 
     /* Request: 4-byte LE length + payload.  Send header and payload. */
     {
@@ -148,18 +208,12 @@ ipc_round_trip (const gchar *path, const gchar *request, gchar **response)
         header[1] = (gchar) ((len >> 8) & 0xff);
         header[2] = (gchar) ((len >> 16) & 0xff);
         header[3] = (gchar) ((len >> 24) & 0xff);
-        n = send (fd, header, 4, 0);
-        if (n != 4)
+        if (!ipc_send_all (fd, header, 4) ||
+            !ipc_send_all (fd, request, len))
         {
             close (fd);
             return FALSE;
         }
-    }
-    n = send (fd, request, len, 0);
-    if (n != (gssize) len)
-    {
-        close (fd);
-        return FALSE;
     }
 
     /* Response: 4-byte LE length + payload. */
@@ -202,25 +256,40 @@ ipc_round_trip (const gchar *path, const gchar *request, gchar **response)
 gboolean
 msd_wayfire_ipc_available (void)
 {
-    gchar *path = find_wayfire_socket ();
-    if (path == NULL)
-        return FALSE;
+    GPtrArray *candidates;
+    guint      i;
+    gboolean   available = FALSE;
 
-    g_free (path);
-    return TRUE;
+    candidates = wayfire_socket_candidates ();
+    for (i = 0; i < candidates->len && !available; i++)
+    {
+        gint fd = ipc_connect (candidates->pdata[i]);
+        if (fd >= 0)
+        {
+            close (fd);
+            available = TRUE;
+        }
+    }
+
+    g_ptr_array_free (candidates, TRUE);
+    return available;
 }
 
 gchar *
 msd_wayfire_ipc_call (const gchar *method,
                       const gchar *data_json)
 {
-    gchar       *path;
-    GString     *req;
-    gchar       *resp = NULL;
+    GPtrArray *candidates;
+    GString   *req;
+    gchar     *resp = NULL;
+    guint      i;
 
-    path = find_wayfire_socket ();
-    if (path == NULL)
+    candidates = wayfire_socket_candidates ();
+    if (candidates->len == 0)
+    {
+        g_ptr_array_free (candidates, TRUE);
         return NULL;
+    }
 
     req = g_string_new ("{\"method\":\"");
     g_string_append (req, method);
@@ -228,11 +297,10 @@ msd_wayfire_ipc_call (const gchar *method,
     g_string_append (req, data_json != NULL ? data_json : "{}");
     g_string_append_c (req, '}');
 
-    resp = NULL;
-    if (!ipc_round_trip (path, req->str, &resp))
-        resp = NULL;
+    for (i = 0; i < candidates->len && resp == NULL; i++)
+        ipc_round_trip (candidates->pdata[i], req->str, &resp);
 
-    g_free (path);
+    g_ptr_array_free (candidates, TRUE);
     g_string_free (req, TRUE);
     return resp;
 }

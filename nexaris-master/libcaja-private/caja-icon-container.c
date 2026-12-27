@@ -183,6 +183,7 @@ static double	     get_mirror_x_position                     (CajaIconContainer 
         double x);
 static void         text_ellipsis_limit_changed_container_callback  (gpointer callback_data);
 
+static gboolean      popup_menu                                      (GtkWidget *widget);
 static int compare_icons_horizontal (CajaIconContainer *container,
                                      CajaIcon *icon_a,
                                      CajaIcon *icon_b);
@@ -4308,70 +4309,8 @@ select_previous_or_next_icon (CajaIconContainer *container,
 }
 #endif
 
-static void
-destroy (GtkWidget *object)
-{
-    CajaIconContainer *container;
-
-    container = CAJA_ICON_CONTAINER (object);
-
-    caja_icon_container_clear (container);
-
-    if (container->details->rubberband_info.timer_id != 0)
-    {
-        g_source_remove (container->details->rubberband_info.timer_id);
-        container->details->rubberband_info.timer_id = 0;
-    }
-
-    if (container->details->idle_id != 0)
-    {
-        g_source_remove (container->details->idle_id);
-        container->details->idle_id = 0;
-    }
-
-    if (container->details->stretch_idle_id != 0)
-    {
-        g_source_remove (container->details->stretch_idle_id);
-        container->details->stretch_idle_id = 0;
-    }
-
-    if (container->details->align_idle_id != 0)
-    {
-        g_source_remove (container->details->align_idle_id);
-        container->details->align_idle_id = 0;
-    }
-
-    if (container->details->selection_changed_id != 0)
-    {
-        g_source_remove (container->details->selection_changed_id);
-        container->details->selection_changed_id = 0;
-    }
-
-    if (container->details->size_allocation_count_id != 0)
-    {
-        g_source_remove (container->details->size_allocation_count_id);
-        container->details->size_allocation_count_id = 0;
-    }
-
-    /* destroy interactive search dialog */
-    if (container->details->search_window)
-    {
-        /*current GTK docs do not advise calling gtk_widget_destroy on child widgets
-         *gtk_widget_destroy (container->details->search_window);
-         *also note that GtkContainer destroys it's child widgets when it is destroyed
-         */
-        container->details->search_window = NULL;
-        container->details->search_entry = NULL;
-        if (container->details->typeselect_flush_timeout)
-        {
-            g_source_remove (container->details->typeselect_flush_timeout);
-            container->details->typeselect_flush_timeout = 0;
-        }
-    }
-
-    /* GTK4: GtkWidgetClass.destroy was removed; disposal is handled by
-     * GObject dispose/finalize. */
-}
+/* GTK4: GtkWidgetClass.destroy was removed; its timer cleanup moved
+ * into finalize() below. */
 
 static void
 finalize (GObject *object)
@@ -4386,6 +4325,51 @@ finalize (GObject *object)
     g_signal_handlers_disconnect_by_func (caja_desktop_preferences,
                                           text_ellipsis_limit_changed_container_callback,
                                           object);
+
+    /* GTK4: GtkWidgetClass.destroy is gone, so the timer cleanup that
+     * used to live in destroy() must happen here — every pending
+     * idle/timeout below carries a raw container pointer and would
+     * otherwise fire on freed memory. */
+    if (details->rubberband_info.timer_id != 0)
+    {
+        g_source_remove (details->rubberband_info.timer_id);
+        details->rubberband_info.timer_id = 0;
+    }
+    if (details->idle_id != 0)
+    {
+        g_source_remove (details->idle_id);
+        details->idle_id = 0;
+    }
+    if (details->stretch_idle_id != 0)
+    {
+        g_source_remove (details->stretch_idle_id);
+        details->stretch_idle_id = 0;
+    }
+    if (details->align_idle_id != 0)
+    {
+        g_source_remove (details->align_idle_id);
+        details->align_idle_id = 0;
+    }
+    if (details->selection_changed_id != 0)
+    {
+        g_source_remove (details->selection_changed_id);
+        details->selection_changed_id = 0;
+    }
+    if (details->size_allocation_count_id != 0)
+    {
+        g_source_remove (details->size_allocation_count_id);
+        details->size_allocation_count_id = 0;
+    }
+    if (details->keyboard_icon_reveal_timer_id != 0)
+    {
+        g_source_remove (details->keyboard_icon_reveal_timer_id);
+        details->keyboard_icon_reveal_timer_id = 0;
+    }
+    if (details->typeselect_flush_timeout != 0)
+    {
+        g_source_remove (details->typeselect_flush_timeout);
+        details->typeselect_flush_timeout = 0;
+    }
 
     g_hash_table_destroy (details->icon_set);
     details->icon_set = NULL;
@@ -6016,13 +6000,20 @@ key_press_event (GtkWidget *widget,
         case GDK_KEY_F10:
             /* handle Ctrl+F10 because we want to display the
              * background popup even if something is selected.
-             * The other cases are handled by popup_menu().
-             */
+             * GTK4: the "popup-menu" keybinding is gone, so Shift+F10
+             * and the Menu key are routed here directly. */
             if (event->state & GDK_CONTROL_MASK)
             {
                 handled = handle_popups (container, event,
                                          "context_click_background");
             }
+            else if (event->state & GDK_SHIFT_MASK)
+            {
+                handled = popup_menu (widget);
+            }
+            break;
+        case GDK_KEY_Menu:
+            handled = popup_menu (widget);
             break;
         /* GTK4: Control+V is no longer eaten here; it must propagate
          * to the window-level shortcut controller for Paste. */
@@ -6250,17 +6241,17 @@ caja_icon_container_constructor (GType                  type,
     container = CAJA_ICON_CONTAINER (object);
     if (caja_icon_container_get_is_desktop (container))
     {
-        g_signal_connect_swapped (caja_desktop_preferences,
+        g_signal_connect_object (caja_desktop_preferences,
                                   "changed::" CAJA_PREFERENCES_DESKTOP_TEXT_ELLIPSIS_LIMIT,
                                   G_CALLBACK (text_ellipsis_limit_changed_container_callback),
-                                  container);
+                                  container, G_CONNECT_SWAPPED);
     }
     else
     {
-        g_signal_connect_swapped (caja_icon_view_preferences,
+        g_signal_connect_object (caja_icon_view_preferences,
                                   "changed::" CAJA_PREFERENCES_ICON_VIEW_TEXT_ELLIPSIS_LIMIT,
                                   G_CALLBACK (text_ellipsis_limit_changed_container_callback),
-                                  container);
+                                  container, G_CONNECT_SWAPPED);
     }
 
     return object;
@@ -7443,8 +7434,12 @@ icon_destroy (CajaIconContainer *container,
 
     if (was_selected)
     {
-        /* Coalesce multiple removals causing multiple selection_changed events */
-        details->selection_changed_id = g_idle_add (selection_changed_at_idle_callback, container);
+        /* Coalesce multiple removals causing multiple selection_changed events.
+         * Guard against re-arming: a second g_idle_add here would orphan the
+         * first source id, leaving an untracked callback that can fire after
+         * the container is finalized. */
+        if (details->selection_changed_id == 0)
+            details->selection_changed_id = g_idle_add (selection_changed_at_idle_callback, container);
     }
 }
 

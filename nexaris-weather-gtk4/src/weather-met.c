@@ -162,6 +162,7 @@ met_finish (GObject *source, GAsyncResult *result, gpointer data)
                    error->message);
         request_done (info, error);
         g_error_free (error);
+        weather_info_free (info);
         return;
     }
 
@@ -169,6 +170,7 @@ met_finish (GObject *source, GAsyncResult *result, gpointer data)
     info->forecast = met_parse (response_body, len);
     g_bytes_unref (bytes);
     request_done (info, NULL);
+    weather_info_free (info);
 }
 
 void
@@ -182,6 +184,7 @@ metoffice_start_open (WeatherInfo *info)
     url = g_strdup_printf ("http://www.metoffice.gov.uk/weather/europe/uk/%s.html", loc->zone + 1);
 
     msg = soup_message_new ("GET", url);
+    weather_info_ref (info);
     soup_session_send_and_read_async (info->session, msg, G_PRIORITY_DEFAULT,
                                       NULL, met_finish, info);
     g_free (url);

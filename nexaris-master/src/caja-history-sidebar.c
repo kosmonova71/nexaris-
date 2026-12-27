@@ -325,10 +325,10 @@ caja_history_sidebar_init (CajaHistorySidebar *sidebar)
                                    GTK_EVENT_CONTROLLER (click_gesture));
     }
 
-    g_signal_connect_swapped (caja_preferences,
+    g_signal_connect_object (caja_preferences,
                               "changed::" CAJA_PREFERENCES_CLICK_POLICY,
                               G_CALLBACK(click_policy_changed_callback),
-                              sidebar);
+                              sidebar, G_CONNECT_SWAPPED);
     update_click_policy (sidebar);
 }
 

@@ -78,7 +78,7 @@ activate_cb (GtkWidget  *widget,
 
   id = GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (widget), "item-id"));
   dbus_item = g_hash_table_lookup (menu->items, GUINT_TO_POINTER (id));
-  if (dbus_item == NULL || dbus_item->submenu != NULL)
+  if (dbus_item == NULL || dbus_item->submenu != NULL || menu->proxy == NULL)
     return;
 
   sn_dbus_menu_gen_call_event_sync (menu->proxy, id, "clicked",
@@ -169,27 +169,36 @@ get_layout_cb (GObject      *source_object,
                GAsyncResult *res,
                gpointer      user_data)
 {
-  GVariant *layout;
+  GVariant *layout = NULL;
   guint revision;
   GError *error;
   SnDBusMenu *menu;
+
+  menu = SN_DBUS_MENU (user_data);
 
   error = NULL;
   sn_dbus_menu_gen_call_get_layout_finish (SN_DBUS_MENU_GEN (source_object),
                                            &revision, &layout, res, &error);
 
-  if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  /* the menu was disposed while GetLayout was in flight
+   * (cancellable is cleared in dispose), or the watched name
+   * vanished (proxy cleared) */
+  if (menu->cancellable == NULL || menu->proxy == NULL ||
+      g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
     {
-      g_error_free (error);
+      if (error != NULL)
+        g_error_free (error);
+      if (menu->cancellable == NULL && layout != NULL)
+        g_variant_unref (layout);
+      g_object_unref (menu);
       return;
     }
-
-  menu = SN_DBUS_MENU (user_data);
 
   if (error != NULL)
     {
       g_warning ("%s", error->message);
       g_error_free (error);
+      g_object_unref (menu);
       return;
     }
 
@@ -197,6 +206,8 @@ get_layout_cb (GObject      *source_object,
   layout_parse (menu, layout, menu->box);
 
   g_variant_unref (layout);
+
+  g_object_unref (menu);
 }
 
 static void
@@ -205,9 +216,14 @@ update_layout (SnDBusMenu *menu,
 {
   gint depth;
 
+  if (menu->proxy == NULL)
+    return;
+
   parent = 0;
   depth = -1;
 
+  /* get_layout_cb holds its own ref on menu */
+  g_object_ref (menu);
   sn_dbus_menu_gen_call_get_layout (menu->proxy, parent, depth,
                                     property_names, menu->cancellable,
                                     get_layout_cb, menu);
@@ -269,7 +285,10 @@ static void
 map_cb (GtkWidget  *widget,
         SnDBusMenu *menu)
 {
-  gboolean need_update;
+  gboolean need_update = FALSE;
+
+  if (menu->proxy == NULL)
+    return;
 
   sn_dbus_menu_gen_call_event_sync (menu->proxy, 0, "opened",
                                     g_variant_new ("v", g_variant_new_int32 (0)),
@@ -289,6 +308,9 @@ static void
 unmap_cb (GtkWidget  *widget,
           SnDBusMenu *menu)
 {
+  if (menu->proxy == NULL)
+    return;
+
   sn_dbus_menu_gen_call_event_sync (menu->proxy, 0, "closed",
                                     g_variant_new ("v", g_variant_new_int32 (0)),
                                     GDK_CURRENT_TIME,
@@ -307,21 +329,32 @@ proxy_ready_cb (GObject      *source_object,
   error = NULL;
   proxy = sn_dbus_menu_gen_proxy_new_finish (res, &error);
 
-  if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  menu = SN_DBUS_MENU (user_data);
+
+  /* the menu was disposed while the proxy was being created
+   * (cancellable is cleared in dispose) */
+  if (menu->cancellable == NULL ||
+      g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
     {
-      g_error_free (error);
+      if (proxy != NULL)
+        g_object_unref (proxy);
+      if (error != NULL)
+        g_error_free (error);
+      g_object_unref (menu);
       return;
     }
-
-  menu = SN_DBUS_MENU (user_data);
-  menu->proxy = proxy;
 
   if (error)
     {
       g_warning ("%s", error->message);
       g_error_free (error);
+      if (proxy != NULL)
+        g_object_unref (proxy);
+      g_object_unref (menu);
       return;
     }
+
+  menu->proxy = proxy;
 
   g_signal_connect (proxy, "items-properties-updated",
                     G_CALLBACK (items_properties_updated_cb), menu);
@@ -336,6 +369,8 @@ proxy_ready_cb (GObject      *source_object,
   g_signal_connect (menu, "unmap", G_CALLBACK (unmap_cb), menu);
 
   update_layout (menu, 0);
+
+  g_object_unref (menu);
 }
 
 static void
@@ -348,6 +383,8 @@ name_appeared_cb (GDBusConnection *connection,
 
   menu = SN_DBUS_MENU (user_data);
 
+  /* proxy_ready_cb holds this ref until the proxy is created (or fails) */
+  g_object_ref (menu);
   sn_dbus_menu_gen_proxy_new (connection, G_DBUS_PROXY_FLAGS_NONE,
                               menu->bus_name, menu->object_path,
                               menu->cancellable, proxy_ready_cb, menu);

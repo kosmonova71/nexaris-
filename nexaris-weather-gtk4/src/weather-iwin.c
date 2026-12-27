@@ -399,6 +399,7 @@ iwin_finish (GObject *source, GAsyncResult *result, gpointer data)
                    error->message);
         request_done (info, error);
         g_error_free (error);
+        weather_info_free (info);
         return;
     }
 
@@ -410,6 +411,7 @@ iwin_finish (GObject *source, GAsyncResult *result, gpointer data)
 
     g_bytes_unref (bytes);
     request_done (info, NULL);
+    weather_info_free (info);
 }
 
 /* Get forecast into newly alloc'ed string */
@@ -449,6 +451,7 @@ iwin_start_open (WeatherInfo *info)
 
             msg = soup_message_new ("GET", url);
             g_free (url);
+            weather_info_ref (info);
             soup_session_send_and_read_async (info->session, msg,
                                               G_PRIORITY_DEFAULT,
                                               NULL, iwin_finish, info);
@@ -482,6 +485,7 @@ iwin_start_open (WeatherInfo *info)
 
     msg = soup_message_new ("GET", url);
     g_free (url);
+    weather_info_ref (info);
     soup_session_send_and_read_async (info->session, msg, G_PRIORITY_DEFAULT,
                                       NULL, iwin_finish, info);
 
