@@ -1,6 +1,8 @@
 ### libnexaris-kbd 1.28.0
 
   * Translations update
+  * nexariskbd-status: avoid GLib criticals on Wayland by returning early
+    from global teardown when the XKL engine was never created
 
 ### libnexaris-kbd 1.27.1
 

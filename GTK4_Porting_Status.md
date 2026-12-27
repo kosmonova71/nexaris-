@@ -136,6 +136,33 @@ feature gaps.
 - **libNexariskbd-gtk4 keyboard visuals are X11-only**: XKB event
   handling and the status/indicator widgets use a private X
   connection under `#ifdef GDK_WINDOWING_X11`; no Wayland backend.
+  There is no Wayland equivalent to port to:
+  - **libxklavier (`xkl_*`) is X11-only.** `XklEngine` is built from
+    an X11 `Display`; on Wayland `xkl_engine_get_instance()` has no
+    display and `globals.engine` stays `NULL`, so the layout
+    indicator cannot be populated. `configure.ac` hard-requires
+    `libxklavier` (`PKG_CHECK_MODULES(LIBXKLAVIER, …)`); the library
+    cannot be built without it.
+  - **Keyboard drawing needs XKB *geometry*, which xkbcommon does not
+    expose.** `nexariskbd-keyboard-drawing.c` renders key shapes from
+    the X server's XKB geometry (`XkbGetGeometry` / `XKBgeom`); there
+    is no xkbcommon API for key geometry, so a functional keyboard
+    widget cannot be reproduced from Wayland's `xkb_keymap` alone.
+  - **No runtime layout-switch protocol.** Wayfire reads `xkb_layout`/
+    `xkb_variant` from `wayfire.ini` at startup and exposes no IPC to
+    change the active group at runtime (Wayfire's own keyboard-layout
+    support is also still in progress), so there is nothing for an
+    indicator to drive.
+  - The Nexariscontrol-center **keyboard capplet** calls `xkl_*`
+    directly and is therefore likewise left as-is on Wayland.
+  On Wayland the library loads and stays **inert** rather than
+  regressing: `nexariskbd_status_init()` bails with an "XKB
+  initialization error" tooltip when the engine is `NULL`, and
+  `nexariskbd_status_global_term()` now returns early when the engine
+  was never created (previously it called `xkl_engine_stop_listen(NULL)`
+  and `g_object_unref(NULL)` on the never-initialised settings objects,
+  producing GLib criticals during teardown). Fixed + build-verified
+  2026-12-27.
 - **Nexariscontrol-center capplets**: appearance, display,
   keybindings, keyboard, mouse, time-admin, about-me,
   default-applications, accessibility, network (+ common lib) are built

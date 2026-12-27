@@ -787,6 +787,16 @@ static void
 nexariskbd_status_global_term (void)
 {
 	xkl_debug (100, "*** Last  NexariskbdStatus instance *** \n");
+
+	/* On Wayland the XKL engine is never created (libxklavier needs an
+	 * X11 display), so nexariskbd_status_global_init() bailed out early
+	 * and none of the globals below were set up.  Tearing them down
+	 * anyway would call xkl_engine_stop_listen(NULL) and
+	 * g_object_unref(NULL) (on the never-created settings objects),
+	 * producing GLib criticals.  Nothing to do in that case. */
+	if (globals.engine == NULL)
+		return;
+
 	nexariskbd_status_stop_listen ();
 
 	nexariskbd_desktop_config_stop_listen (&globals.cfg);
