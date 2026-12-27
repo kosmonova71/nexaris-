@@ -110,7 +110,7 @@ The following GTK3 APIs were removed in GTK4 and are used extensively across the
 
 | File | Count |
 |------|-------|
-| caja-actions/src/cact/cact-ifolders-tab.c | 2 (GTK_STOCK_CANCEL, GTK_STOCK_OPEN) |
+| caja-actions/src/cact/cact-ifolders-tab.c | 2 (GTK_STOCK_CANCEL, GTK_STOCK_OPEN) — both inside `#if 0`, not compiled |
 
 ### 1.7 `delete-event` signal (removed — use `close-request` or `GtkWindow::close-request`)
 
@@ -127,11 +127,7 @@ The following GTK3 APIs were removed in GTK4 and are used extensively across the
 ### Bug 1 — NULL container passed to `gtk_container_remove`
 **File:** `nexaris-control-center/capplets/appearance/appearance-ui.c:84-86`
 
-```c
-gtk_container_remove(NULL, ...);
-gtk_container_remove(NULL, ...);
-```
-Passing `NULL` as the container to `gtk_container_remove` is undefined behavior and will crash. This must be fixed regardless of GTK4 porting.
+**Status:** Fixed. A grep of the working tree finds no `gtk_container_remove(NULL)` call.
 
 ---
 
@@ -200,3 +196,50 @@ This file provides compile-only stubs for GTK4 builds:
 - Directory listings for: caja-actions/src/cact, nexaris-desktop/libnexaris-desktop, nexaris-control-center/capplets, nexaris-common, nexaris-applets, nexaris-extensions
 
 ---
+
+---
+
+## 2026-12-27 Build Verification Update
+
+### caja-actions does not build under GTK4 (blocks install.sh)
+
+`caja-actions-master` configures against GTK4 (`gtk_required=4.0`,
+`NA_CHECK_MODULE([GTK4], [gtk4], ...)`), but its GUI port is incomplete.
+A full in-tree `make` fails with 300+ errors across 14 translation units:
+
+| File | Errors | Dominant missing APIs |
+|------|--------|-----------------------|
+| cact-menubar.c | 149 | GtkUIManager/GtkActionGroup/GtkAction, gtk_container_add, GTK_CONTAINER |
+| cact-menubar-priv.h | 66 | GtkAction/GtkUIManager declarations |
+| cact-icon-chooser.c | 33 | GtkIconTheme (gtk_icon_theme_get_default/list_icons/list_contexts), gtk_icon_theme_load_icon, gtk_icon_size_lookup, GTK_ICON_SIZE_DND, GTK_ICON_LOOKUP_GENERIC_FALLBACK, GtkListStore deprecations |
+| cact-ienvironment-tab.c | 15 | gtk_toggle_button_set_inconsistent, GTK_RADIO_BUTTON, gtk_entry_get/set_text |
+| cact-iexecution-tab.c | 11 | gtk_toggle_button_set_inconsistent, GTK_RADIO_BUTTON, gtk_entry_get/set_text |
+| cact-iaction-tab.c | 10 | gtk_frame_set_shadow_type, GTK_SHADOW_IN, gtk_widget_override_color, gtk_entry_get/set_text |
+| cact-menubar-edit.c | 8 | GtkUIManager/GtkAction |
+| cact-main-toolbar.c / .h | 12 | GtkActionGroup/GtkUIManager, gtk_container_get_children, GTK_CONTAINER |
+| cact-ifolders-tab.c | 6 | gtk_file_chooser_set_current_folder_uri/get_current_folder_uri, gtk_dialog_run, gtk_widget_destroy |
+| cact-main-statusbar.c | 5 | gtk_icon_size_lookup, gtk_icon_size_lookup, gtk_frame_set_shadow_type |
+| cact-icommand-tab.c | 5 | gtk_entry_get/set_text |
+| cact-match-list.c | 3 | GdkEventKey, on_key_pressed_event |
+| cact-main-window.c | 2 | GTK_CONTAINER, cact_tree_view_new |
+
+Because `install.sh` runs under `set -euo pipefail`, adding caja-actions to
+`projects`/`project_aliases`/`project_dirs` in commit 962a979c makes a full
+install abort on caja-actions even though every other component builds.
+
+**Action taken:** reverted the caja-actions install.sh wiring. Re-add it only
+when the GTK4 port compiles; priority port order: menubar/toolbar to
+GMenu/GAction (or GtkMenuBuilder), icon chooser to GtkIconTheme + GtkPicture,
+tree views to GtkListView/GListStore, assistants to GtkWindow/GtkStack, file
+choosers to GtkFileDialog.
+
+### Other verification results
+
+- `meson test -C nexaris-control-center/builddir_installer`: 2/2 OK.
+- The `GTK_STOCK_CANCEL/OPEN` hits in `cact-ifolders-tab.c` are inside the
+  `#if 0` historical block, so they are not active findings.
+- The `gtk_container_remove(NULL, ...)` finding in
+  `nexaris-control-center/capplets/appearance/appearance-ui.c` is already
+  fixed (no active occurrence).
+- The `nexaris_bg_draw()` pixbuf copy fix in commit 962a979c is present and
+  compiles (nexaris-desktop builds as part of install.sh).
