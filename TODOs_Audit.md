@@ -96,7 +96,7 @@ This audit documents all remaining TODOs, known gaps, and follow-up work items f
 ### Nexarisnotification-daemon
 - [x] GTK4, installed (verified).
 - [x] Daemon + 4 theme engines + properties ported.
-- [ ] Panel applet not ported (--disable-applet default).
+- [x] Panel applet ported to GTK4 (GSimpleActionGroup/GMenu + GtkPopover history); `--enable-applet` and `--enable-in-process` now default to yes; builds as `libnexaris-notification-applet.so` (verified 2026-12-27).
 - [ ] Need: Verify daemon functionality remains complete.
 
 ### mozo

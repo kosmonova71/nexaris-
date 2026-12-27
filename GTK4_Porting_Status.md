@@ -210,7 +210,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | Nexarisuser-share | ✅ builds, zero warnings | partial | ✅ | flock() singleton replaces X selection; obexpush tray icon uses the shared `nexaris-libs/nexaris-sni` SNI (optional Bluetooth path ported and manually compiled; default build disables Bluetooth and does not compile it); .ui ported to 4.0 |
 | python-caja | ✅ builds | n/a (binding) | ✅ | C ext on GTK4 libcaja-extension; examples still GTK2-era (docs-only) |
 | Nexarisapplets | ✅ links | ✅ session | ✅ | GTK4 port 2026-12-06; in-process applets (see applets section) |
-| Nexarisnotification-daemon | ✅ GTK4, installed | ✅ private-bus D-Bus lifecycle | ✅ | `GetServerInformation`, `GetCapabilities`, `Notify`, and `CloseNotification` passed with staged GTK4 theme engines; visual popup rendering not confirmed; legacy GtkUIManager applet remains GTK3 and disabled (`--disable-applet` default) |
+| Nexarisnotification-daemon | ✅ GTK4, installed | ✅ private-bus D-Bus lifecycle | ✅ | `GetServerInformation`, `GetCapabilities`, `Notify`, and `CloseNotification` passed with staged GTK4 theme engines; visual popup rendering not confirmed; panel applet ported to GTK4 (`GSimpleActionGroup`/`GMenu` + `GtkPopover` history) and built in-process, now enabled by default |
 | mozo | ✅ GTK4, launches | ✅ Xvfb smoke | ✅ | menu editor rewritten to GTK4 (`Gtk.Popover`/`DragSource`); `NexarisMenu-2.0` typelib via Nexarismenus introspection |
 | Nexarissensors-applet | ❌ GTK3, never built | — | — | gated behind `install.sh --with-gtk3`; GTK4 porting in progress |
 | caja-extensions | ✅ all 9 modules build+load | ✅ extension init verified under cage | ✅ | share, sendto (gio plugins), gksu, and audio-video-properties ported to GTK4; all extension .so + .caja-extension desktop files staged; runtime load verified — `caja_module_setup` now dedupes CAJA_EXTENSION_DIRS vs compiled-in dir (was double-loading every extension); sendto upnp/pidgin/gajim providers disabled (missing gupnp/dbus-glib at build) |
@@ -3619,3 +3619,44 @@ Same class of fix as the panel menu bar
 `nexaris-panel-master/nexaris-panel/menu.c`, 12 sites): any code ported
 from `gtk_widget_show_all()` needs per-child visibility calls rather than
 a single container call.
+
+## Notification-daemon panel applet GTK4 port (2026-12-27)
+
+The notification applet (`src/capplet/nexaris-notification-applet.c`,
+`nexaris-notification-applet-history.c`) was still GTK3 and built off by
+default. Ported it to GTK4 and turned it on:
+
+- **Menu**: replaced the GTK3 `GtkActionGroup` + GtkUIManager
+  `nexaris-notification-applet-menu.xml` with a native
+  `GSimpleActionGroup` inserted as the `"notif"` action prefix
+  (`g_simple_action_group_new` + `g_simple_action_new` +
+  `gtk_widget_insert_action_group`), and converted the resource to a
+  GtkBuilder `<menu>` (GMenuModel) consumed by
+  `nexaris_panel_applet_setup_menu_from_resource`. `do-not-disturb` and
+  `history-enabled` are stateful `GSimpleAction`s bound to GSettings via
+  `change-state`; the popup is built by the panel-applet lib's right-click
+  gesture.
+- **History popup**: the old `GTK_WINDOW_POPUP` + `gtk_window_move`
+  window is impossible on Wayland, so it is now a `GtkPopover` anchored to
+  the applet (`gtk_popover_set_child` + `gtk_widget_set_parent` +
+  `gtk_popover_popup`/`popdown`); the max height comes from
+  `gdk_display_get_monitors`/`gdk_monitor_get_geometry` (replacing
+  `gdk_screen_get_height`).
+- **Icons/actions**: `gtk_icon_theme_load_surface`/`gtk_icon_theme_load_icon`
+  and `GTK_ICON_LOOKUP_USE_BUILTIN` are gone in GTK4, so icons use
+  `gtk_image_set_from_icon_name`/`gtk_image_new_from_file` +
+  `gtk_image_set_pixel_size`; clicks use a `GtkGestureClick` controller;
+  `gtk_container_add`/`gtk_box_pack_start` → `gtk_box_append`/
+  `gtk_overlay_set_child`/`gtk_scrolled_window_set_child`; the size signal
+  is `change-size` (hyphen).
+- **Build enable**: `configure.ac` now defaults `--enable-applet` and
+  `--enable-in-process` to `yes` (out-of-process applets need X11
+  GtkPlug, so in-process is required on Wayland-only).
+
+Verified: `./autogen.sh --prefix=/usr && make` builds
+`libnexaris-notification-applet.so` with no warnings in the applet
+sources, and the converted `menu.xml` parses via `gtk_builder_add_from_string`
+into a `GMenuModel` (3 sections; actions `notif.do-not-disturb`,
+`notif.history-enabled`, `notif.show-history`, `notif.clear-history`,
+`notif.mark-all-read`, `notif.preferences`, `notif.about`).
+

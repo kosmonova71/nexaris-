@@ -41,7 +41,9 @@ typedef struct
   GtkWidget       *status_image;
   GtkWidget       *overlay;
   GtkWidget       *count_label;
-  GtkActionGroup  *action_group;
+  GSimpleActionGroup *action_group;
+  GSimpleAction   *dnd_action;
+  GSimpleAction   *history_action;
   GSettings       *settings;
   guint            unread_count;
   guint            update_timer_id;
@@ -51,19 +53,24 @@ typedef struct
 } NexarisNotificationApplet;
 
 static void
-show_about      (GtkAction              *action,
+show_about      (GSimpleAction            *action,
+                 GVariant                 *parameter,
                  NexarisNotificationApplet *applet);
 static void
-call_properties (GtkAction              *action,
+call_properties (GSimpleAction            *action,
+                 GVariant                 *parameter,
                  NexarisNotificationApplet *applet);
 static void
-call_show_history (GtkAction              *action,
+call_show_history (GSimpleAction            *action,
+                   GVariant                 *parameter,
                    NexarisNotificationApplet *applet);
-void
-call_clear_history (GtkAction              *action,
+static void
+call_clear_history (GSimpleAction            *action,
+                    GVariant                 *parameter,
                     NexarisNotificationApplet *applet);
 static void
-call_mark_all_read (GtkAction              *action,
+call_mark_all_read (GSimpleAction            *action,
+                    GVariant                 *parameter,
                     NexarisNotificationApplet *applet);
 
 /* D-Bus and notification history functions */
@@ -79,25 +86,14 @@ static gboolean
 periodic_update_count   (NexarisNotificationApplet *applet);
 
 /* Click handler functions */
-static gboolean
-applet_button_press_cb  (GtkWidget              *widget,
-                         GdkEventButton         *event,
+static void
+applet_button_press_cb  (GtkGestureClick           *gesture,
+                         gint                       n_press,
+                         gdouble                    x,
+                         gdouble                    y,
                          NexarisNotificationApplet *applet);
 static void
 toggle_do_not_disturb   (NexarisNotificationApplet *applet);
-
-static const GtkActionEntry applet_menu_actions [] = {
-  { "ShowHistory", "document-open-recent", N_("_Show History"),
-    NULL, NULL, G_CALLBACK (call_show_history) },
-  { "ClearHistory", "edit-clear", N_("_Clear History"),
-    NULL, NULL, G_CALLBACK (call_clear_history) },
-  { "MarkAllRead", "edit-select-all", N_("_Mark All as Read"),
-    NULL, NULL, G_CALLBACK (call_mark_all_read) },
-  { "Preferences", "document-properties", N_("_Preferences"),
-    NULL, NULL, G_CALLBACK (call_properties) },
-  { "About", "help-about", N_("_About"),
-    NULL, NULL, G_CALLBACK (show_about) }
-};
 
 static const char* notification_properties[] = {
   "nexaris-notification-properties",
@@ -121,35 +117,43 @@ applet_destroy (NexarisPanelApplet *applet_widget,
   }
 
   g_object_unref (applet->settings);
+  g_object_unref (applet->dnd_action);
+  g_object_unref (applet->history_action);
   g_object_unref (applet->action_group);
   g_free (applet);
 }
 
 static void
-call_show_history (GtkAction              *action,
+call_show_history (GSimpleAction            *action,
+                   GVariant                 *parameter,
                    NexarisNotificationApplet *applet)
 {
   (void) action;
+  (void) parameter;
 
   if (applet->history_context)
     show_notification_history (applet->history_context);
 }
 
-void
-call_clear_history (GtkAction              *action,
+static void
+call_clear_history (GSimpleAction            *action,
+                    GVariant                 *parameter,
                     NexarisNotificationApplet *applet)
 {
   (void) action;
+  (void) parameter;
 
   if (dbus_context_clear_notification_history (applet->dbus_context))
     update_unread_count (applet);
 }
 
 static void
-call_mark_all_read (GtkAction              *action,
+call_mark_all_read (GSimpleAction            *action,
+                    GVariant                 *parameter,
                     NexarisNotificationApplet *applet)
 {
   (void) action;
+  (void) parameter;
 
   /* Update count after marking all as read */
   if (dbus_context_mark_all_notifications_as_read (applet->dbus_context))
@@ -157,18 +161,20 @@ call_mark_all_read (GtkAction              *action,
 }
 
 static void
-call_properties (GtkAction              *action,
+call_properties (GSimpleAction            *action,
+                 GVariant                 *parameter,
                  NexarisNotificationApplet *applet)
 {
   gsize i;
   (void) action;
+  (void) parameter;
 
   for (i = 0; i < G_N_ELEMENTS (notification_properties); i++) {
     char *programpath = g_find_program_in_path (notification_properties[i]);
 
     if (programpath != NULL) {
       g_free (programpath);
-      nexaris_gdk_spawn_command_line_on_screen (gtk_widget_get_screen (GTK_WIDGET (applet->applet)),
+      nexaris_gdk_spawn_command_line_on_screen (gdk_display_get_default (),
                                              notification_properties[i],
                                              NULL);
       return;
@@ -177,7 +183,8 @@ call_properties (GtkAction              *action,
 }
 
 static void
-show_about (GtkAction              *action,
+show_about (GSimpleAction            *action,
+            GVariant                 *parameter,
             NexarisNotificationApplet *applet)
 {
   static const char *authors[] = {
@@ -186,6 +193,7 @@ show_about (GtkAction              *action,
     NULL
   };
   (void) action;
+  (void) parameter;
   (void) applet;
 
   GtkWidget *about = g_object_new (GTK_TYPE_ABOUT_DIALOG,
@@ -200,7 +208,7 @@ show_about (GtkAction              *action,
                          NULL);
 
   g_signal_connect_swapped (about, "response",
-                            G_CALLBACK (gtk_widget_destroy), about);
+                            G_CALLBACK (gtk_window_destroy), about);
   gtk_widget_set_visible (about, TRUE);
 }
 
@@ -210,8 +218,7 @@ set_status_image (NexarisNotificationApplet *applet,
                   gboolean                history_enabled)
 {
   const char *icon_name;
-  gint size, scale;
-  cairo_surface_t *surface;
+  gint size;
 
   if (dnd_active && history_enabled) {
     icon_name = "user-busy";
@@ -224,16 +231,9 @@ set_status_image (NexarisNotificationApplet *applet,
   }
 
   size = (gint) nexaris_panel_applet_get_size (applet->applet);
-  scale = gtk_widget_get_scale_factor (GTK_WIDGET (applet->applet));
 
-  surface = gtk_icon_theme_load_surface (gtk_icon_theme_get_default (),
-                                         icon_name,
-                                         size, scale,
-                                         NULL, 0, NULL);
-  if (surface) {
-    gtk_image_set_from_surface (GTK_IMAGE (applet->status_image), surface);
-    cairo_surface_destroy (surface);
-  }
+  gtk_image_set_pixel_size (GTK_IMAGE (applet->status_image), size);
+  gtk_image_set_from_icon_name (GTK_IMAGE (applet->status_image), icon_name);
 
   gtk_widget_set_visible (GTK_WIDGET (applet->applet), TRUE);
 }
@@ -243,9 +243,39 @@ settings_changed (GSettings              *settings,
                   gchar                  *key,
                   NexarisNotificationApplet *applet)
 {
-  if (g_strcmp0 (GSETTINGS_KEY_DO_NOT_DISTURB, key) == 0 ||
-      g_strcmp0 (GSETTINGS_KEY_HISTORY_ENABLED, key) == 0)
-    update_applet_display (applet);
+  if (g_strcmp0 (GSETTINGS_KEY_DO_NOT_DISTURB, key) == 0) {
+    g_simple_action_set_state (applet->dnd_action,
+                               g_variant_new_boolean (g_settings_get_boolean (settings, key)));
+  } else if (g_strcmp0 (GSETTINGS_KEY_HISTORY_ENABLED, key) == 0) {
+    g_simple_action_set_state (applet->history_action,
+                               g_variant_new_boolean (g_settings_get_boolean (settings, key)));
+  }
+
+  update_applet_display (applet);
+}
+
+static void
+dnd_change_state_cb (GSimpleAction *action,
+                     GVariant      *value,
+                     gpointer       user_data)
+{
+  NexarisNotificationApplet *applet = user_data;
+
+  g_simple_action_set_state (action, value);
+  g_settings_set_boolean (applet->settings, GSETTINGS_KEY_DO_NOT_DISTURB,
+                          g_variant_get_boolean (value));
+}
+
+static void
+history_change_state_cb (GSimpleAction *action,
+                         GVariant      *value,
+                         gpointer       user_data)
+{
+  NexarisNotificationApplet *applet = user_data;
+
+  g_simple_action_set_state (action, value);
+  g_settings_set_boolean (applet->settings, GSETTINGS_KEY_HISTORY_ENABLED,
+                          g_variant_get_boolean (value));
 }
 
 static void
@@ -317,28 +347,36 @@ update_applet_display (NexarisNotificationApplet *applet)
   update_count_badge (applet);
 }
 
-static gboolean
-applet_button_press_cb (GtkWidget              *widget,
-                        GdkEventButton         *event,
+static void
+applet_button_press_cb (GtkGestureClick           *gesture,
+                        gint                       n_press,
+                        gdouble                    x,
+                        gdouble                    y,
                         NexarisNotificationApplet *applet)
 {
-  switch (event->button) {
+  guint button;
+
+  (void) n_press;
+  (void) x;
+  (void) y;
+
+  button = gtk_gesture_single_get_current_button (GTK_GESTURE_SINGLE (gesture));
+
+  switch (button) {
     case 1: /* Left click */
       if (applet->history_context) {
         show_notification_history (applet->history_context);
       }
-      return TRUE;
+      break;
 
     case 2: /* Middle click */
       toggle_do_not_disturb (applet);
-      return TRUE;
+      break;
 
-    case 3: /* Right click handled by context menu */
+    case 3: /* Right click handled by the panel context menu */
     default:
       break;
   }
-
-  return FALSE;
 }
 
 static void
@@ -403,6 +441,7 @@ static NexarisNotificationApplet*
 applet_main (NexarisPanelApplet *applet_widget)
 {
   NexarisNotificationApplet *applet;
+  GtkGesture *gesture;
 
 #ifndef ENABLE_IN_PROCESS
   g_set_application_name (_("Notification Status"));
@@ -430,7 +469,7 @@ applet_main (NexarisPanelApplet *applet_widget)
   applet->status_image = gtk_image_new ();
 
   /* Add status icon as main overlay child */
-  gtk_container_add (GTK_CONTAINER (applet->overlay), applet->status_image);
+  gtk_overlay_set_child (GTK_OVERLAY (applet->overlay), applet->status_image);
 
   /* Create count badge label */
   applet->count_label = gtk_label_new ("");
@@ -461,54 +500,65 @@ applet_main (NexarisPanelApplet *applet_widget)
   gtk_overlay_add_overlay (GTK_OVERLAY (applet->overlay), applet->count_label);
 
   /* Add overlay to applet */
-  gtk_container_add (GTK_CONTAINER (applet_widget), applet->overlay);
+  gtk_box_append (GTK_BOX (applet_widget), applet->overlay);
 
   set_status_image (applet,
                     g_settings_get_boolean (applet->settings, GSETTINGS_KEY_DO_NOT_DISTURB),
                     g_settings_get_boolean (applet->settings, GSETTINGS_KEY_HISTORY_ENABLED));
 
-  /* click handling */
-  gtk_widget_add_events (GTK_WIDGET (applet_widget), GDK_BUTTON_PRESS_MASK);
-  g_signal_connect (G_OBJECT (applet_widget), "button-press-event",
+  /* click handling: left button shows history, middle button toggles DND.
+   * The right button is handled by the panel applet context menu. */
+  gesture = gtk_gesture_click_new ();
+  gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (gesture), 0);
+  g_signal_connect (gesture, "pressed",
                     G_CALLBACK (applet_button_press_cb), applet);
+  gtk_widget_add_controller (GTK_WIDGET (applet_widget),
+                             GTK_EVENT_CONTROLLER (gesture));
 
   /* D-Bus activation handling */
   g_signal_connect (G_OBJECT (applet_widget), "activate",
                     G_CALLBACK (notification_applet_activate), applet);
 
   /* set up context menu */
-  applet->action_group = gtk_action_group_new ("Notification Status Actions");
-#ifdef ENABLE_NLS
-  gtk_action_group_set_translation_domain (applet->action_group, GETTEXT_PACKAGE);
-#endif /* ENABLE_NLS */
-  gtk_action_group_add_actions (applet->action_group, applet_menu_actions,
-                                G_N_ELEMENTS (applet_menu_actions), applet);
+  applet->action_group = g_simple_action_group_new ();
 
-  GtkToggleAction *do_not_disturb_toggle_action =
-    gtk_toggle_action_new ("DoNotDisturb", _("_Do not disturb"),
-                           _("Enable/Disable do-not-disturb mode."), NULL);
+#define NOTIFICATION_ADD_ACTION(name, cb) \
+  G_STMT_START { \
+    GSimpleAction *action = g_simple_action_new (name, NULL); \
+    g_signal_connect (action, "activate", G_CALLBACK (cb), applet); \
+    g_action_map_add_action (G_ACTION_MAP (applet->action_group), G_ACTION (action)); \
+    g_object_unref (action); \
+  } G_STMT_END
 
-  gtk_action_group_add_action (applet->action_group,
-                               GTK_ACTION (do_not_disturb_toggle_action));
+  NOTIFICATION_ADD_ACTION ("show-history",   call_show_history);
+  NOTIFICATION_ADD_ACTION ("clear-history",  call_clear_history);
+  NOTIFICATION_ADD_ACTION ("mark-all-read",  call_mark_all_read);
+  NOTIFICATION_ADD_ACTION ("preferences",    call_properties);
+  NOTIFICATION_ADD_ACTION ("about",          show_about);
 
-  GtkToggleAction *history_toggle_action =
-    gtk_toggle_action_new ("HistoryEnabled", _("_Enable History"),
-                           _("Enable/Disable notification history."), NULL);
+#undef NOTIFICATION_ADD_ACTION
 
-  gtk_action_group_add_action (applet->action_group,
-                               GTK_ACTION (history_toggle_action));
+  applet->dnd_action = g_simple_action_new_stateful (
+    "do-not-disturb", NULL,
+    g_variant_new_boolean (g_settings_get_boolean (applet->settings, GSETTINGS_KEY_DO_NOT_DISTURB)));
+  g_signal_connect (applet->dnd_action, "change-state",
+                    G_CALLBACK (dnd_change_state_cb), applet);
+  g_action_map_add_action (G_ACTION_MAP (applet->action_group),
+                           G_ACTION (applet->dnd_action));
 
-  nexaris_panel_applet_setup_menu_from_resource  (applet->applet,
-                                               RESOURCE_PATH "menu.xml",
-                                               applet->action_group);
+  applet->history_action = g_simple_action_new_stateful (
+    "history-enabled", NULL,
+    g_variant_new_boolean (g_settings_get_boolean (applet->settings, GSETTINGS_KEY_HISTORY_ENABLED)));
+  g_signal_connect (applet->history_action, "change-state",
+                    G_CALLBACK (history_change_state_cb), applet);
+  g_action_map_add_action (G_ACTION_MAP (applet->action_group),
+                           G_ACTION (applet->history_action));
 
-  g_settings_bind (applet->settings, "do-not-disturb",
-                   do_not_disturb_toggle_action, "active",
-                   G_SETTINGS_BIND_DEFAULT);
+  gtk_widget_insert_action_group (GTK_WIDGET (applet->applet), "notif",
+                                  G_ACTION_GROUP (applet->action_group));
 
-  g_settings_bind (applet->settings, "history-enabled",
-                   history_toggle_action, "active",
-                   G_SETTINGS_BIND_DEFAULT);
+  nexaris_panel_applet_setup_menu_from_resource (applet->applet,
+                                                 RESOURCE_PATH "menu.xml");
 
   g_signal_connect (G_OBJECT (applet->applet), "destroy",
                     G_CALLBACK (applet_destroy), applet);
@@ -546,7 +596,7 @@ applet_factory (NexarisPanelApplet *applet_widget,
   if (!strcmp (iid, "NexarisNotificationApplet")) {
     applet = applet_main (applet_widget);
 
-    g_signal_connect (G_OBJECT (applet_widget), "change_size",
+    g_signal_connect (G_OBJECT (applet_widget), "change-size",
                       G_CALLBACK (applet_size_changed),
                       (gpointer) applet);
 

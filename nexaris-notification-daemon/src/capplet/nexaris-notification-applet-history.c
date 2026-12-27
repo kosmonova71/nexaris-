@@ -32,50 +32,26 @@
 static GtkWidget *
 create_notification_icon (const gchar *icon_name)
 {
-  GdkPixbuf *pixbuf = NULL;
   GtkWidget *image;
 
-  if (icon_name && *icon_name) {
-    if (g_path_is_absolute (icon_name)) {
-      pixbuf = gdk_pixbuf_new_from_file_at_scale (icon_name, IMAGE_SIZE, IMAGE_SIZE, TRUE, NULL);
-    } else {
-      GtkIconTheme *theme = gtk_icon_theme_get_default ();
-      pixbuf = gtk_icon_theme_load_icon (theme, icon_name, IMAGE_SIZE, GTK_ICON_LOOKUP_USE_BUILTIN, NULL);
-    }
-  }
+  if (icon_name && *icon_name && g_path_is_absolute (icon_name))
+    image = gtk_image_new_from_file (icon_name);
+  else if (icon_name && *icon_name)
+    image = gtk_image_new_from_icon_name (icon_name);
+  else
+    image = gtk_image_new_from_icon_name ("nexaris-notification-properties");
 
-  if (pixbuf) {
-    image = gtk_image_new_from_pixbuf (pixbuf);
-    g_object_unref (pixbuf);
-  } else {
-    image = gtk_image_new_from_icon_name ("nexaris-notification-properties", GTK_ICON_SIZE_DIALOG);
-  }
-
+  gtk_image_set_pixel_size (GTK_IMAGE (image), IMAGE_SIZE);
   gtk_widget_set_valign (image, GTK_ALIGN_CENTER);
   return image;
 }
 
-static GtkWidget *
-create_popup_window (void)
-{
-  GtkWidget *popup = gtk_window_new (GTK_WINDOW_POPUP);
-  g_object_set (popup,
-                "type-hint", GDK_WINDOW_TYPE_HINT_POPUP_MENU,
-                "skip-taskbar-hint", TRUE,
-                "skip-pager-hint", TRUE,
-                "decorated", FALSE,
-                "resizable", FALSE,
-                NULL);
-  gtk_container_set_border_width (GTK_CONTAINER (popup), 1);
-  return popup;
-}
-
 static void
-popup_destroyed_cb (GtkWidget                      *popup,
-                    NexarisNotificationHistoryContext *context)
+popover_closed_cb (GtkPopover                        *popover,
+                   NexarisNotificationHistoryContext *context)
 {
-  (void) popup;
   context->history_popup = NULL;
+  gtk_widget_unparent (GTK_WIDGET (popover));
 }
 
 static GtkWidget *
@@ -90,6 +66,8 @@ create_notification_row (guint id, const gchar *app_name, const gchar *app_icon,
   /* Urgency constants matching daemon.h */
   enum { URGENCY_LOW = 0, URGENCY_NORMAL = 1, URGENCY_CRITICAL = 2 };
 
+  (void) id;
+
   /* Format timestamp */
   dt = g_date_time_new_from_unix_local (timestamp / G_TIME_SPAN_SECOND);
   time_str = g_date_time_format (dt, "%H:%M");
@@ -98,7 +76,10 @@ create_notification_row (guint id, const gchar *app_name, const gchar *app_icon,
   /* Create row container for the entire notification */
   row = gtk_list_box_row_new ();
   hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
-  gtk_container_set_border_width (GTK_CONTAINER (hbox), 6);
+  gtk_widget_set_margin_start (hbox, 6);
+  gtk_widget_set_margin_end (hbox, 6);
+  gtk_widget_set_margin_top (hbox, 6);
+  gtk_widget_set_margin_bottom (hbox, 6);
 
   const gchar *row_css = NULL;
 
@@ -163,16 +144,17 @@ create_notification_row (guint id, const gchar *app_name, const gchar *app_icon,
   g_free (time_str);
 
   /* Pack content box */
-  gtk_box_pack_start (GTK_BOX (content_box), title_label, FALSE, FALSE, 0);
+  gtk_box_append (GTK_BOX (content_box), title_label);
   if (body_label)
-    gtk_box_pack_start (GTK_BOX (content_box), body_label, FALSE, FALSE, 0);
-  gtk_box_pack_start (GTK_BOX (content_box), time_label, FALSE, FALSE, 0);
+    gtk_box_append (GTK_BOX (content_box), body_label);
+  gtk_box_append (GTK_BOX (content_box), time_label);
 
   /* Pack horizontal box */
-  gtk_box_pack_start (GTK_BOX (hbox), icon_image, FALSE, FALSE, 0);
-  gtk_box_pack_start (GTK_BOX (hbox), content_box, TRUE, TRUE, 0);
+  gtk_box_append (GTK_BOX (hbox), icon_image);
+  gtk_widget_set_hexpand (content_box, TRUE);
+  gtk_box_append (GTK_BOX (hbox), content_box);
 
-  gtk_container_add (GTK_CONTAINER (row), hbox);
+  gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), hbox);
 
   return row;
 }
@@ -193,15 +175,15 @@ clear_history (GtkWidget                      *button,
 
   /* Close the popup */
   if (context->history_popup) {
-    gtk_widget_destroy (context->history_popup);
+    gtk_popover_popdown (GTK_POPOVER (context->history_popup));
   }
 }
 
 static void
-dnd_toggle_clicked (GtkToggleButton                *toggle,
+dnd_toggle_clicked (GtkCheckButton                 *toggle,
                     NexarisNotificationHistoryContext *context)
 {
-  gboolean active = gtk_toggle_button_get_active (toggle);
+  gboolean active = gtk_check_button_get_active (toggle);
 
   if (context->settings) {
     g_settings_set_boolean (context->settings, "do-not-disturb", active);
@@ -231,7 +213,8 @@ history_context_free (NexarisNotificationHistoryContext *context)
 {
   if (context) {
     if (context->history_popup) {
-      gtk_widget_destroy (context->history_popup);
+      gtk_widget_unparent (context->history_popup);
+      context->history_popup = NULL;
     }
     g_free (context);
   }
@@ -246,59 +229,34 @@ history_context_update_dbus (NexarisNotificationHistoryContext *context,
   }
 }
 
-static void
-position_popup_window (GtkWidget *popup,
-                       GtkWidget *reference_widget,
-                       GdkScreen *screen,
-                       gint popup_width,
-                       gint popup_height)
+static gint
+get_max_content_height (GtkWidget *reference_widget)
 {
-  gint x, y;
-  GdkWindow *window;
+  /* Wayland does not let clients position or query the screen directly,
+   * so derive the maximum popup height from the monitor geometry. */
+  GdkDisplay *display = gtk_widget_get_display (reference_widget);
+  GListModel *monitors = display ? gdk_display_get_monitors (display) : NULL;
+  gint max_content_height = 500;
 
-  window = gtk_widget_get_window (reference_widget);
-  if (!window) {
-    return;
-  }
+  if (monitors && g_list_model_get_n_items (monitors) > 0) {
+    GdkMonitor *monitor = g_list_model_get_item (monitors, 0);
 
-  gdk_window_get_origin (window, &x, &y);
+    if (monitor) {
+      GdkRectangle geometry;
 
-  /* Calculate popup dimensions */
-  gint applet_height = gtk_widget_get_height (reference_widget);
-
-  /* Get screen dimensions */
-  gint screen_width = gdk_screen_get_width (screen);
-  gint screen_height = gdk_screen_get_height (screen);
-
-  /* Calculate initial position below applet */
-  gint popup_x = x;
-  gint popup_y = y + applet_height;
-
-  /* Check if popup extends beyond screen boundaries and adjust */
-  if (popup_x + popup_width > screen_width) {
-    popup_x = screen_width - popup_width;
-  }
-  if (popup_x < 0) {
-    popup_x = 0;
-  }
-
-  /* If popup extends below screen, place it above the applet instead */
-  if (popup_y + popup_height > screen_height) {
-    popup_y = y - popup_height;
-    /* If it still doesn't fit above, center it vertically */
-    if (popup_y < 0) {
-      popup_y = (screen_height - popup_height) / 2;
-      if (popup_y < 0) popup_y = 0;
+      gdk_monitor_get_geometry (monitor, &geometry);
+      max_content_height = (geometry.height * 0.8) - 100;
+      g_object_unref (monitor);
     }
   }
 
-  gtk_window_move (GTK_WINDOW (popup), popup_x, popup_y);
+  return MAX (max_content_height, 100);
 }
 
 void
 show_notification_history (NexarisNotificationHistoryContext *context)
 {
-  GtkWidget *popup;
+  GtkWidget *popover;
   GtkWidget *vbox;
   GtkWidget *scrolled_window;
   GtkWidget *list_box;
@@ -313,6 +271,9 @@ show_notification_history (NexarisNotificationHistoryContext *context)
   gint64 timestamp, closed_timestamp;
   guint reason;
   gboolean read;
+  gint max_content_height;
+  gint content_height;
+  gint notification_count;
 
   if (!dbus_context_is_available (context->dbus_context)) {
     g_warning ("Cannot show history: daemon not available");
@@ -325,10 +286,9 @@ show_notification_history (NexarisNotificationHistoryContext *context)
     return;
   }
 
-  /* If popup already exists, destroy it (basically toggle off) */
+  /* If popup already exists, close it (basically toggle off) */
   if (context->history_popup) {
-    gtk_widget_destroy (context->history_popup);
-    context->history_popup = NULL;
+    gtk_popover_popdown (GTK_POPOVER (context->history_popup));
     return;
   }
 
@@ -345,72 +305,83 @@ show_notification_history (NexarisNotificationHistoryContext *context)
     ((void (*)(gpointer)) context->count_update_callback) (context->count_update_user_data);
   }
 
-  popup = create_popup_window ();
+  /* Present the history as a popover anchored to the applet, which on
+   * Wayland is positioned by the compositor relative to its parent. */
+  popover = gtk_popover_new ();
+  gtk_widget_set_name (popover, "notification-history-popup");
 
-  context->history_popup = popup;
-  g_signal_connect (popup, "destroy", G_CALLBACK (popup_destroyed_cb), context);
+  context->history_popup = popover;
+  g_signal_connect (popover, "closed", G_CALLBACK (popover_closed_cb), context);
+  gtk_widget_set_parent (popover, context->main_widget);
 
   /* Create main container */
   vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
-  gtk_container_set_border_width (GTK_CONTAINER (vbox), 12);
-  gtk_container_add (GTK_CONTAINER (popup), vbox);
+  gtk_widget_set_margin_start (vbox, 12);
+  gtk_widget_set_margin_end (vbox, 12);
+  gtk_widget_set_margin_top (vbox, 12);
+  gtk_widget_set_margin_bottom (vbox, 12);
+  gtk_popover_set_child (GTK_POPOVER (popover), vbox);
 
   /* Create list box for all notifications */
   list_box = gtk_list_box_new ();
   gtk_list_box_set_selection_mode (GTK_LIST_BOX (list_box), GTK_SELECTION_NONE);
 
   /* Get history data and add to list */
-  gint notification_count = 0;
-  if (result) {
-    g_variant_get (result, "(a(ussssxxuub))", &iter);
+  notification_count = 0;
+  g_variant_get (result, "(a(ussssxxuub))", &iter);
 
-    while (g_variant_iter_loop (iter, "(ussssxxuub)",
-                                &id, &app_name, &app_icon, &summary, &body,
-                                &timestamp, &closed_timestamp, &reason, &urgency, &read)) {
-      notification_count++;
-      /* Add each notification as a new row in the list */
-      GtkWidget *row = create_notification_row (id, app_name, app_icon, summary, body, timestamp, urgency);
-      gtk_list_box_insert (GTK_LIST_BOX (list_box), row, -1);
-    }
-
-    g_variant_iter_free (iter);
-    g_variant_unref (result);
+  while (g_variant_iter_loop (iter, "(ussssxxuub)",
+                              &id, &app_name, &app_icon, &summary, &body,
+                              &timestamp, &closed_timestamp, &reason, &urgency, &read)) {
+    notification_count++;
+    /* Add each notification as a new row in the list */
+    GtkWidget *row = create_notification_row (id, app_name, app_icon, summary, body, timestamp, urgency);
+    gtk_list_box_insert (GTK_LIST_BOX (list_box), row, -1);
   }
+
+  g_variant_iter_free (iter);
+  g_variant_unref (result);
 
   /* Add message if list is empty */
   if (gtk_list_box_get_row_at_index (GTK_LIST_BOX (list_box), 0) == NULL) {
     GtkWidget *row = gtk_list_box_row_new ();
     GtkWidget *label = gtk_label_new (_("No notifications"));
     gtk_widget_set_sensitive (label, FALSE);
-    gtk_container_set_border_width (GTK_CONTAINER (row), 12);
-    gtk_container_add (GTK_CONTAINER (row), label);
+    gtk_widget_set_margin_start (row, 12);
+    gtk_widget_set_margin_end (row, 12);
+    gtk_widget_set_margin_top (row, 12);
+    gtk_widget_set_margin_bottom (row, 12);
+    gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), label);
     gtk_list_box_insert (GTK_LIST_BOX (list_box), row, -1);
   }
 
   /* Add this window for the list of notifications */
-  scrolled_window = gtk_scrolled_window_new (NULL, NULL);
+  scrolled_window = gtk_scrolled_window_new ();
   gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_window),
                                   GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
 
   /* Calculate to ensure the popup is the right height:
-   * 80% of screen height, with some room for buttons */
-  GdkScreen *screen = gtk_widget_get_screen (context->main_widget);
-  gint max_content_height = (gdk_screen_get_height (screen) * 0.8) - 100;
+   * 80% of the monitor height, with some room for buttons */
+  max_content_height = get_max_content_height (context->main_widget);
 
-  gint content_height = 100; /* 100px minimum */
+  content_height = 100; /* 100px minimum */
   if (notification_count > 0)
-    content_height = MIN(notification_count * content_height, max_content_height);
+    content_height = MIN (notification_count * content_height, max_content_height);
 
   /* Now force the scrollable window to be the calculated height */
   gtk_scrolled_window_set_max_content_height (GTK_SCROLLED_WINDOW (scrolled_window), max_content_height);
   gtk_scrolled_window_set_min_content_height (GTK_SCROLLED_WINDOW (scrolled_window), content_height);
-  gtk_container_add (GTK_CONTAINER (scrolled_window), list_box);
+  gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scrolled_window), list_box);
+  gtk_widget_set_vexpand (scrolled_window, TRUE);
 
-  gtk_box_pack_start (GTK_BOX (vbox), scrolled_window, TRUE, TRUE, 0);
+  gtk_box_append (GTK_BOX (vbox), scrolled_window);
 
   /* Add a box for action buttons */
   button_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-  gtk_container_set_border_width (GTK_CONTAINER (button_box), 6);
+  gtk_widget_set_margin_start (button_box, 6);
+  gtk_widget_set_margin_end (button_box, 6);
+  gtk_widget_set_margin_top (button_box, 6);
+  gtk_widget_set_margin_bottom (button_box, 6);
 
   /* DND toggle first */
   dnd_toggle = gtk_check_button_new_with_label (_("Do not disturb"));
@@ -418,31 +389,28 @@ show_notification_history (NexarisNotificationHistoryContext *context)
 
   if (context->settings) {
     gboolean dnd_enabled = g_settings_get_boolean (context->settings, "do-not-disturb");
-    gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (dnd_toggle), dnd_enabled);
+    gtk_check_button_set_active (GTK_CHECK_BUTTON (dnd_toggle), dnd_enabled);
   }
 
   g_signal_connect (dnd_toggle, "toggled", G_CALLBACK (dnd_toggle_clicked), context);
-  gtk_box_pack_start (GTK_BOX (button_box), dnd_toggle, FALSE, FALSE, 0);
+  gtk_box_append (GTK_BOX (button_box), dnd_toggle);
 
   /* Spacer to push buttons to the right */
   GtkWidget *spacer = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-  gtk_box_pack_start (GTK_BOX (button_box), spacer, TRUE, TRUE, 0);
+  gtk_widget_set_hexpand (spacer, TRUE);
+  gtk_box_append (GTK_BOX (button_box), spacer);
 
   /* Then the action buttons */
   clear_button = gtk_button_new_with_label (_("Clear All"));
   close_button = gtk_button_new_with_label (_("Close"));
 
   g_signal_connect (clear_button, "clicked", G_CALLBACK (clear_history), context);
-  g_signal_connect_swapped (close_button, "clicked", G_CALLBACK (gtk_widget_destroy), popup);
+  g_signal_connect_swapped (close_button, "clicked", G_CALLBACK (gtk_popover_popdown), popover);
 
-  gtk_box_pack_end (GTK_BOX (button_box), close_button, FALSE, FALSE, 0);
-  gtk_box_pack_end (GTK_BOX (button_box), clear_button, FALSE, FALSE, 0);
-  gtk_box_pack_start (GTK_BOX (vbox), button_box, FALSE, FALSE, 0);
+  gtk_box_append (GTK_BOX (button_box), clear_button);
+  gtk_box_append (GTK_BOX (button_box), close_button);
+  gtk_box_append (GTK_BOX (vbox), button_box);
 
-  /* Position popup window with boundary checking */
-  position_popup_window (popup, context->main_widget, screen, 450, content_height + 100);
-
-  /* Set popup size based on content (with space for buttons) */
-  gtk_window_set_default_size (GTK_WINDOW (popup), 450, content_height + 100);
-  gtk_widget_set_visible (popup, TRUE);
+  /* Show the popover anchored to the applet */
+  gtk_popover_popup (GTK_POPOVER (popover));
 }

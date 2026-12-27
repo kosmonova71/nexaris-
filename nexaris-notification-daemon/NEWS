@@ -1,5 +1,7 @@
 ### nexaris-notification-daemon 1.29.0
 
+  * applet: port the panel applet to GTK4 (GSimpleActionGroup/GMenu menu, GtkPopover history popup for Wayland)
+  * applet: build the panel applet in-process and enable it by default
   * update translations
   * capplet: load the bundled GTK4 UI resource and initialize GTK before creating widgets
   * daemon: Fix use-after-free crash in idle reposition timeout

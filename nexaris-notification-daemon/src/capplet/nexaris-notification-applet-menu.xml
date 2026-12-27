@@ -1,9 +1,39 @@
-<menuitem name="DoNotDisturb Item" action="DoNotDisturb" />
-<menuitem name="HistoryEnabled Item" action="HistoryEnabled" />
-<separator />
-<menuitem name="ShowHistory Item" action="ShowHistory" />
-<menuitem name="ClearHistory Item" action="ClearHistory" />
-<menuitem name="MarkAllRead Item" action="MarkAllRead" />
-<separator />
-<menuitem name="Preferences Item" action="Preferences" />
-<menuitem name="About Item" action="About" />
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <menu id="applet-menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Do Not Disturb</attribute>
+        <attribute name="action">notif.do-not-disturb</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Keep History</attribute>
+        <attribute name="action">notif.history-enabled</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Show History</attribute>
+        <attribute name="action">notif.show-history</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Clear History</attribute>
+        <attribute name="action">notif.clear-history</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Mark All as Read</attribute>
+        <attribute name="action">notif.mark-all-read</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Preferences</attribute>
+        <attribute name="action">notif.preferences</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_About</attribute>
+        <attribute name="action">notif.about</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

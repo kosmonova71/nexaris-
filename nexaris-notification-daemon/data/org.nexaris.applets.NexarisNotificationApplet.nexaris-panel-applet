@@ -1,7 +1,7 @@
 [Applet Factory]
 Id=NexarisNotificationAppletFactory
-Location=/usr/libexec/nexaris-notification-applet
-InProcess=false
+Location=/usr/lib64/nexaris-notification-daemon/libnexaris-notification-applet.so
+InProcess=true
 Name[ca]=Fàbrica de miniaplicacions de notificació de Nexaris
 Name[cs]=Generátor appletu oznámení Nexaris
 Name[da]=Fabrik til Matepåmindelsespanelprogram

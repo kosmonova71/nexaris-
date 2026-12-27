@@ -134,9 +134,9 @@ PKG_CHECK_MODULES(NOTIFICATION_DAEMON, $pkg_modules)
 
 AC_ARG_ENABLE([applet],
               [AS_HELP_STRING([--disable-applet],
-                              [Do not build the notification area panel applet (GTK3 GtkUIManager, not yet ported)])],
+                              [Do not build the notification area panel applet (GTK4)])],
               [enable_applet=$enableval],
-              [enable_applet=no])
+              [enable_applet=yes])
 AM_CONDITIONAL([ENABLE_APPLET], [test "x$enable_applet" = "xyes"])
 
 dnl ---------------------------------------------------------------------------
@@ -212,10 +212,10 @@ if test "x$have_x11" != "xyes" -a "x$have_wayland" != "xyes"; then
 fi
 
 AC_ARG_ENABLE([in-process],
-              [AS_HELP_STRING([--enable-in-process],
-                              [Build do not disturb applet in-process so it can be used in wayland])],
+              [AS_HELP_STRING([--disable-in-process],
+                              [Build the notification applet out-of-process (X11 GtkPlug only; in-process is required on Wayland)])],
               [enable_in_process=$enableval],
-              [enable_in_process=no])
+              [enable_in_process=yes])
 
 # Automake conditional on whether to build in-process
 AM_CONDITIONAL([ENABLE_IN_PROCESS], [test "x$enable_in_process" = "xyes"])
