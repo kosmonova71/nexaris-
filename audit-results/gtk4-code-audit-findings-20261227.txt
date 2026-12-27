@@ -243,3 +243,42 @@ choosers to GtkFileDialog.
   fixed (no active occurrence).
 - The `nexaris_bg_draw()` pixbuf copy fix in commit 962a979c is present and
   compiles (nexaris-desktop builds as part of install.sh).
+
+---
+
+## 2026-12-27 Build Progress Update (caja-actions)
+
+A clean rebuild after the fixes below now compiles all but one area:
+`src/cact/egg-tree-multi-dnd.c/.h` (24 errors). The GTK3 DnD helper and its
+GtkTreeView/GtkTreeStore/GtkTreeDragDest dependency
+(`cact-tree-model.c`, `cact-tree-model-dnd.c`) still need a GTK4 port
+(GdkContent/GdkContentProvider + GtkDragSource/GtkDropTarget, and
+GtkColumnView/GtkListView/GtkMultiSelection instead of GtkTreeView/GtkTreeStore).
+`cact-icon-chooser.c` now compiles.
+
+Fixed in this pass:
+
+- `cact-iaction-tab.c`: `gtk_entry_get/set_text` -> `gtk_editable_get/set_text`
+  (with GtkEditable casts), removed removed `gtk_frame_set_shadow_type`,
+  replaced `gtk_widget_override_color` with a Pango markup colour attribute,
+  and `GTK_ICON_SIZE_SMALL_TOOLBAR` -> `GTK_ICON_SIZE_NORMAL` (GTK4 only
+  defines INHERIT/NORMAL/LARGE).
+- `na-core-utils.c`, `na-exporter.c`, `na-importer.c`, `cadp-formats.c`:
+  replaced removed `gtk_major/minor/micro_version` with
+  `gtk_get_*_version()` and removed `gtk_icon_size_lookup()` (fixed 48x48
+  dialog icon dimensions).
+- `egg-desktop-file.c`: removed the X11 `gdk/gdkx.h` dependency and
+  X11-only startup-notification broadcast/screen calls, replaced
+  `GdkScreen` with `GdkDisplay` for the internal launch option, and replaced
+  `gtk_window_set_default_icon_from_file` with `gtk_window_set_default_icon_name`
+  (basename, extension stripped). Wayland-only behaviour.
+- `egg-sm-client-xsmp.c`: removed the unavailable `gdk/gdkx.h` include and the
+  `gdk_x11_set_sm_client_id()` call (the client ID is already stored).
+- `cact-tree-model-dnd.c`: the drop-error dialog's message is now freed in a
+  `destroy` handler instead of a second `response` handler, avoiding a leak
+  when the dialog is closed without a response and removing the double-free
+  risk.
+
+Remaining build blocker: the GTK3 drag-and-drop/tree-view stack listed above.
+Until that port is done, caja-actions stays out of `install.sh`'s default
+project list.
