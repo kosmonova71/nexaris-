@@ -1,5 +1,7 @@
 ### nexaris -session-manager 1.29.0
 
+  * wayfire: add Wayland media-key bindings (volume, brightness,
+    play/pause/next/previous/stop) via the new nexaris-media-keys helper
   * Translations update from Fedora Weblate (#338)
   * app: Add respawn rate limiting to prevent CPU spinning
   * build(deps): bump actions/checkout from 6 to 7

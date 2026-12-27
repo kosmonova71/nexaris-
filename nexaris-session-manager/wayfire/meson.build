@@ -17,6 +17,16 @@ configure_file(
     install_dir: bindir,
 )
 
+# Media-keys helper, run by the media-key bindings in wayfire.ini.
+# Installed as 0644; meson_post_install.py restores the exec bit.
+configure_file(
+    input: 'nexaris-media-keys',
+    output: 'nexaris-media-keys',
+    configuration: configuration_data(),
+    install: true,
+    install_dir: bindir,
+)
+
 # Session launcher script; executable bit is set by meson_post_install.py
 startmewayland_conf = configuration_data()
 startmewayland_conf.set('DEFAULT_COMPOSITOR', get_option('default-compositor'))

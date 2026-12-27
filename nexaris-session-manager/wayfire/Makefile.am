@@ -4,7 +4,7 @@ sessiondata_DATA = wayfire.ini
 wayfire.ini: wayfire.ini.in
 	$(AM_V_GEN) cp $(srcdir)/wayfire.ini.in $@
 
-bin_SCRIPTS = startnexaris-wayland
+bin_SCRIPTS = startnexaris-wayland nexaris-media-keys nexaris-screenshot
 
 startnexaris-wayland: startnexaris-wayland.in Makefile
 	$(AM_V_GEN) sed -e 's,[@]DEFAULT_COMPOSITOR[@],$(DEFAULT_COMPOSITOR),g' \
@@ -25,6 +25,8 @@ endif
 EXTRA_DIST =				\
 	$(waylandsession_in_files)	\
 	startnexaris-wayland.in		\
+	nexaris-media-keys		\
+	nexaris-screenshot		\
 	wayfire.ini.in
 
 CLEANFILES =				\

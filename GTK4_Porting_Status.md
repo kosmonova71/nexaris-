@@ -3660,3 +3660,37 @@ into a `GMenuModel` (3 sections; actions `notif.do-not-disturb`,
 `notif.history-enabled`, `notif.show-history`, `notif.clear-history`,
 `notif.mark-all-read`, `notif.preferences`, `notif.about`).
 
+## Wayland media keys (2026-12-27)
+
+The msd `media-keys` plugin is `X11Only=true` and stays that way: Wayland
+has no client-side protocol for grabbing global multimedia keys, so on the
+Wayland session the compositor owns them. Added the Wayland path:
+
+- New `wayfire/nexaris-media-keys` helper (installed to bindir via
+  `wayfire/meson.build`, exec bit restored by `meson_post_install.py`;
+  autotools path in `wayfire/Makefile.am`). Actions: `volume-up/-down`,
+  `volume-mute`, `mic-mute`, `brightness-up/-down`,
+  `play-pause`/`next`/`previous`/`stop`. Audio picks the first of
+  `wpctl` (PipeWire) / `pactl` (PulseAudio) / `amixer` (ALSA); brightness
+  uses `brightnessctl` or writes `/sys/class/backlight/*` directly (same
+  approach as the panel's quick-settings applet); playback uses
+  `playerctl`. Actions with no backend are silent no-ops.
+- `wayfire.ini.in` `[command]`: the media keys are bound to the helper.
+  Volume and brightness use `repeatable_binding_*` so holding the key
+  ramps continuously; mute and playback act once per press.
+- **Key-name syntax**: Wayfire resolves binding key names against the
+  Linux input-event codes (`linux/input-event-codes.h`), **not** XKB
+  keysym names. So the keys are `KEY_VOLUMEUP`, `KEY_VOLUMEDOWN`,
+  `KEY_MUTE`, `KEY_MICMUTE`, `KEY_BRIGHTNESSUP`, `KEY_BRIGHTNESSDOWN`,
+  `KEY_PLAYPAUSE`, `KEY_NEXTSONG`, `KEY_PREVIOUSSONG`, `KEY_STOPCD`.
+  The XKB names Wayfire *rejects* (logged as
+  `bindings-repository.cpp:301 Failed to parse extension binding ... from
+  option Static`) include `XF86AudioRaiseVolume` and `KEY_XF86AudioRaiseVolume`.
+
+Verified: headless Wayfire 0.10.1 boot with the updated `wayfire.ini.in`
+logs zero `Failed to parse` / compound-option errors; the helper passes
+`sh -n` and dispatches every action across the wpctl/pactl/amixer and
+brightnessctl/sysfs/playerctl fallbacks (missing-backend cases exit 0
+silently; unknown action exits 2). Runtime key press not yet exercised on
+real hardware.
+

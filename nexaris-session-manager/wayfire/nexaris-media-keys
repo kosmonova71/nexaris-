@@ -1,0 +1,105 @@
+#!/bin/sh
+# Nexaris media-keys helper.
+#
+# Wayland has no client-side protocol for grabbing global multimedia keys,
+# so the Nexaris Wayland session binds the media keys in wayfire.ini and runs
+# this helper (the X11 build uses nexaris-settings-daemon's media-keys plugin
+# instead; that plugin stays X11Only). Each argument performs one step.
+#
+# Usage: nexaris-media-keys <action>
+#   volume-up | volume-down | volume-mute | mic-mute
+#   brightness-up | brightness-down
+#   play-pause | next | previous | stop
+#
+# Audio uses the first available of wpctl (PipeWire), pactl (PulseAudio) or
+# amixer (ALSA); brightness uses brightnessctl or /sys/class/backlight;
+# playback control uses playerctl. Actions with no available backend are
+# no-ops.
+
+set -eu
+
+step=5
+
+have() { command -v "$1" >/dev/null 2>&1; }
+
+# Pick the audio backend once.
+audio_tool=""
+if have wpctl; then
+    audio_tool=wpctl
+elif have pactl; then
+    audio_tool=pactl
+elif have amixer; then
+    audio_tool=amixer
+fi
+
+volume() {
+    case "$audio_tool" in
+        wpctl)  wpctl set-volume @DEFAULT_AUDIO_SINK@ "${step}%$1" ;;
+        pactl)  pactl set-sink-volume @DEFAULT_SINK@ "$1${step}%" ;;
+        amixer) amixer -q set Master "${step}%$1" ;;
+    esac
+}
+
+volume_mute() {
+    case "$audio_tool" in
+        wpctl)  wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+        pactl)  pactl set-sink-mute @DEFAULT_SINK@ toggle ;;
+        amixer) amixer -q set Master toggle ;;
+    esac
+}
+
+mic_mute() {
+    case "$audio_tool" in
+        wpctl)  wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle ;;
+        pactl)  pactl set-source-mute @DEFAULT_SOURCE@ toggle ;;
+        amixer) amixer -q set Capture toggle ;;
+    esac
+}
+
+brightness() {
+    if have brightnessctl; then
+        brightnessctl set "${step}%$1"
+        return
+    fi
+
+    # Fall back to writing /sys/class/backlight directly (same approach as the
+    # panel's quick-settings applet); needs write access to the sysfs node.
+    for bl in /sys/class/backlight/*; do
+        [ -r "$bl/brightness" ] && [ -r "$bl/max_brightness" ] || continue
+        cur=$(cat "$bl/brightness" 2>/dev/null) || continue
+        max=$(cat "$bl/max_brightness" 2>/dev/null) || continue
+        [ "$max" -gt 0 ] 2>/dev/null || continue
+        delta=$(( max * step / 100 ))
+        [ "$delta" -lt 1 ] && delta=1
+        case "$1" in
+            "+") new=$(( cur + delta )); [ "$new" -gt "$max" ] && new=$max ;;
+            "-") new=$(( cur - delta )); [ "$new" -lt 0 ] && new=0 ;;
+        esac
+        if printf '%s' "$new" 2>/dev/null > "$bl/brightness"; then
+            return 0
+        fi
+    done
+    return 0
+}
+
+player() {
+    have playerctl || return 0
+    playerctl "$1"
+}
+
+case "${1:-}" in
+    volume-up)      volume "+" ;;
+    volume-down)    volume "-" ;;
+    volume-mute)    volume_mute ;;
+    mic-mute)       mic_mute ;;
+    brightness-up)  brightness "+" ;;
+    brightness-down) brightness "-" ;;
+    play-pause)     player play-pause ;;
+    next)           player next ;;
+    previous)       player previous ;;
+    stop)           player stop ;;
+    *)
+        echo "usage: nexaris-media-keys <volume-up|volume-down|volume-mute|mic-mute|brightness-up|brightness-down|play-pause|next|previous|stop>" >&2
+        exit 2
+        ;;
+esac

@@ -127,6 +127,12 @@ Many components have X11-specific code gated by GDK_WINDOWING_X11 or HAVE_X11.
   client-side Wayland protocol, and xrdb/Xresources are meaningless
   without X. Wayfire equivalents live in wayfire.ini (`[command]`
   bindings, `[input]` options) or are N/A.
+- **media-keys — Wayland path DONE (2026-12-27)**: the msd media-keys
+  plugin stays X11Only, but `wayfire.ini.in` now binds the volume /
+  brightness / playback keys to the `wayfire/nexaris-media-keys`
+  helper (wpctl/pactl/amixer, brightnessctl//sys, playerctl). Note
+  Wayfire names keys by their Linux input-event code (e.g.
+  `KEY_VOLUMEUP`), not by XKB keysym names (`XF86AudioRaiseVolume`).
 - xsettings is already dual-pathed (XSettings over XWayland only).
 ## Phase 5: File Manager and Applications — mostly DONE (verified 2026-12-06)
 

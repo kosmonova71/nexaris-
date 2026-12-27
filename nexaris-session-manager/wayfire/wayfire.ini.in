@@ -135,6 +135,76 @@ always_binding_screenshot_window =
 release_binding_screenshot_window =
 repeatable_binding_screenshot_window =
 
+# Multimedia keys. Wayland has no client-side global key-grab protocol, so the
+# media keys are bound here to the nexaris-media-keys helper (the X11 session
+# uses nexaris-settings-daemon's media-keys plugin instead). Wayfire names keys
+# by their Linux input-event code (linux/input-event-codes.h, e.g. KEY_VOLUMEUP),
+# *not* by XKB keysym names (XF86AudioRaiseVolume) -- the latter fail to parse.
+# Volume and brightness use repeatable bindings so holding the key ramps
+# continuously; mute and playback control act once per press. Audio uses
+# wpctl/pactl/amixer and playback uses playerctl (see the helper for the full
+# list of backends).
+
+binding_volume_up =
+command_volume_up = nexaris-media-keys volume-up
+always_binding_volume_up =
+release_binding_volume_up =
+repeatable_binding_volume_up = KEY_VOLUMEUP
+
+binding_volume_down =
+command_volume_down = nexaris-media-keys volume-down
+always_binding_volume_down =
+release_binding_volume_down =
+repeatable_binding_volume_down = KEY_VOLUMEDOWN
+
+binding_volume_mute =
+command_volume_mute = nexaris-media-keys volume-mute
+always_binding_volume_mute =
+release_binding_volume_mute =
+repeatable_binding_volume_mute = KEY_MUTE
+
+binding_mic_mute =
+command_mic_mute = nexaris-media-keys mic-mute
+always_binding_mic_mute =
+release_binding_mic_mute =
+repeatable_binding_mic_mute = KEY_MICMUTE
+
+binding_brightness_up =
+command_brightness_up = nexaris-media-keys brightness-up
+always_binding_brightness_up =
+release_binding_brightness_up =
+repeatable_binding_brightness_up = KEY_BRIGHTNESSUP
+
+binding_brightness_down =
+command_brightness_down = nexaris-media-keys brightness-down
+always_binding_brightness_down =
+release_binding_brightness_down =
+repeatable_binding_brightness_down = KEY_BRIGHTNESSDOWN
+
+binding_media_play_pause =
+command_media_play_pause = nexaris-media-keys play-pause
+always_binding_media_play_pause =
+release_binding_media_play_pause =
+repeatable_binding_media_play_pause = KEY_PLAYPAUSE
+
+binding_media_next =
+command_media_next = nexaris-media-keys next
+always_binding_media_next =
+release_binding_media_next =
+repeatable_binding_media_next = KEY_NEXTSONG
+
+binding_media_previous =
+command_media_previous = nexaris-media-keys previous
+always_binding_media_previous =
+release_binding_media_previous =
+repeatable_binding_media_previous = KEY_PREVIOUSSONG
+
+binding_media_stop =
+command_media_stop = nexaris-media-keys stop
+always_binding_media_stop =
+release_binding_media_stop =
+repeatable_binding_media_stop = KEY_STOPCD
+
 # Windows ----------------------------------------------------------------------
 
 # Actions related to window management functionalities.
