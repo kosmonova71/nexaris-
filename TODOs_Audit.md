@@ -54,14 +54,14 @@ This audit documents all remaining TODOs, known gaps, and follow-up work items f
 - [x] wlrandr is WaylandOnly=true (ported to GTK4 and enabled this pass).
 - [x] Background plugin ported to GTK4 and enabled on Wayland.
 - [x] Clipboard plugin built for zwlr-data-control-manager-v1 (wayfire's clipboard protocol) -- enabled and runtime-verified in the headless wayfire session: wl-copy/wl-paste round-trip, primary selection (wl-copy -p/wl-paste -p), correct MIME advertisement, and clipboard persistence.
-- [ ] 6 capplet dirs unported: about-me, accessibility, default-applications, network, system-info, typing-break.
+- [x] Old capplet list removed as stale; current settings-daemon/plugin status is in GTK4_Porting_Status.md.
 - [ ] org.gnome.SessionManager/media-keys GrabMediaPlayerKeys calls fail -- no GNOME session services; Nexarissession provides its own endpoints where implemented.
 
 ### Nexariscontrol-center
 - [x] GTK4 builds without Marco (verified).
 - [x] 5 capplets + shell launch: appearance, mouse, keyboard, display, keybindings.
 - [x] wlrandr path verified.
-- [ ] 6 capplet dirs unported: about-me, accessibility, default-applications, network, system-info, typing-break.
+- [x] Control-center capplets are GTK4-native (system-info dependency-gated); typing-break is deleted. See GTK4_Porting_Status.md.
 - [ ] GTK4 build skips Marco-only window-theme previews when Marco is unavailable.
 
 ### libwnck-gtk4

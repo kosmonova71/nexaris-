@@ -54,8 +54,8 @@ verified component status and known limitations.
 
 ## Medium: improve completeness and repeatability
 
-- [ ] **Finish the GTK4 Caja extensions** and verify their installation and
-  loading. The source tree is present at `caja-extensions-master/`.
+- [x] **Finish the GTK4 Caja extensions** and verify their installation and
+  loading. The source tree is present at `nexaris-extensions/`.
   - [x] Port the `open-terminal` configuration UI and build that module
     against the staged GTK4 libraries with GTK deprecations disabled.
   - [x] Install the module into the staged prefix; its shared-library
