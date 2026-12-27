@@ -110,8 +110,14 @@ feature gaps.
   Wayfire JSON IPC socket (`window-rules/list-views`, which reports a
   `pid` per view since wayfire 0.8.1) and sends SIGTERM with a
   SIGKILL escalation after 4 s. On non-Wayland displays it shows an
-  error dialog. Note: this lists *all* windows rather than
-  unresponsive-only ones — XInput2-based hung-window detection has no
+  error dialog. Unresponsive-window handling: Wayfire exposes no
+  per-window responsiveness signal, so the dialog lists *all*
+  windows but marks those whose process is in an uninterruptible (D)
+  or dead/zombie (Z) state as "Not responding" (probe:
+  `/proc/<pid>/stat`) and preselects the first flagged row, so the
+  default action targets a likely-hung app without hiding healthy
+  ones. This is a best-effort heuristic: a userspace deadlock (state
+  S) cannot be detected. XInput2-based hung-window detection has no
   Wayland equivalent.
 - **`_Nexaris_PANEL_ACTION`/`_GNOME_PANEL_ACTION` protocol**: the X11
   ClientMessage atoms are gone with `gdk_window_add_filter()`, so

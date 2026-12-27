@@ -8,6 +8,15 @@
  * On other compositors the dialog reports that force quit is
  * unavailable.
  *
+ * Unresponsive-window detection: Wayfire exposes no per-window
+ * responsiveness signal (ping/pong based hang detection is a
+ * Mutter/GNOME-Shell feature).  The dialog therefore lists every
+ * toplevel but marks windows whose process is in an uninterruptible
+ * (D) or dead/zombie (Z) state as "Not responding" and preselects the
+ * first such window, so the common case is one click away while a
+ * healthy app is never hidden.  This is a best-effort heuristic, not
+ * a guarantee.
+ *
  * Copyright (C) 2003 Sun Microsystems, Inc.
  * Copyright (C) 2026 Nexaris Developer Andrew Power
  *
@@ -263,10 +272,41 @@ out:
 /* Dialog                                                              */
 /* ------------------------------------------------------------------ */
 
+/* Best-effort "is this process wedged?" probe.  Reads the state field
+ * from /proc/<pid>/stat and reports the states that cannot service a
+ * window: D (uninterruptible sleep, e.g. blocked on I/O) and Z
+ * (zombie).  Wayfire has no responsiveness API, so a userspace
+ * deadlock (state S) cannot be detected; this only catches the subset
+ * that is provably not runnable.  Returns FALSE when the state cannot
+ * be read, to stay conservative (no false positives). */
+static gboolean
+force_quit_pid_looks_stuck (GPid pid)
+{
+	g_autofree char *path = NULL;
+	g_autofree char *contents = NULL;
+	const char      *p;
+	char             state;
+
+	path = g_strdup_printf ("/proc/%d/stat", (int) pid);
+	if (!g_file_get_contents (path, &contents, NULL, NULL))
+		return FALSE;
+
+	/* The comm field is parenthesised and may itself contain spaces
+	 * or parentheses, so the state is the first field after the last
+	 * ')'. */
+	p = strrchr (contents, ')');
+	if (p == NULL || p[1] != ' ')
+		return FALSE;
+
+	state = p[2];
+	return state == 'D' || state == 'Z';
+}
+
 typedef struct {
 	GPid     pid;
 	gchar   *title;
 	gchar   *subtitle;
+	gboolean stuck;
 } ForceQuitWindow;
 
 static void
@@ -359,6 +399,17 @@ force_quit_make_row (ForceQuitWindow *win)
 
 	gtk_box_append (GTK_BOX (box), title);
 	gtk_box_append (GTK_BOX (box), subtitle);
+
+	if (win->stuck)
+	{
+		GtkWidget *status = gtk_label_new (_("Not responding"));
+
+		gtk_label_set_xalign (GTK_LABEL (status), 0.0);
+		gtk_widget_add_css_class (status, "error");
+		gtk_widget_add_css_class (status, "caption");
+		gtk_box_append (GTK_BOX (box), status);
+	}
+
 	gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), box);
 
 	g_object_set_data_full (G_OBJECT (row), "window",
@@ -378,6 +429,7 @@ panel_force_quit_wayland (GdkDisplay *display)
 	GtkWidget *scrolled;
 	GtkWidget *list;
 	gboolean   any = FALSE;
+	GtkWidget *first_stuck_row = NULL;
 
 #ifdef HAVE_JSON_GLIB
 	views = force_quit_list_views ();
@@ -474,9 +526,14 @@ panel_force_quit_wayland (GdkDisplay *display)
 			win->pid = (GPid) pid;
 			win->title = g_strdup (title);
 			win->subtitle = g_steal_pointer (&subtitle);
+			win->stuck = force_quit_pid_looks_stuck (win->pid);
 
-			gtk_list_box_append (GTK_LIST_BOX (list),
-					    force_quit_make_row (win));
+			GtkWidget *row = force_quit_make_row (win);
+
+			if (win->stuck && first_stuck_row == NULL)
+				first_stuck_row = row;
+
+			gtk_list_box_append (GTK_LIST_BOX (list), row);
 			any = TRUE;
 		}
 	}
@@ -498,6 +555,13 @@ panel_force_quit_wayland (GdkDisplay *display)
 		gtk_box_append (GTK_BOX (content), scrolled);
 		gtk_scrolled_window_set_child (
 			GTK_SCROLLED_WINDOW (scrolled), list);
+
+		/* Preselect the first window flagged as not responding so
+		 * the default action is "Force Quit" on the hung app. */
+		if (first_stuck_row != NULL)
+			gtk_list_box_select_row (
+				GTK_LIST_BOX (list),
+				GTK_LIST_BOX_ROW (first_stuck_row));
 	}
 
 	g_signal_connect (dialog, "response",

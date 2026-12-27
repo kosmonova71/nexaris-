@@ -1,5 +1,8 @@
 ### nexaris-panel 1.29.2
 
+  * Force quit (Wayland): mark windows whose process is unresponsive
+    (uninterruptible/dead state) as "Not responding" and preselect the
+    first one, while still listing all windows
   * Translations update from Fedora Weblate (#1564)
   * Build: fix compile of the nexaris-panel classic sources (panel-toplevel.c
     restore + symbol renames, missing panel-force-quit.h and
