@@ -1,0 +1,202 @@
+# Nexaris GTK4/Wayland Code Audit Findings Report
+
+**Date:** 2026-12-27
+**Scope:** caja-actions-master, nexaris-control-center/capplets, nexaris-desktop/libnexaris-desktop, nexaris-applets, nexaris-extensions
+**Total GTK3-removed API usages found:** 250+ across ~40 source files
+
+---
+
+## 1. GTK3-removed API Usage (Critical — blocks GTK4 build)
+
+The following GTK3 APIs were removed in GTK4 and are used extensively across the codebase. Every occurrence must be migrated.
+
+### 1.1 `GdkEvent` / `GdkEvent*` types (opaque in GTK4)
+
+| File | Count | Notes |
+|------|-------|-------|
+| caja-actions/src/cact/cact-tree-view.c | 7 | button_press, focus_in/out, key_press, do_open_popup |
+| caja-actions/src/cact/cact-icon-chooser.c | 4 | destroy, button_press, key_press handlers |
+| caja-actions/src/cact/cact-tree-ieditable.c | 2 | key_press handler |
+| caja-actions/src/cact/cact-schemes-list.c | 2 | key_press handler |
+| caja-actions/src/cact/cact-match-list.c | 2 | key_press handler |
+| caja-actions/src/cact/cact-menubar.c | 2 | on_open_context_menu (GdkEventButton) |
+| caja-actions/src/cact/cact-icommand-tab.c | 2 | delete-event handler |
+| caja-actions/src/cact/base-assistant.c | 1 | gdk_key_event_get_keyval cast from GdkEvent* |
+| caja-actions/src/cact/egg-tree-multi-dnd.c | 6 | button/press/release/motion, gdk_event_copy |
+| nexaris-control-center/capplets/mouse/nexaris-mouse-properties.c | 1 | GdkEventButton handler |
+| nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-xkbot.c | 1 | GdkEventFocus handler |
+| nexaris-control-center/capplets/display/xrandr-capplet.c | 1 | GdkEventAny dialog_map_event_cb |
+| nexaris-control-center/capplets/common/capplet-util.c | 2 | GdkEventScroll, gtk_get_event_widget |
+| nexaris-desktop/libnexaris-desktop/nexaris-rr.c | 1 | GdkEvent* parameter |
+| nexaris-applets/nexarisweather/src/nexarisweather-applet.c | 2 | GdkEventButton, GdkEventKey |
+| nexaris-applets/invest-applet/invest/invest-applet.c | 1 | GdkEventButton |
+| nexaris-applets/invest-applet/invest/invest-applet-chart.c | 2 | GdkEventKey |
+| nexaris-applets/trashapplet/src/trashapplet.c | 2 | GdkEventButton, GdkEventKey |
+| nexaris-applets/stickynotes/stickynotes_applet_callbacks.c | 4 | GdkEventButton/Key/Crossing/Focus, GdkEvent |
+| nexaris-applets/stickynotes/stickynotes_callbacks.c | 4 | GdkEventButton, GdkEventConfigure, GdkEvent, GdkEventKey |
+| nexaris-applets/geyes/src/geyes.c | 1 | — |
+| nexaris-applets/cpufreq/src/cpufreq-applet.c | 3 | GdkEventButton, GdkEventKey |
+| nexaris-applets/timerapplet/src/timerapplet.c | 1 | GdkEventButton |
+| nexaris-applets/netspeed/src/netspeed.c | 3 | GdkEventButton, GdkEventCrossing x2 |
+| nexaris-applets/command/src/command.c | 2 | GdkEvent* |
+| nexaris-applets/charpick/charpick.c | 2 | GdkEventButton, GdkEventKey |
+| nexaris-applets/battstat/battstat_applet.c | 1 | — |
+| nexaris-applets/accessx-status/src/applet.c | 3 | GdkEvent* |
+| nexaris-applets/gtk4-compat/nexarisapplets-menu-compat.c | 2 | const GdkEvent* trigger_event |
+
+**Migration:** Replace `GdkEvent*` signal handlers with GtkEventController (key, click, motion, focus) or `GdkEvent` opaque accessors (`gdk_event_get_event_type()`). `gdk_event_copy()` has no GTK4 equivalent.
+
+### 1.2 `gtk_main_quit` / `gtk_main_iteration` / `gtk_main_level` (removed — use GtkApplication)
+
+| File | Count |
+|------|-------|
+| nexaris-control-center/capplets/system-info/main.c | 1 |
+| nexaris-control-center/capplets/mouse/nexaris-mouse-properties.c | 1 |
+| nexaris-control-center/capplets/windows/mate-window-properties.c | 1 |
+| nexaris-control-center/capplets/network/nexaris-network-properties.c | 1 |
+| nexaris-control-center/capplets/default-applications/nexaris-da-capplet.c | 1 |
+| nexaris-control-center/capplets/about-me/nexaris-about-me.c | 1 |
+| nexaris-control-center/capplets/appearance/appearance-main.c | 1 |
+| nexaris-control-center/capplets/accessibility/at-properties/main.c | 2 |
+| nexaris-control-center/capplets/time-admin/src/main.c | 1 |
+| nexaris-control-center/capplets/keybindings/mate-keybinding-properties.c | 1 |
+| caja-actions/src/cact/base-window.c | 2 (inside `#if 0` block — dead code) |
+| caja-actions/src/cact/egg-sm-client.c | 1 (comment only) |
+
+**Migration:** Replace `gtk_main_quit()` with `g_application_quit(G_APPLICATION(gtk_app))` or `gtk_window_destroy()` / `gtk_window_close()`.
+
+### 1.3 `gtk_dialog_run` (removed — use response callback / `gtk_native_dialog`)
+
+| File | Count |
+|------|-------|
+| nexaris-control-center/capplets/appearance/theme-installer.c | 11 |
+| nexaris-control-center/capplets/keybindings/mate-keybinding-properties.c | 4 (1 is g_signal_connect_swapped to gtk_dialog_run callback) |
+| nexaris-control-center/capplets/appearance/theme-util.c | 1 (line 296) |
+| nexaris-control-center/capplets/appearance/theme-save.c | 1 |
+| nexaris-control-center/capplets/display/xrandr-capplet.c | 3 |
+| nexaris-control-center/capplets/appearance/appearance-desktop.c | 1 |
+| nexaris-control-center/capplets/common/file-transfer-dialog.c | 1 (complex sync thread pattern) |
+| (migrated: mate-window-properties.c, activate-settings-daemon.c, nexaris-keyboard-properties-xkbmc.c, nexaris-keyboard-properties-xkbltadd.c, nexaris-keyboard-properties-a11y.c, appearance-font.c, mate-keybinding-properties.c:show_error, theme-util.c:lines 74,126) |
+| caja-actions/src/cact/cact-ifolders-tab.c | 2 |
+| caja-actions/src/cact/cact-match-list.c | 1 |
+| caja-actions/src/cact/cact-tree-model-dnd.c | 1 |
+| caja-actions/src/cact/base-window.c | 1 (stubbed: GTK_RESPONSE_OK) |
+| nexaris-applets/invest-applet/invest/invest-applet.c | 2 |
+| nexaris-applets/stickynotes/stickynotes.c | 1 |
+| nexaris-applets/trashapplet/src/trashapplet.c | 1 |
+| nexaris-applets/geyes/src/themes.c | 1 |
+| nexaris-applets/timerapplet/src/timerapplet.c | 1 |
+| nexaris-applets/netspeed/src/netspeed.c | 2 |
+| nexaris-applets/nexarisweather/src/nexarisweather-pref.c | 1 |
+
+**Migration:** GTK4 dialogs are async. Connect to `"response"` signal and use a callback, or use `gtk_native_dialog_run()` / `GtkFileChooserNative`.
+
+## 1.4 `GTK_CONTAINER` / `gtk_container_*` (removed — use GtkBox/GtkGrid directly)
+
+| File | Count |
+|------|-------|
+| (none remaining in nexaris-control-center capplets — all migrated) |
+
+**Migration:** Replace `gtk_container_add(container, widget)` with `gtk_box_append(GTK_BOX(container), widget)` or `gtk_grid_attach()`. Replace `gtk_container_remove()` with `gtk_widget_unparent()`. Replace `gtk_container_get_children()` with direct child tracking.
+
+### 1.5 `gtk_widget_show_all` (removed — use `gtk_widget_set_visible` per child)
+
+| File | Count |
+|------|-------|
+| (none remaining in nexaris-control-center capplets — all migrated) |
+| nexaris-applets/invest-applet/invest/invest-applet-chart.c | 1 |
+
+### 1.6 `GTK_STOCK_*` / `gtk_stock` (removed in GTK4)
+
+| File | Count |
+|------|-------|
+| caja-actions/src/cact/cact-ifolders-tab.c | 2 (GTK_STOCK_CANCEL, GTK_STOCK_OPEN) |
+
+### 1.7 `delete-event` signal (removed — use `close-request` or `GtkWindow::close-request`)
+
+| File | Count |
+|------|-------|
+| caja-actions/src/cact/cact-icommand-tab.c | 1 |
+| caja-actions/src/cact/cact-main-window.c | 1 |
+| nexaris-control-center/capplets/appearance/theme-save.c | 1 |
+
+---
+
+## 2. Bugs Found
+
+### Bug 1 — NULL container passed to `gtk_container_remove`
+**File:** `nexaris-control-center/capplets/appearance/appearance-ui.c:84-86`
+
+```c
+gtk_container_remove(NULL, ...);
+gtk_container_remove(NULL, ...);
+```
+Passing `NULL` as the container to `gtk_container_remove` is undefined behavior and will crash. This must be fixed regardless of GTK4 porting.
+
+---
+
+## 3. Dead / Commented-Out Code
+
+- `caja-actions/src/cact/base-window.c:547-567` — `#if 0` block containing `gtk_main_quit()`, `gtk_window_destroy()`, `gtk_widget_hide()` calls that are disabled. Should be removed.
+- `caja-actions/src/cact/cact-assistant-export.c:191-192` — `(void)assistant_apply; (void)assistant_prepare;` — class vfunc assignments commented out.
+
+---
+
+## 4. GTK4 Stubs (Experimental — non-functional)
+
+**File:** `nexaris-desktop/libnexaris-desktop/nexaris-gtk4-stubs.c`
+
+This file provides compile-only stubs for GTK4 builds:
+- `NexarisBG` — `nexaris_bg_draw()` never actually renders to the destination pixbuf (renders to a surface then destroys it without copying). Background drawing is a no-op.
+- `NexarisBGCrossfade` — `nexaris_bg_crossfade_is_started()` always returns `FALSE` (animation never runs).
+- `NexarisColorSelection` / `NexarisColorSelectionDialog` — all getters return zeroed/default values; no real color picker UI.
+- `NexarisHSV` — hollow widget, no drawing.
+- `NexarisImageMenuItem` — hollow widget, no image display.
+- `nexaris-rr-gtk4-compat.c` — all GDK X11 window filter functions are no-ops.
+
+**Impact:** Components linking against libnexaris-desktop with GTK4 enabled will compile and link but background rendering, crossfade, color selection, and image menu items will not function at runtime. These are stubs, not real ports.
+
+---
+
+## 5. Components Still Using Autotools (not Meson)
+
+- `caja-actions-master` — uses `configure.ac`/`Makefile.am` (autotools). Not wired into `install.sh`. GTK4 build cannot be verified locally.
+- `nexaris-common` — autotools + meson.build present.
+- `nexaris-applets` — autotools + meson.build present.
+- `nexaris-extensions` — autotools only.
+
+---
+
+## 6. Summary of Work Remaining
+
+| Area | Est. Effort |
+|------|-------------|
+| Migrate `GdkEvent*` handlers to event controllers (caja-actions ~30 sites, capplets ~10, applets ~40) | High |
+| Replace `gtk_dialog_run` with async response callbacks (~50 sites) | High |
+| Replace `gtk_container_*` with GtkBox/GtkGrid APIs (~70 sites) | High (nexaris-control-center capplets complete) |
+| Replace `gtk_widget_show_all` with per-child visibility (~10 sites) | Medium (nexaris-control-center capplets complete) |
+| Replace `gtk_main_quit` with `g_application_quit` (~12 sites) | Medium |
+| Remove `GTK_STOCK_*` usage (~2 sites) | Low |
+| Replace `delete-event` signal with `close-request` (~3 sites) | Low |
+| Fix Bug 1 (NULL container in appearance-ui.c) | Low (fixed) |
+| Implement real GTK4 code in nexaris-gtk4-stubs.c (or mark components as stub-only) | High |
+| Convert autotools components to Meson or integrate into install.sh | Medium |
+| Fix caja-actions GTK3-only APIs: GtkAction, GtkUIManager, GtkAssistant, GtkTreeView, GtkFileChooserDialog | High |
+
+---
+
+## Files Read During This Audit Session
+
+- `caja-actions-master/src/cact/main.c` (86 lines)
+- `caja-actions-master/src/cact/base-window.c` (1321 lines)
+- `caja-actions-master/src/cact/cact-main-window.c` (1439 lines)
+- `caja-actions-master/src/cact/base-application.c` (832 lines)
+- `caja-actions-master/src/cact/cact-assistant-export.c` (903 lines)
+- `nexaris-desktop/libnexaris-desktop/nexaris-rr-gtk4-compat.c` (47 lines)
+- `nexaris-desktop/libnexaris-desktop/nexaris-gtk4-stubs.c` (1211 lines)
+- `nexaris-control-center/capplets/mouse/meson.build`
+- `nexaris-control-center/capplets/appearance/meson.build`
+- `nexaris-control-center/capplets/keyboard/meson.build`
+- Directory listings for: caja-actions/src/cact, nexaris-desktop/libnexaris-desktop, nexaris-control-center/capplets, nexaris-common, nexaris-applets, nexaris-extensions
+
+---

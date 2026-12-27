@@ -565,7 +565,6 @@ instance_dispose( GObject *window )
 			}
 		}
 #endif
-
 		/* must dispose _after_ quitting the loop
 		 */
 		priv->dispose_has_run = TRUE;
@@ -582,7 +581,8 @@ instance_dispose( GObject *window )
 			}
 		}
 
-		/* chain up to the parent class */
+		/* chain up to the parent class
+		 */
 		if( G_OBJECT_CLASS( st_parent_class )->dispose ){
 			G_OBJECT_CLASS( st_parent_class )->dispose( window );
 		}

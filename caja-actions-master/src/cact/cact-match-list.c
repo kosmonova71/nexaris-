@@ -546,8 +546,8 @@ on_filter_edited( GtkCellRendererText *renderer, const gchar *path_str, const gc
 				base_window_get_gtk_toplevel( BASE_WINDOW( data->window )),
 				GTK_DIALOG_MODAL, GTK_MESSAGE_WARNING, GTK_BUTTONS_OK,
 				_( "'%s' filter already exists in the list.\nPlease provide another one." ), text );
-		gtk_dialog_run( GTK_DIALOG( dialog ));
-		gtk_widget_destroy( dialog );
+		g_signal_connect_swapped( dialog, "response", G_CALLBACK( gtk_window_destroy ), dialog );
+		gtk_window_present( GTK_WINDOW( dialog ));
 
 		return;
 	}

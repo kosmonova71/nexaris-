@@ -278,7 +278,7 @@ on_browse_folder_clicked( GtkButton *button, BaseWindow *window )
 	gtk_widget_destroy( dialog );
 #endif
 
-	gchar *uri, *path;
+	gchar *uri;
 	GtkWindow *toplevel;
 	GtkWidget *dialog;
 

@@ -594,7 +594,7 @@ nexaris_bg_draw (NexarisBG       *bg,
 	if (surface == NULL)
 		return;
 
-	rendered = NULL;
+	rendered = gdk_pixbuf_get_from_surface (surface, 0, 0, width, height);
 	cairo_surface_destroy (surface);
 
 	if (rendered != NULL) {

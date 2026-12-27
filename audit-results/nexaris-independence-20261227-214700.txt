@@ -1,0 +1,977 @@
+NEXARIS DE INDEPENDENCE AUDIT
+Timestamp: 2026-12-27T21:47:00+11:00
+Host: Shadowy-Figure
+User: shadowyfigure (UID 1000)
+OS: Fedora release 45 (Forty Five)
+Kernel: 7.3.11-300.fc45.x86_64
+Audit mode: READ-ONLY
+
+
+===== 1. Active desktop/session identity =====
+XDG_SESSION_TYPE=wayland
+XDG_CURRENT_DESKTOP=GNOME
+XDG_SESSION_DESKTOP=gnome
+WAYLAND_DISPLAY=wayland-0
+DISPLAY=:0
+XDG_CONFIG_HOME=<unset>
+[PASS] Session is Wayland
+[WARN] Current desktop string does not identify Nexaris
+      GNOME
+[WARN] Session desktop ID is not Nexaris-specific
+      gnome
+
+
+===== 2. Compositor and display state =====
+[FAIL] Wayfire process not found
+
+--- Wayfire version ---
+0.10.1-unknown (Jul 17 2026) branch unknown wlroots-0.19.3
+
+--- Output inventory (wlr-randr) ---
+compositor doesn't support wlr-output-management-unstable-v1
+
+--- Wayfire IPC output listing ---
+Command unavailable: wayfire-msg
+
+--- Wayland protocol inventory (if installed) ---
+interface: 'wl_compositor',                              version:  6, name:  1
+interface: 'wl_shm',                                     version:  2, name:  2
+	formats (fourcc):
+	0x34325559 = 'YU24'
+	0x36315559 = 'YU16'
+	0x32315559 = 'YU12'
+	0x30313050 = 'P010'
+	0x3231564e = 'NV12'
+	0x56595559 = 'YUYV'
+	0x48344258 = 'XB4H'
+	0x48344241 = 'AB4H'
+	0x48345258 = 'XR4H'
+	0x48345241 = 'AR4H'
+	0x30334258 = 'XB30'
+	0x30334241 = 'AB30'
+	0x30335258 = 'XR30'
+	0x30335241 = 'AR30'
+	0x36314752 = 'RG16'
+	0x34324258 = 'XB24'
+	0x34324241 = 'AB24'
+	         1 = 'XR24'
+	         0 = 'AR24'
+interface: 'wl_output',                                  version:  4, name:  3
+	name: HDMI-1
+	description: Sichuang Changhong Corporation 52"
+	x: 1536, y: 0, scale: 2,
+	physical_width: 1150 mm, physical_height: 650 mm,
+	make: 'CHO', model: 'Smart TV',
+	subpixel_orientation: unknown, output_transform: normal,
+	mode:
+		width: 3840 px, height: 2160 px, refresh: 60.000 Hz,
+		flags: current preferred
+interface: 'wl_output',                                  version:  4, name:  4
+	name: eDP-1
+	description: Built-in display
+	x: 0, y: 0, scale: 2,
+	physical_width: 300 mm, physical_height: 190 mm,
+	make: 'CMN', model: '0x143b',
+	subpixel_orientation: unknown, output_transform: normal,
+	mode:
+		width: 1920 px, height: 1200 px, refresh: 60.002 Hz,
+		flags: current preferred
+interface: 'zxdg_output_manager_v1',                     version:  3, name:  5
+	xdg_output_v1
+		output: 3
+		name: 'HDMI-1'
+		description: 'Sichuang Changhong Corporation 52"'
+		logical_x: 1536, logical_y: 0
+		logical_width: 2304, logical_height: 1296
+	xdg_output_v1
+		output: 4
+		name: 'eDP-1'
+		description: 'Built-in display'
+		logical_x: 0, logical_y: 0
+		logical_width: 1536, logical_height: 960
+interface: 'wl_data_device_manager',                     version:  3, name:  6
+interface: 'xdg_toplevel_drag_manager_v1',               version:  1, name:  7
+interface: 'zwp_primary_selection_device_manager_v1',    version:  1, name:  8
+interface: 'wl_subcompositor',                           version:  1, name:  9
+interface: 'xdg_wm_base',                                version:  7, name: 10
+interface: 'gtk_shell1',                                 version:  7, name: 11
+interface: 'wp_viewporter',                              version:  1, name: 12
+interface: 'wp_fractional_scale_manager_v1',             version:  1, name: 13
+interface: 'zwp_pointer_gestures_v1',                    version:  3, name: 14
+interface: 'zwp_tablet_manager_v2',                      version:  2, name: 15
+	tablet_seat: seat0
+		tablet: Wacom HID 49C9 Pen
+			vendor: 1386
+			product: 18889
+			path: /dev/input/event8
+interface: 'wp_pointer_warp_v1',                         version:  1, name: 16
+interface: 'wl_seat',                                    version: 10, name: 17
+	name: seat0
+	capabilities: pointer keyboard touch
+	keyboard repeat rate: 33
+	keyboard repeat delay: 500
+interface: 'zwp_relative_pointer_manager_v1',            version:  1, name: 18
+interface: 'zwp_pointer_constraints_v1',                 version:  1, name: 19
+interface: 'zxdg_exporter_v2',                           version:  1, name: 20
+interface: 'zxdg_importer_v2',                           version:  1, name: 21
+interface: 'zxdg_exporter_v1',                           version:  1, name: 22
+interface: 'zxdg_importer_v1',                           version:  1, name: 23
+interface: 'zwp_linux_dmabuf_v1',                        version:  5, name: 24
+	main device: 0xE280 (/dev/dri/card1 or /dev/dri/renderD128)
+	tranche
+		target device: 0xE280 (/dev/dri/card1 or /dev/dri/renderD128)
+		flags: none
+		formats (fourcc) and modifiers (names):
+		0x48344241 = 'AB4H'; 0x0000000000000000 = LINEAR
+		0x48344241 = 'AB4H'; 0x0100000000000001 = INTEL_X_TILED
+		0x48344241 = 'AB4H'; 0x0100000000000002 = INTEL_Y_TILED
+		0x48344241 = 'AB4H'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x48344241 = 'AB4H'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x48344241 = 'AB4H'; 0x00ffffffffffffff = INVALID
+		0x48344258 = 'XB4H'; 0x0000000000000000 = LINEAR
+		0x48344258 = 'XB4H'; 0x0100000000000001 = INTEL_X_TILED
+		0x48344258 = 'XB4H'; 0x0100000000000002 = INTEL_Y_TILED
+		0x48344258 = 'XB4H'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x48344258 = 'XB4H'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x48344258 = 'XB4H'; 0x00ffffffffffffff = INVALID
+		0x38344241 = 'AB48'; 0x0000000000000000 = LINEAR
+		0x38344241 = 'AB48'; 0x0100000000000001 = INTEL_X_TILED
+		0x38344241 = 'AB48'; 0x0100000000000002 = INTEL_Y_TILED
+		0x38344241 = 'AB48'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x38344241 = 'AB48'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x38344241 = 'AB48'; 0x00ffffffffffffff = INVALID
+		0x38344258 = 'XB48'; 0x0000000000000000 = LINEAR
+		0x38344258 = 'XB48'; 0x0100000000000001 = INTEL_X_TILED
+		0x38344258 = 'XB48'; 0x0100000000000002 = INTEL_Y_TILED
+		0x38344258 = 'XB48'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x38344258 = 'XB48'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x38344258 = 'XB48'; 0x00ffffffffffffff = INVALID
+		0x30335241 = 'AR30'; 0x0000000000000000 = LINEAR
+		0x30335241 = 'AR30'; 0x0100000000000001 = INTEL_X_TILED
+		0x30335241 = 'AR30'; 0x0100000000000002 = INTEL_Y_TILED
+		0x30335241 = 'AR30'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x30335241 = 'AR30'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x30335241 = 'AR30'; 0x00ffffffffffffff = INVALID
+		0x30335258 = 'XR30'; 0x0000000000000000 = LINEAR
+		0x30335258 = 'XR30'; 0x0100000000000001 = INTEL_X_TILED
+		0x30335258 = 'XR30'; 0x0100000000000002 = INTEL_Y_TILED
+		0x30335258 = 'XR30'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x30335258 = 'XR30'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x30335258 = 'XR30'; 0x00ffffffffffffff = INVALID
+		0x30334241 = 'AB30'; 0x0000000000000000 = LINEAR
+		0x30334241 = 'AB30'; 0x0100000000000001 = INTEL_X_TILED
+		0x30334241 = 'AB30'; 0x0100000000000002 = INTEL_Y_TILED
+		0x30334241 = 'AB30'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x30334241 = 'AB30'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x30334241 = 'AB30'; 0x00ffffffffffffff = INVALID
+		0x30334258 = 'XB30'; 0x0000000000000000 = LINEAR
+		0x30334258 = 'XB30'; 0x0100000000000001 = INTEL_X_TILED
+		0x30334258 = 'XB30'; 0x0100000000000002 = INTEL_Y_TILED
+		0x30334258 = 'XB30'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x30334258 = 'XB30'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x30334258 = 'XB30'; 0x00ffffffffffffff = INVALID
+		0x34325241 = 'AR24'; 0x0000000000000000 = LINEAR
+		0x34325241 = 'AR24'; 0x0100000000000001 = INTEL_X_TILED
+		0x34325241 = 'AR24'; 0x0100000000000002 = INTEL_Y_TILED
+		0x34325241 = 'AR24'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x34325241 = 'AR24'; 0x0100000000000007 = INTEL_Y_TILED_GEN12_MC_CCS
+		0x34325241 = 'AR24'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x34325241 = 'AR24'; 0x00ffffffffffffff = INVALID
+		0x34324241 = 'AB24'; 0x0000000000000000 = LINEAR
+		0x34324241 = 'AB24'; 0x0100000000000001 = INTEL_X_TILED
+		0x34324241 = 'AB24'; 0x0100000000000002 = INTEL_Y_TILED
+		0x34324241 = 'AB24'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x34324241 = 'AB24'; 0x0100000000000007 = INTEL_Y_TILED_GEN12_MC_CCS
+		0x34324241 = 'AB24'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x34324241 = 'AB24'; 0x00ffffffffffffff = INVALID
+		0x34325258 = 'XR24'; 0x0000000000000000 = LINEAR
+		0x34325258 = 'XR24'; 0x0100000000000001 = INTEL_X_TILED
+		0x34325258 = 'XR24'; 0x0100000000000002 = INTEL_Y_TILED
+		0x34325258 = 'XR24'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x34325258 = 'XR24'; 0x0100000000000007 = INTEL_Y_TILED_GEN12_MC_CCS
+		0x34325258 = 'XR24'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x34325258 = 'XR24'; 0x00ffffffffffffff = INVALID
+		0x34324258 = 'XB24'; 0x0000000000000000 = LINEAR
+		0x34324258 = 'XB24'; 0x0100000000000001 = INTEL_X_TILED
+		0x34324258 = 'XB24'; 0x0100000000000002 = INTEL_Y_TILED
+		0x34324258 = 'XB24'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x34324258 = 'XB24'; 0x0100000000000007 = INTEL_Y_TILED_GEN12_MC_CCS
+		0x34324258 = 'XB24'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x34324258 = 'XB24'; 0x00ffffffffffffff = INVALID
+		0x36314752 = 'RG16'; 0x0000000000000000 = LINEAR
+		0x36314752 = 'RG16'; 0x0100000000000001 = INTEL_X_TILED
+		0x36314752 = 'RG16'; 0x0100000000000002 = INTEL_Y_TILED
+		0x36314752 = 'RG16'; 0x0100000000000006 = INTEL_Y_TILED_GEN12_RC_CCS
+		0x36314752 = 'RG16'; 0x0100000000000008 = INTEL_Y_TILED_GEN12_RC_CCS_CC
+		0x36314752 = 'RG16'; 0x00ffffffffffffff = INVALID
+		0x32315559 = 'YU12'; 0x0000000000000000 = LINEAR
+		0x32315559 = 'YU12'; 0x0100000000000001 = INTEL_X_TILED
+		0x32315559 = 'YU12'; 0x0100000000000002 = INTEL_Y_TILED
+		0x32315559 = 'YU12'; 0x00ffffffffffffff = INVALID
+		0x36315559 = 'YU16'; 0x0000000000000000 = LINEAR
+		0x36315559 = 'YU16'; 0x0100000000000001 = INTEL_X_TILED
+		0x36315559 = 'YU16'; 0x0100000000000002 = INTEL_Y_TILED
+		0x36315559 = 'YU16'; 0x00ffffffffffffff = INVALID
+		0x34325559 = 'YU24'; 0x0000000000000000 = LINEAR
+		0x34325559 = 'YU24'; 0x0100000000000001 = INTEL_X_TILED
+		0x34325559 = 'YU24'; 0x0100000000000002 = INTEL_Y_TILED
+		0x34325559 = 'YU24'; 0x00ffffffffffffff = INVALID
+		0x32315659 = 'YV12'; 0x0000000000000000 = LINEAR
+		0x32315659 = 'YV12'; 0x0100000000000001 = INTEL_X_TILED
+		0x32315659 = 'YV12'; 0x0100000000000002 = INTEL_Y_TILED
+		0x32315659 = 'YV12'; 0x00ffffffffffffff = INVALID
+		0x36315659 = 'YV16'; 0x0000000000000000 = LINEAR
+		0x36315659 = 'YV16'; 0x0100000000000001 = INTEL_X_TILED
+		0x36315659 = 'YV16'; 0x0100000000000002 = INTEL_Y_TILED
+		0x36315659 = 'YV16'; 0x00ffffffffffffff = INVALID
+		0x34325659 = 'YV24'; 0x0000000000000000 = LINEAR
+		0x34325659 = 'YV24'; 0x0100000000000001 = INTEL_X_TILED
+		0x34325659 = 'YV24'; 0x0100000000000002 = INTEL_Y_TILED
+		0x34325659 = 'YV24'; 0x00ffffffffffffff = INVALID
+		0x30313053 = 'S010'; 0x0000000000000000 = LINEAR
+		0x30313053 = 'S010'; 0x0100000000000001 = INTEL_X_TILED
+		0x30313053 = 'S010'; 0x0100000000000002 = INTEL_Y_TILED
+		0x30313053 = 'S010'; 0x00ffffffffffffff = INVALID
+		0x30313253 = 'S210'; 0x0000000000000000 = LINEAR
+		0x30313253 = 'S210'; 0x0100000000000001 = INTEL_X_TILED
+		0x30313253 = 'S210'; 0x0100000000000002 = INTEL_Y_TILED
+		0x30313253 = 'S210'; 0x00ffffffffffffff = INVALID
+		0x30313453 = 'S410'; 0x0000000000000000 = LINEAR
+		0x30313453 = 'S410'; 0x0100000000000001 = INTEL_X_TILED
+		0x30313453 = 'S410'; 0x0100000000000002 = INTEL_Y_TILED
+		0x30313453 = 'S410'; 0x00ffffffffffffff = INVALID
+		0x32313053 = 'S012'; 0x0000000000000000 = LINEAR
+		0x32313053 = 'S012'; 0x0100000000000001 = INTEL_X_TILED
+		0x32313053 = 'S012'; 0x0100000000000002 = INTEL_Y_TILED
+		0x32313053 = 'S012'; 0x00ffffffffffffff = INVALID
+		0x32313253 = 'S212'; 0x0000000000000000 = LINEAR
+		0x32313253 = 'S212'; 0x0100000000000001 = INTEL_X_TILED
+		0x32313253 = 'S212'; 0x0100000000000002 = INTEL_Y_TILED
+		0x32313253 = 'S212'; 0x00ffffffffffffff = INVALID
+		0x32313453 = 'S412'; 0x0000000000000000 = LINEAR
+		0x32313453 = 'S412'; 0x0100000000000001 = INTEL_X_TILED
+		0x32313453 = 'S412'; 0x0100000000000002 = INTEL_Y_TILED
+		0x32313453 = 'S412'; 0x00ffffffffffffff = INVALID
+		0x36313053 = 'S016'; 0x0000000000000000 = LINEAR
+		0x36313053 = 'S016'; 0x0100000000000001 = INTEL_X_TILED
+		0x36313053 = 'S016'; 0x0100000000000002 = INTEL_Y_TILED
+		0x36313053 = 'S016'; 0x00ffffffffffffff = INVALID
+		0x36313253 = 'S216'; 0x0000000000000000 = LINEAR
+		0x36313253 = 'S216'; 0x0100000000000001 = INTEL_X_TILED
+		0x36313253 = 'S216'; 0x0100000000000002 = INTEL_Y_TILED
+		0x36313253 = 'S216'; 0x00ffffffffffffff = INVALID
+		0x36313453 = 'S416'; 0x0000000000000000 = LINEAR
+		0x36313453 = 'S416'; 0x0100000000000001 = INTEL_X_TILED
+		0x36313453 = 'S416'; 0x0100000000000002 = INTEL_Y_TILED
+		0x36313453 = 'S416'; 0x00ffffffffffffff = INVALID
+		0x3231564e = 'NV12'; 0x0000000000000000 = LINEAR
+		0x3231564e = 'NV12'; 0x0100000000000001 = INTEL_X_TILED
+		0x3231564e = 'NV12'; 0x0100000000000002 = INTEL_Y_TILED
+		0x3231564e = 'NV12'; 0x0100000000000007 = INTEL_Y_TILED_GEN12_MC_CCS
+		0x3231564e = 'NV12'; 0x00ffffffffffffff = INVALID
+		0x3132564e = 'NV21'; 0x0000000000000000 = LINEAR
+		0x3132564e = 'NV21'; 0x0100000000000001 = INTEL_X_TILED
+		0x3132564e = 'NV21'; 0x0100000000000002 = INTEL_Y_TILED
+		0x3132564e = 'NV21'; 0x00ffffffffffffff = INVALID
+		0x30313050 = 'P010'; 0x0000000000000000 = LINEAR
+		0x30313050 = 'P010'; 0x0100000000000001 = INTEL_X_TILED
+		0x30313050 = 'P010'; 0x0100000000000002 = INTEL_Y_TILED
+		0x30313050 = 'P010'; 0x0100000000000007 = INTEL_Y_TILED_GEN12_MC_CCS
+		0x30313050 = 'P010'; 0x00ffffffffffffff = INVALID
+		0x32313050 = 'P012'; 0x0000000000000000 = LINEAR
+		0x32313050 = 'P012'; 0x0100000000000001 = INTEL_X_TILED
+		0x32313050 = 'P012'; 0x0100000000000002 = INTEL_Y_TILED
+		0x32313050 = 'P012'; 0x0100000000000007 = INTEL_Y_TILED_GEN12_MC_CCS
+		0x32313050 = 'P012'; 0x00ffffffffffffff = INVALID
+		0x36313050 = 'P016'; 0x0000000000000000 = LINEAR
+		0x36313050 = 'P016'; 0x0100000000000001 = INTEL_X_TILED
+		0x36313050 = 'P016'; 0x0100000000000002 = INTEL_Y_TILED
+		0x36313050 = 'P016'; 0x0100000000000007 = INTEL_Y_TILED_GEN12_MC_CCS
+		0x36313050 = 'P016'; 0x00ffffffffffffff = INVALID
+		0x3631564e = 'NV16'; 0x0000000000000000 = LINEAR
+		0x3631564e = 'NV16'; 0x0100000000000001 = INTEL_X_TILED
+		0x3631564e = 'NV16'; 0x0100000000000002 = INTEL_Y_TILED
+		0x3631564e = 'NV16'; 0x00ffffffffffffff = INVALID
+		0x3136564e = 'NV61'; 0x0000000000000000 = LINEAR
+		0x3136564e = 'NV61'; 0x0100000000000001 = INTEL_X_TILED
+		0x3136564e = 'NV61'; 0x0100000000000002 = INTEL_Y_TILED
+		0x3136564e = 'NV61'; 0x00ffffffffffffff = INVALID
+		0x3432564e = 'NV24'; 0x0000000000000000 = LINEAR
+		0x3432564e = 'NV24'; 0x0100000000000001 = INTEL_X_TILED
+		0x3432564e = 'NV24'; 0x0100000000000002 = INTEL_Y_TILED
+		0x3432564e = 'NV24'; 0x00ffffffffffffff = INVALID
+		0x3234564e = 'NV42'; 0x0000000000000000 = LINEAR
+		0x3234564e = 'NV42'; 0x0100000000000001 = INTEL_X_TILED
+		0x3234564e = 'NV42'; 0x0100000000000002 = INTEL_Y_TILED
+		0x3234564e = 'NV42'; 0x00ffffffffffffff = INVALID
+		0x56595559 = 'YUYV'; 0x0000000000000000 = LINEAR
+		0x56595559 = 'YUYV'; 0x0100000000000001 = INTEL_X_TILED
+		0x56595559 = 'YUYV'; 0x0100000000000002 = INTEL_Y_TILED
+		0x56595559 = 'YUYV'; 0x0100000000000007 = INTEL_Y_TILED_GEN12_MC_CCS
+		0x56595559 = 'YUYV'; 0x00ffffffffffffff = INVALID
+		0x55595659 = 'YVYU'; 0x0000000000000000 = LINEAR
+		0x55595659 = 'YVYU'; 0x0100000000000001 = INTEL_X_TILED
+		0x55595659 = 'YVYU'; 0x0100000000000002 = INTEL_Y_TILED
+		0x55595659 = 'YVYU'; 0x00ffffffffffffff = INVALID
+		0x59565955 = 'UYVY'; 0x0000000000000000 = LINEAR
+		0x59565955 = 'UYVY'; 0x0100000000000001 = INTEL_X_TILED
+		0x59565955 = 'UYVY'; 0x0100000000000002 = INTEL_Y_TILED
+		0x59565955 = 'UYVY'; 0x0100000000000007 = INTEL_Y_TILED_GEN12_MC_CCS
+		0x59565955 = 'UYVY'; 0x00ffffffffffffff = INVALID
+		0x59555956 = 'VYUY'; 0x0000000000000000 = LINEAR
+		0x59555956 = 'VYUY'; 0x0100000000000001 = INTEL_X_TILED
+		0x59555956 = 'VYUY'; 0x0100000000000002 = INTEL_Y_TILED
+		0x59555956 = 'VYUY'; 0x00ffffffffffffff = INVALID
+interface: 'wp_single_pixel_buffer_manager_v1',          version:  1, name: 25
+interface: 'zwp_keyboard_shortcuts_inhibit_manager_v1',  version:  1, name: 26
+interface: 'zwp_text_input_manager_v3',                  version:  2, name: 27
+interface: 'wp_presentation',                            version:  2, name: 28
+	presentation clock id: 1 (CLOCK_MONOTONIC)
+interface: 'xdg_activation_v1',                          version:  1, name: 29
+interface: 'zwp_idle_inhibit_manager_v1',                version:  1, name: 30
+interface: 'wp_linux_drm_syncobj_manager_v1',            version:  1, name: 31
+interface: 'xdg_wm_dialog_v1',                           version:  1, name: 32
+interface: 'wp_color_manager_v1',                        version:  2, name: 33
+	supported rendering intents:
+		perceptual
+	supported features:
+		icc_v2_v4
+		parametric
+		set_primaries
+		set_tf_power
+		set_luminances
+	supported named transfer functions:
+		gamma22
+		gamma28
+		st2084_pq
+		bt1886
+		ext_linear
+		srgb
+	supported named primaries:
+		srgb
+		bt2020
+		ntsc
+		pal
+		display_p3
+	output: 3
+		image description id: 1
+		primaries (xy):
+			 red: 0.640000 0.330000 green: 0.300000 0.600000
+			blue: 0.150000 0.060000 white: 0.312700 0.329000
+		primaries_named: srgb
+		tf_named: gamma22
+		luminances (cd/m²): min 0.2000 max 80 reference 80
+		target primaries (xy):
+			 red: 0.640000 0.330000 green: 0.300000 0.600000
+			blue: 0.150000 0.060000 white: 0.312700 0.329000
+		target_luminances (cd/m²): min 0.2000 max 80
+	output: 4
+		image description id: 2
+		primaries (xy):
+			 red: 0.640000 0.330000 green: 0.300000 0.600000
+			blue: 0.150000 0.060000 white: 0.312700 0.329000
+		primaries_named: srgb
+		tf_named: gamma22
+		luminances (cd/m²): min 0.2000 max 80 reference 80
+		target primaries (xy):
+			 red: 0.640000 0.330000 green: 0.300000 0.600000
+			blue: 0.150000 0.060000 white: 0.312700 0.329000
+		target_luminances (cd/m²): min 0.2000 max 80
+interface: 'xdg_session_manager_v1',                     version:  1, name: 34
+interface: 'xdg_system_bell_v1',                         version:  1, name: 35
+interface: 'xdg_toplevel_tag_manager_v1',                version:  1, name: 36
+interface: 'wp_drm_lease_device_v1',                     version:  1, name: 37
+	path: /dev/dri/card1
+interface: 'wp_commit_timing_manager_v1',                version:  1, name: 38
+interface: 'wp_fifo_manager_v1',                         version:  1, name: 39
+interface: 'wp_cursor_shape_manager_v1',                 version:  2, name: 40
+interface: 'wp_color_representation_manager_v1',         version:  1, name: 41
+	supported alpha modes:
+		premultiplied alpha in electrical values
+		straight alpha
+	supported matrix coefficients and ranges:
+		identity, full range
+		identity, limited range
+		bt709, full range
+		bt709, limited range
+		bt601, full range
+		bt601, limited range
+		bt2020, full range
+		bt2020, limited range
+interface: 'ext_background_effect_manager_v1',           version:  1, name: 42
+interface: 'wl_fixes',                                   version:  1, name: 43
+
+
+===== 3. Session registration and Nexaris configuration =====
+[PASS] Nexaris Wayland session file exists
+      /usr/share/wayland-sessions/nexaris-wayland.desktop
+[WARN] Alternate Nexaris session file not found
+      /usr/share/wayland-sessions/nexaris.desktop
+[PASS] Nexaris Wayfire config exists
+      /home/shadowyfigure/.config/Nexaris/wayfire/wayfire.ini
+[PASS] Lowercase Nexaris Wayfire config exists
+      /home/shadowyfigure/.config/nexaris/wayfire.ini
+[PASS] Nexaris project directory exists
+      /home/shadowyfigure/nexaris
+/usr/share/wayland-sessions/gnome-classic.desktop:76:Name=GNOME Classic
+/usr/share/wayland-sessions/gnome-classic.desktop:150:Comment=This session logs you into GNOME Classic
+/usr/share/wayland-sessions/gnome-classic.desktop:151:Exec=gnome-session --session gnome-classic
+/usr/share/wayland-sessions/gnome-classic.desktop:152:TryExec=gnome-session
+/usr/share/wayland-sessions/gnome-classic.desktop:154:DesktopNames=GNOME-Classic;GNOME;
+/usr/share/wayland-sessions/gnome.desktop:100:Name=GNOME
+/usr/share/wayland-sessions/gnome.desktop:198:Comment=This session logs you into GNOME
+/usr/share/wayland-sessions/gnome.desktop:199:Exec=/usr/bin/gnome-session
+/usr/share/wayland-sessions/gnome.desktop:200:TryExec=/usr/bin/gnome-session
+/usr/share/wayland-sessions/gnome.desktop:202:DesktopNames=GNOME
+/usr/share/wayland-sessions/nexaris-wayland.desktop:2:Name=Nexaris (Wayland)
+/usr/share/wayland-sessions/nexaris-wayland.desktop:3:Comment=This session logs you into Nexaris on Wayland
+/usr/share/wayland-sessions/nexaris-wayland.desktop:4:Exec=startnexariswayland
+/usr/share/wayland-sessions/nexaris-wayland.desktop:5:TryExec=startnexariswayland
+/usr/share/wayland-sessions/nexaris-wayland.desktop:8:DesktopNames=Nexaris
+
+
+===== 4. Relevant running processes =====
+ 276356  276281 gdm-wayland-ses /usr/libexec/gdm-wayland-session /usr/bin/gnome-session
+ 276410  276356 gnome-session-i /usr/libexec/gnome-session-init-worker gnome
+ 276476  276314 gnome-session-c /usr/libexec/gnome-session-ctl --monitor
+ 276486  276314 gnome-session-s /usr/libexec/gnome-session-service --session=gnome
+ 276543  276314 gnome-shell     /usr/bin/gnome-shell --mode=user
+ 276607  276314 at-spi2-registr /usr/libexec/at-spi2-registryd --use-gnome-session
+ 276621  276314 gnome-shell-cal /usr/libexec/gnome-shell-calendar-server
+ 276657  276314 gjs             /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+ 276664  276314 ibus-daemon     /usr/bin/ibus-daemon --panel disable
+ 277027  276314 gjs             /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+ 277067  276314 gnome-software  /usr/bin/gnome-software --gapplication-service
+ 277345  276314 xdg-desktop-por /usr/libexec/xdg-desktop-portal-gnome
+ 278608  276314 cgroupify       /usr/libexec/cgroupify app-gnome-org.mozilla.firefox-278598.scope
+ 279778  276543 Xwayland        /usr/bin/Xwayland :0 -rootless -noreset -accessx -core -auth /run/user/1000/.mutter-Xwaylandauth.YQKF13 -listenfd 4 -listenfd 5 -displayfd 6 -initfd 7 -byteswappedclients -enable-ei-portal
+ 279797  276543 mutter-x11-fram /usr/libexec/mutter-x11-frames
+ 449700  284687 bash            /bin/bash -c bash nexaris-independence-audit.sh audit-results 2>&1 | tail -3
+ 449701  449700 bash            bash nexaris-independence-audit.sh audit-results
+ 449790  449701 tee             tee -a audit-results/nexaris-independence-20261227-214700.txt
+[PASS] No common MATE desktop processes detected
+[WARN] GNOME shell/session processes are running
+      276356 /usr/libexec/gdm-wayland-session /usr/bin/gnome-session 276410 /usr/libexec/gnome-session-init-worker gnome 276476 /usr/libexec/gnome-session-ctl --monitor 276486 /usr/libexec/gnome-session-service --session=gnome 276543 /usr/bin/gnome-shell --mode=user 276607 /usr/libexec/at-spi2-registryd --use-gnome-session 276621 /usr/libexec/gnome-shell-calendar-server 276657 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications 277027 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver 279778 /usr/bin/Xwayland :0 -rootless -noreset -accessx -core -auth /run/user/1000/.mutter-Xwaylandauth.YQKF13 -listenfd 4 -listenfd 5 -displayfd 6 -initfd 7 -byteswappedclients -enable-ei-portal 279797 /usr/libexec/mutter-x11-frames 
+
+
+===== 5. User services and autostart references =====
+
+--- User systemd services ---
+  UNIT                                                         LOAD   ACTIVE SUB     DESCRIPTION
+  at-spi-dbus-bus.service                                      loaded active running Accessibility services bus
+  cgroupify@app-gnome-org.mozilla.firefox-278598.scope.service loaded active running cgroupify@app-gnome-org.mozilla.firefox-278598.scope.service
+  dbus-:1.19-org.a11y.atspi.Registry@0.service                 loaded active running dbus-:1.19-org.a11y.atspi.Registry@0.service
+  dbus-:1.2-dev.geopjr.Tuba@0.service                          loaded active running dbus-:1.2-dev.geopjr.Tuba@0.service
+  dbus-:1.2-org.gnome.Identity@0.service                       loaded active running dbus-:1.2-org.gnome.Identity@0.service
+  dbus-:1.2-org.gnome.Nautilus@0.service                       loaded active running dbus-:1.2-org.gnome.Nautilus@0.service
+  dbus-:1.2-org.gnome.OnlineAccounts@0.service                 loaded active running dbus-:1.2-org.gnome.OnlineAccounts@0.service
+  dbus-:1.2-org.gnome.ScreenSaver@0.service                    loaded active running dbus-:1.2-org.gnome.ScreenSaver@0.service
+  dbus-:1.2-org.gnome.Shell.CalendarServer@0.service           loaded active running dbus-:1.2-org.gnome.Shell.CalendarServer@0.service
+  dbus-:1.2-org.gnome.Shell.Notifications@0.service            loaded active running dbus-:1.2-org.gnome.Shell.Notifications@0.service
+  dbus-broker.service                                          loaded active running D-Bus User Message Bus
+  dconf.service                                                loaded active running User preferences database
+  evolution-addressbook-factory.service                        loaded active running Evolution address book service
+  evolution-calendar-factory.service                           loaded active running Evolution calendar service
+  evolution-source-registry.service                            loaded active running Evolution source registry
+  gnome-session-manager@gnome.service                          loaded active running GNOME Session Manager (session: gnome)
+  gnome-session-monitor.service                                loaded active running Monitor Session leader for GNOME Session
+  gnome-software.service                                       loaded active running GNOME Software
+  gvfs-afc-volume-monitor.service                              loaded active running Virtual filesystem service - Apple File Conduit monitor
+  gvfs-daemon.service                                          loaded active running Virtual filesystem service
+  gvfs-goa-volume-monitor.service                              loaded active running Virtual filesystem service - GNOME Online Accounts monitor
+  gvfs-gphoto2-volume-monitor.service                          loaded active running Virtual filesystem service - digital camera monitor
+  gvfs-metadata.service                                        loaded active running Virtual filesystem metadata service
+  gvfs-mtp-volume-monitor.service                              loaded active running Virtual filesystem service - Media Transfer Protocol monitor
+  gvfs-udisks2-volume-monitor.service                          loaded active running Virtual filesystem service - disk device monitor
+  ibus-portal.service                                          loaded active running IBus Portal
+  localsearch-3.service                                        loaded active running LocalSearch indexer
+  oo7-daemon.service                                           loaded active running Secret service (oo7 implementation)
+  oo7-portal.service                                           loaded active running Secret portal service (oo7 implementation)
+  org.freedesktop.IBus.session.GNOME.service                   loaded active running IBus Daemon for GNOME
+  org.gnome.SettingsDaemon.A11ySettings.service                loaded active running GNOME accessibility service
+  org.gnome.SettingsDaemon.Color.service                       loaded active running GNOME color management service
+  org.gnome.SettingsDaemon.Datetime.service                    loaded active running GNOME date & time service
+  org.gnome.SettingsDaemon.Housekeeping.service                loaded active running GNOME maintenance of expirable data service
+  org.gnome.SettingsDaemon.Keyboard.service                    loaded active running GNOME keyboard configuration service
+  org.gnome.SettingsDaemon.MediaKeys.service                   loaded active running GNOME keyboard shortcuts service
+  org.gnome.SettingsDaemon.Power.service                       loaded active running GNOME power management service
+  org.gnome.SettingsDaemon.PrintNotifications.service          loaded active running GNOME printer notifications service
+  org.gnome.SettingsDaemon.Rfkill.service                      loaded active running GNOME RFKill support service
+  org.gnome.SettingsDaemon.ScreensaverProxy.service            loaded active running GNOME FreeDesktop screensaver service
+  org.gnome.SettingsDaemon.Sharing.service                     loaded active running GNOME file sharing service
+  org.gnome.SettingsDaemon.Smartcard.service                   loaded active running GNOME smartcard service
+  org.gnome.SettingsDaemon.Sound.service                       loaded active running GNOME sound sample caching service
+  org.gnome.SettingsDaemon.UsbProtection.service               loaded active running GNOME USB protection service
+  org.gnome.SettingsDaemon.Wwan.service                        loaded active running GNOME WWan support service
+  org.gnome.SettingsDaemon.XSettings.service                   loaded active running GNOME XSettings service
+  org.gnome.Shell@user.service                                 loaded active running GNOME Shell
+  pipewire-pulse.service                                       loaded active running PipeWire PulseAudio
+  pipewire.service                                             loaded active running PipeWire Multimedia Service
+  uresourced.service                                           loaded active running User resource assignment daemon
+  wireplumber.service                                          loaded active running Multimedia Service Session Manager
+  xdg-desktop-portal-gnome.service                             loaded active running Portal service (GNOME implementation)
+  xdg-desktop-portal-gtk.service                               loaded active running Portal service (GTK/GNOME implementation)
+  xdg-desktop-portal.service                                   loaded active running Portal service
+  xdg-document-portal.service                                  loaded active running flatpak document portal service
+  xdg-permission-store.service                                 loaded active running sandboxed app permission store
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+56 loaded units listed.
+
+--- User systemd service files mentioning MATE/GNOME/Nexaris ---
+/usr/lib/systemd/user/gnome-session-x11-services-ready.target.wants/org.gnome.SettingsDaemon.XSettings.service
+/usr/lib/systemd/user/gnome-session-x11-services.target.wants/org.gnome.SettingsDaemon.XSettings.service
+/usr/lib/systemd/user/gnome-session.target.wants/gnome-initial-setup-first-login.service
+/usr/lib/systemd/user/gnome-session.target.wants/org.freedesktop.IBus.session.GNOME.service
+/usr/lib/systemd/user/gnome-session@gnome-initial-setup.target.d/gnome-initial-setup.conf
+/usr/lib/systemd/user/gnome-session@gnome-login.target.d/gnome-login.session.conf
+/usr/lib/systemd/user/gnome-session@gnome.target.d/gnome.session.conf
+/usr/lib/systemd/user/graphical-session-pre.target.wants/gnome-initial-setup-copy-worker.service
+/usr/lib/systemd/user/gnome-session@gnome-classic.target.d/gnome-classic.session.conf
+/usr/lib/systemd/user/localsearch-3.service
+/usr/lib/systemd/user/gnome-session-basic-services.target
+/usr/lib/systemd/user/gnome-session-initialized.target
+/usr/lib/systemd/user/gnome-session-manager.target
+/usr/lib/systemd/user/gnome-session-manager@.service
+/usr/lib/systemd/user/gnome-session-monitor.service
+/usr/lib/systemd/user/gnome-session-pre.target
+/usr/lib/systemd/user/gnome-session-restart-dbus.service
+/usr/lib/systemd/user/gnome-session-services.target
+/usr/lib/systemd/user/gnome-session-shutdown.target
+/usr/lib/systemd/user/gnome-session-signal-init.service
+/usr/lib/systemd/user/gnome-session-x11-services-ready.target
+/usr/lib/systemd/user/gnome-session-x11-services.target
+/usr/lib/systemd/user/gnome-session.target
+/usr/lib/systemd/user/gnome-session@.target
+/usr/lib/systemd/user/xdg-desktop-portal-gtk.service
+/usr/lib/systemd/user/gnome-initial-setup-copy-worker.service
+/usr/lib/systemd/user/gnome-initial-setup-first-login.service
+/usr/lib/systemd/user/gnome-initial-setup.service
+/usr/lib/systemd/user/gnome-user-share-webdav.service
+/usr/lib/systemd/user/rygel.service
+/usr/lib/systemd/user/gvfs-goa-volume-monitor.service
+/usr/lib/systemd/user/xdg-desktop-portal-gnome.service
+/usr/lib/systemd/user/org.freedesktop.IBus.session.GNOME.service
+/usr/lib/systemd/user/org.freedesktop.IBus.session.generic.service
+/usr/lib/systemd/user/gnome-software.service
+/usr/lib/systemd/user/orca.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.A11ySettings.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.A11ySettings.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Color.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Color.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Datetime.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Datetime.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Housekeeping.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Housekeeping.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Keyboard.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Keyboard.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.MediaKeys.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.MediaKeys.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Power.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Power.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.PrintNotifications.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.PrintNotifications.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Rfkill.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Rfkill.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.ScreensaverProxy.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.ScreensaverProxy.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Sharing.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Sharing.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Smartcard.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Smartcard.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Sound.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Sound.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.UsbProtection.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.UsbProtection.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Wwan.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.Wwan.target
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.XSettings.service
+/usr/lib/systemd/user/org.gnome.SettingsDaemon.XSettings.target
+/usr/lib/systemd/user/org.gnome.Shell-disable-extensions.service
+/usr/lib/systemd/user/org.gnome.Shell@.service
+/usr/lib/systemd/user/evolution-addressbook-factory.service
+/usr/lib/systemd/user/evolution-alarm-notify.service
+/usr/lib/systemd/user/evolution-calendar-factory.service
+/usr/lib/systemd/user/evolution-source-registry.service
+/usr/lib/systemd/user/evolution-user-prompter.service
+/usr/lib/systemd/user/gnome-remote-desktop-handover.service
+/usr/lib/systemd/user/gnome-remote-desktop-headless.service
+/usr/lib/systemd/user/gnome-remote-desktop.service
+/usr/lib/systemd/user/gnome-keyring-daemon.service
+/usr/lib/systemd/user/gnome-keyring-daemon.socket
+
+--- Autostart desktop entries ---
+/etc/xdg/autostart/localsearch-3.desktop
+/etc/xdg/autostart/user-dirs-update-gtk.desktop
+/etc/xdg/autostart/xdg-user-dirs.desktop
+/etc/xdg/autostart/geoclue-demo-agent.desktop
+/etc/xdg/autostart/org.gnome.SettingsDaemon.DiskUtilityNotify.desktop
+/etc/xdg/autostart/spice-vdagent.desktop
+/etc/xdg/autostart/vboxclient.desktop
+/etc/xdg/autostart/at-spi-dbus-bus.desktop
+/etc/xdg/autostart/orca-autostart.desktop
+/etc/xdg/autostart/vmware-user.desktop
+/etc/xdg/autostart/org.gnome.Evolution-alarm-notify.desktop
+/etc/xdg/autostart/gnome-keyring-pkcs11.desktop
+/etc/xdg/autostart/gnome-keyring-secrets.desktop
+/etc/xdg/autostart/gnome-keyring-ssh.desktop
+/etc/xdg/autostart/nexaris-settings-daemon.desktop
+/etc/xdg/autostart/nexaris-user-share-obexftp.desktop
+/etc/xdg/autostart/nexaris-user-share-obexpush.desktop
+/etc/xdg/autostart/nexaris-user-share-webdav.desktop
+/etc/xdg/autostart/polkit-nexaris-authentication-agent-1.desktop
+/etc/xdg/autostart/nexaris-notification-daemon.desktop
+
+
+===== 6. Installed desktop packages (inventory, not removal advice) =====
+gdk-pixbuf2-2.44.8-3.fc45.x86_64
+gdk-pixbuf2-devel-2.44.8-3.fc45.x86_64
+gnome-app-list-2026.08-2.fc45.noarch
+gnome-autoar-0.4.5-11.fc45.x86_64
+gnome-backgrounds-51.0.1-1.fc45.noarch
+gnome-bluetooth-47.2-3.fc45.x86_64
+gnome-bluetooth-libs-47.2-3.fc45.x86_64
+gnome-browser-connector-42.1-17.fc45.x86_64
+gnome-calculator-51.1-1.fc45.x86_64
+gnome-classic-session-51.0-1.fc45.noarch
+gnome-color-manager-3.36.2-10.fc45.x86_64
+gnome-control-center-51.2.1-2.fc45.x86_64
+gnome-control-center-filesystem-51.2.1-2.fc45.noarch
+gnome-desktop3-51.0-1.fc45.x86_64
+gnome-desktop4-51.0-1.fc45.x86_64
+gnome-disk-utility-46.1-9.fc45.x86_64
+gnome-epub-thumbnailer-1.8-6.fc45.x86_64
+gnome-extensions-app-51~alpha-3.fc45.x86_64
+gnome-initial-setup-51.1-1.fc45.x86_64
+gnome-keyring-51.1-1.fc45.x86_64
+gnome-keyring-pam-51.1-1.fc45.x86_64
+gnome-logs-50.0-6.fc45.x86_64
+gnome-menus-3.38.1-9.fc45.x86_64
+gnome-online-accounts-3.58.1-4.fc45.x86_64
+gnome-online-accounts-libs-3.58.1-4.fc45.x86_64
+gnome-packagekit-43.0-10.fc45.x86_64
+gnome-packagekit-common-43.0-10.fc45.x86_64
+gnome-packagekit-installer-43.0-10.fc45.x86_64
+gnome-packagekit-updater-43.0-10.fc45.x86_64
+gnome-remote-desktop-51.1-1.fc45.x86_64
+gnome-session-51.0-1.fc45.x86_64
+gnome-session-wayland-session-51.0-1.fc45.x86_64
+gnome-settings-daemon-51.1-2.fc45.x86_64
+gnome-shell-51.2-1.fc45.x86_64
+gnome-shell-common-51.2-1.fc45.noarch
+gnome-shell-extension-apps-menu-51.0-1.fc45.noarch
+gnome-shell-extension-background-logo-51~alpha-2.fc45.noarch
+gnome-shell-extension-common-51.0-1.fc45.noarch
+gnome-shell-extension-launch-new-instance-51.0-1.fc45.noarch
+gnome-shell-extension-places-menu-51.0-1.fc45.noarch
+gnome-shell-extension-user-theme-51.0-1.fc45.noarch
+gnome-shell-extension-window-list-51.0-1.fc45.noarch
+gnome-software-51.1-2.fc45.x86_64
+gnome-software-fedora-langpacks-51.1-2.fc45.x86_64
+gnome-srpm-macros-1.0-2.fc45.noarch
+gnome-system-monitor-51.1-1.fc45.x86_64
+gnome-tweaks-49.0-4.fc45.noarch
+gnome-user-docs-51.2-1.fc45.noarch
+gnome-user-share-48.3-3.fc45.x86_64
+gtk3-3.24.52-7.fc45.x86_64
+gtk3-devel-3.24.52-7.fc45.x86_64
+gtk4-4.24.2-2.fc45.x86_64
+gtk4-devel-4.24.2-2.fc45.x86_64
+gtk4-layer-shell-1.3.0-3.fc45.x86_64
+gtk4-layer-shell-devel-1.3.0-3.fc45.x86_64
+libwnck3-43.3-8.fc45.x86_64
+mate-common-1.28.0-8.fc45.noarch
+wayfire-0.10.1-2.fc45.x86_64
+wayfire-config-manager-0.10.0-3.fc45.x86_64
+wlroots0.19-0.19.3-2.fc45.x86_64
+wlroots-0.20.2-2.fc45.x86_64
+[PASS] No core MATE desktop packages found by package-name filter
+
+
+===== 7. GTK / Wayland tooling =====
+
+--- GTK4 version ---
+4.24.2
+
+--- GTK4 Wayland backend package flags ---
+-lgtk-4 -lpangocairo-1.0 -lpango-1.0 -lgdk_pixbuf-2.0 -lcairo-gobject -lcairo -lharfbuzz -lvulkan -lgraphene-1.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lwayland-client -lm
+
+--- Wayfire and wlroots package versions ---
+wayfire-0.10.1-2.fc45.x86_64
+wlroots-0.20.2-2.fc45.x86_64
+
+--- Wayland tools ---
+/usr/bin/wayland-info
+/usr/bin/wlr-randr
+[PASS] GTK4 development/runtime metadata available via pkg-config
+
+
+===== 8. Nexaris source/config scan for legacy identifiers =====
+Scanning: /home/shadowyfigure/nexaris /home/shadowyfigure/.config/Nexaris
+/home/shadowyfigure/nexaris/test-wayland-session.sh:546:    # nexaris-window-properties was a marco capplet; marco was removed from
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/xmlwf/xmlmime.c:12:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/configure.ac:20:dnl   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/buildconf.sh:10:# Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/handlers.c:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/common.c:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/ns_tests.c:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/alloc_tests.h:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/acc_tests.c:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/nsalloc_tests.h:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/basic_tests.c:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/common.h:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/nsalloc_tests.c:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/minicheck.c:16:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/misc_tests.h:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/runtests.c:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/ns_tests.h:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/dummy.c:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/misc_tests.c:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/dummy.h:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/alloc_tests.c:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/acc_tests.h:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/handlers.h:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/tests/basic_tests.h:17:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/local-rpms/expat-2.9.0/lib/xmlparse.c:30:   Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+/home/shadowyfigure/nexaris/nexaris-migration/inventory.sh:27:# These patterns cover: nexaris -, org.nexaris , libnexaris , marco, nexaris 
+/home/shadowyfigure/nexaris/nexaris-migration/inventory.sh:32:    "marco                 # Window manager"
+/home/shadowyfigure/nexaris/nexaris-migration/inventory.sh:52:    elif echo "$line" | grep -qi "marco"; then
+/home/shadowyfigure/nexaris/nexaris-migration/inventory.sh:53:        echo "WINDOWMGR$file:$line_nummarco window manager reference" >> "$INVENTORY_FILE"
+/home/shadowyfigure/nexaris/nexaris-migration/inventory.sh:74:        T_nexaris =$(echo "$line" | grep -cE 'nexaris -|org\.nexaris |libnexaris |marco' || true)
+/home/shadowyfigure/nexaris/nexaris-migration/inventory.sh:93:echo "  WINDOWMGR   - marco window manager references"
+/home/shadowyfigure/nexaris/nexaris-migration/rename-identifiers.py:29:    elif 'marco' in line_lower:
+/home/shadowyfigure/nexaris/nexaris-migration/rename-identifiers.py:60:            # marco -> Wayfire (comment out or replace)
+/home/shadowyfigure/nexaris/nexaris-migration/rename-identifiers.py:61:            new_line = re.sub(r'\bmarco\b', 'Wayfire', new_line)
+/home/shadowyfigure/nexaris/nexaris-migration/audit-nexaris-references.sh:9:SEARCH_PATTERN='nexaris |org\.nexaris |libnexaris |marco'
+/home/shadowyfigure/nexaris/nexaris-migration/audit-nexaris-references.sh:34:    matches=$(grep -n -iE 'nexaris |org\.nexaris |libnexaris |marco' "$file" 2>/dev/null || true)
+/home/shadowyfigure/nexaris/nexaris-migration/audit-nexaris-references.sh:58:echo "  4. Window manager: marco -> Already retired (use Wayfire) -> Remove"
+/home/shadowyfigure/nexaris/nexaris-remove-old-mate.sh:46:    mate-session-manager
+/home/shadowyfigure/nexaris/nexaris-remove-old-mate.sh:47:    mate-panel
+/home/shadowyfigure/nexaris/nexaris-remove-old-mate.sh:50:    mate-settings-daemon
+/home/shadowyfigure/nexaris/nexaris-remove-old-mate.sh:61:    marco
+/home/shadowyfigure/nexaris/nexaris-control-center/.github/workflows/archlinux.sh:32:	marco
+/home/shadowyfigure/nexaris/nexaris-control-center/.github/workflows/debian.sh:43:	libmarco-dev
+/home/shadowyfigure/nexaris/nexaris-control-center/.github/workflows/fedora.sh:40:	marco-devel
+/home/shadowyfigure/nexaris/nexaris-control-center/.github/workflows/marco.sh:6:NAME="marco"
+/home/shadowyfigure/nexaris/nexaris-control-center/.github/workflows/marco.sh:20:# Required packages to build marco
+/home/shadowyfigure/nexaris/nexaris-control-center/.github/workflows/marco.sh:130:infobegin "Install Depends for marco"
+/home/shadowyfigure/nexaris/nexaris-control-center/.github/workflows/ubuntu.sh:45:	libmarco-dev
+/home/shadowyfigure/nexaris/nexaris-control-center/shell/meson.build:68:  input: files(appearance_dir / 'org.mate.mcc.appearance.gresource.xml'),
+/home/shadowyfigure/nexaris/nexaris-control-center/shell/meson.build:143:  input: files(display_dir / 'org.mate.mcc.display.gresource.xml'),
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:2:  <!-- Rebranded from marco's org.nexaris.Marco schema (marco removed from
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:7:       unchanged from upstream marco. -->
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:60:  <schema id="org.nexaris.Marco" path="/org/nexaris/marco/">
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:68:  <schema id="org.nexaris.Marco.general" path="/org/nexaris/marco/general/">
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:87:      <description>Arrangement of buttons on the titlebar. The value should be a string, such as "menu:minimize,maximize,spacer,close"; the colon separates the left corner of the window from the right corner, and the button names are comma-separated. Duplicate buttons are not allowed. Unknown button names are silently ignored so that buttons can be added in future marco versions without breaking older versions. A special spacer tag can be used to insert some space between two adjacent buttons.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:168:      <description>The wrap style is used to determine how to switch from one workspace to another at the border of the workspace switcher. When set to "no wrap", nothing will happen if you try to switch to a workspace past the border of the workspace switcher. If set to "classic", the old marco behavior is used: the end of one row leads to the beginning of the next and the end of a column leads to the beginning of the next. If set to "toroidal", workspaces are connected like a doughnut: the end of each row leads to its own beginning and the end of each column leads to its own beginning.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:198:      <description>If true, marco will give the user less feedback by using wireframes, avoiding animations, or other means.  This is a significant reduction in usability for many users, but may allow legacy applications to continue working, and may also be a useful tradeoff for terminal servers.  However, the wireframe feature is disabled when accessibility is on.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:274:  <schema id="org.nexaris.Marco.workspace-names" path="/org/nexaris/marco/workspace-names/">
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:457:  <schema id="org.nexaris.Marco.global-keybindings" path="/org/nexaris/marco/global-keybindings/">
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:461:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:466:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:471:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:476:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:481:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:486:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:491:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:496:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:501:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:506:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:511:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:516:      <description>The keybinding that runs the correspondingly-numbered command in /apps/marco/keybinding_commands The format looks like "&lt;Control&gt;a" or "&lt;Shift&gt;&lt;Alt&gt;F1". The parser is fairly liberal and allows lower or upper case, and also abbreviations such as "&lt;Ctl&gt;" and "&lt;Ctrl&gt;". If you set the option to the special string "disabled", then there will be no keybinding for this action.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:715:  <schema id="org.nexaris.Marco.keybinding-commands" path="/org/nexaris/marco/keybinding-commands/">
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:719:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:724:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:729:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:734:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:739:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:744:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:749:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:754:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:759:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:764:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:769:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:774:      <description>The /apps/marco/global_keybindings/run_command_N keys define keybindings that correspond to these commands. Pressing the keybinding for run_command_N will execute command_N.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:779:      <description>The /apps/marco/global_keybindings/run_command_screenshot key defines a keybinding which causes the command specified by this setting to be invoked.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:784:      <description>The /apps/marco/global_keybindings/run_command_window_screenshot key defines a keybinding which causes the command specified by this setting to be invoked.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:789:      <description>The /apps/marco/global_keybindings/run_command_area_screenshot key defines a keybinding which causes the command specified by this setting to be invoked.</description>
+/home/shadowyfigure/nexaris/nexaris-control-center/org.nexaris.Marco.gschema.xml:793:  <schema id="org.nexaris.Marco.window-keybindings" path="/org/nexaris/marco/window-keybindings/">
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/about-me/meson.build:21:  'org.mate.mcc.am.gresource.xml',
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/accessibility/at-properties/meson.build:19:  'org.mate.mcc.accessibility.at.gresource.xml',
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/meson.build:20:  'org.mate.mcc.appearance.gresource.xml',
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance.h:100:	GSettings* marco_settings;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-font.c:275:marco_titlebar_load_sensitivity (AppearanceData *data)
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-font.c:278:			    !g_settings_get_boolean (data->marco_settings,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-font.c:283:marco_changed (GSettings *settings,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-font.c:287:  marco_titlebar_load_sensitivity (user_data);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-font.c:807:	g_settings_bind (data->marco_settings,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-font.c:820:	g_signal_connect (data->marco_settings,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-font.c:822:			  G_CALLBACK (marco_changed),
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-font.c:859:	marco_titlebar_load_sensitivity(data);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-support.c:104:marco_theme_changed(GSettings *settings, gchar *key, AppearanceData* data)
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-support.c:124:    g_signal_connect (data->marco_settings, "changed::" MARCO_THEME_KEY,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-support.c:125:                      G_CALLBACK (marco_theme_changed), data);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-support.c:126:    g_signal_connect (data->marco_settings, "changed::" WINDOW_TITLE_FONT_KEY,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-support.c:127:                      G_CALLBACK (marco_theme_changed), data);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-support.c:130:        marco_theme_changed (data->marco_settings, NULL, data);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/theme-save.c:211:  str = g_strdup_printf(theme_header, theme_name, theme_description, theme_info->gtk_theme_name, theme_info->marco_theme_name, theme_info->icon_theme_name);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-page.c:74:  data->marco_settings = g_settings_new (MARCO_SCHEMA);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-page.c:107:  g_object_unref (data->marco_settings);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:225:  theme->marco_theme_name = g_settings_get_string (data->marco_settings, MARCO_THEME_KEY);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:226:  if (theme->marco_theme_name == NULL)
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:227:    theme->marco_theme_name = g_strdup ("Menta");
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:327:  if (!(a->marco_theme_name && b->marco_theme_name) ||
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:328:      strcmp (a->marco_theme_name, b->marco_theme_name))
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:363:    g_free (custom->marco_theme_name);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:373:    custom->marco_theme_name = g_strdup (info->marco_theme_name);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:467:        g_settings_set_string (data->marco_settings, WINDOW_TITLE_FONT_KEY, data->revert_windowtitle_font);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:523:        tmpfont = g_settings_get_string (data->marco_settings, WINDOW_TITLE_FONT_KEY);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:533:        g_settings_set_string (data->marco_settings, WINDOW_TITLE_FONT_KEY, theme->windowtitle_font);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:618:      font = g_settings_get_string (data->marco_settings, WINDOW_TITLE_FONT_KEY);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:1082:  g_signal_connect (data->marco_settings, "changed::" MARCO_THEME_KEY, G_CALLBACK (theme_gsettings_changed), data);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-themes.c:1092:  g_signal_connect (data->marco_settings, "changed::" WINDOW_TITLE_FONT_KEY, G_CALLBACK (background_or_font_changed), data);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-style.c:799:marco_theme_thumbnail_cb (GdkPixbuf *pixbuf,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-style.c:834:    if (info != NULL && info->has_marco) {
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-style.c:835:      generate_marco_theme_thumbnail_async (info,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-style.c:836:          (ThemeThumbnailFunc) marco_theme_thumbnail_cb, data, NULL);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-style.c:884:        generate_marco_theme_thumbnail_async (info,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-style.c:885:            (ThemeThumbnailFunc) marco_theme_thumbnail_cb, data, NULL);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-style.c:947:      settings = data->marco_settings;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-style.c:949:      generator = (ThumbnailGenFunc) generate_marco_theme_thumbnail_async;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-style.c:950:      thumb_cb = (ThemeThumbnailFunc) marco_theme_thumbnail_cb;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/appearance/appearance-style.c:1090:  window_theme_changed (data->marco_settings, MARCO_THEME_KEY, data);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.h:18:GdkPixbuf *generate_marco_theme_thumbnail (MateThemeInfo     *theme_info);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.h:29:void generate_marco_theme_thumbnail_async (MateThemeInfo     *theme_info,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.h:77:	guint has_marco : 1;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.h:107:	gchar* marco_theme_name;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/activate-settings-daemon.c:16:				   GTK_BUTTONS_OK, _("Unable to start the settings manager 'mate-settings-daemon'.\n"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/activate-settings-daemon.c:37:                                         "org.mate.SettingsDaemon",
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/activate-settings-daemon.c:39:                                         "org.mate.SettingsDaemon",
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/wm-common.c:57:      char *marco[] = { WM_COMMON_MARCO, NULL };
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/wm-common.c:59:      return g_strdupv (marco);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:5:#include <marco-private/util.h>
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:6:#include <marco-private/theme.h>
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:7:#include <marco-private/theme-parser.h>
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:15:/* We have to #undef this as marco #defines these. */
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:85:#define THUMBNAIL_TYPE_MARCO    "marco"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:431:  /* Same default button layout as marco's MetaPreview. */
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:718:create_marco_theme_pixbuf (ThemeThumbnailData *theme_thumbnail_data)
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:922:          pixbuf = create_marco_theme_pixbuf (theme_thumbnail_data);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1000:    generate_marco_theme_thumbnail_async ((MateThemeInfo *) item->theme_info,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1108:                        gchar *marco_theme_name,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1137:  if (marco_theme_name)
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1139:    if (write (pipe_to_factory_fd[1], marco_theme_name, strlen (marco_theme_name) + 1) == -1)
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1230:                          gchar *marco_theme_name,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1240:                          marco_theme_name,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1253:                                   theme_info->marco_theme_name,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1275:generate_marco_theme_thumbnail (MateThemeInfo *theme_info)
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1296:static void generate_theme_thumbnail_async(gpointer theme_info, gchar* theme_name, gchar* thumbnail_type, gchar* gtk_theme_name, gchar* gtk_color_scheme, gchar* marco_theme_name, gchar* icon_theme_name, gchar* application_font, ThemeThumbnailFunc func, gpointer user_data, GDestroyNotify destroy)
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1343:	send_thumbnail_request(thumbnail_type, gtk_theme_name, gtk_color_scheme, marco_theme_name, icon_theme_name, application_font);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1357:                                         theme_info->marco_theme_name,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/theme-thumbnail.c:1373:generate_marco_theme_thumbnail_async (MateThemeInfo *theme_info,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-test.c:69:      g_print ("No marco themes were found.\n");
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-test.c:73:      g_print ("%d marco themes were found:\n", g_list_length (themes));
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-apply.c:33:#define INTERFACE_SCHEMA        "org.mate.interface"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-apply.c:39:#define MARCO_SCHEMA            "org.mate.Marco.general"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-apply.c:42:#define MOUSE_SCHEMA            "org.mate.peripherals-mouse"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-apply.c:46:#define NOTIFICATION_SCHEMA     "org.mate.NotificationDaemon"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-apply.c:56:  GSettings *marco_settings;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-apply.c:79:  marco_settings = g_settings_new (MARCO_SCHEMA);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-apply.c:125:  g_settings_set_string (marco_settings, MARCO_THEME_KEY, meta_theme_info->marco_theme_name);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-apply.c:126:  /*To also control decoration theme in wayland we need a decorator that uses marco themes
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-apply.c:175:  g_object_unref (marco_settings);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:82:  GFileMonitor  *marco_dir_handle;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:366:  /* meta_theme_info->marco_theme_name */
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:371:  meta_theme_info->marco_theme_name = g_strdup (str);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:687:      element_str = "marco";
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:749:        theme_info->has_marco = TRUE;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:768:      theme_used_to_exist = theme_info->has_marco;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:769:      theme_info->has_marco = (theme_exists != FALSE);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:772:    if (!theme_info->has_marco && !theme_info->has_keybinding && !theme_info->has_gtk2 && !theme_info->has_gtk3) {
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:785:    if (!theme_info->has_marco && !theme_info->has_keybinding && !theme_info->has_gtk2 && !theme_info->has_gtk3) {
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:823:update_marco_index (GFile *marco_index_uri,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:826:  update_theme_index (marco_index_uri,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1003:marco_dir_changed (GFileMonitor              *monitor,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1015:    update_marco_index (file, monitor_data->priority);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1148:  /* marco theme subdir */
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1152:    update_marco_index (uri, monitor_data->priority);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1158:      update_marco_index (uri, monitor_data->priority);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1166:                      (GCallback) marco_dir_changed,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1169:  monitor_data->marco_dir_handle = monitor;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1208:  g_file_monitor_cancel (monitor_data->marco_dir_handle);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1430:    if ((elements & MATE_THEME_MARCO && theme_info->has_marco) ||
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1649:  g_free (meta_theme_info->marco_theme_name);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1676:  theme = nexaris_theme_info_find (info->marco_theme_name);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1677:  if (!theme || !theme->has_marco) {
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1680:                 info->marco_theme_name);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/common/mate-theme-info.c:1741:  cmp = safe_strcmp (a->marco_theme_name, b->marco_theme_name);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/meson.build:39:  'org.mate.mcc.display.gresource.xml',
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/mate-display-properties-install-systemwide.c:41:#define SYSTEM_RANDR_PATH "/etc/mate-settings-daemon/xrandr"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/mate-display-properties-install-systemwide.c:50:		   "the RANDR plug-in gets run in mate-settings-daemon.\n"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/xrandr-capplet.c:29:#define MATE_DESKTOP_USE_UNSTABLE_API
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/xrandr-capplet.c:42:#define MATE_INTERFACE_SCHEMA                 "org.mate.interface"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/xrandr-capplet.c:424:/* FIXME: this function is copied from mate-settings-daemon/plugins/xrandr/gsd-xrandr-manager.c.
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/xrandr-capplet.c:2032:                                        "org.mate.SettingsDaemon",
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/xrandr-capplet.c:2034:                                        "org.mate.SettingsDaemon.XRANDR_2",
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/xrandr-capplet.c:2061:                                        "org.mate.SettingsDaemon",
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/xrandr-capplet.c:2063:                                        "org.mate.SettingsDaemon.XRANDR",
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/xrandr-capplet.c:2134:            /* We don't pop up an error message; mate-settings-daemon already does that
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/xrandr-capplet.c:2230:#define MSD_XRANDR_SCHEMA                 "org.mate.SettingsDaemon.plugins.xrandr"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/display/xrandr-capplet.c:2634:     * which talks to the wlrandr plugin of mate-settings-daemon.
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keybindings/meson.build:20:  'org.mate.mcc.keybindings.gresource.xml',
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keybindings/mate-keybinding-properties.c:21:#define CUSTOM_KEYBINDING_SCHEMA "org.mate.control-center.keybinding"
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keybindings/mate-keybinding-properties.c:2098:setup_dialog (GtkBuilder *builder, GSettings *marco_settings)
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keybindings/mate-keybinding-properties.c:2133:  g_signal_connect (marco_settings,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keybindings/mate-keybinding-properties.c:2193:  GSettings *marco_settings;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keybindings/mate-keybinding-properties.c:2203:  marco_settings = g_settings_new ("org.nexaris.Marco.general");
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keybindings/mate-keybinding-properties.c:2205:  setup_dialog (builder, marco_settings);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keybindings/mate-keybinding-properties.c:2209:  g_object_unref (marco_settings);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-a11y.c:107:	GSettings *marco_settings;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-a11y.c:108:	marco_settings = g_settings_new (MARCO_SCHEMA);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-a11y.c:109:	int old_bell_flash_type = g_settings_get_enum (marco_settings, "visual-bell-type");
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-a11y.c:118:		g_settings_set_enum (marco_settings, "visual-bell-type", new_bell_flash_type);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-a11y.c:120:	g_object_unref (marco_settings);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-a11y.c:180:	GSettings *marco_settings = g_settings_new (MARCO_SCHEMA);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-a11y.c:182:	g_settings_bind (marco_settings, "visual-bell", w, "active", G_SETTINGS_BIND_DEFAULT);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-a11y.c:188:	bell_flash_gsettings_changed (marco_settings, "visual-bell-type", NULL);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-a11y.c:195:	g_signal_connect (marco_settings, "changed::visual-bell-type",
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/keyboard/nexaris-keyboard-properties-a11y.c:208:	g_object_unref (marco_settings);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/meson.build:13:# windows capplet removed: X11/marco-dependent (mate_metacity_config_tool,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/meson.build:14:# org.nexaris.Marco schema, <X11/Xlib.h>) and marco was removed; Wayland-only
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/mouse/meson.build:26:  'org.mate.mcc.mouse.gresource.xml',
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/time-admin/src/meson.build:11:  'org.mate.mcc.ta.gresource.xml',
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/time-admin/src/time-zone.c:34:#define  MATE_DESKTOP_USE_UNSTABLE_API
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/meson.build:19:  'org.mate.mcc.windows.gresource.xml',
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:86:/* keep following enums in sync with marco */
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:147:static GSettings *marco_settings;
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:158:                              g_settings_get_boolean (marco_settings, MARCO_COMPOSITING_MANAGER_KEY));
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:160:                              g_settings_get_boolean (marco_settings, MARCO_ALLOW_TILING_KEY));
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:162:                              g_settings_get_enum (marco_settings, MARCO_FOCUS_KEY) != FOCUS_MODE_CLICK);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:164:                              g_settings_get_enum (marco_settings, MARCO_FOCUS_KEY) != FOCUS_MODE_CLICK);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:166:                              g_settings_get_enum (marco_settings, MARCO_FOCUS_KEY) != FOCUS_MODE_CLICK &&
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:167:                              g_settings_get_boolean (marco_settings, MARCO_AUTORAISE_KEY));
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:171:marco_settings_changed_callback (GSettings *settings,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:183:        g_settings_set_enum (marco_settings,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:189:        g_settings_set_enum (marco_settings, MARCO_FOCUS_KEY, FOCUS_MODE_CLICK);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:216:    g_settings_set_int (marco_settings,
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:229:    g_settings_set_enum (marco_settings, MARCO_DOUBLE_CLICK_TITLEBAR_KEY, val);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:240:    g_settings_set_enum (marco_settings, MARCO_MIDDLE_CLICK_TITLEBAR_KEY, val);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:251:    g_settings_set_enum (marco_settings, MARCO_RIGHT_CLICK_TITLEBAR_KEY, val);
+/home/shadowyfigure/nexaris/nexaris-control-center/capplets/windows/mate-window-properties.c:262:    g_settings_set_enum (marco_settings, MARCO_SCROLL_UP_TITLEBAR_KEY, val);
+[WARN] Legacy MATE string scan completed
+      Matches may be compatibility names, upstream identifiers, comments, or actual dependencies. Review manually.
+
+
+===== 9. Core independence notes =====
+This audit checks observable indicators; it cannot prove architectural independence by itself.
+Protocol advertisement does not prove every client or feature works end-to-end.
+MATE/GNOME packages installed on Fedora are not automatically Nexaris runtime dependencies.
+Strong evidence requires clean-session testing and dependency/linkage checks of Nexaris components.
+
+
+===== 10. Summary =====
+PASS=8 WARN=5 FAIL=1
+Report saved: audit-results/nexaris-independence-20261227-214700.txt
