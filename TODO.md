@@ -39,9 +39,16 @@ verified component status and known limitations.
   placement); `--geometry` restores size only. Documented in
   [GTK4_Porting_Status.md](./GTK4_Porting_Status.md) → "Nexaristerminal —
   Wayland resize/geometry limits".
-- [ ] **Validate essential panel behavior:** main menu, window list, workspace
-  switching, notification area, clock, and show-desktop across Wayfire
-  workspaces.
+- [x] **Validate essential panel behavior (2026-12-27):** main menu, window
+  list, workspace switching, notification area, clock, and show-desktop
+  verified in a headless Wayfire session — all six layout objects materialize,
+  the in-process applet modules (`libclock/wnck/notification-area-applet.so`)
+  map into the panel, the notification area owns
+  `org.kde.StatusNotifierWatcher`, `vswitch/set-workspace` and
+  `wm-actions/toggle_showdesktop` work over the IPC, and there are no
+  applet/panel warnings. Headless only (no visual rendering); see
+  [GTK4_Porting_Status.md](./GTK4_Porting_Status.md) → "Essential panel
+  applets validated".
 - [ ] **Verify settings integration.** Test display settings and document
   keyboard, shortcut, and input settings that must be configured in Wayfire.
 

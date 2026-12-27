@@ -3733,3 +3733,45 @@ and the caja-open-terminal background item
 context/popup menu model instead of being skipped. No new
 criticals/warnings in the headless run.
 
+## Essential panel applets validated (2026-12-27)
+
+Validated the six essential panel objects — main menu (menu-bar),
+window list, workspace switcher, notification area, clock, and
+show-desktop — in a self-contained headless Wayfire session
+(`WLR_BACKENDS=headless`, private `HOME`/`XDG_RUNTIME_DIR`/session bus,
+`NO_AT_BRIDGE=1`). The session autostarts `nexaris-session`, which
+starts the panel; a fresh dconf applies `default.layout`
+(`/usr/share/nexaris-panel/layouts/default.layout`).
+
+All six layout objects materialize (`dconf dump
+/org/nexaris/panel/objects/` shows `menu-bar`, `clock`,
+`notification-area`, `show-desktop`, `window-list`,
+`workspace-switcher` with the expected `applet-iid`s), the panel's two
+layer-shell toplevels map, and there are **no applet/panel
+warnings or criticals** in the session log.
+
+Per-applet evidence:
+
+- **In-process applet modules load**: `/proc/<nexaris-panel>/maps`
+  contains `libclock-applet.so`, `libwnck-applet.so` and
+  `libnotification-area-applet.so` — i.e. clock, the wncklet trio
+  (window-list / workspace-switcher / show-desktop) and notification
+  area are all mapped into the panel process.
+- **Notification area** owns `org.kde.StatusNotifierWatcher` on the
+  session bus (`NameHasOwner` → `true`).
+- **Workspace switcher**: `vswitch/set-workspace` moves the active
+  workspace-set cell and `window-rules/list-wsets` confirms the new
+  position (4×1 grid exercised 0,0 → 1,0 and back).
+- **Show-desktop**: `wm-actions/toggle_showdesktop` (the path the
+  wncklet `xfw-lite` backend calls) is accepted by Wayfire.
+- **Window list / window tracking**: a launched Caja window appears in
+  `window-rules/list-views`, the same source the wncklet window-list
+  consumes.
+- **Main menu**: built into the panel (`panel-menu-bar.c`); its
+  `menu-bar` object loads with no warning.
+
+This is headless validation (no visual output): it confirms the applets
+load, register their services, and drive the compositor, but not their
+on-screen rendering. A visible nested/DRM session is still needed to
+confirm pixels.
+
