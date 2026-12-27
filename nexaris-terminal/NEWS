@@ -12,6 +12,10 @@
   * Known limitation: real transparent backgrounds are no longer
     possible; the transparency profile option now blends the
     background colour instead of showing the desktop through
+  * Known limitation: resizing no longer snaps to whole character
+    cells and --geometry restores size only, not position. GTK 4
+    removed geometry hints (resize increments) and window positioning,
+    and Wayland compositors decide placement.
   * Remove dead GTK3-era code: gdk-pixbuf/cairo includes,
     old_geometry_widget field, dead geometry-hints debug print
   * Rename MATE references to Nexaris (css class, notebook group

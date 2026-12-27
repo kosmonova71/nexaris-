@@ -199,7 +199,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | Nexarismenus | ✅ links | ✅ session | ✅ | rename completed: `nexaris-applications/settings.menu` + `nexaris-*.directory` installed (panel/mozo/control-center updated to match); lib scans `share/nexaris/desktop-directories`; meson `tests` option gates `meson test`; `libnexaris-menu.pc` + `NexarisMenu-2.0` typelib verified via `meson install` + spec-test + PyGObject load/iterate; gir scan limited to public header (zero scanner warnings) |
 | libNexarisweather-gtk4 | ✅ links, zero warnings | ✅ widgets verified | ✅ | per-locale `Locations.<lang>.xml` not generated |
 | libNexariskbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | keyboard indicator/layout UI is X11-only; Wayland settings bridge bypasses this library |
-| Nexaristerminal | ✅ links | ✅ verified | ✅ | known regressions: geometry hints, window-move restore |
+| Nexaristerminal | ✅ links | ✅ verified | ✅ | resize-cell snapping and window-position restore are gone (inherent GTK4/Wayland limits — see the Nexaristerminal section) |
 | Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11-specific plugins gated; keyboard/mouse settings and wlrandr/clipboard/background have Wayland paths |
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination is implemented; interactive DnD source paths ported (icon-container world-coord drop position, Ctrl+F search shortcut); GtkUIManager edge cases and other workflows still need verification |
 | Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout (wayfire) | All capplet dirs wired into build; appearance, display, keybindings, keyboard, mouse, time-admin GTK4-ported under GTK4; about-me, accessibility, default-applications, network, system-info build under GTK4 but still use deprecated GTK3 APIs (not GTK4-native); windows excluded (X11/marco); typing-break deleted. Deprecation cleanup incomplete: GtkTreeView/GtkListStore/GtkEntryCompletion/gtk_widget_show/hide remain in ported capplets. No capplet is yet free of deprecated GTK3 API usage. |
@@ -1030,6 +1030,42 @@ gone, `gtk_widget_show/hide` and `GtkTreeView`/`GtkComboBox` are fully
 ported, and a clean rebuild shows **zero deprecation warnings**. The
 only `vte_terminal_copy_clipboard` references are dead `#else` branches
 of `VTE_CHECK_VERSION (0, 50, 0)` (never compiled on VTE 0.84).
+
+### Nexaristerminal — Wayland resize/geometry limits (2026-12-27)
+
+Re-investigated the two remaining "regressions" (geometry hints,
+window-move restore). Both are **inherent GTK 4 / Wayland limits**, not
+porting bugs, and cannot be restored without a compositor-specific
+protocol that Wayfire does not expose (GTK 4.24 headers confirm none of
+the old APIs exist):
+
+- **No resize increments (the old "geometry hints").** The GTK3 code set
+  `GdkGeometry` (`width_inc`/`height_inc`/`base_width`/`base_height` plus
+  min sizes) via `gtk_window_set_geometry_hints()` so the window manager
+  snapped resizes to whole character cells. GTK 4 removed
+  `gtk_window_set_geometry_hints()` and there is no `gtk_window_resize()`;
+  Wayland has no resize-increment concept, so a user-resized window lands
+  on arbitrary pixel sizes and VTE reclaims whole rows/columns with a
+  partial cell left over. Sizes are still honoured:
+  `terminal_window_update_size_set_geometry()` computes
+  `chrome + cells*cell_size` and requests it with
+  `gtk_window_set_default_size()` — the only size API GTK 4 offers. Zoom
+  and View→size-to still resize correctly because they route through the
+  same path.
+- **No window-position restore.** `terminal_window_XParseGeometry()`
+  still parses the `+X+Y` part of a `--geometry WxH+X+Y` string, but GTK 4
+  has no `gtk_window_move()` and Wayland forbids clients placing their own
+  toplevels (the compositor decides placement), so the parsed position is
+  discarded. Saved session geometry stores only `WxH`
+  (`terminal-window.c` session-save) for the same reason. `--geometry`
+  therefore restores size, not position.
+
+Verified this pass: `nexaris-terminal/builddir_installer` is up to date
+(no work outstanding); a headless Wayland run
+(`WLR_BACKENDS=headless WLR_RENDERER=pixman dbus-run-session -- cage --
+nexaris-terminal --geometry 100x30 -e '…'`) maps the window and exits with
+**zero Gtk-CRITICALs** — only host-setup noise (a11y bus, portals, headless
+Vulkan surface warnings).
 
 ## Nexarissettings-daemon — GTK4 port: builds, runs on Wayland
 

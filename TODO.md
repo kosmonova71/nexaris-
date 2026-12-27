@@ -30,10 +30,15 @@ verified component status and known limitations.
   - [x] Current Caja sources build; `make check` passes. A GTK4 async drop
     destination exists in the places sidebar, but interactive drag-and-drop
     still needs a live test.
-- [ ] **Investigate Nexaristerminal Wayland regressions:** verify grid-size
-  handling, menus, accelerators, tabs, and drag-and-drop. Window placement
-  restore is compositor-controlled on Wayland; document it as a limitation
-  unless a supported compositor integration is available.
+- [x] **Nexaristerminal Wayland regressions investigated (2026-12-27):**
+  grid-size handling, menus, accelerators, tabs, and drag-and-drop are
+  ported and runtime-verified. The two remaining "regressions" — resize
+  snapping to character cells (old geometry hints) and window-position
+  restore — are inherent GTK4/Wayland limits (no
+  `gtk_window_set_geometry_hints`/`gtk_window_move`, compositor decides
+  placement); `--geometry` restores size only. Documented in
+  [GTK4_Porting_Status.md](./GTK4_Porting_Status.md) → "Nexaristerminal —
+  Wayland resize/geometry limits".
 - [ ] **Validate essential panel behavior:** main menu, window list, workspace
   switching, notification area, clock, and show-desktop across Wayfire
   workspaces.
