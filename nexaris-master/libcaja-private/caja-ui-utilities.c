@@ -131,22 +131,77 @@ caja_ui_string_get (const char *filename)
     return ui;
 }
 
-/* TODO(GTK4): GtkAction was removed; callers need GAction/GSimpleAction.
- * Return NULL for now so extension menu/toolbar items degrade gracefully
- * instead of crashing. */
+static void
+extension_menu_item_activate (GtkAction *action,
+                              gpointer   user_data)
+{
+    CajaMenuItem *item;
+
+    item = g_object_get_data (G_OBJECT (action), "caja-extension-menu-item");
+    if (item != NULL)
+    {
+        caja_menu_item_activate (item);
+    }
+}
+
+/* GTK4: GtkAction was removed; build a compat GtkAction (bridged to a
+ * GSimpleAction by caja-ui-manager-gtk4.c) that activates the
+ * CajaMenuItem. The item is owned by the caller's list, so the action
+ * keeps its own reference and drops it when the action is finalized. */
 GtkAction *
 caja_action_from_menu_item (CajaMenuItem *item,
                             GtkWidget    *parent_widget)
 {
-    g_warning ("caja_action_from_menu_item: GtkAction is gone in GTK4");
-    return NULL;
+    GtkAction *action;
+    char *name;
+    char *label;
+    char *tip;
+    char *icon;
+    gboolean sensitive;
+
+    g_return_val_if_fail (CAJA_MENU_IS_ITEM (item), NULL);
+
+    (void) parent_widget;
+
+    g_object_get (item,
+                  "name", &name,
+                  "label", &label,
+                  "tip", &tip,
+                  "icon", &icon,
+                  "sensitive", &sensitive,
+                  NULL);
+
+    action = gtk_action_new (name, label, tip, NULL,
+                             G_CALLBACK (extension_menu_item_activate), NULL);
+    g_object_set (action, "icon-name", icon, "sensitive", sensitive, NULL);
+    g_object_set_data_full (G_OBJECT (action), "caja-extension-menu-item",
+                            g_object_ref (item), g_object_unref);
+
+    g_free (name);
+    g_free (label);
+    g_free (tip);
+    g_free (icon);
+
+    return action;
 }
 
 GtkAction *
 caja_toolbar_action_from_menu_item (CajaMenuItem *item, GtkWidget *parent_widget)
 {
-    g_warning ("caja_toolbar_action_from_menu_item: GtkAction is gone in GTK4");
-    return NULL;
+    GtkAction *action;
+    gboolean priority;
+
+    action = caja_action_from_menu_item (item, parent_widget);
+    if (action == NULL)
+    {
+        return NULL;
+    }
+
+    /* High-priority items always show their label text in the toolbar. */
+    g_object_get (item, "priority", &priority, NULL);
+    g_object_set (action, "is-important", priority, NULL);
+
+    return action;
 }
 
 static GdkPixbuf *

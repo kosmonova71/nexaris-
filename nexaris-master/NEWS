@@ -1,5 +1,7 @@
 ### caja 1.29.1
 
+  * Extensions: restore context-menu and toolbar items provided by caja
+    extensions (the GTK4 port had left the action construction stubbed)
   * ci: remove redundant GH CLI installation step
   * Desktop: really ensure that desktop window is never decorated
   * build(deps): bump actions/checkout from 5 to 6

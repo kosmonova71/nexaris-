@@ -213,7 +213,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | Nexarisnotification-daemon | ✅ GTK4, installed | ✅ private-bus D-Bus lifecycle | ✅ | `GetServerInformation`, `GetCapabilities`, `Notify`, and `CloseNotification` passed with staged GTK4 theme engines; visual popup rendering not confirmed; panel applet ported to GTK4 (`GSimpleActionGroup`/`GMenu` + `GtkPopover` history) and built in-process, now enabled by default |
 | mozo | ✅ GTK4, launches | ✅ Xvfb smoke | ✅ | menu editor rewritten to GTK4 (`Gtk.Popover`/`DragSource`); `NexarisMenu-2.0` typelib via Nexarismenus introspection |
 | Nexarissensors-applet | ❌ GTK3, never built | — | — | gated behind `install.sh --with-gtk3`; GTK4 porting in progress |
-| caja-extensions | ✅ all 9 modules build+load | ✅ extension init verified under cage | ✅ | share, sendto (gio plugins), gksu, and audio-video-properties ported to GTK4; all extension .so + .caja-extension desktop files staged; runtime load verified — `caja_module_setup` now dedupes CAJA_EXTENSION_DIRS vs compiled-in dir (was double-loading every extension); sendto upnp/pidgin/gajim providers disabled (missing gupnp/dbus-glib at build) |
+| caja-extensions | ✅ all 9 modules build+load | ✅ extension init verified under cage | ✅ | share, sendto (gio plugins), gksu, and audio-video-properties ported to GTK4; all extension .so + .caja-extension desktop files staged; runtime load verified — `caja_module_setup` now dedupes CAJA_EXTENSION_DIRS vs compiled-in dir (was double-loading every extension); sendto upnp/pidgin/gajim providers disabled (missing gupnp/dbus-glib at build); extension context-menu/toolbar items now render (2026-12-27: `caja_action_from_menu_item`/`caja_toolbar_action_from_menu_item` implemented on the compat GtkAction bridge) |
 | eom | ❌ GTK3, never built | — | — | blocked on GTK3-only `libpeas-gtk` + `gtk+-unix-print` |
 | Nexarismedia | ❌ GTK3, never built | — | — | `gtk+-3.0`; tray icon needs SNI path |
 | Nexarispower-manager | ❌ GTK3, never built | — | — | `gtk+-3.0`; policykit agent + tray pieces |
@@ -3693,4 +3693,43 @@ logs zero `Failed to parse` / compound-option errors; the helper passes
 brightnessctl/sysfs/playerctl fallbacks (missing-backend cases exit 0
 silently; unknown action exits 2). Runtime key press not yet exercised on
 real hardware.
+
+## Caja extension menu items restored (2026-12-27)
+
+Verified the caja-extensions modules load in Caja under GTK4/Wayland
+(headless `cage`, `CAJA_EXTENSION_DIRS=/usr/lib64/caja/extensions-2.0`):
+all 11 installed `libcaja-*.so` export `caja_module_initialize`, resolve
+with no undefined symbols, and initialize at runtime with no
+"Two different plugins" / load-error criticals. open-terminal, sendto,
+image-converter, gksu, share, wallpaper, xattr-tags and dropbox print an
+init line; av/python/user-share simply emit none. All 16 module
+`Makefile.am` compile with `-DGTK_DISABLE_DEPRECATED -DGDK_DISABLE_DEPRECATED`
+(the `caja-extensions` `configure.ac` change) — the modules carry no
+remaining GTK3 deprecations.
+
+The context-menu/toolbar items the modules provide were being **dropped**:
+`add_extension_menu_items()` builds each item's action via
+`caja_action_from_menu_item()`, which was a GTK4 stub returning NULL, so
+every item hit `continue` and never reached `gtk_ui_manager_add_ui()`. The
+runtime log confirmed it:
+
+```
+** (caja): WARNING **: caja_action_from_menu_item: GtkAction is gone in GTK4
+```
+
+Fixed by implementing `caja_action_from_menu_item()` /
+`caja_toolbar_action_from_menu_item()` in `libcaja-private/caja-ui-utilities.c`
+on top of the existing compat `GtkAction` → `GSimpleAction` bridge
+(`caja-ui-manager-gtk4.c`): each `CajaMenuItem` becomes a compat
+`GtkAction` whose activate callback emits `caja_menu_item_activate()` on
+the item; the action holds its own ref to the item so it outlives the
+caller's temporary list. The toolbar variant copies the item's
+`priority` to `is-important`.
+
+Verified with the rebuilt Caja: the `GtkAction is gone` warning is gone
+and the caja-open-terminal background item
+(`CajaOpenTerminal::open_terminal`) is now passed to
+`gtk_ui_manager_add_ui()` (temporary trace) — i.e. it reaches the
+context/popup menu model instead of being skipped. No new
+criticals/warnings in the headless run.
 

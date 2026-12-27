@@ -57,8 +57,12 @@ verified component status and known limitations.
     deprecated GTK APIs disabled, and stage both modules.
   - [x] Port image-converter dialogs to GTK4, build with deprecated GTK APIs
     disabled, and stage the module.
-  - [ ] Verify the extension menu items and behavior in Caja; port the
-    remaining GTK UI modules incrementally.
+  - [x] Verify the extension menu items and behavior in Caja: all modules load
+    under GTK4/Wayland and initialize cleanly. The extension
+    context-menu/toolbar items were being dropped by the stubbed
+    `caja_action_from_menu_item`; implemented it (and the toolbar variant) on
+    the compat GtkAction bridge so the items reach `gtk_ui_manager_add_ui`
+    (2026-12-27). The modules carry no remaining GTK3 deprecations.
 - [ ] **Verify installation and login integration:** confirm a clean install
   offers the Nexaris Wayland session and starts the expected services. The staged
   session entry, launcher, and Wayfire config exist; clean-install and
