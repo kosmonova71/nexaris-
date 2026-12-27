@@ -24,7 +24,7 @@ option('enable-wayland',
 
 option('in-process-applets',
   type: 'array',
-  value: ['none'],
+  value: ['all'],
   description: 'list of applets to compile in-process (none, clock, fish, notification-area, wncklet, osk, all; osk is always in-process)'
 )
 
