@@ -445,11 +445,11 @@ on_main_selection_changed( CactIEnvironmentTab *instance, GList *selected_items,
 
 	desktops = context ? na_object_get_only_show_in( context ) : NULL;
 	listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" ));
-	gtk_toggle_button_set_inconsistent( GTK_TOGGLE_BUTTON( always_button ), context == NULL );
+	gtk_check_button_set_inconsistent( GTK_CHECK_BUTTON( always_button ), context == NULL );
 
 	if( desktops && g_slist_length( desktops )){
 		base_gtk_utils_radio_set_initial_state(
-				GTK_RADIO_BUTTON( show_button ),
+				GTK_CHECK_BUTTON( show_button ),
 				G_CALLBACK( on_only_show_toggled ), instance, editable, ( context != NULL ));
 		gtk_widget_set_sensitive( GTK_WIDGET( listview ), TRUE );
 
@@ -458,13 +458,13 @@ on_main_selection_changed( CactIEnvironmentTab *instance, GList *selected_items,
 
 		if( desktops && g_slist_length( desktops )){
 			base_gtk_utils_radio_set_initial_state(
-					GTK_RADIO_BUTTON( notshow_button ),
+					GTK_CHECK_BUTTON( notshow_button ),
 					G_CALLBACK( on_do_not_show_toggled ), instance, editable, ( context != NULL ));
 			gtk_widget_set_sensitive( GTK_WIDGET( listview ), TRUE );
 
 		} else {
 			base_gtk_utils_radio_set_initial_state(
-					GTK_RADIO_BUTTON( always_button ),
+					GTK_CHECK_BUTTON( always_button ),
 					G_CALLBACK( on_show_always_toggled ), instance, editable, ( context != NULL ));
 			gtk_widget_set_sensitive( GTK_WIDGET( listview ), FALSE );
 			desktops = NULL;
@@ -478,7 +478,7 @@ on_main_selection_changed( CactIEnvironmentTab *instance, GList *selected_items,
 	entry = base_window_get_widget( BASE_WINDOW( instance ), "TryExecEntry" );
 	text = context ? na_object_get_try_exec( context ) : g_strdup( "" );
 	text = text && strlen( text ) ? text : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( entry ), text );
+	gtk_editable_set_text( GTK_EDITABLE( entry ), text );
 	g_free( text );
 	base_gtk_utils_set_editable( G_OBJECT( entry ), editable );
 
@@ -488,21 +488,21 @@ on_main_selection_changed( CactIEnvironmentTab *instance, GList *selected_items,
 	entry = base_window_get_widget( BASE_WINDOW( instance ), "ShowIfRegisteredEntry" );
 	text = context ? na_object_get_show_if_registered( context ) : g_strdup( "" );
 	text = text && strlen( text ) ? text : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( entry ), text );
+	gtk_editable_set_text( GTK_EDITABLE( entry ), text );
 	g_free( text );
 	base_gtk_utils_set_editable( G_OBJECT( entry ), editable );
 
 	entry = base_window_get_widget( BASE_WINDOW( instance ), "ShowIfTrueEntry" );
 	text = context ? na_object_get_show_if_true( context ) : g_strdup( "" );
 	text = text && strlen( text ) ? text : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( entry ), text );
+	gtk_editable_set_text( GTK_EDITABLE( entry ), text );
 	g_free( text );
 	base_gtk_utils_set_editable( G_OBJECT( entry ), editable );
 
 	entry = base_window_get_widget( BASE_WINDOW( instance ), "ShowIfRunningEntry" );
 	text = context ? na_object_get_show_if_running( context ) : g_strdup( "" );
 	text = text && strlen( text ) ? text : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( entry ), text );
+	gtk_editable_set_text( GTK_EDITABLE( entry ), text );
 	g_free( text );
 	base_gtk_utils_set_editable( G_OBJECT( entry ), editable );
 
@@ -601,7 +601,7 @@ on_show_always_toggled( GtkToggleButton *toggle_button, CactIEnvironmentTab *ins
 
 		} else {
 			base_gtk_utils_radio_reset_initial_state(
-					GTK_RADIO_BUTTON( toggle_button ), G_CALLBACK( on_show_always_toggled ));
+					GTK_CHECK_BUTTON( toggle_button ), G_CALLBACK( on_show_always_toggled ));
 		}
 	}
 }
@@ -642,7 +642,7 @@ on_only_show_toggled( GtkToggleButton *toggle_button, CactIEnvironmentTab *insta
 
 		} else {
 			base_gtk_utils_radio_reset_initial_state(
-					GTK_RADIO_BUTTON( toggle_button ), G_CALLBACK( on_only_show_toggled ));
+					GTK_CHECK_BUTTON( toggle_button ), G_CALLBACK( on_only_show_toggled ));
 		}
 	}
 }
@@ -683,7 +683,7 @@ on_do_not_show_toggled( GtkToggleButton *toggle_button, CactIEnvironmentTab *ins
 
 		} else {
 			base_gtk_utils_radio_reset_initial_state(
-					GTK_RADIO_BUTTON( toggle_button ), G_CALLBACK( on_do_not_show_toggled ));
+					GTK_CHECK_BUTTON( toggle_button ), G_CALLBACK( on_do_not_show_toggled ));
 		}
 	}
 }
@@ -751,7 +751,7 @@ on_try_exec_changed( GtkEntry *entry, CactIEnvironmentTab *instance )
 	g_object_get( G_OBJECT( instance ), MAIN_PROP_CONTEXT, &context, NULL );
 
 	if( context ){
-		text = gtk_entry_get_text( entry );
+		text = gtk_editable_get_text( GTK_EDITABLE( entry ) );
 		na_object_set_try_exec( context, text );
 		g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, context, 0 );
 	}
@@ -779,7 +779,7 @@ on_show_if_registered_changed( GtkEntry *entry, CactIEnvironmentTab *instance )
 	g_object_get( G_OBJECT( instance ), MAIN_PROP_CONTEXT, &context, NULL );
 
 	if( context ){
-		text = gtk_entry_get_text( entry );
+		text = gtk_editable_get_text( GTK_EDITABLE( entry ) );
 		na_object_set_show_if_registered( context, text );
 		g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, context, 0 );
 	}
@@ -794,7 +794,7 @@ on_show_if_true_changed( GtkEntry *entry, CactIEnvironmentTab *instance )
 	g_object_get( G_OBJECT( instance ), MAIN_PROP_CONTEXT, &context, NULL );
 
 	if( context ){
-		text = gtk_entry_get_text( entry );
+		text = gtk_editable_get_text( GTK_EDITABLE( entry ) );
 		na_object_set_show_if_true( context, text );
 		g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, context, 0 );
 	}
@@ -809,7 +809,7 @@ on_show_if_running_changed( GtkEntry *entry, CactIEnvironmentTab *instance )
 	g_object_get( G_OBJECT( instance ), MAIN_PROP_CONTEXT, &context, NULL );
 
 	if( context ){
-		text = gtk_entry_get_text( entry );
+		text = gtk_editable_get_text( GTK_EDITABLE( entry ) );
 		na_object_set_show_if_running( context, text );
 		g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, context, 0 );
 	}
@@ -880,9 +880,9 @@ get_selection_count_selection( CactIEnvironmentTab *instance )
 	}
 
 	entry = GTK_ENTRY( base_window_get_widget( BASE_WINDOW( instance ), "SelectionCountNumberEntry" ));
-	uinti = abs( atoi( gtk_entry_get_text( entry )));
+	uinti = abs( atoi( gtk_editable_get_text( GTK_EDITABLE( entry ) )));
 	uints = g_strdup_printf( "%d", uinti );
-	gtk_entry_set_text( entry, uints );
+	gtk_editable_set_text( GTK_EDITABLE( entry ), uints );
 	g_free( uints );
 
 	selcount = g_strdup_printf( "%s%d", st_counts[index].sign, uinti );
@@ -908,7 +908,7 @@ set_selection_count_selection( CactIEnvironmentTab *instance, const gchar *ope, 
 	gtk_combo_box_set_active( combo, index );
 
 	entry = GTK_ENTRY( base_window_get_widget( BASE_WINDOW( instance ), "SelectionCountNumberEntry" ));
-	gtk_entry_set_text( entry, uint );
+	gtk_editable_set_text( GTK_EDITABLE( entry ), uint );
 }
 
 static void

@@ -50,23 +50,20 @@ cact_menubar_help_on_update_sensitivities( const CactMenubar *bar )
 
 /**
  * cact_menubar_help_on_help:
- * @action: the #GtkAction of the item.
- * @window: the #BaseWindow main application window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main application window.
  *
  * Triggers the "Help/Help" item.
  */
 void
-cact_menubar_help_on_help( GtkAction *action, BaseWindow *window )
+cact_menubar_help_on_help( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	static const gchar *thisfn = "cact_menubar_help_on_help";
 	GError *error;
 
 	error = NULL;
-#if GTK_CHECK_VERSION (3, 22, 0)
-	gtk_show_uri_on_window( NULL, "help:caja-actions-config-tool", GDK_CURRENT_TIME, &error );
-#else
-	gtk_show_uri( NULL, "help:caja-actions-config-tool", GDK_CURRENT_TIME, &error );
-#endif
+	gtk_show_uri( NULL, "help:caja-actions-config-tool", GDK_CURRENT_TIME );
 	if( error ){
 		g_warning( "%s: %s", thisfn, error->message );
 		g_error_free( error );
@@ -75,13 +72,14 @@ cact_menubar_help_on_help( GtkAction *action, BaseWindow *window )
 
 /**
  * cact_menubar_help_on_about:
- * @action: the #GtkAction of the item.
- * @window: the #BaseWindow main application window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main application window.
  *
  * Triggers the "Help/About" item.
  */
 void
-cact_menubar_help_on_about( GtkAction *action, BaseWindow *window )
+cact_menubar_help_on_about( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	na_about_display( base_window_get_gtk_toplevel( window ));
 }

@@ -29,6 +29,7 @@
 
 #ifdef HAVE_CONFIG_H
 #include <config.h>
+#include <gtk/gtk.h>
 #endif
 
 #include <glib/gi18n.h>
@@ -87,7 +88,7 @@ static gboolean         setup_values_iter( GtkTreeModel *model, GtkTreePath *pat
 static GSList          *get_list_schemes( GtkTreeView *treeview );
 static gboolean         get_list_schemes_iter( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter* iter, GSList **list );
 
-static gboolean         on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, BaseWindow *window );
+static gboolean         on_key_pressed_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window );
 static void             on_selection_changed( GtkTreeSelection *selection, BaseWindow *window );
 static void             on_add_clicked( GtkButton *button, BaseWindow *window );
 static void             on_remove_clicked( GtkButton *button, BaseWindow *window );
@@ -542,7 +543,7 @@ cact_schemes_list_dispose( BaseWindow *window )
 }
 
 static gboolean
-on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, BaseWindow *window )
+on_key_pressed_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window )
 {
 	gboolean stop;
 
@@ -550,17 +551,17 @@ on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, BaseWindow *window 
 
 	stop = FALSE;
 
-	if( event->keyval == CACT_KEY_F2 ){
+	if( gdk_key_event_get_keyval( event ) == CACT_KEY_F2 ){
 		edit_inline( window );
 		stop = TRUE;
 	}
 
-	if( event->keyval == CACT_KEY_Insert || event->keyval == CACT_KEY_KP_Insert ){
+	if( gdk_key_event_get_keyval( event ) == CACT_KEY_Insert || gdk_key_event_get_keyval( event ) == CACT_KEY_KP_Insert ){
 		insert_new_row( window );
 		stop = TRUE;
 	}
 
-	if( event->keyval == CACT_KEY_Delete || event->keyval == CACT_KEY_KP_Delete ){
+	if( gdk_key_event_get_keyval( event ) == CACT_KEY_Delete || gdk_key_event_get_keyval( event ) == CACT_KEY_KP_Delete ){
 		delete_row( window );
 		stop = TRUE;
 	}

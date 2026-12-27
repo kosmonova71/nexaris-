@@ -110,9 +110,6 @@ typedef struct {
 
 /* drop formats, as defined in cact-tree-model-dnd.c
  */
-extern GtkTargetEntry tree_model_dnd_dest_formats[];
-extern guint          tree_model_dnd_dest_formats_count;
-
 #define TREE_MODEL_ORDER_MODE			"cact-tree-model-order-mode"
 
 static GtkTreeModelFilterClass *st_parent_class = NULL;
@@ -120,7 +117,6 @@ static GtkTreeModelFilterClass *st_parent_class = NULL;
 static GType    register_type( void );
 static void     class_init( CactTreeModelClass *klass );
 static void     imulti_drag_source_init( EggTreeMultiDragSourceIface *iface, void *user_data );
-static void     idrag_dest_init( GtkTreeDragDestIface *iface, void *user_data );
 static void     instance_init( GTypeInstance *instance, gpointer klass );
 static void     instance_get_property( GObject *object, guint property_id, GValue *value, GParamSpec *spec );
 static void     instance_set_property( GObject *object, guint property_id, const GValue *value, GParamSpec *spec );
@@ -185,19 +181,11 @@ register_type (void)
 		NULL
 	};
 
-	static const GInterfaceInfo idrag_dest_info = {
-		( GInterfaceInitFunc ) idrag_dest_init,
-		NULL,
-		NULL
-	};
-
 	g_debug( "%s", thisfn );
 
 	type = g_type_register_static( GTK_TYPE_TREE_MODEL_FILTER, "CactTreeModel", &info, 0 );
 
 	g_type_add_interface_static( type, EGG_TYPE_TREE_MULTI_DRAG_SOURCE, &imulti_drag_source_info );
-
-	g_type_add_interface_static( type, GTK_TYPE_TREE_DRAG_DEST, &idrag_dest_info );
 
 	return( type );
 }
@@ -251,23 +239,7 @@ imulti_drag_source_init( EggTreeMultiDragSourceIface *iface, void *user_data )
 
 	g_debug( "%s: iface=%p, user_data=%p", thisfn, ( void * ) iface, ( void * ) user_data );
 
-	iface->row_draggable = cact_tree_model_dnd_imulti_drag_source_row_draggable;
-	iface->drag_data_get = cact_tree_model_dnd_imulti_drag_source_drag_data_get;
-	iface->drag_data_delete = cact_tree_model_dnd_imulti_drag_source_drag_data_delete;
-	iface->get_target_list = cact_tree_model_dnd_imulti_drag_source_get_format_list;
-	iface->free_target_list = NULL;
-	iface->get_drag_actions = cact_tree_model_dnd_imulti_drag_source_get_drag_actions;
-}
-
-static void
-idrag_dest_init( GtkTreeDragDestIface *iface, void *user_data )
-{
-	static const gchar *thisfn = "cact_tree_model_idrag_dest_init";
-
-	g_debug( "%s: iface=%p, user_data=%p", thisfn, ( void * ) iface, ( void * ) user_data );
-
-	iface->drag_data_received = cact_tree_model_dnd_idrag_dest_drag_data_received;
-	iface->row_drop_possible = cact_tree_model_dnd_idrag_dest_row_drop_possible;
+	/* DnD disabled for GTK4 port */
 }
 
 static void
@@ -377,38 +349,7 @@ instance_constructed( GObject *model )
 
 		priv->clipboard = cact_clipboard_new( priv->window );
 
-		if( priv->mode == TREE_MODE_EDITION ){
-
-			egg_tree_multi_drag_add_drag_support(
-					EGG_TREE_MULTI_DRAG_SOURCE( model ),
-					priv->treeview );
-
-			gtk_tree_view_enable_model_drag_dest(
-					priv->treeview,
-					tree_model_dnd_dest_formats,
-					tree_model_dnd_dest_formats_count,
-					cact_tree_model_dnd_imulti_drag_source_get_drag_actions( EGG_TREE_MULTI_DRAG_SOURCE( model )));
-
-			base_window_signal_connect(
-					priv->window,
-					G_OBJECT( priv->treeview ),
-					"drag-begin",
-					G_CALLBACK( cact_tree_model_dnd_on_drag_begin ));
-
-			/* connect: implies that we have to do all hard stuff
-			 * connect_after: no more triggers drag-drop signal
-			 */
-			/*base_window_signal_connect_after( window,
-					G_OBJECT( model->private->treeview ), "drag-motion", G_CALLBACK( on_drag_motion ));*/
-
-			/*base_window_signal_connect( window,
-					G_OBJECT( model->private->treeview ), "drag-drop", G_CALLBACK( on_drag_drop ));*/
-
-			base_window_signal_connect(
-					priv->window,
-					G_OBJECT( priv->treeview ),
-					"drag-end",
-					G_CALLBACK( cact_tree_model_dnd_on_drag_end ));
+if( priv->mode == TREE_MODE_EDITION ){
 
 			na_settings_register_key_callback(
 					NA_IPREFS_ITEMS_LIST_ORDER_MODE,
@@ -995,7 +936,7 @@ display_item( GtkTreeStore *model, GtkTreeView *treeview, GtkTreeIter *iter, con
 
 	if( NA_IS_OBJECT_ITEM( object )){
 		gchar *icon_name = na_object_get_icon( object );
-		GdkPixbuf *icon = base_gtk_utils_get_pixbuf( icon_name, GTK_WIDGET( treeview ), GTK_ICON_SIZE_MENU );
+		GdkPixbuf *icon = base_gtk_utils_get_pixbuf( icon_name, GTK_WIDGET( treeview ), GTK_ICON_SIZE_NORMAL );
 		gtk_tree_store_set( model, iter, TREE_COLUMN_ICON, icon, -1 );
 		g_object_unref( icon );
 	}

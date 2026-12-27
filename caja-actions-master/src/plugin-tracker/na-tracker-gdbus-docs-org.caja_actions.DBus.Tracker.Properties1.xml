@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN"
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
+]>
+<refentry id="gdbus-org.caja_actions.DBus.Tracker.Properties1">
+  <refmeta>    <refentrytitle role="top_of_page" id="gdbus-interface-org-caja_actions-DBus-Tracker-Properties1.top_of_page">org.caja_actions.DBus.Tracker.Properties1</refentrytitle>
+  <indexterm zone="gdbus-interface-org-caja_actions-DBus-Tracker-Properties1.top_of_page"><primary sortas="Properties1">org.caja_actions.DBus.Tracker.Properties1</primary></indexterm>
+  </refmeta>  <refnamediv>    <refname>org.caja_actions.DBus.Tracker.Properties1</refname>    <refpurpose>Tracker properties</refpurpose>  </refnamediv>  <refsynopsisdiv role="synopsis">
+    <title role="synopsis.title">Methods</title>
+    <synopsis>
+<link linkend="gdbus-method-org-caja_actions-DBus-Tracker-Properties1.GetSelectedPaths">GetSelectedPaths</link> (OUT as paths);
+</synopsis>
+  </refsynopsisdiv>
+<refsect1 role="desc" id="gdbus-interface-org-caja_actions-DBus-Tracker-Properties1">
+  <title role="desc.title">Description</title>
+  <para>
+This interface tracks the items currently selected in the Caja
+file manager user interface. and is able to retrieve them through
+DBus.
+</para>
+  <para role="since">Since 3.2</para>
+</refsect1>
+<refsect1 role="details" id="gdbus-methods-org.caja_actions.DBus.Tracker.Properties1">
+  <title role="details.title">Method Details</title>
+<refsect2 role="method" id="gdbus-method-org-caja_actions-DBus-Tracker-Properties1.GetSelectedPaths">
+  <title>The GetSelectedPaths() method</title>
+  <indexterm zone="gdbus-method-org-caja_actions-DBus-Tracker-Properties1.GetSelectedPaths"><primary sortas="Properties1.GetSelectedPaths">org.caja_actions.DBus.Tracker.Properties1.GetSelectedPaths()</primary></indexterm>
+<programlisting>
+GetSelectedPaths (OUT as paths);
+</programlisting>
+<para>
+This method is used to retrieve through DBus the list of the currently
+selected items in the Caja file manager user interface.
+</para>
+<variablelist role="params">
+<varlistentry>
+  <term><literal>OUT as <parameter>paths</parameter></literal>:</term>
+  <listitem><para>
+</para><para>
+</para></listitem>
+</varlistentry>
+</variablelist>
+<para role="since">Since 3.2</para>
+</refsect2>
+</refsect1>
+</refentry>
+

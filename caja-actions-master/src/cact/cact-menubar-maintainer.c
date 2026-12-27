@@ -51,14 +51,15 @@ cact_menubar_maintainer_on_update_sensitivities( const CactMenubar *bar )
 
 /**
  * cact_menubar_maintainer_on_dump_selection:
- * @action: the #GtkAction of the item.
- * @window: the #BaseWindow main application window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main application window.
  *
  * Triggers the "Maintainer/Dump selection" item.
  */
 void
-cact_menubar_maintainer_on_dump_selection( GtkAction *action, BaseWindow *window )
+cact_menubar_maintainer_on_dump_selection( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	BAR_WINDOW_VOID( window );
 
 	na_object_dump_tree( bar->private->selected_items );
@@ -66,14 +67,15 @@ cact_menubar_maintainer_on_dump_selection( GtkAction *action, BaseWindow *window
 
 /**
  * cact_menubar_maintainer_on_brief_tree_store_dump:
- * @action: the #GtkAction of the item.
- * @window: the #BaseWindow main application window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main application window.
  *
  * Triggers the "Maintainer/Brief treestore dump" item.
  */
 void
-cact_menubar_maintainer_on_brief_tree_store_dump( GtkAction *action, BaseWindow *window )
+cact_menubar_maintainer_on_brief_tree_store_dump( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	CactTreeView *items_view;
 	GList *items;
 
@@ -85,14 +87,15 @@ cact_menubar_maintainer_on_brief_tree_store_dump( GtkAction *action, BaseWindow 
 
 /**
  * cact_menubar_maintainer_on_list_modified_items:
- * @action: the #GtkAction of the item.
- * @window: the #BaseWindow main application window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main application window.
  *
  * Triggers the "Maintainer/List modified items" item.
  */
 void
-cact_menubar_maintainer_on_list_modified_items( GtkAction *action, BaseWindow *window )
+cact_menubar_maintainer_on_list_modified_items( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	CactTreeView *items_view;
 
 	items_view = cact_main_window_get_items_view( CACT_MAIN_WINDOW( window ));
@@ -101,14 +104,15 @@ cact_menubar_maintainer_on_list_modified_items( GtkAction *action, BaseWindow *w
 
 /**
  * cact_menubar_maintainer_on_dump_clipboard:
- * @action: the #GtkAction of the item.
- * @window: the #BaseWindow main application window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main application window.
  *
  * Triggers the "Maintainer/Dump clipboard" item.
  */
 void
-cact_menubar_maintainer_on_dump_clipboard( GtkAction *action, BaseWindow *window )
+cact_menubar_maintainer_on_dump_clipboard( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	cact_clipboard_dump( cact_main_window_get_clipboard( CACT_MAIN_WINDOW( window )));
 }
 
@@ -116,8 +120,9 @@ cact_menubar_maintainer_on_dump_clipboard( GtkAction *action, BaseWindow *window
  * Test a miscellaneous function
  */
 void
-cact_menubar_maintainer_on_test_function( GtkAction *action, BaseWindow *window )
+cact_menubar_maintainer_on_test_function( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	BaseApplication *application = base_window_get_application( window );
 	gboolean is_willing = base_application_is_willing_to_quit( application );
 	g_debug( "cact_menubar_maintainer_on_test_function: willing_to=%s", is_willing ? "True":"False" );

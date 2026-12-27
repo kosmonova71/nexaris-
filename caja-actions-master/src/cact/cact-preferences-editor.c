@@ -149,7 +149,7 @@ static void       about_item_setup( CactPreferencesEditor *editor );
 static void       about_item_set_sensitive( CactPreferencesEditor *editor );
 static void       about_item_on_toggled( GtkToggleButton *button, CactPreferencesEditor *editor );
 static void       terminal_pattern_setup( CactPreferencesEditor *editor );
-static void       terminal_pattern_on_changed( GtkEntry *entry, CactPreferencesEditor *editor );
+static void       terminal_pattern_on_changed( GtkEditable *entry, CactPreferencesEditor *editor );
 static void       desktop_create_model( CactPreferencesEditor *editor );
 static void       desktop_setup( CactPreferencesEditor *editor );
 static void       desktop_on_changed( GtkComboBox *combo, CactPreferencesEditor *editor );
@@ -652,7 +652,7 @@ order_mode_setup( CactPreferencesEditor *editor )
 	}
 
 	base_gtk_utils_radio_set_initial_state(
-			GTK_RADIO_BUTTON( active_button ),
+			GTK_CHECK_BUTTON( active_button ),
 			active_handler, editor, editable, !editor->private->preferences_locked );
 }
 
@@ -688,7 +688,7 @@ order_mode_on_toggled( CactPreferencesEditor *editor, GtkToggleButton *toggle_bu
 			editor->private->order_mode = order_mode;
 		}
 	} else {
-		base_gtk_utils_radio_reset_initial_state( GTK_RADIO_BUTTON( toggle_button ), cb );
+		base_gtk_utils_radio_reset_initial_state( GTK_CHECK_BUTTON( toggle_button ), cb );
 	}
 }
 
@@ -783,18 +783,18 @@ terminal_pattern_setup( CactPreferencesEditor *editor )
 	editable = !editor->private->preferences_locked && !editor->private->terminal_pattern_mandatory;
 
 	entry = base_window_get_widget( BASE_WINDOW( editor ), "TerminalPrefixEntry" );
-	gtk_entry_set_text( GTK_ENTRY( entry ), editor->private->terminal_pattern );
+	gtk_editable_set_text( GTK_EDITABLE( entry ), editor->private->terminal_pattern );
 	gtk_widget_set_sensitive( entry, !editor->private->preferences_locked );
 	base_gtk_utils_set_editable( G_OBJECT( entry ), editable );
 
-	terminal_pattern_on_changed( GTK_ENTRY( entry ), editor );
+	terminal_pattern_on_changed( GTK_EDITABLE( entry ), editor );
 
 	base_window_signal_connect( BASE_WINDOW( editor ),
 			G_OBJECT( entry ), "changed", G_CALLBACK( terminal_pattern_on_changed ));
 }
 
 static void
-terminal_pattern_on_changed( GtkEntry *entry, CactPreferencesEditor *editor )
+terminal_pattern_on_changed( GtkEditable *entry, CactPreferencesEditor *editor )
 {
 	gboolean editable;
 	gchar *example_label;
@@ -805,7 +805,7 @@ terminal_pattern_on_changed( GtkEntry *entry, CactPreferencesEditor *editor )
 
 	if( editable ){
 		g_free( editor->private->terminal_pattern );
-		editor->private->terminal_pattern = g_strdup( gtk_entry_get_text( entry ));
+		editor->private->terminal_pattern = g_strdup( gtk_editable_get_text( GTK_EDITABLE( entry )));
 
 		example_widget = base_window_get_widget( BASE_WINDOW( editor ), "TerminalPrefixExample" );
 		example_label = na_tokens_command_for_terminal( editor->private->terminal_pattern, "ls -l" );

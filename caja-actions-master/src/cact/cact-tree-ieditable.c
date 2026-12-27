@@ -74,7 +74,7 @@ static GType          register_type( void );
 static void           interface_base_init( CactTreeIEditableInterface *klass );
 static void           interface_base_finalize( CactTreeIEditableInterface *klass );
 
-static gboolean       on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, BaseWindow *window );
+static gboolean       on_key_pressed_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window );
 static void           on_label_edited( GtkCellRendererText *renderer, const gchar *path_str, const gchar *text, BaseWindow *window );
 static void           on_main_selection_changed( BaseWindow *window, GList *selected_items, gpointer user_data );
 static void           on_object_modified_status_changed( CactTreeIEditable *view, NAObject *object, gboolean new_status, BaseWindow *window );
@@ -273,11 +273,11 @@ cact_tree_ieditable_terminate( CactTreeIEditable *instance )
 }
 
 static gboolean
-on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, BaseWindow *window )
+on_key_pressed_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window )
 {
 	gboolean stop = FALSE;
 
-	if( event->keyval == CACT_KEY_F2 ){
+	if( gdk_key_event_get_keyval( event ) == CACT_KEY_F2 ){
 		inline_edition( window );
 		stop = TRUE;
 	}

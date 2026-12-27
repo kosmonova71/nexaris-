@@ -286,26 +286,26 @@ on_main_selection_changed( CactIExecutionTab *instance, GList *selected_items, g
 	display_toggle = base_window_get_widget( BASE_WINDOW( instance ), "ExecutionModeDisplayOutput" );
 
 	mode = profile ? na_object_get_execution_mode( profile ) : g_strdup( "Normal" );
-	gtk_toggle_button_set_inconsistent( GTK_TOGGLE_BUTTON( normal_toggle ), profile == NULL );
+	gtk_check_button_set_inconsistent( GTK_CHECK_BUTTON( normal_toggle ), profile == NULL );
 
 	if( !strcmp( mode, "Normal" )){
 		base_gtk_utils_radio_set_initial_state(
-				GTK_RADIO_BUTTON( normal_toggle ),
+				GTK_CHECK_BUTTON( normal_toggle ),
 				G_CALLBACK( on_normal_mode_toggled ), instance, editable, ( profile != NULL ));
 
 	} else if( !strcmp( mode, "Terminal" )){
 		base_gtk_utils_radio_set_initial_state(
-				GTK_RADIO_BUTTON( terminal_toggle ),
+				GTK_CHECK_BUTTON( terminal_toggle ),
 				G_CALLBACK( on_terminal_mode_toggled ), instance, editable, ( profile != NULL ));
 
 	} else if( !strcmp( mode, "Embedded" )){
 		base_gtk_utils_radio_set_initial_state(
-				GTK_RADIO_BUTTON( embedded_toggle ),
+				GTK_CHECK_BUTTON( embedded_toggle ),
 				G_CALLBACK( on_embedded_mode_toggled ), instance, editable, ( profile != NULL ));
 
 	} else if( !strcmp( mode, "DisplayOutput" )){
 		base_gtk_utils_radio_set_initial_state(
-				GTK_RADIO_BUTTON( display_toggle ),
+				GTK_CHECK_BUTTON( display_toggle ),
 				G_CALLBACK( on_display_mode_toggled ), instance, editable, ( profile != NULL ));
 
 	} else {
@@ -324,7 +324,7 @@ on_main_selection_changed( CactIExecutionTab *instance, GList *selected_items, g
 
 	class = profile ? na_object_get_startup_class( profile ) : g_strdup( "" );
 	entry = base_window_get_widget( BASE_WINDOW( instance ), "StartupWMClassEntry" );
-	gtk_entry_set_text( GTK_ENTRY( entry ), class );
+	gtk_editable_set_text( GTK_EDITABLE( entry ), class );
 	base_gtk_utils_set_editable( G_OBJECT( entry ), editable );
 	g_free( class );
 
@@ -333,7 +333,7 @@ on_main_selection_changed( CactIExecutionTab *instance, GList *selected_items, g
 
 	user = profile ? na_object_get_execute_as( profile ) : g_strdup( "" );
 	entry = base_window_get_widget( BASE_WINDOW( instance ), "ExecuteAsEntry" );
-	gtk_entry_set_text( GTK_ENTRY( entry ), user );
+	gtk_editable_set_text( GTK_EDITABLE( entry ), user );
 	base_gtk_utils_set_editable( G_OBJECT( entry ), editable );
 	g_free( user );
 
@@ -396,7 +396,7 @@ execution_mode_toggle( CactIExecutionTab *instance, GtkToggleButton *toggle_butt
 			}
 
 		} else {
-			base_gtk_utils_radio_reset_initial_state( GTK_RADIO_BUTTON( toggle_button ), cb );
+			base_gtk_utils_radio_reset_initial_state( GTK_CHECK_BUTTON( toggle_button ), cb );
 		}
 	}
 }
@@ -441,7 +441,7 @@ on_startup_class_changed( GtkEntry *entry, CactIExecutionTab *instance )
 			NULL );
 
 	if( profile ){
-		text = gtk_entry_get_text( entry );
+		text = gtk_editable_get_text( GTK_EDITABLE( entry ) );
 		na_object_set_startup_class( profile, text );
 		g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, profile, 0 );
 	}
@@ -459,7 +459,7 @@ on_execute_as_changed( GtkEntry *entry, CactIExecutionTab *instance )
 			NULL );
 
 	if( profile ){
-		text = gtk_entry_get_text( entry );
+		text = gtk_editable_get_text( GTK_EDITABLE( entry ) );
 		na_object_set_execute_as( profile, text );
 		g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, profile, 0 );
 	}

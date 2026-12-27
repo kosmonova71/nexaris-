@@ -80,7 +80,7 @@ cact_menubar_edit_on_update_sensitivities( const CactMenubar *bar )
 	 * and that the selection is writable (can be modified, i.e. is not read-only)
 	 * and that all parents are writable (as implies a delete operation)
 	 */
-	duplicate_enabled = bar->private->treeview_has_focus || bar->private->popup_handler;
+	duplicate_enabled = bar->private->treeview_has_focus || bar->private->context_menu_open;
 	duplicate_enabled &= bar->private->count_selected > 0;
 	duplicate_enabled &= bar->private->are_parents_writable;
 	cut_enabled = duplicate_enabled;
@@ -88,7 +88,7 @@ cact_menubar_edit_on_update_sensitivities( const CactMenubar *bar )
 	cact_menubar_enable_item( bar, "CutItem", cut_enabled );
 
 	/* copy only requires a non-empty selection */
-	copy_enabled = bar->private->treeview_has_focus || bar->private->popup_handler;
+	copy_enabled = bar->private->treeview_has_focus || bar->private->context_menu_open;
 	copy_enabled &= bar->private->count_selected > 0;
 	cact_menubar_enable_item( bar, "CopyItem", copy_enabled );
 
@@ -102,7 +102,7 @@ cact_menubar_edit_on_update_sensitivities( const CactMenubar *bar )
 	 *   then current selection (if any) must be a menu or an action
 	 *   and its parent must be writable
 	 */
-	paste_enabled = bar->private->treeview_has_focus || bar->private->popup_handler;
+	paste_enabled = bar->private->treeview_has_focus || bar->private->context_menu_open;
 	paste_enabled &= !is_clipboard_empty;
 	paste_enabled &= bar->private->count_selected <= 1;
 	if( bar->private->clipboard_profiles ){
@@ -128,7 +128,7 @@ cact_menubar_edit_on_update_sensitivities( const CactMenubar *bar )
 	 *   then current selection (if any) must be a menu
 	 *   and its parent must be writable
 	 */
-	paste_into_enabled = bar->private->treeview_has_focus || bar->private->popup_handler;
+	paste_into_enabled = bar->private->treeview_has_focus || bar->private->context_menu_open;
 	paste_into_enabled &= !is_clipboard_empty;
 	paste_into_enabled &= bar->private->count_selected <= 1;
 	if( bar->private->clipboard_profiles ){
@@ -197,8 +197,9 @@ cact_menubar_edit_on_update_sensitivities( const CactMenubar *bar )
  * - (tree) remove selected items, unreffing objects
  */
 void
-cact_menubar_edit_on_cut( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_edit_on_cut( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	static const gchar *thisfn = "cact_menubar_edit_on_cut";
 	GList *items;
 	CactClipboard *clipboard;
@@ -206,8 +207,8 @@ cact_menubar_edit_on_cut( GtkAction *gtk_action, BaseWindow *window )
 	GSList *non_deletables;
 	CactTreeView *view;
 
-	g_debug( "%s: gtk_action=%p, window=%p", thisfn, ( void * ) gtk_action, ( void * ) window );
-	g_return_if_fail( GTK_IS_ACTION( gtk_action ));
+	g_debug( "%s: action=%p, window=%p", thisfn, ( void * ) action, ( void * ) window );
+	g_return_if_fail( G_IS_ACTION( action ));
 
 	BAR_WINDOW_VOID( window );
 
@@ -249,15 +250,16 @@ cact_menubar_edit_on_cut( GtkAction *gtk_action, BaseWindow *window )
  * - (menu) refresh actions sensitivy (as selection doesn't change)
  */
 void
-cact_menubar_edit_on_copy( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_edit_on_copy( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	static const gchar *thisfn = "cact_menubar_edit_on_copy";
 	CactClipboard *clipboard;
 
 	BAR_WINDOW_VOID( window );
 
-	g_debug( "%s: gtk_action=%p, window=%p", thisfn, ( void * ) gtk_action, ( void * ) window );
-	g_return_if_fail( GTK_IS_ACTION( gtk_action ));
+	g_debug( "%s: action=%p, window=%p", thisfn, ( void * ) action, ( void * ) window );
+	g_return_if_fail( G_IS_ACTION( action ));
 	g_return_if_fail( CACT_IS_MAIN_WINDOW( window ));
 
 	clipboard = cact_main_window_get_clipboard( CACT_MAIN_WINDOW( window ));
@@ -269,8 +271,8 @@ cact_menubar_edit_on_copy( GtkAction *gtk_action, BaseWindow *window )
 
 /**
  * cact_menubar_edit_on_paste:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main window.
  *
  * pastes the current content of the clipboard at the current position
  * (same path, same level)
@@ -284,13 +286,15 @@ cact_menubar_edit_on_copy( GtkAction *gtk_action, BaseWindow *window )
  * - (menu) unreffing the copy got from clipboard
  */
 void
-cact_menubar_edit_on_paste( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_edit_on_paste( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	static const gchar *thisfn = "cact_menubar_edit_on_paste";
 	GList *items;
 	CactTreeView *view;
 
-	g_debug( "%s: gtk_action=%p, window=%p", thisfn, ( void * ) gtk_action, ( void * ) window );
+	g_debug( "%s: action=%p, window=%p", thisfn, ( void * ) action, ( void * ) window );
+	g_return_if_fail( G_IS_ACTION( action ));
 
 	items = prepare_for_paste( window );
 
@@ -303,8 +307,8 @@ cact_menubar_edit_on_paste( GtkAction *gtk_action, BaseWindow *window )
 
 /**
  * cact_menubar_edit_on_paste_into:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main window.
  *
  * pastes the current content of the clipboard as the first child of
  * currently selected item
@@ -318,13 +322,15 @@ cact_menubar_edit_on_paste( GtkAction *gtk_action, BaseWindow *window )
  * - (menu) unreffing the copy got from clipboard
  */
 void
-cact_menubar_edit_on_paste_into( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_edit_on_paste_into( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	static const gchar *thisfn = "cact_menubar_edit_on_paste_into";
 	GList *items;
 	CactTreeView *view;
 
-	g_debug( "%s: gtk_action=%p, window=%p", thisfn, ( void * ) gtk_action, ( void * ) window );
+	g_debug( "%s: action=%p, window=%p", thisfn, ( void * ) action, ( void * ) window );
+	g_return_if_fail( G_IS_ACTION( action ));
 
 	items = prepare_for_paste( window );
 	if( items ){
@@ -385,10 +391,11 @@ prepare_for_paste( BaseWindow *window )
  * items just besides the original ones...
  */
 void
-cact_menubar_edit_on_duplicate( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_edit_on_duplicate( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	static const gchar *thisfn = "cact_menubar_edit_on_duplicate";
-	NAObjectAction *action;
+	NAObjectAction *action_item;
 	GList *items, *it;
 	GList *dup;
 	NAObject *obj;
@@ -397,25 +404,25 @@ cact_menubar_edit_on_duplicate( GtkAction *gtk_action, BaseWindow *window )
 
 	BAR_WINDOW_VOID( window );
 
-	g_debug( "%s: gtk_action=%p, window=%p", thisfn, ( void * ) gtk_action, ( void * ) window );
-	g_return_if_fail( GTK_IS_ACTION( gtk_action ));
+	g_debug( "%s: action=%p, window=%p", thisfn, ( void * ) action, ( void * ) window );
+	g_return_if_fail( G_IS_ACTION( action ));
 	g_return_if_fail( CACT_IS_MAIN_WINDOW( window ));
 
 	items = na_object_copyref_items( bar->private->selected_items );
 
 	for( it = items ; it ; it = it->next ){
 		obj = NA_OBJECT( na_object_duplicate( it->data, DUPLICATE_REC ));
-		action = NULL;
+		action_item = NULL;
 
 		/* duplicating a profile
 		 * as we insert in sibling mode, the parent doesn't change
 		 */
 		if( NA_IS_OBJECT_PROFILE( obj )){
-			action = NA_OBJECT_ACTION( na_object_get_parent( it->data ));
+			action_item = NA_OBJECT_ACTION( na_object_get_parent( it->data ));
 		}
 
 		relabel = na_updater_should_pasted_be_relabeled( bar->private->updater, obj );
-		na_object_prepare_for_paste( obj, relabel, TRUE, action );
+		na_object_prepare_for_paste( obj, relabel, TRUE, action_item );
 		na_object_set_origin( obj, NULL );
 		na_object_check_status( obj );
 		dup = g_list_prepend( NULL, obj );
@@ -429,8 +436,8 @@ cact_menubar_edit_on_duplicate( GtkAction *gtk_action, BaseWindow *window )
 
 /**
  * cact_menubar_edit_on_delete:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main window.
  *
  * deletes the visible selection
  * - (tree) get new refs on selected items
@@ -445,8 +452,9 @@ cact_menubar_edit_on_duplicate( GtkAction *gtk_action, BaseWindow *window )
  * this branch itself be deleted
  */
 void
-cact_menubar_edit_on_delete( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_edit_on_delete( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	static const gchar *thisfn = "cact_menubar_edit_on_delete";
 	GList *items;
 	GList *to_delete;
@@ -455,8 +463,8 @@ cact_menubar_edit_on_delete( GtkAction *gtk_action, BaseWindow *window )
 
 	BAR_WINDOW_VOID( window );
 
-	g_debug( "%s: gtk_action=%p, window=%p", thisfn, ( void * ) gtk_action, ( void * ) window );
-	g_return_if_fail( GTK_IS_ACTION( gtk_action ));
+	g_debug( "%s: action=%p, window=%p", thisfn, ( void * ) action, ( void * ) window );
+	g_return_if_fail( G_IS_ACTION( action ));
 	g_return_if_fail( CACT_IS_MAIN_WINDOW( window ));
 
 	items = na_object_copyref_items( bar->private->selected_items );
@@ -587,26 +595,28 @@ update_clipboard_counters( BaseWindow *window )
 
 /**
  * cact_menubar_edit_on_reload:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main window.
  *
  * Reload items from I/O storage subsystems.
  */
 void
-cact_menubar_edit_on_reload( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_edit_on_reload( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	cact_main_window_reload( CACT_MAIN_WINDOW( window ));
 }
 
 /**
  * cact_menubar_edit_on_preferences:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main window.
  *
  * Edit preferences.
  */
 void
-cact_menubar_edit_on_prefererences( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_edit_on_prefererences( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	cact_preferences_editor_run( window );
 }

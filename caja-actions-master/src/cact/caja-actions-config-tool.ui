@@ -1560,7 +1560,7 @@ Defining several profiles lets you have several commands, each applying with a d
                                         <property name="can_focus">False</property>
                                         <property name="column_spacing">6</property>
                                         <child>
-                                          <object class="GtkRadioButton" id="ExecutionModeNormal">
+                                          <object class="GtkCheckButton" id="ExecutionModeNormal">
                                             <property name="label" translatable="yes">_Normal</property>
                                             <property name="visible">True</property>
                                             <property name="can_focus">True</property>
@@ -1577,7 +1577,7 @@ Defining several profiles lets you have several commands, each applying with a d
                                           </packing>
                                         </child>
                                         <child>
-                                          <object class="GtkRadioButton" id="ExecutionModeTerminal">
+                                          <object class="GtkCheckButton" id="ExecutionModeTerminal">
                                             <property name="label" translatable="yes">In a _terminal</property>
                                             <property name="visible">True</property>
                                             <property name="can_focus">True</property>
@@ -1594,7 +1594,7 @@ Defining several profiles lets you have several commands, each applying with a d
                                           </packing>
                                         </child>
                                         <child>
-                                          <object class="GtkRadioButton" id="ExecutionModeEmbedded">
+                                          <object class="GtkCheckButton" id="ExecutionModeEmbedded">
                                             <property name="label" translatable="yes">_Embedded</property>
                                             <property name="visible">True</property>
                                             <property name="can_focus">True</property>
@@ -1612,7 +1612,7 @@ An acceptable fallback is running in the standard terminal.</property>
                                           </packing>
                                         </child>
                                         <child>
-                                          <object class="GtkRadioButton" id="ExecutionModeDisplayOutput">
+                                          <object class="GtkCheckButton" id="ExecutionModeDisplayOutput">
                                             <property name="label" translatable="yes">_Display output</property>
                                             <property name="visible">True</property>
                                             <property name="can_focus">True</property>
@@ -2955,7 +2955,7 @@ First choose on the left if the item depends of a particular desktop environment
                                                 <property name="can_focus">False</property>
                                                 <property name="orientation">vertical</property>
                                                 <child>
-                                                  <object class="GtkRadioButton" id="ShowAlwaysButton">
+                                                  <object class="GtkCheckButton" id="ShowAlwaysButton">
                                                     <property name="label" translatable="yes">_Always appears</property>
                                                     <property name="visible">True</property>
                                                     <property name="can_focus">True</property>
@@ -2972,7 +2972,7 @@ First choose on the left if the item depends of a particular desktop environment
                                                   </packing>
                                                 </child>
                                                 <child>
-                                                  <object class="GtkRadioButton" id="OnlyShowButton">
+                                                  <object class="GtkCheckButton" id="OnlyShowButton">
                                                     <property name="label" translatable="yes">_Only appears in selected environments</property>
                                                     <property name="visible">True</property>
                                                     <property name="can_focus">True</property>
@@ -2989,7 +2989,7 @@ First choose on the left if the item depends of a particular desktop environment
                                                   </packing>
                                                 </child>
                                                 <child>
-                                                  <object class="GtkRadioButton" id="DoNotShowButton">
+                                                  <object class="GtkCheckButton" id="DoNotShowButton">
                                                     <property name="label" translatable="yes">_Never appears in selected environments</property>
                                                     <property name="visible">True</property>
                                                     <property name="can_focus">True</property>

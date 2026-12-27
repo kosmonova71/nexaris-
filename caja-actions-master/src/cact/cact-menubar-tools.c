@@ -53,26 +53,28 @@ cact_menubar_tools_on_update_sensitivities( const CactMenubar *bar )
 
 /**
  * cact_menubar_tools_on_import:
- * @action: the #GtkAction of the item.
- * @window: the #BaseWindow main application window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main application window.
  *
  * Triggers the "Tools/Import assitant" item.
  */
 void
-cact_menubar_tools_on_import( GtkAction *action, BaseWindow *window )
+cact_menubar_tools_on_import( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	cact_assistant_import_run( BASE_WINDOW( window ));
 }
 
 /**
  * cact_menubar_tools_on_export:
- * @action: the #GtkAction of the item.
- * @window: the #BaseWindow main application window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main application window.
  *
  * Triggers the "Tools/Export assistant" item.
  */
 void
-cact_menubar_tools_on_export( GtkAction *action, BaseWindow *window )
+cact_menubar_tools_on_export( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	cact_assistant_export_run( BASE_WINDOW( window ));
 }

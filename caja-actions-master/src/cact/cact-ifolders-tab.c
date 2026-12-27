@@ -251,72 +251,48 @@ on_main_selection_changed( CactIFoldersTab *instance, GList *selected_items, gpo
 }
 
 static void
-on_browse_folder_clicked( GtkButton *button, BaseWindow *window )
+on_folder_selected( GObject *source, GAsyncResult *result, gpointer user_data )
 {
-#if 0
-	/* this is the code I sent to gtk-app-devel list
-	 * to know why one is not able to just enter '/' in the location entry
-	 */
-	GtkWidget *dialog;
+	BaseWindow *window = user_data;
+	GtkFileDialog *dialog = GTK_FILE_DIALOG( source );
+	GError *error = NULL;
+	GFile *file;
 	gchar *path;
-
-	dialog = gtk_file_chooser_dialog_new( _( "Select a folder" ),
-			NULL,
-			GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER,
-			GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-			GTK_STOCK_OPEN, GTK_RESPONSE_ACCEPT,
-			NULL );
-
-	gtk_file_chooser_set_filename( GTK_FILE_CHOOSER( dialog ), "/" );
-
-	if( gtk_dialog_run( GTK_DIALOG( dialog )) == GTK_RESPONSE_ACCEPT ){
-		path = gtk_file_chooser_get_filename( GTK_FILE_CHOOSER( dialog ));
-		g_debug( "cact_ifolders_tab_on_add_folder_clicked: path=%s", path );
-		g_free( path );
-	}
-
-	gtk_widget_destroy( dialog );
-#endif
-
 	gchar *uri;
-	GtkWindow *toplevel;
-	GtkWidget *dialog;
 
-	uri = NULL;
-	toplevel = base_window_get_gtk_toplevel( window );
-
-	/* Translators: title of the FileChoose dialog when selecting an URI which
-	 * will be compare to Caja 'current_folder'
-	 */
-	dialog = base_gtk_utils_file_chooser_dialog_new( _( "Select a folder" ),
-			toplevel,
-			GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER,
-			"process-stop", GTK_RESPONSE_CANCEL,
-			"document-open", GTK_RESPONSE_ACCEPT,
-			NULL );
-
-	base_gtk_utils_restore_window_position( window, NA_IPREFS_FOLDER_CHOOSER_WSP );
-
-	uri = na_settings_get_string( NA_IPREFS_FOLDER_CHOOSER_URI, NULL, NULL );
-	if( uri && g_utf8_strlen( uri, -1 )){
-		gtk_file_chooser_set_current_folder_uri( GTK_FILE_CHOOSER( dialog ), uri );
+	file = gtk_file_dialog_select_folder_finish( dialog, result, &error );
+	if( !file ){
+		if( error ){
+			g_warning( "%s", error->message );
+			g_error_free( error );
+		}
+		return;
 	}
-	g_free( uri );
 
-	if( gtk_dialog_run( GTK_DIALOG( dialog )) == GTK_RESPONSE_ACCEPT ){
-		uri = gtk_file_chooser_get_current_folder_uri( GTK_FILE_CHOOSER( dialog ));
+	path = g_file_get_path( file );
+	if( path ){
+		uri = g_filename_to_uri( path, NULL, NULL );
 		na_settings_set_string( NA_IPREFS_FOLDER_CHOOSER_URI, uri );
-
-		path = g_filename_from_uri( uri, NULL, NULL );
+		g_free( uri );
 		cact_match_list_insert_row( window, ITAB_NAME, path, FALSE, FALSE );
 		g_free( path );
-
-		g_free( uri );
 	}
+	g_object_unref( file );
+}
 
+static void
+on_browse_folder_clicked( GtkButton *button, BaseWindow *window )
+{
+	GtkWindow *toplevel = base_window_get_gtk_toplevel( window );
+	GtkFileDialog *dialog = gtk_file_dialog_new();
+
+	gtk_file_dialog_set_title( dialog, _( "Select a folder" ) );
+	gtk_file_dialog_set_modal( dialog, TRUE );
+	gtk_file_dialog_set_accept_label( dialog, _( "Select" ) );
+	gtk_file_dialog_select_folder( dialog, toplevel, NULL, on_folder_selected, window );
+
+	base_gtk_utils_restore_window_position( window, NA_IPREFS_FOLDER_CHOOSER_WSP );
 	base_gtk_utils_save_window_position( window, NA_IPREFS_FOLDER_CHOOSER_WSP );
-
-	gtk_widget_destroy( dialog );
 }
 
 static GSList *

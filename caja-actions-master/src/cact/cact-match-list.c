@@ -98,7 +98,7 @@ static void         on_main_selection_changed( BaseWindow *window, GList *select
 static void         on_add_filter_clicked( GtkButton *button, MatchListData *data );
 static void         on_filter_clicked( GtkTreeViewColumn *treeviewcolumn, MatchListData *data );
 static void         on_filter_edited( GtkCellRendererText *renderer, const gchar *path, const gchar *text, MatchListData *data );
-static gboolean     on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, MatchListData *data );
+static gboolean     on_key_pressed_event( GtkWidget *widget, GdkEvent *event, MatchListData *data );
 static void         on_must_match_clicked( GtkTreeViewColumn *treeviewcolumn, MatchListData *data );
 static void         on_must_match_toggled( GtkCellRendererToggle *cell_renderer, gchar *path, MatchListData *data );
 static void         on_must_not_match_clicked( GtkTreeViewColumn *treeviewcolumn, MatchListData *data );
@@ -586,27 +586,31 @@ on_filter_edited( GtkCellRendererText *renderer, const gchar *path_str, const gc
 }
 
 static gboolean
-on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, MatchListData *data )
+on_key_pressed_event( GtkWidget *widget, GdkEvent *event, MatchListData *data )
 {
 	gboolean stop;
 
 	stop = FALSE;
 
-	if( event->keyval == CACT_KEY_F2 ){
+	if( gdk_event_get_event_type( event ) != GDK_KEY_PRESS ){
+		return( FALSE );
+	}
+
+	if( gdk_key_event_get_keyval( event ) == CACT_KEY_F2 ){
 		if( data->editable_filter ){
 			edit_inline( data );
 			stop = TRUE;
 		}
 	}
 
-	if( event->keyval == CACT_KEY_Insert || event->keyval == CACT_KEY_KP_Insert ){
+	if( gdk_key_event_get_keyval( event ) == CACT_KEY_Insert || gdk_key_event_get_keyval( event ) == CACT_KEY_KP_Insert ){
 		if( data->editable_item ){
 			insert_new_row( data );
 			stop = TRUE;
 		}
 	}
 
-	if( event->keyval == CACT_KEY_Delete || event->keyval == CACT_KEY_KP_Delete ){
+	if( gdk_key_event_get_keyval( event ) == CACT_KEY_Delete || gdk_key_event_get_keyval( event ) == CACT_KEY_KP_Delete ){
 		if( data->editable_item ){
 			delete_current_row( data );
 			stop = TRUE;

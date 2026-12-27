@@ -126,10 +126,10 @@ static void       instance_finalize( GObject *application );
 static void       initialize_gtk( CactTreeView *view );
 static void       on_base_initialize_view( BaseWindow *window, gpointer user_data );
 static void       on_base_all_widgets_showed( BaseWindow *window, gpointer user_data );
-static gboolean   on_button_press_event( GtkWidget *widget, GdkEventButton *event, BaseWindow *window );
-static gboolean   on_focus_in( GtkWidget *widget, GdkEventFocus *event, BaseWindow *window );
-static gboolean   on_focus_out( GtkWidget *widget, GdkEventFocus *event, BaseWindow *window );
-static gboolean   on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, BaseWindow *window );
+static gboolean   on_button_press_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window );
+static gboolean   on_focus_in( GtkWidget *widget, GdkEvent *event, BaseWindow *window );
+static gboolean   on_focus_out( GtkWidget *widget, GdkEvent *event, BaseWindow *window );
+static gboolean   on_key_pressed_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window );
 static gboolean   on_popup_menu( GtkWidget *widget, BaseWindow *window );
 static void       on_selection_changed( GtkTreeSelection *selection, BaseWindow *window );
 static void       on_tree_view_realized( GtkWidget *treeview, BaseWindow *window );
@@ -141,7 +141,7 @@ static GtkWidget *get_tree_view( CactTreeView *items_view );
 static void       iter_on_selection( CactTreeView *view, FnIterOnSelection fn_iter, gpointer user_data );
 static void       navigate_to_child( CactTreeView *view );
 static void       navigate_to_parent( CactTreeView *view );
-static void       do_open_popup( BaseWindow *window, GdkEventButton *event );
+static void       do_open_popup( BaseWindow *window, GdkEvent *event );
 static void       select_row_at_path_by_string( CactTreeView *view, const gchar *path );
 static void       toggle_collapse( CactTreeView *view );
 static gboolean   toggle_collapse_iter( CactTreeView *view, GtkTreeModel *model, GtkTreeIter *iter, NAObject *object, gpointer user_data );
@@ -736,12 +736,12 @@ on_base_all_widgets_showed( BaseWindow *window, gpointer user_data )
 }
 
 static gboolean
-on_button_press_event( GtkWidget *widget, GdkEventButton *event, BaseWindow *window )
+on_button_press_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window )
 {
 	gboolean stop = FALSE;
 
 	/* single click on right button */
-	if( event->type == GDK_BUTTON_PRESS && event->button == 3 ){
+	if( gdk_event_get_event_type( event ) == GDK_BUTTON_PRESS && gdk_button_event_get_button( event ) == 3 ){
 		do_open_popup( window, event );
 		stop = TRUE;
 	}
@@ -756,7 +756,7 @@ on_button_press_event( GtkWidget *widget, GdkEventButton *event, BaseWindow *win
  * delete current row in the list!
  */
 static gboolean
-on_focus_in( GtkWidget *widget, GdkEventFocus *event, BaseWindow *window )
+on_focus_in( GtkWidget *widget, GdkEvent *event, BaseWindow *window )
 {
 	gboolean stop = FALSE;
 
@@ -766,7 +766,7 @@ on_focus_in( GtkWidget *widget, GdkEventFocus *event, BaseWindow *window )
 }
 
 static gboolean
-on_focus_out( GtkWidget *widget, GdkEventFocus *event, BaseWindow *window )
+on_focus_out( GtkWidget *widget, GdkEvent *event, BaseWindow *window )
 {
 	gboolean stop = FALSE;
 
@@ -776,7 +776,7 @@ on_focus_out( GtkWidget *widget, GdkEventFocus *event, BaseWindow *window )
 }
 
 static gboolean
-on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, BaseWindow *window )
+on_key_pressed_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window )
 {
 	gboolean stop = FALSE;
 	CactTreeView *items_view;
@@ -785,15 +785,15 @@ on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, BaseWindow *window 
 
 	if( !items_view->private->dispose_has_run ){
 
-		if( event->keyval == CACT_KEY_Return || event->keyval == CACT_KEY_KP_Enter ){
+		if( gdk_key_event_get_keyval( event ) == CACT_KEY_Return || gdk_key_event_get_keyval( event ) == CACT_KEY_KP_Enter ){
 			toggle_collapse( items_view );
 			stop = TRUE;
 		}
-		if( event->keyval == CACT_KEY_Right ){
+		if( gdk_key_event_get_keyval( event ) == CACT_KEY_Right ){
 			navigate_to_child( items_view );
 			stop = TRUE;
 		}
-		if( event->keyval == CACT_KEY_Left ){
+		if( gdk_key_event_get_keyval( event ) == CACT_KEY_Left ){
 			navigate_to_parent( items_view );
 			stop = TRUE;
 		}
@@ -1366,7 +1366,7 @@ navigate_to_parent( CactTreeView *view )
 }
 
 static void
-do_open_popup( BaseWindow *window, GdkEventButton *event )
+do_open_popup( BaseWindow *window, GdkEvent *event )
 {
 	CactTreeView *items_view;
 	GtkTreePath *path;
@@ -1374,7 +1374,8 @@ do_open_popup( BaseWindow *window, GdkEventButton *event )
 	if( event ){
 		items_view = CACT_TREE_VIEW( g_object_get_data( G_OBJECT( window ), WINDOW_DATA_TREE_VIEW ));
 
-		if( gtk_tree_view_get_path_at_pos( items_view->private->tree_view, event->x, event->y, &path, NULL, NULL, NULL )){
+		double _x, _y; gdk_event_get_position( event, &_x, &_y );
+		if( gtk_tree_view_get_path_at_pos( items_view->private->tree_view, (gint)_x, (gint)_y, &path, NULL, NULL, NULL )){
 			cact_tree_view_select_row_at_path( items_view, path );
 			gtk_tree_path_free( path );
 		}

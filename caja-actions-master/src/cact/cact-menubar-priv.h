@@ -44,6 +44,8 @@
 #include "cact-menubar.h"
 #include "cact-sort-buttons.h"
 
+#include <gio/gio.h>
+
 G_BEGIN_DECLS
 
 struct _CactMenubarPrivate {
@@ -59,9 +61,7 @@ struct _CactMenubarPrivate {
 	 */
 	NAUpdater       *updater;
 	CactSortButtons *sort_buttons;
-	GtkUIManager    *ui_manager;
-	GtkActionGroup  *action_group;
-	GtkActionGroup  *notebook_group;
+	GActionGroup    *action_group;
 	gboolean         is_level_zero_writable;
 	gboolean         has_writable_providers;
 
@@ -86,7 +86,8 @@ struct _CactMenubarPrivate {
 
 	/* opening a contextual popup menu
 	 */
-	gulong           popup_handler;
+	gboolean         context_menu_open;
+	gulong           context_menu_visible_handler_id;
 
 	/* set when total count of items changes
 	 */
@@ -94,6 +95,11 @@ struct _CactMenubarPrivate {
 	gint             count_actions;
 	gint             count_profiles;
 	gboolean         have_exportables;
+
+	/* notebook tabs position radio actions
+	 */
+	GSimpleAction   *tabs_actions[ 4 ];
+	guint            tabs_positions[ 4 ];
 
 	/* *** */
 	gint            selected_menus;
@@ -103,6 +109,12 @@ struct _CactMenubarPrivate {
 	gint            clipboard_actions;
 	gint            clipboard_profiles;
 	/* *** */
+
+	/* GMenu models (main menubar and context popup) built by the menubar
+	 */
+	GMenuModel *menu_model;
+	GMenuModel *context_menu_model;
+	GtkPopover *context_popover;
 };
 
 /* Signal emitted by the CactMenubar object on itself
@@ -129,54 +141,54 @@ void cact_menubar_enable_item                        ( const CactMenubar *bar, c
 
 void cact_menubar_edit_on_update_sensitivities       ( const CactMenubar *bar );
 
-void cact_menubar_edit_on_cut                        ( GtkAction *action, BaseWindow *window );
-void cact_menubar_edit_on_copy                       ( GtkAction *action, BaseWindow *window );
-void cact_menubar_edit_on_paste                      ( GtkAction *action, BaseWindow *window );
-void cact_menubar_edit_on_paste_into                 ( GtkAction *action, BaseWindow *window );
-void cact_menubar_edit_on_duplicate                  ( GtkAction *action, BaseWindow *window );
-void cact_menubar_edit_on_delete                     ( GtkAction *action, BaseWindow *window );
-void cact_menubar_edit_on_reload                     ( GtkAction *action, BaseWindow *window );
-void cact_menubar_edit_on_prefererences              ( GtkAction *action, BaseWindow *window );
+void cact_menubar_edit_on_cut                        ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_edit_on_copy                       ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_edit_on_paste                      ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_edit_on_paste_into                 ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_edit_on_duplicate                  ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_edit_on_delete                     ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_edit_on_reload                     ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_edit_on_prefererences              ( GAction *action, GVariant *parameter, gpointer user_data );
 
 void cact_menubar_file_initialize                    (       CactMenubar *bar );
 void cact_menubar_file_on_update_sensitivities       ( const CactMenubar *bar );
 
-void cact_menubar_file_on_new_menu                   ( GtkAction *action, BaseWindow *window );
-void cact_menubar_file_on_new_action                 ( GtkAction *action, BaseWindow *window );
-void cact_menubar_file_on_new_profile                ( GtkAction *action, BaseWindow *window );
-void cact_menubar_file_on_save                       ( GtkAction *action, BaseWindow *window );
-void cact_menubar_file_on_quit                       ( GtkAction *action, BaseWindow *window );
+void cact_menubar_file_on_new_menu                   ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_file_on_new_action                 ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_file_on_new_profile                ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_file_on_save                       ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_file_on_quit                       ( GAction *action, GVariant *parameter, gpointer user_data );
 
 void cact_menubar_file_save_items                    ( BaseWindow *window );
 
 void cact_menubar_help_on_update_sensitivities       ( const CactMenubar *bar );
 
-void cact_menubar_help_on_help                       ( GtkAction *action, BaseWindow *window );
-void cact_menubar_help_on_about                      ( GtkAction *action, BaseWindow *window );
+void cact_menubar_help_on_help                       ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_help_on_about                      ( GAction *action, GVariant *parameter, gpointer user_data );
 
 void cact_menubar_maintainer_on_update_sensitivities ( const CactMenubar *bar );
 
-void cact_menubar_maintainer_on_dump_selection       ( GtkAction *action, BaseWindow *window );
-void cact_menubar_maintainer_on_brief_tree_store_dump( GtkAction *action, BaseWindow *window );
-void cact_menubar_maintainer_on_list_modified_items  ( GtkAction *action, BaseWindow *window );
-void cact_menubar_maintainer_on_dump_clipboard       ( GtkAction *action, BaseWindow *window );
-void cact_menubar_maintainer_on_test_function        ( GtkAction *action, BaseWindow *window );
+void cact_menubar_maintainer_on_dump_selection       ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_maintainer_on_brief_tree_store_dump( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_maintainer_on_list_modified_items  ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_maintainer_on_dump_clipboard       ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_maintainer_on_test_function        ( GAction *action, GVariant *parameter, gpointer user_data );
 
 void cact_menubar_tools_on_update_sensitivities      ( const CactMenubar *bar );
 
-void cact_menubar_tools_on_import                    ( GtkAction *action, BaseWindow *window );
-void cact_menubar_tools_on_export                    ( GtkAction *action, BaseWindow *window );
+void cact_menubar_tools_on_import                    ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_tools_on_export                    ( GAction *action, GVariant *parameter, gpointer user_data );
 
 void cact_menubar_view_on_update_sensitivities       ( const CactMenubar *bar );
 
-void cact_menubar_view_on_expand_all                 ( GtkAction *action, BaseWindow *window );
-void cact_menubar_view_on_collapse_all               ( GtkAction *action, BaseWindow *window );
-void cact_menubar_view_on_toolbar_file               ( GtkToggleAction *action, BaseWindow *window );
-void cact_menubar_view_on_toolbar_edit               ( GtkToggleAction *action, BaseWindow *window );
-void cact_menubar_view_on_toolbar_tools              ( GtkToggleAction *action, BaseWindow *window );
-void cact_menubar_view_on_toolbar_help               ( GtkToggleAction *action, BaseWindow *window );
+void cact_menubar_view_on_expand_all                 ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_view_on_collapse_all               ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_view_on_toolbar_file               ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_view_on_toolbar_edit               ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_view_on_toolbar_tools              ( GAction *action, GVariant *parameter, gpointer user_data );
+void cact_menubar_view_on_toolbar_help               ( GAction *action, GVariant *parameter, gpointer user_data );
 
-void cact_menubar_view_on_tabs_pos_changed           ( GtkRadioAction *action, GtkRadioAction *current, BaseWindow *window );
+void cact_menubar_view_on_tabs_pos_changed           ( GAction *action, GVariant *state, gpointer user_data );
 
 G_END_DECLS
 

@@ -31,7 +31,10 @@
 #include <config.h>
 #endif
 
+#include <string.h>
+
 #include <glib/gi18n.h>
+
 
 #include <core/na-io-provider.h>
 #include <core/na-iprefs.h>
@@ -44,6 +47,11 @@
 #include "cact-sort-buttons.h"
 #include "cact-tree-view.h"
 
+/* namespace of the menubar action group, as inserted into the toplevel window
+ * (kept in sync with cact-main-toolbar.c)
+ */
+#define MENUBAR_GROUP_PREFIX "win."
+
 /* private class data
  */
 struct _CactMenubarClassPrivate {
@@ -54,156 +62,66 @@ struct _CactMenubarClassPrivate {
  * in order to be avaible to all cact-menubar-derived files.
  */
 
-static const GtkActionEntry entries[] = {
+/* description of a regular (non stateful) menu action: its name in the
+ * action group and the callback handling its activation
+ */
+typedef struct {
+	const gchar *name;
+	GCallback    callback;
+}
+	MenuActionDef;
 
-		{ "FileMenu",          NULL, N_("_File"),          NULL, NULL, NULL },
-		{ "EditMenu",          NULL, N_("_Edit"),          NULL, NULL, NULL },
-		{ "ViewMenu",          NULL, N_("_View"),          NULL, NULL, NULL },
-		{ "ViewToolbarMenu",   NULL, N_("_Toolbars"),      NULL, NULL, NULL },
-		{ "ToolsMenu",         NULL, N_("_Tools"),         NULL, NULL, NULL },
-		{ "MaintainerMenu",    NULL, N_("_Maintainer"),    NULL, NULL, NULL },
-		{ "HelpMenu",          NULL, N_("_Help"),          NULL, NULL, NULL },
-		{ "NotebookLabelMenu", NULL, N_("Notebook _tabs"), NULL, NULL, NULL },
+/* regular actions, declared in cact-menubar-priv.h callbacks
+ * (the View toolbar toggles are created by cact-main-toolbar.c and the
+ * tabs positions are stateful actions created below)
+ */
+static const MenuActionDef menubar_actions[] = {
 
-		{ "NewMenuItem", NULL, N_( "New _menu" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the 'New menu' item */
-				N_( "Insert a new menu at the current position" ),
-				G_CALLBACK( cact_menubar_file_on_new_menu ) },
-		{ "NewActionItem", "document-new", N_( "_New action" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the 'New action' item */
-				N_( "Define a new action" ),
-				G_CALLBACK( cact_menubar_file_on_new_action ) },
-		{ "NewProfileItem", NULL, N_( "New _profile" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the 'New profile' item */
-				N_( "Define a new profile attached to the current action" ),
-				G_CALLBACK( cact_menubar_file_on_new_profile ) },
-		{ "SaveItem", "document-save", N_( "_Save" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting 'Save' item */
-				N_( "Record all the modified actions. Invalid actions will be silently ignored" ),
-				G_CALLBACK( cact_menubar_file_on_save ) },
-		{ "QuitItem", "application-exit", N_( "_Quit" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting 'Quit' item */
-				N_( "Quit the application" ),
-				G_CALLBACK( cact_menubar_file_on_quit ) },
-		{ "CutItem" , "edit-cut", N_( "Cu_t" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the Cut item */
-				N_( "Cut the selected item(s) to the clipboard" ),
-				G_CALLBACK( cact_menubar_edit_on_cut ) },
-		{ "CopyItem" , "edit-copy", N_( "_Copy" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the Copy item */
-				N_( "Copy the selected item(s) to the clipboard" ),
-				G_CALLBACK( cact_menubar_edit_on_copy ) },
-		{ "PasteItem" , "edit-paste", N_( "_Paste" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the Paste item */
-				N_( "Insert the content of the clipboard just before the current position" ),
-				G_CALLBACK( cact_menubar_edit_on_paste ) },
-		{ "PasteIntoItem" , NULL, N_( "Paste _into" ), "<Shift><Ctrl>V",
-				/* Translators: tooltip displayed in the status bar when selecting the Paste Into item */
-				N_( "Insert the content of the clipboard as first child of the current item" ),
-				G_CALLBACK( cact_menubar_edit_on_paste_into ) },
-		{ "DuplicateItem" , NULL, N_( "D_uplicate" ), "",
-				/* Translators: tooltip displayed in the status bar when selecting the Duplicate item */
-				N_( "Duplicate the selected item(s)" ),
-				G_CALLBACK( cact_menubar_edit_on_duplicate ) },
-		{ "DeleteItem", "edit-delete", N_( "_Delete" ), "Delete",
-				/* Translators: tooltip displayed in the status bar when selecting the Delete item */
-				N_( "Delete the selected item(s)" ),
-				G_CALLBACK( cact_menubar_edit_on_delete ) },
-		{ "ReloadActionsItem", "view-refresh", N_( "_Reload the items" ), "F5",
-				/* Translators: tooltip displayed in the status bar when selecting the 'Reload' item */
-				N_( "Cancel your current modifications and reload the initial list of menus and actions" ),
-				G_CALLBACK( cact_menubar_edit_on_reload ) },
-		{ "PreferencesItem", "preferences-desktop", N_( "_Preferences" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the 'Preferences' item */
-				N_( "Edit your preferences" ),
-				G_CALLBACK( cact_menubar_edit_on_prefererences ) },
-		{ "ExpandAllItem" , NULL, N_( "_Expand all" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the Expand all item */
-				N_( "Entirely expand the items hierarchy" ),
-				G_CALLBACK( cact_menubar_view_on_expand_all ) },
-		{ "CollapseAllItem" , NULL, N_( "_Collapse all" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the Collapse all item */
-				N_( "Entirely collapse the items hierarchy" ),
-				G_CALLBACK( cact_menubar_view_on_collapse_all ) },
+	{ "NewMenuItem",              G_CALLBACK( cact_menubar_file_on_new_menu ) },
+	{ "NewActionItem",            G_CALLBACK( cact_menubar_file_on_new_action ) },
+	{ "NewProfileItem",           G_CALLBACK( cact_menubar_file_on_new_profile ) },
+	{ "SaveItem",                 G_CALLBACK( cact_menubar_file_on_save ) },
+	{ "QuitItem",                 G_CALLBACK( cact_menubar_file_on_quit ) },
 
-		{ "ImportItem" , "emblem-downloads", N_( "_Import assistant..." ), "",
-				/* Translators: tooltip displayed in the status bar when selecting the Import item */
-				N_( "Import one or more actions from external files into your configuration" ),
-				G_CALLBACK( cact_menubar_tools_on_import ) },
-		{ "ExportItem", NULL, N_( "E_xport assistant..." ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the Export item */
-				N_( "Export one or more actions from your configuration to external files" ),
-				G_CALLBACK( cact_menubar_tools_on_export ) },
+	{ "CutItem",                  G_CALLBACK( cact_menubar_edit_on_cut ) },
+	{ "CopyItem",                 G_CALLBACK( cact_menubar_edit_on_copy ) },
+	{ "PasteItem",                G_CALLBACK( cact_menubar_edit_on_paste ) },
+	{ "PasteIntoItem",            G_CALLBACK( cact_menubar_edit_on_paste_into ) },
+	{ "DuplicateItem",            G_CALLBACK( cact_menubar_edit_on_duplicate ) },
+	{ "DeleteItem",               G_CALLBACK( cact_menubar_edit_on_delete ) },
+	{ "ReloadActionsItem",        G_CALLBACK( cact_menubar_edit_on_reload ) },
+	{ "PreferencesItem",          G_CALLBACK( cact_menubar_edit_on_prefererences ) },
 
-		{ "DumpSelectionItem", NULL, N_( "_Dump the selection" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the Dump selection item */
-				N_( "Recursively dump selected items" ),
-				G_CALLBACK( cact_menubar_maintainer_on_dump_selection ) },
-		{ "BriefTreeStoreDumpItem", NULL, N_( "_Brief tree store dump" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the BriefTreeStoreDump item */
-				N_( "Briefly dump the tree store" ),
-				G_CALLBACK( cact_menubar_maintainer_on_brief_tree_store_dump ) },
-		{ "ListModifiedItems", NULL, N_( "_List modified items" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the ListModifiedItems item */
-				N_( "List the modified items" ),
-				G_CALLBACK( cact_menubar_maintainer_on_list_modified_items ) },
-		{ "DumpClipboard", NULL, N_( "_Dump the clipboard" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the DumpClipboard item */
-				N_( "Dump the content of the clipboard object" ),
-				G_CALLBACK( cact_menubar_maintainer_on_dump_clipboard ) },
-		{ "FunctionTest", NULL, "_Test a function", NULL,
-				"Test a function (see cact-menubar-maintainer.c",
-				G_CALLBACK( cact_menubar_maintainer_on_test_function ) },
+	{ "ExpandAllItem",            G_CALLBACK( cact_menubar_view_on_expand_all ) },
+	{ "CollapseAllItem",          G_CALLBACK( cact_menubar_view_on_collapse_all ) },
 
-		{ "HelpItem" , "help-browser", N_( "Contents" ), "F1",
-				/* Translators: tooltip displayed in the status bar when selecting the Help item */
-				N_( "Display help about this program" ),
-				G_CALLBACK( cact_menubar_help_on_help ) },
-		{ "AboutItem", "help-about", N_( "_About" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the About item */
-				N_( "Display information about this program" ),
-				G_CALLBACK( cact_menubar_help_on_about ) },
+	{ "ImportItem",               G_CALLBACK( cact_menubar_tools_on_import ) },
+	{ "ExportItem",               G_CALLBACK( cact_menubar_tools_on_export ) },
+
+	{ "DumpSelectionItem",        G_CALLBACK( cact_menubar_maintainer_on_dump_selection ) },
+	{ "BriefTreeStoreDumpItem",   G_CALLBACK( cact_menubar_maintainer_on_brief_tree_store_dump ) },
+	{ "ListModifiedItems",        G_CALLBACK( cact_menubar_maintainer_on_list_modified_items ) },
+	{ "DumpClipboard",            G_CALLBACK( cact_menubar_maintainer_on_dump_clipboard ) },
+	{ "FunctionTest",             G_CALLBACK( cact_menubar_maintainer_on_test_function ) },
+
+	{ "HelpItem",                 G_CALLBACK( cact_menubar_help_on_help ) },
+	{ "AboutItem",                G_CALLBACK( cact_menubar_help_on_about ) },
 };
 
-static const GtkToggleActionEntry toolbar_entries[] = {
-
-		{ "ViewFileToolbarItem", NULL, N_( "_File" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the 'View File toolbar' item */
-				N_( "Display the File toolbar" ),
-				G_CALLBACK( cact_menubar_view_on_toolbar_file ), FALSE },
-		{ "ViewEditToolbarItem", NULL, N_( "_Edit" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the 'View Edit toolbar' item */
-				N_( "Display the Edit toolbar" ),
-				G_CALLBACK( cact_menubar_view_on_toolbar_edit ), FALSE },
-		{ "ViewToolsToolbarItem", NULL, N_( "_Tools" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting 'View Tools toolbar' item */
-				N_( "Display the Tools toolbar" ),
-				G_CALLBACK( cact_menubar_view_on_toolbar_tools ), FALSE },
-		{ "ViewHelpToolbarItem", NULL, N_( "_Help" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting 'View Help toolbar' item */
-				N_( "Display the Help toolbar" ),
-				G_CALLBACK( cact_menubar_view_on_toolbar_help ), FALSE },
-};
-
-static const GtkRadioActionEntry tabs_pos_entries[] = {
-
-		{ "TabsPosLeftItem", NULL, N_( "On the _left" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the 'Set tabs position on the left' item */
-				N_( "Display the notebook tabs on the left side" ),
-				GTK_POS_LEFT },
-		{ "TabsPosRightItem", NULL, N_( "On the _right" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting the 'Set tabs position on the right' item */
-				N_( "Display the notebook tabs on the right side" ),
-				GTK_POS_RIGHT },
-		{ "TabsPosTopItem", NULL, N_( "On the _top" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting 'Set tabs position on the top' item */
-				N_( "Display the notebook tabs on the top side" ),
-				GTK_POS_TOP },
-		{ "TabsPosBottomItem", NULL, N_( "On the _bottom" ), NULL,
-				/* Translators: tooltip displayed in the status bar when selecting 'Set tabs position on the bottom' item */
-				N_( "Display the notebook tabs on the bottom side" ),
-				GTK_POS_BOTTOM },
-};
+/* tabs position actions, with the matching #GtkNotebookTabPos
+ * (kept in sync with the GMenu built in build_main_menu)
+ */
+static const struct {
+	const gchar *name;
+	gboolean     default_state;
+	GtkPositionType pos;
+}
+	tabs_actions[] = {
+		{ "TabsPosLeftItem",   FALSE, GTK_POS_LEFT },
+		{ "TabsPosRightItem",  FALSE, GTK_POS_RIGHT },
+		{ "TabsPosTopItem",    FALSE, GTK_POS_TOP },
+		{ "TabsPosBottomItem", FALSE, GTK_POS_BOTTOM },
+	};
 
 #define MENUBAR_PROP_STATUS_CONTEXT			"menubar-status-context"
 #define MENUBAR_PROP_MAIN_STATUS_CONTEXT	"menubar-main-status-context"
@@ -215,9 +133,6 @@ enum {
 	LAST_SIGNAL
 };
 
-static const gchar  *st_ui_menubar_actions     = PKGUIDIR "/caja-actions-config-tool.actions";
-static const gchar  *st_ui_maintainer_actions  = PKGUIDIR "/caja-actions-maintainer.actions";
-
 static gint          st_signals[ LAST_SIGNAL ] = { 0 };
 static GObjectClass *st_parent_class           = NULL;
 
@@ -228,12 +143,8 @@ static void     instance_dispose( GObject *application );
 static void     instance_finalize( GObject *application );
 
 static void     on_base_initialize_window( BaseWindow *window, gpointer user_data );
-static void     on_ui_manager_proxy_connect( GtkUIManager *ui_manager, GtkAction *action, GtkWidget *proxy, BaseWindow *window );
-static void     on_menu_item_selected( GtkMenuItem *proxy, BaseWindow *window );
-static void     on_menu_item_deselected( GtkMenuItem *proxy, BaseWindow *window );
-
-static void     on_open_context_menu( BaseWindow *window, GdkEventButton *event, const gchar *popup, gpointer user_data );
-static void     on_popup_selection_done( GtkMenuShell *menushell, BaseWindow *window );
+static void     on_context_popover_visible( GObject *popover, GParamSpec *pspec, BaseWindow *window );
+static void     on_open_context_menu( BaseWindow *window, GdkEvent *event, const gchar *popup, gpointer user_data );
 static void     on_tree_view_count_changed( BaseWindow *window, gboolean reset, gint menus, gint actions, gint profiles );
 static void     on_tree_view_focus_in( BaseWindow *window, gpointer user_data );
 static void     on_tree_view_focus_out( BaseWindow *window, gpointer user_data );
@@ -241,6 +152,11 @@ static void     on_tree_view_modified_status_changed( BaseWindow *window, gboole
 static void     on_tree_view_selection_changed( BaseWindow *window, GList *selected, gpointer user_data );
 
 static void     on_update_sensitivities( CactMenubar *bar, BaseWindow *window );
+
+static void     add_regular_actions( GActionMap *group, BaseWindow *window );
+static void     add_tabs_actions( GActionGroup *group, BaseWindow *window );
+static GMenu  *build_main_menu( void );
+static GMenu  *build_context_menu( void );
 
 GType
 cact_menubar_get_type( void )
@@ -358,13 +274,22 @@ instance_dispose( GObject *object )
 				priv->window,
 				priv->update_sensitivities_handler_id );
 
-		g_object_unref( priv->action_group );
-		g_object_unref( priv->notebook_group );
-		g_object_unref( priv->ui_manager );
-		g_object_unref( priv->sort_buttons );
+		g_clear_object( &priv->action_group );
+		g_clear_object( &priv->sort_buttons );
+		g_clear_object( &priv->context_popover );
+
+		if( priv->menu_model ){
+			g_object_unref( priv->menu_model );
+			priv->menu_model = NULL;
+		}
+		if( priv->context_menu_model ){
+			g_object_unref( priv->context_menu_model );
+			priv->context_menu_model = NULL;
+		}
 
 		if( priv->selected_items ){
 			g_list_free( priv->selected_items );
+			priv->selected_items = NULL;
 		}
 
 		/* chain up to the parent class */
@@ -430,16 +355,187 @@ cact_menubar_new( BaseWindow *window )
 	return( bar );
 }
 
+/*
+ * Add all the regular (non stateful) actions to @group.
+ */
+static void
+add_regular_actions( GActionMap *group, BaseWindow *window )
+{
+	unsigned int i;
+
+	for( i = 0 ; i < G_N_ELEMENTS( menubar_actions ); ++i ){
+
+		GSimpleAction *action = g_simple_action_new( menubar_actions[i].name, NULL );
+		g_signal_connect( G_OBJECT( action ), "activate",
+				menubar_actions[i].callback, window );
+		g_action_map_add_action( G_ACTION_MAP( group ), G_ACTION( action ));
+		g_object_unref( action );
+	}
+}
+
+/*
+ * Add the stateful boolean actions selecting the notebook tabs position to
+ * @group. Each is connected to "change-state" so that a GMenu boolean item
+ * drives it; see cact_menubar_view_on_tabs_pos_changed().
+ */
+static void
+add_tabs_actions( GActionGroup *group, BaseWindow *window )
+{
+	unsigned int i;
+	CactMenubar *bar = CACT_MENUBAR( g_object_get_data( G_OBJECT( window ), WINDOW_DATA_MENUBAR ));
+
+	g_return_if_fail( CACT_IS_MENUBAR( bar ));
+
+	for( i = 0 ; i < G_N_ELEMENTS( tabs_actions ); ++i ){
+
+		GSimpleAction *action = g_simple_action_new_stateful( tabs_actions[i].name, G_VARIANT_TYPE_BOOLEAN,
+				g_variant_new_boolean( tabs_actions[i].default_state ));
+		g_signal_connect( G_OBJECT( action ), "change-state",
+				G_CALLBACK( cact_menubar_view_on_tabs_pos_changed ), window );
+		g_action_map_add_action( G_ACTION_MAP( group ), G_ACTION( action ));
+		g_object_set_data( G_OBJECT( action ), "tabs-pos", GINT_TO_POINTER( tabs_actions[i].pos ));
+		bar->private->tabs_actions[ i ] = action;
+		bar->private->tabs_positions[ i ] = tabs_actions[i].pos;
+		g_object_unref( action );
+	}
+}
+
+/*
+ * Build the main menubar #GMenu model. The action group must already contain
+ * all actions referenced here (regular actions plus the toolbar toggles added
+ * by cact_main_toolbar_init() and the tabs actions).
+ */
+static GMenu *
+build_main_menu( void )
+{
+	GMenu *main, *file, *edit, *view, *toolbars, *notebook, *tools, *maintainer, *help;
+	GMenuItem *item;
+
+	main = g_menu_new();
+
+	/* File */
+	file = g_menu_new();
+	g_menu_append( file, N_( "_New menu" ), MENUBAR_GROUP_PREFIX "NewMenuItem" );
+	g_menu_append( file, N_( "_New action" ), MENUBAR_GROUP_PREFIX "NewActionItem" );
+	g_menu_append( file, N_( "New _profile" ), MENUBAR_GROUP_PREFIX "NewProfileItem" );
+	g_menu_append( file, N_( "_Save" ), MENUBAR_GROUP_PREFIX "SaveItem" );
+	g_menu_append( file, NULL, NULL );							/* separator */
+	g_menu_append( file, N_( "_Quit" ), MENUBAR_GROUP_PREFIX "QuitItem" );
+	item = g_menu_item_new( N_( "_File" ), NULL );
+	g_menu_item_set_submenu( item, G_MENU_MODEL( file ));
+	g_menu_append_item( main, item );
+
+	/* Edit */
+	edit = g_menu_new();
+	g_menu_append( edit, N_( "Cu_t" ), MENUBAR_GROUP_PREFIX "CutItem" );
+	g_menu_append( edit, N_( "_Copy" ), MENUBAR_GROUP_PREFIX "CopyItem" );
+	g_menu_append( edit, N_( "_Paste" ), MENUBAR_GROUP_PREFIX "PasteItem" );
+	g_menu_append( edit, N_( "Paste _into" ), MENUBAR_GROUP_PREFIX "PasteIntoItem" );
+	g_menu_append( edit, N_( "D_uplicate" ), MENUBAR_GROUP_PREFIX "DuplicateItem" );
+	g_menu_append( edit, N_( "_Delete" ), MENUBAR_GROUP_PREFIX "DeleteItem" );
+	g_menu_append( edit, NULL, NULL );							/* separator */
+	g_menu_append( edit, N_( "_Reload the items" ), MENUBAR_GROUP_PREFIX "ReloadActionsItem" );
+	g_menu_append( edit, NULL, NULL );							/* separator */
+	g_menu_append( edit, N_( "_Preferences" ), MENUBAR_GROUP_PREFIX "PreferencesItem" );
+	item = g_menu_item_new( N_( "_Edit" ), NULL );
+	g_menu_item_set_submenu( item, G_MENU_MODEL( edit ));
+	g_menu_append_item( main, item );
+
+	/* View (with Toolbars and Notebook tabs submenus) */
+	view = g_menu_new();
+	g_menu_append( view, N_( "_Expand all" ), MENUBAR_GROUP_PREFIX "ExpandAllItem" );
+	g_menu_append( view, N_( "_Collapse all" ), MENUBAR_GROUP_PREFIX "CollapseAllItem" );
+	g_menu_append( view, NULL, NULL );							/* separator */
+
+	toolbars = g_menu_new();
+	g_menu_append( toolbars, N_( "_File" ), MENUBAR_GROUP_PREFIX "ViewFileToolbarItem" );
+	g_menu_append( toolbars, N_( "_Edit" ), MENUBAR_GROUP_PREFIX "ViewEditToolbarItem" );
+	g_menu_append( toolbars, N_( "_Tools" ), MENUBAR_GROUP_PREFIX "ViewToolsToolbarItem" );
+	g_menu_append( toolbars, N_( "_Help" ), MENUBAR_GROUP_PREFIX "ViewHelpToolbarItem" );
+	item = g_menu_item_new( N_( "_Toolbars" ), NULL );
+	g_menu_item_set_submenu( item, G_MENU_MODEL( toolbars ));
+	g_menu_append_item( view, item );
+
+	notebook = g_menu_new();
+	g_menu_append( notebook, N_( "On the _left" ), MENUBAR_GROUP_PREFIX "TabsPosLeftItem" );
+	g_menu_append( notebook, N_( "On the _right" ), MENUBAR_GROUP_PREFIX "TabsPosRightItem" );
+	g_menu_append( notebook, N_( "On the _top" ), MENUBAR_GROUP_PREFIX "TabsPosTopItem" );
+	g_menu_append( notebook, N_( "On the _bottom" ), MENUBAR_GROUP_PREFIX "TabsPosBottomItem" );
+	item = g_menu_item_new( N_( "Notebook _tabs" ), NULL );
+	g_menu_item_set_submenu( item, G_MENU_MODEL( notebook ));
+	g_menu_append_item( view, item );
+
+	item = g_menu_item_new( N_( "_View" ), NULL );
+	g_menu_item_set_submenu( item, G_MENU_MODEL( view ));
+	g_menu_append_item( main, item );
+
+	/* Tools */
+	tools = g_menu_new();
+	g_menu_append( tools, N_( "_Import assistant..." ), MENUBAR_GROUP_PREFIX "ImportItem" );
+	g_menu_append( tools, N_( "E_xport assistant..." ), MENUBAR_GROUP_PREFIX "ExportItem" );
+	item = g_menu_item_new( N_( "_Tools" ), NULL );
+	g_menu_item_set_submenu( item, G_MENU_MODEL( tools ));
+	g_menu_append_item( main, item );
+
+#ifdef NA_MAINTAINER_MODE
+	/* Maintainer (only built in maintainer mode) */
+	maintainer = g_menu_new();
+	g_menu_append( maintainer, N_( "_Dump the selection" ), MENUBAR_GROUP_PREFIX "DumpSelectionItem" );
+	g_menu_append( maintainer, N_( "_Brief tree store dump" ), MENUBAR_GROUP_PREFIX "BriefTreeStoreDumpItem" );
+	g_menu_append( maintainer, N_( "_List modified items" ), MENUBAR_GROUP_PREFIX "ListModifiedItems" );
+	g_menu_append( maintainer, N_( "_Dump the clipboard" ), MENUBAR_GROUP_PREFIX "DumpClipboard" );
+	g_menu_append( maintainer, N_( "_Test a function" ), MENUBAR_GROUP_PREFIX "FunctionTest" );
+	item = g_menu_item_new( N_( "_Maintainer" ), NULL );
+	g_menu_item_set_submenu( item, G_MENU_MODEL( maintainer ));
+	g_menu_append_item( main, item );
+#endif
+
+	/* Help */
+	help = g_menu_new();
+	g_menu_append( help, N_( "Contents" ), MENUBAR_GROUP_PREFIX "HelpItem" );
+	g_menu_append( help, NULL, NULL );							/* separator */
+	g_menu_append( help, N_( "_About" ), MENUBAR_GROUP_PREFIX "AboutItem" );
+	item = g_menu_item_new( N_( "_Help" ), NULL );
+	g_menu_item_set_submenu( item, G_MENU_MODEL( help ));
+	g_menu_append_item( main, item );
+
+	return main;
+}
+
+/*
+ * Build the TreeContext popup #GMenu model.
+ */
+static GMenu *
+build_context_menu( void )
+{
+	GMenu *menu;
+
+	menu = g_menu_new();
+	g_menu_append( menu, N_( "New _menu" ), MENUBAR_GROUP_PREFIX "NewMenuItem" );
+	g_menu_append( menu, N_( "_New action" ), MENUBAR_GROUP_PREFIX "NewActionItem" );
+	g_menu_append( menu, N_( "New _profile" ), MENUBAR_GROUP_PREFIX "NewProfileItem" );
+	g_menu_append( menu, NULL, NULL );							/* separator */
+	g_menu_append( menu, N_( "Cu_t" ), MENUBAR_GROUP_PREFIX "CutItem" );
+	g_menu_append( menu, N_( "_Copy" ), MENUBAR_GROUP_PREFIX "CopyItem" );
+	g_menu_append( menu, N_( "_Paste" ), MENUBAR_GROUP_PREFIX "PasteItem" );
+	g_menu_append( menu, N_( "Paste _into" ), MENUBAR_GROUP_PREFIX "PasteIntoItem" );
+	g_menu_append( menu, N_( "D_uplicate" ), MENUBAR_GROUP_PREFIX "DuplicateItem" );
+	g_menu_append( menu, N_( "_Delete" ), MENUBAR_GROUP_PREFIX "DeleteItem" );
+	g_menu_append( menu, NULL, NULL );							/* separator */
+	g_menu_append( menu, N_( "_Import assistant..." ), MENUBAR_GROUP_PREFIX "ImportItem" );
+	g_menu_append( menu, N_( "E_xport assistant..." ), MENUBAR_GROUP_PREFIX "ExportItem" );
+	g_menu_append( menu, NULL, NULL );							/* separator */
+	g_menu_append( menu, N_( "_Preferences" ), MENUBAR_GROUP_PREFIX "PreferencesItem" );
+	g_menu_append( menu, N_( "_About" ), MENUBAR_GROUP_PREFIX "AboutItem" );
+
+	return menu;
+}
+
 static void
 on_base_initialize_window( BaseWindow *window, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_menubar_on_base_initialize_window";
-	GError *error;
-	guint merge_id;
-	GtkAccelGroup *accel_group;
-	GtkWidget *menubar, *vbox;
-	GtkWindow *toplevel;
-	gboolean has_maintainer_menu;
+	GtkWidget *menubar, *vbox, *toplevel;
 	CactApplication *application;
 	guint tabs_pos;
 
@@ -452,71 +548,22 @@ on_base_initialize_window( BaseWindow *window, gpointer user_data )
 				( void * ) window, G_OBJECT_TYPE_NAME( window ),
 				( void * ) user_data );
 
-		/* create the menubar:
-		 * - create action group, and insert list of actions in it
-		 * - create the ui manager, and insert action group in it
-		 * - merge inserted actions group with ui xml definition
-		 * - install accelerators in the main window
-		 * - pack menu bar in the main window
-		 *
-		 * "disconnect-proxy" signal is never triggered.
+		/* create the action group, insert the regular actions, the tabs
+		 * actions and the toolbar toggles, build the menu models and
+		 * install everything on the toplevel window under the "win"
+		 * namespace.
 		 */
-		bar->private->ui_manager = gtk_ui_manager_new();
-		g_debug( "%s: ui_manager=%p", thisfn, ( void * ) bar->private->ui_manager );
-
-		base_window_signal_connect(
-				window,
-				G_OBJECT( bar->private->ui_manager ),
-				"connect-proxy",
-				G_CALLBACK( on_ui_manager_proxy_connect ));
-
-		tabs_pos = na_iprefs_get_tabs_pos( NULL );
-		bar->private->notebook_group = gtk_action_group_new( "NotebookActions" );
-		g_debug( "%s: notebook_group=%p", thisfn, ( void * ) bar->private->notebook_group );
-		gtk_action_group_set_translation_domain( bar->private-> notebook_group, GETTEXT_PACKAGE );
-		gtk_action_group_add_radio_actions( bar->private->notebook_group, tabs_pos_entries, G_N_ELEMENTS( tabs_pos_entries ), tabs_pos, G_CALLBACK( cact_menubar_view_on_tabs_pos_changed ), window );
-		gtk_ui_manager_insert_action_group( bar->private->ui_manager, bar->private->notebook_group, 0 );
-
-		bar->private->action_group = gtk_action_group_new( "MenubarActions" );
+		bar->private->action_group = G_ACTION_GROUP( g_simple_action_group_new() );
 		g_debug( "%s: action_group=%p", thisfn, ( void * ) bar->private->action_group );
-		gtk_action_group_set_translation_domain( bar->private->action_group, GETTEXT_PACKAGE );
-		gtk_action_group_add_actions( bar->private->action_group, entries, G_N_ELEMENTS( entries ), window );
-		gtk_action_group_add_toggle_actions( bar->private->action_group, toolbar_entries, G_N_ELEMENTS( toolbar_entries ), window );
-		gtk_ui_manager_insert_action_group( bar->private->ui_manager, bar->private->action_group, 0 );
 
-		error = NULL;
-		merge_id = gtk_ui_manager_add_ui_from_file( bar->private->ui_manager, st_ui_menubar_actions, &error );
-		if( merge_id == 0 || error ){
-			g_warning( "%s: error=%s", thisfn, error->message );
-			g_error_free( error );
-		}
+		add_regular_actions( G_ACTION_MAP( bar->private->action_group ), window );
+		add_tabs_actions( bar->private->action_group, window );
 
-		has_maintainer_menu = FALSE;
-#ifdef NA_MAINTAINER_MODE
-		has_maintainer_menu = TRUE;
-#endif
-		if( has_maintainer_menu ){
-			error = NULL;
-			merge_id = gtk_ui_manager_add_ui_from_file( bar->private->ui_manager, st_ui_maintainer_actions, &error );
-			if( merge_id == 0 || error ){
-				g_warning( "%s: error=%s", thisfn, error->message );
-				g_error_free( error );
-			}
-		}
-
-		toplevel = base_window_get_gtk_toplevel( window );
-		accel_group = gtk_ui_manager_get_accel_group( bar->private->ui_manager );
-		gtk_window_add_accel_group( toplevel, accel_group );
-
-		menubar = gtk_ui_manager_get_widget( bar->private->ui_manager, "/ui/MainMenubar" );
-		vbox = base_window_get_widget( window, "MenubarVBox" );
-		gtk_box_pack_start( GTK_BOX( vbox ), menubar, FALSE, FALSE, 0 );
-
-		/* this creates a submenu in the toolbar */
-		/*gtk_container_add( GTK_CONTAINER( vbox ), toolbar );*/
-
-		/* initialize the private data
+		/* create the toolbar toggles (View*ToolbarItem) before building the
+		 * main menu, which references them
 		 */
+		cact_main_toolbar_init( window, bar->private->action_group );
+
 		application = CACT_APPLICATION( base_window_get_application( bar->private->window ));
 		bar->private->updater = cact_application_get_updater( application );
 		bar->private->is_level_zero_writable = na_updater_is_level_zero_writable( bar->private->updater );
@@ -527,6 +574,28 @@ on_base_initialize_window( BaseWindow *window, gpointer user_data )
 				thisfn,
 				bar->private->is_level_zero_writable ? "True":"False",
 				bar->private->has_writable_providers ? "True":"False" );
+
+		/* build the menu models (the toolbar toggles must exist first,
+		 * hence cact_main_toolbar_init() before build_main_menu())
+		 */
+		bar->private->menu_model = G_MENU_MODEL( build_main_menu() );
+		bar->private->context_menu_model = G_MENU_MODEL( build_context_menu() );
+
+		/* install the action group into the toplevel as "win" and show the
+		 * main menubar (GtkPopoverMenuBar is the GTK4 replacement for
+		 * GtkMenuBar, packed where the old GtkMenuBar used to go)
+		 */
+		toplevel = GTK_WIDGET( base_window_get_gtk_toplevel( window ) );
+		gtk_widget_insert_action_group( GTK_WIDGET( toplevel ), "win", bar->private->action_group );
+
+		menubar = gtk_popover_menu_bar_new_from_model( bar->private->menu_model );
+		vbox = base_window_get_widget( window, "MenubarVBox" );
+		gtk_box_append( GTK_BOX( vbox ), menubar );
+
+		/* the context popup, shown on right click */
+		bar->private->context_popover = GTK_POPOVER( gtk_popover_menu_new_from_model( bar->private->context_menu_model ) );
+		g_signal_connect( G_OBJECT( bar->private->context_popover ), "notify::visible",
+				G_CALLBACK( on_context_popover_visible ), window );
 
 		/* connect to all signal which may have an influence on the menu
 		 * items sensitivity
@@ -575,114 +644,56 @@ on_base_initialize_window( BaseWindow *window, gpointer user_data )
 						G_CALLBACK( on_update_sensitivities ));
 
 		cact_menubar_file_initialize( bar );
-		cact_main_toolbar_init( window, bar->private->action_group );
-	}
-}
 
-/*
- * action: GtkAction, GtkToggleAction
- * proxy:  GtkImageMenuItem, GtkCheckMenuItem, GtkToolButton
- */
-static void
-on_ui_manager_proxy_connect( GtkUIManager *ui_manager, GtkAction *action, GtkWidget *proxy, BaseWindow *window )
-{
-	static const gchar *thisfn = "cact_menubar_on_ui_manager_proxy_connect";
-
-	g_debug( "%s: ui_manager=%p (%s), action=%p (%s), proxy=%p (%s), window=%p (%s)",
-			thisfn,
-			( void * ) ui_manager, G_OBJECT_TYPE_NAME( ui_manager ),
-			( void * ) action, G_OBJECT_TYPE_NAME( action ),
-			( void * ) proxy, G_OBJECT_TYPE_NAME( proxy ),
-			( void * ) window, G_OBJECT_TYPE_NAME( window ));
-
-	if( GTK_IS_MENU_ITEM( proxy )){
-
-		base_window_signal_connect(
-				window,
-				G_OBJECT( proxy ),
-				"select",
-				G_CALLBACK( on_menu_item_selected ));
-
-		base_window_signal_connect(
-				window,
-				G_OBJECT( proxy ),
-				"deselect",
-				G_CALLBACK( on_menu_item_deselected ));
-	}
-}
-
-/*
- * gtk_activatable_get_related_action() and gtk_action_get_tooltip()
- * are only available starting with Gtk 2.16
- */
-static void
-on_menu_item_selected( GtkMenuItem *proxy, BaseWindow *window )
-{
-	GtkAction *action;
-	const gchar *tooltip;
-
-	/*g_debug( "cact_menubar_on_menu_item_selected: proxy=%p (%s), window=%p (%s)",
-			( void * ) proxy, G_OBJECT_TYPE_NAME( proxy ),
-			( void * ) window, G_OBJECT_TYPE_NAME( window ));*/
-
-	tooltip = NULL;
-	action = gtk_activatable_get_related_action( GTK_ACTIVATABLE( proxy ));
-
-	if( action ){
-		tooltip = gtk_action_get_tooltip( action );
-
-		if( tooltip ){
-			cact_main_statusbar_display_status( CACT_MAIN_WINDOW( window ), MENUBAR_PROP_STATUS_CONTEXT, tooltip );
+		/* restore the notebook tabs position from preferences */
+		tabs_pos = na_iprefs_get_tabs_pos( NULL );
+		switch( tabs_pos ){
+			case GTK_POS_LEFT:   g_simple_action_set_state( G_SIMPLE_ACTION( bar->private->tabs_actions[ 0 ]), g_variant_new_boolean( TRUE )); break;
+			case GTK_POS_RIGHT:  g_simple_action_set_state( G_SIMPLE_ACTION( bar->private->tabs_actions[ 1 ]), g_variant_new_boolean( TRUE )); break;
+			case GTK_POS_TOP:    g_simple_action_set_state( G_SIMPLE_ACTION( bar->private->tabs_actions[ 2 ]), g_variant_new_boolean( TRUE )); break;
+			case GTK_POS_BOTTOM: g_simple_action_set_state( G_SIMPLE_ACTION( bar->private->tabs_actions[ 3 ]), g_variant_new_boolean( TRUE )); break;
 		}
 	}
 }
 
+/*
+ * Keep the "context menu open" flag in sync with the context popover, so
+ * that items like Copy are also available from the context menu.
+ */
 static void
-on_menu_item_deselected( GtkMenuItem *proxy, BaseWindow *window )
+on_context_popover_visible( GObject *popover, GParamSpec *pspec, BaseWindow *window )
 {
-	cact_main_statusbar_hide_status( CACT_MAIN_WINDOW( window ), MENUBAR_PROP_STATUS_CONTEXT );
+	static const gchar *thisfn = "cact_menubar_on_context_popover_visible";
+
+	BAR_WINDOW_VOID( window );
+
+	bar = CACT_MENUBAR( g_object_get_data( G_OBJECT( window ), WINDOW_DATA_MENUBAR ));
+
+	if( !bar->private->dispose_has_run ){
+		bar->private->context_menu_open = gtk_widget_get_visible( GTK_WIDGET( popover ));
+		g_signal_emit_by_name( bar, MENUBAR_SIGNAL_UPDATE_SENSITIVITIES );
+	}
 }
 
 /*
- * Opens a popup menu.
+ * Opens the TreeContext popup menu (the only context menu used by the
+ * application), anchored to the toplevel window.
  */
 static void
-on_open_context_menu( BaseWindow *window, GdkEventButton *event, const gchar *popup, gpointer user_data )
+on_open_context_menu( BaseWindow *window, GdkEvent *event, const gchar *popup, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_menubar_on_open_context_menu";
-	GtkWidget *menu;
+	GtkWindow *toplevel;
 
 	BAR_WINDOW_VOID( window );
 
-	menu = gtk_ui_manager_get_widget( bar->private->ui_manager, popup );
-	if( menu ){
-		bar->private->popup_handler =
-				g_signal_connect(
-						menu,
-						"selection-done",
-						G_CALLBACK( on_popup_selection_done ),
-						window );
-		if( event ){
-			gtk_menu_popup( GTK_MENU( menu ), NULL, NULL, NULL, NULL, event->button, event->time );
-		} else {
-			gtk_menu_popup( GTK_MENU( menu ), NULL, NULL, NULL, NULL, 0, gtk_get_current_event_time ());
-		}
-	} else {
-		g_warning( "%s: menu not found: %s", thisfn, popup );
+	g_debug( "%s: popup=%s", thisfn, popup ? popup : "(null)" );
+
+	if( bar->private->context_popover ){
+		toplevel = base_window_get_gtk_toplevel( window );
+		gtk_widget_set_parent( GTK_WIDGET( bar->private->context_popover ), GTK_WIDGET( toplevel ) );
+		gtk_popover_popup( bar->private->context_popover );
 	}
-}
-
-static void
-on_popup_selection_done(GtkMenuShell *menushell, BaseWindow *window )
-{
-	static const gchar *thisfn = "cact_menubar_on_popup_selection_done";
-
-	BAR_WINDOW_VOID( window );
-
-	g_debug( "%s", thisfn );
-
-	g_signal_handler_disconnect( menushell, bar->private->popup_handler );
-	bar->private->popup_handler = ( gulong ) 0;
 }
 
 /*
@@ -917,17 +928,20 @@ on_update_sensitivities( CactMenubar *bar, BaseWindow *window )
  * @name: the name of the item in a menu.
  * @enabled: whether this item should be enabled or not.
  *
- * Enable/disable an item in an menu.
+ * Enable/disable an item in an menu. The @name is the action name without
+ * the "win." namespace prefix, as used by the action group.
  */
 void
 cact_menubar_enable_item( const CactMenubar *bar, const gchar *name, gboolean enabled )
 {
-	GtkAction *action;
+	GAction *action;
 
 	if( !bar->private->dispose_has_run ){
 
-		action = gtk_action_group_get_action( bar->private->action_group, name );
-		gtk_action_set_sensitive( action, enabled );
+		action = g_action_map_lookup_action( G_ACTION_MAP( bar->private->action_group ), name );
+		if( action ){
+			g_simple_action_set_enabled( G_SIMPLE_ACTION( action ), enabled );
+		}
 	}
 }
 

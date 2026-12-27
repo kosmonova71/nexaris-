@@ -869,7 +869,7 @@ on_base_initialize_gtk( CactMainWindow *window, GtkWindow *toplevel, gpointer us
 		g_debug( "%s: tree_parent=%p (%s)", thisfn, ( void * ) tree_parent, G_OBJECT_TYPE_NAME( tree_parent ));
 		window->private->items_view = cact_tree_view_new(
 				BASE_WINDOW( window ),
-				GTK_CONTAINER( tree_parent ),
+				GTK_WIDGET( tree_parent ),
 				"ActionsList",
 				TREE_MODE_EDITION );
 

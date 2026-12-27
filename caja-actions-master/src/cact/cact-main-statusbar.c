@@ -66,7 +66,8 @@ cact_main_statusbar_initialize_gtk_toplevel( CactMainWindow *window )
 
 	g_debug( "%s: window=%p", thisfn, ( void * ) window );
 
-	gtk_icon_size_lookup( GTK_ICON_SIZE_MENU, &width, &height );
+	width = 16;
+	height = 16;
 
 	bar = get_statusbar( window );
 	frame = GTK_FRAME( base_window_get_widget( BASE_WINDOW( window ), "ActionLockedFrame" ));
@@ -75,7 +76,6 @@ cact_main_statusbar_initialize_gtk_toplevel( CactMainWindow *window )
 	gtk_widget_set_size_request( GTK_WIDGET( bar ), natural_size.width, height+8 );
 
 	gtk_widget_set_size_request( GTK_WIDGET( frame ), width+4, height+4 );
-	gtk_frame_set_shadow_type( frame, GTK_SHADOW_IN );
 }
 
 /**
@@ -210,7 +210,7 @@ cact_main_statusbar_set_locked( CactMainWindow *window, gboolean readonly, gint 
 	}
 
 	if( set_pixbuf ){
-		base_gtk_utils_render( NULL, image, GTK_ICON_SIZE_MENU );
+		base_gtk_utils_render( NULL, image, GTK_ICON_SIZE_NORMAL );
 	}
 }
 

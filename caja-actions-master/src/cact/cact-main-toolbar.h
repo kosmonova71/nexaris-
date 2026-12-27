@@ -47,8 +47,8 @@ enum {
 	MAIN_TOOLBAR_HELP_ID,
 };
 
-void cact_main_toolbar_init( BaseWindow *window, GtkActionGroup *group );
-void cact_main_toolbar_activate( CactMainWindow *window, int toolbar_id, GtkUIManager *manager, gboolean active );
+void cact_main_toolbar_init( BaseWindow *window, GActionGroup *group );
+void cact_main_toolbar_activate( CactMainWindow *window, int toolbar_id, gboolean active );
 
 G_END_DECLS
 

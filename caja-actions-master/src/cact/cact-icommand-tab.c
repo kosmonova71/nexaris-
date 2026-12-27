@@ -328,7 +328,7 @@ on_tree_view_content_changed( CactICommandTab *instance, NAObject *object, gpoin
 	if( NA_IS_OBJECT_PROFILE( object )){
 		label_widget = get_label_entry( instance );
 		label = na_object_get_label( object );
-		gtk_entry_set_text( GTK_ENTRY( label_widget ), label );
+		gtk_editable_set_text( GTK_EDITABLE( label_widget ), label );
 		g_free( label );
 	}
 }
@@ -368,7 +368,7 @@ on_main_selection_changed( CactICommandTab *instance, GList *selected_items, gpo
 	label_entry = get_label_entry( instance );
 	label = profile ? na_object_get_label( profile ) : g_strdup( "" );
 	label = label ? label : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( label_entry ), label );
+	gtk_editable_set_text( GTK_EDITABLE( label_entry ), label );
 	g_free( label );
 	gtk_widget_set_sensitive( label_entry, profile != NULL );
 	base_gtk_utils_set_editable( G_OBJECT( label_entry ), editable );
@@ -376,7 +376,7 @@ on_main_selection_changed( CactICommandTab *instance, GList *selected_items, gpo
 	path_entry = get_path_entry( instance );
 	path = profile ? na_object_get_path( profile ) : g_strdup( "" );
 	path = path ? path : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( path_entry ), path );
+	gtk_editable_set_text( GTK_EDITABLE( path_entry ), path );
 	g_free( path );
 	gtk_widget_set_sensitive( path_entry, profile != NULL );
 	base_gtk_utils_set_editable( G_OBJECT( path_entry ), editable );
@@ -388,7 +388,7 @@ on_main_selection_changed( CactICommandTab *instance, GList *selected_items, gpo
 	parameters_entry = get_parameters_entry( instance );
 	parameters = profile ? na_object_get_parameters( profile ) : g_strdup( "" );
 	parameters = parameters ? parameters : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( parameters_entry ), parameters );
+	gtk_editable_set_text( GTK_EDITABLE( parameters_entry ), parameters );
 	g_free( parameters );
 	gtk_widget_set_sensitive( parameters_entry, profile != NULL );
 	base_gtk_utils_set_editable( G_OBJECT( parameters_entry ), editable );
@@ -401,7 +401,7 @@ on_main_selection_changed( CactICommandTab *instance, GList *selected_items, gpo
 	wdir_entry = base_window_get_widget( BASE_WINDOW( instance ), "WorkingDirectoryEntry" );
 	wdir = profile ? na_object_get_working_dir( profile ) : g_strdup( "" );
 	wdir = wdir ? wdir : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( wdir_entry ), wdir );
+	gtk_editable_set_text( GTK_EDITABLE( wdir_entry ), wdir );
 	g_free( wdir );
 	gtk_widget_set_sensitive( wdir_entry, profile != NULL );
 	base_gtk_utils_set_editable( G_OBJECT( wdir_entry ), editable );
@@ -511,7 +511,7 @@ on_label_changed( GtkEntry *entry, CactICommandTab *instance )
 				NULL );
 
 		if( profile ){
-			label = gtk_entry_get_text( entry );
+			label = gtk_editable_get_text( GTK_EDITABLE( entry ) );
 			na_object_set_label( profile, label );
 			g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, profile, MAIN_DATA_LABEL );
 		}
@@ -552,7 +552,7 @@ on_parameters_changed( GtkEntry *entry, CactICommandTab *instance )
 				NULL );
 
 		if( profile ){
-			na_object_set_parameters( profile, gtk_entry_get_text( entry ));
+			na_object_set_parameters( profile, gtk_editable_get_text( GTK_EDITABLE( entry ) ));
 			g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, profile, 0 );
 			update_example_label( instance, profile );
 		}
@@ -583,7 +583,7 @@ on_path_changed( GtkEntry *entry, CactICommandTab *instance )
 				NULL );
 
 		if( profile ){
-			na_object_set_path( profile, gtk_entry_get_text( entry ));
+			na_object_set_path( profile, gtk_editable_get_text( GTK_EDITABLE( entry ) ));
 			g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, profile, 0 );
 			update_example_label( instance, profile );
 		}
@@ -624,7 +624,7 @@ on_wdir_changed( GtkEntry *entry, CactICommandTab *instance )
 				NULL );
 
 		if( profile ){
-			na_object_set_working_dir( profile, gtk_entry_get_text( entry ));
+			na_object_set_working_dir( profile, gtk_editable_get_text( GTK_EDITABLE( entry ) ));
 			g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, profile, 0 );
 		}
 	}
@@ -636,8 +636,8 @@ on_wdir_changed( GtkEntry *entry, CactICommandTab *instance )
 static gchar *
 parse_parameters( CactICommandTab *instance )
 {
-	const gchar *command = gtk_entry_get_text( GTK_ENTRY( get_path_entry( instance )));
-	const gchar *param_template = gtk_entry_get_text( GTK_ENTRY( get_parameters_entry( instance )));
+	const gchar *command = gtk_editable_get_text( GTK_EDITABLE( get_path_entry( instance )));
+	const gchar *param_template = gtk_editable_get_text( GTK_EDITABLE( get_parameters_entry( instance )));
 	gchar *exec, *returned;
 	ICommandData *data;
 

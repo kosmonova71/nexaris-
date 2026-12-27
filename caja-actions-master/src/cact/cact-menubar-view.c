@@ -31,10 +31,12 @@
 #include <config.h>
 #endif
 
+#include <string.h>
+
 #include "cact-main-toolbar.h"
 #include "cact-menubar-priv.h"
 
-static void on_view_toolbar_activated( GtkToggleAction *action, BaseWindow *window, int toolbar_id );
+static void on_view_toolbar_activated( GAction *action, BaseWindow *window, int toolbar_id );
 
 /**
  * cact_menubar_view_on_update_sensitivities:
@@ -55,15 +57,17 @@ cact_menubar_view_on_update_sensitivities( const CactMenubar *bar )
 
 /**
  * cact_menubar_view_on_expand_all:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @parameter: unused
+ * @user_data: the #BaseWindow main window.
  *
  * Triggers View / Expand all item.
  */
 void
-cact_menubar_view_on_expand_all( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_view_on_expand_all( GAction *action, GVariant *parameter, gpointer user_data )
 {
 	CactTreeView *items_view;
+	BaseWindow *window = BASE_WINDOW( user_data );
 
 	items_view = cact_main_window_get_items_view( CACT_MAIN_WINDOW( window ));
 	cact_tree_view_expand_all( items_view );
@@ -71,15 +75,17 @@ cact_menubar_view_on_expand_all( GtkAction *gtk_action, BaseWindow *window )
 
 /**
  * cact_menubar_view_on_collapse_all:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @parameter: unused
+ * @user_data: the #BaseWindow main window.
  *
  * Triggers View / Collapse all item.
  */
 void
-cact_menubar_view_on_collapse_all( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_view_on_collapse_all( GAction *action, GVariant *parameter, gpointer user_data )
 {
 	CactTreeView *items_view;
+	BaseWindow *window = BASE_WINDOW( user_data );
 
 	items_view = cact_main_window_get_items_view( CACT_MAIN_WINDOW( window ));
 	cact_tree_view_collapse_all( items_view );
@@ -87,89 +93,128 @@ cact_menubar_view_on_collapse_all( GtkAction *gtk_action, BaseWindow *window )
 
 /**
  * cact_menubar_view_on_toolbar_file:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @parameter: unused
+ * @user_data: the #BaseWindow main window.
  *
  * Triggers View / Toolbar / File item.
  */
 void
-cact_menubar_view_on_toolbar_file( GtkToggleAction *action, BaseWindow *window )
+cact_menubar_view_on_toolbar_file( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
+
 	/*on_view_toolbar_activated( action, window, MENUBAR_IPREFS_FILE_TOOLBAR, "/ui/FileToolbar", MENUBAR_FILE_TOOLBAR_POS );*/
 	on_view_toolbar_activated( action, window, MAIN_TOOLBAR_FILE_ID );
 }
 
 /**
  * cact_menubar_view_on_toolbar_edit:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @parameter: unused
+ * @user_data: the #BaseWindow main window.
  *
  * Triggers View / Toolbar / Edit item.
  */
 void
-cact_menubar_view_on_toolbar_edit( GtkToggleAction *action, BaseWindow *window )
+cact_menubar_view_on_toolbar_edit( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
+
 	/*on_view_toolbar_activated( action, window, MENUBAR_IPREFS_EDIT_TOOLBAR, "/ui/EditToolbar", MENUBAR_EDIT_TOOLBAR_POS );*/
 	on_view_toolbar_activated( action, window, MAIN_TOOLBAR_EDIT_ID );
 }
 
 /**
  * cact_menubar_view_on_toolbar_tools:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @parameter: unused
+ * @user_data: the #BaseWindow main window.
  *
  * Triggers View / Toolbar / Tools item.
  */
 void
-cact_menubar_view_on_toolbar_tools( GtkToggleAction *action, BaseWindow *window )
+cact_menubar_view_on_toolbar_tools( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
+
 	/*on_view_toolbar_activated( action, window, MENUBAR_IPREFS_TOOLS_TOOLBAR, "/ui/ToolsToolbar", MENUBAR_TOOLS_TOOLBAR_POS );*/
 	on_view_toolbar_activated( action, window, MAIN_TOOLBAR_TOOLS_ID );
 }
 
 /**
  * cact_menubar_view_on_toolbar_help:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @parameter: unused
+ * @user_data: the #BaseWindow main window.
  *
  * Triggers View / Toolbar / Help item.
  */
 void
-cact_menubar_view_on_toolbar_help( GtkToggleAction *action, BaseWindow *window )
+cact_menubar_view_on_toolbar_help( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
+
 	/*on_view_toolbar_activated( action, window, MENUBAR_IPREFS_HELP_TOOLBAR, "/ui/HelpToolbar", MENUBAR_HELP_TOOLBAR_POS );*/
 	on_view_toolbar_activated( action, window, MAIN_TOOLBAR_HELP_ID );
 }
 
 static void
-on_view_toolbar_activated( GtkToggleAction *action, BaseWindow *window, int toolbar_id )
+on_view_toolbar_activated( GAction *action, BaseWindow *window, int toolbar_id )
 {
 	gboolean is_active;
 
 	BAR_WINDOW_VOID( window );
 
-	is_active = gtk_toggle_action_get_active( action );
-
-	cact_main_toolbar_activate( CACT_MAIN_WINDOW( window ), toolbar_id, bar->private->ui_manager, is_active );
+	is_active = g_variant_get_boolean( g_action_get_state( action ));
+	cact_main_toolbar_activate( CACT_MAIN_WINDOW( window ), toolbar_id, is_active );
 }
 
 /*
- * When activating one of the GtkRadioAction which handles the position
- * of the notebook tabs
- * @action: the first GtkRadioAction of the group
- * @current: the activated GtkRadioAction
+ * When one of the actions handling the position of the notebook tabs is
+ * activated/changed, the position is determined from the action name.
+ * @action: the #GAction
+ * @state: the new state (#GVariant)
+ * @user_data: the #BaseWindow main window
  *
- * This function is triggered once each time we are activating an item of
- * the menu, after having set the "current_value" to the new value. All
- * GtkRadioButtons items share the same "current_value".
+ * These are stateful boolean actions, so this is connected to their
+ * "change-state" signal; a GMenu boolean action is driven this way and
+ * not through "activate". Only the transition to TRUE is acted upon.
  */
 void
-cact_menubar_view_on_tabs_pos_changed( GtkRadioAction *action, GtkRadioAction *current, BaseWindow *window )
+cact_menubar_view_on_tabs_pos_changed( GAction *action, GVariant *state, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
+	CactMenubar *bar = CACT_MENUBAR( g_object_get_data( G_OBJECT( window ), WINDOW_DATA_MENUBAR ));
 	GtkNotebook *notebook;
-	guint new_pos;
+	const gchar *name;
+
+	if( !g_variant_get_boolean( state )){
+		/* only the transition to TRUE selects a position */
+		return;
+	}
 
 	notebook = GTK_NOTEBOOK( base_window_get_widget( BASE_WINDOW( window ), "MainNotebook" ));
-	new_pos = gtk_radio_action_get_current_value( action );
-	gtk_notebook_set_tab_pos( notebook, new_pos );
+	name = g_action_get_name( action );
+
+	if( strcmp( name, "TabsPosLeftItem" ) == 0 ){
+		gtk_notebook_set_tab_pos( notebook, GTK_POS_LEFT );
+	} else if( strcmp( name, "TabsPosRightItem" ) == 0 ){
+		gtk_notebook_set_tab_pos( notebook, GTK_POS_RIGHT );
+	} else if( strcmp( name, "TabsPosTopItem" ) == 0 ){
+		gtk_notebook_set_tab_pos( notebook, GTK_POS_TOP );
+	} else if( strcmp( name, "TabsPosBottomItem" ) == 0 ){
+		gtk_notebook_set_tab_pos( notebook, GTK_POS_BOTTOM );
+	}
+
+	/* make the group mutually exclusive: turn the others off
+	 */
+	if( bar && CACT_IS_MENUBAR( bar )){
+		unsigned int i;
+		for( i = 0 ; i < G_N_ELEMENTS( bar->private->tabs_actions ); ++i ){
+			if( bar->private->tabs_actions[i] && g_action_get_name( G_ACTION( bar->private->tabs_actions[i] )) && strcmp( g_action_get_name( G_ACTION( bar->private->tabs_actions[i] )), name ) != 0 ){
+				g_simple_action_set_state( G_SIMPLE_ACTION( bar->private->tabs_actions[i] ), g_variant_new_boolean( FALSE ));
+			}
+		}
+	}
 }

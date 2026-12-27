@@ -114,21 +114,22 @@ cact_menubar_file_on_update_sensitivities( const CactMenubar *bar )
 
 /**
  * cact_menubar_file_on_new_menu:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main window.
  *
  * Triggers File / New menu item.
  */
 void
-cact_menubar_file_on_new_menu( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_file_on_new_menu( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	NAObjectMenu *menu;
 	CactApplication *application;
 	NAUpdater *updater;
 	CactTreeView *items_view;
 	GList *items;
 
-	g_return_if_fail( GTK_IS_ACTION( gtk_action ));
+	g_return_if_fail( G_IS_ACTION( action ));
 	g_return_if_fail( CACT_IS_MAIN_WINDOW( window ));
 
 	menu = na_object_menu_new_with_defaults();
@@ -144,29 +145,30 @@ cact_menubar_file_on_new_menu( GtkAction *gtk_action, BaseWindow *window )
 
 /**
  * cact_menubar_file_on_new_action:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main window.
  *
  * Triggers File / New action item.
  */
 void
-cact_menubar_file_on_new_action( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_file_on_new_action( GAction *action, GVariant *parameter, gpointer user_data )
 {
-	NAObjectAction *action;
+	BaseWindow *window = BASE_WINDOW( user_data );
+	NAObjectAction *action_item;
 	CactApplication *application;
 	NAUpdater *updater;
 	CactTreeView *items_view;
 	GList *items;
 
-	g_return_if_fail( GTK_IS_ACTION( gtk_action ));
+	g_return_if_fail( G_IS_ACTION( action ));
 	g_return_if_fail( CACT_IS_MAIN_WINDOW( window ));
 
-	action = na_object_action_new_with_defaults();
-	na_object_check_status( action );
+	action_item = na_object_action_new_with_defaults();
+	na_object_check_status( action_item );
 	application = CACT_APPLICATION( base_window_get_application( window ));
 	updater = cact_application_get_updater( application );
-	na_updater_check_item_writability_status( updater, NA_OBJECT_ITEM( action ));
-	items = g_list_prepend( NULL, action );
+	na_updater_check_item_writability_status( updater, NA_OBJECT_ITEM( action_item ));
+	items = g_list_prepend( NULL, action_item );
 	items_view = cact_main_window_get_items_view( CACT_MAIN_WINDOW( window ));
 	cact_tree_ieditable_insert_items( CACT_TREE_IEDITABLE( items_view ), items, NULL );
 	na_object_free_items( items );
@@ -174,32 +176,33 @@ cact_menubar_file_on_new_action( GtkAction *gtk_action, BaseWindow *window )
 
 /**
  * cact_menubar_file_on_new_profile:
- * @gtk_action: the #GtkAction action.
- * @window: the #BaseWindow main window.
+ * @action: the #GAction action.
+ * @user_data: the #BaseWindow main window.
  *
  * Triggers File / New profile item.
  */
 void
-cact_menubar_file_on_new_profile( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_file_on_new_profile( GAction *action, GVariant *parameter, gpointer user_data )
 {
-	NAObjectAction *action;
+	BaseWindow *window = BASE_WINDOW( user_data );
+	NAObjectAction *action_item;
 	NAObjectProfile *profile;
 	CactTreeView *items_view;
 	GList *items;
 
-	g_return_if_fail( GTK_IS_ACTION( gtk_action ));
+	g_return_if_fail( G_IS_ACTION( action ));
 	g_return_if_fail( CACT_IS_MAIN_WINDOW( window ));
 
 	g_object_get(
-			G_OBJECT( window ),
-			MAIN_PROP_ITEM, &action,
-			NULL );
+		G_OBJECT( window ),
+		MAIN_PROP_ITEM, &action_item,
+		NULL );
 
 	profile = na_object_profile_new_with_defaults();
-	na_object_attach_profile( action, profile );
+	na_object_attach_profile( action_item, profile );
 
 	na_object_set_label( profile, _( "New profile" ));
-	na_object_set_new_id( profile, action );
+	na_object_set_new_id( profile, action_item );
 
 	na_object_check_status( profile );
 
@@ -223,12 +226,13 @@ cact_menubar_file_on_new_profile( GtkAction *gtk_action, BaseWindow *window )
  * different arguments.
  */
 void
-cact_menubar_file_on_save( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_file_on_save( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	static const gchar *thisfn = "cact_menubar_file_on_save";
 
-	g_debug( "%s: gtk_action=%p, window=%p", thisfn, ( void * ) gtk_action, ( void * ) window );
-	g_return_if_fail( GTK_IS_ACTION( gtk_action ));
+	g_debug( "%s: action=%p, window=%p", thisfn, ( void * ) action, ( void * ) window );
+	g_return_if_fail( G_IS_ACTION( action ));
 	g_return_if_fail( CACT_IS_MAIN_WINDOW( window ));
 
 	cact_menubar_file_save_items( window );
@@ -236,7 +240,6 @@ cact_menubar_file_on_save( GtkAction *gtk_action, BaseWindow *window )
 
 /**
  * cact_menubar_file_save_items:
- * @gtk_action: the #GtkAction action.
  * @window: the #BaseWindow main window.
  *
  * Save items.
@@ -416,12 +419,13 @@ save_item( BaseWindow *window, NAUpdater *updater, NAObjectItem *item, GSList **
  * Triggers the File / Quit item.
  */
 void
-cact_menubar_file_on_quit( GtkAction *gtk_action, BaseWindow *window )
+cact_menubar_file_on_quit( GAction *action, GVariant *parameter, gpointer user_data )
 {
+	BaseWindow *window = BASE_WINDOW( user_data );
 	static const gchar *thisfn = "cact_menubar_file_on_quit";
 
-	g_debug( "%s: item=%p, window=%p", thisfn, ( void * ) gtk_action, ( void * ) window );
-	g_return_if_fail( GTK_IS_ACTION( gtk_action ) || gtk_action == NULL );
+	g_debug( "%s: action=%p, window=%p", thisfn, ( void * ) action, ( void * ) window );
+	g_return_if_fail( G_IS_ACTION( action ) || action == NULL );
 
 	cact_main_window_quit( CACT_MAIN_WINDOW( window ));
 }
