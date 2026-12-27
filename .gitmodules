@@ -1,12 +1,18 @@
+# NOTE: these paths mirror the on-disk nested checkouts, but the parent
+# repo currently tracks NO gitlinks for them — they are plain nested git
+# repositories excluded via .gitignore (**/nexaris-submodules/). Their
+# origin URLs point at the github.com/nexaris-desktop org, which no
+# longer resolves; treat the checkouts as local-only until the repos
+# are re-hosted and real submodule gitlinks are added.
 [submodule "nexaris-master/nexaris-submodules"]
 	path = nexaris-master/nexaris-submodules
 	url = https://github.com/nexaris-desktop/nexaris-submodules.git
-[submodule "nexaris-panel-master/nexaris-panel/nexaris-submodules"]
-	path = nexaris-panel-master/nexaris-panel/nexaris-submodules
+[submodule "nexaris-session-manager/nexaris-submodules"]
+	path = nexaris-session-manager/nexaris-submodules
 	url = https://github.com/nexaris-desktop/nexaris-submodules.git
-[submodule "nexaris-session-manager-master/nexaris-submodules"]
-	path = nexaris-session-manager-master/nexaris-submodules
+[submodule "nexaris-panel/nexaris-panel/nexaris-submodules"]
+	path = nexaris-panel/nexaris-panel/nexaris-submodules
 	url = https://github.com/nexaris-desktop/nexaris-submodules.git
-[submodule "nexaris-terminal-master/subprojects/nexaris-submodules"]
-	path = nexaris-terminal-master/subprojects/nexaris-submodules
+[submodule "nexaris-terminal/subprojects/nexaris-submodules"]
+	path = nexaris-terminal/subprojects/nexaris-submodules
 	url = https://github.com/nexaris-desktop/nexaris-submodules.git

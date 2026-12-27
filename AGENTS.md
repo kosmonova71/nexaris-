@@ -13,8 +13,9 @@
 - `GTK4_Porting_Plan.md`, `GTK4_Porting_Final_Summary.md`, and
   `Nexaris Desktop GTK4 Migration Plan` are **superseded** (kept for history).
 - `install.sh` — builds all GTK4 components in dependency order
-  (Fedora/dnf), including `nexaris-kbd-gtk4` and
-  `nexaris-control-center-master`.
+  (Fedora/dnf). Canonical project names match directory names; the
+  `projects=` array in `install.sh` is the authoritative list.
+  Historical `-master`-suffixed `--only` names still work via aliases.
 - `nexaris-env.sh` — source to get PATH/PKG_CONFIG_PATH/XDG_* for the staged
   install in `stage/` + `local-rpms/`.
 - `test-wayland-session.sh` — boots a headless/nested Wayland test session.
@@ -71,7 +72,8 @@ to get proper theming for GTK4/libadwaita apps on non-GNOME desktops including N
 ### Phase 2 - Core Shell (highest risk/effort)
 
 - Session manager + settings daemon — **session-manager links under GTK4**
-- Marco (X11 first, then Wayland) — **GTK4 build links; runtime as WM unverified**
+- Compositor is **Wayfire** (Wayland-only; marco removed 2026-12-04,
+  X11/XWayland being dropped)
 - Nexarispanel + 6 essential applets only (**panel + clock/notification-area/wncklet link**):
   - Main menu
   - Window list / tasklist
@@ -156,24 +158,24 @@ meson test -C builddir --suite name
 
 ```bash
 ./install.sh --dry-run                          # preview commands
-./install.sh --no-install --only nexaris-panel-master   # build+test one component
+./install.sh --no-install --only nexaris-panel  # build+test one component
 ./install.sh --no-tests                         # skip test suites
 ./install.sh --keep-going                       # build all, report every failure
-./install.sh --only libwnck-gtk4 --only nexaris-desktop-master  # subset
+./install.sh --only nexaris-desktop --only nexaris-weather-gtk4  # subset
 ```
 
 Notes:
 
 - `--only` skips unlisted projects entirely — their deps must already be
   installed (e.g. from a previous full `install.sh` run).
-- Test coverage is thin: nexaris-weather-gtk4, nexaris-desktop-master, nexaris-menus,
-  nexaris-terminal-master, and nexaris-control-center-master (display tests only) define
-  Meson tests. nexaris-panel-master, nexaris-session-manager-master, libwnck-gtk4,
+- Test coverage is thin: nexaris-weather-gtk4, nexaris-desktop, nexaris-menus,
+  nexaris-terminal, and nexaris-control-center (display tests only) define
+  Meson tests. nexaris-panel, nexaris-session-manager, libwnck-gtk4,
   and nexaris-kbd-gtk4 have no Meson tests yet.
 - Per-component build dirs are `<component>/builddir_installer`; several
   components also have ad-hoc dirs (`builddir_gtk4`, `builddir_test`, ...)
   from manual experiments — prefer `builddir_installer` for reproducibility.
-- Autotools components (nexaris-master, nexaris-settings-daemon-master, nexaris-kbd-gtk4):
+- Autotools components (nexaris-master, nexaris-settings-daemon):
   bare `make check` fails for caja's `eel/check-eel` unless the staged
   libs are on the linker path — run `source ./nexaris-env.sh` first, or go
   through `install.sh` (it exports `LD_LIBRARY_PATH` for the prefix).
@@ -230,7 +232,7 @@ sudo ./install.sh --prefix=$PWD/stage/usr   # staged install
 Per-component builds use Meson directly:
 
 ```bash
-cd nexaris-panel-master
+cd nexaris-panel
 meson setup builddir --prefix=/usr
 meson compile -C builddir
 meson test -C builddir
@@ -244,19 +246,24 @@ After building, `source ./nexaris-env.sh` to use the staged install, and
 ## Project Structure & Module Organization
 
 Component directories at the repo root (verified status in
-`GTK4_Porting_Status.md`):
+`GTK4_Porting_Status.md`). Directory names were de-suffixed: the
+canonical name is the directory name, and `install.sh` maps a few
+exceptions via `project_dirs` (`nexaris` → `nexaris-master`,
+`python-caja` → `python-caja-master`, `caja-dropbox` →
+`caja-dropbox-master`, `mozo` → `mozo`). One compat symlink remains:
+`nexaris-session-manager-master -> nexaris-session-manager`.
 
 ### Core Shell
 
-1. **libNexaris-desktop** (`nexaris-desktop-master`) — shared library; GTK4 links
-2. **Nexarissession-manager** (`nexaris-session-manager-master`) — GTK4 links
-3. **Nexarissettings-daemon** (`nexaris-settings-daemon-master`) — GTK4 (autotools; builds and runs on Wayland)
-4. **marco** (`marco-master`) — **removed from the workspace**
+1. **libNexaris-desktop** (`nexaris-desktop`) — shared library; GTK4 links
+2. **Nexarissession-manager** (`nexaris-session-manager`) — GTK4 links
+3. **Nexarissettings-daemon** (`nexaris-settings-daemon`) — GTK4 (autotools; builds and runs on Wayland)
+4. **marco** — **removed from the workspace**
    (2026-12-04). Was the X11 window manager, GTK4-linked and
    runtime-verified as WM on X11, frozen pending the Wayland-only
    direction (Wayfire compositor; X11/XWayland being dropped). The
    tree is deleted and `install.sh` no longer builds it.
-5. **Nexarispanel** (`nexaris-panel-master`) + applets — GTK4 links (panel, clock,
+5. **Nexarispanel** (`nexaris-panel`) + applets — GTK4 links (panel, clock,
    notification-area, wncklet); wncklet Wayland backend **enabled** via the
    in-tree `xfw-lite` shim (`applets/wncklet/xfw-lite/`) — a minimal
    libxfce4windowing-compatible API over `zwlr-foreign-toplevel-management`
@@ -267,22 +274,26 @@ Component directories at the repo root (verified status in
 
 ### Supporting Libraries (GTK4 forks in-tree)
 
-- `libwnck-gtk4` — real port, `libwnck-4.so` (own git repo)
 - `nexaris-weather-gtk4` — real upstream port; weather widgets still on GTK4 deprecated API
-- `nexaris-kbd-gtk4` — GTK4 fork (system `libNexariskbd-devel` used by install.sh)
+- `nexaris-kbd-gtk4` — GTK4 fork source tree; **not built by `install.sh`**
+  (the panel links the system `libNexariskbd` instead)
 - `nexaris-menus` — GTK4 links (own git repo)
+- `libwnck-gtk4` — GTK4 port source lives at
+  `nexaris-repos/libraries/libwnck-gtk4` (reference checkout, **not**
+  built by `install.sh`); the panel consumes `libwnck-4.0` as an
+  optional dependency and otherwise uses the `xfw-lite` Wayland shim
 
 ### Applications
 
-- **nexaris-master** — file manager, GTK4 port in progress (autotools
+- **nexaris-master** — file manager (Caja), GTK4 port in progress (autotools
   build links; window maps on X11/Wayland; widget *_event signals
   bridged via compat event-controller shims; DnD target handling being
   ported to GTK4's GdkContentFormats/GtkDropTarget API (in tree,
   pending verification); GtkUIManager partially ported — see
   GTK4_Porting_Status.md)
-- **nexaris-terminal-master** — terminal, GTK4 port done and
+- **nexaris-terminal** — terminal, GTK4 port done and
   runtime-verified on Wayland (see GTK4_Porting_Status.md)
-- **nexaris-control-center-master** — settings UI, GTK4 port done:
+- **nexaris-control-center** — settings UI, GTK4 port done:
   appearance/mouse/keyboard/display/keybindings capplets + the
   libslab-derived `shell/` launcher build and run (separate nested
   git repo; built last by install.sh with wayland/accountsservice/
@@ -290,12 +301,13 @@ Component directories at the repo root (verified status in
 
 ### Workspace-wide GTK4 port (in progress, 2026-12-06)
 
-`install.sh` covers every buildable component. Ported and
-verified: **nexaris-applets-master**, **nexaris-notification-daemon-master** (daemon +
-themes; panel applet disabled), **nexaris-polkit-master**, **nexaris-libnexaris-mixer** (no
-GTK dep), **caja-dropbox-master**, **nexaris-user-share-master**, **mozo**,
-**python-caja-master** (C extension; examples still GTK2-era docs-only).
-**nexaris-screensaver-master was removed from the build (2026-12-19)**:
+`install.sh` covers every buildable component (the `projects=` array
+is authoritative). Ported and
+verified: **nexaris-applets**, **nexaris-notification-daemon** (daemon +
+themes; panel applet disabled), **nexaris-polkit**, **nexaris-libmixer** (no
+GTK dep), **caja-dropbox**, **nexaris-user-share**, **mozo**,
+**python-caja** (C extension; examples still GTK2-era docs-only).
+**nexaris-screensaver was removed from the build (2026-12-19)**:
 GDM is the sole login screen and there is no in-session lock client.
 Its source tree remains in the workspace but `install.sh` no longer
 builds it; wayfire's `session-lock` plugin and lock bindings were
@@ -307,6 +319,41 @@ Hard-blocked: None (all previously
 hard-blocked X11-only projects have been removed from the workspace).
 Full per-component notes: `GTK4_Porting_Status.md` → "Workspace-wide GTK4
 port pass".
+
+### Nested git repositories (NOT tracked by this repo)
+
+These directories are separate git checkouts, excluded via `.gitignore`,
+and are **absent from a fresh clone** of this repository:
+
+- `nexaris-menus/`, `nexaris-control-center/` — built by `install.sh` but
+  live only on this machine
+- `nexaris-master/nexaris-submodules/`,
+  `nexaris-session-manager/nexaris-submodules/`,
+  `nexaris-panel/nexaris-panel/nexaris-submodules/`,
+  `nexaris-terminal/subprojects/nexaris-submodules/` — shared
+  libegg/egg-smclient submodules
+- everything under `nexaris-repos/` — archived upstream MATE/Wayfire
+  reference checkouts (incl. `libraries/libwnck-gtk4`)
+
+Their `origin` URLs point at `github.com/nexaris-desktop/*`, which
+currently returns 404 — **the only copy of this work is local**. Do not
+delete these directories; re-hosting them is a pending task.
+
+### Other top-level directories
+
+- `nexaris-icon-theme/`, `nexaris-backgrounds/`, `nexaris-user-guide/` —
+  theme/asset/doc content (tracked, not built by `install.sh`)
+- `nexaris-migration/` — Mate→Nexaris rename/migration scripts
+- `nexaris-libs/nexaris-sni/` — StatusNotifierItem helper source (2 files)
+- `porting-plan/` — Wayfire porting plan notes
+- `debug-session/` — headless Wayfire debug session files installed by
+  `install.sh`
+- `audit-reports/`, `audit-results/` — GTK4 port audit output
+- `*.src.rpm` (repo root) — Fedora source-RPM cache used for offline
+  dependency builds; gitignored, ~1.2 GB
+- `stage/`, `local-rpms/`, `local-tools/`, `local-pkgconfig/`,
+  `xvfb-rpms/`, `pkgconfig/` — staged install + local RPM/pkgconfig
+  artifacts; all gitignored
 
 ### Out of Scope (Do Not Port)
 
