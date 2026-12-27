@@ -180,6 +180,14 @@ instance_finalize( GObject *window )
 /*
  * returns the response ID of the dialog box
  */
+static void
+base_dialog_response_cb( GtkDialog *dialog, gint response_id, gpointer user_data )
+{
+	int *code = ( int * ) user_data;
+	*code = response_id;
+	g_main_loop_quit( ( GMainLoop * ) g_object_get_data( G_OBJECT( dialog ), "loop" ));
+}
+
 static int
 do_run( BaseWindow *window )
 {
@@ -193,16 +201,23 @@ do_run( BaseWindow *window )
 
 	if( !BASE_DIALOG( window )->private->dispose_has_run ){
 
-		g_debug( "%s: window=%p (%s), starting gtk_dialog_run",
+		g_debug( "%s: window=%p (%s), starting gtk dialog",
 				thisfn,
 				( void * ) window, G_OBJECT_TYPE_NAME( window ));
 
 		toplevel = base_window_get_gtk_toplevel( window );
 
-		do {
-			code = gtk_dialog_run( GTK_DIALOG( toplevel ));
+		{
+			GMainLoop *loop = g_main_loop_new( NULL, FALSE );
+			g_object_set_data( G_OBJECT( toplevel ), "loop", loop );
+			g_signal_connect( GTK_DIALOG( toplevel ), "response",
+					G_CALLBACK( base_dialog_response_cb ), &code );
+			gtk_widget_set_visible( GTK_WIDGET( toplevel ), TRUE );
+			g_main_loop_run( loop );
+			g_main_loop_unref( loop );
 		}
-		while( !terminate_dialog( BASE_DIALOG( window ), GTK_DIALOG( toplevel ), &code ));
+
+		terminate_dialog( BASE_DIALOG( window ), GTK_DIALOG( toplevel ), &code );
 	}
 
 	return( code );

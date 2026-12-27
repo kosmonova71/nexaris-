@@ -270,23 +270,16 @@ toggle = <super> KEY_I
 [idle]
 dpms_timeout = 0
 
-# Input -------------------------------------------------------------------------
+# Workarounds ---------------------------------------------------------------
+# Required for fractional (non-integer) output scaling to render crisply:
+# wayfire/wlroots must allocate buffers at the native (unscaled) size.
+[workarounds]
+use_native_buffer_size = true
 
-# Physical keyboard configuration owned by Wayfire (the compositor), applied at
-# session start and on every GSettings change by the nexaris-settings-daemon
-# keyboard plugin. XKB layout/variant/options select the physical keymap;
-# kb_repeat_delay (ms) and kb_repeat_rate (chars/sec) control autorepeat;
-# kb_numlock_default_state sets the initial NumLock LED state.
-#
-# Nexaris keyboard settings live in the GSettings schemas
-# org.nexaris.peripherals-keyboard (repeat/rate/delay/numlock) and
-# org.nexaris.peripherals-keyboard-xkb.kbd (layout/model/options); the msd
-# keyboard plugin bridges them onto these wayfire input/* options.
-# See https://github.com/WayfireWM/wayfire/wiki/Configuration#input
-[input]
-xkb_layout = au
-xkb_variant =
-xkb_options = grp:win_space_toggle
-kb_repeat_delay = 400
-kb_repeat_rate = 40
-kb_numlock_default_state = true
+# Outputs ------------------------------------------------------------------
+# Per-output scaling. Uncomment and adjust the output name (e.g. eDP-1,
+# HDMI-A-1) and mode/scale to taste. Fractional values such as 1.25, 1.5
+# and 1.75 are supported when use_native_buffer_size = true above.
+# [output:eDP-1]
+# mode = 2880x1800@60
+# scale = 1.25

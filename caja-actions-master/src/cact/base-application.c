@@ -33,6 +33,8 @@
 
 #include <glib/gi18n.h>
 #include <string.h>
+#include <unistd.h>
+#include <gtk/gtk.h>
 
 #include "base-application.h"
 #include "base-isession.h"
@@ -48,6 +50,9 @@ struct _BaseApplicationClassPrivate {
  */
 struct _BaseApplicationPrivate {
 	gboolean      dispose_has_run;
+
+	/* GTK4 main loop driver, owned by run_with_args() */
+	GtkApplication *gtk_application;
 
 	/* properties
 	 */
@@ -440,16 +445,30 @@ instance_finalize( GObject *application )
 	g_strfreev( self->private->argv );
 
 	g_free( self->private );
-
-	/* chain call to parent class */
+/* chain call to parent class */
 	if( G_OBJECT_CLASS( st_parent_class )->finalize ){
 		G_OBJECT_CLASS( st_parent_class )->finalize( application );
 	}
 }
 
+static gboolean
+on_application_activate( gpointer data )
+{
+	BaseApplication *application;
+
+	g_return_val_if_fail( data != NULL, FALSE );
+	application = BASE_APPLICATION( data );
+
+	g_debug( "%s: application=%p (%s)",
+			"base_application_on_application_activate",
+			( void * ) application, G_OBJECT_TYPE_NAME( application ) );
+
+	return( TRUE );
+}
+
 /**
  * base_application_run_with_args:
- * @application: this #BaseApplication -derived instance.
+ * @application: this #BaseApplication object.
  *
  * Starts and runs the application.
  * Takes care of creating, initializing, and running the main window.
@@ -467,6 +486,9 @@ base_application_run_with_args( BaseApplication *application, int argc, GStrv ar
 {
 	static const gchar *thisfn = "base_application_run_with_args";
 	BaseApplicationPrivate *priv;
+	const gchar *gtk_app_id;
+	gchar *gtk_app_id_owner = NULL;
+	int ret;
 
 	g_return_val_if_fail( BASE_IS_APPLICATION( application ), BASE_EXIT_CODE_PROGRAM );
 
@@ -493,8 +515,28 @@ base_application_run_with_args( BaseApplication *application, int argc, GStrv ar
 			v_init_application( application ) &&
 			v_create_windows( application )){
 
-			g_debug( "%s: entering gtk_main", thisfn );
-			gtk_main();
+			/* GTK4 removed gtk_main(): the main loop is driven by a
+			 * GtkApplication via g_application_run(). Use the unique
+			 * application id when set, otherwise a per-process id so the
+			 * non-unique mode still allows multiple instances.
+			 */
+			gtk_app_id = application->private->unique_app_name;
+			if( !gtk_app_id || !*gtk_app_id ){
+				gtk_app_id_owner = g_strdup_printf( "org.nexaris.caja-actions.Tool.%d", ( int ) getpid() );
+				gtk_app_id = gtk_app_id_owner;
+			}
+
+			priv->gtk_application = gtk_application_new( gtk_app_id,
+					G_APPLICATION_DEFAULT_FLAGS );
+			g_signal_connect( priv->gtk_application, "activate",
+					G_CALLBACK( on_application_activate ), application );
+			ret = g_application_run( G_APPLICATION( priv->gtk_application ),
+					application->private->argc,
+					( char ** ) application->private->argv );
+			g_object_unref( priv->gtk_application );
+			priv->gtk_application = NULL;
+			g_free( gtk_app_id_owner );
+			priv->code = ret;
 		}
 	}
 
@@ -515,7 +557,7 @@ init_i18n( BaseApplication *application )
 	g_debug( "%s: application=%p", thisfn, ( void * ) application );
 
 #ifdef ENABLE_NLS
-	bindtextdomain( GETTEXT_PACKAGE, NexarisLOCALEDIR );
+	bindtextdomain( GETTEXT_PACKAGE, NEXARISLOCALEDIR );
 # ifdef HAVE_BIND_TEXTDOMAIN_CODESET
 	bind_textdomain_codeset( GETTEXT_PACKAGE, "UTF-8" );
 # endif
@@ -570,35 +612,38 @@ init_gtk( BaseApplication *application )
 	gboolean ret;
 	char *parameter_string;
 	GError *error;
+	GOptionContext *context;
 
 	g_debug( "%s: application=%p", thisfn, ( void * ) application );
 
-	/* manage command-line arguments
+	/* GTK4 removed gtk_init_with_args(): the custom options must be parsed
+	 * with a GOptionContext first, and gtk_init_check() no longer takes
+	 * argc/argv.
 	 */
 	if( application->private->options ){
 		parameter_string = g_strdup( g_get_application_name());
 		error = NULL;
-		ret = gtk_init_with_args(
-				&application->private->argc,
-				( char *** ) &application->private->argv,
-				parameter_string,
-				application->private->options,
-				GETTEXT_PACKAGE,
-				&error );
+		context = g_option_context_new( parameter_string );
+		g_option_context_add_main_entries( context, application->private->options, GETTEXT_PACKAGE );
+		ret = g_option_context_parse( context, &application->private->argc,
+				( char *** ) &application->private->argv, &error );
+		g_option_context_free( context );
+		g_free( parameter_string );
 		if( error ){
 			g_warning( "%s: %s", thisfn, error->message );
 			g_error_free( error );
 			ret = FALSE;
 			application->private->code = BASE_EXIT_CODE_ARGS;
 		}
-		g_free( parameter_string );
 
 	} else {
-		ret = gtk_init_check(
-				&application->private->argc,
-				( char *** ) &application->private->argv );
+		ret = TRUE;
+	}
+
+	if( ret ){
+		ret = gtk_init_check();
 		if( !ret ){
-			g_warning( "%s", _( "Unable to interpret command-line arguments" ));
+			g_warning( "%s: unable to initialize GTK", thisfn );
 			application->private->code = BASE_EXIT_CODE_ARGS;
 		}
 	}
@@ -720,6 +765,29 @@ v_create_windows( BaseApplication *application )
 	}
 
 	return( ret );
+}
+
+/**
+ * base_application_get_gtk_application:
+ * @application: this #BaseApplication object.
+ *
+ * Returns the #GtkApplication driving the main loop, or %NULL if it has not
+ * been created yet.
+ *
+ * The returned pointer is owned by @application and must not be unref'ed.
+ */
+GtkApplication *
+base_application_get_gtk_application( const BaseApplication *application )
+{
+	GtkApplication *gtk_application = NULL;
+
+	g_return_val_if_fail( BASE_IS_APPLICATION( application ), NULL );
+
+	if( !application->private->dispose_has_run ){
+		gtk_application = application->private->gtk_application;
+	}
+
+	return( gtk_application );
 }
 
 /**

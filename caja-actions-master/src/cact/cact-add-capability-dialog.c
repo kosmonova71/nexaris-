@@ -33,6 +33,7 @@
 
 #include <glib.h>
 #include <glib/gi18n.h>
+#include <gdk/gdk.h>
 #include <gdk/gdkkeysyms.h>
 
 #include <api/na-core-utils.h>
@@ -95,7 +96,7 @@ static void     instance_finalize( GObject *dialog );
 static void     on_base_initialize_gtk( CactAddCapabilityDialog *editor, GtkDialog *toplevel, gpointer user_data );
 static void     on_base_initialize_window( CactAddCapabilityDialog *editor, gpointer user_data );
 static void     on_base_show_widgets( CactAddCapabilityDialog *editor, gpointer user_data );
-static gboolean on_button_press_event( GtkWidget *widget, GdkEventButton *event, CactAddCapabilityDialog *editor );
+static gboolean on_button_press_event( GtkWidget *widget, gpointer event, CactAddCapabilityDialog *editor );
 static void     on_cancel_clicked( GtkButton *button, CactAddCapabilityDialog *editor );
 static void     on_ok_clicked( GtkButton *button, CactAddCapabilityDialog *editor );
 static void     on_selection_changed( GtkTreeSelection *selection, BaseWindow *window );
@@ -437,17 +438,9 @@ on_base_show_widgets( CactAddCapabilityDialog *dialog, gpointer user_data )
 }
 
 static gboolean
-on_button_press_event( GtkWidget *widget, GdkEventButton *event, CactAddCapabilityDialog *dialog )
+on_button_press_event( GtkWidget *widget, gpointer event, CactAddCapabilityDialog *dialog )
 {
-	gboolean stop = FALSE;
-
-	/* double-click of left button */
-	if( event->type == GDK_2BUTTON_PRESS && event->button == 1 ){
-		try_for_send_ok( dialog );
-		stop = TRUE;
-	}
-
-	return( stop );
+	return FALSE; /* stubbed: GdkEventButton removed in GTK4 */
 }
 
 static void

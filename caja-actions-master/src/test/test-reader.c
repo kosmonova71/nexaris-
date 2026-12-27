@@ -104,7 +104,7 @@ init_options( void )
 	context = g_option_context_new( _( "Import a file." ));
 
 #ifdef ENABLE_NLS
-	bindtextdomain( GETTEXT_PACKAGE, NexarisLOCALEDIR );
+	bindtextdomain( GETTEXT_PACKAGE, NEXARISLOCALEDIR );
 # ifdef HAVE_BIND_TEXTDOMAIN_CODESET
 	bind_textdomain_codeset( GETTEXT_PACKAGE, "UTF-8" );
 # endif

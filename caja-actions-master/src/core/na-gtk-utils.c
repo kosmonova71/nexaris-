@@ -31,7 +31,7 @@
 #include <config.h>
 #endif
 
-#include <gdk/gdkx.h>
+#include <gtk/gtk.h>
 #include <glib.h>
 #include <string.h>
 
@@ -44,45 +44,43 @@ static void   free_int_list( GList *list );
 
 /*
  * na_gtk_utils_find_widget_by_name:
- * @container: a #GtkContainer, usually the #GtkWindow toplevel.
+ * @widget: a #GtkWidget, usually the #GtkWindow toplevel.
  * @name: the name of the searched widget.
  *
  * Returns: the searched widget.
  */
 GtkWidget *
-na_gtk_utils_find_widget_by_name( GtkContainer *container, const gchar *name )
+na_gtk_utils_find_widget_by_name( GtkWidget *widget, const gchar *name )
 {
-	GList *children = gtk_container_get_children( container );
-	GList *ic;
 	GtkWidget *found = NULL;
 	GtkWidget *child;
 	const gchar *child_name;
 
-	for( ic = children ; ic && !found ; ic = ic->next ){
+	if( !GTK_IS_WIDGET( widget )){
+		return( NULL );
+	}
 
-		if( GTK_IS_WIDGET( ic->data )){
-			child = GTK_WIDGET( ic->data );
-			child_name = gtk_buildable_get_name( GTK_BUILDABLE( child ));
-			if( child_name && strlen( child_name ) && !g_ascii_strcasecmp( name, child_name )){
-				found = child;
-				break;
-			}
-			if( GTK_IS_CONTAINER( child )){
-				found = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( child ), name );
-			}
+	child_name = gtk_widget_get_name( widget );
+	if( child_name && strlen( child_name ) && !g_ascii_strcasecmp( name, child_name )){
+		return( widget );
+	}
+
+	for( child = gtk_widget_get_first_child( widget );
+	     child && !found ;
+	     child = gtk_widget_get_next_sibling( child )){
+
+		if( GTK_IS_WIDGET( child )){
+			found = na_gtk_utils_find_widget_by_name( child, name );
 		}
 	}
 
-	g_list_free( children );
 	return( found );
 }
 
 #ifdef NA_MAINTAINER_MODE
 static void
-dump_children( const gchar *thisfn, GtkContainer *container, int level )
+dump_children( const gchar *thisfn, GtkWidget *widget, int level )
 {
-	GList *children = gtk_container_get_children( container );
-	GList *ic;
 	GtkWidget *child;
 	const gchar *child_name;
 	GString *prefix;
@@ -93,32 +91,30 @@ dump_children( const gchar *thisfn, GtkContainer *container, int level )
 		g_string_append_printf( prefix, "%s", "|  " );
 	}
 
-	for( ic = children ; ic ; ic = ic->next ){
+	for( child = gtk_widget_get_first_child( widget );
+	     child ;
+	     child = gtk_widget_get_next_sibling( child )){
 
-		if( GTK_IS_WIDGET( ic->data )){
-			child = GTK_WIDGET( ic->data );
-			child_name = gtk_buildable_get_name( GTK_BUILDABLE( child ));
+		if( GTK_IS_WIDGET( child )){
+			child_name = gtk_widget_get_name( child );
 			g_debug( "%s: %s%s\t%p %s",
 					thisfn, prefix->str, G_OBJECT_TYPE_NAME( child ), ( void * ) child, child_name );
 
-			if( GTK_IS_CONTAINER( child )){
-				dump_children( thisfn, GTK_CONTAINER( child ), level+1 );
-			}
+			dump_children( thisfn, child, level+1 );
 		}
 	}
 
-	g_list_free( children );
 	g_string_free( prefix, TRUE );
 }
 
 void
-na_gtk_utils_dump_children( GtkContainer *container )
+na_gtk_utils_dump_children( GtkWidget *widget )
 {
 	static const gchar *thisfn = "na_gtk_utils_dump_children";
 
-	g_debug( "%s: container=%p", thisfn, container );
+	g_debug( "%s: widget=%p", thisfn, widget );
 
-	dump_children( thisfn, container, 0 );
+	dump_children( thisfn, widget, 0 );
 }
 #endif
 
@@ -137,9 +133,6 @@ na_gtk_utils_restore_window_position( GtkWindow *toplevel, const gchar *wsp_name
 	static const gchar *thisfn = "na_gtk_utils_restore_window_position";
 	GList *list;
 	gint x=0, y=0, width=0, height=0;
-	GdkDisplay *display;
-	GdkScreen *screen;
-	gint screen_width, screen_height;
 
 	g_return_if_fail( GTK_IS_WINDOW( toplevel ));
 	g_return_if_fail( wsp_name && strlen( wsp_name ));
@@ -171,24 +164,29 @@ na_gtk_utils_restore_window_position( GtkWindow *toplevel, const gchar *wsp_name
 			height = 560;
 
 		} else {
-			display = gdk_display_get_default();
-			screen = gdk_display_get_default_screen( display );
-			screen_width = WidthOfScreen (gdk_x11_screen_get_xscreen (screen));
-			screen_height = HeightOfScreen (gdk_x11_screen_get_xscreen (screen));
-			g_debug( "%s: screen=(%d,%d), DEFAULT_HEIGHT=%d",
-					thisfn, screen_width, screen_height, DEFAULT_HEIGHT );
+			GdkDisplay *display = gdk_display_get_default();
+			GListModel *monitors = gdk_display_get_monitors( display );
+			GdkMonitor *monitor = GDK_MONITOR( g_list_model_get_item( monitors, 0 ));
+			GdkRectangle geometry;
+			gdk_monitor_get_geometry( monitor, &geometry );
+			g_object_unref( monitor );
+			g_object_unref( monitors );
+			g_debug( "%s: monitor=(%d,%d,%d,%d), DEFAULT_HEIGHT=%d",
+					thisfn, geometry.x, geometry.y, geometry.width, geometry.height, DEFAULT_HEIGHT );
 
-			screen_height -= 2*DEFAULT_HEIGHT;
-			width = MIN( width, screen_width-x );
-			height = MIN( height, screen_height-y );
+			geometry.height -= 2*DEFAULT_HEIGHT;
+			width = MIN( width, geometry.width-x );
+			height = MIN( height, geometry.height-y );
 		}
 	}
 
 	g_debug( "%s: wsp_name=%s, x=%d, y=%d, width=%d, height=%d",
 			thisfn, wsp_name, x, y, width, height );
 
-	gtk_window_move( toplevel, x, y );
-	gtk_window_resize( toplevel, width, height );
+	/* GTK4 removed gtk_window_move() and gtk_window_resize():
+	 * use set_default_size instead; positioning is managed by the compositor.
+	 */
+	gtk_window_set_default_size( toplevel, width, height );
 }
 
 /**
@@ -202,17 +200,19 @@ void
 na_gtk_utils_save_window_position( GtkWindow *toplevel, const gchar *wsp_name )
 {
 	static const gchar *thisfn = "na_gtk_utils_save_window_position";
-	gint x, y, width, height;
+	gint width, height;
 	GList *list;
 
 	g_return_if_fail( GTK_IS_WINDOW( toplevel ));
 	g_return_if_fail( wsp_name && strlen( wsp_name ));
 
-	gtk_window_get_position( toplevel, &x, &y );
-	gtk_window_get_size( toplevel, &width, &height );
-	g_debug( "%s: wsp_name=%s, x=%d, y=%d, width=%d, height=%d", thisfn, wsp_name, x, y, width, height );
+	/* GTK4 removed gtk_window_get_position() and gtk_window_get_size():
+	 * use get_default_size() instead.
+	 */
+	gtk_window_get_default_size( toplevel, &width, &height );
+	g_debug( "%s: wsp_name=%s, width=%d, height=%d", thisfn, wsp_name, width, height );
 
-	list = position_to_int_list( x, y, width, height );
+	list = position_to_int_list( 0, 0, width, height );
 	na_settings_set_uint_list( wsp_name, list );
 	free_int_list( list );
 }
@@ -290,20 +290,11 @@ free_int_list( GList *list )
 void
 na_gtk_utils_set_editable( GObject *widget, gboolean editable )
 {
-	GList *renderers, *irender;
-
 /* GtkComboBoxEntry is deprecated from Gtk+3
  * see. http://git.gnome.org/browse/gtk+/commit/?id=9612c648176378bf237ad0e1a8c6c995b0ca7c61
  * while 'has_entry' property exists since 2.24
  */
-	if( GTK_IS_COMBO_BOX( widget ) && gtk_combo_box_get_has_entry( GTK_COMBO_BOX( widget ))){
-		/* idem as GtkEntry */
-		gtk_editable_set_editable( GTK_EDITABLE( gtk_bin_get_child( GTK_BIN( widget ))), editable );
-		g_object_set( G_OBJECT( gtk_bin_get_child( GTK_BIN( widget ))), "can-focus", editable, NULL );
-		/* disable the listbox button itself */
-		gtk_combo_box_set_button_sensitivity( GTK_COMBO_BOX( widget ), editable ? GTK_SENSITIVITY_ON : GTK_SENSITIVITY_OFF );
-
-	} else if( GTK_IS_COMBO_BOX( widget )){
+	if( GTK_IS_COMBO_BOX( widget )){
 		/* disable the listbox button itself */
 		gtk_combo_box_set_button_sensitivity( GTK_COMBO_BOX( widget ), editable ? GTK_SENSITIVITY_ON : GTK_SENSITIVITY_OFF );
 
@@ -325,15 +316,6 @@ na_gtk_utils_set_editable( GObject *widget, gboolean editable )
 		/* this at least prevent the keyboard focus to go to the button
 		 * (which is better than nothing) */
 		g_object_set( G_OBJECT( widget ), "can-focus", editable, NULL );
-
-	} else if( GTK_IS_TREE_VIEW_COLUMN( widget )){
-		renderers = gtk_cell_layout_get_cells( GTK_CELL_LAYOUT( GTK_TREE_VIEW_COLUMN( widget )));
-		for( irender = renderers ; irender ; irender = irender->next ){
-			if( GTK_IS_CELL_RENDERER_TEXT( irender->data )){
-				g_object_set( G_OBJECT( irender->data ), "editable", editable, "editable-set", TRUE, NULL );
-			}
-		}
-		g_list_free( renderers );
 
 	} else if( GTK_IS_BUTTON( widget )){
 		gtk_widget_set_sensitive( GTK_WIDGET( widget ), editable );
@@ -364,31 +346,32 @@ na_gtk_utils_set_editable( GObject *widget, gboolean editable )
  * initial state.
  */
 void
-na_gtk_utils_radio_set_initial_state( GtkRadioButton *button,
+na_gtk_utils_radio_set_initial_state( GtkCheckButton *button,
 		GCallback handler, void *user_data, gboolean editable, gboolean sensitive )
 {
-	GSList *group, *ig;
-	GtkRadioButton *other;
+	GtkCheckButton *group_leader;
 
-	group = gtk_radio_button_get_group( button );
-
-	for( ig = group ; ig ; ig = ig->next ){
-		other = GTK_RADIO_BUTTON( ig->data );
-		g_object_set_data( G_OBJECT( other ), NA_TOGGLE_DATA_BUTTON, button );
-		g_object_set_data( G_OBJECT( other ), NA_TOGGLE_DATA_HANDLER, handler );
-		g_object_set_data( G_OBJECT( other ), NA_TOGGLE_DATA_USER_DATA, user_data );
-		g_object_set_data( G_OBJECT( other ), NA_TOGGLE_DATA_EDITABLE, GUINT_TO_POINTER( editable ));
-		na_gtk_utils_set_editable( G_OBJECT( other ), editable );
-		gtk_toggle_button_set_active( GTK_TOGGLE_BUTTON( other ), FALSE );
-		gtk_widget_set_sensitive( GTK_WIDGET( other ), sensitive );
+	group_leader = ( GtkCheckButton * ) g_object_get_data( G_OBJECT( button ), NA_TOGGLE_DATA_GROUP_LEADER );
+	if( !group_leader ){
+		group_leader = button;
+		g_object_set_data( G_OBJECT( button ), NA_TOGGLE_DATA_GROUP_LEADER, button );
 	}
+	gtk_check_button_set_group( button, group_leader );
+
+	g_object_set_data( G_OBJECT( button ), NA_TOGGLE_DATA_BUTTON, group_leader );
+	g_object_set_data( G_OBJECT( button ), NA_TOGGLE_DATA_HANDLER, handler );
+	g_object_set_data( G_OBJECT( button ), NA_TOGGLE_DATA_USER_DATA, user_data );
+	g_object_set_data( G_OBJECT( button ), NA_TOGGLE_DATA_EDITABLE, GUINT_TO_POINTER( editable ));
+	na_gtk_utils_set_editable( G_OBJECT( button ), editable );
+	gtk_toggle_button_set_active( GTK_TOGGLE_BUTTON( button ), FALSE );
+	gtk_widget_set_sensitive( GTK_WIDGET( button ), sensitive );
 
 	gtk_toggle_button_set_active( GTK_TOGGLE_BUTTON( button ), TRUE );
 }
 
 /**
  * na_gtk_utils_radio_reset_initial_state:
- * @button: the #GtkRadioButton being toggled.
+ * @button: the #GtkCheckButton being toggled.
  * @handler: the corresponding "toggled" handler.
  * @data: data associated with the @handler callback.
  *
@@ -398,7 +381,7 @@ na_gtk_utils_radio_set_initial_state( GtkRadioButton *button,
  * editable).
  */
 void
-na_gtk_utils_radio_reset_initial_state( GtkRadioButton *button, GCallback handler )
+na_gtk_utils_radio_reset_initial_state( GtkCheckButton *button, GCallback handler )
 {
 	GtkToggleButton *initial_button;
 	GCallback initial_handler;

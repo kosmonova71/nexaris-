@@ -50,11 +50,11 @@ void       base_gtk_utils_save_window_position   ( const BaseWindow *window, con
  */
 void       base_gtk_utils_set_editable( GObject *widget, gboolean editable );
 
-void       base_gtk_utils_radio_set_initial_state  ( GtkRadioButton *button,
+void       base_gtk_utils_radio_set_initial_state  ( GtkCheckButton *button,
 				GCallback toggled_handler, void *user_data,
 				gboolean editable, gboolean sensitive );
 
-void       base_gtk_utils_radio_reset_initial_state( GtkRadioButton *button, GCallback toggled_handler );
+void       base_gtk_utils_radio_reset_initial_state( GtkCheckButton *button, GCallback toggled_handler );
 
 void       base_gtk_utils_toggle_set_initial_state ( BaseWindow *window,
 				const gchar *button_name, GCallback toggled_handler,

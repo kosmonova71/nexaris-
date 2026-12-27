@@ -59,7 +59,7 @@ struct _CactTreeViewPrivate {
 	/* properties set at instanciation time
 	 */
 	BaseWindow    *window;
-	GtkContainer  *parent;
+	GtkWidget  *parent;
 	gchar         *widget_name;
 	guint          mode;
 	gboolean       notify_allowed;
@@ -600,7 +600,7 @@ instance_finalize( GObject *instance )
  * signal handler, thus only once during the application life.
  */
 CactTreeView *
-cact_tree_view_new( BaseWindow *window, GtkContainer *parent, const gchar *treeview_name, CactTreeMode mode )
+cact_tree_view_new( BaseWindow *window,  GtkWidget *parent, const gchar *treeview_name, CactTreeMode mode )
 {
 	CactTreeView *view;
 

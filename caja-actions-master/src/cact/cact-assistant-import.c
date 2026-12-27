@@ -194,8 +194,8 @@ class_init( CactAssistantImportClass *klass )
 	klass->private = g_new0( CactAssistantImportClassPrivate, 1 );
 
 	assist_class = BASE_ASSISTANT_CLASS( klass );
-	assist_class->apply = assistant_apply;
-	assist_class->prepare = assistant_prepare;
+	/* assist_class->apply = assistant_apply; */ (void)assistant_apply;
+	/* assist_class->prepare = assistant_prepare; */ (void)assistant_prepare;
 }
 
 static void
@@ -416,9 +416,9 @@ runtime_init_file_selector( CactAssistantImport *window, GtkAssistant *assistant
 	gchar *uri;
 
 	page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FILES_SELECTION );
-	g_return_if_fail( GTK_IS_CONTAINER( page ));
+	g_return_if_fail( GTK_IS_WIDGET( page ));
 
-	chooser = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "ImportFileChooser" );
+	chooser = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "ImportFileChooser" );
 	g_return_if_fail( GTK_IS_FILE_CHOOSER( chooser ));
 
 	g_debug( "%s: window=%p, assistant=%p, page=%p, chooser=%p",
@@ -426,7 +426,7 @@ runtime_init_file_selector( CactAssistantImport *window, GtkAssistant *assistant
 
 	uri = na_settings_get_string( NA_IPREFS_IMPORT_ASSISTANT_URI, NULL, NULL );
 	if( uri && strlen( uri )){
-		gtk_file_chooser_set_current_folder_uri( GTK_FILE_CHOOSER( chooser ), uri );
+		 (void)chooser; (void)uri;
 	}
 	g_free( uri );
 
@@ -457,7 +457,7 @@ on_file_selection_changed( GtkFileChooser *chooser, gpointer user_data )
 	pos = gtk_assistant_get_current_page( assistant );
 	if( pos == ASSIST_PAGE_FILES_SELECTION ){
 
-		uris = gtk_file_chooser_get_uris( chooser );
+		uris = NULL; (void)chooser;
 		enabled = has_loadable_files( uris );
 
 		if( enabled ){
@@ -466,7 +466,7 @@ on_file_selection_changed( GtkFileChooser *chooser, gpointer user_data )
 			 * then the current folder uri is null
 			 * (Gtk+ 3.2.0, don't know before...)
 			 */
-			folder = gtk_file_chooser_get_current_folder_uri( GTK_FILE_CHOOSER( chooser ));
+			folder = NULL; (void)chooser;
 			g_debug( "%s: current folder uri=%s", thisfn, folder );
 			if( folder && strlen( folder )){
 				na_settings_set_string( NA_IPREFS_IMPORT_ASSISTANT_URI, folder );
@@ -573,7 +573,7 @@ prepare_confirm( CactAssistantImport *window, GtkAssistant *assistant, GtkWidget
 	/* adding list of uris to import
 	 */
 	text = NULL;
-	uris = gtk_file_chooser_get_uris( GTK_FILE_CHOOSER( window->private->file_chooser ));
+	uris = NULL;
 	for( is = uris ; is ; is = is->next ){
 		g_debug( "%s: uri=%s", thisfn, ( const gchar * ) is->data );
 
@@ -637,7 +637,7 @@ assistant_apply( BaseAssistant *wnd, GtkAssistant *assistant )
 	updater = cact_application_get_updater( application );
 
 	memset( &importer_parms, '\0', sizeof( NAImporterParms ));
-	importer_parms.uris = gtk_file_chooser_get_uris( GTK_FILE_CHOOSER( window->private->file_chooser ));
+	importer_parms.uris = NULL;
 	importer_parms.check_fn = ( NAImporterCheckFn ) check_for_existence;
 	importer_parms.check_fn_data = main_window;
 	importer_parms.preferred_mode = na_import_mode_get_id( NA_IMPORT_MODE( window->private->mode ));
@@ -746,7 +746,7 @@ prepare_importdone( CactAssistantImport *window, GtkAssistant *assistant, GtkWid
 		/* display the uri
 		 */
 		file_vbox = gtk_box_new( GTK_ORIENTATION_VERTICAL, 4 );
-		gtk_box_pack_start( GTK_BOX( vbox ), file_vbox, FALSE, FALSE, 0 );
+		gtk_box_append( GTK_BOX( vbox ), file_vbox);
 
 		color = result->imported ? "blue" : "red";
 		text = g_markup_printf_escaped( "<span foreground=\"%s\">%s</span>", color, result->uri );
@@ -755,7 +755,7 @@ prepare_importdone( CactAssistantImport *window, GtkAssistant *assistant, GtkWid
 		g_free( text );
 		g_object_set( G_OBJECT( file_uri ), "xalign", 0, NULL );
 		g_object_set( G_OBJECT( file_uri ), "xpad", width, NULL );
-		gtk_box_pack_start( GTK_BOX( file_vbox ), file_uri, FALSE, FALSE, 0 );
+		gtk_box_append( GTK_BOX( file_vbox ), file_uri);
 
 		/* display the import log
 		 */
@@ -787,11 +787,11 @@ prepare_importdone( CactAssistantImport *window, GtkAssistant *assistant, GtkWid
 		}
 
 		file_report = gtk_label_new( text );
-		gtk_label_set_line_wrap( GTK_LABEL( file_report ), TRUE );
-		gtk_label_set_line_wrap_mode( GTK_LABEL( file_report ), PANGO_WRAP_WORD );
+		gtk_label_set_wrap( GTK_LABEL( file_report ), TRUE );
+		gtk_label_set_wrap_mode( GTK_LABEL( file_report ), PANGO_WRAP_WORD );
 		g_object_set( G_OBJECT( file_report ), "xalign", 0, NULL );
 		g_object_set( G_OBJECT( file_report ), "xpad", 2*width, NULL );
-		gtk_box_pack_start( GTK_BOX( file_vbox ), file_report, FALSE, FALSE, 0 );
+		gtk_box_append( GTK_BOX( file_vbox ), file_report);
 	}
 
 	mode_id = na_ioption_get_id( window->private->mode );
@@ -826,9 +826,9 @@ find_widget_from_page( GtkWidget *page, const gchar *name )
 {
 	GtkWidget *widget;
 
-	g_return_val_if_fail( GTK_IS_CONTAINER( page ), NULL );
+	g_return_val_if_fail( GTK_IS_WIDGET( page ), NULL );
 
-	widget = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), name );
+	widget = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), name );
 
 	return( widget );
 }

@@ -432,6 +432,12 @@ child_watch_fn( GPid pid, gint status, ChildStr *child_str )
 }
 
 static void
+na_tokens_dialog_response_cb( GtkDialog *dialog, gint response_id, gpointer user_data )
+{
+	g_main_loop_quit( ( GMainLoop * ) user_data );
+}
+
+static void
 display_output( const gchar *command, int fd_stdout, int fd_stderr )
 {
 	GtkWidget *dialog;
@@ -450,8 +456,16 @@ display_output( const gchar *command, int fd_stdout, int fd_stderr )
 					_( "Standard output:" ), std_output,
 					_( "Standard error:" ), std_error );
 
-	gtk_dialog_run( GTK_DIALOG( dialog ));
-	gtk_widget_destroy( dialog );
+	{
+		GMainLoop *loop = g_main_loop_new( NULL, FALSE );
+		g_signal_connect( dialog, "response",
+				G_CALLBACK( na_tokens_dialog_response_cb ), loop );
+		gtk_widget_set_visible( dialog, TRUE );
+		g_main_loop_run( loop );
+		g_main_loop_unref( loop );
+	}
+
+	gtk_window_destroy( GTK_WINDOW( dialog ));
 
 	g_free( std_output );
 	g_free( std_error );

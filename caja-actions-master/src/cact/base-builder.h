@@ -61,7 +61,7 @@ typedef struct _BaseBuilderPrivate       BaseBuilderPrivate;
 
 typedef struct {
 	/*< private >*/
-	GtkBuilder          parent;
+	GObject             parent;
 	BaseBuilderPrivate *private;
 }
 	BaseBuilder;
@@ -70,7 +70,7 @@ typedef struct _BaseBuilderClassPrivate  BaseBuilderClassPrivate;
 
 typedef struct {
 	/*< private >*/
-	GtkBuilderClass          parent;
+	GObjectClass         parent;
 	BaseBuilderClassPrivate *private;
 }
 	BaseBuilderClass;

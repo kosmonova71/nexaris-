@@ -77,7 +77,8 @@ static void           initialize_gtk( NAImporterAsk *dialog, GtkWindow *toplevel
 static void           initialize_window( NAImporterAsk *dialog, GtkWindow *toplevel );
 static void           get_selected_mode( NAImporterAsk *editor );
 static void           on_destroy_toplevel( GtkWindow *toplevel, NAImporterAsk *dialog );
-static gboolean       on_dialog_response( NAImporterAsk *editor, gint code );
+static gboolean on_dialog_response_loop( GtkDialog *dialog, gint response_id, gpointer user_data );
+static gboolean on_dialog_response( NAImporterAsk *editor, gint code );
 
 GType
 na_importer_ask_get_type( void )
@@ -226,7 +227,7 @@ instance_finalize( GObject *dialog )
 	self = NA_IMPORTER_ASK( dialog );
 
 	if( self->private->toplevel ){
-		gtk_widget_destroy( GTK_WIDGET( self->private->toplevel ));
+		gtk_window_destroy( GTK_WINDOW( self->private->toplevel ));
 	}
 
 	g_free( self->private );
@@ -325,7 +326,6 @@ na_importer_ask_user( const NAObjectItem *importing, const NAObjectItem *existin
 	static const gchar *thisfn = "na_importer_ask_user";
 	NAImporterAsk *dialog;
 	guint mode;
-	gint code;
 
 	g_return_val_if_fail( NA_IS_OBJECT_ITEM( importing ), IMPORTER_MODE_NO_IMPORT );
 	g_return_val_if_fail( NA_IS_OBJECT_ITEM( existing ), IMPORTER_MODE_NO_IMPORT );
@@ -344,15 +344,19 @@ na_importer_ask_user( const NAObjectItem *importing, const NAObjectItem *existin
 
 		initialize_window( dialog, dialog->private->toplevel );
 
-		do {
-			code = gtk_dialog_run( GTK_DIALOG( dialog->private->toplevel ));
-		} while ( !on_dialog_response( dialog, code ));
+		GMainLoop *loop = g_main_loop_new( NULL, FALSE );
+		g_object_set_data( G_OBJECT( dialog->private->toplevel ), "loop", loop );
+		g_signal_connect( G_OBJECT( dialog->private->toplevel ), "response",
+				G_CALLBACK( on_dialog_response_loop ), dialog );
+		gtk_widget_set_visible( GTK_WIDGET( dialog->private->toplevel ), TRUE );
+		g_main_loop_run( loop );
+		g_main_loop_unref( loop );
 
 		mode = dialog->private->mode;
 		na_gtk_utils_save_window_position( dialog->private->toplevel, NA_IPREFS_IMPORT_ASK_USER_WSP );
 
 		if( parms->parent ){
-			gtk_widget_hide( GTK_WIDGET( dialog->private->toplevel ));
+			gtk_widget_set_visible( GTK_WIDGET( dialog->private->toplevel ), FALSE );
 
 		} else {
 			g_object_unref( dialog );
@@ -371,7 +375,7 @@ initialize_gtk( NAImporterAsk *dialog, GtkWindow *toplevel )
 
 	g_debug( "%s: dialog=%p, toplevel=%p", thisfn, ( void * ) dialog, ( void * ) toplevel );
 
-	container = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( toplevel ), "AskModeVBox" );
+	container = na_gtk_utils_find_widget_by_name( GTK_WIDGET( toplevel ), "AskModeVBox" );
 	na_ioptions_list_gtk_init( NA_IOPTIONS_LIST( dialog ), container, FALSE );
 }
 
@@ -405,16 +409,16 @@ initialize_window( NAImporterAsk *editor, GtkWindow *toplevel )
 				imported_label, editor->private->parms->uri, existing_label );
 	}
 
-	widget = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( toplevel ), "ImporterAskLabel" );
+	widget = na_gtk_utils_find_widget_by_name( GTK_WIDGET( toplevel ), "ImporterAskLabel" );
 	gtk_label_set_text( GTK_LABEL( widget ), label );
 	g_free( label );
 
-	widget = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( toplevel ), "AskModeVBox" );
+	widget = na_gtk_utils_find_widget_by_name( GTK_WIDGET( toplevel ), "AskModeVBox" );
 	mode_id = na_settings_get_string( NA_IPREFS_IMPORT_ASK_USER_LAST_MODE, NULL, NULL );
 	na_ioptions_list_set_default( NA_IOPTIONS_LIST( editor ), widget, mode_id );
 	g_free( mode_id );
 
-	button = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( toplevel ), "AskKeepChoiceButton" );
+	button = na_gtk_utils_find_widget_by_name( GTK_WIDGET( toplevel ), "AskKeepChoiceButton" );
 	gtk_toggle_button_set_active( GTK_TOGGLE_BUTTON( button ), editor->private->parms->keep_choice );
 
 	na_gtk_utils_restore_window_position( toplevel, NA_IPREFS_IMPORT_ASK_USER_WSP );
@@ -430,7 +434,7 @@ get_selected_mode( NAImporterAsk *editor )
 	GtkWidget *button;
 	gboolean keep;
 
-	widget = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( editor->private->toplevel ), "AskModeVBox" );
+	widget = na_gtk_utils_find_widget_by_name( GTK_WIDGET( editor->private->toplevel ), "AskModeVBox" );
 	mode = na_ioptions_list_get_selected( NA_IOPTIONS_LIST( editor ), widget );
 
 	mode_id = na_ioption_get_id( mode );
@@ -439,7 +443,7 @@ get_selected_mode( NAImporterAsk *editor )
 
 	editor->private->mode = na_import_mode_get_id( NA_IMPORT_MODE( mode ));
 
-	button = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( editor->private->toplevel ), "AskKeepChoiceButton" );
+	button = na_gtk_utils_find_widget_by_name( GTK_WIDGET( editor->private->toplevel ), "AskKeepChoiceButton" );
 	keep = gtk_toggle_button_get_active( GTK_TOGGLE_BUTTON( button ));
 	na_settings_set_boolean( NA_IPREFS_IMPORT_ASK_USER_KEEP_LAST_CHOICE, keep );
 }
@@ -493,5 +497,16 @@ on_dialog_response( NAImporterAsk *editor, gint code )
 			break;
 	}
 
+	return( FALSE );
+}
+
+static gboolean
+on_dialog_response_loop( GtkDialog *dialog, gint response_id, gpointer user_data )
+{
+	NAImporterAsk *editor = NA_IMPORTER_ASK( user_data );
+	gboolean done = on_dialog_response( editor, response_id );
+	if( done ){
+		g_main_loop_quit( ( GMainLoop * ) g_object_get_data( G_OBJECT( dialog ), "loop" ));
+	}
 	return( FALSE );
 }

@@ -41,10 +41,10 @@ G_BEGIN_DECLS
 
 /* widget hierarchy
  */
-GtkWidget *na_gtk_utils_find_widget_by_name( GtkContainer *container, const gchar *name );
+GtkWidget *na_gtk_utils_find_widget_by_name( GtkWidget *widget, const gchar *name );
 
 #ifdef NA_MAINTAINER_MODE
-void       na_gtk_utils_dump_children          ( GtkContainer *container );
+void       na_gtk_utils_dump_children          ( GtkWidget *widget );
 #endif
 
 /* window size and position
@@ -56,11 +56,11 @@ void       na_gtk_utils_save_window_position   ( GtkWindow *toplevel, const gcha
  */
 void       na_gtk_utils_set_editable( GObject *widget, gboolean editable );
 
-void       na_gtk_utils_radio_set_initial_state  ( GtkRadioButton *button,
+void       na_gtk_utils_radio_set_initial_state  ( GtkCheckButton *button,
 				GCallback toggled_handler, void *user_data,
 				gboolean editable, gboolean sensitive );
 
-void       na_gtk_utils_radio_reset_initial_state( GtkRadioButton *button, GCallback toggled_handler );
+void       na_gtk_utils_radio_reset_initial_state( GtkCheckButton *button, GCallback toggled_handler );
 
 /* default height of a panel bar (dirty hack!)
  */
@@ -70,6 +70,7 @@ void       na_gtk_utils_radio_reset_initial_state( GtkRadioButton *button, GCall
 #define NA_TOGGLE_DATA_BUTTON			"na-toggle-data-button"
 #define NA_TOGGLE_DATA_HANDLER			"na-toggle-data-handler"
 #define NA_TOGGLE_DATA_USER_DATA		"na-toggle-data-user-data"
+#define NA_TOGGLE_DATA_GROUP_LEADER		"na-toggle-data-group-leader"
 
 G_END_DECLS
 

@@ -31,6 +31,7 @@
 #include <config.h>
 #endif
 
+#include <gdk/gdk.h>
 #include <gdk/gdkkeysyms.h>
 
 #include <api/na-core-utils.h>
@@ -70,7 +71,7 @@ static void     instance_finalize( GObject *dialog );
 static void     on_base_initialize_gtk( CactAddSchemeDialog *editor, GtkDialog *toplevel, gpointer user_data );
 static void     on_base_initialize_window( CactAddSchemeDialog *editor, gpointer user_data );
 static void     on_base_show_widgets( CactAddSchemeDialog *editor, gpointer user_data );
-static gboolean on_button_press_event( GtkWidget *widget, GdkEventButton *event, CactAddSchemeDialog *dialog );
+static gboolean on_button_press_event( GtkWidget *widget, gpointer event, CactAddSchemeDialog *dialog );
 static void     on_cancel_clicked( GtkButton *button, CactAddSchemeDialog *editor );
 static void     on_ok_clicked( GtkButton *button, CactAddSchemeDialog *editor );
 static void     on_selection_changed( const gchar *scheme, gboolean used, CactAddSchemeDialog *dialog );
@@ -365,17 +366,9 @@ on_base_show_widgets( CactAddSchemeDialog *dialog, gpointer user_data )
 }
 
 static gboolean
-on_button_press_event( GtkWidget *widget, GdkEventButton *event, CactAddSchemeDialog *dialog )
+on_button_press_event( GtkWidget *widget, gpointer event, CactAddSchemeDialog *dialog )
 {
-	gboolean stop = FALSE;
-
-	/* double-click of left button */
-	if( event->type == GDK_2BUTTON_PRESS && event->button == 1 ){
-		try_for_send_ok( dialog );
-		stop = TRUE;
-	}
-
-	return( stop );
+	return FALSE; /* stubbed */
 }
 
 static void

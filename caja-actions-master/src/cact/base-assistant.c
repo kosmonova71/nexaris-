@@ -33,6 +33,7 @@
 
 #include <glib.h>
 #include <glib/gi18n.h>
+#include <gtk/gtk.h>
 
 #include "base-application.h"
 #include "base-assistant.h"
@@ -57,6 +58,20 @@ struct _BaseAssistantPrivate {
 	/* internals
 	 */
 	gboolean escape_key_pressed;
+
+	/* GTK4 navigation: GtkAssistant is gone, pages live in a GtkStack and
+	 * the assistant buttons are plain GtkButtons.
+	 */
+	GtkStack    *stack;
+	GtkWidget  **pages;			/* page contents, in stack order */
+	GtkStackPage **stack_pages;
+	guint        n_pages;
+	gboolean    *page_complete;
+	guint        current_page;
+	GtkWidget   *back_button;
+	GtkWidget   *next_button;
+	GtkWidget   *cancel_button;
+	gulong       nav_handler_id;
 };
 
 /* instance properties
@@ -81,14 +96,17 @@ static void     instance_constructed( GObject *window );
 static void     instance_dispose( GObject *window );
 static void     instance_finalize( GObject *window );
 
-static void     on_initialize_base_window( BaseAssistant *window );
+static void     on_base_initialize_window( BaseAssistant *window );
 static int      do_run( BaseWindow *window );
-static gboolean on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, BaseAssistant *assistant );
-static void     on_apply( GtkAssistant *assistant, BaseAssistant *window );
-static void     on_prepare( GtkAssistant *assistant, GtkWidget *page, BaseAssistant *window );
-static void     on_cancel( GtkAssistant *assistant, BaseAssistant *window );
-static void     on_close( GtkAssistant *assistant, BaseAssistant *window );
-static void     do_close( BaseAssistant *window, GtkAssistant *assistant );
+static gboolean on_key_pressed_event( GtkWidget *widget, GdkKeyEvent *event, BaseAssistant *assistant );
+
+static void     on_stack_child_notified( GtkStack *stack, GtkStackPage *page, BaseAssistant *window );
+static void     update_nav_buttons( BaseAssistant *window );
+static void     show_page( BaseAssistant *window, guint index );
+static void     on_nav_back( BaseAssistant *window );
+static void     on_nav_next( BaseAssistant *window );
+static void     on_nav_cancel( BaseAssistant *window );
+static void     do_close( BaseAssistant *window );
 
 GType
 base_assistant_get_type( void )
@@ -267,7 +285,7 @@ instance_constructed( GObject *window )
 				BASE_WINDOW( window ),
 				G_OBJECT( window ),
 				BASE_SIGNAL_INITIALIZE_WINDOW,
-				G_CALLBACK( on_initialize_base_window ));
+				G_CALLBACK( on_base_initialize_window ));
 	}
 }
 
@@ -286,7 +304,10 @@ instance_dispose( GObject *window )
 
 		priv->dispose_has_run = TRUE;
 
-		gtk_main_quit();
+		if( priv->stack && priv->nav_handler_id ){
+			g_signal_handler_disconnect( priv->stack, priv->nav_handler_id );
+			priv->nav_handler_id = 0;
+		}
 
 		/* chain up to the parent class */
 		if( G_OBJECT_CLASS( st_parent_class )->dispose ){
@@ -307,6 +328,10 @@ instance_finalize( GObject *window )
 
 	priv = BASE_ASSISTANT( window )->private;
 
+	g_free( priv->pages );
+	g_free( priv->stack_pages );
+	g_free( priv->page_complete );
+
 	g_free( priv );
 
 	/* chain call to parent class */
@@ -315,62 +340,277 @@ instance_finalize( GObject *window )
 	}
 }
 
+/*
+ * Build the GtkStack navigation once the toplevel GtkWindow has been
+ * loaded from the UI definition. The UI must contain a GtkStack named
+ * "assistant-stack" and an action bar GtkBox named "assistant-actions".
+ */
 static void
-on_initialize_base_window( BaseAssistant *window )
+on_base_initialize_window( BaseAssistant *window )
 {
-	static const gchar *thisfn = "base_assistant_on_initialize_base_window";
-	GtkWindow *toplevel;
+	static const gchar *thisfn = "base_assistant_on_base_initialize_window";
+	BaseAssistantPrivate *priv;
+	GtkWidget *stack_widget;
+	GtkWidget *actions_widget;
+	guint i = 0;
 
 	g_return_if_fail( BASE_IS_ASSISTANT( window ));
 
+	priv = BASE_ASSISTANT( window )->private;
+
+	if( priv->dispose_has_run || priv->stack ){
+		return;
+	}
+
 	g_debug( "%s: window=%p (%s)", thisfn, ( void * ) window, G_OBJECT_TYPE_NAME( window ));
 
-	if( !window->private->dispose_has_run ){
+	stack_widget = base_window_get_widget( BASE_WINDOW( window ), "assistant-stack" );
+	actions_widget = base_window_get_widget( BASE_WINDOW( window ), "assistant-actions" );
 
-		toplevel = base_window_get_gtk_toplevel( BASE_WINDOW( window ));
-		g_return_if_fail( GTK_IS_ASSISTANT( toplevel ));
+	if( !GTK_IS_STACK( stack_widget ) || !GTK_IS_BOX( actions_widget )){
+		g_warning( "%s: assistant UI is missing 'assistant-stack'/'assistant-actions'", thisfn );
+		return;
+	}
 
-		/* deals with 'Esc' key
-		 */
-		base_window_signal_connect(
-				BASE_WINDOW( window ),
-				G_OBJECT( toplevel ),
-				"key-press-event",
-				G_CALLBACK( on_key_pressed_event ));
+	priv->stack = GTK_STACK( stack_widget );
+	priv->n_pages = 0;
 
-		/* transforms 'prepare' and 'apply' messages into virtual methods
-		 */
-		base_window_signal_connect(
-				BASE_WINDOW( window ),
-				G_OBJECT( toplevel ),
-				"prepare",
-				G_CALLBACK( on_prepare ));
+	/* count the page widgets (direct children of the stack) */
+	for( GtkWidget *ch = gtk_widget_get_first_child( stack_widget ); ch ; ch = gtk_widget_get_next_sibling( ch )){
+		priv->n_pages += 1;
+	}
 
-		base_window_signal_connect(
-				BASE_WINDOW( window ),
-				G_OBJECT( toplevel ),
-				"apply",
-				G_CALLBACK( on_apply ));
+	if( priv->n_pages == 0 ){
+		g_warning( "%s: assistant stack has no pages", thisfn );
+		return;
+	}
 
-		/* close the assistant
-		 */
-		base_window_signal_connect(
-				BASE_WINDOW( window ),
-				G_OBJECT( toplevel ),
-				"cancel",
-				G_CALLBACK( on_cancel ));
+	priv->pages = g_new0( GtkWidget *, priv->n_pages );
+	priv->stack_pages = g_new0( GtkStackPage *, priv->n_pages );
+	priv->page_complete = g_new0( gboolean, priv->n_pages );
 
-		base_window_signal_connect(
-				BASE_WINDOW( window ),
-				G_OBJECT( toplevel ),
-				"close",
-				G_CALLBACK( on_close ));
+	for( GtkWidget *ch = gtk_widget_get_first_child( stack_widget ); ch ; ch = gtk_widget_get_next_sibling( ch ), i++ ){
+		priv->pages[i] = ch;
+		priv->stack_pages[i] = gtk_stack_get_page( priv->stack, ch );
+	}
+
+	priv->page_complete[0] = TRUE;
+	priv->current_page = 0;
+
+	priv->back_button = gtk_button_new_with_label( _( "Back" ));
+	priv->next_button = gtk_button_new_with_label( _( "Next" ));
+	priv->cancel_button = gtk_button_new_with_label( _( "Cancel" ));
+
+	gtk_box_append( GTK_BOX( actions_widget ), priv->back_button );
+	gtk_box_append( GTK_BOX( actions_widget ), priv->next_button );
+	gtk_box_append( GTK_BOX( actions_widget ), priv->cancel_button );
+
+	gtk_widget_set_visible( priv->back_button, TRUE );
+	gtk_widget_set_visible( priv->next_button, TRUE );
+	gtk_widget_set_visible( priv->cancel_button, TRUE );
+
+	g_signal_connect( priv->back_button, "clicked", G_CALLBACK( on_nav_back ), window );
+	g_signal_connect( priv->next_button, "clicked", G_CALLBACK( on_nav_next ), window );
+	g_signal_connect( priv->cancel_button, "clicked", G_CALLBACK( on_nav_cancel ), window );
+
+	priv->nav_handler_id = g_signal_connect(
+			priv->stack,
+			"child-notified",
+			G_CALLBACK( on_stack_child_notified ),
+			window );
+
+	/* deals with 'Esc' key */
+	base_window_signal_connect(
+			BASE_WINDOW( window ),
+			G_OBJECT( base_window_get_gtk_toplevel( BASE_WINDOW( window ) )),
+			"key-press-event",
+			G_CALLBACK( on_key_pressed_event ));
+
+	gtk_stack_set_visible_child( priv->stack, priv->pages[0] );
+	update_nav_buttons( window );
+}
+
+static void
+on_stack_child_notified( GtkStack *stack, GtkStackPage *page, BaseAssistant *window )
+{
+	BaseAssistantPrivate *priv;
+	guint i;
+
+	g_return_if_fail( BASE_IS_ASSISTANT( window ));
+
+	priv = BASE_ASSISTANT( window )->private;
+
+	if( priv->dispose_has_run ){
+		return;
+	}
+
+	for( i = 0 ; i < priv->n_pages ; i++ ){
+		if( priv->stack_pages[i] == page ){
+			priv->current_page = i;
+			break;
+		}
+	}
+
+	update_nav_buttons( window );
+
+	if( BASE_ASSISTANT_GET_CLASS( window )->prepare ){
+		BASE_ASSISTANT_GET_CLASS( window )->prepare( window, priv->current_page );
 	}
 }
 
+static void
+update_nav_buttons( BaseAssistant *window )
+{
+	static const gchar *thisfn = "base_assistant_update_nav_buttons";
+	BaseAssistantPrivate *priv;
+	const gchar *label;
+
+	g_return_if_fail( BASE_IS_ASSISTANT( window ));
+
+	priv = BASE_ASSISTANT( window )->private;
+
+	if( priv->dispose_has_run || !priv->stack ){
+		return;
+	}
+
+	g_debug( "%s: page=%u of %u", thisfn, priv->current_page, priv->n_pages );
+
+	gtk_widget_set_sensitive( priv->back_button, priv->current_page > 0 );
+
+	if( priv->current_page + 1 >= priv->n_pages ){
+		label = _( "Close" );
+		gtk_widget_set_sensitive( priv->next_button, TRUE );
+		gtk_widget_set_visible( priv->cancel_button, FALSE );
+	} else {
+		label = ( priv->current_page + 1 == priv->n_pages - 1 )
+				? _( "Finish" )
+				: _( "Next" );
+		gtk_widget_set_sensitive( priv->next_button,
+				priv->page_complete[priv->current_page] );
+		gtk_widget_set_visible( priv->cancel_button, TRUE );
+	}
+
+	gtk_button_set_label( GTK_BUTTON( priv->next_button ), label );
+}
+
+static void
+show_page( BaseAssistant *window, guint index )
+{
+	BaseAssistantPrivate *priv;
+
+	g_return_if_fail( BASE_IS_ASSISTANT( window ));
+
+	priv = BASE_ASSISTANT( window )->private;
+
+	if( priv->dispose_has_run || !priv->stack ){
+		return;
+	}
+
+	if( index >= priv->n_pages ){
+		return;
+	}
+
+	gtk_stack_set_visible_child( priv->stack, priv->pages[index] );
+}
+
+static void
+on_nav_back( BaseAssistant *window )
+{
+	BaseAssistantPrivate *priv;
+
+	g_return_if_fail( BASE_IS_ASSISTANT( window ));
+
+	priv = BASE_ASSISTANT( window )->private;
+
+	if( !priv->stack || priv->dispose_has_run ){
+		return;
+	}
+
+	if( priv->current_page > 0 ){
+		show_page( window, priv->current_page - 1 );
+	}
+}
+
+static void
+on_nav_next( BaseAssistant *window )
+{
+	BaseAssistantPrivate *priv;
+
+	g_return_if_fail( BASE_IS_ASSISTANT( window ));
+
+	priv = BASE_ASSISTANT( window )->private;
+
+	if( !priv->stack || priv->dispose_has_run ){
+		return;
+	}
+
+	if( priv->current_page + 1 >= priv->n_pages ){
+		do_close( window );
+		return;
+	}
+
+	if( priv->current_page + 1 == priv->n_pages - 1 ){
+		/* the confirm page: apply and move to the summary page */
+		if( BASE_ASSISTANT_GET_CLASS( window )->apply ){
+			BASE_ASSISTANT_GET_CLASS( window )->apply( window );
+		}
+		show_page( window, priv->n_pages - 1 );
+		return;
+	}
+
+	if( priv->page_complete[priv->current_page] ){
+		show_page( window, priv->current_page + 1 );
+	}
+}
+
+static void
+on_nav_cancel( BaseAssistant *window )
+{
+	static const gchar *thisfn = "base_assistant_on_nav_cancel";
+	BaseAssistantPrivate *priv;
+	gboolean ok = TRUE;
+	gchar *msg;
+
+	g_return_if_fail( BASE_IS_ASSISTANT( window ));
+
+	priv = BASE_ASSISTANT( window )->private;
+
+	if( priv->dispose_has_run ){
+		return;
+	}
+
+	g_debug( "%s: window=%p", thisfn, ( void * ) window );
+
+	if( priv->warn_on_escape && priv->escape_key_pressed ){
+
+		msg = g_strdup( _( "Are you sure you want to quit this assistant ?" ));
+		ok = base_window_display_yesno_dlg( BASE_WINDOW( window ), msg, NULL );
+		g_free( msg );
+	}
+
+	priv->escape_key_pressed = FALSE;
+
+	if( ok ){
+		do_close( window );
+	}
+}
+
+static void
+do_close( BaseAssistant *window )
+{
+	static const gchar *thisfn = "base_assistant_do_close";
+
+	g_debug( "%s: window=%p", thisfn, ( void * ) window );
+
+	g_object_unref( window );
+}
+
 /*
- * run the assistant in a main event loop, which will be quitted
- * at dispose time
+ * run the assistant.
+ *
+ * GTK4 has no gtk_main(): the GtkApplication main loop (started by
+ * base_application_run_with_args) drives the assistant, which is shown by
+ * base_window_init()/show_widgets.
  */
 static int
 do_run( BaseWindow *window )
@@ -383,13 +623,8 @@ do_run( BaseWindow *window )
 	code = BASE_EXIT_CODE_INIT_WINDOW;
 
 	if( !BASE_ASSISTANT( window )->private->dispose_has_run ){
-
-		g_debug( "%s: window=%p (%s), starting gtk_main",
-				thisfn,
+		g_debug( "%s: window=%p (%s)", thisfn,
 				( void * ) window, G_OBJECT_TYPE_NAME( window ));
-
-		gtk_main();
-
 		code = BASE_EXIT_CODE_OK;
 	}
 
@@ -397,92 +632,133 @@ do_run( BaseWindow *window )
 }
 
 static gboolean
-on_key_pressed_event( GtkWidget *widget, GdkEventKey *event, BaseAssistant *assistant )
+on_key_pressed_event( GtkWidget *widget, GdkKeyEvent *event, BaseAssistant *assistant )
 {
 	gboolean stop = FALSE;
-	GtkWindow *toplevel;
 
 	g_return_val_if_fail( BASE_IS_ASSISTANT( assistant ), FALSE );
 
 	if( !assistant->private->dispose_has_run ){
 
-		if( event->keyval == CACT_KEY_Escape && assistant->private->quit_on_escape ){
+		if( gdk_key_event_get_keyval( ( GdkEvent * ) event ) == CACT_KEY_Escape && assistant->private->quit_on_escape ){
 
-				assistant->private->escape_key_pressed = TRUE;
-				toplevel = base_window_get_gtk_toplevel( BASE_WINDOW( assistant ));
-				g_signal_emit_by_name( toplevel, "cancel", toplevel );
-				stop = TRUE;
+			assistant->private->escape_key_pressed = TRUE;
+			on_nav_cancel( assistant );
+			stop = TRUE;
 		}
 	}
 
 	return( stop );
 }
 
-static void
-on_prepare( GtkAssistant *assistant, GtkWidget *page, BaseAssistant *window )
+/*
+ * base_assistant_get_page:
+ * @window: this #BaseAssistant instance.
+ * @index:  the zero-based page index.
+ *
+ * Returns: the page widget shown in the assistant's #GtkStack, or %NULL.
+ */
+GtkWidget *
+base_assistant_get_page( BaseAssistant *window, guint index )
 {
-	g_return_if_fail( BASE_IS_ASSISTANT( window ));
+	BaseAssistantPrivate *priv;
 
-	if( BASE_ASSISTANT_GET_CLASS( window )->prepare ){
-		BASE_ASSISTANT_GET_CLASS( window )->prepare( window, assistant, page );
+	g_return_val_if_fail( BASE_IS_ASSISTANT( window ), NULL );
+
+	priv = BASE_ASSISTANT( window )->private;
+
+	if( priv->dispose_has_run || !priv->pages || index >= priv->n_pages ){
+		return( NULL );
 	}
-}
 
-static void
-on_apply( GtkAssistant *assistant, BaseAssistant *window )
-{
-	g_return_if_fail( BASE_IS_ASSISTANT( window ));
-
-	if( BASE_ASSISTANT_GET_CLASS( window )->apply ){
-		BASE_ASSISTANT_GET_CLASS( window )->apply( window, assistant );
-	}
+	return( priv->pages[index] );
 }
 
 /*
- * either the 'Cancel' button has been clicked
- * or the 'cancel' message has been emitted on the toplevel GtkAssistant
- * due to the 'Escape' key being pressed and 'quit-on-cancel' property
- * is true
+ * base_assistant_set_page_complete:
+ * @window: this #BaseAssistant instance.
+ * @page:   a page previously returned by #base_assistant_get_page.
+ * @complete: whether the page is complete.
  */
-static void
-on_cancel( GtkAssistant *assistant, BaseAssistant *window )
+void
+base_assistant_set_page_complete( BaseAssistant *window, GtkWidget *page, gboolean complete )
 {
-	static const gchar *thisfn = "base_assistant_on_cancel";
-	gboolean ok = TRUE;
-	gchar *msg;
+	static const gchar *thisfn = "base_assistant_set_page_complete";
+	BaseAssistantPrivate *priv;
+	guint i;
 
 	g_return_if_fail( BASE_IS_ASSISTANT( window ));
 
-	g_debug( "%s: window=%p, assistant=%p", thisfn, ( void * ) window, ( void * ) assistant );
+	priv = BASE_ASSISTANT( window )->private;
 
-	if( window->private->warn_on_escape && window->private->escape_key_pressed ){
-
-		msg = g_strdup( _( "Are you sure you want to quit this assistant ?" ));
-		ok = base_window_display_yesno_dlg( BASE_WINDOW( window ), msg, NULL );
-		g_free( msg );
+	if( priv->dispose_has_run || !priv->page_complete ){
+		return;
 	}
 
-	window->private->escape_key_pressed = FALSE;
-
-	if( ok ){
-		do_close( window, assistant );
+	for( i = 0 ; i < priv->n_pages ; i++ ){
+		if( priv->pages[i] == page ){
+			priv->page_complete[i] = complete;
+			update_nav_buttons( window );
+			return;
+		}
 	}
+
+	g_warning( "%s: page %p is not part of the assistant", thisfn, ( void * ) page );
 }
 
-static void
-on_close( GtkAssistant *assistant, BaseAssistant *window )
+/*
+ * base_assistant_get_current_page:
+ * @window: this #BaseAssistant instance.
+ *
+ * Returns: the zero-based index of the visible page, or %GUINT_MAX if the
+ * assistant is not initialized.
+ */
+guint
+base_assistant_get_current_page( BaseAssistant *window )
+{
+	BaseAssistantPrivate *priv;
+
+	g_return_val_if_fail( BASE_IS_ASSISTANT( window ), G_MAXUINT );
+
+	priv = BASE_ASSISTANT( window )->private;
+
+	if( priv->dispose_has_run || !priv->stack ){
+		return( G_MAXUINT );
+	}
+
+	return( priv->current_page );
+}
+
+/*
+ * base_assistant_update_buttons_state:
+ * @window: this #BaseAssistant instance.
+ */
+void
+base_assistant_update_buttons_state( BaseAssistant *window )
 {
 	g_return_if_fail( BASE_IS_ASSISTANT( window ));
 
-	do_close( window, assistant );
+	update_nav_buttons( window );
 }
 
-static void
-do_close( BaseAssistant *window, GtkAssistant *assistant )
+/*
+ * base_assistant_get_stack:
+ * @window: this #BaseAssistant instance.
+ *
+ * Returns: the #GtkStack holding the assistant pages, or %NULL.
+ */
+GtkStack *
+base_assistant_get_stack( BaseAssistant *window )
 {
-	static const gchar *thisfn = "base_assistant_do_close";
+	BaseAssistantPrivate *priv;
 
-	g_debug( "%s: window=%p, assistant=%p", thisfn, ( void * ) window, ( void * ) assistant );
+	g_return_val_if_fail( BASE_IS_ASSISTANT( window ), NULL );
 
-	g_object_unref( window );
+	priv = BASE_ASSISTANT( window )->private;
+
+	if( priv->dispose_has_run ){
+		return( NULL );
+	}
+
+	return( priv->stack );
 }

@@ -566,9 +566,10 @@ radio_button_draw_vbox( GtkWidget *container_parent, const NAIOption *option )
 	label = na_ioption_get_label( option );
 	first = get_options_list_first_button( container_parent );
 	if( first ){
-		button = gtk_radio_button_new_with_label_from_widget( GTK_RADIO_BUTTON( first ), label );
+		button = gtk_check_button_new_with_label( label );
+		gtk_check_button_set_group( GTK_CHECK_BUTTON( button ), GTK_CHECK_BUTTON( first ));
 	} else {
-		button = gtk_radio_button_new_with_label( NULL, label );
+		button = gtk_check_button_new_with_label( label );
 		set_options_list_first_button( container_parent, button );
 	}
 	g_free( label );
@@ -578,7 +579,7 @@ radio_button_draw_vbox( GtkWidget *container_parent, const NAIOption *option )
 	g_object_set( G_OBJECT( button ), "tooltip-text", description, NULL );
 	g_free( description );
 
-	gtk_box_pack_start( GTK_BOX( container_parent ), button, FALSE, TRUE, 0 );
+	gtk_box_append( GTK_BOX( container_parent ), button );
 
 	set_options_list_option( button, g_object_ref(( gpointer ) option ));
 	g_object_weak_ref( G_OBJECT( button ), ( GWeakNotify ) radio_button_weak_notify, ( gpointer ) option );
@@ -742,10 +743,12 @@ na_ioptions_list_set_default(
 	set_options_list_option_id( container_parent, default_id );
 
 	if( GTK_IS_BOX( container_parent )){
-		gtk_container_foreach(
-				GTK_CONTAINER( container_parent ),
-				( GtkCallback ) radio_button_select_iter,
-				container_parent );
+		GtkWidget *child;
+		for( child = gtk_widget_get_first_child( container_parent );
+		     child ;
+		     child = gtk_widget_get_next_sibling( child )){
+			radio_button_select_iter( child, container_parent );
+		}
 
 	} else if( GTK_IS_TREE_VIEW( container_parent )){
 		model = gtk_tree_view_get_model( GTK_TREE_VIEW( container_parent ));
@@ -779,7 +782,7 @@ radio_button_select_iter( GtkWidget *button, GtkWidget *container_parent )
 	if( !strcmp( default_id, option_id )){
 		editable = get_options_list_editable( container_parent );
 		sensitive = get_options_list_sensitive( container_parent );
-		na_gtk_utils_radio_set_initial_state( GTK_RADIO_BUTTON( button ), NULL, NULL, editable, sensitive );
+		na_gtk_utils_radio_set_initial_state( GTK_CHECK_BUTTON( button ), NULL, NULL, editable, sensitive );
 		g_debug( "na_ioptions_list_radio_button_select_iter: container_parent=%p, set active button=%p",
 				( void * ) container_parent, ( void * ) button );
 	}
@@ -901,8 +904,12 @@ na_ioptions_list_get_selected( const NAIOptionsList *instance, GtkWidget *contai
 	option = NULL;
 
 	if( GTK_IS_BOX( container_parent )){
-		gtk_container_foreach( GTK_CONTAINER( container_parent ),
-				( GtkCallback ) radio_button_get_selected_iter, container_parent );
+		GtkWidget *child;
+		for( child = gtk_widget_get_first_child( container_parent );
+		     child ;
+		     child = gtk_widget_get_next_sibling( child )){
+			radio_button_get_selected_iter( child, container_parent );
+		}
 		option = get_options_list_option( container_parent );
 
 	} else if( GTK_IS_TREE_VIEW( container_parent )){

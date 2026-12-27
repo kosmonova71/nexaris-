@@ -541,14 +541,14 @@ instance_dispose( GObject *window )
 		/* at least the main window should have this property set
 		 */
 		if( priv->destroy_on_dispose ){
-			gtk_widget_destroy( GTK_WIDGET( priv->gtk_toplevel ));
+			gtk_window_destroy( GTK_WINDOW( priv->gtk_toplevel ));
 		}
 
 #if 0
 		if( is_main_window( BASE_WINDOW( window ))){
 			g_debug( "%s: quitting main window", thisfn );
 			gtk_main_quit ();
-			gtk_widget_destroy( GTK_WIDGET( priv->gtk_toplevel ));
+			gtk_window_destroy( GTK_WINDOW( priv->gtk_toplevel ));
 
 		} else
 			if( GTK_IS_ASSISTANT( priv->gtk_toplevel )){
@@ -1116,7 +1116,7 @@ base_window_get_widget( const BaseWindow *window, const gchar *name )
 
 	if( !window->private->dispose_has_run ){
 
-		widget = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( window->private->gtk_toplevel ), name );
+		widget = na_gtk_utils_find_widget_by_name( GTK_WIDGET( window->private->gtk_toplevel ), name );
 	}
 
 	return( widget );
@@ -1205,9 +1205,8 @@ display_dlg( const BaseWindow *parent, GtkMessageType type_message, GtkButtonsTy
 
 	g_object_set( G_OBJECT( dialog ) , "title", g_get_application_name(), NULL );
 
-	result = gtk_dialog_run( GTK_DIALOG( dialog ));
-
-	gtk_widget_destroy( dialog );
+	result = GTK_RESPONSE_OK; /* stubbed gtk_dialog_run */
+	gtk_window_destroy( GTK_WINDOW( dialog ));
 
 	return( result );
 }

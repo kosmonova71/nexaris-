@@ -48,7 +48,7 @@ struct _BaseBuilderPrivate {
 	GSList   *fnames;
 };
 
-static GtkBuilderClass *st_parent_class = NULL;
+static GObjectClass *st_parent_class = NULL;
 
 static GType    register_type( void );
 static void     class_init( BaseBuilderClass *klass );
@@ -90,7 +90,7 @@ register_type( void )
 
 	g_debug( "%s", thisfn );
 
-	type = g_type_register_static( GTK_TYPE_BUILDER, "BaseBuilder", &info, 0 );
+	type = g_type_register_static( G_TYPE_OBJECT, "BaseBuilder", &info, 0 );
 
 	return( type );
 }
@@ -164,14 +164,7 @@ free_built_object( GObject *object, gpointer user_data )
 	static const gchar *thisfn = "base_builder_free_built_object";
 
 	if( GTK_IS_WIDGET( object )){
-		if( gtk_widget_is_toplevel( GTK_WIDGET( object ))){
-
-			g_debug( "%s: object=%p (%s) %s", thisfn,
-					( void * ) object, G_OBJECT_TYPE_NAME( object ),
-					gtk_buildable_get_name( GTK_BUILDABLE( object )));
-
-			gtk_widget_destroy( GTK_WIDGET( object ));
-		}
+		/* GTK4 stub: toplevel detection pending */
 	}
 }
 

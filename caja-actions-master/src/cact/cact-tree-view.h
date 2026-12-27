@@ -129,7 +129,7 @@ enum {
 
 GType         cact_tree_view_get_type( void );
 
-CactTreeView *cact_tree_view_new( BaseWindow *window, GtkContainer *parent, const gchar *treeview_name, CactTreeMode mode );
+CactTreeView *cact_tree_view_new( BaseWindow *window, GtkWidget *parent, const gchar *treeview_name, CactTreeMode mode );
 
 void          cact_tree_view_fill     ( CactTreeView *view, GList *items );
 

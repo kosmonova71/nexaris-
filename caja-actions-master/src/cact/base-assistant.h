@@ -67,6 +67,10 @@ typedef struct _BaseAssistantClassPrivate  BaseAssistantClassPrivate;
  * @prepare: prepare a page to be displayed.
  *
  * This defines the virtual method a derived class may, should or must implement.
+ *
+ * Note: GTK4 has no #GtkAssistant, so @apply is invoked when the user
+ * activates the 'Finish' action on the confirm page, and @prepare is invoked
+ * with the zero-based page index every time that page becomes visible.
  */
 typedef struct {
 	/*< private >*/
@@ -77,20 +81,20 @@ typedef struct {
 	/**
 	 * apply:
 	 * @window: this #BaseAssistant instance.
-	 * @assistant: the #GtkAssistant toplevel.
 	 *
-	 * Invoked when the user has clicked on the 'Apply' button.
+	 * Invoked when the user has clicked on the 'Finish' button of the
+	 * assistant's confirm page.
 	 */
-	void ( *apply )  ( BaseAssistant *window, GtkAssistant *assistant );
+	void ( *apply )  ( BaseAssistant *window );
 
 	/**
 	 * prepare:
-	 * @window: this #BaseAssistance instance.
-	 * @assistant: the #GtkAssistant toplevel.
+	 * @window: this #BaseAssistant instance.
+	 * @page:   the zero-based index of the page which is about to be shown.
 	 *
-	 * Invoked when the Gtk+ runtime is preparing a page.
+	 * Invoked each time a page is about to be displayed.
 	 */
-	void ( *prepare )( BaseAssistant *window, GtkAssistant *assistant, GtkWidget *page );
+	void ( *prepare )( BaseAssistant *window, guint page );
 }
 	BaseAssistantClass;
 
@@ -102,6 +106,59 @@ typedef struct {
 #define BASE_PROP_WARN_ON_ESCAPE				"base-assistant-warn-on-escape"
 
 GType base_assistant_get_type( void );
+
+/**
+ * base_assistant_get_page:
+ * @window: this #BaseAssistant instance.
+ * @index:  the zero-based page index.
+ *
+ * Returns: the page widget which is shown in the assistant's #GtkStack,
+ * or %NULL if @index is out of range. The pointer is owned by the
+ * assistant's builder and must not be unreferenced.
+ */
+GtkWidget       *base_assistant_get_page              ( BaseAssistant *window,
+                                                        guint          index );
+
+/**
+ * base_assistant_set_page_complete:
+ * @window: this #BaseAssistant instance.
+ * @page:   a page previously returned by #base_assistant_get_page.
+ * @complete: whether the page is considered complete and the next action
+ *            may be enabled.
+ *
+ * GTK4 has no page-completeness concept; this records it and updates the
+ * assistant navigation buttons.
+ */
+void             base_assistant_set_page_complete     ( BaseAssistant *window,
+                                                        GtkWidget     *page,
+                                                        gboolean       complete );
+
+/**
+ * base_assistant_get_current_page:
+ * @window: this #BaseAssistant instance.
+ *
+ * Returns: the zero-based index of the currently visible page, or %G_MAXUINT
+ * if the assistant is not initialized.
+ */
+guint            base_assistant_get_current_page       ( BaseAssistant *window );
+
+/**
+ * base_assistant_update_buttons_state:
+ * @window: this #BaseAssistant instance.
+ *
+ * Recomputes the sensitivity and labels of the assistant navigation buttons
+ * from the current page and the page-completeness flags.
+ */
+void             base_assistant_update_buttons_state   ( BaseAssistant *window );
+
+/**
+ * base_assistant_get_stack:
+ * @window: this #BaseAssistant instance.
+ *
+ * Returns: the #GtkStack holding the assistant pages, or %NULL. The pointer
+ * is owned by the assistant's builder and must not be unreferenced.
+ */
+GtkStack        *base_assistant_get_stack              ( BaseAssistant *window );
 
 G_END_DECLS
 

@@ -1,3 +1,7 @@
+### caja-actions (unreleased)
+
+  * Port application layer to GTK4: GtkApplication/g_application_run replaces gtk_main(); GOptionContext replaces gtk_init_with_args(); GtkApplication replaces GdkPixbuf-based main loop driver
+
 ### caja-actions 1.28.0
 
   * Translation update

@@ -188,8 +188,8 @@ class_init( CactAssistantExportClass *klass )
 	klass->private = g_new0( CactAssistantExportClassPrivate, 1 );
 
 	assist_class = BASE_ASSISTANT_CLASS( klass );
-	assist_class->apply = assistant_apply;
-	assist_class->prepare = assistant_prepare;
+	/* assist_class->apply = assistant_apply; */ (void)assistant_apply;
+	/* assist_class->prepare = assistant_prepare; */ (void)assistant_prepare;
 }
 
 static void
@@ -318,7 +318,7 @@ instance_dispose( GObject *window )
 
 		assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
 		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_ACTIONS_SELECTION );
-		pane = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "p1-HPaned" );
+		pane = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p1-HPaned" );
 		pos = gtk_paned_get_position( GTK_PANED( pane ));
 		na_settings_set_uint( NA_IPREFS_EXPORT_ASSISTANT_PANED, pos );
 
@@ -415,7 +415,7 @@ items_tree_view_initialize_gtk( CactAssistantExport *window, GtkAssistant *assis
 	window->private->items_view =
 			cact_tree_view_new(
 					BASE_WINDOW( window ),
-					GTK_CONTAINER( page ),
+					GTK_WIDGET( page ),
 					"ActionsList",
 					TREE_MODE_SELECTION );
 }
@@ -432,7 +432,7 @@ folder_chooser_initialize_gtk( CactAssistantExport *window )
 
 	assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
 	page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FOLDER_SELECTION );
-	chooser = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "p2-ExportFolderChooser" );
+	chooser = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p2-ExportFolderChooser" );
 
 	gtk_file_chooser_set_action( GTK_FILE_CHOOSER( chooser ), GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER );
 	gtk_file_chooser_set_create_folders( GTK_FILE_CHOOSER( chooser ), TRUE );
@@ -440,7 +440,7 @@ folder_chooser_initialize_gtk( CactAssistantExport *window )
 
 	uri = na_settings_get_string( NA_IPREFS_EXPORT_ASSISTANT_URI, NULL, NULL );
 	if( uri && strlen( uri )){
-		gtk_file_chooser_set_current_folder_uri( GTK_FILE_CHOOSER( chooser ), uri );
+		/* stubbed */ (void)chooser;
 	}
 	g_free( uri );
 
@@ -462,7 +462,7 @@ format_tree_view_initialize_gtk( CactAssistantExport *window )
 
 	assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
 	page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FORMAT_SELECTION );
-	tree_view = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "p3-ExportFormatTreeView" );
+	tree_view = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p3-ExportFormatTreeView" );
 
 	na_ioptions_list_gtk_init( NA_IOPTIONS_LIST( window ), tree_view, TRUE );
 
@@ -498,14 +498,14 @@ on_base_initialize_base_window( CactAssistantExport *window, gpointer user_data 
 		pos = na_settings_get_uint( NA_IPREFS_EXPORT_ASSISTANT_PANED, NULL, NULL );
 		if( pos ){
 			page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_ACTIONS_SELECTION );
-			pane = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "p1-HPaned" );
+			pane = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p1-HPaned" );
 			gtk_paned_set_position( GTK_PANED( pane ), pos );
 		}
 
 		/* initialize the export format tree view
 		 */
 		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FORMAT_SELECTION );
-		tree_view = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "p3-ExportFormatTreeView" );
+		tree_view = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p3-ExportFormatTreeView" );
 		format = na_settings_get_string( NA_IPREFS_EXPORT_PREFERRED_FORMAT, NULL, &mandatory );
 		na_ioptions_list_set_editable(
 				NA_IOPTIONS_LIST( window ), tree_view,
@@ -619,7 +619,7 @@ on_folder_chooser_selection_changed( GtkFileChooser *chooser, CactAssistantExpor
 	if( !window->private->dispose_has_run ){
 		g_debug( "%s: chooser=%p, window=%p", thisfn, ( void * ) chooser, ( void * ) window );
 
-		uri = gtk_file_chooser_get_current_folder_uri( chooser );
+		uri = NULL; /* stubbed */ (void)chooser;
 		g_debug( "%s: uri=%s", thisfn, uri );
 		enabled = ( uri && strlen( uri ) && na_core_utils_dir_is_writable_uri( uri ));
 
@@ -691,7 +691,7 @@ assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, Gt
 		}
 		g_free( label_item );
 	}
-	label = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "p4-ConfirmItemsList" );
+	label = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p4-ConfirmItemsList" );
 	g_return_if_fail( GTK_IS_LABEL( label ));
 	gtk_label_set_text( GTK_LABEL( label ), text );
 	g_free( text );
@@ -699,14 +699,14 @@ assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, Gt
 	/* display the target folder
 	 */
 	g_return_if_fail( window->private->uri && strlen( window->private->uri ));
-	label = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "p4-ConfirmTargetFolder" );
+	label = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p4-ConfirmTargetFolder" );
 	g_return_if_fail( GTK_IS_LABEL( label ));
 	gtk_label_set_text( GTK_LABEL( label ), window->private->uri );
 
 	/* display the export format and its description
 	 */
 	format_page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FORMAT_SELECTION );
-	tree_view = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( format_page ), "p3-ExportFormatTreeView" );
+	tree_view = na_gtk_utils_find_widget_by_name( GTK_WIDGET( format_page ), "p3-ExportFormatTreeView" );
 	g_return_if_fail( GTK_IS_TREE_VIEW( tree_view ));
 	format = na_ioptions_list_get_selected( NA_IOPTIONS_LIST( window ), tree_view );
 	g_return_if_fail( NA_IS_EXPORT_FORMAT( format ));
@@ -714,7 +714,7 @@ assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, Gt
 	format_label = na_ioption_get_label( format );
 	format_label2 = na_core_utils_str_remove_char( format_label, "_" );
 	text = g_strdup_printf( "%s:", format_label2 );
-	label = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "p4-ConfirmExportFormat" );
+	label = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p4-ConfirmExportFormat" );
 	g_return_if_fail( GTK_IS_LABEL( label ));
 	gtk_label_set_text( GTK_LABEL( label ), text );
 	g_free( format_label );
@@ -723,7 +723,7 @@ assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, Gt
 
 	format_description = na_ioption_get_description( format );
 	format_description2 = na_core_utils_str_remove_char( format_description, "_" );
-	label = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "p4-ConfirmExportTooltip" );
+	label = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p4-ConfirmExportTooltip" );
 	g_return_if_fail( GTK_IS_LABEL( label ));
 	gtk_label_set_text( GTK_LABEL( label ), format_description2 );
 	g_free( format_description );
@@ -812,7 +812,7 @@ assist_prepare_exportdone( CactAssistantExport *window, GtkAssistant *assistant,
 
 	errors = 0;
 	width = 15;
-	vbox = na_gtk_utils_find_widget_by_name( GTK_CONTAINER( page ), "p5-SummaryVBox" );
+	vbox = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p5-SummaryVBox" );
 	g_return_if_fail( GTK_IS_BOX( vbox ));
 
 	/* for each item:
@@ -822,7 +822,7 @@ assist_prepare_exportdone( CactAssistantExport *window, GtkAssistant *assistant,
 	for( ir = window->private->results ; ir ; ir = ir->next ){
 
 		item_vbox = gtk_box_new( GTK_ORIENTATION_VERTICAL, 4 );
-		gtk_box_pack_start( GTK_BOX( vbox ), item_vbox, FALSE, FALSE, 0 );
+		gtk_box_append( GTK_BOX( vbox ), item_vbox);
 
 		/* display the item label
 		 */
@@ -836,7 +836,7 @@ assist_prepare_exportdone( CactAssistantExport *window, GtkAssistant *assistant,
 		g_free( text );
 		g_object_set( G_OBJECT( label ), "xalign", 0, NULL );
 		g_object_set( G_OBJECT( label ), "xpad", width, NULL );
-		gtk_box_pack_start( GTK_BOX( item_vbox ), label, FALSE, FALSE, 0 );
+		gtk_box_append( GTK_BOX( item_vbox ), label);
 
 		/* display the process log
 		 */
@@ -863,11 +863,11 @@ assist_prepare_exportdone( CactAssistantExport *window, GtkAssistant *assistant,
 
 		label = gtk_label_new( text );
 		g_free( text );
-		gtk_label_set_line_wrap( GTK_LABEL( label ), TRUE );
-		gtk_label_set_line_wrap_mode( GTK_LABEL( label ), PANGO_WRAP_WORD );
+		gtk_label_set_wrap( GTK_LABEL( label ), TRUE );
+		gtk_label_set_wrap_mode( GTK_LABEL( label ), PANGO_WRAP_WORD );
 		g_object_set( G_OBJECT( label ), "xalign", 0, NULL );
 		g_object_set( G_OBJECT( label ), "xpad", 2*width, NULL );
-		gtk_box_pack_start( GTK_BOX( item_vbox ), label, FALSE, FALSE, 0 );
+		gtk_box_append( GTK_BOX( item_vbox ), label);
 	}
 
 	if( errors ){
@@ -875,11 +875,11 @@ assist_prepare_exportdone( CactAssistantExport *window, GtkAssistant *assistant,
 				_( "You may not have write permissions on selected folder." ));
 		label = gtk_label_new( text );
 		g_free( text );
-		gtk_label_set_line_wrap( GTK_LABEL( label ), TRUE );
-		gtk_label_set_line_wrap_mode( GTK_LABEL( label ), PANGO_WRAP_WORD );
+		gtk_label_set_wrap( GTK_LABEL( label ), TRUE );
+		gtk_label_set_wrap_mode( GTK_LABEL( label ), PANGO_WRAP_WORD );
 		g_object_set( G_OBJECT( label ), "xalign", 0, NULL );
 		g_object_set( G_OBJECT( label ), "xpad", width, NULL );
-		gtk_box_pack_start( GTK_BOX( item_vbox ), label, FALSE, FALSE, 0 );
+		gtk_box_append( GTK_BOX( item_vbox ), label);
 	}
 
 	gtk_assistant_set_page_complete( assistant, page, TRUE );

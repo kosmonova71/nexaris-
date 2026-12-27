@@ -123,6 +123,7 @@
  */
 
 #include "glib-object.h"
+#include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
@@ -287,6 +288,8 @@ typedef enum {
 GType    base_application_get_type            ( void );
 
 int      base_application_run_with_args       ( BaseApplication *application, int argc, GStrv argv );
+
+GtkApplication *base_application_get_gtk_application ( const BaseApplication *application );
 
 gchar   *base_application_get_application_name( const BaseApplication *application );
 

@@ -763,7 +763,13 @@ instance_dispose( GObject *window )
 
 		self->private->dispose_has_run = TRUE;
 
-		gtk_main_quit();
+		{
+			BaseApplication *appli = base_window_get_application( BASE_WINDOW( window ));
+			GtkApplication *gtk_app = base_application_get_gtk_application( appli );
+			if( gtk_app ){
+				g_application_quit( G_APPLICATION( gtk_app ) );
+			}
+		}
 
 		g_object_unref( self->private->clipboard );
 		g_object_unref( self->private->menubar );

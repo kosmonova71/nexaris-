@@ -217,7 +217,7 @@ sessions described below. "Wayland" = runs correctly under Wayfire
 | eom | ❌ GTK3, never built | — | — | blocked on GTK3-only `libpeas-gtk` + `gtk+-unix-print` |
 | Nexarismedia | ❌ GTK3, never built | — | — | `gtk+-3.0`; tray icon needs SNI path |
 | Nexarispower-manager | ❌ GTK3, never built | — | — | `gtk+-3.0`; policykit agent + tray pieces |
-| caja-actions | ❌ GTK3, never built | — | — | ~70k C; needs GUI-surface inventory first |
+| caja-actions | ❌ GTK3, never built | — | — | ~70k C; application layer migrated to GTK4 (base-application.c compiles clean); GUI port pending |
 | nexaris-accessibility | ✅ links | ✅ verified | ✅ n/a (session service) | Central accessibility manager (D-Bus `org.nexaris.Accessibility`), GSettings schema `org.nexaris.accessibility`, GTK4 settings dialog `nexaris-accessibility`; built and functionally verified (properties, profiles, get/set) |
 
 ## Nexarissaccessibility — accessibility framework
@@ -2954,7 +2954,7 @@ against the staged prefix.
 | eom | ~35.6k C | Uses `libpeas-gtk-1.0` (GTK3-only — plugins can't port without a GTK4 libpeas-gtk), `gtk+-unix-print-3.0` (removed in GTK4 — printing gone), GtkTreeView thumbnail browser. Largest port; plugin architecture is the hard blocker. |
 | Nexarismedia | ~14.7k C | Nexarisvolume-control applet; `libcanberra-gtk3`→drop to `libcanberra`, `gdk-wayland-3.0` dep gone in GTK4, `GtkStatusIcon` usage, libNexarismixer now built. |
 | Nexarispower-manager | ~22.6k C | meson `gtk+-3.0`; also has policykit agent + tray icon pieces. |
-| caja-actions | ~70k C (incl. tools/docs) | largest; needs inventory of real GUI surface first. GTK4 visibility fix applied (show_widget_recursive + per-child calls); full GUI port pending. |
+| caja-actions | ~70k C (incl. tools/docs) | largest; full GUI port pending. Application layer migrated to GTK4 — base-application.c now drives the main loop via GtkApplication/g_application_run (with GOptionContext option parsing) and compiles clean; GUI surfaces (GtkAssistant→GtkStack, GtkTreeView/GtkContainer, GtkAction/GtkUIManager) still need porting. Earlier GTK4 visibility fix (show_widget_recursive) applied. |
 
 These components remain on GTK3 and are not part of the default GTK4 `install.sh` run. They are listed in `install.sh` only when explicitly selected via `--only` (dependency order permitting).
 

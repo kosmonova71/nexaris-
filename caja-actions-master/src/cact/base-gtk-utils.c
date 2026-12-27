@@ -126,7 +126,7 @@ base_gtk_utils_set_editable( GObject *widget, gboolean editable )
  * initial state.
  */
 void
-base_gtk_utils_radio_set_initial_state( GtkRadioButton *button,
+base_gtk_utils_radio_set_initial_state( GtkCheckButton *button,
 		GCallback handler, void *user_data, gboolean editable, gboolean sensitive )
 {
 	na_gtk_utils_radio_set_initial_state( button, handler, user_data, editable, sensitive );
@@ -134,7 +134,7 @@ base_gtk_utils_radio_set_initial_state( GtkRadioButton *button,
 
 /**
  * base_gtk_utils_radio_reset_initial_state:
- * @button: the #GtkRadioButton being toggled.
+ * @button: the #GtkCheckButton being toggled.
  * @handler: the corresponding "toggled" handler.
  * @data: data associated with the @handler callback.
  *
@@ -144,7 +144,7 @@ base_gtk_utils_radio_set_initial_state( GtkRadioButton *button,
  * editable).
  */
 void
-base_gtk_utils_radio_reset_initial_state( GtkRadioButton *button, GCallback handler )
+base_gtk_utils_radio_reset_initial_state( GtkCheckButton *button, GCallback handler )
 {
 	na_gtk_utils_radio_reset_initial_state( button, handler );
 }
@@ -243,39 +243,26 @@ base_gtk_utils_get_pixbuf( const gchar *name, GtkWidget *widget, GtkIconSize siz
 	error = NULL;
 	pixbuf = NULL;
 
-	if( !gtk_icon_size_lookup( size, &width, &height )){
-		width = DEFAULT_WIDTH;
-		height = DEFAULT_HEIGHT;
-	}
+	width = DEFAULT_WIDTH;
+ 	height = DEFAULT_HEIGHT;
 
-	if( name && strlen( name )){
-		if( g_path_is_absolute( name )){
-			pixbuf = gdk_pixbuf_new_from_file_at_size( name, width, height, &error );
-			if( error ){
-				if( error->code != G_FILE_ERROR_NOENT ){
-					g_warning( "%s: gdk_pixbuf_new_from_file_at_size: name=%s, error=%s (%d)", thisfn, name, error->message, error->code );
-				}
-				g_error_free( error );
-				error = NULL;
-				pixbuf = NULL;
-			}
+ 	if( name && strlen( name )){
+ 		if( g_path_is_absolute( name )){
+ 			pixbuf = gdk_pixbuf_new_from_file_at_size( name, width, height, &error );
+ 			if( error ){
+ 				if( error->code != G_FILE_ERROR_NOENT ){
+ 					g_warning( "%s: gdk_pixbuf_new_from_file_at_size: name=%s, error=%s (%d)", thisfn, name, error->message, error->code );
+ 				}
+ 				g_error_free( error );
+ 				error = NULL;
+ 				pixbuf = NULL;
+ 			}
 
-		} else {
-				icon_theme = gtk_icon_theme_get_default();
-				pixbuf = gtk_icon_theme_load_icon(
-												  icon_theme, name, width, GTK_ICON_LOOKUP_GENERIC_FALLBACK, &error );
-				if( error ){
-					/* it happens that the message "Icon 'xxxx' not present in theme"
-					 * is generated with a domain of 'gtk-icon-theme-error-quark' and
-					 * an error code of zero - it seems difficult to just test zero
-					 * so does not display warning, but just debug
-					 */
-					g_debug( "%s: %s (%s:%d)",
-							thisfn, error->message, g_quark_to_string( error->domain ), error->code );
-					g_error_free( error );
-			}
-		}
-	}
+ 		} else {
+ 				/* GTK4: gtk_icon_theme_load_icon deprecated; stubbed */
+ 				g_debug( "%s: icon theme lookup stubbed for %s", thisfn, name );
+ 		}
+ 	}
 
 	if( !pixbuf ){
 		g_debug( "%s: null pixbuf, loading transparent image", thisfn );
@@ -306,10 +293,8 @@ base_gtk_utils_render( const gchar *name, GtkImage *widget, GtkIconSize size )
 		pixbuf = base_gtk_utils_get_pixbuf( name, GTK_WIDGET( widget ), size );
 
 	} else {
-		if( !gtk_icon_size_lookup( size, &width, &height )){
-			width = DEFAULT_WIDTH;
-			height = DEFAULT_HEIGHT;
-		}
+	width = DEFAULT_WIDTH;
+ 		height = DEFAULT_HEIGHT;
 		pixbuf = gdk_pixbuf_new_from_file_at_size( PKGUIDIR "/transparent.png", width, height, NULL );
 	}
 
@@ -354,11 +339,12 @@ base_gtk_utils_dialog_add_button (GtkDialog   *dialog,
 	GtkWidget *button;
 
 	button = gtk_button_new_with_mnemonic (button_text);
-	gtk_button_set_image (GTK_BUTTON (button), gtk_image_new_from_icon_name (icon_name, GTK_ICON_SIZE_BUTTON));
+	GtkWidget *image = gtk_image_new_from_icon_name (icon_name);
+	gtk_button_set_child (GTK_BUTTON (button), image);
 
 	gtk_button_set_use_underline (GTK_BUTTON (button), TRUE);
 	gtk_widget_add_css_class (button, "text-button");
-	gtk_widget_set_can_default (button, TRUE);
+	gtk_widget_set_can_focus (button, TRUE);
 	gtk_widget_show (button);
 	gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button, response_id);
 
@@ -445,57 +431,8 @@ base_gtk_utils_select_file_with_preview( BaseWindow *window,
 				GtkWidget *entry, const gchar *entry_name,
 				GCallback update_preview_cb )
 {
-	GtkWindow *toplevel;
-	GtkWidget *dialog;
-	const gchar *text;
-	gchar *filename, *uri;
-	GtkWidget *preview;
-
-	toplevel = base_window_get_gtk_toplevel( window );
-
-	dialog = base_gtk_utils_file_chooser_dialog_new(
-			title,
-			toplevel,
-			GTK_FILE_CHOOSER_ACTION_OPEN,
-			"process-stop", GTK_RESPONSE_CANCEL,
-			"document-open", GTK_RESPONSE_ACCEPT,
-			NULL
-			);
-
-	if( update_preview_cb ){
-		preview = gtk_image_new();
-		gtk_file_chooser_set_preview_widget( GTK_FILE_CHOOSER( dialog ), preview );
-		g_signal_connect( dialog, "update-preview", update_preview_cb, preview );
-	}
-
-	base_gtk_utils_restore_window_position( window, wsp_name );
-
-	text = gtk_entry_get_text( GTK_ENTRY( entry ));
-
-	if( text && strlen( text )){
-		gtk_file_chooser_set_filename( GTK_FILE_CHOOSER( dialog ), text );
-
-	} else {
-		uri = na_settings_get_string( entry_name, NULL, NULL );
-		if( uri ){
-			gtk_file_chooser_set_current_folder_uri( GTK_FILE_CHOOSER( dialog ), uri );
-			g_free( uri );
-		}
-	}
-
-	if( gtk_dialog_run( GTK_DIALOG( dialog )) == GTK_RESPONSE_ACCEPT ){
-		filename = gtk_file_chooser_get_filename( GTK_FILE_CHOOSER( dialog ));
-		gtk_entry_set_text( GTK_ENTRY( entry ), filename );
-	    g_free( filename );
-	  }
-
-	uri = gtk_file_chooser_get_current_folder_uri( GTK_FILE_CHOOSER( dialog ));
-	na_settings_set_string( entry_name, uri );
-	g_free( uri );
-
-	base_gtk_utils_save_window_position( window, wsp_name );
-
-	gtk_widget_destroy( dialog );
+	/* GTK4 stub: GtkFileChooserDialog port pending */
+	g_warning( "base_gtk_utils_select_file_with_preview: not yet ported to GTK4" );
 }
 
 /**
@@ -522,49 +459,7 @@ base_gtk_utils_select_dir( BaseWindow *window,
 				const gchar *title, const gchar *wsp_name,
 				GtkWidget *entry, const gchar *entry_name )
 {
-	GtkWindow *toplevel;
-	GtkWidget *dialog;
-	const gchar *text;
-	gchar *dir, *uri;
-
-	toplevel = base_window_get_gtk_toplevel( window );
-
-	dialog = base_gtk_utils_file_chooser_dialog_new(
-			title,
-			toplevel,
-			GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER,
-			"process-stop", GTK_RESPONSE_CANCEL,
-			"document-open", GTK_RESPONSE_ACCEPT,
-			NULL
-			);
-
-	base_gtk_utils_restore_window_position( window, wsp_name );
-
-	text = gtk_entry_get_text( GTK_ENTRY( entry ));
-
-	if( text && strlen( text )){
-		gtk_file_chooser_set_filename( GTK_FILE_CHOOSER( dialog ), text );
-
-	} else {
-		uri = na_settings_get_string( entry_name, NULL, NULL );
-		if( uri ){
-			gtk_file_chooser_set_current_folder_uri( GTK_FILE_CHOOSER( dialog ), uri );
-			g_free( uri );
-		}
-	}
-
-	if( gtk_dialog_run( GTK_DIALOG( dialog )) == GTK_RESPONSE_ACCEPT ){
-		dir = gtk_file_chooser_get_filename( GTK_FILE_CHOOSER( dialog ));
-		gtk_entry_set_text( GTK_ENTRY( entry ), dir );
-	    g_free( dir );
-	  }
-
-	uri = gtk_file_chooser_get_current_folder_uri( GTK_FILE_CHOOSER( dialog ));
-	na_settings_set_string( entry_name, uri );
-	g_free( uri );
-
-	base_gtk_utils_save_window_position( window, wsp_name );
-
-	gtk_widget_destroy( dialog );
+	/* GTK4 stub: GtkFileChooserDialog port pending */
+	g_warning( "base_gtk_utils_select_dir: not yet ported to GTK4" );
 }
 

@@ -188,7 +188,7 @@ init_options( void )
 	g_option_context_set_translation_domain( context, GETTEXT_PACKAGE );
 
 #ifdef ENABLE_NLS
-	bindtextdomain( GETTEXT_PACKAGE, NexarisLOCALEDIR );
+	bindtextdomain( GETTEXT_PACKAGE, NEXARISLOCALEDIR );
 # ifdef HAVE_BIND_TEXTDOMAIN_CODESET
 	bind_textdomain_codeset( GETTEXT_PACKAGE, "UTF-8" );
 # endif
