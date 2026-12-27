@@ -236,7 +236,6 @@ projects=(
     "nexaris-keyring"
     "nexaris"
     "nexaris-extensions"
-    "caja-actions"
     "caja-dropbox"
     "nexaris-user-share"
     "nexaris-terminal"
@@ -272,7 +271,6 @@ declare -A project_aliases=(
     [nexaris-notification-daemon-master]="nexaris-notification-daemon"
     [python-caja-master]="python-caja"
     [caja-dropbox-master]="caja-dropbox"
-    [caja-actions-master]="caja-actions"
 )
 
 # Some component directories kept their historical name after the rename.
@@ -283,7 +281,6 @@ declare -A project_dirs=(
     [mozo]="mozo"
     [python-caja]="python-caja-master"
     [caja-dropbox]="caja-dropbox-master"
-    [caja-actions]="caja-actions-master"
 )
 
 project_dir() {
