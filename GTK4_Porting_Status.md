@@ -131,14 +131,17 @@ feature gaps.
   handling and the status/indicator widgets use a private X
   connection under `#ifdef GDK_WINDOWING_X11`; no Wayland backend.
 - **Nexariscontrol-center capplets**: appearance, display,
-  keybindings, keyboard, mouse, time-admin (+ common lib) are built
-  under GTK4; about-me, accessibility, default-applications, and network
-  are enabled as GTK4 builds but are not GTK4-native (still rely on
-  deprecated GTK3 APIs in gtk/deprecated/); system-info remains
+  keybindings, keyboard, mouse, time-admin, about-me,
+  default-applications (+ common lib) are built under GTK4; accessibility
+  and network are enabled as GTK4 builds but are not GTK4-native (still
+  rely on deprecated GTK3 APIs in gtk/deprecated/); system-info remains
   dependency-gated on libgtop-2.0 + udisks2; windows remains X11-only
   and excluded; typing-break is deleted. Deprecation cleanup is
-  incomplete: GtkTreeView/GtkListStore/GtkTreeModel/GtkTreeSelection/
-  GtkEntryCompletion and gtk_widget_show/hide remain in ported capplets.
+  incomplete in the remaining capplets: GtkTreeView/GtkListStore/
+  GtkTreeModel/GtkTreeSelection/GtkEntryCompletion and
+  gtk_widget_show/hide remain. (about-me's fingerprint finger-selector
+  GtkComboBox/GtkListStore was converted to GtkDropDown/GtkStringList
+  2026-12-27.)
   No capplet is yet free of deprecated GTK3 API usage.
 - **caja spatial windows**: geometry autosave and window-state
   tracking now use GTK4 size/maximized notifications and deferred
@@ -1506,12 +1509,18 @@ unavailable; other appearance previews continue to build.
 
 **Build status by capplet** (all are wired into `capplets/meson.build`; none excluded solely for GTK3):
 
-- **GTK4-ported**: appearance, display, keybindings, keyboard, mouse, time-admin (+ common lib)
-- **GTK4 build, not GTK4-native** (still use deprecated GTK3 APIs): about-me, accessibility, default-applications, network
+- **GTK4-ported**: appearance, display, keybindings, keyboard, mouse, time-admin, about-me, default-applications (+ common lib)
+- **GTK4 build, not GTK4-native** (still use deprecated GTK3 APIs): accessibility, network
 - **Dependency-gated**: system-info (libgtop-2.0 + udisks2, `required: false`)
 - **Excluded**: windows (X11/marco-dependent, removed from build), font-viewer (not a capplet), typing-break (deleted)
 
-(`time-admin` was ported and added to the build 2026-12-09.)
+(`time-admin` was ported and added to the build 2026-12-09.
+`about-me` and `default-applications` were brought to GTK4-native status
+2026-12-27: both rebuild with `-Wdeprecated-declarations` and emit zero
+warnings; about-me's fingerprint finger-selector was moved from
+`GtkComboBox`/`GtkListStore` to `GtkDropDown`/`GtkStringList`. A few
+GTK4-deprecated dialogs (GtkAssistant/GtkDialog) remain but are wrapped
+in `G_GNUC_IGNORE_DEPRECATIONS`, as in the other ported capplets.)
 
 **UI-file fixes applied** to the built capplets' `.ui` files:
 `internal-child="vbox"/"action_area"` → plain children,
@@ -1606,9 +1615,9 @@ gone (insertion order kept).
 
 ## Not started
 
-- Remaining GTK4-native port work for Nexariscontrol-center capplets: about-me,
-  accessibility, default-applications, network, system-info (still use
-  deprecated GTK3 APIs; wired into GTK4 build but not GTK4-native).
+- Remaining GTK4-native port work for Nexariscontrol-center capplets: accessibility,
+  network, system-info (still use deprecated GTK3 APIs; wired into GTK4 build
+  but not GTK4-native). about-me and default-applications completed 2026-12-27.
   windows excluded (X11/marco); typing-break deleted.
   (`time-admin` was ported and added to the build 2026-12-09.)
 - libNexarisweather per-locale `Locations.<lang>.xml` generation
@@ -2885,7 +2894,7 @@ These components remain on GTK3 and are not part of the default GTK4 `install.sh
 
 | Component | Size | Blockers / notes |
 |-----------|------|------------------|
-| Nexariscontrol-center capplets | 8 dirs | about-me, accessibility, default-applications, network, system-info build under GTK4 but still use deprecated GTK3 APIs (not GTK4-native); appearance, display, keybindings, keyboard, mouse, time-admin GTK4-ported; windows excluded (X11/marco); typing-break deleted. Remaining work: GtkTreeView/GtkListStore/GtkEntryCompletion/gtk_widget_show/hide deprecation cleanup. |
+| Nexariscontrol-center capplets | 8 dirs | accessibility, network, system-info build under GTK4 but still use deprecated GTK3 APIs (not GTK4-native); appearance, display, keybindings, keyboard, mouse, time-admin, about-me, default-applications GTK4-ported (about-me + default-applications completed 2026-12-27); windows excluded (X11/marco); typing-break deleted. Remaining work: GtkTreeView/GtkListStore/GtkEntryCompletion/gtk_widget_show/hide deprecation cleanup. |
 | Nexarisrr (libNexaris-desktop) | small | RandR is X11-only; `wlrandr` covers Wayland — deprioritized per status notes. Part of libNexaris-desktop which builds under GTK4. |
 
 ### Blocked / needs a decision
