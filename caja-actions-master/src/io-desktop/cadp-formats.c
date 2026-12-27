@@ -96,9 +96,7 @@ cadp_formats_get_formats( const NAIExporter* exporter )
 
 	str_list = NULL;
 
-	if( !gtk_icon_size_lookup( GTK_ICON_SIZE_DIALOG, &width, &height )){
-		width = height = 48;
-	}
+	width = height = 48;
 
 	for( i = 0 ; cadp_formats[i].format ; ++i ){
 		str = g_new0( NAIExporterFormatv2, 1 );

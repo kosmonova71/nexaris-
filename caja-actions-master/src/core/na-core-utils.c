@@ -1243,5 +1243,5 @@ na_core_utils_print_version( void )
 
 	g_debug( "Current system runs Glib %d.%d.%d, Gtk+ %d.%d.%d\n",
 			glib_major_version, glib_minor_version, glib_micro_version,
-			gtk_major_version, gtk_minor_version, gtk_micro_version );
+			gtk_get_major_version(), gtk_get_minor_version(), gtk_get_micro_version() );
 }

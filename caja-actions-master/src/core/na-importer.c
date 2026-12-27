@@ -496,9 +496,7 @@ get_mode_from_struct( const NAImportModeStr *str )
 	gchar *fname;
 	GdkPixbuf *pixbuf;
 
-	if( !gtk_icon_size_lookup( GTK_ICON_SIZE_DIALOG, &width, &height )){
-		width = height = 48;
-	}
+	width = height = 48;
 
 	mode = na_import_mode_new( str->id );
 	pixbuf = NULL;

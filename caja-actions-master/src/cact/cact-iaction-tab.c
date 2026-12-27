@@ -247,7 +247,6 @@ on_base_initialize_gtk( CactIActionTab *instance, GtkWindow *toplevel, void *use
 	size = MAX( minimal_size.height, natural_size.height );
 
 	gtk_widget_set_size_request( GTK_WIDGET( frame ), size, size );
-	gtk_frame_set_shadow_type( frame, GTK_SHADOW_IN );
 }
 
 static void
@@ -358,7 +357,7 @@ cact_iaction_tab_has_label( CactIActionTab *instance )
 	g_return_val_if_fail( CACT_IS_IACTION_TAB( instance ), FALSE );
 
 	label_widget = base_window_get_widget( BASE_WINDOW( instance ), "ActionMenuLabelEntry" );
-	label = gtk_entry_get_text( GTK_ENTRY( label_widget ));
+	label = gtk_editable_get_text( GTK_EDITABLE( label_widget ));
 	has_label = ( g_utf8_strlen( label, -1 ) > 0 );
 
 	return( has_label );
@@ -375,7 +374,7 @@ on_tree_view_content_changed( CactIActionTab *instance, NAObject *object, gpoint
 	if( object && NA_IS_OBJECT_ITEM( object )){
 		label_widget = base_window_get_widget( BASE_WINDOW( instance ), "ActionMenuLabelEntry" );
 		label = na_object_get_label( object );
-		gtk_entry_set_text( GTK_ENTRY( label_widget ), label );
+		gtk_editable_set_text( GTK_EDITABLE( label_widget ), label );
 		g_free( label );
 	}
 }
@@ -450,7 +449,7 @@ on_main_selection_changed( CactIActionTab *instance, GList *selected_items, gpoi
 	label_widget = base_window_get_widget( BASE_WINDOW( instance ), "ActionMenuLabelEntry" );
 	label = item ? na_object_get_label( item ) : g_strdup( "" );
 	label = label ? label : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( label_widget ), label );
+	gtk_editable_set_text( GTK_EDITABLE( label_widget ), label );
 	if( item ){
 		check_for_label( instance, GTK_ENTRY( label_widget ), label );
 	}
@@ -471,7 +470,7 @@ on_main_selection_changed( CactIActionTab *instance, GList *selected_items, gpoi
 
 	label_widget = base_window_get_widget( BASE_WINDOW( instance ), "ActionToolbarLabelEntry" );
 	label = item && NA_IS_OBJECT_ACTION( item ) ? na_object_get_toolbar_label( item ) : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( label_widget ), label );
+	gtk_editable_set_text( GTK_EDITABLE( label_widget ), label );
 	g_free( label );
 	gtk_widget_set_sensitive( label_widget, target_toolbar && !same_label );
 	base_gtk_utils_set_editable( G_OBJECT( label_widget ), editable );
@@ -482,14 +481,14 @@ on_main_selection_changed( CactIActionTab *instance, GList *selected_items, gpoi
 	tooltip_widget = base_window_get_widget( BASE_WINDOW( instance ), "ActionTooltipEntry" );
 	tooltip = item ? na_object_get_tooltip( item ) : g_strdup( "" );
 	tooltip = tooltip ? tooltip : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( tooltip_widget ), tooltip );
+	gtk_editable_set_text( GTK_EDITABLE( tooltip_widget ), tooltip );
 	g_free( tooltip );
 	base_gtk_utils_set_editable( G_OBJECT( tooltip_widget ), editable );
 
 	icon_widget = base_window_get_widget( BASE_WINDOW( instance ), "ActionIconEntry" );
 	icon = item ? na_object_get_icon( item ) : g_strdup( "" );
 	icon = icon ? icon : g_strdup( "" );
-	gtk_entry_set_text( GTK_ENTRY( icon_widget ), icon );
+	gtk_editable_set_text( GTK_EDITABLE( icon_widget ), icon );
 	g_free( icon );
 	base_gtk_utils_set_editable( G_OBJECT( icon_widget ), editable );
 
@@ -644,7 +643,7 @@ on_label_changed( GtkEntry *entry, CactIActionTab *instance )
 				NULL );
 
 		if( item ){
-			label = gtk_entry_get_text( entry );
+			label = gtk_editable_get_text( GTK_EDITABLE( entry ));
 			na_object_set_label( item, label );
 			check_for_label( instance, entry, label );
 
@@ -665,8 +664,23 @@ set_label_label( CactIActionTab *instance, const gchar *color_str )
 	label = base_window_get_widget( BASE_WINDOW( instance ), "ActionMenuLabelLabel" );
 
 	GdkRGBA color;
+	gchar *escaped;
+	gchar *markup;
+
 	gdk_rgba_parse( &color, color_str );
-	gtk_widget_override_color( label, GTK_STATE_FLAG_ACTIVE, &color );
+
+	/* gtk_widget_override_color() was removed in GTK4; use a Pango markup
+	 * colour attribute on the label instead.
+	 */
+	escaped = g_markup_escape_text( gtk_label_get_text( GTK_LABEL( label )), -1 );
+	markup = g_strdup_printf( "<span color='#%02x%02x%02x'>%s</span>",
+					( int ) ( color.red * 255 ),
+					( int ) ( color.green * 255 ),
+					( int ) ( color.blue * 255 ),
+					escaped );
+	gtk_label_set_markup( GTK_LABEL( label ), markup );
+	g_free( markup );
+	g_free( escaped );
 }
 
 static void
@@ -756,7 +770,7 @@ on_toolbar_same_label_toggled( GtkToggleButton *button, CactIActionTab *instance
 				if( same_label ){
 					label = na_object_get_label( item );
 					label_widget = base_window_get_widget( BASE_WINDOW( instance ), "ActionToolbarLabelEntry" );
-					gtk_entry_set_text( GTK_ENTRY( label_widget ), label );
+					gtk_editable_set_text( GTK_EDITABLE( label_widget ), label );
 					g_free( label );
 				}
 
@@ -797,7 +811,7 @@ setup_toolbar_label( CactIActionTab *instance, NAObjectItem *item, const gchar *
 	if( item && NA_IS_OBJECT_ACTION( item )){
 		if( na_object_is_toolbar_same_label( item )){
 			label_widget = base_window_get_widget( BASE_WINDOW( instance ), "ActionToolbarLabelEntry" );
-			gtk_entry_set_text( GTK_ENTRY( label_widget ), label );
+			gtk_editable_set_text( GTK_EDITABLE( label_widget ), label );
 		}
 	}
 }
@@ -826,7 +840,7 @@ on_toolbar_label_changed( GtkEntry *entry, CactIActionTab *instance )
 				NULL );
 
 		if( item && NA_IS_OBJECT_ACTION( item )){
-			label = gtk_entry_get_text( entry );
+			label = gtk_editable_get_text( GTK_EDITABLE( entry ));
 			na_object_set_toolbar_label( NA_OBJECT_ACTION( item ), label );
 
 			g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, item, 0 );
@@ -870,7 +884,7 @@ on_tooltip_changed( GtkEntry *entry, CactIActionTab *instance )
 				NULL );
 
 		if( item ){
-			na_object_set_tooltip( item, gtk_entry_get_text( entry ));
+			na_object_set_tooltip( item, gtk_editable_get_text( GTK_EDITABLE( entry )));
 			g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, item, 0 );
 		}
 	}
@@ -903,7 +917,7 @@ on_icon_browse( GtkButton *button, CactIActionTab *instance )
 
 		if( g_utf8_collate( icon_name, new_icon_name ) != 0 ){
 			icon_entry = base_window_get_widget( BASE_WINDOW( instance ), "ActionIconEntry" );
-			gtk_entry_set_text( GTK_ENTRY( icon_entry ), new_icon_name );
+			gtk_editable_set_text( GTK_EDITABLE( icon_entry ), new_icon_name );
 		}
 
 		g_free( icon_name );
@@ -937,7 +951,7 @@ on_icon_changed( GtkEntry *icon_entry, CactIActionTab *instance )
 
 	if( item ){
 		if( !data->on_selection_change ){
-			icon_name = g_strdup( gtk_entry_get_text( icon_entry ));
+			icon_name = g_strdup( gtk_editable_get_text( GTK_EDITABLE( icon_entry )));
 			na_object_set_icon( item, icon_name );
 			g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, item, MAIN_DATA_ICON );
 
@@ -950,7 +964,7 @@ on_icon_changed( GtkEntry *icon_entry, CactIActionTab *instance )
 	 * in such a case, we blank the image
 	 */
 	image = GTK_IMAGE( base_window_get_widget( BASE_WINDOW( instance ), "ActionIconImage" ));
-	base_gtk_utils_render( icon_name, image, GTK_ICON_SIZE_SMALL_TOOLBAR );
+	base_gtk_utils_render( icon_name, image, GTK_ICON_SIZE_NORMAL );
 	g_free( icon_name );
 }
 

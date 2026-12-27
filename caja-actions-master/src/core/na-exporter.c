@@ -206,9 +206,7 @@ na_exporter_get_ask_option( void )
 	gchar *fname;
 	NAExportFormat *format;
 
-	if( !gtk_icon_size_lookup( GTK_ICON_SIZE_DIALOG, &width, &height )){
-		width = height = 48;
-	}
+	width = height = 48;
 
 	str = g_new0( NAIExporterFormatv2, 1 );
 	str->version = 2;

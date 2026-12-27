@@ -923,7 +923,7 @@ drop_uri_list( CactTreeModel *model, GtkTreePath *dest, GtkSelectionData  *selec
 				"%s", _( "Some messages have occurred during drop operation." ));
 		gtk_message_dialog_format_secondary_markup( GTK_MESSAGE_DIALOG( dialog ), "%s", dlg_message );
 		g_signal_connect_swapped( dialog, "response", G_CALLBACK( gtk_window_destroy ), dialog );
-		g_signal_connect_swapped( dialog, "response", G_CALLBACK( g_free ), dlg_message );
+		g_signal_connect_swapped( dialog, "destroy", G_CALLBACK( g_free ), dlg_message );
 		gtk_window_present( GTK_WINDOW( dialog ));
 	}
 	g_slist_free( messages );

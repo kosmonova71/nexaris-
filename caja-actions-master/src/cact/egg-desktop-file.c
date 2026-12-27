@@ -31,7 +31,6 @@
 #include <unistd.h>
 
 #include <glib/gi18n.h>
-#include <gdk/gdkx.h>
 #include <gtk/gtk.h>
 
 struct EggDesktopFile {
@@ -945,7 +944,7 @@ start_startup_notification (GdkDisplay     *display,
     }
 
   if (launch_time == (guint32)-1)
-    launch_time = gdk_x11_display_get_user_time (display);
+    launch_time = (guint32) g_get_real_time ();
   startup_id = g_strdup_printf ("%s-%lu-%s-%s-%d_TIME%lu",
 				g_get_prgname (),
 				(unsigned long)getpid (),
@@ -958,16 +957,9 @@ start_startup_notification (GdkDisplay     *display,
   screen_str = g_strdup_printf ("%d", screen);
   workspace_str = workspace == -1 ? NULL : g_strdup_printf ("%d", workspace);
 
-  gdk_x11_display_broadcast_startup_message (display, "new",
-					     "ID", startup_id,
-					     "NAME", desktop_file->name,
-					     "SCREEN", screen_str,
-					     "BIN", argv0,
-					     "ICON", desktop_file->icon,
-					     "DESKTOP", workspace_str,
-					     "DESCRIPTION", description,
-					     "WMCLASS", wmclass,
-					     NULL);
+  /* X11 startup-notification broadcast is not available on Wayland;
+   * the startup ID is still returned for the compositor/session.
+   */
 
   g_free (description);
   g_free (wmclass);
@@ -981,9 +973,7 @@ static void
 end_startup_notification (GdkDisplay *display,
 			  const char *startup_id)
 {
-  gdk_x11_display_broadcast_startup_message (display, "remove",
-					     "ID", startup_id,
-					     NULL);
+  /* X11 startup-notification broadcast is not available on Wayland. */
 }
 
 #define EGG_DESKTOP_FILE_SN_TIMEOUT_LENGTH (30 /* seconds */)
@@ -1079,7 +1069,7 @@ egg_desktop_file_launchv (EggDesktopFile *desktop_file,
 
   GPtrArray   *env = NULL;
   char       **variables = NULL;
-  GdkScreen   *screen = NULL;
+  GdkDisplay  *screen = NULL;
   int          workspace = -1;
   const char  *directory = NULL;
   guint32      launch_time = (guint32)-1;
@@ -1122,7 +1112,7 @@ egg_desktop_file_launchv (EggDesktopFile *desktop_file,
 	  break;
 
 	case EGG_DESKTOP_FILE_LAUNCH_SCREEN:
-	  screen = va_arg (args, GdkScreen *);
+	  screen = va_arg (args, GdkDisplay *);
 	  break;
 	case EGG_DESKTOP_FILE_LAUNCH_WORKSPACE:
 	  workspace = va_arg (args, int);
@@ -1171,20 +1161,11 @@ egg_desktop_file_launchv (EggDesktopFile *desktop_file,
     }
 
   if (screen)
-    {
-      display = gdk_screen_get_display (screen);
-      char *display_name = g_strdup (gdk_display_get_name (display));
-      char *display_env = g_strdup_printf ("DISPLAY=%s", display_name);
-      env = array_putenv (env, display_env);
-      g_free (display_name);
-      g_free (display_env);
-    }
+    display = screen;
   else
-    {
-      display = gdk_display_get_default ();
-      screen = gdk_display_get_default_screen (display);
-    }
-  screen_num = gdk_x11_screen_get_screen_number (screen);
+    display = gdk_display_get_default ();
+
+  screen_num = 0;
 
   translated_documents = translate_document_list (desktop_file, documents);
   docs = translated_documents;
@@ -1288,7 +1269,7 @@ egg_desktop_file_launchv (EggDesktopFile *desktop_file,
  *   %EGG_DESKTOP_FILE_LAUNCH_PUTENV: (char **variables)
  *       adds the NAME=VALUE strings in the given %NULL-terminated
  *       array to the child process's environment
- *   %EGG_DESKTOP_FILE_LAUNCH_SCREEN: (GdkScreen *screen)
+ *   %EGG_DESKTOP_FILE_LAUNCH_SCREEN: (GdkDisplay *screen)
  *       causes the application to be launched on the given screen
  *   %EGG_DESKTOP_FILE_LAUNCH_WORKSPACE: (int workspace)
  *       causes the application to be launched on the given workspace
@@ -1424,7 +1405,16 @@ egg_set_desktop_file_internal (const char *desktop_file_path,
     if (egg_desktop_file->icon)
       {
         if (g_path_is_absolute (egg_desktop_file->icon))
-          gtk_window_set_default_icon_from_file (egg_desktop_file->icon, NULL);
+          {
+            char *basename = g_path_get_basename (egg_desktop_file->icon);
+            char *icon_name = g_strdup (basename);
+            char *dot = strrchr (icon_name, '.');
+            if (dot)
+              *dot = '\0';
+            gtk_window_set_default_icon_name (icon_name);
+            g_free (icon_name);
+            g_free (basename);
+          }
         else
           gtk_window_set_default_icon_name (egg_desktop_file->icon);
       }
