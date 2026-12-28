@@ -229,6 +229,7 @@ projects=(
     "nexaris-menus"
     "nexaris-panel"
     "nexaris-applets"
+    "nexaris-compositor"
     "nexaris-session-manager"
     "nexaris-libmixer"
     "nexaris-settings-daemon"
@@ -261,6 +262,7 @@ declare -A project_aliases=(
     [nexaris-panel-master]="nexaris-panel"
     [nexaris-applets-master]="nexaris-applets"
     [nexaris-session-manager-master]="nexaris-session-manager"
+    [nexaris-compositor-master]="nexaris-compositor"
     [nexaris-settings-daemon-master]="nexaris-settings-daemon"
     [nexaris-accessibility-master]="nexaris-accessibility"
     [nexaris-keyring-master]="nexaris-keyring"
@@ -279,7 +281,7 @@ declare -A project_aliases=(
 declare -A project_dirs=(
     [nexaris]="nexaris-master"
     [mozo]="mozo"
-    [python-caja]="python-caja-master"
+    [python-caja]="python-caja"
     [caja-dropbox]="caja-dropbox-master"
 )
 
@@ -459,7 +461,6 @@ packages=(
     slurp
     swappy
     vte291-gtk4-devel
-    wayfire
     wayland-devel
     wayland-protocols-devel
     wl-clipboard
@@ -531,12 +532,17 @@ meson_options() {
                 -Din-process-applets=all
             )
             ;;
+        nexaris-compositor)
+            options+=(
+                -Duse_system_wlroots=enabled
+            )
+            ;;
         nexaris-session-manager)
             options+=(
                 -Denable-deprecation-flags=true
                 -Dstartup-notification=enabled
                 -Dsystemd=enabled
-                -Ddefault-compositor=wayfire
+                -Ddefault-compositor=nexaris-compositor
             )
             ;;
         nexaris-terminal)
