@@ -282,7 +282,7 @@ declare -A project_dirs=(
     [nexaris]="nexaris-master"
     [mozo]="mozo"
     [python-caja]="python-caja"
-    [caja-dropbox]="caja-dropbox-master"
+    [caja-dropbox]="caja-dropbox"
 )
 
 project_dir() {

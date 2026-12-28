@@ -8,10 +8,8 @@
 
 ## Source of Truth
 
-- **`GTK4_Porting_Status.md`** — verified build/port status per component.
-  Trust it over any other doc; earlier docs overstated readiness.
-- `GTK4_Porting_Plan.md`, `GTK4_Porting_Final_Summary.md`, and
-  `Nexaris Desktop GTK4 Migration Plan` are **superseded** (kept for history).
+- **`GTK4_Porting.md`** — verified build/port status per component. Trust it
+  over any other doc; earlier drafts overstated readiness.
 - `install.sh` — builds all GTK4 components in dependency order
   (Fedora/dnf). Canonical project names match directory names; the
   `projects=` array in `install.sh` is the authoritative list.
@@ -215,7 +213,7 @@ Notes:
 - When porting to GTK4, prefer libAdapta for libadwaita theming
 - Maintain backward compatibility with GTK3 where possible
 - Document all API changes between GTK3 and GTK4
-- Report verified build results in `GTK4_Porting_Status.md`
+- Report verified build results in `GTK4_Porting.md`
 
 ## Build, Test, and Development Commands
 
@@ -246,11 +244,11 @@ After building, `source ./nexaris-env.sh` to use the staged install, and
 ## Project Structure & Module Organization
 
 Component directories at the repo root (verified status in
-`GTK4_Porting_Status.md`). Directory names were de-suffixed: the
+`GTK4_Porting.md`). Directory names were de-suffixed: the
 canonical name is the directory name, and `install.sh` maps a few
 exceptions via `project_dirs` (`nexaris` → `nexaris-master`,
 `python-caja` → `python-caja-master`, `caja-dropbox` →
-`caja-dropbox-master`, `mozo` → `mozo`). One compat symlink remains:
+`caja-dropbox`, `mozo` → `mozo`). One compat symlink remains:
 `nexaris-session-manager-master -> nexaris-session-manager`.
 
 ### Core Shell
@@ -290,9 +288,9 @@ exceptions via `project_dirs` (`nexaris` → `nexaris-master`,
   bridged via compat event-controller shims; DnD target handling being
   ported to GTK4's GdkContentFormats/GtkDropTarget API (in tree,
   pending verification); GtkUIManager partially ported — see
-  GTK4_Porting_Status.md)
+  GTK4_Porting.md)
 - **nexaris-terminal** — terminal, GTK4 port done and
-  runtime-verified on Wayland (see GTK4_Porting_Status.md)
+  runtime-verified on Wayland (see GTK4_Porting.md)
 - **nexaris-control-center** — settings UI, GTK4 port done:
   appearance/mouse/keyboard/display/keybindings capplets + the
   libslab-derived `shell/` launcher build and run (separate nested
@@ -312,12 +310,12 @@ GDM is the sole login screen and there is no in-session lock client.
 Its source tree remains in the workspace but `install.sh` no longer
 builds it; wayfire's `session-lock` plugin and lock bindings were
 removed from `wayfire.ini.in`, and lock entry points fall back to
-xscreensaver only if installed. See `GTK4_Porting_Status.md` →
+xscreensaver only if installed. See `GTK4_Porting.md` →
 "Screensaver/lock removal".
 All GTK3-only and X11-only project directories have been removed from this workspace.
 Hard-blocked: None (all previously
 hard-blocked X11-only projects have been removed from the workspace).
-Full per-component notes: `GTK4_Porting_Status.md` → "Workspace-wide GTK4
+Full per-component notes: `GTK4_Porting.md` → "Workspace-wide GTK4
 port pass".
 
 ### Nested git repositories (NOT tracked by this repo)
