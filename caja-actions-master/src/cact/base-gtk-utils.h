@@ -64,8 +64,8 @@ void       base_gtk_utils_toggle_reset_initial_state( GtkToggleButton *button );
 
 /* image utilities
  */
-GdkPixbuf *base_gtk_utils_get_pixbuf( const gchar *name, GtkWidget *widget, GtkIconSize size );
-void       base_gtk_utils_render( const gchar *name, GtkImage *widget, GtkIconSize size );
+GdkTexture *base_gtk_utils_get_texture( const gchar *name, GtkWidget *widget, gint size );
+void       base_gtk_utils_render( const gchar *name, GtkImage *widget, gint size );
 
 /* standard dialog boxes
  */

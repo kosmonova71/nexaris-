@@ -964,7 +964,7 @@ on_icon_changed( GtkEntry *icon_entry, CactIActionTab *instance )
 	 * in such a case, we blank the image
 	 */
 	image = GTK_IMAGE( base_window_get_widget( BASE_WINDOW( instance ), "ActionIconImage" ));
-	base_gtk_utils_render( icon_name, image, GTK_ICON_SIZE_NORMAL );
+	base_gtk_utils_render( icon_name, image, 22 );
 	g_free( icon_name );
 }
 

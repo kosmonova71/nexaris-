@@ -6,19 +6,15 @@
  * Copyright (C) 2006-2008 Frederic Ruaudel and others (see AUTHORS)
  * Copyright (C) 2009-2012 Pierre Wieser and others (see AUTHORS)
  *
- * Caja-Actions is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General  Public  License  as
- * published by the Free Software Foundation; either  version  2  of
- * the License, or (at your option) any later version.
+ * Caja-Actions is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
  *
  * Caja-Actions is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even  the  implied  warranty  of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See  the  GNU
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
  * General Public License for more details.
- *
- * You should have received a copy of the GNU General Public  License
- * along with Caja-Actions; see the file  COPYING.  If  not,  see
- * <http://www.gnu.org/licenses/>.
  *
  * Authors:
  *   Frederic Ruaudel <grumz@grumz.net>
@@ -53,42 +49,17 @@ struct _CactIconChooserPrivate {
 	const gchar  *initial_icon;
 	gchar        *current_icon;
 	GtkWidget    *path_preview;
+
+	/* GTK4 models */
+	GListStore   *context_store;
+	GListStore   *icon_store;
+	GtkListView  *context_view;
+	GtkListView  *icon_view;
 };
 
-#define VIEW_ICON_SIZE					GTK_ICON_SIZE_NORMAL
-#define VIEW_ICON_DEFAULT_WIDTH			32	/* width of the GTK_ICON_SIZE_DND icon size */
-#define PREVIEW_ICON_SIZE				GTK_ICON_SIZE_LARGE
+#define VIEW_ICON_DEFAULT_WIDTH			32
 #define PREVIEW_ICON_WIDTH				64
-#define CURRENT_ICON_SIZE				GTK_ICON_SIZE_LARGE
-
-/* column ordering in the Stock model
- */
-enum {
-	STOCK_NAME_COLUMN = 0,
-	STOCK_LABEL_COLUMN,
-	STOCK_PIXBUF_COLUMN,
-	STOCK_N_COLUMN
-};
-
-/* column ordering in the ThemeContext model
- * this is the list store on the left which lets the user select the context
- */
-enum {
-	THEME_CONTEXT_LABEL_COLUMN = 0,
-	THEME_CONTEXT_STORE_COLUMN,
-	THEME_CONTEXT_LAST_SELECTED_COLUMN,
-	THEME_CONTEXT_N_COLUMN
-};
-
-/* column ordering in the ThemeIconView model
- * foreach selected context, we display in the icon view the list of
- * corresponding icons
- */
-enum {
-	THEME_ICON_LABEL_COLUMN = 0,
-	THEME_ICON_PIXBUF_COLUMN,
-	THEME_ICON_N_COLUMN
-};
+#define CURRENT_ICON_SIZE				48	/* pixels */
 
 static const gchar     *st_xmlui_filename = PKGUIDIR "/cact-icon-chooser.ui";
 static const gchar     *st_toplevel_name  = "IconChooserDialog";
@@ -116,11 +87,11 @@ static void          on_ok_clicked( GtkButton *button, CactIconChooser *editor )
 static void          on_dialog_cancel( BaseDialog *dialog );
 
 static void          on_current_icon_changed( const CactIconChooser *editor );
-static gboolean      on_destroy( GtkWidget *widget, GdkEvent *event, void *foo );
-static gboolean      on_key_pressed_event( GtkWidget *widget, GdkEvent *event, CactIconChooser *editor );
-static void          on_themed_context_changed( GtkTreeSelection *selection, CactIconChooser *editor );
-static void          on_themed_icon_changed( GtkTreeView *icon_view, CactIconChooser *editor );
-static void          on_themed_activated( GtkTreeView *view, GtkTreePath *path, GtkTreeViewColumn *column, CactIconChooser *editor );
+static gboolean      on_destroy( GtkWidget *widget, gpointer user_data );
+static gboolean      on_key_pressed( GtkEventController *controller, guint keyval, guint keycode, GdkModifierType state, CactIconChooser *editor );
+static void          on_themed_context_selected( GtkSingleSelection *selection, guint position, CactIconChooser *editor );
+static void          on_themed_icon_selected( GtkSingleSelection *selection, guint position, CactIconChooser *editor );
+static void          on_themed_activated( GtkListView *list_view, guint position, CactIconChooser *editor );
 static void          on_themed_apply_button_clicked( GtkButton *button, CactIconChooser *editor );
 static void          on_themed_apply_triggered( CactIconChooser *editor );
 static void          on_path_browse_clicked( GtkButton *button, CactIconChooser *editor );
@@ -128,7 +99,11 @@ static void          on_path_entry_changed( GtkEntry *entry, CactIconChooser *ed
 static void          on_path_file_selected( GObject *source, GAsyncResult *result, gpointer user_data );
 static void          on_path_preview_update( CactIconChooser *editor );
 static void          on_path_apply_button_clicked( GtkButton *button, CactIconChooser *editor );
-static GtkListStore *theme_context_load_icons( CactIconChooser *editor, const gchar *context );
+static GListStore   *theme_context_load_icons( CactIconChooser *editor, const gchar *context );
+
+static GtkWidget    *create_label_row( GtkSignalListItemFactory *factory, GtkListItem *list_item, gpointer user_data );
+static void          bind_label_row( GtkSignalListItemFactory *factory, GtkListItem *list_item, gpointer user_data );
+static void          unbind_label_row( GtkSignalListItemFactory *factory, GtkListItem *list_item, gpointer user_data );
 
 GType
 cact_icon_chooser_get_type( void )
@@ -205,6 +180,10 @@ instance_init( GTypeInstance *instance, gpointer klass )
 	self->private = g_new0( CactIconChooserPrivate, 1 );
 
 	self->private->dispose_has_run = FALSE;
+	self->private->context_store = NULL;
+	self->private->icon_store = NULL;
+	self->private->context_view = NULL;
+	self->private->icon_view = NULL;
 }
 
 static void
@@ -282,9 +261,10 @@ instance_finalize( GObject *dialog )
 
 	g_return_if_fail( CACT_IS_ICON_CHOOSER( dialog ));
 
-	g_debug( "%s: dialog=%p (%s)", thisfn, ( void * ) dialog, G_OBJECT_TYPE_NAME( dialog ));
-
 	self = CACT_ICON_CHOOSER( dialog );
+
+	g_clear_object( &self->private->context_store );
+	g_clear_object( &self->private->icon_store );
 
 	g_free( self->private->current_icon );
 
@@ -361,9 +341,15 @@ on_base_initialize_gtk( CactIconChooser *editor, GtkDialog *toplevel, gpointer u
 		/* destroy event
 		 * this is here that we are going to release our stores
 		 */
-		GtkDialog *dialog = GTK_DIALOG( base_window_get_gtk_toplevel( BASE_WINDOW( editor )));
+		GtkWindow *dialog = base_window_get_gtk_toplevel( BASE_WINDOW( editor ));
 		g_signal_connect( G_OBJECT( dialog ), "destroy", G_CALLBACK( on_destroy ), NULL );
 
+		/* Escape key: we do not quit on Esc.
+		 */
+		GtkEventController *key_controller = gtk_event_controller_key_new();
+		g_signal_connect( key_controller, "key-pressed",
+				G_CALLBACK( on_key_pressed ), editor );
+		gtk_widget_add_controller( GTK_WIDGET( dialog ), key_controller );
 	}
 }
 
@@ -376,64 +362,52 @@ on_base_initialize_gtk( CactIconChooser *editor, GtkDialog *toplevel, gpointer u
 static void
 do_initialize_themed_icons( CactIconChooser *editor )
 {
-	GtkTreeView *context_view;
-	GtkTreeModel *context_model;
-	GtkCellRenderer *text_cell;
-	GtkTreeViewColumn *column;
-	GtkTreeView *icon_view;
-	GtkTreeSelection *selection;
-	const gchar *context_label;
-	GtkTreeIter iter;
+	CactIconChooserPrivate *priv = editor->private;
+	GtkListView *context_view;
+	GtkListView *icon_view;
 
-	context_view = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ThemedTreeView" ));
-	context_model = GTK_TREE_MODEL(
-			gtk_list_store_new( THEME_CONTEXT_N_COLUMN,
-					G_TYPE_STRING, G_TYPE_OBJECT, G_TYPE_STRING ));
-	gtk_tree_view_set_model( context_view, context_model );
-	gtk_tree_view_set_headers_visible( context_view, FALSE );
+	context_view = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ThemedTreeView" ));
+	priv->context_view = context_view;
 
-	text_cell = gtk_cell_renderer_text_new();
-	column = gtk_tree_view_column_new_with_attributes(
-			"theme-context",
-			text_cell,
-			"text", THEME_CONTEXT_LABEL_COLUMN,
-			NULL );
-	gtk_tree_view_append_column( context_view, column );
+	priv->context_store = g_list_store_new( G_TYPE_STRING );
+	GtkSingleSelection *context_sel = gtk_single_selection_new( G_LIST_MODEL( priv->context_store ));
+	gtk_list_view_set_model( context_view, GTK_SELECTION_MODEL( context_sel ));
 
-	icon_view = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconView" ));
-	text_cell = gtk_cell_renderer_text_new();
-	column = gtk_tree_view_column_new_with_attributes(
-			"icon",
-			text_cell,
-			"text", THEME_ICON_LABEL_COLUMN,
-			NULL );
-	gtk_tree_view_append_column( icon_view, column );
-	gtk_tree_view_set_headers_visible( icon_view, FALSE );
-	gtk_tree_view_set_enable_search( icon_view, FALSE );
-
-	selection = gtk_tree_view_get_selection( context_view );
-	gtk_tree_selection_set_mode( selection, GTK_SELECTION_BROWSE );
+	/* factory for context rows (simple labels) */
+	GtkSignalListItemFactory *context_factory = (GtkSignalListItemFactory *) gtk_signal_list_item_factory_new();
+	g_signal_connect( context_factory, "setup", G_CALLBACK( create_label_row ), NULL );
+	g_signal_connect( context_factory, "bind", G_CALLBACK( bind_label_row ), NULL );
+	g_signal_connect( context_factory, "unbind", G_CALLBACK( unbind_label_row ), NULL );
+	gtk_list_view_set_factory( GTK_LIST_VIEW( context_view ), GTK_LIST_ITEM_FACTORY( context_factory ));
+	g_object_unref( context_factory );
 
 	/* GTK4 has no icon theme contexts: expose the default theme only */
-	context_label = g_strdup( "default" );
-	gtk_list_store_append( GTK_LIST_STORE( context_model ), &iter );
-	gtk_list_store_set( GTK_LIST_STORE( context_model ), &iter,
-			THEME_CONTEXT_LABEL_COLUMN, context_label,
-			THEME_CONTEXT_STORE_COLUMN, NULL,
-			-1 );
-	g_free( context_label );
+	g_list_store_append( priv->context_store, g_strdup( "default" ));
 
-	g_object_unref( context_model );
+	/* connect context selection signal */
+	GtkSelectionModel *csm = NULL;
+	g_object_get( context_view, "selection-model", &csm, NULL );
+	GtkSingleSelection *context_selection = GTK_SINGLE_SELECTION( csm );
+	g_signal_connect( context_selection, "selected-changed",
+			G_CALLBACK( on_themed_context_selected ), editor );
+	gtk_single_selection_set_selected( context_selection, 0 );
+
+	icon_view = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconView" ));
+	priv->icon_view = icon_view;
+
+	priv->icon_store = NULL;
+
+	base_window_signal_connect_by_name(
+			BASE_WINDOW( editor ),
+			"ThemedApplyButton",
+			"clicked",
+			G_CALLBACK( on_themed_apply_button_clicked ));
 }
 
 static void
 do_initialize_icons_by_path( CactIconChooser *editor )
 {
-	GtkFileChooser *file_chooser;
-
-	file_chooser = GTK_FILE_CHOOSER( base_window_get_widget( BASE_WINDOW( editor ), "FileChooser" ));
-	gtk_file_chooser_set_action( file_chooser, GTK_FILE_CHOOSER_ACTION_OPEN );
-	gtk_file_chooser_set_select_multiple( file_chooser, FALSE );
+	/* FileChooser entry is a GtkEntry, already set up in the .ui */
 }
 
 static void
@@ -465,14 +439,6 @@ on_base_initialize_window( CactIconChooser *editor, gpointer user_data )
 		fillup_themed_icons( editor );
 		fillup_icons_by_path( editor );
 
-		/*  intercept Escape key: we do not quit on Esc.
-		 */
-		base_window_signal_connect(
-				BASE_WINDOW( editor ),
-				G_OBJECT( base_window_get_gtk_toplevel( BASE_WINDOW( editor ))),
-				"key-press-event",
-				G_CALLBACK( on_key_pressed_event ));
-
 		/* OK/Cancel buttons
 		 */
 		base_window_signal_connect_by_name(
@@ -492,37 +458,13 @@ on_base_initialize_window( CactIconChooser *editor, gpointer user_data )
 static void
 fillup_themed_icons( CactIconChooser *editor )
 {
-	GtkTreeView *icon_view;
-	GtkTreeSelection *selection;
-	GtkTreeView *context_view;
-	GtkTreePath *path;
+	CactIconChooserPrivate *priv = editor->private;
+	GtkListView *icon_view = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconView" ));
 
-	icon_view = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconView" ));
-	base_window_signal_connect(
-			BASE_WINDOW( editor ),
-			G_OBJECT( icon_view ),
-			"selection-changed",
-			G_CALLBACK( on_themed_icon_changed ));
+	/* catch double-click / Enter activation */
+	g_signal_connect( icon_view, "activate",
+			G_CALLBACK( on_themed_activated ), editor );
 
-	/* catch double-click / Enter activation
-	 */
-	base_window_signal_connect(
-			BASE_WINDOW( editor ),
-			G_OBJECT( icon_view ),
-			"row-activated",
-			G_CALLBACK( on_themed_activated ));
-
-	context_view = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ThemedTreeView" ));
-	selection = gtk_tree_view_get_selection( context_view );
-	base_window_signal_connect(
-			BASE_WINDOW( editor ),
-			G_OBJECT( selection ),
-			"changed",
-			G_CALLBACK( on_themed_context_changed ));
-
-	path = gtk_tree_path_new_first();
-	gtk_tree_selection_select_path( selection, path );
-	gtk_tree_path_free( path );
 	base_window_signal_connect_by_name(
 			BASE_WINDOW( editor ),
 			"ThemedApplyButton",
@@ -570,22 +512,24 @@ on_base_show_widgets( CactIconChooser *editor, gpointer user_data )
 		/* hide about button not used here
 		 */
 		about_button = base_window_get_widget( BASE_WINDOW( editor ), "AboutButton" );
-		gtk_widget_hide( about_button );
+		gtk_widget_set_visible( about_button, FALSE );
 	}
 }
 
 static void
 on_cancel_clicked( GtkButton *button, CactIconChooser *editor )
 {
+	(void) button;
 	GtkWindow *toplevel = base_window_get_gtk_toplevel( BASE_WINDOW( editor ));
-	gtk_dialog_response( GTK_DIALOG( toplevel ), GTK_RESPONSE_CLOSE );
+	gtk_window_close( toplevel );
 }
 
 static void
 on_ok_clicked( GtkButton *button, CactIconChooser *editor )
 {
+	(void) button;
 	GtkWindow *toplevel = base_window_get_gtk_toplevel( BASE_WINDOW( editor ));
-	gtk_dialog_response( GTK_DIALOG( toplevel ), GTK_RESPONSE_OK );
+	gtk_window_close( toplevel );
 }
 
 static void
@@ -634,155 +578,124 @@ on_current_icon_changed( const CactIconChooser *editor )
 }
 
 static gboolean
-on_destroy( GtkWidget *widget, GdkEvent *event, void *foo )
+on_destroy( GtkWidget *widget, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_icon_chooser_on_destroy";
-	GtkTreeView *context_view;
-	GtkListStore *context_store;
-	GtkTreeIter context_iter;
-	GtkListStore *icon_store;
-	gchar *context_label;
+	CactIconChooser *editor = CACT_ICON_CHOOSER( user_data );
 
-	g_debug( "%s: widget=%p", thisfn, ( void * ) widget );
+	(void) widget;
 
-	/* clear the various models
-	 */
-	context_view = GTK_TREE_VIEW( na_gtk_utils_find_widget_by_name( widget, "ThemedTreeView" ));
-	context_store = GTK_LIST_STORE( gtk_tree_view_get_model( context_view ));
+	g_debug( "%s: destroying", thisfn );
 
-	if( gtk_tree_model_get_iter_first( GTK_TREE_MODEL( context_store ), &context_iter )){
-		while( TRUE ){
-
-			gtk_tree_model_get( GTK_TREE_MODEL( context_store ), &context_iter,
-					THEME_CONTEXT_LABEL_COLUMN, &context_label,
-					THEME_CONTEXT_STORE_COLUMN, &icon_store,
-					-1 );
-			if( icon_store ){
-				g_debug( "%s: context=%s, clearing store=%p", thisfn, context_label, ( void * ) icon_store );
-				gtk_list_store_clear( icon_store );
-				g_object_unref( icon_store );
-			}
-
-			g_free( context_label );
-
-			if( !gtk_tree_model_iter_next( GTK_TREE_MODEL( context_store ), &context_iter )){
-				break;
-			}
-		}
+	/* clear the various models */
+	if( editor->private->context_store ){
+		g_list_store_remove_all( editor->private->context_store );
+		g_clear_object( &editor->private->context_store );
+	}
+	if( editor->private->icon_store ){
+		g_list_store_remove_all( editor->private->icon_store );
+		g_clear_object( &editor->private->icon_store );
 	}
 
-	gtk_list_store_clear( context_store );
-
-	/* let other handlers get this message */
 	return( FALSE );
 }
 
 static gboolean
-on_key_pressed_event( GtkWidget *widget, GdkEvent *event, CactIconChooser *editor )
+on_key_pressed( GtkEventController *controller, guint keyval, guint keycode, GdkModifierType state, CactIconChooser *editor )
 {
-	gboolean stop = FALSE;
+	(void) controller;
+	(void) keycode;
+	(void) state;
 
 	g_return_val_if_fail( CACT_IS_ICON_CHOOSER( editor ), FALSE );
 
 	if( !editor->private->dispose_has_run ){
 
 		/* inhibit Escape key */
-		if( gdk_event_get_event_type( event ) == GDK_KEY_PRESS &&
-		    gdk_key_event_get_keyval( event ) == CACT_KEY_Escape ){
-			stop = TRUE;
+		if( keyval == CACT_KEY_Escape ){
+			return( TRUE );
 		}
 	}
 
-	return( stop );
+	return( FALSE );
 }
 
 static void
-on_themed_context_changed( GtkTreeSelection *selection, CactIconChooser *editor )
+on_themed_context_selected( GtkSingleSelection *selection, guint position, CactIconChooser *editor )
 {
-	GtkTreeModel *model;
-	GtkTreeIter iter;
-	GtkListStore *store;
-	gchar *context, *last_path;
-	GtkTreePath *path;
-	GtkTreeView *icon_view;
-	GtkWidget *preview_image, *preview_label;
+	(void) selection;
+	(void) position;
 
-	if( gtk_tree_selection_get_selected( selection, &model, &iter )){
-		gtk_tree_model_get( model, &iter,
-				THEME_CONTEXT_LABEL_COLUMN, &context,
-				THEME_CONTEXT_STORE_COLUMN, &store,
-				THEME_CONTEXT_LAST_SELECTED_COLUMN, &last_path,
-				-1 );
+	CactIconChooserPrivate *priv = editor->private;
+	GtkListView *icon_view = priv->icon_view;
 
-		if( !store ){
-			store = theme_context_load_icons( editor, context );
-			gtk_list_store_set( GTK_LIST_STORE( model ), &iter, THEME_CONTEXT_STORE_COLUMN, store, -1 );
-		}
-
-		icon_view = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconView" ));
-		gtk_tree_view_set_model( icon_view, GTK_TREE_MODEL( store ));
-
-		if( last_path ){
-			path = gtk_tree_path_new_from_string( last_path );
-			gtk_tree_selection_select_path( gtk_tree_view_get_selection( icon_view ), path );
-			gtk_tree_path_free( path );
-
-		} else {
-			preview_image = base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconImage" );
-			gtk_image_set_from_pixbuf( GTK_IMAGE( preview_image ), NULL );
-			preview_label = base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconName" );
-			gtk_label_set_text( GTK_LABEL( preview_label ), "" );
-		}
-
-		g_free( last_path );
-		g_free( context );
-		g_object_unref( store );
+	/* load icons for the default (only) context */
+	if( priv->icon_store ){
+		g_list_store_remove_all( priv->icon_store );
+	} else {
+		priv->icon_store = g_list_store_new( G_TYPE_STRING );
 	}
+
+	GListStore *new_icons = theme_context_load_icons( editor, "default" );
+	guint n = g_list_model_get_n_items( G_LIST_MODEL( new_icons ));
+	for( guint i = 0 ; i < n ; i++ ){
+		gpointer item = g_list_model_get_item( G_LIST_MODEL( new_icons ), i );
+		g_list_store_append( priv->icon_store, item );
+		g_object_unref( item );
+	}
+	g_object_unref( new_icons );
+
+	GtkSingleSelection *icon_sel = gtk_single_selection_new( G_LIST_MODEL( priv->icon_store ));
+	gtk_list_view_set_model( icon_view, GTK_SELECTION_MODEL( icon_sel ));
+
+	/* connect selection signal after model is set */
+	GtkSelectionModel *ism = NULL;
+	g_object_get( icon_view, "selection-model", &ism, NULL );
+	GtkSingleSelection *icon_selection = GTK_SINGLE_SELECTION( ism );
+	g_signal_connect( icon_selection, "selected-changed",
+			G_CALLBACK( on_themed_icon_selected ), editor );
+	g_signal_connect( icon_view, "activate",
+			G_CALLBACK( on_themed_activated ), editor );
 }
 
 static void
-on_themed_icon_changed( GtkTreeView *icon_view, CactIconChooser *editor )
+on_themed_icon_selected( GtkSingleSelection *selection, guint position, CactIconChooser *editor )
 {
-	GtkTreeSelection *selection;
-	GtkTreeModel *model;
-	GtkTreeIter iter;
-	gchar *label;
+	(void) selection;
+
 	GtkWidget *preview_image, *preview_label;
-	GtkTreeView *context_view;
-	GtkListStore *context_store;
-	GtkTreeSelection *context_selection;
-	GtkTreeIter context_iter;
+	const gchar *label = NULL;
 
-	selection = gtk_tree_view_get_selection( icon_view );
-	if( gtk_tree_selection_get_selected( selection, &model, &iter )){
-		gtk_tree_model_get( model, &iter, THEME_ICON_LABEL_COLUMN, &label, -1 );
+	if( position != GTK_INVALID_LIST_POSITION && editor->private->icon_store ){
+		label = (const gchar *) g_list_model_get_item( G_LIST_MODEL( editor->private->icon_store ), position );
+	}
 
-		preview_image = base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconImage" );
+	preview_image = base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconImage" );
+	if( label ){
 		gtk_image_set_from_icon_name( GTK_IMAGE( preview_image ), label );
-		preview_label = base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconName" );
+	} else {
+		gtk_image_set_from_paintable( GTK_IMAGE( preview_image ), NULL );
+	}
+	preview_label = base_window_get_widget( BASE_WINDOW( editor ), "ThemedIconName" );
+	if( label ){
 		gtk_label_set_text( GTK_LABEL( preview_label ), label );
-
-		/* record in context tree view the last selected icon
-		 */
-		context_view = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ThemedTreeView" ));
-		context_selection = gtk_tree_view_get_selection( context_view );
-		if( gtk_tree_selection_get_selected( context_selection, ( GtkTreeModel ** ) &context_store, &context_iter )){
-			gtk_list_store_set( context_store, &context_iter, THEME_CONTEXT_LAST_SELECTED_COLUMN, label, -1 );
-		}
-
-		g_free( label );
+	} else {
+		gtk_label_set_text( GTK_LABEL( preview_label ), "" );
 	}
 }
 
 static void
-on_themed_activated( GtkTreeView *view, GtkTreePath *path, GtkTreeViewColumn *column, CactIconChooser *editor )
+on_themed_activated( GtkListView *list_view, guint position, CactIconChooser *editor )
 {
+	(void) list_view;
+	(void) position;
 	on_themed_apply_triggered( editor );
 }
 
 static void
 on_themed_apply_button_clicked( GtkButton *button, CactIconChooser *editor )
 {
+	(void) button;
 	on_themed_apply_triggered( editor );
 }
 
@@ -815,10 +728,10 @@ on_path_preview_update( CactIconChooser *editor )
 
 	if( name && *name ){
 		if( g_path_is_absolute( name )){
-			GdkPixbuf *pixbuf = gdk_pixbuf_new_from_file_at_size( name, 64, 64, NULL );
-			if( pixbuf ){
-				gtk_image_set_from_pixbuf( GTK_IMAGE( preview ), pixbuf );
-				g_object_unref( pixbuf );
+			GdkTexture *texture = gdk_texture_new_from_filename( name, NULL );
+			if( texture ){
+				gtk_image_set_from_paintable( GTK_IMAGE( preview ), GDK_PAINTABLE( texture ));
+				g_object_unref( texture );
 				return;
 			}
 		} else {
@@ -827,12 +740,13 @@ on_path_preview_update( CactIconChooser *editor )
 		}
 	}
 
-	gtk_image_set_from_pixbuf( GTK_IMAGE( preview ), NULL );
+	gtk_image_set_from_paintable( GTK_IMAGE( preview ), NULL );
 }
 
 static void
 on_path_entry_changed( GtkEntry *entry, CactIconChooser *editor )
 {
+	(void) entry;
 	on_path_preview_update( editor );
 }
 
@@ -866,6 +780,7 @@ on_path_file_selected( GObject *source, GAsyncResult *result, gpointer user_data
 static void
 on_path_browse_clicked( GtkButton *button, CactIconChooser *editor )
 {
+	(void) button;
 	GtkWindow *toplevel = base_window_get_gtk_toplevel( BASE_WINDOW( editor ));
 	GtkFileDialog *dialog = gtk_file_dialog_new();
 
@@ -877,6 +792,7 @@ on_path_browse_clicked( GtkButton *button, CactIconChooser *editor )
 static void
 on_path_apply_button_clicked( GtkButton *button, CactIconChooser *editor )
 {
+	(void) button;
 	const gchar *name = gtk_editable_get_text( GTK_EDITABLE( base_window_get_widget( BASE_WINDOW( editor ), "PathEntry" )));
 
 	/* this is a filename in the character set specified by the G_FILENAME_ENCODING
@@ -888,28 +804,61 @@ on_path_apply_button_clicked( GtkButton *button, CactIconChooser *editor )
 	on_path_preview_update( editor );
 }
 
-static GtkListStore *
+static GListStore *
 theme_context_load_icons( CactIconChooser *editor, const gchar *context )
 {
 	static const gchar *thisfn = "cact_icon_chooser_theme_context_load_icons";
-	GtkTreeIter iter;
 	GtkIconTheme *icon_theme;
-	GtkListStore *store;
+	GListStore *store;
 
-	g_debug( "%s: editor=%p, context=%s", thisfn, ( void * ) editor, context );
+	(void) context;
+	(void) editor;
+
+	g_debug( "%s: context=%s", thisfn, context );
 
 	icon_theme = gtk_icon_theme_get_for_display( gdk_display_get_default() );
-	store = gtk_list_store_new( THEME_ICON_N_COLUMN, G_TYPE_STRING );
+	store = g_list_store_new( G_TYPE_STRING );
 	gchar **icons = gtk_icon_theme_get_icon_names( icon_theme );
 
 	for( gchar **ic = icons ; *ic ; ++ic ){
 		const gchar *icon_name = *ic;
-		gtk_list_store_append( store, &iter );
-		gtk_list_store_set( store, &iter, THEME_ICON_LABEL_COLUMN, icon_name, -1 );
+		g_list_store_append( store, g_strdup( icon_name ));
 	}
 
 	g_debug( "%s: %d icons in store=%p", thisfn, g_strv_length( icons ), ( void * ) store );
 	g_strfreev( icons );
 
 	return( store );
+}
+
+/* --- list item factory for GtkListView rows --- */
+
+static GtkWidget *
+create_label_row( GtkSignalListItemFactory *factory, GtkListItem *list_item, gpointer user_data )
+{
+	(void) factory;
+	(void) user_data;
+	GtkWidget *label = gtk_label_new( NULL );
+	gtk_label_set_xalign( GTK_LABEL( label ), 0.0 );
+	gtk_widget_set_hexpand( label, TRUE );
+	gtk_list_item_set_child( list_item, label );
+	return( label );
+}
+
+static void
+bind_label_row( GtkSignalListItemFactory *factory, GtkListItem *list_item, gpointer user_data )
+{
+	(void) factory;
+	(void) user_data;
+	GtkWidget *label = gtk_list_item_get_child( list_item );
+	gpointer item = gtk_list_item_get_item( list_item );
+	gtk_label_set_label( GTK_LABEL( label ), (const gchar *) item );
+}
+
+static void
+unbind_label_row( GtkSignalListItemFactory *factory, GtkListItem *list_item, gpointer user_data )
+{
+	(void) factory;
+	(void) user_data;
+	(void) list_item;
 }

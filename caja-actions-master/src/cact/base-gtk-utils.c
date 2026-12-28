@@ -226,83 +226,86 @@ base_gtk_utils_toggle_reset_initial_state( GtkToggleButton *button )
 }
 
 /**
- * base_gtk_utils_get_pixbuf:
+ * base_gtk_utils_get_texture:
  * @name: either the name of a themed icon, or a filename.
  * @widget: the widget on which the image should be rendered.
- * @size: the desired size.
+ * @size: the desired size in pixels.
  *
- * Returns a pixbuf for the given widget.
+ * Returns a #GdkTexture for the given name, or %NULL.
  */
-GdkPixbuf *
-base_gtk_utils_get_pixbuf( const gchar *name, GtkWidget *widget, GtkIconSize size )
+GdkTexture *
+base_gtk_utils_get_texture( const gchar *name, GtkWidget *widget, gint size )
 {
-	static const gchar *thisfn = "base_gtk_utils_get_pixbuf";
-	GdkPixbuf* pixbuf;
-	GError *error;
-	gint width, height;
+	static const gchar *thisfn = "base_gtk_utils_get_texture";
+	GdkTexture *texture = NULL;
+	GError *error = NULL;
 	GtkIconTheme *icon_theme;
+	GtkIconPaintable *paintable;
 
 	error = NULL;
-	pixbuf = NULL;
+	texture = NULL;
 
-	width = DEFAULT_WIDTH;
- 	height = DEFAULT_HEIGHT;
-
- 	if( name && strlen( name )){
- 		if( g_path_is_absolute( name )){
- 			pixbuf = gdk_pixbuf_new_from_file_at_size( name, width, height, &error );
- 			if( error ){
- 				if( error->code != G_FILE_ERROR_NOENT ){
- 					g_warning( "%s: gdk_pixbuf_new_from_file_at_size: name=%s, error=%s (%d)", thisfn, name, error->message, error->code );
- 				}
- 				g_error_free( error );
- 				error = NULL;
- 				pixbuf = NULL;
- 			}
-
- 		} else {
- 				/* GTK4: gtk_icon_theme_load_icon deprecated; stubbed */
- 				g_debug( "%s: icon theme lookup stubbed for %s", thisfn, name );
- 		}
- 	}
-
-	if( !pixbuf ){
-		g_debug( "%s: null pixbuf, loading transparent image", thisfn );
-		pixbuf = gdk_pixbuf_new_from_file_at_size( PKGUIDIR "/transparent.png", width, height, NULL );
+	if( name && strlen( name )){
+		if( g_path_is_absolute( name )){
+			texture = gdk_texture_new_from_filename( name, &error );
+			if( error ){
+				if( error->code != G_FILE_ERROR_NOENT ){
+					g_warning( "%s: gdk_texture_new_from_filename: name=%s, error=%s (%d)", thisfn, name, error->message, error->code );
+				}
+				g_error_free( error );
+				error = NULL;
+				texture = NULL;
+			}
+		} else {
+			icon_theme = gtk_icon_theme_get_for_display( gtk_widget_get_display( widget ));
+			paintable = gtk_icon_theme_lookup_icon( icon_theme, name, NULL, size, 1, GTK_TEXT_DIR_NONE, 0 );
+			if( paintable ){
+				GFile *file = gtk_icon_paintable_get_file( paintable );
+				if( file ){
+					texture = gdk_texture_new_from_file( file, &error );
+					if( error ){
+						g_error_free( error );
+						error = NULL;
+						texture = NULL;
+					}
+				}
+				g_object_unref( paintable );
+			}
+		}
 	}
 
-	return( pixbuf );
+	return( texture );
 }
 
 /**
  * base_gtk_utils_render:
  * @name: the name of the file or an icon, or %NULL.
  * @widget: the widget on which the image should be rendered.
- * @size: the desired size.
+ * @size: the desired size in pixels.
  *
  * Displays the (maybe themed) image on the given widget.
  */
 void
-base_gtk_utils_render( const gchar *name, GtkImage *widget, GtkIconSize size )
+base_gtk_utils_render( const gchar *name, GtkImage *widget, gint size )
 {
 	static const gchar *thisfn = "base_gtk_utils_render";
-	GdkPixbuf* pixbuf;
-	gint width, height;
+	GdkTexture *texture = NULL;
+	gint width = DEFAULT_WIDTH;
+	gint height = DEFAULT_HEIGHT;
 
 	g_debug( "%s: name=%s, widget=%p, size=%d", thisfn, name, ( void * ) widget, size );
 
 	if( name ){
-		pixbuf = base_gtk_utils_get_pixbuf( name, GTK_WIDGET( widget ), size );
-
+		texture = base_gtk_utils_get_texture( name, GTK_WIDGET( widget ), size );
 	} else {
-	width = DEFAULT_WIDTH;
- 		height = DEFAULT_HEIGHT;
-		pixbuf = gdk_pixbuf_new_from_file_at_size( PKGUIDIR "/transparent.png", width, height, NULL );
+		texture = gdk_texture_new_from_filename( PKGUIDIR "/transparent.png", NULL );
+		if( !texture )
+			texture = gdk_texture_new_from_filename( PKGUIDIR "/missing-image.png", NULL );
 	}
 
-	if( pixbuf ){
-		gtk_image_set_from_pixbuf( widget, pixbuf );
-		g_object_unref( pixbuf );
+	if( texture ){
+		gtk_image_set_from_paintable( widget, GDK_PAINTABLE( texture ));
+		g_object_unref( texture );
 	}
 }
 

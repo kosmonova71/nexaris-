@@ -210,7 +210,7 @@ cact_main_statusbar_set_locked( CactMainWindow *window, gboolean readonly, gint 
 	}
 
 	if( set_pixbuf ){
-		base_gtk_utils_render( NULL, image, GTK_ICON_SIZE_NORMAL );
+		base_gtk_utils_render( NULL, image, 22 );
 	}
 }
 
