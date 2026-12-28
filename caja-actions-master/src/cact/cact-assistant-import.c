@@ -114,17 +114,18 @@ static void          instance_finalize( GObject *application );
 static void          on_base_initialize_gtk( CactAssistantImport *dialog );
 static void          create_duplicates_treeview_model( CactAssistantImport *dialog );
 static void          on_base_initialize_base_window( CactAssistantImport *dialog );
-static void          runtime_init_intro( CactAssistantImport *window, GtkAssistant *assistant );
-static void          runtime_init_file_selector( CactAssistantImport *window, GtkAssistant *assistant );
-static void          on_file_selection_changed( GtkFileChooser *chooser, gpointer user_data );
-static gboolean      has_loadable_files( GSList *uris );
-static void          runtime_init_duplicates( CactAssistantImport *window, GtkAssistant *assistant );
+static void          runtime_init_intro( CactAssistantImport *window );
+static void          runtime_init_file_selector( CactAssistantImport *window );
+static void          on_file_entry_changed( GtkEntry *entry, CactAssistantImport *window );
+static void          on_file_browse_clicked( GtkButton *button, CactAssistantImport *window );
+static void          on_file_browse_done( GtkFileDialog *dialog, GAsyncResult *result, CactAssistantImport *window );
+static void          runtime_init_duplicates( CactAssistantImport *window );
 
-static void          assistant_prepare( BaseAssistant *window, GtkAssistant *assistant, GtkWidget *page );
-static void          prepare_confirm( CactAssistantImport *window, GtkAssistant *assistant, GtkWidget *page );
-static void          assistant_apply( BaseAssistant *window, GtkAssistant *assistant );
+static void          assistant_prepare( BaseAssistant *window, guint page );
+static void          prepare_confirm( CactAssistantImport *window, GtkWidget *page );
+static void          assistant_apply( BaseAssistant *window );
 static NAObjectItem *check_for_existence( const NAObjectItem *, CactMainWindow *window );
-static void          prepare_importdone( CactAssistantImport *window, GtkAssistant *assistant, GtkWidget *page );
+static void          prepare_importdone( CactAssistantImport *window, GtkWidget *page );
 static void          free_results( GList *list );
 
 static GtkWidget    *find_widget_from_page( GtkWidget *page, const gchar *name );
@@ -194,8 +195,8 @@ class_init( CactAssistantImportClass *klass )
 	klass->private = g_new0( CactAssistantImportClassPrivate, 1 );
 
 	assist_class = BASE_ASSISTANT_CLASS( klass );
-	/* assist_class->apply = assistant_apply; */ (void)assistant_apply;
-	/* assist_class->prepare = assistant_prepare; */ (void)assistant_prepare;
+	assist_class->apply = assistant_apply;
+	assist_class->prepare = assistant_prepare;
 }
 
 static void
@@ -374,33 +375,29 @@ static void
 on_base_initialize_base_window( CactAssistantImport *dialog )
 {
 	static const gchar *thisfn = "cact_assistant_import_on_base_initialize_base_window";
-	GtkAssistant *assistant;
 
 	g_return_if_fail( CACT_IS_ASSISTANT_IMPORT( dialog ));
 
 	if( !dialog->private->dispose_has_run ){
 		g_debug( "%s: dialog=%p", thisfn, ( void * ) dialog );
 
-		assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( dialog )));
-
-		runtime_init_intro( dialog, assistant );
-		runtime_init_file_selector( dialog, assistant );
-		runtime_init_duplicates( dialog, assistant );
+		runtime_init_intro( dialog );
+		runtime_init_file_selector( dialog );
+		runtime_init_duplicates( dialog );
 	}
 }
 
 static void
-runtime_init_intro( CactAssistantImport *window, GtkAssistant *assistant )
+runtime_init_intro( CactAssistantImport *window )
 {
 	static const gchar *thisfn = "cact_assistant_import_runtime_init_intro";
 	GtkWidget *page;
 
-	page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_INTRO );
+	page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_INTRO );
 
-	g_debug( "%s: window=%p, assistant=%p, page=%p",
-			thisfn, ( void * ) window, ( void * ) assistant, ( void * ) page );
+	g_debug( "%s: window=%p, page=%p", thisfn, ( void * ) window, ( void * ) page );
 
-	gtk_assistant_set_page_complete( assistant, page, TRUE );
+	base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, TRUE );
 }
 
 /*
@@ -408,107 +405,113 @@ runtime_init_intro( CactAssistantImport *window, GtkAssistant *assistant )
  * to the GtkAssistant, but only to the page.
  */
 static void
-runtime_init_file_selector( CactAssistantImport *window, GtkAssistant *assistant )
+runtime_init_file_selector( CactAssistantImport *window )
 {
 	static const gchar *thisfn = "cact_assistant_import_runtime_init_file_selector";
-	GtkWidget *page;
-	GtkWidget *chooser;
+	GtkWidget *page, *chooser, *entry, *button;
 	gchar *uri;
 
-	page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FILES_SELECTION );
+	page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FILES_SELECTION );
 	g_return_if_fail( GTK_IS_WIDGET( page ));
 
 	chooser = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "ImportFileChooser" );
-	g_return_if_fail( GTK_IS_FILE_CHOOSER( chooser ));
+	g_return_if_fail( GTK_IS_WIDGET( chooser ));
 
-	g_debug( "%s: window=%p, assistant=%p, page=%p, chooser=%p",
-			thisfn, ( void * ) window, ( void * ) assistant, ( void * ) page, ( void * ) chooser );
+	entry = na_gtk_utils_find_widget_by_name( chooser, "ImportFileEntry" );
+	button = na_gtk_utils_find_widget_by_name( chooser, "ImportFileBrowseButton" );
+
+	g_debug( "%s: window=%p, page=%p, chooser=%p",
+			thisfn, ( void * ) window, ( void * ) page, ( void * ) chooser );
 
 	uri = na_settings_get_string( NA_IPREFS_IMPORT_ASSISTANT_URI, NULL, NULL );
 	if( uri && strlen( uri )){
-		 (void)chooser; (void)uri;
+		gtk_editable_set_text( GTK_EDITABLE( entry ), uri );
 	}
 	g_free( uri );
 
 	base_window_signal_connect(
 			BASE_WINDOW( window ),
-			G_OBJECT( chooser ),
-			"selection-changed",
-			G_CALLBACK( on_file_selection_changed ));
+			G_OBJECT( entry ),
+			"changed",
+			G_CALLBACK( on_file_entry_changed ));
+
+	base_window_signal_connect(
+			BASE_WINDOW( window ),
+			G_OBJECT( button ),
+			"clicked",
+			G_CALLBACK( on_file_browse_clicked ));
 
 	window->private->file_chooser = chooser;
 
-	gtk_assistant_set_page_complete( assistant, page, FALSE );
+	base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, FALSE );
 }
 
 static void
-on_file_selection_changed( GtkFileChooser *chooser, gpointer user_data )
+on_file_entry_changed( GtkEntry *entry, CactAssistantImport *window )
 {
-	static const gchar *thisfn = "cact_assistant_import_on_file_selection_changed";
-	GtkAssistant *assistant;
-	gint pos;
-	GSList *uris;
-	gboolean enabled;
-	gchar *folder;
-	GtkWidget *content;
+	const gchar *text;
+	GtkWidget *page;
+	gboolean enabled = FALSE;
 
-	g_assert( CACT_IS_ASSISTANT_IMPORT( user_data ));
-	assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( user_data )));
-	pos = gtk_assistant_get_current_page( assistant );
-	if( pos == ASSIST_PAGE_FILES_SELECTION ){
+	g_return_if_fail( CACT_IS_ASSISTANT_IMPORT( window ));
 
-		uris = NULL; (void)chooser;
-		enabled = has_loadable_files( uris );
+	text = gtk_editable_get_text( GTK_EDITABLE( entry ));
+	enabled = ( text && strlen( text ) > 0 );
 
-		if( enabled ){
-			/*
-			 * if user has selected the 'Recently used' place in the file chooser,
-			 * then the current folder uri is null
-			 * (Gtk+ 3.2.0, don't know before...)
-			 */
-			folder = NULL; (void)chooser;
-			g_debug( "%s: current folder uri=%s", thisfn, folder );
-			if( folder && strlen( folder )){
-				na_settings_set_string( NA_IPREFS_IMPORT_ASSISTANT_URI, folder );
-			}
-			g_free( folder );
-		}
-
-		na_core_utils_slist_free( uris );
-
-		content = gtk_assistant_get_nth_page( assistant, pos );
-		gtk_assistant_set_page_complete( assistant, content, enabled );
-		gtk_assistant_update_buttons_state( assistant );
-	}
+	page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FILES_SELECTION );
+	base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, enabled );
+	base_assistant_update_buttons_state( BASE_ASSISTANT( window ));
 }
 
-/*
- * enable forward button if current selection has at least one loadable file
- */
-static gboolean
-has_loadable_files( GSList *uris )
+static void
+on_file_browse_clicked( GtkButton *button, CactAssistantImport *window )
 {
-	GSList *iuri;
+	GtkFileDialog *dialog;
+
+	g_return_if_fail( CACT_IS_ASSISTANT_IMPORT( window ));
+
+	dialog = gtk_file_dialog_new();
+	gtk_file_dialog_open_multiple(
+			dialog,
+			GTK_WINDOW( base_window_get_gtk_toplevel( BASE_WINDOW( window ))),
+			NULL,
+			(GAsyncReadyCallback) on_file_browse_done,
+			window );
+}
+
+static void
+on_file_browse_done( GtkFileDialog *dialog, GAsyncResult *result, CactAssistantImport *window )
+{
+	GListModel *files;
+	GFile *file;
+	guint n;
 	gchar *uri;
-	int loadables = 0;
+	GtkWidget *page, *entry;
 
-	for( iuri = uris ; iuri ; iuri = iuri->next ){
-		uri = ( gchar * ) iuri->data;
+	g_return_if_fail( CACT_IS_ASSISTANT_IMPORT( window ));
 
-		if( !strlen( uri )){
-			continue;
+	files = gtk_file_dialog_open_multiple_finish( dialog, result, NULL );
+	if( files ){
+		n = g_list_model_get_n_items( files );
+		if( n > 0 ){
+			file = g_list_model_get_item( files, 0 );
+			uri = g_file_get_uri( file );
+			page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FILES_SELECTION );
+			entry = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "ImportFileEntry" );
+			if( entry ){
+				gtk_editable_set_text( GTK_EDITABLE( entry ), uri );
+			}
+			g_free( uri );
+			g_object_unref( file );
 		}
-
-		if( na_core_utils_file_is_loadable( uri )){
-			loadables += 1;
-		}
+		g_object_unref( files );
 	}
 
-	return( loadables > 0 );
+	g_object_unref( dialog );
 }
 
 static void
-runtime_init_duplicates( CactAssistantImport *window, GtkAssistant *assistant )
+runtime_init_duplicates( CactAssistantImport *window )
 {
 	static const gchar *thisfn = "cact_assistant_import_runtime_init_duplicates";
 	gchar *import_mode;
@@ -517,8 +520,7 @@ runtime_init_duplicates( CactAssistantImport *window, GtkAssistant *assistant )
 
 	g_return_if_fail( GTK_IS_TREE_VIEW( window->private->duplicates_listview ));
 
-	g_debug( "%s: window=%p, assistant=%p",
-			thisfn, ( void * ) window, ( void * ) assistant );
+	g_debug( "%s: window=%p", thisfn, ( void * ) window );
 
 	import_mode = na_settings_get_string( NA_IPREFS_IMPORT_PREFERRED_MODE, NULL, &mandatory );
 	na_ioptions_list_set_editable(
@@ -529,28 +531,24 @@ runtime_init_duplicates( CactAssistantImport *window, GtkAssistant *assistant )
 			import_mode );
 	g_free( import_mode );
 
-	page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_DUPLICATES );
-	gtk_assistant_set_page_complete( assistant, page, TRUE );
+	page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_DUPLICATES );
+	base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, TRUE );
 }
 
 static void
-assistant_prepare( BaseAssistant *window, GtkAssistant *assistant, GtkWidget *page )
+assistant_prepare( BaseAssistant *window, guint page )
 {
 	static const gchar *thisfn = "cact_assistant_import_assistant_prepare";
-	GtkAssistantPageType type;
 
-	g_debug( "%s: window=%p, assistant=%p, page=%p",
-			thisfn, ( void * ) window, ( void * ) assistant, ( void * ) page );
+	g_debug( "%s: window=%p, page=%u", thisfn, ( void * ) window, page );
 
-	type = gtk_assistant_get_page_type( assistant, page );
-
-	switch( type ){
-		case GTK_ASSISTANT_PAGE_CONFIRM:
-			prepare_confirm( CACT_ASSISTANT_IMPORT( window ), assistant, page );
+	switch( page ){
+		case ASSIST_PAGE_CONFIRM:
+			prepare_confirm( CACT_ASSISTANT_IMPORT( window ), base_assistant_get_page( BASE_ASSISTANT( window ), page ));
 			break;
 
-		case GTK_ASSISTANT_PAGE_SUMMARY:
-			prepare_importdone( CACT_ASSISTANT_IMPORT( window ), assistant, page );
+		case ASSIST_PAGE_DONE:
+			prepare_importdone( CACT_ASSISTANT_IMPORT( window ), base_assistant_get_page( BASE_ASSISTANT( window ), page ));
 			break;
 
 		default:
@@ -559,7 +557,7 @@ assistant_prepare( BaseAssistant *window, GtkAssistant *assistant, GtkWidget *pa
 }
 
 static void
-prepare_confirm( CactAssistantImport *window, GtkAssistant *assistant, GtkWidget *page )
+prepare_confirm( CactAssistantImport *window, GtkWidget *page )
 {
 	static const gchar *thisfn = "cact_assistant_import_prepare_confirm";
 	gchar *text, *tmp;
@@ -567,8 +565,8 @@ prepare_confirm( CactAssistantImport *window, GtkAssistant *assistant, GtkWidget
 	GtkWidget *label;
 	gchar *mode_label, *label2, *mode_description;
 
-	g_debug( "%s: window=%p, assistant=%p, page=%p",
-			thisfn, ( void * ) window, ( void * ) assistant, ( void * ) page );
+	g_debug( "%s: window=%p, page=%p",
+			thisfn, ( void * ) window, ( void * ) page );
 
 	/* adding list of uris to import
 	 */
@@ -608,14 +606,14 @@ prepare_confirm( CactAssistantImport *window, GtkAssistant *assistant, GtkWidget
 	g_free( mode_label );
 	g_free( label2 );
 
-	gtk_assistant_set_page_complete( assistant, page, TRUE );
+	base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, TRUE );
 }
 
 /*
  * do import here
  */
 static void
-assistant_apply( BaseAssistant *wnd, GtkAssistant *assistant )
+assistant_apply( BaseAssistant *wnd )
 {
 	static const gchar *thisfn = "cact_assistant_import_assistant_apply";
 	CactAssistantImport *window;
@@ -630,7 +628,7 @@ assistant_apply( BaseAssistant *wnd, GtkAssistant *assistant )
 
 	g_return_if_fail( CACT_IS_ASSISTANT_IMPORT( wnd ));
 
-	g_debug( "%s: window=%p, assistant=%p", thisfn, ( void * ) wnd, ( void * ) assistant );
+	g_debug( "%s: window=%p", thisfn, ( void * ) wnd );
 	window = CACT_ASSISTANT_IMPORT( wnd );
 	g_object_get( G_OBJECT( window ), BASE_PROP_PARENT, &main_window, NULL );
 	application = CACT_APPLICATION( base_window_get_application( main_window ));
@@ -715,7 +713,7 @@ check_for_existence( const NAObjectItem *item, CactMainWindow *window )
  * in blue.
  */
 static void
-prepare_importdone( CactAssistantImport *window, GtkAssistant *assistant, GtkWidget *page )
+prepare_importdone( CactAssistantImport *window, GtkWidget *page )
 {
 	static const gchar *thisfn = "cact_assistant_import_prepare_importdone";
 	guint width;
@@ -728,8 +726,8 @@ prepare_importdone( CactAssistantImport *window, GtkAssistant *assistant, GtkWid
 	const gchar *color;
 	gchar *mode_id;
 
-	g_debug( "%s: window=%p, assistant=%p, page=%p",
-			thisfn, ( void * ) window, ( void * ) assistant, ( void * ) page );
+	g_debug( "%s: window=%p, page=%p",
+			thisfn, ( void * ) window, ( void * ) page );
 
 	width = 15;
 	vbox = find_widget_from_page( page, "p4-SummaryVBox" );
@@ -805,7 +803,7 @@ prepare_importdone( CactAssistantImport *window, GtkAssistant *assistant, GtkWid
 	}
 
 	g_object_set( G_OBJECT( window ), BASE_PROP_WARN_ON_ESCAPE, FALSE, NULL );
-	gtk_assistant_set_page_complete( assistant, page, TRUE );
+	base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, TRUE );
 	gtk_widget_set_visible (page, TRUE);
 }
 
@@ -836,13 +834,11 @@ find_widget_from_page( GtkWidget *page, const gchar *name )
 static GtkTreeView *
 get_duplicates_treeview_from_assistant_import( CactAssistantImport *window )
 {
-	GtkAssistant *assistant;
 	GtkWidget *page;
 
 	g_return_val_if_fail( CACT_IS_ASSISTANT_IMPORT( window ), NULL );
 
-	assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
-	page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_DUPLICATES );
+	page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_DUPLICATES );
 
 	return( get_duplicates_treeview_from_page( page ));
 }

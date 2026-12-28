@@ -33,6 +33,8 @@
 
 #include <glib.h>
 #include <glib/gi18n.h>
+#include <gio/gio.h>
+#include <gio/gliststore.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -52,21 +54,13 @@ struct _CactIEnvironmentTabInterfacePrivate {
 	void *empty;						/* so that gcc -pedantic is happy */
 };
 
-/* columns in the selection count combobox
- */
-enum {
-	COUNT_SIGN_COLUMN = 0,
-	COUNT_LABEL_COLUMN,
-	COUNT_N_COLUMN
-};
-
+/* i18n notes: selection count symbol, respectively 'less than', 'equal to' and 'greater than' */
 typedef struct {
 	gchar *sign;
 	gchar *label;
 }
 	SelectionCountStruct;
 
-/* i18n notes: selection count symbol, respectively 'less than', 'equal to' and 'greater than' */
 static SelectionCountStruct st_counts[] = {
 		{ "<", N_( "(strictly lesser than)" ) },
 		{ "=", N_( "(equal to)" ) },
@@ -79,16 +73,135 @@ static SelectionCountStruct st_counts[] = {
 enum {
 	ENV_BOOL_COLUMN = 0,
 	ENV_LABEL_COLUMN,
-	ENV_KEYWORD_COLUMN,
-	N_COLUMN
+	ENV_KEYWORD_COLUMN
 };
 
 /* Pseudo-property, set against the instance
  */
 typedef struct {
 	gboolean on_selection_change;
+	GListStore         *desktop_store;
+	GtkSingleSelection *desktop_selection;
+	GtkListItemFactory *desktop_factory;
+	GtkStringList      *count_model;
 }
 	IEnvironData;
+
+#define DESKTOP_ROW_TYPE ( desktop_row_get_type())
+#define DESKTOP_ROW(object) ( G_TYPE_CHECK_INSTANCE_CAST(( object ), DESKTOP_ROW_TYPE, DesktopRow ))
+
+typedef struct {
+	GObject parent_instance;
+	gboolean active;
+	gchar   *label;
+	gchar   *keyword;
+}
+	DesktopRow;
+
+typedef struct {
+	GObjectClass parent_class;
+}
+	DesktopRowClass;
+
+enum {
+	DESKTOP_ROW_ACTIVE,
+	DESKTOP_ROW_LABEL,
+	DESKTOP_ROW_KEYWORD,
+	DESKTOP_ROW_N_PROPS
+};
+
+static GParamSpec  *desktop_row_props[ DESKTOP_ROW_N_PROPS ];
+static GObjectClass *desktop_row_parent_class = NULL;
+
+static GType desktop_row_get_type( void );
+
+static void     desktop_row_instance_init( GTypeInstance *instance, gpointer data );
+static void     desktop_row_class_init( DesktopRowClass *klass );
+static void     desktop_row_finalize( GObject *object );
+
+static DesktopRow *
+desktop_row_new( gboolean active, const gchar *label, const gchar *keyword )
+{
+	DesktopRow *row;
+
+	row = g_object_new( DESKTOP_ROW_TYPE, NULL );
+	g_object_set( row,
+			"active",  active,
+			"label",   label,
+			"keyword", keyword,
+			NULL );
+
+	return row;
+}
+
+static GType
+desktop_row_get_type( void )
+{
+	static GType type = 0;
+
+	if( G_UNLIKELY( type == 0 )){
+		static const GTypeInfo info = {
+			sizeof( DesktopRowClass ),
+			NULL,
+			NULL,
+			( GClassInitFunc ) desktop_row_class_init,
+			NULL,
+			NULL,
+			sizeof( DesktopRow ),
+			0,
+			desktop_row_instance_init
+		};
+
+		type = g_type_register_static( G_TYPE_OBJECT, "DesktopRow", &info, 0 );
+	}
+
+	return( type );
+}
+
+static void
+desktop_row_class_init( DesktopRowClass *klass )
+{
+	GObjectClass *object_class = G_OBJECT_CLASS( klass );
+
+	desktop_row_parent_class = G_OBJECT_CLASS( g_type_class_peek_parent( klass ));
+
+	object_class->finalize    = desktop_row_finalize;
+
+	desktop_row_props[ DESKTOP_ROW_ACTIVE ] = g_param_spec_boolean(
+			"active", "Active", "Whether the desktop is selected",
+			FALSE, G_PARAM_READWRITE );
+	desktop_row_props[ DESKTOP_ROW_LABEL ] = g_param_spec_string(
+			"label", "Label", "Display label",
+			NULL, G_PARAM_READWRITE );
+	desktop_row_props[ DESKTOP_ROW_KEYWORD ] = g_param_spec_string(
+			"keyword", "Keyword", "Desktop keyword",
+			NULL, G_PARAM_READWRITE );
+
+	g_object_class_install_properties( object_class, DESKTOP_ROW_N_PROPS, desktop_row_props );
+}
+
+static void
+desktop_row_instance_init( GTypeInstance *instance, gpointer data )
+{
+	DesktopRow *row = DESKTOP_ROW( G_OBJECT( instance ) );
+
+	row->active  = FALSE;
+	row->label   = NULL;
+	row->keyword = NULL;
+}
+
+static void
+desktop_row_finalize( GObject *object )
+{
+	DesktopRow *row = DESKTOP_ROW( object );
+
+	g_free( row->label );
+	g_free( row->keyword );
+
+	if( G_OBJECT_CLASS( desktop_row_parent_class )->finalize ){
+		G_OBJECT_CLASS( desktop_row_parent_class )->finalize( object );
+	}
+}
 
 #define IENVIRON_TAB_PROP_DATA				"cact-ienviron-tab-data"
 
@@ -103,13 +216,13 @@ static void          on_base_initialize_window( CactIEnvironmentTab *instance, g
 
 static void          on_main_selection_changed( CactIEnvironmentTab *instance, GList *selected_items, gpointer user_data );
 
-static void          on_selcount_ope_changed( GtkComboBox *combo, CactIEnvironmentTab *instance );
+static void          on_selcount_ope_changed( GtkDropDown *combo, CactIEnvironmentTab *instance );
 static void          on_selcount_int_changed( GtkEntry *entry, CactIEnvironmentTab *instance );
 static void          on_selection_count_changed( CactIEnvironmentTab *instance );
 static void          on_show_always_toggled( GtkToggleButton *togglebutton, CactIEnvironmentTab *instance );
 static void          on_only_show_toggled( GtkToggleButton *togglebutton, CactIEnvironmentTab *instance );
 static void          on_do_not_show_toggled( GtkToggleButton *togglebutton, CactIEnvironmentTab *instance );
-static void          on_desktop_toggled( GtkCellRendererToggle *renderer, gchar *path, BaseWindow *window );
+static void          on_desktop_toggled( GtkCheckButton *check, gpointer user_data );
 static void          on_try_exec_changed( GtkEntry *entry, CactIEnvironmentTab *instance );
 static void          on_try_exec_browse( GtkButton *button, CactIEnvironmentTab *instance );
 static void          on_show_if_registered_changed( GtkEntry *entry, CactIEnvironmentTab *instance );
@@ -117,15 +230,17 @@ static void          on_show_if_true_changed( GtkEntry *entry, CactIEnvironmentT
 static void          on_show_if_running_changed( GtkEntry *entry, CactIEnvironmentTab *instance );
 static void          on_show_if_running_browse( GtkButton *button, CactIEnvironmentTab *instance );
 
-static void          init_selection_count_combobox( CactIEnvironmentTab *instance );
+static void          init_selection_count_dropdown( CactIEnvironmentTab *instance );
 static gchar        *get_selection_count_selection( CactIEnvironmentTab *instance );
 static void          set_selection_count_selection( CactIEnvironmentTab *instance, const gchar *ope, const gchar *uint );
-static void          dispose_selection_count_combobox( CactIEnvironmentTab *instance );
+static void          dispose_selection_count_dropdown( CactIEnvironmentTab *instance );
 
 static void          init_desktop_listview( CactIEnvironmentTab *instance );
-static void          raz_desktop_listview( CactIEnvironmentTab *instance );
-static void          setup_desktop_listview( CactIEnvironmentTab *instance, GSList *show );
+static void          apply_desktop_listview( CactIEnvironmentTab *instance, GSList *show );
 static void          dispose_desktop_listview( CactIEnvironmentTab *instance );
+
+static void          setup_desktop_row( GtkListItemFactory *factory, GtkListItem *list_item, CactIEnvironmentTab *instance );
+static void          bind_desktop_row( GtkListItemFactory *factory, GtkListItem *list_item, CactIEnvironmentTab *instance );
 
 static IEnvironData *get_ienviron_data( CactIEnvironmentTab *instance );
 static void          on_instance_finalized( gpointer user_data, CactIEnvironmentTab *instance );
@@ -257,7 +372,7 @@ on_base_initialize_gtk( CactIEnvironmentTab *instance, GtkWindow *toplevel, void
 			( void * ) toplevel,
 			( void * ) user_data );
 
-	init_selection_count_combobox( instance );
+	init_selection_count_dropdown( instance );
 	init_desktop_listview( instance );
 }
 
@@ -272,13 +387,6 @@ static void
 on_base_initialize_window( CactIEnvironmentTab *instance, void *user_data )
 {
 	static const gchar *thisfn = "cact_ienvironment_tab_on_base_initialize_window";
-	GtkTreeView *listview;
-	GtkTreeModel *model;
-	GtkTreeIter iter;
-	GtkTreeViewColumn *column;
-	GList *renderers;
-	guint i;
-	const NADesktopEnv *desktops;
 
 	g_return_if_fail( CACT_IS_IENVIRONMENT_TAB( instance ));
 
@@ -322,31 +430,6 @@ on_base_initialize_window( CactIEnvironmentTab *instance, void *user_data )
 			"DoNotShowButton",
 			"toggled",
 			G_CALLBACK( on_do_not_show_toggled ));
-
-	listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" ));
-	model = gtk_tree_view_get_model( listview );
-
-	desktops = na_desktop_environment_get_known_list();
-
-	for( i = 0 ; desktops[i].id ; ++i ){
-		gtk_list_store_append( GTK_LIST_STORE( model ), &iter );
-		gtk_list_store_set(
-				GTK_LIST_STORE( model ),
-				&iter,
-				ENV_BOOL_COLUMN, FALSE,
-				ENV_LABEL_COLUMN, gettext( desktops[i].label ),
-				ENV_KEYWORD_COLUMN, desktops[i].id,
-				-1 );
-	}
-
-	column = gtk_tree_view_get_column( listview, ENV_BOOL_COLUMN );
-	renderers = gtk_cell_layout_get_cells( GTK_CELL_LAYOUT( column ));
-
-	base_window_signal_connect(
-			BASE_WINDOW( instance ),
-			G_OBJECT( renderers->data ),
-			"toggled",
-			G_CALLBACK( on_desktop_toggled ));
 
 	base_window_signal_connect_by_name(
 			BASE_WINDOW( instance ),
@@ -393,10 +476,7 @@ on_main_selection_changed( CactIEnvironmentTab *instance, GList *selected_items,
 	gboolean editable;
 	gboolean enable_tab;
 	gchar *sel_count, *selcount_ope, *selcount_int;
-	GtkWidget *combo, *entry;
-	GtkTreeView *listview;
-	GtkTreePath *path;
-	GtkTreeSelection *selection;
+	GtkWidget *combo, *entry, *listview;
 	GtkWidget *always_button, *show_button, *notshow_button;
 	GtkWidget *browse_button;
 	GSList *desktops;
@@ -437,14 +517,12 @@ on_main_selection_changed( CactIEnvironmentTab *instance, GList *selected_items,
 
 	/* desktop environment
 	 */
-	raz_desktop_listview( instance );
-
 	always_button = base_window_get_widget( BASE_WINDOW( instance ), "ShowAlwaysButton" );
 	show_button = base_window_get_widget( BASE_WINDOW( instance ), "OnlyShowButton" );
 	notshow_button = base_window_get_widget( BASE_WINDOW( instance ), "DoNotShowButton" );
 
 	desktops = context ? na_object_get_only_show_in( context ) : NULL;
-	listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" ));
+	listview = base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" );
 	gtk_check_button_set_inconsistent( GTK_CHECK_BUTTON( always_button ), context == NULL );
 
 	if( desktops && g_slist_length( desktops )){
@@ -471,7 +549,7 @@ on_main_selection_changed( CactIEnvironmentTab *instance, GList *selected_items,
 		}
 	}
 
-	setup_desktop_listview( instance, desktops );
+	apply_desktop_listview( instance, desktops );
 
 	/* execution environment
 	 */
@@ -510,17 +588,10 @@ on_main_selection_changed( CactIEnvironmentTab *instance, GList *selected_items,
 	base_gtk_utils_set_editable( G_OBJECT( browse_button ), editable );
 
 	data->on_selection_change = FALSE;
-
-	path = gtk_tree_path_new_first();
-	if( path ){
-		selection = gtk_tree_view_get_selection( listview );
-		gtk_tree_selection_select_path( selection, path );
-		gtk_tree_path_free( path );
-	}
 }
 
 static void
-on_selcount_ope_changed( GtkComboBox *combo, CactIEnvironmentTab *instance )
+on_selcount_ope_changed( GtkDropDown *combo, CactIEnvironmentTab *instance )
 {
 	on_selection_count_changed( instance );
 }
@@ -572,7 +643,7 @@ on_show_always_toggled( GtkToggleButton *toggle_button, CactIEnvironmentTab *ins
 	NAIContext *context;
 	gboolean editable;
 	gboolean active;
-	GtkTreeView *listview;
+	GtkWidget *listview;
 
 	g_return_if_fail( CACT_IS_IENVIRONMENT_TAB( instance ));
 
@@ -589,11 +660,11 @@ on_show_always_toggled( GtkToggleButton *toggle_button, CactIEnvironmentTab *ins
 		active = gtk_toggle_button_get_active( toggle_button );
 
 		if( editable ){
-			listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" ));
+			listview = base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" );
 			gtk_widget_set_sensitive( GTK_WIDGET( listview ), !active );
 
 			if( active ){
-				raz_desktop_listview( instance );
+				apply_desktop_listview( instance, NULL );
 				na_object_set_only_show_in( context, NULL );
 				na_object_set_not_show_in( context, NULL );
 				g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, context, 0 );
@@ -629,12 +700,8 @@ on_only_show_toggled( GtkToggleButton *toggle_button, CactIEnvironmentTab *insta
 
 		if( editable ){
 			if( active ){
-				raz_desktop_listview( instance );
 				show = na_object_get_only_show_in( context );
-				if( show && g_slist_length( show )){
-					setup_desktop_listview( instance, show );
-				}
-
+				apply_desktop_listview( instance, show );
 			} else {
 				na_object_set_only_show_in( context, NULL );
 				g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, context, 0 );
@@ -670,12 +737,8 @@ on_do_not_show_toggled( GtkToggleButton *toggle_button, CactIEnvironmentTab *ins
 
 		if( editable ){
 			if( active ){
-				raz_desktop_listview( instance );
 				show = na_object_get_not_show_in( context );
-				if( show && g_slist_length( show )){
-					setup_desktop_listview( instance, show );
-				}
-
+				apply_desktop_listview( instance, show );
 			} else {
 				na_object_set_not_show_in( context, NULL );
 				g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, context, 0 );
@@ -689,57 +752,67 @@ on_do_not_show_toggled( GtkToggleButton *toggle_button, CactIEnvironmentTab *ins
 }
 
 static void
-on_desktop_toggled( GtkCellRendererToggle *renderer, gchar *path, BaseWindow *window )
+on_desktop_toggled( GtkCheckButton *check, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_ienvironment_tab_on_desktop_toggled";
 	NAIContext *context;
-	gboolean editable;
-	GtkTreeView *listview;
-	GtkTreeModel *model;
-	GtkTreeIter iter;
-	GtkTreePath *tree_path;
-	gboolean state = FALSE;
-	gchar *desktop;
+	CactIEnvironmentTab *instance;
+	GtkListItem *list_item;
+	DesktopRow *row;
 	GtkWidget *show_button;
+	gboolean editable;
+	gboolean active;
 	IEnvironData *data;
 
-	g_debug( "%s: renderer=%p, path=%s, window=%p", thisfn, ( void * ) renderer, path, ( void * ) window );
+	list_item = GTK_LIST_ITEM( user_data );
+	row = DESKTOP_ROW( gtk_list_item_get_item( list_item ));
+	if( !row )
+		return;
 
-	data = get_ienviron_data( CACT_IENVIRONMENT_TAB( window ));
+	instance = CACT_IENVIRONMENT_TAB( g_object_get_data( G_OBJECT( list_item ), "cact-ienvironment-instance" ));
+	if( !instance )
+		return;
 
-	if( !data->on_selection_change ){
-		g_object_get( G_OBJECT( window ),
-				MAIN_PROP_CONTEXT, &context, MAIN_PROP_EDITABLE, &editable,
-				NULL );
+	data = get_ienviron_data( instance );
 
-		if( context ){
-			if( editable ){
-				listview = GTK_TREE_VIEW( base_window_get_widget( window, "EnvironmentsDesktopTreeView" ));
-				model = gtk_tree_view_get_model( listview );
-				tree_path = gtk_tree_path_new_from_string( path );
-				gtk_tree_model_get_iter( model, &iter, tree_path );
-				gtk_tree_path_free( tree_path );
-				gtk_tree_model_get( model, &iter, ENV_BOOL_COLUMN, &state, ENV_KEYWORD_COLUMN, &desktop, -1 );
-				gtk_list_store_set( GTK_LIST_STORE( model ), &iter, ENV_BOOL_COLUMN, !state, -1 );
+	g_debug( "%s: check=%p, keyword=%s, active=%s, instance=%p",
+			thisfn,
+			( void * ) check,
+			row->keyword,
+			gtk_check_button_get_active( check ) ? "True":"False",
+			( void * ) instance );
 
-				show_button = base_window_get_widget( BASE_WINDOW( window ), "OnlyShowButton" );
-				if( gtk_toggle_button_get_active( GTK_TOGGLE_BUTTON( show_button ))){
-					na_object_set_only_desktop( context, desktop, !state );
-				} else {
-					na_object_set_not_desktop( context, desktop, !state );
-				}
+	if( data->on_selection_change )
+		return;
 
-				g_signal_emit_by_name( G_OBJECT( window ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, context, 0 );
+	g_object_get( G_OBJECT( instance ),
+			MAIN_PROP_CONTEXT, &context, MAIN_PROP_EDITABLE, &editable,
+			NULL );
 
-				g_free( desktop );
+	if( !context )
+		return;
 
-			} else {
-				g_signal_handlers_block_by_func(( gpointer ) renderer, on_desktop_toggled, window );
-				gtk_cell_renderer_toggle_set_active( renderer, state );
-				g_signal_handlers_unblock_by_func(( gpointer ) renderer, on_desktop_toggled, window );
-			}
-		}
+	if( !editable ){
+		g_signal_handlers_block_by_func( G_OBJECT( check ), on_desktop_toggled, user_data );
+		gtk_check_button_set_active( check, row->active );
+		g_signal_handlers_unblock_by_func( G_OBJECT( check ), on_desktop_toggled, user_data );
+		return;
 	}
+
+	active = gtk_check_button_get_active( check );
+	if( active == row->active )
+		return;
+
+	g_object_set( G_OBJECT( row ), "active", active, NULL );
+
+	show_button = base_window_get_widget( BASE_WINDOW( instance ), "OnlyShowButton" );
+	if( gtk_toggle_button_get_active( GTK_TOGGLE_BUTTON( show_button ))){
+		na_object_set_only_desktop( context, row->keyword, active );
+	} else {
+		na_object_set_not_desktop( context, row->keyword, active );
+	}
+
+	g_signal_emit_by_name( G_OBJECT( instance ), TAB_UPDATABLE_SIGNAL_ITEM_UPDATED, context, 0 );
 }
 
 static void
@@ -829,53 +902,40 @@ on_show_if_running_browse( GtkButton *button, CactIEnvironmentTab *instance )
 }
 
 static void
-init_selection_count_combobox( CactIEnvironmentTab *instance )
+init_selection_count_dropdown( CactIEnvironmentTab *instance )
 {
-	GtkTreeModel *model;
+	GtkDropDown *combo;
+	GtkStringList *model;
 	guint i;
-	GtkTreeIter row;
-	GtkComboBox *combo;
-	GtkCellRenderer *cell_renderer_text;
 
-	model = GTK_TREE_MODEL( gtk_list_store_new( COUNT_N_COLUMN, G_TYPE_STRING, G_TYPE_STRING ));
-	i = 0;
-	while( st_counts[i].sign ){
-		gtk_list_store_append( GTK_LIST_STORE( model ), &row );
-		gtk_list_store_set( GTK_LIST_STORE( model ), &row, COUNT_SIGN_COLUMN, st_counts[i].sign, -1 );
-		gtk_list_store_set( GTK_LIST_STORE( model ), &row, COUNT_LABEL_COLUMN, gettext( st_counts[i].label ), -1 );
-		i += 1;
+	g_return_if_fail( CACT_IS_IENVIRONMENT_TAB( instance ));
+
+	combo = GTK_DROP_DOWN( base_window_get_widget( BASE_WINDOW( instance ), "SelectionCountSigneCombobox" ));
+
+	model = gtk_string_list_new( NULL );
+	for( i = 0 ; st_counts[i].sign ; i++ ){
+		gchar *text = g_strdup_printf( "%s %s", st_counts[i].sign, gettext( st_counts[i].label ));
+		gtk_string_list_append( model, text );
 	}
 
-	combo = GTK_COMBO_BOX( base_window_get_widget( BASE_WINDOW( instance ), "SelectionCountSigneCombobox" ));
-	gtk_combo_box_set_model( combo, model );
-	g_object_unref( model );
+	gtk_drop_down_set_model( combo, G_LIST_MODEL( model ));
+	gtk_drop_down_set_selected( combo, 0 );
 
-	gtk_cell_layout_clear( GTK_CELL_LAYOUT( combo ));
-
-	cell_renderer_text = gtk_cell_renderer_text_new();
-	gtk_cell_layout_pack_start( GTK_CELL_LAYOUT( combo ), cell_renderer_text, FALSE );
-	gtk_cell_layout_add_attribute( GTK_CELL_LAYOUT( combo ), cell_renderer_text, "text", COUNT_SIGN_COLUMN );
-
-	cell_renderer_text = gtk_cell_renderer_text_new();
-	gtk_cell_layout_pack_start( GTK_CELL_LAYOUT( combo ), cell_renderer_text, TRUE );
-	g_object_set( G_OBJECT( cell_renderer_text ), "xalign", ( gdouble ) 0.0, "style", PANGO_STYLE_ITALIC, "style-set", TRUE, NULL );
-	gtk_cell_layout_add_attribute( GTK_CELL_LAYOUT( combo ), cell_renderer_text, "text", COUNT_LABEL_COLUMN );
-
-	gtk_combo_box_set_active( GTK_COMBO_BOX( combo ), 0 );
+	get_ienviron_data( instance )->count_model = model;
 }
 
 static gchar *
 get_selection_count_selection( CactIEnvironmentTab *instance )
 {
-	GtkComboBox *combo;
+	GtkDropDown *combo;
 	GtkEntry *entry;
-	gint index;
+	guint index;
 	gchar *uints, *selcount;
 	guint uinti;
 
-	combo = GTK_COMBO_BOX( base_window_get_widget( BASE_WINDOW( instance ), "SelectionCountSigneCombobox" ));
-	index = gtk_combo_box_get_active( combo );
-	if( index == -1 ){
+	combo = GTK_DROP_DOWN( base_window_get_widget( BASE_WINDOW( instance ), "SelectionCountSigneCombobox" ));
+	index = gtk_drop_down_get_selected( combo );
+	if( index == GTK_INVALID_LIST_POSITION ){
 		return( NULL );
 	}
 
@@ -885,7 +945,7 @@ get_selection_count_selection( CactIEnvironmentTab *instance )
 	gtk_editable_set_text( GTK_EDITABLE( entry ), uints );
 	g_free( uints );
 
-	selcount = g_strdup_printf( "%s%d", st_counts[index].sign, uinti );
+	selcount = g_strdup_printf( "%s%u", st_counts[index].sign, uinti );
 
 	return( selcount );
 }
@@ -893,11 +953,11 @@ get_selection_count_selection( CactIEnvironmentTab *instance )
 static void
 set_selection_count_selection( CactIEnvironmentTab *instance, const gchar *ope, const gchar *uint )
 {
-	GtkComboBox *combo;
+	GtkDropDown *combo;
 	GtkEntry *entry;
 	gint i, index;
 
-	combo = GTK_COMBO_BOX( base_window_get_widget( BASE_WINDOW( instance ), "SelectionCountSigneCombobox" ));
+	combo = GTK_DROP_DOWN( base_window_get_widget( BASE_WINDOW( instance ), "SelectionCountSigneCombobox" ));
 
 	index = -1;
 	for( i=0 ; st_counts[i].sign && index==-1 ; ++i ){
@@ -905,133 +965,146 @@ set_selection_count_selection( CactIEnvironmentTab *instance, const gchar *ope, 
 			index = i;
 		}
 	}
-	gtk_combo_box_set_active( combo, index );
+	gtk_drop_down_set_selected( combo, index == -1 ? GTK_INVALID_LIST_POSITION : (guint) index );
 
 	entry = GTK_ENTRY( base_window_get_widget( BASE_WINDOW( instance ), "SelectionCountNumberEntry" ));
 	gtk_editable_set_text( GTK_EDITABLE( entry ), uint );
 }
 
 static void
-dispose_selection_count_combobox( CactIEnvironmentTab *instance )
+dispose_selection_count_dropdown( CactIEnvironmentTab *instance )
 {
-	GtkWidget *combo;
-	GtkTreeModel *model;
+	IEnvironData *data = get_ienviron_data( instance );
 
-	combo = base_window_get_widget( BASE_WINDOW( instance ), "SelectionCountSigneCombobox" );
-	if( GTK_IS_COMBO_BOX( combo )){
-		model = gtk_combo_box_get_model( GTK_COMBO_BOX( combo ));
-		gtk_list_store_clear( GTK_LIST_STORE( model ));
-	}
+	g_clear_object( &data->count_model );
+}
+
+static void
+setup_desktop_row( GtkListItemFactory *factory, GtkListItem *list_item, CactIEnvironmentTab *instance )
+{
+	GtkWidget *box;
+	GtkWidget *check;
+	GtkWidget *label;
+
+	box = gtk_box_new( GTK_ORIENTATION_HORIZONTAL, 6 );
+	check = gtk_check_button_new();
+	label = gtk_label_new( NULL );
+	gtk_label_set_xalign( GTK_LABEL( label ), 0.0 );
+
+	gtk_box_append( GTK_BOX( box ), check );
+	gtk_box_append( GTK_BOX( box ), label );
+
+	gtk_list_item_set_child( list_item, box );
+	g_object_set_data( G_OBJECT( list_item ), "cact-ienvironment-instance", instance );
+
+	g_signal_connect( check, "toggled", G_CALLBACK( on_desktop_toggled ), list_item );
+}
+
+static void
+bind_desktop_row( GtkListItemFactory *factory, GtkListItem *list_item, CactIEnvironmentTab *instance )
+{
+	DesktopRow *row;
+	GtkWidget *box;
+	GtkWidget *check;
+	GtkWidget *label;
+
+	row = DESKTOP_ROW( gtk_list_item_get_item( list_item ));
+	if( !row )
+		return;
+
+	box = gtk_list_item_get_child( list_item );
+	check = gtk_widget_get_first_child( box );
+	label = gtk_widget_get_next_sibling( check );
+
+	gtk_check_button_set_active( GTK_CHECK_BUTTON( check ), row->active );
+	gtk_label_set_text( GTK_LABEL( label ), row->label );
 }
 
 static void
 init_desktop_listview( CactIEnvironmentTab *instance )
 {
-	GtkTreeView *listview;
-	GtkListStore *model;
-	GtkCellRenderer *check_cell, *text_cell;
-	GtkTreeViewColumn *column;
-	GtkTreeSelection *selection;
+	GtkWidget *widget;
+	GtkListView *listview;
+	GListStore *store;
+	GtkSingleSelection *selection;
+	GtkListItemFactory *factory;
+	IEnvironData *data;
+	const NADesktopEnv *desktops;
+	guint i;
 
-	listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" ));
-	model = gtk_list_store_new( N_COLUMN, G_TYPE_BOOLEAN, G_TYPE_STRING, G_TYPE_STRING );
-	gtk_tree_view_set_model( listview, GTK_TREE_MODEL( model ));
-	g_object_unref( model );
+	g_return_if_fail( CACT_IS_IENVIRONMENT_TAB( instance ));
 
-	check_cell = gtk_cell_renderer_toggle_new();
-	column = gtk_tree_view_column_new_with_attributes(
-			"boolean",
-			check_cell,
-			"active", ENV_BOOL_COLUMN,
-			NULL );
-	gtk_tree_view_append_column( listview, column );
+	widget = base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" );
+	g_return_if_fail( GTK_IS_LIST_VIEW( widget ));
 
-	text_cell = gtk_cell_renderer_text_new();
-	column = gtk_tree_view_column_new_with_attributes(
-			"label",
-			text_cell,
-			"text", ENV_LABEL_COLUMN,
-			NULL );
-	gtk_tree_view_append_column( listview, column );
+	listview = GTK_LIST_VIEW( widget );
+	data = get_ienviron_data( instance );
 
-	gtk_tree_view_set_headers_visible( listview, FALSE );
+	store = g_list_store_new( DESKTOP_ROW_TYPE );
+	selection = gtk_single_selection_new( G_LIST_MODEL( store ));
+	factory = gtk_signal_list_item_factory_new();
+	g_signal_connect( factory, "setup", G_CALLBACK( setup_desktop_row ), instance );
+	g_signal_connect( factory, "bind", G_CALLBACK( bind_desktop_row ), instance );
 
-	selection = gtk_tree_view_get_selection( listview );
-	gtk_tree_selection_set_mode( selection, GTK_SELECTION_BROWSE );
-}
+	gtk_list_view_set_model( listview, GTK_SELECTION_MODEL( selection ));
+	gtk_list_view_set_factory( listview, GTK_LIST_ITEM_FACTORY( factory ));
 
-static void
-raz_desktop_listview( CactIEnvironmentTab *instance )
-{
-	GtkTreeView *listview;
-	GtkTreeModel *model;
-	GtkTreeIter iter;
-	gboolean next_ok;
+	data->desktop_store = store;
+	data->desktop_selection = selection;
+	data->desktop_factory = factory;
 
-	listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" ));
-	model = gtk_tree_view_get_model( listview );
+	desktops = na_desktop_environment_get_known_list();
+	for( i = 0 ; desktops[i].id ; ++i ){
+		DesktopRow *row;
 
-	if( gtk_tree_model_get_iter_first( model, &iter )){
-		next_ok = TRUE;
-		while( next_ok ){
-			gtk_list_store_set( GTK_LIST_STORE( model ), &iter, ENV_BOOL_COLUMN, FALSE, -1 );
-			next_ok = gtk_tree_model_iter_next( model, &iter );
-		}
+		row = desktop_row_new( FALSE, gettext( desktops[i].label ), desktops[i].id );
+		g_list_store_append( store, row );
 	}
+
+	if( g_list_model_get_n_items( G_LIST_MODEL( store )) > 0 )
+		gtk_single_selection_set_selected( selection, 0 );
 }
 
 static void
-setup_desktop_listview( CactIEnvironmentTab *instance, GSList *show )
+apply_desktop_listview( CactIEnvironmentTab *instance, GSList *show )
 {
-	static const gchar *thisfn = "cact_ienvironment_tab_setup_desktop_listview";
-	GtkTreeView *listview;
-	GtkTreeModel *model;
-	GtkTreeIter iter;
-	gboolean next_ok, found;
+	IEnvironData *data = get_ienviron_data( instance );
+	const NADesktopEnv *desktops = na_desktop_environment_get_known_list();
 	GSList *ic;
-	gchar *keyword;
+	guint i;
 
-	listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" ));
-	model = gtk_tree_view_get_model( listview );
+	if( !data->desktop_store )
+		return;
 
-	for( ic = show ; ic ; ic = ic->next ){
-		if( strlen( ic->data )){
-			found = FALSE;
-			if( gtk_tree_model_get_iter_first( model, &iter )){
-				next_ok = TRUE;
-				while( next_ok && !found ){
-					gtk_tree_model_get( model, &iter, ENV_KEYWORD_COLUMN, &keyword, -1 );
-					if( !strcmp( keyword, ic->data )){
-						gtk_list_store_set( GTK_LIST_STORE( model ), &iter, ENV_BOOL_COLUMN, TRUE, -1 );
-						found = TRUE;
-					}
-					g_free( keyword );
-					if( !found ){
-						next_ok = gtk_tree_model_iter_next( model, &iter );
-					}
-				}
-			}
-			if( !found ){
-				g_warning( "%s: unable to set %s environment", thisfn, ( const gchar * ) ic->data );
+	g_list_store_remove_all( data->desktop_store );
+
+	for( i = 0 ; desktops[i].id ; ++i ){
+		gboolean found = FALSE;
+		DesktopRow *row;
+
+		for( ic = show ; ic ; ic = ic->next ){
+			if( !strcmp( ic->data, desktops[i].id )){
+				found = TRUE;
+				break;
 			}
 		}
+
+		row = desktop_row_new( found, gettext( desktops[i].label ), desktops[i].id );
+		g_list_store_append( data->desktop_store, row );
 	}
+
+	if( g_list_model_get_n_items( G_LIST_MODEL( data->desktop_store )) > 0 )
+		gtk_single_selection_set_selected( data->desktop_selection, 0 );
 }
 
 static void
 dispose_desktop_listview( CactIEnvironmentTab *instance )
 {
-	GtkWidget *listview;
-	GtkTreeModel *model;
-	GtkTreeSelection *selection;
+	IEnvironData *data = get_ienviron_data( instance );
 
-	listview = base_window_get_widget( BASE_WINDOW( instance ), "EnvironmentsDesktopTreeView" );
-	if( GTK_IS_TREE_VIEW( listview )){
-		model = gtk_tree_view_get_model( GTK_TREE_VIEW( listview ));
-		selection = gtk_tree_view_get_selection( GTK_TREE_VIEW( listview ));
-		gtk_tree_selection_unselect_all( selection );
-		gtk_list_store_clear( GTK_LIST_STORE( model ));
-	}
+	g_clear_object( &data->desktop_factory );
+	g_clear_object( &data->desktop_selection );
+	g_clear_object( &data->desktop_store );
 }
 
 static IEnvironData *
@@ -1059,7 +1132,7 @@ on_instance_finalized( gpointer user_data, CactIEnvironmentTab *instance )
 
 	data = get_ienviron_data( instance );
 	data->on_selection_change = TRUE;
-	dispose_selection_count_combobox( instance );
+	dispose_selection_count_dropdown( instance );
 	dispose_desktop_listview( instance );
 
 	g_free( data );

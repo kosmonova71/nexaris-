@@ -1,18 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated with glade 3.20.0 -->
 <interface>
-  <requires lib="gtk4" version="4.0"/>
-  <!-- interface-license-type gplv2 -->
-  <!-- interface-name cact-import-assistant-ui -->
-  <!-- interface-description sub dialog of caja-actions -->
-  <!-- interface-copyright Wolfgang Ulbrich -->
-  <!-- interface-authors Wolfgang Ulbrich -->
-  <object class="GtkAssistant" id="ImportAssistant">
+  <requires lib="gtk4" version="4.0" />
+  
+  
+  
+  
+  
+  <object class="GtkWindow" id="ImportAssistant">
     <property name="can_focus">False</property>
     <property name="title" translatable="yes">Importing actions</property>
     <property name="modal">True</property>
-    <property name="type_hint">dialog</property>
-    <child>
+    <child><object class="GtkStack" id="assistant-stack"><child>
       <object class="GtkLabel" id="p0-l1-label1">
         <property name="visible">True</property>
         <property name="can_focus">False</property>
@@ -20,7 +17,6 @@
         <property name="wrap">True</property>
       </object>
       <packing>
-        <property name="page_type">intro</property>
         <property name="has_padding">False</property>
       </packing>
     </child>
@@ -34,13 +30,26 @@
             <property name="visible">True</property>
             <property name="can_focus">False</property>
             <child>
-              <object class="GtkFileChooserWidget" id="ImportFileChooser">
+              <object class="GtkBox" id="ImportFileChooser">
                 <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="local_only">False</property>
-                <property name="preview_widget_active">False</property>
-                <property name="select_multiple">True</property>
-                <property name="use_preview_label">False</property>
+                <property name="orientation">horizontal</property>
+                <property name="spacing">6</property>
+                <child>
+                  <object class="GtkEntry" id="ImportFileEntry">
+                    <property name="visible">True</property>
+                    <property name="can_focus">True</property>
+                    <property name="hexpand">True</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="ImportFileBrowseButton">
+                    <property name="visible">True</property>
+                    <property name="can_focus">True</property>
+                    <property name="label" translatable="yes">_Browse...</property>
+                    <property name="use_underline">True</property>
+                  </object>
+                </child>
               </object>
             </child>
           </object>
@@ -82,7 +91,7 @@
                     <property name="use_markup">True</property>
                     <property name="wrap">True</property>
                     <attributes>
-                      <attribute name="weight" value="bold"/>
+                      <attribute name="weight" value="bold" />
                     </attributes>
                   </object>
                   <packing>
@@ -92,7 +101,7 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkListView" id="p2-AskTreeView">
+                  <object class="GtkTreeView" id="p2-AskTreeView">
                     <property name="visible">True</property>
                     <property name="can_focus">True</property>
                     <property name="headers_visible">False</property>
@@ -159,7 +168,7 @@
                                 <property name="margin_right">3</property>
                                 <property name="label" translatable="yes">About to import selected files:</property>
                                 <attributes>
-                                  <attribute name="weight" value="bold"/>
+                                  <attribute name="weight" value="bold" />
                                 </attributes>
                               </object>
                               <packing>
@@ -204,7 +213,7 @@
                                 <property name="label" translatable="yes">When importing an item whose ID already exists:</property>
                                 <property name="wrap">True</property>
                                 <attributes>
-                                  <attribute name="weight" value="bold"/>
+                                  <attribute name="weight" value="bold" />
                                 </attributes>
                               </object>
                               <packing>
@@ -237,7 +246,7 @@
                       </object>
                     </child>
                     <style>
-                      <class name="frame"/>
+                      <class name="frame" />
                     </style>
                   </object>
                 </child>
@@ -252,7 +261,6 @@
         </child>
       </object>
       <packing>
-        <property name="page_type">confirm</property>
         <property name="title" translatable="yes">Summary</property>
         <property name="has_padding">False</property>
       </packing>
@@ -290,7 +298,7 @@
                             <property name="margin_right">3</property>
                             <property name="label" translatable="yes">Selected files have been proceeded:</property>
                             <attributes>
-                              <attribute name="weight" value="bold"/>
+                              <attribute name="weight" value="bold" />
                             </attributes>
                           </object>
                           <packing>
@@ -314,18 +322,9 @@
         </child>
       </object>
       <packing>
-        <property name="page_type">summary</property>
         <property name="title" translatable="yes">Import is done</property>
         <property name="has_padding">False</property>
       </packing>
     </child>
-    <child internal-child="action_area">
-      <object class="GtkBox">
-        <property name="can_focus">False</property>
-      </object>
-      <packing>
-        <property name="has_padding">False</property>
-      </packing>
-    </child>
-  </object>
+    </object></child><child><object class="GtkBox" id="assistant-actions" orientation="horizontal" spacing="6" halign="end" /></child></object>
 </interface>

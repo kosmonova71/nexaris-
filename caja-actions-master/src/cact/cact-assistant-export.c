@@ -110,18 +110,20 @@ static void       instance_init( GTypeInstance *instance, gpointer klass );
 static void       instance_constructed( GObject *instance );
 static void       instance_dispose( GObject *instance );
 static void       instance_finalize( GObject *instance );
-static void       on_base_initialize_gtk_toplevel( CactAssistantExport *window, GtkAssistant *toplevel, gpointer user_data );
-static void       items_tree_view_initialize_gtk( CactAssistantExport *window, GtkAssistant *toplevel );
+static void       on_base_initialize_gtk_toplevel( CactAssistantExport *window, GtkWindow *toplevel, gpointer user_data );
+static void       items_tree_view_initialize_gtk( CactAssistantExport *window );
 static void       folder_chooser_initialize_gtk( CactAssistantExport *window );
 static void       format_tree_view_initialize_gtk( CactAssistantExport *window );
 static void       on_base_initialize_base_window( CactAssistantExport *window, gpointer user_data );
 static void       on_base_all_widgets_showed( CactAssistantExport *window, gpointer user_data );
 static void       on_items_tree_view_selection_changed( CactAssistantExport *window, GList *selected_items, gpointer user_data );
-static void       on_folder_chooser_selection_changed( GtkFileChooser *chooser, CactAssistantExport *window );
-static void       assistant_prepare( BaseAssistant *window, GtkAssistant *assistant, GtkWidget *page );
-static void       assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, GtkWidget *page );
-static void       assistant_apply( BaseAssistant *window, GtkAssistant *assistant );
-static void       assist_prepare_exportdone( CactAssistantExport *window, GtkAssistant *assistant, GtkWidget *page );
+static void       on_folder_entry_changed( GtkEntry *entry, CactAssistantExport *window );
+static void       on_folder_browse_clicked( GtkButton *button, CactAssistantExport *window );
+static void       on_folder_browse_done( GtkFileDialog *dialog, GAsyncResult *result, CactAssistantExport *window );
+static void       assistant_prepare( BaseAssistant *window, guint page );
+static void       assist_prepare_confirm( CactAssistantExport *window, GtkWidget *page );
+static void       assistant_apply( BaseAssistant *window );
+static void       assist_prepare_exportdone( CactAssistantExport *window, GtkWidget *page );
 static void       free_results( GList *list );
 
 GType
@@ -188,8 +190,8 @@ class_init( CactAssistantExportClass *klass )
 	klass->private = g_new0( CactAssistantExportClassPrivate, 1 );
 
 	assist_class = BASE_ASSISTANT_CLASS( klass );
-	/* assist_class->apply = assistant_apply; */ (void)assistant_apply;
-	/* assist_class->prepare = assistant_prepare; */ (void)assistant_prepare;
+	assist_class->apply = assistant_apply;
+	assist_class->prepare = assistant_prepare;
 }
 
 static void
@@ -296,7 +298,6 @@ instance_dispose( GObject *window )
 {
 	static const gchar *thisfn = "cact_assistant_export_instance_dispose";
 	CactAssistantExport *self;
-	GtkAssistant *assistant;
 	GtkWidget *page;
 	guint pos;
 	GtkWidget *pane;
@@ -316,8 +317,7 @@ instance_dispose( GObject *window )
 			self->private->selected_items = na_object_free_items( self->private->selected_items );
 		}
 
-		assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
-		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_ACTIONS_SELECTION );
+		page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_ACTIONS_SELECTION );
 		pane = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p1-HPaned" );
 		pos = gtk_paned_get_position( GTK_PANED( pane ));
 		na_settings_set_uint( NA_IPREFS_EXPORT_ASSISTANT_PANED, pos );
@@ -381,7 +381,7 @@ cact_assistant_export_run( BaseWindow *main_window )
 }
 
 static void
-on_base_initialize_gtk_toplevel( CactAssistantExport *window, GtkAssistant *assistant, gpointer user_data )
+on_base_initialize_gtk_toplevel( CactAssistantExport *window, GtkWindow *assistant, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_assistant_export_on_base_initialize_gtk_toplevel";
 	gboolean are_locked, mandatory;
@@ -392,7 +392,7 @@ on_base_initialize_gtk_toplevel( CactAssistantExport *window, GtkAssistant *assi
 		g_debug( "%s: window=%p, assistant=%p, user_data=%p",
 				thisfn, ( void * ) window, ( void * ) assistant, ( void * ) user_data );
 
-		items_tree_view_initialize_gtk( window, assistant );
+		items_tree_view_initialize_gtk( window );
 		folder_chooser_initialize_gtk( window );
 		format_tree_view_initialize_gtk( window );
 
@@ -403,14 +403,14 @@ on_base_initialize_gtk_toplevel( CactAssistantExport *window, GtkAssistant *assi
 }
 
 static void
-items_tree_view_initialize_gtk( CactAssistantExport *window, GtkAssistant *assistant )
+items_tree_view_initialize_gtk( CactAssistantExport *window )
 {
 	static const gchar *thisfn = "cact_assistant_export_items_tree_view_initialize_gtk";
 	GtkWidget *page;
 
-	g_debug( "%s: window=%p, assistant=%p", thisfn, ( void * ) window, ( void * ) assistant );
+	g_debug( "%s: window=%p", thisfn, ( void * ) window );
 
-	page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_ACTIONS_SELECTION );
+	page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_ACTIONS_SELECTION );
 
 	window->private->items_view =
 			cact_tree_view_new(
@@ -424,56 +424,124 @@ static void
 folder_chooser_initialize_gtk( CactAssistantExport *window )
 {
 	static const gchar *thisfn = "cact_assistant_export_folder_chooser_initialize_gtk";
-	GtkAssistant *assistant;
-	GtkWidget *page, *chooser;
+	GtkWidget *page, *chooser, *entry, *button;
 	gchar *uri;
 
 	g_debug( "%s: window=%p", thisfn, ( void * ) window );
 
-	assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
-	page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FOLDER_SELECTION );
+	page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FOLDER_SELECTION );
 	chooser = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p2-ExportFolderChooser" );
-
-	gtk_file_chooser_set_action( GTK_FILE_CHOOSER( chooser ), GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER );
-	gtk_file_chooser_set_create_folders( GTK_FILE_CHOOSER( chooser ), TRUE );
-	gtk_file_chooser_set_select_multiple( GTK_FILE_CHOOSER( chooser ), FALSE );
+	entry = na_gtk_utils_find_widget_by_name( chooser, "p2-ExportFolderEntry" );
+	button = na_gtk_utils_find_widget_by_name( chooser, "p2-ExportFolderBrowseButton" );
 
 	uri = na_settings_get_string( NA_IPREFS_EXPORT_ASSISTANT_URI, NULL, NULL );
 	if( uri && strlen( uri )){
-		/* stubbed */ (void)chooser;
+		gtk_editable_set_text( GTK_EDITABLE( entry ), uri );
 	}
 	g_free( uri );
 
 	base_window_signal_connect(
 			BASE_WINDOW( window ),
-			G_OBJECT( chooser ),
-			"selection-changed",
-			G_CALLBACK( on_folder_chooser_selection_changed ));
+			G_OBJECT( entry ),
+			"changed",
+			G_CALLBACK( on_folder_entry_changed ));
+
+	base_window_signal_connect(
+			BASE_WINDOW( window ),
+			G_OBJECT( button ),
+			"clicked",
+			G_CALLBACK( on_folder_browse_clicked ));
+}
+
+static void
+on_folder_entry_changed( GtkEntry *entry, CactAssistantExport *window )
+{
+	const gchar *text;
+	gchar *uri;
+	GtkWidget *page;
+	gboolean enabled = FALSE;
+
+	g_return_if_fail( CACT_IS_ASSISTANT_EXPORT( window ));
+
+	text = gtk_editable_get_text( GTK_EDITABLE( entry ));
+	uri = g_strdup( text );
+
+	if( uri && strlen( uri )){
+		enabled = na_core_utils_dir_is_writable_uri( uri );
+		if( enabled ){
+			g_free( window->private->uri );
+			window->private->uri = g_strdup( uri );
+			na_settings_set_string( NA_IPREFS_EXPORT_ASSISTANT_URI, uri );
+		}
+	}
+
+	g_free( uri );
+
+	page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FOLDER_SELECTION );
+	base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, enabled );
+	base_assistant_update_buttons_state( BASE_ASSISTANT( window ));
+}
+
+static void
+on_folder_browse_clicked( GtkButton *button, CactAssistantExport *window )
+{
+	GtkFileDialog *dialog;
+
+	g_return_if_fail( CACT_IS_ASSISTANT_EXPORT( window ));
+
+	dialog = gtk_file_dialog_new();
+	gtk_file_dialog_select_folder(
+			dialog,
+			GTK_WINDOW( base_window_get_gtk_toplevel( BASE_WINDOW( window ))),
+			NULL,
+			(GAsyncReadyCallback) on_folder_browse_done,
+			window );
+}
+
+static void
+on_folder_browse_done( GtkFileDialog *dialog, GAsyncResult *result, CactAssistantExport *window )
+{
+	GFile *file;
+	gchar *uri;
+	GtkWidget *page, *entry;
+
+	g_return_if_fail( CACT_IS_ASSISTANT_EXPORT( window ));
+
+	file = gtk_file_dialog_select_folder_finish( dialog, result, NULL );
+	if( file ){
+		uri = g_file_get_uri( file );
+		page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FOLDER_SELECTION );
+		entry = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p2-ExportFolderEntry" );
+		if( entry ){
+			gtk_editable_set_text( GTK_EDITABLE( entry ), uri );
+		}
+		g_free( uri );
+		g_object_unref( file );
+	}
+
+	g_object_unref( dialog );
 }
 
 static void
 format_tree_view_initialize_gtk( CactAssistantExport *window )
 {
 	static const gchar *thisfn = "cact_assistant_export_on_format_tree_view_realized";
-	GtkAssistant *assistant;
 	GtkWidget *page, *tree_view;
 
 	g_debug( "%s: window=%p", thisfn, ( void * ) window );
 
-	assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
-	page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FORMAT_SELECTION );
+	page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FORMAT_SELECTION );
 	tree_view = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p3-ExportFormatTreeView" );
 
 	na_ioptions_list_gtk_init( NA_IOPTIONS_LIST( window ), tree_view, TRUE );
 
-	gtk_assistant_set_page_complete( assistant, page, TRUE );
+	base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, TRUE );
 }
 
 static void
 on_base_initialize_base_window( CactAssistantExport *window, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_assistant_export_on_base_initialize_base_window";
-	GtkAssistant *assistant;
 	GtkWidget *page;
 	guint pos;
 	GtkWidget *pane;
@@ -486,25 +554,23 @@ on_base_initialize_base_window( CactAssistantExport *window, gpointer user_data 
 	if( !window->private->dispose_has_run ){
 		g_debug( "%s: window=%p, user_data=%p", thisfn, ( void * ) window, ( void * ) user_data );
 
-		assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
-
 		/* intro page is always true
 		 */
-		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_INTRO );
-		gtk_assistant_set_page_complete( assistant, page, TRUE );
+		page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_INTRO );
+		base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, TRUE );
 
 		/* set the slider position of the item selection page
 		 */
 		pos = na_settings_get_uint( NA_IPREFS_EXPORT_ASSISTANT_PANED, NULL, NULL );
 		if( pos ){
-			page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_ACTIONS_SELECTION );
+			page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_ACTIONS_SELECTION );
 			pane = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p1-HPaned" );
 			gtk_paned_set_position( GTK_PANED( pane ), pos );
 		}
 
 		/* initialize the export format tree view
 		 */
-		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FORMAT_SELECTION );
+		page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FORMAT_SELECTION );
 		tree_view = na_gtk_utils_find_widget_by_name( GTK_WIDGET( page ), "p3-ExportFormatTreeView" );
 		format = na_settings_get_string( NA_IPREFS_EXPORT_PREFERRED_FORMAT, NULL, &mandatory );
 		na_ioptions_list_set_editable(
@@ -520,7 +586,6 @@ static void
 on_base_all_widgets_showed( CactAssistantExport *window, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_assistant_export_on_base_all_widgets_showed";
-	GtkAssistant *assistant;
 	GtkWidget *page;
 	CactMainWindow *main_window;
 	CactTreeView *main_items_view;
@@ -530,8 +595,6 @@ on_base_all_widgets_showed( CactAssistantExport *window, gpointer user_data )
 
 	if( !window->private->dispose_has_run ){
 		g_debug( "%s: window=%p, user_data=%p", thisfn, ( void * ) window, ( void * ) user_data );
-
-		assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
 
 		/* fill up the items tree view
 		 */
@@ -552,13 +615,13 @@ on_base_all_widgets_showed( CactAssistantExport *window, gpointer user_data )
 		 */
 		cact_tree_view_select_row_at_position( window->private->items_view, 0 );
 
-		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_ACTIONS_SELECTION );
+		page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_ACTIONS_SELECTION );
 		gtk_widget_set_visible (page, TRUE);
 
-		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FOLDER_SELECTION );
+		page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FOLDER_SELECTION );
 		gtk_widget_set_visible (page, TRUE);
 
-		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FORMAT_SELECTION );
+		page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FORMAT_SELECTION );
 		gtk_widget_set_visible (page, TRUE);
 	}
 }
@@ -567,7 +630,6 @@ static void
 on_items_tree_view_selection_changed( CactAssistantExport *window, GList *selected_items, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_assistant_export_on_items_tree_view_selection_changed";
-	GtkAssistant *assistant;
 	GtkWidget *page;
 	gboolean enabled;
 
@@ -586,9 +648,9 @@ on_items_tree_view_selection_changed( CactAssistantExport *window, GList *select
 		enabled = ( g_list_length( selected_items ) > 0 );
 		window->private->selected_items = na_object_copyref_items( selected_items );
 
-		assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
-		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_ACTIONS_SELECTION );
-		gtk_assistant_set_page_complete( assistant, page, enabled );
+		page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_ACTIONS_SELECTION );
+		base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, enabled );
+		base_assistant_update_buttons_state( BASE_ASSISTANT( window ));
 	}
 }
 
@@ -603,53 +665,19 @@ on_items_tree_view_selection_changed( CactAssistantExport *window, GList *select
  * (maybe removed)
  */
 static void
-on_folder_chooser_selection_changed( GtkFileChooser *chooser, CactAssistantExport *window )
-{
-	static const gchar *thisfn = "cact_assistant_export_on_folder_chooser_selection_changed";
-	GtkAssistant *assistant;
-	GtkWidget *page;
-	gchar *uri;
-	gboolean enabled;
-
-	g_return_if_fail( CACT_IS_ASSISTANT_EXPORT( window ));
-
-	if( !window->private->dispose_has_run ){
-		g_debug( "%s: chooser=%p, window=%p", thisfn, ( void * ) chooser, ( void * ) window );
-
-		uri = NULL; /* stubbed */ (void)chooser;
-		g_debug( "%s: uri=%s", thisfn, uri );
-		enabled = ( uri && strlen( uri ) && na_core_utils_dir_is_writable_uri( uri ));
-
-		if( enabled ){
-			g_free( window->private->uri );
-			window->private->uri = g_strdup( uri );
-			na_settings_set_string( NA_IPREFS_EXPORT_ASSISTANT_URI, uri );
-		}
-
-		g_free( uri );
-
-		assistant = GTK_ASSISTANT( base_window_get_gtk_toplevel( BASE_WINDOW( window )));
-		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FOLDER_SELECTION );
-		gtk_assistant_set_page_complete( assistant, page, enabled );
-	}
-}
-
-static void
-assistant_prepare( BaseAssistant *window, GtkAssistant *assistant, GtkWidget *page )
+assistant_prepare( BaseAssistant *window, guint page )
 {
 	static const gchar *thisfn = "cact_assistant_export_on_prepare";
 
-	g_debug( "%s: window=%p, assistant=%p, page=%p", thisfn, window, assistant, page );
+	g_debug( "%s: window=%p, page=%u", thisfn, ( void * ) window, page );
 
-	GtkAssistantPageType type = gtk_assistant_get_page_type( assistant, page );
-
-	switch( type ){
-		case GTK_ASSISTANT_PAGE_CONFIRM:
-			assist_prepare_confirm( CACT_ASSISTANT_EXPORT( window ), assistant, page );
+	switch( page ){
+		case ASSIST_PAGE_CONFIRM:
+			assist_prepare_confirm( CACT_ASSISTANT_EXPORT( window ), base_assistant_get_page( BASE_ASSISTANT( window ), page ));
 			break;
 
-		case GTK_ASSISTANT_PAGE_SUMMARY:
-			assist_prepare_exportdone( CACT_ASSISTANT_EXPORT( window ), assistant, page );
+		case ASSIST_PAGE_DONE:
+			assist_prepare_exportdone( CACT_ASSISTANT_EXPORT( window ), base_assistant_get_page( BASE_ASSISTANT( window ), page ));
 			break;
 
 		default:
@@ -658,7 +686,7 @@ assistant_prepare( BaseAssistant *window, GtkAssistant *assistant, GtkWidget *pa
 }
 
 static void
-assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, GtkWidget *page )
+assist_prepare_confirm( CactAssistantExport *window, GtkWidget *page )
 {
 	static const gchar *thisfn = "cact_assistant_export_prepare_confirm";
 	gchar *text, *tmp;
@@ -671,8 +699,8 @@ assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, Gt
 	GList *it;
 	GtkWidget *format_page, *tree_view;
 
-	g_debug( "%s: window=%p, assistant=%p, page=%p",
-			thisfn, ( void * ) window, ( void * ) assistant, ( void * ) page );
+	g_debug( "%s: window=%p, page=%p",
+			thisfn, ( void * ) window, ( void * ) page );
 
 	/* display the items to be exported
 	 */
@@ -702,7 +730,7 @@ assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, Gt
 
 	/* display the export format and its description
 	 */
-	format_page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_FORMAT_SELECTION );
+	format_page = base_assistant_get_page( BASE_ASSISTANT( window ), ASSIST_PAGE_FORMAT_SELECTION );
 	tree_view = na_gtk_utils_find_widget_by_name( GTK_WIDGET( format_page ), "p3-ExportFormatTreeView" );
 	g_return_if_fail( GTK_IS_TREE_VIEW( tree_view ));
 	format = na_ioptions_list_get_selected( NA_IOPTIONS_LIST( window ), tree_view );
@@ -730,7 +758,7 @@ assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, Gt
 	na_settings_set_string( NA_IPREFS_EXPORT_PREFERRED_FORMAT, format_id );
 	g_free( format_id );
 
-	gtk_assistant_set_page_complete( assistant, page, TRUE );
+	base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, TRUE );
 }
 
 /*
@@ -739,7 +767,7 @@ assist_prepare_confirm( CactAssistantExport *window, GtkAssistant *assistant, Gt
  * So we provide a general error message.
  */
 static void
-assistant_apply( BaseAssistant *wnd, GtkAssistant *assistant )
+assistant_apply( BaseAssistant *wnd )
 {
 	static const gchar *thisfn = "cact_assistant_export_on_apply";
 	CactAssistantExport *window;
@@ -751,7 +779,7 @@ assistant_apply( BaseAssistant *wnd, GtkAssistant *assistant )
 
 	g_return_if_fail( CACT_IS_ASSISTANT_EXPORT( wnd ));
 
-	g_debug( "%s: window=%p, assistant=%p", thisfn, ( void * ) wnd, ( void * ) assistant );
+	g_debug( "%s: window=%p", thisfn, ( void * ) wnd );
 
 	window = CACT_ASSISTANT_EXPORT( wnd );
 
@@ -789,7 +817,7 @@ assistant_apply( BaseAssistant *wnd, GtkAssistant *assistant )
 }
 
 static void
-assist_prepare_exportdone( CactAssistantExport *window, GtkAssistant *assistant, GtkWidget *page )
+assist_prepare_exportdone( CactAssistantExport *window, GtkWidget *page )
 {
 	static const gchar *thisfn = "cact_assistant_export_prepare_exportdone";
 	gint errors;
@@ -804,8 +832,8 @@ assist_prepare_exportdone( CactAssistantExport *window, GtkAssistant *assistant,
 	GList *ir;
 	ExportStruct *str;
 
-	g_debug( "%s: window=%p, assistant=%p, page=%p",
-			thisfn, ( void * ) window, ( void * ) assistant, ( void * ) page );
+	g_debug( "%s: window=%p, page=%p",
+			thisfn, ( void * ) window, ( void * ) page );
 
 	errors = 0;
 	width = 15;
@@ -879,7 +907,7 @@ assist_prepare_exportdone( CactAssistantExport *window, GtkAssistant *assistant,
 		gtk_box_append( GTK_BOX( item_vbox ), label);
 	}
 
-	gtk_assistant_set_page_complete( assistant, page, TRUE );
+	base_assistant_set_page_complete( BASE_ASSISTANT( window ), page, TRUE );
 	g_object_set( G_OBJECT( window ), BASE_PROP_WARN_ON_ESCAPE, FALSE, NULL );
 	gtk_widget_set_visible (page, TRUE);
 }
