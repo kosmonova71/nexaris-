@@ -141,6 +141,8 @@ acme_error (char * msg)
 {
         GtkWidget *error_dialog;
 
+        error_dialog = NULL;
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS;
         error_dialog = gtk_message_dialog_new (NULL,
                                                GTK_DIALOG_MODAL,
                                                GTK_MESSAGE_ERROR,
@@ -148,6 +150,7 @@ acme_error (char * msg)
                                                "%s", msg);
         gtk_dialog_set_default_response (GTK_DIALOG (error_dialog),
                                          GTK_RESPONSE_OK);
+        G_GNUC_END_IGNORE_DEPRECATIONS;
         gtk_window_present (GTK_WINDOW (error_dialog));
         g_signal_connect (error_dialog,
                           "response",
