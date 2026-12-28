@@ -8,7 +8,7 @@
 # display manager sees the session end and brings the login screen back.
 #
 # Nexaris's session manager is not started here.  The compositor configuration
-# ([autostart] section in wayfire.ini) runs "nexaris-session; killall wayfire":
+# ([autostart] section in wayfire.ini) runs "nexaris-session; killall nexaris-compositor":
 # the session runs as a child of the compositor and, when it ends - whether
 # by clean logout, a crash or anything else - tears the compositor down with
 # it.  This makes wisdom-of-the-session the *only* needed compositor
@@ -81,7 +81,7 @@ config_subdir=""
 config_template=""
 needs_config_arg=0
 case "$compositor" in
-    wayfire)
+    wayfire|nexaris-compositor)
         config_subdir=wayfire
         config_template=wayfire.ini
         needs_config_arg=1

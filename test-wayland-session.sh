@@ -26,9 +26,9 @@ source "$ROOT/nexaris-env.sh"
 
 # wayfire is unpacked under local-rpms (no system install); point it at the
 # vendored plugin dir and the staged plugin metadata.
-export WAYFIRE_PLUGIN_PATH="$ROOT/local-rpms/usr/lib64/wayfire"
-export WAYFIRE_PLUGIN_XML_PATH="$STAGE/share/wayfire/metadata"
-export WAYFIRE_DEFAULT_CONFIG_BACKEND="$ROOT/local-rpms/usr/lib64/wayfire/libdefault-config-backend.so"
+export WAYFIRE_PLUGIN_PATH="$ROOT/stage/usr/lib64/nexaris-compositor"
+export WAYFIRE_PLUGIN_XML_PATH="$STAGE/share/nexaris-compositor/metadata"
+export WAYFIRE_DEFAULT_CONFIG_BACKEND="$ROOT/stage/usr/lib64/nexaris-compositor/libdefault-config-backend.so"
 export XDG_SESSION_TYPE=wayland
 export XDG_CURRENT_DESKTOP=Nexaris
 
@@ -104,10 +104,10 @@ drm_check() {
         failures=$((failures + 1))
     fi
 
-    if command -v wayfire >/dev/null; then
-        echo "PASS: wayfire=$(command -v wayfire)"
+    if command -v nexaris-compositor >/dev/null; then
+        echo "PASS: nexaris-compositor=$(command -v nexaris-compositor)"
     else
-        echo "FAIL: wayfire is not in PATH"
+        echo "FAIL: nexaris-compositor is not in PATH"
         failures=$((failures + 1))
     fi
 
@@ -305,7 +305,7 @@ wait_for_session() {
         if discover_session_display && wayfire_ipc window-rules/list-wsets >/dev/null 2>&1; then
             return 0
         fi
-        if ! wayfire_running; then
+        if ! nexaris_compositor_running; then
             echo "ERROR: Wayfire exited before the session became ready"
             return 1
         fi
@@ -368,7 +368,7 @@ run_workspaces_scenario() {
         if session_has_process nexaris-panel; then
             break
         fi
-        if ! wayfire_running; then
+        if ! nexaris_compositor_running; then
             break
         fi
         sleep 1
@@ -598,26 +598,26 @@ setsid dbus-run-session -- bash -c '
             if [ -x "$p" ]; then "$p" & break; fi
         done
     fi
-    exec wayfire -c "$1"
+    exec nexaris-compositor -c "$1"
 ' _ "$XDG_CONFIG_HOME/Nexaris/wayfire/wayfire.ini" "$TEST_HOME/dbus-address" \
     >"$TEST_HOME/wayfire.log" 2>&1 &
 SESSION_PID=$!
 
 # setsid may fork, so the launcher PID can disappear while wayfire keeps
 # running; track the session by its command line instead. The compositor's
-# own "wayfire -c ..." cmdline only exists after the setsid → dbus-run-session
+# own "nexaris-compositor -c ..." cmdline only exists after the setsid → dbus-run-session
 # → bash -c → exec chain finishes, so matching it alone makes wait_for_session
 # declare a startup failure (and SIGTERM the compositor mid-launch) whenever
 # it polls inside that window. dbus-run-session keeps the dbus-address path
 # in its argv for the whole session, so it covers the pre-exec window too.
-wayfire_running() {
-    pgrep -f "wayfire -c $XDG_CONFIG_HOME/Nexaris/wayfire/wayfire.ini" >/dev/null 2>&1 ||
+nexaris_compositor_running() {
+    pgrep -f "nexaris-compositor -c $XDG_CONFIG_HOME/Nexaris/wayfire/wayfire.ini" >/dev/null 2>&1 ||
         pgrep -f "$TEST_HOME/dbus-address" >/dev/null 2>&1
 }
 
 stop_wayfire() {
     kill -TERM -- -"$SESSION_PID" 2>/dev/null || true
-    pkill -TERM -f "wayfire -c $XDG_CONFIG_HOME/Nexaris/wayfire/wayfire.ini" 2>/dev/null || true
+    pkill -TERM -f "nexaris-compositor -c $XDG_CONFIG_HOME/Nexaris/wayfire/wayfire.ini" 2>/dev/null || true
 }
 
 # Forward termination to the session's process group, then let the EXIT
@@ -652,7 +652,7 @@ if [[ "$RUN_TESTS" == true ]]; then
     stop_test_processes
     stop_wayfire
     for ((attempt = 0; attempt < 50; attempt++)); do
-        wayfire_running || break
+        nexaris_compositor_running || break
         sleep 0.1
     done
     if [[ "$failures" -eq 0 ]]; then
@@ -670,7 +670,7 @@ fi
 # entering the run loop, otherwise this script would exit immediately and
 # the EXIT trap would delete TEST_HOME out from under the compositor.
 for ((attempt = 0; attempt < 100; attempt++)); do
-    wayfire_running && break
+    nexaris_compositor_running && break
     sleep 0.2
 done
-while wayfire_running; do sleep 1; done
+while nexaris_compositor_running; do sleep 1; done

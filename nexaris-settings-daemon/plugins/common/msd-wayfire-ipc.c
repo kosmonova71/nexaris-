@@ -109,7 +109,7 @@ wayfire_socket_candidates (void)
     {
         while ((name = g_dir_read_name (dir)) != NULL)
         {
-            if (g_str_has_prefix (name, "wayfire-") &&
+            if ((g_str_has_prefix (name, "nexaris-compositor-") || g_str_has_prefix (name, "wayfire-")) &&
                 g_str_has_suffix (name, ".socket"))
             {
                 gchar *path = g_build_filename (runtime_dir, name, NULL);

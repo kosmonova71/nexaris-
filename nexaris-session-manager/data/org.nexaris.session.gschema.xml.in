@@ -39,7 +39,7 @@
     <key name="compositor" type="s">
       <default>'@DEFAULT_COMPOSITOR@'</default>
       <summary>Wayland compositor</summary>
-      <description>The compositor used to run a Wayland session. Supported compositors are 'wayfire' (default) and 'labwc'.</description>
+      <description>The compositor used to run a Wayland session. Supported compositors are 'nexaris-compositor' (default) and 'labwc'.</description>
     </key>
     <key name="required-components-list" type="as">
       <default>[ 'windowmanager', 'panel', 'filemanager', 'dock' ]</default>

@@ -517,7 +517,7 @@ ipc_connect (void)
 		if (runtime == NULL || display == NULL)
 			return -1;
 		g_snprintf (fallback, sizeof (fallback),
-			    "%s/wayfire-%s-.socket", runtime, display);
+			    "%s/nexaris-compositor-%s-.socket", runtime, display);
 		path = fallback;
 	}
 

@@ -1638,6 +1638,67 @@ panel_profile_ensure_toplevel_per_screen ()
 		panel_layout_apply_default_from_gkeyfile (l->data);
 
 	g_slist_free (empty_screens);
+
+	/* Ensure a panel exists on every monitor.  Wayland compositors such
+	 * as Wayfire do not auto-enable external outputs; once an output is
+	 * enabled (e.g. via an [output:] section in wayfire.ini) GDK will
+	 * report it as a monitor and the panel should appear there too.
+	 */
+	{
+		GListModel *monitors = gdk_display_get_monitors (display);
+		guint       n_monitors = monitors ? g_list_model_get_n_items (monitors) : 0;
+		gboolean   *has_panel;
+		guint      i;
+
+		if (n_monitors == 0) {
+			if (monitors)
+				g_object_unref (monitors);
+			return;
+		}
+
+		has_panel = g_new0 (gboolean, n_monitors);
+
+		for (l = toplevels; l; l = l->next) {
+			PanelToplevel *toplevel = PANEL_TOPLEVEL (l->data);
+			int            monitor  = panel_toplevel_get_monitor (toplevel);
+
+			if (monitor >= 0 && (guint) monitor < n_monitors)
+				has_panel[monitor] = TRUE;
+		}
+
+		for (i = 0; i < n_monitors; i++) {
+			if (!has_panel[i]) {
+				char     *unique_id;
+				char     *path;
+				GSettings *settings;
+				GSettings *panel_settings;
+
+				unique_id = panel_profile_find_new_id (PANEL_GSETTINGS_TOPLEVELS);
+				path = g_strdup_printf ("%s%s/", PANEL_TOPLEVEL_PATH, unique_id);
+				settings = g_settings_new_with_path (PANEL_TOPLEVEL_SCHEMA, path);
+				g_free (path);
+
+				g_settings_set_boolean (settings, "expand", TRUE);
+				g_settings_set_string (settings, "orientation", "top");
+				g_settings_set_int    (settings, "size", 24);
+				g_settings_set_int    (settings, "screen", 0);
+				g_settings_set_int    (settings, PANEL_TOPLEVEL_MONITOR_KEY, i);
+
+				panel_settings = g_settings_new (PANEL_SCHEMA);
+				nexaris_gsettings_append_strv (panel_settings,
+				                                PANEL_TOPLEVEL_ID_LIST_KEY,
+				                                unique_id);
+				g_object_unref (panel_settings);
+				g_object_unref (settings);
+
+				panel_profile_load_and_show_toplevel_startup (unique_id);
+				g_free (unique_id);
+			}
+		}
+
+		g_free (has_panel);
+		g_object_unref (monitors);
+	}
 }
 
 void

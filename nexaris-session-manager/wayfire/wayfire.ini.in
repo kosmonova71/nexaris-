@@ -31,8 +31,11 @@ plugins = \
   oswitch \
   place \
   resize \
+  security-context-v1 \
+  session-lock \
   shortcuts-inhibit \
   switcher \
+  vk-color-management \
   window-rules \
   wm-actions \
   xdg-activation \
@@ -78,7 +81,7 @@ modifier = <super> <alt>
 
 # The Nexaris session.  Run while the session does, then kill this compositor so
 # the display manager sees the session end and returns to the login screen.
-session = nexaris-session; killall wayfire
+session = nexaris-session; killall nexaris-compositor
 
 # The background and panel are managed by Nexaris itself (the GTK4-port
 # Nexaris-settings-daemon draws the desktop background and Nexaris-panel
@@ -283,3 +286,14 @@ use_native_buffer_size = true
 # [output:eDP-1]
 # mode = 2880x1800@60
 # scale = 1.25
+
+# External monitor example. Wayfire does not auto-enable outputs that are
+# not listed here, so an external display connected to a laptop will show
+# only the mouse cursor (no desktop) until it is configured. Uncomment and
+# adjust the output name (check with `wlr-randr` or Wayfire's logs) and the
+# position so the external screen sits beside the laptop display.
+#
+# [output:HDMI-A-1]
+# mode = 1920x1080@60
+# position = 2880,0
+# scale = 1
