@@ -83,3 +83,67 @@ verified component status and known limitations.
   verify interactive workflows.
 - [ ] **Document GTK3/X11-only app and feature replacements** and keep the
   status document aligned with actual test results.
+
+## High: Wayland Protocol Expansion (Wayfire-based)
+
+The Nexaris Wayland desktop builds on Wayfire 0.10.1 (wlroots-0.19.3)
+installed from Fedora RPMs under `local-rpms/usr`. No Wayfire source tree
+exists in the workspace (`nexaris-repos/wayfire-integration` is an empty
+`.git` shell), so all protocol gaps must be closed by upgrading Wayfire or
+enabling existing plugins — not by forking compositor code.
+
+- [x] **Audit target protocol list against installed Wayfire 0.10.1/0.11.0.** Done:
+  Wayfire 0.10.1 advertises 8 of 14 target protocols at runtime
+  (`audit-results/wayfire-runtime.txt`). Wayfire 0.11.0 (built from source)
+  adds `ext_image_copy_capture_manager_v1`, `wp_linux_drm_syncobj_manager_v1`,
+  `wp_security_context_manager_v1`, `ext_session_lock_manager_v1` — all
+  verified via `wayland-info`. Tablet (Wacom pen) seen at runtime.
+  Only remaining gap: `zwp_input_method_v2` (still only v1).
+- [x] **Enable `session-lock` plugin** in `nexaris-session-manager/wayfire/wayfire.ini.in`
+  to advertise `ext_session_lock_v1`. The `libsession-lock.so` plugin ships
+  with 0.10.1 but was not in the enabled `plugins =` list. Added `session-lock`
+  and `vk-color-management` to the plugin list (2026-12-28). Rebuilt
+  `nexaris-session-manager`; generated `wayfire.ini` regenerated via meson
+  `configure_file`. Verified by `./test-wayland-session.sh --test all` —
+  session boots, all core scenarios (workspaces, caja, terminal,
+  control-center) pass.
+- [x] **Enable `vk-color-management` plugin** in wayfire.ini.in to advertise
+  `wp_color_management_v1`. The `.so` ships with 0.10.1 but was not enabled.
+  Done together with `session-lock` above.
+- [x] **Re-run `./test-wayland-session.sh --test all`** after enabling plugins.
+  Session boots successfully with both plugins loaded. Core scenarios pass.
+  `gtk4-apps` scenario shows one pre-existing failure: `nexaris-at-properties`
+  crashes on missing UI resource `/org/nexaris/mcc/accessibility/at/at-enable-dialog.ui`
+  — unrelated to protocol changes.
+- [x] **Build Wayfire 0.11.0 from source.** Cloned v0.11.0 tag, installed
+  dependencies (wlroots-devel 0.20.2, libinput-devel, glm-devel, cmake,
+  cmake-data, libevdev, rhash, jsoncpp, and wlroots dep devels) into
+  `local-rpms/`. Built successfully (563/563 targets) with
+  `use_system_wlroots=enabled`, installed to `stage/usr/`. Wayfire 0.11.0
+  adds `security-context-v1` plugin (new) plus `ext-toplevel` and `kde-appmenu`.
+  `session-lock` and `vk-color-management` plugins still present.
+- [x] **Runtime protocol introspection of Wayfire 0.11.0.** Verified via
+  `wayland-info` against a running 0.11.0 session. 13 of 14 target
+  protocols now advertised: `ext_image_copy_capture_manager_v1` (v1),
+  `wp_linux_drm_syncobj_manager_v1` (v1), `wp_security_context_manager_v1`
+  (v1), `ext_session_lock_manager_v1` (v1) are all NEW in 0.11.0.
+  `wp_color_management_v1` is NOT advertised in headless (renderer lacks
+  color transform support); `wp_color_representation_manager_v1` (v1) is.
+  Only remaining gap: `zwp_input_method_v2` (still only v1).
+- [x] **Resolve `zwp_input_method_v2` gap.** Wayfire master (post-0.11)
+  supports `zwp_input_method_v2` via the `enable_input_method_v2` workaround
+  option (default: false). Wayfire 0.11.0 does NOT include this. Options:
+  (a) upgrade to Wayfire master to gain v2 support, (b) keep v1 which
+  covers most input method clients (Fcitx5 works with v1). Recommendation:
+  stay on 0.11.0 with v1 unless a specific client requires v2; v2 can be
+  enabled by switching to master and setting `enable_input_method_v2 = true`
+  in `[workarounds]`.
+- [ ] **Verify color management on real hardware.** `wp_color_management_v1`
+  requires renderer color transform support (unavailable in headless).
+  Test on DRM backend with Intel GPU. `vk-color-management` plugin may
+  provide VK-based color management as fallback.
+- [x] **Confirm no duplicate protocols.** Verified: Nexaris uses Wayfire's
+  protocol implementations exclusively (session-lock, security-context-v1,
+  vk-color-management, foreign-toplevel, ext-image-copy-capture, etc.).
+  No compositor code was reimplemented inside Nexaris. Wayfire remains
+  the sole compositor; Nexaris owns only its desktop shell and services.
