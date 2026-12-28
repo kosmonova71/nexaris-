@@ -270,9 +270,9 @@ static void         on_main_selection_changed( BaseWindow *window, GList *select
 static void         on_add_filter_clicked( GtkButton *button, MatchListData *data );
 static void         on_remove_filter_clicked( GtkButton *button, MatchListData *data );
 static gboolean     on_key_pressed_event( GtkWidget *widget, GdkEvent *event, MatchListData *data );
-static void         on_row_filter_changed( GtkEditable *editable, CactMatchRow *row );
-static void         on_row_must_match_toggled( GtkToggleButton *button, CactMatchRow *row );
-static void         on_row_must_not_match_toggled( GtkToggleButton *button, CactMatchRow *row );
+static void         on_row_filter_changed( GtkEditable *editable, GtkListItem *list_item );
+static void         on_row_must_match_toggled( GtkToggleButton *button, GtkListItem *list_item );
+static void         on_row_must_not_match_toggled( GtkToggleButton *button, GtkListItem *list_item );
 static void         on_selection_changed( GtkSelectionModel *selection, guint position, guint n_items, MatchListData *data );
 
 static void         add_filter( MatchListData *data, const gchar *filter, const gchar *prefix );
@@ -507,8 +507,6 @@ on_main_selection_changed( BaseWindow *window, GList *selected_items, MatchListD
 	selection = data->selection;
 	model = gtk_single_selection_get_model( selection );
 	g_list_store_remove_all( data->store );
-
-	gtk_selection_model_unselect_all( ( GtkSelectionModel * ) selection );
 
 	if( filters ){
 		na_core_utils_slist_dump( thisfn, filters );
@@ -893,10 +891,15 @@ sync_filters_to_context( MatchListData *data )
 }
 
 static void
-on_row_filter_changed( GtkEditable *editable, CactMatchRow *row )
+on_row_filter_changed( GtkEditable *editable, GtkListItem *list_item )
 {
+	CactMatchRow *row;
 	gchar *new_text;
 	MatchListData *data;
+
+	row = CACT_MATCH_ROW( gtk_list_item_get_item( list_item ));
+	if( !row )
+		return;
 
 	new_text = g_strdup( gtk_editable_get_text( editable ));
 	cact_match_row_set_filter( row, new_text );
@@ -909,18 +912,16 @@ on_row_filter_changed( GtkEditable *editable, CactMatchRow *row )
 }
 
 static void
-on_row_must_match_toggled( GtkToggleButton *button, CactMatchRow *row )
+on_row_must_match_toggled( GtkToggleButton *button, GtkListItem *list_item )
 {
+	CactMatchRow *row;
 	MatchListData *data;
-	gboolean active;
 
-	active = gtk_toggle_button_get_active( button );
+	row = CACT_MATCH_ROW( gtk_list_item_get_item( list_item ));
+	if( !row )
+		return;
 
-	if( active ){
-		cact_match_row_set_must_match( row, TRUE );
-	} else {
-		cact_match_row_set_must_match( row, FALSE );
-	}
+	cact_match_row_set_must_match( row, gtk_toggle_button_get_active( button ) );
 
 	data = ( MatchListData * ) g_object_get_data( G_OBJECT( row ), "match-list-data" );
 	if( data && !data->on_selection_change ){
@@ -929,18 +930,16 @@ on_row_must_match_toggled( GtkToggleButton *button, CactMatchRow *row )
 }
 
 static void
-on_row_must_not_match_toggled( GtkToggleButton *button, CactMatchRow *row )
+on_row_must_not_match_toggled( GtkToggleButton *button, GtkListItem *list_item )
 {
+	CactMatchRow *row;
 	MatchListData *data;
-	gboolean active;
 
-	active = gtk_toggle_button_get_active( button );
+	row = CACT_MATCH_ROW( gtk_list_item_get_item( list_item ));
+	if( !row )
+		return;
 
-	if( active ){
-		cact_match_row_set_must_not_match( row, TRUE );
-	} else {
-		cact_match_row_set_must_not_match( row, FALSE );
-	}
+	cact_match_row_set_must_not_match( row, gtk_toggle_button_get_active( button ) );
 
 	data = ( MatchListData * ) g_object_get_data( G_OBJECT( row ), "match-list-data" );
 	if( data && !data->on_selection_change ){
@@ -1019,6 +1018,10 @@ setup_list_item( GtkListItemFactory *factory, GtkListItem *list_item, MatchListD
 	g_object_set_data_full( G_OBJECT( list_item ), "match-list-filter-entry", filter_entry, NULL );
 	g_object_set_data_full( G_OBJECT( list_item ), "match-list-must-match-btn", must_match_btn, NULL );
 	g_object_set_data_full( G_OBJECT( list_item ), "match-list-must-not-match-btn", must_not_match_btn, NULL );
+
+	g_signal_connect( filter_entry, "changed", G_CALLBACK( on_row_filter_changed ), list_item );
+	g_signal_connect( must_match_btn, "toggled", G_CALLBACK( on_row_must_match_toggled ), list_item );
+	g_signal_connect( must_not_match_btn, "toggled", G_CALLBACK( on_row_must_not_match_toggled ), list_item );
 }
 
 static void
@@ -1039,7 +1042,6 @@ bind_list_item( GtkListItemFactory *factory, GtkListItem *list_item, MatchListDa
 
 	box = gtk_list_item_get_child( list_item );
 	if( !box ){
-		g_object_unref( row );
 		return;
 	}
 
@@ -1057,6 +1059,10 @@ bind_list_item( GtkListItemFactory *factory, GtkListItem *list_item, MatchListDa
 		must_not_match_btn = third ? third : must_not_match_btn;
 	}
 
+	g_signal_handlers_block_by_func( filter_entry, on_row_filter_changed, list_item );
+	g_signal_handlers_block_by_func( must_match_btn, on_row_must_match_toggled, list_item );
+	g_signal_handlers_block_by_func( must_not_match_btn, on_row_must_not_match_toggled, list_item );
+
 	gtk_editable_set_text( GTK_EDITABLE( filter_entry ), cact_match_row_get_filter( row ));
 	gtk_editable_set_editable( GTK_EDITABLE( filter_entry ), data->editable_filter );
 	gtk_toggle_button_set_active( GTK_TOGGLE_BUTTON( must_match_btn ), cact_match_row_get_must_match( row ));
@@ -1065,10 +1071,7 @@ bind_list_item( GtkListItemFactory *factory, GtkListItem *list_item, MatchListDa
 	/* store the data pointer on the row for use in change handlers */
 	g_object_set_data( G_OBJECT( row ), "match-list-data", data );
 
-	/* connect changed signals to update the row data and context */
-	g_signal_connect( filter_entry, "changed", G_CALLBACK( on_row_filter_changed ), row );
-	g_signal_connect( must_match_btn, "toggled", G_CALLBACK( on_row_must_match_toggled ), row );
-	g_signal_connect( must_not_match_btn, "toggled", G_CALLBACK( on_row_must_not_match_toggled ), row );
-
-	g_object_unref( row );
+	g_signal_handlers_unblock_by_func( filter_entry, on_row_filter_changed, list_item );
+	g_signal_handlers_unblock_by_func( must_match_btn, on_row_must_match_toggled, list_item );
+	g_signal_handlers_unblock_by_func( must_not_match_btn, on_row_must_not_match_toggled, list_item );
 }
