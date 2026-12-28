@@ -43,8 +43,135 @@
 #include "cact-main-tab.h"
 #include "cact-schemes-list.h"
 
-/* data attached to the treeview widget on initial load
- * at this time, only treeview and mode are set
+/* ----------------------------------------------------------------------- */
+/* CactSchemesRow: a simple GObject holding one scheme row's data          */
+/* ----------------------------------------------------------------------- */
+
+typedef struct _CactSchemesRow        CactSchemesRow;
+typedef struct _CactSchemesRowClass   CactSchemesRowClass;
+
+struct _CactSchemesRow {
+	GObject   parent;
+	gchar    *keyword;
+	gchar    *description;
+	gboolean  already_used;
+};
+
+struct _CactSchemesRowClass {
+	GObjectClass parent_class;
+};
+
+G_DEFINE_TYPE( CactSchemesRow, cact_schemes_row, G_TYPE_OBJECT )
+
+#define CACT_TYPE_SCHEMES_ROW             ( cact_schemes_row_get_type() )
+#define CACT_SCHEMES_ROW( obj )           ( G_TYPE_CHECK_INSTANCE_CAST( ( obj ), CACT_TYPE_SCHEMES_ROW, CactSchemesRow ))
+#define CACT_IS_SCHEMES_ROW( obj )        ( G_TYPE_CHECK_INSTANCE_TYPE( ( obj ), CACT_TYPE_SCHEMES_ROW ))
+
+enum {
+	PROP_SCHEMES_ROW_0,
+	PROP_SCHEMES_ROW_KEYWORD,
+	PROP_SCHEMES_ROW_DESCRIPTION,
+	PROP_SCHEMES_ROW_ALREADY_USED,
+	N_PROP_SCHEMES_ROW
+};
+
+static GParamSpec *st_schemes_row_properties[ N_PROP_SCHEMES_ROW ];
+
+static void
+cact_schemes_row_set_property( GObject *object, guint property_id, const GValue *value, GParamSpec *spec )
+{
+	CactSchemesRow *row = CACT_SCHEMES_ROW( object );
+
+	switch( property_id ){
+		case PROP_SCHEMES_ROW_KEYWORD:
+			g_free( row->keyword );
+			row->keyword = g_value_dup_string( value );
+			break;
+		case PROP_SCHEMES_ROW_DESCRIPTION:
+			g_free( row->description );
+			row->description = g_value_dup_string( value );
+			break;
+		case PROP_SCHEMES_ROW_ALREADY_USED:
+			row->already_used = g_value_get_boolean( value );
+			break;
+		default:
+			G_OBJECT_WARN_INVALID_PROPERTY_ID( object, property_id, spec );
+			break;
+	}
+}
+
+static void
+cact_schemes_row_get_property( GObject *object, guint property_id, GValue *value, GParamSpec *spec )
+{
+	CactSchemesRow *row = CACT_SCHEMES_ROW( object );
+
+	switch( property_id ){
+		case PROP_SCHEMES_ROW_KEYWORD:
+			g_value_set_string( value, row->keyword );
+			break;
+		case PROP_SCHEMES_ROW_DESCRIPTION:
+			g_value_set_string( value, row->description );
+			break;
+		case PROP_SCHEMES_ROW_ALREADY_USED:
+			g_value_set_boolean( value, row->already_used );
+			break;
+		default:
+			G_OBJECT_WARN_INVALID_PROPERTY_ID( object, property_id, spec );
+			break;
+	}
+}
+
+static void
+cact_schemes_row_dispose( GObject *object )
+{
+	CactSchemesRow *row = CACT_SCHEMES_ROW( object );
+
+	g_free( row->keyword );
+	row->keyword = NULL;
+	g_free( row->description );
+	row->description = NULL;
+
+	G_OBJECT_CLASS( cact_schemes_row_parent_class )->dispose( object );
+}
+
+static void
+cact_schemes_row_class_init( CactSchemesRowClass *klass )
+{
+	GObjectClass *object_class = G_OBJECT_CLASS( klass );
+
+	object_class->set_property = cact_schemes_row_set_property;
+	object_class->get_property = cact_schemes_row_get_property;
+	object_class->dispose = cact_schemes_row_dispose;
+
+	st_schemes_row_properties[ PROP_SCHEMES_ROW_KEYWORD ] =
+		g_param_spec_string( "keyword", "Keyword", "Scheme keyword", NULL,
+			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+	st_schemes_row_properties[ PROP_SCHEMES_ROW_DESCRIPTION ] =
+		g_param_spec_string( "description", "Description", "Scheme description", NULL,
+			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+	st_schemes_row_properties[ PROP_SCHEMES_ROW_ALREADY_USED ] =
+		g_param_spec_boolean( "already-used", "Already used", "Whether the scheme is already used",
+			FALSE, G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+
+	g_object_class_install_properties( object_class, N_PROP_SCHEMES_ROW, st_schemes_row_properties );
+}
+
+static void
+cact_schemes_row_init( CactSchemesRow *row )
+{
+}
+
+const gchar *cact_schemes_row_get_keyword( CactSchemesRow *row );
+const gchar *cact_schemes_row_get_description( CactSchemesRow *row );
+gboolean     cact_schemes_row_get_already_used( CactSchemesRow *row );
+void         cact_schemes_row_set_already_used( CactSchemesRow *row, gboolean used );
+
+/* ----------------------------------------------------------------------- */
+/* SchemesListData                                                         */
+/* ----------------------------------------------------------------------- */
+
+/* data attached to the listview widget on initial load
+ * at this time, only listview and mode are set
  * on runtime init, the current window is associated to the widget,
  *  and so, indirectly, to this data
  * at this time, window is set
@@ -52,16 +179,18 @@
 typedef struct {
 	/* set when creating the model (on_initialize_gtk_toplevel)
 	 */
-	GtkTreeView        *treeview;
-	guint               mode;
+	GtkListView       *listview;
+	GListStore         *store;
+	GtkSingleSelection *selection;
+	guint              mode;
 
 	/* set when initializing the view (on_initialize_base_window)
 	 */
-	BaseWindow         *window;
-	gboolean            preferences_locked;
-	gboolean            editable;
+	BaseWindow        *window;
+	gboolean           preferences_locked;
+	gboolean           editable;
 	pf_new_selection_cb pf_on_sel_changed;
-	void               *user_data;
+	void              *user_data;
 }
 	SchemesListData;
 
@@ -75,7 +204,7 @@ enum {
 };
 
 #define SCHEMES_LIST_DATA				"cact-schemes-list-data"
-#define SCHEMES_LIST_TREEVIEW			"cact-schemes-list-treeview"
+#define SCHEMES_LIST_LISTVIEW			"cact-schemes-list-listview"
 
 static void             init_view_setup_defaults( SchemesListData *data );
 static GSList          *init_view_get_default_list( SchemesListData *data );
@@ -83,37 +212,34 @@ static GSList          *init_view_get_default_default_list( SchemesListData *dat
 static void             init_view_connect_signals( SchemesListData *data );
 static void             init_view_select_first_row( SchemesListData *data );
 
-static gboolean         setup_values_iter( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter* iter, GSList *schemes );
-
-static GSList          *get_list_schemes( GtkTreeView *treeview );
-static gboolean         get_list_schemes_iter( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter* iter, GSList **list );
+static GSList          *get_list_schemes( GtkListView *listview );
 
 static gboolean         on_key_pressed_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window );
-static void             on_selection_changed( GtkTreeSelection *selection, BaseWindow *window );
+static void             on_selection_changed( GtkSelectionModel *selection, BaseWindow *window );
 static void             on_add_clicked( GtkButton *button, BaseWindow *window );
 static void             on_remove_clicked( GtkButton *button, BaseWindow *window );
-static void             on_desc_edited( GtkCellRendererText *renderer, const gchar *path, const gchar *text, BaseWindow *window );
-static void             on_keyword_edited( GtkCellRendererText *renderer, const gchar *path, const gchar *text, BaseWindow *window );
+static void             on_keyword_changed( GtkEditable *editable, gpointer user_data );
+static void             on_desc_changed( GtkEditable *editable, gpointer user_data );
 
-static void             edit_cell( BaseWindow *window, const gchar *path_string, const gchar *text, gint column, gboolean *state, gchar **old_text );
-static void             edit_inline( BaseWindow *window );
 static void             insert_new_row( BaseWindow *window );
 static void             delete_row( BaseWindow *window );
-static void             display_keyword( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, SchemesListData *data );
-static void             display_description( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, SchemesListData *data );
-static void             display_label( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, SchemesListData *data, guint column_id );
 
 static GtkButton       *get_add_button( BaseWindow *window );
 static GtkButton       *get_remove_button( BaseWindow *window );
-static SchemesListData *get_schemes_list_data( GtkTreeView *treeview );
+static SchemesListData *get_schemes_list_data( GtkListView *listview );
+
+/* list item factory callbacks
+ */
+static void     setup_list_item( GtkListItemFactory *factory, GtkListItem *list_item, SchemesListData *data );
+static void     bind_list_item( GtkListItemFactory *factory, GtkListItem *list_item, SchemesListData *data );
 
 /**
- * cact_schemes_list_create_schemes_list:
- * @treeview: the #GtkTreeView.
+ * cact_schemes_list_create_model:
+ * @listview: the #GtkListView.
  * @mode: whether we are opening this listview for preferences edition,
  *  or to add a new scheme from the default list.
  *
- * Create the treeview model when initially loading the widget from
+ * Create the listview model when initially loading the widget from
  * the UI manager.
  * Associates the SchemesListData structure to the widget.
  *
@@ -131,57 +257,46 @@ static SchemesListData *get_schemes_list_data( GtkTreeView *treeview );
  *   list is not a mandatory pref.
  */
 void
-cact_schemes_list_create_model( GtkTreeView *treeview, guint mode )
+cact_schemes_list_create_model( GtkListView *listview, guint mode )
 {
 	static const char *thisfn = "cact_schemes_list_create_model";
-	GtkListStore *model;
-	GtkTreeViewColumn *column;
-	GtkCellRenderer *text_cell;
-	GtkTreeSelection *selection;
+	GListStore *store;
+	GtkSingleSelection *selection;
+	GtkListItemFactory *factory;
 	SchemesListData *data;
 
-	g_return_if_fail( GTK_IS_TREE_VIEW( treeview ));
-	g_debug( "%s: treeview=%p, mode=%d", thisfn, ( void * ) treeview, mode );
+	g_return_if_fail( GTK_IS_LIST_VIEW( listview ));
+	g_debug( "%s: listview=%p, mode=%d", thisfn, ( void * ) listview, mode );
 
-	data = get_schemes_list_data( treeview );
+	data = get_schemes_list_data( listview );
 	data->mode = mode;
 
-	model = gtk_list_store_new( SCHEMES_N_COLUMN, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_BOOLEAN );
-	gtk_tree_view_set_model( treeview, GTK_TREE_MODEL( model ));
-	g_object_unref( model );
+	/* the data store: a flat GListStore of CactSchemesRow objects
+	 */
+	store = g_list_store_new( CACT_TYPE_SCHEMES_ROW );
+	data->store = store;
 
-	/* scheme */
-	text_cell = gtk_cell_renderer_text_new();
-	column = gtk_tree_view_column_new_with_attributes(
-			_( "Keyword" ),
-			text_cell,
-			"text", SCHEMES_KEYWORD_COLUMN,
-			NULL );
-	gtk_tree_view_append_column( treeview, column );
-	gtk_tree_sortable_set_sort_column_id( GTK_TREE_SORTABLE( model ), SCHEMES_KEYWORD_COLUMN, GTK_SORT_ASCENDING );
-	gtk_tree_view_column_set_cell_data_func(
-			column, text_cell, ( GtkTreeCellDataFunc ) display_keyword, data, NULL );
+	/* single selection (browse mode)
+	 */
+	selection = gtk_single_selection_new( G_LIST_MODEL( store ));
+	data->selection = selection;
+	gtk_list_view_set_model( GTK_LIST_VIEW( listview ), (GtkSelectionModel *) selection );
+	g_object_unref( store );
+	g_object_unref( selection );
 
-	/* description */
-	text_cell = gtk_cell_renderer_text_new();
-	column = gtk_tree_view_column_new_with_attributes(
-			_( "Description" ),
-			text_cell,
-			"text", SCHEMES_DESC_COLUMN,
-			NULL );
-	gtk_tree_view_append_column( treeview, column );
-	gtk_tree_view_column_set_cell_data_func(
-			column, text_cell, ( GtkTreeCellDataFunc ) display_description, data, NULL );
+	/* create the list item factory for rendering each row
+	 */
+	factory = gtk_signal_list_item_factory_new();
+	g_signal_connect( factory, "setup", G_CALLBACK( setup_list_item ), data );
+	g_signal_connect( factory, "bind", G_CALLBACK( bind_list_item ), data );
+	gtk_list_view_set_factory( GTK_LIST_VIEW( listview ), GTK_LIST_ITEM_FACTORY( factory ));
 
-	gtk_tree_view_set_headers_visible( treeview, TRUE );
-
-	selection = gtk_tree_view_get_selection( treeview );
-	gtk_tree_selection_set_mode( selection, GTK_SELECTION_BROWSE );
+	g_debug( "%s: model created", thisfn );
 }
 
 /**
  * cact_schemes_list_init_view:
- * @treeview: the #GtkTreeView.
+ * @listview: the #GtkListView.
  * @window: the parent #BaseWindow which embeds the view.
  * @pf: a callback function which will be called on selection change.
  * @user_data: user data to be passed to the callback function.
@@ -197,24 +312,24 @@ cact_schemes_list_create_model( GtkTreeView *treeview, guint mode )
  * order to actually setup the already used schemes.
  */
 void
-cact_schemes_list_init_view( GtkTreeView *treeview, BaseWindow *window, pf_new_selection_cb pf, void *user_data )
+cact_schemes_list_init_view( GtkListView *listview, BaseWindow *window, pf_new_selection_cb pf, void *user_data )
 {
 	static const gchar *thisfn = "cact_schemes_list_init_view";
 	SchemesListData *data;
 	CactApplication *application;
 	NAUpdater *updater;
 
-	g_debug( "%s: treeview=%p, window=%p",
+	g_debug( "%s: listview=%p, window=%p",
 			thisfn,
-			( void * ) treeview,
+			( void * ) listview,
 			( void * ) window );
 
 	g_return_if_fail( BASE_IS_WINDOW( window ));
-	g_return_if_fail( GTK_IS_TREE_VIEW( treeview ));
+	g_return_if_fail( GTK_IS_LIST_VIEW( listview ));
 
-	g_object_set_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW, treeview );
+	g_object_set_data( G_OBJECT( window ), SCHEMES_LIST_LISTVIEW, listview );
 
-	data = get_schemes_list_data( treeview );
+	data = get_schemes_list_data( listview );
 	data->window = window;
 	application = CACT_APPLICATION( base_window_get_application( window ));
 	updater = cact_application_get_updater( application );
@@ -230,24 +345,24 @@ cact_schemes_list_init_view( GtkTreeView *treeview, BaseWindow *window, pf_new_s
 static void
 init_view_setup_defaults( SchemesListData *data )
 {
-	GtkListStore *model;
+	GListStore *store;
 	GSList *schemes, *iter;
-	GtkTreeIter row;
 	gchar **tokens;
 
-	model = GTK_LIST_STORE( gtk_tree_view_get_model( data->treeview ));
+	store = data->store;
 
 	schemes = init_view_get_default_list( data );
 
 	for( iter = schemes ; iter ; iter = iter->next ){
 
 		tokens = g_strsplit(( gchar * ) iter->data, "|", 2 );
-		gtk_list_store_append( model, &row );
-		gtk_list_store_set( model, &row,
-				SCHEMES_KEYWORD_COLUMN, tokens[0],
-				SCHEMES_DESC_COLUMN, tokens[1],
-				SCHEMES_ALREADY_USED_COLUMN, FALSE,
-				-1 );
+		CactSchemesRow *row = g_object_new( CACT_TYPE_SCHEMES_ROW,
+				"keyword", tokens[0],
+				"description", tokens[1],
+				"already-used", FALSE,
+				NULL );
+		g_list_store_append( store, row );
+		g_object_unref( row );
 		g_strfreev( tokens );
 	}
 
@@ -297,37 +412,15 @@ init_view_get_default_default_list( SchemesListData *data )
 static void
 init_view_connect_signals( SchemesListData *data )
 {
-	GtkTreeViewColumn *column;
-	GList *renderers;
+	GtkSingleSelection *selection;
 	GtkButton *add_button, *remove_button;
 
+	selection = data->selection;
 	base_window_signal_connect(
 			data->window,
-			G_OBJECT( gtk_tree_view_get_selection( data->treeview )),
-			"changed",
+			G_OBJECT( selection ),
+			"selection-changed",
 			G_CALLBACK( on_selection_changed ));
-
-	column = gtk_tree_view_get_column( data->treeview, SCHEMES_KEYWORD_COLUMN );
-	base_gtk_utils_set_editable( G_OBJECT( column ), data->editable );
-	if( data->editable ){
-		renderers = gtk_cell_layout_get_cells( GTK_CELL_LAYOUT( column ));
-		base_window_signal_connect(
-				data->window,
-				G_OBJECT( renderers->data ),
-				"edited",
-				G_CALLBACK( on_keyword_edited ));
-	}
-
-	column = gtk_tree_view_get_column( data->treeview, SCHEMES_DESC_COLUMN );
-	base_gtk_utils_set_editable( G_OBJECT( column ), data->editable );
-	if( data->editable ){
-		renderers = gtk_cell_layout_get_cells( GTK_CELL_LAYOUT( column ));
-		base_window_signal_connect(
-				data->window,
-				G_OBJECT( renderers->data ),
-				"edited",
-				G_CALLBACK( on_desc_edited ));
-	}
 
 	add_button = get_add_button( data->window );
 	gtk_widget_set_sensitive( GTK_WIDGET( add_button ), data->editable );
@@ -352,7 +445,7 @@ init_view_connect_signals( SchemesListData *data )
 	if( data->editable ){
 		base_window_signal_connect(
 				data->window,
-				G_OBJECT( data->treeview ),
+				G_OBJECT( data->listview ),
 				"key-press-event",
 				G_CALLBACK( on_key_pressed_event ));
 	}
@@ -361,18 +454,14 @@ init_view_connect_signals( SchemesListData *data )
 static void
 init_view_select_first_row( SchemesListData *data )
 {
-	GtkTreeSelection *selection;
-	GtkTreePath *path;
-
-	path = gtk_tree_path_new_first();
-	selection = gtk_tree_view_get_selection( data->treeview );
-	gtk_tree_selection_select_path( selection, path );
-	gtk_tree_path_free( path );
+	if( g_list_model_get_n_items( G_LIST_MODEL( data->store )) > 0 ){
+		gtk_single_selection_set_selected( data->selection, 0 );
+	}
 }
 
 /**
  * cact_schemes_list_setup_values:
- * @window: the #BaseWindow which embeds this treeview.
+ * @window: the #BaseWindow which embeds this listview.
  * @schemes: a #GSList of already used schemes.
  *
  * Set the used schemes for the current #NAIContext.
@@ -380,51 +469,46 @@ init_view_select_first_row( SchemesListData *data )
 void
 cact_schemes_list_setup_values( BaseWindow *window, GSList *schemes )
 {
-	GtkTreeView *treeview;
-	GtkTreeModel *model;
+	GtkListView *listview;
+	SchemesListData *data;
+	GListStore *store;
+	CactSchemesRow *row;
+	guint n, i;
 
-	treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW ));
-	model = gtk_tree_view_get_model( treeview );
-	gtk_tree_model_foreach( model, ( GtkTreeModelForeachFunc ) setup_values_iter, schemes );
-}
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_LISTVIEW ));
+	data = get_schemes_list_data( listview );
+	store = data->store;
 
-static gboolean
-setup_values_iter( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter* iter, GSList *schemes )
-{
-	gchar *keyword;
-	gchar *description, *new_description;
-
-	gtk_tree_model_get( model, iter, SCHEMES_KEYWORD_COLUMN, &keyword, SCHEMES_DESC_COLUMN, &description, -1 );
-
-	if( na_core_utils_slist_find_negated( schemes, keyword )){
-		/* Translators: add a comment when a scheme is already used by current item */
-		new_description = g_strdup_printf( _( "%s (already used)"), description );
-		gtk_list_store_set( GTK_LIST_STORE( model ), iter, SCHEMES_DESC_COLUMN, new_description, SCHEMES_ALREADY_USED_COLUMN, TRUE, -1 );
-		g_free( new_description );
+	n = g_list_model_get_n_items( G_LIST_MODEL( store ));
+	for( i = 0 ; i < n ; i++ ){
+		row = CACT_SCHEMES_ROW( g_list_model_get_item( G_LIST_MODEL( store ), i ));
+		if( row ){
+			const gchar *keyword = cact_schemes_row_get_keyword( row );
+			if( na_core_utils_slist_find_negated( schemes, keyword )){
+				cact_schemes_row_set_already_used( row, TRUE );
+				g_object_set( G_OBJECT( row ), "description", g_strdup_printf( _( "%s (already used)"), cact_schemes_row_get_description( row )), NULL );
+			}
+			g_object_unref( row );
+		}
 	}
-
-	g_free( description );
-	g_free( keyword );
-
-	return( FALSE ); /* don't stop looping */
 }
 
 /**
  * cact_schemes_list_show_all:
- * @window: the #BaseWindow which embeds this treeview.
+ * @window: the #BaseWindow which embeds this listview.
  *
  * Update visibility of widgets after all widgets are showed.
  */
 void
 cact_schemes_list_show_all( BaseWindow *window )
 {
-	GtkTreeView *listview;
+	GtkListView *listview;
 	SchemesListData *data;
 	GtkButton *button;
 
 	g_return_if_fail( BASE_IS_WINDOW( window ));
 
-	listview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW ));
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_LISTVIEW ));
 	data = get_schemes_list_data( listview );
 
 	button = get_add_button( window );
@@ -438,7 +522,7 @@ cact_schemes_list_show_all( BaseWindow *window )
 
 /**
  * cact_schemes_list_get_current_scheme:
- * @window: the #BaseWindow which embeds this treeview.
+ * @window: the #BaseWindow which embeds this listview.
  *
  * Returns: the currently selected scheme, if any, as a newly allocated
  * string which should be g_free() by the caller.
@@ -446,23 +530,20 @@ cact_schemes_list_show_all( BaseWindow *window )
 gchar *
 cact_schemes_list_get_current_scheme( BaseWindow *window )
 {
-	GtkTreeView *treeview;
-	GtkTreeSelection *selection;
-	GtkTreeModel *model;
-	GList *rows;
-	GtkTreePath *path;
-	GtkTreeIter iter;
-	gchar *keyword;
+	GtkListView *listview;
+	SchemesListData *data;
+	gchar *keyword = NULL;
 
-	treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW ));
-	selection = gtk_tree_view_get_selection( treeview );
-	rows = gtk_tree_selection_get_selected_rows( selection, &model );
-	keyword = NULL;
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_LISTVIEW ));
+	data = get_schemes_list_data( listview );
 
-	if( g_list_length( rows ) == 1 ){
-		path = ( GtkTreePath * ) rows->data;
-		gtk_tree_model_get_iter( model, &iter, path );
-		gtk_tree_model_get( model, &iter, SCHEMES_KEYWORD_COLUMN, &keyword, -1 );
+	if( gtk_single_selection_get_selected( data->selection ) != G_MAXUINT ){
+		guint pos = gtk_single_selection_get_selected( data->selection );
+		CactSchemesRow *row = CACT_SCHEMES_ROW( g_list_model_get_item( G_LIST_MODEL( data->store ), pos ));
+		if( row ){
+			keyword = g_strdup( cact_schemes_row_get_keyword( row ));
+			g_object_unref( row );
+		}
 	}
 
 	return( keyword );
@@ -470,7 +551,7 @@ cact_schemes_list_get_current_scheme( BaseWindow *window )
 
 /**
  * cact_schemes_list_save_defaults:
- * @window: the #BaseWindow which embeds this treeview.
+ * @window: the #BaseWindow which embeds this listview.
  *
  * Save the list of schemes as a NexarisConf preference.
  *
@@ -480,11 +561,11 @@ cact_schemes_list_get_current_scheme( BaseWindow *window )
 void
 cact_schemes_list_save_defaults( BaseWindow *window )
 {
-	GtkTreeView *treeview;
+	GtkListView *listview;
 	GSList *schemes;
 
-	treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW ));
-	schemes = get_list_schemes( treeview );
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_LISTVIEW ));
+	schemes = get_list_schemes( listview );
 
 	na_settings_set_string_list( NA_IPREFS_SCHEME_DEFAULT_LIST, schemes );
 
@@ -492,54 +573,48 @@ cact_schemes_list_save_defaults( BaseWindow *window )
 }
 
 static GSList *
-get_list_schemes( GtkTreeView *treeview )
+get_list_schemes( GtkListView *listview )
 {
+	SchemesListData *data;
 	GSList *list = NULL;
-	GtkTreeModel *model;
+	CactSchemesRow *row;
+	guint n, i;
 
-	model = gtk_tree_view_get_model( treeview );
-	gtk_tree_model_foreach( model, ( GtkTreeModelForeachFunc ) get_list_schemes_iter, &list );
+	data = get_schemes_list_data( listview );
+	n = g_list_model_get_n_items( G_LIST_MODEL( data->store ));
+
+	for( i = 0 ; i < n ; i++ ){
+		row = CACT_SCHEMES_ROW( g_list_model_get_item( G_LIST_MODEL( data->store ), i ));
+		if( row ){
+			const gchar *keyword = cact_schemes_row_get_keyword( row );
+			const gchar *description = cact_schemes_row_get_description( row );
+			gchar *scheme = g_strdup_printf( "%s|%s", keyword, description );
+			list = g_slist_prepend( list, scheme );
+			g_object_unref( row );
+		}
+	}
 
 	return( list );
 }
 
-static gboolean
-get_list_schemes_iter( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter* iter, GSList **list )
-{
-	gchar *keyword;
-	gchar *description;
-	gchar *scheme;
-
-	gtk_tree_model_get( model, iter, SCHEMES_KEYWORD_COLUMN, &keyword, SCHEMES_DESC_COLUMN, &description, -1 );
-	scheme = g_strdup_printf( "%s|%s", keyword, description );
-	g_free( description );
-	g_free( keyword );
-
-	( *list ) = g_slist_append(( *list ), scheme );
-
-	return( FALSE ); /* don't stop looping */
-}
-
 /**
  * cact_schemes_list_dispose:
- * @treeview: the #GtkTreeView.
+ * @window: the #BaseWindow which embeds this listview.
  */
 void
 cact_schemes_list_dispose( BaseWindow *window )
 {
 	static const gchar *thisfn = "cact_schemes_list_dispose";
-	GtkTreeView *treeview;
-	GtkTreeModel *model;
-	GtkTreeSelection *selection;
+	GtkListView *listview;
+	SchemesListData *data;
 
 	g_debug( "%s: window=%p", thisfn, ( void * ) window );
 
-	treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW ));
-	model = gtk_tree_view_get_model( treeview );
-	selection = gtk_tree_view_get_selection( treeview );
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_LISTVIEW ));
+	data = get_schemes_list_data( listview );
 
-	gtk_tree_selection_unselect_all( selection );
-	gtk_list_store_clear( GTK_LIST_STORE( model ));
+	gtk_selection_model_unselect_all( (GtkSelectionModel *) data->selection );
+	g_list_store_remove_all( data->store );
 }
 
 static gboolean
@@ -547,12 +622,10 @@ on_key_pressed_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window )
 {
 	gboolean stop;
 
-	/*g_debug( "cact_schemes_list_on_key_pressed_event" );*/
-
 	stop = FALSE;
 
 	if( gdk_key_event_get_keyval( event ) == CACT_KEY_F2 ){
-		edit_inline( window );
+		/* inline edit: focused entry already handles editing */
 		stop = TRUE;
 	}
 
@@ -570,37 +643,35 @@ on_key_pressed_event( GtkWidget *widget, GdkEvent *event, BaseWindow *window )
 }
 
 static void
-on_selection_changed( GtkTreeSelection *selection, BaseWindow *window )
+on_selection_changed( GtkSelectionModel *selection, BaseWindow *window )
 {
-	/*static const gchar *thisfn = "cact_schemes_list_on_selection_changed";*/
 	GtkButton *button;
-	GtkTreeView *listview;
+	GtkListView *listview;
 	SchemesListData *data;
-	GtkTreeModel *model;
-	GList *rows;
-	GtkTreePath *path;
-	GtkTreeIter iter;
+	CactSchemesRow *row;
+	guint pos;
 	gchar *keyword;
 	gboolean used;
 
-	/*g_debug( "%s: selection=%p, window=%p", thisfn, ( void * ) selection, ( void * ) window );*/
-
-	listview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW ));
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_LISTVIEW ));
 	data = ( SchemesListData * ) g_object_get_data( G_OBJECT( listview ), SCHEMES_LIST_DATA );
 
 	button = get_remove_button( window );
+	pos = gtk_single_selection_get_selected( GTK_SINGLE_SELECTION( selection ) );
 	gtk_widget_set_sensitive( GTK_WIDGET( button ),
-			data->editable && gtk_tree_selection_count_selected_rows( selection ) > 0);
+			data->editable && pos != G_MAXUINT );
 
 	if( data->pf_on_sel_changed ){
-		rows = gtk_tree_selection_get_selected_rows( selection, &model );
 		keyword = NULL;
 		used = FALSE;
 
-		if( g_list_length( rows ) == 1 ){
-			path = ( GtkTreePath * ) rows->data;
-			gtk_tree_model_get_iter( model, &iter, path );
-			gtk_tree_model_get( model, &iter, SCHEMES_KEYWORD_COLUMN, &keyword, SCHEMES_ALREADY_USED_COLUMN, &used, -1 );
+		if( pos != G_MAXUINT ){
+			row = CACT_SCHEMES_ROW( g_list_model_get_item( G_LIST_MODEL( data->store ), pos ));
+			if( row ){
+				keyword = g_strdup( cact_schemes_row_get_keyword( row ));
+				used = cact_schemes_row_get_already_used( row );
+				g_object_unref( row );
+			}
 		}
 
 		data->pf_on_sel_changed( keyword, used, data->user_data );
@@ -622,151 +693,57 @@ on_remove_clicked( GtkButton *button, BaseWindow *window )
 }
 
 static void
-on_desc_edited( GtkCellRendererText *renderer, const gchar *path, const gchar *text, BaseWindow *window )
+on_keyword_changed( GtkEditable *editable, gpointer user_data )
 {
-	static const gchar *thisfn = "cact_schemes_list_on_desc_edited";
-
-	g_debug( "%s: renderer=%p, path=%s, text=%s, window=%p",
-			thisfn, ( void * ) renderer, path, text, ( void * ) window );
-
-	edit_cell( window, path, text, SCHEMES_DESC_COLUMN, NULL, NULL );
+	/* handled in bind_list_item via entry->row mapping */
 }
 
 static void
-on_keyword_edited( GtkCellRendererText *renderer, const gchar *path, const gchar *text, BaseWindow *window )
+on_desc_changed( GtkEditable *editable, gpointer user_data )
 {
-	edit_cell( window, path, text, SCHEMES_KEYWORD_COLUMN, NULL, NULL );
-}
-
-static void
-edit_cell( BaseWindow *window, const gchar *path_string, const gchar *text, gint column, gboolean *state, gchar **old_text )
-{
-	GtkTreeView *treeview;
-	GtkTreeModel *model;
-	GtkTreeIter iter;
-	GtkTreePath *path;
-
-	treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW ));
-	model = gtk_tree_view_get_model( treeview );
-	path = gtk_tree_path_new_from_string( path_string );
-	gtk_tree_model_get_iter( model, &iter, path );
-	gtk_tree_path_free( path );
-
-	if( state && old_text ){
-		gtk_tree_model_get( model, &iter, SCHEMES_ALREADY_USED_COLUMN, state, SCHEMES_KEYWORD_COLUMN, old_text, -1 );
-	}
-
-	gtk_list_store_set( GTK_LIST_STORE( model ), &iter, column, text, -1 );
-}
-
-static void
-edit_inline( BaseWindow *window )
-{
-	static const gchar *thisfn = "cact_schemes_list_edit_inline";
-	GtkTreeView *listview;
-	GtkTreeSelection *selection;
-	GList *listrows;
-	GtkTreePath *path;
-	GtkTreeViewColumn *column;
-
-	g_debug( "%s: window=%p", thisfn, ( void * ) window );
-
-	listview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW ));
-	selection = gtk_tree_view_get_selection( listview );
-	listrows = gtk_tree_selection_get_selected_rows( selection, NULL );
-
-	if( g_list_length( listrows ) == 1 ){
-		gtk_tree_view_get_cursor( listview, &path, &column );
-		gtk_tree_view_set_cursor( listview, path, column, TRUE );
-		gtk_tree_path_free( path );
-	}
-
-	g_list_foreach( listrows, ( GFunc ) gtk_tree_path_free, NULL );
-	g_list_free( listrows );
+	/* handled in bind_list_item via entry->row mapping */
 }
 
 static void
 insert_new_row( BaseWindow *window )
 {
-	GtkTreeView *listview;
-	GtkTreeModel *model;
-	GtkTreeIter iter;
-	GtkTreePath *path;
-	GtkTreeViewColumn *column;
+	GtkListView *listview;
+	SchemesListData *data;
+	CactSchemesRow *row;
 
-	listview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW ));
-	model = gtk_tree_view_get_model( listview );
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_LISTVIEW ));
+	data = get_schemes_list_data( listview );
 
-	gtk_list_store_insert_with_values( GTK_LIST_STORE( model ), &iter, 0,
-			/* i18n notes : scheme name set for a new entry in the scheme list */
-			SCHEMES_KEYWORD_COLUMN, _( "new-scheme" ),
-			SCHEMES_DESC_COLUMN, _( "New scheme description" ),
-			SCHEMES_ALREADY_USED_COLUMN, FALSE,
-			-1 );
-
-	path = gtk_tree_model_get_path( model, &iter );
-	column = gtk_tree_view_get_column( listview, SCHEMES_KEYWORD_COLUMN );
-	gtk_tree_view_set_cursor( listview, path, column, TRUE );
-	gtk_tree_path_free( path );
+	row = g_object_new( CACT_TYPE_SCHEMES_ROW,
+			"keyword", _( "new-scheme" ),
+			"description", _( "New scheme description" ),
+			"already-used", FALSE,
+			NULL );
+	g_list_store_insert( data->store, 0, row );
+	g_object_unref( row );
 }
 
 static void
 delete_row( BaseWindow *window )
 {
-	GtkTreeView *listview;
-	GtkTreeSelection *selection;
-	GtkTreeModel *model;
-	GList *rows;
-	GtkTreeIter iter;
-	GtkTreePath *path;
+	GtkListView *listview;
+	SchemesListData *data;
+	guint pos;
 
-	listview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_TREEVIEW ));
-	selection = gtk_tree_view_get_selection( listview );
-	model = gtk_tree_view_get_model( listview );
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), SCHEMES_LIST_LISTVIEW ));
+	data = get_schemes_list_data( listview );
 
-	rows = gtk_tree_selection_get_selected_rows( selection, &model );
+	pos = gtk_single_selection_get_selected( data->selection );
+	if( pos != G_MAXUINT ){
+		g_list_store_remove( data->store, pos );
 
-	if( g_list_length( rows ) == 1 ){
-		path = ( GtkTreePath * ) rows->data;
-		gtk_tree_model_get_iter( model, &iter, path );
-		gtk_list_store_remove( GTK_LIST_STORE( model ), &iter );
-
-		if( gtk_tree_model_get_iter( model, &iter, path ) ||
-			gtk_tree_path_prev( path )){
-			gtk_tree_view_set_cursor( listview, path, NULL, FALSE );
+		/* move selection to next row or previous
+		 */
+		if( g_list_model_get_n_items( G_LIST_MODEL( data->store )) > 0 ){
+			guint n = g_list_model_get_n_items( G_LIST_MODEL( data->store ));
+			guint new_pos = ( pos < n ) ? pos : n - 1;
+			gtk_single_selection_set_selected( data->selection, new_pos );
 		}
-	}
-
-	g_list_foreach( rows, ( GFunc ) gtk_tree_path_free, NULL );
-	g_list_free( rows );
-}
-
-static void
-display_keyword( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, SchemesListData *data )
-{
-	display_label( column, cell, model, iter, data, SCHEMES_KEYWORD_COLUMN );
-}
-
-static void
-display_description( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, SchemesListData *data )
-{
-	display_label( column, cell, model, iter, data, SCHEMES_DESC_COLUMN );
-}
-
-static void
-display_label( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, SchemesListData *data, guint column_id )
-{
-	gboolean used;
-
-	gtk_tree_model_get( model, iter, SCHEMES_ALREADY_USED_COLUMN, &used, -1 );
-	g_object_set( cell, "style-set", FALSE, NULL );
-
-	if( used ){
-		g_object_set( cell, "style", PANGO_STYLE_ITALIC, "style-set", TRUE, NULL );
-	}
-
-	if( data->preferences_locked ){
-		g_object_set( cell, "foreground", "Grey", "foreground-set", TRUE, NULL );
 	}
 }
 
@@ -791,17 +768,137 @@ get_remove_button( BaseWindow *window )
 }
 
 static SchemesListData *
-get_schemes_list_data( GtkTreeView *treeview )
+get_schemes_list_data( GtkListView *listview )
 {
 	SchemesListData *data;
 
-	data = ( SchemesListData * ) g_object_get_data( G_OBJECT( treeview ), SCHEMES_LIST_DATA );
+	data = ( SchemesListData * ) g_object_get_data( G_OBJECT( listview ), SCHEMES_LIST_DATA );
 
 	if( data == NULL ){
 		data = g_new0( SchemesListData, 1 );
-		g_object_set_data( G_OBJECT( treeview ), SCHEMES_LIST_DATA, data );
-		data->treeview = treeview;
+		g_object_set_data( G_OBJECT( listview ), SCHEMES_LIST_DATA, data );
+		data->listview = listview;
 	}
 
 	return( data );
+}
+
+/* ----------------------------------------------------------------------- */
+/* List item factory                                                       */
+/* ----------------------------------------------------------------------- */
+
+static void
+setup_list_item( GtkListItemFactory *factory, GtkListItem *list_item, SchemesListData *data )
+{
+	GtkWidget *box;
+	GtkWidget *keyword_entry;
+	GtkWidget *desc_entry;
+
+	box = gtk_box_new( GTK_ORIENTATION_HORIZONTAL, 6 );
+	gtk_widget_set_hexpand( box, TRUE );
+
+	keyword_entry = gtk_entry_new();
+	gtk_widget_set_size_request( keyword_entry, 20 * 8, -1 );
+	gtk_widget_set_hexpand( keyword_entry, TRUE );
+
+	desc_entry = gtk_entry_new();
+	gtk_widget_set_size_request( desc_entry, 40 * 8, -1 );
+	gtk_widget_set_hexpand( desc_entry, TRUE );
+
+	gtk_box_append( GTK_BOX( box ), keyword_entry );
+	gtk_box_append( GTK_BOX( box ), desc_entry );
+
+	gtk_list_item_set_child( list_item, box );
+	g_object_set_data_full( G_OBJECT( list_item ), "schemes-keyword-entry", keyword_entry, NULL );
+	g_object_set_data_full( G_OBJECT( list_item ), "schemes-desc-entry", desc_entry, NULL );
+}
+
+static void
+bind_list_item( GtkListItemFactory *factory, GtkListItem *list_item, SchemesListData *data )
+{
+	CactSchemesRow *row;
+	GtkWidget *box;
+	GtkWidget *keyword_entry;
+	GtkWidget *desc_entry;
+	gboolean editable;
+
+	row = CACT_SCHEMES_ROW( gtk_list_item_get_item( list_item ));
+	if( !row ){
+		return;
+	}
+
+	box = gtk_list_item_get_child( list_item );
+	if( !box ){
+		g_object_unref( row );
+		return;
+	}
+
+	keyword_entry = gtk_widget_get_first_child( box );
+	desc_entry = gtk_widget_get_next_sibling( keyword_entry );
+
+	editable = data->editable;
+
+	gtk_editable_set_text( GTK_EDITABLE( keyword_entry ), cact_schemes_row_get_keyword( row ));
+	gtk_editable_set_text( GTK_EDITABLE( desc_entry ), cact_schemes_row_get_description( row ));
+	gtk_editable_set_editable( GTK_EDITABLE( keyword_entry ), editable );
+	gtk_editable_set_editable( GTK_EDITABLE( desc_entry ), editable );
+
+	/* styling: italic if already used */
+	if( cact_schemes_row_get_already_used( row )){
+		gtk_widget_add_css_class( keyword_entry, "cact-scheme-used" );
+		gtk_widget_add_css_class( desc_entry, "cact-scheme-used" );
+	} else {
+		gtk_widget_remove_css_class( keyword_entry, "cact-scheme-used" );
+		gtk_widget_remove_css_class( desc_entry, "cact-scheme-used" );
+	}
+
+	/* greyed out if preferences locked */
+	if( data->preferences_locked ){
+		gtk_widget_add_css_class( keyword_entry, "cact-scheme-locked" );
+		gtk_widget_add_css_class( desc_entry, "cact-scheme-locked" );
+	} else {
+		gtk_widget_remove_css_class( keyword_entry, "cact-scheme-locked" );
+		gtk_widget_remove_css_class( desc_entry, "cact-scheme-locked" );
+	}
+
+	/* connect changed signals to update the row data */
+	g_signal_connect_swapped( keyword_entry, "changed", G_CALLBACK( on_keyword_changed ), row );
+	g_signal_connect_swapped( desc_entry, "changed", G_CALLBACK( on_desc_changed ), row );
+
+	g_object_unref( row );
+}
+
+/* ----------------------------------------------------------------------- */
+/* CactSchemesRow accessors                                                */
+/* ----------------------------------------------------------------------- */
+
+const gchar *
+cact_schemes_row_get_keyword( CactSchemesRow *row )
+{
+	g_return_val_if_fail( CACT_IS_SCHEMES_ROW( row ), NULL );
+	return( row->keyword );
+}
+
+const gchar *
+cact_schemes_row_get_description( CactSchemesRow *row )
+{
+	g_return_val_if_fail( CACT_IS_SCHEMES_ROW( row ), NULL );
+	return( row->description );
+}
+
+gboolean
+cact_schemes_row_get_already_used( CactSchemesRow *row )
+{
+	g_return_val_if_fail( CACT_IS_SCHEMES_ROW( row ), FALSE );
+	return( row->already_used );
+}
+
+void
+cact_schemes_row_set_already_used( CactSchemesRow *row, gboolean used )
+{
+	g_return_if_fail( CACT_IS_SCHEMES_ROW( row ) );
+	if( row->already_used != used ){
+		row->already_used = used;
+		g_object_notify_by_pspec( G_OBJECT( row ), st_schemes_row_properties[ PROP_SCHEMES_ROW_ALREADY_USED ] );
+	}
 }

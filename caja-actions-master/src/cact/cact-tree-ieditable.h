@@ -40,6 +40,11 @@
  * want get edition features, such as inline edition, insert, delete,
  * and so on.
  *
+ * GTK4 port: GtkTreeView / GtkTreePath are removed. Path-based APIs are
+ * replaced by positions (guint). The underlying model is now a
+ * CactTreeModel which wraps a GListStore / GtkFilterListModel /
+ * GtkSortListModel / GtkMultiSelection chain.
+ *
  * CactTreeIEditable maintains the count of modified items.
  * Starting with zero when the tree view is filled up, it is incremented
  * each time an item is modified, inserted or deleted.
@@ -48,7 +53,8 @@
 
 #include <api/na-object.h>
 
-#include "base-window.h"
+#include "cact-tree-view.h"
+#include "cact-tree-model.h"
 
 G_BEGIN_DECLS
 
@@ -78,7 +84,7 @@ typedef enum {
 
 GType    cact_tree_ieditable_get_type( void );
 
-void     cact_tree_ieditable_initialize    ( CactTreeIEditable *instance, GtkTreeView *treeview, BaseWindow *window );
+void     cact_tree_ieditable_initialize    ( CactTreeIEditable *instance, GtkListView *listview, CactTreeModel *model, BaseWindow *window );
 void     cact_tree_ieditable_terminate     ( CactTreeIEditable *instance );
 
 void     cact_tree_ieditable_delete        ( CactTreeIEditable *instance, GList *items, TreeIEditableDeleteOpe ope );
@@ -86,7 +92,7 @@ gboolean cact_tree_ieditable_remove_deleted( CactTreeIEditable *instance, GSList
 GList   *cact_tree_ieditable_get_deleted   ( CactTreeIEditable *instance );
 
 void     cact_tree_ieditable_insert_items  ( CactTreeIEditable *instance, GList *items, NAObject *sibling );
-void     cact_tree_ieditable_insert_at_path( CactTreeIEditable *instance, GList *items, GtkTreePath *path );
+void     cact_tree_ieditable_insert_at_position( CactTreeIEditable *instance, GList *items, guint position );
 void     cact_tree_ieditable_insert_into   ( CactTreeIEditable *instance, GList *items );
 
 void     cact_tree_ieditable_set_items     ( CactTreeIEditable *instance, GList *items );

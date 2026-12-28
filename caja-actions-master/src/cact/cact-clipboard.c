@@ -162,7 +162,7 @@ instance_finalize( GObject *instance )
 	}
 	if( self->private->dnd_data ){
 		g_free( self->private->dnd_data->folder );
-		g_list_foreach( self->private->dnd_data->rows, ( GFunc ) gtk_tree_row_reference_free, NULL );
+		g_list_foreach( self->private->dnd_data->rows, ( GFunc ) g_object_unref, NULL );
 		g_list_free( self->private->dnd_data->rows );
 		g_free( self->private->dnd_data );
 	}
@@ -198,11 +198,11 @@ cact_clipboard_dnd_set( CactClipboard *clipboard, guint target, GList *rows, con
 		data->copy = copy_data;
 		for( it = rows ; it ; it = it->next ){
 			data->rows = g_list_append( data->rows,
-					gtk_tree_row_reference_copy(( GtkTreeRowReference * ) it->data ));
+					g_object_ref( it->data ));
 		}
 		if( clipboard->private->dnd_data ){
 			g_free( clipboard->private->dnd_data->folder );
-			g_list_foreach( clipboard->private->dnd_data->rows, ( GFunc ) gtk_tree_row_reference_free, NULL );
+			g_list_foreach( clipboard->private->dnd_data->rows, ( GFunc ) g_object_unref, NULL );
 			g_list_free( clipboard->private->dnd_data->rows );
 			g_free( clipboard->private->dnd_data );
 		}
@@ -228,7 +228,7 @@ cact_clipboard_dnd_get_data( CactClipboard *clipboard, gboolean *copy_data )
 		if( data && data->target == CACT_XCHANGE_FORMAT_CACT ){
 			for( it = data->rows ; it ; it = it->next ){
 				rows = g_list_append( rows,
-						gtk_tree_row_reference_copy(( GtkTreeRowReference * ) it->data ));
+						g_object_ref( it->data ));
 			}
 			if( copy_data ){
 				*copy_data = data->copy;
@@ -279,7 +279,7 @@ cact_clipboard_dnd_clear( CactClipboard *clipboard )
 	g_debug( "cact_clipboard_dnd_clear: clipboard=%p", ( void * ) clipboard );
 	if( clipboard->private->dnd_data ){
 		g_free( clipboard->private->dnd_data->folder );
-		g_list_foreach( clipboard->private->dnd_data->rows, ( GFunc ) gtk_tree_row_reference_free, NULL );
+		g_list_foreach( clipboard->private->dnd_data->rows, ( GFunc ) g_object_unref, NULL );
 		g_list_free( clipboard->private->dnd_data->rows );
 		g_free( clipboard->private->dnd_data );
 		clipboard->private->dnd_data = NULL;
@@ -292,10 +292,7 @@ export_rows( CactClipboard *clipboard, GList *rows, const gchar *dest_folder )
 {
 	static const gchar *thisfn = "cact_clipboard_export_rows";
 	GString *data;
-	GtkTreeModel *model;
 	GList *exported, *irow;
-	GtkTreePath *path;
-	GtkTreeIter iter;
 	NAObject *object;
 	gchar *buffer;
 	gboolean first;
@@ -305,20 +302,14 @@ export_rows( CactClipboard *clipboard, GList *rows, const gchar *dest_folder )
 	buffer = NULL;
 	exported = NULL;
 	data = g_string_new( "" );
-	model = gtk_tree_row_reference_get_model(( GtkTreeRowReference * ) rows->data );
 	for( irow = rows ; irow ; irow = irow->next ){
-		path = gtk_tree_row_reference_get_path(( GtkTreeRowReference * ) irow->data );
-		if( path ){
-			gtk_tree_model_get_iter( model, &iter, path );
-			gtk_tree_path_free( path );
-			gtk_tree_model_get( model, &iter, 0 /* TREE_COLUMN_NAOBJECT placeholder */, &object, -1 );
-			buffer = export_row_object( clipboard, object, dest_folder, &exported, first );
-			if( buffer && strlen( buffer )){
-				data = g_string_append( data, buffer );
-				g_free( buffer );
-			}
-			g_object_unref( object );
+		object = NA_OBJECT( irow->data );
+		buffer = export_row_object( clipboard, object, dest_folder, &exported, first );
+		if( buffer && strlen( buffer )){
+			data = g_string_append( data, buffer );
+			g_free( buffer );
 		}
+		g_object_unref( object );
 		first = FALSE;
 	}
 	g_list_free( exported );

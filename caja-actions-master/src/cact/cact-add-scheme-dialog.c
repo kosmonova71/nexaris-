@@ -75,7 +75,6 @@ static gboolean on_button_press_event( GtkWidget *widget, gpointer event, CactAd
 static void     on_cancel_clicked( GtkButton *button, CactAddSchemeDialog *editor );
 static void     on_ok_clicked( GtkButton *button, CactAddSchemeDialog *editor );
 static void     on_selection_changed( const gchar *scheme, gboolean used, CactAddSchemeDialog *dialog );
-static void     try_for_send_ok( CactAddSchemeDialog *dialog );
 static void     send_ok( CactAddSchemeDialog *dialog );
 static void     on_dialog_ok( BaseDialog *dialog );
 
@@ -200,9 +199,8 @@ instance_dispose( GObject *dialog )
 {
 	static const gchar *thisfn = "cact_add_scheme_dialog_instance_dispose";
 	CactAddSchemeDialog *self;
-	GtkTreeView *listview;
-	GtkTreeModel *model;
-	GtkTreeSelection *selection;
+	GtkListView *listview;
+	GtkSelectionModel *selection;
 
 	g_return_if_fail( CACT_IS_ADD_SCHEME_DIALOG( dialog ));
 
@@ -214,11 +212,9 @@ instance_dispose( GObject *dialog )
 
 		self->private->dispose_has_run = TRUE;
 
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "SchemesTreeView" ));
-		model = gtk_tree_view_get_model( listview );
-		selection = gtk_tree_view_get_selection( listview );
-		gtk_tree_selection_unselect_all( selection );
-		gtk_list_store_clear( GTK_LIST_STORE( model ));
+		listview = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "SchemesTreeView" ));
+		selection = gtk_list_view_get_model( listview );
+		gtk_selection_model_unselect_all( selection );
 
 		/* chain up to the parent class */
 		if( G_OBJECT_CLASS( st_parent_class )->dispose ){
@@ -295,7 +291,7 @@ static void
 on_base_initialize_gtk( CactAddSchemeDialog *dialog, GtkDialog *toplevel, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_add_scheme_dialog_on_base_initialize_gtk";
-	GtkTreeView *listview;
+	GtkListView *listview;
 
 	g_return_if_fail( CACT_IS_ADD_SCHEME_DIALOG( dialog ));
 
@@ -304,7 +300,7 @@ on_base_initialize_gtk( CactAddSchemeDialog *dialog, GtkDialog *toplevel, gpoint
 		g_debug( "%s: dialog=%p, toplevel=%p, user_data=%p",
 				thisfn, ( void * ) dialog, ( void * ) toplevel, ( void * ) user_data );
 
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "SchemesTreeView" ));
+		listview = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "SchemesTreeView" ));
 		cact_schemes_list_create_model( listview, SCHEMES_LIST_FOR_ADD_FROM_DEFAULTS );
 
 	}
@@ -314,7 +310,7 @@ static void
 on_base_initialize_window( CactAddSchemeDialog *dialog, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_add_scheme_dialog_on_base_initialize_window";
-	GtkTreeView *listview;
+	GtkListView *listview;
 
 	g_return_if_fail( CACT_IS_ADD_SCHEME_DIALOG( dialog ));
 
@@ -322,7 +318,7 @@ on_base_initialize_window( CactAddSchemeDialog *dialog, gpointer user_data )
 
 		g_debug( "%s: dialog=%p, user_data=%p", thisfn, ( void * ) dialog, ( void * ) user_data );
 
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "SchemesTreeView" ));
+		listview = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "SchemesTreeView" ));
 		cact_schemes_list_init_view( listview, BASE_WINDOW( dialog ), ( pf_new_selection_cb ) on_selection_changed, ( void * ) dialog );
 
 		cact_schemes_list_setup_values( BASE_WINDOW( dialog ), dialog->private->already_used );
@@ -376,7 +372,7 @@ on_cancel_clicked( GtkButton *button, CactAddSchemeDialog *dialog )
 {
 	GtkWindow *toplevel = base_window_get_gtk_toplevel( BASE_WINDOW( dialog ));
 
-	gtk_dialog_response( GTK_DIALOG( toplevel ), GTK_RESPONSE_CLOSE );
+	g_signal_emit_by_name( GTK_DIALOG( toplevel ), "response", GTK_RESPONSE_CLOSE );
 }
 
 static void
@@ -399,26 +395,11 @@ on_selection_changed( const gchar *scheme, gboolean used, CactAddSchemeDialog *d
 }
 
 static void
-try_for_send_ok( CactAddSchemeDialog *dialog )
-{
-	GtkWidget *button;
-	gboolean is_sensitive;
-
-	button = base_window_get_widget( BASE_WINDOW( dialog ), "OKButton" );
-
-	is_sensitive = gtk_widget_is_sensitive( button );
-
-	if( is_sensitive ){
-		send_ok( dialog );
-	}
-}
-
-static void
 send_ok( CactAddSchemeDialog *dialog )
 {
 	GtkWindow *toplevel = base_window_get_gtk_toplevel( BASE_WINDOW( dialog ));
 
-	gtk_dialog_response( GTK_DIALOG( toplevel ), GTK_RESPONSE_OK );
+	g_signal_emit_by_name( GTK_DIALOG( toplevel ), "response", GTK_RESPONSE_OK );
 }
 
 static void

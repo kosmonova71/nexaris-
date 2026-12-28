@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated with glade 3.20.0 -->
 <interface>
-  <requires lib="gtk+" version="3.14"/>
+  <requires lib="gtk4" version="4.0"/>
   <!-- interface-license-type gplv2 -->
   <!-- interface-name caja-actions-config-tool -->
   <!-- interface-description main window -->
@@ -846,14 +846,11 @@
                         <property name="can_focus">True</property>
                         <property name="shadow_type">in</property>
                         <child>
-                          <object class="GtkTreeView" id="ActionsList">
+                          <object class="GtkListView" id="ActionsList">
                             <property name="visible">True</property>
                             <property name="can_focus">True</property>
                             <property name="headers_visible">False</property>
                             <property name="rules_hint">True</property>
-                            <child internal-child="selection">
-                              <object class="GtkTreeSelection"/>
-                            </child>
                           </object>
                         </child>
                       </object>
@@ -1914,14 +1911,10 @@ Basenames may use '*' and '?' wildcards.
 Basenames may be negated to specify for which basenames your item must not appear.</property>
                                             <property name="shadow_type">in</property>
                                             <child>
-                                              <object class="GtkTreeView" id="BasenamesTreeview">
+                                              <object class="GtkListView" id="BasenamesTreeview">
                                                 <property name="visible">True</property>
                                                 <property name="can_focus">True</property>
-                                                <property name="enable_search">False</property>
                                                 <property name="show_expanders">False</property>
-                                                <child internal-child="selection">
-                                                  <object class="GtkTreeSelection"/>
-                                                </child>
                                               </object>
                                             </child>
                                           </object>
@@ -2104,15 +2097,12 @@ Basenames may be negated to specify for which basenames your item must not appea
 Mimetypes may be specified as '*', '*/*', 'group/*' or 'group/subgroup'.
 Mimetypes may be negated to specify for which type of objects your item must not appear.</property>
                                             <property name="shadow_type">in</property>
-                                            <child>
-                                              <object class="GtkTreeView" id="MimetypesTreeview">
-                                                <property name="visible">True</property>
-                                                <property name="can_focus">True</property>
-                                                <child internal-child="selection">
-                                                  <object class="GtkTreeSelection"/>
-                                                </child>
-                                              </object>
-                                            </child>
+                                             <child>
+                                               <object class="GtkListView" id="MimetypesTreeview">
+                                                 <property name="visible">True</property>
+                                                 <property name="can_focus">True</property>
+                                               </object>
+                                             </child>
                                           </object>
                                           <packing>
                                             <property name="expand">True</property>
@@ -2277,12 +2267,9 @@ Folders may use '*' or '?' wildcards.
 Folder filters may be negated to specify for which folders your item must not appear.</property>
                                             <property name="shadow_type">in</property>
                                             <child>
-                                              <object class="GtkTreeView" id="FoldersTreeview">
+                                              <object class="GtkListView" id="FoldersTreeview">
                                                 <property name="visible">True</property>
                                                 <property name="can_focus">True</property>
-                                                <child internal-child="selection">
-                                                  <object class="GtkTreeSelection"/>
-                                                </child>
                                               </object>
                                             </child>
                                           </object>
@@ -2476,15 +2463,12 @@ Folder filters may be negated to specify for which folders your item must not ap
 Filters may be negated to specify for which schemes your item must not appear.</property>
                                             <property name="shadow_type">in</property>
                                             <child>
-                                              <object class="GtkTreeView" id="SchemesTreeView">
+                                              <object class="GtkListView" id="SchemesTreeView">
                                                 <property name="visible">True</property>
                                                 <property name="can_focus">True</property>
                                                 <property name="headers_visible">False</property>
                                                 <property name="rules_hint">True</property>
                                                 <property name="show_expanders">False</property>
-                                                <child internal-child="selection">
-                                                  <object class="GtkTreeSelection"/>
-                                                </child>
                                               </object>
                                             </child>
                                           </object>
@@ -2678,15 +2662,12 @@ Filters may be negated to specify for which schemes your item must not appear.</
 Capabilities may be negated to specify for which capabilities your item must not appear.</property>
                                             <property name="shadow_type">in</property>
                                             <child>
-                                              <object class="GtkTreeView" id="CapabilitiesTreeView">
+                                              <object class="GtkListView" id="CapabilitiesTreeView">
                                                 <property name="visible">True</property>
                                                 <property name="can_focus">True</property>
                                                 <property name="headers_visible">False</property>
                                                 <property name="rules_hint">True</property>
                                                 <property name="show_expanders">False</property>
-                                                <child internal-child="selection">
-                                                  <object class="GtkTreeSelection"/>
-                                                </child>
                                               </object>
                                             </child>
                                           </object>
@@ -3018,16 +2999,12 @@ First choose on the left if the item depends of a particular desktop environment
                                                 <property name="can_focus">True</property>
                                                 <property name="shadow_type">in</property>
                                                 <child>
-                                                  <object class="GtkTreeView" id="EnvironmentsDesktopTreeView">
+                                                  <object class="GtkListView" id="EnvironmentsDesktopTreeView">
                                                     <property name="visible">True</property>
                                                     <property name="can_focus">True</property>
                                                     <property name="headers_visible">False</property>
                                                     <property name="rules_hint">True</property>
-                                                    <property name="enable_search">False</property>
                                                     <property name="show_expanders">False</property>
-                                                    <child internal-child="selection">
-                                                      <object class="GtkTreeSelection"/>
-                                                    </child>
                                                   </object>
                                                 </child>
                                               </object>

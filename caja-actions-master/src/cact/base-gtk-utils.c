@@ -33,8 +33,10 @@
 
 #include <string.h>
 #include <glib/gi18n.h>
+#include <gio/gio.h>
 
 #include <core/na-gtk-utils.h>
+#include <core/na-settings.h>
 #include <core/na-updater.h>
 
 #include "base-gtk-utils.h"
@@ -328,82 +330,79 @@ base_gtk_utils_select_file( BaseWindow *window,
 {
 	base_gtk_utils_select_file_with_preview(
 			window, title, wsp_name, entry, entry_name, NULL );
-}
+	}
 
-static GtkWidget*
-base_gtk_utils_dialog_add_button (GtkDialog   *dialog,
-				  const gchar *button_text,
-				  const gchar *icon_name,
-				  gint   response_id)
+
+typedef struct {
+	BaseWindow *window;
+	GtkWidget *entry;
+	const gchar *entry_name;
+} SelectFileData;
+
+static void
+select_file_response_cb( GObject *source, GAsyncResult *result, gpointer user_data )
 {
-	GtkWidget *button;
+	SelectFileData *data = user_data;
+	GError *error = NULL;
+	GtkFileDialog *dialog = GTK_FILE_DIALOG( source );
+	GFile *file = gtk_file_dialog_open_finish( dialog, result, &error );
 
-	button = gtk_button_new_with_mnemonic (button_text);
-	GtkWidget *image = gtk_image_new_from_icon_name (icon_name);
-	gtk_button_set_child (GTK_BUTTON (button), image);
+	g_object_unref( dialog );
 
-	gtk_button_set_use_underline (GTK_BUTTON (button), TRUE);
-	gtk_widget_add_css_class (button, "text-button");
-	gtk_widget_set_can_focus (button, TRUE);
-	gtk_widget_show (button);
-	gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button, response_id);
+	if( !file ){
+		g_clear_error( &error );
+		g_free( data );
+		return;
+	}
 
-	return button;
-}
+	gchar *path = g_file_get_path( file );
+	if( path && data->entry )
+		gtk_editable_set_text( GTK_EDITABLE( data->entry ), path );
 
-static GtkWidget *
-base_gtk_utils_file_chooser_dialog_new_valist (const gchar          *title,
-					       GtkWindow            *parent,
-					       GtkFileChooserAction  action,
-					       const gchar          *first_button_text,
-					       va_list               varargs)
-{
-	GtkWidget *result;
-	const char *button_text = first_button_text;
-	gint response_id;
-
-	result = g_object_new (GTK_TYPE_FILE_CHOOSER_DIALOG,
-			       "title", title,
-			       "action", action,
-			       NULL);
-
-	if (parent)
-		gtk_window_set_transient_for (GTK_WINDOW (result), parent);
-
-	while (button_text)
-		{
-			response_id = va_arg (varargs, gint);
-
-			if (g_strcmp0 (button_text, "process-stop") == 0)
-				base_gtk_utils_dialog_add_button (GTK_DIALOG (result), _("_Cancel"), button_text, response_id);
-			else if (g_strcmp0 (button_text, "document-open") == 0)
-				base_gtk_utils_dialog_add_button (GTK_DIALOG (result), _("_Open"), button_text, response_id);
-			else
-				gtk_dialog_add_button (GTK_DIALOG (result), button_text, response_id);
-
-			button_text = va_arg (varargs, const gchar *);
+	GFile *parent = g_file_get_parent( file );
+	if( parent ){
+		gchar *uri = g_file_get_uri( parent );
+		if( uri ){
+			na_settings_set_string( data->entry_name, uri );
+			g_free( uri );
 		}
+		g_object_unref( parent );
+	}
 
-	return result;
+	g_free( path );
+	g_object_unref( file );
+	g_free( data );
 }
 
-GtkWidget *
-base_gtk_utils_file_chooser_dialog_new (const gchar          *title,
-					GtkWindow            *parent,
-					GtkFileChooserAction  action,
-					const gchar          *first_button_text,
-					...)
+static void
+select_dir_response_cb( GObject *source, GAsyncResult *result, gpointer user_data )
 {
-	GtkWidget *result;
-	va_list varargs;
+	SelectFileData *data = user_data;
+	GError *error = NULL;
+	GtkFileDialog *dialog = GTK_FILE_DIALOG( source );
+	GFile *file = gtk_file_dialog_select_folder_finish( dialog, result, &error );
 
-	va_start (varargs, first_button_text);
-	result = base_gtk_utils_file_chooser_dialog_new_valist (title, parent, action,
-								first_button_text,
-								varargs);
-	va_end (varargs);
+	g_object_unref( dialog );
 
-	return result;
+	if( !file ){
+		g_clear_error( &error );
+		g_free( data );
+		return;
+	}
+
+	gchar *path = g_file_get_path( file );
+	if( path && data->entry )
+		gtk_editable_set_text( GTK_EDITABLE( data->entry ), path );
+
+	gchar *uri = g_file_get_uri( file );
+	if( uri ){
+		na_settings_set_string( data->entry_name, uri );
+		g_free( uri );
+	}
+
+	g_free( path );
+	g_object_unref( file );
+	g_free( data );
 }
 
 /**
@@ -417,7 +416,7 @@ base_gtk_utils_file_chooser_dialog_new (const gchar          *title,
  * @update_preview_cb: the callback function in charge of updating the
  *  preview widget. May be NULL.
  *
- * Opens a #GtkFileChooserDialog and let the user choose an existing file
+ * Opens a #GtkFileDialog and let the user choose an existing file
  * -> choose and display an existing file name
  * -> record the dirname URI.
  *
@@ -431,8 +430,29 @@ base_gtk_utils_select_file_with_preview( BaseWindow *window,
 				GtkWidget *entry, const gchar *entry_name,
 				GCallback update_preview_cb )
 {
-	/* GTK4 stub: GtkFileChooserDialog port pending */
-	g_warning( "base_gtk_utils_select_file_with_preview: not yet ported to GTK4" );
+	GtkWindow *toplevel;
+	GtkFileDialog *dialog;
+	SelectFileData *data;
+
+	( void ) wsp_name;
+	( void ) update_preview_cb;
+
+	g_return_if_fail( BASE_IS_WINDOW( window ));
+	g_return_if_fail( title && strlen( title ));
+	g_return_if_fail( entry_name && strlen( entry_name ));
+
+	toplevel = base_window_get_gtk_toplevel( window );
+	g_return_if_fail( GTK_IS_WINDOW( toplevel ));
+
+	dialog = gtk_file_dialog_new ();
+	gtk_file_dialog_set_title( dialog, title );
+
+	data = g_new0( SelectFileData, 1 );
+	data->window = window;
+	data->entry = entry;
+	data->entry_name = entry_name;
+
+	gtk_file_dialog_open( dialog, toplevel, NULL, select_file_response_cb, data );
 }
 
 /**
@@ -446,7 +466,7 @@ base_gtk_utils_select_file_with_preview( BaseWindow *window,
  * @default_dir_uri: the URI of the directory which should be set in there is
  *  not yet any preference (see @entry_name)
  *
- * Opens a #GtkFileChooserDialog and let the user choose an existing directory
+ * Opens a #GtkFileDialog and let the user choose an existing directory
  * -> choose and display an existing dir name
  * -> record the dirname URI of this dir name.
  *
@@ -459,7 +479,41 @@ base_gtk_utils_select_dir( BaseWindow *window,
 				const gchar *title, const gchar *wsp_name,
 				GtkWidget *entry, const gchar *entry_name )
 {
-	/* GTK4 stub: GtkFileChooserDialog port pending */
-	g_warning( "base_gtk_utils_select_dir: not yet ported to GTK4" );
+	GtkWindow *toplevel;
+	GtkFileDialog *dialog;
+	SelectFileData *data;
+	GFile *folder = NULL;
+
+	( void ) wsp_name;
+
+	g_return_if_fail( BASE_IS_WINDOW( window ));
+	g_return_if_fail( title && strlen( title ));
+	g_return_if_fail( entry_name && strlen( entry_name ));
+
+	toplevel = base_window_get_gtk_toplevel( window );
+	g_return_if_fail( GTK_IS_WINDOW( toplevel ));
+
+	dialog = gtk_file_dialog_new ();
+	gtk_file_dialog_set_title( dialog, title );
+
+	{
+		gboolean found;
+		gchar *saved = na_settings_get_string( entry_name, &found, NULL );
+		if( found && saved ){
+			folder = g_file_new_for_uri( saved );
+			g_free( saved );
+		}
+	}
+	if( folder ){
+		gtk_file_dialog_set_initial_folder( dialog, folder );
+		g_object_unref( folder );
+	}
+
+	data = g_new0( SelectFileData, 1 );
+	data->window = window;
+	data->entry = entry;
+	data->entry_name = entry_name;
+
+	gtk_file_dialog_select_folder( dialog, toplevel, NULL, select_dir_response_cb, data );
 }
 

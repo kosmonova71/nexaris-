@@ -37,6 +37,10 @@
  *
  * This set of functions manages the schemes list view.
  *
+ * GTK4 port: GtkTreeView / GtkListStore are removed. The list is now a
+ * GtkListView backed by a GListStore of CactSchemesRow objects, rendered
+ * through a GtkSignalListItemFactory.
+ *
  * Up to 2.30.x, two modes were possible:
  * - for action: the full list is displayed, and a check box is made active
  *   when the scheme is actually selected in the profile.
@@ -79,8 +83,8 @@ enum {
 	SCHEMES_LIST_FOR_ADD_FROM_DEFAULTS
 };
 
-void    cact_schemes_list_create_model      ( GtkTreeView *treeview, guint mode );
-void    cact_schemes_list_init_view         ( GtkTreeView *treeview, BaseWindow *window, pf_new_selection_cb pf, void *user_data );
+void    cact_schemes_list_create_model      ( GtkListView *listview, guint mode );
+void    cact_schemes_list_init_view         ( GtkListView *listview, BaseWindow *window, pf_new_selection_cb pf, void *user_data );
 void    cact_schemes_list_setup_values      ( BaseWindow *window, GSList *schemes );
 void    cact_schemes_list_show_all          ( BaseWindow *window );
 gchar  *cact_schemes_list_get_current_scheme( BaseWindow *window );

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated with glade 3.20.0 -->
 <interface>
-  <requires lib="gtk+" version="3.14"/>
+  <requires lib="gtk4" version="4.0"/>
   <!-- interface-license-type gplv2 -->
   <!-- interface-name cact-preferences-ui -->
   <!-- interface-description caja-actions sub dialog -->
@@ -1034,7 +1034,7 @@ This command should include a 'COMMAND' keyword, which will be substituted at ru
                                 <property name="can_focus">True</property>
                                 <property name="shadow_type">in</property>
                                 <child>
-                                  <object class="GtkTreeView" id="SchemesTreeView">
+                                  <object class="GtkListView" id="SchemesTreeView">
                                     <property name="visible">True</property>
                                     <property name="can_focus">True</property>
                                     <property name="tooltip_text" translatable="yes">You may define here any number of schemes. They will be proposed as default schemes when defining conditions for an action.
@@ -1043,9 +1043,6 @@ You can add a new scheme by clicking on the '+' button.</property>
                                     <property name="headers_visible">False</property>
                                     <property name="rules_hint">True</property>
                                     <property name="show_expanders">False</property>
-                                    <child internal-child="selection">
-                                      <object class="GtkTreeSelection"/>
-                                    </child>
                                   </object>
                                 </child>
                               </object>
@@ -1180,16 +1177,13 @@ You can add a new scheme by clicking on the '+' button.</property>
                                 <property name="can_focus">True</property>
                                 <property name="shadow_type">in</property>
                                 <child>
-                                  <object class="GtkTreeView" id="ProvidersTreeView">
+                                  <object class="GtkListView" id="ProvidersTreeView">
                                     <property name="visible">True</property>
                                     <property name="can_focus">True</property>
                                     <property name="tooltip_text" translatable="yes">Define here, for available I/O providers, if you want them to be read at startup, to be writable, and the order in which they will be tested when trying to write a new menu or action.</property>
                                     <property name="headers_visible">False</property>
                                     <property name="rules_hint">True</property>
                                     <property name="show_expanders">False</property>
-                                    <child internal-child="selection">
-                                      <object class="GtkTreeSelection"/>
-                                    </child>
                                   </object>
                                 </child>
                               </object>

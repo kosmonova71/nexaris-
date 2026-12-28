@@ -32,19 +32,22 @@
  * @short_description: #CactTreeModel class definition.
  * @include: cact/cact-tree-model.h
  *
- * CactTreeModel is derived from GtkTreeModelFilter in order to be able
- * to selectively display profiles, whether an action has one or more
- * profiles.
+ * GTK4 port: GtkTreeView / GtkTreeStore / GtkTreeModelFilter are removed in
+ * GTK4. The tree is flattened into a GListStore wrapped in a
+ * GtkFilterListModel (profile visibility) and a GtkSortListModel (ordering).
+ * Selection is handled by a GtkMultiSelection exposed through
+ * cact_tree_model_get_selection_model().
  *
- * CactTreeModel implements EggTreeMultiDragSource and GtkTreeDragDest
- * interfaces.
- *
- * The GtkTreeModelFilter base class embeds a GtkTreeStore.
+ * Path-based GTK3 APIs (GtkTreePath/GtkTreeIter) are replaced by positions
+ * (guint) throughout, matching the GtkListView model.
  */
 #ifndef __CACT_TREE_MODEL_H__
 #define __CACT_TREE_MODEL_H__
 
 #include <api/na-object.h>
+
+#include <gio/gio.h>
+#include <gtk/gtk.h>
 
 #include "cact-tree-view.h"
 
@@ -61,7 +64,7 @@ typedef struct _CactTreeModelPrivate        CactTreeModelPrivate;
 
 typedef struct {
 	/*< private >*/
-	GtkTreeModelFilter    parent;
+	GObject              parent;
 	CactTreeModelPrivate *private;
 }
 	CactTreeModel;
@@ -70,34 +73,31 @@ typedef struct _CactTreeModelClassPrivate   CactTreeModelClassPrivate;
 
 typedef struct {
 	/*< private >*/
-	GtkTreeModelFilterClass    parent;
+	GObjectClass              parent;
 	CactTreeModelClassPrivate *private;
 }
 	CactTreeModelClass;
 
-/**
- * Column ordering in the tree view
- */
-enum {
-	TREE_COLUMN_ICON = 0,
-	TREE_COLUMN_LABEL,
-	TREE_COLUMN_NAOBJECT,
-	TREE_N_COLUMN
-};
-
 GType          cact_tree_model_get_type( void );
 
-CactTreeModel *cact_tree_model_new( BaseWindow *window, GtkTreeView *view, CactTreeMode mode );
+CactTreeModel *cact_tree_model_new( BaseWindow *window, CactTreeMode mode );
 
-GtkTreePath   *cact_tree_model_delete       ( CactTreeModel *model, NAObject *object );
-void           cact_tree_model_fill         ( CactTreeModel *model, GList *items );
-GtkTreePath   *cact_tree_model_insert_before( CactTreeModel *model, const NAObject *object, GtkTreePath *path );
-GtkTreePath   *cact_tree_model_insert_into  ( CactTreeModel *model, const NAObject *object, GtkTreePath *path );
+/* The model chain exposed to the view:
+ *   GListStore (data) -> GtkFilterListModel (visibility) -> GtkSortListModel (order)
+ *   -> GtkMultiSelection (selection) -> GtkListView (view)
+ */
+GtkSelectionModel *cact_tree_model_get_selection_model( CactTreeModel *model );
+GListModel       *cact_tree_model_get_model           ( CactTreeModel *model );
 
-NAObjectItem  *cact_tree_model_get_item_by_id( const CactTreeModel *model, const gchar *id );
-GList         *cact_tree_model_get_items     ( const CactTreeModel *model, guint mode );
-NAObject      *cact_tree_model_object_at_path( const CactTreeModel *model, GtkTreePath *path );
-GtkTreePath   *cact_tree_model_object_to_path( const CactTreeModel *model, const NAObject *object );
+void              cact_tree_model_fill        ( CactTreeModel *model, GList *items );
+void              cact_tree_model_delete      ( CactTreeModel *model, NAObject *object );
+guint            cact_tree_model_insert_before( CactTreeModel *model, const NAObject *object, guint position );
+guint            cact_tree_model_insert_into ( CactTreeModel *model, const NAObject *object, guint position );
+
+NAObjectItem     *cact_tree_model_get_item_by_id( const CactTreeModel *model, const gchar *id );
+GList            *cact_tree_model_get_items     ( const CactTreeModel *model, guint mode );
+NAObject         *cact_tree_model_object_at_position( const CactTreeModel *model, guint position );
+guint             cact_tree_model_object_to_position( const CactTreeModel *model, const NAObject *object );
 
 G_END_DECLS
 

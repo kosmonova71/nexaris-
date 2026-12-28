@@ -479,7 +479,7 @@ on_base_initialize_gtk( CactPreferencesEditor *editor, GtkDialog *toplevel, gpoi
 {
 	static const gchar *thisfn = "cact_preferences_editor_on_base_initialize_gtk";
 	GtkWidget *container;
-	GtkTreeView *listview;
+	GtkListView *listview;
 
 	g_return_if_fail( CACT_IS_PREFERENCES_EDITOR( editor ));
 
@@ -496,10 +496,10 @@ on_base_initialize_gtk( CactPreferencesEditor *editor, GtkDialog *toplevel, gpoi
 		container = base_window_get_widget( BASE_WINDOW( editor ), "PreferencesExportFormatVBox" );
 		na_ioptions_list_gtk_init( NA_IOPTIONS_LIST( editor ), container, TRUE );
 
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "SchemesTreeView" ));
+		listview = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "SchemesTreeView" ));
 		cact_schemes_list_create_model( listview, SCHEMES_LIST_FOR_PREFERENCES );
 
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ProvidersTreeView" ));
+		listview = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ProvidersTreeView" ));
 		cact_providers_list_create_model( listview );
 	}
 }
@@ -509,7 +509,7 @@ on_base_initialize_window( CactPreferencesEditor *editor, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_preferences_editor_on_base_initialize_window";
 	GtkWidget *container;
-	GtkTreeView *listview;
+	GtkListView *listview;
 	GtkWidget *ok_button;
 	gchar *export_format;
 	gchar *import_mode;
@@ -566,12 +566,12 @@ on_base_initialize_window( CactPreferencesEditor *editor, gpointer user_data )
 
 		/* sixth tab: default schemes
 		 */
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "SchemesTreeView" ));
+		listview = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "SchemesTreeView" ));
 		cact_schemes_list_init_view( listview, BASE_WINDOW( editor ), NULL, NULL );
 
 		/* seventh tab: I/O providers priorities
 		 */
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ProvidersTreeView" ));
+		listview = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "ProvidersTreeView" ));
 		cact_providers_list_init_view( BASE_WINDOW( editor ), listview );
 
 		/* dialog buttons

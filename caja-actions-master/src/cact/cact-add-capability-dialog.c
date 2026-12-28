@@ -35,6 +35,7 @@
 #include <glib/gi18n.h>
 #include <gdk/gdk.h>
 #include <gdk/gdkkeysyms.h>
+#include <gtk/gtk.h>
 
 #include <api/na-core-utils.h>
 
@@ -51,9 +52,11 @@ struct _CactAddCapabilityDialogClassPrivate {
 /* private instance data
  */
 struct _CactAddCapabilityDialogPrivate {
-	gboolean dispose_has_run;
-	GSList  *already_used;
-	gchar   *capability;
+	gboolean             dispose_has_run;
+	GSList              *already_used;
+	gchar               *capability;
+	GListStore          *store;
+	GtkSingleSelection  *selection;
 };
 
 /* column ordering in the model
@@ -86,6 +89,35 @@ static const gchar  *st_wsp_name       = NA_IPREFS_CAPABILITY_ADD_CAPABILITY_WSP
 
 static GObjectClass *st_parent_class   = NULL;
 
+/* ----------------------------------------------------------------------- */
+/* CactCapabilityRow: a simple GObject holding one capability row's data   */
+/* ----------------------------------------------------------------------- */
+
+typedef struct _CactCapabilityRow        CactCapabilityRow;
+typedef struct _CactCapabilityRowClass   CactCapabilityRowClass;
+
+struct _CactCapabilityRow {
+	GObject   parent;
+	gchar    *keyword;
+	gchar    *desc;
+	gboolean  already_used;
+};
+
+struct _CactCapabilityRowClass {
+	GObjectClass parent_class;
+};
+
+G_DEFINE_TYPE( CactCapabilityRow, cact_capability_row, G_TYPE_OBJECT )
+
+#define CACT_TYPE_CAPABILITY_ROW             ( cact_capability_row_get_type() )
+#define CACT_CAPABILITY_ROW( obj )           ( G_TYPE_CHECK_INSTANCE_CAST( ( obj ), CACT_TYPE_CAPABILITY_ROW, CactCapabilityRow ))
+#define CACT_IS_CAPABILITY_ROW( obj )        ( G_TYPE_CHECK_INSTANCE_TYPE( ( obj ), CACT_TYPE_CAPABILITY_ROW ))
+
+const gchar *cact_capability_row_get_keyword( CactCapabilityRow *row );
+const gchar *cact_capability_row_get_desc( CactCapabilityRow *row );
+gboolean     cact_capability_row_get_already_used( CactCapabilityRow *row );
+void         cact_capability_row_set_already_used( CactCapabilityRow *row, gboolean used );
+
 static GType    register_type( void );
 static void     class_init( CactAddCapabilityDialogClass *klass );
 static void     instance_init( GTypeInstance *instance, gpointer klass );
@@ -99,12 +131,9 @@ static void     on_base_show_widgets( CactAddCapabilityDialog *editor, gpointer 
 static gboolean on_button_press_event( GtkWidget *widget, gpointer event, CactAddCapabilityDialog *editor );
 static void     on_cancel_clicked( GtkButton *button, CactAddCapabilityDialog *editor );
 static void     on_ok_clicked( GtkButton *button, CactAddCapabilityDialog *editor );
-static void     on_selection_changed( GtkTreeSelection *selection, BaseWindow *window );
-static void     display_keyword( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, BaseWindow *window );
-static void     display_description( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, BaseWindow *window );
-static void     display_label( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, BaseWindow *window, guint column_id );
-static gboolean setup_values_iter( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter* iter, GSList *capabilities );
-static void     try_for_send_ok( CactAddCapabilityDialog *dialog );
+static void     on_selection_changed( GtkSelectionModel *selection, BaseWindow *window );
+static void     setup_list_item( GtkListItemFactory *factory, GtkListItem *list_item, CactAddCapabilityDialog *dialog );
+static void     bind_list_item( GtkListItemFactory *factory, GtkListItem *list_item, CactAddCapabilityDialog *dialog );
 static void     send_ok( CactAddCapabilityDialog *dialog );
 static void     on_dialog_ok( BaseDialog *dialog );
 
@@ -229,9 +258,6 @@ instance_dispose( GObject *dialog )
 {
 	static const gchar *thisfn = "cact_add_capability_dialog_instance_dispose";
 	CactAddCapabilityDialog *self;
-	GtkTreeView *listview;
-	GtkTreeModel *model;
-	GtkTreeSelection *selection;
 
 	g_return_if_fail( CACT_IS_ADD_CAPABILITY_DIALOG( dialog ));
 
@@ -242,11 +268,9 @@ instance_dispose( GObject *dialog )
 
 		self->private->dispose_has_run = TRUE;
 
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "CapabilitiesTreeView" ));
-		model = gtk_tree_view_get_model( listview );
-		selection = gtk_tree_view_get_selection( listview );
-		gtk_tree_selection_unselect_all( selection );
-		gtk_list_store_clear( GTK_LIST_STORE( model ));
+		/* GTK4: no GtkTreeView/GtkListStore to clear;
+		 * the GListStore and GtkListView manage their own lifetime
+		 */
 
 		/* chain up to the parent class */
 		if( G_OBJECT_CLASS( st_parent_class )->dispose ){
@@ -323,11 +347,10 @@ static void
 on_base_initialize_gtk( CactAddCapabilityDialog *dialog, GtkDialog *toplevel, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_add_capability_dialog_on_base_initialize_gtk";
-	GtkTreeView *listview;
-	GtkTreeModel *model;
-	GtkTreeViewColumn *column;
-	GtkCellRenderer *text_cell;
-	GtkTreeSelection *selection;
+	GtkListView *listview;
+	GListStore *store;
+	GtkSingleSelection *selection;
+	GtkListItemFactory *factory;
 
 	g_return_if_fail( CACT_IS_ADD_CAPABILITY_DIALOG( dialog ));
 
@@ -336,38 +359,29 @@ on_base_initialize_gtk( CactAddCapabilityDialog *dialog, GtkDialog *toplevel, gp
 		g_debug( "%s: dialog=%p, toplevel=%p, user_data=%p",
 				thisfn, ( void * ) dialog, ( void * ) toplevel, ( void * ) user_data );
 
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "CapabilitiesTreeView" ));
+		listview = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "CapabilitiesTreeView" ));
 
-		model = GTK_TREE_MODEL( gtk_list_store_new( CAPABILITY_N_COLUMN, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_BOOLEAN ));
-		gtk_tree_view_set_model( listview, GTK_TREE_MODEL( model ));
-		g_object_unref( model );
+		/* the data store: a flat GListStore of CactCapabilityRow objects
+		 */
+		store = g_list_store_new( CACT_TYPE_CAPABILITY_ROW );
+		dialog->private->store = store;
 
-		text_cell = gtk_cell_renderer_text_new();
-		column = gtk_tree_view_column_new_with_attributes(
-				"capability-keyword",
-				text_cell,
-				"text", CAPABILITY_KEYWORD_COLUMN,
-				NULL );
-		gtk_tree_view_append_column( listview, column );
-		gtk_tree_sortable_set_sort_column_id( GTK_TREE_SORTABLE( model ), CAPABILITY_KEYWORD_COLUMN, GTK_SORT_ASCENDING );
-		gtk_tree_view_column_set_cell_data_func(
-				column, text_cell, ( GtkTreeCellDataFunc ) display_keyword, dialog, NULL );
+		/* single selection (browse mode)
+		 */
+		selection = gtk_single_selection_new( G_LIST_MODEL( store ));
+		dialog->private->selection = selection;
+		gtk_list_view_set_model( GTK_LIST_VIEW( listview ), (GtkSelectionModel *) selection );
+		g_object_unref( store );
+		g_object_unref( selection );
 
-		text_cell = gtk_cell_renderer_text_new();
-		column = gtk_tree_view_column_new_with_attributes(
-				"capability-description",
-				text_cell,
-				"text", CAPABILITY_DESC_COLUMN,
-				NULL );
-		gtk_tree_view_append_column( listview, column );
-		gtk_tree_view_column_set_cell_data_func(
-				column, text_cell, ( GtkTreeCellDataFunc ) display_description, dialog, NULL );
+		/* create the list item factory for rendering each row
+		 */
+		factory = gtk_signal_list_item_factory_new();
+		g_signal_connect( factory, "setup", G_CALLBACK( setup_list_item ), dialog );
+		g_signal_connect( factory, "bind", G_CALLBACK( bind_list_item ), dialog );
+		gtk_list_view_set_factory( GTK_LIST_VIEW( listview ), GTK_LIST_ITEM_FACTORY( factory ));
 
-		gtk_tree_view_set_headers_visible( listview, FALSE );
-
-		selection = gtk_tree_view_get_selection( listview );
-		gtk_tree_selection_set_mode( selection, GTK_SELECTION_BROWSE );
-
+		g_debug( "%s: model created", thisfn );
 	}
 }
 
@@ -375,9 +389,8 @@ static void
 on_base_initialize_window( CactAddCapabilityDialog *dialog, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_add_capability_dialog_on_base_initialize_window";
-	GtkTreeView *listview;
-	GtkListStore *model;
-	GtkTreeIter row;
+	GtkListView *listview;
+	GListStore *store;
 	guint i;
 
 	g_return_if_fail( CACT_IS_ADD_CAPABILITY_DIALOG( dialog ));
@@ -386,26 +399,30 @@ on_base_initialize_window( CactAddCapabilityDialog *dialog, gpointer user_data )
 
 		g_debug( "%s: dialog=%p, user_data=%p", thisfn, ( void * ) dialog, ( void * ) user_data );
 
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "CapabilitiesTreeView" ));
-		model = GTK_LIST_STORE( gtk_tree_view_get_model( listview ));
+		listview = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "CapabilitiesTreeView" ));
+		store = dialog->private->store;
 
 		for( i = 0 ; st_caps[i].keyword ; i = i+1 ){
-			gtk_list_store_append( model, &row );
-			gtk_list_store_set( model, &row,
-					CAPABILITY_KEYWORD_COLUMN, st_caps[i].keyword,
-					CAPABILITY_DESC_COLUMN, gettext( st_caps[i].desc ),
-					CAPABILITY_ALREADY_USED_COLUMN, FALSE,
-					-1 );
-		}
+			CactCapabilityRow *row;
+			gboolean used;
 
-		gtk_tree_model_foreach( GTK_TREE_MODEL( model ), ( GtkTreeModelForeachFunc ) setup_values_iter, dialog->private->already_used );
+			used = na_core_utils_slist_find_negated( dialog->private->already_used, st_caps[i].keyword ) != NULL;
+
+			row = g_object_new( CACT_TYPE_CAPABILITY_ROW,
+						"keyword",         st_caps[i].keyword,
+						"description",     gettext( st_caps[i].desc ),
+						"already-used",    used,
+						NULL );
+			g_list_store_append( store, row );
+			g_object_unref( row );
+		}
 
 		/* catch double-click */
 		base_window_signal_connect( BASE_WINDOW( dialog ),
 				G_OBJECT( listview ), "button-press-event", G_CALLBACK( on_button_press_event ));
 
 		base_window_signal_connect( BASE_WINDOW( dialog ),
-				G_OBJECT( gtk_tree_view_get_selection( listview )), "changed", G_CALLBACK( on_selection_changed ));
+				G_OBJECT( (GtkSelectionModel *) dialog->private->selection ), "changed", G_CALLBACK( on_selection_changed ));
 
 		base_window_signal_connect_by_name( BASE_WINDOW( dialog ),
 				"CancelButton", "clicked", G_CALLBACK( on_cancel_clicked ));
@@ -419,9 +436,9 @@ static void
 on_base_show_widgets( CactAddCapabilityDialog *dialog, gpointer user_data )
 {
 	static const gchar *thisfn = "cact_add_capability_dialog_on_base_show_widgets";
-	GtkTreeView *listview;
-	GtkTreePath *path;
-	GtkTreeSelection *selection;
+	GtkListView *listview;
+	GtkSingleSelection *selection;
+	GListStore *store;
 
 	g_return_if_fail( CACT_IS_ADD_CAPABILITY_DIALOG( dialog ));
 
@@ -429,11 +446,12 @@ on_base_show_widgets( CactAddCapabilityDialog *dialog, gpointer user_data )
 
 		g_debug( "%s: dialog=%p, user_data=%p", thisfn, ( void * ) dialog, ( void * ) user_data );
 
-		listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "CapabilitiesTreeView" ));
-		path = gtk_tree_path_new_first();
-		selection = gtk_tree_view_get_selection( listview );
-		gtk_tree_selection_select_path( selection, path );
-		gtk_tree_path_free( path );
+		listview = GTK_LIST_VIEW( base_window_get_widget( BASE_WINDOW( dialog ), "CapabilitiesTreeView" ));
+		selection = dialog->private->selection;
+		store = dialog->private->store;
+
+		if( g_list_model_get_n_items( G_LIST_MODEL( store )) > 0 )
+			gtk_single_selection_set_selected( selection, 0 );
 	}
 }
 
@@ -448,7 +466,7 @@ on_cancel_clicked( GtkButton *button, CactAddCapabilityDialog *dialog )
 {
 	GtkWindow *toplevel = base_window_get_gtk_toplevel( BASE_WINDOW( dialog ));
 
-	gtk_dialog_response( GTK_DIALOG( toplevel ), GTK_RESPONSE_CLOSE );
+	g_signal_emit_by_name( GTK_DIALOG( toplevel ), "response", GTK_RESPONSE_CLOSE );
 }
 
 static void
@@ -458,87 +476,226 @@ on_ok_clicked( GtkButton *button, CactAddCapabilityDialog *dialog )
 }
 
 static void
-on_selection_changed( GtkTreeSelection *selection, BaseWindow *window )
+on_selection_changed( GtkSelectionModel *selection, BaseWindow *window )
 {
-	GList *rows;
-	GtkTreeModel *model;
-	GtkTreePath *path;
-	GtkTreeIter iter;
-	gboolean used;
 	GtkWidget *button;
+	CactAddCapabilityDialog *dialog;
+	CactCapabilityRow *row;
+	guint pos;
+	gboolean used;
 
-	rows = gtk_tree_selection_get_selected_rows( selection, &model );
-	used = FALSE;
-
-	if( g_list_length( rows ) == 1 ){
-		path = ( GtkTreePath * ) rows->data;
-		gtk_tree_model_get_iter( model, &iter, path );
-		gtk_tree_model_get( model, &iter, CAPABILITY_ALREADY_USED_COLUMN, &used, -1 );
-	}
+	dialog = CACT_ADD_CAPABILITY_DIALOG( window );
 
 	button = base_window_get_widget( window, "OKButton" );
+
+	used = FALSE;
+	pos = gtk_single_selection_get_selected( GTK_SINGLE_SELECTION( selection ) );
+	if( pos != G_MAXUINT ){
+		row = CACT_CAPABILITY_ROW( g_list_model_get_item( G_LIST_MODEL( dialog->private->store ), pos ));
+		if( row ){
+			used = cact_capability_row_get_already_used( row );
+			g_object_unref( row );
+		}
+	}
+
 	gtk_widget_set_sensitive( button, !used );
 }
 
-static void
-display_keyword( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, BaseWindow *window )
-{
-	display_label( column, cell, model, iter, window, CAPABILITY_KEYWORD_COLUMN );
-}
+enum {
+	PROP_CAPABILITY_ROW_0,
+	PROP_CAPABILITY_ROW_KEYWORD,
+	PROP_CAPABILITY_ROW_DESC,
+	PROP_CAPABILITY_ROW_ALREADY_USED,
+	N_PROP_CAPABILITY_ROW
+};
+
+static GParamSpec *st_capability_row_properties[ N_PROP_CAPABILITY_ROW ];
 
 static void
-display_description( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, BaseWindow *window )
+cact_capability_row_set_property( GObject *object, guint property_id, const GValue *value, GParamSpec *spec )
 {
-	display_label( column, cell, model, iter, window, CAPABILITY_DESC_COLUMN );
-}
+	CactCapabilityRow *row = CACT_CAPABILITY_ROW( object );
 
-static void
-display_label( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, BaseWindow *window, guint column_id )
-{
-	gboolean used;
-
-	gtk_tree_model_get( model, iter, CAPABILITY_ALREADY_USED_COLUMN, &used, -1 );
-	g_object_set( cell, "style-set", FALSE, NULL );
-
-	if( used ){
-		g_object_set( cell, "style", PANGO_STYLE_ITALIC, "style-set", TRUE, NULL );
+	switch( property_id ){
+		case PROP_CAPABILITY_ROW_KEYWORD:
+			g_free( row->keyword );
+			row->keyword = g_value_dup_string( value );
+			break;
+		case PROP_CAPABILITY_ROW_DESC:
+			g_free( row->desc );
+			row->desc = g_value_dup_string( value );
+			break;
+		case PROP_CAPABILITY_ROW_ALREADY_USED:
+			row->already_used = g_value_get_boolean( value );
+			break;
+		default:
+			G_OBJECT_WARN_INVALID_PROPERTY_ID( object, property_id, spec );
+			break;
 	}
 }
 
-static gboolean
-setup_values_iter( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter* iter, GSList *capabilities )
+static void
+cact_capability_row_get_property( GObject *object, guint property_id, GValue *value, GParamSpec *spec )
 {
-	gchar *keyword;
-	gchar *description, *new_description;
+	CactCapabilityRow *row = CACT_CAPABILITY_ROW( object );
 
-	gtk_tree_model_get( model, iter, CAPABILITY_KEYWORD_COLUMN, &keyword, CAPABILITY_DESC_COLUMN, &description, -1 );
-
-	if( na_core_utils_slist_find_negated( capabilities, keyword )){
-		/* Translators: add a comment when a capability is already used by current item */
-		new_description = g_strdup_printf( _( "%s (already inserted)"), description );
-		gtk_list_store_set( GTK_LIST_STORE( model ), iter, CAPABILITY_DESC_COLUMN, new_description, CAPABILITY_ALREADY_USED_COLUMN, TRUE, -1 );
-		g_free( new_description );
+	switch( property_id ){
+		case PROP_CAPABILITY_ROW_KEYWORD:
+			g_value_set_string( value, row->keyword );
+			break;
+		case PROP_CAPABILITY_ROW_DESC:
+			g_value_set_string( value, row->desc );
+			break;
+		case PROP_CAPABILITY_ROW_ALREADY_USED:
+			g_value_set_boolean( value, row->already_used );
+			break;
+		default:
+			G_OBJECT_WARN_INVALID_PROPERTY_ID( object, property_id, spec );
+			break;
 	}
-
-	g_free( description );
-	g_free( keyword );
-
-	return( FALSE ); /* don't stop looping */
 }
 
 static void
-try_for_send_ok( CactAddCapabilityDialog *dialog )
+cact_capability_row_dispose( GObject *object )
 {
-	GtkWidget *button;
-	gboolean is_sensitive;
+	CactCapabilityRow *row = CACT_CAPABILITY_ROW( object );
 
-	button = base_window_get_widget( BASE_WINDOW( dialog ), "OKButton" );
+	g_free( row->keyword );
+	row->keyword = NULL;
+	g_free( row->desc );
+	row->desc = NULL;
 
-	is_sensitive = gtk_widget_is_sensitive( button );
+	G_OBJECT_CLASS( cact_capability_row_parent_class )->dispose( object );
+}
 
-	if( is_sensitive ){
-		send_ok( dialog );
+static void
+cact_capability_row_class_init( CactCapabilityRowClass *klass )
+{
+	GObjectClass *object_class = G_OBJECT_CLASS( klass );
+
+	object_class->set_property = cact_capability_row_set_property;
+	object_class->get_property = cact_capability_row_get_property;
+	object_class->dispose = cact_capability_row_dispose;
+
+	st_capability_row_properties[ PROP_CAPABILITY_ROW_KEYWORD ] =
+		g_param_spec_string( "keyword", "Keyword", "Capability keyword", NULL,
+			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+	st_capability_row_properties[ PROP_CAPABILITY_ROW_DESC ] =
+		g_param_spec_string( "description", "Description", "Capability description", NULL,
+			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+	st_capability_row_properties[ PROP_CAPABILITY_ROW_ALREADY_USED ] =
+		g_param_spec_boolean( "already-used", "Already used", "Whether the capability is already used",
+			FALSE, G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+
+	g_object_class_install_properties( object_class, N_PROP_CAPABILITY_ROW, st_capability_row_properties );
+}
+
+static void
+cact_capability_row_init( CactCapabilityRow *row )
+{
+}
+
+const gchar *
+cact_capability_row_get_keyword( CactCapabilityRow *row )
+{
+	return( row->keyword );
+}
+
+const gchar *
+cact_capability_row_get_desc( CactCapabilityRow *row )
+{
+	return( row->desc );
+}
+
+gboolean
+cact_capability_row_get_already_used( CactCapabilityRow *row )
+{
+	return( row->already_used );
+}
+
+void
+cact_capability_row_set_already_used( CactCapabilityRow *row, gboolean used )
+{
+	row->already_used = used;
+}
+
+/* list item factory callbacks
+ */
+static void
+setup_list_item( GtkListItemFactory *factory, GtkListItem *list_item, CactAddCapabilityDialog *dialog )
+{
+	GtkWidget *box;
+	GtkWidget *keyword_label;
+	GtkWidget *desc_label;
+
+	( void ) factory;
+	( void ) dialog;
+
+	box = gtk_box_new( GTK_ORIENTATION_HORIZONTAL, 6 );
+	gtk_widget_set_hexpand( box, TRUE );
+
+	keyword_label = gtk_label_new( NULL );
+	gtk_widget_set_hexpand( keyword_label, TRUE );
+	gtk_label_set_xalign( GTK_LABEL( keyword_label ), 0.0 );
+	gtk_widget_set_halign( keyword_label, GTK_ALIGN_START );
+
+	desc_label = gtk_label_new( NULL );
+	gtk_widget_set_hexpand( desc_label, TRUE );
+	gtk_label_set_xalign( GTK_LABEL( desc_label ), 0.0 );
+	gtk_widget_set_halign( desc_label, GTK_ALIGN_START );
+
+	gtk_box_append( GTK_BOX( box ), keyword_label );
+	gtk_box_append( GTK_BOX( box ), desc_label );
+
+	gtk_list_item_set_child( list_item, box );
+	g_object_set_data_full( G_OBJECT( list_item ), "capability-keyword-label", keyword_label, NULL );
+	g_object_set_data_full( G_OBJECT( list_item ), "capability-desc-label", desc_label, NULL );
+}
+
+static void
+bind_list_item( GtkListItemFactory *factory, GtkListItem *list_item, CactAddCapabilityDialog *dialog )
+{
+	CactCapabilityRow *row;
+	GtkWidget *box;
+	GtkWidget *keyword_label;
+	GtkWidget *desc_label;
+	gchar *desc_text;
+
+	( void ) factory;
+	( void ) dialog;
+
+	row = CACT_CAPABILITY_ROW( gtk_list_item_get_item( list_item ));
+	if( !row ){
+		return;
 	}
+
+	box = gtk_list_item_get_child( list_item );
+	if( !box ){
+		g_object_unref( row );
+		return;
+	}
+
+	keyword_label = gtk_widget_get_first_child( box );
+	desc_label = gtk_widget_get_next_sibling( keyword_label );
+
+	gtk_label_set_text( GTK_LABEL( keyword_label ), cact_capability_row_get_keyword( row ));
+
+	desc_text = g_strdup( cact_capability_row_get_desc( row ));
+	if( cact_capability_row_get_already_used( row )){
+		gchar *tmp = g_strdup_printf( "%s (already inserted)", desc_text );
+		g_free( desc_text );
+		desc_text = tmp;
+		gtk_widget_add_css_class( keyword_label, "cact-capability-used" );
+		gtk_widget_add_css_class( desc_label, "cact-capability-used" );
+	} else {
+		gtk_widget_remove_css_class( keyword_label, "cact-capability-used" );
+		gtk_widget_remove_css_class( desc_label, "cact-capability-used" );
+	}
+
+	gtk_label_set_text( GTK_LABEL( desc_label ), desc_text );
+	g_free( desc_text );
+
+	g_object_unref( row );
 }
 
 static void
@@ -546,29 +703,24 @@ send_ok( CactAddCapabilityDialog *dialog )
 {
 	GtkWindow *toplevel = base_window_get_gtk_toplevel( BASE_WINDOW( dialog ));
 
-	gtk_dialog_response( GTK_DIALOG( toplevel ), GTK_RESPONSE_OK );
+	g_signal_emit_by_name( GTK_DIALOG( toplevel ), "response", GTK_RESPONSE_OK );
 }
 
 static void
 on_dialog_ok( BaseDialog *dialog )
 {
 	CactAddCapabilityDialog *editor;
-	GtkTreeView *listview;
-	GtkTreeSelection *selection;
-	GtkTreeModel *model;
-	GList *rows;
-	GtkTreePath *path;
-	GtkTreeIter iter;
+	CactCapabilityRow *row;
+	guint pos;
 
 	editor = CACT_ADD_CAPABILITY_DIALOG( dialog );
 
-	listview = GTK_TREE_VIEW( base_window_get_widget( BASE_WINDOW( editor ), "CapabilitiesTreeView" ));
-	selection = gtk_tree_view_get_selection( listview );
-	rows = gtk_tree_selection_get_selected_rows( selection, &model );
-
-	if( g_list_length( rows ) == 1 ){
-		path = ( GtkTreePath * ) rows->data;
-		gtk_tree_model_get_iter( model, &iter, path );
-		gtk_tree_model_get( model, &iter, CAPABILITY_KEYWORD_COLUMN, &editor->private->capability, -1 );
+	pos = gtk_single_selection_get_selected( GTK_SINGLE_SELECTION( editor->private->selection ));
+	if( pos != G_MAXUINT ){
+		row = CACT_CAPABILITY_ROW( g_list_model_get_item( G_LIST_MODEL( editor->private->store ), pos ));
+		if( row ){
+			editor->private->capability = g_strdup( cact_capability_row_get_keyword( row ));
+			g_object_unref( row );
+		}
 	}
 }

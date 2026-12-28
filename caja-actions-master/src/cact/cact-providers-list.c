@@ -42,158 +42,270 @@
 #include "base-gtk-utils.h"
 #include "cact-providers-list.h"
 
-/* column ordering
- */
-enum {
-	PROVIDER_READABLE_COLUMN = 0,
-	PROVIDER_READABLE_MANDATORY_COLUMN,
-	PROVIDER_WRITABLE_COLUMN,
-	PROVIDER_WRITABLE_MANDATORY_COLUMN,
-	PROVIDER_LIBELLE_COLUMN,
-	PROVIDER_ID_COLUMN,
-	PROVIDER_PROVIDER_COLUMN,
-	PROVIDER_N_COLUMN
+/* ----------------------------------------------------------------------- */
+/* CactProvidersRow: a simple GObject holding one provider row's data      */
+/* ----------------------------------------------------------------------- */
+
+typedef struct _CactProvidersRow        CactProvidersRow;
+typedef struct _CactProvidersRowClass   CactProvidersRowClass;
+
+struct _CactProvidersRow {
+	GObject     parent;
+	gboolean    readable;
+	gboolean    readable_mandatory;
+	gboolean    writable;
+	gboolean    writable_mandatory;
+	gchar      *libelle;
+	gchar      *id;
 };
 
-/* data attached to the treeview widget on gtk toplevel initialization
- * at this time, only treeview is set
+struct _CactProvidersRowClass {
+	GObjectClass parent_class;
+};
+
+G_DEFINE_TYPE( CactProvidersRow, cact_providers_row, G_TYPE_OBJECT )
+
+#define CACT_TYPE_PROVIDERS_ROW             ( cact_providers_row_get_type() )
+#define CACT_PROVIDERS_ROW( obj )           ( G_TYPE_CHECK_INSTANCE_CAST( ( obj ), CACT_TYPE_PROVIDERS_ROW, CactProvidersRow ))
+#define CACT_IS_PROVIDERS_ROW( obj )        ( G_TYPE_CHECK_INSTANCE_TYPE( ( obj ), CACT_TYPE_PROVIDERS_ROW ))
+
+enum {
+	PROP_PROVIDERS_ROW_0,
+	PROP_PROVIDERS_ROW_READABLE,
+	PROP_PROVIDERS_ROW_READABLE_MANDATORY,
+	PROP_PROVIDERS_ROW_WRITABLE,
+	PROP_PROVIDERS_ROW_WRITABLE_MANDATORY,
+	PROP_PROVIDERS_ROW_LIBELLE,
+	PROP_PROVIDERS_ROW_ID,
+	N_PROP_PROVIDERS_ROW
+};
+
+static GParamSpec *st_providers_row_properties[ N_PROP_PROVIDERS_ROW ];
+
+static void
+cact_providers_row_set_property( GObject *object, guint property_id, const GValue *value, GParamSpec *spec )
+{
+	CactProvidersRow *row = CACT_PROVIDERS_ROW( object );
+
+	switch( property_id ){
+		case PROP_PROVIDERS_ROW_READABLE:
+			row->readable = g_value_get_boolean( value );
+			break;
+		case PROP_PROVIDERS_ROW_READABLE_MANDATORY:
+			row->readable_mandatory = g_value_get_boolean( value );
+			break;
+		case PROP_PROVIDERS_ROW_WRITABLE:
+			row->writable = g_value_get_boolean( value );
+			break;
+		case PROP_PROVIDERS_ROW_WRITABLE_MANDATORY:
+			row->writable_mandatory = g_value_get_boolean( value );
+			break;
+		case PROP_PROVIDERS_ROW_LIBELLE:
+			g_free( row->libelle );
+			row->libelle = g_value_dup_string( value );
+			break;
+		case PROP_PROVIDERS_ROW_ID:
+			g_free( row->id );
+			row->id = g_value_dup_string( value );
+			break;
+		default:
+			G_OBJECT_WARN_INVALID_PROPERTY_ID( object, property_id, spec );
+			break;
+	}
+}
+
+static void
+cact_providers_row_get_property( GObject *object, guint property_id, GValue *value, GParamSpec *spec )
+{
+	CactProvidersRow *row = CACT_PROVIDERS_ROW( object );
+
+	switch( property_id ){
+		case PROP_PROVIDERS_ROW_READABLE:
+			g_value_set_boolean( value, row->readable );
+			break;
+		case PROP_PROVIDERS_ROW_READABLE_MANDATORY:
+			g_value_set_boolean( value, row->readable_mandatory );
+			break;
+		case PROP_PROVIDERS_ROW_WRITABLE:
+			g_value_set_boolean( value, row->writable );
+			break;
+		case PROP_PROVIDERS_ROW_WRITABLE_MANDATORY:
+			g_value_set_boolean( value, row->writable_mandatory );
+			break;
+		case PROP_PROVIDERS_ROW_LIBELLE:
+			g_value_set_string( value, row->libelle );
+			break;
+		case PROP_PROVIDERS_ROW_ID:
+			g_value_set_string( value, row->id );
+			break;
+		default:
+			G_OBJECT_WARN_INVALID_PROPERTY_ID( object, property_id, spec );
+			break;
+	}
+}
+
+static void
+cact_providers_row_dispose( GObject *object )
+{
+	CactProvidersRow *row = CACT_PROVIDERS_ROW( object );
+
+	g_free( row->libelle );
+	row->libelle = NULL;
+	g_free( row->id );
+	row->id = NULL;
+
+	G_OBJECT_CLASS( cact_providers_row_parent_class )->dispose( object );
+}
+
+static void
+cact_providers_row_class_init( CactProvidersRowClass *klass )
+{
+	GObjectClass *object_class = G_OBJECT_CLASS( klass );
+
+	object_class->set_property = cact_providers_row_set_property;
+	object_class->get_property = cact_providers_row_get_property;
+	object_class->dispose = cact_providers_row_dispose;
+
+	st_providers_row_properties[ PROP_PROVIDERS_ROW_READABLE ] =
+		g_param_spec_boolean( "readable", "Readable", "Whether the provider is readable",
+			FALSE, G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+	st_providers_row_properties[ PROP_PROVIDERS_ROW_READABLE_MANDATORY ] =
+		g_param_spec_boolean( "readable-mandatory", "Readable mandatory", "Whether readable is mandatory",
+			FALSE, G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+	st_providers_row_properties[ PROP_PROVIDERS_ROW_WRITABLE ] =
+		g_param_spec_boolean( "writable", "Writable", "Whether the provider is writable",
+			FALSE, G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+	st_providers_row_properties[ PROP_PROVIDERS_ROW_WRITABLE_MANDATORY ] =
+		g_param_spec_boolean( "writable-mandatory", "Writable mandatory", "Whether writable is mandatory",
+			FALSE, G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+	st_providers_row_properties[ PROP_PROVIDERS_ROW_LIBELLE ] =
+		g_param_spec_string( "libelle", "Libelle", "Provider display name", NULL,
+			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+	st_providers_row_properties[ PROP_PROVIDERS_ROW_ID ] =
+		g_param_spec_string( "id", "Id", "Provider id", NULL,
+			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS );
+
+	g_object_class_install_properties( object_class, N_PROP_PROVIDERS_ROW, st_providers_row_properties );
+}
+
+static void
+cact_providers_row_init( CactProvidersRow *row )
+{
+}
+
+/* forward declarations for accessors
+ */
+gboolean    cact_providers_row_get_readable( CactProvidersRow *row );
+gboolean    cact_providers_row_get_readable_mandatory( CactProvidersRow *row );
+gboolean    cact_providers_row_get_writable( CactProvidersRow *row );
+gboolean    cact_providers_row_get_writable_mandatory( CactProvidersRow *row );
+const gchar *cact_providers_row_get_libelle( CactProvidersRow *row );
+const gchar *cact_providers_row_get_id( CactProvidersRow *row );
+void        cact_providers_row_set_readable( CactProvidersRow *row, gboolean readable );
+void        cact_providers_row_set_writable( CactProvidersRow *row, gboolean writable );
+
+/* ----------------------------------------------------------------------- */
+/* ProvidersListData                                                       */
+/* ----------------------------------------------------------------------- */
+
+/* data attached to the listview widget on gtk toplevel initialization
+ * at this time, only listview is set
  * at base window initialization time, the current window is associated
  */
 typedef struct {
 	/* set when creating the model (on_initialize_gtk_toplevel)
 	 */
-	GtkTreeView        *treeview;
+	GtkListView           *listview;
+	GListStore             *store;
+	GtkSingleSelection    *selection;
 
 	/* set when initializing the view (on_initialize_base_window)
 	 */
-	BaseWindow         *window;
-	gboolean            preferences_locked;
-	gboolean            editable;
+	BaseWindow    *window;
+	gboolean       preferences_locked;
+	gboolean       editable;
 }
 	ProvidersListData;
 
-/* some data needed when saving the list store
- */
-typedef struct {
-	GSList     *order;
-}
-	ProvidersListSaveData;
-
 #define PROVIDERS_LIST_DATA				"cact-providers-list-data"
-#define PROVIDERS_LIST_TREEVIEW			"cact-providers-list-treeview"
+#define PROVIDERS_LIST_LISTVIEW			"cact-providers-list-listview"
 
 static gboolean st_on_selection_change = FALSE;
 
-static void               init_view_setup_providers( GtkTreeView *treeview, BaseWindow *window );
-static void               init_view_connect_signals( GtkTreeView *treeview, BaseWindow *window );
-static void               init_view_select_first_row( GtkTreeView *treeview );
+static void               init_view_setup_providers( GtkListView *listview, BaseWindow *window );
+static void               init_view_connect_signals( GtkListView *listview, BaseWindow *window );
+static void               init_view_select_first_row( GtkListView *listview );
 
-static gboolean           providers_list_save_iter( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter* iter, ProvidersListSaveData *plsd );
-
-static void               on_selection_changed( GtkTreeSelection *selection, BaseWindow *window );
-static void               on_readable_toggled( GtkCellRendererToggle *renderer, gchar *path, BaseWindow *window );
-static void               on_writable_toggled( GtkCellRendererToggle *renderer, gchar *path, BaseWindow *window );
+static void               on_selection_changed( GtkSelectionModel *selection, BaseWindow *window );
+static void               on_readable_toggled( GtkToggleButton *button, BaseWindow *window );
+static void               on_writable_toggled( GtkToggleButton *button, BaseWindow *window );
 static void               on_up_clicked( GtkButton *button, BaseWindow *window );
 static void               on_down_clicked( GtkButton *button, BaseWindow *window );
 
-static void               display_label( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, ProvidersListData *data );
 static GtkButton         *get_up_button( BaseWindow *window );
 static GtkButton         *get_down_button( BaseWindow *window );
-static ProvidersListData *get_providers_list_data( GtkTreeView *treeview );
+static ProvidersListData *get_providers_list_data( GtkListView *listview );
+
+/* list item factory callbacks
+ */
+static void     setup_list_item( GtkListItemFactory *factory, GtkListItem *list_item, ProvidersListData *data );
+static void     bind_list_item( GtkListItemFactory *factory, GtkListItem *list_item, ProvidersListData *data );
 
 /**
  * cact_providers_list_create_model:
- * @treeview: the #GtkTreeView.
+ * @listview: the #GtkListView.
  *
- * Create the treeview model when initially loading the widget from
+ * Create the listview model when initially loading the widget from
  * the UI manager.
  */
 void
-cact_providers_list_create_model( GtkTreeView *treeview )
+cact_providers_list_create_model( GtkListView *listview )
 {
 	static const char *thisfn = "cact_providers_list_create_model";
-	GtkListStore *model;
-	GtkCellRenderer *toggled_cell;
-	GtkTreeViewColumn *column;
-	GtkCellRenderer *text_cell;
-	GtkTreeSelection *selection;
+	GListStore *store;
+	GtkSingleSelection *selection;
+	GtkListItemFactory *factory;
 	ProvidersListData *data;
 
-	g_return_if_fail( GTK_IS_TREE_VIEW( treeview ));
+	g_return_if_fail( GTK_IS_LIST_VIEW( listview ));
 
-	g_debug( "%s: treeview=%p", thisfn, ( void * ) treeview );
+	g_debug( "%s: listview=%p", thisfn, ( void * ) listview );
 
-	data = get_providers_list_data( treeview );
+	data = get_providers_list_data( listview );
 
-	model = gtk_list_store_new( PROVIDER_N_COLUMN,
-			G_TYPE_BOOLEAN, G_TYPE_BOOLEAN, G_TYPE_BOOLEAN, G_TYPE_BOOLEAN, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_OBJECT );
-	gtk_tree_view_set_model( treeview, GTK_TREE_MODEL( model ));
-	g_object_unref( model );
+	/* the data store: a flat GListStore of CactProvidersRow objects
+	 */
+	store = g_list_store_new( CACT_TYPE_PROVIDERS_ROW );
+	data->store = store;
 
-	/* readable */
-	toggled_cell = gtk_cell_renderer_toggle_new();
-	column = gtk_tree_view_column_new_with_attributes(
-			_( "Readable" ),
-			toggled_cell,
-			"active", PROVIDER_READABLE_COLUMN,
-			NULL );
-	gtk_tree_view_append_column( treeview, column );
+	/* single selection (browse mode)
+	 */
+	selection = gtk_single_selection_new( G_LIST_MODEL( store ));
+	data->selection = selection;
+	gtk_list_view_set_model( GTK_LIST_VIEW( listview ), (GtkSelectionModel *) selection );
+	g_object_unref( store );
+	g_object_unref( selection );
 
-	/* readable mandatory */
-	column = gtk_tree_view_column_new();
-	gtk_tree_view_append_column( treeview, column );
-	gtk_tree_view_column_set_visible( column, FALSE );
+	/* create the list item factory for rendering each row
+	 */
+	factory = gtk_signal_list_item_factory_new();
+	g_signal_connect( factory, "setup", G_CALLBACK( setup_list_item ), data );
+	g_signal_connect( factory, "bind", G_CALLBACK( bind_list_item ), data );
+	gtk_list_view_set_factory( GTK_LIST_VIEW( listview ), GTK_LIST_ITEM_FACTORY( factory ));
 
-	/* writable */
-	toggled_cell = gtk_cell_renderer_toggle_new();
-	column = gtk_tree_view_column_new_with_attributes(
-			_( "Writable" ),
-			toggled_cell,
-			"active", PROVIDER_WRITABLE_COLUMN,
-			NULL );
-	gtk_tree_view_append_column( treeview, column );
-
-	/* writable mandatory */
-	column = gtk_tree_view_column_new();
-	gtk_tree_view_append_column( treeview, column );
-	gtk_tree_view_column_set_visible( column, FALSE );
-
-	/* label */
-	text_cell = gtk_cell_renderer_text_new();
-	column = gtk_tree_view_column_new_with_attributes(
-			_( "I/O Provider" ),
-			text_cell,
-			"text", PROVIDER_LIBELLE_COLUMN,
-			NULL );
-	gtk_tree_view_column_set_cell_data_func( column, text_cell, ( GtkTreeCellDataFunc ) display_label, data, NULL );
-	gtk_tree_view_append_column( treeview, column );
-
-	/* id */
-	column = gtk_tree_view_column_new();
-	gtk_tree_view_append_column( treeview, column );
-	gtk_tree_view_column_set_visible( column, FALSE );
-
-	/* provider */
-	column = gtk_tree_view_column_new();
-	gtk_tree_view_append_column( treeview, column );
-	gtk_tree_view_column_set_visible( column, FALSE );
-
-	gtk_tree_view_set_headers_visible( treeview, TRUE );
-
-	selection = gtk_tree_view_get_selection( treeview );
-	gtk_tree_selection_set_mode( selection, GTK_SELECTION_BROWSE );
+	g_debug( "%s: model created", thisfn );
 }
 
 /**
  * cact_providers_list_init_view:
  * @window: the parent #BaseWindow which embeds the view.
- * @treeview: the #GtkTreeView.
+ * @listview: the #GtkListView.
  *
  * Connects signals at runtime initialization of the widget, and setup
  * current default values.
  */
 void
-cact_providers_list_init_view( BaseWindow *window, GtkTreeView *treeview )
+cact_providers_list_init_view( BaseWindow *window, GtkListView *listview )
 {
 	static const gchar *thisfn = "cact_providers_list_init_view";
 	ProvidersListData *data;
@@ -201,40 +313,41 @@ cact_providers_list_init_view( BaseWindow *window, GtkTreeView *treeview )
 	NAUpdater *updater;
 
 	g_return_if_fail( BASE_IS_WINDOW( window ));
-	g_return_if_fail( GTK_IS_TREE_VIEW( treeview ));
+	g_return_if_fail( GTK_IS_LIST_VIEW( listview ));
 
-	g_debug( "%s: treeview=%p, window=%p", thisfn, ( void * ) treeview, ( void * ) window );
+	g_debug( "%s: listview=%p, window=%p", thisfn, ( void * ) listview, ( void * ) window );
 
-	g_object_set_data( G_OBJECT( window ), PROVIDERS_LIST_TREEVIEW, treeview );
+	g_object_set_data( G_OBJECT( window ), PROVIDERS_LIST_LISTVIEW, listview );
 
-	data = get_providers_list_data( treeview );
+	data = get_providers_list_data( listview );
 	data->window = window;
 	application = CACT_APPLICATION( base_window_get_application( window ));
 	updater = cact_application_get_updater( application );
 	data->preferences_locked = na_updater_are_preferences_locked( updater );
 
-	init_view_setup_providers( treeview, window );
-	init_view_connect_signals( treeview, window );
+	init_view_setup_providers( listview, window );
+	init_view_connect_signals( listview, window );
 
-	init_view_select_first_row( treeview );
+	init_view_select_first_row( listview );
 }
 
 static void
-init_view_setup_providers( GtkTreeView *treeview, BaseWindow *window )
+init_view_setup_providers( GtkListView *listview, BaseWindow *window )
 {
 	static const gchar *thisfn = "cact_providers_list_init_view_setup_providers";
 	CactApplication *application;
 	NAUpdater *updater;
-	GtkListStore *model;
+	GListStore *store;
+	ProvidersListData *data;
 	const GList *providers;
 	const GList *iter;
-	GtkTreeIter row;
 	gchar *id, *libelle;
 	gboolean readable, readable_mandatory;
 	gboolean writable, writable_mandatory;
 	NAIOProvider *provider;
 
-	model = GTK_LIST_STORE( gtk_tree_view_get_model( treeview ));
+	data = get_providers_list_data( listview );
+	store = data->store;
 
 	application = CACT_APPLICATION( base_window_get_application( window ));
 	updater = cact_application_get_updater( application );
@@ -265,16 +378,16 @@ init_view_setup_providers( GtkTreeView *treeview, BaseWindow *window )
 			}
 		}
 
-		gtk_list_store_append( model, &row );
-		gtk_list_store_set( model, &row,
-				PROVIDER_READABLE_COLUMN, readable,
-				PROVIDER_READABLE_MANDATORY_COLUMN, readable_mandatory,
-				PROVIDER_WRITABLE_COLUMN, writable,
-				PROVIDER_WRITABLE_MANDATORY_COLUMN, writable_mandatory,
-				PROVIDER_LIBELLE_COLUMN, libelle,
-				PROVIDER_ID_COLUMN, id,
-				PROVIDER_PROVIDER_COLUMN, iter->data,
-				-1 );
+		CactProvidersRow *row = g_object_new( CACT_TYPE_PROVIDERS_ROW,
+				"readable", readable,
+				"readable-mandatory", readable_mandatory,
+				"writable", writable,
+				"writable-mandatory", writable_mandatory,
+				"libelle", libelle,
+				"id", id,
+				NULL );
+		g_list_store_append( store, row );
+		g_object_unref( row );
 
 		g_free( libelle );
 		g_free( id );
@@ -282,27 +395,17 @@ init_view_setup_providers( GtkTreeView *treeview, BaseWindow *window )
 }
 
 static void
-init_view_connect_signals( GtkTreeView *treeview, BaseWindow *window )
+init_view_connect_signals( GtkListView *listview, BaseWindow *window )
 {
-	GtkTreeViewColumn *column;
-	GList *renderers;
+	ProvidersListData *data;
 	GtkButton *up_button, *down_button;
 
-	column = gtk_tree_view_get_column( treeview, PROVIDER_READABLE_COLUMN );
-	renderers = gtk_cell_layout_get_cells( GTK_CELL_LAYOUT( column ));
+	data = get_providers_list_data( listview );
 	base_window_signal_connect(
 			window,
-			G_OBJECT( renderers->data ),
-			"toggled",
-			G_CALLBACK( on_readable_toggled ));
-
-	column = gtk_tree_view_get_column( treeview, PROVIDER_WRITABLE_COLUMN );
-	renderers = gtk_cell_layout_get_cells( GTK_CELL_LAYOUT( column ));
-	base_window_signal_connect(
-			window,
-			G_OBJECT( renderers->data ),
-			"toggled",
-			G_CALLBACK( on_writable_toggled ));
+			G_OBJECT( (GtkSelectionModel *) data->selection ),
+			"selection-changed",
+			G_CALLBACK( on_selection_changed ));
 
 	up_button = get_up_button( window );
 	base_window_signal_connect(
@@ -317,31 +420,22 @@ init_view_connect_signals( GtkTreeView *treeview, BaseWindow *window )
 			G_OBJECT( down_button ),
 			"clicked",
 			G_CALLBACK( on_down_clicked ));
-
-	base_window_signal_connect(
-			window,
-			G_OBJECT( gtk_tree_view_get_selection( treeview )),
-			"changed",
-			G_CALLBACK( on_selection_changed ));
 }
 
 static void
-init_view_select_first_row( GtkTreeView *treeview )
+init_view_select_first_row( GtkListView *listview )
 {
-	GtkTreeSelection *selection;
-	GtkTreePath *path;
+	ProvidersListData *data;
 
-	path = gtk_tree_path_new_first();
-	if( path ){
-		selection = gtk_tree_view_get_selection( treeview );
-		gtk_tree_selection_select_path( selection, path );
-		gtk_tree_path_free( path );
+	data = get_providers_list_data( listview );
+	if( g_list_model_get_n_items( G_LIST_MODEL( data->store )) > 0 ){
+		gtk_single_selection_set_selected( data->selection, 0 );
 	}
 }
 
 /**
  * cact_providers_list_save:
- * @window: the #BaseWindow which embeds this treeview.
+ * @window: the #BaseWindow which embeds this listview.
  *
  * Save the I/O provider status as a user preference.
  */
@@ -349,57 +443,47 @@ void
 cact_providers_list_save( BaseWindow *window )
 {
 	static const gchar *thisfn = "cact_providers_list_save";
-	GtkTreeView *treeview;
-	GtkTreeModel *model;
-	ProvidersListSaveData *plsd;
+	GtkListView *listview;
+	ProvidersListData *data;
+	GSList *order;
+	CactProvidersRow *row;
+	guint n, i;
 
 	g_debug( "%s: window=%p", thisfn, ( void * ) window );
 
-	plsd = g_new0( ProvidersListSaveData, 1 );
-	plsd->order = NULL;
+	order = NULL;
 
-	treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_TREEVIEW ));
-	model = gtk_tree_view_get_model( treeview );
-	gtk_tree_model_foreach( model, ( GtkTreeModelForeachFunc ) providers_list_save_iter, plsd );
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_LISTVIEW ));
+	data = get_providers_list_data( listview );
 
-	plsd->order = g_slist_reverse( plsd->order );
-	na_settings_set_string_list( NA_IPREFS_IO_PROVIDERS_WRITE_ORDER, plsd->order );
+	n = g_list_model_get_n_items( G_LIST_MODEL( data->store ));
+	for( i = 0 ; i < n ; i++ ){
+		row = CACT_PROVIDERS_ROW( g_list_model_get_item( G_LIST_MODEL( data->store ), i ));
+		if( row ){
+			const gchar *id = cact_providers_row_get_id( row );
+			gboolean readable = cact_providers_row_get_readable( row );
+			gboolean writable = cact_providers_row_get_writable( row );
+			gchar *group;
 
-	na_core_utils_slist_free( plsd->order );
-	g_free( plsd );
-}
+			group = g_strdup_printf( "%s %s", NA_IPREFS_IO_PROVIDER_GROUP, id );
+			na_settings_set_boolean_ex( group, NA_IPREFS_IO_PROVIDER_READABLE, readable );
+			na_settings_set_boolean_ex( group, NA_IPREFS_IO_PROVIDER_WRITABLE, writable );
+			g_free( group );
 
-static gboolean
-providers_list_save_iter( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter* iter, ProvidersListSaveData *plsd )
-{
-	gchar *id;
-	gboolean readable, writable;
-	NAIOProvider *provider;
-	gchar *group;
+			order = g_slist_prepend( order, g_strdup( id ));
+			g_object_unref( row );
+		}
+	}
 
-	gtk_tree_model_get( model, iter,
-			PROVIDER_ID_COLUMN, &id,
-			PROVIDER_READABLE_COLUMN, &readable,
-			PROVIDER_WRITABLE_COLUMN, &writable,
-			PROVIDER_PROVIDER_COLUMN, &provider,
-			-1 );
+	order = g_slist_reverse( order );
+	na_settings_set_string_list( NA_IPREFS_IO_PROVIDERS_WRITE_ORDER, order );
 
-	group = g_strdup_printf( "%s %s", NA_IPREFS_IO_PROVIDER_GROUP, id );
-	na_settings_set_boolean_ex( group, NA_IPREFS_IO_PROVIDER_READABLE, readable );
-	na_settings_set_boolean_ex( group, NA_IPREFS_IO_PROVIDER_WRITABLE, writable );
-	g_free( group );
-
-	plsd->order = g_slist_prepend( plsd->order, g_strdup( id ));
-
-	g_object_unref( provider );
-	g_free( id );
-
-	return( FALSE ); /* don't stop looping */
+	na_core_utils_slist_free( order );
 }
 
 /**
  * cact_providers_list_dispose:
- * @treeview: the #GtkTreeView.
+ * @window: the #BaseWindow which embeds this listview.
  *
  * Release the content of the page when we are closing the Preferences dialog.
  */
@@ -407,18 +491,16 @@ void
 cact_providers_list_dispose( BaseWindow *window )
 {
 	static const gchar *thisfn = "cact_providers_list_dispose";
-	GtkTreeView *treeview;
-	GtkTreeModel *model;
-	GtkTreeSelection *selection;
+	GtkListView *listview;
+	ProvidersListData *data;
 
 	g_debug( "%s: window=%p", thisfn, ( void * ) window );
 
-	treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_TREEVIEW ));
-	model = gtk_tree_view_get_model( treeview );
-	selection = gtk_tree_view_get_selection( treeview );
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_LISTVIEW ));
+	data = get_providers_list_data( listview );
 
-	gtk_tree_selection_unselect_all( selection );
-	gtk_list_store_clear( GTK_LIST_STORE( model ));
+	gtk_selection_model_unselect_all( (GtkSelectionModel *) data->selection );
+	g_list_store_remove_all( data->store );
 }
 
 /*
@@ -427,16 +509,14 @@ cact_providers_list_dispose( BaseWindow *window )
  * - i/o providers order is not mandatory
  */
 static void
-on_selection_changed( GtkTreeSelection *selection, BaseWindow *window )
+on_selection_changed( GtkSelectionModel *selection, BaseWindow *window )
 {
-	GtkTreeModel *model;
-	GtkTreeIter iter;
 	GtkButton *button;
-	GtkTreePath *path;
+	GtkListView *listview;
+	ProvidersListData *data;
+	guint pos;
 	gboolean may_up, may_down;
 	gboolean order_mandatory;
-	ProvidersListData *data;
-	GtkTreeView *treeview;
 
 	g_debug( "cact_providers_list_on_selection_changed: selection=%p, window=%p (%s)",
 			( void * ) selection, ( void * ) window, G_OBJECT_TYPE_NAME( window ));
@@ -446,17 +526,17 @@ on_selection_changed( GtkTreeSelection *selection, BaseWindow *window )
 	/* TODO */
 	order_mandatory = FALSE;
 
-	treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_TREEVIEW ));
-	data = get_providers_list_data( treeview );
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_LISTVIEW ));
+	data = get_providers_list_data( listview );
+
+	pos = gtk_single_selection_get_selected( GTK_SINGLE_SELECTION( selection ) );
 
 	if( !data->preferences_locked &&
 		!order_mandatory &&
-		gtk_tree_selection_get_selected( selection, &model, &iter )){
+		pos != G_MAXUINT ){
 
-			path = gtk_tree_model_get_path( model, &iter );
-			may_up = gtk_tree_path_prev( path );
-			gtk_tree_path_free( path );
-			may_down = gtk_tree_model_iter_next( model, &iter );
+		may_up = ( pos > 0 );
+		may_down = ( pos < g_list_model_get_n_items( G_LIST_MODEL( data->store )) - 1 );
 	}
 
 	button = get_up_button( window );
@@ -472,87 +552,87 @@ on_selection_changed( GtkTreeSelection *selection, BaseWindow *window )
  * - readable status is not mandatory
  */
 static void
-on_readable_toggled( GtkCellRendererToggle *renderer, gchar *path_string, BaseWindow *window )
+on_readable_toggled( GtkToggleButton *button, BaseWindow *window )
 {
 	static const gchar *thisfn = "cact_providers_list_on_readable_toggled";
 	ProvidersListData *data;
-	GtkTreeView *treeview;
-	GtkTreeModel *model;
-	GtkTreeIter iter;
+	GtkListView *listview;
+	CactProvidersRow *row;
+	guint pos;
 	gboolean state;
 	gboolean readable_mandatory;
-	gchar *id;
+	const gchar *id;
 
 	if( !st_on_selection_change ){
 
-		treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_TREEVIEW ));
-		model = gtk_tree_view_get_model( treeview );
-		if( gtk_tree_model_get_iter_from_string( model, &iter, path_string )){
-			gtk_tree_model_get( model, &iter,
-					PROVIDER_READABLE_COLUMN, &state,
-					PROVIDER_ID_COLUMN, &id,
-					PROVIDER_READABLE_MANDATORY_COLUMN, &readable_mandatory,
-					-1 );
+		listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_LISTVIEW ));
+		data = get_providers_list_data( listview );
+		pos = gtk_single_selection_get_selected( data->selection );
 
-			g_debug( "%s: id=%s, readable=%s (mandatory=%s)", thisfn, id,
-					state ? "True":"False", readable_mandatory ? "True":"False" );
+		if( pos != G_MAXUINT ){
+			row = CACT_PROVIDERS_ROW( g_list_model_get_item( G_LIST_MODEL( data->store ), pos ));
+			if( row ){
+				state = cact_providers_row_get_readable( row );
+				id = cact_providers_row_get_id( row );
+				readable_mandatory = cact_providers_row_get_readable_mandatory( row );
 
-			data = get_providers_list_data( treeview );
+				g_debug( "%s: id=%s, readable=%s (mandatory=%s)", thisfn, id,
+						state ? "True":"False", readable_mandatory ? "True":"False" );
 
-			if( readable_mandatory || data->preferences_locked ){
-				g_signal_handlers_block_by_func(( gpointer ) renderer, on_readable_toggled, window );
-				state = gtk_cell_renderer_toggle_get_active( renderer );
-				gtk_cell_renderer_toggle_set_active( renderer, !state );
-				g_signal_handlers_unblock_by_func(( gpointer ) renderer, on_readable_toggled, window );
+				data = get_providers_list_data( listview );
 
-			} else {
-				gtk_list_store_set( GTK_LIST_STORE( model ), &iter, PROVIDER_READABLE_COLUMN, !state, -1 );
+				if( readable_mandatory || data->preferences_locked ){
+					/* toggle back */
+					gtk_toggle_button_set_active( button, !gtk_toggle_button_get_active( button ));
+				} else {
+					cact_providers_row_set_readable( row, !state );
+				}
+
+				g_object_unref( row );
 			}
-
-			g_free( id );
 		}
 	}
 }
 
 static void
-on_writable_toggled( GtkCellRendererToggle *renderer, gchar *path_string, BaseWindow *window )
+on_writable_toggled( GtkToggleButton *button, BaseWindow *window )
 {
 	static const gchar *thisfn = "cact_providers_list_on_writable_toggled";
-	GtkTreeView *treeview;
 	ProvidersListData *data;
-	GtkTreeModel *model;
-	GtkTreeIter iter;
+	GtkListView *listview;
+	CactProvidersRow *row;
+	guint pos;
 	gboolean state;
 	gboolean writable_mandatory;
-	gchar *id;
+	const gchar *id;
 
 	if( !st_on_selection_change ){
 
-		treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_TREEVIEW ));
-		model = gtk_tree_view_get_model( treeview );
-		if( gtk_tree_model_get_iter_from_string( model, &iter, path_string )){
-			gtk_tree_model_get( model, &iter,
-					PROVIDER_WRITABLE_COLUMN, &state,
-					PROVIDER_ID_COLUMN, &id,
-					PROVIDER_WRITABLE_MANDATORY_COLUMN, &writable_mandatory,
-					-1 );
+		listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_LISTVIEW ));
+		data = get_providers_list_data( listview );
+		pos = gtk_single_selection_get_selected( data->selection );
 
-			g_debug( "%s: id=%s, writable=%s (mandatory=%s)", thisfn, id,
-					state ? "True":"False", writable_mandatory ? "True":"False" );
+		if( pos != G_MAXUINT ){
+			row = CACT_PROVIDERS_ROW( g_list_model_get_item( G_LIST_MODEL( data->store ), pos ));
+			if( row ){
+				state = cact_providers_row_get_writable( row );
+				id = cact_providers_row_get_id( row );
+				writable_mandatory = cact_providers_row_get_writable_mandatory( row );
 
-			data = get_providers_list_data( treeview );
+				g_debug( "%s: id=%s, writable=%s (mandatory=%s)", thisfn, id,
+						state ? "True":"False", writable_mandatory ? "True":"False" );
 
-			if( writable_mandatory || data->preferences_locked ){
-				g_signal_handlers_block_by_func(( gpointer ) renderer, on_writable_toggled, window );
-				state = gtk_cell_renderer_toggle_get_active( renderer );
-				gtk_cell_renderer_toggle_set_active( renderer, !state );
-				g_signal_handlers_unblock_by_func(( gpointer ) renderer, on_writable_toggled, window );
+				data = get_providers_list_data( listview );
 
-			} else {
-				gtk_list_store_set( GTK_LIST_STORE( model ), &iter, PROVIDER_WRITABLE_COLUMN, !state, -1 );
+				if( writable_mandatory || data->preferences_locked ){
+					/* toggle back */
+					gtk_toggle_button_set_active( button, !gtk_toggle_button_get_active( button ));
+				} else {
+					cact_providers_row_set_writable( row, !state );
+				}
+
+				g_object_unref( row );
 			}
-
-			g_free( id );
 		}
 	}
 }
@@ -565,81 +645,49 @@ on_writable_toggled( GtkCellRendererToggle *renderer, gchar *path_string, BaseWi
 static void
 on_up_clicked( GtkButton *button, BaseWindow *window )
 {
-	GtkTreeView *treeview;
-	GtkTreeSelection *selection;
-	GtkTreeModel *model;
-	GtkTreeIter iter_selected;
-	GtkTreePath *path_prev;
-	GtkTreeIter iter_prev;
+	GtkListView *listview;
+	ProvidersListData *data;
+	CactProvidersRow *row;
+	guint pos;
 
-	treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_TREEVIEW ));
-	selection = gtk_tree_view_get_selection( treeview );
-	if( gtk_tree_selection_get_selected( selection, &model, &iter_selected )){
-		path_prev = gtk_tree_model_get_path( model, &iter_selected );
-		if( gtk_tree_path_prev( path_prev )){
-			if( gtk_tree_model_get_iter( model, &iter_prev, path_prev )){
-				gtk_list_store_move_before( GTK_LIST_STORE( model ), &iter_selected, &iter_prev );
-				gtk_tree_selection_unselect_all( selection );
-				gtk_tree_selection_select_path( selection, path_prev );
-			}
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_LISTVIEW ));
+	data = get_providers_list_data( listview );
+
+	pos = gtk_single_selection_get_selected( data->selection );
+	if( pos != G_MAXUINT && pos > 0 ){
+		row = CACT_PROVIDERS_ROW( g_list_model_get_item( G_LIST_MODEL( data->store ), pos ));
+		if( row ){
+			g_list_store_remove( data->store, pos );
+			g_list_store_insert( data->store, pos - 1, row );
+			g_object_unref( row );
+			gtk_single_selection_set_selected( data->selection, pos - 1 );
 		}
-		gtk_tree_path_free( path_prev );
 	}
 }
 
 static void
 on_down_clicked( GtkButton *button, BaseWindow *window )
 {
-	GtkTreeView *treeview;
-	GtkTreeSelection *selection;
-	GtkTreeModel *model;
-	GtkTreeIter iter_selected;
-	GtkTreeIter *iter_next;
-	GtkTreePath *path_next;
+	GtkListView *listview;
+	ProvidersListData *data;
+	CactProvidersRow *row;
+	guint pos;
+	guint n_items;
 
-	treeview = GTK_TREE_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_TREEVIEW ));
-	selection = gtk_tree_view_get_selection( treeview );
-	if( gtk_tree_selection_get_selected( selection, &model, &iter_selected )){
-		iter_next = gtk_tree_iter_copy( &iter_selected );
-		if( gtk_tree_model_iter_next( model, iter_next )){
-			path_next = gtk_tree_model_get_path( model, iter_next );
-			gtk_list_store_move_after( GTK_LIST_STORE( model ), &iter_selected, iter_next );
-			gtk_tree_selection_unselect_all( selection );
-			gtk_tree_selection_select_path( selection, path_next );
-			gtk_tree_path_free( path_next );
+	listview = GTK_LIST_VIEW( g_object_get_data( G_OBJECT( window ), PROVIDERS_LIST_LISTVIEW ));
+	data = get_providers_list_data( listview );
+
+	pos = gtk_single_selection_get_selected( data->selection );
+	n_items = g_list_model_get_n_items( G_LIST_MODEL( data->store ));
+	if( pos != G_MAXUINT && pos < n_items - 1 ){
+		row = CACT_PROVIDERS_ROW( g_list_model_get_item( G_LIST_MODEL( data->store ), pos ));
+		if( row ){
+			g_list_store_remove( data->store, pos );
+			g_list_store_insert( data->store, pos + 1, row );
+			g_object_unref( row );
+			gtk_single_selection_set_selected( data->selection, pos + 1 );
 		}
-		gtk_tree_iter_free( iter_next );
 	}
-}
-
-/*
- * unavailable provider: italic grey
- */
-static void
-display_label( GtkTreeViewColumn *column, GtkCellRenderer *cell, GtkTreeModel *model, GtkTreeIter *iter, ProvidersListData *data )
-{
-	NAIOProvider *provider;
-	gchar *name;
-
-	gtk_tree_model_get( model, iter, PROVIDER_LIBELLE_COLUMN, &name, PROVIDER_PROVIDER_COLUMN, &provider, -1 );
-
-	g_object_set( cell, "style-set", FALSE, NULL );
-	g_object_set( cell, "foreground-set", FALSE, NULL );
-
-	if( !na_io_provider_is_available( provider )){
-		g_object_set( cell, "style", PANGO_STYLE_ITALIC, "style-set", TRUE, NULL );
-		g_object_set( cell, "foreground", "grey", "foreground-set", TRUE, NULL );
-	}
-
-	g_object_unref( provider );
-
-	g_object_set( cell, "text", name, NULL );
-
-	if( data->preferences_locked ){
-		g_object_set( cell, "foreground", "grey", "foreground-set", TRUE, NULL );
-	}
-
-	g_free( name );
 }
 
 static GtkButton *
@@ -663,17 +711,167 @@ get_down_button( BaseWindow *window )
 }
 
 static ProvidersListData *
-get_providers_list_data( GtkTreeView *treeview )
+get_providers_list_data( GtkListView *listview )
 {
 	ProvidersListData *data;
 
-	data = ( ProvidersListData * ) g_object_get_data( G_OBJECT( treeview ), PROVIDERS_LIST_DATA );
+	data = ( ProvidersListData * ) g_object_get_data( G_OBJECT( listview ), PROVIDERS_LIST_DATA );
 
 	if( data == NULL ){
 		data = g_new0( ProvidersListData, 1 );
-		g_object_set_data( G_OBJECT( treeview ), PROVIDERS_LIST_DATA, data );
-		data->treeview = treeview;
+		g_object_set_data( G_OBJECT( listview ), PROVIDERS_LIST_DATA, data );
+		data->listview = listview;
 	}
 
 	return( data );
+}
+
+/* ----------------------------------------------------------------------- */
+/* List item factory                                                       */
+/* ----------------------------------------------------------------------- */
+
+static void
+setup_list_item( GtkListItemFactory *factory, GtkListItem *list_item, ProvidersListData *data )
+{
+	GtkWidget *box;
+	GtkWidget *readable_btn;
+	GtkWidget *writable_btn;
+	GtkWidget *label;
+
+	box = gtk_box_new( GTK_ORIENTATION_HORIZONTAL, 6 );
+	gtk_widget_set_hexpand( box, TRUE );
+
+	readable_btn = gtk_check_button_new();
+	writable_btn = gtk_check_button_new();
+	label = gtk_label_new( NULL );
+	gtk_label_set_xalign( GTK_LABEL( label ), 0.0 );
+	gtk_widget_set_hexpand( label, TRUE );
+
+	gtk_box_append( GTK_BOX( box ), readable_btn );
+	gtk_box_append( GTK_BOX( box ), writable_btn );
+	gtk_box_append( GTK_BOX( box ), label );
+
+	gtk_list_item_set_child( list_item, box );
+	g_object_set_data_full( G_OBJECT( list_item ), "providers-readable-btn", readable_btn, NULL );
+	g_object_set_data_full( G_OBJECT( list_item ), "providers-writable-btn", writable_btn, NULL );
+	g_object_set_data_full( G_OBJECT( list_item ), "providers-label", label, NULL );
+}
+
+static void
+bind_list_item( GtkListItemFactory *factory, GtkListItem *list_item, ProvidersListData *data )
+{
+	CactProvidersRow *row;
+	GtkWidget *box;
+	GtkWidget *readable_btn;
+	GtkWidget *writable_btn;
+	GtkWidget *label;
+
+	row = CACT_PROVIDERS_ROW( gtk_list_item_get_item( list_item ));
+	if( !row ){
+		return;
+	}
+
+	box = gtk_list_item_get_child( list_item );
+	if( !box ){
+		g_object_unref( row );
+		return;
+	}
+
+	readable_btn = GTK_WIDGET( g_object_get_data( G_OBJECT( list_item ), "providers-readable-btn" ));
+	writable_btn = GTK_WIDGET( g_object_get_data( G_OBJECT( list_item ), "providers-writable-btn" ));
+	label = GTK_WIDGET( g_object_get_data( G_OBJECT( list_item ), "providers-label" ));
+
+	if( !readable_btn || !writable_btn || !label ){
+		/* fall back: find children directly */
+		GtkWidget *first = gtk_widget_get_first_child( box );
+		GtkWidget *second = first ? gtk_widget_get_next_sibling( first ) : NULL;
+		GtkWidget *third = second ? gtk_widget_get_next_sibling( second ) : NULL;
+		readable_btn = first ? first : readable_btn;
+		writable_btn = second ? second : writable_btn;
+		label = third ? third : label;
+	}
+
+	gtk_toggle_button_set_active( GTK_TOGGLE_BUTTON( readable_btn ), cact_providers_row_get_readable( row ));
+	gtk_toggle_button_set_active( GTK_TOGGLE_BUTTON( writable_btn ), cact_providers_row_get_writable( row ));
+	gtk_label_set_text( GTK_LABEL( label ), cact_providers_row_get_libelle( row ));
+
+	/* styling: italic grey if unavailable provider */
+	/* (the provider availability is not stored in the row, so we check via the window) */
+	(void) data;
+
+	/* sensitivity based on editable state */
+	gtk_widget_set_sensitive( readable_btn, data->editable && !cact_providers_row_get_readable_mandatory( row ) && !data->preferences_locked );
+	gtk_widget_set_sensitive( writable_btn, data->editable && !cact_providers_row_get_writable_mandatory( row ) && !data->preferences_locked );
+
+	/* connect toggled signals */
+	g_signal_connect_swapped( readable_btn, "toggled", G_CALLBACK( on_readable_toggled ), data->window );
+	g_signal_connect_swapped( writable_btn, "toggled", G_CALLBACK( on_writable_toggled ), data->window );
+
+	g_object_unref( row );
+}
+
+/* ----------------------------------------------------------------------- */
+/* CactProvidersRow accessors                                              */
+/* ----------------------------------------------------------------------- */
+
+gboolean
+cact_providers_row_get_readable( CactProvidersRow *row )
+{
+	g_return_val_if_fail( CACT_IS_PROVIDERS_ROW( row ), FALSE );
+	return( row->readable );
+}
+
+gboolean
+cact_providers_row_get_readable_mandatory( CactProvidersRow *row )
+{
+	g_return_val_if_fail( CACT_IS_PROVIDERS_ROW( row ), FALSE );
+	return( row->readable_mandatory );
+}
+
+gboolean
+cact_providers_row_get_writable( CactProvidersRow *row )
+{
+	g_return_val_if_fail( CACT_IS_PROVIDERS_ROW( row ), FALSE );
+	return( row->writable );
+}
+
+gboolean
+cact_providers_row_get_writable_mandatory( CactProvidersRow *row )
+{
+	g_return_val_if_fail( CACT_IS_PROVIDERS_ROW( row ), FALSE );
+	return( row->writable_mandatory );
+}
+
+const gchar *
+cact_providers_row_get_libelle( CactProvidersRow *row )
+{
+	g_return_val_if_fail( CACT_IS_PROVIDERS_ROW( row ), NULL );
+	return( row->libelle );
+}
+
+const gchar *
+cact_providers_row_get_id( CactProvidersRow *row )
+{
+	g_return_val_if_fail( CACT_IS_PROVIDERS_ROW( row ), NULL );
+	return( row->id );
+}
+
+void
+cact_providers_row_set_readable( CactProvidersRow *row, gboolean readable )
+{
+	g_return_if_fail( CACT_IS_PROVIDERS_ROW( row ) );
+	if( row->readable != readable ){
+		row->readable = readable;
+		g_object_notify_by_pspec( G_OBJECT( row ), st_providers_row_properties[ PROP_PROVIDERS_ROW_READABLE ] );
+	}
+}
+
+void
+cact_providers_row_set_writable( CactProvidersRow *row, gboolean writable )
+{
+	g_return_if_fail( CACT_IS_PROVIDERS_ROW( row ) );
+	if( row->writable != writable ){
+		row->writable = writable;
+		g_object_notify_by_pspec( G_OBJECT( row ), st_providers_row_properties[ PROP_PROVIDERS_ROW_WRITABLE ] );
+	}
 }

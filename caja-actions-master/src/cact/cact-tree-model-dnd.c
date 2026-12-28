@@ -27,9 +27,9 @@
  *   ... and many others (see AUTHORS)
  *
  * GTK4 port: drag-and-drop inside the edition treeview is not
- * implemented yet (GTK3 GtkTargetList/GtkSelectionData/GdkDragContext
- * were removed). Only the drag source iface callbacks used by the
- * model are provided; GTK4 DnD will replace them with
+ * implemented yet. GTK3 GtkTargetList/GtkSelectionData/GdkDragContext
+ * and EggTreeMultiDragSource were removed. These stubs provide
+ * safe no-op implementations pending a full GTK4 DnD port using
  * GtkDragSource/GtkDropTarget and GdkContentProvider.
  */
 
@@ -39,54 +39,34 @@
 
 #include <glib.h>
 #include <glib/gi18n.h>
-#include <string.h>
 
-#include <api/na-core-utils.h>
-#include <api/na-object-api.h>
-
-#include <core/na-importer.h>
-
-#include "cact-application.h"
-#include "cact-clipboard.h"
-#include "cact-main-statusbar.h"
-#include "cact-main-window.h"
 #include "cact-tree-model.h"
 #include "cact-tree-model-priv.h"
-#include "cact-tree-ieditable.h"
+
+/* GTK4 DnD stubs: EggTreeMultiDragSource does not exist in GTK4.
+ * These functions are kept as stubs for source compatibility.
+ * They will be replaced by GtkDragSource / GtkDropTarget handlers.
+ */
 
 gboolean
-cact_tree_model_dnd_imulti_drag_source_row_draggable( EggTreeMultiDragSource *drag_source, GList *rows )
+cact_tree_model_dnd_imulti_drag_source_row_draggable( gpointer drag_source, gpointer rows )
 {
-	static const gchar *thisfn = "cact_tree_model_dnd_imulti_drag_source_row_draggable";
-
-	g_debug( "%s: drag_source=%p, rows=%p (%d items)",
-			thisfn, ( void * ) drag_source, ( void * ) rows, g_list_length( rows ));
-
-	g_return_val_if_fail( CACT_IS_TREE_MODEL( drag_source ), FALSE );
-
-	return( TRUE );
+	(void) drag_source;
+	(void) rows;
+	return( FALSE );
 }
 
 gboolean
-cact_tree_model_dnd_imulti_drag_source_drag_data_delete( EggTreeMultiDragSource *drag_source, GList *rows )
+cact_tree_model_dnd_imulti_drag_source_drag_data_delete( gpointer drag_source, gpointer rows )
 {
-	static const gchar *thisfn = "cact_tree_model_dnd_imulti_drag_source_drag_data_delete";
-
-	g_debug( "%s: drag_source=%p, rows=%p", thisfn, ( void * ) drag_source, ( void * ) rows );
-
-	g_return_val_if_fail( CACT_IS_TREE_MODEL( drag_source ), FALSE );
-
-	return( TRUE );
+	(void) drag_source;
+	(void) rows;
+	return( FALSE );
 }
 
 GdkDragAction
-cact_tree_model_dnd_imulti_drag_source_get_drag_actions( EggTreeMultiDragSource *drag_source )
+cact_tree_model_dnd_imulti_drag_source_get_drag_actions( gpointer drag_source )
 {
-	static const gchar *thisfn = "cact_tree_model_dnd_imulti_drag_source_get_drag_actions";
-
-	g_debug( "%s: drag_source=%p", thisfn, ( void * ) drag_source );
-
-	g_return_val_if_fail( CACT_IS_TREE_MODEL( drag_source ), GDK_ACTION_COPY | GDK_ACTION_MOVE );
-
+	(void) drag_source;
 	return( GDK_ACTION_COPY | GDK_ACTION_MOVE );
 }

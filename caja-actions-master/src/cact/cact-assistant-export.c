@@ -525,7 +525,6 @@ on_base_all_widgets_showed( CactAssistantExport *window, gpointer user_data )
 	CactMainWindow *main_window;
 	CactTreeView *main_items_view;
 	GList *items;
-	GtkTreePath *path;
 
 	g_return_if_fail( CACT_IS_ASSISTANT_EXPORT( window ));
 
@@ -551,9 +550,7 @@ on_base_all_widgets_showed( CactAssistantExport *window, gpointer user_data )
 
 		/* select the first row
 		 */
-		path = gtk_tree_path_new_from_string( "0" );
-		cact_tree_view_select_row_at_path( window->private->items_view, path );
-		gtk_tree_path_free( path );
+		cact_tree_view_select_row_at_position( window->private->items_view, 0 );
 
 		page = gtk_assistant_get_nth_page( assistant, ASSIST_PAGE_ACTIONS_SELECTION );
 		gtk_widget_set_visible (page, TRUE);

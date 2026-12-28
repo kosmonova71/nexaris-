@@ -30,14 +30,24 @@
 #ifndef __CACT_PROVIDERS_LIST_H__
 #define __CACT_PROVIDERS_LIST_H__
 
+/**
+ * SECTION: cact_providers_list
+ * @short_description: I/O providers list view management.
+ * @include: cact/cact-providers-list.h
+ *
+ * GTK4 port: GtkTreeView / GtkListStore are removed. The list is now a
+ * GtkListView backed by a GListStore of CactProvidersRow objects, rendered
+ * through a GtkSignalListItemFactory.
+ */
+
 #include <gtk/gtk.h>
 
 #include "base-window.h"
 
 G_BEGIN_DECLS
 
-void    cact_providers_list_create_model( GtkTreeView *treeview );
-void    cact_providers_list_init_view( BaseWindow *window, GtkTreeView *treeview );
+void    cact_providers_list_create_model( GtkListView *listview );
+void    cact_providers_list_init_view( BaseWindow *window, GtkListView *listview );
 void    cact_providers_list_save( BaseWindow *window );
 void    cact_providers_list_dispose( BaseWindow *window );
 

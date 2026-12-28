@@ -33,13 +33,22 @@
 /*
  * SECTION: cact-tree-view
  * @title: CactTreeView
- * @short_description: The Tree View Base Class Definition
+ * @short_description: The List View Base Class Definition
  * @include: cact-tree-view.h
  *
- * This is a convenience class to manage a read-only items tree view.
+ * This is a convenience class to manage a read-only items list view.
  *
- * The CactTreeView encapsulates the GtkTreeView which displays the items
+ * The CactTreeView encapsulates the GtkListView which displays the items
  * list on the left of the main pane.
+ *
+ * GTK4 port: GtkTreeView / GtkTreeStore / GtkTreeModelFilter are removed in
+ * GTK4. The tree is flattened into a GListStore wrapped in a
+ * GtkFilterListModel (visibility) and a GtkSortListModel (ordering).
+ * Selection is handled by a GtkMultiSelection exposed through
+ * CactTreeModel.
+ *
+ * Path-based GTK3 APIs (GtkTreePath/GtkTreeIter) are replaced by positions
+ * (guint) throughout, matching the GtkListView model.
  *
  * It is instanciated from CactMainWindow::on_initialize_gtk().
  *
@@ -48,6 +57,9 @@
  */
 
 #include <api/na-object-item.h>
+
+#include <gio/gio.h>
+#include <gtk/gtk.h>
 
 #include "base-window.h"
 
@@ -83,8 +95,8 @@ typedef struct {
  * They should be provided at object instantiation time.
  *
  * @TREE_PROP_WINDOW:         the BaseWindow.
- * @TREE_PROP_PARENT:         the widget which is parent of this tree view.
- * @TREE_PROP_WIDGET_NAME:    the tree view widget name.
+ * @TREE_PROP_PARENT:         the widget which is parent of this list view.
+ * @TREE_PROP_WIDGET_NAME:    the list view widget name.
  * @TREE_PROP_MODE:           management mode.
  * @TREE_PROP_NOTIFY_ALLOWED: whether notifications are allowed.
  */
@@ -129,20 +141,20 @@ enum {
 
 GType         cact_tree_view_get_type( void );
 
-CactTreeView *cact_tree_view_new( BaseWindow *window, GtkWidget *parent, const gchar *treeview_name, CactTreeMode mode );
+CactTreeView *cact_tree_view_new( BaseWindow *window, GtkWidget *parent, const gchar *listview_name, CactTreeMode mode );
 
 void          cact_tree_view_fill     ( CactTreeView *view, GList *items );
 
 gboolean      cact_tree_view_are_notify_allowed( const CactTreeView *view );
 void          cact_tree_view_set_notify_allowed( CactTreeView *view, gboolean allow );
 
-void          cact_tree_view_collapse_all      ( const CactTreeView *view );
-void          cact_tree_view_expand_all        ( const CactTreeView *view );
 NAObjectItem *cact_tree_view_get_item_by_id    ( const CactTreeView *view, const gchar *id );
 GList        *cact_tree_view_get_items         ( const CactTreeView *view );
 GList        *cact_tree_view_get_items_ex      ( const CactTreeView *view, guint mode );
 
-void          cact_tree_view_select_row_at_path( CactTreeView *view, GtkTreePath *path );
+void          cact_tree_view_select_row_at_position( CactTreeView *view, guint position );
+void          cact_tree_view_expand_all( CactTreeView *view );
+void          cact_tree_view_collapse_all( CactTreeView *view );
 
 G_END_DECLS
 

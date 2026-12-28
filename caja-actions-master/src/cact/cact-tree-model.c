@@ -53,26 +53,22 @@ struct _CactTreeModelClassPrivate {
 
 /* instance properties
  */
-#define TREE_PROP_TREEVIEW				"tree-prop-treeview"
-#define TREE_PROP_MODE					"tree-prop-mode"
+#define TREE_PROP_MODE				"tree-prop-mode"
 
 enum {
 	TREE_PROP_0,
 
 	TREE_PROP_WINDOW_ID,
-	TREE_PROP_TREEVIEW_ID,
 	TREE_PROP_MODE_ID,
 
 	TREE_PROP_N_PROPERTIES
 };
 
-/* iter on tree store
+/* iterating over the flat model
  */
-typedef gboolean ( *FnIterOnStore )( const CactTreeModel *, GtkTreeStore *, GtkTreePath *, NAObject *, gpointer );
+typedef gboolean ( *FnIterOnModel )( const CactTreeModel *, GListModel *, guint position, NAObject *, gpointer );
 
 /* getting the list of items
- * - mode is the indicator of the wished content
- * - list is the returned list
  */
 typedef struct {
 	guint  mode;
@@ -80,43 +76,37 @@ typedef struct {
 }
 	ntmGetItems;
 
-/* when iterating while searching for an object by id
- * setting the iter if found
+/* searching for an object by id
  */
 typedef struct {
-	gchar       *id;
-	NAObject    *object;
-	GtkTreeIter *iter;
+	gchar     *id;
+	NAObject  *object;
 }
 	ntmFindId;
 
-/* when iterating while searching for an object by its address
- * setting the iter if found
+/* searching for an object by its address
  */
 typedef struct {
 	const NAObject *object;
-	GtkTreeIter    *iter;
-	GtkTreePath    *path;
+	guint          *position;
 }
 	ntmFindObject;
 
-/* dump the content of the tree
+/* collecting positions of an object and its descendants
  */
 typedef struct {
-	gchar *fname;
-	gchar *prefix;
+	GListStore *store;
+	NAObject   *object;
+	GList      *positions;
 }
-	ntmDumpStruct;
+	ntmCollectPositions;
 
-/* drop formats, as defined in cact-tree-model-dnd.c
- */
 #define TREE_MODEL_ORDER_MODE			"cact-tree-model-order-mode"
 
-static GtkTreeModelFilterClass *st_parent_class = NULL;
+static GObjectClass *st_parent_class = NULL;
 
 static GType    register_type( void );
 static void     class_init( CactTreeModelClass *klass );
-static void     imulti_drag_source_init( EggTreeMultiDragSourceIface *iface, void *user_data );
 static void     instance_init( GTypeInstance *instance, gpointer klass );
 static void     instance_get_property( GObject *object, guint property_id, GValue *value, GParamSpec *spec );
 static void     instance_set_property( GObject *object, guint property_id, const GValue *value, GParamSpec *spec );
@@ -127,23 +117,16 @@ static void     instance_finalize( GObject *model );
 static void     on_settings_order_mode_changed( const gchar *group, const gchar *key, gconstpointer new_value, gboolean mandatory, CactTreeModel *model );
 static void     on_tab_updatable_item_updated( BaseWindow *window, NAIContext *context, guint data, CactTreeModel *model );
 
-static void     append_item( GtkTreeStore *model, GtkTreeView *treeview, GtkTreeIter *parent, GtkTreeIter *iter, const NAObject *object );
-static void     display_item( GtkTreeStore *model, GtkTreeView *treeview, GtkTreeIter *iter, const NAObject *object );
-static void     display_order_change( CactTreeModel *model, gint order_mode );
-#if 0
-static void     dump( CactTreeModel *model );
-static gboolean dump_store( CactTreeModel *model, GtkTreePath *path, NAObject *object, ntmDumpStruct *ntm );
-#endif
-static void     fill_tree_store( GtkTreeStore *model, GtkTreeView *treeview, NAObject *object, GtkTreeIter *parent );
-static gboolean filter_visible( GtkTreeModel *store, GtkTreeIter *iter, CactTreeModel *model );
-static gboolean find_item_iter( CactTreeModel *model, GtkTreeStore *store, GtkTreePath *path, NAObject *object, ntmFindId *nfo );
-static gboolean find_object_iter( CactTreeModel *model, GtkTreeStore *store, GtkTreePath *path, NAObject *object, ntmFindObject *nfo );
-static gboolean get_items_iter( const CactTreeModel *model, GtkTreeStore *store, GtkTreePath *path, NAObject *object, ntmGetItems *ngi );
-static void     iter_on_store( const CactTreeModel *model, GtkTreeModel *store, GtkTreeIter *parent, FnIterOnStore fn, gpointer user_data );
-static gboolean iter_on_store_item( const CactTreeModel *model, GtkTreeModel *store, GtkTreeIter *iter, FnIterOnStore fn, gpointer user_data );
-static void     remove_if_exists( CactTreeModel *model, GtkTreeModel *store, const NAObject *object );
-static gboolean delete_items_rec( GtkTreeStore *store, GtkTreeIter *iter );
-static gint     sort_actions_list( GtkTreeModel *model, GtkTreeIter *a, GtkTreeIter *b, gpointer user_data );
+static void     fill_model_store( GListStore *store, NAObject *object );
+static gboolean filter_visible( gpointer item, gpointer user_data );
+static gint     sort_compare( gpointer a, gpointer b, gpointer user_data );
+static gboolean find_item_iter( const CactTreeModel *model, GListModel *store, guint position, NAObject *object, ntmFindId *nfo );
+static gboolean find_object_iter( const CactTreeModel *model, GListModel *store, guint position, NAObject *object, ntmFindObject *nfo );
+static gboolean get_items_iter( const CactTreeModel *model, GListModel *store, guint position, NAObject *object, ntmGetItems *ngi );
+static void     iter_on_model( const CactTreeModel *model, GListModel *store, FnIterOnModel fn, gpointer user_data );
+static void     collect_positions( GListStore *store, NAObject *object, GList **positions );
+static gint     position_compare_desc( gconstpointer a, gconstpointer b );
+static void     remove_if_exists( CactTreeModel *model, GListModel *store, const NAObject *object );
 
 GType
 cact_tree_model_get_type( void )
@@ -175,17 +158,9 @@ register_type (void)
 		( GInstanceInitFunc ) instance_init
 	};
 
-	static const GInterfaceInfo imulti_drag_source_info = {
-		( GInterfaceInitFunc ) imulti_drag_source_init,
-		NULL,
-		NULL
-	};
-
 	g_debug( "%s", thisfn );
 
-	type = g_type_register_static( GTK_TYPE_TREE_MODEL_FILTER, "CactTreeModel", &info, 0 );
-
-	g_type_add_interface_static( type, EGG_TYPE_TREE_MULTI_DRAG_SOURCE, &imulti_drag_source_info );
+	type = g_type_register_static( G_TYPE_OBJECT, "CactTreeModel", &info, 0 );
 
 	return( type );
 }
@@ -214,13 +189,6 @@ class_init( CactTreeModelClass *klass )
 					_( "A pointer (not a reference) to the BaseWindow parent of the embedding treeview" ),
 					G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS | G_PARAM_READWRITE ));
 
-	g_object_class_install_property( object_class, TREE_PROP_TREEVIEW_ID,
-			g_param_spec_pointer(
-					TREE_PROP_TREEVIEW,
-					_( "Embedding GtkTreeView" ),
-					_( "The GtkTreeView which relies on this CactTreeModel" ),
-					G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS | G_PARAM_READWRITE ));
-
 	g_object_class_install_property( object_class, TREE_PROP_MODE_ID,
 			g_param_spec_uint(
 					TREE_PROP_MODE,
@@ -230,16 +198,6 @@ class_init( CactTreeModelClass *klass )
 					G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS | G_PARAM_READWRITE ));
 
 	klass->private = g_new0( CactTreeModelClassPrivate, 1 );
-}
-
-static void
-imulti_drag_source_init( EggTreeMultiDragSourceIface *iface, void *user_data )
-{
-	static const gchar *thisfn = "cact_tree_model_imulti_drag_source_init";
-
-	g_debug( "%s: iface=%p, user_data=%p", thisfn, ( void * ) iface, ( void * ) user_data );
-
-	/* DnD disabled for GTK4 port */
 }
 
 static void
@@ -275,10 +233,6 @@ instance_get_property( GObject *object, guint property_id, GValue *value, GParam
 				g_value_set_pointer( value, self->private->window );
 				break;
 
-			case TREE_PROP_TREEVIEW_ID:
-				g_value_set_pointer( value, self->private->treeview );
-				break;
-
 			case TREE_PROP_MODE_ID:
 				g_value_set_uint( value, self->private->mode );
 				break;
@@ -305,10 +259,6 @@ instance_set_property( GObject *object, guint property_id, const GValue *value, 
 				self->private->window = g_value_get_pointer( value );
 				break;
 
-			case TREE_PROP_TREEVIEW_ID:
-				self->private->treeview = g_value_get_pointer( value );
-				break;
-
 			case TREE_PROP_MODE_ID:
 				self->private->mode = g_value_get_uint( value );
 				break;
@@ -320,19 +270,16 @@ instance_set_property( GObject *object, guint property_id, const GValue *value, 
 	}
 }
 
-/*
- * Initializes the tree model.
- *
- * We use drag and drop:
- * - inside of treeview, for duplicating items, or moving items between menus
- * - from treeview to the outside world (e.g. Caja) to export actions
- * - from outside world (e.g. Caja) to import actions
- */
 static void
 instance_constructed( GObject *model )
 {
 	static const gchar *thisfn = "cact_tree_model_instance_constructed";
 	CactTreeModelPrivate *priv;
+	GListStore *store;
+	GtkFilterListModel *filter_model;
+	GtkSortListModel *sort_model;
+	GtkSelectionModel *selection;
+	gint order_mode;
 
 	g_return_if_fail( CACT_IS_TREE_MODEL( model ));
 
@@ -349,7 +296,31 @@ instance_constructed( GObject *model )
 
 		priv->clipboard = cact_clipboard_new( priv->window );
 
-if( priv->mode == TREE_MODE_EDITION ){
+		/* the data store: a flat GListStore of NAObjects
+		 */
+		store = g_list_store_new( NA_TYPE_OBJECT );
+		priv->store = store;
+
+		/* the visibility filter: profiles are shown only in edition mode
+		 * and only when the parent action has more than one profile
+		 */
+		filter_model = gtk_filter_list_model_new( G_LIST_MODEL( store ),
+				GTK_FILTER( gtk_custom_filter_new( ( GtkCustomFilterFunc ) filter_visible, model, NULL ) ));
+		priv->filter_model = filter_model;
+
+		/* the ordering model
+		 */
+		order_mode = na_iprefs_get_order_mode( NULL );
+		sort_model = gtk_sort_list_model_new( G_LIST_MODEL( filter_model ),
+				GTK_SORTER( gtk_custom_sorter_new( ( GCompareDataFunc ) sort_compare, GINT_TO_POINTER( order_mode ), NULL )));
+		priv->sort_model = sort_model;
+
+		/* the selection model: multiple selection
+		 */
+		selection = GTK_SELECTION_MODEL( gtk_multi_selection_new( G_LIST_MODEL( sort_model ) ));
+		priv->selection = selection;
+
+		if( priv->mode == TREE_MODE_EDITION ){
 
 			na_settings_register_key_callback(
 					NA_IPREFS_ITEMS_LIST_ORDER_MODE,
@@ -363,7 +334,6 @@ if( priv->mode == TREE_MODE_EDITION ){
 					G_CALLBACK( on_tab_updatable_item_updated ),
 					model );
 		}
-
 	}
 }
 
@@ -372,22 +342,44 @@ instance_dispose( GObject *object )
 {
 	static const gchar *thisfn = "cact_tree_model_instance_dispose";
 	CactTreeModel *self;
-	GtkTreeStore *ts_model;
+	CactTreeModelPrivate *priv;
 
 	g_return_if_fail( CACT_IS_TREE_MODEL( object ));
 
 	self = CACT_TREE_MODEL( object );
+	priv = self->private;
 
-	if( !self->private->dispose_has_run ){
+	if( !priv->dispose_has_run ){
 		g_debug( "%s: object=%p (%s)", thisfn, ( void * ) object, G_OBJECT_TYPE_NAME( object ));
 
 		self->private->dispose_has_run = TRUE;
 
-		ts_model = GTK_TREE_STORE( gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( self )));
-		gtk_tree_store_clear( ts_model );
-		g_debug( "%s: tree store cleared", thisfn );
+		/* clear the store first so its items are released
+		 */
+		if( priv->store ){
+			g_list_store_remove_all( priv->store );
+		}
 
 		g_object_unref( self->private->clipboard );
+
+		/* release the model chain: selection -> sort -> filter -> store
+		 */
+		if( priv->selection ){
+			g_object_unref( priv->selection );
+			priv->selection = NULL;
+		}
+		if( priv->sort_model ){
+			g_object_unref( priv->sort_model );
+			priv->sort_model = NULL;
+		}
+		if( priv->filter_model ){
+			g_object_unref( priv->filter_model );
+			priv->filter_model = NULL;
+		}
+		if( priv->store ){
+			g_object_unref( priv->store );
+			priv->store = NULL;
+		}
 
 		/* chain up to the parent class */
 		if( G_OBJECT_CLASS( st_parent_class )->dispose ){
@@ -419,54 +411,48 @@ instance_finalize( GObject *object )
 /**
  * cact_tree_model_new:
  * @window: a #BaseWindow window which embeds our CactTreeView
- * @treeview: the #GtkTreeView widget.
  * @mode: management mode.
  *
  * Returns: a newly created CactTreeModel object.
  *
- * The returned reference is owned by the #GtkTreeView, which will automatically
- * take care of g_object_unref() its tree model when destroying its widget.
+ * The model chain is:
+ *   GListStore (data) -> GtkFilterListModel (visibility) -> GtkSortListModel (order)
+ *   -> GtkMultiSelection (selection)
  *
  * Called from CactTreeView::initialize_gtk() method
- *   [..]
- *     which happens to be eventually called from CactMainWindow::on_initialize_gtk()
- *     signal handler.
  */
 CactTreeModel *
-cact_tree_model_new( BaseWindow *window, GtkTreeView *treeview, CactTreeMode mode )
+cact_tree_model_new( BaseWindow *window, CactTreeMode mode )
 {
 	static const gchar *thisfn = "cact_tree_model_new";
-	GtkTreeStore *ts_model;
 	CactTreeModel *model;
-	gint order_mode;
 
 	g_return_val_if_fail( BASE_IS_WINDOW( window ), NULL );
-	g_return_val_if_fail( GTK_IS_TREE_VIEW( treeview ), NULL );
 
-	g_debug( "%s: window=%p, treeview=%p, mode=%u", thisfn, ( void * ) window, ( void * ) treeview, mode );
+	g_debug( "%s: window=%p, mode=%u", thisfn, ( void * ) window, mode );
 
-	ts_model = gtk_tree_store_new(
-			TREE_N_COLUMN, GDK_TYPE_PIXBUF, G_TYPE_STRING, NA_TYPE_OBJECT );
-
-	/* create the filter model
-	 */
 	model = g_object_new( CACT_TYPE_TREE_MODEL,
-			"child-model",      ts_model,
 			TREE_PROP_WINDOW,   window,
-			TREE_PROP_TREEVIEW, treeview,
 			TREE_PROP_MODE,     mode,
 			NULL );
-	g_object_unref( ts_model );
-
-	gtk_tree_model_filter_set_visible_func(
-			GTK_TREE_MODEL_FILTER( model ), ( GtkTreeModelFilterVisibleFunc ) filter_visible, model, NULL );
-
-	/* initialize the sortable interface
-	 */
-	order_mode = na_iprefs_get_order_mode( NULL );
-	display_order_change( model, order_mode );
 
 	return( model );
+}
+
+GtkSelectionModel *
+cact_tree_model_get_selection_model( CactTreeModel *model )
+{
+	g_return_val_if_fail( CACT_IS_TREE_MODEL( model ), NULL );
+
+	return( model->private->selection );
+}
+
+GListModel *
+cact_tree_model_get_model( CactTreeModel *model )
+{
+	g_return_val_if_fail( CACT_IS_TREE_MODEL( model ), NULL );
+
+	return( G_LIST_MODEL( model->private->sort_model ));
 }
 
 /*
@@ -478,6 +464,7 @@ on_settings_order_mode_changed( const gchar *group, const gchar *key, gconstpoin
 	static const gchar *thisfn = "cact_tree_model_on_settings_order_mode_changed";
 	const gchar *order_mode_str;
 	guint order_mode;
+	GtkCustomSorter *sorter;
 
 	g_return_if_fail( CACT_IS_TREE_MODEL( model ));
 
@@ -490,22 +477,24 @@ on_settings_order_mode_changed( const gchar *group, const gchar *key, gconstpoin
 				thisfn, group, key, order_mode, order_mode_str,
 				mandatory ? "True":"False", ( void * ) model, G_OBJECT_TYPE_NAME( model ));
 
-		display_order_change( model, order_mode );
+		sorter = GTK_CUSTOM_SORTER( gtk_custom_sorter_new( ( GCompareDataFunc ) sort_compare, GINT_TO_POINTER( order_mode ), NULL ));
+		gtk_sort_list_model_set_sorter( GTK_SORT_LIST_MODEL( model->private->sort_model ), GTK_SORTER( sorter ));
+		g_object_unref( sorter );
 	}
 }
 
 /*
- * if force_display is true, then refresh the display of the view
+ * the tree has been reloaded / an item label or icon changed
+ * - refresh the display of the corresponding row
  */
 static void
 on_tab_updatable_item_updated( BaseWindow *window, NAIContext *context, guint data, CactTreeModel *model )
 {
 	static const gchar *thisfn = "cact_tree_model_on_tab_updatable_item_updated";
-	GtkTreePath *path;
-	GtkTreeStore *store;
-	GtkTreeIter iter;
+	guint position;
+	NAObject *object;
 
-	if( !model->private->dispose_has_run ){
+	if( !model->private->dispose_has_run && model->private->store ){
 
 		g_debug( "%s: window=%p, context=%p (%s), data=%u, model=%p",
 				thisfn,
@@ -515,87 +504,40 @@ on_tab_updatable_item_updated( BaseWindow *window, NAIContext *context, guint da
 				( void * ) model );
 
 		if( data & ( MAIN_DATA_LABEL | MAIN_DATA_ICON )){
-			path = cact_tree_model_object_to_path( model, ( NAObject * ) context );
-			if( path ){
-				store = GTK_TREE_STORE( gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( model )));
-				if( gtk_tree_model_get_iter( GTK_TREE_MODEL( store ), &iter, path )){
-					display_item( store, model->private->treeview, &iter, ( NAObject * ) context );
-					gtk_tree_model_row_changed( GTK_TREE_MODEL( store ), path, &iter );
+
+			position = cact_tree_model_object_to_position( model, ( NAObject * ) context );
+			if( position != GTK_INVALID_LIST_POSITION ){
+
+				object = NA_OBJECT( g_list_model_get_item( G_LIST_MODEL( model->private->sort_model ), position ));
+				if( object ){
+					/* remove + re-insert at the same position so the list view
+					 * re-binds the row and picks up the new label / icon
+					 */
+					g_list_store_remove( model->private->store, position );
+					g_list_store_insert( model->private->store, position, object );
+					g_object_unref( object );
 				}
-				gtk_tree_path_free( path );
 			}
 		}
 	}
-}
-
-/**
- * cact_tree_model_delete:
- * @model: this #CactTreeModel instance.
- * @object: the #NAObject to be deleted.
- *
- * Recursively deletes the specified object.
- *
- * Returns: a path which may be suitable for the next selection.
- */
-GtkTreePath *
-cact_tree_model_delete( CactTreeModel *model, NAObject *object )
-{
-	GtkTreePath *path;
-	static const gchar *thisfn = "cact_tree_model_delete";
-	GtkTreeIter iter;
-	GtkTreeStore *store;
-	NAObjectItem *parent;
-
-	g_return_val_if_fail( CACT_IS_TREE_MODEL( model ), NULL );
-
-	path = NULL;
-
-	if( !model->private->dispose_has_run ){
-		g_debug( "%s: model=%p, object=%p (%s)",
-				thisfn, ( void * ) model, ( void * ) object, object ? G_OBJECT_TYPE_NAME( object ) : "null" );
-
-		path = cact_tree_model_object_to_path( model, object );
-
-		if( path != NULL ){
-
-			/* detaching to-be-deleted object from its current parent
-			 */
-			parent = na_object_get_parent( object );
-			g_debug( "%s: object=%p, parent=%p", thisfn, ( void * ) object, ( void * ) parent );
-			if( parent ){
-				na_object_remove_item( parent, object );
-			}
-
-			/* then recursively remove the object and its children from the store
-			 */
-			store = GTK_TREE_STORE( gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( model )));
-			if( gtk_tree_model_get_iter( GTK_TREE_MODEL( store ), &iter, path )){
-				delete_items_rec( store, &iter );
-			}
-		}
-	}
-
-	return( path );
 }
 
 /**
  * cact_tree_model_fill:
  * @model: this #CactTreeModel instance.
- * @ŧreeview: the #GtkTreeView widget.
  * @items: this list of items, usually from #NAPivot, which will be used
- *  to fill up the tree store.
+ *  to fill up the model.
  *
- * Fill up the tree store with specified items.
+ * Fill up the model with specified items.
  *
- * We enter with the GSList owned by NAPivot which contains the ordered
- * list of level-zero items. We want have a duplicate of this list in
- * tree store, so that we are able to freely edit it.
+ * We enter with the GList owned by NAPivot which contains the ordered
+ * list of level-zero items. We store a duplicate of this list (and its
+ * descendants) in the flat model, so that we are able to freely edit it.
  */
 void
 cact_tree_model_fill( CactTreeModel *model, GList *items )
 {
 	static const gchar *thisfn = "cact_tree_model_fill";
-	GtkTreeStore *ts_model;
 	GList *it;
 	NAObject *duplicate;
 
@@ -606,15 +548,56 @@ cact_tree_model_fill( CactTreeModel *model, GList *items )
 
 	if( !model->private->dispose_has_run ){
 
-		ts_model = GTK_TREE_STORE( gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( model )));
-		gtk_tree_store_clear( ts_model );
+		g_list_store_remove_all( model->private->store );
 
 		for( it = items ; it ; it = it->next ){
 			duplicate = ( NAObject * ) na_object_duplicate( it->data, DUPLICATE_REC );
 			na_object_check_status( duplicate );
-			fill_tree_store( ts_model, model->private->treeview, duplicate, NULL );
+			fill_model_store( model->private->store, duplicate );
 			na_object_unref( duplicate );
 		}
+	}
+}
+
+/**
+ * cact_tree_model_delete:
+ * @model: this #CactTreeModel instance.
+ * @object: the #NAObject to be deleted.
+ *
+ * Recursively deletes the specified object and its descendants from the model.
+ */
+void
+cact_tree_model_delete( CactTreeModel *model, NAObject *object )
+{
+	static const gchar *thisfn = "cact_tree_model_delete";
+	GList *positions, *it;
+
+	g_return_if_fail( CACT_IS_TREE_MODEL( model ));
+
+	g_debug( "%s: model=%p, object=%p (%s)",
+			thisfn, ( void * ) model, ( void * ) object, object ? G_OBJECT_TYPE_NAME( object ) : "null" );
+
+	if( !model->private->dispose_has_run && model->private->store ){
+
+		positions = NULL;
+		collect_positions( model->private->store, object, &positions );
+
+		/* remove from the highest position down so lower positions stay valid
+		 */
+		positions = g_list_sort( positions, ( GCompareFunc ) position_compare_desc );
+
+		for( it = positions ; it ; it = it->next ){
+			guint position = GPOINTER_TO_UINT( it->data );
+			NAObject *obj;
+
+			obj = NA_OBJECT( g_list_model_get_item( G_LIST_MODEL( model->private->store ), position ));
+			if( obj ){
+				g_list_store_remove( model->private->store, position );
+				g_object_unref( obj );
+			}
+		}
+
+		g_list_free_full( positions, g_free );
 	}
 }
 
@@ -622,164 +605,102 @@ cact_tree_model_fill( CactTreeModel *model, GList *items )
  * cact_tree_model_insert_before:
  * @model: this #CactTreeModel instance.
  * @object: a #NAObject-derived object to be inserted.
- * @path: the #GtkTreePath which specifies the insertion path.
- * @parent: set to the parent or the object itself.
+ * @position: the position at which to insert.
  *
- * Insert a new row at the given position.
+ * Insert a new row at the given position in the flat model.
  *
- * Gtk API uses to returns iter ; but at least when inserting a new
- * profile in an action, we may have store_iter_path="0:1" (good), but
- * iter_path="0:0" (bad) - so we'd rather return a string path.
- *
- * Returns: the actual insertion path, which may be different from the
- * asked insertion path if tree is sorted.
+ * The object is also linked into the NAObject hierarchy before its
+ * (apparent) sibling, so that the parent/child bookkeeping stays
+ * consistent.
  */
-GtkTreePath *
-cact_tree_model_insert_before( CactTreeModel *model, const NAObject *object, GtkTreePath *path )
+guint
+cact_tree_model_insert_before( CactTreeModel *model, const NAObject *object, guint position )
 {
 	static const gchar *thisfn = "cact_tree_model_insert_before";
-	GtkTreeModel *store;
-	gchar *path_str;
-	GtkTreeIter iter;
-	GtkTreeIter parent_iter;
-	GtkTreePath *parent_path;
-	GtkTreePath *inserted_path;
-	NAObject *parent_obj;
-	gboolean has_parent;
-	GtkTreeIter sibling_iter;
-	NAObject *sibling_obj;
-	gboolean has_sibling;
+	CactTreeModelPrivate *priv;
+	NAObject *sibling, *parent;
 
-	path_str = gtk_tree_path_to_string( path );
-	g_debug( "%s: model=%p, object=%p (%s, ref_count=%d), path=%p (%s)",
+	if( !CACT_IS_TREE_MODEL( model ) || !NA_IS_OBJECT( object ) ){
+		g_critical( "%s: invalid model or object", thisfn );
+		return( 0 );
+	}
+
+	priv = model->private;
+	if( priv->dispose_has_run ){
+		return( 0 );
+	}
+
+	g_debug( "%s: model=%p, object=%p (%s, ref_count=%d), position=%u",
 			thisfn,
 			( void * ) model,
 			( void * ) object, G_OBJECT_TYPE_NAME( object ), G_OBJECT( object )->ref_count,
-			( void * ) path, path_str );
-	g_free( path_str );
-	g_return_val_if_fail( CACT_IS_TREE_MODEL( model ), NULL );
-	g_return_val_if_fail( NA_IS_OBJECT( object ), NULL );
+			position );
 
-	inserted_path = NULL;
+	remove_if_exists( model, G_LIST_MODEL( priv->store ), object );
 
-	if( !model->private->dispose_has_run ){
-
-		store = gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( model ));
-		has_parent = FALSE;
-		parent_obj = NULL;
-		sibling_obj = NULL;
-
-		remove_if_exists( model, store, object );
-
-		/* may be FALSE when store is empty */
-		has_sibling = gtk_tree_model_get_iter( store, &sibling_iter, path );
-		if( has_sibling ){
-			gtk_tree_model_get( store, &sibling_iter, TREE_COLUMN_NAOBJECT, &sibling_obj, -1 );
-			g_object_unref( sibling_obj );
-		}
-		g_debug( "%s: has_sibling=%s, sibling_obj=%p", thisfn, has_sibling ? "True":"False", ( void * ) sibling_obj );
-
-		if( gtk_tree_path_get_depth( path ) > 1 ){
-
-			has_parent = TRUE;
-			parent_path = gtk_tree_path_copy( path );
-			gtk_tree_path_up( parent_path );
-			gtk_tree_model_get_iter( store, &parent_iter, parent_path );
-			gtk_tree_path_free( parent_path );
-
-			gtk_tree_model_get( store, &parent_iter, TREE_COLUMN_NAOBJECT, &parent_obj, -1 );
-			g_object_unref( parent_obj );
-
-			if( has_sibling ){
-				na_object_insert_item( parent_obj, object, sibling_obj );
-			} else {
-				na_object_append_item( parent_obj, object );
+	if( position > 0 && priv->store ){
+		sibling = NA_OBJECT( g_list_model_get_item( G_LIST_MODEL( priv->store ), position ));
+		if( sibling ){
+			parent = NA_OBJECT( na_object_get_parent( sibling ));
+			if( parent ){
+				na_object_insert_item( parent, NA_OBJECT( object ), NA_OBJECT( sibling ));
+				na_object_set_parent( NA_OBJECT( object ), NA_OBJECT( parent ));
 			}
-
-			na_object_set_parent( object, parent_obj );
+			g_object_unref( sibling );
 		}
-		g_debug( "%s: has_parent=%s, parent_obj=%p", thisfn, has_parent ? "True":"False", ( void * ) parent_obj );
-
-		gtk_tree_store_insert_before(
-				GTK_TREE_STORE( store ), &iter,
-				has_parent ? &parent_iter : NULL,
-				has_sibling ? &sibling_iter : NULL );
-		gtk_tree_store_set( GTK_TREE_STORE( store ), &iter, TREE_COLUMN_NAOBJECT, object, -1 );
-		display_item( GTK_TREE_STORE( store ), model->private->treeview, &iter, object );
-
-		inserted_path = gtk_tree_model_get_path( store, &iter );
-		path_str = gtk_tree_path_to_string( inserted_path );
-		g_debug( "%s: object %p (%s) inserted at path %s",
-				thisfn, ( void * ) object, G_OBJECT_TYPE_NAME( object ), path_str );
-		g_free( path_str );
 	}
 
-	return( inserted_path );
+	g_list_store_insert( priv->store, position, ( gpointer ) object );
+
+	return( position );
 }
 
 /**
  * cact_tree_model_insert_into:
  * @model: this #CactTreeModel instance.
  * @object: the #NAObject to be inserted.
- * @path: the wished #GtkTreePath path.
+ * @position: the wished position (the parent object is at this position).
  *
- * Insert the @object at ou near the wished @path, and attaches the object
- * to its new parent.
- *
- * Returns the actual insertion path, wchich should be gtk_tree_path_free()
- * by the caller.
+ * Insert the @object as a child of the object at @position, just after it
+ * in the flat model.
  */
-GtkTreePath *
-cact_tree_model_insert_into( CactTreeModel *model, const NAObject *object, GtkTreePath *path )
+guint
+cact_tree_model_insert_into( CactTreeModel *model, const NAObject *object, guint position )
 {
 	static const gchar *thisfn = "cact_tree_model_insert_into";
-	GtkTreeModel *store;
-	GtkTreeIter iter;
-	GtkTreeIter parent_iter;
-	GtkTreePath *new_path;
-	gchar *path_str;
+	CactTreeModelPrivate *priv;
 	NAObject *parent;
 
-	path_str = gtk_tree_path_to_string( path );
-	g_debug( "%s: model=%p, object=%p (%s, ref_count=%d), path=%p (%s), parent=%p",
+	if( !CACT_IS_TREE_MODEL( model ) || !NA_IS_OBJECT( object ) ){
+		g_critical( "%s: invalid model or object", thisfn );
+		return( 0 );
+	}
+
+	priv = model->private;
+	if( priv->dispose_has_run ){
+		return( 0 );
+	}
+
+	g_debug( "%s: model=%p, object=%p (%s, ref_count=%d), position=%u",
 			thisfn,
 			( void * ) model,
 			( void * ) object, G_OBJECT_TYPE_NAME( object ), G_OBJECT( object )->ref_count,
-			( void * ) path, path_str, ( void * ) parent );
-	g_free( path_str );
-	g_return_val_if_fail( CACT_IS_TREE_MODEL( model ), NULL );
-	g_return_val_if_fail( NA_IS_OBJECT( object ), NULL );
+			position );
 
-	new_path = NULL;
+	remove_if_exists( model, G_LIST_MODEL( priv->store ), object );
 
-	if( !model->private->dispose_has_run ){
-
-		store = gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( model ));
-
-		if( !gtk_tree_model_get_iter( store, &parent_iter, path )){
-			path_str = gtk_tree_path_to_string( path );
-			g_warning( "%s: unable to get iter at path %s", thisfn, path_str );
-			g_free( path_str );
-			return( NULL );
+	if( priv->store ){
+		parent = NA_OBJECT( g_list_model_get_item( G_LIST_MODEL( priv->store ), position ));
+		if( parent ){
+			na_object_insert_item( parent, NA_OBJECT( object ), NULL );
+			na_object_set_parent( NA_OBJECT( object ), parent );
+			g_object_unref( parent );
 		}
-
-		gtk_tree_model_get( store, &parent_iter, TREE_COLUMN_NAOBJECT, &parent, -1 );
-		g_object_unref( parent );
-		na_object_insert_item( parent, object, NULL );
-		na_object_set_parent( object, parent );
-
-		gtk_tree_store_insert_after( GTK_TREE_STORE( store ), &iter, &parent_iter, NULL );
-		gtk_tree_store_set( GTK_TREE_STORE( store ), &iter, TREE_COLUMN_NAOBJECT, object, -1 );
-		display_item( GTK_TREE_STORE( store ), model->private->treeview, &iter, object );
-
-		new_path = gtk_tree_model_get_path( store, &iter );
-		path_str = gtk_tree_path_to_string( new_path );
-		g_debug( "%s: object %p (%s) inserted at path %s",
-				thisfn, ( void * ) object, G_OBJECT_TYPE_NAME( object ), path_str );
-		g_free( path_str );
 	}
 
-	return( new_path );
+	g_list_store_insert( priv->store, position + 1, ( gpointer ) object );
+
+	return( position + 1 );
 }
 
 /**
@@ -789,14 +710,13 @@ cact_tree_model_insert_into( CactTreeModel *model, const NAObject *object, GtkTr
  *
  * Returns: a pointer on the searched #NAObjectItem if it exists, or %NULL.
  *
- * The returned pointer is owned by the underlying tree store, and should
+ * The returned pointer is owned by the underlying model, and should
  * not be released by the caller.
  */
 NAObjectItem *
 cact_tree_model_get_item_by_id( const CactTreeModel *model, const gchar *id )
 {
 	static const gchar *thisfn = "cact_tree_model_get_item_by_id";
-	GtkTreeStore *store;
 	ntmFindId nfi;
 
 	g_return_val_if_fail( CACT_IS_TREE_MODEL( model ), NULL );
@@ -807,8 +727,7 @@ cact_tree_model_get_item_by_id( const CactTreeModel *model, const gchar *id )
 		g_debug( "%s: model=%p, id=%s", thisfn, ( void * ) model, id );
 
 		nfi.id = ( gchar * ) id;
-		store = GTK_TREE_STORE( gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( model )));
-		iter_on_store( model, GTK_TREE_MODEL( store ), NULL, ( FnIterOnStore ) find_item_iter, &nfi );
+		iter_on_model( model, G_LIST_MODEL( model->private->store ), ( FnIterOnModel ) find_item_iter, &nfi );
 	}
 
 	return(( NAObjectItem * ) nfi.object );
@@ -827,7 +746,6 @@ cact_tree_model_get_items( const CactTreeModel *model, guint mode )
 {
 	static const gchar *thisfn = "cact_tree_model_get_items";
 	GList *items;
-	GtkTreeStore *store;
 	ntmGetItems ngi;
 
 	g_return_val_if_fail( CACT_IS_TREE_MODEL( model ), NULL );
@@ -839,8 +757,7 @@ cact_tree_model_get_items( const CactTreeModel *model, guint mode )
 
 		ngi.mode = mode;
 		ngi.items = NULL;
-		store = GTK_TREE_STORE( gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( model )));
-		iter_on_store( model, GTK_TREE_MODEL( store ), NULL, ( FnIterOnStore ) get_items_iter, &ngi );
+		iter_on_model( model, G_LIST_MODEL( model->private->store ), ( FnIterOnModel ) get_items_iter, &ngi );
 		items = g_list_reverse( ngi.items );
 	}
 
@@ -848,21 +765,20 @@ cact_tree_model_get_items( const CactTreeModel *model, guint mode )
 }
 
 /**
- * cact_tree_model_object_at_path:
+ * cact_tree_model_object_at_position:
  * @model: this #CactTreeModel instance.
- * @path: the #GtkTreePath to be searched.
+ * @position: the position to be searched.
  *
- * Returns: the #NAObject at the given @path if any, or NULL.
+ * Returns: the #NAObject at the given @position if any, or NULL.
  *
- * The reference count of the object is not modified. The returned reference
- * is owned by the tree store and should not be released by the caller.
+ * The returned reference is owned by the caller and should be
+ * g_object_unref()'d when no longer needed.
  */
 NAObject *
-cact_tree_model_object_at_path( const CactTreeModel *model, GtkTreePath *path )
+cact_tree_model_object_at_position( const CactTreeModel *model, guint position )
 {
 	NAObject *object;
-	GtkTreeModel *store;
-	GtkTreeIter iter;
+	GListModel *store;
 
 	g_return_val_if_fail( CACT_IS_TREE_MODEL( model ), NULL );
 
@@ -870,10 +786,9 @@ cact_tree_model_object_at_path( const CactTreeModel *model, GtkTreePath *path )
 
 	if( !model->private->dispose_has_run ){
 
-		store = gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( model ));
-		if( gtk_tree_model_get_iter( store, &iter, path )){
-			gtk_tree_model_get( store, &iter, TREE_COLUMN_NAOBJECT, &object, -1 );
-			g_object_unref( object );
+		store = G_LIST_MODEL( model->private->sort_model );
+		if( position < g_list_model_get_n_items( store )){
+			object = NA_OBJECT( g_list_model_get_item( store, position ));
 		}
 	}
 
@@ -881,171 +796,42 @@ cact_tree_model_object_at_path( const CactTreeModel *model, GtkTreePath *path )
 }
 
 /**
- * cact_tree_model_object_to_path:
+ * cact_tree_model_object_to_position:
  * @model: this #CactTreeModel.
  * @object: the searched NAObject.
  *
- * Returns: a newly allocated GtkTreePath which is the current position
- * of @object in the tree store, or %NULL.
- *
- * The returned path should be gtk_tree_path_free() by the caller.
+ * Returns: the current position of @object in the model, or
+ * %GTK_INVALID_LIST_POSITION.
  */
-GtkTreePath *
-cact_tree_model_object_to_path( const CactTreeModel *model, const NAObject *object )
+guint
+cact_tree_model_object_to_position( const CactTreeModel *model, const NAObject *object )
 {
-	static const gchar *thisfn = "cact_tree_model_object_to_path";
+	static const gchar *thisfn = "cact_tree_model_object_to_position";
 	ntmFindObject nfo;
-	GtkTreeIter iter;
-	GtkTreeStore *store;
+	guint position;
 
-	g_return_val_if_fail( CACT_IS_TREE_MODEL( model ), NULL );
+	g_return_val_if_fail( CACT_IS_TREE_MODEL( model ), GTK_INVALID_LIST_POSITION );
 
-	nfo.path = NULL;
+	position = GTK_INVALID_LIST_POSITION;
 
 	if( !model->private->dispose_has_run ){
 		g_debug( "%s: model=%p, object=%p (%s)",
 				thisfn, ( void * ) model, ( void * ) object, G_OBJECT_TYPE_NAME( object ));
 
 		nfo.object = object;
-		nfo.iter = &iter;
+		nfo.position = &position;
 
-		store = GTK_TREE_STORE( gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( model )));
-		iter_on_store( model, GTK_TREE_MODEL( store ), NULL, ( FnIterOnStore ) find_object_iter, &nfo );
+		iter_on_model( model, G_LIST_MODEL( model->private->store ), ( FnIterOnModel ) find_object_iter, &nfo );
 	}
 
-	return( nfo.path );
+	return( position );
 }
 
 static void
-append_item( GtkTreeStore *model, GtkTreeView *treeview, GtkTreeIter *parent, GtkTreeIter *iter, const NAObject *object )
+fill_model_store( GListStore *store, NAObject *object )
 {
-	/*g_debug( "cact_tree_model_append_item: object=%p (ref_count=%d), parent=%p",
-					( void * ) object, G_OBJECT( object )->ref_count, ( void * ) parent );*/
-
-	gtk_tree_store_append( model, iter, parent );
-	gtk_tree_store_set( model, iter, TREE_COLUMN_NAOBJECT, object, -1 );
-	display_item( model, treeview, iter, object );
-}
-
-static void
-display_item( GtkTreeStore *model, GtkTreeView *treeview, GtkTreeIter *iter, const NAObject *object )
-{
-	gchar *label = na_object_get_label( object );
-	gtk_tree_store_set( model, iter, TREE_COLUMN_LABEL, label, -1 );
-	g_free( label );
-
-	if( NA_IS_OBJECT_ITEM( object )){
-		gchar *icon_name = na_object_get_icon( object );
-		GdkPixbuf *icon = base_gtk_utils_get_pixbuf( icon_name, GTK_WIDGET( treeview ), GTK_ICON_SIZE_NORMAL );
-		gtk_tree_store_set( model, iter, TREE_COLUMN_ICON, icon, -1 );
-		g_object_unref( icon );
-	}
-}
-
-/*
- * cact_tree_model_display_order_change:
- * @model: this #CactTreeModel.
- * @order_mode: the new order mode.
- *
- * Setup the new order mode.
- */
-static void
-display_order_change( CactTreeModel *model, gint order_mode )
-{
-	GtkTreeStore *store;
-
-	g_return_if_fail( CACT_IS_TREE_MODEL( model ));
-
-	if( !model->private->dispose_has_run ){
-
-		store = GTK_TREE_STORE( gtk_tree_model_filter_get_model( GTK_TREE_MODEL_FILTER( model )));
-		g_object_set_data( G_OBJECT( store ), TREE_MODEL_ORDER_MODE, GINT_TO_POINTER( order_mode ));
-
-		switch( order_mode ){
-
-			case IPREFS_ORDER_ALPHA_ASCENDING:
-
-				gtk_tree_sortable_set_sort_column_id( GTK_TREE_SORTABLE( store ),
-						TREE_COLUMN_LABEL, GTK_SORT_ASCENDING );
-
-				gtk_tree_sortable_set_sort_func( GTK_TREE_SORTABLE( store ),
-						TREE_COLUMN_LABEL, ( GtkTreeIterCompareFunc ) sort_actions_list, NULL, NULL );
-				break;
-
-			case IPREFS_ORDER_ALPHA_DESCENDING:
-
-				gtk_tree_sortable_set_sort_column_id( GTK_TREE_SORTABLE( store ),
-						TREE_COLUMN_LABEL, GTK_SORT_DESCENDING );
-
-				gtk_tree_sortable_set_sort_func( GTK_TREE_SORTABLE( store ),
-						TREE_COLUMN_LABEL, ( GtkTreeIterCompareFunc ) sort_actions_list, NULL, NULL );
-				break;
-
-			case IPREFS_ORDER_MANUAL:
-			default:
-
-				gtk_tree_sortable_set_sort_column_id( GTK_TREE_SORTABLE( store ),
-						GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID, 0 );
-				break;
-		}
-	}
-}
-
-#if 0
-/*
- * dump:
- * @model: this #CactTreeModel instance.
- *
- * Briefly dumps the content of the tree.
- */
-static void
-dump( CactTreeModel *model )
-{
-	GList *items;
-
-	items = cact_tree_model_get_items( model, TREE_LIST_ALL );
-	na_object_dump_tree( items );
-	na_object_free_items( items );
-}
-
-static gboolean
-dump_store( CactTreeModel *model, GtkTreePath *path, NAObject *object, ntmDumpStruct *ntm )
-{
-	gint depth;
-	gint i;
-	GString *prefix;
-	gchar *id, *label;
-	NAObjectItem *origin;
-
-	depth = gtk_tree_path_get_depth( path );
-	prefix = g_string_new( ntm->prefix );
-	for( i=1 ; i<depth ; ++i ){
-		g_string_append_printf( prefix, "  " );
-	}
-
-	id = na_object_get_id( object );
-	label = na_object_get_label( object );
-	origin = ( NAObjectItem * ) na_object_get_origin( object );
-	g_debug( "%s: %s%s at %p (ref_count=%d) \"[%s] %s\" origin=%p (%s)",
-			ntm->fname, prefix->str,
-			G_OBJECT_TYPE_NAME( object ), ( void * ) object, G_OBJECT( object )->ref_count, id, label,
-			( void * ) origin, origin ? G_OBJECT_TYPE_NAME( object ) : "null" );
-	g_free( label );
-	g_free( id );
-
-	g_string_free( prefix, TRUE );
-
-	/* don't stop iteration */
-	return( FALSE );
-}
-#endif
-
-static void
-fill_tree_store( GtkTreeStore *model, GtkTreeView *treeview, NAObject *object, GtkTreeIter *parent )
-{
-	static const gchar *thisfn = "cact_tree_model_fill_tree_store";
+	static const gchar *thisfn = "cact_tree_model_fill_model_store";
 	GList *subitems, *it;
-	GtkTreeIter iter;
 
 	g_debug( "%s entering: object=%p (%s, ref_count=%d)", thisfn,
 			( void * ) object, G_OBJECT_TYPE_NAME( object ), G_OBJECT( object )->ref_count );
@@ -1053,69 +839,62 @@ fill_tree_store( GtkTreeStore *model, GtkTreeView *treeview, NAObject *object, G
 	/* an action or a menu
 	 */
 	if( NA_IS_OBJECT_ITEM( object )){
-		append_item( model, treeview, parent, &iter, object );
+		g_list_store_append( store, object );
 		subitems = na_object_get_items( object );
 		for( it = subitems ; it ; it = it->next ){
-			fill_tree_store( model, treeview, it->data, &iter );
+			fill_model_store( store, it->data );
 		}
 
 	} else {
 		g_return_if_fail( NA_IS_OBJECT_PROFILE( object ));
-		append_item( model, treeview, parent, &iter, object );
+		g_list_store_append( store, object );
 	}
-
-	/*g_debug( "%s quitting: object=%p (%s, ref_count=%d)", thisfn,
-			( void * ) object, G_OBJECT_TYPE_NAME( object ), G_OBJECT( object )->ref_count );*/
 }
 
 /*
  * Only display profiles when we are in edition mode.
  *
- * This function is called as soon as a new row is created in the tree store,
- * so is called the first time _before_ the NAObject be set on the row.
+ * This function is called for each item in the store.
  */
 static gboolean
-filter_visible( GtkTreeModel *store, GtkTreeIter *iter, CactTreeModel *model )
+filter_visible( gpointer item, gpointer user_data )
 {
-	NAObject *object;
+	CactTreeModel *model = CACT_TREE_MODEL( user_data );
+	NAObject *object = NA_OBJECT( item );
 	NAObjectAction *action;
 	gint count;
 
-	gtk_tree_model_get( store, iter, TREE_COLUMN_NAOBJECT, &object, -1 );
-
-	if( object ){
-		g_object_unref( object );
-
-		/* an action or a menu are always displayed, whatever the current
-		 * management mode may be
-		 */
-		if( NA_IS_OBJECT_ITEM( object )){
-			return( TRUE );
-		}
-
-		/* profiles are just never displayed in selection mode
-		 * in edition mode, they are displayed only when the action has
-		 * more than one profile
-		 */
-		g_return_val_if_fail( NA_IS_OBJECT_PROFILE( object ), FALSE );
-
-		if( CACT_TREE_MODEL( model )->private->mode == TREE_MODE_SELECTION ){
-			return( FALSE );
-		}
-
-		action = NA_OBJECT_ACTION( na_object_get_parent( object ));
-		count = na_object_get_items_count( action );
-		return( count > 1 );
+	if( !object ){
+		return( FALSE );
 	}
 
-	return( FALSE );
+	/* an action or a menu are always displayed, whatever the current
+	 * management mode may be
+	 */
+	if( NA_IS_OBJECT_ITEM( object )){
+		return( TRUE );
+	}
+
+	/* profiles are just never displayed in selection mode
+	 * in edition mode, they are displayed only when the action has
+	 * more than one profile
+	 */
+	g_return_val_if_fail( NA_IS_OBJECT_PROFILE( object ), FALSE );
+
+	if( CACT_TREE_MODEL( model )->private->mode == TREE_MODE_SELECTION ){
+		return( FALSE );
+	}
+
+	action = NA_OBJECT_ACTION( na_object_get_parent( object ));
+	count = na_object_get_items_count( action );
+	return( count > 1 );
 }
 
 /*
  * search for an object, given its id
  */
 static gboolean
-find_item_iter( CactTreeModel *model, GtkTreeStore *store, GtkTreePath *path, NAObject *object, ntmFindId *nfi )
+find_item_iter( const CactTreeModel *model, GListModel *store, guint position, NAObject *object, ntmFindId *nfi )
 {
 	gchar *id;
 	gboolean found = FALSE;
@@ -1135,29 +914,25 @@ find_item_iter( CactTreeModel *model, GtkTreeStore *store, GtkTreePath *path, NA
 }
 
 static gboolean
-find_object_iter( CactTreeModel *model, GtkTreeStore *store, GtkTreePath *path, NAObject *object, ntmFindObject *nfo )
+find_object_iter( const CactTreeModel *model, GListModel *store, guint position, NAObject *object, ntmFindObject *nfo )
 {
 	if( object == nfo->object ){
-		if( gtk_tree_model_get_iter( GTK_TREE_MODEL( store ), nfo->iter, path )){
-			nfo->path = gtk_tree_path_copy( path );
-		}
+		*nfo->position = position;
 	}
 
 	/* stop iteration when found */
-	return( nfo->path != NULL );
+	return( nfo->position != NULL && *nfo->position != GTK_INVALID_LIST_POSITION );
 }
 
 /*
- * Builds the tree by iterating on the store
+ * Builds the tree by iterating on the model
  * we may want selected, modified or both, or a combination of these modes
- *
- * This function is called from iter_on_store_item();
  */
 static gboolean
-get_items_iter( const CactTreeModel *model, GtkTreeStore *store, GtkTreePath *path, NAObject *object, ntmGetItems *ngi )
+get_items_iter( const CactTreeModel *model, GListModel *store, guint position, NAObject *object, ntmGetItems *ngi )
 {
 	if( ngi->mode & TREE_LIST_ALL ){
-		if( gtk_tree_path_get_depth( path ) == 1 ){
+		if( NA_IS_OBJECT_ITEM( object ) && !na_object_get_parent( object )){
 			ngi->items = g_list_prepend( ngi->items, na_object_ref( object ));
 		}
 	}
@@ -1167,47 +942,76 @@ get_items_iter( const CactTreeModel *model, GtkTreeStore *store, GtkTreePath *pa
 }
 
 static void
-iter_on_store( const CactTreeModel *model, GtkTreeModel *store, GtkTreeIter *parent, FnIterOnStore fn, gpointer user_data )
+iter_on_model( const CactTreeModel *model, GListModel *store, FnIterOnModel fn, gpointer user_data )
 {
-	GtkTreeIter iter;
+	guint n_items, i;
 	gboolean stop;
 
-	if( gtk_tree_model_iter_children( store, &iter, parent )){
-		stop = iter_on_store_item( model, store, &iter, fn, user_data );
+	stop = FALSE;
+	n_items = g_list_model_get_n_items( store );
 
-		while( !stop && gtk_tree_model_iter_next( store, &iter )){
-			stop = iter_on_store_item( model, store, &iter, fn, user_data );
+	for( i = 0 ; !stop && i < n_items ; i++ ){
+		NAObject *object;
+
+		object = NA_OBJECT( g_list_model_get_item( store, i ));
+		if( object ){
+			stop = ( *fn )( model, store, i, object, user_data );
+			g_object_unref( object );
 		}
 	}
 }
 
-static gboolean
-iter_on_store_item( const CactTreeModel *model, GtkTreeModel *store, GtkTreeIter *iter, FnIterOnStore fn, gpointer user_data )
+static void
+collect_positions( GListStore *store, NAObject *object, GList **positions )
 {
-	NAObject *object;
-	GtkTreePath *path;
-	gboolean stop;
+	guint position;
 
-	/* unreffing as soon as we got the pointer so that the ref count is
-	 * unchanged in dump_store
-	 */
-	gtk_tree_model_get( store, iter, TREE_COLUMN_NAOBJECT, &object, -1 );
-	g_object_unref( object );
-
-	/*
-	g_debug( "cact_tree_model_iter_on_store_item: object=%p (%s, ref_count=%d)",
-			( void * ) object, G_OBJECT_TYPE_NAME( object ), G_OBJECT( object )->ref_count );
-			*/
-
-	path = gtk_tree_model_get_path( store, iter );
-	stop = ( *fn )( model, GTK_TREE_STORE( store ), path, object, user_data );
-	gtk_tree_path_free( path );
-
-	if( !stop ){
-		iter_on_store( model, store, iter, fn, user_data );
+	if( g_list_store_find( store, ( gpointer ) object, &position )){
+		*positions = g_list_prepend( *positions, GUINT_TO_POINTER( position ));
 	}
 
-	return( stop );
+	if( NA_IS_OBJECT_ITEM( object )){
+		GList *subitems, *it;
+
+		subitems = na_object_get_items( object );
+		for( it = subitems ; it ; it = it->next ){
+			collect_positions( store, it->data, positions );
+		}
+	}
+}
+
+static gint
+position_compare_desc( gconstpointer a, gconstpointer b )
+{
+	guint pa = GPOINTER_TO_UINT( a );
+	guint pb = GPOINTER_TO_UINT( b );
+
+	if( pa > pb ){
+		return( -1 );
+	}
+	if( pa < pb ){
+		return( 1 );
+	}
+	return( 0 );
+}
+
+static gint
+sort_compare( gpointer a, gpointer b, gpointer user_data )
+{
+	NAObject *obj_a = NA_OBJECT( a );
+	NAObject *obj_b = NA_OBJECT( b );
+	gint order_mode = GPOINTER_TO_INT( user_data );
+	gint ret;
+
+	if( order_mode == IPREFS_ORDER_ALPHA_DESCENDING ){
+		ret = -na_object_sort_alpha_asc( obj_a, obj_b );
+	} else if( order_mode == IPREFS_ORDER_ALPHA_ASCENDING ){
+		ret = na_object_sort_alpha_asc( obj_a, obj_b );
+	} else {
+		ret = 0;
+	}
+
+	return( ret );
 }
 
 /*
@@ -1215,68 +1019,33 @@ iter_on_store_item( const CactTreeModel *model, GtkTreeModel *store, GtkTreeIter
  * then remove it first
  */
 static void
-remove_if_exists( CactTreeModel *model, GtkTreeModel *store, const NAObject *object )
+remove_if_exists( CactTreeModel *model, GListModel *store, const NAObject *object )
 {
 	ntmFindId nfi;
-	GtkTreeIter iter;
+	guint position;
 
-	if( NA_IS_OBJECT_ITEM( object )){
+	if( !NA_IS_OBJECT_ITEM( object )){
+		return;
+	}
 
-		nfi.id = na_object_get_id( object );
-		nfi.object = NULL;
-		nfi.iter = &iter;
+	position = GTK_INVALID_LIST_POSITION;
+	nfi.id = na_object_get_id( object );
+	nfi.object = NULL;
 
-		iter_on_store( model, store, NULL, ( FnIterOnStore ) find_item_iter, &nfi );
+	iter_on_model( model, store, ( FnIterOnModel ) find_item_iter, &nfi );
 
-		if( nfi.object ){
-			g_debug( "cact_tree_model_remove_if_exists: removing %s %p",
-					G_OBJECT_TYPE_NAME( object ), ( void * ) object );
-			gtk_tree_store_remove( GTK_TREE_STORE( store ), nfi.iter );
+	if( nfi.object ){
+		g_debug( "cact_tree_model_remove_if_exists: removing %s %p",
+				G_OBJECT_TYPE_NAME( object ), ( void * ) object );
+		/* nfi.object is the found object; find its position again to remove
+		 */
+		position = cact_tree_model_object_to_position( model, NA_OBJECT( nfi.object ));
+		if( position != GTK_INVALID_LIST_POSITION ){
+			NAObject *obj = NA_OBJECT( g_list_model_get_item( G_LIST_MODEL( model->private->store ), position ));
+			g_list_store_remove( model->private->store, position );
+			g_object_unref( obj );
 		}
-
-		g_free( nfi.id );
-	}
-}
-
-/*
- * recursively delete child items starting with iter
- * returns TRUE if iter is always valid after the remove
- */
-static gboolean
-delete_items_rec( GtkTreeStore *store, GtkTreeIter *iter )
-{
-	GtkTreeIter child;
-	gboolean valid;
-
-	while( gtk_tree_model_iter_children( GTK_TREE_MODEL( store ), &child, iter )){
-		delete_items_rec( store, &child );
-	}
-	valid = gtk_tree_store_remove( store, iter );
-
-	return( valid );
-}
-
-static gint
-sort_actions_list( GtkTreeModel *model, GtkTreeIter *a, GtkTreeIter *b, gpointer user_data )
-{
-	/*static const gchar *thisfn = "cact_tree_model_sort_actions_list";*/
-	NAObjectId *obj_a, *obj_b;
-	gint ret;
-
-	/*g_debug( "%s: model=%p, a=%p, b=%p, window=%p", thisfn, ( void * ) model, ( void * ) a, ( void * ) b, ( void * ) window );*/
-
-	gtk_tree_model_get( model, a, TREE_COLUMN_NAOBJECT, &obj_a, -1 );
-	gtk_tree_model_get( model, b, TREE_COLUMN_NAOBJECT, &obj_b, -1 );
-
-	g_object_unref( obj_b );
-	g_object_unref( obj_a );
-
-	if( NA_IS_OBJECT_PROFILE( obj_a )){
-		ret = 0;
-	} else {
-		ret = na_object_sort_alpha_asc( obj_a, obj_b );
 	}
 
-	/*g_debug( "%s: ret=%d", thisfn, ret );*/
-	return( ret );
+	g_free( nfi.id );
 }
