@@ -323,6 +323,10 @@ nexaris_panel_desktop = i18n.merge_file(
   install_dir: join_paths(nexaris_panel_datadir, 'applications'),
 )
 
+# Autostart entry for the session manager (X-Nexaris-Autostart-Phase=Panel)
+install_data(nexaris_panel_desktop.full_path(),
+  install_dir: join_paths(nexaris_panel_datadir, 'nexaris', 'autostart'))
+
 desktop_file_validate = find_program('desktop-file-validate', required: false)
 if desktop_file_validate.found()
   test(
