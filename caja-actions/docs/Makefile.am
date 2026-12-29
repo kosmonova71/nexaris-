@@ -28,7 +28,6 @@
 #   ... and many others (see AUTHORS)
 
 SUBDIRS = \
-	help								\
 	$(NULL)
 
 pkgdocdir = $(datarootdir)/doc/@PACKAGE@

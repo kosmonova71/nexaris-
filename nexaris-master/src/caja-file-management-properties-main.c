@@ -39,24 +39,14 @@ caja_file_management_properties_main_close_callback (GtkDialog *dialog,
 {
     if (response_id == GTK_RESPONSE_CLOSE)
     {
-        gtk_main_quit ();
+        g_application_quit (g_application_get_default ());
     }
 }
 
-int
-main (int argc, char *argv[])
+static void
+on_activate (GApplication *app,
+             gpointer      user_data)
 {
-#ifdef ENABLE_NLS
-    bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
-    bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
-    textdomain (GETTEXT_PACKAGE);
-#endif /* ENABLE_NLS */
-
-    gtk_init (&argc, &argv);
-
-    /* The autorun combo boxes use "texture" cell-renderer attributes
-     * backed by cairo surfaces; the transform is otherwise only
-     * registered by the main caja application. */
     caja_compat_register_surface_texture_transform ();
 
     caja_global_preferences_init ();
@@ -64,8 +54,25 @@ main (int argc, char *argv[])
     caja_module_setup ();
 
     caja_file_management_properties_dialog_show (G_CALLBACK (caja_file_management_properties_main_close_callback), NULL);
+}
 
-    gtk_main ();
+int
+main (int argc, char *argv[])
+{
+    GtkApplication *app;
+    int             status;
 
-    return 0;
+#ifdef ENABLE_NLS
+    bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
+    bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
+    textdomain (GETTEXT_PACKAGE);
+#endif /* ENABLE_NLS */
+
+    app = gtk_application_new ("org.nexaris.CajaFileManagementProperties",
+                               G_APPLICATION_DEFAULT_FLAGS);
+    g_signal_connect (app, "activate", G_CALLBACK (on_activate), NULL);
+    status = g_application_run (G_APPLICATION (app), argc, argv);
+    g_object_unref (app);
+
+    return status;
 }

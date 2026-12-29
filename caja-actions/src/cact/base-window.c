@@ -544,27 +544,6 @@ instance_dispose( GObject *window )
 			gtk_window_destroy( GTK_WINDOW( priv->gtk_toplevel ));
 		}
 
-#if 0
-		if( is_main_window( BASE_WINDOW( window ))){
-			g_debug( "%s: quitting main window", thisfn );
-			gtk_main_quit ();
-			gtk_window_destroy( GTK_WINDOW( priv->gtk_toplevel ));
-
-		} else
-			if( GTK_IS_ASSISTANT( priv->gtk_toplevel )){
-			g_debug( "%s: quitting assistant", thisfn );
-			gtk_main_quit();
-			if( is_gtk_toplevel_initialized( BASE_WINDOW( window ), priv->gtk_toplevel )){
-				gtk_widget_hide( GTK_WIDGET( priv->gtk_toplevel ));
-			}
-
-		} else {
-			g_debug( "%s: quitting dialog", thisfn );
-			if( is_gtk_toplevel_initialized( BASE_WINDOW( window ), priv->gtk_toplevel )){
-				gtk_widget_hide( GTK_WIDGET( priv->gtk_toplevel ));
-			}
-		}
-#endif
 		/* must dispose _after_ quitting the loop
 		 */
 		priv->dispose_has_run = TRUE;
@@ -577,7 +556,7 @@ instance_dispose( GObject *window )
 			}
 		} else {
 			if( GTK_IS_WINDOW( priv->gtk_toplevel )){
-				gtk_widget_hide( GTK_WIDGET( priv->gtk_toplevel ));
+				gtk_widget_set_visible ( GTK_WIDGET( priv->gtk_toplevel ), FALSE);
 			}
 		}
 

@@ -67,7 +67,7 @@ correctly under Wayfire.
 | Nexaristerminal | ✅ links | ✅ verified | ✅ | resize-cell snapping and window-position restore are gone (inherent GTK4/Wayland limits) |
 | Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11 plugins gated; keyboard/mouse/wlrandr/clipboard/background have Wayland paths |
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination; interactive DnD source paths ported; GtkUIManager edge cases need verification |
-| caja-actions | ✅ builds (`make` clean) | ❌ headless smoke not yet run | ❌ | GTK4 port complete: tree views→GtkListView/GListStore, GtkComboBox→GtkDropDown, assistants→GtkStack, GtkUIManager edge cases need verification |
+| caja-actions | ✅ builds (`make` clean) | ❌ headless smoke not yet run | ❌ | GTK4 port complete: tree views→GtkListView/GListStore, GtkComboBox→GtkDropDown, assistants→GtkStack, GtkUIManager edge cases need verification; wired into install.sh (autotools) |
 | Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout | appearance, display, keybindings, keyboard, mouse, time-admin, about-me (fingerprint: GtkAssistant→GtkStack), default-applications, accessibility, network (+ common lib) are GTK4-native and `-Wdeprecated-declarations`-clean; system-info dependency-gated; windows excluded (X11/marco); typing-break deleted |
 | marco | ❌ removed | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction |
 | Nexarispolkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; tray icon uses `nexaris-libs/nexaris-sni` SNI; `dbusmenu-glib-0.4` required |
@@ -177,7 +177,23 @@ and build under GTK4 (`dependency('gtk4', version: '>= 4.0.0')`,
   need `GListStore`/`GtkDropDown`/`GtkListView` port.
 - **system-info**: `.ui` still GTK3-format (`version="1.0"`); `GdkScreen`
   migration needed; `GtkStatusIcon` → `MsdStatusIcon` pattern; `.ui` updates
-  needed.
+  needed; `main()` converted from `gtk_main()`/`gtk_main_quit()` to
+  `GtkApplication` (2026-12-29).
+- **mouse**: `main()` converted from `gtk_main()`/`gtk_main_quit()` to
+  `GtkApplication` (2026-12-29).
+- **default-applications**: `main()` converted from `gtk_main()`/`gtk_main_quit()`
+  to `GtkApplication` (2026-12-29); `GtkDropDown` already used for combo boxes.
+- **network**: `main()` converted from `gtk_main()`/`gtk_main_quit()` to
+  `GtkApplication` (2026-12-29); still needs `GtkTreeView`/`GtkListStore` →
+  `GListStore`/`GtkListView` port and `GtkStatusIcon` → `MsdStatusIcon`.
+- **keyboard**: `main()` converted from `gtk_main()`/`gtk_main_quit()` to
+  `GtkApplication` (2026-12-29); still X11-only (`xkl_*` / libxklavier).
+- **at-properties** (accessibility): `main()` converted from `gtk_main()`/
+  `gtk_main_quit()` to `GtkApplication` (2026-12-29); still uses X11-specific
+  code (`GdkScreen`/`X11`) needing rewrite.
+- **caja**: `caja-connect-server-dialog-main.c` and
+  `caja-file-management-properties-main.c` converted from `gtk_main()`/
+  `gtk_main_quit()` to `GtkApplication` (2026-12-29).
 - **Common**: `GTK_ENGINE_DIR` define references GTK3 theming engine path;
   GTK4 has no theming engines.
 

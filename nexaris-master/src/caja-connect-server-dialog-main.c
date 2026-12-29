@@ -49,7 +49,7 @@ main_dialog_destroyed (gpointer data,
     /* this only happens when user clicks "cancel"
      * on the main dialog or when we are all done.
      */
-    gtk_main_quit ();
+    g_application_quit (g_application_get_default ());
 }
 
 gboolean
@@ -100,12 +100,32 @@ caja_connect_server_dialog_display_location_async (CajaConnectServerDialog *self
     display_location_res = NULL;
 }
 
+static void
+on_activate (GApplication *app,
+             gpointer      user_data)
+{
+    GtkWidget *dialog;
+
+    caja_global_preferences_init ();
+
+    gtk_window_set_default_icon_name (CAJA_ICON_FOLDER);
+
+    dialog = caja_connect_server_dialog_new (NULL);
+
+    g_object_weak_ref (G_OBJECT (dialog),
+                       main_dialog_destroyed, NULL);
+
+    gtk_window_set_application (GTK_WINDOW (dialog), GTK_APPLICATION (app));
+    gtk_widget_set_visible (dialog, TRUE);
+}
+
 int
 main (int argc, char *argv[])
 {
-    GtkWidget *dialog;
+    GtkApplication *app;
     GOptionContext *context;
     GError *error;
+    int status;
 
 #ifdef ENABLE_NLS
     bindtextdomain (GETTEXT_PACKAGE, NEXARISLOCALEDIR);
@@ -132,20 +152,11 @@ main (int argc, char *argv[])
 
     g_option_context_free (context);
 
-    gtk_init (&argc, &argv);
+    app = gtk_application_new ("org.nexaris.CajaConnectServer",
+                               G_APPLICATION_DEFAULT_FLAGS);
+    g_signal_connect (app, "activate", G_CALLBACK (on_activate), NULL);
+    status = g_application_run (G_APPLICATION (app), argc, argv);
+    g_object_unref (app);
 
-    caja_global_preferences_init ();
-
-    gtk_window_set_default_icon_name (CAJA_ICON_FOLDER);
-
-    dialog = caja_connect_server_dialog_new (NULL);
-
-    g_object_weak_ref (G_OBJECT (dialog),
-                       main_dialog_destroyed, NULL);
-
-    gtk_widget_set_visible (dialog, TRUE);
-
-    gtk_main ();
-
-    return 0;
+    return status;
 }

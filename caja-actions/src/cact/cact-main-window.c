@@ -201,7 +201,7 @@ static void       load_or_reload_items( CactMainWindow *window );
 
 /* application termination */
 static gboolean   on_base_quit_requested( CactApplication *application, CactMainWindow *window );
-static gboolean   on_delete_event( GtkWidget *toplevel, GdkEvent *event, CactMainWindow *window );
+static gboolean   on_close_request( GtkWindow *toplevel, CactMainWindow *window );
 static gboolean   warn_modified( CactMainWindow *window );
 
 GType
@@ -911,8 +911,8 @@ on_base_initialize_window( CactMainWindow *window, gpointer user_data )
 		base_window_signal_connect(
 				BASE_WINDOW( window ),
 				G_OBJECT( base_window_get_gtk_toplevel( BASE_WINDOW( window ))),
-				"delete-event",
-				G_CALLBACK( on_delete_event ));
+				"close-request",
+				G_CALLBACK( on_close_request ));
 
 		/* is willing to quit ?
 		 * connect to the signal of the BaseISession interface
@@ -1400,12 +1400,12 @@ on_base_quit_requested( CactApplication *application, CactMainWindow *window )
  * window to be destroyed); instead we gracefully quit the application
  */
 static gboolean
-on_delete_event( GtkWidget *toplevel, GdkEvent *event, CactMainWindow *window )
+on_close_request( GtkWindow *toplevel, CactMainWindow *window )
 {
-	static const gchar *thisfn = "cact_main_window_on_delete_event";
+	static const gchar *thisfn = "cact_main_window_on_close_request";
 
-	g_debug( "%s: toplevel=%p, event=%p, window=%p",
-			thisfn, ( void * ) toplevel, ( void * ) event, ( void * ) window );
+	g_debug( "%s: toplevel=%p, window=%p",
+			thisfn, ( void * ) toplevel, ( void * ) window );
 
 	cact_main_window_quit( window );
 

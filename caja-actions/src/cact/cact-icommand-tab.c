@@ -90,7 +90,7 @@ static void          legend_dialog_show( CactICommandTab *instance );
 static void          legend_dialog_hide( CactICommandTab *instance );
 static void          on_label_changed( GtkEntry *entry, CactICommandTab *instance );
 static void          on_legend_clicked( GtkButton *button, CactICommandTab *instance );
-static gboolean      on_legend_dialog_deleted( GtkWidget *dialog, GdkEvent *event, CactICommandTab *instance );
+static gboolean      on_legend_dialog_deleted( GtkWindow *dialog, CactICommandTab *instance );
 static void          on_parameters_changed( GtkEntry *entry, CactICommandTab *instance );
 static void          on_path_browse( GtkButton *button, CactICommandTab *instance );
 static void          on_path_changed( GtkEntry *entry, CactICommandTab *instance );
@@ -278,7 +278,7 @@ on_base_initialize_window( CactICommandTab *instance, void *user_data )
 	base_window_signal_connect(
 			BASE_WINDOW( instance ),
 			G_OBJECT( legend_dialog ),
-			"delete-event",
+			"close-request",
 			G_CALLBACK( on_legend_dialog_deleted ));
 
 	wdir_entry = base_window_get_widget( BASE_WINDOW( instance ), "WorkingDirectoryEntry" );
@@ -465,8 +465,7 @@ legend_dialog_hide( CactICommandTab *instance )
 
 	if( is_visible ){
 		base_gtk_utils_save_window_position( BASE_WINDOW( instance ), NA_IPREFS_COMMAND_LEGEND_WSP );
-		gtk_widget_hide( GTK_WIDGET( legend_dialog ));
-
+		gtk_widget_set_visible( GTK_WIDGET( legend_dialog ), FALSE );
 		/* set the legend button state consistent for when the dialog is
 		 * hidden by another way (eg. close the edit profile dialog)
 		 */
@@ -490,7 +489,7 @@ legend_dialog_show( CactICommandTab *instance )
 	gtk_window_set_transient_for( GTK_WINDOW( legend_dialog ), toplevel );
 
 	base_gtk_utils_restore_window_position( BASE_WINDOW( instance ), NA_IPREFS_COMMAND_LEGEND_WSP );
-	gtk_widget_show( GTK_WIDGET( legend_dialog ));
+	gtk_widget_set_visible( GTK_WIDGET( legend_dialog ), TRUE );
 
 	g_object_set_data( G_OBJECT( legend_dialog ), ICOMMAND_TAB_LEGEND_VISIBLE, GINT_TO_POINTER( TRUE ));
 }
@@ -530,7 +529,7 @@ on_legend_clicked( GtkButton *button, CactICommandTab *instance )
 }
 
 static gboolean
-on_legend_dialog_deleted( GtkWidget *dialog, GdkEvent *event, CactICommandTab *instance )
+on_legend_dialog_deleted( GtkWindow *dialog, CactICommandTab *instance )
 {
 	/*g_debug( "on_legend_dialog_deleted" );*/
 	legend_dialog_hide( instance );

@@ -63,7 +63,7 @@ cact_menubar_help_on_help( GAction *action, GVariant *parameter, gpointer user_d
 	GError *error;
 
 	error = NULL;
-	gtk_show_uri( NULL, "help:caja-actions-config-tool", GDK_CURRENT_TIME );
+	g_app_info_launch_default_for_uri( "help:caja-actions-config-tool", NULL, &error );
 	if( error ){
 		g_warning( "%s: %s", thisfn, error->message );
 		g_error_free( error );
