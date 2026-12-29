@@ -1,5 +1,8 @@
 ### caja 1.29.1
 
+  * Drag and drop: draw the drop-target frame from the theme selection
+    color. The GTK4 port painted a fixed blue on a signal widgets no
+    longer emit, so the highlight never appeared.
   * Extensions: restore context-menu and toolbar items provided by caja
     extensions (the GTK4 port had left the action construction stubbed)
   * ci: remove redundant GH CLI installation step

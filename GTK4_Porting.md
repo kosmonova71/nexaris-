@@ -116,7 +116,8 @@ Runtime feature gaps; none block the build.
 - **Nexariscontrol-center keyboard capplet**: calls `xkl_*` directly; left as-is
   on Wayland.
 - **caja spatial windows**: geometry autosave/window-state tracking use GTK4
-  size/maximized notifications; DnD highlight uses hardcoded color.
+  size/maximized notifications. Drop highlights use the `.drag-highlight`
+  outline (`data/caja.css`), colored from `@theme_selected_bg_color`.
 - **xfw-lite IPC**: frame sizes capped at 16 MiB; `\uXXXX` escapes validate hex
   digits and reject surrogates/out-of-range codepoints.
 

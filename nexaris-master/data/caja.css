@@ -5,6 +5,18 @@
     border-radius: 3px;
 }
 
+/* Drop-target frame. GTK4 removed gtk_drag_highlight() and the "dnd"
+ * style class that gtk_render_frame() used to paint. The second
+ * outline-color wins when the theme defines the named color; otherwise
+ * the previous GNOME blue stays. */
+.drag-highlight {
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: -2px;
+    outline-color: #3465a4;
+    outline-color: @theme_selected_bg_color;
+}
+
 /* EelEditableLabel (icon labels) */
 .caja-desktop.view .entry,
 .caja-desktop.view .entry:focus,

@@ -1748,42 +1748,13 @@ caja_icon_dnd_begin_drag (CajaIconContainer *container,
     }
 }
 
-/* GTK4: the old "draw" signal became "render". */
-static gboolean
-drag_highlight_draw (GtkWidget *widget,
-                     cairo_t   *cr,
-                     gpointer   user_data)
-{
-    GtkAllocation allocation;
-    GdkRGBA color;
-
-    gtk_widget_get_allocation (widget, &allocation);
-
-    /* GTK4: the old code used gtk_render_frame() with the
-     * "dnd" style class, which no longer exists. Use the style
-     * context's color if available, otherwise fall back to a default
-     * accent color. */
-    gtk_widget_get_style_context (widget);
-    gdk_rgba_parse (&color, "#3465a4");
-    cairo_set_source_rgba (cr,
-                           color.red, color.green, color.blue, color.alpha);
-    cairo_set_line_width (cr, 2.0);
-    cairo_rectangle (cr,
-                     1.0, 1.0,
-                     allocation.width - 2.0,
-                     allocation.height - 2.0);
-    cairo_stroke (cr);
-
-    return FALSE;
-}
-
-/* Queue a redraw of the dnd highlight rect */
+/* Queue a redraw of the dnd highlight. The frame itself is the
+ * .drag-highlight CSS outline (see data/caja.css). GTK4 has no
+ * partial-widget invalidate, so this redraws the whole view. */
 static void
 dnd_highlight_queue_redraw (GtkWidget *widget)
 {
     CajaIconDndInfo *dnd_info;
-    int width, height;
-    GtkAllocation allocation;
 
     dnd_info = CAJA_ICON_CONTAINER (widget)->details->dnd_info;
 
@@ -1792,25 +1763,7 @@ dnd_highlight_queue_redraw (GtkWidget *widget)
         return;
     }
 
-    gtk_widget_get_allocation (widget, &allocation);
-    width = allocation.width;
-    height = allocation.height;
-
-    /* we don't know how wide the shadow is exactly,
-     * so we expose a 10-pixel wide border
-     */
-    gtk_widget_queue_draw_area (widget,
-                                0, 0,
-                                width, 10);
-    gtk_widget_queue_draw_area (widget,
-                                0, 0,
-                                10, height);
-    gtk_widget_queue_draw_area (widget,
-                                0, height - 10,
-                                width, 10);
-    gtk_widget_queue_draw_area (widget,
-                                width - 10, 0,
-                                10, height);
+    gtk_widget_queue_draw (widget);
 }
 
 static void
@@ -1831,11 +1784,9 @@ start_dnd_highlight (GtkWidget *widget)
     if (!dnd_info->highlighted)
     {
         dnd_info->highlighted = TRUE;
-        /* GTK4: connect to the "render" signal instead of "draw".  The
-         * handler is disconnected on drag-leave. */
-        g_signal_connect_after (widget, "render",
-                                G_CALLBACK (drag_highlight_draw),
-                                NULL);
+        /* Same class the places sidebar and slot proxy use, so one
+         * theme-colored outline covers every drop target. */
+        gtk_widget_add_css_class (widget, "drag-highlight");
         dnd_highlight_queue_redraw (widget);
     }
 }
@@ -1849,9 +1800,7 @@ stop_dnd_highlight (GtkWidget *widget)
 
     if (dnd_info->highlighted)
     {
-        g_signal_handlers_disconnect_by_func (widget,
-                                              drag_highlight_draw,
-                                              NULL);
+        gtk_widget_remove_css_class (widget, "drag-highlight");
         dnd_highlight_queue_redraw (widget);
         dnd_info->highlighted = FALSE;
     }
