@@ -170,7 +170,7 @@ stickynote_keypress_cb (GtkWidget    *widget,
 void popup_create_cb (GtkWidget  *widget,
                       StickyNote *note)
 {
-    stickynotes_add (gtk_widget_get_screen (note->w_window));
+    stickynotes_add (gtk_widget_get_display (note->w_window));
 }
 
 /* Popup Menu Callback : Destroy selected sticky note */

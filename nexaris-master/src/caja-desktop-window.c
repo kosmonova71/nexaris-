@@ -451,7 +451,7 @@ caja_wayland_get_workarea (const GdkRectangle *geom,
 
 CajaDesktopWindow *
 caja_desktop_window_new (CajaApplication *application,
-                         GdkScreen           *screen)
+                         GdkDisplay         *display)
 {
     CajaDesktopWindow *window;
     int width_request, height_request;
@@ -459,9 +459,6 @@ caja_desktop_window_new (CajaApplication *application,
     int scale;
 #endif /* GDK_WINDOWING_X11 */
 
-    /* GdkScreen was merged into GdkDisplay in GTK4; the "screen"
-     * parameter is really a display. */
-    GdkDisplay *display = screen;
 #ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
     {

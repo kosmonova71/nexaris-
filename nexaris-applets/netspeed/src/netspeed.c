@@ -1016,7 +1016,6 @@ netspeed_applet_display_help (GtkWidget   *dialog,
                           G_CALLBACK (gtk_widget_destroy), NULL);
 
         gtk_window_set_resizable (GTK_WINDOW (error_dialog), FALSE);
-        gtk_window_set_screen (GTK_WINDOW (error_dialog), gtk_widget_get_screen (dialog));
         gtk_widget_set_visible (error_dialog, TRUE);
         g_error_free (error);
     }

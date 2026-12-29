@@ -272,8 +272,6 @@ trash_empty_start (GtkWidget *parent)
   g_object_unref (task);
   g_object_unref (cancellable);
 
-  gtk_window_set_screen (GTK_WINDOW (trash_empty_dialog),
-                         gtk_widget_get_screen (parent));
   gtk_widget_set_visible (GTK_WIDGET (trash_empty_dialog), TRUE);
 }
 
@@ -310,15 +308,12 @@ trash_empty_show_confirmation_dialog (GtkWidget *parent)
 {
   GtkWidget *dialog;
   GtkWidget *button;
-  GdkScreen *screen;
 
   if (!trash_empty_require_confirmation ())
     {
       trash_empty_start (parent);
       return;
     }
-
-  screen = gtk_widget_get_screen (parent);
 
   dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL,
                                    GTK_MESSAGE_WARNING,
@@ -337,7 +332,6 @@ trash_empty_show_confirmation_dialog (GtkWidget *parent)
                                               "you can also delete them "
                                               "separately."));
 
-  gtk_window_set_screen (GTK_WINDOW (dialog), screen);
   atk_object_set_role (gtk_widget_get_accessible (dialog), ATK_ROLE_ALERT);
 
   gtk_dialog_add_button (GTK_DIALOG (dialog), "gtk-cancel",

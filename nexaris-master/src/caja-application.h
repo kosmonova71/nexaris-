@@ -88,11 +88,9 @@ CajaWindow *     caja_application_get_spatial_window     (CajaApplication *appli
         CajaWindow      *requesting_window,
         const char      *startup_id,
         GFile           *location,
-        GdkScreen       *screen,
         gboolean        *existing);
 
-CajaWindow *     caja_application_create_navigation_window     (CajaApplication *application,
-        GdkScreen           *screen);
+CajaWindow *     caja_application_create_navigation_window     (CajaApplication *application);
 void caja_application_close_all_navigation_windows (CajaApplication *self);
 void caja_application_close_parent_windows     (CajaSpatialWindow *window);
 void caja_application_close_all_spatial_windows  (void);

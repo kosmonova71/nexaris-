@@ -59,8 +59,7 @@ CPUFreqShowMode     cpufreq_prefs_get_show_mode      (CPUFreqPrefs *prefs);
 CPUFreqShowTextMode cpufreq_prefs_get_show_text_mode (CPUFreqPrefs *prefs);
 
 /* Properties dialog */
-void                cpufreq_preferences_dialog_run   (CPUFreqPrefs *prefs,
-                                                      GdkScreen    *screen);
+void                cpufreq_preferences_dialog_run   (CPUFreqPrefs *prefs);
 
 G_END_DECLS
 

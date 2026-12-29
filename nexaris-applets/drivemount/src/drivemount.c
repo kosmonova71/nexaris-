@@ -136,10 +136,7 @@ static void
 display_help (GtkAction *action,
               DriveList *drive_list)
 {
-    GdkScreen *screen;
     GError *error = NULL;
-
-    screen = gtk_widget_get_screen (GTK_WIDGET (drive_list));
 
     gtk_show_uri_on_window (NULL,
                             "help:nexaris-drivemount",
@@ -158,7 +155,6 @@ display_help (GtkAction *action,
         g_signal_connect (dialog, "response",
                           G_CALLBACK (gtk_widget_destroy), NULL);
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-        gtk_window_set_screen (GTK_WINDOW (dialog), screen);
         gtk_widget_set_visible (dialog, TRUE);
         g_error_free (error);
     }

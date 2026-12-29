@@ -228,8 +228,6 @@ phelp_cb (GtkDialog *dialog)
                           G_CALLBACK (gtk_widget_destroy),
                           NULL);
         gtk_window_set_resizable (GTK_WINDOW (error_dialog), FALSE);
-        gtk_window_set_screen (GTK_WINDOW (error_dialog),
-                               gtk_widget_get_screen (GTK_WIDGET (dialog)));
         gtk_widget_set_visible (error_dialog, TRUE);
         g_clear_error (&error);
     }
@@ -268,9 +266,6 @@ properties_cb (GtkAction  *action,
     int i;
 
     if (eyes_applet->prop_box.pbox) {
-        gtk_window_set_screen (GTK_WINDOW (eyes_applet->prop_box.pbox),
-                               gtk_widget_get_screen (GTK_WIDGET (eyes_applet->applet)));
-
         gtk_window_present (GTK_WINDOW (eyes_applet->prop_box.pbox));
         return;
     }

@@ -41,7 +41,7 @@
 #define CAJA_ICON_DND_KEYWORD_TYPE		"property/keyword"
 #define CAJA_ICON_DND_RESET_BACKGROUND_TYPE "x-special/nexaris-reset-background"
 #define CAJA_ICON_DND_ROOTWINDOW_DROP_TYPE	"application/x-rootwindow-drop"
-#define CAJA_ICON_DND_XDNDDIRECTSAVE_TYPE	"XdndDirectSave0" /* XDS Protocol Type */
+
 #define CAJA_ICON_DND_RAW_TYPE	"application/octet-stream"
 #define CAJA_ICON_DND_TEXT_TYPE	"text/plain;charset=utf-8"
 
@@ -65,7 +65,6 @@ typedef enum
     CAJA_ICON_DND_KEYWORD,
     CAJA_ICON_DND_TEXT,
     CAJA_ICON_DND_RESET_BACKGROUND,
-    CAJA_ICON_DND_XDNDDIRECTSAVE,
     CAJA_ICON_DND_RAW,
     CAJA_ICON_DND_ROOTWINDOW_DROP
 } CajaIconDndTargetType;
@@ -95,8 +94,6 @@ typedef struct
      * strings, matching the old GtkSelectionData behavior.
      * Replaces GtkSelectionData *. */
     GBytes *selection_data;
-
-    char *direct_save_uri;
 
     /* Start of the drag, in window coordinates. */
     int start_x, start_y;

@@ -233,7 +233,6 @@ caja_empty_callback_to_ensure_read (CajaApplication *self) {
 static void
 open_window (CajaApplication *application,
              GFile *location,
-             GdkScreen *screen,
              const char *geometry,
              gboolean browser_window)
 {
@@ -247,18 +246,16 @@ open_window (CajaApplication *application,
     /*monitor the preference to use browser or spatial windows */
     /*connect before trying to read or this preference won't be read by root or after change*/
      g_signal_connect_swapped(caja_preferences, "changed::"CAJA_PREFERENCES_ALWAYS_USE_BROWSER,
-                      G_CALLBACK (caja_empty_callback_to_ensure_read),
-                      self);
+                       G_CALLBACK (caja_empty_callback_to_ensure_read),
+                       self);
 
     if (browser_window ||g_settings_get_boolean (caja_preferences, CAJA_PREFERENCES_ALWAYS_USE_BROWSER)) {
-        window = caja_application_create_navigation_window (application,
-                 screen);
+        window = caja_application_create_navigation_window (application);
     } else {
         window = caja_application_get_spatial_window (application,
                  NULL,
                  NULL,
                  location,
-                 screen,
                  NULL);
     }
 
@@ -282,7 +279,6 @@ static void
 open_tabs (CajaApplication *application,
            GFile **locations,
            guint n_files,
-           GdkScreen *screen,
            const char *geometry,
            gboolean browser_window)
 {
@@ -299,13 +295,12 @@ open_tabs (CajaApplication *application,
                               self);
 
     if (browser_window ||g_settings_get_boolean (caja_preferences, CAJA_PREFERENCES_ALWAYS_USE_BROWSER)) {
-        window = caja_application_create_navigation_window (application, screen);
+        window = caja_application_create_navigation_window (application);
     } else {
         window = caja_application_get_spatial_window (application,
                                                       NULL,
                                                       NULL,
                                                       locations[0],
-                                                      screen,
                                                       NULL);
     }
 
@@ -339,7 +334,6 @@ open_tabs (CajaApplication *application,
 static void
 open_windows (CajaApplication *application,
               GFile **files,
-              GdkScreen *screen,
               const char *geometry,
               guint n_files,
               gboolean browser_window,
@@ -349,16 +343,16 @@ open_windows (CajaApplication *application,
 
     if (files == NULL || files[0] == NULL) {
         /* Open a window pointing at the default location. */
-        open_window (application, NULL, screen, geometry, browser_window);
+        open_window (application, NULL, geometry, browser_window);
     } else {
         if (open_in_tabs) {
             /* Open one window with one tab at each requested location */
-            open_tabs (application, files, n_files, screen, geometry, browser_window);
+            open_tabs (application, files, n_files, geometry, browser_window);
         } else {
             /* Open windows at each requested location. */
             i = 0;
             while (i < n_files) {
-                open_window (application, files[i], screen, geometry, browser_window);
+                open_window (application, files[i], geometry, browser_window);
                 i++ ;
             }
         }
@@ -388,7 +382,6 @@ caja_application_open (GApplication *app,
         sscanf (splitedOptions[2], "%d", &open_in_tabs);
 
         open_windows (self, files,
-                      gdk_screen_get_default (),
                       geometry,
                       n_files,
                       browser_window,
@@ -401,7 +394,6 @@ caja_application_open (GApplication *app,
     }
     else
         open_windows (self, files,
-                      gdk_screen_get_default (),
                       geometry,
                       n_files,
                       browser_window,
@@ -418,7 +410,7 @@ caja_application_open_location (CajaApplication *application,
     CajaWindow *window;
     GList *sel_list = NULL;
 
-    window = caja_application_create_navigation_window (application, gdk_screen_get_default ());
+    window = caja_application_create_navigation_window (application);
 
     if (selection != NULL) {
         sel_list = g_list_prepend (NULL, g_object_ref (selection));
@@ -744,7 +736,7 @@ caja_application_create_desktop_windows (CajaApplication *application)
     {
         CajaDesktopWindow *window;
 
-        window = caja_desktop_window_new (application, gdk_display_get_default_screen (display));
+        window = caja_desktop_window_new (application, display);
 
         g_signal_connect (selection_widget, "selection_clear_event",
                           G_CALLBACK (selection_clear_event_cb), window);
@@ -965,20 +957,15 @@ caja_window_delete_event_callback (GtkWidget *widget,
 
 static CajaWindow *
 create_window (CajaApplication *application,
-               GType window_type,
-               GdkScreen *screen)
+               GType window_type)
 {
     CajaWindow *window;
 
     g_return_val_if_fail (CAJA_IS_APPLICATION (application), NULL);
 
-    /* GTK4: GtkWindow has no "screen" property; set the display instead.
-     * (GdkScreen was merged into GdkDisplay.) */
     window = CAJA_WINDOW (gtk_widget_new (window_type,
                                           "app", application,
                                           NULL));
-    if (screen != NULL)
-        gtk_window_set_display (GTK_WINDOW (window), screen);
     /* GTK4: delete_event -> close-request via the compat bridge.
      * (G_CONNECT_AFTER is dropped; close-request has no other
      * handlers on these windows.) */
@@ -1008,7 +995,6 @@ caja_application_get_spatial_window (CajaApplication *application,
                                     CajaWindow      *requesting_window,
                                     const char      *startup_id,
                                     GFile           *location,
-                                    GdkScreen       *screen,
                                     gboolean        *existing)
 {
     CajaWindow *window;
@@ -1029,7 +1015,7 @@ caja_application_get_spatial_window (CajaApplication *application,
 	if (existing != NULL) {
 		*existing = FALSE;
 	}
-    window = create_window (application, CAJA_TYPE_SPATIAL_WINDOW, screen);
+    window = create_window (application, CAJA_TYPE_SPATIAL_WINDOW);
 
     if (requesting_window)
     {
@@ -1070,15 +1056,14 @@ caja_application_get_spatial_window (CajaApplication *application,
 }
 
 CajaWindow *
-caja_application_create_navigation_window (CajaApplication *application,
-        GdkScreen           *screen)
+caja_application_create_navigation_window (CajaApplication *application)
 {
     CajaWindow *window;
     char *geometry_string;
     gboolean maximized;
 
     g_return_val_if_fail (CAJA_IS_APPLICATION (application), NULL);
-    window = create_window (application, CAJA_TYPE_NAVIGATION_WINDOW, screen);
+    window = create_window (application, CAJA_TYPE_NAVIGATION_WINDOW);
 
     maximized = g_settings_get_boolean (caja_window_state,
                     CAJA_WINDOW_STATE_MAXIMIZED);
@@ -1255,8 +1240,7 @@ autorun_show_window (GMount *mount, gpointer user_data)
 
     /* There should probably be an easier way to do this */
     if (g_settings_get_boolean (caja_preferences, CAJA_PREFERENCES_ALWAYS_USE_BROWSER)) {
-        window = caja_application_create_navigation_window (application,
-                                                            gdk_screen_get_default ());
+        window = caja_application_create_navigation_window (application);
     }
     else
     {
@@ -1264,7 +1248,6 @@ autorun_show_window (GMount *mount, gpointer user_data)
                                                       NULL,
                                                       NULL,
                                                       location,
-                                                      gdk_screen_get_default (),
                                                       NULL);
     }
 
@@ -1686,7 +1669,7 @@ caja_application_load_session (CajaApplication *application)
                     xmlChar *geometry;
                     int i;
 
-                    window = caja_application_create_navigation_window (application, gdk_screen_get_default ());
+    window = caja_application_create_navigation_window (application);
                     geometry = xmlGetProp (node, (const xmlChar *) "geometry");
                     if (geometry != NULL && *geometry != '\0')
                     {
@@ -1771,8 +1754,7 @@ caja_application_load_session (CajaApplication *application)
                 {
                     location = g_file_new_for_uri ((const char *) location_uri);
                     window = caja_application_get_spatial_window (application, NULL, NULL,
-                                                                  location, gdk_screen_get_default (),
-                                                                  NULL);
+                                                                  location, NULL);
                     caja_window_go_to (window, location);
                     g_object_unref (location);
                 }

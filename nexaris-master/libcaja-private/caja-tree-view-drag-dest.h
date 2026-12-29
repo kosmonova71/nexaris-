@@ -87,13 +87,12 @@ extern "C" {
                                  int x,
                                  int y);
         void (* handle_raw)    (CajaTreeViewDragDest *dest,
-                                char *raw_data,
-                                int length,
-                                const char *target_uri,
-                                const char *direct_save_uri,
-                                GdkDragAction action,
-                                int x,
-                                int y);
+                                 char *raw_data,
+                                 int length,
+                                 const char *target_uri,
+                                 GdkDragAction action,
+                                 int x,
+                                 int y);
     };
 
     GType                     caja_tree_view_drag_dest_get_type (void);

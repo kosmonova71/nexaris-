@@ -150,9 +150,6 @@ battstat_error_dialog (GtkWidget  *applet,
     dialog = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_ERROR,
                                      GTK_BUTTONS_OK, "%s", msg);
 
-    gtk_window_set_screen (GTK_WINDOW (dialog),
-                           gtk_widget_get_screen (GTK_WIDGET (applet)));
-
     g_signal_connect_swapped (dialog, "response",
                               G_CALLBACK (gtk_widget_destroy),
                               G_OBJECT (dialog));
@@ -1118,8 +1115,6 @@ prop_cb (GtkAction    *action,
          ProgressData *battstat)
 {
     if (battstat->prop_win) {
-        gtk_window_set_screen (GTK_WINDOW (battstat->prop_win),
-                               gtk_widget_get_screen (battstat->applet));
         gtk_window_present (GTK_WINDOW (battstat->prop_win));
     } else {
         battstat->prop_win = battstat_preferences_new (battstat);

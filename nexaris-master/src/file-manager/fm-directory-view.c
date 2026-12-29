@@ -944,8 +944,6 @@ choose_program (FMDirectoryView *view,
 				g_object_ref (file),
 				(GDestroyNotify)g_object_unref);
 
-	gtk_window_set_screen (GTK_WINDOW (dialog),
-			       gtk_widget_get_screen (GTK_WIDGET (view)));
 	gtk_widget_set_visible (dialog, TRUE);
 
 	g_signal_connect_object (dialog,
@@ -1516,7 +1514,7 @@ action_new_launcher_callback (GtkAction *action,
 	window = fm_directory_view_get_containing_window (view);
 	caja_debug_log (FALSE, CAJA_DEBUG_LOG_DOMAIN_USER,
 			    "directory view create new launcher in window=%p: %s", window, parent_uri);
-	caja_launch_application_from_command (gtk_widget_get_screen (GTK_WIDGET (view)),
+	caja_launch_application_from_command (gtk_widget_get_display (GTK_WIDGET (view)),
 						  "nexaris-desktop-item-edit",
 						  "nexaris-desktop-item-edit",
 						  FALSE,
@@ -4116,7 +4114,6 @@ new_folder_done (GFile *new_folder, gpointer user_data)
 	FMDirectoryView *directory_view;
 	CajaFile *file;
 	char screen_string[32];
-	GdkScreen *screen;
 	NewFolderData *data;
 
 	data = (NewFolderData *)user_data;
@@ -5453,7 +5450,7 @@ static void
 run_script_callback (GtkAction *action, gpointer callback_data)
 {
 	ScriptLaunchParameters *launch_parameters;
-	GdkScreen *screen;
+	GdkDisplay *display;
 	GList *selected_files;
 	char *file_uri;
 	char *local_file_path;
@@ -5479,7 +5476,7 @@ run_script_callback (GtkAction *action, gpointer callback_data)
 	parameters = get_file_names_as_parameter_array (selected_files,
 						        launch_parameters->directory_view->details->model);
 
-	screen = gtk_widget_get_screen (GTK_WIDGET (launch_parameters->directory_view));
+	display = gtk_widget_get_display (GTK_WIDGET (launch_parameters->directory_view));
 
 	name = caja_file_get_name (launch_parameters->file);
 	/* FIXME: handle errors with dialog? Or leave up to each script? */
@@ -5487,7 +5484,7 @@ run_script_callback (GtkAction *action, gpointer callback_data)
 	caja_debug_log (FALSE, CAJA_DEBUG_LOG_DOMAIN_USER,
 			    "directory view run_script_callback, window=%p, name=\"%s\", script_path=\"%s\" (omitting script parameters)",
 			    window, name, local_file_path);
-	caja_launch_application_from_command_array (screen, name, quoted_path, FALSE,
+	caja_launch_application_from_command_array (display, name, quoted_path, FALSE,
 							(const char * const *) parameters);
 	g_free (local_file_path);
 	g_free (name);
@@ -6066,8 +6063,6 @@ create_popup_menu (FMDirectoryView *view, const char *popup_path)
 
 	menu = gtk_ui_manager_get_widget (caja_window_info_get_ui_manager (view->details->window),
 					  popup_path);
-	gtk_menu_set_screen (GTK_MENU (menu),
-			     gtk_widget_get_screen (GTK_WIDGET (view)));
 	gtk_widget_set_visible (GTK_WIDGET (menu), TRUE);
 
 	return GTK_MENU (menu);
@@ -10551,7 +10546,7 @@ fm_directory_view_move_copy_items (const GList *item_uris,
 	if (target_file != NULL && caja_file_is_launcher (target_file)) {
 		caja_file_unref (target_file);
 		caja_launch_desktop_file (
-				gtk_widget_get_screen (GTK_WIDGET (view)),
+				gtk_widget_get_display (GTK_WIDGET (view)),
 				target_uri, item_uris,
 				fm_directory_view_get_containing_window (view));
 		return;
@@ -10561,7 +10556,7 @@ fm_directory_view_move_copy_items (const GList *item_uris,
 		   caja_file_is_archive (target_file)) {
 		char *command, *quoted_uri, *tmp;
 		const GList *l;
-		GdkScreen  *screen;
+		GdkDisplay  *screen;
 
 		/* Handle dropping onto a engrampa archiver file, instead of starting a move/copy */
 
@@ -10581,9 +10576,9 @@ fm_directory_view_move_copy_items (const GList *item_uris,
 			g_free (quoted_uri);
 		}
 
-		screen = gtk_widget_get_screen (GTK_WIDGET (view));
+		screen = gtk_widget_get_display (GTK_WIDGET (view));
 		if (screen == NULL) {
-			screen = gdk_screen_get_default ();
+			screen = gdk_display_get_default ();
 		}
 
 		nexaris_gdk_spawn_command_line_on_screen(screen, command, NULL);
@@ -10927,7 +10922,6 @@ fm_directory_view_handle_netscape_url_drop (FMDirectoryView  *view,
 		}
 
 		if (!eel_str_is_empty (link_name)) {
-			GdkScreen *screen;
 			int screen_num;
 			char *link_display_name;
 			GError *error = NULL;
@@ -11123,7 +11117,6 @@ fm_directory_view_handle_raw_drop (FMDirectoryView  *view,
 				    const char       *raw_data,
 				    int               length,
 				    const char       *target_uri,
-				    const char       *direct_save_uri,
 				    GdkDragAction     action,
 				    int               x,
 				    int               y)
@@ -11148,12 +11141,6 @@ fm_directory_view_handle_raw_drop (FMDirectoryView  *view,
 	fm_directory_view_widget_to_file_operation_position (view, &pos);
 
 	filename = NULL;
-	if (direct_save_uri != NULL) {
-		GFile *direct_save_full;
-
-		direct_save_full = g_file_new_for_uri (direct_save_uri);
-		filename = g_file_get_basename (direct_save_full);
-	}
 	if (filename == NULL) {
 		/* Translators: This is the filename used for when you dnd raw
 		 * data to a directory, if the source didn't supply a name.

@@ -217,10 +217,7 @@ add_palette (GtkButton     *buttonk,
                           &curr_data->add_edit_dialog);
 
         gtk_widget_set_visible (curr_data->add_edit_dialog, TRUE);
-    } else {
-        gtk_window_set_screen (GTK_WINDOW (curr_data->add_edit_dialog),
-                               gtk_widget_get_screen (GTK_WIDGET (curr_data->applet)));
-
+     } else {
         gtk_window_present (GTK_WINDOW (curr_data->add_edit_dialog));
     }
 }
@@ -253,10 +250,7 @@ edit_palette (GtkButton     *button,
                           &curr_data->add_edit_dialog);
 
         gtk_widget_set_visible (curr_data->add_edit_dialog, TRUE);
-    } else {
-        gtk_window_set_screen (GTK_WINDOW (curr_data->add_edit_dialog),
-                               gtk_widget_get_screen (GTK_WIDGET (curr_data->applet)));
-
+     } else {
         gtk_window_present (GTK_WINDOW (curr_data->add_edit_dialog));
     }
 }
@@ -535,8 +529,6 @@ show_preferences_dialog (GtkAction     *action,
                          charpick_data *curr_data)
 {
     if (curr_data->propwindow) {
-        gtk_window_set_screen (GTK_WINDOW (curr_data->propwindow),
-        gtk_widget_get_screen (curr_data->applet));
         gtk_window_present (GTK_WINDOW (curr_data->propwindow));
         return;
     }
@@ -547,8 +539,6 @@ show_preferences_dialog (GtkAction     *action,
                                                          "gtk-close", GTK_RESPONSE_CLOSE,
                                                          "gtk-help", GTK_RESPONSE_HELP,
                                                          NULL);
-    gtk_window_set_screen (GTK_WINDOW (curr_data->propwindow),
-                           gtk_widget_get_screen (curr_data->applet));
     gtk_window_set_default_size (GTK_WINDOW (curr_data->propwindow), 350, 350);
     gtk_container_set_border_width (GTK_CONTAINER (curr_data->propwindow), 5);
     gtk_box_set_spacing (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (curr_data->propwindow))), 2);

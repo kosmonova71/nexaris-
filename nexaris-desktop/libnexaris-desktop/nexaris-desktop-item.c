@@ -1895,7 +1895,7 @@ ditem_execute (const NexarisDesktopItem *item,
 	arg_ptr = make_args (file_list);
 
 #ifdef HAVE_STARTUP_NOTIFICATION
-	GdkDisplay *display = gdk_screen_get_display (gdk_screen_get_default());
+	GdkDisplay *display = gdk_display_get_default();
 	if (GDK_IS_X11_DISPLAY (display))
 	{
 		if (screen)

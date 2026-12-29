@@ -127,7 +127,6 @@ caja_drag_can_accept_info (CajaFile *drop_target_item,
     case CAJA_ICON_DND_TEXT:
         return caja_drag_can_accept_files (drop_target_item);
 
-    case CAJA_ICON_DND_XDNDDIRECTSAVE:
     case CAJA_ICON_DND_RAW:
         return caja_drag_can_accept_files (drop_target_item); /* Check if we can accept files at this location */
 

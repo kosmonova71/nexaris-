@@ -84,9 +84,6 @@ caja_connect_server_dialog_display_location_async (CajaConnectServerDialog *self
 
     launch_context = gdk_display_get_app_launch_context (gtk_widget_get_display (GTK_WIDGET (self)));
 
-    gdk_app_launch_context_set_screen (launch_context,
-                                       gtk_widget_get_screen (GTK_WIDGET (self)));
-
     g_app_info_launch_default_for_uri (uri,
                                        G_APP_LAUNCH_CONTEXT (launch_context),
                                        &error);

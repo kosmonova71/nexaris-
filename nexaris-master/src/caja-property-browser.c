@@ -432,14 +432,13 @@ caja_property_browser_init (CajaPropertyBrowser *property_browser)
 
 /* create a new instance */
 CajaPropertyBrowser *
-caja_property_browser_new (GdkScreen *screen)
+caja_property_browser_new (void)
 {
     CajaPropertyBrowser *browser;
 
     browser = CAJA_PROPERTY_BROWSER
               (gtk_widget_new (caja_property_browser_get_type (), NULL));
 
-    gtk_window_set_screen (GTK_WINDOW (browser), screen);
     gtk_widget_set_visible (GTK_WIDGET(browser), TRUE);
 
     return browser;
@@ -448,19 +447,18 @@ caja_property_browser_new (GdkScreen *screen)
 /* show the main property browser */
 
 void
-caja_property_browser_show (GdkScreen *screen)
+caja_property_browser_show (void)
 {
     static GtkWindow *browser = NULL;
 
     if (browser == NULL)
     {
-        browser = GTK_WINDOW (caja_property_browser_new (screen));
+        browser = GTK_WINDOW (caja_property_browser_new ());
         g_object_add_weak_pointer (G_OBJECT (browser),
                                    (gpointer *) &browser);
     }
     else
     {
-        gtk_window_set_screen (browser, screen);
         gtk_window_present (browser);
     }
 }

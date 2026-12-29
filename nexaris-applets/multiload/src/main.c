@@ -105,7 +105,6 @@ start_procman (MultiloadApplet *ma)
     GdkAppLaunchContext *launch_context;
     GdkDisplay *display;
     GAppInfo *app_info;
-    GdkScreen *screen;
 
     g_return_if_fail (ma != NULL);
 
@@ -113,13 +112,11 @@ start_procman (MultiloadApplet *ma)
     if (monitor == NULL)
         monitor = g_strdup ("nexaris-system-monitor.desktop");
 
-    screen = gtk_widget_get_screen (GTK_WIDGET (ma->applet));
+    display = gtk_widget_get_display (GTK_WIDGET (ma->applet));
     appinfo = g_desktop_app_info_new (monitor);
     if (appinfo) {
         GdkAppLaunchContext *context;
-        display = gdk_screen_get_display (screen);
         context = gdk_display_get_app_launch_context (display);
-        gdk_app_launch_context_set_screen (context, screen);
         g_app_info_launch (G_APP_INFO (appinfo), NULL, G_APP_LAUNCH_CONTEXT (context), &error);
         g_object_unref (context);
         g_object_unref (appinfo);
@@ -131,9 +128,7 @@ start_procman (MultiloadApplet *ma)
                                                        &error);
 
         if (!error) {
-            display = gdk_screen_get_display (screen);
             launch_context = gdk_display_get_app_launch_context (display);
-            gdk_app_launch_context_set_screen (launch_context, screen);
             g_app_info_launch (app_info, NULL, G_APP_LAUNCH_CONTEXT (launch_context), &error);
 
             g_object_unref (launch_context);
@@ -157,7 +152,6 @@ start_procman (MultiloadApplet *ma)
                           NULL);
 
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-        gtk_window_set_screen (GTK_WINDOW (dialog), screen);
 
         gtk_widget_set_visible (dialog, TRUE);
 

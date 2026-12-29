@@ -314,10 +314,6 @@ cpufreq_applet_menu_popup (CPUFreqApplet *applet,
 
     /* Set up theme and transparency support */
     GtkWidget *toplevel = gtk_widget_get_toplevel (menu);
-    /* Fix any failures of compiz/other wm's to communicate with gtk for transparency */
-    GdkScreen *screen = gtk_widget_get_screen (GTK_WIDGET (toplevel));
-    GdkVisual *visual = gdk_screen_get_rgba_visual (screen);
-    gtk_widget_set_visual (GTK_WIDGET (toplevel), visual);
     /* Set menu and it's toplevel window to follow panel theme */
     gtk_widget_add_css_class (GTK_WIDGET (toplevel), "gnome-panel-menu-bar");
     gtk_widget_add_css_class (GTK_WIDGET (toplevel), "nexaris-panel-menu-bar");
@@ -425,8 +421,7 @@ static void
 cpufreq_applet_preferences_cb (GtkAction     *action,
                                CPUFreqApplet *applet)
 {
-    cpufreq_preferences_dialog_run (applet->prefs,
-                                    gtk_widget_get_screen (GTK_WIDGET (applet)));
+    cpufreq_preferences_dialog_run (applet->prefs);
 }
 
 static void

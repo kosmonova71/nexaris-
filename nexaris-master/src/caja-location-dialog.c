@@ -228,8 +228,6 @@ caja_location_dialog_new (CajaWindow *window)
     if (window)
     {
         gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (window));
-        gtk_window_set_screen (GTK_WINDOW (dialog),
-                               gtk_window_get_screen (GTK_WINDOW (window)));
         loc_dialog->details->window = window;
         location = window->details->active_pane->active_slot->location;
     }

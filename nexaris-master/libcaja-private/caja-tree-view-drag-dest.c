@@ -66,8 +66,6 @@ struct _CajaTreeViewDragDestDetails
     guint scroll_id;
     guint expand_id;
 
-    char *direct_save_uri;
-
     /* GTK4 drop state, managed internally.  current_drop is a
      * borrowed pointer valid only while the drag is over the widget. */
     GtkDropTargetAsync *drop_target;
@@ -107,7 +105,7 @@ static const char * const drag_types [] =
     CAJA_ICON_DND_NETSCAPE_URL_TYPE,
     CAJA_ICON_DND_URI_LIST_TYPE,
     CAJA_ICON_DND_KEYWORD_TYPE,
-    CAJA_ICON_DND_XDNDDIRECTSAVE_TYPE, /* XDS Protocol Type */
+
     CAJA_ICON_DND_RAW_TYPE,
     CAJA_ICON_DND_TEXT_TYPE,
 };
@@ -399,8 +397,7 @@ tree_view_drop_read_finished (GObject      *source_object,
         g_bytes_unref (dest->details->drag_data);
     }
 
-    if (target_type == CAJA_ICON_DND_RAW ||
-            target_type == CAJA_ICON_DND_XDNDDIRECTSAVE)
+    if (target_type == CAJA_ICON_DND_RAW)
     {
         dest->details->drag_data = g_bytes_ref (bytes);
     }
@@ -458,20 +455,6 @@ get_drag_data (CajaTreeViewDragDest *dest,
         return FALSE;
     }
 
-    {
-        int target_type = caja_drag_target_type_for_mime_type (mime_type);
-
-        /* Don't fetch data for the destructive XDS type until the
-         * actual drop, matching the old behavior. */
-        if (target_type == CAJA_ICON_DND_XDNDDIRECTSAVE &&
-                !dest->details->drop_occurred)
-        {
-            dest->details->have_drag_data = TRUE;
-            dest->details->drag_type = target_type;
-            return TRUE;
-        }
-    }
-
     if (dest->details->read_cancellable == NULL)
     {
         dest->details->read_cancellable = g_cancellable_new ();
@@ -510,9 +493,6 @@ free_drag_data (CajaTreeViewDragDest *dest)
         caja_drag_destroy_selection_list (dest->details->drag_list);
         dest->details->drag_list = NULL;
     }
-
-    g_free (dest->details->direct_save_uri);
-    dest->details->direct_save_uri = NULL;
 }
 
 static char *
@@ -674,7 +654,6 @@ get_drop_action (CajaTreeViewDragDest *dest,
 
     case CAJA_ICON_DND_TEXT:
     case CAJA_ICON_DND_RAW:
-    case CAJA_ICON_DND_XDNDDIRECTSAVE:
         return GDK_ACTION_COPY;
 
     case CAJA_ICON_DND_KEYWORD:
@@ -1018,7 +997,6 @@ receive_dropped_raw (CajaTreeViewDragDest *dest,
 
     g_signal_emit (dest, signals[HANDLE_RAW], 0,
                    raw_data, length, drop_target,
-                   dest->details->direct_save_uri,
                    caja_drag_drop_selected_action (drop),
                    x, y);
 
@@ -1077,147 +1055,6 @@ receive_dropped_keyword (CajaTreeViewDragDest *dest,
     g_free (drop_target_uri);
 }
 
-static void
-xds_raw_read_finished (GObject      *source_object,
-                       GAsyncResult *res,
-                       gpointer      user_data);
-
-/* GTK4: performs the XDS drop handling once the payload is
- * available.  Returns TRUE when the drop is finished. */
-static gboolean
-receive_xds (CajaTreeViewDragDest *dest,
-             GtkWidget *widget,
-             GdkDrop *drop,
-             int x, int y)
-{
-    GFile *location;
-    const guchar *selection_data;
-    gsize selection_length;
-
-    if (dest->details->drag_data == NULL)
-    {
-        return TRUE;
-    }
-
-    selection_data = g_bytes_get_data (dest->details->drag_data,
-                                       &selection_length);
-
-    if (selection_length == 1
-            && selection_data[0] == 'F')
-    {
-        const char *mime_types[2];
-
-        /* The XDS source answered 'F': the file data follows as
-         * application/octet-stream.  Read it asynchronously. */
-        mime_types[0] = CAJA_ICON_DND_RAW_TYPE;
-        mime_types[1] = NULL;
-
-        dest->details->read_in_progress = TRUE;
-        g_cancellable_reset (dest->details->read_cancellable);
-        gdk_drop_read_async (drop, mime_types, G_PRIORITY_DEFAULT,
-                             dest->details->read_cancellable,
-                             xds_raw_read_finished, dest);
-
-        /* The drop is finished in the read callback. */
-        return FALSE;
-    }
-    else if (selection_length == 1
-             && selection_data[0] == 'S')
-    {
-        if (dest->details->direct_save_uri != NULL)
-        {
-            location = g_file_new_for_uri (dest->details->direct_save_uri);
-
-            caja_file_changes_queue_file_added (location);
-            caja_file_changes_consume_changes (TRUE);
-
-            g_object_unref (location);
-        }
-        else
-        {
-            /* GTK4 TODO: XDS cannot provide the target filename
-             * (no X properties); the direct-save location is
-             * unknown. */
-        }
-    }
-    return TRUE;
-}
-
-/* GTK4: called when the async read of the XDS raw payload finishes. */
-static void
-xds_raw_read_finished (GObject      *source_object,
-                       GAsyncResult *res,
-                       gpointer      user_data)
-{
-    CajaTreeViewDragDest *dest;
-    GInputStream *stream;
-    const char *out_mime_type = NULL;
-    GError *error = NULL;
-    guchar buffer[8192];
-    GString *accum;
-    gssize n_read;
-    GBytes *bytes;
-
-    dest = CAJA_TREE_VIEW_DRAG_DEST (user_data);
-    dest->details->read_in_progress = FALSE;
-
-    stream = gdk_drop_read_finish (GDK_DROP (source_object), res,
-                                   &out_mime_type, &error);
-    if (stream == NULL)
-    {
-        g_clear_error (&error);
-        if (dest->details->current_drop != NULL)
-        {
-            gdk_drop_finish (dest->details->current_drop,
-                             (GdkDragAction) 0);
-        }
-        return;
-    }
-
-    accum = g_string_new (NULL);
-    while ((n_read = g_input_stream_read (stream, buffer,
-                                          sizeof (buffer), NULL,
-                                          &error)) > 0)
-    {
-        g_string_append_len (accum, (const char *) buffer, n_read);
-    }
-    g_input_stream_close (stream, NULL, NULL);
-    g_object_unref (stream);
-
-    if (error != NULL)
-    {
-        g_string_free (accum, TRUE);
-        g_clear_error (&error);
-        if (dest->details->current_drop != NULL)
-        {
-            gdk_drop_finish (dest->details->current_drop,
-                             (GdkDragAction) 0);
-        }
-        return;
-    }
-
-    bytes = g_string_free_to_bytes (accum);
-
-    {
-        const char *data;
-        gsize length;
-        int x, y;
-
-        data = g_bytes_get_data (bytes, &length);
-        x = (int) dest->details->last_drop_x;
-        y = (int) dest->details->last_drop_y;
-
-        receive_dropped_raw (dest, data, (int) length,
-                             dest->details->current_drop, x, y);
-    }
-    g_bytes_unref (bytes);
-
-    gdk_drop_finish (dest->details->current_drop,
-                     caja_drag_drop_selected_action (dest->details->current_drop));
-    dest->details->drop_occurred = FALSE;
-    free_drag_data (dest);
-}
-
 /* GTK4 replacement for the second half of the old
  * drag_data_received_callback(): performs the drop actions once the
  * payload is available. */
@@ -1262,12 +1099,6 @@ tree_view_handle_drop (CajaTreeViewDragDest *dest,
         receive_dropped_keyword (dest, drop, x, y);
         success = TRUE;
         break;
-    case CAJA_ICON_DND_XDNDDIRECTSAVE:
-        finished = receive_xds (dest,
-                                GTK_WIDGET (dest->details->tree_view),
-                                drop, x, y);
-        success = TRUE;
-        break;
     }
 
     if (finished)
@@ -1278,47 +1109,6 @@ tree_view_handle_drop (CajaTreeViewDragDest *dest,
                          caja_drag_drop_selected_action (drop) :
                          (GdkDragAction) 0);
     }
-}
-
-/* GTK4: the XDS (XdndDirectSave) protocol relied on reading and
- * writing X properties on the drag source window
- * (gdk_property_get/gdk_property_change), which no longer exists.
- * The "XdndDirectSave0" mime type can still be received as an
- * ordinary drop payload, but the filename negotiation cannot be
- * performed (no X11 properties available), so direct_save_uri stays
- * NULL and the XDS drop degrades to a regular drop. This is a
- * known limitation of GTK4 on non-X11 displays. */
-static char *
-get_direct_save_filename (GdkDrop *drop)
-{
-    /* GTK4: no way to read the source window's XdndDirectSave0
-     * property (X11-only); XDS drags cannot provide a target
-     * filename on non-X11 displays. The direct_save_uri remains
-     * NULL and the XDS drop degrades to a regular drop. */
-    return NULL;
-}
-
-static gboolean
-set_direct_save_uri (CajaTreeViewDragDest *dest,
-                     GdkDrop *drop,
-                     int x, int y)
-{
-    char *drop_uri;
-
-    g_assert (dest->details->direct_save_uri == NULL);
-
-    drop_uri = get_drop_target_uri_at_pos (dest, x, y);
-    if (drop_uri != NULL)
-    {
-        /* GTK4 TODO: without a filename from the source there is no
-         * way to compute the direct-save uri; keep it NULL. */
-        g_free (drop_uri);
-        return FALSE;
-    }
-
-    caja_debug_log (FALSE, CAJA_DEBUG_LOG_DOMAIN_USER,
-                    "Could not retrieve XDS drop destination");
-    return FALSE;
 }
 
 /* GTK4: "drop" signal of the GtkDropTargetAsync. */
@@ -1337,27 +1127,9 @@ drag_drop_callback (GtkDropTargetAsync *target,
     dest->details->last_drop_x = x;
     dest->details->last_drop_y = y;
 
-    if (dest->details->drag_type == CAJA_ICON_DND_XDNDDIRECTSAVE)
-    {
-        /* We need to set this or get_drop_path will fail, and it
-           was unset by drag_leave_callback */
-        dest->details->have_drag_data = TRUE;
-        if (!set_direct_save_uri (dest, drop, (int) x, (int) y))
-        {
-            return FALSE;
-        }
-        dest->details->have_drag_data = FALSE;
-    }
 
     dest->details->drop_occurred = TRUE;
 
-    /* For XDS the got-data flag was only a marker; force a real
-     * payload read now that the drop occurred. */
-    if (dest->details->drag_type == CAJA_ICON_DND_XDNDDIRECTSAVE &&
-            dest->details->drag_data == NULL)
-    {
-        dest->details->have_drag_data = FALSE;
-    }
 
     get_drag_data (dest, drop);
     remove_scroll_timeout (dest);
@@ -1522,11 +1294,10 @@ caja_tree_view_drag_dest_class_init (CajaTreeViewDragDestClass *class)
                       G_STRUCT_OFFSET (CajaTreeViewDragDestClass,
                                        handle_raw),
                       NULL, NULL,
-                      caja_marshal_VOID__POINTER_INT_STRING_STRING_ENUM_INT_INT,
-                      G_TYPE_NONE, 7,
+                      caja_marshal_VOID__POINTER_INT_STRING_ENUM_INT_INT,
+                      G_TYPE_NONE, 6,
                       G_TYPE_POINTER,
                       G_TYPE_INT,
-                      G_TYPE_STRING,
                       G_TYPE_STRING,
                       GDK_TYPE_DRAG_ACTION,
                       G_TYPE_INT,

@@ -72,9 +72,6 @@ caja_connect_server_dialog_display_location_async (CajaConnectServerDialog *self
     						   gpointer user_data)
 {
     CajaWindow *window;
-    GtkWidget *widget;
-
-    widget = GTK_WIDGET (self);
 
     display_location_res =
         g_simple_async_result_new (G_OBJECT (self),
@@ -82,14 +79,12 @@ caja_connect_server_dialog_display_location_async (CajaConnectServerDialog *self
         			   caja_connect_server_dialog_display_location_async);
 
     if (g_settings_get_boolean (caja_preferences, CAJA_PREFERENCES_ALWAYS_USE_BROWSER)) {
-        window = caja_application_create_navigation_window (application,
-        						    gtk_widget_get_screen (widget));
+        window = caja_application_create_navigation_window (application);
     } else {
     	window = caja_application_get_spatial_window (application,
     							  NULL,
     							  NULL,
     							  location,
-    							  gtk_widget_get_screen (widget),
     							  NULL);
     }
 

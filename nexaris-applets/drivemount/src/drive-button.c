@@ -566,7 +566,6 @@ static void
 open_drive (DriveButton *self,
             GtkWidget   *item)
 {
-    GdkScreen *screen;
     GtkWidget *dialog;
     GError *error = NULL;
     GFile *file = NULL;
@@ -594,8 +593,6 @@ open_drive (DriveButton *self,
     if (app_info) {
         GdkDisplay *display = gtk_widget_get_display (item);
         launch_context = gdk_display_get_app_launch_context (display);
-        screen = gtk_widget_get_screen (GTK_WIDGET (self));
-        gdk_app_launch_context_set_screen (launch_context, screen);
         files = g_list_prepend (files, file);
         g_app_info_launch (app_info,
         files,

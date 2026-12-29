@@ -41,7 +41,7 @@ applet_focus_cb (GtkWidget         *widget,
                  StickyNotesApplet *applet);
 
 void
-install_check_click_on_desktop (GdkScreen *screen);
+install_check_click_on_desktop (GdkDisplay *screen);
 void
 applet_change_orient_cb (NexarisPanelApplet       *nexaris_panel_applet,
                          NexarisPanelAppletOrient  orient,

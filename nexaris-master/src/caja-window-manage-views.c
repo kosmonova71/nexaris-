@@ -605,15 +605,13 @@ caja_window_slot_open_location_full (CajaWindowSlot *slot,
         target_window = window;
     } else if (target_navigation) {
         target_window = caja_application_create_navigation_window
-            (window->application,
-             gtk_window_get_screen (GTK_WINDOW (window)));
+            (window->application);
     } else {
         target_window = caja_application_get_spatial_window
             (window->application,
              window,
              NULL,
              location,
-             gtk_window_get_screen (GTK_WINDOW (window)),
              &existing);
     }
 

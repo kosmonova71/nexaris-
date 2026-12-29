@@ -51,7 +51,7 @@ void caja_launch_application_from_command_array (GdkScreen                      
         const char                        *command_string,
         gboolean                           use_terminal,
         const char * const *               parameters);
-void caja_launch_desktop_file		 (GdkScreen                         *screen,
+void caja_launch_desktop_file		 (GdkDisplay                        *display,
                                       const char                        *desktop_file_uri,
                                       const GList                       *parameter_uris,
                                       GtkWindow                         *parent_window);

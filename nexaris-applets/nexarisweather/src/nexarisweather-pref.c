@@ -824,7 +824,6 @@ static void help_cb(GtkDialog* dialog, NexarisWeatherPref* pref)
 		                  G_CALLBACK (gtk_widget_destroy),
 		                  NULL);
 		gtk_window_set_resizable (GTK_WINDOW (error_dialog), FALSE);
-		gtk_window_set_screen (GTK_WINDOW (error_dialog), gtk_widget_get_screen (GTK_WIDGET (dialog)));
 		gtk_widget_set_visible (error_dialog, TRUE);
 		g_error_free (error);
 		error = NULL;
@@ -887,7 +886,6 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 	gtk_dialog_set_default_response (GTK_DIALOG (pref), GTK_RESPONSE_CLOSE);
 	gtk_container_set_border_width (GTK_CONTAINER (pref), 5);
 	gtk_window_set_resizable (GTK_WINDOW (pref), TRUE);
-	gtk_window_set_screen (GTK_WINDOW (pref), gtk_widget_get_screen (GTK_WIDGET (pref->priv->applet->applet)));
 
 	pref_vbox = gtk_dialog_get_content_area (GTK_DIALOG (pref));
 	gtk_box_set_spacing (GTK_BOX (pref_vbox), 2);

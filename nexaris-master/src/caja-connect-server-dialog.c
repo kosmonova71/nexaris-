@@ -1188,8 +1188,6 @@ caja_connect_server_dialog_new (CajaWindow *window)
 
     if (window)
     {
-        gtk_window_set_screen (GTK_WINDOW (dialog),
-                               gtk_window_get_screen (GTK_WINDOW (window)));
         conndlg->details->application = window->application;
     }
 

@@ -2203,8 +2203,7 @@ volume_mounted_cb (GVolume *volume,
                 CajaWindow *cur, *new;
 
                 cur = CAJA_WINDOW (sidebar->window);
-                new = caja_application_create_navigation_window (cur->application,
-                        gtk_window_get_screen (GTK_WINDOW (cur)));
+                new = caja_application_create_navigation_window (cur->application);
                 caja_window_go_to (new, location);
             }
         }
@@ -2286,8 +2285,7 @@ open_selected_bookmark (CajaPlacesSidebar   *sidebar,
             CajaWindow *cur, *new;
 
             cur = CAJA_WINDOW (sidebar->window);
-            new = caja_application_create_navigation_window (cur->application,
-                    gtk_window_get_screen (GTK_WINDOW (cur)));
+            new = caja_application_create_navigation_window (cur->application);
             caja_window_go_to (new, location);
         }
         g_object_unref (location);

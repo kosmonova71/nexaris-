@@ -292,7 +292,7 @@ icon_set_position_full (CajaIcon *icon,
     if (caja_icon_container_get_is_fixed_size (container))
     {
         /*Use the older and well tested code in x11*/
-        display = gdk_screen_get_display (gdk_screen_get_default());
+        display = gdk_display_get_default();
 #ifdef GDK_WINDOWING_X11
         if  (GDK_IS_X11_DISPLAY (display))
         {
@@ -5288,19 +5288,17 @@ caja_icon_container_search_position_func (CajaIconContainer *container,
     gint cont_x, cont_y;
     gint cont_width, cont_height;
     GdkWindow *cont_window;
-    GdkScreen *screen;
     GtkRequisition requisition;
     GdkMonitor *monitor_num;
     GdkRectangle monitor;
     GdkRectangle workarea = {0};
 
     cont_window = gtk_widget_get_window (GTK_WIDGET (container));
-    screen = gdk_window_get_screen (cont_window);
 
     monitor_num = gdk_display_get_monitor_at_window (gdk_display_get_default(), cont_window);
     gdk_monitor_get_workarea(monitor_num, &workarea);
 
-    monitor_num = gdk_display_get_monitor_at_window (gdk_screen_get_display (screen),
+    monitor_num = gdk_display_get_monitor_at_window (gdk_display_get_default(),
                                                      cont_window);
     gdk_monitor_get_geometry (monitor_num, &monitor);
 
@@ -6479,11 +6477,10 @@ caja_icon_container_class_init (CajaIconContainerClass *class)
                         G_STRUCT_OFFSET (CajaIconContainerClass,
                                          handle_raw),
                         NULL, NULL,
-                        caja_marshal_VOID__POINTER_INT_STRING_STRING_ENUM_INT_INT,
-                        G_TYPE_NONE, 7,
+                        caja_marshal_VOID__POINTER_INT_STRING_ENUM_INT_INT,
+                        G_TYPE_NONE, 6,
                         G_TYPE_POINTER,
                         G_TYPE_INT,
-                        G_TYPE_STRING,
                         G_TYPE_STRING,
                         GDK_TYPE_DRAG_ACTION,
                         G_TYPE_INT,

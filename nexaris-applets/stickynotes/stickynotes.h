@@ -72,7 +72,7 @@ typedef struct
 
 } StickyNote;
 
-StickyNote * stickynote_new (GdkScreen *screen);
+StickyNote * stickynote_new (GdkDisplay *screen);
 void stickynote_free (StickyNote *note);
 
 gboolean stickynote_get_empty (const StickyNote *note);
@@ -95,10 +95,10 @@ void stickynote_set_fixed_size (StickyNote *note,
 
 void stickynote_change_properties (StickyNote *note);
 
-void stickynotes_add (GdkScreen *screen);
+void stickynotes_add (GdkDisplay *screen);
 void stickynotes_remove (StickyNote *note);
 void stickynotes_save (void);
 gboolean stickynotes_save_now (void);
-void stickynotes_load (GdkScreen *screen);
+void stickynotes_load (GdkDisplay *screen);
 
 #endif /* __STICKYNOTES_H__ */

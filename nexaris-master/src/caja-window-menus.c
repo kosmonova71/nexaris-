@@ -593,11 +593,9 @@ static void
 action_backgrounds_and_emblems_callback (GtkAction *action,
         gpointer user_data)
 {
-    GtkWindow *window;
+    (void) action;
 
-    window = GTK_WINDOW (user_data);
-
-    caja_property_browser_show (gtk_window_get_screen (window));
+    caja_property_browser_show ();
 }
 
 #define ABOUT_GROUP "About"

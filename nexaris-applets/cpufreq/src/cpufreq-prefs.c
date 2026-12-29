@@ -582,8 +582,7 @@ cpufreq_prefs_dialog_create (CPUFreqPrefs *prefs)
 }
 
 void
-cpufreq_preferences_dialog_run (CPUFreqPrefs *prefs,
-                                GdkScreen    *screen)
+cpufreq_preferences_dialog_run (CPUFreqPrefs *prefs)
 {
     g_return_if_fail (CPUFREQ_IS_PREFS (prefs));
 
@@ -594,7 +593,6 @@ cpufreq_preferences_dialog_run (CPUFreqPrefs *prefs,
     }
 
     cpufreq_prefs_dialog_create (prefs);
-    gtk_window_set_screen (GTK_WINDOW (prefs->priv->dialog), screen);
 
     cpufreq_prefs_dialog_update_sensitivity (prefs);
     cpufreq_prefs_dialog_update_visibility (prefs);

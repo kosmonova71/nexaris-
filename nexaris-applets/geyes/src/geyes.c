@@ -382,8 +382,6 @@ help_cb (GtkAction  *action,
                           G_CALLBACK (gtk_widget_destroy),
                           NULL);
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-        gtk_window_set_screen (GTK_WINDOW (dialog),
-                               gtk_widget_get_screen (GTK_WIDGET (eyes_applet->applet)));
         gtk_widget_set_visible (dialog, TRUE);
         g_clear_error (&error);
     }

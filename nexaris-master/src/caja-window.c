@@ -308,8 +308,7 @@ caja_window_new_window (CajaWindow *window)
 
         /*Create a new window*/
         new_window = caja_application_create_navigation_window (
-                     window->application,
-        gtk_window_get_screen (GTK_WINDOW (window)));
+                     window->application);
 
         /*Create a slot in the new window.*/
         new_slot = new_window->details->active_pane->active_slot;
@@ -562,18 +561,28 @@ caja_window_zoom_to_default (CajaWindow *window)
  * (The user can still stretch the window taller if desired).
  */
 static guint
-get_max_forced_height (GdkScreen *screen)
+get_max_forced_height (GdkDisplay *display)
 {
-    return (gdk_screen_get_height (screen) * 90) / 100;
+    GListModel *monitors = gdk_display_get_monitors (display);
+    GdkMonitor *monitor = GDK_MONITOR (g_list_model_get_item (monitors, 0));
+    GdkRectangle geometry;
+    gdk_monitor_get_geometry (monitor, &geometry);
+    g_object_unref (monitor);
+    return (geometry.height * 90) / 100;
 }
 
 /* Code should never force the window wider than this size.
  * (The user can still stretch the window wider if desired).
  */
 static guint
-get_max_forced_width (GdkScreen *screen)
+get_max_forced_width (GdkDisplay *display)
 {
-    return (gdk_screen_get_width (screen) * 90) / 100;
+    GListModel *monitors = gdk_display_get_monitors (display);
+    GdkMonitor *monitor = GDK_MONITOR (g_list_model_get_item (monitors, 0));
+    GdkRectangle geometry;
+    gdk_monitor_get_geometry (monitor, &geometry);
+    g_object_unref (monitor);
+    return (geometry.width * 90) / 100;
 }
 
 /* This must be called when construction of CajaWindow is finished,
@@ -583,16 +592,16 @@ get_max_forced_width (GdkScreen *screen)
 static void
 caja_window_set_initial_window_geometry (CajaWindow *window)
 {
-    GdkScreen *screen;
+    GdkDisplay *display;
     guint max_width_for_screen, max_height_for_screen;
 
     guint default_width = 0;
     guint default_height = 0;
 
-    screen = gtk_window_get_screen (GTK_WINDOW (window));
+    display = gtk_widget_get_display (GTK_WIDGET (window));
 
-    max_width_for_screen = get_max_forced_width (screen);
-    max_height_for_screen = get_max_forced_height (screen);
+    max_width_for_screen = get_max_forced_width (display);
+    max_height_for_screen = get_max_forced_height (display);
 
     EEL_CALL_METHOD (CAJA_WINDOW_CLASS, window,
                      get_default_size, (window, &default_width, &default_height));

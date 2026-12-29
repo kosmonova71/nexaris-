@@ -475,7 +475,6 @@ void                fm_directory_view_handle_raw_drop                 (FMDirecto
         const char       *raw_data,
         int               length,
         const char       *target_uri,
-        const char       *direct_save_uri,
         GdkDragAction     action,
         int               x,
         int               y);

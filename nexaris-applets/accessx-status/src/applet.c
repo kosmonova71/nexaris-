@@ -165,7 +165,6 @@ help_cb (GtkAction*           action,
          AccessxStatusApplet* sapplet)
 {
     GError* error = NULL;
-    GdkScreen* screen = gtk_widget_get_screen (GTK_WIDGET (sapplet->applet));
 
     gtk_show_uri_on_window (NULL,
                             "help:nexaris-accessx-status",
@@ -186,7 +185,6 @@ help_cb (GtkAction*           action,
                           G_CALLBACK (gtk_widget_destroy),
                           NULL);
 
-        gtk_window_set_screen (GTK_WINDOW (dialog), screen);
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 
         gtk_widget_set_visible (dialog, TRUE);
@@ -199,7 +197,6 @@ dialog_cb (GtkAction*           action,
            AccessxStatusApplet* sapplet)
 {
     GError* error = NULL;
-    GdkScreen *screen;
     GdkAppLaunchContext *launch_context;
     GAppInfo *appinfo;
 
@@ -209,7 +206,6 @@ dialog_cb (GtkAction*           action,
         return;
     }
 
-    screen = gtk_widget_get_screen (GTK_WIDGET (sapplet->applet));
     appinfo = g_app_info_create_from_commandline ("nexaris-keyboard-properties --a11y",
                                                   _("Open the keyboard preferences dialog"),
                                                   G_APP_INFO_CREATE_NONE,
@@ -219,12 +215,7 @@ dialog_cb (GtkAction*           action,
         launch_context =
             gdk_display_get_app_launch_context (gtk_widget_get_display (GTK_WIDGET (sapplet->applet)));
 
-        gdk_app_launch_context_set_screen (launch_context, screen);
-        g_app_info_launch (appinfo,
-                           NULL,
-                           G_APP_LAUNCH_CONTEXT (launch_context),
-                           &error);
-
+        g_app_info_launch (appinfo, NULL, G_APP_LAUNCH_CONTEXT (launch_context), &error);
         g_object_unref (launch_context);
     }
 
@@ -241,7 +232,6 @@ dialog_cb (GtkAction*           action,
                           G_CALLBACK (gtk_widget_destroy),
                           NULL);
 
-        gtk_window_set_screen (GTK_WINDOW (dialog), screen);
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 
         gtk_widget_set_visible (dialog, TRUE);
@@ -1335,9 +1325,6 @@ popup_error_dialog (AccessxStatusApplet* sapplet)
     g_signal_connect (dialog, "response",
                       G_CALLBACK (gtk_widget_destroy),
                       NULL);
-
-    gtk_window_set_screen (GTK_WINDOW (dialog),
-                           gtk_widget_get_screen (GTK_WIDGET (sapplet->applet)));
 
     gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 

@@ -3206,11 +3206,11 @@ icon_view_handle_text (CajaIconContainer *container, const char *text,
 
 static void
 icon_view_handle_raw (CajaIconContainer *container, const char *raw_data,
-                      int length, const char *target_uri, const char *direct_save_uri,
+                      int length, const char *target_uri,
                       GdkDragAction action, int x, int y, FMIconView *view)
 {
     fm_directory_view_handle_raw_drop (FM_DIRECTORY_VIEW (view),
-                                       raw_data, length, target_uri, direct_save_uri, action, x, y);
+                                       raw_data, length, target_uri, action, x, y);
 }
 
 static char *

@@ -49,7 +49,7 @@ set_icon_geometry (GdkWindow *window,
 {
 #ifdef GDK_WINDOWING_X11
     /*This is x11-only, so return in wayland or anything else*/
-    GdkScreen *screen = gdk_screen_get_default();
+    GdkDisplay *screen = gdk_display_get_default();
     if (!(GDK_IS_X11_DISPLAY (gdk_screen_get_display (screen))))
         return;
 
@@ -104,7 +104,7 @@ buffer_changed (GtkTextBuffer *buffer,
 /* Create a new (empty) Sticky Note at a specific position
    and with specific size */
 static StickyNote *
-stickynote_new_aux (GdkScreen *screen,
+stickynote_new_aux (GdkDisplay *screen,
                     gint       x,
                     gint       y,
                     gint       w,
@@ -126,7 +126,6 @@ stickynote_new_aux (GdkScreen *screen,
 
     note->w_window = GTK_WIDGET (gtk_builder_get_object (builder,
                                                          "stickynote_window"));
-    gtk_window_set_screen (GTK_WINDOW (note->w_window),screen);
     gtk_window_set_decorated (GTK_WINDOW (note->w_window), FALSE);
     gtk_window_set_skip_taskbar_hint (GTK_WINDOW (note->w_window), TRUE);
     gtk_window_set_skip_pager_hint (GTK_WINDOW (note->w_window), TRUE);
@@ -178,7 +177,6 @@ stickynote_new_aux (GdkScreen *screen,
     note->w_properties =
         GTK_WIDGET (gtk_builder_get_object (builder,
                                             "stickynote_properties"));
-    gtk_window_set_screen (GTK_WINDOW (note->w_properties), screen);
 
     note->w_entry =
         GTK_WIDGET (gtk_builder_get_object (builder, "title_entry"));
@@ -398,7 +396,7 @@ stickynote_new_aux (GdkScreen *screen,
 
 /* Create a new (empty) Sticky Note */
 StickyNote *
-stickynote_new (GdkScreen *screen)
+stickynote_new (GdkDisplay *screen)
 {
     return stickynote_new_aux (screen, -1, -1, 0, 0);
 }
@@ -751,7 +749,7 @@ stickynote_set_visible (StickyNote *note,
          */
 #ifdef GDK_WINDOWING_X11
         {
-            GdkScreen *screen = gdk_screen_get_default();
+    GdkDisplay *screen = gdk_display_get_default();
             if (GDK_IS_X11_DISPLAY (gdk_screen_get_display (screen)))
             {
                 if (g_settings_get_boolean (stickynotes->settings, "sticky"))
@@ -817,7 +815,7 @@ void stickynote_set_fixed_size (StickyNote *note,
 
 /* Add a sticky note */
 void
-stickynotes_add (GdkScreen *screen)
+stickynotes_add (GdkDisplay *screen)
 {
     StickyNote *note;
 
@@ -888,7 +886,7 @@ stickynotes_save_now (void)
     xmlDocSetRootElement (doc, root);
     xmlNewProp (root, XML_CHAR ("version"), XML_CHAR (VERSION));
 #ifdef GDK_WINDOWING_X11
-    GdkDisplay *display = gdk_screen_get_display (gdk_screen_get_default());
+    GdkDisplay *display = gdk_display_get_default();
     if (GDK_IS_X11_DISPLAY (display))
     {
         WnckScreen *wnck_screen = wnck_screen_get_default ();
@@ -1012,7 +1010,7 @@ stickynotes_save (void)
 
 /* Load all sticky notes from an XML configuration file */
 void
-stickynotes_load (GdkScreen *screen)
+stickynotes_load (GdkDisplay *screen)
 {
     xmlDocPtr doc = NULL;
     xmlNodePtr root;
@@ -1021,7 +1019,7 @@ stickynotes_load (GdkScreen *screen)
     GList *new_nodes; /* Lists of xmlNodePtr's */
     int x, y, w, h;
 #ifdef GDK_WINDOWING_X11
-    GdkDisplay *display = gdk_screen_get_display (gdk_screen_get_default());
+    GdkDisplay *display = gdk_display_get_default();
 #endif
 
     /* The XML file is $HOME/.config/Nexaris/stickynotes-applet, most probably */

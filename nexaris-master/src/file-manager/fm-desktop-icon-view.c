@@ -127,25 +127,27 @@ get_icon_container (FMDesktopIconView *icon_view)
 
 static void
 icon_container_set_workarea (CajaIconContainer *icon_container,
-                             GdkScreen             *screen,
-                             long                  *workareas,
-                             int                    n_items)
+                             GdkDisplay        *display,
+                             long               *workareas,
+                             int                 n_items)
 {
     int left, right, top, bottom;
     int screen_width, screen_height;
     int scale;
     int i;
-    GdkDisplay *display;
 
     left = right = top = bottom = 0;
 
-    display = gdk_screen_get_display (screen);
 #ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (display))
     {
-       scale = gdk_window_get_scale_factor (gdk_screen_get_root_window (screen));
-       screen_width = WidthOfScreen (gdk_x11_screen_get_xscreen (gdk_x11_display_get_screen (screen))) / scale;
-       screen_height = HeightOfScreen (gdk_x11_screen_get_xscreen (gdk_x11_display_get_screen (screen))) / scale;
+        GdkRectangle geometry = {0};
+        GdkMonitor *monitor;
+        monitor = gdk_display_get_primary_monitor (display);
+        gdk_monitor_get_geometry (monitor, &geometry);
+        screen_width = geometry.width;
+        screen_height = geometry.height;
+        scale = 1;
     }
     else
 #endif /* GDK_WINDOWING_X11 */
@@ -292,14 +294,12 @@ static void
 realized_callback (GtkWidget *widget, FMDesktopIconView *desktop_icon_view)
 {
     GdkWindow *root_window;
-    GdkScreen *screen;
     GdkDisplay *display;
     GtkAllocation allocation;
 
     g_return_if_fail (desktop_icon_view->priv->root_window == NULL);
 
-    screen = gtk_widget_get_screen (widget);
-    display = gdk_screen_get_display (screen);
+    display = gtk_widget_get_display (widget);
 
     /* Ugly HACK for the problem that the views realize at the
      * wrong size and then get resized. (This is a problem with
@@ -575,11 +575,11 @@ action_new_launcher_callback (GtkAction *action, gpointer data)
 
     desktop_directory = caja_get_desktop_directory ();
 
-    caja_launch_application_from_command (gtk_widget_get_screen (GTK_WIDGET (data)),
-                                          "nexaris-desktop-item-edit",
-                                          "nexaris-desktop-item-edit",
-                                          FALSE,
-                                          "--create-new", desktop_directory, NULL);
+	caja_launch_application_from_command (gtk_widget_get_display (GTK_WIDGET (data)),
+                                           "nexaris-desktop-item-edit",
+                                           "nexaris-desktop-item-edit",
+                                           FALSE,
+                                           "--create-new", desktop_directory, NULL);
     g_free (desktop_directory);
 
 }
@@ -608,7 +608,7 @@ action_change_background_callback (GtkAction *action,
 #endif
     /*Get the new background and switch to it in x11*/
     {
-        caja_launch_application_from_command (gtk_widget_get_screen (GTK_WIDGET (data)),
+        caja_launch_application_from_command (gtk_widget_get_display (GTK_WIDGET (data)),
                                               _("Background"),
                                               "nexaris-appearance-properties",
                                               FALSE,

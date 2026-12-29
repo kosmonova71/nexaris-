@@ -5472,9 +5472,6 @@ create_properties_window (StartupData *startup_data)
 
 	window->details->target_files = caja_file_list_copy (startup_data->target_files);
 
-	gtk_window_set_screen (GTK_WINDOW (window),
-			       gtk_widget_get_screen (startup_data->parent_widget));
-
 	gtk_window_set_type_hint (GTK_WINDOW (window), GDK_WINDOW_TYPE_HINT_DIALOG);
 
 	/* Set initial window title */
@@ -5749,8 +5746,6 @@ fm_properties_window_present (GList *original_files,
 	/* Look to see if there's already a window for this file. */
 	existing_window = get_existing_window (original_files);
 	if (existing_window != NULL) {
-		gtk_window_set_screen (existing_window,
-				       gtk_widget_get_screen (parent_widget));
 		gtk_window_present (existing_window);
 		return;
 	}

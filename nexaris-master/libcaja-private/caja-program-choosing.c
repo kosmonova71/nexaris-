@@ -315,7 +315,7 @@ caja_launch_application_by_uri (GAppInfo *application,
  * @...: Passed as parameters to the application after quoting each of them.
  */
 void
-caja_launch_application_from_command (GdkScreen  *screen,
+caja_launch_application_from_command (GdkDisplay *screen,
                                       const char *name,
                                       const char *command_string,
                                       gboolean use_terminal,
@@ -383,7 +383,7 @@ caja_launch_application_from_command (GdkScreen  *screen,
  * @parameters: Passed as parameters to the application after quoting each of them.
  */
 void
-caja_launch_application_from_command_array (GdkScreen  *screen,
+caja_launch_application_from_command_array (GdkDisplay *screen,
         const char *name,
         const char *command_string,
         gboolean use_terminal,
@@ -439,7 +439,7 @@ caja_launch_application_from_command_array (GdkScreen  *screen,
 }
 
 void
-caja_launch_desktop_file (GdkScreen   *screen,
+caja_launch_desktop_file (GdkDisplay *screen,
                           const char  *desktop_file_uri,
                           const GList *parameter_uris,
                           GtkWindow   *parent_window)

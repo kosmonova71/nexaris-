@@ -973,16 +973,6 @@ init_common (gsize job_size,
 	common->time = g_timer_new ();
 	common->inhibit_cookie = -1;
 	common->screen_num = 0;
-	if (parent_window) {
-		GdkScreen *screen;
-
-		screen = gtk_widget_get_screen (GTK_WIDGET (parent_window));
-		/*common->screen_num = gdk_x11_screen_get_screen_number (screen);*
-		 *https://discourse.ubuntu.com/t/porting-nexaris-apps-to-wayland/12670
-         *Screen number is always 0 with >GTK 3.22 so we can just use zero here
-         */
-         common->screen_num = 0;
-	}
 
 	return common;
 }
@@ -2325,12 +2315,6 @@ prompt_empty_trash (GtkWindow *parent_window)
 {
 	gint                    result;
 	GtkWidget               *dialog;
-	GdkScreen               *screen;
-
-	screen = NULL;
-	if (parent_window != NULL) {
-		screen = gtk_widget_get_screen (GTK_WIDGET (parent_window));
-	}
 
 	/* Do we need to be modal ? */
 	dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL,
@@ -2355,9 +2339,6 @@ prompt_empty_trash (GtkWindow *parent_window)
 	gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_ACCEPT);
 	gtk_window_set_title (GTK_WINDOW (dialog), ""); /* as per HIG */
 	gtk_window_set_skip_taskbar_hint (GTK_WINDOW (dialog), TRUE);
-	if (screen) {
-		gtk_window_set_screen (GTK_WINDOW (dialog), screen);
-	}
 	/* GTK4: ATK was removed; accessibility roles are handled by
 	 * GtkAccessible now. */
 

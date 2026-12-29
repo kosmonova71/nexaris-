@@ -704,8 +704,6 @@ location_button_clicked_callback (GtkWidget         *widget,
         g_object_unref (location);
     }
 
-    gtk_menu_set_screen (GTK_MENU (popup), gtk_widget_get_screen (widget));
-
     loop = g_main_loop_new (NULL, FALSE);
 
     /* GTK4: the compat menu is a GtkPopover; "closed" replaces the

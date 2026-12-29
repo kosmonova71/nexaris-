@@ -181,7 +181,7 @@ eel_nexaris_make_terminal_command (const char *command)
 
 void
 eel_nexaris_open_terminal_on_screen (const char *command,
-                                  GdkScreen  *screen)
+                                  GdkDisplay  *screen)
 {
     char *command_line;
 

@@ -271,7 +271,8 @@ if have_wayland
   if json_glib_dep.found()
     config_h.set('HAVE_JSON_GLIB', true)
     nexaris_panel_deps += json_glib_dep
-  endif
+endif
+
 endif
 
 executable('nexaris-panel',
@@ -321,3 +322,12 @@ nexaris_panel_desktop = i18n.merge_file(
   install: true,
   install_dir: join_paths(nexaris_panel_datadir, 'applications'),
 )
+
+desktop_file_validate = find_program('desktop-file-validate', required: false)
+if desktop_file_validate.found()
+  test(
+    'validate-desktop',
+    desktop_file_validate,
+    args: [nexaris_panel_desktop.full_path()],
+  )
+endif

@@ -132,13 +132,12 @@ typedef struct
                                            int x,
                                            int y);
     void	     (* handle_raw)		  (CajaIconContainer *container,
-                                       char *raw_data,
-                                       int length,
-                                       const char *target_uri,
-                                       const char *direct_save_uri,
-                                       GdkDragAction action,
-                                       int x,
-                                       int y);
+                                        char *raw_data,
+                                        int length,
+                                        const char *target_uri,
+                                        GdkDragAction action,
+                                        int x,
+                                        int y);
 
     /* Queries on the container for subclass/client.
      * These must be implemented. The default "do nothing" is not good enough.

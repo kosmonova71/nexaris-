@@ -40,6 +40,6 @@ char *        eel_nexaris_make_terminal_command                         (const c
 
 /* Open up a new terminal, optionally passing in a command to execute */
 void          eel_nexaris_open_terminal_on_screen                       (const char               *command,
-        GdkScreen                *screen);
+        GdkDisplay               *screen);
 
 #endif /* EEL_Nexaris_EXTENSIONS_H */

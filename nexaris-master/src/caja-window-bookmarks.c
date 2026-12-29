@@ -165,8 +165,6 @@ caja_window_edit_bookmarks (CajaWindow *window)
 
     dialog = get_or_create_bookmarks_window (window);
 
-    gtk_window_set_screen (
-        dialog, gtk_window_get_screen (GTK_WINDOW (window)));
     gtk_window_present (dialog);
 }
 

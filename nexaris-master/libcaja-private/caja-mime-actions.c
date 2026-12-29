@@ -1324,12 +1324,6 @@ choose_program (GtkDialog *message_dialog, int response, gpointer callback_data)
                             caja_file_ref (file),
                             (GDestroyNotify)caja_file_unref);
 
-    gtk_window_set_screen (GTK_WINDOW (dialog),
-                           gtk_widget_get_screen (GTK_WIDGET (callback_data)));
-
-    /* Destroy the message dialog after ref:ing the file */
-    gtk_widget_destroy (GTK_WIDGET (message_dialog));
-
     gtk_widget_set_visible (dialog, TRUE);
 
     g_signal_connect_object (dialog,
@@ -1670,19 +1664,18 @@ untrusted_launcher_response_callback (GtkDialog *dialog,
                                       int response_id,
                                       ActivateParametersDesktop *parameters)
 {
-    GdkScreen *screen;
+    GdkDisplay *display;
     char *uri;
     GFile *file;
 
     switch (response_id)
     {
     case RESPONSE_RUN:
-        screen = gtk_widget_get_screen (GTK_WIDGET (parameters->parent_window));
         uri = caja_file_get_uri (parameters->file);
         caja_debug_log (FALSE, CAJA_DEBUG_LOG_DOMAIN_USER,
                         "directory view activate_callback launch_desktop_file window=%p: %s",
                         parameters->parent_window, uri);
-        caja_launch_desktop_file (screen, uri, NULL,
+        caja_launch_desktop_file (gtk_widget_get_display (GTK_WIDGET (parameters->parent_window)), uri, NULL,
                                   parameters->parent_window);
         g_free (uri);
         break;
@@ -1708,10 +1701,7 @@ activate_desktop_file (ActivateParameters *parameters,
                        CajaFile *file)
 {
     ActivateParametersDesktop *parameters_desktop;
-    GdkScreen *screen;
     char *uri;
-
-    screen = gtk_widget_get_screen (GTK_WIDGET (parameters->parent_window));
 
     if (!caja_file_is_trusted_link (file))
     {
@@ -1762,7 +1752,10 @@ activate_desktop_file (ActivateParameters *parameters,
         g_signal_connect (dialog, "response",
                           G_CALLBACK (untrusted_launcher_response_callback),
                           parameters_desktop);
-        gtk_widget_set_visible (dialog, TRUE);
+    /* Destroy the dialog after ref:ing the file */
+    gtk_widget_destroy (GTK_WIDGET (dialog));
+
+    gtk_widget_set_visible (dialog, TRUE);
 
         g_free (display_name);
         g_free (secondary);
@@ -1773,7 +1766,7 @@ activate_desktop_file (ActivateParameters *parameters,
     caja_debug_log (FALSE, CAJA_DEBUG_LOG_DOMAIN_USER,
                     "directory view activate_callback launch_desktop_file window=%p: %s",
                     parameters->parent_window, uri);
-    caja_launch_desktop_file (screen, uri, NULL,
+    caja_launch_desktop_file (gtk_widget_get_display (GTK_WIDGET (parameters->parent_window)), uri, NULL,
                               parameters->parent_window);
     g_free (uri);
 }
@@ -1797,11 +1790,11 @@ activate_files (ActivateParameters *parameters)
     char *executable_path, *quoted_path, *name;
     char *old_working_dir;
     ActivationAction action;
-    GdkScreen *screen;
+    GdkDisplay *display;
     LaunchLocation *location;
     ApplicationLaunchParameters *one_parameters = NULL;
 
-    screen = gtk_widget_get_screen (GTK_WIDGET (parameters->parent_window));
+    display = gtk_widget_get_display (GTK_WIDGET (parameters->parent_window));
 
     launch_desktop_files = NULL;
     launch_files = NULL;
@@ -1886,7 +1879,7 @@ activate_files (ActivateParameters *parameters)
                         "directory view activate_callback launch_file window=%p: %s",
                         parameters->parent_window, quoted_path);
 
-        caja_launch_application_from_command (screen, name, quoted_path, FALSE, NULL);
+        caja_launch_application_from_command (display, name, quoted_path, FALSE, NULL);
         g_free (name);
         g_free (quoted_path);
         g_free (executable_path);
@@ -1908,7 +1901,7 @@ activate_files (ActivateParameters *parameters)
                         "directory view activate_callback launch_in_terminal window=%p: %s",
                         parameters->parent_window, quoted_path);
 
-        caja_launch_application_from_command (screen, name, quoted_path, TRUE, NULL);
+        caja_launch_application_from_command (display, name, quoted_path, TRUE, NULL);
         g_free (name);
         g_free (quoted_path);
         g_free (executable_path);

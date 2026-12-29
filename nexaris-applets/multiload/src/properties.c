@@ -550,9 +550,6 @@ multiload_properties_cb (GtkAction       *action,
     if (ma->prop_dialog) {
         dialog = ma->prop_dialog;
 
-        gtk_window_set_screen (GTK_WINDOW (dialog),
-                               gtk_widget_get_screen (GTK_WIDGET (ma->applet)));
-
         gtk_notebook_set_current_page (GTK_NOTEBOOK (ma->notebook),
                                        ma->last_clicked);
         gtk_window_present (GTK_WINDOW (dialog));
@@ -713,9 +710,6 @@ multiload_properties_cb (GtkAction       *action,
                       "value-changed", G_CALLBACK (on_net_threshold3_spin_button_value_changed), ma);
 
     g_object_unref (builder);
-
-    gtk_window_set_screen (GTK_WINDOW (ma->prop_dialog),
-                           gtk_widget_get_screen (GTK_WIDGET (ma->applet)));
 
     gtk_widget_set_visible (ma->prop_dialog, TRUE);
 

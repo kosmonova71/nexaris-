@@ -118,14 +118,62 @@ enum
     AUTORUN_SEP,
     AUTORUN_OTHER_APP,
 };
-enum
+
+typedef struct
 {
-    COLUMN_AUTORUN_SURFACE,
-    COLUMN_AUTORUN_NAME,
-    COLUMN_AUTORUN_APP_INFO,
-    COLUMN_AUTORUN_X_CONTENT_TYPE,
-    COLUMN_AUTORUN_ITEM_TYPE,
-};
+    GdkPaintable *icon;
+    char *name;
+    GAppInfo *app_info;
+    char *x_content_type;
+    int type;
+} CajaAutorunItem;
+
+static CajaAutorunItem *
+caja_autorun_item_new (GdkPaintable *icon,
+                       const char *name,
+                       GAppInfo *app_info,
+                       const char *x_content_type,
+                       int type)
+{
+    CajaAutorunItem *item = g_new0 (CajaAutorunItem, 1);
+
+    item->icon = g_object_ref (icon);
+    item->name = g_strdup (name);
+    item->app_info = g_object_ref (app_info);
+    item->x_content_type = g_strdup (x_content_type);
+    item->type = type;
+
+    return item;
+}
+
+static void
+caja_autorun_item_free (CajaAutorunItem *item)
+{
+    g_clear_object (&item->icon);
+    g_free (item->name);
+    g_clear_object (&item->app_info);
+    g_free (item->x_content_type);
+    g_free (item);
+}
+
+static CajaAutorunItem *
+caja_autorun_item_copy (CajaAutorunItem *item)
+{
+    CajaAutorunItem *copy = g_new0 (CajaAutorunItem, 1);
+
+    copy->icon = g_object_ref (item->icon);
+    copy->name = g_strdup (item->name);
+    copy->app_info = g_object_ref (item->app_info);
+    copy->x_content_type = g_strdup (item->x_content_type);
+    copy->type = item->type;
+
+    return copy;
+}
+
+GType caja_autorun_item_get_type (void);
+
+G_DEFINE_BOXED_TYPE (CajaAutorunItem, caja_autorun_item,
+                     caja_autorun_item_copy, caja_autorun_item_free);
 
 static gboolean should_autorun_mount (GMount *mount);
 
@@ -254,24 +302,6 @@ caja_autorun_set_preferences (const char *x_content_type,
 
 }
 
-static gboolean
-combo_box_separator_func (GtkTreeModel *model,
-                          GtkTreeIter *iter,
-                          gpointer data)
-{
-    char *str;
-
-    gtk_tree_model_get (model, iter,
-                        1, &str,
-                        -1);
-    if (str != NULL)
-    {
-        g_free (str);
-        return FALSE;
-    }
-    return TRUE;
-}
-
 typedef struct
 {
     guint changed_signal_id;
@@ -348,35 +378,36 @@ dialog_destroy_cb (GtkWidget *object,
 }
 
 static void
-combo_box_changed (GtkComboBox *combo_box,
+combo_box_changed (GtkDropDown *drop_down,
+                   GParamSpec *pspec,
                    CajaAutorunComboBoxData *data)
 {
-    GtkTreeIter iter;
-    GtkTreeModel *model;
+    GListModel *model;
+    CajaAutorunItem *item;
     GAppInfo *app_info;
     char *x_content_type;
     int type;
+    guint pos;
 
-    model = NULL;
-    app_info = NULL;
-    x_content_type = NULL;
+    (void) pspec;
 
-    if (!gtk_combo_box_get_active_iter (combo_box, &iter))
+    model = gtk_drop_down_get_model (GTK_DROP_DOWN (drop_down));
+    pos = gtk_drop_down_get_selected (GTK_DROP_DOWN (drop_down));
+    if (model == NULL || pos == GTK_INVALID_LIST_POSITION)
     {
-        goto out;
+        return;
     }
 
-    model = gtk_combo_box_get_model (combo_box);
-    if (model == NULL)
+    item = g_list_model_get_item (model, pos);
+    if (item == NULL)
     {
-        goto out;
+        return;
     }
 
-    gtk_tree_model_get (model, &iter,
-                        COLUMN_AUTORUN_APP_INFO, &app_info,
-                        COLUMN_AUTORUN_X_CONTENT_TYPE, &x_content_type,
-                        COLUMN_AUTORUN_ITEM_TYPE, &type,
-                        -1);
+    app_info = item->app_info;
+    x_content_type = g_strdup (item->x_content_type);
+    type = item->type;
+    g_object_unref (item);
 
     switch (type)
     {
@@ -434,7 +465,7 @@ combo_box_changed (GtkComboBox *combo_box,
 
         dialog = caja_add_application_dialog_new (NULL, x_content_type);
         gtk_window_set_transient_for (GTK_WINDOW (dialog),
-                                      GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (combo_box))));
+                                      GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (drop_down))));
         g_signal_connect (dialog, "application_selected",
                           G_CALLBACK (other_application_selected),
                           data);
@@ -449,7 +480,6 @@ combo_box_changed (GtkComboBox *combo_box,
 
     }
 
-out:
     if (app_info != NULL)
     {
         g_object_unref (app_info);
@@ -521,6 +551,118 @@ caja_autorun_rebuild_combo_box (GtkWidget *combo_box)
  * GAppInfo instances that are deletable.
  */
 
+static GdkPaintable *
+caja_autorun_lookup_paintable (const char *icon_name,
+                               int         size,
+                               int         scale)
+{
+    GtkIconPaintable *paintable;
+
+    paintable = gtk_icon_theme_lookup_icon (gtk_icon_theme_get_default (),
+                                            icon_name,
+                                            NULL,
+                                            size,
+                                            scale,
+                                            GTK_TEXT_DIR_NONE,
+                                            0);
+    return paintable ? GDK_PAINTABLE (paintable) : NULL;
+}
+
+static void combo_factory_setup (GtkListItemFactory *factory,
+                                 GtkListItem          *list_item,
+                                 gpointer              user_data);
+static void combo_factory_bind (GtkListItemFactory *factory,
+                                GtkListItem          *list_item,
+                                gpointer              user_data);
+static void combo_factory_unbind (GtkListItemFactory *factory,
+                                  GtkListItem          *list_item,
+                                  gpointer              user_data);
+
+static GtkListItemFactory *
+create_combo_factory (void)
+{
+    GtkListItemFactory *factory;
+
+    factory = gtk_signal_list_item_factory_new ();
+    g_signal_connect (factory, "setup", G_CALLBACK (combo_factory_setup), NULL);
+    g_signal_connect (factory, "bind", G_CALLBACK (combo_factory_bind), NULL);
+    g_signal_connect (factory, "unbind", G_CALLBACK (combo_factory_unbind), NULL);
+
+    return factory;
+}
+
+static void
+combo_factory_setup (GtkListItemFactory *factory,
+                     GtkListItem              *list_item,
+                     gpointer                  user_data)
+{
+    GtkWidget *box;
+    GtkWidget *icon;
+    GtkWidget *label;
+
+    (void) factory;
+    (void) user_data;
+
+    box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+    gtk_widget_set_hexpand (box, FALSE);
+
+    icon = gtk_image_new ();
+    gtk_widget_set_valign (icon, GTK_ALIGN_CENTER);
+    gtk_box_append (GTK_BOX (box), icon);
+
+    label = gtk_label_new (NULL);
+    gtk_label_set_xalign (GTK_LABEL (label), 0);
+    gtk_box_append (GTK_BOX (box), label);
+
+    gtk_list_item_set_child (GTK_LIST_ITEM (list_item), box);
+    g_object_set_data (G_OBJECT (list_item), "caja-autorun-icon", icon);
+    g_object_set_data (G_OBJECT (list_item), "caja-autorun-label", label);
+}
+
+static void
+combo_factory_bind (GtkListItemFactory *factory,
+                    GtkListItem              *list_item,
+                    gpointer                  user_data)
+{
+    CajaAutorunItem *item;
+    GtkWidget *icon;
+    GtkWidget *label;
+
+    (void) factory;
+    (void) user_data;
+
+    item = gtk_list_item_get_item (GTK_LIST_ITEM (list_item));
+    icon = g_object_get_data (G_OBJECT (list_item), "caja-autorun-icon");
+    label = g_object_get_data (G_OBJECT (list_item), "caja-autorun-label");
+
+    if (item->icon)
+        gtk_image_set_from_paintable (GTK_IMAGE (icon), item->icon);
+    else if (item->app_info)
+        gtk_image_set_from_gicon (GTK_IMAGE (icon), g_app_info_get_icon (item->app_info));
+    else
+        gtk_image_set_from_paintable (GTK_IMAGE (icon), NULL);
+
+    gtk_label_set_label (GTK_LABEL (label), item->name ? item->name : "");
+}
+
+static void
+combo_factory_unbind (GtkListItemFactory *factory,
+                      GtkListItem              *list_item,
+                      gpointer                  user_data)
+{
+    GtkWidget *icon;
+    GtkWidget *label;
+
+    (void) factory;
+    (void) user_data;
+
+    icon = g_object_get_data (G_OBJECT (list_item), "caja-autorun-icon");
+    label = g_object_get_data (G_OBJECT (list_item), "caja-autorun-label");
+
+    gtk_image_set_from_paintable (GTK_IMAGE (icon), NULL);
+    gtk_label_set_label (GTK_LABEL (label), NULL);
+}
+
 void
 caja_autorun_prepare_combo_box (GtkWidget *combo_box,
                                 const char *x_content_type,
@@ -530,12 +672,10 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
                                 CajaAutorunComboBoxChanged changed_cb,
                                 gpointer user_data)
 {
-    GList *l;
     GList *app_info_list;
     GAppInfo *default_app_info;
-    GtkListStore *list_store;
-    GtkTreeIter iter;
-    cairo_surface_t *surface;
+    GListStore *store;
+    GtkDropDown *drop_down;
     int icon_size, icon_scale;
     int set_active;
     int num_apps;
@@ -544,8 +684,8 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
     gboolean pref_ignore;
     gboolean pref_open_folder;
     CajaAutorunComboBoxData *data;
-    GtkCellRenderer *renderer;
     gboolean new_data;
+    guint index;
 
     caja_autorun_get_preferences (x_content_type, &pref_start_app, &pref_ignore, &pref_open_folder);
     pref_ask = !pref_start_app && !pref_ignore && !pref_open_folder;
@@ -561,198 +701,132 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
     default_app_info = g_app_info_get_default_for_type (x_content_type, FALSE);
     num_apps = g_list_length (app_info_list);
 
-    list_store = gtk_list_store_new (5,
-                                     CAIRO_GOBJECT_TYPE_SURFACE,
-                                     G_TYPE_STRING,
-                                     G_TYPE_APP_INFO,
-                                     G_TYPE_STRING,
-                                     G_TYPE_INT);
+    drop_down = GTK_DROP_DOWN (combo_box);
+
+    /* Replace any previous model, freeing its items */
+    {
+        GListModel *old_model = gtk_drop_down_get_model (drop_down);
+        if (old_model != NULL)
+        {
+            guint n = g_list_model_get_n_items (old_model);
+            guint i;
+
+            for (i = 0; i < n; i++)
+            {
+                CajaAutorunItem *item = g_list_model_get_item (old_model, i);
+                caja_autorun_item_free (item);
+                g_object_unref (item);
+            }
+            g_object_unref (old_model);
+        }
+    }
+
+    store = g_list_store_new (caja_autorun_item_get_type ());
+    gtk_drop_down_set_factory (drop_down, create_combo_factory ());
+    gtk_drop_down_set_model (drop_down, G_LIST_MODEL (store));
+
+    index = 0;
 
     /* no apps installed */
     if (num_apps == 0)
     {
-        gtk_list_store_append (list_store, &iter);
-        surface = gtk_icon_theme_load_surface (gtk_icon_theme_get_default (),
-                                               "dialog-error",
-                                               icon_size,
-                                               icon_scale,
-                                               NULL,
-                                               0,
-                                               NULL);
+        CajaAutorunItem *item;
+        GdkPaintable *paintable;
 
-        /* TODO: integrate with PackageKit-nexaris to find applications */
-
-        gtk_list_store_set (list_store, &iter,
-                            COLUMN_AUTORUN_SURFACE, surface,
-                            COLUMN_AUTORUN_NAME, _("No applications found"),
-                            COLUMN_AUTORUN_APP_INFO, NULL,
-                            COLUMN_AUTORUN_X_CONTENT_TYPE, x_content_type,
-                            COLUMN_AUTORUN_ITEM_TYPE, AUTORUN_ASK,
-                            -1);
-        cairo_surface_destroy (surface);
+        paintable = caja_autorun_lookup_paintable ("dialog-error", icon_size, icon_scale);
+        item = caja_autorun_item_new (paintable, _("No applications found"), NULL, x_content_type, AUTORUN_ASK);
+        g_clear_object (&paintable);
+        g_list_store_append (store, item);
+        caja_autorun_item_free (item);
     }
     else
     {
         if (include_ask)
         {
-            gtk_list_store_append (list_store, &iter);
-            surface = gtk_icon_theme_load_surface (gtk_icon_theme_get_default (),
-                                                   "dialog-question",
-                                                   icon_size,
-                                                   icon_scale,
-                                                   NULL,
-                                                   0,
-                                                   NULL);
-            gtk_list_store_set (list_store, &iter,
-                                COLUMN_AUTORUN_SURFACE, surface,
-                                COLUMN_AUTORUN_NAME, _("Ask what to do"),
-                                COLUMN_AUTORUN_APP_INFO, NULL,
-                                COLUMN_AUTORUN_X_CONTENT_TYPE, x_content_type,
-                                COLUMN_AUTORUN_ITEM_TYPE, AUTORUN_ASK,
-                                -1);
-            cairo_surface_destroy (surface);
+            CajaAutorunItem *item;
+            GdkPaintable *paintable = caja_autorun_lookup_paintable ("dialog-question", icon_size, icon_scale);
+
+            item = caja_autorun_item_new (paintable, _("Ask what to do"), NULL, x_content_type, AUTORUN_ASK);
+            g_clear_object (&paintable);
+            g_list_store_append (store, item);
+            caja_autorun_item_free (item);
+            index++;
         }
 
-        gtk_list_store_append (list_store, &iter);
-        surface = gtk_icon_theme_load_surface (gtk_icon_theme_get_default (),
-                                               "window-close",
-                                               icon_size,
-                                               icon_scale,
-                                               NULL,
-                                               0,
-                                               NULL);
-        gtk_list_store_set (list_store, &iter,
-                            COLUMN_AUTORUN_SURFACE, surface,
-                            COLUMN_AUTORUN_NAME, _("Do Nothing"),
-                            COLUMN_AUTORUN_APP_INFO, NULL,
-                            COLUMN_AUTORUN_X_CONTENT_TYPE, x_content_type,
-                            COLUMN_AUTORUN_ITEM_TYPE, AUTORUN_IGNORE,
-                            -1);
-        cairo_surface_destroy (surface);
-
-        gtk_list_store_append (list_store, &iter);
-        surface = gtk_icon_theme_load_surface (gtk_icon_theme_get_default (),
-                                               "folder-open",
-                                               icon_size,
-                                               icon_scale,
-                                               NULL,
-                                               0,
-                                               NULL);
-        gtk_list_store_set (list_store, &iter,
-                            COLUMN_AUTORUN_SURFACE, surface,
-                            COLUMN_AUTORUN_NAME, _("Open Folder"),
-                            COLUMN_AUTORUN_APP_INFO, NULL,
-                            COLUMN_AUTORUN_X_CONTENT_TYPE, x_content_type,
-                            COLUMN_AUTORUN_ITEM_TYPE, AUTORUN_OPEN_FOLDER,
-                            -1);
-        cairo_surface_destroy (surface);
-
-        gtk_list_store_append (list_store, &iter);
-        gtk_list_store_set (list_store, &iter,
-                            COLUMN_AUTORUN_SURFACE, NULL,
-                            COLUMN_AUTORUN_NAME, NULL,
-                            COLUMN_AUTORUN_APP_INFO, NULL,
-                            COLUMN_AUTORUN_X_CONTENT_TYPE, NULL,
-                            COLUMN_AUTORUN_ITEM_TYPE, AUTORUN_SEP,
-                            -1);
-
-        int n;
-
-        for (l = app_info_list, n = include_ask ? 4 : 3; l != NULL; l = l->next, n++)
         {
-            GIcon *icon;
-            CajaIconInfo *icon_info;
-            char *open_string;
-            GAppInfo *app_info = l->data;
+            CajaAutorunItem *item;
+            GdkPaintable *paintable = caja_autorun_lookup_paintable ("window-close", icon_size, icon_scale);
 
-            /* we deliberately ignore should_show because some apps might want
-             * to install special handlers that should be hidden in the regular
-             * application launcher menus
-             */
+            item = caja_autorun_item_new (paintable, _("Do Nothing"), NULL, x_content_type, AUTORUN_IGNORE);
+            g_clear_object (&paintable);
+            g_list_store_append (store, item);
+            caja_autorun_item_free (item);
+            index++;
+        }
 
-            icon = g_app_info_get_icon (app_info);
-            icon_info = caja_icon_info_lookup (icon, icon_size, icon_scale);
-            surface = caja_icon_info_get_surface_at_size (icon_info, icon_size);
-            g_object_unref (icon_info);
+        {
+            CajaAutorunItem *item;
+            GdkPaintable *paintable = caja_autorun_lookup_paintable ("folder-open", icon_size, icon_scale);
 
-            open_string = g_strdup_printf (_("Open %s"), g_app_info_get_display_name (app_info));
+            item = caja_autorun_item_new (paintable, _("Open Folder"), NULL, x_content_type, AUTORUN_OPEN_FOLDER);
+            g_clear_object (&paintable);
+            g_list_store_append (store, item);
+            caja_autorun_item_free (item);
+            index++;
+        }
 
-            gtk_list_store_append (list_store, &iter);
-            gtk_list_store_set (list_store, &iter,
-                                COLUMN_AUTORUN_SURFACE, surface,
-                                COLUMN_AUTORUN_NAME, open_string,
-                                COLUMN_AUTORUN_APP_INFO, app_info,
-                                COLUMN_AUTORUN_X_CONTENT_TYPE, x_content_type,
-                                COLUMN_AUTORUN_ITEM_TYPE, AUTORUN_APP,
-                                -1);
-            if (surface != NULL)
+        {
+            GList *l;
+
+            for (l = app_info_list; l != NULL; l = l->next)
             {
-                cairo_surface_destroy (surface);
-            }
-            g_free (open_string);
+                GAppInfo *app_info = l->data;
+                char *open_string;
+                CajaAutorunItem *item;
 
-            if (g_app_info_equal (app_info, default_app_info))
-            {
-                set_active = n;
+                /* we deliberately ignore should_show because some apps might want
+                 * to install special handlers that should be hidden in the regular
+                 * application launcher menus
+                 */
+
+                open_string = g_strdup_printf (_("Open %s"), g_app_info_get_display_name (app_info));
+
+                item = caja_autorun_item_new (NULL, open_string, app_info, x_content_type, AUTORUN_APP);
+                g_free (open_string);
+                g_list_store_append (store, item);
+                caja_autorun_item_free (item);
+
+                if (g_app_info_equal (app_info, default_app_info))
+                {
+                    set_active = index;
+                }
+                index++;
             }
         }
     }
 
     if (include_open_with_other_app)
     {
-        gtk_list_store_append (list_store, &iter);
-        gtk_list_store_set (list_store, &iter,
-                            COLUMN_AUTORUN_SURFACE, NULL,
-                            COLUMN_AUTORUN_NAME, NULL,
-                            COLUMN_AUTORUN_APP_INFO, NULL,
-                            COLUMN_AUTORUN_X_CONTENT_TYPE, NULL,
-                            COLUMN_AUTORUN_ITEM_TYPE, AUTORUN_SEP,
-                            -1);
+        CajaAutorunItem *item;
+        GdkPaintable *paintable = caja_autorun_lookup_paintable ("application-x-executable", icon_size, icon_scale);
 
-        gtk_list_store_append (list_store, &iter);
-        surface = gtk_icon_theme_load_surface (gtk_icon_theme_get_default (),
-                                               "application-x-executable",
-                                               icon_size,
-                                               icon_scale,
-                                               NULL,
-                                               0,
-                                               NULL);
-        gtk_list_store_set (list_store, &iter,
-                            COLUMN_AUTORUN_SURFACE, surface,
-                            COLUMN_AUTORUN_NAME, _("Open with other Application..."),
-                            COLUMN_AUTORUN_APP_INFO, NULL,
-                            COLUMN_AUTORUN_X_CONTENT_TYPE, x_content_type,
-                            COLUMN_AUTORUN_ITEM_TYPE, AUTORUN_OTHER_APP,
-                            -1);
-        cairo_surface_destroy (surface);
+        item = caja_autorun_item_new (paintable, _("Open with other Application..."), NULL, x_content_type, AUTORUN_OTHER_APP);
+        g_clear_object (&paintable);
+        g_list_store_append (store, item);
+        caja_autorun_item_free (item);
+        index++;
     }
 
+    g_list_free_full (app_info_list, g_object_unref);
     if (default_app_info != NULL)
     {
         g_object_unref (default_app_info);
     }
-    g_list_free_full (app_info_list, g_object_unref);
 
-    gtk_combo_box_set_model (GTK_COMBO_BOX (combo_box), GTK_TREE_MODEL (list_store));
-    g_object_unref (G_OBJECT (list_store));
-
-    gtk_cell_layout_clear (GTK_CELL_LAYOUT (combo_box));
-
-    renderer = gtk_cell_renderer_pixbuf_new ();
-    gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (combo_box), renderer, FALSE);
-    gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (combo_box), renderer,
-                                    "texture", COLUMN_AUTORUN_SURFACE,
-                                    NULL);
-    renderer = gtk_cell_renderer_text_new ();
-    gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (combo_box), renderer, TRUE);
-    gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (combo_box), renderer,
-                                    "text", COLUMN_AUTORUN_NAME,
-                                    NULL);
-    gtk_combo_box_set_row_separator_func (GTK_COMBO_BOX (combo_box), combo_box_separator_func, NULL, NULL);
-
+    /* Set selection */
     if (num_apps == 0)
     {
-        gtk_combo_box_set_active (GTK_COMBO_BOX (combo_box), 0);
+        gtk_drop_down_set_selected (drop_down, 0);
         gtk_widget_set_sensitive (combo_box, FALSE);
     }
     else
@@ -760,23 +834,23 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
         gtk_widget_set_sensitive (combo_box, TRUE);
         if (pref_ask && include_ask)
         {
-            gtk_combo_box_set_active (GTK_COMBO_BOX (combo_box), 0);
+            gtk_drop_down_set_selected (drop_down, 0);
         }
         else if (pref_ignore)
         {
-            gtk_combo_box_set_active (GTK_COMBO_BOX (combo_box), include_ask ? 1 : 0);
+            gtk_drop_down_set_selected (drop_down, include_ask ? 1 : 0);
         }
         else if (pref_open_folder)
         {
-            gtk_combo_box_set_active (GTK_COMBO_BOX (combo_box), include_ask ? 2 : 1);
+            gtk_drop_down_set_selected (drop_down, include_ask ? 2 : 1);
         }
         else if (set_active != -1)
         {
-            gtk_combo_box_set_active (GTK_COMBO_BOX (combo_box), set_active);
+            gtk_drop_down_set_selected (drop_down, set_active);
         }
         else
         {
-            gtk_combo_box_set_active (GTK_COMBO_BOX (combo_box), include_ask ? 1 : 0);
+            gtk_drop_down_set_selected (drop_down, include_ask ? 1 : 0);
         }
 
         /* See if we have an old data around */
@@ -801,7 +875,7 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
         if (data->changed_signal_id == 0)
         {
             data->changed_signal_id = g_signal_connect (G_OBJECT (combo_box),
-                                      "changed",
+                                      "notify::selected",
                                       G_CALLBACK (combo_box_changed),
                                       data);
         }
@@ -1184,7 +1258,7 @@ show_dialog:
     data->open_window_func = open_window_func;
     data->user_data = user_data;
 
-    combo_box = gtk_combo_box_new ();
+    combo_box = gtk_drop_down_new (NULL, NULL);
     caja_autorun_prepare_combo_box (combo_box, x_content_type, FALSE, TRUE, FALSE, autorun_combo_changed, data);
     caja_compat_connect_key_press_dash (combo_box,
                                         G_CALLBACK (combo_box_enter_ok),

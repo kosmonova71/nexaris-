@@ -78,7 +78,7 @@ static const char * const drop_types [] =
     CAJA_ICON_DND_BGIMAGE_TYPE,
     CAJA_ICON_DND_KEYWORD_TYPE,
     CAJA_ICON_DND_RESET_BACKGROUND_TYPE,
-    CAJA_ICON_DND_XDNDDIRECTSAVE_TYPE, /* XDS Protocol Type */
+
     CAJA_ICON_DND_RAW_TYPE,
     /* Must be last: */
     CAJA_ICON_DND_ROOTWINDOW_DROP_TYPE
@@ -375,64 +375,7 @@ caja_icon_container_dropped_icon_feedback (GtkWidget *widget,
     caja_icon_container_position_shadow (container, x, y);
 }
 
-/* GTK4: the XDS (XdndDirectSave) protocol relied on reading and
- * writing X properties on the drag source window (gdk_property_get /
- * gdk_property_change), which no longer exists.  The "XdndDirectSave0"
- * mime type can still be received as an ordinary drop payload, but the
- * filename negotiation cannot be performed (no X11 properties available),
- * so direct_save_uri stays NULL and the XDS drop degrades to a regular
- * drop. This is a known limitation of GTK4 on non-X11 displays. */
-static char *
-get_direct_save_filename (GdkDrop *drop)
-{
-    /* GTK4: no way to read the source window's XdndDirectSave0
-     * property (X11-only); XDS drags cannot provide a target
-     * filename on non-X11 displays. The direct_save_uri remains
-     * NULL and the XDS drop degrades to a regular drop. */
-    return NULL;
-}
 
-static void
-set_direct_save_uri (GtkWidget *widget, GdkDrop *drop, CajaDragInfo *drag_info, int x, int y)
-{
-    char *filename, *drop_target;
-
-    drag_info->got_drop_data_type = TRUE;
-    drag_info->data_type = CAJA_ICON_DND_XDNDDIRECTSAVE;
-
-    filename = get_direct_save_filename (drop);
-    drop_target = caja_icon_container_find_drop_target (CAJA_ICON_CONTAINER (widget),
-                  x, y, NULL, TRUE);
-
-    if (drop_target && eel_uri_is_trash (drop_target))
-    {
-        g_free (drop_target);
-        drop_target = NULL; /* Cannot save to trash ...*/
-    }
-
-    if (filename != NULL && drop_target != NULL)
-    {
-        GFile *base, *child;
-        gchar *uri;
-
-        /* Resolve relative path */
-        base = g_file_new_for_uri (drop_target);
-        child = g_file_get_child (base, filename);
-        uri = g_file_get_uri (child);
-        g_object_unref (base);
-        g_object_unref (child);
-
-        /* GTK4: the old code wrote the resolved uri back to the
-     * source window's XdndDirectSave0 property (X11-only operation).
-     * There is no equivalent mechanism in GTK4; keep it in
-     * direct_save_uri and the XDS drop degrades to a regular drop
-     * without filename negotiation. */
-        drag_info->direct_save_uri = g_steal_pointer (&uri);
-    }
-
-    g_free (filename);
-    g_free (drop_target);
-}
 
 /* Builds the accepted-formats object for the drop target.  The desktop
  * additionally accepts the rootwindow drop type. */
@@ -575,7 +518,6 @@ icon_dnd_store_drop_data (GtkWidget *widget, GBytes *bytes, int target_type)
         }
 
         if (target_type == CAJA_ICON_DND_RAW ||
-                target_type == CAJA_ICON_DND_XDNDDIRECTSAVE ||
                 target_type == CAJA_ICON_DND_COLOR ||
                 target_type == CAJA_ICON_DND_BGIMAGE ||
                 target_type == CAJA_ICON_DND_ROOTWINDOW_DROP)
@@ -634,8 +576,7 @@ icon_dnd_ensure_drop_data (GtkWidget *widget, GdkDrop *drop,
     {
         int target_type = caja_drag_target_type_for_mime_type (mime_type);
 
-        if ((target_type == CAJA_ICON_DND_ROOTWINDOW_DROP ||
-                target_type == CAJA_ICON_DND_XDNDDIRECTSAVE) &&
+        if (target_type == CAJA_ICON_DND_ROOTWINDOW_DROP &&
                 !drag_info->drop_occured)
         {
             drag_info->got_drop_data_type = TRUE;
@@ -643,10 +584,7 @@ icon_dnd_ensure_drop_data (GtkWidget *widget, GdkDrop *drop,
             return;
         }
 
-        if (target_type == CAJA_ICON_DND_XDNDDIRECTSAVE)
-        {
-            set_direct_save_uri (widget, drop, drag_info, (int) x, (int) y);
-        }
+
     }
 
     if (dnd_info->read_cancellable == NULL)
@@ -944,7 +882,7 @@ receive_dropped_text (CajaIconContainer *container, const char *text, GdkDrop *d
 
 /* handle dropped raw data */
 static void
-receive_dropped_raw (CajaIconContainer *container, const char *raw_data, int length, const char *direct_save_uri, GdkDrop *drop, int x, int y)
+receive_dropped_raw (CajaIconContainer *container, const char *raw_data, int length, GdkDrop *drop, int x, int y)
 {
     char *drop_target;
 
@@ -959,7 +897,6 @@ receive_dropped_raw (CajaIconContainer *container, const char *raw_data, int len
                            raw_data,
                            length,
                            drop_target,
-                           direct_save_uri,
                            caja_drag_drop_selected_action (drop),
                            x, y);
 
@@ -1503,8 +1440,8 @@ caja_icon_container_get_drop_action (CajaIconContainer *container,
         break;
 
     case CAJA_ICON_DND_TEXT:
-    case CAJA_ICON_DND_XDNDDIRECTSAVE:
     case CAJA_ICON_DND_RAW:
+
         *action = GDK_ACTION_COPY;
         break;
     }
@@ -1595,11 +1532,6 @@ caja_icon_container_free_drag_data (CajaIconContainer *container)
         dnd_info->drag_info.selection_data = NULL;
     }
 
-    if (dnd_info->drag_info.direct_save_uri != NULL)
-    {
-        g_free (dnd_info->drag_info.direct_save_uri);
-        dnd_info->drag_info.direct_save_uri = NULL;
-    }
 }
 
 /* GTK4: connected to the "drag-leave" signal of the GtkDropTargetAsync;
@@ -1660,7 +1592,6 @@ set_drag_icon (GdkDrag *drag, GtkWidget *widget, int start_x, int start_y)
     double x1, y1, x2, y2, winx, winy;
     int x_offset, y_offset;
     int container_start_x, container_start_y;
-    GdkPixbuf *pixbuf;
     GdkTexture *texture;
 
     container = CAJA_ICON_CONTAINER (widget);
@@ -1682,19 +1613,66 @@ set_drag_icon (GdkDrag *drag, GtkWidget *widget, int start_x, int start_y)
     y_offset = container_start_y - winy;
 
     /* GTK4: GtkDragIcon takes a GdkPaintable; convert the cairo
-     * surface to a pixbuf and then to a texture. */
-    pixbuf = gdk_pixbuf_get_from_surface (surface, 0, 0,
-                                          cairo_image_surface_get_width (surface),
-                                          cairo_image_surface_get_height (surface));
-    cairo_surface_destroy (surface);
+     * surface to a GdkMemoryTexture directly instead of the
+     * deprecated gdk_pixbuf_get_from_surface() + 
+     * gdk_texture_new_for_pixbuf(). The surface is
+     * CAIRO_FORMAT_ARGB32; its in-memory byte order matches
+     * GDK_MEMORY_B8G8R8A8 on little-endian and
+     * GDK_MEMORY_A8R8G8B8 on big-endian. */
+#if G_BYTE_ORDER == G_LITTLE_ENDIAN
+    {
+        guchar *data = cairo_image_surface_get_data (surface);
+        int width = cairo_image_surface_get_width (surface);
+        int height = cairo_image_surface_get_height (surface);
+        int stride = cairo_image_surface_get_stride (surface);
+        GBytes *bytes;
 
-    if (pixbuf == NULL)
+        if (data == NULL)
+        {
+            cairo_surface_destroy (surface);
+            return;
+        }
+
+        /* gdk_memory_texture_new() takes ownership of the bytes, so
+         * copy the surface data before destroying the surface. */
+        bytes = g_bytes_new_take (g_memdup2 (data, (gsize) stride * height),
+                                  (gsize) stride * height);
+        cairo_surface_destroy (surface);
+
+        texture = gdk_memory_texture_new (width, height,
+                                          GDK_MEMORY_B8G8R8A8,
+                                          bytes, stride);
+        g_bytes_unref (bytes);
+    }
+#else
+    {
+        guchar *data = cairo_image_surface_get_data (surface);
+        int width = cairo_image_surface_get_width (surface);
+        int height = cairo_image_surface_get_height (surface);
+        int stride = cairo_image_surface_get_stride (surface);
+        GBytes *bytes;
+
+        if (data == NULL)
+        {
+            cairo_surface_destroy (surface);
+            return;
+        }
+
+        bytes = g_bytes_new_take (g_memdup2 (data, (gsize) stride * height),
+                                  (gsize) stride * height);
+        cairo_surface_destroy (surface);
+
+        texture = gdk_memory_texture_new (width, height,
+                                          GDK_MEMORY_A8R8G8B8,
+                                          bytes, stride);
+        g_bytes_unref (bytes);
+    }
+#endif
+
+    if (texture == NULL)
     {
         return;
     }
-
-    texture = gdk_texture_new_for_pixbuf (pixbuf);
-    g_object_unref (pixbuf);
 
     /* GTK4: gtk_drag_icon_get_for_drag() was removed; use
      * gtk_drag_icon_set_from_paintable() instead to set the drag
@@ -1940,26 +1918,10 @@ drag_drop_callback (GtkDropTargetAsync *target,
     dnd_info->last_drop_x = x;
     dnd_info->last_drop_y = y;
 
-    /* For XDS drops the payload is only fetched at drop time; the
-     * got_drop_data_type flag may have been set as a marker during
-     * drag-motion, so force a real payload read if we don't have
-     * data yet. */
-    if (dnd_info->drag_info.data_type == CAJA_ICON_DND_XDNDDIRECTSAVE &&
-            dnd_info->drag_info.selection_data == NULL)
-    {
-        dnd_info->drag_info.got_drop_data_type = FALSE;
-    }
-
     caja_icon_container_ensure_drag_data (CAJA_ICON_CONTAINER (widget), drop, x, y);
 
-    /* If the payload was already fetched during drag-motion (the
-     * common case), perform the drop right away.  Otherwise the
-     * async read callback will call icon_dnd_handle_drop() when the
-     * data arrives. */
     if (dnd_info->drag_info.got_drop_data_type &&
-            !dnd_info->read_in_progress &&
-            (dnd_info->drag_info.data_type != CAJA_ICON_DND_XDNDDIRECTSAVE ||
-             dnd_info->drag_info.selection_data != NULL))
+            !dnd_info->read_in_progress)
     {
         icon_dnd_handle_drop (widget, drop, (int) x, (int) y, dnd_info);
     }
@@ -1982,89 +1944,6 @@ caja_icon_dnd_end_drag (CajaIconContainer *container)
      */
 }
 
-/* GTK4: called when the async read of the XDS raw payload finishes.
- * This replaces the second gtk_drag_get_data() round-trip the old
- * XdndDirectSave code performed for CAJA_ICON_DND_RAW. */
-static void
-xds_raw_read_finished (GObject      *source_object,
-                       GAsyncResult *res,
-                       gpointer      user_data)
-{
-    GtkWidget *widget;
-    CajaIconDndInfo *dnd_info;
-    CajaIconContainer *container;
-    GInputStream *stream;
-    const char *out_mime_type = NULL;
-    GError *error = NULL;
-    guchar buffer[8192];
-    GString *accum;
-    gssize n_read;
-    GBytes *bytes;
-    GdkDrop *drop;
-    int x, y;
-
-    widget = user_data;
-    container = CAJA_ICON_CONTAINER (widget);
-    dnd_info = container->details->dnd_info;
-    dnd_info->read_in_progress = FALSE;
-
-    stream = gdk_drop_read_finish (GDK_DROP (source_object), res,
-                                   &out_mime_type, &error);
-    if (stream == NULL)
-    {
-        g_clear_error (&error);
-        /* Finish the drop as failed so the drag source is not left
-         * hanging; passing a 0 action reports a failed drop. */
-        if (dnd_info->current_drop != NULL)
-        {
-            gdk_drop_finish (dnd_info->current_drop, (GdkDragAction) 0);
-        }
-        return;
-    }
-
-    accum = g_string_new (NULL);
-    while ((n_read = g_input_stream_read (stream, buffer,
-                                          sizeof (buffer), NULL,
-                                          &error)) > 0)
-    {
-        g_string_append_len (accum, (const char *) buffer, n_read);
-    }
-    g_input_stream_close (stream, NULL, NULL);
-    g_object_unref (stream);
-
-    if (error != NULL)
-    {
-        g_string_free (accum, TRUE);
-        g_clear_error (&error);
-        if (dnd_info->current_drop != NULL)
-        {
-            /* GTK4: passing a 0 action reports a failed drop. */
-            gdk_drop_finish (dnd_info->current_drop, (GdkDragAction) 0);
-        }
-        return;
-    }
-
-    bytes = g_string_free_to_bytes (accum);
-    drop = dnd_info->current_drop;
-    x = (int) dnd_info->last_drop_x;
-    y = (int) dnd_info->last_drop_y;
-
-    {
-        const char *data;
-        gsize length;
-
-        data = g_bytes_get_data (bytes, &length);
-        receive_dropped_raw (container, data, (int) length,
-                             dnd_info->drag_info.direct_save_uri,
-                             drop, x, y);
-    }
-    g_bytes_unref (bytes);
-
-    gdk_drop_finish (drop, caja_drag_drop_selected_action (drop));
-    caja_icon_container_free_drag_data (container);
-    set_drop_target (container, NULL);
-    dnd_info->drag_info.drop_occured = FALSE;
-}
 
 /** GTK4 replacement for the second half of the old
  * drag_data_received_callback().  The payload is delivered as GBytes
@@ -2145,7 +2024,6 @@ icon_dnd_handle_drop (GtkWidget *widget,
         receive_dropped_raw
         (CAJA_ICON_CONTAINER (widget),
          (const char *) data, (int) length,
-         drag_info->direct_save_uri,
          drop, x, y);
         success = TRUE;
         break;
@@ -2159,36 +2037,6 @@ icon_dnd_handle_drop (GtkWidget *widget,
     case CAJA_ICON_DND_ROOTWINDOW_DROP:
         /* Do nothing, everything is done by the sender */
         break;
-    case CAJA_ICON_DND_XDNDDIRECTSAVE:
-    {
-        if (length == 1 && data != NULL && data[0] == 'F')
-        {
-            const char *mime_types[2];
-
-            /* The XDS source answered 'F': the file data follows as
-             * application/octet-stream.  Read it asynchronously;
-             * xds_raw_read_finished() completes the drop. */
-            mime_types[0] = CAJA_ICON_DND_RAW_TYPE;
-            mime_types[1] = NULL;
-
-            dnd_info->read_in_progress = TRUE;
-            g_cancellable_reset (dnd_info->read_cancellable);
-            gdk_drop_read_async (drop, mime_types, G_PRIORITY_DEFAULT,
-                                 dnd_info->read_cancellable,
-                                 xds_raw_read_finished, widget);
-
-            /* Don't finish the drop yet; it is finished in the
-             * read callback. */
-            return;
-        }
-
-        /* GTK4: XDS cannot verify the source's answer nor write
-     * the target filename back to the source window (X11-only operation).
-     * The old code used gdk_property_get/gdk_property_change on the source
-     * window); treat any other payload as a failed drop. This is a
-     * known limitation of GTK4 on non-X11 displays. */
-        break;
-    } /* CAJA_ICON_DND_XDNDDIRECTSAVE */
     }
 
     /* GTK4: gdk_drop_finish() replaces gtk_drag_finish(); the action

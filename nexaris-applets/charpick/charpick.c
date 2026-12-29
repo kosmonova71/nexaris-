@@ -316,9 +316,6 @@ chooser_button_clicked (GtkButton     *button,
     if (gtk_widget_get_visible (curr_data->menu))
         gtk_menu_popdown (GTK_MENU (curr_data->menu));
     else {
-        gtk_menu_set_screen (GTK_MENU (curr_data->menu),
-                             gtk_widget_get_screen (GTK_WIDGET (curr_data->applet)));
-
         gtk_menu_popup_at_widget (GTK_MENU (curr_data->menu),
                                   GTK_WIDGET (button),
                                   GDK_GRAVITY_SOUTH_WEST,

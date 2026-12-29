@@ -627,8 +627,7 @@ notebook_create_window_cb (GtkNotebook *notebook,
 
     app = CAJA_APPLICATION (g_application_get_default ());
     new_window = CAJA_NAVIGATION_WINDOW (
-        caja_application_create_navigation_window (app,
-            gtk_widget_get_screen (GTK_WIDGET (notebook))));
+        caja_application_create_navigation_window (app));
 
     new_pane = CAJA_WINDOW_PANE (
         g_list_first (CAJA_WINDOW (new_window)->details->panes)->data);

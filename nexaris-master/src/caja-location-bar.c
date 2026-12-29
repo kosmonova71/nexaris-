@@ -207,17 +207,15 @@ location_bar_handle_drop_uris (GtkWidget *widget,
     if (new_windows_for_extras)
     {
         CajaApplication *application;
-        GdkScreen *screen;
         int i;
         CajaWindow *new_window = NULL;
         GFile *location = NULL;
 
         application = CAJA_WINDOW (window)->application;
-        screen = gtk_window_get_screen (GTK_WINDOW (window));
 
         for (i = 1; names[i] != NULL; ++i)
         {
-            new_window = caja_application_create_navigation_window (application, screen);
+            new_window = caja_application_create_navigation_window (application);
 
             location = g_file_new_for_uri (names[i]);
             caja_window_go_to (new_window, location);

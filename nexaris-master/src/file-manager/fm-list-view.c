@@ -1241,12 +1241,11 @@ list_view_handle_text (CajaTreeViewDragDest *dest, const char *text,
 
 static void
 list_view_handle_raw (CajaTreeViewDragDest *dest, const char *raw_data,
-                      int length, const char *target_uri, const char *direct_save_uri,
+                      int length, const char *target_uri,
                       GdkDragAction action, int x, int y, FMListView *view)
 {
     fm_directory_view_handle_raw_drop (FM_DIRECTORY_VIEW (view),
-                                       raw_data, length, target_uri, direct_save_uri,
-                                       action, x, y);
+                                       raw_data, length, target_uri, action, x, y);
 }
 
 static void

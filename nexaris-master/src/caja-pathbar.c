@@ -422,14 +422,13 @@ caja_path_bar_finalize (GObject *object)
 
 /* Removes the settings signal handler.  It's safe to call multiple times */
 static void
-remove_settings_signal (CajaPathBar *path_bar,
-                        GdkScreen  *screen)
+remove_settings_signal (CajaPathBar *path_bar)
 {
     if (path_bar->settings_signal_id)
     {
         GtkSettings *settings;
 
-        settings = gtk_settings_get_for_display (gdk_screen_get_display (screen));
+        settings = gtk_settings_get_for_display (gtk_widget_get_display (GTK_WIDGET (path_bar)));
         g_signal_handler_disconnect (settings,
                                      path_bar->settings_signal_id);
         path_bar->settings_signal_id = 0;
@@ -439,7 +438,7 @@ remove_settings_signal (CajaPathBar *path_bar,
 static void
 caja_path_bar_dispose (GObject *object)
 {
-    remove_settings_signal (CAJA_PATH_BAR (object), gtk_widget_get_screen (GTK_WIDGET (object)));
+    remove_settings_signal (CAJA_PATH_BAR (object));
 
     G_OBJECT_CLASS (caja_path_bar_parent_class)->dispose (object);
 }

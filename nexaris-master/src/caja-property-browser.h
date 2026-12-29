@@ -63,8 +63,8 @@ struct CajaPropertyBrowserClass
 };
 
 GType                    caja_property_browser_get_type (void);
-CajaPropertyBrowser *caja_property_browser_new      (GdkScreen               *screen);
-void                     caja_property_browser_show     (GdkScreen               *screen);
+CajaPropertyBrowser *caja_property_browser_new      (void);
+void                     caja_property_browser_show     (void);
 void                     caja_property_browser_set_path (CajaPropertyBrowser *panel,
         const char              *new_path);
 

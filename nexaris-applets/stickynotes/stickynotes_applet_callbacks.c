@@ -28,7 +28,7 @@ static void
 popup_add_note (StickyNotesApplet *applet,
                 GtkWidget         *item)
 {
-    stickynotes_add (gtk_widget_get_screen (applet->w_applet));
+    stickynotes_add (gtk_widget_get_display (applet->w_applet));
 }
 
 static void
@@ -127,7 +127,7 @@ applet_focus_cb (GtkWidget         *widget,
 }
 
 #ifdef GDK_WINDOWING_X11
-static gboolean get_desktop_window (GdkScreen *screen, Window *window)
+static gboolean get_desktop_window (GdkDisplay *screen, Window *window)
 {
     Window *desktop_window;
     GdkWindow *root_window;
@@ -166,7 +166,7 @@ desktop_window_event_filter (GdkXEvent *xevent,
 {
     gboolean desktop_hide;
 
-    GdkScreen *screen = gdk_screen_get_default();
+    GdkDisplay *screen = gdk_display_get_default();
     if (!(GDK_IS_X11_DISPLAY (gdk_screen_get_display (screen))))
     {
         desktop_hide = FALSE;
@@ -183,7 +183,7 @@ desktop_window_event_filter (GdkXEvent *xevent,
 }
 #endif /* GDK_WINDOWING_X11 */
 
-void install_check_click_on_desktop (GdkScreen *screen)
+void install_check_click_on_desktop (GdkDisplay *screen)
 {
 #ifdef GDK_WINDOWING_X11
     Window desktop_window;
@@ -362,9 +362,6 @@ menu_destroy_all_cb (GtkAction         *action,
                                    NULL);
 
     if (applet->destroy_all_dialog != NULL) {
-        gtk_window_set_screen (GTK_WINDOW (applet->destroy_all_dialog),
-                               gtk_widget_get_screen (GTK_WIDGET (applet->w_applet)));
-
         gtk_window_present (GTK_WINDOW (applet->destroy_all_dialog));
         return;
     }
@@ -377,9 +374,6 @@ menu_destroy_all_cb (GtkAction         *action,
     g_signal_connect (applet->destroy_all_dialog, "response",
                       G_CALLBACK (destroy_all_response_cb),
                       applet);
-
-    gtk_window_set_screen (GTK_WINDOW (applet->destroy_all_dialog),
-                           gtk_widget_get_screen (applet->w_applet));
 
     gtk_widget_set_visible (applet->destroy_all_dialog, TRUE);
 }
@@ -401,8 +395,6 @@ menu_preferences_cb (GtkAction         *action,
                      StickyNotesApplet *applet)
 {
     stickynotes_applet_update_prefs ();
-    gtk_window_set_screen (GTK_WINDOW (stickynotes->w_prefs),
-                           gtk_widget_get_screen (applet->w_applet));
     gtk_window_present (GTK_WINDOW (stickynotes->w_prefs));
 }
 
@@ -431,8 +423,6 @@ menu_help_cb (GtkAction         *action,
                           NULL);
 
         gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-        gtk_window_set_screen (GTK_WINDOW (dialog),
-                               gtk_widget_get_screen (applet->w_applet));
         gtk_widget_set_visible (dialog, TRUE);
         g_error_free (error);
     }
@@ -685,8 +675,6 @@ preferences_response_cb (GtkWidget *dialog,
                               G_CALLBACK (gtk_widget_destroy),
                               NULL);
             gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-            gtk_window_set_screen (GTK_WINDOW (dialog),
-                                   gtk_widget_get_screen (GTK_WIDGET (dialog)));
             gtk_widget_set_visible (dialog, TRUE);
             g_error_free (error);
         }

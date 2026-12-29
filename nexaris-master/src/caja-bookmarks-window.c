@@ -117,7 +117,7 @@ static void     on_window_destroy_event                     (GtkWidget          
         gpointer              user_data);
 static void     repopulate                                  (void);
 static void     set_up_close_accelerator                    (GtkWidget            *window);
-static void	open_selected_bookmark 			    (gpointer   user_data, GdkScreen *screen);
+static void	open_selected_bookmark (gpointer   user_data);
 static void	update_bookmark_from_text		    (void);
 
 /* We store a pointer to the bookmark in a column so when an item is moved
@@ -560,7 +560,7 @@ on_name_field_changed (GtkEditable *editable,
 }
 
 static void
-open_selected_bookmark (gpointer user_data, GdkScreen *screen)
+open_selected_bookmark (gpointer user_data)
 {
     CajaBookmark *selected;
     CajaWindow *window;
@@ -589,12 +589,10 @@ open_selected_bookmark (gpointer user_data, GdkScreen *screen)
                                                       NULL,
                                                       NULL,
                                                       location,
-                                                      screen,
                                                       NULL);
     } else { /* window that opened bookmarks window has been closed */
         if (parent_is_browser_window || g_settings_get_boolean (caja_preferences, CAJA_PREFERENCES_ALWAYS_USE_BROWSER)) {
-            window = caja_application_create_navigation_window (application,
-                     screen);
+            window = caja_application_create_navigation_window (application);
         }
         else
         {
@@ -602,7 +600,6 @@ open_selected_bookmark (gpointer user_data, GdkScreen *screen)
                                                           NULL,
                                                           NULL,
                                                           location,
-                                                          screen,
                                                           NULL);
         }
     }
@@ -616,10 +613,9 @@ static void
 on_jump_button_clicked (GtkButton *button,
                         gpointer   user_data)
 {
-    GdkScreen *screen;
+    (void) button;
 
-    screen = gtk_widget_get_screen (GTK_WIDGET (button));
-    open_selected_bookmark (user_data, screen);
+    open_selected_bookmark (user_data);
 }
 
 static void
@@ -766,10 +762,11 @@ on_row_activated (GtkTreeView       *view,
                   GtkTreeViewColumn *column,
                   gpointer           user_data)
 {
-    GdkScreen *screen;
+    (void) view;
+    (void) path;
+    (void) column;
 
-    screen = gtk_widget_get_screen (GTK_WIDGET (view));
-    open_selected_bookmark (user_data, screen);
+    open_selected_bookmark (user_data);
 }
 
 static void

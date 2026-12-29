@@ -166,7 +166,7 @@ stickynotes_applet_init (NexarisPanelApplet *nexaris_panel_applet)
     cairo_t *cr;
     gint size, scale;
     int screen_height;
-    GdkScreen *screen;
+    GdkDisplay *screen;
 
     stickynotes = g_new (StickyNotes, 1);
 
@@ -214,7 +214,7 @@ stickynotes_applet_init (NexarisPanelApplet *nexaris_panel_applet)
      * In wayland we do not have access to global screen dimensions
      */
 
-    screen = gtk_widget_get_screen (GTK_WIDGET (nexaris_panel_applet));
+    screen = gtk_widget_get_display (GTK_WIDGET (nexaris_panel_applet));
 #ifdef GDK_WINDOWING_X11
     if (GDK_IS_X11_DISPLAY (gdk_screen_get_display (screen)))
         screen_height = HeightOfScreen (gdk_x11_screen_get_xscreen (screen)) / scale;
