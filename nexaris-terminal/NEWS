@@ -18,6 +18,13 @@
     and Wayland compositors decide placement.
   * Remove dead GTK3-era code: gdk-pixbuf/cairo includes,
     old_geometry_widget field, dead geometry-hints debug print
+  * Trim trailing whitespace when copying a selection so a copied
+    command is not executed the moment it is pasted
+  * Warn before pasting clipboard content that contains multiple lines
+    (new ``confirm-paste`` gsetting, default true) to avoid accidentally
+    executing several commands at once
+  * Show an ``Invalid regular expression`` error in the Find dialog when
+    the regex entered is invalid instead of silently disabling Find
   * Rename MATE references to Nexaris (css class, notebook group
     name, window role, reset-bg drop target, env var)
 

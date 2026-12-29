@@ -61,6 +61,7 @@ typedef struct _TerminalSearchDialogPrivate
 	GtkWidget *backwards_checkbutton;
 	GtkWidget *wrap_around_checkbutton;
 	GtkWidget *find_button;
+	GtkWidget *error_label;
 
 	/* Search history, most recent first */
 	GList *history;
@@ -141,6 +142,13 @@ terminal_search_dialog_new (GtkWindow   *parent)
 	gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
 	gtk_grid_set_column_spacing (GTK_GRID (grid), 6);
 	gtk_box_append (GTK_BOX (content_box), grid);
+
+	priv->error_label = gtk_label_new ("");
+	gtk_label_set_xalign (GTK_LABEL (priv->error_label), 0.0);
+	gtk_widget_set_hexpand (priv->error_label, TRUE);
+	gtk_widget_add_css_class (priv->error_label, "error");
+	gtk_widget_set_visible (priv->error_label, FALSE);
+	gtk_box_append (GTK_BOX (content_box), priv->error_label);
 
 	label = gtk_label_new (_("Search for:"));
 	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
@@ -487,8 +495,25 @@ update_sensitivity (TerminalSearchDialogPrivate *priv)
 	if (valid && GET_FLAG (regex_checkbutton))
 	{
 		/* Check that the regex is valid */
-		valid = NULL != terminal_search_dialog_get_regex (priv->dialog);
-		/* TODO show the error message somewhere */
+		priv->regex = terminal_search_dialog_get_regex (priv->dialog);
+		valid = priv->regex != NULL;
+
+		if (valid)
+		{
+			gtk_label_set_text (GTK_LABEL (priv->error_label), "");
+			gtk_widget_set_visible (priv->error_label, FALSE);
+		}
+		else
+		{
+			gtk_label_set_text (GTK_LABEL (priv->error_label),
+				_("Invalid regular expression"));
+			gtk_widget_set_visible (priv->error_label, TRUE);
+		}
+	}
+	else
+	{
+		gtk_label_set_text (GTK_LABEL (priv->error_label), "");
+		gtk_widget_set_visible (priv->error_label, FALSE);
 	}
 
 	gtk_widget_set_sensitive (priv->find_button, valid);

@@ -347,6 +347,7 @@ static void profile_visible_name_notify_cb (TerminalProfile *profile, GParamSpec
 static void terminal_window_screen_update (TerminalWindow *window, GdkDisplay *display);
 static void terminal_set_title_callback (GSimpleAction *action, GVariant *parameter, TerminalWindow *window);
 static void terminal_window_update_set_profile_menu_active_profile (TerminalWindow *window);
+static void terminal_window_copy_selection (TerminalWindow *window);
 static void terminal_window_update_encoding_menu_active_encoding (TerminalWindow *window);
 void terminal_window_update_icon (TerminalWindow *window);
 void terminal_window_update_geometry (TerminalWindow *window);
@@ -933,11 +934,7 @@ terminal_window_update_copy_sensitivity (TerminalScreen *screen,
     terminal_action_set_sensitive (window, "PopupCopy", can_copy);
 
     if (can_copy && priv->copy_selection)
-#if VTE_CHECK_VERSION (0, 50, 0)
-        vte_terminal_copy_clipboard_format (VTE_TERMINAL (screen), VTE_FORMAT_TEXT);
-#else
-        vte_terminal_copy_clipboard(VTE_TERMINAL(screen));
-#endif
+        terminal_window_copy_selection (window);
 }
 
 static void
@@ -4121,20 +4118,82 @@ file_close_tab_callback (GSimpleAction *action,
 }
 
 static void
-edit_copy_callback (GSimpleAction *action,
-					   GVariant *parameter,
-                    TerminalWindow *window)
+copy_selection_trimmed_cb (GObject      *source_object,
+                           GAsyncResult *result,
+                           gpointer      user_data)
+{
+    GdkClipboard *clipboard = GDK_CLIPBOARD (source_object);
+    GError *error = NULL;
+    const GValue *value;
+    const gchar *text;
+    gsize len;
+
+    value = gdk_clipboard_read_value_finish (clipboard, result, &error);
+    if (error != NULL)
+    {
+        g_clear_error (&error);
+        return;
+    }
+    if (value == NULL || !G_VALUE_HOLDS (value, G_TYPE_STRING))
+        return;
+
+    text = g_value_get_string (value);
+    if (text == NULL)
+        return;
+
+    /* Trim trailing whitespace so a copied command is not executed
+     * the moment it is pasted. Only ASCII whitespace is stripped so
+     * multibyte UTF-8 sequences at the end of the selection are kept
+     * intact. */
+    len = strlen (text);
+    while (len > 0 &&
+           (text[len - 1] == '\n' || text[len - 1] == '\r' ||
+            text[len - 1] == '\t' || text[len - 1] == ' '))
+        len--;
+
+    if (len > 0 && len < strlen (text))
+    {
+        gchar *trimmed = g_strndup (text, len);
+        gdk_clipboard_set_text (clipboard, trimmed);
+        g_free (trimmed);
+    }
+}
+
+static void
+terminal_window_copy_selection (TerminalWindow *window)
 {
     TerminalWindowPrivate *priv = window->priv;
+    GdkClipboard *clipboard;
 
-    if (!priv->active_screen)
+    if (!priv->active_screen ||
+        !vte_terminal_get_has_selection (VTE_TERMINAL (priv->active_screen)))
         return;
+
+    clipboard = gdk_display_get_clipboard (gtk_widget_get_display (GTK_WIDGET (window)));
 
 #if VTE_CHECK_VERSION (0, 50, 0)
     vte_terminal_copy_clipboard_format (VTE_TERMINAL (priv->active_screen), VTE_FORMAT_TEXT);
 #else
     vte_terminal_copy_clipboard (VTE_TERMINAL (priv->active_screen));
 #endif
+
+    /* Trim trailing whitespace from the copied text. */
+    gdk_clipboard_read_value_async (clipboard, G_TYPE_STRING,
+                                    G_PRIORITY_DEFAULT, NULL,
+                                    copy_selection_trimmed_cb, window);
+}
+
+static void
+edit_copy_callback (GSimpleAction *action,
+					   GVariant *parameter,
+                     TerminalWindow *window)
+{
+    TerminalWindowPrivate *priv = window->priv;
+
+    if (!priv->active_screen)
+        return;
+
+    terminal_window_copy_selection (window);
 }
 
 typedef struct
@@ -4181,10 +4240,126 @@ clipboard_uris_received_cb (GdkClipboard *clipboard,
     g_slice_free (PasteData, data);
 }
 
+typedef struct
+{
+    TerminalScreen *screen;
+    GtkWidget *dialog;
+} PasteConfirmData;
+
+static void
+paste_confirm_done (PasteConfirmData *data,
+                    gboolean          paste)
+{
+    if (paste)
+        vte_terminal_paste_clipboard (VTE_TERMINAL (data->screen));
+    gtk_window_destroy (GTK_WINDOW (data->dialog));
+    g_object_unref (data->screen);
+    g_slice_free (PasteConfirmData, data);
+}
+
+static void
+paste_confirm_paste_cb (GtkButton *button,
+                        gpointer   user_data)
+{
+    paste_confirm_done (user_data, TRUE);
+}
+
+static void
+paste_confirm_cancel_cb (GtkButton *button,
+                         gpointer   user_data)
+{
+    paste_confirm_done (user_data, FALSE);
+}
+
+static void
+terminal_window_confirm_paste_async (TerminalWindow *window,
+                                     PasteConfirmData *data)
+{
+    GtkWidget *content;
+    GtkWidget *action_box;
+    GtkWidget *paste_button;
+    GtkWidget *cancel_button;
+    GtkWidget *label;
+
+    data->dialog = gtk_window_new ();
+    gtk_window_set_title (GTK_WINDOW (data->dialog), "");
+    gtk_window_set_transient_for (GTK_WINDOW (data->dialog), GTK_WINDOW (window));
+    gtk_window_set_modal (GTK_WINDOW (data->dialog), TRUE);
+    gtk_window_set_destroy_with_parent (GTK_WINDOW (data->dialog), TRUE);
+
+    content = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
+    gtk_widget_set_margin_top (content, 12);
+    gtk_widget_set_margin_bottom (content, 12);
+    gtk_widget_set_margin_start (content, 12);
+    gtk_widget_set_margin_end (content, 12);
+    gtk_window_set_child (GTK_WINDOW (data->dialog), content);
+
+    label = gtk_label_new (_("The clipboard contains multiple lines. Pasting it may execute multiple commands at once."));
+    gtk_label_set_wrap (GTK_LABEL (label), TRUE);
+    gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+    gtk_box_append (GTK_BOX (content), label);
+
+    action_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+    gtk_widget_set_halign (action_box, GTK_ALIGN_END);
+    gtk_box_append (GTK_BOX (content), action_box);
+
+    cancel_button = gtk_button_new_with_label (_("Cancel"));
+    g_signal_connect (cancel_button, "clicked", G_CALLBACK (paste_confirm_cancel_cb), data);
+    gtk_box_append (GTK_BOX (action_box), cancel_button);
+
+    paste_button = gtk_button_new_with_label (_("Paste"));
+    gtk_widget_add_css_class (paste_button, "suggested-action");
+    g_signal_connect (paste_button, "clicked", G_CALLBACK (paste_confirm_paste_cb), data);
+    gtk_box_append (GTK_BOX (action_box), paste_button);
+
+    gtk_window_present (GTK_WINDOW (data->dialog));
+}
+
+static void
+clipboard_text_received_cb (GObject      *source_object,
+                            GAsyncResult *result,
+                            gpointer      user_data)
+{
+    PasteData *data = user_data;
+    GdkClipboard *clipboard = GDK_CLIPBOARD (source_object);
+    const GValue *value;
+    const gchar *text;
+    gboolean has_newlines;
+    TerminalWindow *window;
+
+    value = gdk_clipboard_read_value_finish (clipboard, result, NULL);
+    if (value == NULL || !G_VALUE_HOLDS (value, G_TYPE_STRING))
+    {
+        g_object_unref (data->screen);
+        g_slice_free (PasteData, data);
+        return;
+    }
+    text = g_value_get_string (value);
+    has_newlines = text != NULL && strchr (text, '\n') != NULL;
+
+    if (!has_newlines ||
+        !g_settings_get_boolean (settings_global, "confirm-paste"))
+    {
+        vte_terminal_paste_clipboard (VTE_TERMINAL (data->screen));
+        g_object_unref (data->screen);
+        g_slice_free (PasteData, data);
+        return;
+    }
+
+    window = TERMINAL_WINDOW (gtk_widget_get_ancestor (GTK_WIDGET (data->screen), GTK_TYPE_WINDOW));
+    {
+        PasteConfirmData *cdata = g_slice_new (PasteConfirmData);
+        cdata->screen = data->screen;   /* ownership transfers to cdata */
+        cdata->dialog = NULL;
+        g_slice_free (PasteData, data);
+        terminal_window_confirm_paste_async (window, cdata);
+    }
+}
+
 static void
 edit_paste_callback (GSimpleAction *action,
 					   GVariant *parameter,
-                     TerminalWindow *window)
+                      TerminalWindow *window)
 {
     TerminalWindowPrivate *priv = window->priv;
     GdkClipboard *clipboard;
@@ -4215,6 +4390,15 @@ edit_paste_callback (GSimpleAction *action,
                                             data);
             return;
         }
+    }
+
+    if (g_settings_get_boolean (settings_global, "confirm-paste"))
+    {
+        gdk_clipboard_read_value_async (clipboard, G_TYPE_STRING,
+                                        G_PRIORITY_DEFAULT, NULL,
+                                        (GAsyncReadyCallback) clipboard_text_received_cb,
+                                        data);
+        return;
     }
 
     vte_terminal_paste_clipboard (VTE_TERMINAL (priv->active_screen));

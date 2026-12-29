@@ -74,6 +74,11 @@
       <summary>Whether to ask for confirmation when closing terminal windows</summary>
       <description>Whether to ask for confirmation when closing a terminal window which has more than one open tab or any foreground subprocesses.</description>
     </key>
+    <key name="confirm-paste" type="b">
+      <default>true</default>
+      <summary>Whether to ask for confirmation before pasting multiple lines</summary>
+      <description>If true, a confirmation dialog is shown before pasting clipboard content that contains newlines, to avoid accidentally executing multiple commands at once.</description>
+    </key>
     <key name="middle-click-closes-tabs" type="b">
       <default>false</default>
       <summary>Close tabs with middle click</summary>
