@@ -348,6 +348,10 @@ static void terminal_window_screen_update (TerminalWindow *window, GdkDisplay *d
 static void terminal_set_title_callback (GSimpleAction *action, GVariant *parameter, TerminalWindow *window);
 static void terminal_window_update_set_profile_menu_active_profile (TerminalWindow *window);
 static void terminal_window_copy_selection (TerminalWindow *window);
+static gboolean terminal_screen_scroll_cb (GtkEventControllerScroll *controller,
+                                           double                    dx,
+                                           double                    dy,
+                                           TerminalScreen           *screen);
 static void terminal_window_update_encoding_menu_active_encoding (TerminalWindow *window);
 void terminal_window_update_icon (TerminalWindow *window);
 void terminal_window_update_geometry (TerminalWindow *window);
@@ -2978,6 +2982,13 @@ terminal_window_add_screen (TerminalWindow *window,
     screen_container = terminal_screen_container_new (screen);
     gtk_widget_set_visible (screen_container, TRUE);
 
+    {
+        GtkEventController *scroll = gtk_event_controller_scroll_new (GTK_EVENT_CONTROLLER_SCROLL_VERTICAL);
+        g_signal_connect (scroll, "scroll",
+                          G_CALLBACK (terminal_screen_scroll_cb), screen);
+        gtk_widget_add_controller (screen_container, GTK_EVENT_CONTROLLER (scroll));
+    }
+
     update_tab_visibility (window, +1);
 
     tab_label = terminal_tab_label_new (screen);
@@ -4511,6 +4522,45 @@ static const double zoom_factors[] =
     TERMINAL_SCALE_XXXXX_LARGE,
     TERMINAL_SCALE_MAXIMUM
 };
+
+static gboolean
+terminal_screen_scroll_cb (GtkEventControllerScroll *controller,
+                           double                    dx G_GNUC_UNUSED,
+                           double                    dy,
+                           TerminalScreen           *screen)
+{
+    GdkEvent *event;
+    GdkModifierType state;
+    double current, scale;
+    TerminalWindow *window;
+
+    event = gtk_event_controller_get_current_event (GTK_EVENT_CONTROLLER (controller));
+    state = gdk_event_get_modifier_state (event);
+    if (!(state & GDK_CONTROL_MASK))
+        return FALSE;
+
+    current = terminal_screen_get_font_scale (screen);
+    if (dy > 0)
+    {
+        if (!find_larger_zoom_factor (current, &scale))
+            return TRUE;
+    }
+    else if (dy < 0)
+    {
+        if (!find_smaller_zoom_factor (current, &scale))
+            return TRUE;
+    }
+    else
+        return TRUE;
+
+    terminal_screen_set_font_scale (screen, scale);
+
+    window = TERMINAL_WINDOW (gtk_widget_get_ancestor (GTK_WIDGET (screen), GTK_TYPE_WINDOW));
+    if (window != NULL)
+        terminal_window_update_zoom_sensitivity (window);
+
+    return TRUE;
+}
 
 static gboolean
 find_larger_zoom_factor (double  current,

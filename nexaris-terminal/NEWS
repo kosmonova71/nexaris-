@@ -25,6 +25,7 @@
     executing several commands at once
   * Show an ``Invalid regular expression`` error in the Find dialog when
     the regex entered is invalid instead of silently disabling Find
+  * Zoom the terminal font with [Ctrl]+scroll wheel on the terminal area
   * Rename MATE references to Nexaris (css class, notebook group
     name, window role, reset-bg drop target, env var)
 
