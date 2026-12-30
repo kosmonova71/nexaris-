@@ -373,6 +373,7 @@ terminal_screen_init (TerminalScreen *screen)
 	}
 
 	click_gesture = gtk_gesture_click_new ();
+	gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (click_gesture), 0);
 	gtk_widget_add_controller (GTK_WIDGET (screen),
 	                           GTK_EVENT_CONTROLLER (click_gesture));
 	g_signal_connect (click_gesture, "pressed",
