@@ -1208,7 +1208,12 @@ static void
 terminal_window_dialog_destroyed_cb (GtkWidget *dialog, gpointer data)
 {
     GtkWidget **slot = data;
+
+    if (*slot != dialog)
+        return;
+
     *slot = NULL;
+    g_object_unref (dialog);
 }
 
 static void
@@ -1419,8 +1424,25 @@ popup_clipboard_formats_received_cb (GdkClipboard *clipboard,
                                      G_MENU_MODEL (menu));
     g_object_unref (menu);
 
-    rect.x = info->x;
-    rect.y = info->y;
+    {
+        double x = info->x;
+        double y = info->y;
+        double dest_x;
+        double dest_y;
+
+        if (gtk_widget_translate_coordinates (GTK_WIDGET (info->screen),
+                                              GTK_WIDGET (window),
+                                              x, y, &dest_x, &dest_y))
+        {
+            rect.x = (int) dest_x;
+            rect.y = (int) dest_y;
+        }
+        else
+        {
+            rect.x = info->x;
+            rect.y = info->y;
+        }
+    }
     rect.width = 1;
     rect.height = 1;
     gtk_popover_set_pointing_to (GTK_POPOVER (priv->popup_popover), &rect);
@@ -2790,7 +2812,13 @@ terminal_window_finalize (GObject *object)
         gtk_window_destroy (GTK_WINDOW (priv->confirm_close_dialog));
 
     if (priv->search_find_dialog)
-        gtk_window_destroy (GTK_WINDOW (priv->search_find_dialog));
+    {
+        GtkWidget *dialog = priv->search_find_dialog;
+
+        priv->search_find_dialog = NULL;
+        gtk_window_destroy (GTK_WINDOW (dialog));
+        g_object_unref (dialog);
+    }
 
     g_free (priv->icon);
 
@@ -4129,26 +4157,23 @@ file_close_tab_callback (GSimpleAction *action,
 }
 
 static void
-copy_selection_trimmed_cb (GObject      *source_object,
-                           GAsyncResult *result,
-                           gpointer      user_data)
+terminal_window_copy_selection (TerminalWindow *window)
 {
-    GdkClipboard *clipboard = GDK_CLIPBOARD (source_object);
-    GError *error = NULL;
-    const GValue *value;
-    const gchar *text;
+    TerminalWindowPrivate *priv = window->priv;
+    TerminalScreen *screen;
+    GdkClipboard *clipboard;
+    char *text;
+    char *trimmed;
     gsize len;
 
-    value = gdk_clipboard_read_value_finish (clipboard, result, &error);
-    if (error != NULL)
-    {
-        g_clear_error (&error);
-        return;
-    }
-    if (value == NULL || !G_VALUE_HOLDS (value, G_TYPE_STRING))
+    if (!priv->active_screen ||
+        !vte_terminal_get_has_selection (VTE_TERMINAL (priv->active_screen)))
         return;
 
-    text = g_value_get_string (value);
+    screen = priv->active_screen;
+
+#if VTE_CHECK_VERSION (0, 50, 0)
+    text = vte_terminal_get_text_selected (VTE_TERMINAL (screen), VTE_FORMAT_TEXT);
     if (text == NULL)
         return;
 
@@ -4162,36 +4187,21 @@ copy_selection_trimmed_cb (GObject      *source_object,
             text[len - 1] == '\t' || text[len - 1] == ' '))
         len--;
 
-    if (len > 0 && len < strlen (text))
+    if (len == strlen (text))
     {
-        gchar *trimmed = g_strndup (text, len);
-        gdk_clipboard_set_text (clipboard, trimmed);
-        g_free (trimmed);
-    }
-}
-
-static void
-terminal_window_copy_selection (TerminalWindow *window)
-{
-    TerminalWindowPrivate *priv = window->priv;
-    GdkClipboard *clipboard;
-
-    if (!priv->active_screen ||
-        !vte_terminal_get_has_selection (VTE_TERMINAL (priv->active_screen)))
+        vte_terminal_copy_clipboard_format (VTE_TERMINAL (screen), VTE_FORMAT_TEXT);
+        g_free (text);
         return;
+    }
 
+    trimmed = g_strndup (text, len);
     clipboard = gdk_display_get_clipboard (gtk_widget_get_display (GTK_WIDGET (window)));
-
-#if VTE_CHECK_VERSION (0, 50, 0)
-    vte_terminal_copy_clipboard_format (VTE_TERMINAL (priv->active_screen), VTE_FORMAT_TEXT);
+    gdk_clipboard_set_text (clipboard, trimmed);
+    g_free (trimmed);
+    g_free (text);
 #else
-    vte_terminal_copy_clipboard (VTE_TERMINAL (priv->active_screen));
+    vte_terminal_copy_clipboard (VTE_TERMINAL (screen));
 #endif
-
-    /* Trim trailing whitespace from the copied text. */
-    gdk_clipboard_read_value_async (clipboard, G_TYPE_STRING,
-                                    G_PRIORITY_DEFAULT, NULL,
-                                    copy_selection_trimmed_cb, window);
 }
 
 static void
@@ -4255,7 +4265,31 @@ typedef struct
 {
     TerminalScreen *screen;
     GtkWidget *dialog;
+    gboolean cleaned;
+    gboolean destroying;
 } PasteConfirmData;
+
+static void
+paste_confirm_release (PasteConfirmData *data)
+{
+    if (data->cleaned)
+        return;
+
+    data->cleaned = TRUE;
+    g_object_unref (data->screen);
+    g_slice_free (PasteConfirmData, data);
+}
+
+static void
+paste_confirm_destroy_cb (GtkWidget *widget, gpointer user_data)
+{
+    PasteConfirmData *data = user_data;
+
+    if (data->destroying)
+        return;
+
+    paste_confirm_release (data);
+}
 
 static void
 paste_confirm_done (PasteConfirmData *data,
@@ -4263,9 +4297,14 @@ paste_confirm_done (PasteConfirmData *data,
 {
     if (paste)
         vte_terminal_paste_clipboard (VTE_TERMINAL (data->screen));
-    gtk_window_destroy (GTK_WINDOW (data->dialog));
-    g_object_unref (data->screen);
-    g_slice_free (PasteConfirmData, data);
+
+    data->destroying = TRUE;
+    if (data->dialog != NULL)
+    {
+        gtk_window_destroy (GTK_WINDOW (data->dialog));
+        data->dialog = NULL;
+    }
+    paste_confirm_release (data);
 }
 
 static void
@@ -4297,6 +4336,8 @@ terminal_window_confirm_paste_async (TerminalWindow *window,
     gtk_window_set_transient_for (GTK_WINDOW (data->dialog), GTK_WINDOW (window));
     gtk_window_set_modal (GTK_WINDOW (data->dialog), TRUE);
     gtk_window_set_destroy_with_parent (GTK_WINDOW (data->dialog), TRUE);
+    g_signal_connect (data->dialog, "destroy",
+                      G_CALLBACK (paste_confirm_destroy_cb), data);
 
     content = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
     gtk_widget_set_margin_top (content, 12);
@@ -4366,7 +4407,7 @@ clipboard_text_received_cb (GObject      *source_object,
     }
 
     {
-        PasteConfirmData *cdata = g_slice_new (PasteConfirmData);
+        PasteConfirmData *cdata = g_slice_new0 (PasteConfirmData);
         cdata->screen = data->screen;   /* ownership transfers to cdata */
         cdata->dialog = NULL;
         g_slice_free (PasteData, data);
