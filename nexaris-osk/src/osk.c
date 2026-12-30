@@ -50,8 +50,12 @@ typedef enum {
 	KEY_ACTION_SUPER,
 	KEY_ACTION_ALTGR,
 	KEY_ACTION_CAPS,
+	KEY_ACTION_HIDE,
 	KEY_ACTION_LAST
 } KeyAction;
+
+/* Pseudo keycode marking an on-screen-only key (no XKB key behind it). */
+#define OSK_KEYCODE_UI 0xFFFF
 
 typedef struct {
 	GtkApplication *app;
@@ -89,9 +93,13 @@ typedef struct {
 	 * immediately only after the window lifecycle has started. */
 	gboolean did_activate;
 	gboolean want_prefs;
+
+	/* UI preferences persisted in ~/.config/nexaris-osk/config. */
+	gdouble  key_scale;
+	gboolean show_shifted;
 } OskState;
 
-static OskState osk = { 0 };
+static OskState osk = { .key_scale = 1.0 };
 
 /* -------------------------------------------------------------------------- */
 /* Wayland helpers                                                            */
@@ -462,6 +470,7 @@ static const KeyPos keyboard_row0[] = {
 	{ 107, 1 },   /* Print      */
 	{ 78, 1 },    /* ScrollLock */
 	{ 127, 1 },   /* Pause      */
+	{ OSK_KEYCODE_UI, 1 },   /* Hide (UI-only key) */
 	{ 0, 0 }
 };
 
@@ -605,6 +614,22 @@ keycode_primary_keysym (OskState *o, xkb_keycode_t kc)
 	return XKB_KEY_NoSymbol;
 }
 
+static guint
+keycode_keysym_at_level (OskState *o, xkb_keycode_t kc, int level)
+{
+	const xkb_keysym_t *syms;
+	int n;
+
+	if (!o->keymap)
+		return XKB_KEY_NoSymbol;
+
+	n = xkb_keymap_key_get_syms_by_level (o->keymap, kc, 0, level, &syms);
+	if (n <= 0 || syms[0] == XKB_KEY_NoSymbol ||
+	    syms[0] == XKB_KEY_VoidSymbol)
+		return XKB_KEY_NoSymbol;
+	return (guint) syms[0];
+}
+
 /* Human-readable label for a keysym.  Returns an allocated string. */
 static gchar *
 keysym_label (guint keysym)
@@ -678,6 +703,11 @@ on_key_gesture_pressed (GtkGestureClick *gesture, int n_press,
 	gboolean rep = GPOINTER_TO_INT (
 		g_object_get_data (G_OBJECT (button), "rep"));
 
+	if (act == KEY_ACTION_HIDE) {
+		gtk_window_destroy (o->window);
+		return;
+	}
+
 	if (kc == 0)
 		return;
 
@@ -736,25 +766,27 @@ on_key_gesture_released (GtkGestureClick *gesture, int n_press,
 		vkbd_send_key (&osk, kc, FALSE);
 }
 
-static GtkWidget *
-create_key_button (xkb_keycode_t kc, guint keysym, guint col_span)
+/* Shared button setup: CSS size/class for the current key scale, the
+ * keycode/action/repeat data the gesture handlers read, and the click
+ * gesture itself. */
+static void
+setup_key_button (GtkWidget *button, xkb_keycode_t kc, KeyAction act,
+		  gboolean rep)
 {
-	KeyAction act = keysym_to_action (keysym);
-	gchar *label = keysym_label (keysym);
-	GtkWidget *button = gtk_button_new_with_label (label);
 	GtkGesture *gesture;
 
-	g_free (label);
-
 	gtk_widget_add_css_class (button, "osk-key");
-	gtk_widget_set_size_request (button, 40 * col_span + 4, 44);
+	if (osk.key_scale < 0.95)
+		gtk_widget_add_css_class (button, "osk-key-small");
+	else if (osk.key_scale > 1.1)
+		gtk_widget_add_css_class (button, "osk-key-large");
 
 	g_object_set_data (G_OBJECT (button), "kc",
 			   GUINT_TO_POINTER (kc));
 	g_object_set_data (G_OBJECT (button), "act",
 			   GINT_TO_POINTER (act));
 	g_object_set_data (G_OBJECT (button), "rep",
-			   GINT_TO_POINTER (key_is_repeatable (keysym)));
+			   GINT_TO_POINTER (rep));
 
 	gesture = gtk_gesture_click_new ();
 	gtk_widget_add_controller (button, GTK_EVENT_CONTROLLER (gesture));
@@ -764,7 +796,69 @@ create_key_button (xkb_keycode_t kc, guint keysym, guint col_span)
 		G_CALLBACK (on_key_gesture_released), button);
 	g_signal_connect (button, "destroy",
 		G_CALLBACK (cancel_key_repeat), button);
+}
 
+static GtkWidget *
+create_key_button (OskState *o, xkb_keycode_t kc, guint keysym,
+		   guint col_span)
+{
+	KeyAction act = keysym_to_action (keysym);
+	GtkWidget *button = gtk_button_new ();
+	gchar *label = keysym_label (keysym);
+	gboolean plain = TRUE;
+
+	gtk_widget_set_size_request (button,
+		(gint) (44 * col_span * o->key_scale) + 4,
+		(gint) (44 * o->key_scale));
+
+	/* Optional shifted-character hint: when the "show shifted" pref is
+	 * on and this key produces a different printable character on the
+	 * shifted level, show it small after the base label ("a A", "1 !"). */
+	if (o->show_shifted && g_utf8_strlen (label, -1) == 1) {
+		guint ks0 = keycode_keysym_at_level (o, kc, 0);
+		guint ks1 = keycode_keysym_at_level (o, kc, 1);
+
+		if (ks0 == keysym && ks1 != XKB_KEY_NoSymbol &&
+		    ks1 != keysym) {
+			gchar *l1 = keysym_label (ks1);
+			if (g_utf8_strlen (l1, -1) == 1 &&
+			    g_unichar_isprint (g_utf8_get_char (l1))) {
+				gchar *esc0 = g_markup_escape_text (label, -1);
+				gchar *esc1 = g_markup_escape_text (l1, -1);
+				gchar *markup = g_strdup_printf (
+					"%s<span size='x-small'> %s</span>",
+					esc0, esc1);
+				GtkWidget *lbl = gtk_label_new (NULL);
+
+				gtk_label_set_markup (GTK_LABEL (lbl), markup);
+				gtk_button_set_child (GTK_BUTTON (button), lbl);
+				plain = FALSE;
+				g_free (markup);
+				g_free (esc0);
+				g_free (esc1);
+			}
+			g_free (l1);
+		}
+	}
+
+	if (plain)
+		gtk_button_set_label (GTK_BUTTON (button), label);
+	g_free (label);
+
+	setup_key_button (button, kc, act, key_is_repeatable (keysym));
+	return button;
+}
+
+/* A button with no backing XKB key (currently only the Hide key). */
+static GtkWidget *
+create_action_button (const gchar *label, KeyAction act, guint col_span)
+{
+	GtkWidget *button = gtk_button_new_with_label (label);
+
+	gtk_widget_set_size_request (button,
+		(gint) (44 * col_span * osk.key_scale) + 4,
+		(gint) (44 * osk.key_scale));
+	setup_key_button (button, 0, act, FALSE);
 	return button;
 }
 
@@ -789,17 +883,28 @@ build_keyboard (OskState *o)
 		guint col = 0;
 
 		for (i = 0; pos[i].keycode != 0; i++) {
-			guint keysym = keycode_primary_keysym (o, pos[i].keycode);
+			GtkWidget *button = NULL;
 
-			/* Keycodes with no keysym in this layout (e.g. the ISO
-			 * <> key on ANSI, or the ANSI backslash on ISO) leave
-			 * an empty grid cell. */
-			if (keysym != XKB_KEY_NoSymbol) {
-				GtkWidget *button = create_key_button (
-					pos[i].keycode, keysym, pos[i].col_span);
+			if (pos[i].keycode == OSK_KEYCODE_UI) {
+				button = create_action_button ("Hide",
+					KEY_ACTION_HIDE, pos[i].col_span);
+			} else {
+				guint keysym = keycode_primary_keysym (
+					o, pos[i].keycode);
+
+				/* Keycodes with no keysym in this layout (e.g.
+				 * the ISO <> key on ANSI, or the ANSI
+				 * backslash on ISO) leave an empty grid
+				 * cell. */
+				if (keysym != XKB_KEY_NoSymbol)
+					button = create_key_button (o,
+						pos[i].keycode, keysym,
+						pos[i].col_span);
+			}
+
+			if (button)
 				gtk_grid_attach (o->grid, button, col, row,
 						 pos[i].col_span, 1);
-			}
 			col += pos[i].col_span;
 		}
 	}
@@ -976,16 +1081,21 @@ apply_css (void)
 {
 	GtkCssProvider *provider = gtk_css_provider_new ();
 	gtk_css_provider_load_from_string (provider,
-		"window { background-color: #1a1a1a; }"
+		"window {"
+		"  background-color: #1a1a1a;"
+		"  border: 1px solid #3a3a3a;"
+		"  padding: 6px;"
+		"}"
 		".osk-key {"
 		"  background-color: #2d2d2d;"
 		"  border: 1px solid #555555;"
 		"  border-radius: 4px;"
 		"  font-size: 14px;"
 		"  color: #eeeeee;"
-		"  min-width: 44px; min-height: 44px;"
 		"  margin: 2px;"
 		"}"
+		".osk-key-small { font-size: 12px; }"
+		".osk-key-large { font-size: 17px; }"
 		".osk-key:active { background-color: #0078d7; color: white; }"
 		".osk-mod-active { background-color: #ff9800; color: white; }"
 		".osk-key:hover { border-color: #ffffff; }");
@@ -1054,8 +1164,55 @@ osk_layout_id (OskState *o)
 /* Preferences dialog                                                           */
 /* -------------------------------------------------------------------------- */
 
+/* UI preferences live in a plain keyfile; there is no GSettings schema for
+ * the OSK itself and creating one just for two keys is overkill. */
+static gchar *
+osk_config_path (void)
+{
+	return g_build_filename (g_get_user_config_dir (),
+				"nexaris-osk", "config", NULL);
+}
+
+static void
+osk_load_config (void)
+{
+	g_autofree gchar *path = osk_config_path ();
+	GKeyFile *kf = g_key_file_new ();
+
+	if (g_key_file_load_from_file (kf, path, G_KEY_FILE_NONE, NULL)) {
+		gdouble scale = g_key_file_get_double (kf, "ui", "key-scale",
+						       NULL);
+		if (scale >= 0.6 && scale <= 1.6)
+			osk.key_scale = scale;
+		osk.show_shifted = g_key_file_get_boolean (kf, "ui",
+							   "show-shifted", NULL);
+	}
+	g_key_file_free (kf);
+}
+
+static void
+osk_save_config (void)
+{
+	g_autofree gchar *path = osk_config_path ();
+	g_autofree gchar *dir = g_path_get_dirname (path);
+	GKeyFile *kf = g_key_file_new ();
+	GError *error = NULL;
+
+	g_key_file_set_double (kf, "ui", "key-scale", osk.key_scale);
+	g_key_file_set_boolean (kf, "ui", "show-shifted", osk.show_shifted);
+
+	g_mkdir_with_parents (dir, 0700);
+	if (!g_key_file_save_to_file (kf, path, &error)) {
+		g_warning ("Failed to save OSK config: %s", error->message);
+		g_clear_error (&error);
+	}
+	g_key_file_free (kf);
+}
+
 static GtkWidget *preferences_dialog = NULL;
 static GtkWidget *preferences_combo = NULL;
+static GtkWidget *preferences_size_combo = NULL;
+static GtkWidget *preferences_shifted_check = NULL;
 
 typedef struct {
 	const gchar *label;
@@ -1069,6 +1226,17 @@ static const LayoutChoice layout_choices[] = {
 	{ "German", "de" },
 	{ "Spanish", "es" },
 	{ "Russian", "ru" },
+};
+
+typedef struct {
+	const gchar *label;
+	gdouble      scale;
+} SizeChoice;
+
+static const SizeChoice size_choices[] = {
+	{ "Compact", 0.8 },
+	{ "Normal",  1.0 },
+	{ "Large",   1.3 },
 };
 
 static gboolean
@@ -1087,6 +1255,19 @@ layout_id_from_label (const gchar *label)
 	return "us";
 }
 
+static gdouble
+selected_key_scale (void)
+{
+	GtkStringObject *sel = gtk_drop_down_get_selected_item (
+		GTK_DROP_DOWN (preferences_size_combo));
+	const gchar *label = sel ? gtk_string_object_get_string (sel) : NULL;
+
+	for (guint i = 0; i < G_N_ELEMENTS (size_choices); i++)
+		if (g_strcmp0 (size_choices[i].label, label ? label : "Normal") == 0)
+			return size_choices[i].scale;
+	return 1.0;
+}
+
 static void
 apply_layout_from_dialog (OskState *o)
 {
@@ -1099,6 +1280,13 @@ apply_layout_from_dialog (OskState *o)
 
 	const gchar *xkb_layout = g_strcmp0 (id, "us-intl") == 0 ? "us" : id;
 	const gchar *xkb_variant = g_strcmp0 (id, "us-intl") == 0 ? "intl" : NULL;
+
+	/* UI prefs are independent of the XKB schema; read and persist them
+	 * before tearing down the dialog. */
+	o->key_scale = selected_key_scale ();
+	o->show_shifted = gtk_check_button_get_active (
+		GTK_CHECK_BUTTON (preferences_shifted_check));
+	osk_save_config ();
 
 	gtk_window_destroy (GTK_WINDOW (preferences_dialog));
 	preferences_dialog = NULL;
@@ -1167,7 +1355,7 @@ show_preferences_dialog (OskState *o)
 	preferences_dialog = dialog;
 	gtk_window_set_title (GTK_WINDOW (dialog),
 		"Nexaris On-Screen Keyboard Preferences");
-	gtk_window_set_default_size (GTK_WINDOW (dialog), 340, 140);
+	gtk_window_set_default_size (GTK_WINDOW (dialog), 340, 260);
 
 	/* The OSK window is an undecorated layer-shell surface that cannot
 	 * take keyboard focus, so parenting a modal/transient dialog to it
@@ -1205,6 +1393,36 @@ show_preferences_dialog (OskState *o)
 			break;
 		}
 	}
+
+	GtkWidget *size_label = gtk_label_new ("Key Size:");
+	gtk_label_set_xalign (GTK_LABEL (size_label), 0.0);
+	gtk_box_append (GTK_BOX (box), size_label);
+
+	GtkStringList *size_strings = gtk_string_list_new (NULL);
+	for (guint i = 0; i < G_N_ELEMENTS (size_choices); i++)
+		gtk_string_list_append (size_strings, size_choices[i].label);
+
+	preferences_size_combo = gtk_drop_down_new (
+		(GListModel *) size_strings, NULL);
+	gtk_box_append (GTK_BOX (box), preferences_size_combo);
+	g_object_unref (size_strings);
+
+	for (guint i = 0; i < G_N_ELEMENTS (size_choices); i++) {
+		if (g_strcmp0 (size_choices[i].label,
+			       osk.key_scale < 0.9 ? "Compact" :
+			       osk.key_scale > 1.1 ? "Large" : "Normal") == 0) {
+			gtk_drop_down_set_selected (
+				GTK_DROP_DOWN (preferences_size_combo), i);
+			break;
+		}
+	}
+
+	preferences_shifted_check = gtk_check_button_new_with_label (
+		"Show shifted characters on keys");
+	gtk_toggle_button_set_active (
+		GTK_TOGGLE_BUTTON (preferences_shifted_check),
+		osk.show_shifted);
+	gtk_box_append (GTK_BOX (box), preferences_shifted_check);
 
 	GtkWidget *button_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
 	gtk_widget_set_halign (button_box, GTK_ALIGN_END);
@@ -1459,6 +1677,7 @@ int
 main (int argc, char **argv)
 {
 	osk.xkb_ctx = xkb_context_new (XKB_CONTEXT_NO_FLAGS);
+	osk_load_config ();
 	/* Keymap will be loaded from GSettings in wayland_connect() */
 	return osk_main (argc, argv);
 }
