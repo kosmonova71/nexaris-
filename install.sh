@@ -223,6 +223,9 @@ esac
 projects=(
     "nexaris-common"
     "nexaris-themes"
+    "nexaris-backgrounds"
+    "nexaris-icon-theme"
+    "nexaris-user-guide"
     "nexaris-display-settings"
     "nexaris-weather-gtk4"
     "nexaris-desktop"
@@ -467,6 +470,8 @@ packages=(
     wayland-protocols-devel
     wl-clipboard
     xorg-x11-proto-devel
+    yelp-tools
+    icon-naming-utils
 )
 
 if [[ "$NO_DEPS" == true ]]; then
