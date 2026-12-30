@@ -51,11 +51,13 @@ typedef enum {
 	KEY_ACTION_ALTGR,
 	KEY_ACTION_CAPS,
 	KEY_ACTION_HIDE,
+	KEY_ACTION_NUMPAD,
 	KEY_ACTION_LAST
 } KeyAction;
 
-/* Pseudo keycode marking an on-screen-only key (no XKB key behind it). */
-#define OSK_KEYCODE_UI 0xFFFF
+/* Pseudo keycodes marking on-screen-only keys (no XKB key behind them). */
+#define OSK_KEYCODE_UI   0xFFFF   /* Hide */
+#define OSK_KEYCODE_NUM  0xFFFE   /* NumPad page toggle */
 
 typedef struct {
 	GtkApplication *app;
@@ -87,7 +89,19 @@ typedef struct {
 	gboolean altgr_locked;
 	gboolean caps_locked;
 	gboolean shift_pending;      /* one-shot shift awaiting next key */
+	gboolean numpad_active;      /* showing the numeric keypad page */
 	guint    mod_down_kc[KEY_ACTION_LAST];
+
+	/* Whether the keyboard surface is actually presented (a window can
+	 * exist but stay hidden, e.g. --start-hidden --preferences). */
+	gboolean shown;
+
+	/* D-Bus status interface (org.nexaris.OSK.Status). */
+	gboolean           status_registered;
+	GDBusConnection   *status_conn;
+
+	/* OSK-specific layout override (NULL = follow system GSettings). */
+	gchar *layout_override;
 
 	/* Set once activate has run; remote command lines are applied
 	 * immediately only after the window lifecycle has started. */
@@ -100,6 +114,18 @@ typedef struct {
 } OskState;
 
 static OskState osk = { .key_scale = 1.0 };
+
+static void activate_impl (OskState *o);
+static void emit_status_changed (OskState *o);
+static void rebuild_keyboard (OskState *o);
+
+/* Visibility commands requested on the command line (declared here
+ * because the D-Bus SetVisible handler uses them too). */
+static gboolean cli_show;
+static gboolean cli_hide;
+static gboolean cli_toggle;
+static gboolean cli_start_hidden;
+static gboolean cli_query;
 
 /* -------------------------------------------------------------------------- */
 /* Wayland helpers                                                            */
@@ -213,34 +239,42 @@ compile_keymap (OskState *o, const gchar *layout, const gchar *variant,
 	vkbd_send_keymap (o);
 }
 
-/* Reload XKB keymap from GSettings (org.nexaris.peripherals-keyboard-xkb.kbd) */
+/* Reload XKB keymap.  The layout/variant come from the OSK-specific
+ * override (set in preferences) when present, otherwise from the first
+ * entry of the system keyboard GSettings.  Model and options always come
+ * from GSettings so hardware options (e.g. ctrl:nocaps) still apply. */
 static void
 reload_keymap (OskState *o)
 {
 	GSettings *xkb = o->xkb_settings;
-
-	if (!xkb) {
-		/* The keyboard settings schema is optional at runtime; fall
-		 * back to a default US keymap so the OSK still works when
-		 * launched from a build tree or on a minimal install. */
-		g_warning ("Keyboard settings schema not available; "
-			   "falling back to layout 'us'");
-		compile_keymap (o, "us", NULL, "pc105", NULL);
-		return;
-	}
-
-	gchar **layouts  = g_settings_get_strv (xkb, "layouts");
-	gchar **options  = g_settings_get_strv (xkb, "options");
-	gchar  *model    = g_settings_get_string (xkb, "model");
-
+	gchar **layouts  = NULL;
+	gchar **options  = NULL;
+	gchar  *model    = NULL;
 	gchar  *layout   = NULL;
 	gchar  *variant  = NULL;
 	gchar  *opt      = NULL;
 	const gchar *mdl;
 	guint   i;
 
-	if (layouts && layouts[0])
+	if (!xkb)
+		g_debug ("Keyboard settings schema not available; "
+			 "using OSK layout override or 'us'");
+	else {
+		layouts = g_settings_get_strv (xkb, "layouts");
+		options = g_settings_get_strv (xkb, "options");
+		model   = g_settings_get_string (xkb, "model");
+	}
+
+	if (o->layout_override && o->layout_override[0]) {
+		if (g_strcmp0 (o->layout_override, "us-intl") == 0) {
+			layout  = g_strdup ("us");
+			variant = g_strdup ("intl");
+		} else {
+			layout = g_strdup (o->layout_override);
+		}
+	} else if (layouts && layouts[0]) {
 		layout_entry_split (layouts[0], &layout, &variant);
+	}
 
 	/* xkb_rule_names.options wants comma-separated "group:option"
 	 * names; GSettings stores them as "group\toption". */
@@ -471,6 +505,7 @@ static const KeyPos keyboard_row0[] = {
 	{ 78, 1 },    /* ScrollLock */
 	{ 127, 1 },   /* Pause      */
 	{ OSK_KEYCODE_UI, 1 },   /* Hide (UI-only key) */
+	{ OSK_KEYCODE_NUM, 1 },  /* NumPad page toggle */
 	{ 0, 0 }
 };
 
@@ -537,9 +572,49 @@ static const KeyPos keyboard_row5[] = {
 	{ 0, 0 }
 };
 
+/* NumPad page: Num_Lock, page toggle, operators, digits, Enter, decimal.
+ * KP keycodes follow the same evdev+8 mapping; with Num_Lock off the
+ * compositor turns them into navigation keys, matching a real keypad. */
+static const KeyPos keyboard_numpad_row0[] = {
+	{ 77, 1 },              /* Num_Lock    */
+	{ OSK_KEYCODE_NUM, 1 }, /* back to main ("ABC") */
+	{ 106, 1 },             /* KP /        */
+	{ 63, 1 },              /* KP *        */
+	{ 82, 1 },              /* KP -        */
+	{ 0, 0 }
+};
+
+static const KeyPos keyboard_numpad_row1[] = {
+	{ 79, 1 }, { 80, 1 }, { 81, 1 },   /* KP 7 8 9 */
+	{ 86, 2 },                          /* KP +     */
+	{ 0, 0 }
+};
+
+static const KeyPos keyboard_numpad_row2[] = {
+	{ 83, 1 }, { 84, 1 }, { 85, 1 },   /* KP 4 5 6 */
+	{ 0, 0 }
+};
+
+static const KeyPos keyboard_numpad_row3[] = {
+	{ 87, 1 }, { 88, 1 }, { 89, 1 },   /* KP 1 2 3 */
+	{ 104, 2 },                         /* KP Enter */
+	{ 0, 0 }
+};
+
+static const KeyPos keyboard_numpad_row4[] = {
+	{ 90, 2 },   /* KP 0       */
+	{ 91, 1 },   /* KP .       */
+	{ 0, 0 }
+};
+
 static const KeyPos *keyboard_rows[] = {
 	keyboard_row0, keyboard_row1, keyboard_row2,
 	keyboard_row3, keyboard_row4, keyboard_row5
+};
+
+static const KeyPos *keyboard_numpad_rows[] = {
+	keyboard_numpad_row0, keyboard_numpad_row1, keyboard_numpad_row2,
+	keyboard_numpad_row3, keyboard_numpad_row4
 };
 
 /* Keys that auto-repeat while held, matching physical keyboard behavior. */
@@ -729,6 +804,10 @@ on_key_gesture_pressed (GtkGestureClick *gesture, int n_press,
 		vkbd_send_key (o, kc, TRUE);
 		vkbd_send_key (o, kc, FALSE);
 		return;
+	case KEY_ACTION_NUMPAD:
+		o->numpad_active = !o->numpad_active;
+		rebuild_keyboard (o);
+		return;
 	default:
 		break;
 	}
@@ -865,7 +944,16 @@ create_action_button (const gchar *label, KeyAction act, guint col_span)
 static void
 build_keyboard (OskState *o)
 {
-	guint row, i;
+	guint row, i, nrows;
+	const KeyPos **rows;
+
+	if (o->numpad_active) {
+		rows  = (const KeyPos **) keyboard_numpad_rows;
+		nrows = G_N_ELEMENTS (keyboard_numpad_rows);
+	} else {
+		rows  = (const KeyPos **) keyboard_rows;
+		nrows = G_N_ELEMENTS (keyboard_rows);
+	}
 
 	o->grid = GTK_GRID (gtk_grid_new ());
 	gtk_widget_set_halign (GTK_WIDGET (o->grid), GTK_ALIGN_CENTER);
@@ -878,8 +966,8 @@ build_keyboard (OskState *o)
 		return;
 	}
 
-	for (row = 0; row < G_N_ELEMENTS (keyboard_rows); row++) {
-		const KeyPos *pos = keyboard_rows[row];
+	for (row = 0; row < nrows; row++) {
+		const KeyPos *pos = rows[row];
 		guint col = 0;
 
 		for (i = 0; pos[i].keycode != 0; i++) {
@@ -888,6 +976,10 @@ build_keyboard (OskState *o)
 			if (pos[i].keycode == OSK_KEYCODE_UI) {
 				button = create_action_button ("Hide",
 					KEY_ACTION_HIDE, pos[i].col_span);
+			} else if (pos[i].keycode == OSK_KEYCODE_NUM) {
+				button = create_action_button (
+					o->numpad_active ? "ABC" : "Num",
+					KEY_ACTION_NUMPAD, pos[i].col_span);
 			} else {
 				guint keysym = keycode_primary_keysym (
 					o, pos[i].keycode);
@@ -1132,6 +1224,9 @@ osk_layout_id (OskState *o)
 	gchar *layout = NULL, *variant = NULL;
 	const gchar *id;
 
+	if (o->layout_override && o->layout_override[0])
+		return o->layout_override;
+
 	if (!o->xkb_settings)
 		return "us";
 
@@ -1186,6 +1281,15 @@ osk_load_config (void)
 			osk.key_scale = scale;
 		osk.show_shifted = g_key_file_get_boolean (kf, "ui",
 							   "show-shifted", NULL);
+
+		g_free (osk.layout_override);
+		osk.layout_override = g_key_file_get_string (kf, "ui", "layout",
+							     NULL);
+		/* Empty string means "follow the system layout". */
+		if (osk.layout_override && !osk.layout_override[0]) {
+			g_free (osk.layout_override);
+			osk.layout_override = NULL;
+		}
 	}
 	g_key_file_free (kf);
 }
@@ -1200,6 +1304,11 @@ osk_save_config (void)
 
 	g_key_file_set_double (kf, "ui", "key-scale", osk.key_scale);
 	g_key_file_set_boolean (kf, "ui", "show-shifted", osk.show_shifted);
+	if (osk.layout_override)
+		g_key_file_set_string (kf, "ui", "layout",
+				       osk.layout_override);
+	else
+		g_key_file_remove_key (kf, "ui", "layout", NULL);
 
 	g_mkdir_with_parents (dir, 0700);
 	if (!g_key_file_save_to_file (kf, path, &error)) {
@@ -1220,6 +1329,7 @@ typedef struct {
 } LayoutChoice;
 
 static const LayoutChoice layout_choices[] = {
+	{ "System default", "system" },
 	{ "Default (US)", "us" },
 	{ "US International", "us-intl" },
 	{ "French", "fr" },
@@ -1278,8 +1388,13 @@ apply_layout_from_dialog (OskState *o)
 		: "Default (US)";
 	const gchar *id = layout_id_from_label (label);
 
-	const gchar *xkb_layout = g_strcmp0 (id, "us-intl") == 0 ? "us" : id;
-	const gchar *xkb_variant = g_strcmp0 (id, "us-intl") == 0 ? "intl" : NULL;
+	/* The OSK layout is an OSK-local override persisted in the config
+	 * keyfile; it must NOT write the system keyboard GSettings, which
+	 * would change the layout for the whole desktop.  "system" clears
+	 * the override so the OSK follows the system layout again. */
+	g_free (o->layout_override);
+	o->layout_override = g_strcmp0 (id, "system") == 0
+		? NULL : g_strdup (id);
 
 	/* UI prefs are independent of the XKB schema; read and persist them
 	 * before tearing down the dialog. */
@@ -1291,30 +1406,8 @@ apply_layout_from_dialog (OskState *o)
 	gtk_window_destroy (GTK_WINDOW (preferences_dialog));
 	preferences_dialog = NULL;
 
-	if (!o->xkb_settings) {
-		/* Cannot persist the selection without the schema, but still
-		 * apply the chosen layout and rebuild the keyboard. */
-		g_warning ("Cannot save layout: keyboard settings schema unavailable");
-		compile_keymap (o, xkb_layout, xkb_variant, "pc105", NULL);
-		rebuild_keyboard (o);
-		return;
-	}
-
-	gchar **layouts = g_new0 (gchar *, 2);
-	gchar *layout_entry;
-
-	layout_entry = xkb_variant
-		? g_strconcat (xkb_layout, "\t", xkb_variant, NULL)
-		: g_strdup (xkb_layout);
-	layouts[0] = layout_entry;
-	g_settings_set_strv (o->xkb_settings, "layouts",
-			(const gchar *const *) layouts);
-	g_free (layouts[0]);
-	g_free (layouts);
-
-	/* The GSettings "changed" handler recompiles the keymap and
-	 * rebuilds the keyboard; doing it here as well keeps the change
-	 * immediate even if the signal is coalesced. */
+	/* reload_keymap() resolves the override (or falls back to the
+	 * system layout) and rebuild_keyboard() regenerates the labels. */
 	reload_keymap (o);
 	rebuild_keyboard (o);
 }
@@ -1341,6 +1434,8 @@ on_osk_window_destroy (GtkWidget *widget, gpointer data)
 	preferences_dialog = NULL;
 	o->window = NULL;
 	o->grid = NULL;
+	o->shown = FALSE;
+	emit_status_changed (o);
 }
 
 static void
@@ -1442,6 +1537,166 @@ show_preferences_dialog (OskState *o)
 }
 
 /* -------------------------------------------------------------------------- */
+/* D-Bus status interface (org.nexaris.OSK.Status)                            */
+/* -------------------------------------------------------------------------- */
+
+/* Registered on the GtkApplication's own bus connection at a sub-path of
+ * the application object path, so the panel applet can query and control
+ * visibility without spawning a process. */
+#define OSK_STATUS_PATH  "/org/nexaris/OSK/Status"
+#define OSK_STATUS_IFACE "org.nexaris.OSK.Status"
+
+static const gchar osk_status_introspection[] =
+	"<node>"
+	"  <interface name='" OSK_STATUS_IFACE "'>"
+	"    <method name='IsVisible'>"
+	"      <arg name='visible' direction='out' type='b'/>"
+	"    </method>"
+	"    <method name='SetVisible'>"
+	"      <arg name='visible' direction='in' type='b'/>"
+	"    </method>"
+	"    <property name='Visible' type='b' access='read'/>"
+	"  </interface>"
+	"</node>";
+
+static gboolean
+osk_is_visible (OskState *o)
+{
+	return o->shown;
+}
+
+static void
+osk_status_method_call (GDBusConnection *conn, const gchar *sender,
+			const gchar *path, const gchar *iface,
+			const gchar *method, GVariant *params,
+			GDBusMethodInvocation *invocation, gpointer user_data)
+{
+	OskState *o = user_data;
+
+	if (g_strcmp0 (method, "IsVisible") == 0) {
+		g_dbus_method_invocation_return_value (invocation,
+			g_variant_new ("(b)", osk_is_visible (o)));
+	} else if (g_strcmp0 (method, "SetVisible") == 0) {
+		gboolean vis = FALSE;
+
+		g_variant_get (params, "(b)", &vis);
+		if (vis && !osk_is_visible (o)) {
+			cli_show = TRUE;
+			activate_impl (o);
+		} else if (!vis && osk_is_visible (o)) {
+			cli_hide = TRUE;
+			activate_impl (o);
+		}
+		g_dbus_method_invocation_return_value (invocation, NULL);
+	} else {
+		g_dbus_method_invocation_return_error (invocation,
+			G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_METHOD,
+			"Unknown method %s", method);
+	}
+}
+
+static GVariant *
+osk_status_get_property (GDBusConnection *conn, const gchar *sender,
+			 const gchar *path, const gchar *iface,
+			 const gchar *property, GError **error, gpointer user_data)
+{
+	OskState *o = user_data;
+
+	if (g_strcmp0 (property, "Visible") == 0)
+		return g_variant_new_boolean (osk_is_visible (o));
+
+	g_set_error (error, G_DBUS_ERROR, G_DBUS_ERROR_INVALID_ARGS,
+		     "Unknown property %s", property);
+	return NULL;
+}
+
+static gboolean
+osk_status_set_property (GDBusConnection *conn, const gchar *sender,
+			 const gchar *path, const gchar *iface,
+			 const gchar *property, GVariant *value,
+			 GError **error, gpointer user_data)
+{
+	/* Visible is read-only; control goes through SetVisible. */
+	g_set_error (error, G_DBUS_ERROR, G_DBUS_ERROR_PROPERTY_READ_ONLY,
+		     "Property %s is read-only", property);
+	return FALSE;
+}
+
+static void
+ensure_status_dbus (OskState *o)
+{
+	GDBusConnection *conn;
+	GDBusNodeInfo *info;
+	GDBusInterfaceVTable vtable;
+	GError *error = NULL;
+	gint id;
+
+	if (o->status_registered)
+		return;
+
+	conn = g_application_get_dbus_connection (G_APPLICATION (o->app));
+	if (conn == NULL) {
+		g_debug ("No session bus; OSK status interface unavailable");
+		return;
+	}
+
+	info = g_dbus_node_info_new_for_xml (osk_status_introspection, &error);
+	if (info == NULL) {
+		g_warning ("Invalid OSK status introspection: %s",
+			   error->message);
+		g_clear_error (&error);
+		return;
+	}
+
+	memset (&vtable, 0, sizeof (vtable));
+	vtable.method_call = osk_status_method_call;
+	vtable.get_property = osk_status_get_property;
+	vtable.set_property = osk_status_set_property;
+
+	id = g_dbus_connection_register_object (conn, OSK_STATUS_PATH, info->interfaces[0],
+						 &vtable, o, NULL, &error);
+	g_dbus_node_info_unref (info);
+
+	if (id <= 0) {
+		g_warning ("Failed to register OSK status object: %s",
+			   error->message);
+		g_clear_error (&error);
+		return;
+	}
+
+	o->status_conn = g_object_ref (conn);
+	o->status_registered = TRUE;
+	g_info ("OSK status interface registered at %s", OSK_STATUS_PATH);
+}
+
+/* Emit org.freedesktop.DBus.Properties.PropertiesChanged for the
+ * Visible property so subscribers (the panel applet) update instantly. */
+static void
+emit_status_changed (OskState *o)
+{
+	GVariantBuilder dict, params;
+	GVariant *changed;
+
+	if (!o->status_conn)
+		return;
+
+	g_variant_builder_init (&dict, G_VARIANT_TYPE ("a{sv}"));
+	g_variant_builder_add (&dict, "{sv}", "Visible",
+			       g_variant_new_boolean (osk_is_visible (o)));
+	changed = g_variant_builder_end (&dict);
+
+	g_variant_builder_init (&params, G_VARIANT_TYPE ("(sa{sv}as)"));
+	g_variant_builder_add (&params, "s", OSK_STATUS_IFACE);
+	g_variant_builder_add (&params, "a{sv}", changed);
+	g_variant_builder_add (&params, "as", NULL);
+
+	g_dbus_connection_emit_signal (o->status_conn, NULL, OSK_STATUS_PATH,
+		"org.freedesktop.DBus.Properties", "PropertiesChanged",
+		g_variant_builder_end (&params), NULL);
+	g_variant_unref (changed);
+}
+
+/* -------------------------------------------------------------------------- */
 /* Application lifecycle                                                      */
 /* -------------------------------------------------------------------------- */
 
@@ -1449,13 +1704,8 @@ show_preferences_dialog (OskState *o)
  * unique GtkApplication, a second invocation (e.g. the panel applet's
  * "nexaris-osk --toggle") is forwarded to the primary instance through the
  * command-line signal; the flags below are shared between the option
- * parser, that signal, and activate. */
-static gboolean cli_show;
-static gboolean cli_hide;
-static gboolean cli_toggle;
-static gboolean cli_start_hidden;
-static gboolean cli_query;
-
+ * parser, that signal, and activate.  (Declared near the top of the
+ * file; see above.) */
 typedef enum {
 	VIS_NONE,
 	VIS_SHOW,
@@ -1540,7 +1790,7 @@ on_command_line (GtkApplication *app, GApplicationCommandLine *cmdline,
 	if (cli_query) {
 		cli_query = FALSE;
 		g_application_command_line_print (cmdline,
-			o->window ? "1\n" : "0\n");
+			o->shown ? "1\n" : "0\n");
 		if (!o->did_activate)
 			cli_start_hidden = TRUE;
 		return 0;
@@ -1565,6 +1815,8 @@ activate_impl (OskState *o)
 	o->did_activate = TRUE;
 	show_preferences = FALSE;
 	o->want_prefs = FALSE;
+
+	ensure_status_dbus (o);
 
 	/* Asking for preferences implies a usable window even when the
 	 * keyboard itself was requested hidden. */
@@ -1626,8 +1878,11 @@ activate_impl (OskState *o)
 		return;
 	}
 
-	if (cmd != VIS_START_HIDDEN)
+	if (cmd != VIS_START_HIDDEN) {
 		gtk_window_present (o->window);
+		o->shown = TRUE;
+		emit_status_changed (o);
+	}
 
 	if (prefs)
 		show_preferences_dialog (o);
@@ -1684,6 +1939,9 @@ osk_main (int argc, char **argv)
 	   xkb_context_unref (osk.xkb_ctx);
 	if (osk.xkb_settings)
 	   g_object_unref (osk.xkb_settings);
+	if (osk.status_conn)
+	   g_object_unref (osk.status_conn);
+	g_free (osk.layout_override);
 
 	g_object_unref (osk.app);
 	return status;

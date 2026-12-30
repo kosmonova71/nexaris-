@@ -56,7 +56,7 @@ autotools builds; runtime reflects Wayland test sessions. "Wayland" = runs
 correctly under Wayfire.
 
 | Component | Build | Runtime | Wayland | Notes |
-|-----------|-------|---------|---------|-------|
+| ----------- | ------- | --------- | --------- | ------- |
 | libNexaris-desktop | ✅ links | ✅ session | ✅ | `NexarisBG` stubs in `nexaris-gtk4-stubs.c`; `Nexarisrr` ported via upstream sources + GTK4 compat shims; `NexarisRRLabeler` ported to GTK4/Wayland via `gtk-layer-shell` |
 | Nexarissession-manager | ✅ links | ✅ session | ✅ | XSMP/ICE kept (protocol libs, X11-only semantics) |
 | Nexarispanel + applets | ✅ links, zero warnings | ✅ session | ✅ | layer-shell + in-process applets; StatusNotifier watcher verified; real-item icon rendering unverified |
@@ -128,7 +128,7 @@ Runtime feature gaps; none block the build.
 Following the 5-phase Nexaris Desktop GTK4 Migration Plan:
 
 | Phase | Component | Status |
-|-------|-----------|--------|
+| ------- | ----------- | -------- |
 | Phase 0 - Preparation | GTK3 deprecation cleanup, Wayland stabilization, GDK/X11 audit | Ongoing |
 | Phase 1 - Foundation | libNexaris-desktop, session-manager, Meson builds/CI | Done — links under GTK4 |
 | Phase 2 - Core Shell | settings daemon, Wayfire compositor, panel + 6 applets | Done — builds/runs under Wayland |
@@ -151,7 +151,7 @@ and build under GTK4 (`dependency('gtk4', version: '>= 4.0.0')`,
 ### `.ui` readiness by capplet
 
 | Capplet | `.ui` requires gtk4 4.0 | Notes |
-|---------|------------------------|-------|
+| --------- | ------------------------ | ------- |
 | about-me | `nexaris-about-me-*.ui` (3 files) | `mate-about-me-*.ui` remain GTK3-format |
 | accessibility | `at-enable-dialog.ui` | GTK4-compatible |
 | appearance | `appearance.ui` (in `data/`) | GTK4 |
@@ -211,7 +211,7 @@ Success criteria: all capplets compile with `-Denable-deprecation-flags=true`
 ## Wayfire porting (X11 → Wayland equivalents)
 
 | X11 Feature | Wayfire/Wayland Equivalent |
-|-------------|---------------------------|
+| ------------- | --------------------------- |
 | Display * | `wlr_compositor` / `gdk_display_get_default()` |
 | Screen * | `gdk_display_get_default_screen()` |
 | Window | `wl_surface` + `zwlr_foreign_toplevel_handle_v1` |
@@ -360,31 +360,36 @@ The pass log lives in this section; newest entries first. Highlights:
 ## Remaining work (prioritized)
 
 ### Critical (must fix for real session use)
+
 1. Verify screen locking with PAM authentication (screensaver removed;
    GDM sole login; xscreensaver fallback).
 2. Test on real DRM seat (hardware).
 
 ### High (core workflows verification)
-3. Caja GTK4 DnD live session testing.
-4. Nexariscontrol-center unported capplets (system-info, network,
+
+1. Caja GTK4 DnD live session testing.
+2. Nexariscontrol-center unported capplets (system-info, network,
    default-applications, about-me remaining refactors).
-5. Real-DRM (non-cage-nested) Wayland session test.
+3. Real-DRM (non-cage-nested) Wayland session test.
 
 ### Medium (completeness and repeatability)
-6. Repeat headless Wayland smoke test.
-7. Repeat visible nested Wayland smoke test.
-8. Finish GTK4 Caja extensions verification (share, sendto, gksu,
+
+1. Repeat headless Wayland smoke test.
+2. Repeat visible nested Wayland smoke test.
+3. Finish GTK4 Caja extensions verification (share, sendto, gksu,
    audio-video-properties remaining).
-9. Verify installation and login integration (real DM on real GPU/DRM).
-10. Document GTK3/X11-only app and feature replacements.
+4. Verify installation and login integration (real DM on real GPU/DRM).
+5. Document GTK3/X11-only app and feature replacements.
 
 ### Low (documentation and minor fixes)
-11. Benign critical warnings cleanup.
-12. `stage/usr/local` duplicate tree cleanup; stale staged binaries.
-13. ~10 GTK4 TODOs in `caja-icon-dnd.c` (XDS direct-save, drag-icon,
-    drop-finish paths).
+
+1. Benign critical warnings cleanup.
+2. `stage/usr/local` duplicate tree cleanup; stale staged binaries.
+3. ~10 GTK4 TODOs in `caja-icon-dnd.c` (XDS direct-save, drag-icon,
+   drop-finish paths).
 
 ### Still GTK3 — not yet ported
+
 - eom (~35.6k C; libpeas-gtk blocker), Nexarismedia (~14.7k C), Nexarispower-manager (~22.6k C),
   nexaris-sensors-applet (~8.5k C), Nexarisindicator-applet (GTK3-only
   indicator stack; no GTK4 equivalent), Nexarissystem-monitor (gtkmm not
@@ -451,6 +456,7 @@ refactor: code refactoring
 ```
 
 Pull request requirements:
+
 - Code follows Nexaris conventions
 - GTK3 deprecation flags enabled if not ported yet
 - Wayland compatibility considered
@@ -473,7 +479,7 @@ Nexaris.
 - Falls back to the normal Adwaita look if the theme has no libAdapta support
 - Includes a compatibility header so most code can switch between libadwaita
   and libAdapta with almost no changes
-- Repository: https://github.com/xapp-project/libadapta
+- Repository: <https://github.com/xapp-project/libadapta>
 
 Theme requirements: themes need a `libadapta-*` subdirectory for proper
 theming. During transition, themes should ship both classic GTK3 and GTK4/
@@ -489,6 +495,7 @@ themes; the other 11 define the six palette variables and import the shared
 libAdapta stylesheets.
 
 Validation commands:
+
 ```sh
 python3 nexaris-themes/desktop-themes/validate-theme-css.py --gtk-version 4
 python3 nexaris-themes/desktop-themes/validate-theme-css.py --gtk-version 3
