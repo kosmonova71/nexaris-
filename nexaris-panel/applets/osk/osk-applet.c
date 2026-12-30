@@ -42,11 +42,11 @@ static void     osk_applet_class_init (OskAppletClass *klass);
 G_DEFINE_TYPE (OskApplet, osk_applet, PANEL_TYPE_APPLET)
 
 static void
-_launch_osk (void)
+_launch_osk (const gchar *action)
 {
   GError *error = NULL;
   g_autoptr(GAppInfo) app_info = g_app_info_create_from_commandline (
-    "nexaris-osk",
+    g_strconcat ("nexaris-osk --", action, NULL),
     "Nexaris On-Screen Keyboard",
     G_APP_INFO_CREATE_NONE,
     &error);
@@ -63,12 +63,15 @@ _launch_osk (void)
   }
 }
 
+/* The applet is a toggle: active means "show the OSK".  Explicit
+ * --show/--hide commands (rather than --toggle) keep the button state
+ * authoritative even if the keyboard was hidden by other means. */
 static void
-_on_button_clicked (GtkButton *button, gpointer user_data)
+_on_button_toggled (GtkToggleButton *button, gpointer user_data)
 {
-  (void) button;
   (void) user_data;
-  _launch_osk ();
+
+  _launch_osk (gtk_toggle_button_get_active (button) ? "show" : "hide");
 }
 
 static gboolean
@@ -91,9 +94,9 @@ static void
 osk_applet_init (OskApplet *applet)
 {
   /* Set up the main applet box */
-  applet->button = gtk_button_new ();
+  applet->button = gtk_toggle_button_new ();
   gtk_widget_add_css_class (applet->button, "osk-applet-button");
-  gtk_button_set_has_frame (GTK_BUTTON (applet->button), FALSE);
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (applet->button), FALSE);
   gtk_widget_set_size_request (applet->button, 32, 32);
 
   /* Set the keyboard icon */
@@ -101,8 +104,8 @@ osk_applet_init (OskApplet *applet)
   gtk_image_set_icon_size (GTK_IMAGE (applet->icon), GTK_ICON_SIZE_LARGE);
   gtk_button_set_child (GTK_BUTTON (applet->button), applet->icon);
 
-  g_signal_connect (applet->button, "clicked",
-                    G_CALLBACK (_on_button_clicked), applet);
+  g_signal_connect (applet->button, "toggled",
+                    G_CALLBACK (_on_button_toggled), applet);
 
   /* Add tooltip */
   gtk_widget_set_tooltip_text (applet->button, _("On-Screen Keyboard"));

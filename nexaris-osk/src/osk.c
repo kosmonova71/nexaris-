@@ -5,8 +5,15 @@
  * than relying on GNOME/MATE keyboard services or uinput/AT-SPI.
  *
  * The window does not accept focus, so injected keys are delivered to the
- * currently focused application. Modifier keys (Shift/Ctrl/Alt/Super) latch
- * so combinations such as Ctrl+C and Shift+letters work.
+ * currently focused application. Modifier keys (Shift/Ctrl/Alt/Super/AltGr)
+ * latch so combinations such as Ctrl+C work; Shift additionally supports a
+ * one-shot mode: a single tap applies Shift to the next key only, a second
+ * tap latches it like the other modifiers.
+ *
+ * The keyboard layout is generated from the compiled XKB keymap, so every
+ * layout supported by xkbcommon works without per-layout key tables.
+ * Keys are dispatched as raw XKB keycodes; shifted characters are produced
+ * by the compositor's own modifier state.
  *
  * Uses gtk4-layer-shell for proper positioning as an overlay keyboard
  * anchored to the bottom of the screen.
@@ -35,6 +42,17 @@
 #define OSK_DATADIR "/usr/share"
 #endif
 
+typedef enum {
+	KEY_ACTION_CHAR = 0,
+	KEY_ACTION_SHIFT,
+	KEY_ACTION_CTRL,
+	KEY_ACTION_ALT,
+	KEY_ACTION_SUPER,
+	KEY_ACTION_ALTGR,
+	KEY_ACTION_CAPS,
+	KEY_ACTION_LAST
+} KeyAction;
+
 typedef struct {
 	GtkApplication *app;
 	GtkWindow      *window;
@@ -51,16 +69,26 @@ typedef struct {
 	struct zwf_surface_v2                  *wf_surface;
 	gboolean                                vkbd_ready;
 
-	/* XKB keymap used to translate GTK keyvals -> XKB keycodes. */
+	/* XKB keymap used for key labels and uploaded to the compositor. */
 	struct xkb_context *xkb_ctx;
 	struct xkb_keymap  *keymap;
 
-	/* Latched modifier state. */
+	/* Latched modifier state.  mod_down_kc records which physical
+	 * (virtual) keycode was pressed so the matching release is sent
+	 * even if a different Shift/Alt key on the OSK is tapped. */
 	gboolean shift_locked;
 	gboolean ctrl_locked;
 	gboolean alt_locked;
 	gboolean super_locked;
+	gboolean altgr_locked;
 	gboolean caps_locked;
+	gboolean shift_pending;      /* one-shot shift awaiting next key */
+	guint    mod_down_kc[KEY_ACTION_LAST];
+
+	/* Set once activate has run; remote command lines are applied
+	 * immediately only after the window lifecycle has started. */
+	gboolean did_activate;
+	gboolean want_prefs;
 } OskState;
 
 static OskState osk = { 0 };
@@ -76,7 +104,7 @@ vkbd_send_key (OskState *o, xkb_keycode_t keycode, gboolean pressed)
 	uint32_t state = pressed ? WL_KEYBOARD_KEY_STATE_PRESSED
 				 : WL_KEYBOARD_KEY_STATE_RELEASED;
 
-	if (!o->vkbd_ready || !o->vkeyboard)
+	if (!o->vkbd_ready || !o->vkeyboard || !o->display)
 		return;
 
 	zwp_virtual_keyboard_v1_key (o->vkeyboard, time, keycode, state);
@@ -85,7 +113,7 @@ vkbd_send_key (OskState *o, xkb_keycode_t keycode, gboolean pressed)
 
 /* The compositor requires a keymap before it accepts key/modifier
  * events (it rejects them with a NO_KEYMAP protocol error otherwise).
- * Upload the same XKB keymap used for keysym->keycode translation. */
+ * Upload the same XKB keymap the OSK uses for labels. */
 static void
 vkbd_send_keymap (OskState *o)
 {
@@ -128,51 +156,6 @@ vkbd_send_keymap (OskState *o)
 	wl_display_flush (o->display);
 }
 
-struct sym_scan {
-	guint  keysym;
-	xkb_keycode_t keycode;
-	gboolean found;
-};
-
-static void
-sym_scan_cb (struct xkb_keymap *keymap, xkb_keycode_t key, gpointer data)
-{
-	struct sym_scan *scan = data;
-	xkb_layout_index_t layout;
-	int nlayouts, level, nlevels, i, count;
-	const xkb_keysym_t *syms;
-
-	if (scan->found)
-		return;
-
-	nlayouts = xkb_keymap_num_layouts (keymap);
-	for (layout = 0; layout < nlayouts && !scan->found; layout++) {
-		nlevels = xkb_keymap_num_levels_for_key (keymap, key, layout);
-		for (level = 0; level < nlevels && !scan->found; level++) {
-			count = xkb_keymap_key_get_syms_by_level (
-				keymap, key, layout, level, &syms);
-			for (i = 0; i < count; i++) {
-				if ((guint) syms[i] == scan->keysym) {
-					scan->keycode = key;
-					scan->found = TRUE;
-					break;
-				}
-			}
-		}
-	}
-}
-
-static xkb_keycode_t
-keysym_to_keycode (guint keysym)
-{
-	if (!osk.keymap)
-		return 0;
-
-	struct sym_scan scan = { keysym, 0, FALSE };
-	xkb_keymap_key_for_each (osk.keymap, sym_scan_cb, &scan);
-	return scan.found ? scan.keycode : 0;
-}
-
 /* GSettings stores layouts as "layout[\tvariant]" merged strings and
  * options as "group\toption" (see libnexaris-kbd merge_items).  The
  * schema has no separate "variant" key — reading one aborts inside
@@ -191,13 +174,52 @@ layout_entry_split (const gchar *entry, gchar **layout, gchar **variant)
 	}
 }
 
+/* Compile and upload an XKB keymap.  Returns silently with a warning if
+ * the keymap cannot be built; callers continue with the previous keymap
+ * (or no keymap) rather than aborting the OSK. */
+static void
+compile_keymap (OskState *o, const gchar *layout, const gchar *variant,
+                const gchar *model, const gchar *options)
+{
+	struct xkb_rule_names names = {
+		.rules   = NULL,
+		.model   = model,
+		.layout  = layout,
+		.variant = variant,
+		.options = options,
+	};
+
+	if (o->keymap)
+		xkb_keymap_unref (o->keymap);
+	o->keymap = xkb_keymap_new_from_names (o->xkb_ctx, &names,
+						XKB_KEYMAP_COMPILE_NO_FLAGS);
+	if (!o->keymap) {
+		g_warning ("Failed to compile XKB keymap for layout '%s' "
+			   "variant '%s'", layout, variant ? variant : "(none)");
+		return;
+	}
+
+	g_info ("Loaded XKB keymap: layout=%s variant=%s options=%s model=%s",
+		layout, variant ? variant : "(none)",
+		options ? options : "(none)", model);
+	vkbd_send_keymap (o);
+}
+
 /* Reload XKB keymap from GSettings (org.nexaris.peripherals-keyboard-xkb.kbd) */
 static void
 reload_keymap (OskState *o)
 {
 	GSettings *xkb = o->xkb_settings;
-	if (!xkb)
+
+	if (!xkb) {
+		/* The keyboard settings schema is optional at runtime; fall
+		 * back to a default US keymap so the OSK still works when
+		 * launched from a build tree or on a minimal install. */
+		g_warning ("Keyboard settings schema not available; "
+			   "falling back to layout 'us'");
+		compile_keymap (o, "us", NULL, "pc105", NULL);
 		return;
+	}
 
 	gchar **layouts  = g_settings_get_strv (xkb, "layouts");
 	gchar **options  = g_settings_get_strv (xkb, "options");
@@ -240,23 +262,7 @@ reload_keymap (OskState *o)
 	const gchar *var = (variant && variant[0]) ? variant : NULL;
 	mdl = (model && model[0]) ? model : "pc105";
 
-	struct xkb_rule_names names = {
-		.rules   = NULL,
-		.model   = mdl,
-		.layout  = lay,
-		.variant = var,
-		.options = opt,
-	};
-
-	if (o->keymap)
-		xkb_keymap_unref (o->keymap);
-	o->keymap = xkb_keymap_new_from_names (o->xkb_ctx, &names,
-						XKB_KEYMAP_COMPILE_NO_FLAGS);
-	if (!o->keymap)
-		g_warning ("Failed to compile XKB keymap for layout '%s'", lay);
-	else
-		g_info ("Loaded XKB keymap: layout=%s variant=%s options=%s model=%s",
-			lay, var ? var : "(none)", opt ? opt : "(none)", mdl);
+	compile_keymap (o, lay, var, mdl, opt);
 
 	g_free (layout);
 	g_free (variant);
@@ -264,289 +270,679 @@ reload_keymap (OskState *o)
 	g_strfreev (layouts);
 	g_strfreev (options);
 	g_free (model);
-
-	/* Keep the compositor-side keymap in sync; it must be set before
-	 * any key event is accepted. */
-	vkbd_send_keymap (o);
-}
-
-static void
-on_xkb_settings_changed (GSettings *settings, gchar *key, OskState *o)
-{
-	g_debug ("XKB settings changed: %s", key);
-	reload_keymap (o);
 }
 
 /* -------------------------------------------------------------------------- */
 /* Key dispatch                                                               */
 /* -------------------------------------------------------------------------- */
 
-/* Modifier keys that latch. Each maps to an XKB keysym and a state flag. */
-typedef struct {
-	const gchar *label;
-	guint        keysym;
-	gboolean    *locked;
-} ModifierKey;
+static gboolean *
+locked_flag_for (KeyAction act)
+{
+	switch (act) {
+	case KEY_ACTION_SHIFT:  return &osk.shift_locked;
+	case KEY_ACTION_CTRL:   return &osk.ctrl_locked;
+	case KEY_ACTION_ALT:    return &osk.alt_locked;
+	case KEY_ACTION_SUPER:  return &osk.super_locked;
+	case KEY_ACTION_ALTGR:  return &osk.altgr_locked;
+	default:                return NULL;
+	}
+}
 
-static const ModifierKey modifier_keys[] = {
-	{ "Shift", GDK_KEY_Shift_L,  &osk.shift_locked },
-	{ "Ctrl",  GDK_KEY_Control_L, &osk.ctrl_locked },
-	{ "Alt",   GDK_KEY_Alt_L,     &osk.alt_locked },
-	{ "Win",   GDK_KEY_Super_L,   &osk.super_locked },
+static gboolean
+modifier_is_active (KeyAction act)
+{
+	gboolean *flag = locked_flag_for (act);
+	if (!flag)
+		return FALSE;
+	if (*flag)
+		return TRUE;
+	return act == KEY_ACTION_SHIFT && osk.shift_pending;
+}
+
+/* Reflect latched/pending modifier state on every on-screen key of that
+ * action so both Shift keys (and both Ctrl keys, ...) light up together. */
+static void
+refresh_modifier_styles (OskState *o)
+{
+	GtkWidget *child;
+
+	if (!o->grid)
+		return;
+
+	for (child = gtk_widget_get_first_child (GTK_WIDGET (o->grid));
+	     child != NULL;
+	     child = gtk_widget_get_next_sibling (child)) {
+		KeyAction act = GPOINTER_TO_INT (
+			g_object_get_data (G_OBJECT (child), "act"));
+		gboolean on = modifier_is_active (act);
+
+		if (act == KEY_ACTION_CAPS)
+			on = o->caps_locked;
+
+		if (on)
+			gtk_widget_add_css_class (child, "osk-mod-active");
+		else
+			gtk_widget_remove_css_class (child, "osk-mod-active");
+	}
+}
+
+/* Release every held modifier keycode.  Called before rebuilding the
+ * keyboard (keycodes may change with the layout) and on shutdown. */
+static void
+release_all_modifiers (OskState *o)
+{
+	KeyAction acts[] = { KEY_ACTION_SHIFT, KEY_ACTION_CTRL,
+			     KEY_ACTION_ALT, KEY_ACTION_SUPER,
+			     KEY_ACTION_ALTGR };
+	guint i;
+
+	for (i = 0; i < G_N_ELEMENTS (acts); i++) {
+		gboolean *flag = locked_flag_for (acts[i]);
+		guint kc = o->mod_down_kc[acts[i]];
+
+		if (*flag || (acts[i] == KEY_ACTION_SHIFT && o->shift_pending)) {
+			if (kc)
+				vkbd_send_key (o, kc, FALSE);
+			o->mod_down_kc[acts[i]] = 0;
+		}
+		*flag = FALSE;
+	}
+	osk.shift_pending = FALSE;
+	refresh_modifier_styles (o);
+}
+
+/* After a character key press, drop a pending one-shot Shift so it only
+ * applied to that one key. */
+static void
+release_pending_shift (OskState *o)
+{
+	if (!o->shift_pending)
+		return;
+	if (o->mod_down_kc[KEY_ACTION_SHIFT])
+		vkbd_send_key (o, o->mod_down_kc[KEY_ACTION_SHIFT], FALSE);
+	o->mod_down_kc[KEY_ACTION_SHIFT] = 0;
+	o->shift_pending = FALSE;
+	refresh_modifier_styles (o);
+}
+
+static void
+on_shift_pressed (OskState *o, xkb_keycode_t kc)
+{
+	if (osk.shift_locked) {
+		/* Latched: pressing Shift again releases it. */
+		if (o->mod_down_kc[KEY_ACTION_SHIFT])
+			vkbd_send_key (o, o->mod_down_kc[KEY_ACTION_SHIFT], FALSE);
+		o->mod_down_kc[KEY_ACTION_SHIFT] = 0;
+		osk.shift_locked = FALSE;
+	} else if (osk.shift_pending) {
+		/* Second tap while one-shot is pending: latch instead. */
+		osk.shift_pending = FALSE;
+		osk.shift_locked = TRUE;
+	} else {
+		/* First tap: hold Shift for exactly the next key. */
+		osk.shift_pending = TRUE;
+		o->mod_down_kc[KEY_ACTION_SHIFT] = kc;
+		vkbd_send_key (o, kc, TRUE);
+	}
+	refresh_modifier_styles (o);
+}
+
+static void
+on_modifier_pressed (OskState *o, KeyAction act, xkb_keycode_t kc)
+{
+	gboolean *flag = locked_flag_for (act);
+	gboolean now = !*flag;
+
+	*flag = now;
+	if (now) {
+		o->mod_down_kc[act] = kc;
+		vkbd_send_key (o, kc, TRUE);
+	} else {
+		if (o->mod_down_kc[act])
+			vkbd_send_key (o, o->mod_down_kc[act], FALSE);
+		o->mod_down_kc[act] = 0;
+	}
+	refresh_modifier_styles (o);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Key repeat                                                                 */
+/* -------------------------------------------------------------------------- */
+
+static gboolean
+key_repeat_tick (gpointer data)
+{
+	GtkWidget *button = data;
+	guint kc = GPOINTER_TO_UINT (
+		g_object_get_data (G_OBJECT (button), "kc"));
+
+	vkbd_send_key (&osk, kc, TRUE);
+
+	/* Reschedule; the timeout id stored on the button is updated so
+	 * release can cancel whichever tick is pending. */
+	guint id = g_timeout_add (60, key_repeat_tick, button);
+	g_object_set_data (G_OBJECT (button), "rep-id", GUINT_TO_POINTER (id));
+	return G_SOURCE_REMOVE;
+}
+
+static void
+cancel_key_repeat (GtkWidget *button)
+{
+	guint id = GPOINTER_TO_UINT (
+		g_object_get_data (G_OBJECT (button), "rep-id"));
+
+	if (id != 0) {
+		g_source_remove (id);
+		g_object_set_data (G_OBJECT (button), "rep-id",
+				   GUINT_TO_POINTER (0));
+	}
+}
+
+/* -------------------------------------------------------------------------- */
+/* Keyboard geometry                                                          */
+/* -------------------------------------------------------------------------- */
+
+/* Physical key positions on a PC105 keyboard, expressed as XKB keycodes
+ * (evdev code + 8).  Because keycodes are positional, the same table works
+ * for every XKB layout: the character shown for each position is resolved
+ * from the compiled keymap, so AZERTY/QWERTZ/etc. appear correctly without
+ * per-layout label tables.  { 0, 0 } terminates each row. */
+typedef struct {
+	xkb_keycode_t keycode;
+	guint        col_span;
+} KeyPos;
+
+/* Row 0: Esc, F1-F10, F11, F12, PrtSc, ScrLk, Pause */
+static const KeyPos keyboard_row0[] = {
+	{ 9, 1 },    /* Escape      */
+	{ 67, 1 }, { 68, 1 }, { 69, 1 }, { 70, 1 }, { 71, 1 },
+	{ 72, 1 }, { 73, 1 }, { 74, 1 }, { 75, 1 }, { 76, 1 }, /* F1-F10 */
+	{ 95, 1 }, { 96, 1 },    /* F11, F12 */
+	{ 107, 1 },   /* Print      */
+	{ 78, 1 },    /* ScrollLock */
+	{ 127, 1 },   /* Pause      */
+	{ 0, 0 }
 };
 
-static void
-modifier_toggled (OskState *o, guint keysym, gboolean now_locked)
+/* Row 1: ` 1-0 - = Backspace */
+static const KeyPos keyboard_row1[] = {
+	{ 49, 1 },    /* grave       */
+	{ 10, 1 }, { 11, 1 }, { 12, 1 }, { 13, 1 }, { 14, 1 },
+	{ 15, 1 }, { 16, 1 }, { 17, 1 }, { 18, 1 }, { 19, 1 }, /* 1-0 */
+	{ 20, 1 }, { 21, 1 },    /* - =       */
+	{ 22, 2 },    /* Backspace  */
+	{ 0, 0 }
+};
+
+/* Row 2: Tab q-p [ ] \ End */
+static const KeyPos keyboard_row2[] = {
+	{ 23, 2 },    /* Tab         */
+	{ 24, 1 }, { 25, 1 }, { 26, 1 }, { 27, 1 }, { 28, 1 },
+	{ 29, 1 }, { 30, 1 }, { 31, 1 }, { 32, 1 }, { 33, 1 }, /* q-p */
+	{ 34, 1 }, { 35, 1 },    /* [ ]       */
+	{ 51, 1 },    /* backslash (ANSI; empty on ISO) */
+	{ 115, 1 },   /* End         */
+	{ 0, 0 }
+};
+
+/* Row 3: Caps a-l ; ' Enter Ins Del */
+static const KeyPos keyboard_row3[] = {
+	{ 66, 2 },    /* Caps        */
+	{ 38, 1 }, { 39, 1 }, { 40, 1 }, { 41, 1 }, { 42, 1 },
+	{ 43, 1 }, { 44, 1 }, { 45, 1 }, { 46, 1 },    /* a-l */
+	{ 47, 1 }, { 48, 1 },    /* ; '       */
+	{ 36, 2 },    /* Enter       */
+	{ 118, 1 },   /* Insert      */
+	{ 119, 1 },   /* Delete      */
+	{ 0, 0 }
+};
+
+/* Row 4: Shift <> z-/ Shift Up PgUp */
+static const KeyPos keyboard_row4[] = {
+	{ 50, 2 },    /* LShift      */
+	{ 94, 1 },    /* <> (ISO only; empty on ANSI) */
+	{ 52, 1 }, { 53, 1 }, { 54, 1 }, { 55, 1 }, { 56, 1 },
+	{ 57, 1 }, { 58, 1 },    /* z-x-c-v-b-n-m */
+	{ 59, 1 }, { 60, 1 }, { 61, 1 },    /* , . / */
+	{ 62, 2 },    /* RShift     */
+	{ 111, 1 },   /* Up          */
+	{ 112, 1 },   /* Page Up     */
+	{ 0, 0 }
+};
+
+/* Row 5: Ctrl Win Alt Space Alt Win Ctrl arrows nav Home */
+static const KeyPos keyboard_row5[] = {
+	{ 37, 1 },    /* LCtrl       */
+	{ 133, 1 },   /* LMeta/Win   */
+	{ 64, 1 },    /* LAlt        */
+	{ 65, 5 },    /* Space       */
+	{ 108, 1 },   /* RAlt/AltGr  */
+	{ 134, 1 },   /* RMeta/Win   */
+	{ 105, 1 },   /* RCtrl       */
+	{ 113, 1 },   /* Left        */
+	{ 116, 1 },   /* Down        */
+	{ 114, 1 },   /* Right       */
+	{ 117, 1 },   /* Page Down   */
+	{ 110, 1 },   /* Home        */
+	{ 0, 0 }
+};
+
+static const KeyPos *keyboard_rows[] = {
+	keyboard_row0, keyboard_row1, keyboard_row2,
+	keyboard_row3, keyboard_row4, keyboard_row5
+};
+
+/* Keys that auto-repeat while held, matching physical keyboard behavior. */
+static gboolean
+key_is_repeatable (guint keysym)
 {
-	xkb_keycode_t keycode = keysym_to_keycode (keysym);
-	if (keycode == 0)
-		return;
-	vkbd_send_key (o, keycode, now_locked);
+	switch (keysym) {
+	case XKB_KEY_BackSpace:
+	case XKB_KEY_Delete:
+	case XKB_KEY_Return:
+	case XKB_KEY_KP_Enter:
+	case XKB_KEY_Tab:
+	case XKB_KEY_space:
+	case XKB_KEY_Up:
+	case XKB_KEY_Down:
+	case XKB_KEY_Left:
+	case XKB_KEY_Right:
+	case XKB_KEY_Page_Up:
+	case XKB_KEY_Page_Down:
+	case XKB_KEY_Home:
+	case XKB_KEY_End:
+		return TRUE;
+	default:
+		return FALSE;
+	}
 }
 
-static const ModifierKey *
-find_modifier (guint keysym)
+static KeyAction
+keysym_to_action (guint keysym)
 {
-	guint i;
-	for (i = 0; i < G_N_ELEMENTS (modifier_keys); i++)
-		if (modifier_keys[i].keysym == keysym)
-			return &modifier_keys[i];
-	return NULL;
+	switch (keysym) {
+	case XKB_KEY_Shift_L:
+	case XKB_KEY_Shift_R:
+		return KEY_ACTION_SHIFT;
+	case XKB_KEY_Control_L:
+	case XKB_KEY_Control_R:
+		return KEY_ACTION_CTRL;
+	case XKB_KEY_Alt_L:
+	case XKB_KEY_Alt_R:
+		return KEY_ACTION_ALT;
+	case XKB_KEY_Super_L:
+	case XKB_KEY_Super_R:
+		return KEY_ACTION_SUPER;
+	case XKB_KEY_ISO_Level3_Shift:
+		return KEY_ACTION_ALTGR;
+	case XKB_KEY_Caps_Lock:
+		return KEY_ACTION_CAPS;
+	default:
+		return KEY_ACTION_CHAR;
+	}
 }
 
-/* Handle a regular (non-modifier) key tap: press then release. */
-static void
-tap_key (OskState *o, xkb_keycode_t keycode)
+/* First usable keysym for a keycode in layout 0: prefer the unshifted
+ * level so labels show the character produced without modifiers. */
+static guint
+keycode_primary_keysym (OskState *o, xkb_keycode_t kc)
 {
-	if (keycode == 0)
-		return;
-	vkbd_send_key (o, keycode, TRUE);
-	vkbd_send_key (o, keycode, FALSE);
+	int nlevels, lvl;
+
+	if (!o->keymap)
+		return XKB_KEY_NoSymbol;
+
+	nlevels = xkb_keymap_num_levels_for_key (o->keymap, kc, 0);
+	for (lvl = 0; lvl < nlevels; lvl++) {
+		const xkb_keysym_t *syms;
+		int n = xkb_keymap_key_get_syms_by_level (
+			o->keymap, kc, 0, lvl, &syms);
+		if (n > 0 && syms[0] != XKB_KEY_NoSymbol &&
+		    syms[0] != XKB_KEY_VoidSymbol)
+			return (guint) syms[0];
+	}
+	return XKB_KEY_NoSymbol;
+}
+
+/* Human-readable label for a keysym.  Returns an allocated string. */
+static gchar *
+keysym_label (guint keysym)
+{
+	char buf[64];
+
+	switch (keysym) {
+	case XKB_KEY_Escape:      return g_strdup ("Esc");
+	case XKB_KEY_Return:
+	case XKB_KEY_KP_Enter:    return g_strdup ("Enter");
+	case XKB_KEY_BackSpace:   return g_strdup ("Bksp");
+	case XKB_KEY_Tab:         return g_strdup ("Tab");
+	case XKB_KEY_Caps_Lock:   return g_strdup ("Caps");
+	case XKB_KEY_Shift_L:
+	case XKB_KEY_Shift_R:     return g_strdup ("Shift");
+	case XKB_KEY_Control_L:
+	case XKB_KEY_Control_R:   return g_strdup ("Ctrl");
+	case XKB_KEY_Alt_L:
+	case XKB_KEY_Alt_R:       return g_strdup ("Alt");
+	case XKB_KEY_Super_L:
+	case XKB_KEY_Super_R:     return g_strdup ("Win");
+	case XKB_KEY_ISO_Level3_Shift: return g_strdup ("AltGr");
+	case XKB_KEY_Delete:      return g_strdup ("Del");
+	case XKB_KEY_Insert:      return g_strdup ("Ins");
+	case XKB_KEY_Home:        return g_strdup ("Home");
+	case XKB_KEY_End:         return g_strdup ("End");
+	case XKB_KEY_Page_Up:     return g_strdup ("PgUp");
+	case XKB_KEY_Page_Down:   return g_strdup ("PgDn");
+	case XKB_KEY_Up:          return g_strdup ("Up");
+	case XKB_KEY_Down:        return g_strdup ("Down");
+	case XKB_KEY_Left:        return g_strdup ("Left");
+	case XKB_KEY_Right:       return g_strdup ("Right");
+	case XKB_KEY_Print:       return g_strdup ("PrtSc");
+	case XKB_KEY_Scroll_Lock: return g_strdup ("ScrLk");
+	case XKB_KEY_Pause:       return g_strdup ("Pause");
+	case XKB_KEY_Menu:        return g_strdup ("Menu");
+	case XKB_KEY_Num_Lock:    return g_strdup ("Num");
+	case XKB_KEY_space:       return g_strdup ("Space");
+	default:
+		break;
+	}
+
+	if (keysym >= XKB_KEY_F1 && keysym <= XKB_KEY_F12)
+		return g_strdup_printf ("F%d", (int) (keysym - XKB_KEY_F1 + 1));
+
+	/* Character keys: convert the keysym to UTF-8 (handles dead keys and
+	 * non-Latin scripts via xkbcommon's keysym tables). */
+	if (xkb_keysym_to_utf8 (keysym, buf, sizeof (buf)) > 0) {
+		gunichar c = g_utf8_get_char (buf);
+		if (g_unichar_isprint (c))
+			return g_strdup (buf);
+	}
+
+	return g_strdup ("?");
 }
 
 /* -------------------------------------------------------------------------- */
 /* GTK UI                                                                     */
 /* -------------------------------------------------------------------------- */
 
-static const gchar *keyboard_layout[][15] = {
-	{ "Esc",  "F1",  "F2",  "F3",  "F4",  "F5",  "F6",  "F7",  "F8",  "F9",  "F10", "F11", "F12", "Del", "PrtSc" },
-	{ "`",    "1",   "2",   "3",   "4",   "5",   "6",   "7",   "8",   "9",   "0",   "-",   "=",   "Back", "Home" },
-	{ "Tab",  "q",   "w",   "e",   "r",   "t",   "y",   "u",   "i",   "o",   "p",   "[",   "]",   "\\",  "End" },
-	{ "Caps", "a",   "s",   "d",   "f",   "g",   "h",   "j",   "k",   "l",   ";",   "'",   "Enter", "Ins" },
-	{ "Shift","z",   "x",   "c",   "v",   "b",   "n",   "m",   ",",   ".",   "/",   "Shift", "Up", "PgUp" },
-	{ "Ctrl", "Win", "Alt", "Space","Alt","Win", "Ctrl", "Left","Right","Down","PgDn" }
-};
-
-static const gchar *keyboard_layout_us_intl[][15] = {
-	{ "Esc",  "F1",  "F2",  "F3",  "F4",  "F5",  "F6",  "F7",  "F8",  "F9",  "F10", "F11", "F12", "Del", "PrtSc" },
-	{ "`",    "1",   "2",   "3",   "4",   "5",   "6",   "7",   "8",   "9",   "0",   "-",   "=",   "Back", "Home" },
-	{ "Tab",  "q",   "w",   "e",   "r",   "t",   "y",   "u",   "i",   "o",   "p",   "[",   "]",   "\\",  "End" },
-	{ "Caps", "a",   "s",   "d",   "f",   "g",   "h",   "j",   "k",   "l",   ";",   "\"",  "Enter", "Ins" },
-	{ "Shift","z",   "x",   "c",   "v",   "b",   "n",   "m",   ",",   ".",   "/",   "Shift", "Up", "PgUp" },
-	{ "Ctrl", "Win", "Alt", "Space","Alt","Win", "Ctrl", "Left","Right","Down","PgDn" }
-};
-
-static const gchar *keyboard_layout_french[][15] = {
-	{ "Échap", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "Suppr", "Impr" },
-	{ "¨", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "°", "£", "Retour", "Accueil" },
-	{ "Tab", "a", "z", "e", "r", "t", "y", "u", "i", "o", "p", "ü", "°", "Fin" },
-	{ "Caps", "q", "s", "d", "f", "g", "h", "j", "k", "l", "°", "°", "Entrée", "Ins" },
-	{ "Shift", "w", "x", "c", "v", "b", "n", "m", "£", "°", "μ", "Shift", "Bas", "Page Haut" },
-	{ "Ctrl", "Alt", "Maj", "Espace","Alt","Maj", "Ctrl", "Gauche","Droite","Bas","Page Bas" },
-};
-
-static const gchar *keyboard_layout_german[][15] = {
-	{ "Esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "Entf", "Druck" },
-	{ "`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "ü", "ä", "Rückwärt", "Start" },
-	{ "Tab", "q", "w", "e", "r", "t", "z", "u", "i", "o", "p", "Ö", "Ü", "Entf", "Ende" },
-	{ "Caps", "a", "s", "d", "f", "g", "h", "j", "k", "l", "ä", "ö", "Enter", "Ins" },
-	{ "Shift", "y", "x", "c", "v", "b", "n", "m", ">", "<", "Shift", "Hoch", "PG Ober" },
-	{ "Ctrl", "Alt", "Entf", "Leertaste","Alt","Entf", "Ctrl", "Links","Rechts","Runter","PG Unten" },
-};
-
-static const gchar *keyboard_layout_spain[][15] = {
-   { "Esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "Supr", "Impr" },
-   { "¿", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "¡", "=", "Bs", "Acc" },
-   { "Tab", "á", "e", "n", "s", "r", "t", "d", "o", "í", "", "¿", "Ent", "Ins" },
-   { "Caps", "c", "o", "m", "f", "g", "h", "j", "k", "l", "ñ", "Ñ", "Ent", "Ins" },
-   { "Shift", "z", "x", "c", "v", "b", "n", "m", ".", "", "¡", "Shift", "Sup", "Fin" },
-   { "Ctrl", "Alt", "Mayús", "Espacio","Alt","Mayús", "Ctrl", "Izq","Der","Ab","Arr" },
-};
-
-static const gchar *keyboard_layout_russian[][15] = {
-   { "Esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "Del", "PrSc" },
-   { "`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "Back", "Home" },
-   { "Tab", "й", "ц", "у", "к", "е", "н", "г", "ш", "щ", "з", "х", "ъ", "End" },
-   { "Caps", "ф", "ы", "в", "а", "п", "р", "о", "л", "д", "ж", "э", "Ent", "Ins" },
-   { "Shift", "я", "ч", "с", "м", "и", "т", "ь", "б", "ю", "Я", "Shift", "Up", "PgUp" },
-   { "Ctrl", "Alt", "Del", "Пробел","Alt","Del", "Ctrl", "Left","Right","Down","PgDn" },
-};
-
-
-static const gint key_colspans[][15] = {
-	{ 1,1,1,1,1,1,1,1,1,1,1, 1,  1,  1,  1 },
-	{ 1,1,1,1,1,1,1,1,1,1,1, 1,  1,  2,  1 },
-	{ 1,1,1,1,1,1,1,1,1,1,1, 1,  1,  1,  1 },
-	{ 2,1,1,1,1,1,1,1,1,1,1, 1,  2,  1 },
-	{ 2,1,1,1,1,1,1,1,1,1,1, 2,  1,  1 },
-	{ 1,1,1, 6, 1,1, 1, 1, 1, 1, 1 }
-};
-
-static const gint key_widths[][15] = {
-	{ 44,44,44,44,44,44,44,44,44,44,44, 44, 44, 44, 44 },
-	{ 44,44,44,44,44,44,44,44,44,44,44, 44, 44, 88, 44 },
-	{ 44,44,44,44,44,44,44,44,44,44,44, 44, 44, 44, 44 },
-	{ 88,44,44,44,44,44,44,44,44,44,44, 44, 88, 44 },
-	{ 88,44,44,44,44,44,44,44,44,44,44, 88, 44, 44 },
-	{ 44,44,44, 240,44,44, 44, 44, 44, 44, 44 }
-};
-
-static const struct {
-	const gchar *label;
-	guint        keysym;
-} special_keys[] = {
-	{ "Esc",    GDK_KEY_Escape },
-	{ "F1",     GDK_KEY_F1 },
-	{ "F2",     GDK_KEY_F2 },
-	{ "F3",     GDK_KEY_F3 },
-	{ "F4",     GDK_KEY_F4 },
-	{ "F5",     GDK_KEY_F5 },
-	{ "F6",     GDK_KEY_F6 },
-	{ "F7",     GDK_KEY_F7 },
-	{ "F8",     GDK_KEY_F8 },
-	{ "F9",     GDK_KEY_F9 },
-	{ "F10",    GDK_KEY_F10 },
-	{ "F11",    GDK_KEY_F11 },
-	{ "F12",    GDK_KEY_F12 },
-	{ "Del",    GDK_KEY_Delete },
-	{ "PrtSc",  GDK_KEY_Print },
-	{ "Back",   GDK_KEY_BackSpace },
-	{ "Home",   GDK_KEY_Home },
-	{ "Tab",    GDK_KEY_Tab },
-	{ "End",    GDK_KEY_End },
-	{ "Caps",   GDK_KEY_Caps_Lock },
-	{ "Enter",  GDK_KEY_Return },
-	{ "Ins",    GDK_KEY_Insert },
-	{ "Shift",  GDK_KEY_Shift_L },
-	{ "Up",     GDK_KEY_Up },
-	{ "PgUp",   GDK_KEY_Page_Up },
-	{ "Ctrl",   GDK_KEY_Control_L },
-	{ "Win",    GDK_KEY_Super_L },
-	{ "Alt",    GDK_KEY_Alt_L },
-	{ "Space",  GDK_KEY_space },
-	{ "Left",   GDK_KEY_Left },
-	{ "Right",  GDK_KEY_Right },
-	{ "Down",   GDK_KEY_Down },
-	{ "PgDn",   GDK_KEY_Page_Down },
-	{ "`",      GDK_KEY_grave },
-	{ "-",      GDK_KEY_minus },
-	{ "=",      GDK_KEY_equal },
-	{ "[",      GDK_KEY_bracketleft },
-	{ "]",      GDK_KEY_bracketright },
-	{ "\\",     GDK_KEY_backslash },
-	{ ";",      GDK_KEY_semicolon },
-	{ "'",      GDK_KEY_apostrophe },
-	{ ",",      GDK_KEY_comma },
-	{ ".",      GDK_KEY_period },
-	{ "/",      GDK_KEY_slash },
-	/* Localized labels used by the fr/de/es/ru layout tables. */
-	{ "Échap",  GDK_KEY_Escape },
-	{ "Suppr",  GDK_KEY_Delete },
-	{ "Supr",   GDK_KEY_Delete },
-	{ "Entf",   GDK_KEY_Delete },
-	{ "Impr",   GDK_KEY_Print },
-	{ "Druck",  GDK_KEY_Print },
-	{ "Retour", GDK_KEY_BackSpace },
-	{ "Rückwärt", GDK_KEY_BackSpace },
-	{ "Bs",     GDK_KEY_BackSpace },
-	{ "Accueil", GDK_KEY_Home },
-	{ "Ende",   GDK_KEY_End },
-	{ "Fin",    GDK_KEY_End },
-	{ "Entrée", GDK_KEY_Return },
-	{ "Ent",    GDK_KEY_Return },
-	{ "Start",  GDK_KEY_Super_L },
-	{ "Bas",    GDK_KEY_Down },
-	{ "Runter", GDK_KEY_Down },
-	{ "Ab",     GDK_KEY_Down },
-	{ "Haut",   GDK_KEY_Up },
-	{ "Hoch",   GDK_KEY_Up },
-	{ "Sup",    GDK_KEY_Up },
-	{ "Page Haut", GDK_KEY_Page_Up },
-	{ "PG Ober", GDK_KEY_Page_Up },
-	{ "Page Bas", GDK_KEY_Page_Down },
-	{ "PG Unten", GDK_KEY_Page_Down },
-	{ "Arr",    GDK_KEY_Page_Down },
-	{ "Espace", GDK_KEY_space },
-	{ "Leertaste", GDK_KEY_space },
-	{ "Espacio", GDK_KEY_space },
-	{ "Пробел", GDK_KEY_space },
-	{ "Gauche", GDK_KEY_Left },
-	{ "Links",  GDK_KEY_Left },
-	{ "Izq",    GDK_KEY_Left },
-	{ "Droite", GDK_KEY_Right },
-	{ "Rechts", GDK_KEY_Right },
-	{ "Der",    GDK_KEY_Right },
-	{ "Maj",    GDK_KEY_Shift_L },
-	{ "Mayús",  GDK_KEY_Shift_L },
-};
-
-static guint
-label_to_keysym (const gchar *label)
+static void
+on_key_gesture_pressed (GtkGestureClick *gesture, int n_press,
+			double x, double y, gpointer user_data)
 {
-	guint i;
-	for (i = 0; i < G_N_ELEMENTS (special_keys); i++)
-		if (g_strcmp0 (label, special_keys[i].label) == 0)
-			return special_keys[i].keysym;
-	/* Single character keys use their own code point. */
-	if (g_utf8_strlen (label, -1) == 1)
-		return (guint) g_utf8_get_char (label);
-	return GDK_KEY_VoidSymbol;
+	GtkWidget *button = GTK_WIDGET (user_data);
+	OskState *o = &osk;
+	xkb_keycode_t kc = GPOINTER_TO_UINT (
+		g_object_get_data (G_OBJECT (button), "kc"));
+	KeyAction act = GPOINTER_TO_INT (
+		g_object_get_data (G_OBJECT (button), "act"));
+	gboolean rep = GPOINTER_TO_INT (
+		g_object_get_data (G_OBJECT (button), "rep"));
+
+	if (kc == 0)
+		return;
+
+	switch (act) {
+	case KEY_ACTION_SHIFT:
+		on_shift_pressed (o, kc);
+		return;
+	case KEY_ACTION_CTRL:
+	case KEY_ACTION_ALT:
+	case KEY_ACTION_SUPER:
+	case KEY_ACTION_ALTGR:
+		on_modifier_pressed (o, act, kc);
+		return;
+	case KEY_ACTION_CAPS:
+		osk.caps_locked = !osk.caps_locked;
+		refresh_modifier_styles (o);
+		/* Tap the real Caps Lock so the compositor state stays in
+		 * sync with the physical LED/state. */
+		vkbd_send_key (o, kc, TRUE);
+		vkbd_send_key (o, kc, FALSE);
+		return;
+	default:
+		break;
+	}
+
+	if (rep) {
+		vkbd_send_key (o, kc, TRUE);
+		/* First repeat fires after a delay, then every 60 ms. */
+		guint id = g_timeout_add (400, key_repeat_tick, button);
+		g_object_set_data (G_OBJECT (button), "rep-id",
+				   GUINT_TO_POINTER (id));
+	} else {
+		vkbd_send_key (o, kc, TRUE);
+		vkbd_send_key (o, kc, FALSE);
+	}
+
+	release_pending_shift (o);
+}
+
+static void
+on_key_gesture_released (GtkGestureClick *gesture, int n_press,
+			 double x, double y, gpointer user_data)
+{
+	GtkWidget *button = GTK_WIDGET (user_data);
+	gboolean rep = GPOINTER_TO_INT (
+		g_object_get_data (G_OBJECT (button), "rep"));
+
+	if (!rep)
+		return;
+
+	cancel_key_repeat (button);
+
+	guint kc = GPOINTER_TO_UINT (
+		g_object_get_data (G_OBJECT (button), "kc"));
+	if (kc != 0)
+		vkbd_send_key (&osk, kc, FALSE);
 }
 
 static GtkWidget *
-create_key_button (const gchar *label)
+create_key_button (xkb_keycode_t kc, guint keysym, guint col_span)
 {
+	KeyAction act = keysym_to_action (keysym);
+	gchar *label = keysym_label (keysym);
 	GtkWidget *button = gtk_button_new_with_label (label);
+	GtkGesture *gesture;
+
+	g_free (label);
+
 	gtk_widget_add_css_class (button, "osk-key");
-	gtk_widget_set_size_request (button, 44, 44);
+	gtk_widget_set_size_request (button, 40 * col_span + 4, 44);
+
+	g_object_set_data (G_OBJECT (button), "kc",
+			   GUINT_TO_POINTER (kc));
+	g_object_set_data (G_OBJECT (button), "act",
+			   GINT_TO_POINTER (act));
+	g_object_set_data (G_OBJECT (button), "rep",
+			   GINT_TO_POINTER (key_is_repeatable (keysym)));
+
+	gesture = gtk_gesture_click_new ();
+	gtk_widget_add_controller (button, GTK_EVENT_CONTROLLER (gesture));
+	g_signal_connect (gesture, "pressed",
+		G_CALLBACK (on_key_gesture_pressed), button);
+	g_signal_connect (gesture, "released",
+		G_CALLBACK (on_key_gesture_released), button);
+	g_signal_connect (button, "destroy",
+		G_CALLBACK (cancel_key_repeat), button);
+
 	return button;
 }
 
 static void
-on_key_pressed (GtkButton *button, gpointer user_data)
+build_keyboard (OskState *o)
 {
-	const gchar *label = gtk_button_get_label (button);
-	guint keysym = label_to_keysym (label);
-	const ModifierKey *mod = find_modifier (keysym);
+	guint row, i;
 
-	if (mod) {
-		gboolean *locked = mod->locked;
-		gboolean now = !*locked;
-		*locked = now;
-		gtk_widget_add_css_class (GTK_WIDGET (button), "osk-mod-active");
-		if (!now)
-			gtk_widget_remove_css_class (GTK_WIDGET (button), "osk-mod-active");
-		modifier_toggled (&osk, keysym, now);
+	o->grid = GTK_GRID (gtk_grid_new ());
+	gtk_widget_set_halign (GTK_WIDGET (o->grid), GTK_ALIGN_CENTER);
+	gtk_widget_set_valign (GTK_WIDGET (o->grid), GTK_ALIGN_CENTER);
+	gtk_grid_set_column_spacing (o->grid, 2);
+	gtk_grid_set_row_spacing (o->grid, 2);
+
+	if (!o->keymap) {
+		g_warning ("No XKB keymap; cannot build keyboard");
 		return;
 	}
 
-	if (keysym == GDK_KEY_Caps_Lock) {
-		osk.caps_locked = !osk.caps_locked;
-		if (osk.caps_locked)
-			gtk_widget_add_css_class (GTK_WIDGET (button), "osk-mod-active");
-		else
-			gtk_widget_remove_css_class (GTK_WIDGET (button), "osk-mod-active");
-		/* Toggle the real Caps Lock so it stays in sync. */
-		vkbd_send_key (&osk, keysym_to_keycode (GDK_KEY_Caps_Lock), TRUE);
-		vkbd_send_key (&osk, keysym_to_keycode (GDK_KEY_Caps_Lock), FALSE);
-		return;
-	}
+	for (row = 0; row < G_N_ELEMENTS (keyboard_rows); row++) {
+		const KeyPos *pos = keyboard_rows[row];
+		guint col = 0;
 
-	if (keysym != GDK_KEY_VoidSymbol) {
-		xkb_keycode_t code = keysym_to_keycode (keysym);
-		tap_key (&osk, code);
+		for (i = 0; pos[i].keycode != 0; i++) {
+			guint keysym = keycode_primary_keysym (o, pos[i].keycode);
+
+			/* Keycodes with no keysym in this layout (e.g. the ISO
+			 * <> key on ANSI, or the ANSI backslash on ISO) leave
+			 * an empty grid cell. */
+			if (keysym != XKB_KEY_NoSymbol) {
+				GtkWidget *button = create_key_button (
+					pos[i].keycode, keysym, pos[i].col_span);
+				gtk_grid_attach (o->grid, button, col, row,
+						 pos[i].col_span, 1);
+			}
+			col += pos[i].col_span;
+		}
 	}
 }
+
+/* Rebuild the keyboard from the current keymap.  Safe to call whenever
+ * the layout changes; held modifiers are released first. */
+static void
+rebuild_keyboard (OskState *o)
+{
+	release_all_modifiers (o);
+
+	if (o->grid) {
+		gtk_window_set_child (o->window, NULL);
+		o->grid = NULL;
+	}
+
+	if (!o->window)
+		return;
+
+	build_keyboard (o);
+	gtk_window_set_child (o->window, GTK_WIDGET (o->grid));
+	refresh_modifier_styles (o);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Wayland globals binding                                                    */
+/* -------------------------------------------------------------------------- */
+
+static void
+registry_global (void *data, struct wl_registry *registry,
+	              uint32_t name, const char *interface, uint32_t version)
+{
+	OskState *o = data;
+
+	if (g_strcmp0 (interface, "wl_seat") == 0) {
+		o->seat = wl_registry_bind (registry, name,
+			&wl_seat_interface, MIN (version, 1u));
+	} else if (g_strcmp0 (interface,
+		"zwp_virtual_keyboard_manager_v1") == 0) {
+		o->manager = wl_registry_bind (registry, name,
+			&zwp_virtual_keyboard_manager_v1_interface,
+			MIN (version, 1u));
+	} else if (g_strcmp0 (interface, "zwf_shell_manager_v2") == 0) {
+		o->wf_shell_manager = wl_registry_bind (registry, name,
+			&zwf_shell_manager_v2_interface,
+			MIN (version, 1u));
+	}
+}
+
+static void
+registry_remove (void *data, struct wl_registry *registry, uint32_t name)
+{
+	/* nothing */
+}
+
+static const struct wl_registry_listener registry_listener = {
+	.global = registry_global,
+	.global_remove = registry_remove,
+};
+
+/* g_settings_new() aborts the process when the schema is missing, so
+ * check the schema source first (e.g. running from a build tree or a
+ * minimal install that lacks the keyboard schema). */
+static GSettings *
+open_xkb_settings (void)
+{
+	GSettingsSchemaSource *source = g_settings_schema_source_get_default ();
+	if (!source ||
+	    !g_settings_schema_source_lookup (source, NEXARIS_KBD_XKB_SCHEMA, FALSE))
+		return NULL;
+	return g_settings_new (NEXARIS_KBD_XKB_SCHEMA);
+}
+
+static void on_xkb_settings_changed (GSettings *settings, gchar *key,
+				     OskState *o);
+
+static gboolean
+wayland_connect (OskState *o)
+{
+	o->display = wl_display_connect (NULL);
+	if (!o->display) {
+		g_warning ("Failed to connect to Wayland display");
+		return FALSE;
+	}
+
+	o->registry = wl_display_get_registry (o->display);
+	wl_registry_add_listener (o->registry, &registry_listener, o);
+
+	/* Round-trip so globals are bound. */
+	if (wl_display_dispatch (o->display) < 0 ||
+	    wl_display_roundtrip (o->display) < 0) {
+		g_warning ("Wayland round-trip failed");
+		return FALSE;
+	}
+
+	if (!o->seat || !o->manager) {
+		g_warning ("Wayland compositor lacks wl_seat or "
+			   "zwp_virtual_keyboard_manager_v1");
+		return FALSE;
+	}
+
+	o->vkeyboard = zwp_virtual_keyboard_manager_v1_create_virtual_keyboard (
+		o->manager, o->seat);
+	o->vkbd_ready = o->vkeyboard != NULL;
+
+	/* Load XKB settings from GSettings */
+	o->xkb_settings = open_xkb_settings ();
+	if (o->xkb_settings) {
+		reload_keymap (o);
+		g_signal_connect (o->xkb_settings, "changed",
+			G_CALLBACK (on_xkb_settings_changed), o);
+	} else {
+		/* reload_keymap() compiles and uploads the default keymap. */
+		reload_keymap (o);
+	}
+
+	wl_display_flush (o->display);
+	g_info ("Virtual keyboard %s", o->vkbd_ready ? "ready" : "unavailable");
+	if (o->wf_shell_manager)
+		g_info ("Wayfire shell manager available");
+	return TRUE;
+}
+
+/* A keyboard settings change recompiles the keymap AND rebuilds the
+ * on-screen keys: labels are derived from the keymap, so they must be
+ * regenerated for the new layout. */
+static void
+on_xkb_settings_changed (GSettings *settings, gchar *key, OskState *o)
+{
+	g_debug ("XKB settings changed: %s", key);
+	if (g_strcmp0 (key, "layouts") != 0 &&
+	    g_strcmp0 (key, "variants") != 0 &&
+	    g_strcmp0 (key, "options") != 0 &&
+	    g_strcmp0 (key, "model") != 0)
+		return;
+	reload_keymap (o);
+	rebuild_keyboard (o);
+}
+
+/* -------------------------------------------------------------------------- */
+/* CSS                                                                        */
+/* -------------------------------------------------------------------------- */
 
 static void
 load_css_directory (GtkCssProvider *provider, const gchar *directory)
@@ -615,13 +1011,21 @@ apply_css (void)
 	g_object_unref (provider);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Layout preferences                                                         */
+/* -------------------------------------------------------------------------- */
+
 static const gchar *
 osk_layout_id (OskState *o)
 {
-	gchar **layouts = g_settings_get_strv (o->xkb_settings, "layouts");
+	gchar **layouts;
 	gchar *layout = NULL, *variant = NULL;
 	const gchar *id;
 
+	if (!o->xkb_settings)
+		return "us";
+
+	layouts = g_settings_get_strv (o->xkb_settings, "layouts");
 	if (layouts && layouts[0])
 		layout_entry_split (layouts[0], &layout, &variant);
 	else
@@ -644,135 +1048,6 @@ osk_layout_id (OskState *o)
 	g_free (variant);
 	g_strfreev (layouts);
 	return id;
-}
-
-static const gchar *(*
-osk_layout_table (const gchar *id))[15]
-{
-	if (g_strcmp0 (id, "us-intl") == 0)
-		return keyboard_layout_us_intl;
-	if (g_strcmp0 (id, "fr") == 0)
-		return keyboard_layout_french;
-	if (g_strcmp0 (id, "de") == 0)
-		return keyboard_layout_german;
-	if (g_strcmp0 (id, "es") == 0)
-		return keyboard_layout_spain;
-	if (g_strcmp0 (id, "ru") == 0)
-		return keyboard_layout_russian;
-	return keyboard_layout;
-}
-
-static void
-build_keyboard (OskState *o, const gchar *layout_id)
-{
-	guint row, col, span_idx;
-	const gchar *(*table)[15];
-
-	o->grid = GTK_GRID (gtk_grid_new ());
-	gtk_widget_set_halign (GTK_WIDGET (o->grid), GTK_ALIGN_CENTER);
-	gtk_widget_set_valign (GTK_WIDGET (o->grid), GTK_ALIGN_CENTER);
-	gtk_grid_set_column_spacing (o->grid, 2);
-	gtk_grid_set_row_spacing (o->grid, 2);
-	gtk_window_set_child (o->window, GTK_WIDGET (o->grid));
-
-	table = osk_layout_table (layout_id);
-
-	for (row = 0; row < G_N_ELEMENTS (keyboard_layout); row++) {
-		col = 0;
-		span_idx = 0;
-		while (col < 15 && table[row][col] != NULL) {
-			const gchar *label = table[row][col];
-			gint col_span = key_colspans[row][span_idx];
-			gint width = key_widths[row][span_idx];
-			GtkWidget *button = create_key_button (label);
-			gtk_widget_set_size_request (button, width, 44);
-			g_signal_connect (button, "clicked",
-				G_CALLBACK (on_key_pressed), NULL);
-			gtk_grid_attach (o->grid, button, col, row, col_span, 1);
-			col += col_span;
-			span_idx++;
-		}
-	}
-	gtk_widget_set_size_request (GTK_WIDGET (o->grid), -1, -1);
-}
-/* -------------------------------------------------------------------------- */
-/* Wayland globals binding                                                    */
-/* -------------------------------------------------------------------------- */
-
-static void
-registry_global (void *data, struct wl_registry *registry,
-	              uint32_t name, const char *interface, uint32_t version)
-{
-	OskState *o = data;
-
-	if (g_strcmp0 (interface, "wl_seat") == 0) {
-		o->seat = wl_registry_bind (registry, name,
-			&wl_seat_interface, MIN (version, 1u));
-	} else if (g_strcmp0 (interface,
-		"zwp_virtual_keyboard_manager_v1") == 0) {
-		o->manager = wl_registry_bind (registry, name,
-			&zwp_virtual_keyboard_manager_v1_interface,
-			MIN (version, 1u));
-	} else if (g_strcmp0 (interface, "zwf_shell_manager_v2") == 0) {
-		o->wf_shell_manager = wl_registry_bind (registry, name,
-			&zwf_shell_manager_v2_interface,
-			MIN (version, 1u));
-	}
-}
-
-static void
-registry_remove (void *data, struct wl_registry *registry, uint32_t name)
-{
-	/* nothing */
-}
-
-static const struct wl_registry_listener registry_listener = {
-	.global = registry_global,
-	.global_remove = registry_remove,
-};
-
-static gboolean
-wayland_connect (OskState *o)
-{
-	o->display = wl_display_connect (NULL);
-	if (!o->display) {
-		g_warning ("Failed to connect to Wayland display");
-		return FALSE;
-	}
-
-	o->registry = wl_display_get_registry (o->display);
-	wl_registry_add_listener (o->registry, &registry_listener, o);
-
-	/* Round-trip so globals are bound. */
-	if (wl_display_dispatch (o->display) < 0 ||
-	    wl_display_roundtrip (o->display) < 0) {
-		g_warning ("Wayland round-trip failed");
-		return FALSE;
-	}
-
-	if (!o->seat || !o->manager) {
-		g_warning ("Wayland compositor lacks wl_seat or "
-			   "zwp_virtual_keyboard_manager_v1");
-		return FALSE;
-	}
-
-	o->vkeyboard = zwp_virtual_keyboard_manager_v1_create_virtual_keyboard (
-		o->manager, o->seat);
-	o->vkbd_ready = o->vkeyboard != NULL;
-
-	/* Load XKB settings from GSettings */
-	o->xkb_settings = g_settings_new (NEXARIS_KBD_XKB_SCHEMA);
-	if (o->xkb_settings) {
-		reload_keymap (o);
-		g_signal_connect (o->xkb_settings, "changed",
-			G_CALLBACK (on_xkb_settings_changed), o);
-	}
-
-	wl_display_flush (o->display);
-	g_info ("Virtual keyboard %s", o->vkbd_ready ? "ready" : "unavailable");
-	if (o->wf_shell_manager)
-		g_info ("Wayfire shell manager available");
-	return TRUE;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -800,7 +1075,7 @@ static gboolean
 on_preferences_close_request (GtkWindow *window, gpointer data)
 {
 	preferences_dialog = NULL;
-	return FALSE;
+	return TRUE;
 }
 
 static const gchar *
@@ -821,8 +1096,22 @@ apply_layout_from_dialog (OskState *o)
 		? gtk_string_object_get_string (selected)
 		: "Default (US)";
 	const gchar *id = layout_id_from_label (label);
+
 	const gchar *xkb_layout = g_strcmp0 (id, "us-intl") == 0 ? "us" : id;
 	const gchar *xkb_variant = g_strcmp0 (id, "us-intl") == 0 ? "intl" : NULL;
+
+	gtk_window_destroy (GTK_WINDOW (preferences_dialog));
+	preferences_dialog = NULL;
+
+	if (!o->xkb_settings) {
+		/* Cannot persist the selection without the schema, but still
+		 * apply the chosen layout and rebuild the keyboard. */
+		g_warning ("Cannot save layout: keyboard settings schema unavailable");
+		compile_keymap (o, xkb_layout, xkb_variant, "pc105", NULL);
+		rebuild_keyboard (o);
+		return;
+	}
+
 	gchar **layouts = g_new0 (gchar *, 2);
 	gchar *layout_entry;
 
@@ -835,11 +1124,11 @@ apply_layout_from_dialog (OskState *o)
 	g_free (layouts[0]);
 	g_free (layouts);
 
-	build_keyboard (o, id);
+	/* The GSettings "changed" handler recompiles the keymap and
+	 * rebuilds the keyboard; doing it here as well keeps the change
+	 * immediate even if the signal is coalesced. */
 	reload_keymap (o);
-
-	gtk_window_destroy (GTK_WINDOW (preferences_dialog));
-	preferences_dialog = NULL;
+	rebuild_keyboard (o);
 }
 
 static void
@@ -858,7 +1147,12 @@ on_close_clicked (gpointer data)
 static void
 on_osk_window_destroy (GtkWidget *widget, gpointer data)
 {
+	OskState *o = data;
+
+	release_all_modifiers (o);
 	preferences_dialog = NULL;
+	o->window = NULL;
+	o->grid = NULL;
 }
 
 static void
@@ -873,9 +1167,15 @@ show_preferences_dialog (OskState *o)
 	preferences_dialog = dialog;
 	gtk_window_set_title (GTK_WINDOW (dialog),
 		"Nexaris On-Screen Keyboard Preferences");
-	gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
-	gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
 	gtk_window_set_default_size (GTK_WINDOW (dialog), 340, 140);
+
+	/* The OSK window is an undecorated layer-shell surface that cannot
+	 * take keyboard focus, so parenting a modal/transient dialog to it
+	 * does not work under Wayfire.  Present the preferences as a
+	 * regular top-level window instead. */
+	if (o->window != NULL)
+		gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
+
 	g_signal_connect (dialog, "close-request",
 		G_CALLBACK (on_preferences_close_request), NULL);
 
@@ -927,62 +1227,182 @@ show_preferences_dialog (OskState *o)
 /* Application lifecycle                                                      */
 /* -------------------------------------------------------------------------- */
 
+/* Visibility commands requested on the command line.  Because the OSK is a
+ * unique GtkApplication, a second invocation (e.g. the panel applet's
+ * "nexaris-osk --toggle") is forwarded to the primary instance through the
+ * command-line signal; the flags below are shared between the option
+ * parser, that signal, and activate. */
+static gboolean cli_show;
+static gboolean cli_hide;
+static gboolean cli_toggle;
+static gboolean cli_start_hidden;
+
+typedef enum {
+	VIS_NONE,
+	VIS_SHOW,
+	VIS_HIDE,
+	VIS_START_HIDDEN,
+} VisCmd;
+
+static void activate_impl (OskState *o);
+
+/* Consume pending command-line flags and resolve them against the current
+ * window state.  TOGGLE is resolved here because it depends on whether a
+ * window exists right now. */
+static VisCmd
+take_visibility_command (OskState *o)
+{
+	VisCmd cmd = VIS_NONE;
+
+	if (cli_start_hidden)
+		cmd = VIS_START_HIDDEN;
+	else if (cli_hide)
+		cmd = VIS_HIDE;
+	else if (cli_toggle)
+		cmd = o->window ? VIS_HIDE : VIS_SHOW;
+	else if (cli_show)
+		cmd = VIS_SHOW;
+
+	cli_start_hidden = cli_hide = cli_toggle = cli_show = FALSE;
+
+	/* Hiding before the window exists is the same as starting hidden:
+	 * the app stays running but creates no surface. */
+	if (cmd == VIS_HIDE && o->window == NULL)
+		cmd = VIS_START_HIDDEN;
+
+	return cmd;
+}
 
 static gboolean show_preferences = FALSE;
 
 static GOptionEntry preference_option_entries[] = {
 	{ "preferences", 0, 0, G_OPTION_ARG_NONE, &show_preferences,
 	  "Show keyboard layout preferences", NULL },
+	{ "toggle", 0, 0, G_OPTION_ARG_NONE, &cli_toggle,
+	  "Show the keyboard if hidden, hide it if shown", NULL },
+	{ "show", 0, 0, G_OPTION_ARG_NONE, &cli_show,
+	  "Show the on-screen keyboard", NULL },
+	{ "hide", 0, 0, G_OPTION_ARG_NONE, &cli_hide,
+	  "Hide the on-screen keyboard", NULL },
+	{ "start-hidden", 0, 0, G_OPTION_ARG_NONE, &cli_start_hidden,
+	  "Start without showing the keyboard window", NULL },
 	{ NULL, 0, 0, 0, NULL, NULL, NULL }
 };
+
+static gint
+on_command_line (GtkApplication *app, GApplicationCommandLine *cmdline,
+		 gpointer user_data)
+{
+	OskState *o = user_data;
+	gint argc = 0;
+	gchar **argv = g_application_command_line_get_arguments (cmdline, &argc);
+	gint i;
+
+	for (i = 1; i < argc; i++) {
+		if (g_strcmp0 (argv[i], "--toggle") == 0)
+			cli_toggle = TRUE;
+		else if (g_strcmp0 (argv[i], "--hide") == 0)
+			cli_hide = TRUE;
+		else if (g_strcmp0 (argv[i], "--show") == 0)
+			cli_show = TRUE;
+		else if (g_strcmp0 (argv[i], "--start-hidden") == 0)
+			cli_start_hidden = TRUE;
+		else if (g_strcmp0 (argv[i], "--preferences") == 0)
+			o->want_prefs = TRUE;
+	}
+	g_strfreev (argv);
+
+	/* Remote invocations arrive here instead of activate.  Before the
+	 * first activation the flags are left for activate_impl to consume;
+	 * afterwards they are applied right away. */
+	if (o->did_activate)
+		activate_impl (o);
+
+	return 0;
+}
+
+static void
+activate_impl (OskState *o)
+{
+	GtkApplication *app = GTK_APPLICATION (o->app);
+	VisCmd cmd = take_visibility_command (o);
+	gboolean prefs = show_preferences || o->want_prefs;
+
+	o->did_activate = TRUE;
+	show_preferences = FALSE;
+	o->want_prefs = FALSE;
+
+	/* Asking for preferences implies a usable window even when the
+	 * keyboard itself was requested hidden. */
+	if (cmd == VIS_START_HIDDEN && !prefs)
+		return;
+
+	if (o->window == NULL) {
+		o->window = GTK_WINDOW (gtk_application_window_new (app));
+		gtk_window_set_title (o->window, "Nexaris On-Screen Keyboard");
+		gtk_widget_add_css_class (GTK_WIDGET (o->window), "o-sk-keyboard");
+		gtk_window_set_resizable (o->window, FALSE);
+		g_signal_connect (o->window, "destroy",
+			G_CALLBACK (on_osk_window_destroy), o);
+
+		if (gtk_layer_is_supported ()) {
+			/* Set up layer-shell for proper keyboard positioning */
+			gtk_window_set_decorated (o->window, FALSE);
+			gtk_layer_init_for_window (o->window);
+			gtk_layer_set_layer (o->window, GTK_LAYER_SHELL_LAYER_OVERLAY);
+			gtk_layer_set_namespace (o->window, "keyboard");
+			gtk_layer_set_keyboard_mode (o->window,
+				GTK_LAYER_SHELL_KEYBOARD_MODE_ON_DEMAND);
+
+			/* Anchor to bottom, left, and right; the window sizes to
+			 * the grid so different layouts need no fixed geometry. */
+			gtk_layer_set_anchor (o->window, GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
+			gtk_layer_set_anchor (o->window, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
+			gtk_layer_set_anchor (o->window, GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
+			gtk_layer_auto_exclusive_zone_enable (o->window);
+		} else {
+			/* Compositors without layer-shell (e.g. GDM's greeter)
+			 * get a regular decorated window instead. */
+			g_warning ("Layer-shell unsupported; running as a "
+				   "regular window");
+		}
+
+		/* Never steal focus from the application receiving injected
+		 * keys.  The virtual keyboard delivers keys to the seat's
+		 * focused surface; no enter/leave bookkeeping is needed. */
+		GtkNative *native = gtk_widget_get_native (GTK_WIDGET (o->window));
+		GdkSurface *surface = gtk_native_get_surface (native);
+		if (GDK_IS_WAYLAND_SURFACE (surface)) {
+			struct wl_surface *wl_surf =
+				gdk_wayland_surface_get_wl_surface (
+					GDK_WAYLAND_SURFACE (surface));
+			/* Create wf_surface for Wayfire-specific features */
+			if (o->wf_shell_manager && wl_surf) {
+				o->wf_surface = zwf_shell_manager_v2_get_wf_surface (
+					o->wf_shell_manager, wl_surf);
+			}
+		}
+
+		apply_css ();
+		rebuild_keyboard (o);
+	}
+
+	if (cmd == VIS_HIDE) {
+		gtk_window_destroy (o->window);
+		return;
+	}
+
+	if (cmd != VIS_START_HIDDEN)
+		gtk_window_present (o->window);
+
+	if (prefs)
+		show_preferences_dialog (o);
+}
 
 static void
 on_activate (GtkApplication *app, gpointer user_data)
 {
-	OskState *o = user_data;
-
-	o->window = GTK_WINDOW (gtk_application_window_new (app));
-	gtk_window_set_title (o->window, "Nexaris On-Screen Keyboard");
-	gtk_widget_add_css_class (GTK_WIDGET (o->window), "o-sk-keyboard");
-	g_signal_connect (o->window, "destroy",
-		G_CALLBACK (on_osk_window_destroy), NULL);
-	gtk_window_set_default_size (o->window, 560, 320);
-	gtk_window_set_resizable (o->window, FALSE);
-
-	/* Set up layer-shell for proper keyboard positioning */
-	gtk_layer_init_for_window (o->window);
-	gtk_layer_set_layer (o->window, GTK_LAYER_SHELL_LAYER_OVERLAY);
-	gtk_layer_set_namespace (o->window, "keyboard");
-	gtk_layer_set_keyboard_mode (o->window, GTK_LAYER_SHELL_KEYBOARD_MODE_ON_DEMAND);
-	
-	/* Anchor to bottom, left, and right for full-width keyboard */
-	gtk_layer_set_anchor (o->window, GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
-	gtk_layer_set_anchor (o->window, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-	gtk_layer_set_anchor (o->window, GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
-	gtk_layer_auto_exclusive_zone_enable (o->window);
-
-	/* Never steal focus from the application receiving injected keys.
-	 * The virtual keyboard delivers keys to the seat's focused surface;
-	 * no enter/leave bookkeeping is needed on our side. */
-	GtkNative *native = gtk_widget_get_native (GTK_WIDGET (o->window));
-	GdkSurface *surface = gtk_native_get_surface (native);
-	if (GDK_IS_WAYLAND_SURFACE (surface)) {
-		struct wl_surface *wl_surf =
-			gdk_wayland_surface_get_wl_surface (
-				GDK_WAYLAND_SURFACE (surface));
-		/* Create wf_surface for Wayfire-specific features */
-		if (o->wf_shell_manager && wl_surf) {
-			o->wf_surface = zwf_shell_manager_v2_get_wf_surface (
-				o->wf_shell_manager, wl_surf);
-		}
-	}
-	gtk_window_present (o->window);
-
-	apply_css ();
-	build_keyboard (o, osk_layout_id (o));
-
-	if (show_preferences)
-		show_preferences_dialog (o);
+	activate_impl (user_data);
 }
 
 static int
@@ -997,26 +1417,20 @@ osk_main (int argc, char **argv)
 	   g_warning ("Wayland virtual keyboard unavailable; keys will not inject.");
 	}
 
-osk.app = gtk_application_new (OSK_APPLICATION_ID, G_APPLICATION_DEFAULT_FLAGS);
+	/* HANDLES_COMMAND_LINE forwards second-instance invocations (e.g.
+	 * "nexaris-osk --toggle" from the panel applet) to on_command_line
+	 * on the primary instance instead of dropping their arguments. */
+	osk.app = gtk_application_new (OSK_APPLICATION_ID,
+		G_APPLICATION_HANDLES_COMMAND_LINE);
 	g_signal_connect (osk.app, "activate", G_CALLBACK (on_activate), &osk);
+	g_signal_connect (osk.app, "command-line",
+		G_CALLBACK (on_command_line), &osk);
 	g_application_add_main_option_entries (G_APPLICATION (osk.app),
 		preference_option_entries);
 
 	status = g_application_run (G_APPLICATION (osk.app), argc, argv);
 
-	/* Release any held modifiers on exit. */
-	if (osk.vkbd_ready && osk.vkeyboard) {
-	   guint mods[] = { GDK_KEY_Shift_L, GDK_KEY_Control_L,
-	      GDK_KEY_Alt_L, GDK_KEY_Super_L };
-	   gboolean *states[] = { &osk.shift_locked, &osk.ctrl_locked,
-	      &osk.alt_locked, &osk.super_locked };
-	   guint i;
-	   for (i = 0; i < G_N_ELEMENTS (mods); i++) {
-	      if (*states[i])
-	         vkbd_send_key (&osk, keysym_to_keycode (mods[i]), FALSE);
-	   }
-	   wl_display_flush (osk.display);
-	}
+	release_all_modifiers (&osk);
 
 	if (osk.vkeyboard)
 	   zwp_virtual_keyboard_v1_destroy (osk.vkeyboard);

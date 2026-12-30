@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Nexaris On-Screen Keyboard
+Comment=On-screen keyboard for Wayfire
+Exec=nexaris-osk
+Icon=nexaris-osk
+Terminal=false
+Categories=Utility;Accessibility;
+StartupNotify=false
+# Installed into share/nexaris/autostart (a directory the Nexaris session
+# manager scans): present in Startup Applications but disabled by default
+# (Hidden=true).  Users opt in to having the keyboard shown from session
+# start; once running it can be toggled from the panel applet.
+Hidden=true
+X-GNOME-Autostart-enabled=false

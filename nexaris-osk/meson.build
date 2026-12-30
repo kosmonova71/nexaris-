@@ -71,6 +71,16 @@ desktop_file = configure_file(
   install: true,
   install_dir: join_paths(get_option('datadir'), 'applications'))
 
+# Install a Hidden autostart entry into the Nexaris session's autostart
+# directory (gsm_util_get_autostart_dirs() scans <datadir>/nexaris/autostart).
+# It appears in Startup Applications as an opt-in item.
+configure_file(
+  input: 'data/autostart/nexaris-osk.desktop.in',
+  output: 'nexaris-osk.desktop',
+  copy: true,
+  install: true,
+  install_dir: join_paths(get_option('datadir'), 'nexaris', 'autostart'))
+
 # Install libAdapta theme overrides for the OSK
 install_data(
   'data/libadapta-1.5/general.css',
