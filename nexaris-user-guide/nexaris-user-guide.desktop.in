@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Help
+Comment=Get help with Nexaris
+Keywords=documentation;information;manual;
+Icon=help-browser
+Exec=yelp help:nexaris-user-guide
+StartupNotify=true
+Terminal=false
+Categories=GTK;Core;Documentation;
+OnlyShowIn=Nexaris;

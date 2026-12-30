@@ -1,0 +1,2130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="prefs" xml:lang="sr">
+    <info><title>Подесите вашу радну површ</title></info>
+  
+  <!-- ids in this section are gradually being converted 
+  to something like 'prefs-mouse'.
+  remember to add an anchor for the old id in the right place -->
+
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="goscustdesk-6"/>
+
+  <!-- Desktop Overview / Desktop Preferences -->
+  <anchor xml:id="gosoverview-55"/>
+  
+  <!-- ids of sections removed from this document for 2.14 -->
+  <anchor xml:id="goscustdesk-10"/><!-- Customizing Your Panels -->
+
+  <highlights>
+    <para>Ово поглавље описује како да користите алате поставки да прилагодите Мејтову радну површ.</para>
+  </highlights>
+  <!-- move the following to its own section, "Using Pref Tools"? -->
+  <para>Алат поставки је мали програм који вам омогућава да промените поставке на радној површи Мејта. Сваки алат поставки покрива одређени аспект вашег рачунара. На пример, помоћу алата поставки <application>Миш</application> можете да поставите миша за леворуко или десноруко коришћење или да измените брзину показивача на екрану. Помоћу алата поставки <application>Прозори</application> можете поставити понашање заједничко за све прозоре као што је начин на који их бирате мишем.</para>
+  <para>Да отворите алат поставки, изаберите <menuchoice><guimenu>Систем</guimenu><guisubmenu>Поставке</guisubmenu></menuchoice> на горњем панелу. Изаберите алат који желите из подизборника.</para>
+  <para>Уз неколико изузетака, измене које направите у поставкама у алату поставки ступају на снагу одмах, без потребе за затварањем алата поставки. Прозор алата поставки можете држати отвореним док испробавате измене и, ако желите, уносите додатне измене.</para>
+  <para>Неки програми или компоненте система могу да додају своје личне алате поставки у изборник.</para>
+  <note><para>Неки алати поставки вам омогућавају да измените основне делове вашег система и зато захтевају административни приступ. Када отворите алат поставки, у прозорчету ће се тражити ваша лозинка. Налазе у подизборнику <menuchoice><guimenu>Систем</guimenu><guisubmenu>Администрација</guisubmenu></menuchoice>. Овај изборник такође садржи сложеније услужне програме за управљање и ажурирање вашег система.</para></note>
+
+<section xml:id="prefs-personal"><info><title>Лично</title></info>
+  
+  <!-- Was Login Photo prefs, could go to About Me if that was enabled by default -->
+  <anchor xml:id="goscustdesk-95"/>
+
+  <section xml:id="goscustaccess-11"><info><title>Поставке технологија за испомоћ</title></info>
+    <indexterm><primary>приступачност</primary> <secondary>постављање поставки технологија испомоћи</secondary></indexterm>
+    <indexterm><primary>алат поставки</primary> <secondary>Технологије приступачности</secondary></indexterm>
+    <para>Користите алат поставки <application>Технологије приступачности</application> да омогућите технологије приступачности на радној површи Мејта. Такође можете да користите алат поставки <application>Технологије испомоћи</application> да отворите друге алате поставки који садрже поставке повезане технологијама приступачности.</para>
+    <itemizedlist>
+      <listitem>
+        <para><guibutton>Омиљени програми</guibutton> вас пуштају да наведете програме технологија испомоћи који ће се самостално покренути када се пријавите. Видите <xref linkend="prefs-preferredapps"/></para>
+      </listitem>
+      <listitem>
+        <para><guibutton>Приступачност тастатуре</guibutton> вам допушта да подесите функције приступачности тастатуре као што су лепљиви тастери, спори тастери или одскочни тастери. Видите <xref linkend="prefs-keyboard-a11y"/></para>
+      </listitem>
+      <listitem>
+        <para><guibutton>Приступачност миша</guibutton> вам омогућава да подесите функције приступачности миша као што је временски клик. Видите <xref linkend="goscustdesk-53"/></para>
+      </listitem>
+    </itemizedlist>
+    <para><xref linkend="goscustaccess-TBL-14"/> наводи поставке технологија испомоћи које можете да измените.</para>
+    <table frame="topbot" xml:id="goscustaccess-TBL-14"><info><title>Поставке технологије испомоћи</title></info>
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colwidth="50*"/>
+        <colspec colwidth="50*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Елемент прозорчета</para>
+            </entry>
+            <entry>
+              <para>Опис</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry valign="top">
+              <para><guilabel>Укључите технологије испомоћи</guilabel></para>
+            </entry>
+            <entry valign="top">
+              <para>Изаберите ову опцију да укључите технологије испомоћи у Мејтовој радној површи.</para>
+              <para>Знајте да због техничких разлога, морате да се пријавите поново након укључивања ове опције да би ово потпуно радило.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </section>
+
+  <section xml:id="prefs-keyboard-shortcuts"><info><title>Поставке пречица тастатуре</title></info>
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="goscustdesk-39"/>
+    <indexterm><primary>алати поставки</primary> <secondary>Пречице тастатуре</secondary></indexterm>
+    <indexterm><primary>тастери пречица</primary> <secondary>подешавање</secondary></indexterm>
+    <indexterm><primary>пречице тастатуре</primary> <secondary>подешавање</secondary></indexterm>
+    <para>Користите алат поставки <application>Пречице тастатуре</application> да прилагодите основне пречице тастатуре према вашим потребама.</para>    
+    
+    <para><firstterm>Пречица тастатуре</firstterm> је тастер или комбинација тастера који пружа алтернативу стандардним начинима извођења радње. За више информација о пречицама тастатуре и о списку основних пречица у Мејту, видите <xref linkend="keyboard-skills"/>.</para>
+
+    <para>Да уредите пречицу тастатуре, обавите следеће кораке:</para>
+    <orderedlist>
+	    <listitem><para>Два пута кликните на пречицу коју желите да уредите. Ако користите тастатуру, користите тастере стрелица да изаберите пречицу и притисните <keycap>Унеси</keycap>.</para></listitem>
+	    <listitem>
+	      <para>Притисните нови тастер или комбинацију тастера који желите да доделите радњи.</para>
+	      <para>Да очистите пречицу, притисните <keycap>Обриши</keycap>. Радња је сада означена као <guilabel>Искључено</guilabel>.</para>
+	    </listitem>
+    </orderedlist>
+    
+    <para>Да откажете додељивање пречице, кликните било где у прозору или притисните <keycap>Escape</keycap>.</para>
+    
+    <para>Пречице можете да прилагодите су груписане као што следи:</para>
+    
+    <variablelist>
+    	<varlistentry><term>Радна површ</term>
+    	  <listitem><para>Ово су опште пречице за читаву радну површ, као што је одјављивање, закључавање екрана (видите <xref linkend="lock-screen"/>), отварање траке изборника панела (видите <xref linkend="menubar"/>), или покретање веб прегледника.</para></listitem>
+    	</varlistentry>
+    	<varlistentry><term>Звук</term>
+    	  <listitem><para>Пречице за управљање програмом за пуштање музике и јачином звука на систему.</para></listitem>
+    	</varlistentry>
+    	<varlistentry><term>Управљање прозорима</term>
+    	  <listitem><para>Пречице за рад са прозорима и радним просторима, као што је увећавање или премештање тренутног прозора и пребацивање на други радни простор. За више информација о овим врстама радњи, видите <xref linkend="windows-manipulating"/> и <xref linkend="overview-workspaces"/>.</para></listitem>
+    	</varlistentry>
+        <varlistentry><term>Приступачност</term>
+          <listitem><para>Пречице за покретање технологија испомоћи, као што је читач екрана, лупа или тастатура на екрану.</para></listitem>
+        </varlistentry>
+        <varlistentry><term>Произвољне пречице</term>
+          <listitem><para>Произвољне пречице које су додате дугметом <guilabel>Додај</guilabel>. Овај одељак неће бити приказан ако нема произвољних пречица.</para></listitem>
+        </varlistentry>
+    </variablelist>
+    <para>Да додате произвољну пречицу, користите дугме <guilabel>Додај</guilabel> у подручју радње. Морате да наведете назив и наредбу за нову пречицу. Нова произвољна пречица појавиће се на списку пречица и може се уређивати на исти начин као и предефинисане пречице.</para>
+    <para>Да уклоните произвољну пречицу, користите дугме <guilabel>Уклони</guilabel>.</para>
+  </section>  
+
+  <section xml:id="prefs-preferredapps"><info><title>Омиљени програми</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdoc-2"/>       
+    <indexterm><primary>алати поставки</primary> <secondary>Омиљени програми</secondary></indexterm>
+    <indexterm><primary>основни програми</primary> <see>омиљени програми</see></indexterm>
+    <para>Користите алат поставки <application>Омиљени програми</application> да одредите програме које желите да Мејтова радна површ користи када Мејтова радна површ покрене програм за вас. На пример, можете одредити програм веб прегледника (<application>Спознаја</application>, <application>Мозила Фајерфокс</application>, <application>Опера</application>...) који ће се покретати када кликнете на везу у другим програмима као што су клијенти е-поште или прегледачи докумената.</para>
+
+	<para><application>Омиљени програми</application> можете наћи у изборнику <menuchoice><guimenu>Систем</guimenu><guisubmenu>Поставке</guisubmenu><guisubmenu>Лично</guisubmenu><guimenuitem>Омиљени програми</guimenuitem></menuchoice>.</para>
+    <para>Можете да прилагодите поставке за алат поставки <application>Омиљени програми</application> у следећим функционалним областима.</para>
+    <itemizedlist>
+      <listitem>
+        <para><guilabel>Интернет</guilabel> (Веб прегледник, Читач поште)</para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Мултимедија</guilabel> (Прегледач слика, Програм за мултимедије, Програм за пуштање снимака)</para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Систем</guilabel> (Уређивач текста, Емулатор терминала, Управник датотека)</para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Канцеларија</guilabel> (Прегледач докумената, Обрађивач текста, Уређивач таблица)</para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Приступачност</guilabel> (Видљивост, Мобилност)</para>
+      </listitem>
+    </itemizedlist>
+    
+    <para>За сваку категорију омиљеног програма, падајући изборник садржи списак могућих програма које можете изабрати. Списак зависи од програма инсталираних на рачунару.</para>
+    <tip><formalpara><title>Покрени при покретању (Само приступачност)</title><para>Изаберите ову опцију да покренете наредбу чим ваша сесија започне.</para></formalpara></tip>
+  </section>
+</section>
+
+<section xml:id="prefs-look-and-feel"><info><title>Изглед и понашање</title></info>
+
+  <section xml:id="prefs-appearance"><info><title>Поставке изгледа</title></info>
+    <para>Алат поставки <application>Изглед</application> вам омогућава да подесите разне аспекте изгледа ваше радне површи:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Тема,</para>
+      </listitem>
+      <listitem>
+        <para>Позадина радне површи,</para>
+      </listitem>
+      <listitem>
+        <para>Врсте слова,</para>
+      </listitem>
+      <listitem>
+        <para>Корисничко сучеље.</para>
+      </listitem>
+     </itemizedlist>
+
+  <section xml:id="prefs-theme"><info><title>Поставке теме</title></info>
+    <anchor xml:id="goscustdesk-12"/>
+    <anchor xml:id="goscustdesk-54"/>
+    <anchor xml:id="goscustdesk-82"/>
+  
+    <indexterm><primary>теме</primary> <secondary>постављање опција управљања</secondary></indexterm>
+    <indexterm><primary>теме</primary> <secondary>постављање опција оквира прозора</secondary></indexterm>
+    <indexterm><primary>теме</primary> <secondary>постављање опција иконица</secondary></indexterm>
+    <indexterm><primary>прозори</primary> <secondary>постављање опција теме оквира</secondary></indexterm>
+    <indexterm><primary>алати поставки</primary> <secondary>Тема</secondary></indexterm>
+
+    <para>Тема је група координисаних поставки која одређује визуелни изглед дела Мејтове радне површи. Можете бирати теме да промените изглед Мејтове радне површи. Користите одељак језичка <application>Тема</application> да изаберете тему. Можете да бирате са списка доступних тема. Списак доступних тема укључује неколико тема за кориснике који захтевају приступачност.</para>
+    <para>Тема садржи поставке које утичи на различите делове Мејтове радне површи, као што следи:</para>
+    <variablelist>
+      <varlistentry>
+        <term>Контроле</term>
+        <listitem>
+          <para><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>GTK+
+themes</primary><see>themes, controls options</see></default:indexterm><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>themes</primary><secondary>controls options</secondary><tertiary>introduction</tertiary></default:indexterm>Поставка контрола за тему одређује визуелни изглед прозора, панела и програмчића. Поставка контрола такође одређује визуелни изглед ставки сучеља компатибилних са Мејтом које се појављују на прозорима, панелима и програмчићима, као што су изборници, иконице и дугмад. Неке доступне опције поставки контрола осмиђљене су за посебне потребе приступачности. Можете изабрати опцију за поставку контрола из одељка са језичком <guilabel>Контроле</guilabel> у прозору <guilabel>Произвољна тема</guilabel>. </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Боје</term>
+        <listitem>
+           <para><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>themes</primary><secondary>color options</secondary><tertiary>introduction</tertiary></default:indexterm><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>color themes</primary><see>themes, color options</see></default:indexterm>Поставка боје за тему одређује боју разних елемената корисничког сучеља. Можете изабрати неколико парова боја из одељка језичка <guilabel>Боје</guilabel> у прозору <guilabel>Произвољна тема</guilabel>.</para>
+           <note><para>Важно је да изаберете парове боја који имају добар контраст једна у односу на другу, у супротном читање текста може бити тешко.</para></note>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Оквир прозора</term>
+        <listitem>
+          <para><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>themes</primary><secondary>window frame options</secondary><tertiary>introduction</tertiary></default:indexterm><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>Marco themes</primary><see>themes, window frame options</see></default:indexterm>Поставка оквира прозора за тему одређује само изглед оквира око прозора. Можете да изаберете опцију за поставку оквира прозора из одељка под језичком <guilabel>Ивица прозора</guilabel> у прозору <guilabel>Произвољна тема</guilabel>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Иконице</term>
+        <listitem>
+          <para><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>themes</primary><secondary>icons options</secondary><tertiary>introduction</tertiary></default:indexterm><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>icon themes</primary><see>themes, icons options</see></default:indexterm>Поставка иконице за тему одређује изглед иконица на панелима и позадини радне површи. Можете да изаберете опцију за поставку иконица из одељка под језичком <guilabel>Иконице</guilabel> у прозору <guilabel>Произвољна тема</guilabel>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Показивач</term>
+        <listitem>
+          <para><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>themes</primary><secondary>pointer options</secondary><tertiary>introduction</tertiary></default:indexterm><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>pointer themes</primary><see>themes, pointer options</see></default:indexterm>Поставка показивача за тему одређује изглед и величину показивача миша. Можете да изаберете опцију за поставку показивача из одељка под језичком <guilabel>Показивач</guilabel> у прозору <guilabel>Произвољна тема</guilabel>.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <section xml:id="goscustdesk-61"><info><title>Да направите произвољну тему</title></info>
+      
+      <para>Теме које су наведене у одељку са језичком <guilabel>Тема</guilabel> су различите комбинације опција контрола, опција оквира прозора и опција иконица. Можете да направите произвољну тему која користи различите комбинације опција контрола, опција оквира прозора и опција иконица.</para>
+      <para>Да направите произвољну тему, обавите следеће кораке:</para>
+      <orderedlist>
+        <listitem>
+          <para>Покрените алат поставки <application>Изглед</application>. Отворите одељак језичка <guilabel>Тема</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Изаберите тему са списка тема.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните на дугме <guibutton>Прилагоди</guibutton>. Приказаће се прозорче <guilabel>Произвољна тема</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Изаберите опцију контрола коју желите да користите у произвољној теми са списка у одељку са језичком <guilabel>Контроле</guilabel>. Списак доступних опција контрола укључује неколико опција за кориснике са захтевима приступачности.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните на језичак <guilabel>Ивица прозора</guilabel> да прикажете одељак са језичком <guilabel>Ивица прозора</guilabel>. Изаберите опцију оквира прозора коју желите да користите у произвољној теми са списка доступних опција. Списак доступних опција оквира прозора укључује неколико опција за кориснике са захтевима приступачности.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните на језичак <guilabel>Иконице</guilabel> да прикажете одељак са језичком <guilabel>Иконице</guilabel>. Изаберите опцију иконица коју желите да користите у произвољној теми са списка доступних опција. Списак доступних опција иконица укључује неколико опција за кориснике са захтевима приступачности.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните <guibutton>Затвори</guibutton> да затворите прозорче <guilabel>Прилагоди тему</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>На алату поставки <application>Изглед</application>, кликните на дугме <guibutton>Сачувај као</guibutton>. Приказаће се прозорче <guilabel>Сачувај тему као</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Упишите назив и кратак опис за произвољну тему у прозорчету, затим кликните <guibutton>Сачувај</guibutton>. Произвољна тема се ада појављује на списку доступних тема.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+
+    <section xml:id="goscustdesk-62"><info><title>Да инсталирате нову тему</title></info>
+      <para>Можете додати тему на списак доступних тема. Нова тема мора бити датотека архиве која је запакована таром и зипом. Тако је, нова тема мора бити <filename>.tar.gz</filename> датотека.</para>
+      <para>Да инсталирате нову тему, обавите следеће кораке:</para>
+      <orderedlist>
+        <listitem>
+          <para>Покрените алат поставки <application>Изглед</application>. Отворите одељак језичка <guilabel>Тема</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните на дугме <guibutton>Инсталирај</guibutton>. Приказаће се прозорче бирача датотека.</para>
+        </listitem>
+        <listitem>
+          <para>Унесите место датотеке архиве теме у унос за место. Или изаберите датотеку архиве теме са списка датотека. Када изаберете датотеку, кликните на <guibutton>Отвори</guibutton>.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните на дугме <guibutton>Инсталирај</guibutton> да инсталирате нову тему.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+
+<!--How does this work nowadays ?
+    <sect4 id="goscustdesk-80">
+      <title>To Install a New Theme Option</title>
+      <para>You can install new controls options, window frame options, or icons
+options. You can find many controls options on the Internet.</para>
+      <para>To install a new controls option, window frame option, or icons option,
+perform the following steps:</para>
+      <orderedlist>
+        <listitem>
+          <para>Start the <application>Appearance</application> preference tool.
+          Open the <guilabel>Theme</guilabel> tabbed section.</para>
+        </listitem>
+        <listitem>
+          <para>Click on the <guibutton>Customize</guibutton> button.
+An <guilabel>Customize Theme</guilabel> dialog is displayed.</para>
+        </listitem>
+        <listitem>
+          <para>Click on the tab for the type of theme that you want to install.
+For example, to install an icons option, click on the <guilabel>Icons</guilabel>
+tab.</para>
+        </listitem>
+        <listitem>
+          <para>Click on the <guibutton>Install Theme</guibutton> button.
+A <guilabel>Theme Installation</guilabel> dialog is displayed.</para>
+        </listitem>
+        <listitem>
+          <para>Enter the location of the option archive file in the drop-down
+combination box. Alternatively, to browse for the file, click on the <guibutton>Browse</guibutton> button. When you have selected the file, click <guibutton>OK</guibutton>.</para>
+        </listitem>
+        <listitem>
+          <para>Click on the <guibutton>Install</guibutton> button to install
+the new option. </para>
+        </listitem>
+      </orderedlist>
+    </sect4>
+-->
+
+    <section xml:id="goscustdesk-81"><info><title>Да обришете опцију теме</title></info>
+      <para>Можете да обришете опције контрола, опције оквира прозора или опције иконица.</para>
+      <para>Да обришете опције контрола, опцију оквира прозора или опцију иконица, обавите следеће кораке:</para>
+      <orderedlist>
+        <listitem>
+          <para>Покрените алат поставки <application>Изглед</application>. Отворите одељак језичка <guilabel>Тема</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните на дугме <guibutton>Прилагоди</guibutton>. Приказаће се прозорче <guilabel>Произвољна тема</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните на језичак за врсту опције коју желите да обришете.</para>
+        </listitem>
+        <listitem>
+          <para>Изаберите опцију теме коју желите да обришете.</para>
+        </listitem>
+        <listitem>
+          <para>Користите дугме <guibutton>Обриши</guibutton> да обришете изабрану опцију. Знајте да не можете да обришете опције свеопштесистемске теме.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+  </section>
+
+  <section xml:id="prefs-desktopbackground"><info><title>Поставке позадине радне површи</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdesk-7"/>       
+    <indexterm><primary>радна површ</primary> <secondary>прилагођавање позадине</secondary></indexterm>
+    <indexterm><primary>Алати поставки Мејтове радне површи</primary> <see>алати поставки</see></indexterm>
+    <indexterm><primary>алати поставки</primary> <secondary>Позадина</secondary></indexterm>
+    <indexterm><primary>позадине</primary> <secondary>прилагођавање позадине радне површи</secondary></indexterm>
+    <para><xref linkend="overview-desktop"/> Позадина је слика или боја која је примењена на радну површ. Можете да отворите одељак <guilabel>Позадина</guilabel> у алату поставки <application>Изглед</application> десним кликом на радну површ и да изаберете <guimenuitem>Измени позадину радне површи</guimenuitem>, као и из изборника <menuchoice><guimenu>Систем</guimenu><guisubmenu>Поставке</guisubmenu></menuchoice>.</para>
+    <para>Можете да прилагодите позадину радне површи на следеће начине:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Изаберите слику за позадину радне површи. Слика ће прекрити боју позадине радне површи. Боја позадине радне површи је видљива ако изаберете провидну слику или ако слика не покрива читаву радну површ.</para>
+      </listitem>
+      <listitem>
+        <para>Изаберите боју позадине радне површи. Можете изабрати једнобојну боју или створити ефекат прелива са две боје. Ефекат прелива је визуелни ефекат где се једна боја постепено стапа у другу боју.</para>
+      </listitem>
+    </itemizedlist>
+    <tip><para>Можете такође да превучете боју или шаблон на радну површ из прозорчета <guilabel>Позадине и обележја</guilabel> у управнику датотека <application>Цаја</application> (видите <xref linkend="caja-backgrounds-and-emblems"/>).</para></tip>
+    <para><xref linkend="goscustdesk-TBL-14"/> наводи поставке позадине које можете да измените.</para>
+    <table frame="topbot" xml:id="goscustdesk-TBL-14"><info><title>Поставке позадине радне површи</title></info>
+      <tgroup cols="2" colsep="1" rowsep="1">
+        <colspec colname="colspec0" colwidth="18.86*"/>
+        <colspec colname="colspec1" colwidth="47.14*"/>
+        <thead>
+          <row>
+            <entry colsep="0" rowsep="1">
+              <para>Елемент прозорчета</para>
+            </entry>
+            <entry colsep="0" rowsep="1">
+              <para>Опис</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guibutton>Позадина радне површи</guibutton></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Изаберите слику са списка. Или можете користити дугме <guibutton>Додај</guibutton> да изаберете неку слику са рачунара.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Стил</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Да наведете како ће се приказивати слика, изаберите једну од следећих опција са падајућег списка <guilabel>Стил</guilabel>:</para>
+              <itemizedlist>
+                <listitem>
+                  <para><guilabel>Усредиштено</guilabel>: Приказује слику по средини радне површи, поштујући изворну величину слике.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Испуни екран</guilabel>: Шири слику да покрије радну површ, мењајући њене пропорције ако је потебно.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Сразмерно</guilabel>: Шири слику све док слика не достигне ивице екрана и задржава пропорције слике.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Увећано</guilabel>: Шири мању димензију слике све док не достигне ивице екрана; слика може бити одсечена по другој димензији.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Поплочано</guilabel>: Удвостручава слику изворне величине онолико пута колико је потребно и поставља слике једну поред друге тако да у потпуности покрију радну површ.</para>
+                </listitem>
+              </itemizedlist>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0">
+              <para><guilabel>Додај</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0">
+              <para/>
+              <para>Кликните на <guibutton>Додај</guibutton> да потражите слику на рачунару. Биће приказан уобичајени бирач датотека. Изаберите слику коју желите и кликните <guibutton>Отвори</guibutton>.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0">
+              <para><guilabel>Уклони</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0">
+              <para>Изаберите слику коју желите да уклоните, затим кликните на <guilabel>Уклони</guilabel>. Ово ће уклонити слику са списка доступних позадина; међутим, неће обрисати слику са вашег рачунара.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Боје</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Да наведете шему боје, користите опције у падајућем списку <guilabel>Стил</guilabel> и дугмад бирача боје.</para>
+              <para>Можете навести шему боје на један од следећих начина:</para>
+              <itemizedlist>
+                <listitem>
+                  <para>Изаберите <guilabel>Пуна боја</guilabel> са падајућег списка <guilabel>Стил позадине</guilabel> да наведете једну боју за позадину радне површи.</para>
+                  <para>Да изаберете боју коју желите, кликните на дугме <guibutton>Боја</guibutton>. Биће приказано прозорче <guilabel>Изаберите боју</guilabel>. Изаберите боју, затим кликните <guibutton>У реду</guibutton>.</para>
+                </listitem>
+                <listitem>
+                  <para>Изаберите <guilabel>Водоравни прелив</guilabel> са падајућег спика <guilabel>Стил позадине</guilabel>. Ова опција ствара ефекат прелива са леве на десну ивицу екрана.</para>
+                  <para>Кликните на дугме <guibutton>Лева боја</guibutton> да прикажете прозорче <guilabel>Изаберите боју</guilabel>. Изаберите боју за коју желите да се појави на левој ивици.</para>
+                  <para>Кликните на дугме <guibutton>Десна боја</guibutton>. Изаберите боју за коју желите да се појави на десној ивици.</para>
+                </listitem>
+                <listitem>
+                  <para>Изаберите <guilabel>Усправни прелив</guilabel> са падајућег спика <guilabel>Стил позадине</guilabel>. Ова опција ствара ефекат прелива са горње на доњу ивицу екрана.</para>
+                  <para>Кликните на дугме <guibutton>Горња боја</guibutton> да прикажете прозорче <guilabel>Изаберите боју</guilabel>. Изаберите боју за коју желите да се појави на горњој ивици.</para>
+                  <para>Кликните на дугме <guibutton>Доња боја</guibutton>. Изаберите боју за коју желите да се појави на доњој ивици.</para>
+                </listitem>
+              </itemizedlist>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </section>
+
+  <section xml:id="prefs-font"><info><title>Поставке врсте слова</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdesk-38"/>
+    <anchor xml:id="goscustdesk-83"/>
+    <anchor xml:id="goscustdesk-94"/>
+    <indexterm><primary>алати поставки</primary> <secondary>Врста слова</secondary></indexterm>
+    <indexterm><primary>врсте слова</primary> <secondary>радна површ</secondary></indexterm>
+    <indexterm><primary>врсте слова</primary> <secondary>програми</secondary></indexterm>
+    <indexterm><primary>врсте слова</primary> <secondary>наслов прозора</secondary></indexterm>
+    <indexterm><primary>врсте слова</primary> <secondary>терминал</secondary></indexterm>
+    <indexterm><primary>врсте слова</primary> <secondary>исцртавање</secondary></indexterm>
+    <para>Користите одељак <guilabel>Врсте слова</guilabel> у алату поставки <application>Изглед</application> да изаберете које врсте слова ће се користити у разним деловима радне површи и начин на који ће се приказивати на екрану.</para>
+
+    <section xml:id="prefs-font-choose"><info><title>Бирање врсте слова</title></info>
+      <para>Дугме бирача врсте слова приказује назив врсте слова и његову величину у тачкама. Назив се такође приказује за подебљану, искошену или обичну врсту.</para>
+      <para>Да измените врсту слова, кликните на дугме бирача врсте слова. Отвориће се прозорче бирача врсте слова. Са списка изаберите породицу, стил и величину у тачкама врсте слова. област претпрегледа ће приказати ваш тренутни избор. Кликните <guibutton>У реду</guibutton> да прихватите измену и да освежите радну површ.</para>
+      <para>Можете да изаберете врсту слова за следеће делове радне површи:</para>
+
+      <variablelist>
+       	<varlistentry>
+      	  <term><guilabel>Врста слова програма</guilabel></term>
+      	  <listitem>
+      	    <para>Ова врста слова се користи у изборницима, тракама алата и прозорчићима програма.</para>
+      	  </listitem>
+      	</varlistentry>
+      	<varlistentry>
+      	  <term><guilabel>Врста слова документа</guilabel></term>
+      	  <listitem>
+      	    <para>Ова врста слова се користи за приказивање докумената у програмима.</para>
+      	    <note><para>У неким програмима, можете да заобиђете овај избор у прозорчету поставки програма.</para></note>
+      	  </listitem>
+      	</varlistentry>
+       	<varlistentry>
+      	  <term><guilabel>Врста слова радне површи</guilabel></term>
+      	  <listitem>
+      	    <para>Ова врста слова се користи у натписима иконица на радној површи.</para>
+      	  </listitem>
+      	</varlistentry>
+       	<varlistentry>
+      	  <term><guilabel>Врста слова наслова прозора</guilabel></term>
+      	  <listitem>
+      	    <para>Ова врста слова се користи у тракама наслова прозора.</para>
+      	  </listitem>
+      	</varlistentry>
+       	<varlistentry>
+      	  <term><guilabel>Врста слова сталне ширине</guilabel></term>
+      	  <listitem>
+      	    <para>Ова врста слова се користи у програму <application>Терминал</application> и програмима који имају везе са програмирањем.</para>
+      	  </listitem>
+      	</varlistentry>
+      	</variablelist>
+  	</section>
+	
+  	<section xml:id="prefs-font-rendering"><info><title>Исцртавање врсте слова</title></info>
+      <para>Можете да поставите следеће опције које се односе на начин приказа врсте слова на екрану:</para>
+	
+    	<variablelist>
+     	<varlistentry>
+    	  <term><guilabel>Исцртавање</guilabel></term>
+    	  <listitem>
+    	    <para>Да наведете како ће се исцртавати врсте слова на екрану, изаберите једну од следећих опција:</para>
+                  <itemizedlist>
+                    <listitem>
+                      <para><guilabel>Једнобојно</guilabel>: Исцртава врсте слова само у црно-белој боји. Ивице знакова у неким случајевима могу изгледати назубљено, јер знакови нису умекшани. <firstterm>Умекшавање</firstterm> је ефекат који се примењује на ивице знакова како би изгледали глатко.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Најбољи облици</guilabel>: Умекшава слова где је могуће. Користите ову опцију за стандардне мониторе са катодном цеви (CRT).</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Најбољи контраст</guilabel>: Прилагођава слова да дају најоштрији могући контраст, а такође их и умекшава, тако да знаци имају глатке ивице. Ова опција може побољшати приступачност Мејтове радне површи корисницима са оштећеним видом.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>умекшавање субпиксела (LCD)LCDs</guilabel>: Користи технике које искоришћавају облик појединачних пиксела екрана са течним кристалима (LCD) за глатко приказивање слова. Користите ову опцију за ЛЦД или равне екране.</para>
+                    </listitem>
+                  </itemizedlist>
+    	  </listitem>
+    	</varlistentry>
+     	<varlistentry>
+    	  <term><guibutton>Детаљи</guibutton></term>
+    	  <listitem>
+    	    <para>Кликните на ово дугме да наведете додатне детаље за исцртавање слова на екрану.</para>
+                  <itemizedlist>
+                    <listitem>
+                      <para><guilabel>Резолуција (тачака по инчу)</guilabel>: Користите вртеће дугме да наведете резолуцију за коришћење приликом исцртавања слова на екрану.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Умекшавање</guilabel>: Изаберите једну од опција да наведете како ће се умекшавати слова.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Дотеривање</guilabel>: <firstterm>Дотеривање</firstterm> је техника исртавања слова која побољшава квалитет слова при малим величинама и при никим резолуцијама екрана. Изаберите једну од опција да наведете начин примене дотеривања слова.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Поредак подпиксела</guilabel>: Изаберите једну од опција да наведете поредак боја подпиксела за врсте слова. Користите ову опцију за екране са течним кристалима или за равне екране.</para>
+                    </listitem>
+                  </itemizedlist>
+    	  </listitem>
+    	</varlistentry>
+    </variablelist>
+   
+    </section>
+
+<!-- go to fonts folder no longer exists
+    <sect4 id="goscustdesk-83">
+      <title>Previewing a Font</title>
+      <indexterm>
+        <primary>fonts</primary>
+        <secondary>previewing</secondary>
+      </indexterm>
+      <para>A preview of a font shows the characters of a font at different sizes, as well as copyright and technical information. To preview a font, perform the following steps:</para>
+      <orderedlist>
+        <listitem>
+          <para>Open the <application>Appearance</application> preference tool by choosing <menuchoice><guimenu>System</guimenu><guisubmenu>Preferences</guisubmenu><guimenuitem>Font</guimenuitem></menuchoice> in the top panel.</para>
+        </listitem>
+        <listitem><para>Click on <guibutton>Details</guibutton>.</para></listitem>
+        <listitem><para>Click on <guibutton>Go to font folder</guibutton>. The <guilabel>Fonts</guilabel> folder opens.</para></listitem>
+        <listitem>
+          <para>Open a font to display a preview.</para>
+        </listitem>
+      </orderedlist>
+    </sect4>
+-->
+
+<!-- go to fonts folder no longer exists
+    <sect4 id="goscustdesk-94">
+      <title>Adding a TrueType Font</title>
+      <para>To add a TrueType font to your system, perform the following steps:</para>
+      <orderedlist>
+        <listitem>
+          <para>Open the <application>Font</application> preference tool by choosing <menuchoice><guimenu>System</guimenu><guisubmenu>Preferences</guisubmenu><guimenuitem>Font</guimenuitem></menuchoice> in the panel menubar.</para>
+        </listitem>
+        <listitem><para>Click on <guibutton>Details</guibutton>.</para></listitem>
+        <listitem><para>Click on <guibutton>Go to font folder</guibutton>. The <guilabel>Fonts</guilabel> folder opens.</para></listitem>      
+        <listitem>
+          <para>Open a file manager window and select the TrueType font that
+you want to add.</para>
+        </listitem>
+        <listitem>
+          <para>Copy the TrueType font file that you want to add to the <guilabel>Fonts</guilabel> folder.</para>
+        </listitem>
+      </orderedlist>
+      <warning><para>The new font will not appear in the <guilabel>Fonts</guilabel> folder until you next log in. You will need to relaunch applications for them to have access to the new font. These are known bugs in Nexaris.</para></warning>
+      
+      <tip><para>You can also open the <guilabel>Fonts</guilabel> folder by typing the following URI into <application>Caja</application> file manager's <link linkend="caja-open-location">Open Location dialog</link>: <command>fonts:///</command>.</para></tip>
+    </sect4>
+-->
+  </section>
+
+  <section xml:id="prefs-menustoolbars"><info><title>Поставке сучеља</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustuserinter-2"/>    
+    <indexterm><primary>траке алата, прилагођавање изгледа</primary></indexterm>
+    <indexterm><primary>алати поставки</primary> <secondary>Изборници и траке алата</secondary></indexterm>
+    <indexterm><primary>изборници</primary> <secondary>у програмима, прилагођавање изгледа</secondary></indexterm>
+    <para>Можете користити одељак <guilabel>Сучеље</guilabel> у алату поставки <application>Изглед</application> да прилагодите изглед изборника, трака изборника и трака алата за програме који су део Мејта.</para>
+    <para>Док мењате поставке, приказ претпрегледа у прозору се ажурира. То вам омогућава да видите промене ако тренутно није отворен ниједан прозор програма.</para>
+    <variablelist>
+     	<varlistentry>
+    	  <term><guilabel>Прикажи иконице у изборницима</guilabel></term>
+    	  <listitem>
+    	    <para>Изаберите ову опцију да прикажете иконицу поред ставке у изборнику програма и изборнику панела. Немају све ставке изборника иконицу.</para>
+    	  </listitem>
+    	</varlistentry>
+    	<varlistentry>
+    	  <term><guilabel>Уредљиви тастери пречица изборника</guilabel></term>
+	      <listitem><para>Бирање ове опције вам омогућава да дефинишете нову пречице тастатуре за ставке изборника.</para>
+	      <para>Да измените тастер пречице неког програма, отворите изборник и показивачем миша на ставци изборника коју желите да измените, притисните нову комбинацију тастера. Да уклоните тастер пречице, притисните <keycap>Повратницу</keycap> или <keycap>Обриши</keycap>.</para>
+	      <warning>
+	        <para>Када користите ову функцију, нећете бити упозорени о томе да ли додељивање новог тастера пречице наредби такође га уклања из неке друге наредбе.</para>
+	        <para>Нема начина за враћање изворне, основне пречице тастатуре за наредбу.</para>
+	        <para>Ова функција не задржава пречице које су обично опште свим програмима, као што је <keycombo><keycap>Ктрл</keycap><keycap>C</keycap></keycombo> за умножавање. Ово може довести до недоследности у вашим Мејтовим програмима.</para>
+	      </warning>
+	      </listitem>
+      </varlistentry>
+     	<varlistentry>
+    	  <term><guilabel>Натписи дугмета траке алата</guilabel></term>
+    	  <listitem>
+    	    <para>Изаберите једну од следећих опција да наведете шта ће се приказивати на тракама алата у Мејту сагласним програмима:</para>
+                  <itemizedlist>
+                    <listitem>
+                      <para><guilabel>Текст испод иконица</guilabel>: Изаберите ову опцију да прикажете траке алата са текстом као и са иконицом на сваком дугмету.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>текст поред иконица</guilabel>: Изаберите ову опцију да прикажете траке алата само са иконицом на сваком дугмету и са текстом на најважнијим дугмићима.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Само иконице</guilabel>: Изаберите ову опцију да прикажете траке алата само са иконицом на сваком дугмету.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Само текст</guilabel>: Изаберите ову опцију да прикажете траке алата само са текстом на сваком дугмету.</para>
+                    </listitem>
+                  </itemizedlist>
+    	  </listitem>
+    	</varlistentry>
+    </variablelist>
+  </section>
+  </section>
+
+  <section xml:id="prefs-windows"><info><title>Поставке прозора</title></info>
+    <!-- preserve for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdesk-58"/>    
+
+    <indexterm><primary>управник прозора</primary> <secondary>прилагођавање</secondary></indexterm>
+    <indexterm><primary>алати поставки</primary> <secondary>Прозори</secondary></indexterm>
+    <para>Користите алат поставки <application>Прозори</application> да прилагодите понашање прозора за Мејтову радну површ.</para>
+    <para><xref linkend="goscustwindows-TBL-14"/> наводи поставке прозора које можете да измените.</para>
+    <table frame="topbot" xml:id="goscustwindows-TBL-14"><info><title>Поставке прозора</title></info>
+      <tgroup cols="2" colsep="1" rowsep="1">
+        <colspec colname="colspec0" colwidth="18.86*"/>
+        <colspec colname="colspec1" colwidth="47.14*"/>
+        <thead>
+          <row>
+            <entry colsep="0" rowsep="1">
+              <para>Елемент прозорчета</para>
+            </entry>
+            <entry colsep="0" rowsep="1">
+              <para>Опис</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Изаберите прозоре када се миш креће над њима</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Изаберите ову опцију да дате фокус прозору када покажете на прозор. Прозор остаје у фокусу све док не покажете на други прозор.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Издигни изабране прозоре након одређеног рока</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Изаберите ову опцију да издигнете прозоре мало након што прозор прими фокус.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Период пре издизања</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Наведите време за чекање пре издизања прозора који прими фокус.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Двоструки клик на траку наслова извршава</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Изаберите понашање које желите да се деси када два пута кликнете на траку наслова прозора. Изаберите једну од следећих опција:</para>
+              <itemizedlist>
+                <listitem>
+                  <para><guilabel>Увећај</guilabel>: Увећава прозор.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Увећај усправно</guilabel>: Увећава прозор усправно без мењања његове ширине.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Увећај водоравно</guilabel>: Увећава прозор водоравно без мењања његове висине.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Умањи</guilabel>: Умањује прозор.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Замотај</guilabel>: Замотава прозор.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Ништа</guilabel>: Не ради ништа.</para>
+                </listitem>
+              </itemizedlist>
+              <para>Ако је прозор већ увећан или замотан, двоструким кликом на насловну траку вратићете га у нормално стање.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Да преместите прозор, притисните и држите овај тастер затим захватите прозор</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Изаберите тастер за притисак и држање када превлачите прозор да га померите.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <note>
+      <para>Положај тастера Контрол, Алт и Супер на тастатури се може изменити у прозорчету опција распореда тастатуре, видите <xref linkend="prefs-keyboard-layoutoptions"/>.</para>
+    </note>
+  </section>
+
+  <section xml:id="prefs-screensaver"><info><title>Поставке чувара екрана</title></info>
+    <indexterm><primary>алати поставки</primary> <secondary>чувар екрана</secondary></indexterm>
+    <para><firstterm>Чувар екрана</firstterm> приказује покретне слике на екрану када се рачунар не користи. Чувари екрана такође помажу у спречавању оштећења старијих монитора приказивањем исте слике током дужих временских периода. Да зауставите чувара екрана и да се вратите на радну површ, померите миша или притисните тастер на тастатури.</para>
+    <para>Користите алат поставки <application>Чувар екрана</application> да поставите врсту чувара екрана, време пре његовог покретања и да ли ће вам требати лозинка за повратак на радну површ.</para>
+    <para>можете да измените следеће поставке:</para>
+    <variablelist>
+    	<varlistentry>
+    	  <term>Чувар екрана</term>
+    	  <listitem><para>Изаберите <guilabel>Тему чувара екрана</guilabel> са списка. Приказано је умањено издање изабране теме чувара екрана. Притисните <guibutton>Претпреглед</guibutton> да прикажете изабрану тему на целом екрану. Током претпрегледа користите дугмад са стрелицама на врху екрана да прегледате списак тема чувара екрана.</para>
+    	  <itemizedlist>
+	        <listitem><para>Тема <guilabel>Празан екран</guilabel> не приказује никакву слику већ само празан екран.</para></listitem>
+	        <listitem><para>Тема <guilabel>Случајно</guilabel> насумично бира чувара екрана за приказивање са списка.</para></listitem>
+        </itemizedlist>
+    	  <para>Који чувари екрана су приказани у подсетнику списка зависи од вашег дистрибутера или продавца.</para></listitem>
+    	</varlistentry>
+    	<varlistentry>
+    	  <term>Сматрај рачунар неактивним након...</term>
+    	  <listitem><para>Ваш рачунар постаје неактиван након толико времена ако ништа не радите на њему, као што је померање миша или куцање. Ово може да утиче на управљање напајањем (монитор може да се угаси на пример) или на брзе поруке (програми за ћаскање могу да поставе ваше стање на „одсутан“). Користите клизач да поставите временско трајање у минутима или сатима.</para></listitem>
+    	</varlistentry>
+    	<varlistentry>
+    	  <term>Покрени чувара екрана када се ништа не ради</term>
+    	  <listitem><para>Изаберите ову опцију да би се чувар екрана покренуо након постављеног времена.</para></listitem>
+    	</varlistentry>
+    	<varlistentry>
+    	  <term>Закључај екран када чувар екрана ради</term>
+    	  <listitem><para>Када је изабрана ова опција, чувар екрана ће вам тражити лозинку када будете покушали да се вратите на радну површ. За више о закључавању екрана, видите <xref linkend="lock-screen"/>.</para></listitem>  	
+    	</varlistentry>
+  </variablelist>
+  </section>
+</section>
+
+<section xml:id="prefs-internet-and-network"><info><title>Интернет и мрежа</title></info>
+
+  <section xml:id="prefs-network-admin"><info><title>Подешавања мреже</title></info>
+    <para><application>Поставке мреже</application> вам омогућавају да наведете на који наћин се ваш систем повеује са другим рачунарима или на Интернет.</para>
+    <para>Биће вам затражена лозинка администратора када покренете <application>Поставке мреже</application>. Ово је због тога што ће измене учињене овим алатом утицати на читав систем.</para>
+
+  <section xml:id="prefs-network-admin-getting-started"><info><title>Први кораци</title></info>
+    <para>Главни прозор <application>Поставки мреже</application> садржи четири одељка:</para>
+    <variablelist>
+	 <varlistentry>
+	   <term><guilabel>Везе</guilabel></term>
+	   <listitem>
+		<para>Приказује све мрежне уређаје, такође вам омогућава да измените њихове поставке.</para>
+	   </listitem>
+	 </varlistentry>
+
+	 <varlistentry>
+	   <term><guilabel>Опште</guilabel></term>
+	   <listitem>
+		<para>Омогућава вам да измените назив домаћина вашег система и назив домена.</para>
+	   </listitem>
+	 </varlistentry>
+
+    	 <varlistentry>
+	   <term><guilabel>ДНС</guilabel></term>
+	   <listitem>
+		<para>садржи два одељка, <guilabel>ДНС сервери</guilabel> су они које ваш рачунар користи за решавање ИП адресса из назива домена. <guilabel>Домени претраге</guilabel> су основни домени у којима ће ваш систем да тражи неког домаћина када није наведен ниједан домен.</para>
+	   </listitem>
+	 </varlistentry>
+
+	 <varlistentry>
+	   <term><guilabel>Домаћини</guilabel></term>
+	   <listitem>
+		<para>Приказује списак алијаа за приступ другим рачунарима.</para>
+	   </listitem>
+	 </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="prefs-network-admin-usage"><info><title>Употреба</title></info>
+
+    <section xml:id="tool-modify-connection"><info><title>Да измените поставке мреже</title></info>
+	 <para>У одељку <guilabel>Везе</guilabel>, изаберите уређај који желите да измените и притисните дугме <guilabel>Својства</guilabel>, у зависности од врсте уређаја коме ћете моћи да измените различите податке.</para>
+
+	 <variablelist>
+	   <varlistentry>
+		<term>Етернет и ИРЛАН уређаји</term>
+		<listitem>
+		  <para>Можете да измените начин на који је подешен уређај (ДХЦП или ручно), ако је уређај подешен ручно, можете такође да измените ИП адресу уређаја, мрежну маску и мрежни пролаз.</para>
+		</listitem>
+	   </varlistentry>
+
+	   <varlistentry>
+		<term>Бежични уређај</term>
+		<listitem>
+		  <para>Можете да измените начин на који је подешен уређај (ДХЦП или ручно), ако је уређај подешен ручно, можете такође да измените ИП адресу уређаја, мрежну маску и мрежни пролаз, можете такође да измените назив мреже (ЕЕСИД) за тај уређај.</para>
+		</listitem>
+	   </varlistentry>
+
+	   <varlistentry>
+		<term>Уређаји паралелне линије</term>
+		<listitem>
+		  <para>Можете да измените ИП адрресу уређаја, као и удаљену ИП адресу.</para>
+		</listitem>
+	   </varlistentry>
+
+	   <varlistentry>
+		<term>ППП/Модемски уређаји</term>
+		<listitem>
+		  <para>Можете да измените модем, да ли желите да се упарава користећи тонове или пулсеве, волумен модема, број телефона, корисничко име и лозинку које вам је доставио ваш ИСП и друге напредне поставке за ППП.</para>
+		</listitem>
+	   </varlistentry>
+	 </variablelist>
+    </section>
+
+    <section><info><title>Да покренете или зауставите уређај</title></info>
+	 <para>У одељку <guilabel>Везе</guilabel>, укључите или искључите штиклир кућицу поред сучеља.</para>
+    </section>
+    
+    <section><info><title>Да измените ваш назив домаћина или назив домена</title></info>
+	 <para>У одељку <guilabel>Опште</guilabel>, измените текстуална поља назива домаћина или назива домена.</para>
+    </section>
+
+    <section><info><title>Да додате нови сервер назива домаћина</title></info>
+	 <para>У одељку <guilabel>ДНС сервери</guilabel>, притисните дугме <guilabel>Додај</guilabel> и попуните нови ред списка новим сервером назива домаћина.</para>
+    </section>
+
+    <section><info><title>Да обришете сервер назива домаћина</title></info>
+	 <para>У одељку <guilabel>ДНС сервери</guilabel>, изаберите ДНС ИП адресу са списка и притисните дугме <guilabel>Обриши</guilabel>.</para>
+    </section>
+
+    <section><info><title>Да додате нови домен претраге</title></info>
+	 <para>У одељку <guilabel>Домени претраге</guilabel>, притисните дугме <guilabel>Додај</guilabel> и попуните нови ред списка новим доменом претраге.</para>
+    </section>
+
+    <section><info><title>Да обришете домен претраге</title></info>
+	 <para>У одељку <guilabel>Домени претраге</guilabel>, изаберите домен претраге са списка и притисните дугме <guilabel>Обриши</guilabel>.</para>
+    </section>
+
+    <section><info><title>Да додате нови алијас домаћина</title></info>
+	 <para>У одељку <guilabel>Домаћини</guilabel>, притисните дугме <guilabel>Додај</guilabel> и упишите ИП адресу и алијасе на које ће показивати у прозору који ће искочити.</para>
+    </section>
+
+    <section><info><title>Да измените алијас домаћина</title></info>
+	 <para>У одељку <guilabel>Домаћини</guilabel>, изаберите алијаса, притисните дугме <guilabel>Својства</guilabel> са списка и измените поставке алијаса у прозору који ће искочити.</para>
+    </section>
+
+    <section><info><title>Да обришете алијас домаћина</title></info>
+	 <para>У одељку <guilabel>Домаћини</guilabel>, изаберите алијаса са списка и притисните дугме <guilabel>Обриши</guilabel>.</para>
+    </section>
+
+    <section xml:id="prefs-network-admin-add-new-profile"><info><title>Да сачувате текућа подешавања мреже као „Место“</title></info>
+	 <para>Притисните дугме <guilabel>Додај</guilabel> поред изборника <guilabel>Места</guilabel>, наведите назив места у прозору који ће искочити.</para>
+    </section>
+
+    <section><info><title>Да обришете место</title></info>
+	 <para>Притисните дугме <guilabel>Уклони</guilabel> поред изборника <guilabel>Места</guilabel>, изабрани профил биће обрисан.</para>
+    </section>
+
+    <section><info><title>Да се пребаците на место</title></info>
+	 <para>Изаберите неко место из изборника <guilabel>Места</guilabel>, сва подешавања биће пребачена аутоматски на изабрано место.</para>
+    </section>
+
+  </section>
+  </section>
+
+  <section xml:id="prefs-networkproxy"><info><title>Поставке мрежног посредника</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdesk-50"/>       
+    <indexterm><primary>алати поставки</primary> <secondary>Мрежни посредник</secondary></indexterm>
+    <indexterm><primary>мрежни посредник</primary> <secondary>одабир поставки</secondary></indexterm>
+    <indexterm><primary>Интернет</primary> <secondary>подешавање везе</secondary></indexterm>
+    <indexterm><primary>посредник</primary> <secondary>одабир поставки</secondary></indexterm>
+    <para><application>Поставке мрежног посредника</application> вам омогућавају да подесите начин на који се ваш систем повезује на Интернет.</para>
+    <para>Можете да подесите да се Мејтова радна површ повеже са <firstterm>сервером посредником</firstterm> и да одредите детаље о серверу посреднику. Сервер посредник је сервер који пресреће захтеве ка другом серверу и испуњава сам захтев, ако може. Можете да унесете назив домена или адресу Интернет протокола (ИП) сервера посредника. <firstterm>Назив домена</firstterm> је јединствени азбучни одредник за рачунар на мрежи. <firstterm>ИП адреса</firstterm> је јединствени бројевни одредник за рачунар на мрежи.</para>
+    <para>Будући да је могуће да на различитим местима треба да користите другачије подешавање посредника, <application>Поставке мрежног посредника</application> вам омогућавају да дефинишете засебна подешавања посредника и да се пребацујете између њих користећи падајућу кућицу <guilabel>Места</guilabel> на врху прозора. Изаберите <guilabel>Ново место</guilabel> да направите подешавање посредника за ново место. Места се могу уклонити помоћу дугмета <guilabel>Избриши место</guilabel> на дну прозора.</para>
+  
+    <variablelist>
+      <varlistentry>
+        <term><guilabel>Непосредна Интернет веза</guilabel></term>
+        <listitem><para>Изаберите ову опцију да се повежете на Интернет без посредничког сервера.</para></listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guilabel>Ручно подешавање посредника</guilabel></term>
+        <listitem><para>Изаберите ову опцију да се повежете на Интернет помоћу посредничког сервера и да ручно подесите поставке посредника.</para>
+
+        <variablelist>
+          <varlistentry>
+            <term><guilabel>ХТТП посредник</guilabel></term>
+            <listitem>
+              <para>Унесите назив домена или ИП адресу посредничког сервера за коришћење када захтевате ХТТП услугу. Унесите број прикључника ХТТП услуге на посредничком серверу у пољу <guilabel>Прикључник</guilabel>.</para>
+              <para>Ако ХТТП посреднички сервер захтева потвђивање идентитета, кликните на дугме <guibutton>Детаљи</guibutton> да унесте корисничко име и лозинку.</para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><guilabel>Безбедни ХТТП посредник</guilabel></term>
+            <listitem><para>Унесите назив домена или ИП адресу посредничког сервера за коришћење када захтевате безбедну ХТТП услугу. Унесите број прикључника безбедне ХТТП услуге на посредничком серверу у пољу <guilabel>Прикључник</guilabel>.</para></listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><guilabel>ФТП посредник</guilabel></term>
+            <listitem><para>Унесите назив домена или ИП адресу посредничког сервера за коришћење када захтевате ФТП услугу. Унесите број прикључника ФТП услуге на посредничком серверу у пољу <guilabel>Прикључник</guilabel>.</para></listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><guilabel>Домаћини прикључнице</guilabel></term>
+            <listitem><para>Унесите назив домена или ИП адресу домаћина прикључница за коришћење. Унесите број прикључника протокола прикључница на посредничком серверу у пољу <guilabel>Прикључник</guilabel>.</para></listitem>
+          </varlistentry>
+        </variablelist>
+      </listitem></varlistentry>
+      <varlistentry><term><guilabel>Самостално подешавање посредника</guilabel></term><listitem><para>Изаберите ову опцију ако желите да се повежете на Интернет помоћу посредничког сервера и ако желите да аутоматски подесите поставке посредника.</para>
+      <para>Самостално подешавање посредника ради по такозваној ПАЦ датотеци, коју ваш прегледник преузима са веб сервера. Ако не наведете адресу за ПАЦ датотеку у уносу <guilabel>Адреса самоподешавања</guilabel>, ваш прегледник ће покушати аутоматски да нађе једну.</para>
+      <variablelist>
+      <varlistentry><term><guilabel>Адреса самоподешавања</guilabel></term><listitem><para>Унесите адресу ПАЦ датотеке која садржи информације потребне за аутоматско подешавање посредничког сервера.</para></listitem></varlistentry>
+      </variablelist></listitem></varlistentry>
+    </variablelist>
+    
+    <para>Поставите који домаћини не треба да користе посредника у <guilabel>Списку занемарених домаћина</guilabel> у одељку <guilabel>Занемарени домаћини</guilabel>. Када приступате овим домаћинима, повезаћете се на Интернет непосредно без посредника.</para>
+  </section>
+
+  <section xml:id="prefs-remotedesktop"><info><title>Поставке удаљене радне површи</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdesk-90"/>
+    <indexterm><primary>поставке дељења сесије</primary></indexterm>           
+    <para>Алат поставки <application>Удаљена радна површ</application> вам омогућава да делите сесију Мејтове радне површи између више корисника и да одредите поставке дељења сесије.</para>
+    <para><xref linkend="goscustdesk-TBL-91"/> наводи поставке дељења сесије које можете да поставите. Ове поставке непосредно утичу на безбедност вашег система.</para>
+    <table frame="topbot" xml:id="goscustdesk-TBL-91"><info><title>Поставке дељења радне површи</title></info>
+      <tgroup cols="2" colsep="1" rowsep="1">
+        <colspec colname="colspec18" colwidth="19.21*"/>
+        <colspec colname="colspec19" colwidth="46.79*"/>
+        <thead>
+          <row>
+            <entry colsep="0" rowsep="1">
+              <para>Елемент прозорчета</para>
+            </entry>
+            <entry colsep="0" rowsep="1">
+              <para>Опис</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Дозволите другим корисницима да виде вашу радну површ</guilabel></para>
+            </entry>
+            <entry colsep="0" rowsep="0" valign="top">
+              <para>Изаберите ову опцију да омогућите удаљеним корисницима да виде вашу сесију. Сви догађаји тастатуре, показивача и оставе удаљеног корисника се занемарују.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Дозволите другим корисницима да управљају вашом радном површи</guilabel></para>
+            </entry>
+            <entry colsep="0" rowsep="0" valign="top">
+              <para>Изаберите ову опцију да омогућите другима да приступе и да управљају вашом сесијом са удаљеног места.</para>
+            </entry>
+          </row>
+          <!--
+          <row>
+            <entry colname="colspec18" colsep="0" rowsep="0">
+              <para>
+                <guilabel>Users
+can view your desktop using this command:</guilabel>
+                
+              </para>
+            </entry>
+            <entry colname="colspec19" colsep="0" rowsep="0">
+              <para>Click on the command text to send it to
+another user by email.</para>
+            </entry>
+          </row>
+          -->
+          <row>
+            <entry colname="colspec18" colsep="0" rowsep="0">
+              <para><guilabel>Када корисник покуша да види или управља вашом радном површи</guilabel></para>
+            </entry>
+            <entry colname="colspec19" colsep="0" rowsep="0">
+              <para>Изаберите следеће безбедносне могућности када корисник покуша да види или управља вашом сесијом:<itemizedlist><listitem><para><guilabel>Пита за потврђивање:</guilabel> Изаберите ову опцију ако желите да вас удаљени корисници питају за потврђивање када желе да деле вашу сесију. Ова опција вам омогућава да се припазите других корисника којји се повезују на вашу сесију. Можете такође да одлучите које време је прикладно за повезивање удаљеног корисника на вашу сесију.</para></listitem><listitem><para><guilabel>Захтевај да корисник унесе ову лозинку:</guilabel> Изаберите ову опцију да потврдите идентитет удаљеног корисника ако се користи потврђивање идентитета. Ова опција обезбеђује додатни ниво безбедности.</para></listitem></itemizedlist></para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec18" colsep="0" rowsep="0">
+              <para><guilabel>Лозинка</guilabel></para>
+            </entry>
+            <entry colname="colspec19" colsep="0" rowsep="0">
+              <para>Упишите лозинку коју клијент који покуша да види или управља вашом сесијом мора да унесе.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </section>  
+</section>
+
+<section xml:id="prefs-hardware"><info><title>Хардвер</title></info>
+	
+  <section xml:id="prefs-keyboard"><info><title>Поставке тастатуре</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustperiph-2"/>       
+    <indexterm><primary>алати поставки</primary> <secondary>Тастатура</secondary></indexterm>
+    <indexterm><primary>тастатуре</primary> <secondary>подешавање општих поставки</secondary></indexterm>
+    <para>Користите алат поставки <application>Тастатуре</application> да измените поставке самопонављања за тастатуру и да подесите поставке прекида куцања.</para>
+    <!--
+    adds no information until each tab can be briefly summarized.
+    
+    <para>You can set the preferences for the <application>Keyboard</application>
+preference tool in the following functional areas:</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <guilabel>Keyboard</guilabel>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <guilabel>Typing Break</guilabel>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <guilabel>Layouts</guilabel>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <guilabel>Layout Options</guilabel>
+        </para>
+      </listitem>
+    </itemizedlist>
+    -->
+    <para>Да отворите алат <xref linkend="prefs-keyboard-a11y"/>, кликните на дугме <guibutton>Приступачност</guibutton>.</para>    
+    <section xml:id="goscustdesk-40"><info><title>Поставке тастатуре</title></info>
+      
+      <para>Користите одељак <guilabel>Опште</guilabel> да одредите опште поставке тастатуре.</para>
+      <para><xref linkend="goscustperiph-TBL-3"/> наводи поставке тастатуре које можете да измените.</para>
+      <table frame="topbot" xml:id="goscustperiph-TBL-3"><info><title>Поставке тастатуре</title></info>
+        
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec18" colwidth="19.21*"/>
+          <colspec colname="colspec19" colwidth="46.79*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Притисци тастера се понављају када је тастер притиснут</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Изаберите ову опцију да укључите понаваљања тастатуре. Ако је понављање тастатуре укључено, када притиснете и држите тастер, радња придружена тастеру се обавља са понављањем. На пример, ако притиснете и држите тастер знака, знак ће се исписивати са понављањем.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Застој</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Изаберите застој од када притиснете тастер до када се радња понавља.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Брзина</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Изаберите брзину при којој се понавља радња.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Курсор трепће у пољима за унос текста</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Изаберите ову опцију да укључите трептање курсора у пољима и оквирима за текст.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Брзина</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Користите клизач да наведете брзину при којој курзор трепери у пољима и оквирима за текст.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para><guilabel>Куцајте да проверите поставке</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Област провере је међудејствено сучеље тако да можете да видите како поставке тастатуре утичу на приказ док куцате. Упишите текст у области провере да испробате дејство ваших поставки.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section xml:id="prefs-keyboard-layouts"><info><title>Поставке распореда тастатуре</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="goscustdesk-100"/>         
+      <para>Користите одељак <guilabel>Распореди</guilabel> да поставите језик тастатуре као и произвођача и модел тастатуре коју користите.</para>
+      <para>Ово ће дозволити Мејту да омогући коришћење нарочитих медијских тастера на вашој тастатури и да прикаже тачне знаке за језик тастатуре.</para>
+      
+      <variablelist>
+	      <varlistentry>
+	        <term><guilabel>Модел тастатуре</guilabel></term>
+	        <listitem><para>Користите дугме разгледања (са натписом тренутно изабраног модела тастатуре) да изаберете другог произвођача и модел тастатуре.</para></listitem>
+	      </varlistentry>
+	      <varlistentry>
+	        <term><guilabel>азличит распоред за сваки прозор</guilabel></term>
+	        <listitem><para>Када је изабрана ова опција, сваки прозор има свој распоред тастатуре. Промена на други распоред ће утицати само на тренутни прозор.</para>
+	        <para>Ово вам омогућава да куцате руским распоредом тастатуре у обрађивачу текста, затим да се пребаците у веб прегледник и да куцате италијанским распоредом тастатуре, на пример.</para></listitem>
+              </varlistentry>
+	      <varlistentry>
+	        <term><guilabel>Изабрани распореди</guilabel></term>
+	        <listitem><para>Можете да се пребацујете између изабраних распореда да измените знаке које даје тастатура када куцате. Да додате распоред, кликните на дугме <guibutton>Додај</guibutton>. Можете имати највише четири распореда. Да уклоните распоред, изаберите га и притините <guibutton>Уклони</guibutton>.</para>
+	        <para>Да промените распореде тастатуре, користите програмче панела <application>Показивач тастатуре</application>.</para>
+                 <para>Да додате распоред на списак изабраних распореда, кликните на дугме <guibutton>Додај</guibutton>. Отвориће се прозорче бирача распореда, које вам омогућава да изаберете распоред према држави или језику.</para> 
+	        </listitem>
+	      </varlistentry>
+      </variablelist>
+      
+      <para>Кликните <guibutton>Врати на основно</guibutton> да вратите поставке распореда тастатуре на њихово почетно стање за ваш систем и језик.</para>
+
+      <para>Кликните на дугме <guibutton>Опције распореда</guibutton> да отворите прозорче <guilabel>Опције распореда тастатуре</guilabel>.</para>
+   </section>
+    
+    <section xml:id="prefs-keyboard-layoutoptions"><info><title>Опције распореда тастатуре</title></info> 
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="goscustdesk-101"/>
+      <para>Прозорче <guilabel>Опције распореда тастатуре</guilabel> има опције за понашање тастера измењивача тастатуре и опције одређених пречица.</para>
+      <para>Раширите натпис сваке групе да прикажете доступне опције. Натпис подебљаним словима показује да су опције у групи измењене са основних поставки.</para>
+      <note><para>Опције приказане у овом прозорчету зависе од Икс система прозора који користите. Не могу све следеће опције бити наведене на вашем систему и неће све приказане опције радити на вашем систему.</para></note>
+
+      <!-- the options of mystery!!!       
+           for future reference, these are in
+           /etc/X11/xkb/rules/xorg.xml
+      -->
+      <variablelist>
+        <varlistentry>
+                <term><guilabel>Додавање € знака одређеним тастерима</guilabel></term>
+                <listitem>
+                  <para>Користите ове опције да додате симбол евро валуте € тастеру као знак трећег нивоа. Да приступите овом симболу, морате да доделите <guilabel>избирач трећег нивоа</guilabel>.</para>
+                </listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Понашање тастера „Alt/Win“</guilabel></term>
+                <listitem><para>Ова група опција вам омогућава да доделите понашање Јуникс тастера измењивача Супер, Мета и Хипер тастерима <keycap>Алт</keycap> и <keycap>Виндоуз</keycap> на вашој тастатури.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Понашање тастера „Закључај слова“</guilabel></term>
+                <listitem><para>Ова група има неколико опција за тастер <keycap>Закључај слова</keycap>.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Положај саставног тастера</guilabel></term>
+                <listitem>
+                  <para>Саставни тастер вам омогућава да искомбинујете два притиска тастера да добијете један знак. Ово се користи за стварње наглашеног знака који се можда не налази на вашем распореду тастатуре. На пример, притисните саставни тастер, затим <keycap>'</keycap>, затим <keycap>e</keycap> да добијете знак „é“.</para>
+                </listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Положај тастера Контрол</guilabel></term>
+                <listitem><para>Користите ову групу опција да поставите место тастера <keycap>Ктрл</keycap> да одговара распореду старијих тастатура.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Понашање групр „Шифт/Закључај“</guilabel></term>
+                <listitem><para>Изаберите тастере или комбинације тастера за пребацивање распореда тастатуре када их притиснете.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Разне опције сагласности</guilabel></term>
+                <listitem>
+                  <variablelist>
+	                  <varlistentry>
+	                    <term><guilabel>Шифт са тастерима бројевног одељак ради као у МС Виндоузу.</guilabel></term>
+                    	<listitem>
+                    	  <para>са овом опцијом изабраном, коришћење <keycap>Шифта</keycap> са тастерима на бројевном одељку када је <keycap>Закључај бројеве</keycap> искључен проширује тренутни избор.</para>
+                    	  <para>Са овом опцијом искљученом, користите <keycap>Шифт</keycap> са тастерима на бројевном одељку да добијете супротност тренутног понашања за тај тастер. На пример, када је <keycap>Закључај бројеве</keycap> искључен, тастер <keycap>8</keycap> ради као стрелица на горе. Притисните <keycombo><keycap>Шифт</keycap><keycap>8</keycap></keycombo> да упишете број 8.</para></listitem>
+                    	</varlistentry>
+                    	<varlistentry><term><guilabel>Нарочити тастери (Ктрл+Алт+&lt;тастер&gt;) које обрађује сервер.</guilabel></term>
+	<listitem><para>Изаберите ову опцију да одређене пречице тастатуре буду прослеђене Икс систему прозора уместо да са њима ради Мејт.</para></listitem>
+</varlistentry>
+                    </variablelist>
+                </listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Бирачи трећег нивоа</guilabel></term>
+                <listitem>
+                  <para>Тастер <firstterm>трећег нивоа</firstterm> вам омогућава да добијете трећи знак са тастера, на исти начин као што притисак на <keycap>Шифт</keycap> са тастером даје другачији знак од самог притиска на знак.</para>
+                  <para>Користите ову групу да изаберете тастер који желите да делује као тастер измењивач трећег нивоа.</para>
+                  <para>Притисак тастера трећег нивоа и <keycap>Шифта</keycap> даје четврти знак са тастера.</para>
+                  <para>Знаци трећег и четвртог нивоа за ваш распоред тастатуре су приказани у прозору прегледа распореда <application>Показатељ тастатуре</application>.</para>
+                  <!-- better link, pending CVS commit of gswitchit docs: "help:gswitchit?layout-view" -->
+                </listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Користите диодицу тастатуре да покажете заменску групу.</guilabel></term>
+                <listitem>
+                  <para>Користите ову оцију да наведете да један од светлосних показатеља на вашој тастатури треба да покаже када је заменски распоред тастатуре у употреби.</para>
+                  <note><para>Лампица изабране тастатуре неће више показивати своју уобичајену функцију. На пример, лампица закључаних слова неће више реаговати на <keycap>тастер закључаних слова</keycap>.</para></note>
+                </listitem>
+        </varlistentry>
+      </variablelist>
+    </section>
+
+    <section xml:id="prefs-keyboard-a11y"><info><title>Поставке приступачности тастатуре</title></info>
+    <indexterm>Алати поставки <primary>ПриступИкс-а</primary> <see>, Приступачност тастатуре</see></indexterm>
+    <indexterm><primary>тастатура</primary> <secondary>подешавање опција приступачности</secondary></indexterm>
+    <indexterm><primary>приступачност</primary> <secondary>подешавање тастатуре</secondary></indexterm>
+    <indexterm><primary>алати поставки</primary> <secondary>Приступачност тастатуре</secondary></indexterm>
+
+    <!-- Maintained for 2.8 compatibility -->
+      <anchor xml:id="goscustaccess-6"/>
+      <anchor xml:id="goscustaccess-8"/>
+      <anchor xml:id="goscustaccess-9"/>
+      <para>Одељак <guilabel>Приступачност</guilabel> вам омогућава да поставите опције као што је филтрирање случајних притисака тастера и коришћење тастера пречица без потребе за притискањем неколико тастера одједном. Ове функције су такође познате као ПриступИкс-а.</para>
+
+       <para>Овај одељак описује сваку поставку коју можете да одаберете. За опис усмеренији задатку приступачности тастатуре, видите <citetitle>Водич приступачности Мејтове радне површи</citetitle>.</para>
+
+      <para><xref linkend="goscustdesk-TBL-85"/> наводи поставке приступачности које можете да измените.</para>
+     <table frame="topbot" xml:id="goscustdesk-TBL-85"><info><title>Поставке приступачности</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colwidth="50*"/>
+          <colspec colwidth="50*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry>
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Функције приступачности могу бити окинуте пречицама тастатуре</guilabel></para>
+                </entry>
+                <entry valign="top">
+                   <para>Изаберите ову опцију да видите иконицу у обавештајној зони која нуди брзи приступ функцијама приступачности.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Опонашај истовремене притиске тастера</guilabel></para>
+                  <indexterm><primary>приступачност</primary> <secondary>лепљиви тастери</secondary></indexterm>
+                </entry>
+                <entry valign="top">
+                <para>Изаберите ову опцију да обавите више истовремених радњи притисака тастера притиском тастера у низу. Или да укључите функцију лепљивих тастера, притисните <keycap>Шифт</keycap> пет пута.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                    <para><guilabel>Искључи лепљиве тастере ако су два тастера притиснута истовремено</guilabel></para>
+                </entry>
+                <entry valign="top">
+                    <para>Изаберите ову опцију да наведете да када притиснете два тастера истовремено, више не можете да притиснете тастере у низу да обавите више истовремених притисака тастера.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Прихвати само дуге притиске тастера</guilabel></para>
+                  <indexterm><primary>приступачност</primary> <secondary>спори тастери</secondary></indexterm>
+                </entry>
+                <entry valign="top">
+                <para>Изаберите ову опцију да управљате временом за које морате да притиснете и да држите тастер пре прихваћања. Или да укључите функцију спорих тастера, притисните и држите <keycap>Шифт</keycap> осам секунде.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Застој</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Користите клизач да наведете време за које морате да притиснете и држите тастер пре прихватања.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Занемари брзе двоструке притиске тастера</guilabel></para>
+                  <indexterm><primary>приступачност</primary> <secondary>одскочни тастери</secondary></indexterm>
+                </entry>
+                <entry valign="top">
+                <para>Изаберите ову опцију да прихватите унос тастера и контролишете одлике понављања тастера тастатуре.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Застој</guilabel></para>
+                </entry>
+                <entry valign="top">
+                   <para>Користите клизач да наведете време чекања након првог притиска тастера пре самосталног понављања притиснутог татсера.</para>
+                </entry>
+             </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Куцајте да проверите поставке</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Област провере је међудејствено сучеље тако да можете да видите како поставке тастатуре утичу на приказ док куцате. Упишите текст у области провере да испробате дејство ваших поставки.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <para>Да подесите звучни одговор за функције приступачности тастатуре, кликните на дугме <guibutton>Звучна потврда</guibutton>. Отвориће се прозор <guilabel>Звучна потврда приступачности тастатуре</guilabel>.</para>
+    </section>
+
+   <section><info><title>Звучна потврда приступачности тастатуре</title></info>
+      <para>Подесите звучну потврду за функције приступачности тастатуре.</para>
+      <para><xref linkend="goscustdesk-TBL-86"/> наводи поставке звучне потврде које можете да измените.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-86"><info><title>Поставке звучне потврде</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colwidth="50*"/>
+          <colspec colwidth="50*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry>
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Запишти када су функције приступачности укључене или искључене</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Изаберите ову опцију за звучно показивање када је функција као што су лепљиви или спори тастери активирана или искључена.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                 <para><guilabel>Запишти када је притиснут окидач</guilabel></para>
+                 <indexterm><primary>приступачност</primary> <secondary>тастери окидачи</secondary></indexterm>
+              </entry>
+	      <entry valign="top">
+                 <para>Изаберите ову опцију за звучно упозорење притиска тастера окидача. Чућете звучни сигнал када је тастер окидач укључен. Чућете два звучна сигнала када је искључен.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                 <para><guilabel>Запишти када је притиснут измењивач</guilabel></para>
+              </entry>
+              <entry valign="top">
+                 <para>Изаберите ову опцију за звучно упозорење када притиснете тастер измењивач.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                 <para><guilabel>Запишти када је тастер притиснут</guilabel></para>
+              </entry>
+              <entry valign="top">
+                 <para>Изаберите ову опцију за звучно упозорење када притиснете тастер.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                 <para><guilabel>Запишти када је тастер прихваћен</guilabel></para>
+              </entry>
+              <entry valign="top">
+                 <para>Изаберите ову опцију за звучно упозорење када је тастер прихваћен.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                 <para><guilabel>Запишти када тастер није прихваћен</guilabel></para>
+              </entry>
+              <entry valign="top">
+                 <para>Изаберите ову опцију за звучно упозорење када тастер није прихваћен.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+   </section>
+ 
+   <section><info><title>Поставке тастера миша</title></info>
+     <anchor xml:id="goscustaccess-10"/>
+     <para>Опције у одељку <guilabel>Тастери миша</guilabel> вам омогућавају да подесите тастатуру као замену за миша.</para>
+      <para><xref linkend="goscustdesk-TBL-88"/> наводи поставке татсера миша које можете да измените.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-88"><info><title>Поставке одмора од куцања</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colwidth="50*"/>
+          <colspec colwidth="50*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry>
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Показивачем се може управљати са бројевног падиљона</guilabel></para>
+                <indexterm><primary>приступачност</primary> <secondary>тастери миша</secondary></indexterm>
+              </entry>
+              <entry valign="top">
+               <para>Изаберите ову опцију да учините да бројевни део тастатуре опонаша радње миша. Списак тастера и њихових еквивалената се налази у <citetitle>Водичу приступачности Мејтове радне површи</citetitle> под заглављем <citetitle>Да омогућите да тастатура опонаша миша</citetitle>.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Убрзање</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Користите клизач да наведете колико ће времена требати показивачу да се убрза до највеће брзине.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Брзина</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Користите клизач да наведете највећу брзину којом се показивач креће по екрану.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Застој</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Користите клизач да наведете време које мора протећи након притиска тастера а пре покретања показивача.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+  </section>
+
+    <section xml:id="goscustdesk-86"><info><title>Поставке одмора од куцања</title></info>
+      
+      <para>Подесите поставке одмора од куцања да учините да вас Мејт подсети да се одморите након што сте користили тастауру и миша већ дуго времена. За време одмора од куцања, екран ће бити закључан.</para>
+      <para><xref linkend="goscustdesk-TBL-87"/> наводи поставке одмора од куцања које можете да измените.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-87"><info><title>Поставке одмора од куцања</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colwidth="50*"/>
+          <colspec colwidth="50*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry>
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Закључај екран да примораш на одмор од куцања</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Изаберите ову опцију да закључате екран када сте на одмору од куцања.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Рад траје</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Користите вртешку да наведете колико дуго можете да радите пре одмора од куцања.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Одмор траје</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Користите вртешку да наведете трајање одмора од куцања.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Допусти одлагање одмора</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Изаберите ову опцију ако желите да будете у могућности да одложите одмор од куцања.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <note><para>Ако престанете да користите тастатуру и миша за време једнако поставци <guilabel>времена одмора</guilabel>, тренутно време рада биће поново постављено.</para></note>
+    </section>    
+  </section>
+
+  <section xml:id="prefs-mouse"><info><title>Поставке миша</title></info>
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="goscustperiph-5"/>
+    <indexterm><primary>алати поставки</primary> <secondary>Миш</secondary></indexterm>
+    <indexterm><primary>миш</primary> <secondary>подешавање</secondary></indexterm>
+
+    <para>Алатом поставки <application>миша</application> можете да:</para>
+    <itemizedlist>
+      <listitem>
+        <para>подесите миша за коришћење десном или левом руком,</para>
+      </listitem>
+      <listitem>      
+        <para>наведете брзину и осетљивост покрета миша,</para>
+      </listitem>
+      <listitem>
+        <para>подесите функције приступачности миша.</para>
+      </listitem>
+    </itemizedlist>
+    
+    <section xml:id="goscustdesk-55"><info><title>Опште поставке миша</title></info>
+      <para>Користите одељак <guilabel>Опште</guilabel> да наведете да ли је дугмад миша подешена за коришћење левом или десном руком и да подесите његову брзину и осетљивост.</para>
+      <para><xref linkend="goscustperiph-TBL-6"/> наводи опште поставке миша које можете да измените.</para>
+
+    <!-- convert to variablelist -->
+    <table frame="topbot" xml:id="goscustperiph-TBL-6"><info><title>Поставке дугмади миша</title></info>
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec18" colwidth="19.21*"/>
+          <colspec colname="colspec19" colwidth="46.79*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>За десноруке</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Изаберите ову опцију да подесите миша за коришћење десном руком. Када миша подесите за коришћење десном руком, лево дугме миша је примарно а десно дугме миша је секундарно дугме.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>За леворуке</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Изаберите ову опцију да подесите миша за коришћење левом руком. Када миша подесите за коришћење левом руком, функције левог и десног дугмета миша су замењене.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Означи место курсора када је притиснут тастер „Ктрл“</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Изаберите ову опцију да укључите анимацију показивача миша када притиснете и отпустите тастер „Ктрл“. Ова функција вам може помоћи да нађете показивач миша.</para>
+                <note>
+                  <para>Положај тастера Контрол на тастатури се може изменити у прозорчету опција распореда тастатуре, видите <xref linkend="prefs-keyboard-layoutoptions"/>.</para>
+                </note>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Убрзање</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Користите клизач да наведете брзину којом се креће показивач миша на екрану када померите миша.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Осетљивост</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Користите клизач да наведете колико је осетљив показивач миша на померање миша.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Осетљивост</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Користите клизач да наведете растојање на које морате да померите ставку пре него што се радња померања протумачи као радња превлачења и отпуштања.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Време</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Користите клизач да наведете време које може протећи између кликова када кликнете два пута. Ако време између првог и другог клика премаши време које је овде наведено, радња се неће протумачити као двоклик.</para>
+                <para>Користите иконицу сијалице да проверите осетљивост двоклика: сијалица ће кратко засветлети за клик, али ће остати упаљена за двоклик.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section xml:id="goscustdesk-53"><info><title>Поставке приступачности миша</title></info>
+      <para>Користите одељак <guilabel>Приступачност</guilabel> да подесите функције приступачности које могу помоћи особама које имају потешкоћа са тачним позиционирањем показивача или са притискањем дугмади миша:</para>
+      <itemizedlist>
+         <listitem>
+            <para>Отворите приручни изборник кликом и држањем примарног дугмета миша; ово је корисно за кориснике који могу да управљљју само једним дугметом.</para>
+         </listitem>
+         <listitem>
+            <para>Обавите различите врсте клика дугмета миша софтвером; ово је корисно за кориснике који нису у могућности да раде ни са једним дугметом. Врсте клика који се могу обавити су: <variablelist>
+                 <varlistentry>
+                   <term>Једноструки клик</term>
+                   <listitem>
+                     <para>Један клик примарног дугмета миша</para>
+                   </listitem>
+                 </varlistentry>
+                 <varlistentry>
+                   <term>Двоструки клик</term>
+                   <listitem>
+                     <para>Два клика примарног дугмета миша</para>
+                   </listitem>
+                 </varlistentry>
+                 <varlistentry>
+                   <term>Клик превлачења</term>
+                   <listitem>
+                     <para>Клик који започиње радњу превлачења</para>
+                   </listitem>
+                 </varlistentry>
+                 <varlistentry>
+                   <term>Секундарни клик</term>
+                   <listitem>
+                     <para>Један клик секундарног дугмета миша</para>
+                   </listitem>
+                 </varlistentry>
+               </variablelist></para>
+         </listitem>
+      </itemizedlist>
+      <para><xref linkend="goscustdesk-TBL-47"/> наводи поставке приступачности миша које можете да измените:</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-47"><info><title>Поставке покрета миша</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colwidth="30.10*"/>
+          <colspec colwidth="69.90*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry>
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Укључи/искључи секундарни клик држећи притиснут примарно дугме</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Изаберите ову опцију да укључите опонашане секундарне кликове притиском примарног дугмета миша мало дуже време.</para>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Клизач <guilabel>Застој</guilabel> у одељку <guilabel>Опонашани други клик</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Користите клизач да наведете колико дуго примарно дугме мора бити притиснуто да би опонашало секундарни клик.</para>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Започни клик приликом заустављања покрета показивача</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Изаберите ову опцију да укључите аутоматске кликове када се миш заустави. Користите додатне поставке у одељку <guilabel>Временски клик</guilabel> да подесите како се бира врста клика.</para>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Клизач <guilabel>Застој</guilabel> у одељку <guilabel>Временски клик</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Користите клизач да наведете колико дуго показивач мора да мирује пре него што се окине аутоматски клик.</para>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Клизач <guilabel>застоја покрета</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Користите клизач да наведете колико се показивач може померити да би се сматрало да још увек мирује.</para>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Изаберите врсту предвременског клика</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Изаберите ову опцију да изаберете врсту клика која ће се обавити у прозору или програмчета панела.</para> 
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Прикажи прозор врсте клика</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Када је ова опција укључена, разне врсте клика (један клик, двоструки клик, клик превлачења или секундарни клик) се могу изабрати у прозору.</para> 
+                <note><para>Програмче панела <guilabel>Временски клик</guilabel> се може користити уместо прозора.</para></note>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Изаберите врсту клика покретима миша</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Изаберите ову опцију да изаберете врсту клика померањем миша у одређеном правцу. Четири комбо кућице испод ове опције омогућавају додељивање праваца различитим врстама клика. Знајте да сваки правац може бити коришћен за једну врсту клика.</para> 
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Један клик</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Изаберите правац да окинете један клик.</para> 
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Двоструки клик</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Изаберите правац да окинете двоструки клик.</para> 
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Клик превлачења</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Изаберите правац да окинете клик превлачења.</para> 
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Секундарни клик</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Изаберите правац да окинете секундарни клик.</para> 
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+  </section>
+
+  <section xml:id="goscustdesk-70"><info><title>Монитори</title></info>
+    <indexterm><primary>алати поставки</primary> <secondary>Екран</secondary></indexterm>
+    <para>Користите <application>поставке монитора</application> да подесите мониторе које може да користи ваш рачунар.</para>
+<note><para>На тастатурама већине преносних рачунара, можете да користите комбинацију тастера <keycombo><keycap>Fn</keycap><keycap>Ф7</keycap></keycombo> да кружите између неколико типичних подешавања монитора а да не покренете <application>Поставке монитора</application>.</para></note>
+<para>Превуците графичко представљање монитора у горњем левом делу прозора да поставите распоред ваших монитора. <application>Поставке монитора</application> приказују мале натписе у горњем левом углу сваког монитора како би вам се помогло да препознате који правоугаоник одговара ком монитору.</para>
+<para>Измене које учините у <application>Поставкама монитора</application> неће ступити у дејство све док не кликнете на дугме <guibutton>Примени</guibutton>. Поставке ће се вратити на претходне осим ако не потврдите измене. Ово спречава да лоше поставке екрана не доведу ваш рачунар у неупотребљиво стање.</para>
+
+<variablelist>
+	<varlistentry>
+    <term><guilabel>Иста слика на свим мониторима</guilabel></term>
+    <listitem><para>Када је ова опција изабрана, читава радна површ ће стати на једном монитору, а сваки монитор ће приказати исти примерак радне површи. Када није изабрана, радна површ обухвата више монитора, а сваки монитор приказује само део читаве радне површи.</para></listitem>
+  </varlistentry>
+	<varlistentry>
+    <term><guilabel>Откриј мониторе</guilabel></term>
+    <listitem><para>Кликните на ово дугме да нађете мониторе који су недавно додати или прикључене.</para></listitem>
+  </varlistentry>
+  <varlistentry>
+    <term><guilabel>Прикажи мониторе у панелу</guilabel></term>
+    <listitem><para>Када је ова опција изабрана, биће постављена иконица на панелу омогућавајући вам да брзо измените одређене поставке без отварања <application>Поставки монитора</application>.</para></listitem>
+  </varlistentry>
+</variablelist>
+
+<para>Следећи списак објашњава опције које можете да поставите за сваки монитор. Тренутно изабрани монитор је чије графичко представљање има црну подебљану контуру. Такође је показано бојом позадине натписа одељка.</para>
+
+<variablelist>
+	<varlistentry>
+    <term><guilabel>Укљ.</guilabel> / <guilabel>Искљ.</guilabel></term>
+    <listitem><para>Појединачни монитори могу у потпуности бити искључени бирањем <guilabel>Искљ.</guilabel>.</para></listitem>
+  </varlistentry>
+	<varlistentry>
+    <term><guilabel>Резолуција</guilabel></term>
+    <listitem><para>Изаберите резолуцију за коришћење за тренутно изабрани монитор из падајућег списка. <emphasis>Резолуција</emphasis> се односи на димензије пиксела екрана. Велика резолуција значи да више ствари стаје на екран, али ће све бити мање.</para></listitem>
+  </varlistentry>
+	<varlistentry>
+    <term><guilabel>Учесталост освежавања</guilabel></term>
+    <listitem><para>Изаберите учесталост освежавања за коришћење за тренутно изабрани монитор из падајућег списка. <emphasis>Учесталост освежавања</emphasis> одређује колико често рачунар исцртава екран. Превише ниска стопа освежавања (испод 60) чини да монитор трепери и може довести до непријатности за ваше очи. Ово је мањи проблем на екранима са течним кристалима.</para></listitem>
+  </varlistentry>
+	<varlistentry>
+    <term><guilabel>Окренутост</guilabel></term>
+    <listitem><para>Изаберите окренутост за тренутно изабрани монитор. Ова опција можда није подржана на свим графичким картицама.</para></listitem>
+  </varlistentry>
+</variablelist>
+</section>
+
+  <section xml:id="goscustmulti-2"><info><title>Поставке звука</title></info>
+    
+    <indexterm><primary>алти поставки</primary> <secondary>Звук</secondary></indexterm>
+    <indexterm><primary>звук</primary> <secondary>одабир поставки</secondary></indexterm>
+    <indexterm><primary>звук</primary> <secondary>придруживање догађаја звуку</secondary></indexterm>
+    <indexterm><primary>догађаји, придруживање звука</primary></indexterm>
+    <indexterm><primary>гласност</primary></indexterm>
+    <para>Алат поставки <application>Звук</application> вам омогућава да управљате уређајима и гласношћу за улаз и излаз звука. Можете такође да наведете који ће се звук чути када се деси одређени догађај.</para>
+    <para>Можете да прилагодите поставке за алат поставки <application>Звука</application> у следећим функционалним областима:</para>
+    <itemizedlist>
+      <listitem>
+        <para><guilabel>Догађаји звука</guilabel></para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Улаз</guilabel></para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Излаз</guilabel></para>
+      </listitem>
+    </itemizedlist>
+    <para>Можете да измените укупну јачину звука излаза користећи клизач <guilabel>Јачине звука излаза</guilabel> на врху прозора. Кућица за избор <guilabel>Утишај</guilabel> омогућава да привремено потиснете све излазе без ометања тренутне јачине звука.</para>
+
+    <section xml:id="goscustdesk-48"><info><title>Поставке ефеката звука</title></info>
+      <para>Тема звука је збирка звучних ефеката који су придружени разним догађајима, као што је отварање прозорчета, кликање дугметом или бирање ставке у изборнику. Један од најчешћих звукова догађаја је звук <emphasis>Системског звонцета</emphasis> који се често пушта да укаже на грешку уноса тастатуре. Користите одељак <guilabel>Звучни ефекти</guilabel> алата поставки <application>Звук</application> да изаберете тему звука и да измените звук звонцета.</para>
+      <para><xref linkend="goscustmulti-TBL-6"/> наводи поставке поставки ефеката које можете да измените.</para>
+      <table frame="topbot" xml:id="goscustmulti-TBL-6"><info><title>Поставке ефеката звука</title></info>
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec18" colwidth="19.21*"/>
+          <colspec colname="colspec19" colwidth="46.79*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para>Клизач <guilabel>Јачина звука упозорења</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Користите клизач <guilabel>Јачина звука упозорења</guilabel> да управљате гласношћу звука догађаја.</para>
+                <para>Кућица за избор <guilabel>Утишај</guilabel> вам омогућава да привремено потиснете звуке догађаја без мењања тренутне јачине звука.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Тема звука </guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Користите овај падајући сисак да изаберете другу тему звука.</para>
+                <para>Изаберите <guilabel>Без звука</guilabel> да искључите све звуке догађаја.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para>Списак <guilabel>Изабери звук упозорења </guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Изаберите неки други звук за системско звонце са овог списка.</para>
+                <para>Приликом бирања елемента списка чуће се звук.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para>Кућица избора <guilabel>Укључи звуке за прозоре и дугмиће</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Одзначите ову опцију ако не желите да чујете звуке за догађаје који се односе на прозоре (као што је појављивање прозорчета или изборника) и кликове дугмади.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section><info><title>Поставке улаза звука</title></info>
+      <para>Користите одељак <guilabel>Улаз</guilabel> да поставите поставке за улаз звука.</para>
+      <para><xref linkend="goscustdesk-TBL-1"/> наводи поставке улаза звука које можете да измените.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-1"><info><title>Поставке улаза звука</title></info>
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec18" colwidth="19.21*"/>
+          <colspec colname="colspec19" colwidth="46.79*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para>Клизач <guilabel>Јачина звука на улазу</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Користите клизач јачине звука на улазу да одредите ниво улаза.</para>
+                <para>Кућица за избор <guilabel>Утишај</guilabel> вам омогућава да привремено потиснете све улазе а да не ометате тренутни ниво улаза.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Улазни ниво</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Приказ <guilabel>Улазни ниво</guilabel> обезбеђује видни одговор који помаже да изаберете одговарајућу јачину звука улаза. </para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para>Списак <guilabel>Изаберите уређај као звучни улаз </guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Изаберите уређај са кога желите да примате улаз звука.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <note><para>Знајте да јачином звука улаза можете такође да управљате помоћу иконице микрофона која је приказана у обавештајној зони на панелу када неки програм ослушкује за улазом звука.</para></note>
+    </section>
+
+    <section><info><title>Поставке излаза звука</title></info>
+      <para>Користите одељак <guilabel>Излаз</guilabel> да поставите поставке за излаз звука.</para>
+      <para><xref linkend="goscustdesk-TBL-2"/> наводи поставке излаза звука које можете да измените.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-2"><info><title>Поставке излаза звука</title></info>
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec18" colwidth="19.21*"/>
+          <colspec colname="colspec19" colwidth="46.79*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para>Клизач <guilabel>Јачина звука на излазу </guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Користите клизач јачине звука на излазу да одредите јачину звука излаза.</para>
+                <para>Кућица за избор <guilabel>Утишај</guilabel> вам омогућава да привремено потиснете све излазе а да не ометате тренутну јачину звука.</para>
+                <para>Знајте само да се клизач <guilabel>Јачина звука на излазу</guilabel> налази изнад одељка на врху прозора.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para>Списак <guilabel>Изаберите уређај као звучни излаз </guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Изаберите уређај са кога желите да чујете излаз звука.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para>Клизач <guilabel>Однос </guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Користите клизач <guilabel>Однос</guilabel> да одредите однос левог/десног уређаја излаза који има више од једног канала (нпр. стерео или 5.1).</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <note><para>Знајте да јачином звука излаза можете такође да управљате помоћу иконице звучника која је приказана у обавештајној зони на панелу.</para></note>
+    </section>
+
+    <section xml:id="goscustdesk-41"><info><title>Поставке звука програма</title></info>
+      <para>Користите одељак <guilabel>Програми</guilabel> да одредите јачином звука који пуштају појединачни програми.</para>
+      <para>Сваки програм који тренутно пушта звук је приказан својим називом и иконицом.</para>
+    </section>
+  </section>
+
+<!--
+<sect2 id="goscustdesk-79">
+<title>Customizing PalmOS Devices</title>
+<indexterm><primary>preference tools</primary><secondary>PalmOS devices</secondary>
+</indexterm><para>Information to be supplied in a future release.</para>
+</sect2>
+-->
+</section>
+
+<section xml:id="prefs-system"><info><title>Систем</title></info>
+
+  <section xml:id="prefs-sessions"><info><title>Поставке сесије</title></info>
+    <!-- preserve for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustsession-5"/>   
+    <indexterm><primary>алати поставки</primary> <secondary>Сесије</secondary></indexterm>
+    <indexterm><primary>сесије</primary> <secondary>поставке</secondary></indexterm>
+    <indexterm><primary>почетни програми</primary> <secondary>прилагођавање</secondary></indexterm>
+    <para>Алат поставки <application>Сесије</application> вам омогућава да управљате вашим сесијама. Можете да одаберете поставке сесије и да наведете који програми ће се покренути када покренете сеесију. Можете да подесите сесије да сачувају стање када покренете другу сесију. Можете такође да користите овај алат поставки да управљате са више Мејтових сесија.</para>
+    <para>Можете да прилагодите поставке за сесије и почетне програме у следећим функционалним областима:</para>
+    <itemizedlist>
+      <listitem>
+        <para><guilabel>Опције сесије</guilabel></para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Почетни програми</guilabel></para>
+      </listitem>
+    </itemizedlist>
+
+    <section xml:id="goscustsession-16"><info><title>Одабир поставки сесије</title></info>
+      <indexterm><primary>сесије</primary> <secondary>опције поставки</secondary></indexterm>
+      <para>Користите одељак <guilabel>Опције сесије</guilabel> да управљате са више сесија и да одаберете поставке за текућу сесију.</para>
+      <para><xref linkend="goscustsession-TBL-11"/> наводи опције сесије које можете да измените.</para>
+      <table frame="topbot" xml:id="goscustsession-TBL-11"><info><title>Опције сесије</title></info>
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec0" colwidth="18.86*"/>
+          <colspec colname="colspec1" colwidth="47.14*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Сам запамти покренуте програме приликом одјављивања</guilabel></para>
+              </entry>
+              <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+                <indexterm><primary>почетни програми</primary> <secondary>управљани сесијом</secondary></indexterm>
+                <para>Изаберите ову опцију ако желите да управник сесије сачува стање ваше сесије када се одјавите. Управник сесије чува програме управљане сесијом који су отворени и поставке њима придружене када се одјавите. Следећи пут када покренете сесију, програми ће се покренути сами, са сачуваним поставкама.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Запамти тренутно покренуте програме</guilabel></para>
+              </entry>
+              <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+                <indexterm><primary>почетни програми</primary> <secondary>управљани сесијом</secondary></indexterm>
+                <para>Изаберите ову опцију ако желите да управник сесије сачува тренутно стање ваше сесије. Управник сесије чува програме управљане сесијом који су отворени и поставке њима придружене. Следећи пут када покренете сесију, програми ће се покренути сами, са сачуваним поставкама.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section xml:id="goscustsession-12"><info><title>Подешавања почетних програма</title></info>
+      <indexterm><primary>почетни програми</primary> <secondary>неуправљани сесијом</secondary></indexterm>
+      <para>Користите одељак <guilabel>Почетни програми</guilabel> алата поставки <application>Сесије</application> да наведете <firstterm>почетне програме</firstterm> неуправљане сесијом. Почетни програми су они који се самостално покрећу када покренете сесију. Ви наводите наредбе које извршавају програме неуправљане сесијом у одељку <guilabel>Почетни програми</guilabel>. Наредбе се самостално извршавају када се пријавите.</para>
+      <para>Такође можете аутоматски да покренете програме управљане сесијом. За више информација, видите <xref linkend="goscustsession-16"/>.</para>
+      <para><xref linkend="goscustsession-TBL-19"/> наводи поставке почетних програма које можете да измените.</para>
+      <table frame="topbot" xml:id="goscustsession-TBL-19"><info><title>Поставке почетних програма</title></info>
+        <tgroup cols="2">
+          <colspec colname="col1" colwidth="18.86*"/>
+          <colspec colname="col2" colwidth="47.14*"/>
+          <thead>
+            <row>
+              <entry colname="col1" colsep="0">
+                <para>Елемент прозорчета</para>
+              </entry>
+              <entry colname="col2" colsep="0">
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="col1" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Додатни почетни програми</guilabel></para>
+              </entry>
+              <entry colname="col2" colsep="0" rowsep="0" valign="top">
+                <para>Користите ову табелу да управљате програмима неуправљаним сесијом као што следи:</para>
+                <itemizedlist>
+                  <listitem>
+                    <para>Да додате почетни програм, кликните на дугме <guibutton>Додај</guibutton>. Приказаће се  прозорче <guilabel>Нови почетни програм</guilabel>. Упишите назив програма у поље <guilabel>Назив</guilabel>. Затим упишите наредбу за покретање програма у поље <guilabel>Наредба</guilabel>. Можете такође да наведете и напомену у пољу <guilabel>Напоена</guilabel></para>
+                  </listitem>
+                  <listitem>
+                    <para>Да уредите почетни програм, изаберите програм, затим кликните на дугме <guibutton>Уреди</guibutton>. Биће приказано прозорче <guilabel>Уреди почетни програм</guilabel>. Користите прозорче да измените наредбу и поредак покретања за почетне програме.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Да обришете почетни програм, изаберите један, затим кликните на дугме <guilabel>Уклони</guilabel>.</para>
+                  </listitem>
+                </itemizedlist>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+  </section>
+</section>
+</chapter>

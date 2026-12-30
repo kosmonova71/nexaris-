@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="sessions" xml:lang="sr">
+    <info><title>Сесије радне површи</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosgetstarted-1"/>
+
+  <highlights>
+    <para>Ово поглавље даје информације које су вам потребне да се пријавите и угасите Мејт, и да покренете, управљате и завршите сесију радне површи.</para>
+  </highlights>
+
+  <section xml:id="gosgetstarted-69"><info><title>Покретање сесије</title></info>
+    <indexterm><primary>сесије</primary> <secondary>покретање</secondary></indexterm>
+    <para><firstterm>Сесија</firstterm> је период који проводите користећи Мејт, између пријављивања и одјаве. Током сесије користите своје програме, штампате, прегледате веб итд.</para>
+    <para>Пријављивање на Мејт започиње вашу сесију. Екран за пријаву је ваш пролаз ка Мејтовој радној површи: ту уносите корисничко име и лозинку и бирате опције као што је језик који желите да Мејт користи за вашу сесију.</para>
+    <tip><para>Обично, одјављивање завршава сесију, али можете да изаберете да сачувате стање сесије и вратите је следећи пут када користите Мејт: видите <xref linkend="gosstartsession-2"/>.</para></tip>
+    
+    <!--
+    2.14 has moved all this out of the standard dialogs.
+    
+    The session manager saves and restores the following: 
+    <itemizedlist>
+      <listitem>
+        <para>The appearance and behavior settings, for example fonts, colors,
+and mouse settings. </para>
+      </listitem>
+      <listitem>
+        <para>The applications that you were running, for example file manager
+and text editor windows. You cannot save and restore applications that the
+session manager does not manage. For example, if you start the <application>vi</application> editor from the command line in a terminal window, session
+manager cannot restore your editing session. </para>
+      </listitem>
+    </itemizedlist>
+    -->
+    
+    
+    <section xml:id="gosstartsession-85"><info><title>Пријављивање на Мејт</title></info>
+      <indexterm><primary>сесије</primary> <secondary>пријављивање</secondary></indexterm>
+      <indexterm><primary>пријављивање</primary> <secondary>на сесију</secondary></indexterm>
+      <indexterm><primary>покретање сесије</primary></indexterm>
+      <para>Да се пријавите на сесију, извршите следеће кораке:</para>
+      <orderedlist>
+        <listitem>
+          <para>На екрану за пријаву, кликните на иконицу <guilabel>Сесија</guilabel>. Изаберите Мејтову радну површ са списка доступних радних окружења. Већина корисника неће морати да обавља овај корак, јер је Мејт обично већ основно радно окружење.</para>
+        </listitem>
+        <listitem>
+          <para>Упишите ваше корисничко име у поље <guilabel>Корисник</guilabel> на екрану за пријаву, затим притисните <keycap>Унеси</keycap>.</para>
+        </listitem>
+        <listitem>
+          <para>Упишите вашу лозинку у поље <guilabel>Лозинка</guilabel> на екрану за пријаву, затим притисните <keycap>Унеси</keycap>.</para>
+        </listitem>
+      </orderedlist>
+      <para>Када се успешно пријавите, Мејту ће требати мало времена да се покрене. Када буде био спреман, видећете радну површ и моћи ћете да почнете да користите свој рачунар.</para>
+      <para>Када се први пут пријавите, управник сесије започиње нову сесију. Ако сте се раније пријавили и сачували поставке претходне сесије када сте се одјавили, тада управник сесија враћа вашу претходну сесију.</para>
+      <para>Ако желите да искључите или поново покренете систем пре него што се пријавите, кликните на иконицу <guilabel>Систем</guilabel> на екрану за пријављивање. Биће приказано прозорче. Изаберите жељену опцију, а затим кликните <guibutton>У реду</guibutton>.</para>
+      <para>Ваш достављач или добављач система је можда променио екран за пријаву тако да нема иконицу <guilabel>Систем</guilabel>. У том случају, опција за искључивање рачунара може се наћи кликом на иконицу <guilabel>Остало</guilabel>, или кликом на засебно дугме <guibutton>Искључи</guibutton>.</para>
+<!--What about failsafe nexaris?-->
+    </section>
+
+    <section xml:id="gosstartsession-86"><info><title>Коришћење другачијег језика</title></info>
+      <indexterm><primary>сесије</primary> <secondary>другачији језик, пријављивање</secondary></indexterm>
+      <indexterm><primary>језик, пријављивање другачијим</primary></indexterm>
+      <indexterm><primary>пријављивање</primary> <secondary>на сесију другачијим језиком</secondary></indexterm>
+      <para>Да се пријавите на сесију другачијим језиком, обавите следеће радње.</para>
+      <orderedlist>
+        <listitem>
+          <para>На екрану за пријаву, кликните на иконицу <guilabel>Језик</guilabel>. Изаберите језик који желите са списка доступних језика.</para>
+        </listitem>
+        <listitem>
+          <para>Упишите ваше корисничко име у поље <guilabel>Корисник</guilabel> на екрану за пријаву, затим притисните <keycap>Унеси</keycap>.</para>
+        </listitem>
+        <listitem>
+          <para>Упишите вашу лозинку у поље <guilabel>Лозинка</guilabel> на екрану за пријаву, затим притисните <keycap>Унеси</keycap>.</para>
+        </listitem>
+      </orderedlist>
+      <note>
+        <para>Када се пријавите на сесију на другом језику, мењате језик корисничког сучеља али не мењате и распоред тастатуре. Да изаберете други распоред тастатуре, користите програмче <application>Показивач тастатуре</application>.</para>
+      </note>
+      <tip>
+        <para>Може бити да је ваш достављач или добављач изменио екран за пријаву тако да више нема иконицу <guilabel>Језик</guilabel>. У том случају, опција за измену језика сесије се може наћи кликом на иконицу <guilabel>Друго</guilabel>.</para>
+      </tip>
+    </section>
+  </section>
+
+  <section xml:id="lock-screen"><info><title>Закључавање екрана</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gosstartsession-1"/>        
+    <screenshot>
+      <mediaobject><imageobject> <imagedata fileref="figures/lockscreen_icon.png" format="PNG"/> </imageobject> <textobject> <phrase>Иконица закључавања екрана.</phrase> </textobject></mediaobject>
+    </screenshot>
+    <indexterm><primary>сесије</primary> <secondary>закључавање екрана</secondary></indexterm>
+    <indexterm><primary>закључавање екрана</primary></indexterm>
+    <indexterm><primary>Дугме закључавања</primary></indexterm>
+    <para>Закључавање вашег екрана спречава приступ вашим програмима и информацијама, омогућавајући вам да се слободно удаљите од рачунара. Док је ваш екран закључан, ради чувар екрана.</para>
+    
+    <para>Да закључате екрана, обавите једну од следећих радњи:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Изаберите <menuchoice><guimenu>Систем</guimenu><guimenuitem>Закључај екран</guimenuitem></menuchoice>.</para>
+      </listitem>
+      <listitem>
+        <para>Ако се дугме <guibutton>Закључај екран</guibutton> налази на панелу, кликните на дугме <guibutton>Закључај екран</guibutton>.</para>
+        <note><para>Дугме <guibutton>Закључај екран</guibutton> се по основи не налази на панелу. Да га додате, видите <xref linkend="panels-addobject"/>.</para></note>
+      </listitem>
+    </itemizedlist>
+    <para>Да откључате екран, померите миша или притисните неки тастер, упишите вашу лозинку у прозорчету закључаног екрана, затим притисните <keycap>Унеси</keycap>.</para>
+    <para>Ако други корисник жели да користи рачунар док је закључан, може да помери миша или да притисне тастер и затим да кликне на <guibutton>Промени корисника</guibutton>. Биће приказан екран за пријаву и моћи ће да се пријави користећи свој кориснички налог. Неће моћи да приступи вашим програмима нити информацијама. Када се одјави, екран ће се поново закључати а ви ћете моћи да приступите вашој сесији тако што ћете откључати екран.</para>
+  <para>Можете оставити поруку кориснику који је закључао свој екран. Померите миша или притисните неки тастер и затим кликните на <guibutton>Остави поруку</guibutton>. Упишите поруку у поље и притисните <guibutton>Сачувај</guibutton>. Ваша порука биће приказана када корисник откључа свој екран.</para>
+  </section>
+
+  <section xml:id="gosstartsession-2"><info><title>Постављање програма за самостално покретање приликом пријављивања</title></info>
+    <indexterm><primary>алати поставки</primary> <secondary>Сесије</secondary></indexterm>
+    <indexterm><primary>сесије</primary> <secondary>покретање</secondary></indexterm>
+  <para>Можете изабрати да се одређени програми сами покрену када се пријавите на сесију. На пример, можете пожелети да се веб прегледник покрене одмах чим се пријавите. Програми који се сами покрећу када се пријавите зову се <firstterm>почетним програмима</firstterm>. Почетни програми се аутоматски чувају и безбедно чувају управником сесије када се одјавите, и поново се покрећу када се пријавите.</para>
+  <para>Алат поставки <application>Сесије</application> вам омогућава да одредите који програми се сами покрећу када се пријавите. Има две картице, <guilabel>Почетни програми</guilabel> и <guilabel>Опције</guilabel>.</para>
+
+    <section xml:id="gosstartsession-21"><info><title>Картица почетних програма</title></info>
+        <!-- Preserve IDs for backwards compatibility -->
+        <anchor xml:id="gosstartsession-6"/>
+        <anchor xml:id="gosstartsession-10"/>
+      <para>Можете да користите картицу почетних програма да додате, измените или уклоните почетне програме.</para>
+      <para>На овој картици је приказан списак почетних програма. Списак приказује кратак опис за сваки програм, уз штиклир кућицу која означава да ли је почетни програм изабран или није. Програми који нису изабрани неће сами бити покренути када се пријавите.</para>
+
+      <section xml:id="gosstartsession-211"><info><title>Укључивање/искључивање почетних програма</title></info>
+       <para>Да омогућите програм да се сам покрене, штиклирајте кућицу која одговара том програму.</para>
+       <para>Да онемогућите да се програм сам покреће, одзначите штиклир кућицу.</para>
+      </section>
+
+      <section xml:id="gosstartsession-212"><info><title>Додавање новог почетног програма</title></info>
+       <para>Да додате нови почетни програм, обавите следеће кораке:</para>
+       <procedure>
+        <step>
+         <para>Кликните на дугме <guibutton>Додај</guibutton>. Отвориће се прозорче <application>Додај почетни програм</application>.</para>
+        </step>
+        <step>
+         <para>Користите текстуално поље <guilabel>Назив</guilabel> да наведете назив за нови почетни програм.</para>
+        </step>
+        <step>
+         <para>Користите текстуално поље <guilabel>Наредба</guilabel> да одредите наредбу која ће призвати програм. На пример, наредба <userinput>„pluma“</userinput> ће покренути <application>Плуму уређивача текста</application>. Ако не знате тачну наредбу, кликните на дугме <guibutton>Разгледај</guibutton> да одаберете путању наредбе.</para>
+        </step>
+        <step>
+         <para>Упишите опис програма у текстуално поље <guilabel>Напомена</guilabel>. Видећете то као опис програма на списку почетних програма.</para>
+        </step>
+        <step>
+         <para>Кликните на дугме <guibutton>Додај</guibutton>. Програм ће бити додат на списак  почетних програма са својом штиклир кућицом у изабраном стању.</para>
+        </step>
+       </procedure>
+      </section>
+
+      <section xml:id="gosstartsession-213"><info><title>Уклањање почетног програма</title></info>
+       <para>Да уклоните почетни програм, изаберите га са списка и кликните <guibutton>Уклони</guibutton>.</para>
+      </section>
+
+      <section xml:id="gosstartsession-214"><info><title>Уређивање почетног програма</title></info>
+       <para>Да уредите постојећи почетни програм, изаберите га са списка и кликните на дугме <guibutton>Уреди</guibutton>. Појавиће се прозорче у коме ћете моћи да уредите својства програма. Видите <xref linkend="gosstartsession-212"/> за више информација о опцијама доступним у овом прозорчету.</para>
+      </section>
+    </section>
+    
+    <section xml:id="gosstartsession-22"><info><title>Картица опција сесије</title></info>
+      <!-- Preserve IDs for backwards compatibility -->
+      <anchor xml:id="gosstartsession-9"/>
+      <anchor xml:id="gosgetstarted-74"/>
+      <para>Управник сесије може да запамти које програме сте покренули када сте се одјавили и може сам да их поново покрене када се опет пријавите. Ако желите да се ово догађа сваки пут када се одјавите, штиклирајте <guilabel>Сам запамти покренуте програме приликом одјављивања</guilabel>. Ако желите да се ово догоди само једном кликните на <guibutton>Запамти тренутно покренуте програме</guibutton> пре него ли се одјавите.</para>
+    </section>
+  </section>
+  
+  <section xml:id="shutdown"><info><title>Завршавање сесије</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gosgetstarted-73"/>        
+    <indexterm><primary>сесије</primary> <secondary>завршавање</secondary></indexterm>
+    <indexterm><primary>сесије</primary> <secondary>одјављивање</secondary></indexterm>
+    <indexterm><primary>одјављивање</primary></indexterm>
+    <indexterm><primary>изађи</primary></indexterm>
+    <indexterm><primary>угаси</primary></indexterm>  
+    <!--  
+    commenting this out for now. A shot of the shutdown button would be good too.
+    <screenshot>
+      <mediaobject>
+        <imageobject>
+          <imagedata fileref="figures/logout_icon.png" format="PNG"/>
+        </imageobject>
+        <textobject>
+          <phrase>Log Out icon.</phrase>
+        </textobject>
+      </mediaobject>
+    </screenshot>
+    -->
+    <para>Када завршите са коришћењем рачунара, можете да одаберете да урадите једно од следећег:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Да се одјавите, остављајући рачунар спремним за другог корисника да почне да ради на њему. Да се одјавите из Мејта, изаберите <menuchoice><guimenu>Систем</guimenu><guimenuitem>Одјави корисника <replaceable>„korisničko ime“</replaceable></guimenuitem></menuchoice>.</para>
+      </listitem>
+      <listitem>
+        <para>Да угасите ваш рачунар и да искључите напајање. Да угасите, изаберите <menuchoice><guimenu>Систем</guimenu><guimenuitem>Искључи рачунар</guimenuitem></menuchoice> и кликните на <guibutton>Искључи</guibutton> у прозорчету које ће се појавити.</para>
+      </listitem>
+      <listitem>
+        <para>У зависности од подешавања вашег рачунара, можете такође да <firstterm>Замрзнете</firstterm> ваш рачунар. За време замрзавања, користи се мање напајања, али се сви програми и документа која сте отворили чувају и биће још увек отворени када се вратите из замрзавања. Можете да се вратите из замрзавања померањем миша или кликном на неки тастер.</para>
+      </listitem>
+    </itemizedlist>
+    
+    <note>
+        <para>Неки добављачи и достављачи вам омогућавају да замрзнете ваш рачунар на два начина, такозваним замрзавањем и <firstterm>Обуставом</firstterm>. Оба начина ће очувати ваше отворене датотеке и програме, али ће један искључити напајање рачунара док ће други оставити рачунар да ради у стању које користи мање напајања.</para>
+    </note>
+       
+    <para>Када завршите сесију, програми са несачуваним радом ће вас упозорити. Можете изабрати да сачувате свпј рад или да откажете наредбу за одјављивање или гашење.</para>
+
+    <para>Пре него што завршите сесију, можете ћете желети да сачувате ваше тренутне поставке тако да можете касније да вратите сесију. У алату <xref linkend="prefs-sessions"/>, можете изабрати опцију да аутоматски сачувате ваше тренутне поставке.</para>
+  </section>
+</chapter>

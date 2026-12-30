@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude" version="5.0" xml:id="nexaris-dconf" xml:lang="uk">
+    <info><title>Зберігання параметрів стільниці</title></info>
+
+  <highlights>
+    <para>У цьому розділі описано, як зберігаються параметри стільниці Nexaris та як їх отримати або змінити за допомогою інструментів командного рядка <command>dconf</command> або <command>gsettings</command>, або графічної програми <application>Редактор Dconf</application>.</para>
+  </highlights>
+
+  <section xml:id="nexaris-dconf-intro"><info><title>Вступ</title></info>
+    <para>Параметри вашої стільниці Nexaris керуються та зберігаються <application>dconf</application>, яка є системою налаштування на основі ключів для апаратної та програмної конфігурацій.</para>
+
+    <para><application>dconf</application> використовує декілька файлів баз даних у двійковому форматі GVDB, по одній базі даних на файл. Профіль dconf складається з одного файлу, у форматі простого тексту, який містить список файлів баз даних у форматі GVDB. Усі профілі dconf зберігаються у теці <filename class="directory">/etc/dconf/profile</filename>.</para>
+    <para>У більшості систем немає файлу профілю dconf, оскільки вони використовують лише типову базу даних user.db, яка зберігається в ~/.config/dconf/user. У такому випадку немає загальносистемних параметрів, тобто користувачі мають лише власні параметри.</para>
+    <para>Приклад вмісту для профілю користувача (файл /etc/dconf/profile/user):</para>
+
+<literallayout>user-db: user
+system-db: local
+system-db: site
+system-db: distro</literallayout>
+
+    <para>Попередній профіль dconf містить 4 файли GVDB, по одному на рядок.</para>
+
+    <itemizedlist>
+      <listitem>
+        <para><database class="name">user</database> — це назва баз даних користувача. Зазвичай вони розташовані у теці <filename class="directory">~/.config/dconf</filename></para>
+      </listitem>
+      <listitem>
+        <para><database class="name">local</database>, <database class="name">site</database> і <database class="name">distro</database> є системними базами даних. Зазвичай вони розташовані у теці <filename class="directory">/etc/dconf/db</filename></para>
+      </listitem>
+    </itemizedlist>
+
+    <para>Кожна з цих баз даних зберігає пари ключ-значення, використовуючи структуру даних хеш-карти, яка може надзвичайно ефективно відображати рядкові ключі на значення GVariant для пошуку. Пріоритет пошуку визначається порядком появи у файлі профілю dconf; бази даних користувача мають найвищий пріоритет у попередньому прикладі профілю dconf. Ключі з кількох джерел конфігурації співіснують у логічній деревоподібній структурі. Записи хеш-карти ключ-значення робочого столу Nexaris знаходяться під логічним вузлом /org/nexaris і зазвичай зберігаються в базах даних користувача.</para>
+
+    <note>
+      <para>Див. <link xlink:href="man:dconf(7)"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>7</manvolnum></citerefentry></link> для отримання додаткової інформації про систему конфігурації dconf.</para>
+    </note>
+
+  <section xml:id="nexaris-dconf-one-read"><info><title>Щоб прочитати значення ключа dconf</title></info>
+    
+
+    <para>Значення ключа dconf можна прочитати за допомогою інструментів командного рядка <command>dconf</command> або <command>gsettings</command>, або графічної програми <application>Dconf Editor</application>.</para>
+
+    <para>У цьому розділі показано, як читати тлове зображення стільниці Nexaris, ці значення зберігаються в ключі dconf:</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/picture-filename</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>На наступному малюнку показано повний шлях до цього ключа dconf. Зверніть увагу, що інші теки не були розширені, або їх було вилучено, і показані лише ключі для теки dconf:</para>
+
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/</para>
+      </listitem>
+    </itemizedlist>
+
+    <figure xml:id="dconf-logical-full-bakgroud-keys-fig"><info><title>/org/nexaris/desktop/background/ тека dconf</title></info>
+       
+      <mediaobject><imageobject> <imagedata fileref="figures/org_nexaris_desktop_background_logical_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Рисунок, що показує вміст каталогу dconf /org/nexaris/desktop/background/.</phrase> </textobject></mediaobject>
+    </figure>
+
+    <para>Ви можете прочитати значення ключа dconf:</para>
+
+    <section xml:id="read-key-dconf-using-dconf-editor"><info><title>Використання графічної програми dconf-editor</title></info>
+      
+      <para>Щоб показати значення ключа dconf за допомогою програми <application>Dconf Editor</application>, виконайте такі кроки:</para>
+      <orderedlist>
+        <listitem>
+          <para>Виберіть <menuchoice><guimenu>Програми</guimenu><guimenuitem>Системні засоби</guimenuitem><guimenuitem>Редактор dconf</guimenuitem></menuchoice> з верхньої панелі.</para>
+        </listitem>
+        <listitem>
+          <para>Натисніть на теки, щоб отримати повний шлях до каталогу dconf.</para>
+        </listitem>
+      </orderedlist>
+
+      <figure><info><title>Dconf-Editor, що показує значення ключа /org/nexaris/desktop/background/picture-filename</title></info>
+        
+        <screenshot>
+          <mediaobject><imageobject> <imagedata fileref="figures/picture_filename_dconf_key_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Dconf-Editor, що показує значення ключа /org/nexaris/desktop/background/picture-filename</phrase> </textobject></mediaobject>
+        </screenshot>
+      </figure>
+    </section>
+
+    <section xml:id="read-key-dconf-using-dconf"><info><title>Використання знадобу командного рядка dconf</title></info>
+      
+      <para>Щоб прочитати значення ключа dconf за допомогою інструмента командного рядка <command>dconf</command>, виконайте таку команду:</para>
+      <screen>$ dconf read /org/nexaris/desktop/background/picture-filename
+'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Dark.png'</screen>
+      <para>Синопсис:</para>
+      <synopsis>dconf read [-d] KEY</synopsis>
+      <para>Див. <link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> для отримання додаткової інформації про використання інструмента командного рядка <command>dconf</command>.</para>
+      <tip><para>Ви можете використовувати клавішу <keycap>Tab</keycap> для автозаповнення шляху до ключа dconf.</para></tip>
+    </section>
+
+    <section xml:id="read-key-dconf-using-gsettings"><info><title>Використання інструмента командного рядка gsettings</title></info>
+      
+      <para>Щоб прочитати значення ключа dconf за допомогою інструмента командного рядка <command>gsettings</command>, виконайте таку команду:</para>
+      <screen>$ gsettings get org.nexaris.background picture-filename
+'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Dark.png'</screen>
+      <para>Синопсис:</para>
+      <synopsis>gsettings [--schemadir SCHEMADIR] get SCHEMA[:PATH] KEY</synopsis>
+      <para>Див. <link xlink:href="man:gsettings"><citerefentry><refentrytitle>gsettings</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> для отримання додаткової інформації про використання інструмента командного рядка <command>gsettings</command>.</para>
+    </section>
+  </section>
+
+  <section xml:id="nexaris-dconf-one-change"><info><title>Щоб змінити значення ключа dconf</title></info>
+    
+
+    <para>Значення ключа dconf можна змінити за допомогою команди <command>dconf</command> або програми <application>Dconf Editor</application>.</para>
+    <para>У цьому розділі показано, як змінити фонове зображення вашого робочого столу Nexaris; це значення зберігається в ключі dconf:</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/picture-filename</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>На наступному малюнку показано повний шлях до цього ключа dconf. Зверніть увагу, що інші теки не були розширені, або їх було вилучено, і показані лише ключі для теки dconf:</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/</para>
+      </listitem>
+    </itemizedlist>
+
+    <figure xml:id="dconf-logical-short-bakgroud-keys-fig"><info><title>/org/nexaris/desktop/background/ тека dconf</title></info>
+      
+      <mediaobject><imageobject> <imagedata fileref="figures/org_nexaris_desktop_background_only_logical_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Рисунок, що показує вміст каталогу dconf /org/nexaris/desktop/background/.</phrase> </textobject></mediaobject>
+    </figure>
+
+    <para>Ви можете змінити значення ключа dconf:</para>
+
+    <section xml:id="modify-key-dconf-using-dconf-editor"><info><title>Використання графічної програми dconf-editor</title></info>
+      
+      <para>Щоб відредагувати фонове зображення робочого столу Nexaris в <application>Dconf Editor</application>, виконайте такі кроки:</para>
+
+      <orderedlist>
+        <listitem>
+            <para>Виберіть <menuchoice><guimenu>Програми</guimenu><guimenuitem>Системні засоби</guimenuitem><guimenuitem>Редактор dconf</guimenuitem></menuchoice> з верхньої панелі.</para>
+        </listitem>
+        <listitem>
+          <para>Клацніть на теки, щоб отримати повний шлях до теки dconf, а потім клацніть на ключ dconf для редагування його значення.</para>
+        </listitem>
+        <listitem>
+           <para>Введіть нове значення в текстове поле <guilabel>Користувацьке значення</guilabel>.</para>
+        </listitem>
+        <listitem>
+           <para>Натисніть кнопку Позначка, щоб застосувати зміну.</para>
+        </listitem>
+      </orderedlist>
+
+      <figure><info><title>Редагування значення ключа /org/nexaris/desktop/background/picture-filename у діалоговому вікні Dconf-Editor</title></info>
+        
+        <screenshot>
+          <mediaobject><imageobject> <imagedata fileref="figures/picture_filename_dconf_key_edit.png" format="PNG"/> </imageobject> <textobject> <phrase>Редагування значення ключа /org/nexaris/desktop/background/picture-filename у діалоговому вікні Dconf-Editor</phrase> </textobject></mediaobject>
+        </screenshot>
+      </figure>
+    </section>
+
+    <section xml:id="modify-key-dconf-using-dconf"><info><title>Використання знадобу командного рядка dconf</title></info>
+      
+      <para>Щоб змінити тлове зображення стільниці Nexaris, виконайте таку команду:</para>
+      <screen>$ dconf write /org/nexaris/desktop/background/picture-filename \
+"'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'"</screen>
+      <para>Синопсис:</para>
+      <synopsis>dconf write КЛЮЧ ЗНАЧЕННЯ</synopsis>
+      <para>Додаткову інформацію про використання <command>dconf</command> дивіться в <link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link>.</para>
+    </section>
+
+    <section xml:id="modify-key-dconf-using-gsettings"><info><title>Використання інструмента командного рядка gsettings</title></info>
+      
+      <para>Щоб змінити тлове зображення стільниці Nexaris, виконайте таку команду:</para>
+      <screen>$ gsettings set org.nexaris.background picture-filename \
+"'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'"</screen>
+      <para>Синопсис:</para>
+      <synopsis>gsettings [--schemadir SCHEMADIR] set СХЕМА[:ШЛЯХ] КЛЮЧ ЗНАЧЕННЯ</synopsis>
+      <para>Додаткову інформацію про використання <command>gsettings</command> дивіться в <link xlink:href="man:gsettings"><citerefentry><refentrytitle>gsettings</refentrytitle><manvolnum>1</manvolnum></citerefentry></link>.</para>
+    </section>
+  </section>
+
+  <section xml:id="nexaris-dconf-some-changes"><info><title>Щоб змінити значення кількох ключів dconf</title></info>
+    
+
+    <para>Щоб змінити значення кількох ключів dconf одночасно, виконайте такі дії:</para>
+    <orderedlist>
+      <listitem>
+        <para>Записати вміст теки dconf у новий текстовий файл:</para>
+        <screen>$ dconf dump /org/nexaris/desktop/background/ &gt; file.dconf</screen>
+      </listitem>
+      <listitem>
+        <para>Внесіть зміни до простого текстового файлу</para>
+<literallayout>[/]
+color-shading-type='vertical-gradient'
+primary-color='rgb(88,145,188)'
+picture-options='zoom'
+picture-filename='/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'
+secondary-color='rgb(60,143,37)'
+</literallayout>
+      </listitem>
+      <listitem>
+        <para>Завантажити вміст текстового файлу в теку dconf</para>
+        <screen>$ dconf load /org/nexaris/desktop/background/ &lt; file.dconf</screen>
+      </listitem>
+    </orderedlist>
+    <tip><para>Ви також можете записувати/завантажувати декілька тек одночасно, напр. для резервного копіювання та відновлення усіх конфігурацій Робочого оточення Nexaris:</para>
+        <screen>$ dconf dump /org/nexaris/ &gt; backup.dconf
+$ dconf load /org/nexaris/ &lt; backup.dconf</screen>
+    </tip>
+
+    <para>Див. <link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> для отримання додаткової інформації про використання інструмента командного рядка <command>dconf</command>.</para>
+
+  </section>
+
+  </section>
+
+  <xi:include href="gosdconfkeys.xml"/>   <!-- List of dconf keys -->
+
+</chapter>

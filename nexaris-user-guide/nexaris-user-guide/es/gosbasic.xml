@@ -1,0 +1,732 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="basic-skills" xml:lang="es">
+    <info><title>Técnicas básicas</title>
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Toni Estevez</db:firstname>
+      </db:personname>
+      <db:email>toni.estevez@gmail.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2019</db:year>
+      
+      <db:holder>Toni Estevez</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Jorge González</db:firstname>
+      </db:personname>
+      <db:email>jorgegonz@svn.gnome.org</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2007-2010</db:year>
+      
+      <db:holder>Jorge González</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Francisco Javier F. Serrador</db:firstname>
+      </db:personname>
+      <db:email>serrador@cvs.gnome.org</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2003-2006</db:year>
+      
+      <db:holder>Francisco Javier F. Serrador</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Pablo Gonzalo del Campo</db:firstname>
+      </db:personname>
+      <db:email>pablodc@bigfoot.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2002-2003</db:year>
+      
+      <db:holder>Pablo Gonzalo del Campo</db:holder>
+    </db:copyright>
+  </info>
+
+<!-- Maintained for 2.8 compatibility -->
+<anchor xml:id="part1-1"/>
+<anchor xml:id="gosbasic-1"/>
+<anchor xml:id="gosbasic-46"/> <!-- was Using Windows -->
+
+<highlights>
+  <para>Este capítulo le mostrará las técnicas básicas que necesitará para trabajar con el escritorio Nexaris.</para>
+</highlights>
+
+<section xml:id="mouse-skills"><info><title>Técnicas del ratón</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosbasic-2"/>
+
+  <indexterm><primary>destrezas básicas</primary> <secondary>destrezas del ratón</secondary></indexterm>
+  <indexterm><primary>ratón</primary> <secondary>destrezas básicas</secondary></indexterm>
+  
+  <!-- Notes for future development of the mouse section
+  Contents list:
+  * buttons
+  * click, drag, etc
+  * what you actually do with those: the concept of focus, selection, etc. 
+    basically, an introduction to the 'noun, verb' grammar of GUIs
+  * pointers
+  -->
+
+  <para>Esta sección describe lo que hacen los botones del ratón y lo que significan los diferentes punteros.</para>
+
+    <para>Un ratón es un dispositivo puntero que le permite mover el puntero del ratón en la pantalla. El puntero del ratón generalmente es una pequeña flecha con la que puede apuntar objetos en su pantalla. Pulsar un botón del ratón realizará una acción particular en el objeto sobre el cual el puntero de su ratón está situado, dependiendo de qué botón pulse.</para>
+
+  <section xml:id="mouse-conventions"><info><title>Convenciones de los botones del ratón</title><titleabbrev>Botones</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosgetstarted-44"/>
+
+    <indexterm><primary>ratón</primary> <secondary>convenciones del botón</secondary></indexterm>
+
+    <para xml:lang="en">The instructions in this manual are for three buttoned, right-handed mouse devices, the most common type.
+        If you use another type of mouse or pointing device, you should take care to locate the corresponding buttons on your mouse.  If you use a left-handed mouse,
+        see the paragraph on setting mouse orientation below.
+    </para>
+
+        <note><para xml:lang="en">If you set your mouse device to be left-handed, you should reverse the mouse button
+        conventions used in this manual. This is normally also implied in most documentation and in many
+        applications.</para></note>
+
+    <para>Algunos ratones no disponen de botón central, si tiene un dispositivo de dos botones, su sistema quizá pueda configurarse para permitirle pulsar ambos botones simultáneamente para simular el botón central. Si se ha activado, puede pulsar simultáneamente los botones izquierdo y derecho, para simular el botón central del ratón. Para usar Nexaris no es necesario un ratón con botón central.</para>
+
+    <para>Las convenciones de botones del ratón usados en este manual son las siguientes:</para>
+    <variablelist>
+      <varlistentry>
+        <term>Botón izquierdo del ratón</term>
+        <listitem><para>El botón en el lado izquierdo del ratón. Este es el botón principal del ratón, que se usa para seleccionar, activar, presionar botones, etc. Cuando se le dice que haga clic, está implícito que debe hacer clic con el botón izquierdo, a menos que se especifique lo contrario.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Botón central del ratón</term>
+        <listitem><para>El botón central de un ratón. En muchos ratones con una rueda de desplazamiento, se puede presionar la rueda para obtener un clic con el botón central.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Botón derecho del ratón</term>
+        <listitem><para>El botón situado en el lado derecho del ratón. Generalmente este botón muestra un menú contextual para el objeto bajo el puntero.</para></listitem>
+      </varlistentry>
+    </variablelist>
+
+    <para>Use las <application>Preferencias del ratón</application> para invertir la orientación del ratón. Si invierte la orientación,  deberá invertir las convenciones de los botones del ratón usadas en este manual y en otra documentación de Nexaris. Consulte la <xref linkend="prefs-mouse"/> para obtener más información sobre  cómo configurar las preferencias del ratón.</para>
+
+  </section>
+
+  <section xml:id="mouse-actions"><info><title>Acciones del ratón</title><titleabbrev>Acciones</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosgetstarted-45"/>
+    <anchor xml:id="gosbasic-6"/>
+    
+    <indexterm><primary>ratón</primary> <secondary>convención de acciones</secondary></indexterm>
+    <indexterm><primary>ratón</primary> <secondary>terminología de acciones</secondary></indexterm>
+    
+    <para>En este manual se usan las convenciones siguientes para describir las acciones que puede realizar con el ratón:</para>
+    
+    <!-- convert to variablelist -->
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="36.36*"/>
+        <colspec colname="colspec1" colwidth="63.64*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Acción</para>
+            </entry>
+            <entry>
+              <para>Definición</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Clic</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Pulse y suelte el botón izquierdo del ratón, sin moverlo.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Clic izquierdo</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Igual que <emphasis>clic</emphasis>. El término «clic izquierdo» se usa donde quizá haya confusión con <emphasis>clic derecho</emphasis>.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Clic central</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Pulse y suelte el botón central del ratón, sin moverlo.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Clic derecho</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Pulse y suelte el botón derecho del ratón, sin moverlo.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Doble clic</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Pulse y suelte el botón izquierdo del ratón dos veces seguidas sin mover el ratón. Puede configurar la sensibilidad al doble clic cambiando el ajuste <emphasis>Tiempo de espera del doble clic</emphasis>: consulte la <xref linkend="prefs-mouse"/> para obtener más información.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Hacer clic y arrastrar</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Presione y no suelte el botón izquierdo del ratón, después mueva el ratón con el botón aún presionado y finalmente suelte el botón.</para>
+                            
+              <para>El arrastre con el ratón se usa en muchos contextos diferentes. Esto mueve un objeto por la pantalla con el ratón. El objeto <emphasis>se coloca</emphasis> en la ubicación donde se suelta el botón del ratón. Esta acción también se llama <emphasis>arrastrar y soltar</emphasis>. Hacer clic en un elemento de la interfaz para moverlo se llama a veces <emphasis>agarrar</emphasis>.</para>		  
+			  
+			                
+              <para>Por ejemplo, puede cambiar la posición de una ventana arrastrando en su barra de título o moviendo un archivo arrastrando su icono desde una ventana y soltándolo en otra.</para>           
+              
+              <para>El botón izquierdo del ratón se usa para realizar acciones de arrastre, aunque el botón central se usa a veces para una acción de arrastre alternativa.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Hacer clic y mantener</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Pulse y no suelte el botón izquierdo del ratón.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    
+    <indexterm><primary>ratón</primary> <secondary>acciones</secondary></indexterm>
+
+    <para>Puede realizar las acciones siguientes con el ratón:</para>
+    
+    <!--
+    Problem with the word 'action' here, since it's already used
+    to describe things like click, drag, etc. Suggestion: tasks?
+    -->
+
+    <variablelist>
+      <varlistentry>
+        <term>Botón izquierdo del ratón</term>
+        <listitem>
+          <itemizedlist>
+            <listitem><para>Seleccionar texto.</para></listitem>
+            <listitem><para>Seleccionar elementos.</para></listitem>
+            <listitem><para>Arrastrar elementos.</para></listitem>
+            <listitem><para>Activar elementos.</para></listitem>
+          </itemizedlist>        
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Botón central del ratón</term>
+        <listitem>
+          <itemizedlist>
+            <listitem><para>Pegar texto.</para></listitem>
+            <listitem><para>Mover elementos.</para></listitem>
+            <listitem><para>Mover las ventanas al fondo.</para></listitem>
+          </itemizedlist>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Botón derecho del ratón</term>
+        <listitem><para>Use el botón derecho del ratón para abrir un menú contextual para un elemento, si lo tiene. Para la mayoría de los elementos, puede usar además el atajo de teclado <keycombo><keycap>Mayús</keycap><keycap>F10</keycap></keycombo> para abrir el menú contextual una vez que el elemento ha sido seleccionado.</para></listitem>
+      </varlistentry>
+    </variablelist>
+
+    <para>Por ejemplo, cuando visualiza archivos en el gestor de archivos, selecciona un archivo haciendo clic con el botón izquierdo del ratón y abre un archivo con una doble clic con el botón izquierdo del ratón. Al hacer clic con el botón derecho del ratón aparecerá un menú contextual para ese archivo.</para>
+
+    <tip><para>En la mayoría de las aplicaciones, puede seleccionar texto con su botón izquierdo del ratón y pegarlo en otra aplicación usando el botón central del ratón. Esto se llama pegar la selección primaria y funciona a parte de las operaciones del portapapeles normales.</para></tip>
+
+    <tip><para>Para seleccionar más de un elemento, puede mantener pulsada la tecla <keycap>Ctrl</keycap> para seleccionar elementos múltiples o mantener pulsada la tecla <keycap>Mayús</keycap> para seleccionar un rango contiguo de elementos. Puede además arrastrar un <firstterm>rectángulo de selección</firstterm> para seleccionar varios elementos empezando a arrastrar en el espacio vacío alrededor de los elementos y arrastrando un rectángulo alrededor de los elementos.</para></tip>
+
+  </section>
+
+  <section xml:id="mouse-pointers"><info><title>Punteros del ratón</title><titleabbrev>Punteros</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-7"/>
+
+    <indexterm><primary>ratón</primary> <secondary>punteros</secondary></indexterm>
+    <indexterm><primary>punteros</primary> <see>punteros del ratón</see></indexterm>
+
+    <para>Al usar el ratón, la apariencia del puntero del ratón puede cambiar. La apariencia del puntero proporciona información sobre una operación, ubicación o estado en particular.</para>
+
+   <para>Los punteros del ratón siguientes se muestran cuando su ratón pasa sobre diferentes elementos de la pantalla:</para>
+   
+   <note><para>Los punteros de tu ratón serán distintos a los que se muestran aquí si usas un tema distinto. Tu distribuidor puede haber establecido un tema predeterminado diferente.</para></note>
+   
+   <variablelist>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/normal_pointer.png"/> </imageobject> <textobject> <phrase>Puntero normal.</phrase> </textobject> </inlinemediaobject> Puntero normal</term>
+        <listitem><para>Este puntero aparece durante el uso normal del ratón.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/busy_pointer.png"/> </imageobject> <textobject> <phrase>Puntero ocupado.</phrase> </textobject> </inlinemediaobject> Puntero ocupado</term>
+        <listitem><para>Este puntero aparece sobre una ventana que está ocupada realizando una tarea. No puede usar el ratón para darle a esta ventana ninguna entrada, pero puede moverse a otra ventana y trabajar con esa.</para></listitem>
+      </varlistentry>      
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/resize_pointer.png"/> </imageobject> <textobject> <phrase>Redimensionar puntero.</phrase> </textobject> </inlinemediaobject> Redimensionar puntero</term>
+        <listitem><para>Este puntero indica que puede tomar el control para cambiar el tamaño de partes de la interfaz. Aparece sobre los bordes de las ventanas y sobre los tiradores de cambio de tamaño que hay entre los paneles de una ventana. La dirección de las flechas indica en qué dirección se puede cambiar el tamaño.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/hyperlink_pointer.png"/> </imageobject> <textobject> <phrase>Mano puntero</phrase> </textobject> </inlinemediaobject> Puntero mano</term>
+        <listitem><para>Este puntero aparece al pasar por encima de un <glossterm>enlace de hipertexto</glossterm> en una página web, por ejemplo. Este puntero indica que puede hacer clic en el enlace para cargar un documento nuevo o llevar a cabo una acción.</para></listitem>
+      </varlistentry>      
+      <varlistentry>
+        <term xml:lang="en">
+          <inlinemediaobject>
+            <imageobject>
+              <imagedata format="PNG" fileref="figures/ibeam_pointer.png"/>
+            </imageobject>
+            <textobject>
+              <phrase>I-beam pointer</phrase>
+            </textobject>
+          </inlinemediaobject>
+          I-beam pointer
+        </term>
+        <listitem><para>Este puntero se muestra cuando el ratón está sobre texto que puede seleccionar o editar. Haga clic para situar el cursor donde quiera escribir texto o arrastre para seleccionar texto.</para></listitem>
+      </varlistentry>      
+    </variablelist>      
+      
+   <para>Los punteros del ratón siguientes se muestran cuando se arrastra un elemento como un archivo o un trozo de texto. Indican el resultado de liberar el botón del ratón para soltar el objeto que se está moviendo.</para>      
+      
+    <variablelist>      
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/move_pointer.png"/> </imageobject> <textobject> <phrase>Mover puntero.</phrase> </textobject> </inlinemediaobject> Mover puntero</term>
+        <listitem><para>Este puntero indica que cuando suelte el objeto, éste se moverá de la ubicación anterior al nuevo.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/copy_pointer.png"/> </imageobject> <textobject> <phrase>Copiar puntero.</phrase> </textobject> </inlinemediaobject> Copiar puntero</term>
+        <listitem><para>Este puntero indica que cuando suelte el objeto, se creará una copia de éste donde lo suelte.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/link_pointer.png"/> </imageobject> <textobject> <phrase>Puntero enlace simbólico.</phrase> </textobject> </inlinemediaobject> Puntero enlace simbólico</term>
+        <listitem><para>Este puntero indica que cuando suelte el objeto, se creará un <firstterm>enlace simbólico</firstterm> apuntando al objeto donde lo suelte. Un enlace simbólico es un tipo especial de archivo que apunta a otro archivo o carpeta. Para obener más información, consulte la <xref linkend="caja-symlink"/>.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/ask_pointer.png"/> </imageobject> <textobject> <phrase>Pedir puntero.</phrase> </textobject> </inlinemediaobject> Pedir puntero</term>
+        <listitem><para>Este puntero indica que cuando suelte el objeto, se le dará una elección de qué hacer. Se abrirá un menú para permitirle elegir qué operación quiere realizar. Por ejemplo, puede mover, copiar o crear un enlace simbólico.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/not_available_pointer.png"/> </imageobject> <textobject> <phrase>Puntero no disponible.</phrase> </textobject> </inlinemediaobject> Puntero no disponible</term>
+        <listitem><para>Este puntero indica que no puede soltar el objeto en la ubicación actual. Soltando el botón del ratón ahora no tendrá ningún efecto: El objeto arrastrado se devolverá a su ubicación de inicio.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/move_panel_object_pointer.png"/> </imageobject> <textobject> <phrase>Mover puntero objeto de panel.</phrase> </textobject> </inlinemediaobject> Mover puntero objeto panel</term>
+        <listitem><para>Este puntero aparece cuando arrastra un panel o un objeto del panel con el botón central del ratón. Consulte el <xref linkend="panels"/> para obtener más información sobre los paneles.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/movewindow_pointer.png"/> </imageobject> <textobject> <phrase>Mover puntero de ventana.</phrase> </textobject> </inlinemediaobject> Mover puntero de ventana</term>
+        <listitem><para>Este puntero aparece cuando arrastra una ventana para moverla. Consulte la <xref linkend="windows-manipulating"/> para obtener más información sobre mover ventanas.</para></listitem>
+      </varlistentry>
+
+    </variablelist>
+  </section>
+</section>
+
+<section xml:id="keyboard-skills"><info><title>Técnicas del teclado</title></info>
+  
+
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosbasic-51"/>
+
+  <indexterm><primary>habilidades básicas</primary> <secondary>habilidades del teclado</secondary></indexterm>
+  <indexterm><primary>teclado</primary> <secondary>capacidades básicas</secondary></indexterm>
+
+  <para>Para prácticamente cada una de las tareas que puede realizar con el ratón, también puede usar el teclado. Las <firstterm>teclas de atajo</firstterm> son teclas que proporcionan un forma rápida de realizar una tarea.</para>
+
+  <para>Puede usar las teclas de atajo para realizar tareas comunes del escritorio Nexaris y para trabajar con elementos de la interfaz como paneles y ventanas. También puede usar teclas de atajo en las aplicaciones. Use la herramienta de preferencias <application>Atajos de teclado</application> para personalizar sus teclas de atajo. Consulte la <xref linkend="prefs-keyboard-shortcuts"/> para obtener más información sobre configurar los atajos de teclado.</para>
+
+  <note><para>Muchos teclados de PCs vienen con dos teclas especiales para el sistema operativo Windows: Una tecla con un logotipo de Microsoft Windows™ y una tecla para acceder a los menús contextuales.</para>
+  <para>En Nexaris, la tecla Windows se configura a menudo para actuar como una tecla modificadora adicional, llamada la <firstterm>tecla Súper</firstterm>. La tecla del menú contextual puede usarse para acceder al menú contextual del elemento seleccionado, de la misma forma que el atajo de teclado <keycombo><keycap>Mayús</keycap><keycap>F10</keycap></keycombo>.</para></note>
+
+  <para>También puede modificar las preferencias del escritorio Nexaris para usar las características de accesibilidad del teclado. Consulte la <xref linkend="prefs-keyboard-a11y"/> para obtener más información sobre las características de accesibilidad del teclado.</para>
+
+  <para>En las secciones siguientes se describen las teclas de atajo que se pueden usar en el escritorio y las aplicaciones.</para>
+
+  <section xml:id="shortcuts-global"><info><title>Teclas de atajo globales</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-62"/>
+
+    <indexterm><primary>teclas enlazadas</primary> <secondary>global</secondary></indexterm>
+
+    <para>Las teclas de atajo globales le permitirán usar el teclado para realizar tareas comunes del escritorio, en vez de tareas en la ventana seleccionada actualmente o la aplicación. La tabla siguiente enumera algunas de las teclas de atajo globales:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="35.67*"/>
+        <colspec colname="colspec1" colwidth="64.33*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Tecla de atajo</para>
+            </entry>
+            <entry>
+              <para>Función</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F1</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Abre el menú <guimenu>Aplicaciones</guimenu>.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F2</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Muestra el diálogo <guilabel>Ejecutar una aplicación</guilabel>. Consulte la <xref linkend="tools-run-app"/> para obtener más información.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Imprimir Pantalla</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Toma una captura de pantalla del escritorio entero. Consulte la <xref linkend="tools-screenshot"/> para obtener más información.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>Imprimir Pantalla</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Toma una captura de pantalla de la ventana que tiene el foco.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>Alt</keycap> <keycap>Flechas del teclado</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Cambia al área de trabajo en la dirección especificada del área de trabajo actual. Consulte la <xref linkend="overview-workspaces"/> para obtener más información sobre trabajar con áreas de trabajo múltiples.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>Alt</keycap> <keycap>D</keycap></keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Minimiza todas las ventanas y da el foco al escritorio.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>Tab</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Cambia entre ventanas. Se le mostrará una lista de ventanas que puede seleccionar. Suelte las teclas para seleccionar una ventana. Puede pulsar la tecla <keycap>Mayús</keycap> para desplazarse por las ventanas en orden inverso.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>Alt</keycap> <keycap>Tab</keycap></keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Cambia el foco entre los paneles y el escritorio. Al usar esta combinación se le mostrará una lista de elementos que puede seleccionar. Suelte las teclas para seleccionar un elemento. Puede pulsar la tecla <keycap>Mayús</keycap> para desplazarse por los elementos en orden inverso.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-window"><info><title>Teclas de atajo de las ventanas</title></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-58"/>
+
+    <indexterm><primary>teclas de atajo</primary> <secondary>ventana</secondary></indexterm>
+
+    <para>Las teclas de atajo de las ventanas permiten usar el teclado para realizar tareas en la ventana que tenga el foco. La tabla siguiente enumera algunas teclas de atajo de las ventanas:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="35.67*"/>
+        <colspec colname="colspec1" colwidth="64.33*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Tecla de atajo</para>
+            </entry>
+            <entry>
+              <para>Función</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>Tab</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Cambia entre ventanas. Se le mostrará una lista de ventanas que puede seleccionar. Suelte las teclas para seleccionar una ventana. Puede pulsar la tecla <keycap>Mayús</keycap> para desplazarse por las ventanas en orden inverso.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F4</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Cierra la ventana que tenga el foco.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F5</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Restaura la ventana actual, si está maximizada.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F7</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Mueve la ventana que tiene el foco. Después pulsar este atajo, puede mover la ventana usando o el ratón o las teclas de dirección. Para terminar el movimiento, haga clic con el ratón o pulse cualquier tecla del teclado.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F8</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Resize the currently focused window.  After pressing this
+              shortcut, you can resize the window using either the mouse or
+              the arrow keys.  To finish resizing, click the mouse or press
+              any key on the keyboard.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F9</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Minimiza la ventana actual.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F10</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Maximiza la ventana actual.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>barra espaciadora</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Abre el menú de la ventana para la la ventana actualmente seleccionada. El menú de ventana permite realizar acciones en la ventana, como minimizar, mover entre áreas de trabajo y cerrar.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Mayús</keycap><keycap>Ctrl</keycap><keycap>Alt</keycap> <keycap>Flechas del teclado</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Mueve la ventana actual a otra área de trabajo en la dirección especificada. Consulte la <xref linkend="overview-workspaces"/> para obtener más información sobre trabajar con áreas de trabajo múltiples.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-apps"><info><title>Teclas de aplicación</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-59"/>
+    <anchor xml:id="gosbasic-61"/> <!-- was Panel Shortcut Keys -->
+
+    <indexterm><primary>atajos de teclado</primary> <secondary>aplicación</secondary></indexterm>
+
+    <para>Las teclas de atajo de aplicación le permiten realizar tareas de aplicación. Puede usar las teclas de atajo para realizar tareas de una aplicación más rápidamente que si usa un ratón. La tabla siguiente enumera algunas de las teclas de atajo de aplicación comunes:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="45.00*"/>
+        <colspec colname="colspec1" colwidth="55.00*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Tecla de atajo</para>
+            </entry>
+            <entry>
+              <para>Acción</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>N</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Crea un documento nuevo o ventana.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>X</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Corta el texto seleccionado o región y la coloca en el portapapeles.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>C</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Copia el texto seleccionado o región en el portapapeles.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>V</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Pega el contenido del portapapeles.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>Z</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1">
+              <para>Deshace la última acción.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>S</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1">
+              <para>Guarda el documento actual en el disco.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para><keycap>F1</keycap></para>
+            </entry>
+            <entry colname="colspec1">
+              <para>Carga la ayuda en línea para la aplicación.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+
+    <para>Además de estas teclas de atajo, todas las aplicaciones admiten un conjunto de teclas para navegar y trabajar con la interfaz del usuario. Estas teclas le permiten realizar operaciones que quizá realizaría normalmente con un ratón. La tabla siguiente describe algunas teclas de control de la interfaz:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="45.00*"/>
+        <colspec colname="colspec1" colwidth="55.00*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Teclas</para>
+            </entry>
+            <entry>
+              <para>Acción</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Teclas de dirección o tecla <keycap>Tabulador</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Moverse entre los controles en la interfaz o los elementos en una lista.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Intro</keycap> o <keycap>Barra espaciadora</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Activar o elegir el elemento seleccionado.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>F10</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Activar el menú más a la izquierda de la ventana de la aplicación.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Mayús</keycap><keycap>F10</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Activar el menú contextual para el elemento seleccionado.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Esc</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Cerrar un menú sin seleccionar un elemento del menú o cancelar una operación de arrastre.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-access"><info><title>Teclas de acceso</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-63"/>
+
+    <indexterm><primary>teclas de acceso</primary></indexterm>
+
+    <para>Una <firstterm>barra de menús</firstterm> es una barra en la parte superior de una ventana que contiene los menús para la aplicación. Una <firstterm>tecla de acceso</firstterm> es una letra subrayada en una barra de menús, menú o diálogo que puede usar para realizar una acción. En una barra de menús está subrayada la tecla de acceso para cada menú.</para>
+
+    <para>Para abrir un menú, mantenga pulsada la tecla <keycap>Alt</keycap> y después pulse la tecla de acceso. En el menú la tecla de acceso está subrayada para cada elemento del menú. Para seleccionar un elemento del menú, cuando se muestra un menú, pulse la tecla de acceso del elemento del menú.</para>
+
+    <para>por ejemplo, para abrir una ventana nueva en la aplicación <application>Ayuda</application>, pulse <keycombo><keycap>Alt</keycap><keycap>A</keycap></keycombo> para abrir el menú <guimenu>Archivo</guimenu>, después pulse <keycap>N</keycap> para activar el elemento del menú <guimenuitem>Ventana nueva</guimenuitem>.</para>
+
+    <para>También puede usar las teclas de acceso para acceder a elementos de un diálogo. En un diálogo encontrará que la mayoría de los elementos tienen una letra subrayada. Para acceder a un elemento en concreto de un diálogo, mantenga pulsada la tecla <keycap>Alt</keycap> y después pulse la tecla de acceso.</para>
+  </section>
+</section>
+
+</chapter>

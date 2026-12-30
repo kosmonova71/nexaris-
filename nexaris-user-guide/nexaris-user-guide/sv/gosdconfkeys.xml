@@ -1,0 +1,1597 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:its="http://www.w3.org/2005/11/its" version="5.0" its:version="2.0" xml:id="nexaris-dconf-list" xml:lang="sv">
+  <info>
+    <title>Lista över Dconf-nycklar för Nexaris Desktop</title>
+  </info>
+  <section xml:id="org.nexaris.accessibility-keyboard">
+    <title>Dconf-katalog: /org/nexaris/desktop/tillgänglighet/ tangentbord/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/accessibility/keyboard/
+$ gsettings list-keys org.nexaris.accessibility-keyboard</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>aktivera</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/enable
+$ gsettings get org.nexaris.accessibility-keyboard enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>funktion-status-ändring-pip</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/feature-state-change-beep
+$ gsettings get org.nexaris.accessibility-keyboard feature-state-change-beep</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>timeout-aktivering</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/timeout-enable
+$ gsettings get org.nexaris.accessibility-keyboard timeout-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>timeout</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/timeout
+$ gsettings get org.nexaris.accessibility-keyboard timeout</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-delay</term>
+        <listitem>
+          <para>(i) Ignorera flera tryckningar på _samme_ tangent inom @delay millisekunder.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-delay
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-beep-reject</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-beep-reject
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-beep-reject</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>musknappar-aktivera</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>musknappar-max-hastighet</term>
+        <listitem>
+          <para>(i) Hur många pixlar per sekund för att röra sig med maximal hastighet.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-max-speed
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-max-speed</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>musknappar-acceleration-tid</term>
+        <listitem>
+          <para>(i) Hur många millisekunder det tar att gå från 0 till maxhastighet.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-accel-time
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-accel-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>musknappar-initieringsfördröjning</term>
+        <listitem>
+          <para>(i) Hur många millisekunder ska man vänta innan musens rörelseknappar börjar fungera.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-init-delay
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-init-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-aktivera</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-fördröjning</term>
+        <listitem>
+          <para>(i) Acceptera inte en tangent som nedtryckt om den inte hålls nedtryckt under @delay millisekunder.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-delay
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>långsamma nycklar-pip-tryck</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-press
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-press</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-beep-accept</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-accept
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-accept</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>långsamma nycklar-pip-avvisa</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-reject
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-reject</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-låsning-till-låsning</term>
+        <listitem>
+          <para>(b) Spärra modifierare när de trycks in två gånger i rad tills samma modifierare trycks in igen.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-latch-to-lock
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-latch-to-lock</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-two-key-off</term>
+        <listitem>
+          <para>(b) Avaktiveras om två knappar trycks in samtidigt.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-two-key-off
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-two-key-off</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-modifierare-pip</term>
+        <listitem>
+          <para>(b) Pipa när en modifierare trycks in.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-modifier-beep
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-modifier-beep</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>växlingsknappar-aktivera</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/togglekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard togglekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.accessibility-startup">
+    <title>Dconf-katalog: /org/nexaris/desktop/tillgänglighet/uppstart/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/accessibility/startup/
+$ gsettings list-keys org.nexaris.accessibility-startup</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>avrättningar</term>
+        <listitem>
+          <para>(as) Lista över hjälpmedelsprogram som ska startas när du loggar in på Nexaris-skrivbordet.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/startup/exec-ats
+$ gsettings get org.nexaris.accessibility-startup exec-ats</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-at-mobility">
+    <title>Dconf-katalog: /org/nexaris/desktop/applikationer/at/mobility/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/at/mobility/
+$ gsettings list-keys org.nexaris.applications-at-mobility</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>avrättning</term>
+        <listitem>
+          <para>(s) Önskat program för mobilitetshjälpmedel som ska användas för inloggning, meny eller kommandorad.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/mobility/exec
+$ gsettings get org.nexaris.applications-at-mobility exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>uppstart</term>
+        <listitem>
+          <para>(b) Nexaris för att starta önskad applikation för mobilitetshjälpmedel under inloggning.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/mobility/startup
+$ gsettings get org.nexaris.applications-at-mobility startup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-at-visual">
+    <title>Dconf-katalog: /org/nexaris/desktop/applikationer/at/visual/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/at/visual/
+$ gsettings list-keys org.nexaris.applications-at-visual</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>avrättning</term>
+        <listitem>
+          <para>(s) Önskad applikation för visuella hjälpmedel som ska användas för inloggning, meny eller kommandorad.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/visual/exec
+$ gsettings get org.nexaris.applications-at-visual exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>uppstart</term>
+        <listitem>
+          <para>(b) Nexaris för att starta önskad applikation för visuella hjälpmedel under inloggning.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/visual/startup
+$ gsettings get org.nexaris.applications-at-visual startup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-browser">
+    <title>Dconf-katalog: /org/nexaris/desktop/applikationer/browser/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/browser/
+$ gsettings list-keys org.nexaris.applications-browser</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>avrättning</term>
+        <listitem>
+          <para>(s) Standardwebbläsare för alla webbadresser.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/exec
+$ gsettings get org.nexaris.applications-browser exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>behov-term</term>
+        <listitem>
+          <para>(b) Om standardwebbläsaren behöver en terminal för att köras.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/needs-term
+$ gsettings get org.nexaris.applications-browser needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nremote</term>
+        <listitem>
+          <para>(b) Huruvida standardwebbläsaren förstår netscape remote.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/nremote
+$ gsettings get org.nexaris.applications-browser nremote</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-calculator">
+    <title>Dconf-katalog: /org/nexaris/desktop/applikationer/calculator/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/calculator/
+$ gsettings list-keys org.nexaris.applications-calculator</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>avrättning</term>
+        <listitem>
+          <para>(s) Kalkylatorprogram att använda vid start av applikationer som kräver ett sådant.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calculator/exec
+$ gsettings get org.nexaris.applications-calculator exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-office.calendar">
+    <title>Dconf-katalog: /org/nexaris/desktop/applikationer/kalendar/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/calendar/
+$ gsettings list-keys org.nexaris.applications-office.calendar</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>avrättning</term>
+        <listitem>
+          <para>(s) Standardkalenderapplikation</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calendar/exec
+$ gsettings get org.nexaris.applications-office.calendar exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>behov-term</term>
+        <listitem>
+          <para>(b) Om standardkalenderprogrammet behöver en terminal för att köras</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calendar/needs-term
+$ gsettings get org.nexaris.applications-office.calendar needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-office.tasks">
+    <title>Dconf-katalog: /org/nexaris/desktop/applikationer/tasks/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/tasks/
+$ gsettings list-keys org.nexaris.applications-office.tasks</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>avrättning</term>
+        <listitem>
+          <para>(s) Tillämpning av standarduppgifter</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/tasks/exec
+$ gsettings get org.nexaris.applications-office.tasks exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>behov-term</term>
+        <listitem>
+          <para>(b) Om standardprogrammet för arbetsuppgifter behöver en terminal för att köras</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/tasks/needs-term
+$ gsettings get org.nexaris.applications-office.tasks needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-terminal">
+    <title>Dconf-katalog: /org/nexaris/desktop/applikationer/terminal/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/terminal/
+$ gsettings list-keys org.nexaris.applications-terminal</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>avrättning</term>
+        <listitem>
+          <para>(s) Terminalprogram som ska användas när du startar program som kräver ett sådant.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/terminal/exec
+$ gsettings get org.nexaris.applications-terminal exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>exekveringsargument</term>
+        <listitem>
+          <para>(s) Argument som används för att köra program i terminalen som definieras av "exec"-tangenten.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/terminal/exec-arg
+$ gsettings get org.nexaris.applications-terminal exec-arg</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.background">
+    <title>Dconf-katalog: /org/nexaris/desktop/bakgrund/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/background/
+$ gsettings list-keys org.nexaris.background</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>dra-bakgrund</term>
+        <listitem>
+          <para>(b) Låt Nexaris rita skrivbordsbakgrunden.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/draw-background
+$ gsettings get org.nexaris.background draw-background</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>visa ikoner på skrivbordet</term>
+        <listitem>
+          <para>(b) Låt Nexaris-filhanteraren (Caja) rita skrivbordsikonerna.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/show-desktop-icons
+$ gsettings get org.nexaris.background show-desktop-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>background-fade</term>
+        <listitem>
+          <para>(b) Om värdet är true kommer Nexaris att ändra skrivbordsbakgrunden med en blekningseffekt.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/background-fade
+$ gsettings get org.nexaris.background background-fade</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bildalternativ</term>
+        <listitem>
+          <para>() Bestämmer hur bilden som anges av wallpaper_filename ska återges. Möjliga värden är "wallpaper", "centered", "scaled", "stretched", "zoom", "spanned".</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-options
+$ gsettings get org.nexaris.background picture-options</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bild-filnamn</term>
+        <listitem>
+          <para>(s) Fil som ska användas för bakgrundsbilden.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-filename
+$ gsettings get org.nexaris.background picture-filename</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bild-opacitet</term>
+        <listitem>
+          <para>(i) Opacitet med vilken man kan teckna bakgrundsbilden.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-opacity
+$ gsettings get org.nexaris.background picture-opacity</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>primärfärg</term>
+        <listitem>
+          <para>(s) Vänster eller övre färg när du ritar gradienter, eller den fasta färgen.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/primary-color
+$ gsettings get org.nexaris.background primary-color</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>sekundär färg</term>
+        <listitem>
+          <para>(s) Höger eller undre färg när du ritar gradienter, används inte för enfärgad färg.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/secondary-color
+$ gsettings get org.nexaris.background secondary-color</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>färg-skuggning-typ</term>
+        <listitem>
+          <para>() Hur bakgrundsfärgen ska skuggas. Möjliga värden är "horizontal-gradient", "vertical-gradient" och "solid".</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/color-shading-type
+$ gsettings get org.nexaris.background color-shading-type</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.debug">
+    <title>Dconf-katalog: /org/nexaris/debug/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/debug/
+$ gsettings list-keys org.nexaris.debug</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>caja</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/caja
+$ gsettings get org.nexaris.debug caja</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>marco</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/marco
+$ gsettings get org.nexaris.debug marco</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-session</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-session
+$ gsettings get org.nexaris.debug nexaris-session</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-settings-daemon</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-settings-daemon
+$ gsettings get org.nexaris.debug nexaris-settings-daemon</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-panel</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-panel
+$ gsettings get org.nexaris.debug nexaris-panel</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.file-views">
+    <title>Dconf-katalog: /org/nexaris/desktop/file-views/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/file-views/
+$ gsettings list-keys org.nexaris.file-views</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>ikon-tema</term>
+        <listitem>
+          <para>(s) Tema som används för att visa filikoner.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/file-views/icon-theme
+$ gsettings get org.nexaris.file-views icon-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.interface">
+    <title>Dconf-katalog: /org/nexaris/desktop/gränssnitt/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/interface/
+$ gsettings list-keys org.nexaris.interface</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>tillgänglighet</term>
+        <listitem>
+          <para>(b) Huruvida applikationer ska ha tillgänglighetsstöd.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/accessibility
+$ gsettings get org.nexaris.interface accessibility</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>aktivera animationer</term>
+        <listitem>
+          <para>(b) Om animationer ska visas. Obs: Det här är en global nyckel som ändrar beteendet hos fönsterhanteraren, panelen etc.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/enable-animations
+$ gsettings get org.nexaris.interface enable-animations</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menyer-har-tagit-av</term>
+        <listitem>
+          <para>(b) Huruvida menyer ska ha en avrivning.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menus-have-tearoff
+$ gsettings get org.nexaris.interface menus-have-tearoff</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>verktygsfält-stil</term>
+        <listitem>
+          <para>(s) Verktygsfältets stil. Giltiga värden är "both", "both-horiz", "icons" och "text".</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-style
+$ gsettings get org.nexaris.interface toolbar-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menyer-har-ikoner</term>
+        <listitem>
+          <para>(b) Huruvida menyer får visa en ikon bredvid en menypost.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menus-have-icons
+$ gsettings get org.nexaris.interface menus-have-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>knappar-har-ikoner</term>
+        <listitem>
+          <para>(b) Huruvida knappar kan visa en ikon utöver knapptexten.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/buttons-have-icons
+$ gsettings get org.nexaris.interface buttons-have-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menyraden avtagbar</term>
+        <listitem>
+          <para>(b) Om användaren kan ta bort menyrader och flytta runt dem.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menubar-detachable
+$ gsettings get org.nexaris.interface menubar-detachable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>verktygsfältet avtagbart</term>
+        <listitem>
+          <para>(b) Om användaren kan ta bort verktygsfält och flytta runt dem.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-detachable
+$ gsettings get org.nexaris.interface toolbar-detachable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>verktygsfält-ikoner-storlek</term>
+        <listitem>
+          <para>(s) Storlek på ikonerna i verktygsfälten, antingen "small-toolbar" eller "large-toolbar".</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-icons-size
+$ gsettings get org.nexaris.interface toolbar-icons-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>markör-blink</term>
+        <listitem>
+          <para>(b) Om markören ska blinka.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/cursor-blink
+$ gsettings get org.nexaris.interface cursor-blink</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>markör-blink-tid</term>
+        <listitem>
+          <para>(i) Längd på markörens blinkcykel, i millisekunder.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/cursor-blink-time
+$ gsettings get org.nexaris.interface cursor-blink-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>ikon-tema</term>
+        <listitem>
+          <para>(s) Ikontema som ska användas för panelen, Caja etc.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/icon-theme
+$ gsettings get org.nexaris.interface icon-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-theme</term>
+        <listitem>
+          <para>(s) Grundnamn för standardtemat som används av gtk+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-theme
+$ gsettings get org.nexaris.interface gtk-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-key-theme</term>
+        <listitem>
+          <para>(s) Grundnamn för standardtemat som används av gtk+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-key-theme
+$ gsettings get org.nexaris.interface gtk-key-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-color-scheme</term>
+        <listitem>
+          <para>(s) En '\n'-separerad lista med "name:color" enligt definitionen i inställningen "gtk-color-scheme</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-color-scheme
+$ gsettings get org.nexaris.interface gtk-color-scheme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>font-namn</term>
+        <listitem>
+          <para>(s) Namnet på det standardteckensnitt som används av gtk+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/font-name
+$ gsettings get org.nexaris.interface font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-preedit-style</term>
+        <listitem>
+          <para>(s) Namn på GTK+ inmatningsmetod Preedit Style som används av gtk+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-preedit-style
+$ gsettings get org.nexaris.interface gtk-im-preedit-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-status-style</term>
+        <listitem>
+          <para>(s) Namn på GTK+-ingångsmetoden Status Stil som används av gtk+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-status-style
+$ gsettings get org.nexaris.interface gtk-im-status-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-module</term>
+        <listitem>
+          <para>(s) Namnet på den inmatningsmetodmodul som används av GTK+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-module
+$ gsettings get org.nexaris.interface gtk-im-module</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-dialogs-use-header</term>
+        <listitem>
+          <para>(b) Om inbyggda GTK+-dialogrutor som t.ex. filväljaren, färgväljaren eller typsnittsväljaren ska använda en rubrikrad högst upp för att visa åtgärdswidgets, eller ett åtgärdsområde längst ned. Denna inställning påverkar inte anpassade dialogrutor som använder GtkDialog direkt, eller meddelandedialogrutor.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-dialogs-use-header
+$ gsettings get org.nexaris.interface gtk-dialogs-use-header</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-overlay-scrolling</term>
+        <listitem>
+          <para>(b) Om inbyggda GTK+-skrollade fönster ska använda överlagringsrullning. Överlagrad rullning döljer och minskar storleken på rullningslisten tills den får fokus.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-overlay-scrolling
+$ gsettings get org.nexaris.interface gtk-overlay-scrolling</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-enable-animations</term>
+        <listitem>
+          <para>(b) Huruvida animationer för hela verktygslådan ska aktiveras.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-enable-animations
+$ gsettings get org.nexaris.interface gtk-enable-animations</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>dokumentets typsnittsnamn</term>
+        <listitem>
+          <para>(s) Namnet på det standardteckensnitt som används för att läsa dokument.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/document-font-name
+$ gsettings get org.nexaris.interface document-font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>monospace-typsnitt-namn</term>
+        <listitem>
+          <para>(s) Namn på ett monospaced (fast bredd) typsnitt för användning på platser som terminaler.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/monospace-font-name
+$ gsettings get org.nexaris.interface monospace-font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>använda anpassat typsnitt</term>
+        <listitem>
+          <para>(b) Huruvida ett anpassat teckensnitt ska användas i gtk+ -program.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/use-custom-font
+$ gsettings get org.nexaris.interface use-custom-font</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>statusfältmätare till höger</term>
+        <listitem>
+          <para>(b) Om en statusstapel ska visas till höger.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/status-bar-meter-on-right
+$ gsettings get org.nexaris.interface status-bar-meter-on-right</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>fil-väljare-backend</term>
+        <listitem>
+          <para>(s) Modul som ska användas som filsystem-modell för widgeten GtkFileChooser. Möjliga värden är "gio" och "gtk+".</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/file-chooser-backend
+$ gsettings get org.nexaris.interface file-chooser-backend</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menubar-acceleration</term>
+        <listitem>
+          <para>(s) Kortkommando på tangentbordet för att öppna menyerna.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menubar-accel
+$ gsettings get org.nexaris.interface menubar-accel</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>visa meny för inmatningsmetod</term>
+        <listitem>
+          <para>(b) Om kontextmenyerna för poster och textvyer ska erbjuda att ändra inmatningsmetod.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/show-input-method-menu
+$ gsettings get org.nexaris.interface show-input-method-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>visa-unicode-meny</term>
+        <listitem>
+          <para>(b) Om kontextmenyerna för poster och textvyer ska erbjuda att infoga styrtecken.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/show-unicode-menu
+$ gsettings get org.nexaris.interface show-unicode-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-decoration-layout</term>
+        <listitem>
+          <para>(s) Denna inställning avgör vilka knappar som ska placeras i titelfältet i dekorerade fönster på klientsidan och om de ska placeras till vänster eller höger. Se https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-decoration-layout.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-decoration-layout
+$ gsettings get org.nexaris.interface gtk-decoration-layout</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-shell-shows-app-menu</term>
+        <listitem>
+          <para>(b) Denna inställning avgör var programmenyn ska visas - i ett fönster eller på en panel med MenuModel-protokoll. Se https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-shell-shows-app-menu.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-shell-shows-app-menu
+$ gsettings get org.nexaris.interface gtk-shell-shows-app-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-shell-shows-menubar</term>
+        <listitem>
+          <para>(b) Denna inställning avgör var fönstermenyer ska visas - i ett fönster eller på en panel med MenuModel-protokoll. Se https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-shell-shows-menubar.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-shell-shows-menubar
+$ gsettings get org.nexaris.interface gtk-shell-shows-menubar</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>automatic-mnemonics</term>
+        <listitem>
+          <para>(b) Huruvida mnemonics automatiskt ska visas och döljas när användaren trycker på Alt-tangenten.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/automatic-mnemonics
+$ gsettings get org.nexaris.interface automatic-mnemonics</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>fönster-skalnings-faktor</term>
+        <listitem>
+          <para>(i) Detta styr GTK:s skalfaktor som mappar från fönsterkoordinater till enhetens faktiska pixlar. På traditionella system är detta 1, men på skärmar med mycket hög densitet (t.ex. HiDPI, Retina) kan detta vara ett högre värde (ofta 2). Ställ in till 0 för automatisk detektering.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/window-scaling-factor
+$ gsettings get org.nexaris.interface window-scaling-factor</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>fönster-skalningsfaktor-qt-sync</term>
+        <listitem>
+          <para>(b) Denna inställning avgör om Nexaris kontrollerar skalfaktorn för QT-program. Aktivera för att synkronisera med GTK-skalfaktorn när sessionen initieras, inaktivera för att styra detta värde på annat håll. Kräver omstart av din session.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/window-scaling-factor-qt-sync
+$ gsettings get org.nexaris.interface window-scaling-factor-qt-sync</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-enable-primary-paste</term>
+        <listitem>
+          <para>(b) Om sant använder gtk+ det primära klistra in-valet, som vanligtvis utlöses av ett klick med musens mittknapp.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-enable-primary-paste
+$ gsettings get org.nexaris.interface gtk-enable-primary-paste</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.lockdown">
+    <title>Dconf-katalog: /org/nexaris/desktop/lockdown/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/lockdown/
+$ gsettings list-keys org.nexaris.lockdown</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>inaktivera-kommandorad</term>
+        <listitem>
+          <para>(b) Förhindra användaren från att komma åt terminalen eller ange en kommandorad som ska köras. Detta skulle t.ex. göra det omöjligt att komma åt panelens dialogruta "Kör program".</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-command-line
+$ gsettings get org.nexaris.lockdown disable-command-line</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>inaktivera spara-till-disk</term>
+        <listitem>
+          <para>(b) Förhindra användaren från att spara filer på disken. Detta skulle till exempel göra det omöjligt att komma åt "Spara som"-dialogrutorna i alla program.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-save-to-disk
+$ gsettings get org.nexaris.lockdown disable-save-to-disk</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>avaktivera utskrift</term>
+        <listitem>
+          <para>(b) Förhindra användaren från att skriva ut. Detta skulle t.ex. innebära att alla program inte har tillgång till dialogrutan "Skriv ut".</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-printing
+$ gsettings get org.nexaris.lockdown disable-printing</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>inaktivera utskriftsuppsättning</term>
+        <listitem>
+          <para>(b) Förhindra användaren från att ändra utskriftsinställningar. Detta skulle t.ex. innebära att alla program inte har tillgång till dialogrutan "Print Setup".</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-print-setup
+$ gsettings get org.nexaris.lockdown disable-print-setup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>inaktivera användarväxling</term>
+        <listitem>
+          <para>(b) Hindra användaren från att byta till ett annat konto medan hans session är aktiv.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-user-switching
+$ gsettings get org.nexaris.lockdown disable-user-switching</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>avaktivera låsning av skärm</term>
+        <listitem>
+          <para>(b) Hindra användaren från att låsa skärmen.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-lock-screen
+$ gsettings get org.nexaris.lockdown disable-lock-screen</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>inaktivera applikationshanterare</term>
+        <listitem>
+          <para>(b) Förhindra att program som hanterar URL- eller MIME-typer körs.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-application-handlers
+$ gsettings get org.nexaris.lockdown disable-application-handlers</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>inaktivera temainställningar</term>
+        <listitem>
+          <para>(b) Förhindra användaren från att ändra temainställningar.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-theme-settings
+$ gsettings get org.nexaris.lockdown disable-theme-settings</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>inaktivera utloggning</term>
+        <listitem>
+          <para>(b) Förhindra att användaren loggar ut.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-log-out
+$ gsettings get org.nexaris.lockdown disable-log-out</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.peripherals-keyboard">
+    <title>Dconf-katalog: /org/nexaris/skrivbord/kringutrustning/tangentbord/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/peripherals/keyboard/
+$ gsettings list-keys org.nexaris.peripherals-keyboard</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>upprepa</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/repeat
+$ gsettings get org.nexaris.peripherals-keyboard repeat</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>klick</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/click
+$ gsettings get org.nexaris.peripherals-keyboard click</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>procentsats</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/rate
+$ gsettings get org.nexaris.peripherals-keyboard rate</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>senarelägg</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/delay
+$ gsettings get org.nexaris.peripherals-keyboard delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>click-volume</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/click-volume
+$ gsettings get org.nexaris.peripherals-keyboard click-volume</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-mode</term>
+        <listitem>
+          <para>(s) möjliga värden är "on", "off" och "custom".</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-mode
+$ gsettings get org.nexaris.peripherals-keyboard bell-mode</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-pitch</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-pitch
+$ gsettings get org.nexaris.peripherals-keyboard bell-pitch</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-duration</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-duration
+$ gsettings get org.nexaris.peripherals-keyboard bell-duration</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-custom-file</term>
+        <listitem>
+          <para>(s) Filnamn för det klockljud som ska spelas upp.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-custom-file
+$ gsettings get org.nexaris.peripherals-keyboard bell-custom-file</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>kom ihåg-numlock-status</term>
+        <listitem>
+          <para>(b) När den är inställd på true kommer Nexaris att komma ihåg tillståndet för NumLock LED mellan sessioner.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/remember-numlock-state
+$ gsettings get org.nexaris.peripherals-keyboard remember-numlock-state</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>numlock-tillstånd</term>
+        <listitem>
+          <para>() Det ihågkomna tillståndet för NumLock LED.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/numlock-state
+$ gsettings get org.nexaris.peripherals-keyboard numlock-state</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.peripherals-mouse">
+    <title>Dconf-katalog: /org/nexaris/desktop/kringutrustning/mouse/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/peripherals/mouse/
+$ gsettings list-keys org.nexaris.peripherals-mouse</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>vänsterhänt</term>
+        <listitem>
+          <para>(b) Byt vänster och höger musknapp för vänsterhänta möss.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/left-handed
+$ gsettings get org.nexaris.peripherals-mouse left-handed</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>rörelse-acceleration</term>
+        <listitem>
+          <para>(d) Accelerationsmultiplikator för musrörelser. Ett värde på -1 är systemets standardvärde.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/motion-acceleration
+$ gsettings get org.nexaris.peripherals-mouse motion-acceleration</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>rörelse-tröskel</term>
+        <listitem>
+          <para>(i) Avstånd i pixlar som pekaren måste förflytta sig innan accelererad musrörelse aktiveras. Ett värde på -1 är systemets standardvärde.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/motion-threshold
+$ gsettings get org.nexaris.peripherals-mouse motion-threshold</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>drag-tröskel</term>
+        <listitem>
+          <para>(i) Avstånd innan ett drag påbörjas.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/drag-threshold
+$ gsettings get org.nexaris.peripherals-mouse drag-threshold</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>dubbelklicka</term>
+        <listitem>
+          <para>(i) Längd på ett dubbelklick.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/double-click
+$ gsettings get org.nexaris.peripherals-mouse double-click</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mittenknapp-aktiverad</term>
+        <listitem>
+          <para>(b) Möjliggör emulering av den mellersta musknappen genom samtidig klickning på vänster och höger knapp.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/middle-button-enabled
+$ gsettings get org.nexaris.peripherals-mouse middle-button-enabled</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>lokalisera pekare</term>
+        <listitem>
+          <para>(b) Markerar pekarens aktuella position när kontrolltangenten trycks in och släpps.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/locate-pointer
+$ gsettings get org.nexaris.peripherals-mouse locate-pointer</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>markör-tema</term>
+        <listitem>
+          <para>(s) Namn på markörens tema.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/cursor-theme
+$ gsettings get org.nexaris.peripherals-mouse cursor-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>markör-storlek</term>
+        <listitem>
+          <para>(i) Storlek på den markör som refereras till av cursor_theme.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/cursor-size
+$ gsettings get org.nexaris.peripherals-mouse cursor-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.sound">
+    <title>Dconf-katalog: /org/nexaris/desktop/sound/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/sound/
+$ gsettings list-keys org.nexaris.sound</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>standard-mixer-enhet</term>
+        <listitem>
+          <para>(s) Den standardmixer som används av multimediatangentbindningarna.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/default-mixer-device
+$ gsettings get org.nexaris.sound default-mixer-device</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>standard-mixer-spår</term>
+        <listitem>
+          <para>(as) De standardmixerspår som används av multimediaknappbindningarna.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/default-mixer-tracks
+$ gsettings get org.nexaris.sound default-mixer-tracks</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>aktivera-esd</term>
+        <listitem>
+          <para>(b) Aktivera start av ljudserver.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/enable-esd
+$ gsettings get org.nexaris.sound enable-esd</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>evenemangsljud</term>
+        <listitem>
+          <para>(b) Huruvida ljud ska spelas upp vid användarhändelser.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/event-sounds
+$ gsettings get org.nexaris.sound event-sounds</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>tema-namn</term>
+        <listitem>
+          <para>(s) Det XDG-ljudtema som ska användas för evenemangsljud.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/theme-name
+$ gsettings get org.nexaris.sound theme-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>input-feedback-ljud</term>
+        <listitem>
+          <para>(b) Om ljud ska spelas upp vid inmatningshändelser.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/input-feedback-sounds
+$ gsettings get org.nexaris.sound input-feedback-sounds</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.thumbnail-cache">
+    <title>Dconf-katalog: /org/nexaris/desktop/thumbnail-cache/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/thumbnail-cache/
+$ gsettings list-keys org.nexaris.thumbnail-cache</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>maximal ålder</term>
+        <listitem>
+          <para>(i) Maximal ålder för miniatyrbilder i cacheminnet, i dagar. Sätt till -1 för att inaktivera rengöring.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnail-cache/maximum-age
+$ gsettings get org.nexaris.thumbnail-cache maximum-age</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>maximal storlek</term>
+        <listitem>
+          <para>(i) Maximal storlek på cacheminnet för miniatyrbilder, i megabyte. Sätts till -1 för att inaktivera rensning.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnail-cache/maximum-size
+$ gsettings get org.nexaris.thumbnail-cache maximum-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.thumbnailers">
+    <title>Dconf-katalog: /org/nexaris/desktop/thumbnailers/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/thumbnailers/
+$ gsettings list-keys org.nexaris.thumbnailers</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>avaktivera-alla</term>
+        <listitem>
+          <para>(b) Ställ in till true för att inaktivera alla externa thumbnailer-program, oberoende av om de är oberoende inaktiverade/aktiverade.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnailers/disable-all
+$ gsettings get org.nexaris.thumbnailers disable-all</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>inaktivera</term>
+        <listitem>
+          <para>(as) Miniatyrbilder skapas inte för filer vars mime-typ finns med i listan.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnailers/disable
+$ gsettings get org.nexaris.thumbnailers disable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.typing-break">
+    <title>Dconf-katalog: /org/nexaris/desktop/typing-break/</title>
+    <para>För att få en lista över dconf-nycklar kör du något av följande kommandon:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/typing-break/
+$ gsettings list-keys org.nexaris.typing-break</screen>
+    </para>
+    <para>I följande lista över dconf-nycklar visas datatypen för dconf-nyckeln inom parentes, bredvid beskrivningen, om den finns tillgänglig. Listan innehåller också ett exempel på hur du läser nyckelns värde med hjälp av kommandona <command>dconf</command> eller <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Lista över dconf-nycklar</title>
+      </info>
+      <varlistentry>
+        <term>typ-tid</term>
+        <listitem>
+          <para>(i) Antal minuter av skrivtid innan pausläget startar.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/type-time
+$ gsettings get org.nexaris.typing-break type-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>break-time</term>
+        <listitem>
+          <para>(i) Antal minuter som skrivpausen ska vara.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/break-time
+$ gsettings get org.nexaris.typing-break break-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>allow-postpone</term>
+        <listitem>
+          <para>(b) Huruvida skärmen för skrivpaus kan skjutas upp eller inte.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/allow-postpone
+$ gsettings get org.nexaris.typing-break allow-postpone</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>aktiverad</term>
+        <listitem>
+          <para>(b) Om tangentbordslåsning är aktiverad eller inte.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/enabled
+$ gsettings get org.nexaris.typing-break enabled</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+</section>

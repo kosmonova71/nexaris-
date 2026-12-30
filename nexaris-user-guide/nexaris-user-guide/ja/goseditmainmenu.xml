@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="menubar" xml:lang="ja">
+    <info><title>メインのメニューバーの使い方</title></info>
+  
+  <!-- preserve id for backwards compatibility: 2.12 -->
+  <anchor xml:id="goseditmainmenu-1"/><!-- Working With Menus -->
+  <anchor xml:id="goseditmainmenu-2"/><!-- Introduction to Menus -->  
+  <anchor xml:id="goseditmainmenu-5"/><!-- Menu Features -->
+  <anchor xml:id="goseditmainmenu-11"/><!-- Menu Item Popup Menu -->
+  <anchor xml:id="goseditmainmenu-51"/><!-- Actions Menu -->
+  <anchor xml:id="menus-introduction"/><!-- Introduction to Menus --> 
+        
+  <highlights>
+    <para>この章では Nexaris パネルにあるメニューバーの使い方について説明します。</para>
+  </highlights>
+  <indexterm><primary>メニュー</primary> <secondary>あらまし</secondary></indexterm>
+  <indexterm><primary>メニュー</primary> <secondary>クラシックメニュー</secondary> <see>クラシックメニュー</see></indexterm>
+  <indexterm><primary>クラシックメニュー</primary>の<secondary>あらまし</secondary></indexterm>  
+
+  <para>クラシックメニューは、Nexaris デスクトップにアクセスする場合、重要な部分です。<guimenu>アプリケーション</guimenu>メニューを使っていろいろなアプリケーションを起動し、<guimenu>場所</guimenu>メニューからお使いのコンピュータやネットワーク上の場所を開いたり、<guimenu>システム</guimenu>メニューから自分のシステムを独自に設定したり、Nexaris のヘルプを取得したり、Nexaris からログアウトしたり、コンピュータをシャットダウンしたりします。</para>
+  <para>これ以降の節では、こうした３つのメニューについて説明します。</para>
+  <tip><para>標準の設定では、クラシックメニューは<xref linkend="top-panel"/>にあります。他のパネルオブジェクトと同様に、クラシックメニューを別のパネルに移動させたり、パネル内に複数のクラシックメニューの実体を置くことができます。この点については、<xref linkend="panel-menus"/>をご覧ください。</para></tip>
+
+  <section xml:id="applications-menu"><info><title>アプリケーション・メニュー</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goseditmainmenu-8"/>
+    <indexterm><primary>メニュー</primary> <secondary>アプリケーション・メニュー</secondary></indexterm>
+    <para><guimenu>アプリケーション</guimenu>・メニューより、システムにインストールした各種アプリケーションを起動することが可能であり、いろいろなサブメニューが階層構造になっています。</para>
+    <para>サブメニューには、カテゴリがそれぞれ割り当てられています。例えば、<guimenu>サウンドとビデオ</guimenu>というサブメニューには、CD を再生したりサウンドを録音するためのアプリケーションが格納されています。</para>
+    <para>アプリケーションを起動する手順は次のとおりです:</para>
+    <orderedlist>
+      <listitem><para><guimenu>アプリケーション</guimenu>・メニューをクリックして開く</para></listitem>
+      <listitem><para>起動したいアプリケーションのあるカテゴリに向けて、マウスを下に移動させます。各サブメニューは、マウスがカテゴリの上に置かれたときに開きます。</para></listitem>
+      <listitem><para>サブメニューの中から、アプリケーションに対応するメニュー項目をクリックする</para></listitem>
+    </orderedlist>
+    <para>新規にアプリケーションをインストールすると、自動的にそのアプリケーションが所属するカテゴリに追加されます。例えば、インスタント・メッセンジャー・アプリケーションとか VoIP アプリケーション、あるいは FTP クライアントをインストールすると、それらに対応するメニュー項目が<guimenu>インターネット</guimenu>というサブメニューの中に表示されます。</para>
+  </section>
+
+  <section xml:id="places-menu"><info><title>場所メニュー</title></info>
+    <indexterm><primary>場所メニュー</primary></indexterm>
+    <para><guimenu>場所</guimenu>メニューはお使いのコンピュータとローカルなネットワーク上にあるいろいろな場所に素早く移動する手段を提供します。<guimenu>場所</guimenu>メニューを使うと、次のようなアイテムを開くことができます:</para>
+    <itemizedlist>
+      <listitem><para>ユーザのホームフォルダ</para></listitem>    
+      <listitem><para>デスクトップ・フォルダで、これはデスクトップに表示する項目に対応します。</para></listitem>    
+      <listitem><para>Caja のブックマークに格納されているアイテム (詳細は「<xref linkend="caja-bookmarks"/>」を参照のこと)</para></listitem>
+      <listitem><para>自分のコンピュータ (すべてのドライブを含む)</para></listitem>
+      <listitem><para>Caja の CD/DVD 作成機能用のフォルダ (詳細は「<xref linkend="caja-cdwriter"/>」を参照のこと)</para></listitem>
+      <listitem><para>ローカルのネットワーク (詳細は「<xref linkend="caja-accessnetwork"/>」を参照のこと)</para></listitem>
+    </itemizedlist>
+    
+    <para>メニューにある最後の３つの項目は、場所を開くというよりはアクションを実行するものです。</para>    
+                   
+    <itemizedlist>          
+      <listitem><para><guimenuitem>サーバへ接続</guimenuitem>を使うと、ネットワーク上のサーバに接続できます。 (詳細は「<xref linkend="caja-server-connect"/>」参照)</para></listitem>
+      <listitem><para><guimenuitem>ファイルの検索</guimenuitem>を使うと、コンピュータ上のファイルを検索することができます。詳細は<ulink type="help" url="help:nexaris-search-tool">ファイルの検索マニュアル</ulink>参照。</para></listitem>
+      <listitem><para><guimenuitem>最近開いた文書</guimenuitem>というサブメニューには最近、このデスクトップから開いた文書の一覧が表示されています。サブメニューの最後のメニュー項目は、この一覧をクリアするものです。</para></listitem>                  
+    </itemizedlist>                
+  </section>
+
+  <section xml:id="desktop-menu"><info><title>システム・メニュー</title></info>
+    <indexterm><primary>システム・メニュー</primary></indexterm>
+    <para><guimenu>システム</guimenu>メニューでは、Nexaris デスクトップの各種設定、Nexaris の使い方のヘルプ、ログアウトやシャットダウンを行うことができます。なお、ヘルプは今ご覧になっているマニュアルです。</para>  
+    <itemizedlist>
+      <listitem><para><guimenuitem>コントロールセンタ</guimenuitem>というメニュー項目にはコンピュータを設定するためのツールが含まれています。これらの設定ツールの使い方の詳細は<xref linkend="prefs"/>を参照してください。</para></listitem>
+      <listitem><para><guimenuitem>ヘルプ</guimenuitem>というメニュー項目は、ヘルプ・ブラウザを起動します。</para></listitem>
+      <listitem><para><guimenuitem>Nexaris について</guimenuitem>というメニュー項目は、 Nexaris を簡単に紹介したり、 Nexaris のウェブサイトや著作権表示へのリンクを提供するダイアログを起動します。</para></listitem>
+      <listitem><para><guimenuitem>画面のロック</guimenuitem>というメニュー項目はスクリーンセーバを起動し、パスワードを入力するとデスクトップに戻ります。詳細は「<xref linkend="lock-screen"/>」を参照してください。</para></listitem>
+      <listitem><para><guimenuitem>ログアウト</guimenuitem>を選択すると Nexaris からログアウトしたり、他のユーザに変更したりできます。</para></listitem>
+      <listitem><para><guimenuitem>シャットダウン</guimenuitem>を選択すると、現在の Nexaris セッションを終了して、コンピュータの電源を切るか再起動します。</para></listitem>
+     </itemizedlist>
+     
+     <para>ログアウトとシャットダウンについて、詳細は「<xref linkend="shutdown"/>」をご覧ください。</para> 
+
+  </section>
+
+  <section xml:id="menu-editor"><info><title>メニューバーのカスタマイズ</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goseditmainmenu-54"/>
+    <indexterm><primary>メニュー</primary> <secondary>カスタマイズ</secondary></indexterm>
+
+    <para>次のメニューの中の項目を変更することができます：</para>
+    <itemizedlist>
+      <listitem>
+        <para><guimenu>アプリケーション</guimenu>・メニュー</para>
+      </listitem>
+      <listitem>
+        <para><menuchoice><guimenu>システム</guimenu><guisubmenu>設定</guisubmenu></menuchoice>サブメニュー</para>
+      </listitem>
+      <listitem>
+        <para><menuchoice><guimenu>システム</guimenu><guisubmenu>管理者向け</guisubmenu></menuchoice>サブメニュー</para>
+      </listitem>
+    </itemizedlist>
+    
+    <para>これらのメニュー項目を編集する場合は、パネルのメニューバーの上で右クリックして<guimenuitem>メニューの編集</guimenuitem>を選択します。すると、<guilabel>メインメニュー</guilabel>・ウィンドウが開きます。</para>
+    <para><guilabel>メインメニュー</guilabel>・ウィンドウの左側のペインには、メニューが一覧表示されています。ツリーのエキスパンダをクリックして、その下にあるサブメニューを表示したり隠したりできます。左側のペインからメニュー項目を一つ選択すると、右側のペインにそのサブメニューが表示されます。</para>
+    <para>メニューからメニュー項目を削除する場合は、一覧の選択を解除してください。もう一度選択することでメニューに戻すことができます。</para>
+
+  </section>
+</chapter>

@@ -1,0 +1,1727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:its="http://www.w3.org/2005/11/its" version="5.0" its:version="2.0" xml:id="nexaris-dconf-list" xml:lang="fr">
+  <info>
+    <title>Liste des clés Dconf de Nexaris Desktop</title>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Vincent Renardias</db:firstname>
+      </db:personname>
+      <db:email>vincent@ldsol.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>1998-2000.</db:year>
+      
+      <db:holder>Vincent Renardias</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Joaquim Fellmann</db:firstname>
+      </db:personname>
+      <db:email>joaquim@hrnet.fr</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2000.</db:year>
+      
+      <db:holder>Joaquim Fellmann</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Christophe Merlet</db:firstname>
+      </db:personname>
+      <db:email>redfox@redfoxcenter.org</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2000-2006.</db:year>
+      
+      <db:holder>Christophe Merlet</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Christophe Fergeau</db:firstname>
+      </db:personname>
+      <db:email>teuf@users.sourceforge.net</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2002-2003.</db:year>
+      
+      <db:holder>Christophe Fergeau</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Sun G11n</db:firstname>
+      </db:personname>
+      <db:email>gnome_int_l10n@ireland.sun.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2002.</db:year>
+      
+      <db:holder>Sun G11n</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Robert-André Mauchin</db:firstname>
+      </db:personname>
+      <db:email>zebob.m@pengzone.org</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2006-2008.</db:year>
+      
+      <db:holder>Robert-André Mauchin</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Stéphane Raimbault</db:firstname>
+      </db:personname>
+      <db:email>stephane.raimbault@gmail.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2007.</db:year>
+      
+      <db:holder>Stéphane Raimbault</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Yannick Tailliez</db:firstname>
+      </db:personname>
+      <db:email>ytdispatch-libre@yahoo.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2008.</db:year>
+      
+      <db:holder>Yannick Tailliez</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Claude Paroz</db:firstname>
+      </db:personname>
+      <db:email>claude@2xlibre.net</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2008-2010.</db:year>
+      
+      <db:holder>Claude Paroz</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Gérard Baylard</db:firstname>
+      </db:personname>
+      <db:email>gerard dot b at bbox dot fr</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2010</db:year>
+      
+      <db:holder>Gérard Baylard</db:holder>
+    </db:copyright>
+  </info>
+  <section xml:id="org.nexaris.accessibility-keyboard">
+    <title>Répertoire Dconf : /org/nexaris/desktop/accessibility/keyboard/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/accessibility/keyboard/
+$ gsettings list-keys org.nexaris.accessibility-keyboard</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">enable</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/enable
+$ gsettings get org.nexaris.accessibility-keyboard enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">feature-state-change-beep</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/feature-state-change-beep
+$ gsettings get org.nexaris.accessibility-keyboard feature-state-change-beep</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">timeout-enable</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/timeout-enable
+$ gsettings get org.nexaris.accessibility-keyboard timeout-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">timeout</term>
+        <listitem>
+          <para xml:lang="en">(i) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/timeout
+$ gsettings get org.nexaris.accessibility-keyboard timeout</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">bouncekeys-enable</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">bouncekeys-delay</term>
+        <listitem>
+          <para xml:lang="en">(i) Ignore multiple presses of the _same_ key within @delay milliseconds.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-delay
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">bouncekeys-beep-reject</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-beep-reject
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-beep-reject</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">mousekeys-enable</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">mousekeys-max-speed</term>
+        <listitem>
+          <para xml:lang="en">(i) How many pixels per second to move at the maximum speed.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-max-speed
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-max-speed</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">mousekeys-accel-time</term>
+        <listitem>
+          <para xml:lang="en">(i) How many milliseconds it takes to go from 0 to maximum speed.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-accel-time
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-accel-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">mousekeys-init-delay</term>
+        <listitem>
+          <para xml:lang="en">(i) How many milliseconds to wait before mouse movement keys start to operate.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-init-delay
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-init-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">slowkeys-enable</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">slowkeys-delay</term>
+        <listitem>
+          <para>(i) Ne pas accepter une touche comme étant pressée à moins qu'elle ne l'ait été au moins durant @delay millisecondes.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-delay
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">slowkeys-beep-press</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-press
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-press</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">slowkeys-beep-accept</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-accept
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-accept</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">slowkeys-beep-reject</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-reject
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-reject</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">stickykeys-enable</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">stickykeys-latch-to-lock</term>
+        <listitem>
+          <para>(b) Les modificateurs de loquet sont pressés deux fois de suite jusqu’à ce que le même modificateur soit pressé de nouveau.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-latch-to-lock
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-latch-to-lock</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">stickykeys-two-key-off</term>
+        <listitem>
+          <para xml:lang="en">(b) Disable if two keys are pressed at the same time.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-two-key-off
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-two-key-off</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">stickykeys-modifier-beep</term>
+        <listitem>
+          <para>(b) Bip lorsqu'un modificateur est pressé.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-modifier-beep
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-modifier-beep</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>togglekeys-enable</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/togglekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard togglekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.accessibility-startup">
+    <title xml:lang="en">Dconf Directory: /org/nexaris/desktop/accessibility/startup/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/accessibility/startup/
+$ gsettings list-keys org.nexaris.accessibility-startup</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">exec-ats</term>
+        <listitem>
+          <para>(as) Liste des applications d'aide technique à lancer lors de l'ouverture d'une session de bureau Nexaris. </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/startup/exec-ats
+$ gsettings get org.nexaris.accessibility-startup exec-ats</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-at-mobility">
+    <title>Dossier Dconf : /org/nexaris/desktop/applications/at/mobility/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/at/mobility/
+$ gsettings list-keys org.nexaris.applications-at-mobility</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">exec</term>
+        <listitem>
+          <para>(s) Application d'aide technique de mobilité préférée à utiliser pour la connexion, le menu ou la ligne de commande.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/mobility/exec
+$ gsettings get org.nexaris.applications-at-mobility exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">startup</term>
+        <listitem>
+          <para>(b) Indique si Nexaris doit démarrer l'application d'aide technique pour la mobilité préférée à l'ouverture d'une session.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/mobility/startup
+$ gsettings get org.nexaris.applications-at-mobility startup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-at-visual">
+    <title>Dossier Dconf : /org/nexaris/desktop/applications/at/visual/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/at/visual/
+$ gsettings list-keys org.nexaris.applications-at-visual</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">exec</term>
+        <listitem>
+          <para>(s) Application d'aide technique visuelle préférée à utiliser pour l'ouverture d'une session, les menus ou la ligne de commande.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/visual/exec
+$ gsettings get org.nexaris.applications-at-visual exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">startup</term>
+        <listitem>
+          <para>(b) Indique si Nexaris doit démarrer l'application d'aide technique visuelle préférée à l'ouverture d'une session.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/visual/startup
+$ gsettings get org.nexaris.applications-at-visual startup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-browser">
+    <title xml:lang="en">Dconf Directory: /org/nexaris/desktop/applications/browser/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/browser/
+$ gsettings list-keys org.nexaris.applications-browser</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">exec</term>
+        <listitem>
+          <para>(s) Navigateur par défaut pour toutes les adresses web.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/exec
+$ gsettings get org.nexaris.applications-browser exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">needs-term</term>
+        <listitem>
+          <para>(b) Indique si le navigateur par défaut a besoin d'un terminal pour fonctionner.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/needs-term
+$ gsettings get org.nexaris.applications-browser needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nremote</term>
+        <listitem>
+          <para>(b) Indique si le navigateur par défaut comprend le protocole de commande à distance de Netscape.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/nremote
+$ gsettings get org.nexaris.applications-browser nremote</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-calculator">
+    <title xml:lang="en">Dconf Directory: /org/nexaris/desktop/applications/calculator/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/calculator/
+$ gsettings list-keys org.nexaris.applications-calculator</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">exec</term>
+        <listitem>
+          <para>(s) Programme de calculatrice à utiliser lors du démarrage d'applications qui en nécessitent un.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calculator/exec
+$ gsettings get org.nexaris.applications-calculator exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-office.calendar">
+    <title xml:lang="en">Dconf Directory: /org/nexaris/desktop/applications/calendar/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/calendar/
+$ gsettings list-keys org.nexaris.applications-office.calendar</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">exec</term>
+        <listitem>
+          <para>(s) Application de calendrier par défaut</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calendar/exec
+$ gsettings get org.nexaris.applications-office.calendar exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">needs-term</term>
+        <listitem>
+          <para>(b) Indique si l'application de calendrier par défaut nécessite un terminal pour s'exécuter</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calendar/needs-term
+$ gsettings get org.nexaris.applications-office.calendar needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-office.tasks">
+    <title xml:lang="en">Dconf Directory: /org/nexaris/desktop/applications/tasks/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/tasks/
+$ gsettings list-keys org.nexaris.applications-office.tasks</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">exec</term>
+        <listitem>
+          <para>(s) Application de gestion de tâches par défaut</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/tasks/exec
+$ gsettings get org.nexaris.applications-office.tasks exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">needs-term</term>
+        <listitem>
+          <para>(b) Indique si l'application par défaut des tâches nécessite un terminal pour s'exécuter</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/tasks/needs-term
+$ gsettings get org.nexaris.applications-office.tasks needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-terminal">
+    <title xml:lang="en">Dconf Directory: /org/nexaris/desktop/applications/terminal/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/terminal/
+$ gsettings list-keys org.nexaris.applications-terminal</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">exec</term>
+        <listitem>
+          <para>(s) L'émulateur de terminal à utiliser lorsqu'une application en nécessite un.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/terminal/exec
+$ gsettings get org.nexaris.applications-terminal exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">exec-arg</term>
+        <listitem>
+          <para>(s) Paramètre utilisé pour exécuter des programmes dans le terminal défini par la clé « exec ».</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/terminal/exec-arg
+$ gsettings get org.nexaris.applications-terminal exec-arg</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.background">
+    <title xml:lang="en">Dconf Directory: /org/nexaris/desktop/background/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/background/
+$ gsettings list-keys org.nexaris.background</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">draw-background</term>
+        <listitem>
+          <para>(b) Indique que Nexaris doit prendre en charge l'affichage de l'arrière-plan du bureau.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/draw-background
+$ gsettings get org.nexaris.background draw-background</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>show-desktop-icons</term>
+        <listitem>
+          <para>(b) Indique que le gestionnaire de fichiers de Nexaris (Caja) doit prendre en charge l'affichage des icônes du bureau.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/show-desktop-icons
+$ gsettings get org.nexaris.background show-desktop-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">background-fade</term>
+        <listitem>
+          <para>(b) Si l'option est sélectionnée, Nexaris changera le fond d'écran avec un effet de fondu.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/background-fade
+$ gsettings get org.nexaris.background background-fade</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">picture-options</term>
+        <listitem>
+          <para>() Détermine le rendu de l'image définie par wallpaper_filename. Les valeurs possibles sont « wallpaper » (mosaïque), « centered » (centré), « scaled » (redimensionné), « stretched » (étiré), « zoom », « spanned ».</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-options
+$ gsettings get org.nexaris.background picture-options</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">picture-filename</term>
+        <listitem>
+          <para>(s) Fichier à utiliser comme image d'arrière-plan.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-filename
+$ gsettings get org.nexaris.background picture-filename</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">picture-opacity</term>
+        <listitem>
+          <para>(i) Opacité avec laquelle dessiner l'image d'arrière-plan.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-opacity
+$ gsettings get org.nexaris.background picture-opacity</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">primary-color</term>
+        <listitem>
+          <para>(s) Couleur à gauche ou au sommet lors de l'élaboration des dégradés, ou la couleur unie.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/primary-color
+$ gsettings get org.nexaris.background primary-color</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">secondary-color</term>
+        <listitem>
+          <para>(s) Couleur de droite ou du bas quand des dégradés sont dessinés, non utilisée pour la couleur unie.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/secondary-color
+$ gsettings get org.nexaris.background secondary-color</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">color-shading-type</term>
+        <listitem>
+          <para>() Méthode de rendu de la couleur d'arrière-plan. Les valeurs possibles sont « horizontal-gradient » (dégradé horizontal), « vertical-gradient » (dégradé vertical) et « solid » (uni).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/color-shading-type
+$ gsettings get org.nexaris.background color-shading-type</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.debug">
+    <title xml:lang="en">Dconf Directory: /org/nexaris/debug/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/debug/
+$ gsettings list-keys org.nexaris.debug</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term>caja</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/caja
+$ gsettings get org.nexaris.debug caja</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>marco</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/marco
+$ gsettings get org.nexaris.debug marco</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">nexaris-session</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-session
+$ gsettings get org.nexaris.debug nexaris-session</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">nexaris-settings-daemon</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-settings-daemon
+$ gsettings get org.nexaris.debug nexaris-settings-daemon</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-panel</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-panel
+$ gsettings get org.nexaris.debug nexaris-panel</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.file-views">
+    <title xml:lang="en">Dconf Directory: /org/nexaris/desktop/file-views/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/file-views/
+$ gsettings list-keys org.nexaris.file-views</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">icon-theme</term>
+        <listitem>
+          <para>(s) Thème utilisé pour l'affichage des icônes de fichiers.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/file-views/icon-theme
+$ gsettings get org.nexaris.file-views icon-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.interface">
+    <title>Dossier Dconf : /org/nexaris/desktop/interface/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/interface/
+$ gsettings list-keys org.nexaris.interface</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term>accessibilité</term>
+        <listitem>
+          <para>(b) Indique si les applications doivent prendre en charge l'accessibilité.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/accessibility
+$ gsettings get org.nexaris.interface accessibility</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>activer animations</term>
+        <listitem>
+          <para>(b) Indique si les animations doivent être affichées. Note : il s'agit d'une clef générale qui modifie le comportement du gestionnaire des fenêtres, du tableau de bord etc.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/enable-animations
+$ gsettings get org.nexaris.interface enable-animations</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">menus-have-tearoff</term>
+        <listitem>
+          <para>(b) Indique si les menus peuvent être détachés.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menus-have-tearoff
+$ gsettings get org.nexaris.interface menus-have-tearoff</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">toolbar-style</term>
+        <listitem>
+          <para>(s) Style des barres d'outils. Les valeurs possibles sont « both » (texte sous les icônes), « both-horiz » (texte à côté des icônes), « icons » (icônes seules) et « text » (texte seul).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-style
+$ gsettings get org.nexaris.interface toolbar-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">menus-have-icons</term>
+        <listitem>
+          <para>(b) Indique si les menus peuvent afficher une icône à côté d'un élément de menu.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menus-have-icons
+$ gsettings get org.nexaris.interface menus-have-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">buttons-have-icons</term>
+        <listitem>
+          <para>(b) Indique si les boutons peuvent afficher une icône à côté du texte du bouton.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/buttons-have-icons
+$ gsettings get org.nexaris.interface buttons-have-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">menubar-detachable</term>
+        <listitem>
+          <para>(b) Indique si l'utilisateur peut détacher les barres de menus et les déplacer.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menubar-detachable
+$ gsettings get org.nexaris.interface menubar-detachable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">toolbar-detachable</term>
+        <listitem>
+          <para>(b) Indique si l'utilisateur peut détacher les barres d'outils et les déplacer.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-detachable
+$ gsettings get org.nexaris.interface toolbar-detachable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">toolbar-icons-size</term>
+        <listitem>
+          <para>(s) Taille des icônes dans les barres d'outils, c'est-à-dire soit « small-toolbar » (petite barre d'outils), soit « large-toolbar » (grande barre d'outils).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-icons-size
+$ gsettings get org.nexaris.interface toolbar-icons-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">cursor-blink</term>
+        <listitem>
+          <para>(b) Indique si le curseur doit clignoter.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/cursor-blink
+$ gsettings get org.nexaris.interface cursor-blink</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">cursor-blink-time</term>
+        <listitem>
+          <para>(i) Durée du cycle de clignotement du curseur, en millisecondes.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/cursor-blink-time
+$ gsettings get org.nexaris.interface cursor-blink-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">icon-theme</term>
+        <listitem>
+          <para>(s) Thème d'icônes à utiliser pour le tableau de bord, Caja etc.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/icon-theme
+$ gsettings get org.nexaris.interface icon-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-theme</term>
+        <listitem>
+          <para>(s) Nom de base du thème par défaut utilisé par GTK+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-theme
+$ gsettings get org.nexaris.interface gtk-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-key-theme</term>
+        <listitem>
+          <para>(s) Nom de base du thème par défaut utilisé par GTK+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-key-theme
+$ gsettings get org.nexaris.interface gtk-key-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-color-scheme</term>
+        <listitem>
+          <para>(s) Une liste de « nom:couleur » séparés par des '\n' telle que définie par le réglage 'gtk-color-scheme'</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-color-scheme
+$ gsettings get org.nexaris.interface gtk-color-scheme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>font-name</term>
+        <listitem>
+          <para>(s) Nom de la police par défaut utilisée par GTK+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/font-name
+$ gsettings get org.nexaris.interface font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-im-preedit-style</term>
+        <listitem>
+          <para>(s) Nom du style de prédition de la méthode de saisie GTK+ utilisé par GTK+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-preedit-style
+$ gsettings get org.nexaris.interface gtk-im-preedit-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-im-status-style</term>
+        <listitem>
+          <para>(s) Nom du style d'état de la méthode de saisie GTK+ utilisé par GTK+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-status-style
+$ gsettings get org.nexaris.interface gtk-im-status-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-module</term>
+        <listitem>
+          <para>(s) Nom du module de méthode de saisie utilisé par GTK+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-module
+$ gsettings get org.nexaris.interface gtk-im-module</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-dialogs-use-header</term>
+        <listitem>
+          <para>(b) Indique si les boites de dialogues GTK+ comme le sélecteur de fichiers, le sélecteur de couleur ou le sélecteur de police vont utiliser une barre d'en-tête en haut des fenêtres pour afficher des widgets d'action ou s'ils vont utiliser une zone d'action en bas. Ce paramètre n'a aucune incidence sur les boîtes de dialogues personnalisées à l'aide de GtkDialog ou sur les messages de dialogue.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-dialogs-use-header
+$ gsettings get org.nexaris.interface gtk-dialogs-use-header</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-overlay-scrolling</term>
+        <listitem>
+          <para>(b) Indique si les fenêtres avec le défilement inclus dans GTK+ utilisent le défilement de l'agencement. Le défilement de l'agencement cache et réduit la taille des barre de défilement jusqu'à sa sélection.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-overlay-scrolling
+$ gsettings get org.nexaris.interface gtk-overlay-scrolling</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-enable-animations</term>
+        <listitem>
+          <para>(b) Indique si les animations de l'ensemble de la boîte à outils doivent être activées.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-enable-animations
+$ gsettings get org.nexaris.interface gtk-enable-animations</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">document-font-name</term>
+        <listitem>
+          <para>(s) Nom de la police par défaut utilisée pour lire les documents.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/document-font-name
+$ gsettings get org.nexaris.interface document-font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">monospace-font-name</term>
+        <listitem>
+          <para>(s) Nom d'une police à chasse fixe (largeur fixe) à utiliser à des endroits tel que des terminaux.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/monospace-font-name
+$ gsettings get org.nexaris.interface monospace-font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">use-custom-font</term>
+        <listitem>
+          <para>(b) Indique s'il faut utiliser une police personnalisée dans les applications GTK+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/use-custom-font
+$ gsettings get org.nexaris.interface use-custom-font</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>status-bar-meter-on-right</term>
+        <listitem>
+          <para>(b) Indique s'il faut afficher un indicateur de barre d'état sur la droite.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/status-bar-meter-on-right
+$ gsettings get org.nexaris.interface status-bar-meter-on-right</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">file-chooser-backend</term>
+        <listitem>
+          <para>(s) Module à utiliser comme modèle de système de fichiers pour le widget GtkFileChooser. Les valeurs possibles sont « gio » et « gtk+ ».</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/file-chooser-backend
+$ gsettings get org.nexaris.interface file-chooser-backend</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">menubar-accel</term>
+        <listitem>
+          <para>(s) Raccourci clavier pour ouvrir les menus.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menubar-accel
+$ gsettings get org.nexaris.interface menubar-accel</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">show-input-method-menu</term>
+        <listitem>
+          <para>(b) Indique si les menus contextuels des zones de saisie et des vues texte doivent proposer la modification de la méthode de saisie.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/show-input-method-menu
+$ gsettings get org.nexaris.interface show-input-method-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">show-unicode-menu</term>
+        <listitem>
+          <para>(b) Indique si les menus contextuels des zones de saisie et des vues texte doivent offrir l'insertion des caractères de contrôle.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/show-unicode-menu
+$ gsettings get org.nexaris.interface show-unicode-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-decoration-layout</term>
+        <listitem>
+          <para>(s) Ce réglage détermine quels boutons doivent être placés dans la barre de titre des décorations des fenêtres côté client, et s'ils seront placés à droite ou à gauche. Voir https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-decoration-layout.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-decoration-layout
+$ gsettings get org.nexaris.interface gtk-decoration-layout</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-shell-shows-app-menu</term>
+        <listitem>
+          <para>(b) Ce paramètre détermine l'endroit où doit être affiché le menu des applications – au sein de la fenêtre de l'application ou sur un tableau de bord à l'aide du protocole MenuModel. Ce paramètre se réfère à https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-shell-shows-app-menu.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-shell-shows-app-menu
+$ gsettings get org.nexaris.interface gtk-shell-shows-app-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-shell-shows-menubar</term>
+        <listitem>
+          <para>(b) Ce paramètre détermine l'endroit où doit être affiché le menu d'une fenêtre – au sein de la fenêtre de l'application ou sur un tableau de bord à l'aide du protocole MenuModel. Ce paramètre se réfère à https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-shell-shows-menubar.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-shell-shows-menubar
+$ gsettings get org.nexaris.interface gtk-shell-shows-menubar</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">automatic-mnemonics</term>
+        <listitem>
+          <para>(b) Indique si les mnémoniques doivent être automatiquement affichées et cachées lorsque l'utilisateur appuie sur la touche Alt.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/automatic-mnemonics
+$ gsettings get org.nexaris.interface automatic-mnemonics</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">window-scaling-factor</term>
+        <listitem>
+          <para>(i) Ceci contrôle le facteur d’échelle GTK qui, à partir des coordonnées des fenêtres, cartographie les pixels de l’écran. Il est généralement réglé à 1, mais sur des affichages de haute densité (par exemple HiDPI ou Retina), il peut être plus élevé (souvent 2). Définir à 0 pour détecter automatiquement. </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/window-scaling-factor
+$ gsettings get org.nexaris.interface window-scaling-factor</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">window-scaling-factor-qt-sync</term>
+        <listitem>
+          <para>(b) Ce paramètre détermine si Nexaris contrôle le facteur d’échelle pour les applications QT.  Activer pour synchroniser avec le facteur d’échelle GTK lors de l’initialisation de la session, désactiver pour contrôler cette valeur ailleurs. Nécessite le redémarrage de votre session.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/window-scaling-factor-qt-sync
+$ gsettings get org.nexaris.interface window-scaling-factor-qt-sync</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">gtk-enable-primary-paste</term>
+        <listitem>
+          <para>(b) Si vrai, GTK+ utilise la sélection de collage primaire, généralement déclenchée par un clic du bouton du milieu de la souris.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-enable-primary-paste
+$ gsettings get org.nexaris.interface gtk-enable-primary-paste</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.lockdown">
+    <title>Dossier Dconf : /org/nexaris/desktop/lockdown/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/lockdown/
+$ gsettings list-keys org.nexaris.lockdown</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">disable-command-line</term>
+        <listitem>
+          <para>(b) Empêche l'utilisateur d'accéder au terminal ou de spécifier une ligne de commande à exécuter. Par exemple, cela désactiverait l'accès au dialogue « Lancer une application » du tableau de bord.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-command-line
+$ gsettings get org.nexaris.lockdown disable-command-line</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">disable-save-to-disk</term>
+        <listitem>
+          <para>(b) Interdit à l'utilisateur d'enregistrer des fichiers sur le disque. Par exemple, cela désactive l'accès aux boîtes de dialogue « Enregistrer sous » de toutes les applications.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-save-to-disk
+$ gsettings get org.nexaris.lockdown disable-save-to-disk</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">disable-printing</term>
+        <listitem>
+          <para>(b) Interdit à l'utilisateur d'imprimer. Par exemple, cela désactive l'accès aux boîtes de dialogue « Imprimer » de toutes les applications.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-printing
+$ gsettings get org.nexaris.lockdown disable-printing</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">disable-print-setup</term>
+        <listitem>
+          <para>(b) Interdit à l'utilisateur de modifier les réglages de l'impression. Par exemple, cela désactive l'accès aux boîtes de dialogue « Configuration de l'impression » de toutes les applications.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-print-setup
+$ gsettings get org.nexaris.lockdown disable-print-setup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">disable-user-switching</term>
+        <listitem>
+          <para>(b) Empêche l'utilisateur de changer de compte alors que sa session est active.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-user-switching
+$ gsettings get org.nexaris.lockdown disable-user-switching</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">disable-lock-screen</term>
+        <listitem>
+          <para>(b) Empêcher l'utilisateur de verrouiller l'écran.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-lock-screen
+$ gsettings get org.nexaris.lockdown disable-lock-screen</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">disable-application-handlers</term>
+        <listitem>
+          <para>(b) Empêcher le lancement d'applications gérant les URL et les types MIME.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-application-handlers
+$ gsettings get org.nexaris.lockdown disable-application-handlers</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">disable-theme-settings</term>
+        <listitem>
+          <para>(b) Empêcher l'utilisateur de modifier les paramètres du thème.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-theme-settings
+$ gsettings get org.nexaris.lockdown disable-theme-settings</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">disable-log-out</term>
+        <listitem>
+          <para>(b) Empêcher la déconnexion de l'utilisateur.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-log-out
+$ gsettings get org.nexaris.lockdown disable-log-out</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.peripherals-keyboard">
+    <title>Dossier Dconf : /org/nexaris/desktop/peripherals/keyboard/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/peripherals/keyboard/
+$ gsettings list-keys org.nexaris.peripherals-keyboard</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term>répéter</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/repeat
+$ gsettings get org.nexaris.peripherals-keyboard repeat</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>clic</term>
+        <listitem>
+          <para xml:lang="en">(b) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/click
+$ gsettings get org.nexaris.peripherals-keyboard click</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>taux</term>
+        <listitem>
+          <para xml:lang="en">(i) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/rate
+$ gsettings get org.nexaris.peripherals-keyboard rate</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>délai</term>
+        <listitem>
+          <para xml:lang="en">(i) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/delay
+$ gsettings get org.nexaris.peripherals-keyboard delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>volume-clic</term>
+        <listitem>
+          <para xml:lang="en">(i) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/click-volume
+$ gsettings get org.nexaris.peripherals-keyboard click-volume</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mode-cloche</term>
+        <listitem>
+          <para>(s) les valeurs possibles sont « on » (activé), « off » (désactivé) et « custom » (personnalisé).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-mode
+$ gsettings get org.nexaris.peripherals-keyboard bell-mode</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>hauteur-son-cloche</term>
+        <listitem>
+          <para xml:lang="en">(i) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-pitch
+$ gsettings get org.nexaris.peripherals-keyboard bell-pitch</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>durée de la cloche</term>
+        <listitem>
+          <para xml:lang="en">(i) </para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-duration
+$ gsettings get org.nexaris.peripherals-keyboard bell-duration</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>son-de-cloche-perso</term>
+        <listitem>
+          <para>(s) Nom du fichier du son de cloche à jouer.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-custom-file
+$ gsettings get org.nexaris.peripherals-keyboard bell-custom-file</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">remember-numlock-state</term>
+        <listitem>
+          <para>(b) Si vrai, Nexaris se souviendra de l'état de la DEL verrou numérique d'une session à l'autre.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/remember-numlock-state
+$ gsettings get org.nexaris.peripherals-keyboard remember-numlock-state</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>état de ver num</term>
+        <listitem>
+          <para>() État mémorisé du voyant Ver Num.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/numlock-state
+$ gsettings get org.nexaris.peripherals-keyboard numlock-state</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.peripherals-mouse">
+    <title>Dossier Dconf : /org/nexaris/desktop/peripherals/mouse/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/peripherals/mouse/
+$ gsettings list-keys org.nexaris.peripherals-mouse</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term>gaucher</term>
+        <listitem>
+          <para>(b) Inverse les boutons droite et gauche de la souris pour les gauchers.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/left-handed
+$ gsettings get org.nexaris.peripherals-mouse left-handed</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>accélération-mouvement</term>
+        <listitem>
+          <para>(d) Multiplicateur d'accélération pour les mouvements de souris. Une valeur de -1 est la valeur par défaut du système.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/motion-acceleration
+$ gsettings get org.nexaris.peripherals-mouse motion-acceleration</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>seuil-mouvement</term>
+        <listitem>
+          <para>(i) Distance en pixels que le pointeur doit parcourir avant que l'accélérateur de mouvement ne soit activé. -1 est la valeur par défaut du système.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/motion-threshold
+$ gsettings get org.nexaris.peripherals-mouse motion-threshold</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>seuil-du-glisser</term>
+        <listitem>
+          <para>(i) Distance à partir de laquelle un glisser-déposer soit initié.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/drag-threshold
+$ gsettings get org.nexaris.peripherals-mouse drag-threshold</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>double-clic</term>
+        <listitem>
+          <para>(i) Longueur d'un double clic.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/double-click
+$ gsettings get org.nexaris.peripherals-mouse double-click</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouton-milieu-permis</term>
+        <listitem>
+          <para>(b) Active l’émulation du bouton central de la souris par un clic gauche et droit simultané.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/middle-button-enabled
+$ gsettings get org.nexaris.peripherals-mouse middle-button-enabled</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>localise-pointeur</term>
+        <listitem>
+          <para>(b) Met en surbrillance l’emplacement actuel du pointeur lorsque la touche Control est enfoncée et relâchée.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/locate-pointer
+$ gsettings get org.nexaris.peripherals-mouse locate-pointer</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>thème-pointeur</term>
+        <listitem>
+          <para>(s) Nom du thème du pointeur.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/cursor-theme
+$ gsettings get org.nexaris.peripherals-mouse cursor-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>taille-pointeur</term>
+        <listitem>
+          <para>(i) Taille du pointeur référencé par cursor_theme.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/cursor-size
+$ gsettings get org.nexaris.peripherals-mouse cursor-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.sound">
+    <title>Dossier Dconf : /org/nexaris/desktop/sound/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/sound/
+$ gsettings list-keys org.nexaris.sound</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term>périphérique-de-mixage-par-défaut</term>
+        <listitem>
+          <para>(s) La console de mixage par défaut utilisée par les touches de raccourci multimédia.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/default-mixer-device
+$ gsettings get org.nexaris.sound default-mixer-device</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>pistes-mixage-par-défaut</term>
+        <listitem>
+          <para>(as) Les éléments de mixage par défaut utilisés par les touches de raccourci multimédia.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/default-mixer-tracks
+$ gsettings get org.nexaris.sound default-mixer-tracks</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>activer-esd</term>
+        <listitem>
+          <para>(b) Activer le serveur de sons au démarrage.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/enable-esd
+$ gsettings get org.nexaris.sound enable-esd</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>sons-évènements</term>
+        <listitem>
+          <para>(b) Indique s'il faut jouer des sons sur les événements utilisateur.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/event-sounds
+$ gsettings get org.nexaris.sound event-sounds</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nom-theme</term>
+        <listitem>
+          <para>(s) Thème sonore XDG à utiliser pour les sons des événements.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/theme-name
+$ gsettings get org.nexaris.sound theme-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">input-feedback-sounds</term>
+        <listitem>
+          <para>(b) Indique s'il faut jouer des sons sur les événements d'entrée.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/input-feedback-sounds
+$ gsettings get org.nexaris.sound input-feedback-sounds</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.thumbnail-cache">
+    <title>Dossier Dconf : /org/nexaris/desktop/thumbnail-cache/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/thumbnail-cache/
+$ gsettings list-keys org.nexaris.thumbnail-cache</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term>age-maximum</term>
+        <listitem>
+          <para>(i) Ancienneté maximale pour les vignettes dans la mémoire tampon, en jours. Réglez sur -1 pour désactiver le nettoyage.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnail-cache/maximum-age
+$ gsettings get org.nexaris.thumbnail-cache maximum-age</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>maximum-size</term>
+        <listitem>
+          <para>(i) Taille maximale des vignettes dans la mémoire tampon, en mégaoctets. Réglez sur -1 pour désactiver le nettoyage.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnail-cache/maximum-size
+$ gsettings get org.nexaris.thumbnail-cache maximum-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.thumbnailers">
+    <title>Dossier Dconf : /org/nexaris/desktop/thumbnailers/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/thumbnailers/
+$ gsettings list-keys org.nexaris.thumbnailers</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term>désactiver-tout</term>
+        <listitem>
+          <para>(b) Sélectionnez pour désactiver tous les programmes de vignettage externes, indépendamment du fait qu'ils soient activés ou désactivés de leur côté.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnailers/disable-all
+$ gsettings get org.nexaris.thumbnailers disable-all</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>désactivé</term>
+        <listitem>
+          <para>(as) Les vignettes ne seront pas créées pour les fichiers dont le mime-type est contenu dans la liste.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnailers/disable
+$ gsettings get org.nexaris.thumbnailers disable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.typing-break">
+    <title>Dossier Dconf : /org/nexaris/desktop/typing-break/</title>
+    <para>Pour obtenir la liste des clés dconf, exécutez l’une des commandes suivantes :</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/typing-break/
+$ gsettings list-keys org.nexaris.typing-break</screen>
+    </para>
+    <para>Dans la liste suivante des clés dconf, le type de données de la clé dconf est affiché entre parenthèses, à côté de sa description, si disponible. La liste contient également un exemple pour lire la valeur de la clé en utilisant la commande <command>dconf</command> ou <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Liste de clés dconf</title>
+      </info>
+      <varlistentry>
+        <term xml:lang="en">type-time</term>
+        <listitem>
+          <para>(i) Nombre de minutes de saisie avant que la pause ne commence.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/type-time
+$ gsettings get org.nexaris.typing-break type-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>durée-pause</term>
+        <listitem>
+          <para>(i) Nombre de minutes avant que la pause ne se termine.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/break-time
+$ gsettings get org.nexaris.typing-break break-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">allow-postpone</term>
+        <listitem>
+          <para>(b) Indique si l'écran de pause peut être reporté ou non.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/allow-postpone
+$ gsettings get org.nexaris.typing-break allow-postpone</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>activé</term>
+        <listitem>
+          <para>(b) Indique si le verrouillage du clavier est activé ou non.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/enabled
+$ gsettings get org.nexaris.typing-break enabled</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+</section>

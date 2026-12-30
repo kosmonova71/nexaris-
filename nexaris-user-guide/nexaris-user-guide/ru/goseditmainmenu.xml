@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="menubar" xml:lang="ru">
+    <info><title>Использование основной строки меню</title></info>
+  
+  <!-- preserve id for backwards compatibility: 2.12 -->
+  <anchor xml:id="goseditmainmenu-1"/><!-- Working With Menus -->
+  <anchor xml:id="goseditmainmenu-2"/><!-- Introduction to Menus -->  
+  <anchor xml:id="goseditmainmenu-5"/><!-- Menu Features -->
+  <anchor xml:id="goseditmainmenu-11"/><!-- Menu Item Popup Menu -->
+  <anchor xml:id="goseditmainmenu-51"/><!-- Actions Menu -->
+  <anchor xml:id="menus-introduction"/><!-- Introduction to Menus --> 
+        
+  <highlights>
+    <para>В этой главе описано использование строки меню, расположенной на панели Nexaris.</para>
+  </highlights>
+  <indexterm><primary>меню</primary> <secondary>введение</secondary></indexterm>
+  <indexterm><primary>меню</primary> <secondary>Классическое меню</secondary> <see>Классическое меню</see></indexterm>
+  <indexterm><primary>Классическое меню</primary> <secondary>введение</secondary></indexterm>  
+
+  <para>Классическое меню — это основная точка доступа к Nexaris. Используйте меню <guimenu>Приложения</guimenu> для запуска приложений; меню <guimenu>Переход</guimenu> для открытия местоположений на вашем компьютере или в сети; и меню <guimenu>Система</guimenu> для настройки системы, получения справки о Nexaris и для завершения работы.</para>
+  <para>В следующих разделах описаны эти три меню.</para>
+  <tip><para>По умолчанию классическое меню находится <xref linkend="top-panel"/>. Но, как и любой другой объект панели, его можно передвинуть на другую панель, или создать несколько копий меню на панелях. Для более подробной информации см. <xref linkend="panel-menus"/>.</para></tip>
+
+  <section xml:id="applications-menu"><info><title>Меню «Приложения»</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goseditmainmenu-8"/>
+    <indexterm><primary>меню</primary> <secondary>меню «Приложения»</secondary></indexterm>
+    <para>Меню <guimenu>Приложения</guimenu> содержит иерархию подменю, из которых можно запускать приложения, установленные в вашей системе.</para>
+    <para>Каждое подменю соответствует категории. Например, в подменю <guimenu>Звук и видео</guimenu> представлены приложения для воспроизведения компакт-дисков и записи звука.</para>
+    <para>Чтобы запустить приложение, сделайте следующее:</para>
+    <orderedlist>
+      <listitem><para>Откройте меню <guimenu>Приложения</guimenu>, щёлкнув по нему.</para></listitem>
+      <listitem><para>Переместите указатель мыши вниз до той категории, к которой относится нужное вам приложение. Каждое подменю раскрывается, когда над ним проходит указатель мыши.</para></listitem>
+      <listitem><para>Щёлкните по пункту меню, соответствующему приложению.</para></listitem>
+    </orderedlist>
+    <para>Когда устанавливается новое приложение, оно автоматически добавляется в подходящую категорию меню <guimenu>Приложения</guimenu>. Например, если установлено приложение обмена сообщениями, телефонное приложение или клиент протокола FTP, они появятся в подменю <guimenu>Сеть</guimenu>.</para>
+  </section>
+
+  <section xml:id="places-menu"><info><title>Меню «Переход»</title></info>
+    <indexterm><primary>меню «Переход»</primary></indexterm>
+    <para>Меню <guimenu>Переход</guimenu> позволяет быстро перейти к различным местоположениям на компьютере или в локальной сети. В меню <guimenu>Переход</guimenu> доступны следующие объекты:</para>
+    <itemizedlist>
+      <listitem><para>Ваша домашняя папка</para></listitem>    
+      <listitem><para>Папка рабочего стола, которая соответствует объектам, находящимся на рабочем столе.</para></listitem>    
+      <listitem><para>Объекты из числа ваших закладок в Caja. Подробнее об этом смотрите <xref linkend="caja-bookmarks"/>.</para></listitem>
+      <listitem><para>Компьютер (отображаются все приводы носителей информации).</para></listitem>
+      <listitem><para>Папка создания CD/DVD в Caja. Подробнее об этом смотрите <xref linkend="caja-cdwriter"/>.</para></listitem>
+      <listitem><para>Локальная сеть. Подробнее об этом смотрите <xref linkend="caja-accessnetwork"/>.</para></listitem>
+    </itemizedlist>
+    
+    <para>Последние три объекта меню выполняют действия, а не открывают местоположения.</para>    
+                   
+    <itemizedlist>          
+      <listitem><para>Пункт <guimenuitem>Соединиться с сервером</guimenuitem> позволяет выбрать сервер в вашей сети. Подробнее об этом смотрите <xref linkend="caja-server-connect"/>.</para></listitem>
+      <listitem><para>Пункт <guimenuitem>Средство поиска Nexaris</guimenuitem> позволяет искать файлы на вашем компьютере. Подробнее об этом смотрите <link xlink:href="help:nexaris-search-tool">Руководство по поиску файлов</link>.</para></listitem>
+      <listitem><para>В подменю <guimenuitem>Недавние документы</guimenuitem> перечислены документы, которые вы недавно открывали. Последний пункт этого подменю позволяет очистить список.</para></listitem>                  
+    </itemizedlist>                
+  </section>
+
+  <section xml:id="desktop-menu"><info><title>Меню «Система»</title></info>
+    <indexterm><primary>меню «Система»</primary></indexterm>
+    <para>Меню <guimenu>Система</guimenu> позволяет установить параметры среды Nexaris, получить справку по Nexaris, а также выйти из системы и выключить компьютер.</para>  
+    <itemizedlist>
+      <listitem><para>Пункт <guimenuitem>Центр управления</guimenuitem> содержит инструменты для настройки параметров вашего компьютера. Подробнее об использовании этих инструментов смотрите <xref linkend="prefs"/>.</para></listitem>
+      <listitem><para>Пункт <guimenuitem>Справка</guimenuitem> запускает программу просмотра справки.</para></listitem>
+      <listitem><para>Пункт <guimenuitem>О среде Nexaris</guimenuitem> открывает краткий обзор Nexaris, ссылки на веб-сайты Nexaris и перечень разработчиков среды.</para></listitem>
+      <listitem><para>Команда <guimenuitem>Заблокировать экран</guimenuitem> запускает хранитель экрана и требует пароля для возобновления работы со средой. Подробнее об этом смотрите <xref linkend="lock-screen"/>.</para></listitem>
+      <listitem><para>Выберите <guimenuitem>Завершить сеанс</guimenuitem>, чтобы завершить ваш сеанс работы с Nexaris или переключиться на другого пользователя.</para></listitem>
+      <listitem><para>Выберите <guimenuitem>Выключить</guimenuitem>, чтобы завершить ваш сеанс работы в Nexaris и затем выключить или перезагрузить компьютер.</para></listitem>
+     </itemizedlist>
+     
+     <para>Подробнее о завершении сеанса и выключении смотрите <xref linkend="shutdown"/>.</para> 
+
+  </section>
+
+  <section xml:id="menu-editor"><info><title>Настройка строки меню на панели</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goseditmainmenu-54"/>
+    <indexterm><primary>меню</primary> <secondary>настройка</secondary></indexterm>
+
+    <para>Можно изменять содержимое следующих меню:</para>
+    <itemizedlist>
+      <listitem>
+        <para>меню <guimenu>Приложения</guimenu></para>
+      </listitem>
+      <listitem>
+        <para>подменю <menuchoice><guimenu>Система</guimenu><guisubmenu>Параметры</guisubmenu></menuchoice></para>
+      </listitem>
+      <listitem>
+        <para>подменю <menuchoice><guimenu>Система</guimenu><guisubmenu>Администрирование</guisubmenu></menuchoice></para>
+      </listitem>
+    </itemizedlist>
+    
+    <para>Чтобы изменить пункты этих меню, щёлкните правой кнопкой мыши по строке меню на панели и выберите <guimenuitem>Изменить меню</guimenuitem>. Появится окно <guilabel>Главное меню</guilabel>.</para>
+    <para>На левой панели окна <guilabel>Главное меню</guilabel> перечислены меню. Чтобы разворачивать или скрывать вложенные меню, нажимайте на стрелки развёртывания. Элементы меню, выбранного на левой панели, показываются на правой панели.</para>
+    <para>Чтобы удалить пункт из меню, снимите соответствующий флажок в списке. Чтобы вернуть пункт обратно в меню, снова установите флажок.</para>
+
+  </section>
+</chapter>

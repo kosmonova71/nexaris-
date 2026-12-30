@@ -1,0 +1,1527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="panels" xml:lang="es">
+    <info><title>Usar los paneles</title>
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Toni Estevez</db:firstname>
+      </db:personname>
+      <db:email>toni.estevez@gmail.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2019</db:year>
+      
+      <db:holder>Toni Estevez</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Jorge González</db:firstname>
+      </db:personname>
+      <db:email>jorgegonz@svn.gnome.org</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2007-2010</db:year>
+      
+      <db:holder>Jorge González</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Francisco Javier F. Serrador</db:firstname>
+      </db:personname>
+      <db:email>serrador@cvs.gnome.org</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2003-2006</db:year>
+      
+      <db:holder>Francisco Javier F. Serrador</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Pablo Gonzalo del Campo</db:firstname>
+      </db:personname>
+      <db:email>pablodc@bigfoot.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2002-2003</db:year>
+      
+      <db:holder>Pablo Gonzalo del Campo</db:holder>
+    </db:copyright>
+  </info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gospanel-1"/>
+
+  <!-- Desktop Overview / Panels -->
+  <anchor xml:id="gosoverview-502"/>
+
+  <highlights>
+    <para>Este capítulo describe cómo usar los paneles de la parte superior e inferior del escritorio Nexaris, cómo personalizar los objetos que aparecen en ellos y cómo añadir paneles nuevos al escritorio.</para>
+  </highlights>
+
+  <section xml:id="panels-intro"><info><title>Introducción</title></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gospanel-2"/>
+
+    <indexterm xml:lang="en">
+      <primary>panels</primary>
+      <secondary>introduction</secondary>
+    </indexterm>
+
+    <para>Un panel es un área en el escritorio Nexaris donde tiene acceso a ciertas acciones e información, sin importar el estado de sus ventanas de aplicación. Por ejemplo, en los paneles predeterminados de Nexaris, puede iniciar aplicaciones, ver la fecha y la hora, controlar el volumen de sonido del sistema y más.</para> 
+    <para>Puede personalizar los paneles a su gusto. Puede cambiar su comportamiento y apariencia, y puede añadir y eliminar objetos de los paneles. Puede crear varios paneles y elegir diferentes propiedades, objetos y fondos para cada panel. También puede ocultar los paneles.</para>
+    <para>Por defecto, el escritorio Nexaris contiene un panel en la parte superior del borde de la pantalla y un panel en el borde inferior de la pantalla. Las secciones siguientes describen estos paneles.</para>
+
+    <section xml:id="top-panel"><info><title>Panel del borde superior</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-6"/>         
+      <indexterm xml:lang="en">
+        <primary>panels</primary>
+        <secondary>top edge panel</secondary>
+        <see>top edge panel</see>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>top edge panel</primary>
+        <secondary>introduction</secondary>
+      </indexterm>
+      <para>Por defecto, el panel del borde superior contiene los objetos siguientes:</para>
+      <note><para>Su distribución de Nexaris puede haber alterado esta configuración predeterminada.</para></note>
+           
+      <variablelist>
+      	<varlistentry>
+      		<term xml:lang="en"><application>Classic Menu</application> applet</term>
+      		<listitem><para xml:lang="en">The Classic Menu contains the <guimenu>Applications</guimenu>, <guimenu>Places</guimenu>, and <guimenu>System</guimenu> menus. For more on the classic menu, see <xref linkend="menubar"/>.</para></listitem>
+      	</varlistentry>
+      	<varlistentry>
+      	  <term>Un conjunto de iconos de lanzamiento de aplicaciones</term>
+          <listitem><para>El número exacto de iconos depende de su distribución de Nexaris, pero en general encontrará al menos un lanzador para el <application>navegador web</application>, un <application>cliente de correo</application> y el <application>visor de la ayuda</application>. Haga clic en cualquier icono lanzador para abrir la aplicación correspondiente.</para></listitem>
+        </varlistentry>
+      	<varlistentry>
+      	  <term>Miniaplicación <application>Área de notificación </application> </term>
+          <listitem><para>Muestra los iconos de otras aplicaciones que pueden requerir su atención o que quizá quiera acceder sin cambiar de su ventana de aplicación actual. Para obener más información, consulte la <xref linkend="panels-notification-area"/>.</para>
+          <para>Hasta que una aplicación no añada un icono al área de notificación, solo se verá una barra estrecha.</para>
+          </listitem>
+        </varlistentry>
+
+         
+        <varlistentry>
+          <term>Miniaplicación <application>Reloj</application></term>
+          <listitem><para xml:lang="en">The <application>Clock</application> shows the current
+      time. Click on the time to open a small calendar. You can also view a world map by clicking the <guilabel>Locations</guilabel> expansion label. For more on this, see the <link xlink:href="help:nexaris-clock">Clock Applet Manual</link>.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Miniaplicación <application>Control del volumen</application></term>
+          <listitem><para xml:lang="en">The <application>Volume Control</application> enables you to control the volume of the speakers on your system. For more on this, see the Volume Control Manual.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><indexterm>
+            <primary>top edge panel</primary>
+            <secondary>window list icon</secondary>
+          </indexterm>Icono del <application>Selector de Ventana</application></term>
+          <listitem><para>La miniaplicación <application>Selector de ventanas</application> lista todas las ventanas abiertas. Para darle el foco a una ventana, haga clic en el icono del selector de ventanas en el extremo derecho del panel del borde superior, después seleccione la ventana. Para obtener más información sobre esto consulte la <xref linkend="windows-focus"/>.</para></listitem>
+        </varlistentry>
+      </variablelist>
+    </section>
+
+    <section xml:id="bottom-panel"><info><title>Panel del borde inferior</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-3"/>        
+      <indexterm xml:lang="en">
+        <primary>panels</primary>
+        <secondary>bottom edge panel</secondary>
+        <see>bottom edge panel</see>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>bottom edge panel</primary>
+        <secondary>introduction</secondary>
+      </indexterm>
+      <para>Por defecto, el panel del borde inferior contiene los objetos siguientes:</para>
+      <note><para>Su distribución de Nexaris puede haber alterado esta configuración predeterminada.</para></note>
+      <indexterm xml:lang="en">
+        <primary>bottom edge panel</primary>
+        <secondary>default contents</secondary>
+      </indexterm>            
+      <variablelist>
+      	<varlistentry>
+      		<term>Botón <guibutton>Mostrar el escritorio</guibutton></term>
+      		<listitem><para xml:lang="en">Click on this button to minimize all open windows and show the desktop. Click it again to restore all the windows to their previous state.</para></listitem>
+      	</varlistentry>
+      	<varlistentry>
+      		<term>Miniaplicación <application>Lista de ventanas</application></term>
+      		<listitem><para>Muestra un botón para cada ventana que esté abierta. La miniaplicación <application>Lista de ventanas</application> le permite minimizar y restaurar ventanas. Para obtener más información sobre esto, consulte la <xref linkend="windowlist"/>.</para></listitem>
+      	</varlistentry>
+      	<varlistentry>
+      		<term>La miniaplicación <application>Selector de áreas de trabajo</application></term>
+      		<listitem><para>Le permite cambiar entre sus áreas de trabajo. Para obtener más información sobre las áreas de trabajo, consulte la <xref linkend="overview-workspaces"/>.</para></listitem>
+      	</varlistentry>      	
+      </variablelist>
+    </section>
+  </section>
+
+  <section xml:id="gospanel-5"><info><title>Gestión de paneles</title></info>
+    <!-- Desktop Overview / Panels / To Create Panels -->
+    <anchor xml:id="gosoverview-26"/>
+    <anchor xml:id="gospanel-11"/><!-- To Interact With a Panel -->
+    <indexterm xml:lang="en">
+      <primary>panels</primary>
+      <secondary>managing</secondary>
+    </indexterm>
+    <para>En las secciones siguientes se describe cómo gestionar sus paneles.</para>
+    <para>Para interactuar con un panel debe hacer clic en el espacio vacío en el panel, en vez de en cualquiera de los objetos que contiene. Si los botones de ocultación no están visibles en un panel, también puede hacer clic con el botón central o con el botón derecho sobre unan de ellas para seleccionar el panel.</para>
+
+    <section xml:id="gospanel-12"><info><title>Mover un panel</title></info>
+      <indexterm><primary>paneles</primary> <secondary>moviendo</secondary></indexterm>	  
+	  <para>Para mover un panel a otra parte de la pantalla mantenga pulsada <keycap>Alt</keycap> y arrastre el panel a su nueva ubicación. Haga clic en cualquier espacio vacío en el panel para comenzar a arrastrar.</para>
+      <para>Un panel que no se ha configurado para expandirse a toda la anchura de la pantalla puede arrastrarse desde el borde de la pantalla y situarse en cualquier parte. Consulte la <xref linkend="panel-properties"/> para los detalles acerca de cómo configurar la propiedad de expansión de un panel.</para>
+    </section>
+
+    <section xml:id="panel-properties"><info><title>Propiedades del panel</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-28"/>         
+      <indexterm xml:lang="en">
+        <primary>panels</primary>
+        <secondary>modifying properties</secondary>
+      </indexterm>
+      <para>Puede cambiar las propiedades de cada panel, como la posición del panel, el comportamiento de ocultación y la apariencia visual.</para>
+      <para>Para modificar las propiedades de un panel, haga clic derecho en un espacio vacío en el panel, después elija <guimenuitem>Propiedades</guimenuitem>. El diálogo de <guilabel>Propiedades del panel</guilabel> contiene dos pestañas, <guilabel>General</guilabel> y <guilabel>Fondo</guilabel>.</para>
+      
+      <section xml:id="panel-properties-general"><info><title>Pestaña de propiedades generales</title></info>
+        <para>En la pestaña <guilabel>General</guilabel>, puede modificar el tamaño, la posición y las propiedades de ocultación del panel. La tabla siguiente describe los elementos de la pestaña <guilabel>General</guilabel> del diálogo:</para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colname="colspec0" colwidth="28.57*"/>
+            <colspec colname="colspec1" colwidth="71.43*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>Elemento de diálogo</para>
+                </entry>
+                <entry>
+                  <para>Descripción</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry colname="colspec0">
+                  <para><guilabel>Orientación</guilabel></para>
+                </entry>
+                <entry colname="colspec1">
+                  <para>Seleccione la posición del panel en su pantalla. Haga clic en la posición requerida para el panel.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Tamaño</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Use el cuadro de número para especificar el tamaño máximo del panel.</para>
+                </entry>
+              </row>
+              <row>
+                <entry colname="colspec0">
+                  <para><guilabel>Expandir</guilabel></para>
+                </entry>
+                <entry colname="colspec1">
+                  <para>Por defecto, un panel se expande a la longitud total del borde de la pantalla donde está situado. Un panel que no se expande se puede mover fuera de los bordes de la pantalla a cualquier parte de la pantalla.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Auto-ocultar</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Seleccione esta opción si quiere que el panel solo sea completamente visible cuando el puntero del ratón esté sobre el. El panel se oculta fuera de la pantalla por su borde más largo, dejando una parte estrecha a lo largo del borde del escritorio. Mueva el puntero del ratón sobre la parte visible del panel para que vuelva a estar a la vista.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Muestra botones ocultos</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Seleccione esta opción para mostrar los botones de ocultación en cada extremo del panel. Al hacer clic en un botón de ocultación el panel se mueve hacia ese lado, ocultándose fuera de la pantalla y dejando solo el botón de ocultación del otro extremo visible. Haga clic en este botón de ocultación para para restaurar la visibilidad total del panel.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Flechas en el botón ocultar</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Seleccione esta opción para mostrar flechas en los botones de ocultación, si el botón de ocultación está activado.</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+      </section>
+
+      <section xml:id="panel-properties-background"><info><title>Pestaña de propiedades del fondo</title></info>
+        <para>Puede elegir el tipo de fondo para el panel en la pestaña <guilabel>Fondo</guilabel>. Las opciones son las siguientes:</para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colwidth="32.32*"/>
+            <colspec colwidth="67.68*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>Elemento de diálogo</para>
+                </entry>
+                <entry>
+                  <para>Descripción</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry valign="top">
+                  <para xml:lang="en">
+                    <guilabel>None (use system theme)</guilabel>
+                  </para>
+                </entry>
+                <entry valign="top">
+                  <para xml:lang="en">Select this option to have the panel use the settings in the <xref linkend="prefs-theme"/> tool. This keeps your panel's background looking the same as the rest of the desktop and applications.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Color sólido</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Seleccione esta opción para especificar un solo color para el fondo del panel. Haga clic en el botón <guibutton>Color</guibutton> para mostrar el diálogo del selector del color. Elija el color que quiera desde el diálogo de selección del color.</para>
+                  <para>Use el control deslizante <guilabel>Estilo</guilabel> para especificar el grado de transparencia u opacidad del color. Por ejemplo, para hacer el panel transparente, mueva el control deslizante al extremo <guilabel>Transparente</guilabel>.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Imagen del fondo</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Seleccione esta opción para especificar una imagen para el fondo del panel. Haga clic en el botón para buscar un archivo de imagen. Cuando haya seleccionado el archivo, haga clic en <guibutton>Aceptar</guibutton>.</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+        
+        <!-- section folded in: preserve id for backwards compatibility: 2.12 -->
+        <anchor xml:id="gospanel-61"/>
+        <indexterm><primary>paneles</primary> <secondary>cambiando el fondo</secondary></indexterm>
+        <!-- Shaun, why does this bit here change the vertical space between the previous 
+        table and the following paragraph? -->
+             
+        <para>Puede arrastrar un color o una imagen a un panel para configurar el color o la imagen como fondo del panel. Puede arrastrar un color o una imagen desde muchas aplicaciones. Por ejemplo:</para>
+        <itemizedlist>
+          <listitem>
+            <para>Puede arrastrar un color desde cualquier diálogo de selección de color.</para>     
+          </listitem>
+          <listitem>
+            <para>Puede arrastrar un archivo de imagen desde el gestor de archivos <application>Caja</application> para establecerla como fondo del panel.</para>     
+          </listitem>
+          <listitem>
+            <para xml:lang="en">You can drag a color or a pattern from the <guilabel>Backgrounds
+  and Emblems</guilabel> dialog (see <xref linkend="caja-backgrounds-and-emblems"/>) in <application>Caja</application> file manager to a panel to set it as the background.</para>         
+          </listitem>
+        </itemizedlist>
+        <para>Haga clic en <guibutton>Cerrar</guibutton> para cerrar el diálogo de <guilabel>Propiedades del panel</guilabel>.</para>
+      </section>
+    </section>
+
+    <section xml:id="gospanel-7"><info><title>Ocultar un panel</title></info>
+      <indexterm xml:lang="en">
+        <primary>panels</primary>
+        <secondary>hiding</secondary>
+      </indexterm>
+      <para>Puede ocultar o mostrar un panel si tiene botones de ocultación. Si los botones de ocultación no están visibles en un panel, modifique las propiedades del panel para que los botones de ocultación estén visibles.</para>
+      <para>Los botones de ocultación están a cada lado del panel. Los botones de ocultación contienes un icono de flecha opcional. La ilustración siguiente muestra los botones de ocultación.</para>
+      <screenshot>
+        <mediaobject xml:lang="en">
+          <imageobject>
+            <imagedata fileref="figures/four_hide_button.png" format="PNG"/>
+          </imageobject>
+          <textobject>
+            <phrase>A horizontal panel and a vertical panel, both with hide buttons.</phrase>
+          </textobject>
+        </mediaobject>
+      </screenshot>
+      <para>Para ocultar un panel haga clic en uno de los botones de ocultación. El panel se reduce en la dirección de la flecha el botón de ocultación. El botón de ocultación al otro extremo del panel permanece visible.</para>
+      <para>Para mostrar un panel oculto de nuevo, haga clic en el botón de ocultación visible. El panel se expande en la dirección de la flecha en el botón de ocultación. Ambos botones ahora son visibles.</para>
+      <para xml:lang="en">You can set a panel to autohide. When you set autohide, the panel hides
+automatically when the mouse is not pointing to the panel. The panel reappears
+when you point to the part of the screen where the panel resides. To set your
+panel to autohide, modify the properties of the panel as per the instructions in <xref linkend="panel-properties"/>.</para>
+    </section>
+
+    <section xml:id="gospanel-10"><info><title>Añadir un panel nuevo</title></info>
+      <indexterm xml:lang="en">
+        <primary>panels</primary>
+        <secondary>adding new</secondary>
+      </indexterm>
+      <para>Para añadir un panel, haga clic con el botón derecho en un espacio vacío en cualquier panel, después elija <guimenuitem>Panel nuevo</guimenuitem>.  El panel nuevo se añade al escritorio Nexaris. El panel nuevo no contiene ningún objeto. Puede personalizar el panel nuevo para que se adapte a sus preferencias.</para>
+    </section>
+
+    <section xml:id="gospanel-31"><info><title>Borrar un panel</title></info>
+      <!-- Desktop Overview / Panels / To Delete Panels -->
+      <anchor xml:id="gosoverview-508"/>
+      <indexterm xml:lang="en">
+        <primary>panels</primary>
+        <secondary>deleting</secondary>
+      </indexterm>
+      <para>Para eliminar un panel del escritorio Nexaris, haga clic derecho en el panel que quiere eliminar, después elija <menuchoice><guimenuitem>Eliminar este panel</guimenuitem></menuchoice>.</para>
+      <note>
+        <para>Debe tener siempre al menos un panel en el escritorio Nexaris, Si tiene solo un panel en el escritorio Nexaris, no puede eliminar ese panel.</para>
+      </note>
+    </section>
+  </section>
+  
+  <!-- =============================================== managing panel objects -->
+  <section xml:id="gospanel-8"><info><title>Objetos del panel</title></info>
+    <!-- Desktop Overview / Panels / To Manipulate Panel Objects -->
+    <anchor xml:id="gosoverview-21"/>
+    <indexterm xml:lang="en">
+      <primary>panels</primary>
+      <secondary>panel objects</secondary>
+      <see>panel objects</see>
+    </indexterm>
+    <para>Esta sección describe los objetos que puede añadir a los paneles.</para>
+    <section xml:id="gospanel-100"><info><title>Interactuar con los objetos del panel</title></info>
+      
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>interacting with</secondary>
+      </indexterm>
+      <para>Use los botones del ratón para interactuar con un objeto del panel de la formas siguientes:</para>
+      <variablelist>
+        <varlistentry>
+          <term>Clic izquierdo</term>
+          <listitem>
+            <para>Lanza el objeto del panel.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Clic central</term>
+          <listitem>
+            <para>Le permite agarrar un objeto y luego arrastrar el objeto a una ubicación nueva.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Clic derecho</term>
+          <listitem>
+            <para>Abre el menú emergente del objeto del panel.</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+
+      <section xml:id="gospanel-39"><info><title>Para seleccionar una miniaplicación</title></info>
+        <indexterm xml:lang="en">
+          <primary>applets</primary>
+          <secondary>selecting</secondary>
+        </indexterm>
+        <para>Se aplican algunas restricciones sobre dónde puede hacer clic en una miniaplicación para mostrar el menú emergente del objeto del panel o para mover la miniaplicación como se indica a continuación:</para>
+        <itemizedlist>
+          <listitem>
+            <para xml:lang="en">Some applets have popup menus of applet-specific commands
+  that open when you right-click on particular parts of the applet. For example,
+  the <application><xref linkend="windowlist"/></application> applet has a vertical handle on
+  the left side, and buttons that represent your windows on the right side.
+  To open the panel object popup menu for the <application>Window List</application>
+  applet, you must right-click on the handle. If you right-click on a button
+  on the right side, a popup menu for the button opens.</para>
+          </listitem>
+          <listitem>
+            <para>Algunas miniaplicaciones tienen áreas que no puede usar para seleccionar la miniaplicación. Por ejemplo, la miniaplicación <application>Línea de órdenes</application> tiene un campo en el cual introducir órdenes. No puede hacer clic con el botón central o derecho en este campo para seleccionar la miniaplicación. En su lugar haga clic con el botón central o derecho en otra parte de la miniaplicación.</para>
+          </listitem>
+        </itemizedlist>
+      </section>
+    </section>
+
+    <section xml:id="panels-addobject"><info><title>Añadir un objeto a un panel</title></info>
+      <!-- preserve for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-15"/>   
+
+      <!-- Desktop Overview / Panels / To Add Objects to Panels -->
+      <anchor xml:id="gosoverview-4"/>
+      <anchor xml:id="gospanel-40"/><!-- To Add an Applet to a Panel -->
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>adding</secondary>
+      </indexterm>
+      <para>Para añadir un objeto a un panel, siga los pasos siguientes:</para>
+      <orderedlist>
+        <listitem><para>Haga clic con el botón derecho en un espacio vacío en un panel para abrir el menú emergente del panel.</para></listitem>
+        <listitem><para>Elija <guimenu>Añadir al panel</guimenu>.</para>
+          <para xml:lang="en">The <guilabel>Add to Panel</guilabel> dialog opens.The available panel objects are listed alphabetically, with <xref linkend="launchers"/> at the top.</para>
+          <tip><para>Puede escribir una parte del nombre o descripción de un objeto en el cuadro <guilabel>Encontrar</guilabel>. Esto reducirá la lista de estos objetos que coinciden con lo que escribe.</para>
+          <para>Para restaurar la lista completa, elimine el texto en el cuadro <guilabel>Encontrar</guilabel>.</para>
+          </tip>
+        </listitem>
+        <listitem><para>O arrastre un objeto de la lista a un panel o seleccione un objeto desde la lista y haga clic en <guibutton>Añadir</guibutton> para añadirlo al punto del panel donde ha hecho clic por primera vez.</para></listitem>
+      </orderedlist>
+      
+      <para>Además puede añadir cualquier elemento en el menú <guimenu>Aplicaciones</guimenu> al panel: haga clic derecho y elija <guimenuitem>Añadir este lanzador al panel</guimenuitem>.</para>
+
+      <para>Cada lanzador se corresponde con un archivo <filename>.desktop</filename>. Puede arrastrar un archivo <filename>.desktop</filename> a sus paneles para añadir el lanzador al panel.</para>
+<!--Each menu corresponds to a directory. You can drag the directory on to your panels to add the directory to the panel as a menu object. Is this still true?-->
+    </section>
+
+    <section xml:id="gospanel-9"><info><title>Modificar las propiedades de un objeto</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-41"/><!-- To Modify Preferences for an Applet -->
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>modifying properties</secondary>
+      </indexterm>
+      <para xml:lang="en">Some panel objects, such as launchers and drawers,
+have a set of associated properties. The properties are different for each
+type of object. The properties specify details such as the following: <itemizedlist><listitem><para xml:lang="en">The command that starts a launcher application.</para></listitem><listitem><para xml:lang="en">The location of the source files for a menu.</para></listitem><listitem><para xml:lang="en">The icon that represents the object.</para></listitem></itemizedlist></para>
+      <para>Para modificar las propiedades de un objeto realice las pasos siguientes:</para>
+      <orderedlist>
+        <listitem>
+          <indexterm xml:lang="en">
+            <primary>panel object popup menu, illustration</primary>
+          </indexterm>
+          <para>Haga clic derecho en el objeto para abrir el menú emergente del objeto, tal como se muestra en la <xref linkend="gospanel-FIG-54"/>.</para>
+          <figure xml:id="gospanel-FIG-54"><info><title>Menú emergente del objeto del panel</title></info>
+            
+            <screenshot>
+              <mediaobject xml:lang="en">
+                <imageobject>
+                  <imagedata fileref="figures/panel_object_popup_menu.png" format="PNG"/>
+                </imageobject>
+                <textobject>
+                  <phrase>Panel object popup menu. Menu items: Properties, Remove From Panel, Lock, Move.</phrase>
+                </textobject>
+              </mediaobject>
+            </screenshot>
+          </figure>
+        </listitem>
+        <listitem>
+          <para>Elija <guimenuitem>Propiedades</guimenuitem>. Use el diálogo <guilabel>Propiedades</guilabel> para modificar las propiedades como se requieran. Las propiedades en el diálogo <guilabel>Propiedades</guilabel> dependen de qué objeto seleccione en el paso 1.</para>
+        </listitem>
+        <listitem>
+          <para>Cierre el diálogo <guilabel>Propiedades</guilabel>.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+
+    <section xml:id="gospanel-32"><info><title>Mover un objeto del panel</title></info>
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>moving</secondary>
+      </indexterm>
+      <para>Puede mover los objetos del panel dentro de un panel y desde un panel a otro panel. Puede mover objetos entre paneles y cajones.</para>
+      <para>Para mover un objeto del panel, haga clic con el botón central y y arrastre el objeto a la ubicación nueva. Cuando suelte el botón central del ratón, el objeto se ancla en la ubicación nueva.</para>
+      <para>Alternativamente, puede usar el menú emergente del objeto del panel para mover el objeto como se indica a continuación:</para>
+      <orderedlist>
+        <listitem>
+          <para>Haga clic con el botón derecho en el objeto, después elija <guimenuitem>Mover</guimenuitem>.</para>
+        </listitem>
+        <listitem>
+          <para>Apunte a la ubicación nueva del objeto, después haga clic en cualquier botón del ratón para anclar el objeto a la ubicación nueva. Esta ubicación puede estar en cualquier panel que esté actualmente en el escritorio Nexaris.</para>
+        </listitem>
+      </orderedlist>
+      <para>El movimiento de un objeto del panel afecta la posición de otros objetos en el panel. Para controlar cómo los objetos se mueven en un panel, puede especificar un modo de movimiento. Para especificar el modo de movimiento, pulse una de las teclas siguientes mientras mueve el objeto del panel:</para>
+      <informaltable frame="topbot">
+        <tgroup cols="3" colsep="0" rowsep="0">
+          <colspec colname="colspec2" colwidth="15.00*"/>
+          <colspec colname="colspec1" colwidth="30.00*"/>
+          <colspec colname="colspec3" colwidth="54.00*"/>
+          <thead>
+            <row rowsep="1">
+              <entry colname="colspec2">
+                <para>Tecla</para>
+              </entry>
+              <entry>
+                <para>Modo de movimiento</para>
+              </entry>
+              <entry colname="colspec3">
+                <para>Descripción</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec2" valign="top">
+                <para>Sin tecla</para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Movimiento de intercambio</para>
+              </entry>
+              <entry colname="colspec3" valign="top">
+                <para>El objeto intercambia su lugar con el de otros objetos del panel. Este es el modo de movimiento predeterminado..</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec2" valign="top">
+                <para>Tecla <keycap>Alt</keycap></para>
+              </entry>
+              <entry valign="top">
+                <para>Movimiento libre</para>
+              </entry>
+              <entry colname="colspec3" valign="top">
+                <para>El objeto salta sobre otros objetos del panel al siguiente espacio vacío en el panel.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec2" valign="top">
+                <para>Tecla <keycap>Mayús</keycap></para>
+              </entry>
+              <entry valign="top">
+                <para>Movimiento empujando</para>
+              </entry>
+              <entry colname="colspec3" valign="top">
+                <para>El objeto empuja a otros objetos del panel a lo largo de éste.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id="gospanel-566"><info><title>Bloquear un objeto del panel</title></info>
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>locking</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>locking panel objects</primary>
+      </indexterm>
+      <para>Puede bloquear objetos del panel para que los objetos permanezcan en la misma posición en el panel. Esta característica es útil si no quiere que algunos objetos del panel cambien de posición cuando mueva otros objetos del panel.</para>
+      <para>Para bloquear un objeto en la ubicación actual en el panel, haga clic derecho para abrir el menú de objeto del panel, después elija <guimenuitem>Bloquear al panel</guimenuitem>. Deseleccione esto para desbloquear el objeto.</para>
+    </section>
+
+    <section xml:id="gospanel-33"><info><title>Eliminar un objeto del panel</title></info>
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>removing</secondary>
+      </indexterm>
+      <para>Para eliminar un objeto de un panel haga clic derecho en el objeto para abrir el menú emergente del objeto del panel, después elija <guimenuitem>Eliminar del panel</guimenuitem>.</para>
+    </section>
+  </section>
+  
+  <!-- ============================================== big bag o' panel objects -->
+  <!-- <remark>won't work because of yelp topic clumping</remark>
+    <para>This section describes the different objects you can add to your panels.</para>
+    <para>For a list of the objects that are on the top and bottom panels by default, see <xref linkend="top-panel"/> and <xref linkend="bottom-panel"/>.</para>
+  -->
+  <section xml:id="gospanel-17"><info><title>Miniaplicaciones</title></info>
+    <indexterm xml:lang="en">
+      <primary>applets</primary>
+      <secondary>introduction</secondary>
+    </indexterm>
+    <indexterm xml:lang="en">
+      <primary>panel objects</primary>
+      <secondary>applets</secondary>
+      <see>applets</see>
+    </indexterm>
+    <para>Una miniaplicación es una aplicación pequeña cuya interfaz de usuario se ubica en el panel. La figura siguiente muestra las miniaplicaciones siguientes, de izquierda a derecha:</para>
+    <itemizedlist>
+      <listitem>
+        <para xml:lang="en"><application><xref linkend="windowlist"/></application>: Displays the windows
+currently open on your system.</para>
+      </listitem>
+      <listitem>
+        <para><application>Control de volumen</application>: Le permite controlar el volumen del altavoz en su sistema.</para>
+      </listitem>
+      <listitem>
+        <para xml:lang="en"><link xlink:href="help:nexaris-clock"><application>Clock</application></link>: Shows the current date and time.</para>
+      </listitem>
+    </itemizedlist>
+    <screenshot>
+      <mediaobject xml:lang="en">
+        <imageobject>
+          <imagedata fileref="figures/sample_applet.png" format="PNG"/>
+        </imageobject>
+        <textobject>
+          <phrase>Sample applets. The context describes the graphic.</phrase>
+        </textobject>
+      </mediaobject>
+    </screenshot>
+  </section>  
+
+  <section xml:id="launchers"><info><title>Lanzadores</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gospanel-16"/>
+    <indexterm xml:lang="en">
+      <primary>panel objects</primary>
+      <secondary>launchers</secondary>
+      <see>launchers</see>
+    </indexterm>
+    <para>Un <firstterm>lanzador</firstterm> es un objeto que realiza una acción específica cuando se abre.</para>
+    <para>Puede encontrar lanzadores en los paneles, en la barra de menús del panel y en el escritorio. Un lanzador se representa por un icono en todos estas ubicaciones.</para>
+    <para>Podría usar un lanzador para hacer cualquiera de lo siguiente:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Iniciar una aplicación particular.</para>
+      </listitem>
+      <listitem>
+        <para>Ejecutar una orden.</para>
+      </listitem>
+      <listitem>
+        <para>Abrir una carpeta.</para>
+      </listitem>
+      <listitem>
+        <para>Abrir un navegador web en una página particular de la web.</para>
+      </listitem>
+      <listitem>
+        <para xml:lang="en">Open special <firstterm>Uniform Resource Identifiers</firstterm>
+(URIs). The Nexaris Desktop contains special URIs that enable you to access
+particular functions from the file manager. <indexterm xml:lang="en"><primary>special URI
+locations</primary><secondary>and launchers</secondary></indexterm></para>
+      </listitem>
+    </itemizedlist>
+
+    <para>Puede modificar las propiedades de un lanzador. Por ejemplo, las propiedades de un lanzador incluyen el nombre del lanzador, el icono que representa el lanzador y cómo se ejecuta el lanzador. Para obtener más información sobre esto, consulte la <xref linkend="launchers-modify"/>.</para>
+    <note><para>En ciertas situaciones, es posible que un lanzador en un menú no muestre un icono. Por ejemplo, si no especifica ningún icono para mostrar o si el menú se ha configurado para no mostrar iconos.</para></note>
+
+    <section xml:id="gospanel-34"><info><title>Añadir un lanzador a un panel</title></info>
+      <indexterm xml:lang="en">
+        <primary>launchers</primary>
+        <secondary>adding to panel</secondary>
+      </indexterm>
+      <para>Puede añadir un lanzador a un panel de una de las maneras siguientes:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Desde el menú emergente del panel</para>
+          <para xml:lang="en">Right-click on any vacant space on the panel,
+then choose <guimenu>Add to Panel</guimenu>. The <guilabel>Add to Panel</guilabel> dialog opens (see <xref linkend="panels-addobject"/>).</para>
+          <para>Para crear un lanzador nuevo, seleccione <guilabel>Lanzador de aplicación personalizado</guilabel> de la lista. Se muestra un diálogo <guilabel>Crear lanzador</guilabel>. Para obtener más información sobre las propiedades en este diálogo, consulte la <xref linkend="launchers-properties"/>.</para>
+          <para>Alternativamente, para añadir un lanzador existente al panel, seleccione <guilabel>Lanzador de aplicación</guilabel> de la lista. Elija el lanzador que quiera añadir de la lista de elementos del menú.</para>
+        </listitem>
+        <listitem>
+          <para>De cualquier menú</para>
+          <para>Para añadir un lanzador a un panel desde un menú, realice uno de los pasos siguientes:</para>
+          <itemizedlist>
+            <listitem><para>Abra un menú que contenga el lanzador. Arrastre el lanzador al panel.</para></listitem>
+            <listitem><para>Abra el menú que contiene el lanzador desde el panel donde quiere que resida el lanzador. Elija <guimenuitem>Añadir este lanzador al panel</guimenuitem>. Éste método solo funcionará si el lanzador está en un submenú del menú que ha abierto.</para></listitem>
+          </itemizedlist>
+        </listitem>
+        <listitem>
+          <para>Desde el gestor de archivos</para>
+          <para>Para añadir un lanzador a un panel desde el gestor de archivos, busque el archivo <filename>.desktop</filename> para el lanzador en su sistema de archivos, después arrastre el archivo <filename>.desktop</filename> al panel.</para>
+        </listitem>
+      </itemizedlist>
+    </section>
+
+    <section xml:id="launchers-modify"><info><title>Modificar un lanzador</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-36"/>        
+      <indexterm xml:lang="en">
+        <primary>launchers</primary>
+        <secondary>modifying properties</secondary>
+      </indexterm>
+      <para>Para modificar las propiedades de un lanzador en un panel, siga los pasos siguientes:</para>
+      <orderedlist>
+        <listitem>
+          <para>Haga clic con el botón derecho en el lanzador para abrir el menú emergente del objeto del panel.</para>
+        </listitem>
+        <listitem>
+          <para>Elija <guimenuitem>Propiedades</guimenuitem>. Use el diálogo <guilabel>Propiedades del lanzador</guilabel> para modificar las propiedades como se requieran. Para obtener más información acerca del diálogo  <guilabel>Propiedades del lanzador</guilabel>, consulte <xref linkend="launchers-properties"/>.</para>
+        </listitem>
+        <listitem>
+          <para>Haga clic en <guibutton>Cerrar</guibutton> para cerrar el diálogo de <guilabel>Propiedades del lanzador</guilabel>.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+
+    <section xml:id="launchers-properties"><info><title>Propiedades del lanzador</title></info> 
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-52"/><!-- To Create a Launcher With the Create Launcher Dialog -->
+         
+      <para>Cuando crea o edita un lanzador, se pueden establecer las propiedades siguientes:</para>
+      <variablelist>
+        <varlistentry><term>Tipo</term>
+          <listitem>
+            <para>Use la lista desplegable para especificar si este lanzador inicia una aplicación o abre una ubicación:</para>
+            <variablelist>
+              <varlistentry><term>Aplicaciones</term>
+                <listitem>
+                  <para>El lanzador inicia una aplicación.</para>
+                </listitem>     
+              </varlistentry>
+              <varlistentry><term>Aplicación en un terminal</term>
+                <listitem>
+                  <para>El lanzador inicia una aplicación a través de una ventana del terminal.</para>
+                </listitem>     
+              </varlistentry>
+              <varlistentry><term>Ubicación</term>
+                <listitem>
+                  <para>El lanzador abre un archivo, una página web u otra ubicación.</para>
+                </listitem>
+              </varlistentry>
+            </variablelist>
+            <para>Si está editando un lanzador de ubicación, no se mostrará esta lista desplegable. Si está editando el lanzador de una aplicación la opción <guilabel>Ubicación</guilabel> no estará disponible.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry><term>Nombre</term>
+          <listitem>
+            <para>Este es el nombre que se muestra si añade el lanzador al menú o al escritorio.</para>
+          </listitem>     
+        </varlistentry>
+        <varlistentry><term>Orden</term>
+          <listitem>
+            <para>Para un lanzador de aplicaciones, especifique una orden para iniciar cuando haga clic en el lanzador. Para órdenes de ejemplo, consulte la <xref linkend="launchers-properties-commands"/>.</para>
+          </listitem>     
+        </varlistentry>
+        <varlistentry><term>Ubicación</term>
+          <listitem>
+            <para>Para un lanzador de ubicaciones, especifique la ubicación que se debe abrir. Haga clic en <guibutton>Navegar</guibutton> para seleccionar una ubicación en su equipo o escriba una dirección para abrir una página web. Para ubicaciones de muestra, consulte la <xref linkend="launchers-properties-commands"/>.</para>
+          </listitem>     
+        </varlistentry>
+        <varlistentry><term>Comentario</term>
+          <listitem>
+            <para>Esto se muestra como un consejo cuando apunta al icono del lanzador en el panel.</para>
+          </listitem>     
+        </varlistentry>
+      </variablelist>
+      
+      <para>Para cambiar el icono para el lanzador, haga clic en el botón que muestra el icono actual. Se muestra un diálogo selector de iconos. Elija un icono del diálogo.</para>
+  
+      <section xml:id="launchers-properties-commands"><info><title>Órdenes del lanzador y de ubicaciones</title></info>
+        <!-- Maintained for backwards compatibility: 2.14 -->
+        <anchor xml:id="gospanel-556"/>        
+        <para>Debajo puede encontrar ejemplos de órdenes y ubicaciones que pude usar en el diálogo <guilabel>Propiedades del lanzador</guilabel>.</para>
+        
+        <para>Si elige <guilabel>Aplicación</guilabel> o <guilabel>Aplicación en un terminal</guilabel> del cuadro desplegable <guilabel>Tipo</guilabel>,  se mostrará el cuadro de texto <guilabel>Orden</guilabel>. La tabla siguiente muestra algunas órdenes de ejemplo y las acciones que las órdenes realizan:</para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colname="colspec0" colwidth="47.36*"/>
+            <colspec colname="colspec1" colwidth="52.64*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>Orden de ejemplo de aplicación</para>
+                </entry>
+                <entry>
+                  <para>Acción</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry colname="colspec0" valign="top">
+                  <para xml:lang="en">
+                    <command>pluma</command>
+                  </para>
+                </entry>
+                <entry colname="colspec1" valign="top">
+                  <para>Inicia la aplicación del editor de textos <application>Pluma</application>.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para xml:lang="en">
+                    <command>pluma /home/user/loremipsum.txt</command>
+                  </para>
+                </entry>
+                <entry valign="top">
+                  <para>Abre el archivo <filename>/home/usuario/loremipsum.txt</filename> en la aplicación del editor de textos <application>Pluma</application>.</para>
+                </entry>
+              </row>
+              <row>
+                <entry colname="colspec0" valign="top">
+                  <para xml:lang="en">
+                    <command>caja /home/user/Projects</command>
+                  </para>
+                </entry>
+                <entry colname="colspec1" valign="top">
+                  <para>Abre la carpeta <filename>/home/usuario/Proyectos</filename> en una ventana del gestor de archivos.</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+        <para xml:lang="en">If you choose <guilabel>Location</guilabel> from the <guilabel>Type</guilabel>
+drop-down box, the <guilabel>Location</guilabel> text box will be displayed. The following table
+shows some sample locations and the actions that will happen if you click on the launcher:<indexterm xml:lang="en"><primary>special URIs</primary><secondary>launchers</secondary></indexterm></para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colname="colspec0" colwidth="47.36*"/>
+            <colspec colname="colspec1" colwidth="52.64*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>Ubicación de ejemplo</para>
+                </entry>
+                <entry>
+                  <para>Acción</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry colname="colspec0" valign="top">
+                  <para xml:lang="en">
+                    <command>file:///home/user/loremipsum.txt</command>
+                  </para>
+                </entry>
+                <entry colname="colspec1" valign="top">
+                  <para>Abre el archivo <filename>/home/usuario/loremipsum.txt</filename> en el visor predeterminado para este tipo de archivos.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para xml:lang="en">
+                    <command>file:///home/user/Projects</command>
+                  </para>
+                </entry>
+                <entry valign="top">
+                  <para>Abre la carpeta <filename>/home/usuario/Proyectos</filename> en una ventana del gestor de archivos.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para xml:lang="en">
+                    <command>https://nexaris-desktop.org</command>
+                  </para>
+                </entry>
+                <entry valign="top">
+                  <para>Abre el sitio web de Nexaris en su navegador predeterminado.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para xml:lang="en">
+                    <command>ftp://ftp.nexaris-desktop.org</command>
+                  </para>
+                </entry>
+                <entry valign="top">
+                  <para>Abre el sitio FTP de Nexaris en su navegador predeterminado.</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+      </section>
+    </section>    
+  </section>
+
+  <section xml:id="gospanel-557"><info><title>Botones</title></info>
+    <indexterm xml:lang="en">
+      <primary>buttons</primary>
+      <secondary>adding to panel</secondary>
+    </indexterm>
+    <indexterm><primary>botones acción</primary> <see>botones</see></indexterm>
+    <para>Puede añadir botones a sus paneles para proporcionar acceso rápido a acciones y funciones comunes.</para>
+
+    <section xml:id="gospanel-563"><info><title>Botón de Forzar salida</title></info>
+      <indexterm xml:lang="en">
+        <primary>buttons</primary>
+        <secondary>Force Quit</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>Force Quit button</secondary>
+      </indexterm>
+      <indexterm><primary>Forzar botón Salir</primary></indexterm>
+      <indexterm xml:lang="en">
+        <primary>terminating applications</primary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>applications</primary>
+        <secondary>terminating</secondary>
+      </indexterm>
+      <screenshot>
+        <mediaobject xml:lang="en">
+          <imageobject>
+            <imagedata fileref="figures/force_quit.png" format="PNG"/>
+          </imageobject>
+          <textobject>
+            <phrase>Force Quit icon.</phrase>
+          </textobject>
+        </mediaobject>
+      </screenshot>
+      <para>El botón <guibutton>Forzar el cierre</guibutton> le permite seleccionar una ventana para terminar una aplicación. Este botón es útil si quiere terminar una aplicación que no responda a sus órdenes, por ejemplo si la aplicación se ha congelado o colgado.</para>
+      <para>Para añadir un botón <guibutton>Forzar el cierre</guibutton> a un panel, haga clic derecho en cualquier espacio vacío del panel. Elija <guimenu>Añadir al panel</guimenu>, después elija <application>Forzar el cierre</application> desde el diálogo Añadir al panel. Para obtener más información sobre esto consulte la <xref linkend="panels-addobject"/>.</para>
+      <para>Para terminar una aplicación, haga clic en el botón <guibutton>Forzar el cierre</guibutton>, después haga clic en una ventana de la aplicación que quiere terminar. Si no quiere terminar una aplicación tras hacer clic en el botón <guibutton>Forzar el cierre</guibutton>, pulse <keycap>Esc</keycap>.</para>
+    </section>
+
+    <section xml:id="panel-lock-screen"><info><title>Botón bloquear pantalla</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-21"/>
+
+      <screenshot>
+        <mediaobject xml:lang="en">
+          <imageobject>
+            <imagedata fileref="figures/lockscreen_icon.png" format="PNG"/>
+          </imageobject>
+          <textobject>
+            <phrase>Lock screen icon.</phrase>
+          </textobject>
+        </mediaobject>
+      </screenshot>
+      <indexterm xml:lang="en">
+        <primary>buttons</primary>
+        <secondary>Lock</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>Lock button</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>Lock button</primary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>locking screen</primary>
+      </indexterm>
+      <para>El botón <guibutton>Bloquear pantalla</guibutton> bloquea su pantalla y activa su salvapantallas. Para acceder a su sesión otra vez, debe introducir su contraseña.</para>
+      <para>Para añadir un botón <guibutton>Bloquear pantalla</guibutton> a un panel, haga clic derecho en cualquier espacio vacío del panel. Elija <guimenu>Añadir al panel</guimenu>, después elija <application>Bloquear pantalla</application> desde el diálogo Añadir al panel. Consulte la <xref linkend="panels-addobject"/> para obtener más información.</para>
+      <para>Haga clic derecho en el botón <guibutton>Bloquear pantalla</guibutton> para abrir un menú de órdenes relacionadas con el salvapantallas. La <xref linkend="gosstartsession-TBL-83"/> describe las órdenes que están disponibles en el menú.</para>
+      <table frame="topbot" xml:id="gosstartsession-TBL-83"><info><title>Elementos del menú bloquear pantalla</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colname="colspec0" colwidth="43.55*"/>
+          <colspec colname="colspec1" colwidth="56.45*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Elemento del Menú</para>
+              </entry>
+              <entry>
+                <para>Función</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry valign="top">
+                <para xml:lang="en">
+                  <guimenuitem>Activate Screensaver</guimenuitem>
+                </para>
+              </entry>
+              <entry valign="top">
+                <para>Activa el salvapantallas inmediatamente.</para>
+                <para>Esto también bloqueará la pantalla si ha seleccionado <guilabel>Bloquear pantalla cuando el salvapantallas esté activo</guilabel> en la herramienta de preferencias del  <application>Salvapantallas</application>.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para xml:lang="en">
+                  <guimenuitem>Lock Screen</guimenuitem>
+                </para>
+              </entry>
+              <entry valign="top">
+                <para>Bloquea la pantalla inmediatamente. Esta orden realiza la misma función que cuando hace clic en el botón <guibutton>Bloquear pantalla</guibutton>.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guimenuitem>Propiedades</guimenuitem></para>
+              </entry>
+              <entry valign="top">
+                <para xml:lang="en">Opens the <xref linkend="prefs-screensaver"/> tool, with which you can configure the type of screensaver that is displayed when you lock the screen.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section xml:id="gospanel-20"><info><title>Botón de cierre de sesión</title></info>
+      <screenshot>
+        <mediaobject xml:lang="en">
+          <imageobject>
+            <imagedata fileref="figures/logout_icon.png" format="PNG"/>
+          </imageobject>
+          <textobject>
+            <phrase>Log Out icon.</phrase>
+          </textobject>
+        </mediaobject>
+      </screenshot>
+      <indexterm xml:lang="en">
+        <primary>buttons</primary>
+        <secondary>Log Out</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>Log Out button</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>Log Out button</primary>
+      </indexterm>
+      <para>El botón <guibutton>Cerrar sesión</guibutton> le permite cerrar una sesión de Nexaris o cambiar a una cuenta de usuario diferente.</para>
+      <para>Para añadir un botón <guibutton>Cerrar sesión</guibutton> a un panel, haga clic derecho en cualquier espacio vacío del panel. Elija <guimenu>Añadir al panel</guimenu>, después elija <application>Cerrar sesión</application> desde el diálogo Añadir al panel. Para obtener más información sobre esto, consulte la <xref linkend="panels-addobject"/>.</para>
+      <para>Para cerrar sesión o cambiar de usuario haga clic en el botón <guibutton>Cerrar sesión</guibutton> y después haga clic en el botón apropiado en el diálogo que aparece.</para>
+    </section>
+
+    <section xml:id="gospanel-555"><info><title>Botón ejecutar</title></info>
+      <screenshot>
+        <mediaobject xml:lang="en">
+          <imageobject>
+            <imagedata fileref="figures/run_button.png" format="PNG"/>
+          </imageobject>
+          <textobject>
+            <phrase>Run Application icon.</phrase>
+          </textobject>
+        </mediaobject>
+      </screenshot>
+      <indexterm xml:lang="en">
+        <primary>buttons</primary>
+        <secondary>Run</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>Run button</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>Run button</primary>
+      </indexterm>
+      <para>El botón <guibutton>Ejecutar</guibutton> abre el diálogo <guilabel>Ejecutar una aplicación</guilabel>, que le permite iniciar aplicaciones eligiéndolas de una lista.</para>
+      <para>Para añadir un botón <guibutton>Ejecutar</guibutton> a un panel, haga clic derecho en cualquier espacio vacío del panel. Elija <guimenu>Añadir al panel</guimenu>, después elija <application>Ejecutar</application> desde el diálogo Añadir al panel. Para obtener más información sobre esto, consulte la <xref linkend="panels-addobject"/>.</para>
+      <para>Para abrir el diálogo <application>Ejecutar una aplicación</application> haga clic en el botón <guibutton>Ejecutar</guibutton>.</para>
+      <para>Para obtener más información acerca del diálogo <guilabel>Ejecutar una aplicación</guilabel>, consulte la <xref linkend="gospanel-23"/>.</para>
+    </section>
+
+    <section xml:id="gospanel-554"><info><title>Botón de búsqueda</title></info>
+      <screenshot>
+        <mediaobject xml:lang="en">
+          <imageobject>
+            <imagedata fileref="figures/searchtool_button.png" format="PNG"/>
+          </imageobject>
+          <textobject>
+            <phrase>Search Tool icon.</phrase>
+          </textobject>
+        </mediaobject>
+      </screenshot>
+      <indexterm xml:lang="en">
+        <primary>buttons</primary>
+        <secondary>Search</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>Search button</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>Search button</primary>
+      </indexterm>
+      <para>El botón <guibutton>Buscar</guibutton> abre la <application>Herramienta de búsqueda</application> que le permite buscar archivos en su equipo.</para>
+      <para>Para añadir un botón <guibutton>Buscara</guibutton> a un panel, haga clic derecho en cualquier espacio vacío del panel. Elija <guimenu>Añadir al panel</guimenu>, después elija <application>Buscar archivos...</application> desde el diálogo Añadir al panel. Para obtener más información sobre esto, consulte la <xref linkend="panels-addobject"/>.</para>
+      <para>Para abrir la <application>Herramienta de búsqueda</application> haga clic en el botón <guibutton>Buscar</guibutton>.</para>
+      <para xml:lang="en">For more information on the <application>Search Tool</application>,
+see the <link xlink:href="help:nexaris-search-tool">Search Tool Manual</link>.</para>
+    </section>
+
+    <section xml:id="gospanel-564"><info><title>Botón de mostrar el escritorio</title></info>
+      <indexterm><primary>botones</primary> <secondary>Minimizar Ventanas</secondary></indexterm>
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>Minimize
+Windows button</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>Minimize Windows
+button</primary>
+      </indexterm>
+      <screenshot>
+        <mediaobject xml:lang="en">
+          <imageobject>
+            <imagedata fileref="figures/show_desktop_button.png" format="PNG"/>
+          </imageobject>
+          <textobject>
+            <phrase>Show Desktop icon.</phrase>
+          </textobject>
+        </mediaobject>
+      </screenshot>
+      <para>Puede usar el botón <guibutton>Mostrar el escritorio</guibutton> para minimizar todas las ventanas abiertas y mostrar el escritorio.</para>
+      <para>Para añadir un botón <guibutton>Mostrar el escritorio</guibutton> a un panel, haga clic derecho en cualquier espacio vacío del panel. Elija <guimenu>Añadir al panel</guimenu>, después elija <application>Mostrar el escritorio</application> desde el diálogo Añadir al panel. Para obtener más información sobre esto, consulte la <xref linkend="panels-addobject"/>.</para>
+      <para>Para minimizar todas las ventanas y mostrar el escritorio, haga clic en el botón <guibutton>Mostrar el escritorio</guibutton>. Para restaurar todas las ventanas a sus estados anteriores, púlselo de nuevo.</para>
+    </section>
+  </section>
+
+  <section xml:id="panel-menus"><info><title>Menús</title></info>
+    <!-- Desktop Overview / Menus -->
+    <anchor xml:id="gosoverview-42"/>
+    <anchor xml:id="gospanel-37"/>
+
+    <indexterm xml:lang="en">
+      <primary>menus</primary>
+      <secondary>adding to panel</secondary>
+    </indexterm>
+    <indexterm xml:lang="en">
+      <primary>panel objects</primary>
+      <secondary>menus</secondary>
+    </indexterm>
+    <para>Puede añadir los tipos de menú siguientes a sus paneles:</para>
+    <itemizedlist>
+      <listitem>
+        <para xml:lang="en"><guimenu>Classic Menu</guimenu>: You can access almost
+all the standard applications, commands, and configuration options from
+the menus in the Classic Menu. It contains the <guimenu>Applications</guimenu>, 
+<guimenu>Places</guimenu>, and <guimenu>System</guimenu> menus.</para>
+        <para xml:lang="en">To add a <guimenu>Classic Menu</guimenu> to a panel, right-click
+on any vacant space on the panel. Choose <guimenu>Add to Panel</guimenu>, then 
+choose <application>Classic Menu</application> from the Add to Panel dialog. 
+See <xref linkend="panels-addobject"/> for more on this.</para>
+      </listitem>
+      <listitem>
+        <para xml:lang="en"><guimenu>Compact Menu</guimenu>: The Compact Menu contains the same 
+        items as the Classic Menu, but organizes them into one menu instead of three. 
+        It takes up less space on the panels as a result.</para>
+        <para xml:lang="en">To add a <guimenu>Compact Menu</guimenu> to a panel, right-click
+on any vacant space on the panel. Choose <guimenu>Add to Panel</guimenu>, then 
+choose <application>Compact Menu</application> from the Add to Panel dialog. 
+See <xref linkend="panels-addobject"/> for more on this.</para>
+      </listitem>
+      <listitem>
+        <para xml:lang="en"><guimenu>Submenus</guimenu>: You can add a submenu of the Classic Menu
+        or Compact Menu directly to the panel. For example, you can add the <guimenu>Games</guimenu> 
+        submenu of the <guimenu>Applications</guimenu> menu to the panel.</para>
+        <para>Para añadir un submenú a un panel, abra el submenú, haga clic con el botón derecho sobre un lanzador, después elija <menuchoice><guimenu>Menú completo</guimenu><guimenuitem>Añadir esto como menú al panel</guimenuitem></menuchoice>.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+
+  <section xml:id="gospanel-18"><info><title>Cajones</title></info>
+    <indexterm><primary>objetos panel</primary> <secondary>cajones</secondary> <see>cajones</see></indexterm>
+    <para>Un cajón es una extensión de un panel. Puede abrir y cerrar un cajón de la misma manera que puede mostrar y ocultar un panel. Un cajón puede contener todos los objetos de un panel, incluyendo lanzadores, menús, miniaplicaciones y otros cajones. Cuando abre un cajón, puede usar los objetos de la misma forma que en un panel.</para>
+    <para>La figura siguiente muestra un cajón abierto que contiene dos objetos del panel.</para>
+    <screenshot>
+      <mediaobject xml:lang="en">
+        <imageobject>
+          <imagedata fileref="figures/open_drawer.png" format="PNG"/>
+        </imageobject>
+        <textobject>
+          <phrase>Open drawer. The context describes the graphic.</phrase>
+        </textobject>
+      </mediaobject>
+    </screenshot>
+    <para>La flecha en el icono indica que el icono representa un cajón o menú.</para>
+    <para>Puede añadir, mover y eliminar objetos de los cajones de la misma forma que puede añadir, mover y eliminar objetos de los paneles.</para>
+
+    <section xml:id="gospanel-42"><info><title>Para abrir y cerrar un cajón</title></info>
+      <indexterm xml:lang="en">
+        <primary>drawers</primary>
+        <secondary>opening</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>drawers</primary>
+        <secondary>closing</secondary>
+      </indexterm>
+      <para>Para abrir un cajón, haga clic en el objeto del cajón en un panel. Puede cerrar un cajón de las formas siguientes:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Haga clic en el icono del cajón.</para>
+        </listitem>
+        <listitem>
+          <para>Haga clic en el botón de ocultar cajón.</para>
+        </listitem>
+      </itemizedlist>
+    </section>
+
+    <section xml:id="gospanel-420"><info><title>Para añadir un cajón al panel</title></info>
+      <indexterm xml:lang="en">
+        <primary>drawers</primary>
+        <secondary>adding to panel</secondary>
+      </indexterm>
+      <para>Puede añadir un cajón a un panel de las formas siguientes:</para>
+      <variablelist>
+      <varlistentry>
+        <term>Desde el menú emergente del panel</term>
+        <listitem>
+          <orderedlist>
+            <listitem><para>Haga clic derecho en cualquier espacio vacío en el panel, después elija <guimenuitem>Añadir al panel</guimenuitem>.</para></listitem>
+            <listitem><para>En el diálogo <application>Añadir al panel</application> seleccione <guilabel>Cajón</guilabel>. Haga clic en <guibutton>Añadir</guibutton>, después en <guibutton>Cerrar</guibutton>.</para></listitem>
+          </orderedlist>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>De cualquier menú</term>
+        <listitem>
+          <para>Puede añadir un menú como un objeto cajón a un panel.</para>
+          <para>Para añadir un menú como un cajón a un panel, abra el menú desde el panel. Haga clic con el botón derecho en cualquier lanzador en el menú, después elija <menuchoice><guimenu>Menú entero</guimenu><guimenuitem>Añadir esto como un cajón al panel</guimenuitem></menuchoice>.</para>
+        </listitem>
+      </varlistentry>
+      </variablelist>
+    </section>
+
+    <section xml:id="gospanel-54"><info><title>Para añadir un objeto a un cajón</title></info>
+      <indexterm xml:lang="en">
+        <primary>drawers</primary>
+        <secondary>adding objects to</secondary>
+      </indexterm>
+      <para>Puede añadir un objeto a un cajón de la misma manera que puede añadir objetos a paneles. Para obtener más información, consulte la <xref linkend="panels-addobject"/>.</para>
+    </section>
+
+    <section xml:id="gospanel-550"><info><title>Para modificar las propiedades del cajón</title></info>
+      <indexterm xml:lang="en">
+        <primary>drawers</primary>
+        <secondary>modifying properties</secondary>
+      </indexterm>
+      <para>Puede modificar las propiedades de cada cajón individualmente. Por ejemplo, puede cambiar la apariencia visual del cajón y si tiene botones para ocultarlo.</para>
+      <para>Para modificar las propiedades de un cajón, siga los pasos siguientes:</para>
+      <orderedlist>
+        <listitem>
+          <para>Haga clic con el botón derecho sobre el cajón, después elija <guimenuitem>Propiedades</guimenuitem> para mostrar el diálogo <guilabel>Propiedades del cajón</guilabel>. El diálogo muestra la pestaña <guilabel>General</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Seleccione las propiedades del cajón en el diálogo. La tabla siguiente describe los elementos de la pestaña <guilabel>General</guilabel>:</para>
+          <informaltable frame="topbot">
+            <tgroup cols="2" colsep="0" rowsep="0">
+              <colspec colname="colspec0" colwidth="28.57*"/>
+              <colspec colname="colspec1" colwidth="71.43*"/>
+              <thead>
+                <row rowsep="1">
+                  <entry>
+                    <para>Elemento de diálogo</para>
+                  </entry>
+                  <entry>
+                    <para>Descripción</para>
+                  </entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry colname="colspec0">
+                    <para><guilabel>Tamaño</guilabel></para>
+                  </entry>
+                  <entry colname="colspec1">
+                    <para>Especifique la anchura del cajón al abrirse.</para>
+                  </entry>
+                </row>
+                <row>
+                  <entry colname="colspec0">
+                    <para xml:lang="en">
+                      <guilabel>Icon</guilabel>
+                    </para>
+                  </entry>
+                  <entry colname="colspec1">
+                    <para>Elija un icono para representar el cajón. Haga clic en el botón <guibutton>Icono</guibutton> para mostrar un diálogo selector de iconos. Elija un icono desde el diálogo y haga clic en <guibutton>Aceptar</guibutton> para confirmar su elección.</para>
+                  </entry>
+                </row>
+                <row>
+                  <entry valign="top">
+                    <para><guilabel>Muestra botones ocultos</guilabel></para>
+                  </entry>
+                  <entry valign="top">
+                    <para>Seleccione esta opción para mostrar los botones de ocultación en su panel. Cuando haga clic en uno de los botones se cerrará el cajón.</para>
+                  </entry>
+                </row>
+                <row>
+                  <entry valign="top">
+                    <para><guilabel>Flechas en el botón ocultar</guilabel></para>
+                  </entry>
+                  <entry valign="top">
+                    <para>Seleccione esta opción para mostrar flechas en los botones de ocultación, si el botón de ocultación está activado.</para>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </informaltable>
+        </listitem>
+        <listitem>
+          <para>Puede usar la pestaña <guilabel>Fondo</guilabel> para configurar el fondo de un cajón. Para obtener más información sobre cómo usar la pestaña <guilabel>Fondo</guilabel>, consulte la <xref linkend="panel-properties"/>. Además puede arrastrar un color o una imagen a un cajón para configurar el color o la imagen como fondo del cajón. Para obtener más información, consulte la <xref linkend="panel-properties-background"/>.</para>
+        </listitem>
+        <listitem>
+          <para>Haga clic en <guibutton>Cerrar</guibutton> para cerrar el diálogo de <guilabel>Propiedades del cajón</guilabel>.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+  </section>
+
+  <section xml:id="panel-default"><info><title>Objetos predeterminados del panel</title></info>
+    <!-- a temporary home for things that should one day be in a greater list of panel objects -->
+    
+    <para>Esta sección cubre los objetos del panel que aparecen en el escritorio predeterminado de Nexaris.</para>
+    
+    <section xml:id="panel-windowselector"><info><title>Miniapliación Selector de ventanas</title></info> 
+      <!-- preserve for backwards compatibility: 2.12 -->
+      <anchor xml:id="gosmarco-27"/>
+
+      <indexterm xml:lang="en">
+        <primary>top edge panel</primary>
+        <secondary>window selector icon</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>window selector</primary>
+        <secondary>top edge panel</secondary>
+      </indexterm>
+      <para>Puede ver una lista de todas las ventanas que están actualmente abiertas. Puede además elegir una ventana para darle el foco. Para ver la lista de ventanas, haga clic en la miniaplicación <application>Selector de ventanas</application>. La figura siguiente muestra un ejemplo de la miniaplicación <application>Selector de ventanas</application>:</para>
+      <screenshot>
+        <mediaobject xml:lang="en">
+          <imageobject>
+            <imagedata fileref="figures/openwindows_menu.png" format="PNG"/>
+          </imageobject>
+          <textobject>
+            <phrase>Window selector applet displayed from the top edge panel.</phrase>
+          </textobject>
+        </mediaobject>
+      </screenshot>
+      <para>Para darle el foco a una ventana, seleccione la ventana desde la miniaplicación <application>Selector de ventanas</application>.</para>
+      <para>La miniaplicación <application>Selector de ventanas</application> enumera las ventanas en todas las áreas de trabajo. Las ventanas en todas las áreas de trabajo distintas del área actual se enumeran bajo una línea separadora.</para>
+    </section>  
+
+    <section xml:id="panels-notification-area"><info><title>Miniaplicación de área de notificación</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-567"/>
+
+      <indexterm xml:lang="en">
+        <primary>applets</primary>
+        <secondary>Notification Area</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>panel objects</primary>
+        <secondary>Notification
+Area applet</secondary>
+      </indexterm>
+      <indexterm xml:lang="en">
+        <primary>Notification Area applet</primary>
+      </indexterm>
+      <screenshot>
+        <mediaobject xml:lang="en">
+          <imageobject>
+            <imagedata fileref="figures/notification_area_icon.png" format="PNG"/>
+          </imageobject>
+          <textobject>
+            <phrase>Notification Area icon.</phrase>
+          </textobject>
+        </mediaobject>
+      </screenshot>
+      <para>La miniaplicación <application>Área de notificación</application> muestra iconos desde varias aplicaciones para indicar actividad en la aplicación. Por ejemplo, cuando usa la aplicación <application>Reproductor de CD</application>para reproducir un CD, se muestra un icono de CD en la miniaplicación <application>Área de notificación</application> El gráfico de arriba ilustra el icono del CD en la miniaplicación <application>Área de notificación</application>.</para>
+    </section>
+     
+    <section xml:id="goseditmainmenu-65"><info><title>Menú clásico</title></info>
+      <screenshot>
+        <mediaobject xml:lang="en">
+          <imageobject>
+            <imagedata fileref="figures/menu_bar_applet.png" format="PNG"/>
+          </imageobject>
+          <textobject>
+            <phrase>Classic Menu applet. Menus: Applications, Places, System.</phrase>
+          </textobject>
+        </mediaobject>
+      </screenshot>
+      <para xml:lang="en">The <application>Classic Menu</application> contains the 
+      <guimenu>Applications</guimenu>, <guimenu>Places</guimenu>, and 
+      <guimenu>System</guimenu> menus. You can access
+  almost all the standard applications, commands, and configuration options
+  from the <application>Classic Menu</application>. For more on using the Classic Menu, see <xref linkend="menubar"/>.</para>
+    </section>
+
+<!-- This has been pasted from the Window List manual so that the Window List applet help is integrated into the GUG. -->
+<!-- This section needs gross refactoring (making task-based for starters) -->
+
+ <section xml:id="windowlist"><info><title>Lista de ventanas</title></info>
+	 <para>La miniaplicación <application>Lista de ventanas</application> le permite gestionar las ventanas que están abiertas en el escritorio Nexaris. La lista de ventanas usa un botón para representar cada una de las ventanas o grupo de ventanas que están abiertas. El estado de los botones en la miniaplicación varía dependiendo del estado de la ventana que el botón representa. La tabla siguiente explica los posibles estados de los botones de la miniapliación <application>Lista de ventanas</application>.</para>
+	<informaltable>
+	<tgroup cols="2">
+	<colspec colname="col1"/>
+	<colspec colname="col2"/>
+	<thead>
+	<row valign="top">
+	<entry colname="col1"><para>Estado</para></entry>
+	<entry colname="col2"><para>Indica...</para></entry>
+	</row>
+	</thead>
+	<tbody>
+	<row valign="top">
+	<entry colname="col1"><para>Se ha pulsado el botón.</para></entry>
+	<entry colname="col2"><para>La ventana tiene el foco.</para></entry>
+	</row>
+	<row valign="top">
+	<entry colname="col1"><para>El botón aparece desvanecido. El texto del botón está rodeado por corchetes.</para></entry>
+	<entry colname="col2"><para>La ventana está minimizada.</para></entry>
+	</row> 
+	<row valign="top">
+	<entry colname="col1"><para>No se ha pulsado el botón ni está desactivado.</para></entry>
+	<entry colname="col2"><para>Se muestra la ventana en el escritorio y no está minimizada.</para></entry>
+	</row>
+	<row valign="top">
+	<entry colname="col1"><para>Hay un número entre paréntesis al final del botón de título.</para></entry>
+	<entry colname="col2"><para>El botón representa un grupo de botones.</para></entry>
+	</row>
+	</tbody>
+	</tgroup>
+	</informaltable>
+
+<!-- ================ Usage ================================ -->
+  <section xml:id="windowlist-usage"><info><title>Uso</title></info>
+	 <para>Puede usar <application>Lista de ventanas</application> para realizar las tareas siguientes:</para>
+	<itemizedlist>
+	<listitem>
+	<para>Dar el foco a una ventana</para>
+	<para>Si hace clic en el botón Lista de ventanas que representa una ventana que está en el escritorio pero no tiene el foco, la miniaplicación le da el foco a esa ventana.</para>
+	</listitem>
+	<listitem>
+	<para>Para minimizar una ventana</para>
+	<para>Si hace clic en el botón Lista de ventanas que representa la ventana que tiene el foco, la miniaplicación minimiza la ventana.</para>
+	</listitem>
+	<listitem>
+	<para>Para restaurar una ventana minimizada</para>
+	<para>Si hace clic en el botón de la lista de ventanas que representa una ventana minimizada, la miniaplicación restaura esa ventana.</para>
+	</listitem>
+	</itemizedlist>
+	
+	<para>Puede cambiar el orden de los botones de la lista de ventanas arrastrando un botón a otra ubicación en la lista de ventanas.</para>
+	
+  </section>
+<!-- ============= Preferences ============================= -->
+  <section xml:id="windowlist-prefs"><info><title>Preferencias</title></info> 
+	 <para>Para configurar la miniaplicación <application>Lista de ventanas</application>, haga clic derecho en el gestor a la izquierda de los botones, después elija <guimenuitem>Preferencias</guimenuitem>. Se pueden cambiar las preferencias siguientes:</para>
+    
+    <!-- Maintained for compatibility -->
+    <anchor xml:id="windowlist-prefs-behavior"/>
+    <anchor xml:id="windowlist-prefs-size"/>
+    
+	 <variablelist>
+	 <varlistentry><term xml:lang="en"><guilabel>Window List Content</guilabel> </term>
+	 <listitem>
+	 <para>Para especificar qué ventanas se mostrarán en la lista de ventanas, seleccione una de las opciones siguientes:</para>
+	 	<itemizedlist>
+	 	<listitem>
+	 	<para xml:lang="en"><guilabel>Show windows from current workspace</guilabel></para>
+	 	<para>Seleccione esta opción para mostrar las ventanas que están abiertas en el área de trabajo actual.</para>
+	 	</listitem>
+	 	<listitem><para xml:lang="en"><guilabel>Show windows from all workspaces</guilabel></para>
+	 	<para>Seleccione esta opción para mostrar las ventanas que están abiertas en todas las áreas de trabajo.</para>
+	 	</listitem>
+	 	</itemizedlist>
+	 </listitem>
+	 </varlistentry>
+	 
+	 <varlistentry><term xml:lang="en"><guilabel>Window Grouping</guilabel> </term>
+	 <listitem>
+	 <para>Para especificar cuándo la lista de ventanas debe agrupar las ventanas que pertenecen a la misma aplicación, seleccione una de las opciones siguientes:</para>
+		<itemizedlist>
+	 	<listitem>
+	 	<para xml:lang="en"><guilabel>Never group windows</guilabel></para>
+	 	<para>Seleccione esta opción para no agrupar nunca ventanas del mismo proceso bajo un botón.</para>
+		</listitem>
+	 	<listitem>
+	 	<para xml:lang="en"><guilabel>Group windows when space is limited</guilabel></para>
+	 	<para>Seleccione esta opción para agrupar ventanas del mismo proceso bajo un botón cuando el espacio en el panel esté restringido.</para>
+		</listitem>
+	 	<listitem>
+	 	<para xml:lang="en"><guilabel>Always group windows</guilabel></para>
+	 	<para>Seleccione esta opción para agrupar siempre las ventanas del mismo proceso bajo un botón.</para>
+		</listitem>
+		</itemizedlist>
+	 </listitem>
+	 </varlistentry>
+	 
+	 <varlistentry><term xml:lang="en"><guilabel>Restoring Minimized Windows</guilabel> </term>
+	 <listitem>
+	 <para>Para definir cómo se comporta la lista de ventanas cuando restaure ventanas, seleccione una de las opciones siguientes:</para>
+	 	<itemizedlist>
+	 	<listitem>
+	 	<para xml:lang="en"><guilabel>Restore to current workspace</guilabel></para>
+	 	<para>Seleccione esta opción para restaurar una ventana de la miniaplicación al área de trabajo actual, incluso si la ventana no está actualmente en el área de trabajo actual.</para>
+	 	</listitem>
+	 	<listitem><para><guilabel>Restaurar a pupitre nativo</guilabel></para>
+	 	<para>Seleccione esta opción para cambiar al área de trabajo en la que la ventana estaba originalmente cuando restaure la ventana desde la miniaplicación.</para>
+	 	</listitem>
+	 	</itemizedlist>
+	 <para>Estas opciones solo están disponibles si <guilabel>Mostrar las ventanas de todas las áreas de trabajo</guilabel> está seleccionada en la sección <guilabel>Contenido de la lista de ventanas</guilabel> del diálogo.</para>
+	 </listitem>
+	 </varlistentry>
+	 </variablelist>
+
+  </section>
+ </section>
+
+  </section>
+</chapter>

@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="overview" xml:lang="it">
+    <info><title>Panoramica dell'ambiente grafico</title></info>
+
+<!-- Maintained for 2.8 compatibility -->
+<anchor xml:id="gosoverview-1"/>
+
+<!-- MOVE THESE ANCHORS -->
+<!-- Desktop Overview / To Find Out More -->
+<anchor xml:id="gosoverview-12"/>
+<!-- Desktop Overview / To Find Out More / About Nexaris Desktop Topics -->
+<anchor xml:id="gosoverview-31"/>
+<!-- Desktop Overview / To Find Out More / About Applets -->
+<anchor xml:id="gosgetstarted-33"/>
+<!-- Desktop Overview / To Find Out More / About Applications -->
+<anchor xml:id="gosgetstarted-35"/>
+
+<highlights>
+  <para>Questo capitolo fornisce un'introduzione ad alcuni componenti di base dell'ambiente grafico, incluse le <glossterm>finestre</glossterm>, gli <glossterm>spazi di lavoro</glossterm> e le <glossterm>applicazioni</glossterm>. Quasi tutto il lavoro (o il gioco) fatto in Nexaris implica l'interazione con questi componenti di base.</para>
+  
+  <note>
+  <para>Questo capitolo descrive la configurazione predefinita di Nexaris. Il vostro rivenditore o amministratore di sistema potrebbe aver configurato il vostro ambiente grafico in modo differente da come viene qui descritto.</para>
+  </note>
+</highlights>
+
+<section xml:id="overview-intro"><info><title>Introduzione</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosoverview-5"/>
+
+  <indexterm><primary>Componenti dell'ambiente grafico Nexaris, introduzione</primary></indexterm>
+
+  <para>Quando si avvia per la prima volta una sessione, dovrebbe apparire una schermata iniziale predefinita, con pannelli, finestre e varie icone.</para>
+  
+  <para>I principali componenti del Desktop Nexaris sono i seguenti:</para>
+
+  <variablelist>
+    <varlistentry>
+      <term>Desktop</term>
+      <listitem><para>La scrivania in sé è posta sotto tutti gli altri componenti dell'ambiente grafico. È possibile posizionare alcuni oggetti sulla scrivania per accedere più velocemente ai propri file e directory o per avviare le applicazioni utilizzate più spesso. Consultare <xref linkend="overview-desktop"/> per maggiori informazioni.</para></listitem>
+    </varlistentry>  
+    <varlistentry>
+      <term>Pannelli</term>
+      <listitem><para>I <firstterm>pannelli</firstterm> sono le due barre adagiate lungo i bordi superiore e inferiore dello schermo. In modo predefinito, il pannello superiore mostra la barra dei menù classica di Nexaris, la data e l'ora, nonché il lanciatore per il sistema di aiuto di Nexaris; il pannello inferiore, invece, mostra l'elenco delle finestre aperte e il selettore dello spazio di lavoro.</para>
+      <para>I pannelli possono essere personalizzati in modo da contenere diversi strumenti, come ad esempio altri menù e lanciatori, oppure piccole applicazioni di utilità, chiamate <firstterm>applet di pannello</firstterm>. Ad esempio, è possibile configurare il pannello per mostrare le condizioni meteo attuali della vostra località. Per maggiori informazioni sui pannelli, consultare <xref linkend="panels"/>.</para></listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term>Finestre</term>
+      <listitem><para>La maggior parte delle applicazioni viene eseguita all'interno di una o più finestre. È possibile visualizzare contemporaneamente sulla scrivania diverse finestre. Le finestre possono essere ridimensionate e spostate per adattarle alle proprie esigenze di lavoro. Ciascuna finestra presenta una <firstterm>barra del titolo</firstterm> nella parte superiore con alcuni pulsanti che consentono di minimizzare, massimizzare e chiudere la finestra stessa. Per maggiori informazioni sulle finestre, consultare <xref linkend="overview-windows"/>.</para></listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term>Spazi di lavoro</term>
+      <listitem><para>È possibile suddividere la scrivania in diversi <firstterm>spazi di lavoro</firstterm> separati. Ciascuno spazio può contenere diverse finestre, consentendo di raggruppare assieme attività correlate. Per maggiori informazioni sugli spazi di lavoro, consultare <xref linkend="overview-workspaces"/>.</para></listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term>Gestore dei file</term>
+      <listitem><para>Il file manager <application>Caja</application> offre un punto di accesso integrato a file, cartelle e applicazioni. È possibile gestire il contenuto delle cartelle nel gestore di file e aprire i file con l'applicazione appropriata. Per maggiori informazioni, consultare <xref linkend="caja"/>.</para></listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term>Centro di controllo</term>
+      <listitem><para>È possibile personalizzare il proprio ambiente grafico utilizzando il <application>Centro di controllo</application>, che può essere trovato nel menù <guimenu>Sistema</guimenu> sulla barra dei menù nel pannello superiore. Ciascuno strumento delle preferenze nel centro di controllo consente di modificare una specifica parte del comportamento del computer. Per maggiori informazioni sul centro di controllo, consultare <xref linkend="prefs"/>.</para></listitem>
+    </varlistentry>
+  </variablelist>
+
+  <para>Il vostro rivenditore o amministratore di sistema potrebbe aver apportato cambiamenti alla configurazione per adattarlo a determinate esigenze; pertanto il vostro ambiente grafico potrebbe apparire diverso da come descritto in questo manuale. Ad ogni modo, questo manuale fornisce un'utile introduzione all'uso dei vari componenti dell'ambiente grafico.</para>
+</section>
+
+<section xml:id="overview-desktop"><info><title>La Scrivania</title></info>
+  <anchor xml:id="caja-desktop"/>
+  
+  <para>La scrivania risiede dietro tutti gli altri componenti presenti sullo schermo. Quando non vi è alcuna finestra visibile, la scrivania è quella parte dello schermo tra il pannello superiore e quello inferiore. Sulla scrivania è possibile posizionare file e cartelle a cui si voglia accedere con più facilità.</para>
+  <para>Sulla scrivania sono presenti anche alcuni oggetti speciali:</para>
+    <itemizedlist>
+	    <listitem><para>L'icona <interface>Computer</interface> permette l'accesso a CD, dispositivi rimovibili come per esempio i floppy disk, e anche all'intero file system (anche noto come file system radice). Per impostazione predefinita, non si dispone dei permessi di sicurezza per leggere i file di altri utenti o per modificare i file di sistema, ma potreste avere il bisogno di configurare qualcosa come un server web sul computer.</para></listitem>
+	    <listitem><para>La vostra cartella Home, contrassegnata <default:interface xmlns="http://docbook.org/ns/docbook"><replaceable>username</replaceable>'s Home</default:interface>, è il luogo in cui sono conservati tutti i vostri file personali. È possibile aprire questa cartella anche dal menù <guimenu>Risorse</guimenu></para></listitem>
+	    <listitem><para>Il <interface>Cestino</interface> è una cartella speciale in cui porre i file e le cartelle di cui non si ha più bisogno. Per maggiori informazioni sul cestino, consultare <xref linkend="caja-trash"/>.</para></listitem>
+	    <listitem><para>Quando si inserisce un CD, una chiavetta USB, un dispositivo rimovibile oppure un supporto contenente file come ad esempio un lettore musicale o una fotocamera digitale, verrà visualizzata sulla scrivania un'icona che rappresenta il dispositivo inserito.</para></listitem>
+    </itemizedlist>
+    
+    <para>Man mano che si lavora con il computer, la scrivania viene oscurata dalle finestre con sui si sta interagendo. Per mostrare rapidamente la scrivania, minimizzando tutte le finestre, è possibile eseguire una delle seguenti azioni:</para>
+    
+    <itemizedlist>
+	    <listitem><para>Fare clic sul pulsante <guibutton>mostra scrivania</guibutton> all'estrema sinistra del <xref linkend="bottom-panel"/>.</para></listitem>
+	    <listitem><para>Premere <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>D</keycap></keycombo>.</para></listitem>
+    </itemizedlist>
+ 
+    <para>La stessa azione può essere eseguita per ripristinare le finestre al loro stato precedente. In alternativa per visualizzare la scrivania è possibile passare ad un altro spazio di lavoro.</para>
+    
+    <para>È possibile cambiare il colore dello sfondo della scrivania o l'immagine mostrata. Per maggiori informazioni su come fare, consultare <xref linkend="prefs-desktopbackground"/>.</para>
+
+    <note><para>I file e le cartelle che si mettono sulla scrivania sono conservati in una cartella speciale della vostra cartella Home chiamata <filename>Scrivania</filename>. Come ogni altra cartella, è possibile mettervi dentro altri file o cartelle. La sola differenza è che qualsiasi cosa messa nella cartella Scrivania, sarà mostrata sulla scrivania stessa.</para></note>
+  
+</section>
+
+<section xml:id="overview-windows"><info><title>Finestre</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosoverview-18"/>
+
+  <indexterm><primary>finestre</primary> <secondary>panoramica</secondary></indexterm>
+
+  <para>Una <firstterm>finestra</firstterm> è una porzione rettangolare dello schermo, solitamente contornata da bordi con una barra del titolo in cima ad essa. Si può pensare ad una finestra come uno schermo nello schermo. Ciascuna finestra mostra una applicazione, permettendovi di avere più applicazioni visibili, e di lavorare su più di un compito alla volta. Potete anche immaginare le finestre come pezzi di carta sulla vostra scrivania: questi, ad esempio, possono essere sovrapposti, o affiancati.</para>
+  
+  <para>È possibile controllare la posizione di una finestra sullo schermo, così come le sue dimensioni. È possibile controllare quali finestre si sovrappongano alle altre, in modo che quella con cui si vuole lavorare sia completamente visibile. Per maggiori informazioni sullo spostamento e il ridimensionamento delle finestre, consultare <xref linkend="windows-manipulating"/>.</para>
+  
+  <para>Non è detto che ciascuna finestra corrisponda a una differente applicazione. Di solito un'applicazione presenta una finestra principale e può aprire diverse finestre aggiuntive secondo le richieste dell'utente.</para>
+
+  <para>Il resto di questa sezione descrive i diversi tipi di finestre e come si può interagire con esse.</para>
+
+  <section xml:id="windows-types"><info><title>Tipi di finestre</title></info>
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosoverview-16"/>
+
+    <para>Ci sono due principali tipi di finestra:</para>
+    
+    <variablelist>
+      <varlistentry>
+        <term>Finestre di applicazione</term>
+        <listitem>
+            <para>Le finestre di applicazione consentono, tutte, di minimizzare, massimizzare e chiudere la finestra mediante appositi pulsanti posti sulla barra del titolo. Quando si apre un'applicazione, solitamente si vede comparire una finestra di questo tipo.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Finestre di dialogo</term>
+        <listitem>
+            <para>Le finestre di dialogo appaiono su richiesta di una finestra di applicazione. Una finestra di dialogo può avvisare di un problema, chiedere conferma di un'azione o richiedere un input dall'utente.</para>
+            
+            <para>Ad esempio, se si comanda ad un'applicazione di salvare un documento, viene domandato per mezzo di una finestra di dialogo dove si desidera salvare il nuovo file. Se si comanda ad un'applicazione di uscire mentre questa è ancora occupata, potrebbe essere necessario confermare la volontà di abbandonare il lavoro in corso.</para>
+            
+            <para>Alcune finestre di dialogo non consentono di interagire con la finestra principale dell'applicazione finché non li si chiude: questi dialoghi sono definiti <firstterm>modali</firstterm>. Altre invece possono essere lasciate aperte mentre si opera con la finestra principale dell'applicazione: queste finestre di dialogo sono definite <firstterm>transienti</firstterm>.</para>
+            
+            <tip><para>È possibile selezionare il testo di una finestra di dialogo con il mouse. Questo consente di copiarlo negli appunti (facendo clic col pulsante destro sul testo e selezionando <guilabel>Copia</guilabel>), ed incollarlo in un'altra applicazione. Questa procedura è utile se si vuole citare il testo che si vede in una finestra di dialogo quando si richiede aiuto su internet.</para></tip>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="windows-manipulating"><info><title>Manipolazione delle finestre</title></info>
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosoverview-32"/>
+
+    <para>Si possono modificare le dimensioni e la posizione delle finestre sullo schermo. Questo consente di vedere più di una applicazione e compiere diversi compiti nello stesso tempo. Ad esempio, si potrebbe voler leggere del testo su una pagina web mentre si scrive con un editor di testi, o utilizzare un'altra applicazione per svolgere un compito diverso o controllarne lo stato di avanzamento.</para> 
+    
+    <para>Una finestra può essere <firstterm>minimizzata</firstterm> se non si è attualmente interessati ad essa. Questo la nasconde alla vista. Oppure, è possibile <firstterm>massimizzare</firstterm> una finestra in modo che riempia completamente lo schermo, così da darle la vostra completa attenzione.</para> 
+    
+    <para><anchor xml:id="gosoverview-FIG-33"/> Molte di queste azioni sono portate a termine con il mouse agendo sulle diverse parti della cornice della finestra (consultare <xref linkend="mouse-actions"/> per un ripasso su come utilizzare il mouse). La parte più alta di una finestra, chiamata <firstterm>barra del titolo</firstterm>, poiché mostra anche il titolo della finestra, contiene diversi pulsanti che modificano il modo in cui la finestra viene mostrata.</para>
+    <para><xref linkend="fig-titlebar-anno-window"/> mostra la barra del titolo di una tipica finestra di applicazione. Da sinistra a destra, essa contiene Il pulsante Menù della finestra, il titolo della finestra, il pulsante minimizza, il pulsante massimizza, il pulsante chiudi.</para>
+    
+    <figure xml:id="fig-titlebar-anno-window"><info><title>Barra del titolo per una tipica finestra di applicazione</title></info>
+      
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/titlebar_window.png" format="PNG"/> </imageobject> <textobject> <phrase>Barra del titolo di una finestra di applicazione</phrase> </textobject></mediaobject>
+      </screenshot>
+    </figure>
+
+    <para>Tutte le azioni possono anche essere eseguite facendo clic sul pulsante Menù della finestra sullo spigolo sinistro della barra del titolo. Azioni comuni possono anche essere compiute mediante scorciatoie da tastiera: consultare <xref linkend="shortcuts-window"/> per una semplice lista. La lista seguente elenca le azioni che si possono compiere su una finestra col mouse o con la tastiera:</para>
+
+   <variablelist>
+      <varlistentry>
+        <term>Muovere la finestra</term>
+        <listitem>
+            <para>Trascinare la barra del titolo per muovere la finestra. Per iniziare un'azione di trascinamento, è possibile fare clic in un punto qualsiasi della barra del titolo, ad eccezione dei pulsanti alle estremità. La finestra si muove sullo schermo seguendo gli spostamenti del mouse. Su computer poco performanti, è possibile rappresentare il movimento della finestra con il movimento del profilo della sua cornice.</para>
+            
+            <para>Si può anche scegliere Muovi dal menù della finestra, o premere <keycombo><keycap>Alt</keycap><keycap>F7</keycap></keycombo>, e successivamente muovere il mouse o premere i tasti freccia sulla tastiera per spostare la finestra.</para>
+            
+            <para>È anche possibile premere e tenere premuto il tasto <keycap>Alt</keycap> e trascinare una porzione qualsiasi della finestra.</para>            
+            
+            <para>Mentre si muove la finestra, alcune porzioni dello schermo offrono una lieve resistenza al movimento. Ciò è di aiuto per allinearle con semplicità ai bordi della scrivania e dei pannelli così come ai bordi di altre finestre.</para>
+            
+            <para>È anche possibile premere e tenere premuto il tasto <keycap>Shift</keycap> mentre si muove la finestra per limitare lo spostamento ai soli angoli della scrivania e delle altre finestre.</para>
+            
+           <tip><para>Se il tasto <keycap>Bloc Num</keycap> non è attivo, è possibile usare le frecce sul tastierino numerico, così come i tasti <keycap>7</keycap>, <keycap>9</keycap>, <keycap>1</keycap> e <keycap>3</keycap> per spostamenti in diagonale.</para></tip>            
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Ridimensionare la finestra</term>
+        <listitem>
+            <para>Trascinare uno dei bordi della cornice per espandere o contrarre la finestra da quel lato. Trascinare un angolo per cambiare due lati contemporaneamente.  Il puntatore di ridimensionamento (consultare <xref linkend="mouse-pointers"/>) comparirà quando il mouse è nella posizione corretta per iniziare l'operazione di trascinamento.</para>
+
+            <para>Si può scegliere anche Ridimensiona dal menù della finestra, o premere <keycombo> <keycap>Alt</keycap><keycap>F8</keycap></keycombo>. Comparirà il puntatore di ridimensionamento. Muovere il mouse nella direzione del lato che si vuole ridimensionare, o premere uno dei tasti freccia. Il puntatore cambierà per indicare il lato scelto. Adesso è possibile usare il mouse o i tasti freccia per muovere questo lato della finestra. Fare clic col mouse o premere <keycap>Invio</keycap> per accettare il cambiamento. Premere <keycap>Esc</keycap> per cancellare il ridimensionamento e riportare la finestra alle sue dimensioni e forma originali.</para> 
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Minimizzare la finestra</term>
+        <listitem>
+            <para>Fare clic sul pulsante minimizza, il più a sinistra del gruppo di tre pulsanti sulla destra. Questo rimuove la finestra dalla vista. La finestra può essere ripristinata nella sua dimensione e posizione sullo schermo dall'elenco finestre nell'<firstterm>elenco delle finestre</firstterm> sul <xref linkend="bottom-panel"/> o dal <firstterm>selettore delle finestre</firstterm> sul pannello superiore.</para>
+            
+            <para>È possibile anche scegliere Minimizza dal menù della finestra, o premere <keycombo> <keycap>Alt</keycap><keycap>F9</keycap> </keycombo>.</para>  
+            
+            <tip>
+            <para>Una finestra minimizzata è mostrata nell'elenco delle finestre e nel selettore delle finestre con il suo titolo racchiuso tra parentesi quadre [ ].</para>
+            </tip>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Massimizzare la finestra</term>
+        <listitem>
+            <para>Fare clic sul pulsante Massimizza sulla barra del titolo, al centro del gruppo di tre pulsanti sulla destra. In questo modo la finestra viene espansa così da riempire lo schermo (i pannelli rimangono visibili).</para>
+            <para>Si può anche scegliere Massimizza dal menù della finestra, o premere <keycombo> <keycap>Alt</keycap><keycap>F10</keycap></keycombo>, oppure fare  doppio clic in ogni parte della barra del titolo tranne che sui pulsanti ad entrambe le estremità.</para>
+
+            <tip>
+            <para>Qualora lo si preferisca, è possibile assegnare al doppio clic l'azione di <firstterm>arrotolare</firstterm> la finestra: consultare <xref linkend="prefs-windows"/>.</para>
+            </tip>            
+        </listitem>
+      </varlistentry>    
+      <varlistentry>
+        <term>Demassimizzare la finestra</term>
+        <listitem>
+            <para>Quando una finestra è massimizzata, fare nuovamente clic sul pulsante Massimizza per ripristinare la sua precedente posizione e dimensione sullo schermo.</para>
+
+            <para>È possibile anche scegliere Demassimizza dal menù della finestra, premere <keycombo> <keycap>Alt</keycap><keycap>F5</keycap></keycombo>, oppure fare doppio clic in ogni parte della barra del titolo tranne che sui pulsanti ad entrambe le estremità.</para>
+        </listitem>
+      </varlistentry>          
+      <varlistentry>
+        <term>Chiudere la finestra</term>
+        <listitem>
+            <para>Fare clic sul pulsante Chiudi, il più a destra del gruppo di tre sulla destra. Chiudere la finestra può anche far terminare l'applicazione stessa. L'applicazione chiederà di confermare la chiusura di una finestra che contiene lavori non salvati.</para>
+        </listitem>
+      </varlistentry>                        
+    </variablelist>
+
+  </section>
+
+    <section xml:id="windows-focus"><info><title>Dare il focus ad una finestra</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gosoverview-20"/>       
+      <para>Per lavorare con una applicazione, occorre dare il <firstterm>focus</firstterm> alla finestra. Quando una finestra ha il focus, ogni azione come i clic del mouse, la scrittura di testo o le scorciatoie da tastiera, sono dirette all'applicazione in quella finestra. Si può avere solo una finestra con focus alla volta. la finestra che ha il focus apparirà sopra tutte le altre, in modo che nulla la copra. Essa potrebbe anche avere un aspetto diverso dalle altre finestre in base alla vostra scelta del <xref linkend="prefs-theme"/></para>
+      <para>È possibile dare il focus ad una finestra in uno dei seguenti modi:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Con il mouse, fare clic in una porzione qualsiasi della finestra, se la finestra è visibile.</para>
+        </listitem>
+        <listitem>
+          <para>Sul pannello inferiore, fare clic sul <guibutton>pulsante elenco delle finestre</guibutton> che rappresenta la finestra nell'<application>Elenco delle finestre</application>.</para>
+        </listitem>        
+        <listitem>
+          <para>Sul pannello superiore, fare clic sull'<guibutton>icona elenco delle finestre</guibutton> e scegliere la finestra desiderata per selezionarla dall'elenco. L'<guibutton>icona elenco delle finestre</guibutton> si trova sull'estrema destra del pannello e la sua icona corrisponde all'icona del <guibutton>pulsante menù della finestra</guibutton> della finestra attuale.</para>
+          <note><para>Se la finestra scelta è in uno spazio di lavoro differente, si passerà a quello spazio di lavoro. Per maggiori informazioni sugli spazi di lavoro, consultare <xref linkend="overview-workspaces"/>.</para></note>
+          </listitem>    
+        <listitem>
+          <para>Con la tastiera, mantenere premuto il tasto <keycap>Alt</keycap> e premere il tasto <keycap>Tab</keycap>. Viene mostrata una finestra a comparsa con un elenco di icone che rappresentano ciascuna una finestra. Mentre si tiene premuto il tasto <keycap>Alt</keycap>, premere <keycap>Tab</keycap> per spostare la selezione lungo l'elenco: un rettangolo nero incornicia l'icona selezionata e la posizione della finestra ad essa corrispondente verrà evidenziata con un bordo nero. Quando la finestra da visualizzare è selezionata, rilasciare il tasto <keycap>Alt</keycap>. È anche possibile usare <keycombo><keycap>Shift</keycap><keycap>Tab</keycap></keycombo> invece di <keycap>Tab</keycap> per spostarsi ciclicamente tra le icone in ordine inverso.</para>
+          <note><para>È possibile personalizzare la scorciatoia usata per eseguire questa azione con lo strumento <xref linkend="prefs-keyboard-shortcuts"/>.</para></note>
+        </listitem>      
+      </itemizedlist>
+    </section>
+  </section>
+
+  <section xml:id="overview-workspaces"><info><title>Spazi di lavoro</title></info>
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosoverview-39"/>
+
+    <indexterm><primary>spazi di lavoro</primary> <secondary>panoramica</secondary></indexterm>
+    <para>Gli spazi di lavoro consentono di stabilire quali finestre mantenere sullo schermo. È possibile considerare gli spazi di lavoro come degli schermi virtuali, pronti per essere usati in ogni momento. Ciascuno spazio di lavoro contiene la stessa scrivania, gli stessi pannelli e gli stessi menù. Tuttavia è possibile eseguire diverse applicazioni e aprire diverse finestre in ciascuno spazio, mantenendo le applicazioni in tale spazio finché non le si sposta su un altro.</para>
+
+    <para>Per impostazione predefinita sono disponibili quattro spazi di lavoro. Si può passare da uno all'altro con l'applet <application>Selettore degli Spazi di Lavoro</application> alla destra del <xref linkend="bottom-panel"/>. Essa mostra una rappresentazione dei vostri spazi di lavoro, che per impostazione predefinita appare come una riga con quattro rettangoli. Fare clic su uno di essi per passare a quello spazio di lavoro. In <xref linkend="gosoverview-FIG-42"/>, il <application>Selettore dello spazio di lavoro</application> contiene quattro spazi di lavoro. I primi tre spazi di lavoro contengono delle finestre aperte, l'ultimo non contiene al momento alcuna finestra aperta. Lo spazio di lavoro al momento attivo è evidenziato. </para>
+    
+    <figure xml:id="gosoverview-FIG-42"><info><title>Finestre visualizzate nel selettore dello spazio di lavoro</title></info>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/workspace_switcher_applet.png" format="PNG"/> </imageobject> <textobject> <phrase>Selettore dello spazio di lavoro. Il contesto descrive l'immagine.</phrase> </textobject></mediaobject>
+      </screenshot>
+    </figure>    
+    
+     <para>Ciascuno spazio di lavoro può contenere un numero qualsiasi di applicazioni aperte. Il numero di spazi di lavoro può essere personalizzato: consultare <xref linkend="workspace-add"/>.</para>
+     
+     <tip><para>Gli spazi di lavoro consentono di organizzare il Desktop Nexaris quando si eseguono molte applicazioni contemporaneamente. Un modo per usare gli spazi di lavoro consiste nel destinare una specifica funzione a ogni spazio: uno per le email, uno per la navigazione web, uno per il design grafico, ecc... Ogni utente ha però le proprie preferenze e non si è costretti a usare gli spazi di lavoro in questo modo.</para></tip>
+    
+    <section xml:id="gosoverview-41"><info><title>Passare da uno spazio di lavoro all'altro</title></info>
+      <indexterm><primary>spazi di lavoro</primary> <secondary>passare da uno spazio di lavoro all'altro</secondary></indexterm>
+      <para>È possibile passare da uno spazio di lavoro ad un altro in uno qualsiasi dei seguenti modi:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Nell'applet <application>Selettore dello spazio di lavoro</application> sul pannello inferiore fare clic sullo spazio di lavoro in cui lavorare.</para>
+        </listitem>
+        <listitem>
+          <para>Spostare il puntatore del mouse sull'applet <application>Selettore dello spazio di lavoro</application> sul pannello inferiore e far scorrere la rotella del mouse.</para>
+        </listitem>        
+        <listitem>
+          <para>Premere <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>freccia destra</keycap></keycombo> per passare allo spazio di lavoro sulla destra di quello corrente.</para>
+        </listitem>
+        <listitem>
+          <para>Premere <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>freccia sinistra</keycap></keycombo> per passare allo spazio di lavoro sulla sinistra di quello corrente.</para>
+        </listitem>
+      </itemizedlist>
+      <note><para>I tasti scorciatoia freccia operano in accordo col modo in cui gli spazi di lavoro sono impostati nell'applet <application>Selettore dello spazio di lavoro</application>. Se si cambia il proprio pannello in modo che gli spazi di lavoro vengano mostrati verticalmente invece che orizzontalmente, usare <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>Freccia su</keycap></keycombo> e <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>Freccia giù</keycap></keycombo> per passare da uno spazio di lavoro all'altro.</para></note>
+    </section>
+    <section xml:id="workspace-add"><info><title>Aggiungere spazi di lavoro</title></info>
+      
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gosoverview-40"/>         
+      <indexterm><primary>spazi di lavoro</primary> <secondary>specificarne il numero</secondary></indexterm>
+      <para>Per aggiungere degli spazi di lavoro al Desktop Nexaris, fare clic col pulsante destro sull'applet <application>Selettore dello spazio di lavoro</application>, quindi scegliere <guimenuitem>Preferenze</guimenuitem>. Viene mostrata la finestra di dialogo <guilabel>Preferenze del Selettore dello spazio di lavoro</guilabel>. Utilizzare il controllo di selezione <guilabel>Numero degli spazi di lavoro</guilabel> per specificare il numero di spazi di lavoro richiesti.</para>
+    </section>
+  </section>
+  
+  <section xml:id="overview-applications"><info><title>Applicazioni</title></info>
+    
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gosoverview-54"/>       
+    <indexterm><primary>applicazioni</primary> <secondary>panoramica</secondary></indexterm>
+   
+    <para>Una <firstterm>applicazione</firstterm> è un tipo di programma per computer che consente di eseguire una determinata attività. È possibile usare le applicazioni per creare documenti di testo come lettere o rapporti, per lavorare con i fogli di calcolo, per ascoltare la propria musica preferita, per navigare in Internet oppure per creare, modificare o visualizzare immagini e video. Per ciascuna di queste attività, è possibile dover usare una diversa applicazione.</para>
+    
+    <para>Per avviare un'applicazione, aprire il menù <guimenu>Applicazioni</guimenu> e scegliere l'applicazione desiderata da uno dei sottomenù. Per maggiori informazioni, consultare <xref linkend="applications-menu"/>.</para>
+       
+    <para>Le applicazioni che fanno parte di Nexaris, includono i seguenti:</para>
+    
+    <itemizedlist>
+      <listitem><para>L'<link xlink:href="help:pluma" type="help"><application>Editor di testi Pluma</application></link> può leggere, creare o modificare ogni tipo di documento di testo semplice senza alcun tipo di formattazione.</para></listitem>
+      <listitem><para><link xlink:href="help:nexaris-dictionary" type="help"><application>Dictionary</application></link> permette di consultare le definizioni di una parola.</para></listitem>
+      <listitem><para><link xlink:href="help:eom" type="help"><application>Image viewer</application></link> può mostrare sia immagini singole che larghe collezioni di immagini.</para></listitem>
+      <listitem><para><link xlink:href="help:gucharmap" type="help"><application>Character map</application></link> consente di scegliere lettere e simboli dal set di caratteri <firstterm>Unicode</firstterm> e incollarli in ogni applicazione. Se si scrive in diverse lingue infatti, non tutti i caratteri necessari saranno disponibili sulla tastiera.</para></listitem>
+      <listitem><para>Il <application>Caja File manager</application> (consultare <xref linkend="caja"/>) mostra le vostre cartelle ed il loro contenuto. Utilizzatelo per copiare, spostare e classificare i vostri file ed accedere a CD, chiavette USB e altri dispositivi rimovibili. Quando si seleziona un oggetto da <xref linkend="places-menu"/>, si aprirà una finestra di<application>Caja file manager</application> che mostrerà quella posizione.</para></listitem>
+      <listitem><para><link xlink:href="help:nexaris-terminal" type="help"><application>Terminal</application></link> vi dà accesso alla riga dei comandi del sistema.</para></listitem>
+    </itemizedlist>
+
+    <para>Ulteriori applicazioni Nexaris standard includono giochi, riproduttori di audio e video, un browser web, software per strumenti di accessibilità e applicazioni per gestire il vostro sistema. Il vostro distributore o rivenditore potrebbe aver aggiunto altre applicazioni, come per esempio un elaboratore di testi o un editor di immagini. Essi possono anche fornirvi un modo per installare altre applicazioni.</para>
+    
+    <para>Tutte le applicazioni per Nexaris hanno diverse caratteristiche in comune, che rende semplice imparare come operare con una nuova applicazione Nexaris. Il resto di questa sezione descrive queste caratteristiche.</para>
+
+    <section xml:id="overview-lookandfeel"><info><title>Caratteristiche comuni</title></info>
+      <para>Le applicazioni fornite dal Desktop Nexaris condividono molte caratteristiche comuni, come ad esempio simili finestre di dialogo per l'apertura e il salvataggio dei file ed icone dall'aspetto similare. Questo accade perché sono tutte state sviluppate utilizzando la piattaforma di sviluppo di Nexaris. Un'applicazione sviluppata con questa piattaforma è detta una <firstterm>applicazione Nexaris-conforme</firstterm>. A titolo di esempio, <application>Caja</application> e l'editor di testi <application>pluma</application> sono applicazioni Nexaris-conformi.</para>
+      <para>Alcune delle caratteristiche delle applicazioni Nexaris-conformi sono:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Aspetto e comportamento omogeneo</para>
+          <para>Le applicazioni Nexaris-conformi hanno un aspetto omogeneo. Si può utilizzare lo strumento <xref linkend="prefs-theme"/> per modificare il tema delle vostre applicazioni Nexaris-conformi.</para>
+        </listitem>
+        <listitem>
+          <para>Barre dei menù, degli strumenti e di stato</para>
+          <para>Molte applicazioni Nexaris-conformi hanno una barra dei menù, una barra degli strumenti e una barra di stato. Le barre dei menù solitamente possiedono una struttura simile; ad esempio il menù <guimenu>Aiuto</guimenu> contiene sempre un oggetto menù <guimenuitem>Informazioni</guimenuitem>.</para>
+          <para>Una <firstterm>barra degli strumenti</firstterm> è una barra che compare sotto la barra dei menù. Una barra degli strumenti contiene i pulsanti per i comandi di maggiore utilizzo. Una <firstterm>barra di stato</firstterm> è una barra in fondo alla finestra che fornisce informazioni sullo stato attuale di ciò che state osservando nella finestra. Le applicazioni possono a volte contenere altre barre. Ad esempio, <application>Caja</application> contiene una barra delle posizioni.</para>
+        </listitem>
+        <listitem>
+          <para>Tasti scorciatoia predefiniti</para>
+          <para>Le applicazioni Nexaris-conformi utilizzano gli stessi tasti scorciatoia per eseguire le stesse azioni. Per un elenco dei tasti scorciatoia comuni, consultare <xref linkend="keyboard-skills"/>.</para>
+        </listitem>
+        <listitem>
+          <para>Drag-and-drop</para>
+          <para>Quando si trascina qualcosa dentro una applicazione Nexaris-conforme, essa riconoscerà il formato degli oggetti che si è trascinati e li gestirà nel modo appropriato. Ad esempio, quando trascinate un file HTML da una finestra <application>Caja</application> ad un browser web, il file verrà mostrato dal browser nel formato HTML, mentre se lo si trascina in un editor di testo, il file sarà mostrato in formato di testo semplice.</para>
+        </listitem>
+      </itemizedlist>
+    </section>
+
+    <section xml:id="overview-files"><info><title>Lavorare con i file</title></info>
+      <para>Il lavoro che si compie in una applicazione viene memorizzato in <firstterm>file</firstterm>. Questi possono essere posizionati sul disco fisso del vostro computer, o su un dispositivo rimovibile, come ad esempio una chiavetta USB. Si <firstterm>apre</firstterm> un file per visualizzarlo o lavorarci sopra, e si <firstterm>salva</firstterm> un file per memorizzare il proprio lavoro. Quando si termina il lavoro su di un file, lo si <firstterm>chiude</firstterm>.</para>
+      <para>Tutte le applicazioni Nexaris fanno uso delle stesse finestre di dialogo per l'apertura e il salvataggio dei file, presentando un'interfaccia coerente. Le sezioni seguenti coprono in dettaglio i dialoghi di apertura e salvataggio.</para>
+    </section>
+
+    <section xml:id="filechooser-open"><info><title>Scegliere un file da aprire</title></info>
+      <para>La finestra di dialogo <guilabel>Apri file</guilabel> consente di scegliere un file da aprire in una applicazione.</para>
+      <para>Il riquadro sulla destra elenca i file e le cartelle nella posizione corrente. È possibile usare il mouse o i tasti freccia sulla tastiera per selezionare un file.</para>
+      <para>Una volta che è stato selezionato un file nell'elenco, eseguire una delle seguenti azioni per aprirlo:</para>
+      <itemizedlist>
+        <listitem><para>Fare clic su <guibutton>Apri</guibutton>.</para></listitem>
+        <listitem><para>Premere <keycap>Invio</keycap>.</para></listitem>
+        <listitem><para>Premere <keycap>spazio</keycap>.</para></listitem>        
+        <listitem><para>Fare doppio clic sul file.</para></listitem>
+      </itemizedlist>      
+      <para>Se invece di un file si apre una cartella o una posizione, la finestra di dialogo <guilabel>Apri file</guilabel> viene aggiornata per mostrare il contenuto di quella cartella o posizione.</para>
+      
+      <para>Per cambiare la posizione mostrata nel riquadro di destra, eseguire una delle seguenti azioni:</para>
+      <itemizedlist>
+	      <listitem><para>Aprire una cartella tra quelle elencate nella posizione attuale.</para></listitem>
+	      <listitem><para>Aprire un oggetto dal riquadro di sinistra. Questo  mostra i luoghi come la vostra cartella Documenti o la vostra cartella Home, i dispositivi come i CD o le chiavette USB, le posizioni della vostra rete, e i vostri preferiti (consultare <xref linkend="caja-bookmarks"/> per maggiori informazioni sui preferiti).</para></listitem>
+	      <listitem><para>Fare clic su uno dei pulsanti della barra del percorso sopra il riquadro con l'elenco dei file. Questa barra mostra la gerarchia delle cartelle che contengono la posizione attuale. Utilizzare i pulsanti freccia su entrambe le estremità della barra dei pulsanti se l'elenco delle cartelle è troppo lungo per essere mostrato tutto.</para></listitem>
+      </itemizedlist>
+      
+      <para>La parte inferiore della finestra di dialogo <guilabel>Apri file</guilabel> può contenere ulteriori opzioni specifiche all'applicazione in uso.</para>
+              
+      <section xml:id="filechooser-open-filter"><info><title>Filtrare l'elenco dei file</title></info>
+        <para>Si può restringere l'elenco dei file per mostrare solo quelli di un certo tipo. Per fare ciò, selezionare un formato di file dall'elenco a tendina sotto il pannello che elenca i file. L'elenco dei formati dei file dipende dall'applicazione che si sta attualmente utilizzando. Ad esempio, una applicazione grafica mostrerà diversi formati di file immagine, mentre un editor di testo mostrerà diversi tipi di formati per file di testo.</para>
+      </section>
+      
+      <section xml:id="filechooser-open-find"><info><title>Cercare mentre si digita</title></info>
+          <para>Se si conosce il nome del file che si desidera aprire, iniziare a digitarlo: la selezione dell'elenco dei file passerà a mostrare i file i cui nomi cominciano con i caratteri digitati. I tasti freccia in tale condizione permettono di selezionare solo questi file. I caratteri digitati appaiono in una finestra a comparsa alla base dell'elenco dei file.</para>
+          <para>Per annullare la ricerca per digitazione, premere <keycap>Esc</keycap>.</para>    
+      </section>
+      
+      <section xml:id="filechooser-open-folder"><info><title>Scegliere una cartella</title></info>
+        <para>Talvolta si deve scegliere una cartella su cui lavorare piuttosto che aprire un file. Ad esempio se si utilizza <link xlink:href="help:engrampa"><application>Archive manager</application></link> per estrarre file da un archivio, occorre selezionare una cartella in cui porre i file estratti. In questo caso i file nella posizione corrente saranno mostrati come velati di grigio; premere <guibutton>Apri</guibutton> quando si seleziona una cartella sceglierà quella particolare cartella.</para>
+      </section>      
+           
+      <section xml:id="filechooser-open-location"><info><title>Aprire una posizione</title></info>
+        <para>È possibile digitare un percorso relativo o assoluto al file da aprire. Premere <keycombo><keycap>Ctrl</keycap><keycap>L</keycap></keycombo> o fare clic sul pulsante in alto a sinistra della finestra per mostrare (o nascondere) il campo <guilabel>Posizione</guilabel>. In alternativa, iniziare a digitare un percorso assoluto iniziando col carattere <filename>/</filename> per mostrare il campo <guilabel>Posizione</guilabel>.</para>
+        <para>Digitare un percorso dalla posizione attuale, oppure un percorso assoluto cominciando con <filename>/</filename> o <filename>~/</filename>. Il campo <guilabel>Posizione</guilabel> presenta le seguenti caratteristiche per semplificare la digitazione di un nome di file completo:</para>
+        <itemizedlist>
+	        <listitem><para>Viene mostrato un elenco a discesa di possibili nomi di file e cartelle una volta che si comincia a digitare. Utilizzare <keycap>freccia giù</keycap>, <keycap>freccia su</keycap> e <keycap>Invio</keycap> per scegliere da questo elenco.</para></listitem>
+	        <listitem><para>Se la parte del nome digitato identifica in modo univoco un file o una cartella, il nome viene completato in modo automatico. Premere <keycap>Tab</keycap> per accettare il testo suggerito. Ad esempio, se si digita "Do" e il solo oggetto nella cartella che comincia per "Do" è <filename>Documenti</filename>, allora l'intero nome apparirà nel campo.</para></listitem>
+        </itemizedlist>
+      </section>
+      
+      <section xml:id="filechooser-open-remote"><info><title>Apertura di posizioni remote</title></info>
+        <para>Si possono aprire file in una posizione remota selezionando la posizione dal pannello di sinistra, o scrivendo il percorso ad una posizione remota nel campo <guilabel>Posizione</guilabel>.</para>
+        <para>Se è richiesta una password per accedere alla posizione remota, tale password verrà richiesta quando si apre la posizione.</para>
+      </section> 
+                   
+      <section xml:id="filechooser-open-bookmarks"><info><title>Aggiunta e rimozione di segnalibri</title></info>
+        <para>Per aggiungere la posizione attuale all'elenco dei segnalibri, premere <guibutton>Aggiungi</guibutton>, oppure fare clic col pulsante destro del mouse su una cartella nell'elenco dei file e scegliere <guimenuitem>Aggiungi ai segnalibri</guimenuitem>. È possibile aggiungere una qualsiasi cartella elencata nella posizione attuale trascinandola nell'elenco dei segnalibri.</para>
+        <para>Per rimuovere un segnalibro dall'elenco, selezionarlo e premere <guibutton>Rimuovi</guibutton>.</para>
+        <note><para>I cambiamenti apportati all'elenco dei segnalibri hanno effetto anche sul menù <guimenu>Risorse</guimenu>. Per maggiori informazioni sui segnalibri, consultare <xref linkend="caja-bookmarks"/>.</para></note>
+      </section>      
+
+      <section xml:id="filechooser-open-hidden"><info><title>Visualizzazione dei file nascosti</title></info>
+          <para>Per mostrare i file nascosti nell'elenco dei file, fare clic col pulsante destro nell'elenco dei file e scegliere <guimenuitem>Mostra file nascosti</guimenuitem>. Per maggiori informazioni sui file nascosti, consultare <xref linkend="caja-managing-hidden-files"/>. </para>
+      </section>
+    </section>
+
+    <section xml:id="filechooser-save"><info><title>Salvataggio di un file</title></info>
+        <para>La prima volta che si salva il proprio lavoro in una applicazione, la finestra di dialogo <guilabel>Salva come</guilabel> chiederà una posizione e un nome per il nuovo file. Quando si salva il file in occasioni successive, esso sarà aggiornato immediatamente e non vi sarà chiesto di reinserire la posizione o il nome del file. Per salvare il lavoro su un nuovo file, selezionare <menuchoice><guimenu>File</guimenu><guimenuitem>Salva come</guimenuitem></menuchoice>.</para>
+        <para>È possibile inserire un nome di file e scegliere una posizione in cui salvare da un elenco di segnalibri e posizioni comunemente usate.</para>
+                          
+        <section xml:id="filechooser-save-expanded"><info><title>Salvare in un altra posizione</title></info>
+          <para>Per salvare il file in una posizione non elencata nell'elenco a tendina, fare clic sulla etichetta di espansione <guilabel>Esplora altre cartelle</guilabel>. In questo modo viene mostrato un navigatore di file simile a quello nella finestra di dialogo <guilabel>Apri file</guilabel>.</para>
+          <tip><para>La finestra di dialogo <guilabel>Salva file</guilabel> espansa ha le stesse caratteristiche di quella <guilabel>Apri file</guilabel> (consultare <xref linkend="filechooser-open"/>), come il filtraggio, la ricerca mentre si digita e l'aggiunta e la rimozione di segnalibri.</para></tip>
+        </section>   
+        
+        <section xml:id="filechooser-save-overwrite"><info><title>Sostituzione di un file esistente</title></info>
+          <para>Se si digita il nome di un file già esistente, verrà domandato se si desidera sostituire il file presente con il proprio lavoro attuale. Questo accade anche se si seleziona il file da sovrascrivere nell'esploratore.</para>
+        </section>         
+               
+        <section xml:id="filechooser-save-path"><info><title>Digitare un percorso</title></info>
+          <para>Per specificare un percorso in cui salvare il file, digitarlo all'interno del campo <guilabel>Nome</guilabel>. Non appena si inizia a digitare viene mostrato un elenco a discesa di possibili nomi di file e cartelle. Utilizzare <keycap>freccia su</keycap>, <keycap>freccia giù</keycap> e <keycap>Invio</keycap> per effettuare la scelta dall'elenco. Se solo un file o cartella corrisponde al nome parziale che si è digitato, premere <keycap>Tab</keycap> per completare il nome.</para>       
+        </section>
+        
+        <section xml:id="filechooser-save-newfolder"><info><title>Creare una nuova cartella</title></info>
+          <para>Per creare una nuova cartella in cui salvare i propri file, fare clic sul pulsante <guibutton>Crea cartella</guibutton>. Digitare il nome delle nuova cartella e premere <keycap>Invio</keycap>. È quindi possibile scegliere di salvare i propri file nella nuova cartella come avviene per ogni altra cartella.</para>
+        </section>
+    </section>
+  </section>
+</chapter>

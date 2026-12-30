@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<book xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xi="http://www.w3.org/2001/XInclude" version="5.0" xml:id="index" xml:lang="uk">
+  <title>Посібник користувача</title>
+  <info>
+    <abstract>
+      <para>Посібник користувача середовища Nexaris, це збірка документації, яка докладно описує загальне використання середовища Nexaris. Тематика посібника охоплює сеанси, панелі, меню, керування файлами та властивости середовища Nexaris.</para>
+    </abstract>
+    <copyright><year>2015-2021</year> <holder>Проект документування Nexaris</holder></copyright>
+    <copyright><year>2005</year> <holder>Шон МакКанс</holder></copyright>
+    <copyright><year>2004</year> <holder>Sun Microsystems</holder></copyright>
+    <copyright><year>2003</year> <holder>Sun Microsystems</holder></copyright>
+
+    <publisher role="maintainer">
+      <publishername>Проєкт документування Nexaris</publishername>
+    </publisher>
+
+    <xi:include href="legal.xml"/>
+
+    <authorgroup>
+        <author><orgname>Проєкт документування Nexaris</orgname> <affiliation> <orgname>Стільниця Nexaris</orgname> </affiliation></author>
+        <author><personname><firstname>Вольфґанґ</firstname> <surname>Ульбріх</surname> </personname> <affiliation> <orgname>Dark Side of the Moon</orgname> </affiliation></author>
+        <author><personname> <firstname>Sun</firstname> <surname>Команда документування GNOME</surname> </personname> <affiliation> <orgname>Sun Microsystems</orgname> </affiliation></author>
+        <author><personname> <firstname>Шон</firstname> <surname>МакКензі</surname> </personname> <affiliation> <orgname>Проєкт документації GNOME</orgname> </affiliation> <email>shaunm@gnome.org</email></author>
+        <author><personname> <surname>Кардеріо</surname> </personname> <affiliation> <orgname>Проєкт документування  GNOME</orgname> </affiliation> <email>karderio@gmail.com</email></author>
+        <author><personname> <firstname>Йоахім</firstname> <surname>Норейко</surname> </personname> <affiliation> <orgname>Проєкт документування GNOME</orgname> </affiliation> <email>jnoreiko@yahoo.com</email></author>
+        <author><personname> <firstname>Даніель</firstname> <surname>Еспіноза Ортіз</surname> </personname> <affiliation> <orgname>Проєкт документування GNOME</orgname> </affiliation> <email>esodan@gmail.com</email></author>      
+        <author><personname> <firstname>Брент</firstname> <surname>Сміт</surname> </personname> <affiliation> <orgname>Проєкт документації GNOME</orgname> </affiliation> <email>mate@nextreality.net</email></author>
+        <author><personname> <firstname>Тім</firstname> <surname>Літтлмор</surname> </personname> <affiliation> <orgname>Проєкт документації GNOME</orgname> </affiliation> <email>tim@tjl2.com</email></author>      
+        <author><personname> <firstname>Джон</firstname> <surname>Стоуерз</surname> </personname> <affiliation> <orgname>Проєкт документації GNOME</orgname> </affiliation> <email>john.stowers@gmail.com</email></author>
+        <author><personname> <firstname>Найджел</firstname> <surname>Tao</surname> </personname> <affiliation> <orgname>Проєкт документації GNOME</orgname> </affiliation> <email>nigel.tao@myrealbox.com</email></author>      
+        <author><personname> <firstname>Мет'ю</firstname> <surname>Іст</surname> </personname> <affiliation> <orgname>Проєкт документації Ubuntu</orgname> </affiliation> <email>mdke@ubuntu.com</email></author>
+        <author><personname> <firstname>Карлос</firstname> <surname>Ґарнахо Парро</surname> </personname> <affiliation> <orgname>GNOME Project</orgname> </affiliation> <email>carlosg@gnome.org</email></author>
+    </authorgroup>
+	  
+	 <releaseinfo revision="2.15" role="review">
+     </releaseinfo>
+
+    <revhistory>
+      <revision><revnumber>2.15</revnumber> <date>2015-07-01</date> <revdescription>
+          <para role="author">Вольфґанґ Ульбріх</para>
+          <para role="publisher">Проєкт документування Nexaris</para>
+        </revdescription></revision>
+      <revision><revnumber>2.14</revnumber> <date>2006-02-03</date> <revdescription>
+          <para role="author">Karderio</para>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+      <revision><revnumber>2.10</revnumber> <date>2005-03-08</date> <revdescription>
+          <para role="author">Shaun McCance</para>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+      <revision><revnumber>2.8</revnumber> <date>Вересень 2004 р</date> <revdescription>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+      <revision><revnumber>2.7</revnumber> <date>Вересень 2003 р</date> <revdescription>
+          <para role="author">Sun Microsystems</para>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+      <revision><revnumber>2.6</revnumber> <date>Серпень 2003</date> <revdescription>
+          <para role="author">Sun Microsystems</para>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+      <revision><revnumber>2.5</revnumber> <date>Березень 2003</date> <revdescription>
+          <para role="author">Sun Microsystems</para>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+      <revision><revnumber>2.4</revnumber> <date>Січень 2003</date> <revdescription>
+          <para role="author">Sun Microsystems</para>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+      <revision><revnumber>2.3</revnumber> <date>Жовтень 2002</date> <revdescription>
+          <para role="author">Sun Microsystems</para>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+      <revision><revnumber>2.2</revnumber> <date>Серпень 2002</date> <revdescription>
+          <para role="author">Sun Microsystems</para>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+      <revision><revnumber>2.1</revnumber> <date>Серпень 2002</date> <revdescription>
+          <para role="author">Sun Microsystems</para>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+      <revision><revnumber>1.0</revnumber> <date>Травень 2002</date> <revdescription>
+          <para role="author">Sun Microsystems</para>
+          <para role="publisher">Проєкт документації GNOME</para>
+        </revdescription></revision>
+    </revhistory>
+
+    <releaseinfo>Цей посібник описує версію 1.22 стільниці Nexaris.</releaseinfo>
+
+  </info>
+
+  <xi:include href="gosbasic.xml"/>       <!-- Basic skills -->
+  <xi:include href="gosoverview.xml"/>    <!-- Overview -->
+  <xi:include href="gosstartsession.xml"/><!-- Sessions -->
+  <xi:include href="gospanel.xml"/>       <!-- Panels -->
+  <xi:include href="goseditmainmenu.xml"/><!-- Menus -->
+  <xi:include href="goscaja.xml"/>        <!-- Caja -->
+  <xi:include href="gostools.xml"/>       <!-- Tools & utilities -->
+  <xi:include href="goscustdesk.xml"/>    <!-- Preferences -->
+  <xi:include href="gosdconf.xml"/>       <!-- dconf -->
+  <xi:include href="glossary.xml"/>       <!-- Glossary -->
+  <xi:include href="gosfeedback.xml"/>    <!-- Feedback -->
+
+</book>

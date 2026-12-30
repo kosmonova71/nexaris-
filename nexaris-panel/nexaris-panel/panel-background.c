@@ -38,6 +38,18 @@
 static gboolean panel_background_composite (PanelBackground *background);
 static void load_background_file (PanelBackground *background);
 
+/* Displays for which the custom-background CSS provider has already
+ * been installed; avoids stacking duplicate providers on every
+ * realize(). */
+static GHashTable *panel_background_css_displays = NULL;
+
+static void
+panel_background_css_display_closed (GdkDisplay *display,
+				     gpointer    user_data)
+{
+	g_hash_table_remove (panel_background_css_displays, display);
+}
+
 void panel_background_apply_css (PanelBackground *background, GtkWidget *widget)
 {
 	PanelBackgroundType  effective_type;
@@ -62,6 +74,17 @@ static void
 panel_background_prepare_css (GdkDisplay *display)
 {
 	GtkCssProvider      *provider;
+
+	if (panel_background_css_displays == NULL)
+		panel_background_css_displays = g_hash_table_new (NULL, NULL);
+
+	if (g_hash_table_contains (panel_background_css_displays, display))
+		return;
+
+	g_hash_table_add (panel_background_css_displays, display);
+	g_signal_connect (display, "closed",
+			  G_CALLBACK (panel_background_css_display_closed),
+			  NULL);
 
 	provider = gtk_css_provider_new ();
 	gtk_css_provider_load_from_string (provider,
@@ -244,6 +267,9 @@ get_scaled_and_rotated_pixbuf (PanelBackground *background)
 		height = tmp;
 	}
 
+	if (width <= 0 || height <= 0)
+		return NULL;
+
 	if (width == orig_width &&
 	    height == orig_height) {
 		scaled = background->loaded_image;
@@ -255,60 +281,18 @@ get_scaled_and_rotated_pixbuf (PanelBackground *background)
 				GDK_INTERP_BILINEAR);
 	}
 
-	if (width <= 0 || height <= 0) {
-		g_object_unref (scaled);
+	if (scaled == NULL)
 		return NULL;
-	}
 
 	if (background->rotate_image &&
 	    background->orientation == GTK_ORIENTATION_VERTICAL) {
-		if (!background->has_alpha) {
-			guchar *dest;
-			guchar *src;
-			int     x, y;
-			int     destrowstride;
-			int     srcrowstride;
-
-			retval = gdk_pixbuf_new (
-				GDK_COLORSPACE_RGB, FALSE, 8, height, width);
-
-			dest          = gdk_pixbuf_get_pixels (retval);
-			destrowstride = gdk_pixbuf_get_rowstride (retval);
-			src           = gdk_pixbuf_get_pixels (scaled);
-			srcrowstride  = gdk_pixbuf_get_rowstride (scaled);
-
-			for (y = 0; y < height; y++)
-				for (x = 0; x < width; x++) {
-					guchar *dstptr = & ( dest [3*y + destrowstride * (width - x - 1)] );
-					guchar *srcptr = & ( src [y * srcrowstride + 3*x] );
-					dstptr[0] = srcptr[0];
-					dstptr[1] = srcptr[1];
-					dstptr[2] = srcptr[2];
-				}
-
-			g_object_unref (scaled);
-		} else {
-			guint32 *dest;
-			guint32 *src;
-			int     x, y;
-			int     destrowstride;
-			int     srcrowstride;
-
-			retval = gdk_pixbuf_new (
-				GDK_COLORSPACE_RGB, TRUE, 8, height, width);
-
-			dest          = (guint32 *) gdk_pixbuf_get_pixels (retval);
-			destrowstride =             gdk_pixbuf_get_rowstride (retval) / 4;
-			src           = (guint32 *) gdk_pixbuf_get_pixels (scaled);
-			srcrowstride  =             gdk_pixbuf_get_rowstride (scaled) / 4;
-
-			for (y = 0; y < height; y++)
-				for (x = 0; x < width; x++)
-					dest [y + destrowstride * (width - x - 1)] =
-						src [y * srcrowstride + x];
-
-			g_object_unref (scaled);
-		}
+		/* 90 degree counter-clockwise rotation for vertical panels;
+		 * equivalent to the old hand-rolled pixel loop. */
+		retval = gdk_pixbuf_rotate_simple (
+				scaled, GDK_PIXBUF_ROTATE_COUNTERCLOCKWISE);
+		g_object_unref (scaled);
+		if (retval == NULL)
+			return NULL;
 	} else
 		retval = scaled;
 

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<appendix xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="feedback" xml:lang="sv">
+    <info><title>Återkoppling</title></info>
+    
+    <para>Det här avsnittet innehåller information om hur man rapporterar fel i Nexaris, skickar in förslag och kommentarer om Nexaris-program eller dokumentation, och på vilka sätt som du kan hjälpa Nexaris.</para>
+
+    <section xml:id="feedback-bugs"><info><title>Rapportera fel</title></info>
+      <!-- NOTE TO TRANSLATORS: This section is material taken from nexaris-desktop/desktop-docs/nexaris-feedback/ Look for existing translations there before translating it all over again :) -->
+      <para>Om du har hittat en bugg i en Nexaris-applikation, vänligen rapportera den! Utvecklarna läser alla buggrapporter och försöker åtgärda dessa buggar. Försök att vara så specifik som möjligt när du beskriver omständigheterna under vilka felet uppstod (Vilka kommandon skrev du in? Vilka knappar klickade du på?). Om det fanns några felmeddelanden, se till att inkludera dem också.</para>
+
+      <para>Det enklaste sättet att rapportera buggar är att ansluta till <link xlink:href="https://github.com/nexaris-desktop/">Nexaris:s buggspårningsdatabas</link>, där du också kan bläddra i listan över kända buggar. Du måste registrera dig innan du kan skicka in några buggar på det här sättet.</para>
+      
+      <para>Observera att vissa av Nexaris-programmen utvecklas utanför Nexaris eller av kommersiella företag (dessa produkter är fortfarande fri programvara). Till exempel utvecklas <application>blueman</application>, en bluetooth-applikation, på <link xlink:href="https://github.com/blueman-project/blueman/">GitHub</link>. Buggrapporter och kommentarer om dessa produkter bör riktas till respektive organisation eller företag.</para>
+
+    </section>
+
+    <section xml:id="feedback-wishlist"><info><title>Förslag och kommentarer</title></info> 
+      <!-- NOTE TO TRANSLATORS: This section is material taken from nexaris-desktop/desktop-docs/nexaris-feedback/ Look for existing translations there before translating it all over again :) -->      
+      <para>Om du har ett förslag eller vill begära en ny funktion för en av applikationerna kan det också göras med hjälp av buggspårningsdatabasen. Skicka in ditt förslag som en felrapport enligt beskrivningen i <xref linkend="feedback-bugs"/> och välj i lämpligt steg <guilabel>Severity: Förbättring</guilabel>.</para>
+    </section>
+
+    <section xml:id="feedback-docs"><info><title>Dokumentationskommentarer</title></info>
+      <!-- NOTE TO TRANSLATORS: This section is material taken from nexaris-desktop/desktop-docs/nexaris-feedback/ Look for existing translations there before translating it all over again :) -->      
+      <para>Om du har hittat en felaktighet eller ett tryckfel i ett av Nexaris-dokumenten, eller har några kommentarer eller förslag om dokumentation, vänligen meddela oss! Det enklaste sättet att göra det är att skicka in en felrapport som förklarats tidigare och välja <guilabel>Komponent: docs</guilabel> vid lämpliga steg (eller <guilabel>allmänt</guilabel> om det inte finns någon <guilabel>docs-komponent</guilabel> ). Om din kommentar handlar om allmän Nexaris-dokumentation (t.ex. <citetitle>Nexaris Users Guide</citetitle>) snarare än en specifik applikationsmanual, välj <guilabel>Product: nexaris-user-docs</guilabel>.</para>
+      <para>Alternativt kan du skicka dina kommentarer via e-post till e-postlistan för <link xlink:href="http://ml.nexaris-desktop.org/listinfo">Nexaris Documentation Project</link>.</para>
+    </section>
+    <!-- NOTE TO TRANSLATORS: end of old material -->
+
+    <section xml:id="joinmate"><info><title>Gå med i Nexaris-projektet</title></info>
+      <para>Vi hoppas att du tycker om Nexaris och att du känner dig produktiv när du arbetar med Nexaris. Dock finns det alltid utrymme för förbättringar.</para>
+      <para>Nexaris bjuder in dig att gå med i vår fria programvarugemenskap om du har tid över. Det finns många olika områden. Nexaris behöver programmerare, men även översättare, dokumentationsförfattare, testare, grafiker, författare och mer.</para>
+      <para>För mer information om hur du kan komma i kontakt med vår community, besök <link xlink:href="https://nexaris-desktop.org/community/">https://nexaris-desktop.org/community/</link>.</para>
+      <para>Du är alltid välkommen att göra pull requests på vår <link xlink:href="https://github.com/nexaris-desktop">GitHub</link> repo.</para>
+      <para>Mer information om hur du ger feedback om Nexaris, t.ex. felrapporter, förslag och korrigeringar av dokumentation, finns på <xref linkend="feedback-bugs"/>.</para>
+    </section>
+  </appendix>

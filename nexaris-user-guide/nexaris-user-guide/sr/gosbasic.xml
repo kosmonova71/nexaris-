@@ -1,0 +1,662 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="basic-skills" xml:lang="sr">
+    <info><title>Основне вештине</title></info>
+
+<!-- Maintained for 2.8 compatibility -->
+<anchor xml:id="part1-1"/>
+<anchor xml:id="gosbasic-1"/>
+<anchor xml:id="gosbasic-46"/> <!-- was Using Windows -->
+
+<highlights>
+  <para>Ово поглавље вас уводи у основне вештине које су вам потребне да бисте радили у Мејтовом радном окружењу.</para>
+</highlights>
+
+<section xml:id="mouse-skills"><info><title>Вештине миша</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosbasic-2"/>
+
+  <indexterm><primary>основне вештине</primary> <secondary>вештине миша</secondary></indexterm>
+  <indexterm><primary>миш</primary> <secondary>основне вештине</secondary></indexterm>
+  
+  <!-- Notes for future development of the mouse section
+  Contents list:
+  * buttons
+  * click, drag, etc
+  * what you actually do with those: the concept of focus, selection, etc. 
+    basically, an introduction to the 'noun, verb' grammar of GUIs
+  * pointers
+  -->
+
+  <para>Овај одељак описује шта раде дугмићи миша, и шта значе различити показивачи.</para>
+
+    <para>Миш је показивачки уређај који вам омогућава померање показивача миша на екрану. Показивач миша обично је мала стрелица којом показујете на објекте на екрану. Притиском на тастер миша извршићете одређену радњу на објекту над којим се налази показивач миша, у зависности од тога које дугме притиснете.</para>
+
+  <section xml:id="mouse-conventions"><info><title>Ковенције дугмета миша</title><titleabbrev>Дугмад</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosgetstarted-44"/>
+
+    <indexterm><primary>миш</primary> <secondary>конвенције дугмади</secondary></indexterm>
+
+    <para>Упутства у овом приручнику односе се на уређаје миша са три дугмета за десноруке, најчешћи тип. Ако користите другу врсту миша или показивачког уређаја, водите рачуна да пронађете одговарајућу дугмад на мишу. Ако користите миша за леворуке, погледајте у наставку одломак о подешавању усмерења миша.</para>
+
+        <note><para>Ако поставите свој уређај миша за леворуке, требало би да промените конвенције дугмета миша коришћене у овом упутству. То се обично подразумева у већини документације и у многим апликацијама.</para></note>
+
+    <para>Неким мишевима недостаје средње дугме. Ако имате уређај миша са два тастера, тада је ваш систем можда подешен да користи <firstterm>акордовање</firstterm> да омогући симулацију средњег дугмета. Ако је акордовање активирано, истовремено притискате леви и десни тастер миша да бисте симулирали средње дугме миша. Средњи тастер миша свакако није потребан да бисте користили Мејт.</para>
+
+    <para>Конвенције дугмета миша коришћене у овом упутству су као што следи:</para>
+    <variablelist>
+      <varlistentry>
+        <term>Лево дугме миша</term>
+        <listitem><para>Дугме на левој страни уређаја миша. Ово је главно дугме миша, користи се за бирање, активирање, притискање тастера итд. Када вам се каже да „кликнете“ подразумева се да треба да кликнете левим дугметом, осим ако није посебно наведено.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Средње дугме миша</term>
+        <listitem><para>Средње дугме уређаја миша. На многим мишевима са точкићем за помицање, точкић за помицање се може притиснути према доле за средњи клик миша.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Десно дугме миша</term>
+        <listitem><para>Дугме на десној страни уређаја миша. Ово дугме често приказује приручни изборник за објекат испод показивача.</para></listitem>
+      </varlistentry>
+    </variablelist>
+
+    <para>Користите <application>Поставке миша</application> да окренете усмерење миша. Тада ћете морати да поништите конвенције тастера миша коришћене у овом приручнику и другој Мејтовој документацији. Погледајте <xref linkend="prefs-mouse"/> за више информација о подешавању поставки миша.</para>
+
+  </section>
+
+  <section xml:id="mouse-actions"><info><title>Радње мишем</title><titleabbrev>Радње</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosgetstarted-45"/>
+    <anchor xml:id="gosbasic-6"/>
+    
+    <indexterm><primary>миш</primary> <secondary>конвенције радњи</secondary></indexterm>
+    <indexterm><primary>миш</primary> <secondary>терминологија радњи</secondary></indexterm>
+    
+    <para>Следеће конвенције се користе у овом приручнику за описивање радњи које се предузимају мишем:</para>
+    
+    <!-- convert to variablelist -->
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="36.36*"/>
+        <colspec colname="colspec1" colwidth="63.64*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Радња</para>
+            </entry>
+            <entry>
+              <para>Одредница</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Клик</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Притисните и пустите леви тастер миша, без померања миша.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Леви клик</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Исто као <emphasis>клик</emphasis>. Појам „леви-клик“ се користи тамо где може доћи до забуне са <emphasis>десним-кликом</emphasis>.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Средњи клик</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Притисните и пустите средњи тастер миша, без померања миша.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Десни клик</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Притисните и пустите деснни тастер миша, без померања миша.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Двоструки клик</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Два пута брзо притисните и пустите леви тастер миша без померања миша. Можете да подесите осетљивост за двоструке кликове променом поставке <emphasis>Време двоструког клика</emphasis>: за више информација погледајте <xref linkend="prefs-mouse"/>.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Кликање и превлачење</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Притисните и не пуштајте леви тастер миша, а затим померите миш и даље држећи дугме и на крају отпустите дугме.</para>
+                            
+              <para>Превлачење мишем се користи у много различитих контекста. Овим се мишем помера објекат по екрану. Објекат се <emphasis>испушта</emphasis> на месту где је отпуштен тастер миша. Ова радња се назива и <emphasis>превлачење и испуштање</emphasis>. Клик на елемент сучеља за његово померање понекад се назива <emphasis>захват</emphasis>.</para>		  
+			  
+			                
+              <para>На пример, можете променити положај прозора превлачењем његове насловне траке или преместити датотеку превлачењем иконице из једног прозора и пуштањем у други.</para>           
+              
+              <para>Леви тастери миша обично се користе за извршавање радњи превлачења, иако се средњи тастер миша понекад користи за заменску радњу превлачења.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Кликање и држање</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Притисните и не пуштајте леви тастер миша.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    
+    <indexterm><primary>миш</primary> <secondary>радње</secondary></indexterm>
+
+    <para>Можете да извршите следеће радње мишем:</para>
+    
+    <!--
+    Problem with the word 'action' here, since it's already used
+    to describe things like click, drag, etc. Suggestion: tasks?
+    -->
+
+    <variablelist>
+      <varlistentry>
+        <term>Лево дугме миша</term>
+        <listitem>
+          <itemizedlist>
+            <listitem><para>Да изаберете текст.</para></listitem>
+            <listitem><para>Да изаберете ставке.</para></listitem>
+            <listitem><para>Да превучете ставке.</para></listitem>
+            <listitem><para>Да покренете ставке.</para></listitem>
+          </itemizedlist>        
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Средње дугме миша</term>
+        <listitem>
+          <itemizedlist>
+            <listitem><para>Да убаците текст.</para></listitem>
+            <listitem><para>Да преместите ставке.</para></listitem>
+            <listitem><para>Да преместите прозоре у позадину.</para></listitem>
+          </itemizedlist>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Десно дугме миша</term>
+        <listitem><para>Користите десни тастер миша да отворите приручни изборник за ставку, ако се примењује изборник. За већину ставки можете да користите и тастерску пречицу <keycombo><keycap>Шифт</keycap><keycap>Ф10</keycap></keycombo> да отворите приручни изборник након што је ставка изабрана.</para></listitem>
+      </varlistentry>
+    </variablelist>
+
+    <para>На пример, приликом прегледања датотека у управнику датотека, датотеку бирате кликом левим тастером миша, а датотеку отварате двоструким кликом левим тастером миша. Кликом десног дугмета миша отвориће се приручни изборник за ту датотеку.</para>
+
+    <tip><para>У већини апликација можете изабрати текст левим тастером миша и убацити га у другу апликацију помоћу средњег тастера миша. То се назива примарно убацивање избора и ради одвојено од уобичајених радњи оставе.</para></tip>
+
+    <tip><para>Да изаберете више ставки, можете да држите тастер <keycap>Ктрл</keycap> да изаберете више ставки или да држите тастер <keycap>Шифт</keycap> да изаберете суседни опсег ставки. Такође можете да превучете <firstterm>гранични оквир</firstterm> да изаберете неколико ставки тако што ћете покренути превлачење у празном простору око предмета и превући правоугаоник.</para></tip>
+
+  </section>
+
+  <section xml:id="mouse-pointers"><info><title>Показивачи миша</title><titleabbrev>Показивачи</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-7"/>
+
+    <indexterm><primary>миш</primary> <secondary>показивачи</secondary></indexterm>
+    <indexterm><primary>показивачи</primary> <see>показивачи миша</see></indexterm>
+
+    <para>Како користите миша, изглед показивача миша може се изменити. Изглед показивача даје повратне информације о одређеној радњи, локацији или стању.</para>
+
+   <para>Следећи показивачи миша се приказују док миш прелази преко различитих елемената екрана:</para>
+   
+   <note><para>Показивачи миша ће се разликовати од овде приказаних ако користите другу тему показивача. Ваш достављач или добављач је можда поставио другу основну тему.</para></note>
+   
+   <variablelist>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/normal_pointer.png"/> </imageobject> <textobject> <phrase>Обичан показивач.</phrase> </textobject> </inlinemediaobject> Обичан показивач</term>
+        <listitem><para>Овај показивач се појаљује за време уобичајеног коришћења миша.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/busy_pointer.png"/> </imageobject> <textobject> <phrase>Показивач заузетости.</phrase> </textobject> </inlinemediaobject> Показивач заузетости</term>
+        <listitem><para>Овај показивач се појављује преко прозора који је заузет извршавањем задатка. Не можете да користите миша да бисте овом прозору дали било какав улаз, али можете да пређете у други прозор и радите с њим.</para></listitem>
+      </varlistentry>      
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/resize_pointer.png"/> </imageobject> <textobject> <phrase>Показивач промене величине.</phrase> </textobject> </inlinemediaobject> Показивач промене величине</term>
+        <listitem><para>Овај показивач указује на то да можете да зграбите контролу да промените величине делова сучеља. Појављује се на границама прозора и преко ручица за промену величине између окна у прозору. Смер стрелица показује у ком смеру можете да промените величину.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/hyperlink_pointer.png"/> </imageobject> <textobject> <phrase>Показивач у облику руке</phrase> </textobject> </inlinemediaobject> Показивач у облику руке</term>
+        <listitem><para>Овај показивач се појављује када задржите показивач изнад <glossterm>хипертекстуалне везе</glossterm>, на пример на веб страници. Овај показивач указује на то да можете кликнути на везу да бисте учитали нови документ или извршили радњу.</para></listitem>
+      </varlistentry>      
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/ibeam_pointer.png"/> </imageobject> <textobject> <phrase>Показивач „I“</phrase> </textobject> </inlinemediaobject> Показивач „I“</term>
+        <listitem><para>Овај показивач се приказује када мишем пређете преко текста који можете изабрати или уредити. Кликните да бисте поставили курсор тамо где желите да унесете текст или превуците да бисте изабрали текст.</para></listitem>
+      </varlistentry>      
+    </variablelist>      
+      
+   <para>Следећи показивачи миша се приказују приликом превлачења ставке као што је датотека или део текста. Означавају резултат пуштања тастера миша да би се испустио објекат који се премешта.</para>      
+      
+    <variablelist>      
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/move_pointer.png"/> </imageobject> <textobject> <phrase>Показивач премештања.</phrase> </textobject> </inlinemediaobject> Показивач премештања</term>
+        <listitem><para>Овај показивач показује да када испустите објекат, објект се премешта са старе локације на нову.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/copy_pointer.png"/> </imageobject> <textobject> <phrase>Показивач умножавања.</phrase> </textobject> </inlinemediaobject> Показивач умножавања</term>
+        <listitem><para>Овај показивач показује да када испустите објекат, тамо где га испустите ствара се умножак објекта.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/link_pointer.png"/> </imageobject> <textobject> <phrase>Показивач симболичке везе.</phrase> </textobject> </inlinemediaobject> Показивач симболичке везе</term>
+        <listitem><para>Овај показивач показује да када испустите објекат, ствара се <firstterm>симболичка веза</firstterm> до места објекта где га испуштате. Симболичка веза је посебна врста датотеке која упућује на другу датотеку или фасциклу. Више о овоме, видите <xref linkend="caja-symlink"/>.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/ask_pointer.png"/> </imageobject> <textobject> <phrase>Показивач питања.</phrase> </textobject> </inlinemediaobject> Показивач питања</term>
+        <listitem><para>Овај показивач указује да ће вам се, када испустите објекат, дати избор шта да радите. Отвориће се изборник који ће вам омогућити да одаберете коју радњу желите да извршите. На пример, можда ћете моћи да преместите, умножите или направите симболичку везу.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/not_available_pointer.png"/> </imageobject> <textobject> <phrase>Показивач недоступности.</phrase> </textobject> </inlinemediaobject> Показивач недоступности</term>
+        <listitem><para>Овај показивач показује да не можете испустити објекат на тренутну локацију. Отпуштање тастера миша сада неће имати дејства: превучени објекат биће враћен на почетну локацију.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/move_panel_object_pointer.png"/> </imageobject> <textobject> <phrase>Показивач премештања објекта панела.</phrase> </textobject> </inlinemediaobject> Показивач премештања објекта панела</term>
+        <listitem><para>Овај показивач се појављује када средњим тастером миша превучете панел или објекат на панелу. Погледајте <xref linkend="panels"/> за више информација о панелима.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/movewindow_pointer.png"/> </imageobject> <textobject> <phrase>Показивач премештања прозора.</phrase> </textobject> </inlinemediaobject> Показивач премештања прозора</term>
+        <listitem><para>Овај показивач се појављује када превучете прозор да га преместите. Видите <xref linkend="windows-manipulating"/> за више информација о премештању прозора.</para></listitem>
+      </varlistentry>
+
+    </variablelist>
+  </section>
+</section>
+
+<section xml:id="keyboard-skills"><info><title>Вештине тастатуре</title></info>
+  
+
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosbasic-51"/>
+
+  <indexterm><primary>основне вештине</primary> <secondary>вештине тастатуре</secondary></indexterm>
+  <indexterm><primary>тастатура</primary> <secondary>основне вештине</secondary></indexterm>
+
+  <para>За скоро сваки задатак који можете извршити мишем, помоћу тастатуре можете извршити исти задатак. <firstterm>Тастерске пречице</firstterm> су тастери који вам пружају брз начин за извршавање задатка.</para>
+
+  <para>Тастерске пречице можете користити за извршавање општих задатака Мејтове радне површи и за рад са ставкама сучеља као што су панели и прозори. Тастере пречица такође можете да користите у апликацијама. Да прилагодите пречице, користите <application>Пречице тастатуре</application> алат за подешавање. Погледајте <xref linkend="prefs-keyboard-shortcuts"/> за више информација о подешавању пречица тастатуре.</para>
+
+  <note><para>Многе тастатуре рачунара имају два посебна тастера за Виндоуз оперативни систем: тастер са логотипом Мајкрософт Виндоуза™ и тастер за приступ приручним изборницима.</para>
+  <para>У Мејту, тастер Виндоуз је често подешен да делује као додатни тастер измењивач, који се назива <firstterm>Супер тастер</firstterm>. Тастер приручног изборника се може користити за приступ приручном изборнику изабране ставке, баш као што то може и пречица <keycombo><keycap>Шифт</keycap><keycap>Ф10</keycap></keycombo>.</para></note>
+
+  <para>Такође можете да измените поставке Мејтове радне површи да бисте користили функције приступачности тастатуре. Погледајте <xref linkend="prefs-keyboard-a11y"/> за више информација о функцијама приступачности тастатуре.</para>
+
+  <para>Следећи одељци описују тастерске пречице које можете користити на целој радној површи и у апликацијама.</para>
+
+  <section xml:id="shortcuts-global"><info><title>Опште тастерске пречице</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-62"/>
+
+    <indexterm><primary>тастери пречица</primary> <secondary>општи</secondary></indexterm>
+
+    <para>Опште тастерске пречице вам омогућавају да користите тастатуру за извршавање задатака повезаних са радном површином, уместо задатака у тренутно изабраном прозору или апликацији. Следећа табела наводи неке опште пречице:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="35.67*"/>
+        <colspec colname="colspec1" colwidth="64.33*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Тастер пречице</para>
+            </entry>
+            <entry>
+              <para>Функција</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Ф1</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Отвара <guimenu>изборник програма</guimenu>.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Ф2</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Приказује прозорче <guilabel>покренутог програма</guilabel>. Видите <xref linkend="tools-run-app"/> за више информација.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Штампај екран</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Прави снимак екрана читаве радне површи. Видите <xref linkend="tools-screenshot"/> за више информација.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Штампај екран</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Прави снимак екрана прозора који је тренутно у жижи.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ктрл</keycap><keycap>Алт</keycap> <keycap>Тастери стрелица</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Пребацује на радни простор на наведени правац текућег радног прозора. Видите <xref linkend="overview-workspaces"/> за више информација о раду са више радних простора.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ктрл</keycap><keycap>Алт</keycap> <keycap>D</keycap></keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Умањује све прозоре и даје фокус радној површи.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Таб</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Пребацује између прозора. Приказује се списак прозора који можете да изаберете. Отпустите тастере да изаберете прозор. Можете да притиснете тастер <keycap>Шифт</keycap> да кружите кроз прозоре супротним редом.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ктрл</keycap><keycap>Алт</keycap> <keycap>Таб</keycap></keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Пребацује фокус између панела и радне површи. Приказује се списак ставки који можете да изаберете. Отпустите тастере да изаберете ставку. Можете да притиснете тастер <keycap>Шифт</keycap> да кружите кроз ставке супротним редом.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-window"><info><title>Тастерске пречице прозора</title></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-58"/>
+
+    <indexterm><primary>тастерске пречице</primary> <secondary>прозор</secondary></indexterm>
+
+    <para>Тастерске пречице прозора вам омогућавају да користите тастатуру за обављање задатака на тренутно фокусираном прозору. Следећа табела наводи неке тастерске пречице прозоора:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="35.67*"/>
+        <colspec colname="colspec1" colwidth="64.33*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Тастер пречице</para>
+            </entry>
+            <entry>
+              <para>Функција</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Таб</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Пребацује између прозора. Приказује се списак прозора који можете да изаберете. Отпустите тастере да изаберете прозор. Можете да притиснете тастер <keycap>Шифт</keycap> да кружите кроз прозоре супротним редом.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Ф4</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Затворите тренутно фокусирани прозор.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Ф5</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Поништите увећање тренутног прозора, ако је увећан.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Ф7</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Преместите тренутно фокусирани прозор. Након притиска ове пречице, можете да померате прозор користећи миша или тастере стрелица. Да завршите са премештањем, кликните мишем или притисните неки тастер на тастатури.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Ф8</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Промените величину тренутно фокусираног прозора. Након притиска ове пречице, можете да промените величину прозора користећи миша или тастере стрелица. Да завршите са променом величине, кликните мишем или притисните неки тастер на тастатури.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Ф9</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Умањите тренутни прозор.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>Ф10</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Увећајте тренутни прозор.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Алт</keycap><keycap>размак</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Отворите изборник прозора за тренутно изабрани прозор. Изборник прозора вам омогућава да обавите радње над прозором, као што је умањивање, премештање између радних простора и затварање.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Шифт</keycap><keycap>Ктрл</keycap><keycap>Алт</keycap> <keycap>Тастери стрелица</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Преместите тренутни прозор на други радни простор у наведеном правцу. Видите <xref linkend="overview-workspaces"/> за више информација о раду са више радних простора.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-apps"><info><title>Тастери програма</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-59"/>
+    <anchor xml:id="gosbasic-61"/> <!-- was Panel Shortcut Keys -->
+
+    <indexterm><primary>тастерске пречице</primary> <secondary>програм</secondary></indexterm>
+
+    <para>Тастерске пречице програма вам омогућавају да обавите програмске задатке. Можете да користите тастерске пречице да обавите програмске задатке брже него када користите миша. Следећа табела наводи неке опште тастерске пречице програма:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="45.00*"/>
+        <colspec colname="colspec1" colwidth="55.00*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Тастер пречице</para>
+            </entry>
+            <entry>
+              <para>Радња</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ктрл</keycap><keycap>N</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Направите нови документ или прозор.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ктрл</keycap><keycap>X</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Исеците изабрани текст или област и ставите их у оставу.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ктрл</keycap><keycap>C</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Умножите изабрани текст или област у оставу.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ктрл</keycap><keycap>V</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Уметните садржај оставе.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para><keycombo> <keycap>Ктрл</keycap><keycap>Z</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1">
+              <para>Опозовите последњу радњу.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para><keycombo> <keycap>Ктрл</keycap><keycap>S</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1">
+              <para>Сачувајте текући документ на диск.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para><keycap>Ф1</keycap></para>
+            </entry>
+            <entry colname="colspec1">
+              <para>Учитајте документ помоћи са мреже за програм.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+
+    <para>Као додатак овим тстерским пречицама, сви програми подржавају скуп тастера за кретање и рад са корисничким сучељем. Ови тастери вам омогћавају да обавите радње које можете обично да обавите мишем. Следећа тебела описује неке контролне тастере сучеља:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="45.00*"/>
+        <colspec colname="colspec1" colwidth="55.00*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Тастери</para>
+            </entry>
+            <entry>
+              <para>Радња</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Тастери стрелица или <keycap>Таб</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Померајте између контрола у сучељу или ставки на списку.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Унеси</keycap> или <keycap>размак</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Покрените или изаберите изабрану ставку.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Ф10</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Покрените изборник скроз лево прозора програма.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Шифт</keycap><keycap>Ф10</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Покрените приручни изборник за изабрану ставку.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Esc</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Затворите изборник без бирања ставке изборника или откажите радњу превлачења.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-access"><info><title>Приступни тастери</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-63"/>
+
+    <indexterm><primary>приступни тастери</primary></indexterm>
+
+    <para><firstterm>Трака изборника</firstterm> јесте трака на врху прозора која садржи изборнике за програм. <firstterm>Приступни тастер</firstterm> јесте подвучено слово на траци изборника, изборнику или прозорчету које можете да користите да обавите радњу. На траци изборника, приступни тстер за сваки изборник је подвучен.</para>
+
+    <para>Да отворите изборник, држите тастер <keycap>Алт</keycap>, затим притисните приступни тстер. У изборнику, приступни тастер за сваку ставку изборника је подвучен. Да изаберете ставку изборника када је изборник приказан, можете једноствно да притиснете приступни тстер за ставку изборника.</para>
+
+    <para>На пример, да отворите нови прозор у програму <application>Помоћ</application>, притисните <keycombo><keycap>Алт</keycap><keycap>F</keycap></keycombo> да отворите изборник <guimenu>Датотека</guimenu>, затим пртисните <keycap>N</keycap> да покренете ставку изборника <guimenuitem>Нови прозор</guimenuitem>.</para>
+
+    <para>Приступне тастере можете да користите такође за приступ елементима у прозорчету. У прозорчету, једно слово у већини елемената прозорчета је подвучено. Да приступите нарочитом елементу прозорчета, држите <keycap>Алт</keycap>, затим притисните приступни тстер.</para>
+  </section>
+</section>
+
+</chapter>

@@ -539,8 +539,6 @@ caja_path_bar_measure (GtkWidget        *widget,
             *minimum += (path_bar->spacing + slider_min) * 2;
             *natural += (path_bar->spacing + slider_nat) * 2;
         }
-        /*Let's keep the rest of this as it was */
-        path_bar->slider_width = slider_min;
     }
 }
 
@@ -613,6 +611,22 @@ caja_path_bar_size_allocate (GtkWidget *widget,
     {
         return;
     }
+
+    {
+        gint slider_min = 0;
+        gint slider_nat = 0;
+
+        if (path_bar->up_slider_button != NULL)
+            gtk_widget_measure (path_bar->up_slider_button,
+                                GTK_ORIENTATION_HORIZONTAL,
+                                -1, &slider_min, NULL, NULL, NULL);
+        if (path_bar->down_slider_button != NULL)
+            gtk_widget_measure (path_bar->down_slider_button,
+                                GTK_ORIENTATION_HORIZONTAL,
+                                -1, &slider_nat, NULL, NULL, NULL);
+        path_bar->slider_width = MAX (slider_min, slider_nat);
+    }
+
     direction = gtk_widget_get_direction (widget);
 
     allocation_width = allocation->width;
@@ -948,9 +962,10 @@ caja_path_bar_scroll_down (CajaPathBar *path_bar)
     * need space_needed space to make the button fit.  So we walk down
     * from the end, removing buttons until we get all the space we
     * need. */
-    gtk_widget_get_allocation (BUTTON_DATA (up_button->data)->button, &button_allocation);
     while (space_available < space_needed && up_button)
     {
+        gtk_widget_get_allocation (BUTTON_DATA (up_button->data)->button,
+                                   &button_allocation);
         space_available += button_allocation.width + path_bar->spacing;
         up_button = up_button->prev;
         path_bar->first_scrolled_button = up_button;
@@ -1666,6 +1681,7 @@ button_data_file_changed (CajaFile *file,
 
         if (renamed)
         {
+            g_object_unref (button_data->path);
             button_data->path = g_object_ref (location);
         }
         else

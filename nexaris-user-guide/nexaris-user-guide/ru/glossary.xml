@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<glossary xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="glossary-1" xml:lang="ru">
+    <info><title>Словарь</title></info>
+  
+  <glossentry xml:id="glossary-6">
+    <glossterm>апплет</glossterm>
+    <glossdef>
+      <para>Апплет — маленькое интерактивное приложение, находящееся в пределах панели, например <application>Регулятор громкости</application>. У каждого апплета есть простой пользовательский интерфейс, управляемый с помощью клавиатуры или мыши.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-40">
+    <glossterm>рабочий стол</glossterm>
+    <glossdef>
+      <para>Часть рабочей среды Nexaris, свободная от графических элементов, таких, как панели и окна.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-31">
+    <glossterm>фон рабочего стола</glossterm>
+    <glossdef>
+      <para>Изображение или сплошной цветной фон на вашем рабочем столе.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-9">
+    <glossterm>объект рабочего стола</glossterm>
+    <glossdef>
+      <para>Значок на рабочем столе, который можно использовать для открытия файлов, папок или приложений. Можно использовать объекты рабочего стола для быстрого доступа к папкам, файлам или приложениям, которые часто используются.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-20">
+    <glossterm>доменное имя</glossterm>
+    <glossdef>
+      <para>Уникальное алфавитное обозначение компьютера в сети.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-8">
+    <glossterm>ящик</glossterm>
+    <glossdef>
+      <para>Ящик — это выдвижное расширение панели, которое можно открывать и закрывать посредством значка.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-fileextension">
+    <glossterm>расширение файла</glossterm>
+    <glossdef>
+      <para>Окончание имени файла указывается после последней точки в его имени. Например, расширением файла <filename>picture.jpeg</filename> является <filename>jpeg</filename>.</para>
+      <para>Расширение файла может идентифицировать тип файла. Диспетчер файлов <application>Caja</application> использует эту информацию, чтобы определить действие при открытии файла. Более подробные сведения доступны по ссылке <xref linkend="caja-open-file"/>.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-23">
+    <glossterm>форматирование</glossterm>
+    <glossdef>
+      <para>Форматирование носителя — подготовка его к использованию, разметка файловой системы. Когда носитель форматируется, вся имеющаяся на нём информация теряется.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-10">
+    <glossterm>приложение, соответствующее стандартам Nexaris</glossterm>
+    <glossdef>
+      <para>Приложение, использующее стандартные библиотеки МАТЕ, называется Nexaris-совместимым. Например, диспетчер файлов <application>Caja</application> и текстовый редактор <application>Pluma</application> — Nexaris-совместимые приложения.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-21">
+    <glossterm>IP-адрес</glossterm>
+    <glossdef>
+      <para>Уникальное цифровое обозначение компьютера в сети.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-25">
+    <glossterm>комбинация клавиш</glossterm>
+    <glossdef>
+      <para><firstterm>Комбинация клавиш</firstterm> предоставляет альтернативу стандартному способу выполнения действий.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-3">
+    <glossterm>кнопка запуска</glossterm>
+    <glossdef>
+      <para>Кнопка запуска позволяет запустить приложение, выполнить команду или открыть файл. Кнопка запуска может располагаться на панели или в меню.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-11">
+    <glossterm>строка меню</glossterm>
+    <glossdef>
+      <para>Строка меню — это панель вверху окна приложения, которая содержит меню этого приложения.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-27">
+    <glossterm>MIME-тип</glossterm>
+    <glossdef>
+      <para>Тип многоцелевого расширения электронной почты (MIME) определяет формат файла. Тип MIME позволяет приложениям читать файл. Например, приложение электронной почты может использовать тип MIME <literal>image/png</literal>, чтобы обнаружить, что к сообщению электронной почты прикреплён файл формата PNG.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-24">
+    <glossterm>подключить</glossterm>
+    <glossdef>
+      <para>Подключить файловую систему — значит сделать её доступной. При подключении файловой системы она включается в вашу основную файловую систему в качестве подкаталога.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-4">
+    <glossterm>панель</glossterm>
+    <glossdef>
+      <para>Панель — это часть окна. Например, окно <application>Caja</application> содержит боковую панель и область (панель) просмотра.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-2">
+    <glossterm>инструмент параметров</glossterm>
+    <glossdef>
+      <para>Специальная программа, которая управляет определённой частью поведения среды Nexaris.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-5">
+    <glossterm>быстрые клавиши</glossterm>
+    <glossdef>
+      <para>Быстрые клавиши — это сочетания клавиш, которые позволяют быстро производить действия.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-15">
+    <glossterm>порядок наложения</glossterm>
+    <glossdef>
+      <para>Порядок наложения — это порядок, в котором окна накладываются друг на друга на вашем экране.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-13">
+    <glossterm>строка состояния</glossterm>
+    <glossdef>
+      <para>Строка состояния — это строка, которая находится в нижней части окна и содержит сведения о текущем состоянии отображаемых в окне объектов.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-28">
+    <glossterm>символическая ссылка</glossterm>
+    <glossdef>
+      <para>Специальный тип файла, который указывает на другой файл или папку. При выполнении действия над символической ссылкой это действие производится над тем файлом или папкой, на которые указывает эта символическая ссылка.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-12">
+    <glossterm>панель инструментов</glossterm>
+    <glossdef>
+      <para>Панель инструментов — это панель, содержащая кнопки для наиболее часто используемых команд в приложении. Обычно панель инструментов находится под строкой меню.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-29">
+    <glossterm>Единообразный идентфикатор ресурса</glossterm>
+    <glossdef>
+      <para>Единообразный идентификатор ресурса (Uniform Resource Identifier, URI) — это строка, которая обозначает определённое местоположение в файловой системе или в вебе. Например, адрес веб-страницы — это URI.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-19">
+    <glossterm>Единообразный локатор ресурса</glossterm>
+    <glossdef>
+      <para>Единообразный локатор ресурса (Uniform Resource Locator, URL) — это адрес определённого местоположения в вебе.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-16">
+    <glossterm>режим просмотра</glossterm>
+    <glossdef>
+      <para>Компонент <application>Caja</application> позволяет отображать папку особым образом. Например, в <application>Caja</application> есть режим отображения содержимого папки в виде значков. Также в <application>Caja</application> есть режим отображения содержимого папки в виде списка.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-7">
+    <glossterm>рабочее место</glossterm>
+    <glossdef>
+      <para>Рабочее место — отдельная область среды Nexaris, в которой можно работать.</para>
+    </glossdef>
+  </glossentry>
+</glossary>

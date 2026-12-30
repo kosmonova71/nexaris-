@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="overview" xml:lang="sv">
+    <info><title>Skrivbordsöversikt</title></info>
+
+<!-- Maintained for 2.8 compatibility -->
+<anchor xml:id="gosoverview-1"/>
+
+<!-- MOVE THESE ANCHORS -->
+<!-- Desktop Overview / To Find Out More -->
+<anchor xml:id="gosoverview-12"/>
+<!-- Desktop Overview / To Find Out More / About Nexaris Desktop Topics -->
+<anchor xml:id="gosoverview-31"/>
+<!-- Desktop Overview / To Find Out More / About Applets -->
+<anchor xml:id="gosgetstarted-33"/>
+<!-- Desktop Overview / To Find Out More / About Applications -->
+<anchor xml:id="gosgetstarted-35"/>
+
+<highlights>
+  <para>Det här kapitelet introducerar dig till några mycket grundläggande komponenter för skrivbordet. Dessa komponenter inkluderar <glossterm>Fönster</glossterm>, <glossterm>Arbetsytor</glossterm> och <glossterm>Program</glossterm>. Nästan allt arbete (eller lek) som du gör i Nexaris involverar dessa mycket grundläggande komponenter.</para>
+  
+  <note>
+  <para>I det här kapitlet beskrivs standardkonfigurationen för Nexaris. Din leverantör eller systemadministratör kan ha konfigurerat ditt skrivbord så att det ser annorlunda ut än vad som beskrivs här.</para>
+  </note>
+</highlights>
+
+<section xml:id="overview-intro"><info><title>Introduktion</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosoverview-5"/>
+
+  <indexterm><primary>Nexaris Desktop-komponenter, introduktion</primary></indexterm>
+
+  <para>När du startar en skrivbordssession för första gången kommer du att se en standardstartbild med paneler, fönster och olika ikoner.</para>
+  
+  <para>Huvudkomponenterna för Nexaris-skrivbordet är följande:</para>
+
+  <variablelist>
+    <varlistentry>
+      <term>Skrivbord</term>
+      <listitem><para>Själva skrivbordet ligger bakom alla andra komponenter på skrivbordet. Du kan placera objekt på skrivbordet för att snabbt komma åt dina filer och kataloger eller för att starta program som du använder ofta. Se <xref linkend="overview-desktop"/> för mer information.</para></listitem>
+    </varlistentry>  
+    <varlistentry>
+      <term>Paneler</term>
+      <listitem><para><firstterm>Panelerna</firstterm> är de två fält som löper längs skärmens över- och undersida. Som standard visar den övre panelen Nexaris Classic Menu, datum och tid och en uppsättning ikoner för programstart, och den nedre panelen visar listan över öppna fönster och växlaren för arbetsytor.</para>
+      <para>Paneler kan anpassas till att innehålla många olika verktyg, såsom andra menyer och programstartare och små verktygsprogram som kallas för <firstterm>panelprogram</firstterm>. Till exempel kan du konfigurera din panel att visa det aktuella vädret för ditt geomrafiska område. För mer information om paneler, se <xref linkend="panels"/>.</para></listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term>Fönster</term>
+      <listitem><para>De flesta program kör inne i ett eller flera fönster. Du kan visa flera fönster på ditt skrivbord samtidigt. Fönster kan förstoras, förminskas och flyttas runt för att anpassas till ditt arbetssätt. Varje fönster har en <firstterm>titellist</firstterm> på överdelen med knappar som låter dig minimera, maximera och stänga fönstret. För mer information om hur man arbetar med fönster, se <xref linkend="overview-windows"/>.</para></listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term>Arbetsytor</term>
+      <listitem><para>Du kan dela upp ditt skrivbord i olika <firstterm>arbetsytor</firstterm>. Varje arbetsyta kan innehålla flera fönster och låter dig gruppera relaterade uppgifter. För mer information om hur man arbetar med arbetsytor, se <xref linkend="overview-workspaces"/>.</para></listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term>Filhanterare</term>
+      <listitem><para>Filhanteraren <application>Caja</application> tillhandahåller åtkomst till dina filer, mappar och program. Du kan hantera innehållet i mappar i filhanteraren och öppna filerna med lämpliga program. Se <xref linkend="caja"/> för mer information.</para></listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term>Kontrollpanel</term>
+      <listitem><para>Du kan anpassa din dator med hjälp av <application>Kontrollpanel</application>, som kan hittas i <guimenu>System</guimenu>-menyn i överpanelens menyrad. Varje inställningsverktyg i kontrollpanelen låter dig ändra en specifik del av beteendet för din dator. Se <xref linkend="prefs"/> för mer information om kontrollpanelen.</para></listitem>
+    </varlistentry>
+  </variablelist>
+
+  <para>Din leverantör eller systemadministratör kan göra konfigurationsändringar för att passa dina behov så det är inte säkert att ditt skrivbord ser exakt ut som det som beskrivs i den här handboken. Oavsett tillhandahåller den här handboken en användbar introduktion till hur man använder de olika komponenterna som ditt skrivbord innehåller.</para>
+</section>
+
+<section xml:id="overview-desktop"><info><title>Skrivbordet</title></info>
+  <anchor xml:id="caja-desktop"/>
+  
+  <para>Skrivbordet ligger bakom alla andra komponenter på din skärm. När inga fönster är synliga är skrivbordet den del som finns mellan de övre och nedre panelerna. Du kan placera filer och mappar på skrivbordet som du vill ha lättåtkomliga.</para>
+  <para>Skrivbordet innehåller även flera speciella objekt:</para>
+    <itemizedlist>
+	    <listitem><para>Ikonen <interface>Dator</interface> ger dig tillgång till CD-skivor, flyttbara media som disketter och även hela filsystemet (även kallat rotfilsystemet). Som standard har du inte säkerhetsbehörighet att läsa andra användares filer eller redigera systemfiler, men du kan behöva göra det om du t.ex. vill konfigurera en webbserver på datorn.</para></listitem>
+	    <listitem><para>Din hemmapp, märkt <default:interface xmlns="http://docbook.org/ns/docbook"><replaceable>username</replaceable>'s Home</default:interface>, där alla dina personliga filer förvaras. Du kan också öppna den här mappen från menyn <guimenu>Platser</guimenu>.</para></listitem>
+	    <listitem><para><interface>Papperskorg</interface> är en speciell mapp där du kan placera filer och mappar som du inte längre behöver. Mer information om detta finns på <xref linkend="caja-trash"/>.</para></listitem>
+	    <listitem><para>När du matar in en cd-skiva, ett minneskort eller annat flyttbart media, eller en enhet som innehåller filer såsom en musikspelare eller en digitalkamera så kommer en ikon som representerar enheten att visas på skrivbordet.</para></listitem>
+    </itemizedlist>
+    
+    <para>När du arbetar med din dator kommer skrivbordet att skymmas av fönstren som du arbetar med. För att snabbt visa skrivbordet genom att minimera alla fönster kan du göra ett av följande:</para>
+    
+    <itemizedlist>
+	    <listitem><para>Klicka på knappen <guibutton>Show Desktop</guibutton> längst till vänster på <xref linkend="bottom-panel"/>.</para></listitem>
+	    <listitem><para>Tryck på <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>D</keycap></keycombo>.</para></listitem>
+    </itemizedlist>
+ 
+    <para>Båda åtgärderna kommer även att återställa dina fönster till sina föregående positioner. Alternativt kan du byta till en annan arbetsyta för att se skrivbordet.</para>
+    
+    <para>Du kan ändra färgen på skrivbordsbakgrunden eller den bild som visas där. Mer information om detta finns på <xref linkend="prefs-desktopbackground"/>.</para>
+
+    <note><para>Filerna och mapparna som du lägger på skrivbordet lagras i en speciell mapp i din hemmapp som kallas <filename>Skrivbord</filename>. Precis som många andra mappar så kan du lägga filer och andra mappar direkt i den. Den enda skillnaden är att allting som placeras i mappen Skrivbord även kommer att dyka upp på själva skrivbordet.</para></note>
+  
+</section>
+
+<section xml:id="overview-windows"><info><title>Fönster</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosoverview-18"/>
+
+  <indexterm><primary>fönster</primary> <secondary>översikt</secondary></indexterm>
+
+  <para>Ett <firstterm>fönster</firstterm> är en rektangulär yta av skärmen, vanligtvis med en ram runt sig och en titellist överst. Du kan tänka dig ett fönster som en skärm inom skärmen. Varje fönster visar ett program vilket låter dig ha fler än ett program synligt och arbeta med fler än en uppgift på en gång. Du kan även tänka dig fönster som delar av ett papper på skrivbordet: de kan överlappa varandra eller till exempel radas upp sida vid sida.</para>
+  
+  <para>Du kan kontrollera positionen för ett fönster på skärmen, såväl som dess storlek. Du kan kontrollera vilka fönster som överlappar varandra så det fönster som du vill arbeta med är fullständigt synligt. För mer information om hur man flyttar och ändrar storlek på fönster, se <xref linkend="windows-manipulating"/>.</para>
+  
+  <para>Varje fönster är inte nödvändigtvis bara ett program. Ett program har ofta ett huvudfönster och kan öppna ytterligare fönster om användaren begär det.</para>
+
+  <para>Resten av det här avsnittet beskriver de olika fönstertyperna och hur du kan interagera med dem.</para>
+
+  <section xml:id="windows-types"><info><title>Fönstertyper</title></info>
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosoverview-16"/>
+
+    <para>Det finns två huvudtyper av fönster:</para>
+    
+    <variablelist>
+      <varlistentry>
+        <term>Programfönster</term>
+        <listitem>
+            <para>Programfönster tillåter alla minimerings-, maximerings- och stängningsoperationer via knapparna i titelfältet. När du öppnar ett program ser du vanligtvis ett fönster av den här typen.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Dialogfönster</term>
+        <listitem>
+            <para>Dialogfönster visas på begäran av ett programfönster. Ett dialogfönster kan larma dig angående ett problem, fråga efter bekräftelse för en åtgärd eller begära att du ska ange någonting.</para>
+            
+            <para>Om du till exempel säger till ett program att spara ett dokument kommer en dialog att fråga dig var du vill spara den nya filen. Om du säger till programmet att avslutas samtidigt som det är upptaget kan det fråga dig om att bekräfta att du vill avbryta allt pågående arbete.</para>
+            
+            <para>Vissa dialoger låter dig inte interagera med huvudprogramfönstret tills du har stängt dem: dessa kallas för <firstterm>modal</firstterm>-dialoger. Andra kan lämnas kvar öppnade under tiden du arbetar i huvudprogramfönstret: dessa kallas för <firstterm>transient</firstterm>-dialoger.</para>
+            
+            <tip><para>Du kan markera texten i en dialogruta med musen. Det här låter dig kopiera det till urklipp (genom att högerklicka på texten och välja <guilabel>Kopiera</guilabel>) för att sedan klistra in det i ett annat program. Detta kan vara användbart om du vill citera texten som du ser i en dialogruta när du begär support på Internet.</para></tip>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="windows-manipulating"><info><title>Manipulera fönster</title></info>
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosoverview-32"/>
+
+    <para>Du kan ändra storleken och positionen för fönster på skärmen. Det gör att du kan se fler än ett program och göra flera olika uppgifter på samma gång. Till exempel så kanske du vill läsa text på en webbsida samtidigt som du skriver i en ordbehandlare; eller helt enkelt växla till ett annat program för att göra en annan uppgift.</para> 
+    
+    <para>Du kan <firstterm>minimera</firstterm> ett fönster om du inte är intresserad av att se det för tillfället. Då döljs det från vyn. Du kan <firstterm>maximera</firstterm> ett fönster så att det fyller hela skärmen och du kan ge det din fulla uppmärksamhet.</para> 
+    
+    <para><anchor xml:id="gosoverview-FIG-33"/>De flesta av dessa åtgärder utförs genom att du använder musen på olika delar av fönstrets ram (se <xref linkend="mouse-actions"/> för en sammanfattning av hur du använder musen). I den övre kanten av fönsterramen, som kallas <firstterm>titelfältet</firstterm> eftersom det också visar titeln på fönstret, finns flera knappar som ändrar hur fönstret visas.</para>
+    <para><xref linkend="fig-titlebar-anno-window"/> visar titellisten för ett vanligt programfönster. Det innehåller, från vänster till höger, fönstermenyknappen, fönstertiteln, minimeringsknapp, maximeringsknapp och stängningsknappen.</para>
+    
+    <figure xml:id="fig-titlebar-anno-window"><info><title>Titellist för ett vanligt programfönster</title></info>
+      
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/titlebar_window.png" format="PNG"/> </imageobject> <textobject> <phrase>Titelraden i programmets fönsterram.</phrase> </textobject></mediaobject>
+      </screenshot>
+    </figure>
+
+    <para>Alla åtgärder kan även genomföras från fönstermenyn. För att öppna den här, klicka på fönstermenyknappen på vänstra kanten av titellisten. Vanliga åtgärder kan även genomföras med tangentgenvägar: se <xref linkend="shortcuts-window"/> för en enkel lista över dessa. Följande listar de åtgärder som du kan genomföra på ett fönster, med musen eller tangentbordet:</para>
+
+   <variablelist>
+      <varlistentry>
+        <term>Flytta fönstret</term>
+        <listitem>
+            <para>Dra titellisten för att flytta fönstret. Du kan klicka på valfri del av titellisten, förutom knapparna på båda sidorna, för att påbörja flytten. Fönstret kommer att flyttas på skärmen när du flyttar musen. På mindre kraftfulla datorer kan flytt av fönster representeras av en konturlinje av fönstrets yttermått.</para>
+            
+            <para>Du kan också välja Move från Window Menu eller trycka på <keycombo> <keycap>Alt</keycap><keycap>F7</keycap></keycombo>och sedan antingen flytta musen eller trycka på tangentbordets piltangenter för att flytta fönstret.</para>
+            
+            <para>Du kan även trycka och hålla kvar <keycap>Alt</keycap>-tangenten och dra i någon del av fönstret.</para>            
+            
+            <para>När du flyttar fönstret kommer vissa delar av skärmen att ge lite motstånd till fönsterflyttningen. Det är för att hjälpa dig att rada upp fönstren enklare mot kanterna för skrivbordet, panelerna och kanterna för andra fönster.</para>
+            
+            <para>Du kan även trycka och hålla kvar <keycap>Skift</keycap>-tangenten när du flyttar fönstret för att det endast ska flyttas mellan kanterna för skrivbordet och andra fönster.</para>
+            
+           <tip><para>Om <keycap>Num Lock</keycap>-tangenten inte är aktiverad kan du använda piltangenterna på det numeriska tangentbordet, såväl som tangenterna <keycap>7</keycap>, <keycap>9</keycap>, <keycap>1</keycap> och <keycap>3</keycap> för att flytta fönstret diagonalt.</para></tip>            
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Ändra storlek på fönstret</term>
+        <listitem>
+            <para>Dra i en av kanterna för att expandera eller kontrahera fönstret på den sidan. Dra i ett hörn för att ändra två sidor samtidigt. Storleksändringspekaren (se <xref linkend="mouse-pointers"/>) visas när musen är i rätt position för att påbörja dragningen.</para>
+
+            <para>Du kan också välja Ändra storlek från Window Menu eller trycka på <keycombo> <keycap>Alt</keycap><keycap>F8</keycap></keycombo>. Pekaren för storleksändring visas. Flytta musen i riktning mot den kant som du vill ändra storlek på eller tryck på någon av tangentbordets piltangenter. Pekaren ändras så att den markerar den valda kanten. Nu kan du använda musen eller piltangenterna för att flytta den här kanten av fönstret. Klicka på musen eller tryck på <keycap>Return</keycap> för att acceptera ändringen. Tryck på <keycap>Escape</keycap> för att avbryta storleksändringen och återställa fönstret till sin ursprungliga storlek och form.</para> 
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Minimera fönstret</term>
+        <listitem>
+            <para>Klicka på Minimera-knappen i titelraden, den längst till vänster i den tredelade gruppen till höger. Detta tar bort fönstret från vyn. Fönstret kan återställas till sin tidigare position och storlek på skärmen med hjälp av <firstterm>fönsterlistan</firstterm> på <xref linkend="bottom-panel"/> eller <firstterm>fönsterväljaren</firstterm> i den övre panelen.</para>
+            
+            <para>Du kan också välja Minimera från Window Menu, eller trycka på <keycombo> <keycap>Alt</keycap><keycap>F9</keycap> </keycombo>.</para>  
+            
+            <tip>
+            <para>Ett minimerat fönster visas i fönsterlistan och fönsterväljaren med [ ] runt dess titel.</para>
+            </tip>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Maximera fönstret</term>
+        <listitem>
+            <para>Klicka på Maximera-knappen i titellisten, den mellersta av de tre knapparna på höger sida. Den expanderar fönstret så att det fyller hela skärmen (panelerna är dock fortfarande synliga).</para>
+            <para>Du kan också välja Maximera från Window Menu, eller trycka på <keycombo> <keycap>Alt</keycap><keycap>F10</keycap></keycombo>eller dubbelklicka på någon del av titelfältet utom knapparna i vardera änden.</para>
+
+            <tip>
+            <para>Om du föredrar kan du tilldela dubbelklicksåtgärden till att <firstterm>rulla upp</firstterm> fönstret: se <xref linkend="prefs-windows"/>.</para>
+            </tip>            
+        </listitem>
+      </varlistentry>    
+      <varlistentry>
+        <term>Avmaximera fönstret</term>
+        <listitem>
+            <para>När ett fönster är maximerat kan du klicka igen på Maximera-knappen för att återställa det till sin tidigare position och storlek på skärmen.</para>
+
+            <para>Du kan också välja Unmaximize från Window Menu, tryck på <keycombo> <keycap>Alt</keycap><keycap>F5</keycap></keycombo>eller dubbelklicka på någon del av titelfältet utom knapparna i vardera änden.</para>
+        </listitem>
+      </varlistentry>          
+      <varlistentry>
+        <term>Stäng fönstret</term>
+        <listitem>
+            <para>Klicka på Stäng-knappen, den högra av de tre knapparna på höger sida. Stängning av fönstret kan även stänga själva programmet. Programmet kommer att be dig om att bekräfta om fönstret som stängs innehåller arbete som inte har sparats.</para>
+        </listitem>
+      </varlistentry>                        
+    </variablelist>
+
+  </section>
+
+    <section xml:id="windows-focus"><info><title>Ge fokus till ett fönster</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gosoverview-20"/>       
+      <para>För att kunna arbeta med ett program måste du ge <firstterm>fokus</firstterm> till dess fönster. När ett fönster har fokus riktas alla åtgärder, t.ex. musklick, textinmatning eller kortkommandon, till programmet i det fönstret. Endast ett fönster kan ha fokus åt gången. Det fönster som har fokus visas ovanpå andra fönster, så att ingenting täcker någon del av det. Det kan också se ut på ett annat sätt än andra fönster, beroende på hur du väljer <xref linkend="prefs-theme"/>.</para>
+      <para>Du kan ge fokus till ett fönster på något av följande sätt:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Klicka med musen på någon del av fönstret, om fönstret är synligt.</para>
+        </listitem>
+        <listitem>
+          <para>På nedre panelen, klicka på <guibutton>fönsterlistknappen</guibutton> som representerar fönstret i <application>Fönsterlista</application>.</para>
+        </listitem>        
+        <listitem>
+          <para>På övre panelen, klicka på <guibutton>fönsterlistikonen</guibutton> och välj fönstret som du vill byta till från listan. <guibutton>Fönsterlistikonen</guibutton> är den ikon som ligger längst till höger på panelen och dess ikon matchar det aktuella fönstrets <guibutton>fönstermenyknapp</guibutton>.</para>
+          <note><para>Om fönstret som du väljer finns på en annan arbetsyta kommer du att flyttas till den arbetsytan. För mer information om arbetsytor, se <xref linkend="overview-workspaces"/>.</para></note>
+          </listitem>    
+        <listitem>
+          <para>Håll nere <keycap>Alt</keycap>-tangenten och tryck på <keycap>tabulator</keycap>-tangenten. Ett popupfönster visas med en lista över ikoner som representerar varje fönster. Under tiden du håller ner <keycap>Alt</keycap>-tangenten, tryck på <keycap>tabulator</keycap>-tangenten för att flytta markeringen i listan: en svart rektangel ramar in den markerade ikonen och positionen för fönstret den motsvarar visas med en svart ram. När fönstret som du vill se är markerat kan du släppa <keycap>Alt</keycap>-tangenten. Använd <keycombo><keycap>Skift</keycap><keycap>tabulator</keycap></keycombo> istället för bara <keycap>tabulator</keycap>-tangenten för att växla ikoner i omvänd ordning.</para>
+          <note><para>Du kan anpassa genvägen som används för att utföra den här åtgärden med verktyget <xref linkend="prefs-keyboard-shortcuts"/>.</para></note>
+        </listitem>      
+      </itemizedlist>
+    </section>
+  </section>
+
+  <section xml:id="overview-workspaces"><info><title>Arbetsytor</title></info>
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosoverview-39"/>
+
+    <indexterm><primary>arbetsytor</primary> <secondary>översikt</secondary></indexterm>
+    <para>Arbetsytor låter dig hantera vilka fönster som finns på din skärm. Du kan föreställa dig arbetsytor som virtuella skärmar, vilka du kan växla mellan när som helst. Varje arbetsyta innehåller samma skrivbord, samma paneler och samma menyer. Dock kan du köra olika program och öppna olika fönster på varje arbetsyta. Programmen i varje arbetsyta kommer att finnas kvar där när du byter till andra arbetsytor.</para>
+
+    <para>Som standard finns fyra arbetsytor tillgängliga. Du kan växla mellan dem med appleten <application>Workspace Switcher</application> till höger på <xref linkend="bottom-panel"/>. Den visar en representation av dina arbetsytor, som standard en rad med fyra rektanglar. Klicka på en av dem för att växla till den arbetsytan. I <xref linkend="gosoverview-FIG-42"/> innehåller <application>Workspace Switcher</application> fyra arbetsytor. De tre första arbetsytorna innehåller öppna fönster. Den sista arbetsytan innehåller inga öppna fönster. Den arbetsyta som för närvarande är aktiv är markerad.</para>
+    
+    <figure xml:id="gosoverview-FIG-42"><info><title>Arbetsytor visade i Arbetsyteväxlare</title></info>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/workspace_switcher_applet.png" format="PNG"/> </imageobject> <textobject> <phrase>Omkopplare för arbetsyta. Sammanhanget beskriver grafiken.</phrase> </textobject></mediaobject>
+      </screenshot>
+    </figure>    
+    
+     <para>Varje arbetsyta kan ha ett valfritt antal program öppnade. Antalet arbetsytor kan anpassas: se <xref linkend="workspace-add"/>.</para>
+     
+     <tip><para>Arbetsytor låter dig organisera Nexaris-skrivbordet när du kör många program samtidigt. Ett sätt att använda arbetsytor på är att allokera en specifik funktion till varje arbetsyta: en för e-post, en för webbsurfning, en för grafikredigering, etc. Dock har alla sina egna behov och du är på intet sätt begränsad till att endast använda arbetsytorna på det här sättet.</para></tip>
+    
+    <section xml:id="gosoverview-41"><info><title>Växla mellan arbetsytor</title></info>
+      <indexterm><primary>arbetsytor</primary> <secondary>växling mellan</secondary></indexterm>
+      <para>Du kan växla mellan olika arbetsytor på något av följande sätt:</para>
+      <itemizedlist>
+        <listitem>
+          <para>I panelprogrammet <application>Arbetsyteväxlare</application> i nedre panelen, klicka på arbetsytan där du vill arbeta.</para>
+        </listitem>
+        <listitem>
+          <para>Flytta muspekaren över panelprogrammet <application>Arbetsyteväxlare</application> i nedre panelen och rulla med mushjulet.</para>
+        </listitem>        
+        <listitem>
+          <para>Tryck <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>högerpil</keycap></keycombo> för att växla till arbetsytan till höger om den aktuella arbetsytan.</para>
+        </listitem>
+        <listitem>
+          <para>Tryck <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>vänsterpil</keycap></keycombo> för att växla till arbetsytan till vänster om den aktuella arbetsytan.</para>
+        </listitem>
+      </itemizedlist>
+      <note><para>Pilgenvägstangenterna fungerar på på samma sätt som hur dina arbetsytor är placerade i panelprogrammet <application>Arbetsyteväxlare</application>. Om du ändrar din panel så att arbetsytorna visas vertikalt istället för horisontellt kan du använda <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>uppåtpil</keycap></keycombo> och <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>nedåtpil</keycap></keycombo> för att växla arbetsyta.</para></note>
+    </section>
+    <section xml:id="workspace-add"><info><title>Lägg till arbetsytor</title></info>
+      
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gosoverview-40"/>         
+      <indexterm><primary>arbetsytor</primary> <secondary>ange antal</secondary></indexterm>
+      <para>För att lägga till arbetsytor till Nexaris-skrivbordet, högerklicka på panelprogrammet <application>Arbetsyteväxlare</application>, välj sedan <guimenuitem>Inställningar</guimenuitem>. Dialogrutan <guilabel>Inställningar för arbetsyteväxlare</guilabel> kommer att visas. Använd väljaren för <guilabel>Antal arbetsytor</guilabel> för att ange antalet arbetsytor som du behöver.</para>
+    </section>
+  </section>
+  
+  <section xml:id="overview-applications"><info><title>Program</title></info>
+    
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gosoverview-54"/>       
+    <indexterm><primary>tillämpningar</primary> <secondary>översikt</secondary></indexterm>
+   
+    <para>Ett <firstterm>program</firstterm> är en typ av datorprogram som låter dig genomföra en specifik uppgift. Du kan använda program för att skapa textdokument såsom brev eller rapporter, arbeta med kalkylark, lyssna på din favoritmusik, surfa på nätet eller för att skapa, redigera eller visa bilder och videoklipp. För varje typ av dessa uppgifter skulle du använda ett specifikt program.</para>
+    
+    <para>För att starta ett program, öppna menyn <guimenu>Program</guimenu> och välj programmet som du vill köra från undermenyerna. För mer information om det här, se <xref linkend="applications-menu"/>.</para>
+       
+    <para>Programmen som är en del av Nexaris inkluderar följande:</para>
+    
+    <itemizedlist>
+      <listitem><para><link xlink:href="help:pluma"><application>Pluma textredigerare</application></link> kan läsa, skapa eller ändra alla typer av enkel text utan någon formatering.</para></listitem>
+      <listitem><para><link xlink:href="help:nexaris-dictionary"><application>Ordbok</application></link> ger dig möjlighet att slå upp definitioner av ett ord.</para></listitem>
+      <listitem><para><link xlink:href="help:eom"><application>Bildvisare</application></link> kan visa enskilda bildfiler såväl som stora bildsamlingar.</para></listitem>
+      <listitem><para><link xlink:href="help:gucharmap"><application>Teckenkarta</application></link> kan du välja bokstäver och symboler från <firstterm>Unicodes</firstterm> teckenuppsättning och klistra in dem i valfritt program. Om du skriver på flera språk kommer inte alla tecken du behöver att finnas på tangentbordet.</para></listitem>
+      <listitem><para><application>Caja File Manager</application> (se <xref linkend="caja"/>) visar dina mappar och deras innehåll. Använd den för att kopiera, flytta och klassificera dina filer och för att komma åt CD-skivor, USB-minnen och andra flyttbara media. När du väljer ett objekt från <xref linkend="places-menu"/> öppnas ett fönster i <application>Caja File Manager</application> som visar platsen.</para></listitem>
+      <listitem><para><link xlink:href="help:nexaris-terminal"><application>Terminal</application></link> ger dig tillgång till systemets kommandorad.</para></listitem>
+    </itemizedlist>
+
+    <para>Ytterligare standardprogram i Nexaris inkluderar spel, musik och videouppspelare, en webbläsare, hjälpmedelsverktyg och verktyg för att hantera ditt system. Din leverantör eller tillverkare kan ha lagt till andra Nexaris-program såsom en ordbehandlare och ett ritprogram. De kan även tillhandahålla ett sätt att installera ytterligare program.</para>
+    
+    <para>Alla Nexaris-program har många gemensamma funktioner som gör det enklare att lära sig hur man arbetar med ett nytt Nexaris-program. Resten av det här avsnittet beskriver några av dessa funktioner.</para>
+
+    <section xml:id="overview-lookandfeel"><info><title>Gemensamma funktioner</title></info>
+      <para>Programmen som tillhandahålls med Nexaris-skrivbordet delar flera gemensamma funktioner, såsom dialogrutor för att öppna och spara filer och enhetliga ikoner. Detta är på grund av att alla har utvecklats med hjälp av Nexaris:s utvecklingsplattform. Ett program som utvecklas med hjälp av denna plattform kallas för ett <firstterm>Nexaris-standardiserat program</firstterm>. Till exempel är <application>Caja</application> och textredigeraren <application>pluma</application> Nexaris-standardiserade program.</para>
+      <para>Några av funktionerna i Nexaris-kompatibla program är följande:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Enhetligt utseende och känsla</para>
+          <para>Nexaris-kompatibla program har ett enhetligt utseende och en enhetlig känsla. Du kan använda verktyget <xref linkend="prefs-theme"/> för att ändra utseendet och känslan i dina Nexaris-kompatibla program.</para>
+        </listitem>
+        <listitem>
+          <para>Menyrader, verktygsrader och statusrader</para>
+          <para>De flesta Nexaris-standardiserade program har en menyrad, en verktygsrad och en statusrad. Menyraderna har oftast en liknande struktur; till exempel innehåller menyn <guimenu>Hjälp</guimenu> alltid menyobjektet <guimenuitem>Om</guimenuitem>.</para>
+          <para>En <firstterm>verktygsrad</firstterm> är en rad som visas under menyraden. En verktygsrad innehåller knappar för de flesta kommandon som används ofta. En <firstterm>statusrad</firstterm> är en rad i nederkanten av ett fönster som tillhandahåller information om det aktuella tillståndet för det du visar i fönstret. Program kan även innehålla andra typer av rader. Till exempel så innehåller <application>Caja</application> en adressrad.</para>
+        </listitem>
+        <listitem>
+          <para>Standardgenvägstangenter</para>
+          <para>Nexaris-standardiserade program använder samma genvägstangenter för att genomföra samma åtgärder. Se <xref linkend="keyboard-skills"/> för en lista över gemensamma genvägstangenter.</para>
+        </listitem>
+        <listitem>
+          <para>Dra och släpp</para>
+          <para>När du drar och släpper något i ett Nexaris-kompatibelt program känner det igen formatet på de objekt som du drog och hanterar dem på lämpligt sätt. Om du t.ex. drar en HTML-fil från ett <application>Caja-fönster</application> till en webbläsare, visas filen i HTML-format i webbläsaren. Men när du drar HTML-filen till en textredigerare visas filen i klartextformat i textredigeraren.</para>
+        </listitem>
+      </itemizedlist>
+    </section>
+
+    <section xml:id="overview-files"><info><title>Arbeta med filer</title></info>
+      <para>Arbetet som du gör i ett program lagras i <firstterm>filer</firstterm>. Dessa kan finnas på hårddisken i din dator eller på en flyttbar enhet såsom ett usb-minne. Du <firstterm>öppnar</firstterm> en fil för att granska den eller arbeta med den och du <firstterm>sparar</firstterm> en fil för att lagra ditt arbete. När du har arbetat klart med en fil så <firstterm>stänger</firstterm> du den.</para>
+      <para>Alla Nexaris-program använder samma typ av dialogrutor för att öppna och spara filer vilket ger ett enhetligt gränssnitt. Följande avsnitt beskriver ingående dialogrutorna för att öppna och spara filer.</para>
+    </section>
+
+    <section xml:id="filechooser-open"><info><title>Välj en fil att öppna</title></info>
+      <para>Dialogrutan <guilabel>Öppna fil</guilabel> låter dig välja en fil att öppna i ett program.</para>
+      <para>Den högra panelen i dialogrutan listar filer och mappar i den aktuella platsen. Du kan använda musen eller piltangenterna på ditt tangentbord för att välja en fil.</para>
+      <para>Genomför en av följande åtgärder när en fil har markerats i listan för att öppna den:</para>
+      <itemizedlist>
+        <listitem><para>Klicka på <guibutton>Öppna</guibutton>.</para></listitem>
+        <listitem><para>Tryck på <keycap>Retur</keycap>.</para></listitem>
+        <listitem><para>Tryck <keycap>Blanksteg</keycap>.</para></listitem>        
+        <listitem><para>Dubbelklicka på filen.</para></listitem>
+      </itemizedlist>      
+      <para>Om du öppnar en mapp eller en plats istället för en fil kommer dialogrutan <guilabel>Öppna fil</guilabel> att uppdateras för att visa innehållet för den mappen eller platsen.</para>
+      
+      <para>Gör ett av följande alternativ för att ändra platsen som visas i högra panelen:</para>
+      <itemizedlist>
+	      <listitem><para>Öppna en mapp som är listad i den aktuella platsen.</para></listitem>
+	      <listitem><para>Öppna ett objekt i den vänstra rutan. I den här rutan listas platser som din dokumentmapp, din hemmapp, media som CD-skivor och flashminnen, platser i nätverket och dina bokmärken (se <xref linkend="caja-bookmarks"/> för mer information om bokmärken).</para></listitem>
+	      <listitem><para>Klicka på en av knapparna i sökvägsraden ovanför fillistningspanelen. Den visar mapphierarkin som finns i din aktuella plats. Använd pilknapparna på varsin sida av knappraden om listan över mappar för lång för att passa in.</para></listitem>
+      </itemizedlist>
+      
+      <para>Den nedre delen av dialogrutan <guilabel>Öppna fil</guilabel> kan innehålla ytterligare alternativ specifika för det aktuella programmet.</para>
+              
+      <section xml:id="filechooser-open-filter"><info><title>Filtrera fillistan</title></info>
+        <para>Du kan begränsa fillistan till att endast visa filer av vissa typer. För att göra det här, välj en filtyp från rullgardinslistan under fillistpanelen. Listan över filtyper beror på programmet som du för närvarande använder. Till exempel kommer ett grafikprogram att lista olika bildfilformat och en textredigerare kommer att lista olika typer av textfiler.</para>
+      </section>
+      
+      <section xml:id="filechooser-open-find"><info><title>Sök-när-du-skriver</title></info>
+          <para>Om du vet namnet på filen som du vill öppna kan du börja skriva in det: fillistan kommer att hoppa till det namn som börjar med de tecknen som du angav. Piltangenterna kommer nu att välja endast från dessa filer. Tecknen som du angav visas i ett popupfönster i nederkant av fillistan.</para>
+          <para>För att avbryta sök-när-du-skriver, tryck på <keycap>Esc</keycap>.</para>    
+      </section>
+      
+      <section xml:id="filechooser-open-folder"><info><title>Välj en mapp</title></info>
+        <para>Ibland kan du behöva välja en mapp att arbeta med i stället för att öppna en fil. Om du till exempel använder <link xlink:href="help:engrampa"><application>Arkivhanteraren</application></link> för att extrahera filer från ett arkiv, måste du välja en mapp att placera filerna i. I så fall är filerna på den aktuella platsen gråmarkerade och om du trycker på <guibutton>Öppna</guibutton> när en mapp är markerad väljs den mappen.</para>
+      </section>      
+           
+      <section xml:id="filechooser-open-location"><info><title>Öppna plats</title></info>
+        <para>Du kan ange en fullständig eller relativ sökväg till filen som du vill öppna. Tryck på <keycombo><keycap>Ctrl</keycap><keycap>L</keycap></keycombo> eller klicka på knappen i övre vänstra hörnet av fönstret för att visa (eller dölja) fältet <guilabel>Plats</guilabel>. Alternativt kan du börja skriva in en fullständig sökväg som börjar med <filename>/</filename> för att visa fältet <guilabel>Plats</guilabel>.</para>
+        <para>Ange en sökväg från den aktuella platsen eller en absolut sökväg som börjar med <filename>/</filename> eller <filename>~/</filename>. Fältet <guilabel>Plats</guilabel> har följande funktioner för att förenkla inskrivningen av ett fullständigt filnamn:</para>
+        <itemizedlist>
+	        <listitem><para>En rullgardinslista över möjliga fil- och mappnamn visas när du börjar skriva. Använd <keycap>nedåtpil</keycap>, <keycap>uppåtpil</keycap> och <keycap>Retur</keycap> för att välja från listan.</para></listitem>
+	        <listitem><para>Om den del av namnet som angivits identifierar en unik fil eller mapp kommer namnet att automatiskt kompletteras. Tryck på <keycap>tabulator</keycap> för att acceptera den föreslagna texten. Till exempel om du skriver "Do" och det enda objektet i mappen börjar med "Do" är <filename>Dokument</filename> kommer det fullständiga namnet att visas i fältet.</para></listitem>
+        </itemizedlist>
+      </section>
+      
+      <section xml:id="filechooser-open-remote"><info><title>Öppna fjärrplatser</title></info>
+        <para>Du kan öppna filer i fjärrplatser genom att välja platsen från vänstra panelen, eller genom att skriva in en sökväg till en fjärrplats i fältet <guilabel>Plats</guilabel>.</para>
+        <para>Om du måste ange ett lösenord för att komma åt fjärrplatsen kommer du att bli tillfrågad efter det när du öppnar den.</para>
+      </section> 
+                   
+      <section xml:id="filechooser-open-bookmarks"><info><title>Lägg till och ta bort bokmärken</title></info>
+        <para>För att lägga till den aktuella platsen till bokmärkeslistan, tryck på <guibutton>Lägg till</guibutton> eller högerklicka på en mapp i fillistan och välj <guimenuitem>Lägg till i bokmärken</guimenuitem>. Du kan lägga till valfri mapp som är listad i den aktuella platsen genom att dra den till bokmärkeslistan.</para>
+        <para>För att ta bort ett bokmärke från listan, markera det och tryck på <guibutton>Ta bort</guibutton>.</para>
+        <note><para>Ändringar som du gör i bokmärkeslistan påverkar även menyn <guimenu>Platser</guimenu>. För mer information om bokmärken, se <xref linkend="caja-bookmarks"/>.</para></note>
+      </section>      
+
+      <section xml:id="filechooser-open-hidden"><info><title>Visa dolda filer</title></info>
+          <para>För att visa dolda filer i fillistan, högerklicka i fillistan och välj <guimenuitem>Visa dolda filer</guimenuitem>. För mer information om dolda filer, se <xref linkend="caja-managing-hidden-files"/>.</para>
+      </section>
+    </section>
+
+    <section xml:id="filechooser-save"><info><title>Spara en fil</title></info>
+        <para>Första gången som du sparar ditt arbete i ett program så kommer dialogrutan <guilabel>Spara som</guilabel> att fråga dig efter en plats och ett namn för den nya filen. När du sparar samma fil vid senare tillfällen så kommer den att uppdateras direkt och du kommer inte att bli tillfrågad om att ange en plats eller namn för filen. För att spara till en ny fil, välj <menuchoice><guimenu>Arkiv</guimenu><guimenuitem>Spara som</guimenuitem></menuchoice>.</para>
+        <para>Du kan ange ett filnamn och välja en plats att spara i från rullgardinslistan med bokmärken och ofta använda platser.</para>
+                          
+        <section xml:id="filechooser-save-expanded"><info><title>Spara på en annan plats</title></info>
+          <para>För att spara filen i en plats som inte listas i rullgardinslistan, klicka på <guilabel>Bläddra efter andra mappar</guilabel>. Den visar en filbläddrare som liknar den som finns i dialogrutan <guilabel>Öppna fil</guilabel>.</para>
+          <tip><para>Den utökade dialogrutan <guilabel>Spara fil</guilabel> har samma funktioner som dialogrutan <guilabel>Öppna fil</guilabel> (se <xref linkend="filechooser-open"/>), t.ex. filtrering, sök efter typ samt tillägg och borttagning av bokmärken.</para></tip>
+        </section>   
+        
+        <section xml:id="filechooser-save-overwrite"><info><title>Ersätt en befintlig fil</title></info>
+          <para>Om du skriver in namnet på en befintlig fil kommer du att bli tillfrågad huruvida du vill ersätta den befintliga filen med ditt aktuella arbete. Du kan även göra det här genom att välja filen som du vill skriva över i filbläddraren.</para>
+        </section>         
+               
+        <section xml:id="filechooser-save-path"><info><title>Ange en sökväg</title></info>
+          <para>För att ange en sökväg för att spara en fil, ange den i fältet <guilabel>Namn</guilabel>. En rullgardinslista över möjliga fil- och mappnamn visas när du börjar skriva. Använd <keycap>nedåtpil</keycap>, <keycap>uppåtpil</keycap> och <keycap>Retur</keycap> för att välja från listan. Om det endast finns en fil eller mapp som matchar det delvis angivna namnet som du matat in, tryck på <keycap>tabulator</keycap>tangenten för att komplettera namnet.</para>       
+        </section>
+        
+        <section xml:id="filechooser-save-newfolder"><info><title>Skapa en ny mapp</title></info>
+          <para>Om du vill skapa en ny mapp att spara din fil i så kan du trycka på knappen <guibutton>Skapa mapp</guibutton>. Ange ett namn för den nya mappen och tryck på <keycap>Retur</keycap>. Du kan sedan välja att spara din fil i den nya mappen, precis som med vilken annan mapp.</para>
+        </section>
+    </section>
+  </section>
+</chapter>

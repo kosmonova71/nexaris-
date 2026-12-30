@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="panels" xml:lang="ja">
+    <info><title>パネルの使い方</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gospanel-1"/>
+
+  <!-- Desktop Overview / Panels -->
+  <anchor xml:id="gosoverview-502"/>
+
+  <highlights>
+    <para>この章では Nexaris デスクトップの上と下に配置されたパネルの使い方やパネルの上に表示されているオブジェクトを設定する方法、そしてデスクトップに新しいパネルを追加する方法について説明します。</para>
+  </highlights>
+
+  <section xml:id="panels-intro"><info><title>はじめに</title></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gospanel-2"/>
+
+    <indexterm><primary>パネル</primary> <secondary>あらまし</secondary></indexterm>
+
+    <para>パネルは Nexaris デスクトップの中から特定のアクションを起動したり様々な情報にアクセスできる領域です。例えば既定の Nexaris パネルでは、いろいろなアプリケーションを起動したり、今日の日付や時刻を確認したり、システム・サウンドの音量を調節することができます。</para> 
+    <para>パネルをカスタマイズしていろいろ組み合わせることができます。例えばパネルの動きや外観を変更したり、パネルに何かオブジェクトを追加したり削除することが可能です。複数のパネルを作成してそれぞれ別々にプロパティをセットしたり、パネル毎に背景を指定することもできます。さらに、パネルを隠して表示しないようにすることも可能です。</para>
+    <para>標準の Nexaris デスクトップには、画面の上端に配置されたパネル（<firstterm>上端のパネル</firstterm>）と画面の下端に配置されたパネル（<firstterm>下端のパネル</firstterm>）があります。これ以降の節では、それぞれのパネルについて説明します。</para>
+
+    <section xml:id="top-panel"><info><title>上端のパネル</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-6"/>         
+      <indexterm><primary>パネル</primary> <secondary>上端のパネル</secondary> <see>上端のパネル</see></indexterm>
+      <indexterm><primary>上端のパネル</primary> <secondary>あらまし</secondary></indexterm>
+      <para>上端のパネルには、既定で次に示すオブジェクトが格納されています:</para>
+      <note><para>お使いの Nexaris ディストリビューションによっては、既定の設定を変更している場合があります。</para></note>
+           
+      <variablelist>
+      	<varlistentry>
+      		<term><application>クラシックメニュー</application>アプレット</term>
+      		<listitem><para>クラシックメニューには、<guimenu>アプリケーション</guimenu>、<guimenu>場所</guimenu>および<guimenu>システム</guimenu>というメニューが含まれます。クラシックメニューについての詳細は、<xref linkend="menubar"/>をご覧ください。</para></listitem>
+      	</varlistentry>
+      	<varlistentry>
+      	  <term>アプリケーションの起動アイコン</term>
+          <listitem><para>アイコンの正確な数は、お使いの Nexaris ディストリビューションによって違いがありますが、一般に<application>ウェブブラウザ</application>、<application>電子メール</application>や<application>ヘルプ・ブラウザ</application>のランチャが最低でも表示されています。任意のランチャ（起動）アイコンをクリックすると、対応するアプリケーションが開きます。</para></listitem>
+        </varlistentry>
+      	<varlistentry>
+      	  <term><application>通知領域</application>・アプレット</term>
+          <listitem><para>他のアプリケーションからユーザに警告したり、現在表示されているウィンドウを使わずにアプリケーションにアクセスできるようにするためのアイコンを表示します。詳細は「<xref linkend="panels-notification-area"/>」をご覧ください。</para>
+          <para>アプリケーションが通知領域にアイコンを追加しない限り、通常は幅の狭い縦棒のみが表示されます。</para>
+          </listitem>
+        </varlistentry>
+
+         
+        <varlistentry>
+          <term><application>時計</application>アプレット</term>
+          <listitem><para><application>時計</application>は、現在の時刻を表示します。「時刻」をクリックすると、小さなカレンダーが開きます。<guilabel>場所</guilabel>拡張ラベルをクリックして、世界地図を表示することもできます。詳細は、<link xlink:href="help:nexaris-clock">時計アプレットマニュアル</link>を参照してください。</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><application>音量調節</application>アプレット</term>
+          <listitem><para><application>音量調節</application>を使用すると、スピーカーの音量を調節できます。詳細については、音量調節マニュアルを参照してください。</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><default:indexterm xmlns="http://docbook.org/ns/docbook">
+            <primary>top edge panel</primary>
+            <secondary>window list icon</secondary>
+          </default:indexterm> <application>ウィンドウ選択器</application>アイコン</term>
+          <listitem><para><application>ウィンドウ選択器</application>は開いているすべてのウィンドウを一覧表示します。任意のウィンドウにフォーカスを与えるには、上端又は下端パネルの右端にあるウィンドウ選択アイコンをクリックし、任意のウィンドウを選択してください。詳細は「<xref linkend="windows-focus"/>」をご覧ください。</para></listitem>
+        </varlistentry>
+      </variablelist>
+    </section>
+
+    <section xml:id="bottom-panel"><info><title>下端のパネル</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-3"/>        
+      <indexterm><primary>パネル</primary> <secondary>下端のパネル</secondary> <see>下端のパネル</see></indexterm>
+      <indexterm><primary>下端のパネル</primary> <secondary>あらまし</secondary></indexterm>
+      <para>下端のパネルには、既定で次に示すオブジェクトが格納されています:</para>
+      <note><para>お使いの Nexaris ディストリビューションによっては、既定の設定を変更している場合があります。</para></note>
+      <indexterm><primary>下端のパネル</primary> <secondary>既定の内容</secondary></indexterm>            
+      <variablelist>
+      	<varlistentry>
+      		<term><guibutton>デスクトップの表示</guibutton> (ボタン)</term>
+      		<listitem><para>このボタンをクリックすると、開いているすべてのウィンドウが最小化され、デスクトップが表示されます。もう一度クリックすると、すべてのウィンドウが以前の状態に戻ります。</para></listitem>
+      	</varlistentry>
+      	<varlistentry>
+      		<term><application>ウィンドウの一覧</application> (アプレット)</term>
+      		<listitem><para>開いているウィンドウをそれぞれボタンとして表示します。<application>ウィンドウの一覧</application>を利用すると、ウィンドウを最小化したり元の状態に戻すことができます。詳細は「<xref linkend="windowlist"/>」をご覧ください。</para></listitem>
+      	</varlistentry>
+      	<varlistentry>
+      		<term><application>ワークスペース切替器</application> (アプレット)</term>
+      		<listitem><para>お使いのワークスペースを切り替えられるようにします。ワークスペースの詳細は「<xref linkend="overview-workspaces"/>」をご覧ください。</para></listitem>
+      	</varlistentry>      	
+      </variablelist>
+    </section>
+  </section>
+
+  <section xml:id="gospanel-5"><info><title>パネルの管理</title></info>
+    <!-- Desktop Overview / Panels / To Create Panels -->
+    <anchor xml:id="gosoverview-26"/>
+    <anchor xml:id="gospanel-11"/><!-- To Interact With a Panel -->
+    <indexterm><primary>パネル</primary> <secondary>管理</secondary></indexterm>
+    <para>これ以降の節では、パネルの管理方法について説明します。</para>
+    <para>パネルを操作するには、オブジェクトがある部分ではなく空いている部分をクリックする必要があります。パネルに「隠すボタン」が表示されている場合は、その内の一方を中また右クリックしてもパネルを選択できます。</para>
+
+    <section xml:id="gospanel-12"><info><title>パネルを移動する</title></info>
+      <indexterm><primary>パネル</primary> <secondary>移動</secondary></indexterm>	  
+	  <para>パネルを画面の他の端に移動するには、<keycap>ALT</keycap>キーを押したまま新しい場所にパネルをドラッグします。パネルのどこか空いている所をクリックしてドラッグを開始してください。</para>
+      <para>画面の幅一杯に広げていないパネルは、画面の端から離れた好きな場所にドラッグして配置することができます。パネルを広げるプロパティを指定する方法について詳細は、「<xref linkend="panel-properties"/>」をご覧ください。</para>
+    </section>
+
+    <section xml:id="panel-properties"><info><title>パネルのプロパティ</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-28"/>         
+      <indexterm><primary>パネル</primary> <secondary>プロパティの変更</secondary></indexterm>
+      <para>位置や外観の他に、パネルを隠すかどうかといったプロパティをパネル毎に変更することができます。</para>
+      <para>パネルのプロパティを変更する際は、パネルの中で空いている部分を右クリックして表示されるメニューから<guimenuitem>プロパティ</guimenuitem>を選択してください。すると、<guilabel>パネルのプロパティ</guilabel>という二つのタブを持つダイアログが開きます。タブはそれぞれ<guilabel>全般</guilabel>と<guilabel>背景</guilabel> という二つのセクションを表します。</para>
+      
+      <section xml:id="panel-properties-general"><info><title>全般のプロパティ</title></info>
+        <para><guilabel>全般</guilabel>タブでは、パネルの大きさや向き、自動的に隠すかどうかといったプロパティを変更できます。次の表は、この<guilabel>全般</guilabel>タブに属すプロパティについてそれぞれ説明したものです:</para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colname="colspec0" colwidth="28.57*"/>
+            <colspec colname="colspec1" colwidth="71.43*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>ダイアログの要素</para>
+                </entry>
+                <entry>
+                  <para>説明</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry colname="colspec0">
+                  <para><guilabel>向き</guilabel></para>
+                </entry>
+                <entry colname="colspec1">
+                  <para>画面上でパネルの位置を選択します。パネルが必要な位置で、クリックしてください。</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>サイズ</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>スピンボックスを使って、パネルの大きさを指定します。</para>
+                </entry>
+              </row>
+              <row>
+                <entry colname="colspec0">
+                  <para><guilabel>広げる</guilabel></para>
+                </entry>
+                <entry colname="colspec1">
+                  <para>既定では、パネルは画面の幅一杯に広がった状態で配置されます。(画面一杯に広がっていないパネルは、画面の端から離れた場所に移動することができます。)</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>自動的に隠す</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>マウスポインタがパネル上にある時だけパネルを完全に表示したい場合は、このオプションを選択してください。デスクトップの端に沿ってわずかな部分を残し、パネルが長辺に沿って画面外に隠れます。パネルを視界に戻すには、パネルの表示されている部分の上にマウスポインタを移動してください。</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>隠しボタンを表示</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>このオプションを選択すると、パネルの両側に隠すボタンを表示します。 (隠すボタンをクリックすると、隠しボタンがある向きにパネルが滑り込むように移動して、デスクトップの端に隠れます; デスクトップの端に出ている隠すボタンをクリックすると、再びパネルがデスクトップ上に表示されます)</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>隠しボタンの矢印</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>隠しボタンに矢印を表示したいとき、このオプションを選択します（隠しボタンを表示している場合のみ）。</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+      </section>
+
+      <section xml:id="panel-properties-background"><info><title>背景のプロパティ</title></info>
+        <para><guilabel>背景</guilabel>タブではパネルの背景の種類を選択できます。選択肢は次のとおりです:</para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colwidth="32.32*"/>
+            <colspec colwidth="67.68*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>ダイアログの要素</para>
+                </entry>
+                <entry>
+                  <para>説明</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>なし（システムのテーマ使用）</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>このオプションを選択すると、パネルが<xref linkend="prefs-theme"/>ツールの設定を使用するようになります。これによって、パネルの背景がデスクトップやアプリケーションの部分と似た感じに表示されます。</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>単色</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>パネルの背景を指定した色で塗りつぶすには、このオプションを選択してください。<guibutton>色</guibutton>ボタンをクリックすると色の選択ダイアログが表示されます。色の選択ダイアログから、お望みの色を選択してください。</para>
+                  <para><guilabel>スタイル</guilabel>というスライダを利用すると、パネルの色に対して透明度を指定することができます。 (例えば、パネルを透明にする場合は<guilabel>透過</guilabel>の方へスライダを移動します)</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>背景の画像</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>パネルの背景に画像を指定するには、このオプションを選択してください。ボタンをクリックすると画像ファイルを参照できます。ファイルを選択したら、 <guibutton>OK</guibutton>をクリックしてください。</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+        
+        <!-- section folded in: preserve id for backwards compatibility: 2.12 -->
+        <anchor xml:id="gospanel-61"/>
+        <indexterm><primary>パネル</primary> <secondary>背景の変更</secondary></indexterm>
+        <!-- Shaun, why does this bit here change the vertical space between the previous 
+        table and the following paragraph? -->
+             
+        <para>色や画像をパネルにドラッグして、背景として設定することもできます。多くのアプリケーションから、色や画像をドラッグできます。例えば:</para>
+        <itemizedlist>
+          <listitem>
+            <para>選択ダイアログから好きな色をドラッグできます。</para>     
+          </listitem>
+          <listitem>
+            <para><application>Caja</application> ファイルマネージャから画像ファイルをドラッグすることができます。</para>     
+          </listitem>
+          <listitem>
+            <para><application>Caja</application> ファイルマネージャの<guilabel>背景とエンブレム</guilabel>ダイアログ（<xref linkend="caja-backgrounds-and-emblems"/>参照）から、色やパターンをパネルにドラッグして、背景に設定することができます。</para>         
+          </listitem>
+        </itemizedlist>
+        <para><guilabel>パネルのプロパティ</guilabel>・ダイアログを閉じるには<guibutton>閉じる</guibutton>ボタンをクリックしてください。</para>
+      </section>
+    </section>
+
+    <section xml:id="gospanel-7"><info><title>パネルを隠す</title></info>
+      <indexterm><primary>パネル</primary> <secondary>隠す</secondary></indexterm>
+      <para>隠すボタンがあれば、パネルを隠したり表示したりできます。隠すボタンが表示されていない場合は、隠すボタンを表示するようにパネルのプロパティを変更してください。</para>
+      <para>隠すボタンはパネルの両端に表示されます。このボタンにはオプションで矢印を付けることができます。次の図は隠すボタンを表示した時のパネルの状態です。</para>
+      <screenshot>
+        <mediaobject><imageobject><imagedata fileref="figures/four_hide_button.png" format="PNG"/></imageobject><textobject><phrase>水平なパネルと垂直なパネルがあり、どちらも非表示ボタンが付いています。</phrase></textobject></mediaobject>
+      </screenshot>
+      <para>パネルを隠すには、片側の隠すボタンをクリックしてください。隠すボタンの矢印が向いている方向にパネルが移動してデスクトップの端に収納されます。パネルのもう片方の隠すボタンは、表示されたままになります。</para>
+      <para>収納したパネルをもう一度表示するには、デスクトップに出ている隠すボタンをクリックしてください。隠すボタンの矢印が向いている方向にパネルが移動します。今回は両端の隠すボタンが表示されているはずです。</para>
+      <para>パネルを自動的に隠すように設定できます。この設定を行うと、マウスがパネルを指していないとき、自動的にパネルが隠れます。パネルの一部が表示されている部分にマウスのポインタを移動すると、再びパネルが表示されます。パネルを自動的に隠すように設定するには、<xref linkend="panel-properties"/>を参考にパネルのプロパティを変更してください。</para>
+    </section>
+
+    <section xml:id="gospanel-10"><info><title>新しいパネルの追加</title></info>
+      <indexterm><primary>パネル</primary> <secondary>新しく追加</secondary></indexterm>
+      <para>パネルを追加するには、パネルの中で空いている部分を右クリックし、<guimenuitem>新しいパネル</guimenuitem>を選択します。すると新しいパネルが Nexaris デスクトップに追加されます。新しいパネルには何もオブジェクトはありません。自分の好みに合わせて、新しいパネルをカスタマイズしてみてください。</para>
+    </section>
+
+    <section xml:id="gospanel-31"><info><title>パネルの削除</title></info>
+      <!-- Desktop Overview / Panels / To Delete Panels -->
+      <anchor xml:id="gosoverview-508"/>
+      <indexterm><primary>パネル</primary><secondary>削除</secondary></indexterm>
+      <para>Nexaris デスクトップからパネルを削除するには、削除したいパネルの空いている部分で右クリックして、<menuchoice><guimenuitem>このパネルを削除する</guimenuitem></menuchoice>を選択します。</para>
+      <note>
+        <para>Nexaris デスクトップには、最低１つのパネルを備えていなければなりません。パネルが１つだけしかない場合、それを削除することはできません。</para>
+      </note>
+    </section>
+  </section>
+  
+  <!-- =============================================== managing panel objects -->
+  <section xml:id="gospanel-8"><info><title>いろいろなパネル・オブジェクト</title></info>
+    <!-- Desktop Overview / Panels / To Manipulate Panel Objects -->
+    <anchor xml:id="gosoverview-21"/>
+    <indexterm><primary>パネル</primary> <secondary>パネル・オブジェクト</secondary> <see>パネル・オブジェクト</see></indexterm>
+    <para>この節では、パネルに追加して利用できるオブジェクトについて説明します。</para>
+    <section xml:id="gospanel-100"><info><title>パネル・オブジェクトを操作する</title></info>
+      
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>操作</secondary></indexterm>
+      <para>次に示す方法で、マウスを使いパネルにあるオブジェクトを操作します:</para>
+      <variablelist>
+        <varlistentry>
+          <term>左クリック</term>
+          <listitem>
+            <para>パネルのオブジェクトを起動します。</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>中クリック</term>
+          <listitem>
+            <para>オブジェクトをドラッグできるようになるので、どこか新しい場所に移動することができます。</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>右クリック</term>
+          <listitem>
+            <para>パネル・オブジェクトのポップアップ・メニューを開きます。</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+
+      <section xml:id="gospanel-39"><info><title>アプレットの選択</title></info>
+        <indexterm><primary>アプレット</primary> <secondary>選択</secondary></indexterm>
+        <para>ポップアップ・メニューを開いたり、アプレットを移動するといったアクションを行うとき、クリック可能な場所は次に示すような制限があります:</para>
+        <itemizedlist>
+          <listitem>
+            <para>いくつかのアプレットは独自のポップアップ・メニューを持っており、特定の場所を右クリックすると表示されます。たとえば、<application><xref linkend="windowlist"/></application>アプレットは、左端に垂直なハンドルが付いていて、右側にウィンドウを表示するボタンが並んでいます。この<application>ウィンドウの一覧</application>アプレットのポップアップ・メニューを開くには、ハンドルの上で右クリックしてください。右側のボタンの上で右クリックしても、ポップアップ・メニューが表示されるだけです。</para>
+          </listitem>
+          <listitem>
+            <para>アプレットを選択しようとしても、利用できない領域を持つものがいくつかあります。例えば、<application>コマンドライン</application>・アプレットは、ユーザがコマンドを投入することが可能なエントリを持ちます。そのエントリで中クリックまたは右クリックしても、アプレットを選択することはできません。その代わり、エントリ以外の場所で中クリックまたは右クリックしてください。</para>
+          </listitem>
+        </itemizedlist>
+      </section>
+    </section>
+
+    <section xml:id="panels-addobject"><info><title>オブジェクトをパネルに追加するには</title></info>
+      <!-- preserve for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-15"/>   
+
+      <!-- Desktop Overview / Panels / To Add Objects to Panels -->
+      <anchor xml:id="gosoverview-4"/>
+      <anchor xml:id="gospanel-40"/><!-- To Add an Applet to a Panel -->
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>追加</secondary></indexterm>
+      <para>パネルにオブジェクトを追加するには、次に示す手順に従ってください:</para>
+      <orderedlist>
+        <listitem><para>パネルの中で空いている部分を右クリックし、ポップアップ・メニューを開きます。</para></listitem>
+        <listitem><para><guisubmenu>パネルへ追加...</guisubmenu>を選択します。</para>
+          <para><guilabel>パネルへ追加</guilabel>ダイアログが開きます。利用可能なパネル・オブジェクトが<xref linkend="launchers"/>で上部に50音順で一覧表示されます。</para>
+          <tip><para><guilabel>パネルに追加するアイテムの検索</guilabel>というエントリにオブジェクトの名前または説明を入力すると、該当するオブジェクトを素早く探し出せます。</para>
+          <para>再びすべてのオブジェクトを一覧表示するには、<guilabel>パネルへ追加するアイテムの検索</guilabel>に入力した文字列を削除してください。</para>
+          </tip>
+        </listitem>
+        <listitem><para>オブジェクトを一覧からパネルへドラッグするか、あるいは一覧の中でオブジェクトを選択状態にして<guibutton>追加</guibutton>ボタンをクリックすると、最初に右クリックした場所にオブジェクトが追加されます。</para></listitem>
+      </orderedlist>
+      
+      <para><guimenu>アプリケーション</guimenu>メニューの任意の項目をパネルに追加することもできます: メニュー項目の上で右クリックし、<guimenuitem>このランチャをパネルへ追加</guimenuitem>を選択してください。</para>
+
+      <para>各ランチャは1個の <filename>.desktop</filename> ファイルと対応しています。この <filename>.desktop</filename> ファイルをパネルにドラッグすることでランチャをパネルへ追加することもできます。</para>
+<!--Each menu corresponds to a directory. You can drag the directory on to your panels to add the directory to the panel as a menu object. Is this still true?-->
+    </section>
+
+    <section xml:id="gospanel-9"><info><title>オブジェクトのプロパティを変更する</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-41"/><!-- To Modify Preferences for an Applet -->
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>プロパティの変更</secondary></indexterm>
+      <para>ランチャやドロワなどの一部のパネル・オブジェクトには、関連するプロパティのセットがあります。プロパティは、オブジェクトの種類ごとに異なります。プロパティで、以下のような詳細を指定します：<itemizedlist><listitem><para>ランチャから起動するアプリケーションのコマンド</para></listitem><listitem><para>メニューのソース・ファイルを格納している場所</para></listitem><listitem><para>オブジェクトを表すアイコンです。</para></listitem></itemizedlist></para>
+      <para>オブジェクトのプロパティを変更するには、以下の手順を実行してください:</para>
+      <orderedlist>
+        <listitem>
+          <indexterm><primary>パネル・オブジェクトのポップアップ・メニュー、イラスト</primary></indexterm>
+          <para>パネル・オブジェクトの上で右クリックして、<xref linkend="gospanel-FIG-54"/> に示すようなポップアップ・メニューを開きます。</para>
+          <figure xml:id="gospanel-FIG-54"><info><title>パネル・オブジェクトのポップアップ・メニュー</title></info>
+            
+            <screenshot>
+              <mediaobject><imageobject> <imagedata fileref="figures/panel_object_popup_menu.png" format="PNG"/> </imageobject> <textobject> <phrase>  パネルオブジェクトのポップアップメニューです。メニュー項目は、「プロパティ」「パネルから削除」「ロック」「移動」です。</phrase> </textobject></mediaobject>
+            </screenshot>
+          </figure>
+        </listitem>
+        <listitem>
+          <para><guimenuitem>プロパティ</guimenuitem>を選択してください。必要に応じてプロパティを変更する場合は、<guilabel>プロパティ</guilabel>・ダイアログを利用してください。「<guilabel>...のプロパティ</guilabel>」ダイアログの中には手順1で選択したオブジェクトに依存するプロパティが表示されます。</para>
+        </listitem>
+        <listitem>
+          <para><guilabel>プロパティ</guilabel>ダイアログを閉じてください。</para>
+        </listitem>
+      </orderedlist>
+    </section>
+
+    <section xml:id="gospanel-32"><info><title>パネル・オブジェクトを移動する</title></info>
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>移動</secondary></indexterm>
+      <para>パネル・オブジェクトをパネルの中で移動したり、あるいは任意のパネルから別のパネルへ移動することができます。さらに、パネルと引き出しの間でオブジェクトを移動させることもできます。</para>
+      <para>パネル・オブジェクトを移動する場合は、オブジェクトを中クリックしたまま押さえ込み、そのまま新しい場所へドラッグしてください。中ボタンを解放すると、オブジェクトが新しい場所に固定されます。</para>
+      <para>あるいは、次に示す手順のように、パネル・オブジェクトのポップアップ・メニューを利用して移動することも可能です:</para>
+      <orderedlist>
+        <listitem>
+          <para>オブジェクトの上で右クリックし、<guimenuitem>移動</guimenuitem>を選択してください。</para>
+        </listitem>
+        <listitem>
+          <para>オブジェクトを新しい場所に移動したら、マウス・ボタンをいずれかを押下してオブジェクトを新しい場所に固定してください。この場所は Nexaris デスクトップの場合だとすべてのパネル上で指定できるようになっています。</para>
+        </listitem>
+      </orderedlist>
+      <para>オブジェクトを移動すると、パネルの上にある他のオブジェクトの位置にいろいろ影響を与えます。オブジェクトをパネルの上で移動する際は、移動モードを指定することができます。移動モードを指定するには、パネル・オブジェクトを移動する時に次に示すキーのいずれかを押下してください:</para>
+      <informaltable frame="topbot">
+        <tgroup cols="3" colsep="0" rowsep="0">
+          <colspec colname="colspec2" colwidth="15.00*"/>
+          <colspec colname="colspec1" colwidth="30.00*"/>
+          <colspec colname="colspec3" colwidth="54.00*"/>
+          <thead>
+            <row rowsep="1">
+              <entry colname="colspec2">
+                <para>キー</para>
+              </entry>
+              <entry>
+                <para>移動モード</para>
+              </entry>
+              <entry colname="colspec3">
+                <para>説明</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec2" valign="top">
+                <para>(該当なし)</para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>切り替え移動</para>
+              </entry>
+              <entry colname="colspec3" valign="top">
+                <para>現在の位置と他のオブジェクトの位置とを交換するモード (これが既定の移動モード)</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec2" valign="top">
+                <para><keycap>Alt</keycap> キー</para>
+              </entry>
+              <entry valign="top">
+                <para>自由移動</para>
+              </entry>
+              <entry colname="colspec3" valign="top">
+                <para>他のオブジェクトを飛び越しながら、パネルの中で空いている部分へ移動するモード</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec2" valign="top">
+                <para><keycap>Shift</keycap> キー</para>
+              </entry>
+              <entry valign="top">
+                <para>押して移動</para>
+              </entry>
+              <entry colname="colspec3" valign="top">
+                <para>オブジェクトが他のオブジェクトをパネルに沿って前方に押していくモード</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id="gospanel-566"><info><title>パネル・オブジェクトをロックする</title></info>
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>ロック</secondary></indexterm>
+      <indexterm><primary>パネル・オブジェクトのロック</primary></indexterm>
+      <para>パネル・オブジェクトはロックできるようになっているので、パネルの同じ位置に固定したままにできます。これを使うと、他のオブジェクトを移動してもその位置を変更させたくない場合に便利です。</para>
+      <para>パネル内の現在の位置にオブジェクトを固定するには、オブジェクトの上で右クリックしてポップアップ・メニューを開き、<guimenuitem>ロックする</guimenuitem>を選択してください。オブジェクトのロックを解除するには、選択を解除してください。</para>
+    </section>
+
+    <section xml:id="gospanel-33"><info><title>パネル・オブジェクトを削除する</title></info>
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>削除</secondary></indexterm>
+      <para>パネルからオブジェクトを削除するには、オブジェクトの上で右クリックしてポップアップ・メニューを開き、<guimenuitem>パネルから削除</guimenuitem>を選択してください。</para>
+    </section>
+  </section>
+  
+  <!-- ============================================== big bag o' panel objects -->
+  <!-- <remark>won't work because of yelp topic clumping</remark>
+    <para>This section describes the different objects you can add to your panels.</para>
+    <para>For a list of the objects that are on the top and bottom panels by default, see <xref linkend="top-panel"/> and <xref linkend="bottom-panel"/>.</para>
+  -->
+  <section xml:id="gospanel-17"><info><title>いろいろなアプレット</title></info>
+    <indexterm><primary>アプレット</primary> <secondary>あらまし</secondary></indexterm>
+    <indexterm><primary>パネル・オブジェクト</primary> <secondary>アプレット</secondary> <see>アプレット</see></indexterm>
+    <para>アプレットは、パネル内にユーザインタフェースが存在する、小さなアプリケーションです。次の図では、左から順に以下のアプレットが表示されています:</para>
+    <itemizedlist>
+      <listitem>
+        <para><application><xref linkend="windowlist"/></application>: 現在、システムで開いているウィンドウを表示します。</para>
+      </listitem>
+      <listitem>
+        <para><application>音量調節</application>: スピーカーの音量が調節できます。</para>
+      </listitem>
+      <listitem>
+        <para><link xlink:href="help:nexaris-clock"><application>時計</application></link>: 現在の日時を表示します。</para>
+      </listitem>
+    </itemizedlist>
+    <screenshot>
+      <mediaobject><imageobject> <imagedata fileref="figures/sample_applet.png" format="PNG"/> </imageobject> <textobject> <phrase>アプレットの見本です。コンテキストにはグラフィックが記述されています。</phrase> </textobject></mediaobject>
+    </screenshot>
+  </section>  
+
+  <section xml:id="launchers"><info><title>いろいろなランチャ</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gospanel-16"/>
+    <indexterm><primary>パネル・オブジェクト</primary> <secondary>ランチャ</secondary> <see>ランチャ</see></indexterm>
+    <para><firstterm>ランチャ</firstterm>は特別なアクションを実行するオブジェクトです。</para>
+    <para>パネルの中、パネルのメニューバー、そしてデスクトップ上にランチャを配置できます。ランチャはすべてアイコンを使って表現されています。</para>
+    <para>次に示すようなことを実行するとき、ランチャが使えます：</para>
+    <itemizedlist>
+      <listitem>
+        <para>特定のアプリケーションを起動する</para>
+      </listitem>
+      <listitem>
+        <para>コマンドを実行する</para>
+      </listitem>
+      <listitem>
+        <para>フォルダを開く</para>
+      </listitem>
+      <listitem>
+        <para>ウェブサイト上の特定のページをブラウザで開く</para>
+      </listitem>
+      <listitem>
+        <para>特別な <firstterm>Uniform Resource Identifier</firstterm>（URI）を開きます。Nexaris デスクトップには、ファイルマネージャ<default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>special URI
+locations</primary><secondary>and launchers</secondary></default:indexterm>で特定の機能にアクセスできる特別な URI が含まれています。</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>ランチャのプロパティを変更することができます。例えば、ランチャのプロパティにはランチャの名前やそのアイコン、そしてランチャの種類などが含まれます。詳細は「<xref linkend="launchers-modify"/>」をご覧ください。</para>
+    <note><para>メニューの中にあるランチャにアイコンが表示されていない場合があります。例えば、アイコンを指定していない場合とか、メニュー全体でアイコンを指定していない場合などです。</para></note>
+
+    <section xml:id="gospanel-34"><info><title>ランチャをパネルに追加するには</title></info>
+      <indexterm><primary>ランチャ</primary> <secondary>パネルへ追加</secondary></indexterm>
+      <para>ランチャをパネルに追加する際は、次に示すいずれかの手順に従ってください:</para>
+      <itemizedlist>
+        <listitem>
+          <para>【パネルのポップアップ・メニューから】</para>
+          <para>パネルの中で何もない部分を右クリックし、<guimenu>パネルへ追加</guimenu> を選択します。すると、<guilabel>パネルへ追加</guilabel>ダイアログが表示されます（<xref linkend="panels-addobject"/>参照）。</para>
+          <para>ランチャを新規に作成する場合は、一覧の先頭の方にある<guilabel>カスタム・アプリケーションのランチャ</guilabel>を選択して <guibutton>OK</guibutton> ボタンをクリックしてください。すると、<guilabel>ランチャの作成</guilabel>ダイアログが表示されます。ここで指定できるランチャのプロパティについては「<xref linkend="launchers-properties"/>」をご覧ください。</para>
+          <para>もしくは、既存のランチャをパネルへ追加するのであれば、<guilabel>アプリケーションのランチャ</guilabel>を選択して<guibutton>進む</guibutton>ボタンをクリックしてください。それから、メニュー形式の一覧から追加したいランチャを選択してください。</para>
+        </listitem>
+        <listitem>
+          <para>【メニューから】</para>
+          <para>メニューからパネルへランチャを追加するには、以下の手順のいずれかを実行してください:</para>
+          <itemizedlist>
+            <listitem><para>そのままメニュー項目をパネルへドラッグします。</para></listitem>
+            <listitem><para>追加したいランチャが含まれたメニューを開き、ランチャのタイトルを右クリックして<guimenuitem>このランチャをパネルへ追加</guimenuitem>を選択してください。この方法は、ランチャが開いたメニューのサブメニュー上にある場合にのみ機能します。</para></listitem>
+          </itemizedlist>
+        </listitem>
+        <listitem>
+          <para>【ファイルマネージャから】</para>
+          <para>ファイルマネージャからパネルへランチャを追加する場合、その <filename>.desktop</filename> ファイルをシステムのフォルダから見つけ出し、<filename>.desktop</filename> ファイルをパネルへドラッグドロップしてください。</para>
+        </listitem>
+      </itemizedlist>
+    </section>
+
+    <section xml:id="launchers-modify"><info><title>ランチャを変更する</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-36"/>        
+      <indexterm><primary>ランチャ</primary> <secondary>プロパティの変更</secondary></indexterm>
+      <para>ランチャのプロパティを変更する手順は次のとおりです:</para>
+      <orderedlist>
+        <listitem>
+          <para>ランチャの上で右クリックしてパネル・オブジェクトのポップアップ・メニューを開きます。</para>
+        </listitem>
+        <listitem>
+          <para><guimenuitem>プロパティ</guimenuitem>を選択し、表示される<guilabel>ランチャのプロパティ</guilabel>ダイアログを使って、必要なプロパティを変更してください。<guilabel>ランチャのプロパティ</guilabel>ダイアログの詳細は「<xref linkend="launchers-properties"/>」をご覧ください。</para>
+        </listitem>
+        <listitem>
+          <para><guibutton>閉じる</guibutton>ボタンをクリックして、<guilabel>ランチャのプロパティ</guilabel>ダイアログを閉じてください。</para>
+        </listitem>
+      </orderedlist>
+    </section>
+
+    <section xml:id="launchers-properties"><info><title>ランチャのプロパティ</title></info> 
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-52"/><!-- To Create a Launcher With the Create Launcher Dialog -->
+         
+      <para>ランチャを作成したり編集する際は、次に示すようなプロパティを指定できるようになっています:</para>
+      <variablelist>
+        <varlistentry><term>種類</term>
+          <listitem>
+            <para>ドロップダウンを利用してこのランチャがアプリケーションを起動するのか場所を開くのかを指定してください:</para>
+            <variablelist>
+              <varlistentry><term>アプリケーション</term>
+                <listitem>
+                  <para>アプリケーションを起動するランチャです。</para>
+                </listitem>     
+              </varlistentry>
+              <varlistentry><term>端末内で起動する</term>
+                <listitem>
+                  <para>端末ウィンドウを通してアプリケーションを起動するランチャです。</para>
+                </listitem>     
+              </varlistentry>
+              <varlistentry><term>場所</term>
+                <listitem>
+                  <para>ファイル、ウェブページや他の場所を開くランチャです。</para>
+                </listitem>
+              </varlistentry>
+            </variablelist>
+            <para>場所のランチャを編集する場合、このドロップダウンリストは表示されません。アプリケーションのランチャを編集する場合、<guilabel>場所</guilabel>オプションは利用できません。</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry><term>名前</term>
+          <listitem>
+            <para>これはランチャをメニューやデスクトップに追加した場合に表示される名前です。</para>
+          </listitem>     
+        </varlistentry>
+        <varlistentry><term>コマンド</term>
+          <listitem>
+            <para>アプリケーションを起動するランチャの場合は、それをクリックした時に実行するコマンドを指定します。コマンドの例については「<xref linkend="launchers-properties-commands"/>」をご覧ください。</para>
+          </listitem>     
+        </varlistentry>
+        <varlistentry><term>場所</term>
+          <listitem>
+            <para>場所のランチャ用に開く場所を指定してください。<guibutton>参照</guibutton>をクリックしてお使いのコンピュータ内の場所を選択するか、ウェブページを開く場合はウェブアドレスを入力してください。場所の例については、<xref linkend="launchers-properties-commands"/>をご覧ください。</para>
+          </listitem>     
+        </varlistentry>
+        <varlistentry><term>コメント</term>
+          <listitem>
+            <para>パネルの中にあるランチャにマウスのポインタをのせると表示されるツールチップの内容です。</para>
+          </listitem>     
+        </varlistentry>
+      </variablelist>
+      
+      <para>ランチャのアイコンを変更する場合は、現在のアイコンを表示しているボタンをクリックしてください。すると、アイコンの参照ダイアログが表示されるので、このランチャに割り当てる新しいアイコンを選択してください。</para>
+  
+      <section xml:id="launchers-properties-commands"><info><title>ランチャのコマンドと場所</title></info>
+        <!-- Maintained for backwards compatibility: 2.14 -->
+        <anchor xml:id="gospanel-556"/>        
+        <para><guilabel>ランチャのプロパティ</guilabel>ダイアログで利用できるコマンドと場所の例を以下に示します。</para>
+        
+        <para><guilabel>種類</guilabel>のドロップダウンボックスから<guilabel>アプリケーション</guilabel>か<guilabel>端末内で起動する</guilabel>を選択した場合、<guilabel>コマンド</guilabel>というテキストボックスが表示されます。次の表は、コマンドの例とそのコマンドが実行する動作を示しています:</para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colname="colspec0" colwidth="47.36*"/>
+            <colspec colname="colspec1" colwidth="52.64*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>コマンドの例</para>
+                </entry>
+                <entry>
+                  <para>動作</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry colname="colspec0" valign="top">
+                  <para><command>Pluma</command></para>
+                </entry>
+                <entry colname="colspec1" valign="top">
+                  <para><application>Pluma</application> テキストエディタを起動する</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><command>pluma /home/user/loremipsum.txt</command></para>
+                </entry>
+                <entry valign="top">
+                  <para><application>pluma</application> テキストエディタというアプリケーションを起動して、<filename>/home/user/loremipsum.txt</filename> というファイルを開きます。</para>
+                </entry>
+              </row>
+              <row>
+                <entry colname="colspec0" valign="top">
+                  <para><command>caja /home/user/Projects</command></para>
+                </entry>
+                <entry colname="colspec1" valign="top">
+                  <para>ファイルマネージャのウィンドウで <filename>/home/user123/Projects</filename> というフォルダを開きます。</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+        <para><guilabel>タイプ</guilabel>のドロップダウンボックスで<guilabel>場所</guilabel>を選択すると、<guilabel>場所</guilabel>のテキストボックスが表示されます。次の表<default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>special URIs</primary><secondary>launchers</secondary></default:indexterm>は、いくつかのロケーションのサンプルと、ランチャをクリックしたときに起きる動作を示しています。</para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colname="colspec0" colwidth="47.36*"/>
+            <colspec colname="colspec1" colwidth="52.64*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>場所の例</para>
+                </entry>
+                <entry>
+                  <para>動作</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry colname="colspec0" valign="top">
+                  <para><command>file:///home/user/loremipsum.txt</command></para>
+                </entry>
+                <entry colname="colspec1" valign="top">
+                  <para>ファイルの種類に関連付けられた既定のビューアで、<filename>/home/user/loremipsum.txt</filename>というファイルを開きます。</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><command>file:///home/user/Projects</command></para>
+                </entry>
+                <entry valign="top">
+                  <para>ファイルマネージャのウィンドウで <filename>/home/user123/Projects</filename> というフォルダを開きます。</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><command>https://nexaris-desktop.org</command></para>
+                </entry>
+                <entry valign="top">
+                  <para>既定のウェブブラウザで Nexaris ウェブサイトを開く</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><command>ftp://ftp.nexaris-desktop.org</command></para>
+                </entry>
+                <entry valign="top">
+                  <para>既定のウェブブラウザで Nexaris FTP サイトを開く</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+      </section>
+    </section>    
+  </section>
+
+  <section xml:id="gospanel-557"><info><title>各種のボタン</title></info>
+    <indexterm><primary>ボタン</primary> <secondary>パネルへ追加</secondary></indexterm>
+    <indexterm><primary>アクションのボタン</primary> <see>ボタン</see></indexterm>
+    <para>共通した操作で任意の機能を素早く呼び出すために、その手段を提供してくれるボタンをパネルに追加することができます。</para>
+
+    <section xml:id="gospanel-563"><info><title>アプリの強制終了ボタン</title></info>
+      <indexterm><primary>ボタン</primary> <secondary>強制終了</secondary></indexterm>
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>強制終了ボタン</secondary></indexterm>
+      <indexterm><primary>強制終了ボタン</primary></indexterm>
+      <indexterm><primary>アプリケーションの終了</primary></indexterm>
+      <indexterm><primary>アプリケーション</primary> <secondary>終了</secondary></indexterm>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/force_quit.png" format="PNG"/> </imageobject> <textobject> <phrase>強制終了のアイコン。</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para><guibutton>アプリの強制終了</guibutton>ボタンを使うと、ウィンドウをクリックして任意のアプリケーションを強制終了させることができます。このボタンは、例えばフリーズかクラッシュして操作に応答しないアプリケーションを終了させたいような場合に便利です。</para>
+      <para><guibutton>アプリの強制終了</guibutton>ボタンをパネルに追加する場合は、パネル上で空いている部分を右クリックしてください。そして、<guimenu>パネルへ追加</guimenu>を選択し、パネルへ追加ダイアログから<application>アプリの強制終了</application>を選択してください。詳細は「<xref linkend="panels-addobject"/>」をご覧ください。</para>
+      <para>アプリケーションを強制終了するには、<guibutton>強制終了</guibutton>ボタンをクリックしてから、終了させたいアプリケーションのウィンドウをクリックしてください。もし<guibutton>強制終了</guibutton>ボタンを押した後に取り消したくなったら <keycap>Esc</keycap> キーを押下してください。</para>
+    </section>
+
+    <section xml:id="panel-lock-screen"><info><title>画面のロックボタン</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-21"/>
+
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/lockscreen_icon.png" format="PNG"/> </imageobject> <textobject> <phrase>スクリーンロックのアイコン。</phrase> </textobject></mediaobject>
+      </screenshot>
+      <indexterm><primary>ボタン</primary> <secondary>ロック</secondary></indexterm>
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>ロックボタン</secondary></indexterm>
+      <indexterm><primary>ロックボタン</primary></indexterm>
+      <indexterm><primary>画面のロック</primary></indexterm>
+      <para><guibutton>画面のロック</guibutton>ボタンをクリックすると画面をロックしてスクリーンセーバを起動します。再びセッションにアクセスするには、パスワードを入力する必要があります。</para>
+      <para><guibutton>画面のロック</guibutton>ボタンをパネルに追加する場合は、パネル上で空いている部分を右クリックしてください。そして、<guimenu>パネルへ追加</guimenu>を選択し、パネルへ追加ダイアログから<application>画面のロック</application>を選択してください。任意のオブジェクトをパネルへ追加する方法について詳細は「<xref linkend="panels-addobject"/>」をご覧ください。</para>
+      <para><guibutton>画面のロック</guibutton>ボタンを右クリックすると、スクリーンセーバに関連するコマンドのメニューが表示されます。<xref linkend="gosstartsession-TBL-83"/> に示すようなコマンドを利用することができます:</para>
+      <table frame="topbot" xml:id="gosstartsession-TBL-83"><info><title>画面のロックのメニュー項目</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colname="colspec0" colwidth="43.55*"/>
+          <colspec colname="colspec1" colwidth="56.45*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>メニュー項目</para>
+              </entry>
+              <entry>
+                <para>機能</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry valign="top">
+                <para><guimenuitem>スクリーンセーバを起動する</guimenuitem></para>
+              </entry>
+              <entry valign="top">
+                <para>スクリーンセーバを今すぐ起動します。</para>
+                <para>また、<application>スクリーンセーバ</application>設定ツールで<guilabel>スクリーンセーバ作動時に画面をロック</guilabel>を設定している場合、画面がロックされます。</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guimenuitem>画面のロック</guimenuitem></para>
+              </entry>
+              <entry valign="top">
+                <para>画面を今すぐロックします。(このコマンドは<guibutton>画面のロック</guibutton>・ボタンをクリックした時と同じ機能です。)</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guimenuitem>プロパティ</guimenuitem></para>
+              </entry>
+              <entry valign="top">
+                <para><xref linkend="prefs-screensaver"/>ツールを開くと、画面をロックしたとき表示するスクリーンセーバの種類が設定できます。</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section xml:id="gospanel-20"><info><title>ログアウト・ボタン</title></info>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/logout_icon.png" format="PNG"/> </imageobject> <textobject> <phrase>ログアウト・アイコン。</phrase> </textobject></mediaobject>
+      </screenshot>
+      <indexterm><primary>ボタン</primary> <secondary>ログアウト</secondary></indexterm>
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>ログアウト・ボタン</secondary></indexterm>
+      <indexterm><primary>ログアウト・ボタン</primary></indexterm>
+      <para><guibutton>ログアウト</guibutton>ボタンを使うとNexaris のセッションからログアウトしたり、違うユーザ・アカウントに切り替えることができます。</para>
+      <para><guibutton>ログアウト</guibutton>ボタンをパネルに追加する場合は、パネル上で空いている部分を右クリックしてください。そして、<guimenu>パネルへ追加</guimenu>を選択し、パネルへ追加ダイアログから<application>ログアウト</application>を選択してください。詳細は「<xref linkend="panels-addobject"/>」をご覧ください。</para>
+      <para>セッションからログアウトしたりユーザを切り替えるには、<guibutton>ログアウト</guibutton>ボタンをクリックして表示されるダイアログの適切なボタンをクリックしてください。</para>
+    </section>
+
+    <section xml:id="gospanel-555"><info><title>アプリの実行ボタン</title></info>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/run_button.png" format="PNG"/> </imageobject> <textobject> <phrase>アプリの実行ボタン。</phrase> </textobject></mediaobject>
+      </screenshot>
+      <indexterm><primary>ボタン</primary> <secondary>実行</secondary></indexterm>
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>実行ボタン</secondary></indexterm>
+      <indexterm><primary>実行ボタン</primary></indexterm>
+      <para><guibutton>アプリの実行</guibutton>ボタンを使うと一覧から選択することでアプリケーションを実行できる<guilabel>アプリケーションの実行</guilabel>ダイアログが開きます。</para>
+      <para><guibutton>アプリの実行</guibutton>ボタンをパネルに追加するには、パネル上で空いている部分を右クリックしてください。そして、<guimenu>パネルへ追加</guimenu>を選択し、パネルへ追加ダイアログから<application>アプリの実行</application>を選択してください。詳細は<xref linkend="panels-addobject"/>をご覧ください。</para>
+      <para><application>アプリケーションの実行</application>ダイアログを開くには<guibutton>アプリの実行</guibutton>ボタン上をクリックしてください。</para>
+      <para><guilabel>アプリケーションの実行</guilabel>ダイアログの詳細は「<xref linkend="gospanel-23"/>」を参照してください。</para>
+    </section>
+
+    <section xml:id="gospanel-554"><info><title>検索ボタン</title></info>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/searchtool_button.png" format="PNG"/> </imageobject> <textobject> <phrase>検索ツールのアイコン。</phrase> </textobject></mediaobject>
+      </screenshot>
+      <indexterm><primary>ボタン</primary> <secondary>検索</secondary></indexterm>
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>検索ボタン</secondary></indexterm>
+      <indexterm><primary>検索ボタン</primary></indexterm>
+      <para><guibutton>ファイルの検索</guibutton>ボタンを使うとお使いのコンピュータにあるファイルを検索することができる<application>ファイルの検索</application>を開きます。</para>
+      <para><guibutton>ファイルの検索</guibutton>ボタンをパネルに追加するには、パネル上で空いている部分を右クリックしてください。そして、<guimenu>パネルへ追加</guimenu>を選択し、パネルへ追加ダイアログから<application>ファイルの検索</application>を選択してください。詳細は「<xref linkend="panels-addobject"/>」をご覧ください。</para>
+      <para><application>ファイルの検索</application>を開くには、<guibutton>ファイルの検索</guibutton>ボタンをクリックしてください。</para>
+      <para><application>検索ツール</application>の詳細については、<link xlink:href="help:nexaris-search-tool">検索ツールマニュアル</link>をご覧ください。</para>
+    </section>
+
+    <section xml:id="gospanel-564"><info><title>デスクトップ表示ボタン</title></info>
+      <indexterm><primary>ボタン</primary> <secondary>ウィンドウの最小化</secondary></indexterm>
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>ウィンドウの最小化ボタン</secondary></indexterm>
+      <indexterm><primary>ウィンドウのボタンを最小化</primary></indexterm>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/show_desktop_button.png" format="PNG"/> </imageobject> <textobject> <phrase>デスクトップ・アイコンを表示。</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para><guibutton>デスクトップ表示</guibutton>ボタンを使うと、現在開いているすべてのウィンドウを最小化してデスクトップを表示することができます。</para>
+      <para><guibutton>デスクトップ表示</guibutton>ボタンをパネルに追加するには、パネル上で空いている部分を右クリックしてください。そして、<guimenu>パネルへ追加</guimenu>を選択し、パネルへ追加ダイアログから<application>デスクトップ表示</application>を選択してください。詳細は「<xref linkend="panels-addobject"/>」をご覧ください。</para>
+      <para>すべてのウィンドウを最小化してデスクトップを表示するには、<guibutton>デスクトップ表示</guibutton>ボタンをクリックしてください。すべてのウィンドウの状態を以前の状態に復元するには、再度、このボタンをクリックしてください。</para>
+    </section>
+  </section>
+
+  <section xml:id="panel-menus"><info><title>いろいろなメニュー</title></info>
+    <!-- Desktop Overview / Menus -->
+    <anchor xml:id="gosoverview-42"/>
+    <anchor xml:id="gospanel-37"/>
+
+    <indexterm><primary>メニュー</primary> <secondary>パネルへ追加</secondary></indexterm>
+    <indexterm><primary>パネル・オブジェクト</primary> <secondary>メニュー</secondary></indexterm>
+    <para>次に示すような種類のメニューをパネルに追加できます:</para>
+    <itemizedlist>
+      <listitem>
+        <para><guimenu>クラシックメニュー</guimenu>：このメニューでは、ほぼすべての標準的なアプリケーション、コマンド、および設定オプションにアクセスできます。これには、<guimenu>アプリケーション</guimenu>、<guimenu>場所</guimenu>、<guimenu>システム</guimenu>の各メニューが含まれます。</para>
+        <para><guimenu>クラシックメニュー</guimenu>をパネルへ追加するには、パネルの何もない部分で右クリックします。そして、<guimenu>パネルへ追加</guimenu>を選択して、パネルへ追加ダイアログから<application>クラシックメニュー</application>を選択してください。詳細は<xref linkend="panels-addobject"/>を見てください。</para>
+      </listitem>
+      <listitem>
+        <para><guimenu>コンパクトメニュー</guimenu>：コンパクトメニューは、クラシックメニューと同じ項目を含みますが、3つのメニューを１にまとめたものです。その結果、パネルに小さく収まります。</para>
+        <para><guimenu>コンパクトメニュー</guimenu>をパネルに追加するには、パネル上の何もない部分で右クリックします。<guimenu>パネルに追加</guimenu>を選択し、パネルに追加のダイアログから<application>コンパクトメニュー</application>を選択します。詳しくは、<xref linkend="panels-addobject"/>を見てください。</para>
+      </listitem>
+      <listitem>
+        <para><guimenu>サブメニュー</guimenu>：クラシックメニューやコンパクトメニューのサブメニューを直接パネルに追加することができます。たとえば、<guimenu>アプリケーション</guimenu>メニューの中に<guimenu>ゲーム</guimenu>というサブメニューを追加することができます。</para>
+        <para>サブメニューをパネルへ追加するには、サブメニューを開き、ランチャー上で右クリックして、<menuchoice><guimenu>メニューの追加</guimenu><guimenuitem>メニューとしてパネルへ追加</guimenuitem></menuchoice>を選択してください。</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+
+  <section xml:id="gospanel-18"><info><title>引き出し</title></info>
+    <indexterm><primary>パネル・オブジェクト</primary> <secondary>引き出し</secondary> <see>引き出し</see></indexterm>
+    <para>引き出しはパネルの拡張機能です。パネルを隠したり表示する場合と同じ方法で、引き出しを開いたり閉じたりできます。引き出しにはランチャやメニュー、アプレット、そして別の引き出しを含め、パネル・オブジェクトのすべてを追加することができます。引き出しを開くとパネル上のオブジェクトを利用するのと同様にオブジェクトを利用することができます。</para>
+    <para>次の図は二つのオブジェクトを格納した引き出しを開いたところです。</para>
+    <screenshot>
+      <mediaobject><imageobject> <imagedata fileref="figures/open_drawer.png" format="PNG"/> </imageobject> <textobject> <phrase>引き出しを開きます。コンテキストにグラフィックを記述しています。</phrase> </textobject></mediaobject>
+    </screenshot>
+    <para>引き出しの右上に付いている矢印は、そのアイコンが引き出しまたはメニューであることを表します。</para>
+    <para>パネルでオブジェクトを追加したり、削除したり、移動する場合と同じ方法で引き出しにオブジェクトを追加したり、削除したり、移動することができるようになっています。</para>
+
+    <section xml:id="gospanel-42"><info><title>引き出しを開いたり閉じたりするには</title></info>
+      <indexterm><primary>引き出し</primary> <secondary>開く</secondary></indexterm>
+      <indexterm><primary>引き出し</primary> <secondary>閉じる</secondary></indexterm>
+      <para>引き出しを開くには、パネルの中にある引き出しのアイコンをクリックしてください。そして、以下のいずれかの方法で引き出しを閉じることができます:</para>
+      <itemizedlist>
+        <listitem>
+          <para>引き出しのアイコンをクリックしてください。</para>
+        </listitem>
+        <listitem>
+          <para>引き出しの隠すボタンをクリックしてください。</para>
+        </listitem>
+      </itemizedlist>
+    </section>
+
+    <section xml:id="gospanel-420"><info><title>引き出しをパネルへ追加するには</title></info>
+      <indexterm><primary>引き出し</primary> <secondary>パネルへ追加</secondary></indexterm>
+      <para>以下の方法で、引き出しをパネルへ追加することができます:</para>
+      <variablelist>
+      <varlistentry>
+        <term>【パネルのポップアップ・メニューから】</term>
+        <listitem>
+          <orderedlist>
+            <listitem><para>パネル上で空いている部分を右クリックして、<guimenuitem>パネルへ追加</guimenuitem>を選択してください。</para></listitem>
+            <listitem><para><application>パネルへ追加</application>ダイアログで<guilabel>引き出し</guilabel>を選択してください。そして、<guibutton>追加</guibutton>をクリックして、<guibutton>閉じる</guibutton>をクリックしてください。</para></listitem>
+          </orderedlist>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>【メニューから】</term>
+        <listitem>
+          <para>1個のメニューを引き出しの中にまとめて、パネルの中に追加できます。</para>
+          <para>１個のメニューを引き出しとしてパネルへ追加する場合は、追加したいメニューを開き、任意のメニュー項目の上で右クリックしてください。それから<menuchoice><guimenu>メニューの追加</guimenu><guimenuitem>引き出しとしてパネルへ追加</guimenuitem></menuchoice>を選択してください。</para>
+        </listitem>
+      </varlistentry>
+      </variablelist>
+    </section>
+
+    <section xml:id="gospanel-54"><info><title>オブジェクトを引き出しに追加するには</title></info>
+      <indexterm><primary>引き出し</primary> <secondary>へオブジェクトを追加</secondary></indexterm>
+      <para>オブジェクトをパネルに追加する場合と同じ方法で、任意のオブジェクトを引き出しへ追加できます。詳細については、「<xref linkend="panels-addobject"/>」をご覧ください。</para>
+    </section>
+
+    <section xml:id="gospanel-550"><info><title>引き出しのプロパティを変更するには</title></info>
+      <indexterm><primary>引き出し</primary> <secondary>プロパティの変更</secondary></indexterm>
+      <para>各引き出しのプロパティは、個別に変更することができます。例えば、引き出しの外観や隠すボタンを表示するかどうかを変更することができます。</para>
+      <para>引き出しのプロパティを変更する際の手順は次のとおりです:</para>
+      <orderedlist>
+        <listitem>
+          <para>引き出しの上で右クリックし<guimenuitem>プロパティ</guimenuitem>を選択すると<guilabel>引き出しのプロパティ</guilabel>ダイアログが表示されます。はじめに<guilabel>全般</guilabel>タブが表示されます。</para>
+        </listitem>
+        <listitem>
+          <para>次の表は<guilabel>全般</guilabel>タブにあるプロパティの説明です:</para>
+          <informaltable frame="topbot">
+            <tgroup cols="2" colsep="0" rowsep="0">
+              <colspec colname="colspec0" colwidth="28.57*"/>
+              <colspec colname="colspec1" colwidth="71.43*"/>
+              <thead>
+                <row rowsep="1">
+                  <entry>
+                    <para>ダイアログの要素</para>
+                  </entry>
+                  <entry>
+                    <para>説明</para>
+                  </entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry colname="colspec0">
+                    <para><guilabel>サイズ</guilabel></para>
+                  </entry>
+                  <entry colname="colspec1">
+                    <para>引き出しが開いた時の幅を指定してください。</para>
+                  </entry>
+                </row>
+                <row>
+                  <entry colname="colspec0">
+                    <para><guilabel>アイコン</guilabel></para>
+                  </entry>
+                  <entry colname="colspec1">
+                    <para>引き出しを表すアイコンを選択してください。<guibutton>アイコン</guibutton>ボタンをクリックするとアイコン選択ダイアログが表示されます。そのダイアログからアイコンを選択して<guibutton>OK</guibutton> ボタンで確定してください。</para>
+                  </entry>
+                </row>
+                <row>
+                  <entry valign="top">
+                    <para><guilabel>隠しボタンを表示</guilabel></para>
+                  </entry>
+                  <entry valign="top">
+                    <para>引き出しに隠すボタンを表示するには、このオプションを選択してください。隠すボタンをクリックすると引き出しが閉じます。</para>
+                  </entry>
+                </row>
+                <row>
+                  <entry valign="top">
+                    <para><guilabel>隠しボタンの矢印</guilabel></para>
+                  </entry>
+                  <entry valign="top">
+                    <para>隠すボタンを有効にしている場合で隠すボタンに矢印を表示するには、このオプションを選択してください。</para>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </informaltable>
+        </listitem>
+        <listitem>
+          <para><guilabel>背景</guilabel>タブを使えば、引き出しの背景を設定することができます。<guilabel>背景</guilabel>タブの詳細は、<xref linkend="panel-properties"/>をご覧ください。色や画像を引き出しにドラッグすることで引き出しの背景として色や画像を設定することができます。より詳しくは、<xref linkend="panel-properties-background"/>をご覧ください。</para>
+        </listitem>
+        <listitem>
+          <para><guilabel>引き出しのプロパティ</guilabel>ダイアログを閉じるには<guibutton>閉じる</guibutton>をクリックしてください。</para>
+        </listitem>
+      </orderedlist>
+    </section>
+  </section>
+
+  <section xml:id="panel-default"><info><title>既定のパネル・オブジェクト</title></info>
+    <!-- a temporary home for things that should one day be in a greater list of panel objects -->
+    
+    <para>この節では、既定の Nexaris デスクトップに表示されるパネル・オブジェクトについて説明します。</para>
+    
+    <section xml:id="panel-windowselector"><info><title>ウィンドウ選択器アプレット</title></info> 
+      <!-- preserve for backwards compatibility: 2.12 -->
+      <anchor xml:id="gosmarco-27"/>
+
+      <indexterm><primary>上端のパネル</primary> <secondary>ウィンドウ選択器アイコン</secondary></indexterm>
+      <indexterm><primary>ウィンドウ選択器</primary> <secondary>上端のパネル</secondary></indexterm>
+      <para>このアプレットは、現在デスクトップで開いているすべてのウィンドウの一覧を表示できます。一覧の中にあるウィンドウを選択してフォーカスを与えることもできます。ウィンドウの一覧を表示する時は、<application>ウィンドウ選択</application>アプレットをクリックしてください。次の図は<application>ウィンドウ選択</application>アプレットの例です:</para>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/openwindows_menu.png" format="PNG"/> </imageobject> <textobject> <phrase>上端のパネルから表示されるウィンドウ選択器アプレット。</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para>任意のウィンドウにフォーカスを与えるには、<application>ウィンドウ選択器</application>アプレットから、フォーカスを与えたいウィンドウを選択してください。</para>
+      <para><application>ウィンドウ選択器</application>には、すべてのワークスペースにあるウィンドウが一覧表示されます。現在のワークスペース以外にあるウィンドウは、セパレータよりも下に表示されます。</para>
+    </section>  
+
+    <section xml:id="panels-notification-area"><info><title>通知領域アプレット</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-567"/>
+
+      <indexterm><primary>アプレット</primary> <secondary>通知領域</secondary></indexterm>
+      <indexterm><primary>パネル・オブジェクト</primary> <secondary>通知領域アプレット</secondary></indexterm>
+      <indexterm><primary>通知領域アプレット</primary></indexterm>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/notification_area_icon.png" format="PNG"/> </imageobject> <textobject> <phrase>通知領域アイコン。</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para><application>通知領域</application>アプレットには、動作中のアプリケーションの状態などを表すアイコンが表示されます。例えば、CD を演奏する <application>CD プレイヤー</application>を使用すると、CD の形をしたアイコンが<application>通知領域</application>アプレットの中に表示されます。上の図は<application>通知領域</application>アプレットに表示された CD アイコンです。</para>
+    </section>
+     
+    <section xml:id="goseditmainmenu-65"><info><title>クラシックメニュー</title></info>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/menu_bar_applet.png" format="PNG"/> </imageobject> <textobject> <phrase> クラシックメニュー・アプレット。メニュー: アプリケーション、場所、システム。</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para><application>クラシックメニュー</application>には、<guimenu>アプリケーション</guimenu>、<guimenu>場所</guimenu>および<guimenu>システム</guimenu>というメニューが含まれています。この<application>クラシックメニュー</application>から、ほぼすべての標準的なアプリケーション、コマンドおよび設定オプションにアクセスできます。このメニューについての詳細は、<xref linkend="menubar"/>をご覧ください。</para>
+    </section>
+
+<!-- This has been pasted from the Window List manual so that the Window List applet help is integrated into the GUG. -->
+<!-- This section needs gross refactoring (making task-based for starters) -->
+
+ <section xml:id="windowlist"><info><title>ウィンドウの一覧</title></info>
+	 <para><application>ウィンドウの一覧</application>アプレットを使うと、Nexaris デスクトップで開いているウィンドウを管理できます。この<application>ウィンドウの一覧</application>アプレットは開いているそれぞれのウィンドウまたはウィンドウのグループをボタンを使って表現します。ボタンが表すウィンドウの状態に応じてボタンの状態は変化します。次の表で<application>ウィンドウの一覧</application>のボタンが表し得る状態を説明します。</para>
+	<informaltable>
+	<tgroup cols="2">
+	<colspec colname="col1"/>
+	<colspec colname="col2"/>
+	<thead>
+	<row valign="top">
+	<entry colname="col1"><para>状態</para></entry>
+	<entry colname="col2"><para>説明</para></entry>
+	</row>
+	</thead>
+	<tbody>
+	<row valign="top">
+	<entry colname="col1"><para>ボタンが押し込まれています。</para></entry>
+	<entry colname="col2"><para>そのウィンドウにフォーカスが当たっています。</para></entry>
+	</row>
+	<row valign="top">
+	<entry colname="col1"><para>ボタンが薄い色で表示されています。ボタンの文字列は、角括弧([])で囲まれています。</para></entry>
+	<entry colname="col2"><para>そのウィンドウが最小化されています。</para></entry>
+	</row> 
+	<row valign="top">
+	<entry colname="col1"><para>ボタンは押されておらず、薄い色にもなっていません。</para></entry>
+	<entry colname="col2"><para>そのウィンドウはデスクトップ上に表示されていて、最小化されていません。</para></entry>
+	</row>
+	<row valign="top">
+	<entry colname="col1"><para>ボタンのタイトルの後に、カッコ内に数字が表示されています。</para></entry>
+	<entry colname="col2"><para>複数のボタンからなるグループを表します。(訳注:数字はウィンドウの数)</para></entry>
+	</row>
+	</tbody>
+	</tgroup>
+	</informaltable>
+
+<!-- ================ Usage ================================ -->
+  <section xml:id="windowlist-usage"><info><title>使い方</title></info>
+	 <para><application>ウィンドウの一覧</application>を使って、次に示すような機能を利用できます:</para>
+	<itemizedlist>
+	<listitem>
+	<para>ウィンドウにフォーカスを与えるには</para>
+	<para>デスクトップ上にある、フォーカスのないウィンドウを表すウィンドウ一覧ボタンをクリックすると、アプレットはそのウィンドウにフォーカスを与えます。</para>
+	</listitem>
+	<listitem>
+	<para>ウィンドウを最小化するには</para>
+	<para>フォーカスを持つウィンドウを表す<application>ウィンドウの一覧</application>のボタンをクリックすると、そのウィンドウを最小化します。</para>
+	</listitem>
+	<listitem>
+	<para>最小化したウィンドウを元に戻すには</para>
+	<para>最小化されているウィンドウを表す<application>ウィンドウの一覧</application>のボタンをクリックするすと、そのウィンドウを元の状態に戻します。</para>
+	</listitem>
+	</itemizedlist>
+	
+	<para>ボタンをウィンドウの一覧上の別の場所にドラッグすることで、ウィンドウの一覧のボタンの並び順を変更できます。</para>
+	
+  </section>
+<!-- ============= Preferences ============================= -->
+  <section xml:id="windowlist-prefs"><info><title>設定</title></info> 
+	 <para><application>ウィンドウの一覧</application>を設定するには、一覧の左端についているハンドル上で右クリックし、<guimenuitem>設定</guimenuitem>を選択してください。以下の設定を変更できます。</para>
+    
+    <!-- Maintained for compatibility -->
+    <anchor xml:id="windowlist-prefs-behavior"/>
+    <anchor xml:id="windowlist-prefs-size"/>
+    
+	 <variablelist>
+	 <varlistentry><term><guilabel>ウィンドウ一覧の内容</guilabel></term>
+	 <listitem>
+	 <para><application>ウィンドウの一覧</application>にどのウィンドウを表示するかを指定するには、次のオプションのいずれかを選択してください:</para>
+	 	<itemizedlist>
+	 	<listitem>
+	 	<para><guilabel>現在のワークスペースにあるウィンドウを表示</guilabel></para>
+	 	<para>現在のワークスペース内で開いているウィンドウのみを表示するには、このオプションを選択してください。</para>
+	 	</listitem>
+	 	<listitem><para><guilabel>すべてのワークスペースにあるウィンドウを表示</guilabel></para>
+	 	<para>すべてのワークスペース内で開いているウィンドウを表示するには、このオプションを選択してください。</para>
+	 	</listitem>
+	 	</itemizedlist>
+	 </listitem>
+	 </varlistentry>
+	 
+	 <varlistentry><term><guilabel>ウィンドウのグループ</guilabel></term>
+	 <listitem>
+	 <para>同じアプリケーションのものであるウィンドウを<application>ウィンドウの一覧</application>でどのような時にグループ化するかを指定するには、次のオプションのいずれかを選択してください:</para>
+		<itemizedlist>
+	 	<listitem>
+	 	<para><guilabel>ウィンドウをグループ化しない</guilabel></para>
+	 	<para>同じアプリケーションのウィンドウを1つのボタンにグループ化したくない場合は、このオプションを選択してください。</para>
+		</listitem>
+	 	<listitem>
+	 	<para><guilabel>狭い時にグループ化する</guilabel></para>
+	 	<para>パネルで空いている部分が限られている時に同じアプリケーションのウィンドウを1つのボタンにグループ化するには、このオプションを選択してください。</para>
+		</listitem>
+	 	<listitem>
+	 	<para><guilabel>常にウィンドウをグループ化</guilabel></para>
+	 	<para>常に同じアプリケーションのウィンドウを1つのボタンにグループ化するには、このオプションを選択してください。</para>
+		</listitem>
+		</itemizedlist>
+	 </listitem>
+	 </varlistentry>
+	 
+	 <varlistentry><term><guilabel>最小化したウィンドウを復元する</guilabel></term>
+	 <listitem>
+	 <para>ウィンドウを復元する際のウィンドウの一覧の振舞いを定義するには、次のオプションのいずれかを選択してください:</para>
+	 	<itemizedlist>
+	 	<listitem>
+	 	<para><guilabel>現在のワークスペースに戻す</guilabel></para>
+	 	<para>このオプションを選択すると現在のワークスペースに存在しなかったウィンドウであってもアプレットから現在のワークスペースに復元します。</para>
+	 	</listitem>
+	 	<listitem><para><guilabel>元々のワークスペースに復元</guilabel></para>
+	 	<para>このオプションを選択すると、アプレットからウィンドウを復元した時に元々ウィンドウが存在していたワークスペースに切り替えます。</para>
+	 	</listitem>
+	 	</itemizedlist>
+	 <para>これらのオプションは、ダイアログの<guilabel>ウィンドウ一覧の内容</guilabel>セクションで<guilabel>すべてのワークスペースにあるウィンドウを表示する</guilabel>が選択されている場合のみ有効です。</para>
+	 </listitem>
+	 </varlistentry>
+	 </variablelist>
+
+  </section>
+ </section>
+
+  </section>
+</chapter>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<appendix xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="feedback" xml:lang="sl">
+    <info><title>Odziv</title></info>
+    
+    <para xml:lang="en">This section contains information on reporting bugs in Nexaris, making suggestions and comments about Nexaris applications or documentation, and ways in which you can help Nexaris.</para>
+
+    <section xml:id="feedback-bugs"><info><title xml:lang="en">Reporting Bugs</title></info>
+      <!-- NOTE TO TRANSLATORS: This section is material taken from nexaris-desktop/desktop-docs/nexaris-feedback/ Look for existing translations there before translating it all over again :) -->
+      <para xml:lang="en">
+     If you have found a bug in a Nexaris application, please
+   report it! Developers do read all the bug reports and try to fix
+   these bugs. Please try to be as specific as possible when
+   describing the circumstances under which the bug shows (What
+   commands did you enter? Which buttons did you click?). If there were any
+   error messages, be sure to include them, too.  
+      </para>
+
+      <para xml:lang="en">
+	The easiest way to report bugs is by connecting to the <link xlink:href="https://github.com/nexaris-desktop/">Nexaris bug tracking
+	database</link>, where you can also browse the list of known bugs. You will need to register before you can submit any bugs this way. 
+      </para>
+      
+      <para xml:lang="en">
+	Please note that some of Nexaris applications are developed outside of Nexaris, or by
+	commercial companies (these products are still free
+	software). For example, <application>blueman</application>, a
+	bluetooth application, is developed at <link xlink:href="https://github.com/blueman-project/blueman/">GitHub</link>. Bug reports and
+	comments about these products should be directed to the
+	respective organization or company.
+	</para>
+
+    </section>
+
+    <section xml:id="feedback-wishlist"><info><title xml:lang="en">Suggestions and Comments</title></info> 
+      <!-- NOTE TO TRANSLATORS: This section is material taken from nexaris-desktop/desktop-docs/nexaris-feedback/ Look for existing translations there before translating it all over again :) -->      
+      <para xml:lang="en"> 
+	If you have a suggestion or want to request a new feature for
+      one of the applications, it can also be done using the bug
+      tracking database. Submit your suggestion as a bug report as
+      described in <xref linkend="feedback-bugs"/> and at the appropriate
+      step select <guilabel>Severity: Enhancement</guilabel>. 
+      </para>
+    </section>
+
+    <section xml:id="feedback-docs"><info><title xml:lang="en">Documentation Comments</title></info>
+      <!-- NOTE TO TRANSLATORS: This section is material taken from nexaris-desktop/desktop-docs/nexaris-feedback/ Look for existing translations there before translating it all over again :) -->      
+      <para xml:lang="en"> If you found an inaccuracy or misprint in one of Nexaris
+	documents, or have any comments or suggestions about
+	documentation, please let us know! The easiest way of doing so
+	is by submitting a bug report as explained before and
+	selecting <guilabel>Component: docs</guilabel> at appropriate
+	steps (or <guilabel>general</guilabel> if there is no
+	<guilabel>docs</guilabel> component). If your comment is about
+	general Nexaris documentation (such as <citetitle>Nexaris Users
+	Guide</citetitle>) rather than specific application manual,
+	select <guilabel>Product: nexaris-user-docs</guilabel>.
+      </para>
+      <para xml:lang="en">
+	Alternatively, you can just send your comments by email to the
+	<link xlink:href="http://ml.nexaris-desktop.org/listinfo">Nexaris
+	Documentation Project</link> mailing list.
+      </para>
+    </section>
+    <!-- NOTE TO TRANSLATORS: end of old material -->
+
+    <section xml:id="joinmate"><info><title xml:lang="en">Joining the Nexaris Project</title></info>
+      <para xml:lang="en">We hope you enjoy using Nexaris and that you find working with Nexaris productive. However, there is always room for improvement.</para>
+      <para xml:lang="en">Nexaris invites you to join our free software community if you have some spare time. There are many different fields. Nexaris needs programmers, but it also needs translators, documentation writers, testers, artists, writers, and more.</para>
+      <para xml:lang="en">For more information on how you can get in touch with our community, please visit <link xlink:href="https://nexaris-desktop.org/community/">https://nexaris-desktop.org/community/</link>.</para>
+      <para xml:lang="en">You are always welcome to make pull requests at our <link xlink:href="https://github.com/nexaris-desktop">GitHub</link> repo.</para>
+      <para xml:lang="en">For more information on giving feedback on Nexaris, such as bug reports, suggestions, and corrections to documentation, see <xref linkend="feedback-bugs"/>.</para>
+    </section>
+  </appendix>

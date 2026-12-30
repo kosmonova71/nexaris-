@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<appendix xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="feedback" xml:lang="uk">
+    <info><title>Зворотній зв'язок</title></info>
+    
+    <para>Цей розділ містить інформацію з питань звітності про помилки в середовищі Nexaris, внесення пропозицій і зауважень про програми або документацію Nexaris, та способи, якими ви можете допомогти проектові Nexaris.</para>
+
+    <section xml:id="feedback-bugs"><info><title>Звіти про помилки</title></info>
+      <!-- NOTE TO TRANSLATORS: This section is material taken from nexaris-desktop/desktop-docs/nexaris-feedback/ Look for existing translations there before translating it all over again :) -->
+      <para>Якщо ви знайшли помилку в застосунку Nexaris, будь ласка, повідомте про неї! Розробники читають усі звіти про помилки та намагаються їх виправити. Будь ласка, намагайтеся бути якомога конкретнішими, описуючи обставини, за яких виникає помилка (Які команди ви вводили? На які кнопки ви натискали?). Якщо були повідомлення про помилки, обов'язково включіть їх також.</para>
+
+      <para>Найпростіший спосіб повідомити про помилки – це підключитися до <link xlink:href="https://github.com/nexaris-desktop/">бази даних відстеження помилок Nexaris</link>, де ви також можете переглянути список відомих помилок. Вам потрібно буде зареєструватися, перш ніж ви зможете таким чином надіслати будь-які помилки.</para>
+      
+      <para>Зверніть увагу, що деякі програми Nexaris розробляються поза Nexaris або комерційними компаніями (ці продукти все ще є вільним програмним забезпеченням). Наприклад, <application>blueman</application>, програма Bluetooth, розробляється на <link xlink:href="https://github.com/blueman-project/blueman/">GitHub</link>. Звіти про помилки та коментарі щодо цих продуктів слід надсилати до відповідної організації чи компанії.</para>
+
+    </section>
+
+    <section xml:id="feedback-wishlist"><info><title>Пропозиції та коментарі</title></info> 
+      <!-- NOTE TO TRANSLATORS: This section is material taken from nexaris-desktop/desktop-docs/nexaris-feedback/ Look for existing translations there before translating it all over again :) -->      
+      <para>Якщо у вас є пропозиція або ви хочете запитати нову функцію для однієї з програм, це також можна зробити за допомогою бази даних відстеження помилок. Подайте свою пропозицію як звіт про помилку, як описано в <xref linkend="feedback-bugs"/>, і на відповідному кроці виберіть <guilabel>Серйозність: Покращення</guilabel>.</para>
+    </section>
+
+    <section xml:id="feedback-docs"><info><title>Коментарі щодо документації</title></info>
+      <!-- NOTE TO TRANSLATORS: This section is material taken from nexaris-desktop/desktop-docs/nexaris-feedback/ Look for existing translations there before translating it all over again :) -->      
+      <para>Якщо ви виявили неточність або помилку в одному з документів Nexaris, або маєте будь-які коментарі чи пропозиції щодо документації, будь ласка, повідомте нам! Найпростіший спосіб зробити це — подати звіт про помилку, як пояснювалося раніше, і вибрати <guilabel>Компонент: docs</guilabel> на відповідних кроках (або <guilabel>загальний</guilabel>, якщо немає компонента <guilabel>docs</guilabel>). Якщо ваш коментар стосується загальної документації Nexaris (наприклад, <citetitle>Посібник користувача Nexaris</citetitle>), а не конкретного посібника з програми, виберіть <guilabel>Продукт: nexaris-user-docs</guilabel>.</para>
+      <para>Крім того, ви можете просто надіслати свої коментарі електронною поштою до списку розсилки <link xlink:href="http://ml.nexaris-desktop.org/listinfo">Проекту документації Nexaris</link>.</para>
+    </section>
+    <!-- NOTE TO TRANSLATORS: end of old material -->
+
+    <section xml:id="joinmate"><info><title>Участь в проекті Nexaris</title></info>
+      <para>Ми сподіваємось, Вам подобається використання Nexaris і продуктивна праця з ним. Тим не менше, завжди є можливості для вдосконалення.</para>
+      <para>Nexaris запрошує Вас приєднатися до нашої спільноти, якщо маєте вільний час. В багатьох різних областях проект Nexaris потребує допомоги програмістів, а також перекладачів, авторів документації, тестувальників, художників, письменників та інших спеціалістів.</para>
+      <para>Для отримання додаткової інформації про те, як ви можете зв’язатися з нашою спільнотою, відвідайте <link xlink:href="https://nexaris-desktop.org/community/">https://nexaris-desktop.org/community/</link>.</para>
+      <para>Ви завжди можете надсилати запити на витяг до нашого репозиторію <link xlink:href="https://github.com/nexaris-desktop">GitHub</link>.</para>
+      <para>Докладніше про надання відгуків щодо Nexaris, таких як звіти про помилки, пропозиції та виправлення документації, дивіться в <xref linkend="feedback-bugs"/>.</para>
+    </section>
+  </appendix>

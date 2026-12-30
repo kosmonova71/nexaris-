@@ -1,0 +1,1597 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:its="http://www.w3.org/2005/11/its" version="5.0" its:version="2.0" xml:id="nexaris-dconf-list" xml:lang="uk">
+  <info>
+    <title>Список ключів Dconf робочого столу Nexaris</title>
+  </info>
+  <section xml:id="org.nexaris.accessibility-keyboard">
+    <title>Каталог Dconf: /org/nexaris/desktop/accessibility/keyboard/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/accessibility/keyboard/
+$ gsettings list-keys org.nexaris.accessibility-keyboard</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/enable
+$ gsettings get org.nexaris.accessibility-keyboard enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>feature-state-change-beep</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/feature-state-change-beep
+$ gsettings get org.nexaris.accessibility-keyboard feature-state-change-beep</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>timeout-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/timeout-enable
+$ gsettings get org.nexaris.accessibility-keyboard timeout-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>timeout</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/timeout
+$ gsettings get org.nexaris.accessibility-keyboard timeout</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-delay</term>
+        <listitem>
+          <para>(i) Ігнорувати багаторазові натискання _тієї ж_ клавіші протягом @delay мілісекунд.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-delay
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-beep-reject</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-beep-reject
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-beep-reject</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-max-speed</term>
+        <listitem>
+          <para>(i) Скільки пікселів за секунду переміщувати з максимальною швидкістю.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-max-speed
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-max-speed</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-accel-time</term>
+        <listitem>
+          <para>(i) Скільки мілісекунд потрібно для переходу від 0 до максимальної швидкості.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-accel-time
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-accel-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-init-delay</term>
+        <listitem>
+          <para>(i) Скільки мілісекунд чекати, перш ніж клавіші переміщення миші почнуть працювати.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-init-delay
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-init-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Затримка повільних клавіш</term>
+        <listitem>
+          <para>(i) Не приймати клавішу як натиснуту, якщо її не утримувати протягом @delay мілісекунд.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-delay
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Звуковий сигнал повільних клавіш: натискання</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-press
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-press</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Звуковий сигнал повільних клавіш: прийняття</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-accept
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-accept</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Звуковий сигнал повільних клавіш: відхилення</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-reject
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-reject</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Увімкнути залипаючі клавіші</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Залипаючі клавіші: фіксація до блокування</term>
+        <listitem>
+          <para>(b) Фіксувати клавіші-модифікатори при подвійному послідовному натисканні, доки той самий модифікатор не буде натиснуто знову.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-latch-to-lock
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-latch-to-lock</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Залипаючі клавіші: вимкнення двома клавішами</term>
+        <listitem>
+          <para>(b) Вимкнути, якщо одночасно натиснуто дві клавіші.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-two-key-off
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-two-key-off</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Залипаючі клавіші: звуковий сигнал модифікатора</term>
+        <listitem>
+          <para>(b) Подавати звуковий сигнал при натисканні модифікатора.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-modifier-beep
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-modifier-beep</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Увімкнути клавіші перемикання</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/togglekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard togglekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.accessibility-startup">
+    <title>Каталог Dconf: /org/nexaris/desktop/accessibility/startup/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/accessibility/startup/
+$ gsettings list-keys org.nexaris.accessibility-startup</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>Виконати АТ</term>
+        <listitem>
+          <para>(as) Список програм допоміжних технологій, які запускаються при вході в стільницю Nexaris.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/startup/exec-ats
+$ gsettings get org.nexaris.accessibility-startup exec-ats</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-at-mobility">
+    <title>Каталог Dconf: /org/nexaris/desktop/applications/at/mobility/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/at/mobility/
+$ gsettings list-keys org.nexaris.applications-at-mobility</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>Виконати</term>
+        <listitem>
+          <para>(s) Бажана програма допоміжних технологій для мобільності, яка використовуватиметься для входу, меню або командного рядка.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/mobility/exec
+$ gsettings get org.nexaris.applications-at-mobility exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Запуск</term>
+        <listitem>
+          <para>(b) Nexaris запускатиме бажану програму допоміжних технологій для мобільності під час входу.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/mobility/startup
+$ gsettings get org.nexaris.applications-at-mobility startup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-at-visual">
+    <title>Каталог Dconf: /org/nexaris/desktop/applications/at/visual/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/at/visual/
+$ gsettings list-keys org.nexaris.applications-at-visual</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>Виконати</term>
+        <listitem>
+          <para>(s) Бажана програма допоміжних технологій для зору, яка використовуватиметься для входу, меню або командного рядка.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/visual/exec
+$ gsettings get org.nexaris.applications-at-visual exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Запуск</term>
+        <listitem>
+          <para>(b) Nexaris запускатиме бажану програму допоміжних технологій для зору під час входу.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/visual/startup
+$ gsettings get org.nexaris.applications-at-visual startup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-browser">
+    <title>Каталог Dconf: /org/nexaris/desktop/applications/browser/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/browser/
+$ gsettings list-keys org.nexaris.applications-browser</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>Виконати</term>
+        <listitem>
+          <para>(s) Типовий браузер для всіх URL.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/exec
+$ gsettings get org.nexaris.applications-browser exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Потребує терміналу</term>
+        <listitem>
+          <para>(b) Чи потрібен типовому браузеру термінал для запуску.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/needs-term
+$ gsettings get org.nexaris.applications-browser needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Netscape Remote</term>
+        <listitem>
+          <para>(b) Чи розуміє типовий браузер Netscape Remote.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/nremote
+$ gsettings get org.nexaris.applications-browser nremote</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-calculator">
+    <title>Каталог Dconf: /org/nexaris/desktop/applications/calculator/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/calculator/
+$ gsettings list-keys org.nexaris.applications-calculator</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>Виконати</term>
+        <listitem>
+          <para>(s) Програма-калькулятор для використання при запуску програм, які її потребують.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calculator/exec
+$ gsettings get org.nexaris.applications-calculator exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-office.calendar">
+    <title>Каталог Dconf: /org/nexaris/desktop/applications/calendar/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/calendar/
+$ gsettings list-keys org.nexaris.applications-office.calendar</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>Виконати</term>
+        <listitem>
+          <para>(s) Типова програма-календар</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calendar/exec
+$ gsettings get org.nexaris.applications-office.calendar exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Потребує терміналу</term>
+        <listitem>
+          <para>(b) Чи потрібен типовій програмі-календарю термінал для запуску</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calendar/needs-term
+$ gsettings get org.nexaris.applications-office.calendar needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-office.tasks">
+    <title>Каталог Dconf: /org/nexaris/desktop/applications/tasks/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/tasks/
+$ gsettings list-keys org.nexaris.applications-office.tasks</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>Виконати</term>
+        <listitem>
+          <para>(s) Типова програма для завдань</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/tasks/exec
+$ gsettings get org.nexaris.applications-office.tasks exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Потребує терміналу</term>
+        <listitem>
+          <para>(b) Чи потрібен типовій програмі для завдань термінал для запуску</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/tasks/needs-term
+$ gsettings get org.nexaris.applications-office.tasks needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-terminal">
+    <title>Каталог Dconf: /org/nexaris/desktop/applications/terminal/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/terminal/
+$ gsettings list-keys org.nexaris.applications-terminal</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>Виконати</term>
+        <listitem>
+          <para>(s) Програма-термінал для використання при запуску програм, які її потребують.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/terminal/exec
+$ gsettings get org.nexaris.applications-terminal exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Аргумент виконання</term>
+        <listitem>
+          <para>(s) Аргумент, що використовується для виконання програм у терміналі, визначеному ключем 'exec'.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/terminal/exec-arg
+$ gsettings get org.nexaris.applications-terminal exec-arg</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.background">
+    <title>Каталог Dconf: /org/nexaris/desktop/background/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/background/
+$ gsettings list-keys org.nexaris.background</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>Малювати фон</term>
+        <listitem>
+          <para>(b) Дозволити Nexaris малювати фон стільниці.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/draw-background
+$ gsettings get org.nexaris.background draw-background</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Показувати піктограми стільниці</term>
+        <listitem>
+          <para>(b) Дозволити файловому менеджеру Nexaris (Caja) малювати піктограми стільниці.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/show-desktop-icons
+$ gsettings get org.nexaris.background show-desktop-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Згасання фону</term>
+        <listitem>
+          <para>(b) Якщо встановлено 'true', Nexaris змінюватиме фон стільниці з ефектом згасання.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/background-fade
+$ gsettings get org.nexaris.background background-fade</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Параметри зображення</term>
+        <listitem>
+          <para>() Визначає, як відтворюється зображення, встановлене у wallpaper_filename. Можливі значення: "wallpaper" (шпалери), "centered" (по центру), "scaled" (масштабовано), "stretched" (розтягнуто), "zoom" (масштаб), "spanned" (охоплено).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-options
+$ gsettings get org.nexaris.background picture-options</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>ім'я-файлу-зображення</term>
+        <listitem>
+          <para>(s) Файл, який використовувати для фонового зображення.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-filename
+$ gsettings get org.nexaris.background picture-filename</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>непрозорість-зображення</term>
+        <listitem>
+          <para>(i) Непрозорість, з якою малювати фонове зображення.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-opacity
+$ gsettings get org.nexaris.background picture-opacity</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>основний-колір</term>
+        <listitem>
+          <para>(s) Лівий або Верхній колір при малюванні градієнтів, або суцільний колір.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/primary-color
+$ gsettings get org.nexaris.background primary-color</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>додатковий-колір</term>
+        <listitem>
+          <para>(s) Правий або Нижній колір при малюванні градієнтів, не використовується для суцільного кольору.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/secondary-color
+$ gsettings get org.nexaris.background secondary-color</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>тип-відтінків-кольору</term>
+        <listitem>
+          <para>() Як відтіняти фоновий колір. Можливі значення: "horizontal-gradient" (горизонтальний градієнт), "vertical-gradient" (вертикальний градієнт) та "solid" (суцільний).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/color-shading-type
+$ gsettings get org.nexaris.background color-shading-type</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.debug">
+    <title>Dconf Каталог: /org/nexaris/debug/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/debug/
+$ gsettings list-keys org.nexaris.debug</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>caja</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/caja
+$ gsettings get org.nexaris.debug caja</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>marco</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/marco
+$ gsettings get org.nexaris.debug marco</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-session</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-session
+$ gsettings get org.nexaris.debug nexaris-session</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-settings-daemon</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-settings-daemon
+$ gsettings get org.nexaris.debug nexaris-settings-daemon</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-panel</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-panel
+$ gsettings get org.nexaris.debug nexaris-panel</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.file-views">
+    <title>Dconf Каталог: /org/nexaris/desktop/file-views/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/file-views/
+$ gsettings list-keys org.nexaris.file-views</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>тема-іконок</term>
+        <listitem>
+          <para>(s) Тема, що використовується для відображення іконок файлів.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/file-views/icon-theme
+$ gsettings get org.nexaris.file-views icon-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.interface">
+    <title>Dconf Каталог: /org/nexaris/desktop/interface/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/interface/
+$ gsettings list-keys org.nexaris.interface</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>доступність</term>
+        <listitem>
+          <para>(b) Чи повинні програми мати підтримку доступності.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/accessibility
+$ gsettings get org.nexaris.interface accessibility</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>увімкнути-анімації</term>
+        <listitem>
+          <para>(b) Чи повинні відображатися анімації. Нотатка: Це глобальний ключ, він змінює поведінку менеджера вікон, панелі тощо.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/enable-animations
+$ gsettings get org.nexaris.interface enable-animations</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>меню-з-відривом</term>
+        <listitem>
+          <para>(b) Чи повинні меню мати функцію відриву.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menus-have-tearoff
+$ gsettings get org.nexaris.interface menus-have-tearoff</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>стиль-панелі-інструментів</term>
+        <listitem>
+          <para>(s) Стиль панелі інструментів. Допустимі значення: "both" (обидва), "both-horiz" (обидва-гориз), "icons" (іконки) та "text" (текст).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-style
+$ gsettings get org.nexaris.interface toolbar-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>меню-з-іконками</term>
+        <listitem>
+          <para>(b) Чи можуть меню відображати іконку поруч із пунктом меню.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menus-have-icons
+$ gsettings get org.nexaris.interface menus-have-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>кнопки-з-іконками</term>
+        <listitem>
+          <para>(b) Чи можуть кнопки відображати іконку на додаток до тексту кнопки.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/buttons-have-icons
+$ gsettings get org.nexaris.interface buttons-have-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>панель-меню-від'єднувана</term>
+        <listitem>
+          <para>(b) Чи може користувач від'єднувати панелі меню та переміщувати їх.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menubar-detachable
+$ gsettings get org.nexaris.interface menubar-detachable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>панель-інструментів-від'єднувана</term>
+        <listitem>
+          <para>(b) Чи може користувач від'єднувати панелі інструментів та переміщувати їх.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-detachable
+$ gsettings get org.nexaris.interface toolbar-detachable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>розмір-іконок-панелі-інструментів</term>
+        <listitem>
+          <para>(s) Розмір іконок на панелях інструментів: "small-toolbar" (мала-панель-інструментів) або "large-toolbar" (велика-панель-інструментів).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-icons-size
+$ gsettings get org.nexaris.interface toolbar-icons-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>миготіння-курсора</term>
+        <listitem>
+          <para>(b) Чи повинен курсор миготіти.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/cursor-blink
+$ gsettings get org.nexaris.interface cursor-blink</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>час-миготіння-курсора</term>
+        <listitem>
+          <para>(i) Довжина циклу миготіння курсора, у мілісекундах.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/cursor-blink-time
+$ gsettings get org.nexaris.interface cursor-blink-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>тема-іконок</term>
+        <listitem>
+          <para>(s) Тема іконок, яку використовувати для панелі, Caja тощо.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/icon-theme
+$ gsettings get org.nexaris.interface icon-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-тема</term>
+        <listitem>
+          <para>(s) Базова назва типової теми, що використовується gtk+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-theme
+$ gsettings get org.nexaris.interface gtk-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-ключова-тема</term>
+        <listitem>
+          <para>(s) Базова назва типової теми, що використовується gtk+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-key-theme
+$ gsettings get org.nexaris.interface gtk-key-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-кольорова-схема</term>
+        <listitem>
+          <para>(s) Список "назва:колір", розділений символом '\n', як визначено у налаштуванні 'gtk-color-scheme'.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-color-scheme
+$ gsettings get org.nexaris.interface gtk-color-scheme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>назва-шрифту</term>
+        <listitem>
+          <para>(s) Назва типового шрифту, що використовується gtk+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/font-name
+$ gsettings get org.nexaris.interface font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-preedit-стиль</term>
+        <listitem>
+          <para>(s) Назва стилю попереднього редагування методу введення GTK+, що використовується gtk+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-preedit-style
+$ gsettings get org.nexaris.interface gtk-im-preedit-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-статус-стиль</term>
+        <listitem>
+          <para>(s) Назва стилю статусу методу введення GTK+, що використовується gtk+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-status-style
+$ gsettings get org.nexaris.interface gtk-im-status-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-модуль</term>
+        <listitem>
+          <para>(s) Назва модуля методу введення, що використовується GTK+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-module
+$ gsettings get org.nexaris.interface gtk-im-module</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-діалоги-використовують-заголовок</term>
+        <listitem>
+          <para>(b) Чи вбудовані діалогові вікна GTK+, такі як вибір файлу, вибір кольору або вибір шрифту, використовуватимуть смугу заголовка зверху для відображення віджетів дій, або область дій знизу. Цей параметр не впливає на власні діалогові вікна, що використовують GtkDialog напряму, або на діалогові вікна повідомлень.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-dialogs-use-header
+$ gsettings get org.nexaris.interface gtk-dialogs-use-header</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-overlay-scrolling</term>
+        <listitem>
+          <para>(b) Чи вбудовані прокручувані вікна GTK+ використовуватимуть накладену прокрутку. Накладена прокрутка приховує та зменшує розмір смуги прокрутки, доки вона не отримає фокус.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-overlay-scrolling
+$ gsettings get org.nexaris.interface gtk-overlay-scrolling</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-enable-animations</term>
+        <listitem>
+          <para>(b) Чи вмикати анімації для всього інструментарію.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-enable-animations
+$ gsettings get org.nexaris.interface gtk-enable-animations</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>document-font-name</term>
+        <listitem>
+          <para>(s) Назва типового шрифту, що використовується для читання документів.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/document-font-name
+$ gsettings get org.nexaris.interface document-font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>monospace-font-name</term>
+        <listitem>
+          <para>(s) Назва моноширинного (фіксованої ширини) шрифту для використання в таких місцях, як термінали.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/monospace-font-name
+$ gsettings get org.nexaris.interface monospace-font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>use-custom-font</term>
+        <listitem>
+          <para>(b) Чи використовувати власний шрифт у застосунках GTK+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/use-custom-font
+$ gsettings get org.nexaris.interface use-custom-font</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>status-bar-meter-on-right</term>
+        <listitem>
+          <para>(b) Чи відображати індикатор панелі стану справа.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/status-bar-meter-on-right
+$ gsettings get org.nexaris.interface status-bar-meter-on-right</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>file-chooser-backend</term>
+        <listitem>
+          <para>(s) Модуль, що використовуватиметься як модель файлової системи для віджета GtkFileChooser. Можливі значення: «gio» та «gtk+».</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/file-chooser-backend
+$ gsettings get org.nexaris.interface file-chooser-backend</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menubar-accel</term>
+        <listitem>
+          <para>(s) Комбінація клавіш для відкриття меню.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menubar-accel
+$ gsettings get org.nexaris.interface menubar-accel</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>show-input-method-menu</term>
+        <listitem>
+          <para>(b) Чи контекстні меню полів введення та текстових переглядів мають пропонувати зміну методу введення.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/show-input-method-menu
+$ gsettings get org.nexaris.interface show-input-method-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>show-unicode-menu</term>
+        <listitem>
+          <para>(b) Чи контекстні меню полів введення та текстових переглядів мають пропонувати вставлення керуючих символів.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/show-unicode-menu
+$ gsettings get org.nexaris.interface show-unicode-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-decoration-layout</term>
+        <listitem>
+          <para>(s) Цей параметр визначає, які кнопки слід розміщувати в рядку заголовка вікон, оформлених на стороні клієнта, і чи слід їх розміщувати зліва чи справа. Докладніше: https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-decoration-layout.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-decoration-layout
+$ gsettings get org.nexaris.interface gtk-decoration-layout</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-shell-shows-app-menu</term>
+        <listitem>
+          <para>(b) Цей параметр визначає, де буде відображатися меню застосунку — у вікні або на панелі за протоколом MenuModel. Докладніше: https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-shell-shows-app-menu.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-shell-shows-app-menu
+$ gsettings get org.nexaris.interface gtk-shell-shows-app-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-shell-shows-menubar</term>
+        <listitem>
+          <para>(b) Цей параметр визначає, де відображатимуться панелі меню вікна — у вікні або на панелі за протоколом MenuModel. Докладніше: https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-shell-shows-menubar.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-shell-shows-menubar
+$ gsettings get org.nexaris.interface gtk-shell-shows-menubar</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>automatic-mnemonics</term>
+        <listitem>
+          <para>(b) Чи повинні мнемоніки автоматично показуватися та приховуватися, коли користувач натискає клавішу Alt.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/automatic-mnemonics
+$ gsettings get org.nexaris.interface automatic-mnemonics</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>window-scaling-factor</term>
+        <listitem>
+          <para>(i) Цей параметр керує коефіцієнтом масштабування GTK, який зіставляє координати вікна з фактичними пікселями пристрою. У традиційних системах це 1, але на дисплеях з дуже високою щільністю (наприклад, HiDPI, Retina) це значення може бути більшим (часто 2). Встановіть 0 для автоматичного визначення.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/window-scaling-factor
+$ gsettings get org.nexaris.interface window-scaling-factor</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>window-scaling-factor-qt-sync</term>
+        <listitem>
+          <para>(b) Цей параметр визначає, чи Nexaris контролює коефіцієнт масштабування для програм QT. Увімкніть, щоб синхронізувати з коефіцієнтом масштабування GTK під час ініціалізації сесії, вимкніть, щоб контролювати це значення в іншому місці. Потребує перезапуску сесії.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/window-scaling-factor-qt-sync
+$ gsettings get org.nexaris.interface window-scaling-factor-qt-sync</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-enable-primary-paste</term>
+        <listitem>
+          <para>(b) Якщо істинно, gtk+ використовує основне виділення для вставки, яке зазвичай активується клацанням середньої кнопки миші.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-enable-primary-paste
+$ gsettings get org.nexaris.interface gtk-enable-primary-paste</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.lockdown">
+    <title>Каталог Dconf: /org/nexaris/desktop/lockdown/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/lockdown/
+$ gsettings list-keys org.nexaris.lockdown</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>disable-command-line</term>
+        <listitem>
+          <para>(b) Заборонити користувачу доступ до терміналу або вказання командного рядка для виконання. Наприклад, це відключило б доступ до діалогового вікна «Запустити програму» на панелі.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-command-line
+$ gsettings get org.nexaris.lockdown disable-command-line</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-save-to-disk</term>
+        <listitem>
+          <para>(b) Заборонити користувачу зберігати файли на диск. Наприклад, це відключило б доступ до діалогових вікон «Зберегти як» у всіх програмах.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-save-to-disk
+$ gsettings get org.nexaris.lockdown disable-save-to-disk</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-printing</term>
+        <listitem>
+          <para>(b) Заборонити користувачу друкувати. Наприклад, це відключило б доступ до діалогових вікон «Друк» у всіх програмах.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-printing
+$ gsettings get org.nexaris.lockdown disable-printing</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-print-setup</term>
+        <listitem>
+          <para>(b) Заборонити користувачу змінювати параметри друку. Наприклад, це відключило б доступ до діалогових вікон «Параметри друку» у всіх програмах.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-print-setup
+$ gsettings get org.nexaris.lockdown disable-print-setup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-user-switching</term>
+        <listitem>
+          <para>(b) Заборонити користувачу переключатися на інший обліковий запис, доки його сеанс активний.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-user-switching
+$ gsettings get org.nexaris.lockdown disable-user-switching</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-lock-screen</term>
+        <listitem>
+          <para>(b) Заборонити користувачу блокувати екран.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-lock-screen
+$ gsettings get org.nexaris.lockdown disable-lock-screen</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-application-handlers</term>
+        <listitem>
+          <para>(b) Заборонити запуск будь-яких програм-обробників URL або MIME-типів.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-application-handlers
+$ gsettings get org.nexaris.lockdown disable-application-handlers</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-theme-settings</term>
+        <listitem>
+          <para>(b) Заборонити користувачу змінювати параметри теми.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-theme-settings
+$ gsettings get org.nexaris.lockdown disable-theme-settings</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-log-out</term>
+        <listitem>
+          <para>(b) Заборонити користувачу виходити із системи.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-log-out
+$ gsettings get org.nexaris.lockdown disable-log-out</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.peripherals-keyboard">
+    <title>Каталог Dconf: /org/nexaris/desktop/peripherals/keyboard/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/peripherals/keyboard/
+$ gsettings list-keys org.nexaris.peripherals-keyboard</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>repeat</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/repeat
+$ gsettings get org.nexaris.peripherals-keyboard repeat</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>click</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/click
+$ gsettings get org.nexaris.peripherals-keyboard click</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>rate</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/rate
+$ gsettings get org.nexaris.peripherals-keyboard rate</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>delay</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/delay
+$ gsettings get org.nexaris.peripherals-keyboard delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>click-volume</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/click-volume
+$ gsettings get org.nexaris.peripherals-keyboard click-volume</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-mode</term>
+        <listitem>
+          <para>(s) можливі значення: «увімкнено», «вимкнено» та «користувацьке».</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-mode
+$ gsettings get org.nexaris.peripherals-keyboard bell-mode</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-pitch</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-pitch
+$ gsettings get org.nexaris.peripherals-keyboard bell-pitch</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-duration</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-duration
+$ gsettings get org.nexaris.peripherals-keyboard bell-duration</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-custom-file</term>
+        <listitem>
+          <para>(s) Ім'я файлу звуку дзвінка, який буде відтворено.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-custom-file
+$ gsettings get org.nexaris.peripherals-keyboard bell-custom-file</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>remember-numlock-state</term>
+        <listitem>
+          <para>(b) Якщо встановлено на істинно, Nexaris запам'ятовуватиме стан світлодіода NumLock між сесіями.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/remember-numlock-state
+$ gsettings get org.nexaris.peripherals-keyboard remember-numlock-state</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>numlock-state</term>
+        <listitem>
+          <para>() Запам'ятований стан світлодіода NumLock.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/numlock-state
+$ gsettings get org.nexaris.peripherals-keyboard numlock-state</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.peripherals-mouse">
+    <title>Каталог Dconf: /org/nexaris/desktop/peripherals/mouse/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/peripherals/mouse/
+$ gsettings list-keys org.nexaris.peripherals-mouse</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>left-handed</term>
+        <listitem>
+          <para>(b) Поміняти місцями ліву та праву кнопки миші для мишей для шульги.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/left-handed
+$ gsettings get org.nexaris.peripherals-mouse left-handed</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>motion-acceleration</term>
+        <listitem>
+          <para>(d) Множник прискорення для руху миші. Значення -1 є типовим для системи.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/motion-acceleration
+$ gsettings get org.nexaris.peripherals-mouse motion-acceleration</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>motion-threshold</term>
+        <listitem>
+          <para>(i) Відстань у пікселях, на яку повинен переміститися вказівник, перш ніж буде активовано прискорений рух миші. Значення -1 є типовим для системи.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/motion-threshold
+$ gsettings get org.nexaris.peripherals-mouse motion-threshold</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>drag-threshold</term>
+        <listitem>
+          <para>(i) Відстань до початку перетягування.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/drag-threshold
+$ gsettings get org.nexaris.peripherals-mouse drag-threshold</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>double-click</term>
+        <listitem>
+          <para>(i) Тривалість подвійного клацання.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/double-click
+$ gsettings get org.nexaris.peripherals-mouse double-click</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>middle-button-enabled</term>
+        <listitem>
+          <para>(b) Вмикає емуляцію середньої кнопки миші через одночасне клацання лівою та правою кнопками.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/middle-button-enabled
+$ gsettings get org.nexaris.peripherals-mouse middle-button-enabled</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>знайти-вказівник</term>
+        <listitem>
+          <para>(b) Виділяє поточне розташування вказівника, коли клавіша Control натиснута та відпущена.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/locate-pointer
+$ gsettings get org.nexaris.peripherals-mouse locate-pointer</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>тема-курсору</term>
+        <listitem>
+          <para>(s) Назва теми курсору.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/cursor-theme
+$ gsettings get org.nexaris.peripherals-mouse cursor-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>розмір-курсору</term>
+        <listitem>
+          <para>(i) Розмір курсору, що визначається темою курсору.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/cursor-size
+$ gsettings get org.nexaris.peripherals-mouse cursor-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.sound">
+    <title>Каталог Dconf: /org/nexaris/desktop/sound/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/sound/
+$ gsettings list-keys org.nexaris.sound</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>типовий-пристрій-мікшера</term>
+        <listitem>
+          <para>(s) Типовий пристрій мікшера, що використовується прив'язками мультимедійних клавіш.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/default-mixer-device
+$ gsettings get org.nexaris.sound default-mixer-device</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>типові-доріжки-мікшера</term>
+        <listitem>
+          <para>(as) Типові доріжки мікшера, що використовуються прив'язками мультимедійних клавіш.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/default-mixer-tracks
+$ gsettings get org.nexaris.sound default-mixer-tracks</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>увімкнути-esd</term>
+        <listitem>
+          <para>(b) Увімкнути запуск звукового сервера.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/enable-esd
+$ gsettings get org.nexaris.sound enable-esd</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>звуки-подій</term>
+        <listitem>
+          <para>(b) Чи відтворювати звуки при подіях користувача.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/event-sounds
+$ gsettings get org.nexaris.sound event-sounds</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>назва-теми</term>
+        <listitem>
+          <para>(s) Звукова тема XDG для використання для звуків подій.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/theme-name
+$ gsettings get org.nexaris.sound theme-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>звуки-зворотного-зв'язку-введення</term>
+        <listitem>
+          <para>(b) Чи відтворювати звуки при подіях введення.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/input-feedback-sounds
+$ gsettings get org.nexaris.sound input-feedback-sounds</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.thumbnail-cache">
+    <title>Каталог Dconf: /org/nexaris/desktop/thumbnail-cache/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/thumbnail-cache/
+$ gsettings list-keys org.nexaris.thumbnail-cache</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>максимальний-вік</term>
+        <listitem>
+          <para>(i) Максимальний термін зберігання ескізів у кеші, в днях. Встановіть -1, щоб вимкнути очищення.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnail-cache/maximum-age
+$ gsettings get org.nexaris.thumbnail-cache maximum-age</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>максимальний-розмір</term>
+        <listitem>
+          <para>(i) Максимальний розмір кешу ескізів, у мегабайтах. Встановіть -1, щоб вимкнути очищення.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnail-cache/maximum-size
+$ gsettings get org.nexaris.thumbnail-cache maximum-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.thumbnailers">
+    <title>Каталог Dconf: /org/nexaris/desktop/thumbnailers/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/thumbnailers/
+$ gsettings list-keys org.nexaris.thumbnailers</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>вимкнути-все</term>
+        <listitem>
+          <para>(b) Встановіть значення "true", щоб вимкнути всі зовнішні програми для створення ескізів, незалежно від того, чи вони самостійно вимкнені/увімкнені.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnailers/disable-all
+$ gsettings get org.nexaris.thumbnailers disable-all</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>вимкнути</term>
+        <listitem>
+          <para>(as) Ескізи не будуть створюватися для файлів, чий mime-тип міститься у списку.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnailers/disable
+$ gsettings get org.nexaris.thumbnailers disable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.typing-break">
+    <title>Каталог Dconf: /org/nexaris/desktop/typing-break/</title>
+    <para>Щоб отримати список ключів dconf, виконайте одну з наступних команд:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/typing-break/
+$ gsettings list-keys org.nexaris.typing-break</screen>
+    </para>
+    <para>У наступному списку ключів dconf тип даних ключа dconf показано в дужках поруч з його описом, якщо такий є. Список також містить приклад зчитування значення ключа за допомогою команд <command>dconf</command> або <command>gsettings</command>.</para>
+    <variablelist>
+      <info>
+        <title>Перелік ключів dconf</title>
+      </info>
+      <varlistentry>
+        <term>час-друкування</term>
+        <listitem>
+          <para>(i) Кількість хвилин часу друкування перед початком режиму перерви.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/type-time
+$ gsettings get org.nexaris.typing-break type-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>час-перерви</term>
+        <listitem>
+          <para>(i) Кількість хвилин, що має тривати перерва для друкування.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/break-time
+$ gsettings get org.nexaris.typing-break break-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>дозволити-відкладати</term>
+        <listitem>
+          <para>(b) Чи можна відкласти екран перерви для друкування.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/allow-postpone
+$ gsettings get org.nexaris.typing-break allow-postpone</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>увімкнено</term>
+        <listitem>
+          <para>(b) Чи увімкнено блокування клавіатури.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/enabled
+$ gsettings get org.nexaris.typing-break enabled</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+</section>

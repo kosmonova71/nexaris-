@@ -1,0 +1,761 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="tools" xml:lang="sr">
+    <info><title>Алати и помагала</title></info>
+
+  <highlights>
+    <para>Овај одељак описује неке алате и помагала на Мејтовој радној површи.</para>
+  </highlights>
+
+  <section xml:id="tools-run-app"><info><title>Покретање програма</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gospanel-23"/>
+    <indexterm><primary>Прозорче покретања програма, коришћење</primary></indexterm>
+    <para>Прозорче <guilabel>Покрени програм</guilabel> вам даје приступ линији наредби. Када покренете наредбу у прозорчету <guilabel>Покрени програм</guilabel>, не можете примити излаз наредбе.</para>
+    <para>Да покренете наредбу са линије наредби обавите следеће кораке:</para>
+    <orderedlist>
+      <listitem>
+        <para>Отворите прозорче <guilabel>Покрени програм</guilabel> на било који од следећих начина: <variablelist>
+          <varlistentry><term>Са панела</term>
+          <listitem><para>Можете да додате дугме <application>Покрени програм</application> било ком панелу. Видите <xref linkend="panels-addobject"/>. Кликните на панелно дугме <guibutton>Покрени програм</guibutton> да отворите прозорче <guilabel>Покрени програм</guilabel>.</para></listitem></varlistentry>
+          <varlistentry><term>Коришћење тастера пречица</term>
+          <listitem>
+            <para>Притисните <keycombo><keycap>Алт</keycap><keycap>Ф2</keycap></keycombo>. Можете да измените тастере пречица које приказују прозорче <guilabel>Покрени програм</guilabel> у алату <application><xref linkend="prefs-keyboard-shortcuts"/></application>.</para>
+          </listitem>
+          </varlistentry>
+        </variablelist></para>
+      <para>Биће приказано прозорче <guilabel>Покрени програм</guilabel>.</para>
+    </listitem>
+    <listitem>
+      <para>Упишите наредбу коју желите да покренете или изаберите са списак познатих програма.</para>
+      <para>Ако упишете само место датотеке, одговарајући програм ће се покренути да је отвори. Ако упишете адресу веб странице, ваш основни веб прегледник ће отворити страницу. Додајте „https://“ као префикс адресе веб странице, као у „https://nexaris-desktop.org“.</para>
+      <para>Да изаберете наредбу коју сте претходно покренули, кликните на дугме стрелице на доле поред поља за наредбу, затим изаберите наредбу за покретање.</para>
+      <para>Можете такође да користите дугме <guibutton>Покрени са датотеком</guibutton> да изаберете датотеку за додавање линији наредби. На пример, можете да упишете <application>„emacs“</application> као наредбу, затим да изаберете датотеку за уређивање.</para>
+      <para>Изаберите опцију <guilabel>Покрени у терминалу</guilabel> да покренете програм или наредбу у прозору терминала. Изаберите ову опцију за програм или наредбу која не ствара прозор у коме ради.</para>
+    </listitem>
+    <listitem>
+      <para>Кликните на дигме <guibutton>Покрени</guibutton> у прозорчету <guilabel>Покрени програм</guilabel>.</para>
+    </listitem>
+      </orderedlist>
+  </section>
+
+<section xml:id="tools-screenshot"><info><title>Прављење снимка екрана</title></info>
+  <!-- preserve id for backwards compatibility: 2.12 -->
+  <anchor xml:id="goseditmainmenu-53"/>
+  <indexterm><primary>снимци екрана, прављење</primary></indexterm>
+  <para>Можете да направите снимак екрана на неки од следећих начина:</para>
+  <itemizedlist>
+    <listitem>
+      <para>Са било ког панела</para>
+      <para>Можете да додате дугме <guibutton>Направи снимак екрана</guibutton> на било који панел. За више о томе како то да урадите, видите <xref linkend="panels-addobject"/>. Кликните на дугме <guibutton>Направи снимак екрана</guibutton> да направите снимак екрана читавог екрана.</para>
+    </listitem>
+    <listitem>
+      <para>Коришћењем тастера пречица</para>
+      <para>Да направите снимак екрана, користите следеће тастере пречица:</para>
+      <informaltable frame="topbot">
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colname="colspec0" colwidth="35.67*"/>
+          <colspec colname="colspec1" colwidth="64.33*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Основни тастери пречица</para>
+              </entry>
+              <entry>
+                <para>Функција</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><keycap>Штампај екран</keycap></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Направите снимак целог екрана.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><keycombo><keycap>Алт</keycap><keycap>Штампај екран</keycap></keycombo></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Направите снимак прозора који је активан.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+      <para>Можете да користите алат <application><xref linkend="prefs-keyboard-shortcuts"/></application> да измените основне тастере пречица.</para>
+    </listitem>
+    <listitem>
+      <para>Са траке изборника</para>
+      <para>Изаберите <menuchoice><guimenu>Програми</guimenu><guimenuitem>Алатке</guimenuitem><guimenuitem>Направи снимак екрана</guimenuitem></menuchoice>.</para>
+    </listitem>
+    <listitem>
+      <para>Из терминала</para>
+      <para>Можете да користите наредбу <command>„nexaris-screenshot“</command> да направите снимак екрана. Наредба <command>„nexaris-screenshot“</command> прави снимак читавог екрана, и приказује прозорче <guilabel>Сачувај снимак екрана</guilabel>. Користите прозорче <guilabel>Сачувај снимак екрана</guilabel> да сачувате снимак.</para>
+      <para>Можете такође да користите опције са наредбом <command>„nexaris-screenshot“</command> као што следи:</para>
+      <informaltable frame="topbot">
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colname="colspec0" colwidth="35.67*"/>
+          <colspec colname="colspec1" colwidth="64.33*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Опције</para>
+              </entry>
+              <entry>
+                <para>Функција</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--window</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Да направите снимак прозора који је у фокусу.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--delay=<replaceable>секунде</replaceable></command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Да направите снимак након наведеног броја секунди, и да прикажете прозорче <guilabel>Сачувај снимак екрана</guilabel>. Користите прозорче <guilabel>Сачувај снимак екрана</guilabel> да сачувате снимак.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--include-border</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Да направите снимак укључујући ивицу прозора.</para>
+              </entry>
+            </row>                                  
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--remove-border</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Да направите снимак без ивице прозора.</para>
+              </entry>
+            </row>                                  
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--border-effect=shadow</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Да направите снимак екрана и да додате ефекат сенке око њега.</para>
+              </entry>
+            </row>                                  
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--border-effect=ивица</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Да направите снимак екрана и да додате ефекат ивице око њега.</para>
+              </entry>
+            </row>                                  
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--interactive</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Да отворите прозор који вам омогућава да поставите опције пре снимања.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--help</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Да прикажете опције за наредбу.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </listitem>
+  </itemizedlist>
+
+  <para>Када направите снимак, отвара се прозорче <guilabel>Сачувај снимак екрана</guilabel>. Да сачувате снимак као датотеку слике, упишите назив датотеке за снимак, изаберите место са падајућег списка и кликните на дугме <guilabel>Сачувај</guilabel>. Можете такође да ористите дугме <guilabel>Умножи у оставу</guilabel> да умножите слику у оставу или да је преместите у други програм превлачењем и убацивањем.</para>
+  
+</section>
+
+<!-- ============= Yelp ============================= -->
+<section xml:id="yelp"><info><title>Јелп прегледник помоћи</title></info>
+  <indexterm><primary>Јелп</primary></indexterm>
+  <!-- ============= Introduction ============================== -->
+
+  <section xml:id="yelp-introduction"><info><title>Увод</title></info>
+    <para>Програм <application>Јелп прегледник помоћи</application> вам омогућава да прегледате документацију која се односи на Мејт и остале компоненте кроз разне формате. У ове формате спадају докбук датотеке, ХТМЛ странице помоћи, странице упутства и инфо странице (подршка за странице упутства и инфо странице може изборно бити већ преведена у систему). Упркос разним подржаним форматима, Јелп чини најбоље да обезбеди јединствен изглед и угођај без обзира на изворни формат документа.</para>
+
+    <para><application>Јелп прегледник помоћи</application> је интернационализован, што значи да има подршку за преглед докумената на разним језицима. Документа треба да су преведена за сваки језик и исправно инсталирана да би Јелп могао да иг прикаже.</para>
+  </section>
+
+  <!-- ============= Getting Started  ================================ -->
+
+  <section xml:id="yelp-getting-started"><info><title>Покретање Јелпа</title></info>
+  
+    <section><info><title>Да покренете <application>Јелп</application></title></info>
+      <para>Можете да покренете <application>Јелп</application> на следеће начине:</para>
+
+      <para><variablelist>
+          <varlistentry>
+            <term>Изборник <guimenu>Систем</guimenu> Menu</term>
+
+            <listitem>
+              <para>Изаберите <application>Помоћ</application></para>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term>Линија наредби</term>
+
+            <listitem>
+              <para>Извршите следећу наредбу: <command>yelp</command></para>
+            </listitem>
+          </varlistentry>
+        </variablelist></para>
+    </section>
+
+    <section><info><title>Сучеље</title></info>
+      <para>Када покренете <application>Јелп</application>, видећете да ће се појавити следећи прозор.</para>
+
+      <para><figure xml:id="fig-yelp-window"><info><title>Прозор <application>Јелпа прегледника помоћи</application></title></info>
+          <mediaobject>
+            <imageobject>
+              <imagedata fileref="figures/yelp_window.png"/>
+            </imageobject>
+          </mediaobject>
+        </figure><application>Јелп прегледник помоћи</application> садржи следеће елементе у <xref linkend="fig-yelp-window"/></para>
+
+      <variablelist>
+        <varlistentry>
+          <term><interface>Трака изборника</interface></term>
+
+          <listitem>
+            <para><variablelist>
+                <varlistentry>
+                  <term><guimenu>Датотека</guimenu></term>
+
+                  <listitem>
+                    <para>Користите овај изборник да отворите нови прозор, прикажете страницу „О овом документу“, да штампате тренутни документ или да затворите прозор.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guimenu>Уреди</guimenu></term>
+
+                  <listitem>
+                    <para>Користите овај изборник да умножите, изаберете све, нађете или да одредите ваше поставке.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guimenu>Иди</guimenu></term>
+
+                  <listitem>
+                    <para>Користите овај изборник да идете назад, напред, на страницу тема помоћи. Када прегледате Докбук документ, користите овај изборник да идете на следећи одељак, претходни одељак или на садржај.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guimenu>Обележивачи</guimenu></term>
+
+                  <listitem>
+                    <para>Користите овај изборник да додате или уредите обележивач.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guimenu>Помоћ</guimenu></term>
+
+                  <listitem>
+                    <para>Прегледајте информације о Јелпу прегледнику помоћи и о доприносиоцима пројекту помоћу ставке изборника <guimenuitem>О програму</guimenuitem>. Отворите овај документ помоћу ставке изборника <guimenuitem>Садржај</guimenuitem> или притиском на <keycap>Ф1</keycap>.</para>
+                  </listitem>
+                </varlistentry>
+              </variablelist></para>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry>
+          <term><interface>Трака алата</interface></term>
+
+          <listitem>
+            <para><variablelist>
+                <varlistentry>
+                  <term><guibutton>Назад</guibutton></term>
+
+                  <listitem>
+                    <para>Користите ово дугме да идете назад у историјату документа.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guibutton>Напред</guibutton></term>
+
+                  <listitem>
+                    <para>Користите ово дугме да идете напред у историјату документа.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guibutton>Теме помоћи</guibutton></term>
+
+                  <listitem>
+                    <para>Користите ово дугме да се вратите на главну табелу садржаја (приказану у <xref linkend="fig-yelp-window"/>).</para>
+                  </listitem>
+                </varlistentry>
+              </variablelist></para>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry xml:id="yelp-browser-pane" xreflabel="Yelp Browser Pane">
+          <term><interface>Окно прегледника</interface></term>
+
+          <listitem>
+            <para>Окно прегледника јесте место где ће вам бити приказана табела садржаја или документација. Користите табелу садржаја да нађете документацију која вам је потребна.</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </section>
+  </section>
+
+  <!--===================== Usage ========================-->
+
+  <section xml:id="yelp-usage"><info><title>Коришћење Јелпа</title></info>
+
+    <section><info><title>Отварање документа</title></info>
+      <para>Да отворите документ у <application>Јелпу прегледнику помоћи</application>: <itemizedlist>
+		<listitem>
+			<para>У програму, кликните <menuchoice> <guimenu>Помоћ</guimenu> <guimenuitem>Садржај</guimenuitem> </menuchoice></para>
+		</listitem>	  
+		<listitem>
+			<para>Користите табелу садржаја да нађете жељени документ. </para>
+		</listitem>
+		<listitem>
+			<para>Можете да превучете Докбук ХМЛ датотеку из Цаје у прозор Јелпа или у покретач.</para>
+		</listitem>
+		<listitem>
+			<para>Притисните тастер <keycap>Ф1</keycap>.</para>
+		</listitem>		
+	  
+	  </itemizedlist></para>
+	  
+      <para>Или, можете видети неки документ призивањем Јелпа са линије наредби или превлачењем датотека у њега. Видите <xref linkend="yelp-open-specific"/> за више о овоме.</para>
+    </section>
+
+    <section><info><title>Отварање новог прозора</title></info>
+      <para>Да отворите нови прозор:</para>
+	  
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Датотека</guimenu> <guimenuitem>Нови прозор</guimenuitem> </menuchoice>“</para>
+          </listitem>
+
+          <listitem>
+            <para>Користите комбинацију тастера <keycombo><keycap>Ктрл</keycap><keycap>N</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>О овом документу</title></info>
+      <para>Да видите информације о тренутно отвореном документу:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Датотека</guimenu> <guimenuitem>О овом документу</guimenuitem> </menuchoice>“</para>
+          </listitem>
+        </itemizedlist><note>
+          <para>Ова опција је једино доступна за Докбук документацију. Правна обавештења и доприносиоци документацији су обично наведени у овом одељку.</para>
+        </note></para>
+    </section>
+
+    <section><info><title>Штампање странице</title></info>
+      <para>Да одштампате било коју страницу коју можете да видите у <application>Јелпу прегледнику помоћи</application>:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Датотека</guimenu> <guimenuitem>Штампај ову страницу</guimenuitem> </menuchoice>“</para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Штампање документа</title></info>
+      <para>Да штампате читав документ:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Датотека</guimenu> <guimenuitem>Штампај овај документ</guimenuitem> </menuchoice>“</para>
+          </listitem>
+        </itemizedlist><note>
+          <para>Ова опција је једино доступна за Докбук документацију.</para>
+        </note></para>
+    </section>
+
+    <section><info><title>Затварање прозора</title></info>
+      <para>Да затворите прозор у <application>Јелпу прегледнику помоћи</application>, урадите следеће:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Датотека</guimenu> <guimenuitem>Затвори прозор</guimenuitem> </menuchoice>“</para>
+          </listitem>
+
+          <listitem>
+            <para>Користите комбинацију тастера <keycombo><keycap>Ктрл</keycap><keycap>W</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Одређивање поставки</title></info>
+      <para>Да одредите поставке у <application>Јелпу прегледнику помоћи</application>:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Уреди</guimenu> <guimenuitem>Поставке</guimenuitem> </menuchoice>“</para>
+          </listitem>
+        </itemizedlist>Појавиће се прозор који изгледа као <xref linkend="yelp-preferences"/>:</para>
+
+      <para><figure xml:id="yelp-preferences"><info><title>Прозор поставки <application>Јелпа прегледника помоћи</application></title></info>
+          <mediaobject>
+            <imageobject>
+              <imagedata fileref="figures/yelp_preferences.png"/>
+            </imageobject>
+          </mediaobject>
+        </figure>Опције које су доступне у овом прозорчету имају следеће функције:</para>
+
+      <para><variablelist>
+          <varlistentry>
+            <term><guilabel>Користи слова система</guilabel></term>
+
+            <listitem>
+              <para>Изаберите ову опцију да прикажете документацију користећи основна слова која користи Мејтова радна површ.</para>
+
+              <para>Да изаберете ваша властита слова за приказивање документације, одзначите ову опцију и кликните на дугме поред текста <guilabel>Променљива ширина</guilabel> или <guilabel>Стална ширина</guilabel>.</para>
+
+              <para><variablelist>
+                  <varlistentry>
+                    <term><guilabel>Променљива ширина</guilabel></term>
+
+                    <listitem>
+                      <para>Ово су слова за коришћење када слова сталне или непроменљиве ширине нису потребна. Већина текста биће ове врсте.</para>
+                    </listitem>
+                  </varlistentry>
+
+                  <varlistentry>
+                    <term><guilabel>Стална ширина</guilabel></term>
+
+                    <listitem>
+                      <para>Ово су слова за коришћење када сви знаци текста треба да буду исте величине. Ова слова се обично користе да прикажу наредбе, блокове програма или други текст који спада у ове категорије.</para>
+                    </listitem>
+                  </varlistentry>
+                </variablelist></para>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><guilabel>Разгледај са уметком</guilabel></term>
+
+            <listitem>
+              <para>Кликните на ову опцију ако желите да видите уметак или курзор у <xref linkend="yelp-browser-pane"/>. Ово вам омогућава да лакше разгледате документ приказујући где се курзор налази у документу.</para>
+            </listitem>
+          </varlistentry>
+        </variablelist></para>
+    </section>
+
+    <section><info><title>Кретање назад у историјату документа</title></info>
+      <para>Да се вратите назад у историјату документа:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Иди</guimenu> <guimenuitem>Назад</guimenuitem> </menuchoice>“</para>
+          </listitem>
+
+          <listitem>
+            <para>Користите комбинацију тастера <keycombo><keycap>Алт</keycap><keycap>Лево</keycap></keycombo></para>
+          </listitem>
+
+          <listitem>
+            <para>Користите дугме <guibutton>Назад</guibutton> на <interface>Трака алата</interface></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Кретање напред у историјату документа</title></info>
+      <para>Да се идете напред у историјату документа:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Иди</guimenu> <guimenuitem>Напред</guimenuitem> </menuchoice>“</para>
+          </listitem>
+
+          <listitem>
+            <para>Користите комбинацију тастера <keycombo><keycap>Алт</keycap><keycap>Десно</keycap></keycombo></para>
+          </listitem>
+
+          <listitem>
+            <para>Користите дугме <guibutton>Напред</guibutton> на <interface>Трака алата</interface></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Стизање на теме помоћи</title></info>
+      <para>Да одете на теме помоћи:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Иди</guimenu> <guimenuitem>Теме помоћи</guimenuitem> </menuchoice>“</para>
+          </listitem>
+
+          <listitem>
+            <para>Користите комбинацију тастера <keycombo><keycap>Алт</keycap><keycap>Кућа</keycap></keycombo></para>
+          </listitem>
+
+          <listitem>
+            <para>Користите дугме <guibutton>Теме помоћи</guibutton> на <interface>Трака алата</interface></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Кретање до претходног одељка</title></info>
+      <para>Да одете на претходни одељак:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Иди</guimenu> <guimenuitem>Претходни одељак</guimenuitem> </menuchoice>“</para>
+          </listitem>
+
+          <listitem>
+            <para>Користите комбинацију тастера <keycombo><keycap>Алт</keycap><keycap>Горе</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist><note>
+          <para>Ова опција је једино доступна у Докбук форматираној документацији.</para>
+        </note></para>
+    </section>
+
+    <section><info><title>Кретање до следећег одељка</title></info>
+      
+
+      <para>Да одете на следећи одељак:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Иди</guimenu> <guimenuitem>Следећи одељак</guimenuitem> </menuchoice>“</para>
+          </listitem>
+
+          <listitem>
+            <para>Користите комбинацију тастера <keycombo><keycap>Алт</keycap><keycap>Доле</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist><note>
+          <para>Ова опција је једино доступна у Докбук форматираној документацији.</para>
+        </note></para>
+    </section>
+
+    <section><info><title>Кретање до садржаја</title></info>
+      
+
+      <para>Да одете на садржај документа:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Иди</guimenu> <guimenuitem>Садржај</guimenuitem> </menuchoice>“</para>
+          </listitem>
+        </itemizedlist><note>
+          <para>Ова опција је једино доступна у Докбук форматираној документацији.</para>
+        </note></para>
+    </section>
+
+    <section><info><title>Додавање обележивача</title></info>
+      
+
+      <para>Да додате обележивач за одређени документ:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Обележивачи</guimenu> <guimenuitem>Додај обележивач</guimenuitem> </menuchoice>“</para>
+          </listitem>
+
+          <listitem>
+            <para>Користите комбинацију тастера <keycombo><keycap>Ктрл</keycap><keycap>D</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist>Појавиће се прозор који изгледа као <xref linkend="yelp-add-bookmark"/>.</para>
+
+      <para><figure xml:id="yelp-add-bookmark"><info><title>Прозор додавања обележивача</title></info>
+          <mediaobject>
+            <imageobject>
+              <imagedata fileref="figures/yelp_add_bookmark.png"/>
+            </imageobject>
+          </mediaobject>
+        </figure>Упишите жељени наслов обележивача у текстуално поље <guilabel>Наслов</guilabel>. Затим кликните <guibutton>Додај</guibutton> да додате обележивач, или кликните <guibutton>Откажи</guibutton> да откажете захтев.</para>
+    </section>
+
+    <section><info><title>Уредите обележиваче</title></info>
+      <para>Да уредите вашу збирку обележивача:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Обележивачи</guimenu> <guimenuitem>Уреди обележиваче...</guimenuitem> </menuchoice>“</para>
+          </listitem>
+
+          <listitem>
+            <para>Користите комбинацију тастера <keycombo><keycap>Ктрл</keycap><keycap>B</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist>Појавиће се прозор који изгледа као <xref linkend="yelp-edit-bookmarks"/>.</para>
+
+      <para><figure xml:id="yelp-edit-bookmarks"><info><title>Прозор уређивања обележивача</title></info>
+          <mediaobject>
+            <imageobject>
+              <imagedata fileref="figures/yelp_edit_bookmarks.png"/>
+            </imageobject>
+          </mediaobject>
+        </figure>Можете управљати вашим обележивачима користећи овај прозор на следеће начине:</para>
+
+      <para><variablelist>
+          <varlistentry>
+            <term><guibutton>Отвори</guibutton></term>
+
+            <listitem>
+              <para>Користите ово дугме да отворите изабрани обележивач у новом прозору.</para>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><guibutton>Преименуј</guibutton></term>
+
+            <listitem>
+              <para>Користите ово дугме да преименујете наслов обележивача.</para>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><guibutton>Уклони</guibutton></term>
+
+            <listitem>
+              <para>Користите ово дугме да обришете обележивач из ваше збирке.</para>
+            </listitem>
+          </varlistentry>
+        </variablelist>Када завршите уређивање обележивача, кликните на дугме <guibutton>Затвори</guibutton> да изађете из <interface>Прозор уређивања обележивача</interface>.</para>
+    </section>
+
+    <section><info><title>Налажење помоћи</title></info>
+      <para>Да нађете помоћ за коришћење <application>Јелпа прегледника помоћи</application> (и да видите овај документ):</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Кликните „<menuchoice> <guimenu>Помоћ</guimenu> <guimenuitem>Садржај</guimenuitem> </menuchoice>“</para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+  </section>
+
+  <!--=============== Advanced Features ====================-->
+
+  <section xml:id="yelp-advanced"><info><title>Напредне могућности</title></info>
+
+   <section xml:id="yelp-open-specific" xreflabel="Opening Specific Documents"><info><title>Отварање одређених докумената</title></info>
+
+    <section xml:id="yelp-open-drag"><info><title>Отварање докумената у управнику датотека</title></info>
+        <para>Да отворите документ, као што је ХМЛ датотека, у управнику датотека, отворите документ у <application>Цаји</application> управнику датотека, или превуците иконицу из <application>Цаје</application> у окно документа или покретача <application>Јелп</application>.</para>
+    </section>
+
+    <section xml:id="yelp-advanced-cmdline" xreflabel="Using the Command Line to Open Documents"><info><title>Коришћење линије наредби за отварање докумената</title></info>
+      <para>Јелп прегледник помоћи подржава отварање докумената из линије наредби. Постоји број путања које се могу користити. У њих спадају:</para>
+
+      <variablelist>
+          <varlistentry>
+            <term><option>file:</option></term>
+
+            <listitem>
+              <para>Користите ову путању када желите јелпом да приступите датотеци, на пример:</para>
+
+              <screen><userinput>yelp file:///usr/share/help/C/nexaris-control-center/config-mouse.xml</userinput></screen>
+
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><option>help:</option></term>
+
+            <listitem>
+              <para>Користите ову путању када желите да приступите Мејтвим документима помоћи, који су обично писани у Докбук формату.</para>
+
+              <screen><userinput>yelp help:nexaris-terminal</userinput></screen>
+
+              <para>Ако желите да отворите документ помоћи у одређеном одељку, придодајте косу црту на крај путање, за којом следи иб одељка.</para>
+              
+              <screen><userinput>yelp help:nexaris-user-guide/yelp-advanced-cmdline</userinput></screen>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><option>man:</option></term>
+
+            <listitem>
+              <para>Користите ову путању када желите да приступите нарочитој страници упутства. Можете да придодате одељак странице упутства коју желите да прикажете ако постоји више страница упутства са истим називом. Број одељка треба ставити у заграде и може бити потребно избећи аргумент тако да шкољка не тумачи заграде.</para>
+
+              <screen><userinput>yelp man:nexaris-panel</userinput></screen>
+              
+              <para>или</para>
+
+              <screen><userinput>yelp 'man:intro(1)'</userinput>
+<userinput>yelp 'man:intro(2)'</userinput></screen>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><option>info:</option></term>
+
+            <listitem>
+              <para>Користите ову путању када желите да приступите нарочитој Гнуовој инфо страници.</para>
+
+              <screen><userinput>yelp info:make</userinput></screen>
+            </listitem>
+          </varlistentry>
+        </variablelist>
+    </section>
+   </section>
+
+    <section><info><title>Освежавање садржаја на захтев</title></info>
+      <para><application>Јелп прегледник помоћи</application> подржава тастере пречица <keycombo><keycap>Ктрл</keycap><keycap>R</keycap></keycombo>, који ће поново учитати Докбук документ који је тренутно отворен. Ово омогућава програмерима да виде измене у документу након њиховог уношења.</para>
+    </section>
+  </section>
+
+  <section xml:id="yelp-moreinfo"><info><title>Још информација</title></info>
+    <para>Овај одељак даје детаље неких помоћничких програма које <application>Јелп прегледник помоћи</application> користи, и обезбеђује ресурсе где можете наћи још информација о <application>Јелпу прегледнику помоћи</application>.</para>
+
+    <section><info><title>Чувар свитака</title></info>
+      <para><application>Јелп прегледник помоћи</application> користи чувара свитака да би створио табелу садржаја за Докбук и ХТМЛ документацију, и такође прати преводе за сваки документ.</para>
+    </section>
+
+    <section><info><title>Помагала Мејтове документације</title></info>
+      <para>Документација садржана у Мејту користи овај скуп помагала за разне ствари:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>За лако превођење докумената на разне језике.</para>
+          </listitem>
+
+          <listitem>
+            <para>Да обезбеди скуп алата да помогне паковање и инсталацију документације на тачна места и да региструје документацију чуварем свитака.</para>
+          </listitem>
+
+          <listitem>
+            <para>За обављање претварања из Докбук формата у формат погодан за приказивање.</para>
+          </listitem>
+        </itemizedlist><application>Јелп прегледник помоћи</application> се ослања на <link xlink:href="help:nexaris-doc-xslt">Nexaris XSLT Stylesheets</link> за обављање претварања из Докбука у ХТМЛ. <link xlink:href="help:nexaris-doc-make">Помагала изградње Мејтове документације</link> се ослањају на ауторе програма да би инсталирали и регистровали документацију у систему помоћи.</para>
+    </section>
+
+    <section><info><title>Матична страница и дописна листа</title></info>
+      <para>За више информација о <application>Јелпу прегледнику помоћи</application>, посетите матичну страницу пројекта документације, <uri xlink:href="http://nexaris-desktop.org">http://nexaris-desktop.org</uri>, или се пријавите на дописну листу, <uri xlink:href="http://ml.nexaris-desktop.org/listinfo/nexaris-dev">http://ml.nexaris-desktop.org/listinfo/nexaris-dev</uri>.</para>
+    </section>
+  </section>
+
+  <section xml:id="yelp-joininggdp"><info><title>Придруживање пројекту Мејтове документације</title></info>
+    <para>Ако сте заинтересовани да помогнете у стварању и ажурирању документације за Мејтов пројекат, посетите матичну страницу пројекта документације: <uri xlink:href="http://wiki.nexaris-desktop.org/dev-doc:doc-team-guide?s[]=users[]=guide#nexaris_documentation_team">http://wiki.nexaris-desktop.org/dev-doc:doc-team-guide?s[]=users[]=guide#nexaris_documentation_team</uri></para>
+  </section>
+</section>
+</chapter>

@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude" version="5.0" xml:id="nexaris-dconf" xml:lang="fr">
+    <info><title xml:lang="en">Desktop Settings Storage</title>
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Vincent Renardias</db:firstname>
+      </db:personname>
+      <db:email>vincent@ldsol.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>1998-2000.</db:year>
+      
+      <db:holder>Vincent Renardias</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Joaquim Fellmann</db:firstname>
+      </db:personname>
+      <db:email>joaquim@hrnet.fr</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2000.</db:year>
+      
+      <db:holder>Joaquim Fellmann</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Christophe Merlet</db:firstname>
+      </db:personname>
+      <db:email>redfox@redfoxcenter.org</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2000-2006.</db:year>
+      
+      <db:holder>Christophe Merlet</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Christophe Fergeau</db:firstname>
+      </db:personname>
+      <db:email>teuf@users.sourceforge.net</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2002-2003.</db:year>
+      
+      <db:holder>Christophe Fergeau</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Sun G11n</db:firstname>
+      </db:personname>
+      <db:email>gnome_int_l10n@ireland.sun.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2002.</db:year>
+      
+      <db:holder>Sun G11n</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Robert-André Mauchin</db:firstname>
+      </db:personname>
+      <db:email>zebob.m@pengzone.org</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2006-2008.</db:year>
+      
+      <db:holder>Robert-André Mauchin</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Stéphane Raimbault</db:firstname>
+      </db:personname>
+      <db:email>stephane.raimbault@gmail.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2007.</db:year>
+      
+      <db:holder>Stéphane Raimbault</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Yannick Tailliez</db:firstname>
+      </db:personname>
+      <db:email>ytdispatch-libre@yahoo.com</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2008.</db:year>
+      
+      <db:holder>Yannick Tailliez</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Claude Paroz</db:firstname>
+      </db:personname>
+      <db:email>claude@2xlibre.net</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2008-2010.</db:year>
+      
+      <db:holder>Claude Paroz</db:holder>
+    </db:copyright>
+  
+    <db:othercredit class="translator">
+      <db:personname>
+        <db:firstname>Gérard Baylard</db:firstname>
+      </db:personname>
+      <db:email>gerard dot b at bbox dot fr</db:email>
+    </db:othercredit>
+    <db:copyright>
+      
+        <db:year>2010</db:year>
+      
+      <db:holder>Gérard Baylard</db:holder>
+    </db:copyright>
+  </info>
+
+  <highlights>
+    <para>Ce chapitre décrit comment sont stockés vos paramètres de bureau Nexaris, et comment les récupérer ou les modifier à l’aide d'outils en ligne de commande<command>dconf</command> ou <command>gsettings</command>, ou via l'application en GUID <application>Dconf Editor</application>.</para>
+  </highlights>
+
+  <section xml:id="nexaris-dconf-intro"><info><title>Introduction</title></info>
+    <para>Les paramètres de votre bureau Nexaris sont gérés et stockés par <application>dconf</application>, lequel est un système de configuration basé sur des clés pour les configurations matérielles et logicielles.</para>
+
+    <para><application>dconf</application> utilise plusieurs fichiers de base de données au format binaire GVDB, une base de données par fichier. Un profil dconf se compose d’un seul fichier, au format texte brut, qui contient une liste de fichiers de base de données au format GVDB. Tous les profils dconf sont stockés dans le répertoire <filename class="directory">/etc/dconf/profile</filename>  .</para>
+    <para>Dans la plupart des systèmes, il n’y a pas de fichier de profil dconf puisqu’ils utilisent uniquement la base de données par défaut, user.db laquelle est stockée dans ~/. config/dconf/user. Dans ce cas, il n’y a pas de configuration à l’échelle du système, c’est-à-dire que les utilisateurs ont simplement leurs propres paramètres.</para>
+    <para>Exemple de contenu pour le profil utilisateur (/etc/dconf/profile/user file) :</para>
+
+<literallayout xml:lang="en">user-db: user
+system-db: local
+system-db: site
+system-db: distro</literallayout>
+
+    <para>Le profil Dconf précédent contient 4 fichiers GVDB, un par ligne.</para>
+
+    <itemizedlist>
+      <listitem>
+        <para><database class="name">user</database> est le nom des bases de données de l'utilisateur. Elles se trouvent généralement dans le dossier <filename class="directory">~/.config/dconf</filename></para>
+      </listitem>
+      <listitem>
+        <para><database class="name">local</database>, <database class="name">site</database> et <database class="name">distro</database> sont des bases de données système. Elles se trouvent généralement dans le dossier <filename class="directory">/etc/dconf/db</filename></para>
+      </listitem>
+    </itemizedlist>
+
+    <para>Chacune de ces bases de données stocke des paires clé-valeur à l'aide d'une structure de données de table de hachage, qui peut mapper des clés de chaîne à des valeurs GVariant d'une manière extrêmement efficace pour les recherches. La préférence de recherche est déterminée par l'ordre d'apparition dans le fichier de profil dconf, les bases de données de l'utilisateur ayant la préférence la plus élevée dans l'exemple de profil dconf précédent. Les clés provenant de plusieurs sources de configuration coexistent dans une structure arborescente logique. Les entrées de table de hachage clé-valeur de Nexaris Desktop se trouvent sous le nœud logique /org/nexaris, qui sont généralement stockées dans les bases de données de l'utilisateur.</para>
+
+    <note>
+      <para>Se reporter à <link xlink:href="man:dconf(7)"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>7</manvolnum></citerefentry></link> pour plus d’informations sur le système de configuration Dconf.</para>
+    </note>
+
+  <section xml:id="nexaris-dconf-one-read"><info><title>Pour lire la valeur d'une clé dconf</title></info>
+    
+
+    <para>La valeur d’une clé dconf peut être lue en utilisant  les outils de ligne de commande<command>dconf</command> ou <command>gsettings</command>, ou l'application GUI <application>Dconf Editor</application>.</para>
+
+    <para>Cette section montre comment lire l’image d’arrière-plan de votre bureau Nexaris, ces valeurs sont stockées dans la clé dconf :</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/nomdefichier-image</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>La figure suivante affiche le chemin complet de cette clé dconf. Notez que les autres répertoires n’ont pas été développés, ou ils ont été supprimés, et seules sont affichées les clés pour le répertoire dconf :</para>
+
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/</para>
+      </listitem>
+    </itemizedlist>
+
+    <figure xml:id="dconf-logical-full-bakgroud-keys-fig"><info><title>/org/nexaris/desktop/background/ répertoire dconf</title></info>
+       
+      <mediaobject><imageobject> <imagedata fileref="figures/org_nexaris_desktop_background_logical_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Figure montrant le contenu du répertoire dconf /org/nexaris/desktop/background/ </phrase> </textobject></mediaobject>
+    </figure>
+
+    <para>Vous pouvez lire la valeur d’une clé dconf :</para>
+
+    <section xml:id="read-key-dconf-using-dconf-editor"><info><title>Utilisation de l’application dconf-editor</title></info>
+      
+      <para>Pour afficher la valeur d’une clé dconf à l’aide de l’application <application>Dconf Editor</application>, effectuer les étapes suivantes :</para>
+      <orderedlist>
+        <listitem>
+          <para>Choisissez <menuchoice><guimenu>Applications</guimenu><guimenuitem>Outils système</guimenuitem><guimenuitem>Éditeur Ddconf</guimenuitem></menuchoice> depuis la panneau du haut.</para>
+        </listitem>
+        <listitem>
+          <para>Cliquez sur les dossiers pour obtenir le chemin complet vers le répertoire dconf.</para>
+        </listitem>
+      </orderedlist>
+
+      <figure><info><title>Dconf-Editor montrant la valeur de la clé /org/nexaris/desktop/background/picture-filename</title></info>
+        
+        <screenshot>
+          <mediaobject><imageobject> <imagedata fileref="figures/picture_filename_dconf_key_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Dconf-Editor montrant la valeur de la clé /org/nexaris/desktop/background/picture-filename</phrase> </textobject></mediaobject>
+        </screenshot>
+      </figure>
+    </section>
+
+    <section xml:id="read-key-dconf-using-dconf"><info><title>Utilisation de l’outil de ligne de commande dconf</title></info>
+      
+      <para>Pour lire la valeur d’une clé dconf à l’aide de l’outil de ligne de commande <command>dconf</command>, exécutez la commande suivante :</para>
+      <screen>$ dconf read /org/nexaris/desktop/background/picture-filename
+'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Dark.png'</screen>
+      <para>Synopsis :</para>
+      <synopsis>dconf read [-d] KEY</synopsis>
+      <para>Se référer à<link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> pour davantage d'informations concernant l'utilisation de l'outil en ligne de commande <command>dconf</command>.</para>
+      <tip><para>Vous pouvez utiliser la touche <keycap>Tab</keycap> pour compléter automatiquement le chemin de la clé dconf.</para></tip>
+    </section>
+
+    <section xml:id="read-key-dconf-using-gsettings"><info><title>Utilisation de l’outil de ligne de commande gsettings</title></info>
+      
+      <para>Pour lire la valeur d’une clé dconf à l’aide de l’outil en ligne de commande <command>gsettings</command>, exécutez la commande suivante :</para>
+      <screen>$ gsettings get org.nexaris.background picture-filename
+'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Dark.png'</screen>
+      <para>Synopsis :</para>
+      <synopsis>gsettings [--schemadir SCHEMADIR] get SCHEMA[:PATH] KEY</synopsis>
+      <para>Se référer à <link xlink:href="man:gsettings"><citerefentry><refentrytitle>gsettings</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> pour davantage d'informations concernant l'utilisation de l'outil en ligne de commande <command>gsettings</command>.</para>
+    </section>
+  </section>
+
+  <section xml:id="nexaris-dconf-one-change"><info><title>Pour changer la valeur d’une clé dconf</title></info>
+    
+
+    <para>La valeur d’une clé dconf peut être modifiée à l’aide de la commande <command>dconf</command> ou de l’application <application>Éditeur Dconf</application>.</para>
+    <para>Cette section montre comment changer l’image d’arrière-plan de votre bureau Nexaris, ces valeurs sont stockées dans la clé dconf :</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/nomdefichier-image</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>La figure suivante affiche le chemin complet de cette clé dconf. Notez que les autres répertoires n’ont pas été développés, ou ils ont été supprimés, et seules sont affichées les clés pour le répertoire dconf :</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/</para>
+      </listitem>
+    </itemizedlist>
+
+    <figure xml:id="dconf-logical-short-bakgroud-keys-fig"><info><title>/org/nexaris/desktop/background/ répertoire dconf</title></info>
+      
+      <mediaobject><imageobject> <imagedata fileref="figures/org_nexaris_desktop_background_only_logical_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Figure montrant le contenu du répertoire dconf /org/nexaris/desktop/background/.</phrase> </textobject></mediaobject>
+    </figure>
+
+    <para>Vous pouvez modifier la valeur d’une clé dconf :</para>
+
+    <section xml:id="modify-key-dconf-using-dconf-editor"><info><title>Utilisation de l’application dconf-editor</title></info>
+      
+      <para>Pour éditer l'image d'arrière plan de votre bureau Nexaris dans <application>Dconf Editor</application>, effectuer les étapes suivantes :</para>
+
+      <orderedlist>
+        <listitem>
+            <para>Choisissez <menuchoice><guimenu>Applications</guimenu><guimenuitem>Outils système</guimenuitem><guimenuitem>Éditeur Ddconf</guimenuitem></menuchoice> depuis la panneau du haut.</para>
+        </listitem>
+        <listitem>
+          <para>Cliquez sur les dossiers pour obtenir le chemin complet vers le répertoire dconf, puis cliquez sur la clé dconf pour modifier sa valeur.</para>
+        </listitem>
+        <listitem>
+           <para>Entrez la nouvelle valeur dans la zone de texte <guilabel>Valeur personnalisée</guilabel>.</para>
+        </listitem>
+        <listitem>
+           <para>Cliquez sur le bouton Cocher pour appliquer la modification.</para>
+        </listitem>
+      </orderedlist>
+
+      <figure><info><title>Modification de la valeur de la clé /org/nexaris/desktop/background/picture-filename dans la boîte de dialogue Dconf-Editor</title></info>
+        
+        <screenshot>
+          <mediaobject><imageobject> <imagedata fileref="figures/picture_filename_dconf_key_edit.png" format="PNG"/> </imageobject> <textobject> <phrase>Modification de la valeur de la clé /org/nexaris/desktop/background/picture-filename dans la boîte de dialogue Dconf-Editor</phrase> </textobject></mediaobject>
+        </screenshot>
+      </figure>
+    </section>
+
+    <section xml:id="modify-key-dconf-using-dconf"><info><title>Utilisation de l’outil de ligne de commande dconf</title></info>
+      
+      <para>Pour changer l'image d'arrière plan de votre bureau Nexaris, exécuter la commande suivante :</para>
+      <screen>$ dconf write /org/nexaris/desktop/background/picture-filename \
+"'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'"</screen>
+      <para>Synopsis :</para>
+      <synopsis xml:lang="en">dconf write KEY VALUE</synopsis>
+      <para>Reportez-vous à <link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> pour plus d’informations sur l’utilisation de <command>dconf</command>.</para>
+    </section>
+
+    <section xml:id="modify-key-dconf-using-gsettings"><info><title>Utilisation de l’outil de ligne de commande gsettings</title></info>
+      
+      <para>Pour changer l'image d'arrière plan de votre bureau Nexaris, exécuter la commande suivante :</para>
+      <screen>$ gsettings set org.nexaris.background picture-filename \
+"'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'"</screen>
+      <para>Synopsis :</para>
+      <synopsis>gsettings [--schemadir SCHEMADIR] set SCHEMA[:PATH] KEY VALUE</synopsis>
+      <para>Reportez-vous à <link xlink:href="man:gsettings"><citerefentry><refentrytitle>gsettings</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> pour plus d’informations sur l’utilisation de <command>dconf</command>.</para>
+    </section>
+  </section>
+
+  <section xml:id="nexaris-dconf-some-changes"><info><title>Pour changer la valeur de plusieurs clés dconf</title></info>
+    
+
+    <para>Pour changer la valeur de plusieurs clés dconf en même temps, effectuez les étapes suivantes :</para>
+    <orderedlist>
+      <listitem>
+        <para>Extrayez le contenu d’un répertoire dconf dans un nouveau fichier en texte brut :</para>
+        <screen>$ dconf dump /org/nexaris/desktop/background/ &gt; file.dconf</screen>
+      </listitem>
+      <listitem>
+        <para>Effectuez des modifications dans le fichier texte brut</para>
+<literallayout>[/]
+color-shading-type='vertical-gradient'
+primary-color='rgb(88,145,188)'
+picture-options='zoom'
+picture-filename='/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'
+secondary-color='rgb(60,143,37)'
+</literallayout>
+      </listitem>
+      <listitem>
+        <para>Chargez le contenu du fichier en texte brut dans un répertoire dconf</para>
+        <screen>$ dconf load /org/nexaris/desktop/background/ &lt; file.dconf</screen>
+      </listitem>
+    </orderedlist>
+    <tip><para>Vous pouvez également extraire/charger plusieurs répertoires à la fois, par exemple pour sauvegarder et restaurer toutes les configurations de votre bureau Nexaris :</para>
+        <screen>$ dconf dump /org/nexaris/ &gt; backup.dconf
+$ dconf load /org/nexaris/ &lt; backup.dconf</screen>
+    </tip>
+
+    <para>Se référer à<link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> pour davantage d'informations concernant l'utilisation de l'outil en ligne de commande <command>dconf</command>.</para>
+
+  </section>
+
+  </section>
+
+  <xi:include href="gosdconfkeys.xml"/>   <!-- List of dconf keys -->
+
+</chapter>

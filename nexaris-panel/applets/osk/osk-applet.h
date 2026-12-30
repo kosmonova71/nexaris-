@@ -31,6 +31,11 @@ struct _OskApplet {
    * query of the running nexaris-osk, so "toggled" does not re-issue
    * a show/hide command. */
   gboolean updating;
+
+  /* Session bus connection used for the org.nexaris.OSK.Status
+   * interface (visibility query/control + PropertiesChanged). */
+  GDBusConnection *bus;
+  gulong signal_id;
 };
 
 struct _OskAppletClass {

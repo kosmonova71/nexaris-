@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude" version="5.0" xml:id="nexaris-dconf" xml:lang="sr">
+    <info><title>Смештај поставки радне површи</title></info>
+
+  <highlights>
+    <para>Ово поглавље описује како су смештене ваше поставке Мејтове радне површи, и како да их нађете или измените користећи алате линије наредби <command>„dconf“</command> или <command>„gsettings“</command>, или <application>Д-конф уређивач</application> програм са графичким сучељем.</para>
+  </highlights>
+
+  <section xml:id="nexaris-dconf-intro"><info><title>Увод</title></info>
+    <para>Поставкама ваше Мејтове радне површи управља и чува <application>dconf</application>, који је на кључу заснован систем подешавања за хардверска и софтверска подешавања.</para>
+
+    <para><application>„dconf“</application> користи неколико датотека базе података у „GVDB“ бинарном формату, једну базу података по датотеци. дконф профил се састоји од једне датотеке, у формату обичног текста, који садржи списак датотека базе података у „GVDB“ формату. Сви дконф профили се чувају у фасцикли <filename class="directory">/etc/dconf/profile</filename>.</para>
+    <para>На већини система, не постоји датотека дконф профила јер користи само основну базу података, „user.db“ која се налази у „~/.config/dconf/user“. У том случају, не постоји свеопштесистемска поставка, тј. корисници имају само своје сопствене поставке.</para>
+    <para>Пример садржаја за кориснички профил (датотека „/etc/dconf/profile/user“):</para>
+
+<literallayout>user-db: user
+system-db: local
+system-db: site
+system-db: distro</literallayout>
+
+    <para>Претходни дконф профил садржи 4 GVDB датотеке, једну у једном реду</para>
+
+    <itemizedlist>
+      <listitem>
+        <para><database class="name">„user“</database> јесте назив корисникових база података. Обично се налазе фасцикли <filename class="directory">„~/.config/dconf“</filename></para>
+      </listitem>
+      <listitem>
+        <para><database class="name">„local“</database>, <database class="name">„site“</database> и <database class="name">„distro“</database> јесу системске базе података. Обично се налазе у фасцикли <filename class="directory">„/etc/dconf/db“</filename></para>
+      </listitem>
+    </itemizedlist>
+
+    <para>Свака од ових база података чува парове кључ/вредност користећи структуру података хеш мапе, која може мапирати кључеве ниски у вредности „GVariant“ на начин који је изузетно ефикасан за тражење. Поставка претраживања се одређује редоследом појављивања у датотеци дконф профила, а корисничке базе података имају највише преферене у претходном примеру дконф профила. Кључеви из више извора подешавања коегзистирају у логичкој структури стабла. Уноси хешмапе кључа/вредности Мејтове радне површи налазе се под логичким чвором „/org/nexaris“, који се обично чувају у корисничким базама података.</para>
+
+    <note>
+      <para>Погледајте <link xlink:href="man:dconf(7)"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>7</manvolnum></citerefentry></link> за више информација о дконф систему подешавања.</para>
+    </note>
+
+  <section xml:id="nexaris-dconf-one-read"><info><title>Читање вредности д-конф кључа</title></info>
+    
+
+    <para>Вредност д-конф кључа се може прочитати коришћењем алата линије наредби <command>„dconf“</command> или <command>„gsettings“</command>, или графичког програма <application>Уређивач д-подешавања</application>.</para>
+
+    <para>Овај одељак показује како да читате слику позадине Мејтове радне површи, та вредност се чува у д-конф кључу:</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/picture-filename</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>Следећа слика приказује пуну путању до тог д-конф кључа. Приметите да остали директоријуми нису раширени, или су уклоњени, и само су приказали кључеве за директоријум д-конфа:</para>
+
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/</para>
+      </listitem>
+    </itemizedlist>
+
+    <figure xml:id="dconf-logical-full-bakgroud-keys-fig"><info><title>/org/nexaris/desktop/background/ д-конф директоријум</title></info>
+       
+      <mediaobject><imageobject> <imagedata fileref="figures/org_nexaris_desktop_background_logical_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Слика која приказује садржај „/org/nexaris/desktop/background/“ директоријума д-конфа.</phrase> </textobject></mediaobject>
+    </figure>
+
+    <para>Можете да читате вредност д-конф кључа:</para>
+
+    <section xml:id="read-key-dconf-using-dconf-editor"><info><title>Користећи графички програм „Уређивач д-подешавања“</title></info>
+      
+      <para>Да прикажете вредност д-конф кључа користећи <application>Уређивача д-подешавања</application>, урадите следеће:</para>
+      <orderedlist>
+        <listitem>
+          <para>Изаберите „<menuchoice><guimenu>Програми</guimenu><guimenuitem>Системске алатке</guimenuitem><guimenuitem>Уређивач д-подешавања</guimenuitem></menuchoice>“ са горњег панела.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните на фасцикле да добијете пуну путању до директоријума д-конфа.</para>
+        </listitem>
+      </orderedlist>
+
+      <figure><info><title>Уређивач д-подешавања показује вредност кључа „/org/nexaris/desktop/background/picture-filename“</title></info>
+        
+        <screenshot>
+          <mediaobject><imageobject> <imagedata fileref="figures/picture_filename_dconf_key_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Уређивач д-подешавања показује вредност кључа „/org/nexaris/desktop/background/picture-filename“</phrase> </textobject></mediaobject>
+        </screenshot>
+      </figure>
+    </section>
+
+    <section xml:id="read-key-dconf-using-dconf"><info><title>Коришћење алата линије наредби д-конфа</title></info>
+      
+      <para>Да прочитате вредност д-конф кључа користећи алат линије наредби <command>„dconf“</command>, покрените следећу наредбу:</para>
+      <screen>$ dconf read /org/nexaris/desktop/background/picture-filename
+'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Dark.png'</screen>
+      <para>Сиже:</para>
+      <synopsis>dconf read [-d] КЉУЧ</synopsis>
+      <para>Погледајте <link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> за више информација о томе како да користите алат линије наредби <command>„dconf“</command>.</para>
+      <tip><para>Можете да користите тастер <keycap>Таб</keycap> за самодовршавање путање до д-конф кључа.</para></tip>
+    </section>
+
+    <section xml:id="read-key-dconf-using-gsettings"><info><title>Коришћење алата линије наредби г-подешавања</title></info>
+      
+      <para>Да прочитате вредност д-конф кључа користећи алат линије наредби <command>„gsettings“</command>, покрените следећу наредбу:</para>
+      <screen>$ gsettings get org.nexaris.background picture-filename
+'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Dark.png'</screen>
+      <para>Сиже:</para>
+      <synopsis>gsettings [--schemadir ШЕМАДИР] get ШЕМА[:ПУТАЊА] КЉУЧ</synopsis>
+      <para>Погледајте <link xlink:href="man:gsettings"><citerefentry><refentrytitle>gsettings</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> за више информација о томе како да користите алат линије наредби <command>„gsettings“</command>.</para>
+    </section>
+  </section>
+
+  <section xml:id="nexaris-dconf-one-change"><info><title>Promena вредности д-конф кључа</title></info>
+    
+
+    <para>Вредност д-конф кључа се може izmeniti коришћењем алата линије наредби <command>„dconf“</command> или графичког програма <application>Уређивач д-подешавања</application>.</para>
+    <para>Овај одељак показује како да измените слику позадине Мејтове радне површи, та вредност се чува у д-конф кључу:</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/picture-filename</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>Следећа слика приказује пуну путању до тог д-конф кључа. Приметите да остали директоријуми нису раширени, или су уклоњени, и само су приказали кључеве за директоријум д-конфа:</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/</para>
+      </listitem>
+    </itemizedlist>
+
+    <figure xml:id="dconf-logical-short-bakgroud-keys-fig"><info><title>/org/nexaris/desktop/background/ д-конф директоријум</title></info>
+      
+      <mediaobject><imageobject> <imagedata fileref="figures/org_nexaris_desktop_background_only_logical_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Слика која приказује садржај „/org/nexaris/desktop/background/“ директоријума д-конфа.</phrase> </textobject></mediaobject>
+    </figure>
+
+    <para>Можете да измените вредност д-конф кључа:</para>
+
+    <section xml:id="modify-key-dconf-using-dconf-editor"><info><title>Користећи графички програм „Уређивач д-подешавања“</title></info>
+      
+      <para>Да уредите слику позадине Мејтове радне површи у <application>Уређивачу д-подешавања</application>, урадите следеће:</para>
+
+      <orderedlist>
+        <listitem>
+            <para>Изаберите „<menuchoice><guimenu>Програми</guimenu><guimenuitem>Системске алатке</guimenuitem><guimenuitem>Уређивач д-подешавања</guimenuitem></menuchoice>“ са горњег панела.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните на фасцикле да добијете пуну путању до директоријума д-конфа, и затим кликните на д-конф кључ да уредите његову вредност.</para>
+        </listitem>
+        <listitem>
+           <para>Упишите нову вредност у текстуално поље <guilabel>Произвољна вредност</guilabel>.</para>
+        </listitem>
+        <listitem>
+           <para>Кликните на дугме за штиклирање да примените измене.</para>
+        </listitem>
+      </orderedlist>
+
+      <figure><info><title>Уређивање вредности кључа „/org/nexaris/desktop/background/picture-filename“ у прозорчету уређивача д-подешавања</title></info>
+        
+        <screenshot>
+          <mediaobject><imageobject> <imagedata fileref="figures/picture_filename_dconf_key_edit.png" format="PNG"/> </imageobject> <textobject> <phrase>Уређивање вредности кључа „/org/nexaris/desktop/background/picture-filename“ у прозорчету уређивача д-подешавања</phrase> </textobject></mediaobject>
+        </screenshot>
+      </figure>
+    </section>
+
+    <section xml:id="modify-key-dconf-using-dconf"><info><title>Коришћење алата линије наредби д-конфа</title></info>
+      
+      <para>Да измените слику позадине Мејтове радне површи, покрените следећу наредбу:</para>
+      <screen>$ dconf write /org/nexaris/desktop/background/picture-filename \
+"'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'"</screen>
+      <para>Сиже:</para>
+      <synopsis>dconf write КЉУЧ ВРЕДНОСТ</synopsis>
+      <para>Погледајте <link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> за више информација о томе како да користите <command>„dconf“</command>.</para>
+    </section>
+
+    <section xml:id="modify-key-dconf-using-gsettings"><info><title>Коришћење алата линије наредби г-подешавања</title></info>
+      
+      <para>Да измените слику позадине Мејтове радне површи, покрените следећу наредбу:</para>
+      <screen>$ gsettings set org.nexaris.background picture-filename \
+"'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'"</screen>
+      <para>Сиже:</para>
+      <synopsis>gsettings [--schemadir ШЕМАДИР] set ШЕМА[:ПУТАЊА] КЉУЧ ВРЕДНОСТ</synopsis>
+      <para>Погледајте <link xlink:href="man:gsettings"><citerefentry><refentrytitle>gsettings</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> за више информација о томе како да користите <command>„dconf“</command>.</para>
+    </section>
+  </section>
+
+  <section xml:id="nexaris-dconf-some-changes"><info><title>Промена вредности неколико д-конф кључа</title></info>
+    
+
+    <para>Да измените вредност неколико кључа д-конфа у исто време, урадите следеће:</para>
+    <orderedlist>
+      <listitem>
+        <para>Изнесите садржај д-конф директоријума у нову датотеку обичног текста:</para>
+        <screen>$ dconf dump /org/nexaris/desktop/background/ &gt; file.dconf</screen>
+      </listitem>
+      <listitem>
+        <para>Направите измене у датотеци обичног текста</para>
+<literallayout>[/]
+color-shading-type='vertical-gradient'
+primary-color='rgb(88,145,188)'
+picture-options='zoom'
+picture-filename='/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'
+secondary-color='rgb(60,143,37)'
+</literallayout>
+      </listitem>
+      <listitem>
+        <para>Учитајте садржај датотеке обичног текста у директоријум д-конфа</para>
+        <screen>$ dconf load /org/nexaris/desktop/background/ &lt; file.dconf</screen>
+      </listitem>
+    </orderedlist>
+    <tip><para>Можете такође да изнесете/учитате неколико директоријума одједном, тј. да направите резерву и да вратите сва подешавања ваше Мејтове радне површи:</para>
+        <screen>$ dconf dump /org/nexaris/ &gt; backup.dconf
+$ dconf load /org/nexaris/ &lt; backup.dconf</screen>
+    </tip>
+
+    <para>Погледајте <link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> за више информација о томе како да користите алат линије наредби <command>„dconf“</command>.</para>
+
+  </section>
+
+  </section>
+
+  <xi:include href="gosdconfkeys.xml"/>   <!-- List of dconf keys -->
+
+</chapter>

@@ -1,0 +1,881 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="basic-skills" xml:lang="nl">
+    <info><title>Basisvaardigheden</title></info>
+
+<!-- Maintained for 2.8 compatibility -->
+<anchor xml:id="part1-1"/>
+<anchor xml:id="gosbasic-1"/>
+<anchor xml:id="gosbasic-46"/> <!-- was Using Windows -->
+
+<highlights>
+  <para>Dit hoofdstuk introduceert de basisvaardigheden die U nodig zal hebben om te werken met de Nexaris Desktop.</para>
+</highlights>
+
+<section xml:id="mouse-skills"><info><title>Muisvaardigheden</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosbasic-2"/>
+
+  <indexterm><primary>basisvaardigheden</primary> <secondary>muisvaardigheden</secondary></indexterm>
+  <indexterm><primary>muis</primary> <secondary>basisvaardigheden</secondary></indexterm>
+  
+  <!-- Notes for future development of the mouse section
+  Contents list:
+  * buttons
+  * click, drag, etc
+  * what you actually do with those: the concept of focus, selection, etc. 
+    basically, an introduction to the 'noun, verb' grammar of GUIs
+  * pointers
+  -->
+
+  <para>Deze sectie beschrijft hetgeen de muisknoppen doen, en wat verschillende muisaanwijzers betekenen.</para>
+
+    <para>Een muis is een aanwijsapparaat die U de muisaanwijzer laat bewegen op het scherm. De muisaanwijzer is meestal een kleine pijl net welke U objecten op het scherm aanwijst. Het indrukken van een muisknop verricht een bepaalde actie op het object waar de muisaanwijzer op gelokaliseerd is, afhankelijk van welke knop U indrukt.</para>
+
+  <section xml:id="mouse-conventions"><info><title>Muisknop gebruik</title><titleabbrev>Toetsen</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosgetstarted-44"/>
+
+    <indexterm><primary>muis</primary><secondary>knop gebruik</secondary></indexterm>
+
+    <para>De instructies in deze handleiding zijn bedoeld voor drie knopige, rechtshandige muisapparaten, de meest gebruikte soort. Als U een ander soort muis of aanwijsapparaat gebruikt, dan zal u de corresponderende knoppen op uw muis te vinden. Als U een linkshandige muis gebruikt, zie de paragraaf betreft het instellen van uw muis oriëntatie hieronder.</para>
+
+        <note><para>Als U uw muisapparaat instelt als linkshandig, dan zal U het muisknop gebruik zoals gebruikt in deze handleiding om dienen te draaien. Deze implicatie zal gewoonlijk ook gelden in de meeste documentatie en in vele applicaties.</para></note>
+
+    <para xml:lang="en">Some mice lack a middle button. If you have a two-button mouse device,
+    then your system may be configured to use <firstterm>chording</firstterm> to allow middle button simulation. If chording is activated,
+    you press the left and right mouse buttons simultaneously, to simulate the 
+    the middle mouse button. A middle mouse button is by no means necessary to use Nexaris.</para>
+
+    <para>De muisknop gebruiken zoals gebruikt in deze handleiding zijn als volgt:</para>
+    <variablelist>
+      <varlistentry>
+        <term>Linkermuisknop</term>
+        <listitem><para>De knop aan de linkerkant van uw muisapparaat. Dit is de hoofdknop, gebruikt voor selecteren, activeren, indrukken van knoppen etc... Wanneer U verteld word te "klikken" wordt hiermee bedoeld dat u klikt met de linkermuisknop tenzij anders aangewezen.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Middelmuisknop</term>
+        <listitem><para>De middelmuisknop van het muisapparaat. Op vele muizen met een scrolwiel kan het scrolwiel ingedrukt worden voor een middelmuisknop klik.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Rechtermuisknop</term>
+        <listitem><para>De knop aan de rechterkant van een muisapparaat. Regelmatig geeft deze knop een contextmenu weer voor het object onder de aanwijzer.</para></listitem>
+      </varlistentry>
+    </variablelist>
+
+    <para>Gebruik <application>Muisvoorkeuren</application> om de oriëntatie van uw muisapparaat om te draaien. U dient dan het muisknop gebruik zoals gebruikt in deze handleiding en andere Nexaris documentatie om te draaien. Zie <xref linkend="prefs-mouse"/> voor meer informatie betreft het instellen van uw muisvoorkeuren.</para>
+
+  </section>
+
+  <section xml:id="mouse-actions"><info><title>Muisacties</title><titleabbrev>Acties</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosgetstarted-45"/>
+    <anchor xml:id="gosbasic-6"/>
+    
+    <indexterm><primary>muis</primary> <secondary>actiegebruiken</secondary></indexterm>
+    <indexterm><primary>muis</primary> <secondary>actieterminology</secondary> </indexterm>
+    
+    <para>De volgende gebruiken zijn in gebruik in deze handleiding om acties te omschrijven die met de muis uitgevoerd worden:</para>
+    
+    <!-- convert to variablelist -->
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="36.36*"/>
+        <colspec colname="colspec1" colwidth="63.64*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Actie</para>
+            </entry>
+            <entry>
+              <para>Betekenis</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Klik</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Het indrukken en loslaten van de linkermuisknop, zonder de muis te bewegen.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Linkerklik</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Gelijk aan <emphasis>klik</emphasis>. De term "linkerklik" wordt gebruikt wanneer er verwarring kan zijn met <emphasis>rechterklik</emphasis>. </para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Middelklik</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Het indrukken en loslaten van de middelmuisknop, zonder de muis te bewegen.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Rechtsklik</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Het indrukken en loslaten van de rechtermuisknop, zonder de muis te bewegen.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Dubbelklik</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Druk de muisknop in en laat deze tweemaal snel achter elkaar los zonder de muis te bewegen. Je kan de gevoeligheid van dubbelklikken configureren door de <emphasis>Dubbelklik Timout</emphasis> instelling te veranderen: zie <xref linkend="prefs-mouse"/> voor meer informatie.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Klik en sleep</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Druk de linkermuisknop in en laat deze niet los, beweeg dan de muis nog steeds ingedrukt, en uiteindelijk laat de knop los.</para>
+                            
+              <para>Het slepen met de muis wordt gebruikt in veel verschillende situaties. Dit verplaatst een object op het scherm met de muis. Het object wordt <emphasis>losgelaten</emphasis> op de locatie waar de muisknop wordt losgelaten. Deze actie wordt ook <emphasis>slepen en neerzetten</emphasis> genoemd. Het klikken op een element van de interface om deze te verplaatsen wordt soms een <emphasis>greep</emphasis> genoemd.</para>		  
+			  
+			                
+              <para>Bijvoorbeeld, U kan de positie van een venster veranderen door deze bij de titelbalk te verslepen, of een bestand door middel van het verslepen van het icoon van een venster en deze los te laten in een ander venster.</para>           
+              
+              <para>De linkermuisknop wordt gewoonlijk gebruikt voor het uitvoeren van sleepacties, hoewel de middelmuisknop soms gebruikt wordt voor een alternatieve sleepactie </para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Klik en vasthouden</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Druk de linkermuisknop in een houdt deze vast.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    
+    <indexterm><primary>muis</primary> <secondary>acties</secondary></indexterm>
+
+    <para>U kan de volgende acties uitvoeren met de muis:</para>
+    
+    <!--
+    Problem with the word 'action' here, since it's already used
+    to describe things like click, drag, etc. Suggestion: tasks?
+    -->
+
+    <variablelist>
+      <varlistentry>
+        <term>Linkermuisknop</term>
+        <listitem>
+          <itemizedlist>
+            <listitem><para>Tekst selecteren</para></listitem>
+            <listitem><para>Elementen selecteren.</para></listitem>
+            <listitem><para>Elementen verslepen.</para></listitem>
+            <listitem><para>Elementen activeren.</para></listitem>
+          </itemizedlist>        
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Middelmuisknop</term>
+        <listitem>
+          <itemizedlist>
+            <listitem><para>Tekst plakken.</para></listitem>
+            <listitem><para>Elementen verplaatsen.</para></listitem>
+            <listitem><para>Beweeg vensters naar achteren.</para></listitem>
+          </itemizedlist>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Rechtermuisknop</term>
+        <listitem><para>Gebruik de rechtermuisknop om een context menu van een element te openen indien van toepassing. Voor de meeste elementen, kan u ook de <keycombo>Shift<keycap/><keycap>F10</keycap></keycombo> toetsenbord sneltoets gebruiken voor het openen van het context menu wanneer het object geselecteerd is.</para></listitem>
+      </varlistentry>
+    </variablelist>
+
+    <para>Bijvoorbeeld, wanneer bestanden in de bestandsmanager zichtbaar zijn, U selecteert een bestand door met de linkermuisknop op het bestand te klikken en U opent het bestand door te dubbelklikken met de linkermuisknop. Klikken met de rechtermuisknop opent het contextmenu voor dat bestand.</para>
+
+    <tip><para>In de meeste applicaties kan U tekst selecteren met de linkermuisknop en plakken in een andere applicatie door middel van de middelmuisknop. Dit heet primaire selectie plakken, en dit werkt onafhankelijk van uw normale klembord operaties.</para></tip>
+
+    <tip><para>Om meerdere elementen te selecteren, U kan de <keycap>Ctrl</keycap> knop ingedrukt houden om meerdere elementen te selecteren, of de <keycap>Shift</keycap> knop ingedrukt houden om een ononderbroken reeks van elementen te selecteren.U kan ook een <firstterm>selectiekader</firstterm> slepen om meerdere elementen te selecteren door te beginnen te slepen in een lege ruimte en een vierkant te vormen.</para></tip>
+
+  </section>
+
+  <section xml:id="mouse-pointers"><info><title>Muisaanwijzers</title><titleabbrev>Aanwijzers</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-7"/>
+
+    <indexterm><primary>muis</primary> <secondary>aanwijzers</secondary></indexterm>
+    <indexterm><primary>aanwijzers</primary> <see>muisaanwijzers</see></indexterm>
+
+    <para>Als U de muis gebruikt kan het uiterlijk van de muisaanwijzer veranderen. Het uiterlijk van de aanwijzer geeft feedback betreft een bepaalde operatie, locatie of toestand.</para>
+
+   <para>De volgende muisaanwijzers worden getoond als uw muis over verschillende objecten op het scherm beweegt.</para>
+   
+   <note><para>Uw muisaanwijzers zullen verschillen van deze getoond hier als U een ander aanwijzer-thema gebruikt. Uw distributeur or verkoper kan een afwijkend standaard-thema hebben ingesteld. </para></note>
+   
+   <variablelist>
+      <varlistentry>
+        <term><inlinemediaobject><imageobject><imagedata format="PNG" fileref="figures/normal_pointer.png"/></imageobject><textobject><phrase>Normale aanwijzer.</phrase></textobject></inlinemediaobject> Normale aanwijzer</term>
+        <listitem><para>Deze aanwijzer verschijnt tijdens normaal gebruik van de muis.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject><imageobject><imagedata format="PNG" fileref="figures/busy_pointer.png"/></imageobject><textobject><phrase>Bezig aanwijzer.</phrase></textobject></inlinemediaobject> Bezig aanwijzer</term>
+        <listitem><para>Deze aanwijzer verschijnt over een venster dat bezig is met het uitvoeren van een taak. U kan de muis niet gebruiken om dit venster enige invoer te geven, maar u kan naar een ander venster gaan en daarmee werken.</para></listitem>
+      </varlistentry>      
+      <varlistentry>
+        <term><inlinemediaobject><imageobject><imagedata format="PNG" fileref="figures/resize_pointer.png"/></imageobject><textobject><phrase>Formaat wijzigen aanwijzer.</phrase></textobject></inlinemediaobject> Formaat wijzigen aanwijzer</term>
+        <listitem><para>Deze aanwijzer toont dat U de controle hebt om delen van de interface van formaat te veranderen. Deze verschijnt over de grenzen van de vensters en over formaat-wijzigen heften tussen de panelen in een venster. De richting van de pijlen geeft aan in welke richting U het formaat kan wijzigen.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject><imageobject><imagedata format="PNG" fileref="figures/hyperlink_pointer.png"/></imageobject><textobject><phrase>Hand aanwijzer</phrase></textobject></inlinemediaobject> Hand aanwijzer</term>
+        <listitem><para>Deze aanwijzer verschijnt wanneer u over een <glossterm>hypertekst link</glossterm> zweeft, op een website bijvoorbeeld. Deze aanwijzer geeft aan dat U kan klikken op de link om een nieuw document te laden of om een actie uit te voeren.</para></listitem>
+      </varlistentry>      
+      <varlistentry>
+        <term xml:lang="en">
+          <inlinemediaobject>
+            <imageobject>
+              <imagedata format="PNG" fileref="figures/ibeam_pointer.png"/>
+            </imageobject>
+            <textobject>
+              <phrase>I-beam pointer</phrase>
+            </textobject>
+          </inlinemediaobject>
+          I-beam pointer
+        </term>
+        <listitem><para>Deze aanwijzer wordt getoond wanneer de muis zich over tekst bevindt die U kan selecteren of aanpassen. Klik om de cursor te plaatsen waar U de tekst wilt typen of sleep om tekst te selecteren.</para></listitem>
+      </varlistentry>      
+    </variablelist>      
+      
+   <para xml:lang="en">The following mouse pointers are shown when dragging an item such as a file, or a piece of text. 
+   They indicate the result of releasing the mouse button to drop the 
+   object being moved.</para>      
+      
+    <variablelist>      
+      <varlistentry>
+        <term xml:lang="en">
+          <inlinemediaobject>
+            <imageobject>
+              <imagedata format="PNG" fileref="figures/move_pointer.png"/>
+            </imageobject>
+            <textobject>
+              <phrase>Move pointer.</phrase>
+            </textobject>
+          </inlinemediaobject>
+          Move pointer
+        </term>
+        <listitem><para xml:lang="en">This pointer indicates that when you drop the object,
+        the object is moved from
+        the old location to the new location.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">
+          <inlinemediaobject>
+            <imageobject>
+              <imagedata format="PNG" fileref="figures/copy_pointer.png"/>
+            </imageobject>
+            <textobject>
+              <phrase>Copy pointer.</phrase>
+            </textobject>
+          </inlinemediaobject>
+          Copy pointer
+        </term>
+        <listitem><para xml:lang="en">This pointer indicates that when you drop the object, 
+        a copy of the object is
+        created where you drop it.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">
+          <inlinemediaobject>
+            <imageobject>
+              <imagedata format="PNG" fileref="figures/link_pointer.png"/>
+            </imageobject>
+            <textobject>
+              <phrase>Symbolic link pointer.</phrase>
+            </textobject>
+          </inlinemediaobject>
+          Symbolic link pointer
+        </term>
+        <listitem><para xml:lang="en">This pointer 
+        indicates that when you drop the object, a <firstterm>symbolic
+        link</firstterm> to the object is created where you drop the object.
+        A symbolic link is a special type of file that points to another file
+        or folder. For more on this, see <xref linkend="caja-symlink"/>.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">
+          <inlinemediaobject>
+            <imageobject>
+              <imagedata format="PNG" fileref="figures/ask_pointer.png"/>
+            </imageobject>
+            <textobject>
+              <phrase>Ask pointer.</phrase>
+            </textobject>
+          </inlinemediaobject>
+          Ask pointer
+        </term>
+        <listitem><para xml:lang="en">This pointer 
+        indicates that when you drop the object, you will be given a choice of what to do. A menu will open to allow you to choose which operation you would like to perform.
+        For instance, you may be able to move, copy, or
+        create a symbolic link.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">
+          <inlinemediaobject>
+            <imageobject>
+              <imagedata format="PNG" fileref="figures/not_available_pointer.png"/>
+            </imageobject>
+            <textobject>
+              <phrase>Not available pointer.</phrase>
+            </textobject>
+          </inlinemediaobject>
+          Not available pointer
+        </term>
+        <listitem><para xml:lang="en">This pointer indicates that you cannot 
+        drop the object at the current location. Releasing the mouse button now will have no effect: the dragged object will be returned to its starting location.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">
+          <inlinemediaobject>
+            <imageobject>
+              <imagedata format="PNG" fileref="figures/move_panel_object_pointer.png"/>
+            </imageobject>
+            <textobject>
+              <phrase>Move panel object pointer.</phrase>
+            </textobject>
+          </inlinemediaobject>
+          Move panel object pointer
+        </term>
+        <listitem><para xml:lang="en">This pointer appears when you drag a panel or a panel object
+        with the middle mouse button.
+        See <xref linkend="panels"/> for more information on panels.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term xml:lang="en">
+          <inlinemediaobject>
+            <imageobject>
+              <imagedata format="PNG" fileref="figures/movewindow_pointer.png"/>
+            </imageobject>
+            <textobject>
+              <phrase>Move window pointer.</phrase>
+            </textobject>
+          </inlinemediaobject>
+          Move window pointer
+        </term>
+        <listitem><para xml:lang="en">This pointer appears when you drag a window to move it.
+        See <xref linkend="windows-manipulating"/> for more information on moving windows.</para></listitem>
+      </varlistentry>
+
+    </variablelist>
+  </section>
+</section>
+
+<section xml:id="keyboard-skills"><info><title>Toetsenbord Vaardigheden</title></info>
+  
+
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosbasic-51"/>
+
+  <indexterm><primary>basisvaardigheden</primary><secondary>toetsenbord vaardigheden</secondary></indexterm>
+  <indexterm><primary>toetsenbord</primary><secondary>basisvaardigheden</secondary></indexterm>
+
+  <para xml:lang="en">For almost every task that you can perform with the mouse, you can use
+  the keyboard to perform the same task.  <firstterm>Shortcut keys</firstterm>
+  are keys that provide you with a quick way to perform a task.</para>
+
+  <para xml:lang="en">You can use shortcut keys to perform general Nexaris Desktop tasks and
+  to work with interface items such as panels and windows. You can also use
+  shortcut keys in applications. To customize your shortcut keys, use the
+  <application>Keyboard Shortcuts</application> preference tool.  See
+  <xref linkend="prefs-keyboard-shortcuts"/> for more information about
+  configuring keyboard shortcuts.</para>
+
+  <note><para xml:lang="en">Many PC keyboards come with two special keys for the Windows operating system: a key with a Microsoft Windows™ logo and a key for accessing context menus.</para>
+  <para xml:lang="en">In Nexaris, the Windows key is often configured to
+  act as an additional modifier key, called the <firstterm>Super key</firstterm>.
+  The context menu key can be used to access the context menu of the selected
+  item, just as the <keycombo><keycap>Shift</keycap><keycap>F10</keycap></keycombo>
+  keyboard shortcut can.</para></note>
+
+  <para xml:lang="en">You can also modify the Nexaris Desktop preferences to use keyboard
+  accessibility features.  See <xref linkend="prefs-keyboard-a11y"/> for
+  more information about the keyboard accessibility features.</para>
+
+  <para xml:lang="en">The following sections describe the shortcut keys that you can use
+  throughout the desktop and applications.</para>
+
+  <section xml:id="shortcuts-global"><info><title>Globale Sneltoetsen</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-62"/>
+
+    <indexterm xml:lang="en">
+      <primary>shortcut keys</primary>
+      <secondary>global</secondary>
+    </indexterm>
+
+    <para>Globale sneltoetsen zorgen ervoor dat u met het toetsenbord taken kunnen uitgevoerd met betrekking tot het bureaublad, in plaats van taken op het huidig geselecteerde venster of toepassing. De volgende tabel bevat enkele globale sneltoetsen.</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="35.67*"/>
+        <colspec colname="colspec1" colwidth="64.33*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para xml:lang="en">Shortcut Key</para>
+            </entry>
+            <entry>
+              <para>Functie</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>F1</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Open the <guimenu>Applications Menu</guimenu>.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>F2</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Toon de dialoog<guilabel>Applicatie Starten</guilabel>. Zie <xref linkend="tools-run-app"/> voor meer informatie.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Print Screen</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Maak een schermafdruk van het gehele bureaublad. Zie <xref linkend="tools-screenshot"/> voor meer informatie.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>Print Screen</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Maak een schermafdruk van het huidige gefocuste venster.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Ctrl</keycap><keycap>Alt</keycap>
+                <keycap>Arrow keys</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Switch to the workspace to the specified direction of the
+              current workspace.  See <xref linkend="overview-workspaces"/> for
+              more information on working with multiple workspaces.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Ctrl</keycap><keycap>Alt</keycap>
+                <keycap>D</keycap></keycombo>
+              </para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Minimize all windows and give focus to the desktop.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>Tab</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Switch between windows.  A list of windows that you can
+              select is displayed. Release the keys to select a window.  You
+              can press the <keycap>Shift</keycap> key to cycle through the
+              windows in reverse order.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Ctrl</keycap><keycap>Alt</keycap>
+                <keycap>Tab</keycap></keycombo>
+              </para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Switch the focus between the panels and the desktop.
+              A list of items that you can select is displayed.  Release the
+              keys to select an item.  You can press the <keycap>Shift</keycap>
+              key to cycle through the items in reverse order.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-window"><info><title xml:lang="en">Window Shortcut Keys</title></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-58"/>
+
+    <indexterm xml:lang="en">
+      <primary>shortcut keys</primary>
+      <secondary>window</secondary>
+    </indexterm>
+
+    <para xml:lang="en">Window shortcut keys allow you to use the keyboard to perform
+    tasks on the currently focused window.  The following table lists
+    some window shortcut keys:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="35.67*"/>
+        <colspec colname="colspec1" colwidth="64.33*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para xml:lang="en">Shortcut Key</para>
+            </entry>
+            <entry>
+              <para>Functie</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>Tab</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Switch between windows.  A list of windows that you can
+              select is displayed. Release the keys to select a window.  You
+              can press the <keycap>Shift</keycap> key to cycle through the
+              windows in reverse order.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>F4</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Close the currently focused window.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>F5</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Unmaximize the current window, if it is maximized.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>F7</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Move the currently focused window.  After pressing this
+              shortcut, you can move the window using either the mouse or
+              the arrow keys.  To finish the move, click the mouse or press
+              any key on the keyboard.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>F8</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Resize the currently focused window.  After pressing this
+              shortcut, you can resize the window using either the mouse or
+              the arrow keys.  To finish resizing, click the mouse or press
+              any key on the keyboard.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>F9</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Minimize the current window.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>F10</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Maximize the current window.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Alt</keycap><keycap>spacebar</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Open the window menu for the currently selected window.  The
+              window menu allows you to perform actions on the window, such as
+              minimizing, moving between workspaces, and closing.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Shift</keycap><keycap>Ctrl</keycap><keycap>Alt</keycap>
+                <keycap>Arrow keys</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Move the current window to another workspace in the
+              specified direction.  See <xref linkend="overview-workspaces"/>
+              for more information on working with multiple workspaces.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-apps"><info><title xml:lang="en">Application Keys</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-59"/>
+    <anchor xml:id="gosbasic-61"/> <!-- was Panel Shortcut Keys -->
+
+    <indexterm xml:lang="en">
+      <primary>shortcut keys</primary>
+      <secondary>application</secondary>
+    </indexterm>
+
+    <para xml:lang="en">Application shortcut keys enable you to perform application
+    tasks. You can use shortcut keys to perform application tasks more
+    quickly than if you use a mouse. The following table lists some
+    common application shortcut keys:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="45.00*"/>
+        <colspec colname="colspec1" colwidth="55.00*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para xml:lang="en">Shortcut Key</para>
+            </entry>
+            <entry>
+              <para>Actie</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Ctrl</keycap><keycap>N</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Create a new document or window.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Ctrl</keycap><keycap>X</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Cut the selected text or region and place it on
+              the clipboard.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Ctrl</keycap><keycap>C</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Copy the selected text or region onto the clipboard.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Ctrl</keycap><keycap>V</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Paste the contents of the clipboard.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para xml:lang="en"><keycombo>
+                <keycap>Ctrl</keycap><keycap>Z</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1">
+              <para xml:lang="en">Undo the last action.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para xml:lang="en"><keycombo>
+                <keycap>Ctrl</keycap><keycap>S</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1">
+              <para xml:lang="en">Save the current document to disk.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para><keycap>F1</keycap></para>
+            </entry>
+            <entry colname="colspec1">
+              <para xml:lang="en">Load the online help document for the application.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+
+    <para xml:lang="en">In addition to these shortcut keys, all applications support a set
+    of keys to navigate and work with the user interface.  These keys allow
+    you to perform operations that you might normally perform with a mouse.
+    The following table describes some interface control keys:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="45.00*"/>
+        <colspec colname="colspec1" colwidth="55.00*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para xml:lang="en">Keys</para>
+            </entry>
+            <entry>
+              <para>Actie</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en">Arrow keys or <keycap>Tab</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Move between controls in the interface or items
+              in a list.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycap>Enter</keycap> or <keycap>spacebar</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Activate or choose the selected item.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycap>F10</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Activate the left-most menu of the application window.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycombo>
+                <keycap>Shift</keycap><keycap>F10</keycap>
+              </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Activate the context menu for the selected item.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para xml:lang="en"><keycap>Esc</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para xml:lang="en">Close a menu without selecting a menu item,
+              or cancel a drag operation.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-access"><info><title xml:lang="en">Access Keys</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-63"/>
+
+    <indexterm xml:lang="en">
+      <primary>access keys</primary>
+    </indexterm>
+
+    <para xml:lang="en">A <firstterm>menubar</firstterm> is a bar at the top of a window that
+    contains the menus for the application.  An <firstterm>access key</firstterm>
+    is an underlined letter in a menubar, menu, or dialog that you can use to
+    perform an action.  On a menubar, the access key for each menu is
+    underlined.</para>
+
+    <para xml:lang="en">To open a menu, hold the <keycap>Alt</keycap> key, then press the
+    access key.  In the menu, the access key for each menu item is underlined.
+    To choose a menu item when a menu is displayed, you can simply press the
+    access key for the menu item.</para>
+
+    <para xml:lang="en">For example, to open a new window in the <application>Help</application>
+    application, press <keycombo><keycap>Alt</keycap><keycap>F</keycap></keycombo>
+    to open the <guimenu>File</guimenu> menu, then press <keycap>N</keycap> to
+    activate the <guimenuitem>New Window</guimenuitem> menu item.</para>
+
+    <para xml:lang="en">You can also use access keys to access elements in a dialog.  In a dialog,
+    one letter in most dialog elements is underlined. To access a particular dialog
+    element, hold <keycap>Alt</keycap>, then press the access key.</para>
+  </section>
+</section>
+
+</chapter>

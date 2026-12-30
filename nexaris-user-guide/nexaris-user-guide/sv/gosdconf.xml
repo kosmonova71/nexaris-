@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude" version="5.0" xml:id="nexaris-dconf" xml:lang="sv">
+    <info><title>Skrivbordsinställningar Lagring</title></info>
+
+  <highlights>
+    <para>I det här kapitlet beskrivs hur dina skrivbordsinställningar i Nexaris lagras och hur du hämtar eller ändrar dem med kommandoradsverktygen <command>dconf</command> eller <command>gsettings</command> eller GUI-programmet <application>Dconf Editor</application>.</para>
+  </highlights>
+
+  <section xml:id="nexaris-dconf-intro"><info><title>Introduktion</title></info>
+    <para>Inställningarna för ditt Nexaris-skrivbord hanteras och lagras av <application>dconf</application>, som är ett nyckelbaserat konfigurationssystem för maskinvaru- och programvarukonfigurationer.</para>
+
+    <para><application>dconf</application> använder flera databasfiler i binärt GVDB-format, en databas per fil. En dconf-profil består av en enda fil, i klartextformat, som innehåller en lista över databasfiler i GVDB-format. Alla dconf-profiler lagras i mappen <filename class="directory">/etc/dconf/profile</filename>.</para>
+    <para>I de flesta system finns det ingen dconf-profilfilfil eftersom de bara använder standarddatabasen, user.db, som lagras i ~/.config/dconf/user. I sådana fall finns det ingen systemomfattande inställning, dvs. användarna har bara sina egna inställningar.</para>
+    <para>Exempel på innehåll i användarprofilen (filen /etc/dconf/profile/user):</para>
+
+<literallayout>user-db: användare
+system-db: lokal
+system-db: plats
+system-db: distro</literallayout>
+
+    <para>Den föregående dconf-profilen innehåller 4 GVDB-filer, en per rad.</para>
+
+    <itemizedlist>
+      <listitem>
+        <para><database class="name">user</database> är namnet på användarens databaser. De finns vanligtvis i mappen <filename class="directory">~/.config/dconf</filename></para>
+      </listitem>
+      <listitem>
+        <para><database class="name">local</database>, <database class="name">site</database> och <database class="name">distro</database> är systemdatabaser. De finns vanligtvis i mappen <filename class="directory">/etc/dconf/db</filename></para>
+      </listitem>
+    </itemizedlist>
+
+    <para>Var och en av dessa databaser lagrar nyckel-värdepar med hjälp av en hashmappningsdatastruktur, som kan mappa strängnycklar till GVariant-värden på ett sätt som är extremt effektivt för uppslagningar. Uppslagningspreferensen bestäms av den ordning i vilken de förekommer i dconf-profilfilfilen, användarens databaser har den högsta preferensen i det föregående exemplet med dconf-profilen. Nycklarna från flera konfigurationskällor samexisterar i en logisk trädstruktur. Hashmap-poster för nyckelvärden i Nexaris Desktop finns under den logiska noden /org/nexaris, som vanligtvis lagras i användarens databaser.</para>
+
+    <note>
+      <para>Hänvisa till <link xlink:href="man:dconf(7)"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>7</manvolnum></citerefentry></link> för mer information om konfigurationssystemet dconf.</para>
+    </note>
+
+  <section xml:id="nexaris-dconf-one-read"><info><title>Så här läser du värdet på en dconf-nyckel</title></info>
+    
+
+    <para>Värdet på en dconf-nyckel kan läsas med kommandoradsverktygen <command>dconf</command> eller <command>gsettings</command>, eller med GUI-programmet <application>Dconf Editor</application>.</para>
+
+    <para>I det här avsnittet visas hur du läser bakgrundsbilden på ditt Nexaris-skrivbord, dessa värden lagras i dconf-nyckeln:</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/picture-filename</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>Följande bild visar den fullständiga sökvägen till denna dconf-nyckel. Observera att de andra katalogerna inte har utökats, eller att de har tagits bort, och att endast nycklarna för katalogen dconf visas:</para>
+
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/bakgrund/</para>
+      </listitem>
+    </itemizedlist>
+
+    <figure xml:id="dconf-logical-full-bakgroud-keys-fig"><info><title>/org/nexaris/desktop/background/ dconf-katalog</title></info>
+       
+      <mediaobject><imageobject> <imagedata fileref="figures/org_nexaris_desktop_background_logical_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Figur som visar innehållet i katalogen /org/nexaris/desktop/background/ dconf.</phrase> </textobject></mediaobject>
+    </figure>
+
+    <para>Du kan läsa värdet på en dconf-nyckel:</para>
+
+    <section xml:id="read-key-dconf-using-dconf-editor"><info><title>Använda GUI-programmet dconf-editor</title></info>
+      
+      <para>Gör så här om du vill visa värdet på en dconf-nyckel med programmet <application>Dconf Editor</application>:</para>
+      <orderedlist>
+        <listitem>
+          <para>Välj <menuchoice><guimenu>Program</guimenu><guimenuitem>Systemverktyg</guimenuitem><guimenuitem>dconf-redigerare</guimenuitem></menuchoice> från den övre panelen.</para>
+        </listitem>
+        <listitem>
+          <para>Klicka på mapparna för att få den fullständiga sökvägen till dconf-katalogen.</para>
+        </listitem>
+      </orderedlist>
+
+      <figure><info><title>Dconf-Editor visar värdet av nyckeln /org/nexaris/desktop/background/picture-filename</title></info>
+        
+        <screenshot>
+          <mediaobject><imageobject> <imagedata fileref="figures/picture_filename_dconf_key_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Dconf-Editor visar värdet av nyckeln /org/nexaris/desktop/background/picture-filename</phrase> </textobject></mediaobject>
+        </screenshot>
+      </figure>
+    </section>
+
+    <section xml:id="read-key-dconf-using-dconf"><info><title>Använda kommandoradsverktyget dconf</title></info>
+      
+      <para>Om du vill läsa värdet på en dconf-nyckel med kommandoradsverktyget <command>dconf</command> kör du följande kommando:</para>
+      <screen>$ dconf read /org/nexaris/desktop/background/picture-filename
+'/usr/share/bakgrund/nexaris/desktop/Nexaris-Stripes-Dark.png'</screen>
+      <para>Synopsis:</para>
+      <synopsis>dconf läsa [-d] KEY</synopsis>
+      <para>Hänvisa till <link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> för mer information om hur du använder kommandoradsverktyget <command>dconf</command>.</para>
+      <tip><para>Du kan använda <keycap>Tab-tangenten</keycap> för att automatiskt komplettera sökvägen till dconf-nyckeln.</para></tip>
+    </section>
+
+    <section xml:id="read-key-dconf-using-gsettings"><info><title>Använda kommandoradsverktyget gsettings</title></info>
+      
+      <para>Om du vill läsa värdet på en dconf-nyckel med kommandoradsverktyget <command>gsettings</command> kör du följande kommando:</para>
+      <screen>$ gsettings get org.nexaris.background bild-filnamn
+'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Dark.png'</screen>
+      <para>Synopsis:</para>
+      <synopsis>gsettings [--schemadir SCHEMADIR] get SCHEMA[:PATH] KEY</synopsis>
+      <para>Hänvisa till <link xlink:href="man:gsettings"><citerefentry><refentrytitle>ginställningar</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> om du vill ha mer information om hur du använder kommandoradsverktyget <command>gsettings</command>.</para>
+    </section>
+  </section>
+
+  <section xml:id="nexaris-dconf-one-change"><info><title>Så här ändrar du värdet på en dconf-nyckel</title></info>
+    
+
+    <para>Värdet på en dconf-nyckel kan ändras med hjälp av kommandot <command>dconf</command> eller programmet <application>Dconf Editor</application>.</para>
+    <para>I det här avsnittet beskrivs hur du ändrar bakgrundsbilden på ditt Nexaris-skrivbord, dessa värden lagras i dconf-nyckeln:</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/background/picture-filename</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>Följande bild visar den fullständiga sökvägen till denna dconf-nyckel. Observera att de andra katalogerna inte har utökats, eller att de har tagits bort, och att endast nycklarna för katalogen dconf visas:</para>
+    <itemizedlist>
+      <listitem>
+        <para>/org/nexaris/desktop/bakgrund/</para>
+      </listitem>
+    </itemizedlist>
+
+    <figure xml:id="dconf-logical-short-bakgroud-keys-fig"><info><title>/org/nexaris/desktop/background/ dconf-katalog</title></info>
+      
+      <mediaobject><imageobject> <imagedata fileref="figures/org_nexaris_desktop_background_only_logical_view.png" format="PNG"/> </imageobject> <textobject> <phrase>Figur som visar innehållet i katalogen /org/nexaris/desktop/background/ dconf.</phrase> </textobject></mediaobject>
+    </figure>
+
+    <para>Du kan mofifiera värdet på en dconf-nyckel:</para>
+
+    <section xml:id="modify-key-dconf-using-dconf-editor"><info><title>Använda GUI-programmet dconf-editor</title></info>
+      
+      <para>Gör så här om du vill redigera bakgrundsbilden för Nexaris-skrivbordet i <application>Dconf Editor</application>:</para>
+
+      <orderedlist>
+        <listitem>
+            <para>Välj <menuchoice><guimenu>Program</guimenu><guimenuitem>Systemverktyg</guimenuitem><guimenuitem>dconf-redigerare</guimenuitem></menuchoice> från den övre panelen.</para>
+        </listitem>
+        <listitem>
+          <para>Klicka på mapparna för att få den fullständiga sökvägen till dconf-katalogen och klicka sedan på dconf-nyckeln för att redigera dess värde.</para>
+        </listitem>
+        <listitem>
+           <para>Ange det nya värdet i textrutan <guilabel>Anpassat värde</guilabel>.</para>
+        </listitem>
+        <listitem>
+           <para>Klicka på knappen Check mark för att tillämpa ändringen.</para>
+        </listitem>
+      </orderedlist>
+
+      <figure><info><title>Redigera värdet på nyckeln /org/nexaris/desktop/background/picture-filename i dialogrutan Dconf-Editor</title></info>
+        
+        <screenshot>
+          <mediaobject><imageobject> <imagedata fileref="figures/picture_filename_dconf_key_edit.png" format="PNG"/> </imageobject> <textobject> <phrase>Redigera värdet på nyckeln /org/nexaris/desktop/background/picture-filename i dialogrutan Dconf-Editor</phrase> </textobject></mediaobject>
+        </screenshot>
+      </figure>
+    </section>
+
+    <section xml:id="modify-key-dconf-using-dconf"><info><title>Använda kommandoradsverktyget dconf</title></info>
+      
+      <para>Om du vill ändra bakgrundsbilden på Nexaris-skrivbordet kör du följande kommando:</para>
+      <screen>$ dconf write /org/nexaris/desktop/background/picture-filename \
+"'/usr/share/bakgrunder/nexaris/desktop/Nexaris-Stripes-Light.png'"</screen>
+      <para>Synopsis:</para>
+      <synopsis>dconf skriv KEY VALUE</synopsis>
+      <para>Hänvisa till <link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> för mer information om hur du använder <command>dconf</command>.</para>
+    </section>
+
+    <section xml:id="modify-key-dconf-using-gsettings"><info><title>Använda kommandoradsverktyget gsettings</title></info>
+      
+      <para>Om du vill ändra bakgrundsbilden på Nexaris-skrivbordet kör du följande kommando:</para>
+      <screen>$ gsettings set org.nexaris.background bild-filnamn \
+"'/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'"</screen>
+      <para>Synopsis:</para>
+      <synopsis>gsettings [--schemadir SCHEMADIR] set SCHEMA[:PATH] KEY VALUE</synopsis>
+      <para>Hänvisa till <link xlink:href="man:gsettings"><citerefentry><refentrytitle>ginställningar</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> om du vill ha mer information om hur du använder <command>dconf</command>.</para>
+    </section>
+  </section>
+
+  <section xml:id="nexaris-dconf-some-changes"><info><title>Ändra värdet för flera dconf-nycklar</title></info>
+    
+
+    <para>Gör så här om du vill ändra värdet för flera dconf-nycklar samtidigt:</para>
+    <orderedlist>
+      <listitem>
+        <para>Dumpa innehållet i en dconf-katalog till en ny ren textfil:</para>
+        <screen>$ dconf dump /org/nexaris/desktop/background/ &gt; file.dconf</screen>
+      </listitem>
+      <listitem>
+        <para>Gör ändringar i den vanliga textfilen</para>
+<literallayout>[/]
+färgskuggningstyp='vertikal-gradient'
+primary-color='rgb(88,145,188)'
+picture-options='zoom'
+picture-filename='/usr/share/backgrounds/nexaris/desktop/Nexaris-Stripes-Light.png'
+secondary-color='rgb(60,143,37)'
+</literallayout>
+      </listitem>
+      <listitem>
+        <para>Ladda innehållet i den vanliga textfilen till en dconf-katalog</para>
+        <screen>$ dconf load /org/nexaris/desktop/background/ &lt; file.dconf</screen>
+      </listitem>
+    </orderedlist>
+    <tip><para>Du kan också dumpa/ladda flera kataloger samtidigt, t.ex. för att säkerhetskopiera och återställa alla konfigurationer av ditt Nexaris-skrivbord:</para>
+        <screen>$ dconf dump /org/nexaris/ &gt; backup.dconf
+$ dconf ladda /org/nexaris/ &lt; backup.dconf</screen>
+    </tip>
+
+    <para>Hänvisa till <link xlink:href="man:dconf"><citerefentry><refentrytitle>dconf</refentrytitle><manvolnum>1</manvolnum></citerefentry></link> för mer information om hur du använder kommandoradsverktyget <command>dconf</command>.</para>
+
+  </section>
+
+  </section>
+
+  <xi:include href="gosdconfkeys.xml"/>   <!-- List of dconf keys -->
+
+</chapter>

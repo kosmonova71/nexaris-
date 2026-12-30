@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<book xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xi="http://www.w3.org/2001/XInclude" version="5.0" xml:id="index" xml:lang="sr">
+  <title>Кориснички водич за радну површ</title>
+  <info>
+    <abstract>
+      <para>Мејтово корисничко упутство је збирка документације која описује опште коришћење окружења Мејтове радне површи. У обрађене теме спадају сесије, панели, изборници, управљање датотекама и поставке.</para>
+    </abstract>
+    <copyright><year>2015-2021</year> <holder>Пројекат Мејтове документације</holder></copyright>
+    <copyright><year>2005</year> <holder>Шон Мек Кенс</holder></copyright>
+    <copyright><year>2004</year> <holder>Sun Microsystems</holder></copyright>
+    <copyright><year>2003</year> <holder>Sun Microsystems</holder></copyright>
+
+    <publisher role="maintainer">
+      <publishername>Пројекат Мејтове документације</publishername>
+    </publisher>
+
+    <xi:include href="legal.xml"/>
+
+    <authorgroup>
+        <author><orgname>Пројекат Мејтове документације</orgname> <affiliation> <orgname>Мејтова радна површ</orgname> </affiliation></author>
+        <author><personname> <firstname>Волфганг</firstname> <surname>Улбрих</surname> </personname> <affiliation> <orgname>Тамна страна Месеца</orgname> </affiliation></author>
+        <author><personname> <firstname>Sun</firstname> <surname>Тим Гномове документације</surname> </personname> <affiliation> <orgname>Sun Microsystems</orgname> </affiliation></author>
+        <author><personname> <firstname>Шон</firstname> <surname>Мек Кенса</surname> </personname> <affiliation> <orgname>Пројекат Гномове документације</orgname> </affiliation> <email>shaunm@gnome.org</email></author>
+        <author><personname> <surname>Кардерио</surname> </personname> <affiliation> <orgname>Пројекат Гномове документације</orgname> </affiliation> <email>karderio@gmail.com</email></author>
+        <author><personname> <firstname>Јоаким</firstname> <surname>Нореико</surname> </personname> <affiliation> <orgname>Пројекат Гномове документације</orgname> </affiliation> <email>jnoreiko@yahoo.com</email></author>
+        <author><personname> <firstname>Данијел</firstname> <surname>Еспиноза Ортиз</surname> </personname> <affiliation> <orgname>Пројекат Гномове документације</orgname> </affiliation> <email>esodan@gmail.com</email></author>      
+        <author><personname> <firstname>Брент</firstname> <surname>Смит</surname> </personname> <affiliation> <orgname>Пројекат Гномове документације</orgname> </affiliation> <email>mate@nextreality.net</email></author>
+        <author><personname> <firstname>Тим</firstname> <surname>Литлмор</surname> </personname> <affiliation> <orgname>Пројекат Гномове документације</orgname> </affiliation> <email>tim@tjl2.com</email></author>      
+        <author><personname> <firstname>Џон</firstname> <surname>Стауерс</surname> </personname> <affiliation> <orgname>Пројекат Гномове документације</orgname> </affiliation> <email>john.stowers@gmail.com</email></author>
+        <author><personname> <firstname>Нигел</firstname> <surname>Тао</surname> </personname> <affiliation> <orgname>Пројекат Гномове документације</orgname> </affiliation> <email>nigel.tao@myrealbox.com</email></author>      
+        <author><personname> <firstname>Метју</firstname> <surname>Ист</surname> </personname> <affiliation> <orgname>Убунтуов пројекат документације</orgname> </affiliation> <email>mdke@ubuntu.com</email></author>
+        <author><personname> <firstname>Карлос</firstname> <surname>Гарначо Паро</surname> </personname> <affiliation> <orgname>Гномов пројекат</orgname> </affiliation> <email>carlosg@gnome.org</email></author>
+    </authorgroup>
+	  
+	 <releaseinfo revision="2.15" role="review">
+     </releaseinfo>
+
+    <revhistory>
+      <revision><revnumber>2.15</revnumber> <date>01.07.2015.</date> <revdescription>
+          <para role="author">Волфганг Улбрих</para>
+          <para role="publisher">Пројекат Мејтове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>2.14</revnumber> <date>03.02.2006.</date> <revdescription>
+          <para role="author">Кардерио</para>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>2.10</revnumber> <date>08.03.2005.</date> <revdescription>
+          <para role="author">Шон Мек Кенс</para>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>2.8</revnumber> <date>Септембар 2004.</date> <revdescription>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>2.7</revnumber> <date>Септембар 2003.</date> <revdescription>
+          <para role="author">Сан Микросистеми</para>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>2.6</revnumber> <date>Август 2003.</date> <revdescription>
+          <para role="author">Сан Микросистеми</para>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>2.5</revnumber> <date>Март 2003.</date> <revdescription>
+          <para role="author">Сан Микросистеми</para>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>2.4</revnumber> <date>Јануар 2003</date> <revdescription>
+          <para role="author">Сан Микросистеми</para>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>2.3</revnumber> <date>Октобар 2002.</date> <revdescription>
+          <para role="author">Сан Микросистеми</para>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>2.2</revnumber> <date>Август 2002</date> <revdescription>
+          <para role="author">Сан Микросистеми</para>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>2.1</revnumber> <date>Август 2002</date> <revdescription>
+          <para role="author">Сан Микросистеми</para>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+      <revision><revnumber>1.0</revnumber> <date>Мај 2002.</date> <revdescription>
+          <para role="author">Сан Микросистеми</para>
+          <para role="publisher">Пројекат Гномове документације</para>
+        </revdescription></revision>
+    </revhistory>
+
+    <releaseinfo>Ово упутство је написано за Мејтову радну површ 1.22.</releaseinfo>
+
+  </info>
+
+  <xi:include href="gosbasic.xml"/>       <!-- Basic skills -->
+  <xi:include href="gosoverview.xml"/>    <!-- Overview -->
+  <xi:include href="gosstartsession.xml"/><!-- Sessions -->
+  <xi:include href="gospanel.xml"/>       <!-- Panels -->
+  <xi:include href="goseditmainmenu.xml"/><!-- Menus -->
+  <xi:include href="goscaja.xml"/>        <!-- Caja -->
+  <xi:include href="gostools.xml"/>       <!-- Tools & utilities -->
+  <xi:include href="goscustdesk.xml"/>    <!-- Preferences -->
+  <xi:include href="gosdconf.xml"/>       <!-- dconf -->
+  <xi:include href="glossary.xml"/>       <!-- Glossary -->
+  <xi:include href="gosfeedback.xml"/>    <!-- Feedback -->
+
+</book>

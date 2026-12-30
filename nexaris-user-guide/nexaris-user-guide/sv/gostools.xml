@@ -1,0 +1,761 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="tools" xml:lang="sv">
+    <info><title>Verktyg</title></info>
+
+  <highlights>
+    <para>I det här avsnittet beskrivs några av verktygen och hjälpmedlen i Nexaris Desktop.</para>
+  </highlights>
+
+  <section xml:id="tools-run-app"><info><title>Kör program</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gospanel-23"/>
+    <indexterm><primary>Dialogrutan Kör program, med hjälp av</primary></indexterm>
+    <para>Dialogen <guilabel>Kör program</guilabel> ger dig tillgång till kommandoraden. När du kör ett kommando med dialogen <guilabel>Kör program</guilabel> kan du inte få utdata från kommandot.</para>
+    <para>Genomför följande steg för att köra ett kommando från kommandoraden:</para>
+    <orderedlist>
+      <listitem>
+        <para>Öppna dialogrutan <guilabel>Kör program</guilabel> på något av följande sätt: <variablelist>
+          <varlistentry><term>Från en panel</term>
+          <listitem><para>Du kan lägga till knappen <application>Kör program</application> till valfri panel. Se <xref linkend="panels-addobject"/>. Klicka på panelknappen <guibutton>Kör program</guibutton> för att öppna dialogrutan <guilabel>Kör program</guilabel>.</para></listitem></varlistentry>
+          <varlistentry><term>Med tangentgenvägar</term>
+          <listitem>
+            <para>Tryck på <keycombo><keycap>Alt</keycap><keycap>F2</keycap></keycombo>. Du kan ändra de kortkommandon som visar dialogrutan <guilabel>Kör program</guilabel> i verktyget <application><xref linkend="prefs-keyboard-shortcuts"/></application> verktyget.</para>
+          </listitem>
+          </varlistentry>
+        </variablelist></para>
+      <para>Dialogen <guilabel>Kör program</guilabel> visas.</para>
+    </listitem>
+    <listitem>
+      <para>Ange kommandot som du vill köra i det tomma fältet, eller välj från listan över kända program.</para>
+      <para>Om du bara anger platsen för en fil kommer ett lämpligt program att starta för att öppna den. Om du anger en webbadress kommer din standardwebbläsare att öppna sidan. Prefixet för webbsidans adress är https://, som i https://nexaris-desktop.org.</para>
+      <para>För att välja ett kommando som du tidigare har kört, klicka på nedåtpilen bredvid kommandofältet, välj sedan kommandot som ska köras.</para>
+      <para>En annan möjlighet är att använda knappen <guibutton>Kör med fil...</guibutton> för att välja en fil som ska läggas till till kommandoraden. Du kan till exempel skriva <application>emacs</application> som kommandot, och sedan välja vilken fil som ska redigeras.</para>
+      <para>Välj alternativet <guilabel>Kör i terminal</guilabel> för att öra programmet eller kommandot i ett terminalfönster. Välj det här alternativet för program eller kommandon som inte skapar fönster att köras i.</para>
+    </listitem>
+    <listitem>
+      <para>Klicka på knappen <guibutton>Kör</guibutton> i dialogen <guilabel>Kör program</guilabel>.</para>
+    </listitem>
+      </orderedlist>
+  </section>
+
+<section xml:id="tools-screenshot"><info><title>Ta skärmbilder</title></info>
+  <!-- preserve id for backwards compatibility: 2.12 -->
+  <anchor xml:id="goseditmainmenu-53"/>
+  <indexterm><primary>skärmdumpar, ta</primary></indexterm>
+  <para>Du kan ta en skärmbild på något av följande sätt:</para>
+  <itemizedlist>
+    <listitem>
+      <para>Från en panel</para>
+      <para>Du kan lägga till en <guibutton>Ta skärmbild</guibutton>-knapp till valfri panel. Läs <xref linkend="panels-addobject"/> för instruktioner om hur du gör det. Klicka på knappen <guibutton>Ta en skärmbild</guibutton> för att ta en skärmbild av hela skärmen.</para>
+    </listitem>
+    <listitem>
+      <para>Med tangentgenvägar</para>
+      <para>Använd följande tangentgenväg för att ta en skärmbild:</para>
+      <informaltable frame="topbot">
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colname="colspec0" colwidth="35.67*"/>
+          <colspec colname="colspec1" colwidth="64.33*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Standardtangenter</para>
+              </entry>
+              <entry>
+                <para>Funktion</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><keycap>Print Screen</keycap></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Tar en skärmbild av hela skärmen.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><keycombo><keycap>Alt</keycap><keycap>Print Screen</keycap></keycombo></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Tar en skärmbild av fönstret som är aktivt.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+      <para>Du kan använda <application><xref linkend="prefs-keyboard-shortcuts"/></application> verktyget för att ändra standardgenvägarna.</para>
+    </listitem>
+    <listitem>
+      <para>Från skrivbordsmenyn</para>
+      <para>Välj <menuchoice><guimenu>Program</guimenu><guimenuitem>Tillbehör</guimenuitem> <guimenuitem>Ta skärmdump</guimenuitem></menuchoice>.</para>
+    </listitem>
+    <listitem>
+      <para>Från terminalen</para>
+      <para>Du kan använda kommandot <command>nexaris-screenshot</command> för att ta en skärmbild. Kommandot <command>nexaris-screenshot</command> tar en skärmbild av hela skärmen, och visar dialogrutan <guilabel>Spara skärmbild</guilabel>. Använd dialogrutan <guilabel>Spara skärmbild</guilabel> för att spara skärmbilden.</para>
+      <para>Du kan också använda följande flaggor till kommandot <command>nexaris-screenshot</command>:</para>
+      <informaltable frame="topbot">
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colname="colspec0" colwidth="35.67*"/>
+          <colspec colname="colspec1" colwidth="64.33*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Flagga</para>
+              </entry>
+              <entry>
+                <para>Funktion</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--fönster</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Tar en skärmbild av fönstret som har fokus.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>-<replaceable>-fördröjning=sekunder</replaceable></command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Tar en skärmbild efter det specificerade antalet sekunder, och visar sedan <guilabel>Spara skärmbild</guilabel>-dialogen. Använd dialogen <guilabel>Spara skärmbild</guilabel> för att spara skärmbilden.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--inkludera kant</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Tar en skärmbild inklusive fönstrets ram.</para>
+              </entry>
+            </row>                                  
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--ta-bort-kant</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Tar en skärmbild utan fönstrets ram.</para>
+              </entry>
+            </row>                                  
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--gräns-effekt=skugga</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Tar en skärmbild och lägger till en skuggeffekt runt den.</para>
+              </entry>
+            </row>                                  
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--border-effekt=border</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Tar en skärmbild och lägger till en rameffekt runt den.</para>
+              </entry>
+            </row>                                  
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--interaktiv</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Öppnar ett fönster som låter dig ställa in alternativ innan du tar skärmbilden.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec0" valign="top">
+                <para><command>--hjälp</command></para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Visar flaggor för kommandot.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </listitem>
+  </itemizedlist>
+
+  <para>När du tar en skärmbild så öppnas dialogen <guilabel>Spara skärmbild</guilabel>. För att spara skärmbilden som en bildfil, ange filnamnet för skärmbilden, välj en plats från rullgardinslistan och klicka på knappen <guilabel>Spara</guilabel>. Du kan även använda knappen <guilabel>Kopiera till urklipp</guilabel> för att kopiera bilden till urklipp eller överföra den till ett annat program genom att dra och släppa den.</para>
+  
+</section>
+
+<!-- ============= Yelp ============================= -->
+<section xml:id="yelp"><info><title>Hjälpbläddraren Yelp</title></info>
+  <indexterm><primary>Yelp</primary></indexterm>
+  <!-- ============= Introduction ============================== -->
+
+  <section xml:id="yelp-introduction"><info><title>Introduktion</title></info>
+    <para><application>Hjälpbläddraren Yelp</application> visar dig dokumentation om Nexaris och andra komponenter från ett stort antal format. De här formaten inkluderar docbook-filer, HTML-hjälpsidor, man-sidor och info-sidor (stöd för man- och info-sidor går att kompilera in). Trotts de olika format som stöds gör Yelp sitt bästa för att ge alla dokument samma utseende och uppförande.</para>
+
+    <para><application>Yelp Help Browser</application> är internationaliserad, vilket innebär att den har stöd för att visa dokument på olika språk. Dokumenten måste vara lokaliserade eller översatta för varje språk och installerade på rätt sätt för att Yelp Help Browser ska kunna visa dem.</para>
+  </section>
+
+  <!-- ============= Getting Started  ================================ -->
+
+  <section xml:id="yelp-getting-started"><info><title>Starta Yelp</title></info>
+  
+    <section><info><title>För att starta <application>Hjälpbläddraren Yelp</application></title></info>
+      <para>Du kan starta <application>Hjälpbläddraren Yelp</application> på följande sätt:</para>
+
+      <para><variablelist>
+          <varlistentry>
+            <term><guimenu>System</guimenu>-menyn</term>
+
+            <listitem>
+              <para>Välj <application>Hjälp</application></para>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term>Kommandorad</term>
+
+            <listitem>
+              <para>Kör följande kommando: <command>yelp</command></para>
+            </listitem>
+          </varlistentry>
+        </variablelist></para>
+    </section>
+
+    <section><info><title>Gränssnitt</title></info>
+      <para>När du startar <application>Hjälpbläddraren Yelp</application> kommer du att se följande fönster.</para>
+
+      <para><figure xml:id="fig-yelp-window"><info><title><application>Yelp</application>-fönster</title></info>
+          <mediaobject>
+            <imageobject>
+              <imagedata fileref="figures/yelp_window.png"/>
+            </imageobject>
+          </mediaobject>
+        </figure><application>Yelp Help Browser</application> innehåller följande element i <xref linkend="fig-yelp-window"/></para>
+
+      <variablelist>
+        <varlistentry>
+          <term><interface>Menyrad</interface></term>
+
+          <listitem>
+            <para><variablelist>
+                <varlistentry>
+                  <term><guimenu>Fil</guimenu></term>
+
+                  <listitem>
+                    <para>Använd den här menyn för att öppna ett nytt fönster, visa en sida om detta dokumentet, skriva ut det här dokumentet, eller stänga fönstret.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guimenu>Redigera</guimenu></term>
+
+                  <listitem>
+                    <para>Använd den här menyn för att kopiera, markera allt, söka eller för att göra inställningar.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guimenu>Gå</guimenu></term>
+
+                  <listitem>
+                    <para>Använd den här menyn för att gå bakåt, framåt eller till sidan för hjälprubriker. När du visar ett DocBook-dokument kan du använda den här menyn för att gå till nästa avsnitt, föregående avsnitt eller till innehållsförteckningen.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guimenu>Bokmärken</guimenu></term>
+
+                  <listitem>
+                    <para>Använd den här menyn för att lägga till eller redigera bokmärken.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guimenu>Hjälp</guimenu></term>
+
+                  <listitem>
+                    <para>Visa information om Hjälpbläddraren Yelp och de som bidragit till projektet genom menyvalet <guimenuitem>Om</guimenuitem>. Oppna det här dokumentet genom att välja <guimenuitem>Innehåll</guimenuitem> eller genom att trycka på <keycap>F1</keycap>.</para>
+                  </listitem>
+                </varlistentry>
+              </variablelist></para>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry>
+          <term><interface>Verktygsrad</interface></term>
+
+          <listitem>
+            <para><variablelist>
+                <varlistentry>
+                  <term><guibutton>Tillbaka</guibutton></term>
+
+                  <listitem>
+                    <para>Använd den här knappen för att gå bakåt i din dokumenthistorik.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guibutton>Framåt</guibutton></term>
+
+                  <listitem>
+                    <para>Använd den här knappen för att gå framåt i din dokumenthistorik.</para>
+                  </listitem>
+                </varlistentry>
+
+                <varlistentry>
+                  <term><guibutton>Hjälpämnen</guibutton></term>
+
+                  <listitem>
+                    <para>Använd den här knappen för att gå till huvudinnehållsförteckningen (visas i <xref linkend="fig-yelp-window"/>).</para>
+                  </listitem>
+                </varlistentry>
+              </variablelist></para>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry xml:id="yelp-browser-pane" xreflabel="Yelp Browser Pane">
+          <term><interface>Fönster för webbläsare</interface></term>
+
+          <listitem>
+            <para>Bläddrarpanelen är där du kommer presenteras av innehållsförteckningen eller dokumentationen. Använd innehållsförteckningen för att navigera till dokumentet du behöver.</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </section>
+  </section>
+
+  <!--===================== Usage ========================-->
+
+  <section xml:id="yelp-usage"><info><title>Använda Yelp</title></info>
+
+    <section><info><title>Öppna ett dokument</title></info>
+      <para>Så här öppnar du ett dokument i <application>Yelp Help Browser</application>: <itemizedlist>
+		<listitem>
+			<para>I en applikation klickar du på <menuchoice> <guimenu>Hjälp</guimenu> <guimenuitem>Innehåll</guimenuitem> </menuchoice></para>
+		</listitem>	  
+		<listitem>
+			<para>Använd innehållsförteckningen för att navigera till önskat dokument.</para>
+		</listitem>
+		<listitem>
+			<para>Du kan dra en Docbook XML-fil från Caja till Yelp-fönstret eller programstartare.</para>
+		</listitem>
+		<listitem>
+			<para>Tryck på <keycap>F1</keycap>-tangenten.</para>
+		</listitem>		
+	  
+	  </itemizedlist></para>
+	  
+      <para>Du kan även visa ett specifikt dokument genom att anropa Hjälpbläddraren Yelp från kommandoraden eller genom att dra filer till Yelp. Se <xref linkend="yelp-open-specific"/> för mer information om det här.</para>
+    </section>
+
+    <section><info><title>Öppna ett nytt fönster</title></info>
+      <para>För att öppna ett nytt fönster:</para>
+	  
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka på <menuchoice> <guimenu>Fil</guimenu> <guimenuitem>Nytt fönster</guimenuitem> </menuchoice></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd tangentkombinationen <keycombo><keycap>Ctrl</keycap><keycap>N</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Om detta dokument</title></info>
+      <para>För att visa information om det öppnade dokumentet:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka på <menuchoice> <guimenu>Klicka på fil</guimenu> <guimenuitem>Om detta dokument</guimenuitem> </menuchoice></para>
+          </listitem>
+        </itemizedlist><note>
+          <para>Det här alternativet finns endast för DocBook-dokumentation. Juridiska noteringar och en lista över vilka som hjälpt till med dokumentationen finns vanligtvis i det här avsnittet.</para>
+        </note></para>
+    </section>
+
+    <section><info><title>Skriv ut en sida</title></info>
+      <para>För att skriva ut en sida du kan se i <application>Hjälpbläddraren Yelp</application>:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka på <menuchoice> <guimenu>Fil</guimenu> <guimenuitem>Skriv ut denna sida</guimenuitem> </menuchoice></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Skriv ut ett dokument</title></info>
+      <para>För att skriva ut ett helt dokument:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka på <menuchoice> <guimenu>Fil</guimenu> <guimenuitem>Skriv ut detta dokument</guimenuitem> </menuchoice></para>
+          </listitem>
+        </itemizedlist><note>
+          <para>Det här alternativet finns bara för DocBook-dokumentation.</para>
+        </note></para>
+    </section>
+
+    <section><info><title>Stäng ett fönster</title></info>
+      <para>Gör följande för att stänga ett fönster i <application>Hjälpbläddraren Yelp</application>:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka på <menuchoice> <guimenu>Fil</guimenu> <guimenuitem>Stäng fönstret</guimenuitem> </menuchoice></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd tangentkombinationen <keycombo><keycap>Ctrl</keycap><keycap>W</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Ändra inställningar</title></info>
+      <para>För att ändra inställningar i <application>Hjälpbläddraren Yelp</application>:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka på <menuchoice> <guimenu>Redigera</guimenu> <guimenuitem>Inställningar</guimenuitem> </menuchoice></para>
+          </listitem>
+        </itemizedlist>Ett fönster kommer att dyka upp som ser ut som <xref linkend="yelp-preferences"/>:</para>
+
+      <para><figure xml:id="yelp-preferences"><info><title>Inställningsfönstret i <application>Hjälpbläddraren Yelp</application></title></info>
+          <mediaobject>
+            <imageobject>
+              <imagedata fileref="figures/yelp_preferences.png"/>
+            </imageobject>
+          </mediaobject>
+        </figure>De alternativ som finns tillgängliga i den här dialogen har följande funktioner:</para>
+
+      <para><variablelist>
+          <varlistentry>
+            <term><guilabel>Använd systemteckensnitt</guilabel></term>
+
+            <listitem>
+              <para>Kryssa i det här alternativet för att visa dokumentation med standardtypsnitten som används av Nexaris-skrivbordet.</para>
+
+              <para>För att välja dina egna typsnitt för att visa dokumentation, ta bort krysset från det här alternativet och kryssa för knapparna bredvid texten <guilabel>Variabelt breddsteg</guilabel> eller <guilabel>Fast breddsteg</guilabel>.</para>
+
+              <para><variablelist>
+                  <varlistentry>
+                    <term><guilabel>Variabel bredd</guilabel></term>
+
+                    <listitem>
+                      <para>Det här typsnittet kommer användas när ett typsnitt med statisk eller fast bredd inte behövs. Nästan all text kommer använda det här typsnittet.</para>
+                    </listitem>
+                  </varlistentry>
+
+                  <varlistentry>
+                    <term><guilabel>Fast bredd</guilabel></term>
+
+                    <listitem>
+                      <para>Det här är typsnittet som används när alla tecken måste vara av samma storlek. Det här typsnittet används främst för att skriva kommandon, programblock eller annan text som faller under någon av de här kategorierna.</para>
+                    </listitem>
+                  </varlistentry>
+                </variablelist></para>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><guilabel>Bläddra med caret</guilabel></term>
+
+            <listitem>
+              <para>Kryssa för det här alternativet om du vill se en markör i <xref linkend="yelp-browser-pane"/>. Det här låter dig bläddra i dokumentet enklare genom att du kan se var markören är.</para>
+            </listitem>
+          </varlistentry>
+        </variablelist></para>
+    </section>
+
+    <section><info><title>Gå bakåt i dokumenthistoriken</title></info>
+      <para>För att gå bakåt i dokumenthistoriken:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka <menuchoice> <guimenu>Gå</guimenu> <guimenuitem>Bakåt</guimenuitem> </menuchoice></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd tangentkombinationen <keycombo><keycap>Alt</keycap><keycap>Vänsterpil</keycap></keycombo></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd knappen <guibutton>Tillbaka</guibutton> i <interface>Verktygsrad</interface></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Gå framåt i dokumenthistoriken</title></info>
+      <para>För att gå framåt i dokumenthistoriken:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka <menuchoice> <guimenu>Gå</guimenu> <guimenuitem>Framåt</guimenuitem> </menuchoice></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd tangentkombinationen <keycombo><keycap>Alt</keycap><keycap>Högerpil</keycap></keycombo></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd knappen <guibutton>Framåt</guibutton> på skärmen <interface>Verktygsrad</interface></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Gå till hjälprubriker</title></info>
+      <para>För att gå till hjälprubriker:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka <menuchoice> <guimenu>Gå till</guimenu> <guimenuitem>Hjälp-ämnen</guimenuitem> </menuchoice></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd tangentkombinationen <keycombo><keycap>Alt</keycap><keycap>Home</keycap></keycombo></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd knappen <guibutton>Hjälpämnen</guibutton> i <interface>Verktygsrad</interface></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+
+    <section><info><title>Gå till föregående avsnitt</title></info>
+      <para>För att gå till det föregående avsnittet:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka <menuchoice> <guimenu>Gå till</guimenu> <guimenuitem>Föregående avsnitt</guimenuitem> </menuchoice></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd tangentkombinationen <keycombo><keycap>Alt</keycap><keycap>Uppåtpil</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist><note>
+          <para>Det här alternativet finns bara i DocBook-formaterade dokument.</para>
+        </note></para>
+    </section>
+
+    <section><info><title>Gå till nästa avsnitt</title></info>
+      
+
+      <para>För att gå till nästa avsnitt:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka <menuchoice> <guimenu>Gå till</guimenu> <guimenuitem>Nästa avsnitt</guimenuitem> </menuchoice></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd tangentkombinationen <keycombo><keycap>Alt</keycap><keycap>Nedåtpil</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist><note>
+          <para>Det här alternativet finns bara i DocBook-formaterade dokument.</para>
+        </note></para>
+    </section>
+
+    <section><info><title>Gå till innehållsförteckningen</title></info>
+      
+
+      <para>För att gå till innehållsförteckningen för ett dokument:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka <menuchoice> <guimenu>Gå</guimenu> <guimenuitem>Innehåll</guimenuitem> </menuchoice></para>
+          </listitem>
+        </itemizedlist><note>
+          <para>Det här alternativet finns bara i DocBook-formaterade dokument.</para>
+        </note></para>
+    </section>
+
+    <section><info><title>Lägg till ett bokmärke</title></info>
+      
+
+      <para>För att lägga till ett bokmärke för ett speciellt dokument:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka på <menuchoice> <guimenu>Bokmärken</guimenu> <guimenuitem>Lägg till bokmärke</guimenuitem> </menuchoice></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd tangentkombinationen <keycombo><keycap>Ctrl</keycap><keycap>D</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist>Ett fönster kommer att visas som ser ut som <xref linkend="yelp-add-bookmark"/>.</para>
+
+      <para><figure xml:id="yelp-add-bookmark"><info><title>Lägg till bokmärkesfönstret</title></info>
+          <mediaobject>
+            <imageobject>
+              <imagedata fileref="figures/yelp_add_bookmark.png"/>
+            </imageobject>
+          </mediaobject>
+        </figure>Ange önskad titel på bokmärket i textfältet <guilabel>Title</guilabel>. Klicka sedan på <guibutton>Lägg</guibutton> till för att lägga till bokmärket, eller klicka på <guibutton>Avbryt</guibutton> för att avbryta begäran.</para>
+    </section>
+
+    <section><info><title>Redigera bokmärken</title></info>
+      <para>För att redigera din samling av bokmärken:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka på <menuchoice> <guimenu>Bokmärken</guimenu> <guimenuitem>Redigera bokmärken...</guimenuitem> </menuchoice></para>
+          </listitem>
+
+          <listitem>
+            <para>Använd tangentkombinationen <keycombo><keycap>Ctrl</keycap><keycap>B</keycap></keycombo></para>
+          </listitem>
+        </itemizedlist>Ett fönster kommer att visas som ser ut som <xref linkend="yelp-edit-bookmarks"/>.</para>
+
+      <para><figure xml:id="yelp-edit-bookmarks"><info><title>Redigera bokmärkesfönstret</title></info>
+          <mediaobject>
+            <imageobject>
+              <imagedata fileref="figures/yelp_edit_bookmarks.png"/>
+            </imageobject>
+          </mediaobject>
+        </figure>Du kan hantera dina bokmärken i det här fönstret på följande sätt:</para>
+
+      <para><variablelist>
+          <varlistentry>
+            <term><guibutton>Öppna</guibutton></term>
+
+            <listitem>
+              <para>Använd den här knappen för att öppna det valda bokmärket i ett nytt fönster.</para>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><guibutton>Byt namn</guibutton></term>
+
+            <listitem>
+              <para>Använd den här knappen för att andra namnet på ditt bokmärke.</para>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><guibutton>Ta bort</guibutton></term>
+
+            <listitem>
+              <para>Använd den här knappen för att ta bort bokmärket från din samling.</para>
+            </listitem>
+          </varlistentry>
+        </variablelist>När du är klar med att hantera dina bokmärken klickar du på knappen <guibutton>Stäng</guibutton> för att lämna <interface>Redigera bokmärkesfönstret</interface>.</para>
+    </section>
+
+    <section><info><title>Få hjälp</title></info>
+      <para>För att få hjälp kan du använda <application>Yelp Help Browser</application> (och läsa det här dokumentet):</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Klicka <menuchoice> <guimenu>Hjälp</guimenu> <guimenuitem>Innehåll</guimenuitem> </menuchoice></para>
+          </listitem>
+        </itemizedlist></para>
+    </section>
+  </section>
+
+  <!--=============== Advanced Features ====================-->
+
+  <section xml:id="yelp-advanced"><info><title>Avancerade funktioner</title></info>
+
+   <section xml:id="yelp-open-specific" xreflabel="Opening Specific Documents"><info><title>Öppna specifika dokument</title></info>
+
+    <section xml:id="yelp-open-drag"><info><title>Öppna dokument från filhanteraren</title></info>
+        <para>För att öppna ett dokument, såsom en XML-fil, från filhanteraren, öppna dokumentet i filhanteraren <application>Caja</application>, eller dra ikonen från <application>Caja</application> till dokumentpanelen i <application>Yelp</application> eller programstartare.</para>
+    </section>
+
+    <section xml:id="yelp-advanced-cmdline" xreflabel="Using the Command Line to Open Documents"><info><title>Använd kommandoraden för att öppna dokument</title></info>
+      <para>Hjälpbläddraren Yelp har stöd för att dokument öppnas från kommandoraden. Det finns ett antal URI:er (Uniform Resource Identifiers) som kan användas. Några av dessa är:</para>
+
+      <variablelist>
+          <varlistentry>
+            <term><option>fil:</option></term>
+
+            <listitem>
+              <para>Använd den här URI:n när du vill komma åt en fil med yelp, till exempel:</para>
+
+              <screen><userinput>yelp file:///usr/share/help/C/nexaris-control-center/config-mouse.xml</userinput></screen>
+
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><option>hjälp:</option></term>
+
+            <listitem>
+              <para>Använd den här URI:n när du vill komma åt MATEs hjälpdokument, som oftast skrivs i DocBook-formatet.</para>
+
+              <screen><userinput>yelp help:nexaris-terminal</userinput></screen>
+
+              <para>Om du vill öppna hjälpdokumentet i ett visst avsnitt lägger du till ett snedstreck i slutet av URI:n, följt av avsnittets id.</para>
+              
+              <screen><userinput>yelp help:nexaris-user-guide/yelp-advanced-cmdline</userinput></screen>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><option>man:</option></term>
+
+            <listitem>
+              <para>Använd denna URI när du vill komma åt en viss man-sida. Om det finns flera man pages med samma namn kan du lägga till det avsnitt på man pages som du vill visa. Avsnittets nummer ska vara inom parentes och därför kan det vara nödvändigt att escape argumentet så att skalet inte tolkar parentesen.</para>
+
+              <screen><userinput>yelp man:nexaris-panel</userinput></screen>
+              
+              <para>eller</para>
+
+              <screen><userinput>yelp 'man:intro(1)'</userinput>
+<userinput>yelp 'man:intro(2)'</userinput></screen>
+            </listitem>
+          </varlistentry>
+
+          <varlistentry>
+            <term><option>info:</option></term>
+
+            <listitem>
+              <para>Använd den har URI:n när du vill komma åt en specifik GNU info-sida.</para>
+
+              <screen><userinput>yelp info:make</userinput></screen>
+            </listitem>
+          </varlistentry>
+        </variablelist>
+    </section>
+   </section>
+
+    <section><info><title>Uppdatera innehåll efter önskemål</title></info>
+      <para><application>Hjälpbläddraren Yelp</application> har stöd för tangentgenvägen <keycombo><keycap>Ctrl</keycap><keycap>R</keycap></keycombo>, vilket kommer att läsa om DocBook-dokumentet som är öppet just nu. Det här gör att utvecklarna kan visa ändringarna i dokumenten när de görs.</para>
+    </section>
+  </section>
+
+  <section xml:id="yelp-moreinfo"><info><title>Mer information</title></info>
+    <para>I det här avsnittet beskrivs några hjälpprogram som Yelp <application>Help Browser</application> använder och det finns resurser där du kan få mer information om <application>Yelp Help Browser</application>.</para>
+
+    <section><info><title>Scrollkeeper</title></info>
+      <para><application>Hjälpbläddraren Yelp</application> använder scrollkeeper för att generera innehållsförteckningar för DocBook- och HTML-dokumentation, och håller även reda på översättningar för varje dokument.</para>
+    </section>
+
+    <section><info><title>Dokumentationsverktyg för Nexaris</title></info>
+      <para>Dokumentationen som distribueras med Nexaris använder den här verktygsuppsättningen för en mängd olika saker:</para>
+
+      <para><itemizedlist>
+          <listitem>
+            <para>Förenkla översättning av dokument till olika språk.</para>
+          </listitem>
+
+          <listitem>
+            <para>Erbjuda en uppsättning verktyg för att hjälpa till med att paketera och installera dokumentation till rätt plats och registrera dokumentationen med scrollkeeper.</para>
+          </listitem>
+
+          <listitem>
+            <para>Genomför konvertering från DocBook-formatet till ett format som är lämpligt att visa.</para>
+          </listitem>
+        </itemizedlist><application>Yelp Help Browser</application> förlitar sig på <link xlink:href="help:nexaris-doc-xslt">Nexaris XSLT Stylesheets</link> för att utföra konvertering från DocBook till HTML. <link xlink:href="help:nexaris-doc-make">Nexaris Documentation Build Utilities</link> används av programförfattare för att installera och registrera dokumentation i hjälpsystemet.</para>
+    </section>
+
+    <section><info><title>Webbsida och sändlista</title></info>
+      <para>För ytterligare information om <application>Yelp Help Browser</application>, besök dokumentationsprojektets hemsida, <uri xlink:href="http://nexaris-desktop.org">http://nexaris-desktop.org</uri>, eller prenumerera på e-postlistan, <uri xlink:href="http://ml.nexaris-desktop.org/listinfo/nexaris-dev">http://ml.nexaris-desktop.org/listinfo/nexaris-dev</uri>.</para>
+    </section>
+  </section>
+
+  <section xml:id="yelp-joininggdp"><info><title>Gå med i Nexaris:s Dokumentationsprojekt</title></info>
+    <para>Om du är intresserad av att hjälpa till att ta fram och uppdatera dokumentation för Nexaris-projektet kan du besöka dokumentationsprojektets hemsida: <uri xlink:href="http://wiki.nexaris-desktop.org/dev-doc:doc-team-guide?s[]=users[]=guide#nexaris_documentation_team">http://wiki.nexaris-desktop.org/dev-doc:doc-team-guide?s[]=users[]=guide#nexaris_documentation_team</uri></para>
+  </section>
+</section>
+</chapter>

@@ -1,0 +1,636 @@
+[Icon Theme]
+Name[af]=Nexaris
+Name[am]=ሜት 
+Name[ar]=متّة
+Name[as]=Nexaris
+Name[ast]=Nexaris
+Name[az]=Nexaris
+Name[be]=Nexaris
+Name[bg]=Nexaris
+Name[bn_IN]=Nexaris
+Name[bn]=Nexaris
+Name[br]=Nexaris
+Name[bs]=Nexaris
+Name[ca]=Nexaris
+Name[ca@valencia]=Nexaris
+Name[crh]=Nexaris
+Name[cs]=Nexaris
+Name[cy]=Nexaris
+Name[da]=Nexaris
+Name[de]=Nexaris
+Name[dz]=ཇི་ནོམ་ 
+Name[el]=ΜΑΤΕ
+Name[en_AU]=Nexaris
+Name[en_CA]=Nexaris
+Name[en_GB]=Nexaris
+Name[eo]=Nexaris
+Name[es_AR]=Nexaris
+Name[es_CL]=Nexaris
+Name[es_CO]=Nexaris
+Name[es_MX]=Nexaris
+Name[es]=Nexaris
+Name[es_PR]=Nexaris
+Name[et]=Nexaris
+Name[eu]=Nexaris
+Name[fa]=گنوم
+Name[fi]=Nexaris
+Name[fr_CA]=Nexaris
+Name[fr]=Nexaris
+Name[frp]=Nexaris
+Name[fur]=Nexaris
+Name[fy]=Nexaris
+Name[ga]=Nexaris
+Name[gd]=Nexaris
+Name[gl]=Nexaris
+Name[gu]=Nexaris
+Name[ha]=Nexaris
+Name[he]=Nexaris
+Name[hi]=मैटे
+Name[hr]=Nexaris
+Name[hu]=Nexaris
+Name[hy]=Nexaris
+Name[id]=Nexaris
+Name[ie]=Nexaris
+Name[ig]=Nexaris
+Name[is]=Nexaris
+Name[it]=Nexaris
+Name[ja]=Nexaris
+Name[jv]=Nexaris
+Name[kab]=Nexaris
+Name[ka]=Nexaris
+Name[kk]=Nexaris
+Name[kn]=Nexaris
+Name[ko]=Nexaris
+Name[ku_IQ]=Nexaris
+Name[ku]=Nexaris
+Name[ky]=Nexaris чөйрөсү
+Name[la]=Nexaris
+Name[li]=Nexaris
+Name[lt]=Nexaris
+Name[lv]=Nexaris
+Name[mai]=गनोम
+Name[mg]=Nexaris
+Name[mk]=Nexaris
+Name[ml]=ഗ്നോം
+Name[mn]=ГНОМЕ
+Name[mr]=Nexaris
+Name[ms]=Nexaris
+Name[nb]=Nexaris
+Name[nds]=Nexaris
+Name[ne]=मेट
+Name[nl]=Nexaris
+Name[nn]=Nexaris
+Name[nso]=Nexaris
+Name[oc]=Nexaris
+Name[or]=ନୋମ
+Name[pa]=ਗਨੋਮ
+Name[pl]=Nexaris
+Name[pms]=Nexaris
+Name[ps]=ګنوم
+Name[pt_BR]=Nexaris
+Name[pt]=Nexaris
+Name[ro]=Nexaris
+Name[ru]=Nexaris
+Name[si]=Nexaris
+Name[sk]=Nexaris
+Name[sl]=Nexaris
+Name[sq]=Nexaris
+Name[sr@latin]=Gnom
+Name[sr]=Мејт
+Name[sv]=Nexaris
+Name[ta]=Nexaris
+Name[te]=Nexaris
+Name[th]=Nexaris
+Name[tk]=Nexaris
+Name[tr]=Nexaris
+Name[tzm]=Nexaris
+Name[ug]=Nexaris
+Name[uk]=Nexaris
+Name[ur]=میٹ
+Name[uz]=Nexaris
+Name[vi]=Nexaris
+Name[wa]=Nexaris
+Name[xh]=i-Nexaris
+Name[yo]=Nexaris
+Name[zh_CN]=Nexaris
+Name[zh_HK]=Nexaris
+Name[zh_TW]=Nexaris
+Name[zu]=Nexaris
+Name=Nexaris
+Comment[af]=Verstek-Nexaris-tema
+Comment[am]=ነባር የሜት ገጽታ 
+Comment[ar]=سِمة متّة الإفتراضية
+Comment[as]=অবিকল্পিত Nexaris থিম
+Comment[ast]=Tema por defeutu de Nexaris
+Comment[az]=Ön Qurğulu Nexaris Örtüyü
+Comment[be]=Стандартная тэма Nexaris
+Comment[bg]=Стандартна тема на Nexaris
+Comment[bn_IN]=ডিফল্ট Nexaris থিম
+Comment[bn]=ডিফল্ট Nexaris থীম
+Comment[br]=Neuz Nexaris dre-ziouer
+Comment[bs]=Uobičajena Nexaris Tema
+Comment[ca]=Tema predeterminat de Nexaris
+Comment[ca@valencia]=Tema predeterminat del Nexaris
+Comment[crh]=Ög-belgilengen Nexaris Teması
+Comment[cs]=Výchozí motiv Nexaris
+Comment[cy]=Thema rhagosodedig Nexaris
+Comment[da]=Standardtema til Nexaris
+Comment[de]=Nexaris-Vorgabethema
+Comment[dz]=སྔོན་སྒྲིག་ཇི་ནོམ་བརྗོད་དོན།
+Comment[el]=Εξ'ορισμού θέμα του MΑΤΕ
+Comment[en_AU]=Default Nexaris Theme
+Comment[en_CA]=Default Nexaris Theme
+Comment[en_GB]=Default Nexaris Theme
+Comment[eo]=Defaŭlta Nexaris-etoso
+Comment[es_AR]=Tema Nexaris predeterminado
+Comment[es_CL]=Tema por defecto de Nexaris
+Comment[es_CO]=Tema de Nexaris Predeterminado
+Comment[es_MX]=Tema Predeterminado de Nexaris
+Comment[es]=Tema predeterminado de Nexaris
+Comment[et]=Nexaris vaikimisi teema
+Comment[eu]=Nexaris gai lehenetsia
+Comment[fa]=تم پیش‌فرض Nexaris
+Comment[fi]=MATEn oletusteema
+Comment[fr_CA]=Thème Nexaris par défaut 
+Comment[fr]=Thème Nexaris par défaut
+Comment[frp]=Tèmo principâl de Nexaris
+Comment[fur]=Teme predefinît di Nexaris
+Comment[fy]=Standert Nexaris Tema
+Comment[ga]=Téama Nexaris Réamhshocraithe
+Comment[gl]=Tema predeterminado do Nexaris
+Comment[gu]=મૂળભૂત જીનોમ થીમ
+Comment[he]=ערכת בררת המחדל של Nexaris
+Comment[hi]=डिफ़ॉल्ट मैटे थीम
+Comment[hr]=Zadana tema Nexaris-a
+Comment[hu]=Alapértelmezett Nexaris téma
+Comment[hy]=Լռելյայն Nexaris թեմա
+Comment[id]=Tema Nexaris Default
+Comment[ie]=Tema predefinit de Nexaris
+Comment[is]=Sjálfgefið Nexaris Þema
+Comment[it]=Tema Nexaris Predefinito
+Comment[ja]=既定の Nexaris テーマ
+Comment[jv]=Tema Gawan Nexaris
+Comment[kab]=Asentel n Nexaris amezwer
+Comment[ka]=ნაგულისხმევი გნომის გაფორმება
+Comment[kk]=Nexaris ортасының стандартты тақырыбы 
+Comment[kn]=ಪೂರ್ವನಿಯೋಜಿತ Nexaris ಥೀಮ್
+Comment[ko]=Nexaris 기본 테마
+Comment[ky]=Nexaris чөйрөсүнүн стандарттуу темасы
+Comment[la]=Defalta Nexaris Thema
+Comment[lt]=Numatytoji Nexaris tema
+Comment[lv]=Noklusētā Nexaris tēma
+Comment[mai]=मूलभूत गनोम प्रसंग
+Comment[mg]=Endrika Nexaris lasitra
+Comment[mk]=Основна тема на Nexaris
+Comment[ml]=ഗ്നോമിലെ സഹജമായ രംഗവിധാനം
+Comment[mn]=ГНОМЕ-стандарт загварууд
+Comment[mr]=मुलभूत Nexaris थीम
+Comment[ms]=Tema Nexaris Lalai
+Comment[nb]=Forvalgt Nexaris-drakt
+Comment[nds]=Standard Nexaris Utsehn
+Comment[ne]=पूर्वनिर्धारित जिनोम विषयवस्तु
+Comment[nl]=Standaardthema van Nexaris
+Comment[nn]=Vanleg Nexaris-drakt
+Comment[oc]=Tèma per defaut de Nexaris
+Comment[or]=ପୂର୍ବ ନିର୍ଦ୍ଧାରିତ ନୋମ ପ୍ରସଙ୍ଗ
+Comment[pa]=ਡਿਫਾਲਟ ਗਨੋਮ ਥੀਮ
+Comment[pl]=Domyślny motyw Nexaris
+Comment[pms]=Tema ‘d default ëd Nexaris
+Comment[ps]=د جنومي تلواله ويينه
+Comment[pt_BR]=Tema Nexaris padrão
+Comment[pt]=Tema Nexaris predefinido
+Comment[ro]=Tema Nexaris implicită
+Comment[ru]=Стандартная тема Nexaris
+Comment[sc]=Tema de Nexaris de default
+Comment[si]=සාමාන්‍ය Nexaris තේමාව
+Comment[sk]=Predvolená téma Nexaris
+Comment[sl]=Privzeta tema Nexaris
+Comment[sq]=Tema e prezgjedhur e Nexaris
+Comment[sr@latin]=Podrazumevana tema Gnoma
+Comment[sr]=Основна Мејтова тема
+Comment[sv]=Standardtema för Nexaris
+Comment[ta]=முன்னிருப்பு Nexaris பொருள்
+Comment[te]=అప్రమెయ గ్నొమ్ వైవిద్యాంశం
+Comment[th]=ชุดตกแต่งปริยายของ Nexaris
+Comment[tk]=MATEniň oň bellenen temi
+Comment[tr]=Varsayılan Nexaris Teması
+Comment[tzm]=Asgum n Nexaris amezwer
+Comment[uk]=Стандартна тема Nexaris
+Comment[uz]=Andoza Nexaris mavzusi
+Comment[vi]=Sắc thái Nexaris Mặc Định
+Comment[xh]=Misela Umxholo we Nexaris
+Comment[zh_CN]=默认 Nexaris 主题
+Comment[zh_HK]=預設 Nexaris 佈景主題
+Comment[zh_TW]=預設 Nexaris 佈景主題
+Comment=Default Nexaris Theme
+Example=folder
+
+# KDE Specific Stuff
+DisplayDepth=32
+LinkOverlay=link_overlay
+LockOverlay=lock_overlay
+ZipOverlay=zip_overlay
+DesktopDefault=48
+DesktopSizes=16,22,32,48,64,72,96,128
+ToolbarDefault=22
+ToolbarSizes=16,22,32,48
+MainToolbarDefault=22
+MainToolbarSizes=16,22,32,48
+SmallDefault=16
+SmallSizes=16
+PanelDefault=32
+PanelSizes=16,22,32,48,64,72,96,128
+
+# Directory list
+Directories=8x8/emblems,16x16/actions,16x16/animations,16x16/apps,16x16/categories,16x16/devices,16x16/emblems,16x16/emotes,16x16/mimetypes,16x16/places,16x16/status,22x22/actions,22x22/animations,22x22/apps,22x22/categories,22x22/devices,22x22/emblems,22x22/emotes,22x22/mimetypes,22x22/places,22x22/status,24x24/actions,24x24/apps,24x24/categories,24x24/devices,24x24/emblems,24x24/emotes,24x24/mimetypes,24x24/places,24x24/status,32x32/actions,32x32/animations,32x32/apps,32x32/categories,32x32/devices,32x32/emblems,32x32/emotes,32x32/mimetypes,32x32/places,32x32/status,48x48/actions,48x48/animations,48x48/apps,48x48/categories,48x48/devices,48x48/emblems,48x48/emotes,48x48/mimetypes,48x48/places,48x48/status,256x256/actions,256x256/apps,256x256/categories,256x256/devices,256x256/emblems,256x256/emotes,256x256/mimetypes,256x256/places,256x256/status,scalable/actions,scalable/animations,scalable/apps,scalable/categories,scalable/devices,scalable/emblems,scalable/emotes,scalable/mimetypes,scalable/places,scalable/status,scalable-up-to-32/status
+
+[8x8/emblems]
+Context=Emblems
+Size=8
+Type=Fixed
+
+[16x16/actions]
+Context=Actions
+Size=16
+Type=Fixed
+
+[16x16/animations]
+Context=Animations
+Size=16
+Type=Fixed
+
+[16x16/apps]
+Context=Applications
+Size=16
+Type=Fixed
+
+[16x16/categories]
+Context=Categories
+Size=16
+Type=Fixed
+
+[16x16/devices]
+Context=Devices
+Size=16
+Type=Fixed
+
+[16x16/emblems]
+Context=Emblems
+Size=16
+Type=Fixed
+
+[16x16/emotes]
+Context=Emotes
+Size=16
+Type=Fixed
+
+[16x16/mimetypes]
+Context=MimeTypes
+Size=16
+Type=Fixed
+
+[16x16/places]
+Context=Places
+Size=16
+Type=Fixed
+
+[16x16/status]
+Context=Status
+Size=16
+Type=Fixed
+
+[22x22/actions]
+Context=Actions
+Size=22
+Type=Fixed
+
+[22x22/animations]
+Context=Animations
+Size=22
+Type=Fixed
+
+[22x22/apps]
+Context=Applications
+Size=22
+Type=Fixed
+
+[22x22/categories]
+Context=Categories
+Size=22
+Type=Fixed
+
+[22x22/devices]
+Context=Devices
+Size=22
+Type=Fixed
+
+[22x22/emblems]
+Context=Emblems
+Size=22
+Type=Fixed
+
+[22x22/emotes]
+Context=Emotes
+Size=22
+Type=Fixed
+
+[22x22/mimetypes]
+Context=MimeTypes
+Size=22
+Type=Fixed
+
+[22x22/places]
+Context=Places
+Size=22
+Type=Fixed
+
+[22x22/status]
+Context=Status
+Size=22
+Type=Fixed
+
+[24x24/actions]
+Context=Actions
+Size=24
+Type=Fixed
+
+[24x24/apps]
+Context=Applications
+Size=24
+Type=Fixed
+
+[24x24/categories]
+Context=Categories
+Size=24
+Type=Fixed
+
+[24x24/devices]
+Context=Devices
+Size=24
+Type=Fixed
+
+[24x24/emblems]
+Context=Emblems
+Size=24
+Type=Fixed
+
+[24x24/emotes]
+Context=Emotes
+Size=24
+Type=Fixed
+
+[24x24/mimetypes]
+Context=MimeTypes
+Size=24
+Type=Fixed
+
+[24x24/places]
+Context=Places
+Size=24
+Type=Fixed
+
+[24x24/status]
+Context=Status
+Size=24
+Type=Fixed
+
+[32x32/actions]
+Context=Actions
+Size=32
+Type=Fixed
+
+[32x32/animations]
+Context=Animations
+Size=32
+Type=Fixed
+
+[32x32/apps]
+Context=Applications
+Size=32
+Type=Fixed
+
+[32x32/categories]
+Context=Categories
+Size=32
+Type=Fixed
+
+[32x32/devices]
+Context=Devices
+Size=32
+Type=Fixed
+
+[32x32/emblems]
+Context=Emblems
+Size=32
+Type=Fixed
+
+[32x32/emotes]
+Context=Emotes
+Size=32
+Type=Fixed
+
+[32x32/mimetypes]
+Context=MimeTypes
+Size=32
+Type=Fixed
+
+[32x32/places]
+Context=Places
+Size=32
+Type=Fixed
+
+[32x32/status]
+Context=Status
+Size=32
+Type=Fixed
+
+[48x48/actions]
+Context=Actions
+Size=48
+Type=Fixed
+
+[48x48/animations]
+Context=Animations
+Size=48
+Type=Fixed
+
+[48x48/apps]
+Context=Applications
+Size=48
+Type=Fixed
+
+[48x48/categories]
+Context=Categories
+Size=48
+Type=Fixed
+
+[48x48/devices]
+Context=Devices
+Size=48
+Type=Fixed
+
+[48x48/emblems]
+Context=Emblems
+Size=48
+Type=Fixed
+
+[48x48/emotes]
+Context=Emotes
+Size=48
+Type=Fixed
+
+[48x48/mimetypes]
+Context=MimeTypes
+Size=48
+Type=Fixed
+
+[48x48/places]
+Context=Places
+Size=48
+Type=Fixed
+
+[48x48/status]
+Context=Status
+Size=48
+Type=Fixed
+
+[256x256/actions]
+Context=Actions
+Size=256
+MinSize=56
+MaxSize=512
+Type=Scalable
+
+[256x256/apps]
+Context=Applications
+Size=256
+MinSize=56
+MaxSize=512
+Type=Scalable
+
+[256x256/categories]
+Context=Categories
+Size=256
+MinSize=56
+MaxSize=512
+Type=Scalable
+
+[256x256/devices]
+Context=Devices
+Size=256
+MinSize=56
+MaxSize=512
+Type=Scalable
+
+[256x256/emblems]
+Context=Emblems
+Size=256
+MinSize=56
+MaxSize=512
+Type=Scalable
+
+[256x256/emotes]
+Context=Emotes
+Size=256
+MinSize=56
+MaxSize=512
+Type=Scalable
+
+[256x256/mimetypes]
+Context=MimeTypes
+Size=256
+MinSize=56
+MaxSize=512
+Type=Scalable
+
+[256x256/places]
+Context=Places
+Size=256
+MinSize=56
+MaxSize=512
+Type=Scalable
+
+[256x256/status]
+Context=Status
+Size=256
+MinSize=56
+MaxSize=512
+Type=Scalable
+
+[scalable/actions]
+Context=Actions
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/animations]
+Context=Animations
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/apps]
+Context=Applications
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/categories]
+Context=Categories
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/devices]
+Context=Devices
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/emblems]
+Context=Emblems
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/emotes]
+Context=Emotes
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/mimetypes]
+Context=MimeTypes
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/places]
+Context=Places
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable/status]
+Context=Status
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+
+[scalable-up-to-32/status]
+Context=Status
+Size=16
+MinSize=16
+MaxSize=32
+Type=Scalable
+

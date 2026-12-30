@@ -1,0 +1,2130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="prefs" xml:lang="it">
+    <info><title>Configurazione del vostro Desktop</title></info>
+  
+  <!-- ids in this section are gradually being converted 
+  to something like 'prefs-mouse'.
+  remember to add an anchor for the old id in the right place -->
+
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="goscustdesk-6"/>
+
+  <!-- Desktop Overview / Desktop Preferences -->
+  <anchor xml:id="gosoverview-55"/>
+  
+  <!-- ids of sections removed from this document for 2.14 -->
+  <anchor xml:id="goscustdesk-10"/><!-- Customizing Your Panels -->
+
+  <highlights>
+    <para>Questo capitolo descrive come usare gli strumenti delle preferenze per personalizzare il Desktop Nexaris.</para>
+  </highlights>
+  <!-- move the following to its own section, "Using Pref Tools"? -->
+  <para>Uno strumento delle preferenze è una piccola applicazione che consente di cambiare le impostazioni nel Desktop di Nexaris. Ciascuno strumento è relativo ad un particolare aspetto del computer. Per esempio, con lo strumento preferenze del  <application>Mouse</application> è possibile impostare il mouse per l'uso con la mano destra o sinistra, oppure cambiare la velocità del puntatore sullo schermo. Con lo strumento preferenze delle <application>Finestre</application> è possibile impostare il comportamento comune a tutte le finestre come ad esempio il modo in cui è possibile selezionarle col mouse.</para>
+  <para>Per aprire uno strumento delle preferenze, selezionare <menuchoice><guimenu>Sistema</guimenu><guimenuitem>Preferenze</guimenuitem></menuchoice> nella barra dei menù del pannello superiore. Scegliere quindi lo strumento richiesto dal sottomenù.</para>
+  <para>Tranne che per poche eccezioni, i cambiamenti apportati alle impostazioni in uno strumento delle preferenze hanno effetto immediato, senza la necessità di chiudere lo strumento stesso. È possibile mantenere aperta la finestra dello strumento preferenze mentre si provano i cambiamenti, così da applicare ulteriori modifiche secondo le proprie necessità.</para>
+  <para>È possibile che alcune applicazioni o componenti di sistema aggiungano dei propri strumenti delle preferenze al menù.</para>
+  <note><para>Alcuni strumenti delle preferenze consentono di modificare parti essenziali del proprio sistema e quindi necessitano di un accesso amministrativo. Quando viene avviato uno strumento delle preferenze, viene richiesta la propria password. Questi strumenti si trovano nel sottomenù <menuchoice><guimenu>Sistema</guimenu><guisubmenu>Amministrazione</guisubmenu></menuchoice>. Questo menù contiene anche applicazioni più complesse per la gestione e l'aggiornamento del sistema.</para></note>
+
+<section xml:id="prefs-personal"><info><title>Personale</title></info>
+  
+  <!-- Was Login Photo prefs, could go to About Me if that was enabled by default -->
+  <anchor xml:id="goscustdesk-95"/>
+
+  <section xml:id="goscustaccess-11"><info><title>Preferenze delle tecnologie assistive</title></info>
+    <indexterm><primary>accessibilità</primary> <secondary>impostazione preferenze delle tecnologie assistive</secondary></indexterm>
+    <indexterm><primary>strumento preferenze</primary> <secondary>Tecnologie Assistive</secondary></indexterm>
+    <para>Usare lo strumento preferenze delle <application>Tecnologie assistive</application> per abilitare le tecnologie assistive nel Desktop Nexaris. È anche possibile usare lo strumento preferenze delle <application>Tecnologie assistive</application> per aprire altri strumenti contenenti preferenze relative alle tecnologie assistive.</para>
+    <itemizedlist>
+      <listitem>
+        <para><guibutton>Applicazioni preferite</guibutton> consente di specificare le applicazioni di tecnologie assistive da avviare automaticamente all'accesso. Consultare <xref linkend="prefs-preferredapps"/></para>
+      </listitem>
+      <listitem>
+        <para><guibutton>Accessibilità della tastiera</guibutton> consente di configurare le caratteristiche di accessibilità della tastiera come la permanenza, il rallentamento o la pressione ravvicinata dei tasti. Consultare <xref linkend="prefs-keyboard-a11y"/></para>
+      </listitem>
+      <listitem>
+        <para><guibutton>Accessibilità del mouse</guibutton> consente di configurare le caratteristiche di accessibilità del mouse come il clic automatico. Consultare <xref linkend="goscustdesk-53"/></para>
+      </listitem>
+    </itemizedlist>
+    <para>In <xref linkend="goscustaccess-TBL-14"/> sono elencate le preferenze delle tecnologie assistive che è possibile modificare.</para>
+    <table frame="topbot" xml:id="goscustaccess-TBL-14"><info><title>Preferenze delle tecnologie assistive</title></info>
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colwidth="50*"/>
+        <colspec colwidth="50*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Elemento dialogo</para>
+            </entry>
+            <entry>
+              <para>Descrizione</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry valign="top">
+              <para><guilabel>Abilitare le tecnologie assistive</guilabel></para>
+            </entry>
+            <entry valign="top">
+              <para>Selezionare questa opzione per abilitare le tecnologie assistive nel Desktop Nexaris.</para>
+              <para>Per motivi tecnici è necessario rieseguire l'accesso una volta abilitata questa opzione affinché essa abbia effetto.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </section>
+
+  <section xml:id="prefs-keyboard-shortcuts"><info><title>Preferenze delle scorciatoie da tastiera</title></info>
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="goscustdesk-39"/>
+    <indexterm><primary>strumento preferenze</primary> <secondary>Scorciatoie da tastiera</secondary></indexterm>
+    <indexterm><primary>tasti scorciatoia</primary> <secondary>configurazione</secondary></indexterm>
+    <indexterm><primary>Scorciatoie da tastiera</primary> <secondary>configurazione</secondary></indexterm>
+    <para>Usare lo strumento preferenze delle <application>Scorciatoie da tastiera</application> per personalizzare le scorciatoie da tastiera predefinite in base alle proprie esigenze.</para>    
+    
+    <para>Una <firstterm>scorciatoia da tastiera</firstterm> è un tasto o una combinazione di tasti che fornisce un'alternativa al normale modo di compiere un'azione. Per maggiori informazioni sulle scorciatoie da tastiera e per un elenco delle scorciatoie predefinite in Nexaris, consultare <xref linkend="keyboard-skills"/>.</para>
+
+    <para>Per modificare una scorciatoia da tastiera, procedere come segue:</para>
+    <orderedlist>
+	    <listitem><para>Fare doppio clic sulla scorciatoia che si vuole modificare. Se si sta utilizzando la tastiera, usare i tasti direzionali per selezionare la scorciatoia e premere <keycap>Invio</keycap>.</para></listitem>
+	    <listitem>
+	      <para>Premere il nuovo tasto o la nuova combinazione di tasti da assegnare all'azione.</para>
+	      <para>Per cancellare una scorciatoia, premere <keycap>Backspace</keycap>. L'azione viene contrassegnata come <guilabel>Disabilitata</guilabel>.</para>
+	    </listitem>
+    </orderedlist>
+    
+    <para>Per annullare l'assegnazione di una scorciatoia, fare clic su una qualunque altra area della finestra oppure premere <keycap>Esc</keycap>.</para>
+    
+    <para>Le scorciatoie che è possibile personalizzare sono raggruppate come segue:</para>
+    
+    <variablelist>
+    	<varlistentry><term>Desktop</term>
+    	  <listitem><para>Queste sono scorciatoie generali per l'intero ambiente grafico, come ad esempio, terminare la sessione, bloccare lo schermo (consultare <xref linkend="lock-screen"/>),  aprire la barra dei menù del pannello (consultare <xref linkend="menubar"/>), o lanciare un browser web.</para></listitem>
+    	</varlistentry>
+    	<varlistentry><term>Audio</term>
+    	  <listitem><para>Scorciatoie per controllare il lettore musicale e il volume del sistema.</para></listitem>
+    	</varlistentry>
+    	<varlistentry><term>Gestione delle finestre</term>
+    	  <listitem><para>Scorciatoie per operare con le finestre e gli spazi di lavoro, come la massimizzazione o lo spostamento della finestra in uso e il passaggio ad un altro spazio di lavoro. Per maggiori informazioni su questo tipo di azioni, consultare <xref linkend="windows-manipulating"/> e <xref linkend="overview-workspaces"/>.</para></listitem>
+    	</varlistentry>
+        <varlistentry><term>Accessibilità</term>
+          <listitem><para>Scorciatoie per avviare le tecnologie assistive come il lettore dello schermo, l'ingranditore o la tastiera sullo schermo.</para></listitem>
+        </varlistentry>
+        <varlistentry><term>Tasti scorciatoia personalizzati</term>
+          <listitem><para>I tasti scorciatoia personalizzati sono stati aggiunti tramite il pulsante <guilabel>Aggiungi</guilabel>. Questa sezione non viene mostrata se non ci sono tasti scorciatoia personalizzati.</para></listitem>
+        </varlistentry>
+    </variablelist>
+    <para>Per aggiungere un tasto scorciatoia personalizzato, usare il pulsante <guilabel>Aggiungi</guilabel> nell'area di azione. È necessario fornire un nome e un comando per la nuova scorciatoia. Una volta creata, essa compare nell'elenco delle scorciatoie e può essere modificata allo stesso modo delle scorciatoie predefinite.</para>
+    <para>Per rimuovere una scorciatoia personalizzata, utilizzare il pulsante <guibutton>Rimuovi</guibutton>.</para>
+  </section>  
+
+  <section xml:id="prefs-preferredapps"><info><title>Applicazioni preferite</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdoc-2"/>       
+    <indexterm><primary>preferenze</primary> <secondary>Applicazioni preferite</secondary></indexterm>
+    <indexterm><primary>applicazioni predefinite</primary> <see>applicazioni preferite</see></indexterm>
+    <para>Utilizzare lo strumento preferenze delle <application>Applicazioni Preferite</application> per specificare le applicazioni che si desidera vengano utilizzate dal Desktop Nexaris quando il Desktop Nexaris avvia un'applicazione per conto dell'utente. Ad esempio, si può specificare quale browser web (<application>Epiphany </application>, <application>Mozilla Firefox</application>, <application>Opera</application> ...) avviare quando si fa clic su un collegamento in applicazioni come il client email o il visualizzatore di documenti.</para>
+
+	<para><application>Applicazioni preferite</application> può essere trovato selezionando <menuchoice><guimenu>Sistema</guimenu><guisubmenu>Preferenze</guisubmenu><guimenuitem>Applicazioni preferite</guimenuitem></menuchoice>.</para>
+    <para>È possibile personalizzare le preferenze per lo strumento <application>Applicazioni preferite</application> nelle seguenti aree funzionali:</para>
+    <itemizedlist>
+      <listitem>
+        <para><guilabel>Internet</guilabel> (browser web, lettore di email)</para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Multimedia</guilabel> (Visualizzatore di immagini, riproduttore audio, riproduttore video)</para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Sistema</guilabel> (editor di testo, emulatore di terminale, file manager)</para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Ufficio</guilabel> (Visualizzatore di documenti, elaboratore di testi, fogli di calcolo)</para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Accessibilità</guilabel> (visuale, mobilità)</para>
+      </listitem>
+    </itemizedlist>
+    
+    <para>Per ognuna delle categorie, un menù a discesa contiene l'elenco delle possibile applicazioni tra cui è possibile scegliere. L'elenco è basato sulle applicazioni installate sul vostro sistema.</para>
+    <tip><formalpara><title><guilabel>Esegui all'accesso (solo Accessibilità)</guilabel></title><para>Selezionare questa opzione per eseguire il comando non appena si avvia la propria sessione.</para></formalpara></tip>
+  </section>
+</section>
+
+<section xml:id="prefs-look-and-feel"><info><title>Aspetto</title></info>
+
+  <section xml:id="prefs-appearance"><info><title>Preferenze dell'aspetto</title></info>
+    <para>Lo strumento preferenze dell'<application>Aspetto</application> consente di configurare vari elementi dell'aspetto del desktop.</para>
+    <itemizedlist>
+      <listitem>
+        <para>Tema,</para>
+      </listitem>
+      <listitem>
+        <para>Sfondo della scrivania,</para>
+      </listitem>
+      <listitem>
+        <para>Font,</para>
+      </listitem>
+      <listitem>
+        <para>Interfaccia utente.</para>
+      </listitem>
+     </itemizedlist>
+
+  <section xml:id="prefs-theme"><info><title>Preferenze del tema</title></info>
+    <anchor xml:id="goscustdesk-12"/>
+    <anchor xml:id="goscustdesk-54"/>
+    <anchor xml:id="goscustdesk-82"/>
+  
+    <indexterm><primary>temi</primary> <secondary>Impostare le opzioni dei controlli</secondary></indexterm>
+    <indexterm><primary>temi</primary> <secondary>Impostare le opzioni della cornice della finestra</secondary></indexterm>
+    <indexterm><primary>temi</primary> <secondary>impostare le opzioni delle icone</secondary></indexterm>
+    <indexterm><primary>finestre</primary> <secondary>impostare le opzioni del tema delle cornici</secondary></indexterm>
+    <indexterm><primary>strumento delle preferenze</primary> <secondary>Tema</secondary></indexterm>
+
+    <para>Un tema è un gruppo di impostazioni bilanciate che specificano l'aspetto estetico di una parte del Desktop Nexaris. Si possono scegliere i temi per cambiare l'aspetto del desktop Nexaris. Utilizzare la sezione scheda <application>Temi</application> per selezionare un tema. Si può scegliere tra un elenco di temi disponibili. Questo elenco include diversi temi per utenti con specifici requisiti di accessibilità. </para>
+    <para>Un tema contiene impostazioni che influenzano diverse parti del Desktop Nexaris:</para>
+    <variablelist>
+      <varlistentry>
+        <term>Controlli</term>
+        <listitem>
+          <para><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>GTK+
+themes</primary><see>themes, controls options</see></default:indexterm><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>themes</primary><secondary>controls options</secondary><tertiary>introduction</tertiary></default:indexterm> Le impostazioni di controllo di un tema determinano l'aspetto visivo di finestre, pannelli e applet. Le impostazioni di controllo inoltre determinano l'aspetto estetico degli oggetti di interfaccia compatibili con Nexaris che appaiono nelle finestre, pannelli, e applet come ad esempio menù, icone e pulsanti. Alcune delle opzioni per le impostazioni dei controlli disponibili sono progettate per le necessità di accessibilità speciali. È possibile scegliere un'opzione per le impostazioni di controllo nella sezione scheda <guilabel>Controlli</guilabel> della finestra <guilabel>Personalizza Tema</guilabel>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Colori</term>
+        <listitem>
+           <para><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>themes</primary><secondary>color options</secondary><tertiary>introduction</tertiary></default:indexterm><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>color themes</primary><see>themes, color options</see></default:indexterm> Le impostazioni di colore di un tema determinano il colore di svariati elementi dell'interfaccia utente. Si può scegliere tra svariate coppie di colore nella sezione scheda <guilabel>Colori</guilabel> della finestra <guilabel>Persoanlizza Tema</guilabel>.</para>
+           <note><para>È importante scegliere coppie di colori con un buon contrasto, altrimenti il testo potrebbe essere difficile da leggere.</para></note>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Cornice della finestra</term>
+        <listitem>
+          <para><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>themes</primary><secondary>window frame options</secondary><tertiary>introduction</tertiary></default:indexterm><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>Marco themes</primary><see>themes, window frame options</see></default:indexterm> Le impostazioni della cornice della finestra determinano solo l'aspetto della cornice attorno alla finestra stessa. È possibile scegliere un'opzione per le impostazioni della cornice della finestra nella sezione scheda <guilabel>Bordi Finestre</guilabel> della finestra <guilabel>Personalizza Tema</guilabel>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Icone</term>
+        <listitem>
+          <para><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>themes</primary><secondary>icons options</secondary><tertiary>introduction</tertiary></default:indexterm><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>icon themes</primary><see>themes, icons options</see></default:indexterm> Le impostazioni delle icone di un tema determinano l'aspetto delle icone sui pannelli e sullo sfondo della scrivania. È possibile scegliere un'opzione per le impostazioni delle icone nella sezione scheda <guilabel>Icone</guilabel> della finestra <guilabel>Personalizza Tema</guilabel>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Puntatore</term>
+        <listitem>
+          <para><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>themes</primary><secondary>pointer options</secondary><tertiary>introduction</tertiary></default:indexterm><default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>pointer themes</primary><see>themes, pointer options</see></default:indexterm> Le impostazioni del puntatore di un tema determinano l'aspetto e la dimensione del puntatore del mouse. È possibile scegliere un'opzione per le impostazioni del puntatore nella sezione scheda <guilabel>Puntatore</guilabel> della finestra <guilabel>Personalizza Tema</guilabel>.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <section xml:id="goscustdesk-61"><info><title>Creare un tema personalizzato</title></info>
+      
+      <para>I temi elencati nella sezione <guilabel>Temi</guilabel> sono combinazioni diverse delle opzioni di controllo, delle opzioni per le cornici delle finestre e delle opzioni delle icone. Si può creare un tema personalizzato che utilizzi diverse combinazioni per queste opzioni.</para>
+      <para>Per creare un tema personalizzato, procedere come segue:</para>
+      <orderedlist>
+        <listitem>
+          <para>Avviare lo strumento preferenze dell'<application>Aspetto</application>. Aprire la sezione <guilabel>Tema</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Selezionare un tema dall'elenco dei temi.</para>
+        </listitem>
+        <listitem>
+          <para>Fare clic sul pulsante <guibutton>Personalizza</guibutton>. Viene mostrata la finestra di dialogo <guilabel>Personalizza tema</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Selezionare il controllo da impiegare nel tema personalizzato nella sezione scheda <guilabel>Controlli</guilabel>. L'elenco delle opzioni sui controlli disponibili comprende diverse opzioni per utenti con richieste di accessibilità.</para>
+        </listitem>
+        <listitem>
+          <para>Fare clic sulla scheda <guilabel>Bordo della finestra</guilabel> per visualizzare la sezione <guilabel>Bordo della finestra</guilabel>. Selezionare dall'elenco dei bordi disponibili quello da utilizzare nel tema personalizzato. L'elenco delle opzioni sui controlli comprende diverse opzioni per utenti con richieste di accessibilità.</para>
+        </listitem>
+        <listitem>
+          <para>Fare clic sulla scheda <guilabel>Icone</guilabel> per visualizzare la sezione <guilabel>Icone</guilabel>. Selezionare dall'elenco delle icone disponibili quella da utilizzare nel tema personalizzato. L'elenco delle opzioni sulle icone disponibili comprende diverse opzioni per utenti con richieste di accessibilità.</para>
+        </listitem>
+        <listitem>
+          <para>Fare clic su <guibutton>Chiudi</guibutton> per chiudere la finestra di dialogo <guilabel>Personalizza tema</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Nello strumento preferenze dell'<application>Aspetto</application>, fare clic sul pulsante <guibutton>Salva come</guibutton>. Viene mostrata la finestra di dialogo <guilabel>Salva tema come</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Digitare un nome e una breve descrizione per il tema personalizzato, quindi fare clic su <guibutton>Salva</guibutton>. Il tema personalizzato ora apparirà nell'elenco dei temi disponibili.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+
+    <section xml:id="goscustdesk-62"><info><title>Installare un nuovo tema</title></info>
+      <para>È possibile aggiungere un tema all'elenco di quelli disponibili. Il nuovo tema deve essere un file archivio creato con «tar» e compresso in formato «gzip», deve avere un'estensione <filename>.tar.gz</filename>.</para>
+      <para>Per installare un nuovo tema, procedere come segue:</para>
+      <orderedlist>
+        <listitem>
+          <para>Avviare lo strumento preferenze dell'<application>Aspetto</application>. Aprire la sezione <guilabel>Tema</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Fare clic sul pulsante <guibutton>Installa</guibutton>. Viene mostrata la finestra di dialogo da cui selezionare il file del tema.</para>
+        </listitem>
+        <listitem>
+          <para>Inserire la posizione dell'archivio tema nel campo posizione. In alternativa, selezionare il file archivio del tema dall'elenco dei file. Quando si è selezionato il file, fare clic su <guibutton>Apri</guibutton>.</para>
+        </listitem>
+        <listitem>
+          <para>Fare clic sul pulsante <guibutton>Installa</guibutton> per installare il nuovo tema.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+
+<!--How does this work nowadays ?
+    <sect4 id="goscustdesk-80">
+      <title>To Install a New Theme Option</title>
+      <para>You can install new controls options, window frame options, or icons
+options. You can find many controls options on the Internet.</para>
+      <para>To install a new controls option, window frame option, or icons option,
+perform the following steps:</para>
+      <orderedlist>
+        <listitem>
+          <para>Start the <application>Appearance</application> preference tool.
+          Open the <guilabel>Theme</guilabel> tabbed section.</para>
+        </listitem>
+        <listitem>
+          <para>Click on the <guibutton>Customize</guibutton> button.
+An <guilabel>Customize Theme</guilabel> dialog is displayed.</para>
+        </listitem>
+        <listitem>
+          <para>Click on the tab for the type of theme that you want to install.
+For example, to install an icons option, click on the <guilabel>Icons</guilabel>
+tab.</para>
+        </listitem>
+        <listitem>
+          <para>Click on the <guibutton>Install Theme</guibutton> button.
+A <guilabel>Theme Installation</guilabel> dialog is displayed.</para>
+        </listitem>
+        <listitem>
+          <para>Enter the location of the option archive file in the drop-down
+combination box. Alternatively, to browse for the file, click on the <guibutton>Browse</guibutton> button. When you have selected the file, click <guibutton>OK</guibutton>.</para>
+        </listitem>
+        <listitem>
+          <para>Click on the <guibutton>Install</guibutton> button to install
+the new option. </para>
+        </listitem>
+      </orderedlist>
+    </sect4>
+-->
+
+    <section xml:id="goscustdesk-81"><info><title>Cancellare un'opzione del tema</title></info>
+      <para>È possibile cancellare le opzioni di controllo, dei bordi finestra e delle icone.</para>
+      <para>Per eliminare un'opzione di controllo, dei bordo finestra o delle icone, procedere come segue:</para>
+      <orderedlist>
+        <listitem>
+          <para>Avviare lo strumento preferenze dell'<application>Aspetto</application>. Aprire la sezione <guilabel>Tema</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Fare clic sul pulsante <guibutton>Personalizza</guibutton>. Viene mostrata la finestra di dialogo <guilabel>Personalizza tema</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Fare clic sulla scheda dell'elemento da eliminare.</para>
+        </listitem>
+        <listitem>
+          <para>Selezionare l'opzione del tema da eliminare.</para>
+        </listitem>
+        <listitem>
+          <para>Usare il pulsante <guibutton>Elimina</guibutton> per eliminare l'opzione selezionata. Notare che non è possibile eliminare opzioni valide per tutto il sistema.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+  </section>
+
+  <section xml:id="prefs-desktopbackground"><info><title>Preferenze dello sfondo del desktop</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdesk-7"/>       
+    <indexterm><primary>desktop</primary> <secondary>personalizzare lo sfondo</secondary></indexterm>
+    <indexterm><primary>Strumento preferenze del Desktop Nexaris</primary> <see>strumento preferenze</see></indexterm>
+    <indexterm><primary>strumento preferenze</primary> <secondary>Sfondo</secondary></indexterm>
+    <indexterm><primary>sfondi</primary> <secondary>personalizzare lo sfondo della scrivania</secondary></indexterm>
+    <para>Lo sfondo <xref linkend="overview-desktop"/> è l'immagine o il colore applicato alla vostra scrivania. È possibile aprire la sezione <guilabel>Sfondo</guilabel> dello strumento preferenze dell'<application>Aspetto</application>, facendo clic col pulsante destro del mouse sulla scrivania e selezionando <guimenuitem>Cambiare lo sfondo della Scrivania</guimenuitem>, oppure farlo dal menù <menuchoice><guimenu>Sistema</guimenu><guisubmenu>Preferenze</guisubmenu></menuchoice>.</para>
+    <para>È possibile personalizzare lo sfondo della scrivania nei modi seguenti:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Selezionare un'immagine per lo sfondo della scrivania. L'immagine è sovraimposta al colore dello sfondo della scrivania. Il colore dello sfondo della scrivania, infatti, è visibile se si seleziona un'immagine trasparente, o se l'immagine non copre l'intera scrivania.</para>
+      </listitem>
+      <listitem>
+        <para>Selezionare un colore per lo sfondo della scrivania. È possibile selezionare un colore a tinta unita, oppure creare un effetto gradiente con due colori. Un effetto gradiente è un effetto visivo in cui cui un colore si mescola gradualmente ad un altro colore.</para>
+      </listitem>
+    </itemizedlist>
+    <tip><para>È anche possibile trascinare un colore o un motivo per scrivania dalla finestra di dialogo <guilabel>Sfondi e simboli</guilabel> del file manager Caja (consultare <xref linkend="caja-backgrounds-and-emblems"/>).</para></tip>
+    <para>In <xref linkend="goscustdesk-TBL-14"/> sono elencate le preferenze dello sfondo che è possibile modificare.</para>
+    <table frame="topbot" xml:id="goscustdesk-TBL-14"><info><title>Preferenze dello sfondo del desktop</title></info>
+      <tgroup cols="2" colsep="1" rowsep="1">
+        <colspec colname="colspec0" colwidth="18.86*"/>
+        <colspec colname="colspec1" colwidth="47.14*"/>
+        <thead>
+          <row>
+            <entry colsep="0" rowsep="1">
+              <para>Elemento dialogo</para>
+            </entry>
+            <entry colsep="0" rowsep="1">
+              <para>Descrizione</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guibutton>Sfondo della scrivania</guibutton></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Selezionare un'immagine dalla lista. In alternativa è possibile usare il pulsante <guibutton>Aggiungi</guibutton> per selezionare un'immagine dal vostro computer.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Stile</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Per specificare come visualizzare l'immagine, selezionare una delle seguenti opzioni dall'elenco a tendina <guilabel>Stile</guilabel>:</para>
+              <itemizedlist>
+                <listitem>
+                  <para><guilabel>Centrato</guilabel>: visualizza l'immagine al centro della scrivania, mantenendo la dimensione originale dell'immagine.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Riempi lo schermo</guilabel>: allarga l'immagine per coprire la scrivania alterando, se necessario, le proporzioni dell'immagine.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Scalato</guilabel>: allarga l'immagine fino a che non raggiunge i bordi dello schermo e ne mantiene le proporzioni.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Ingrandito</guilabel>: allarga la dimensione minore dell'immagine fino a che non raggiunge i bordi dello schermo, l'immagine potrebbe risultare tagliata nell'altra dimensione.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Piastrellato</guilabel>: duplica l'immagine originale tante volte quanto necessario e le visualizza affiancate in modo che ricoprano tutta la scrivania.</para>
+                </listitem>
+              </itemizedlist>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0">
+              <para><guilabel>Aggiungi</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0">
+              <para/>
+              <para>Fare clic su <guibutton>Aggiungi</guibutton> per sfogliare le immagini sul vostro computer. Verrà visualizzato un selettore di file standard. Scegliere l'immagine voluta e fare clic su <guibutton>Apri</guibutton>.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0">
+              <para><guilabel>Rimuovi</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0">
+              <para>Selezionare l'immagine che si vuole eliminare, quindi fare clic sul pulsante <guilabel>Elimina</guilabel>. Questo elimina l'immagine dall'elenco degli sfondi disponibili; l'operazione non elimina l'immagine dal vostro computer.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Colori</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Per specificare uno schema di colori, utilizzare le opzioni nell'elenco a tendina <guilabel>Stile</guilabel> e i pulsanti che selezionano il colore. </para>
+              <para>È possibile specificare uno schema di colore in uno dei seguenti modi:</para>
+              <itemizedlist>
+                <listitem>
+                  <para>Selezionare <guilabel>Tinta unita</guilabel> dall'elenco a tendina <guilabel>Colori</guilabel> per specificare un solo colore per lo sfondo della scrivania.</para>
+                  <para>Per scegliere il colore desiderato, fare clic sul pulsante <guibutton>Colore</guibutton>. Viene visualizzata la finestra di dialogo <guilabel>Selezione colore</guilabel>, scegliere un colore e fare clic su <guibutton>OK</guibutton>.</para>
+                </listitem>
+                <listitem>
+                  <para>Scegliere <guilabel>Gradiente orizzontale</guilabel> dall'elenco a tendina <guilabel>Colori</guilabel>. Quest'opzione crea un effetto gradiente a partire dal lato sinistro dello schermo verso quello destro.</para>
+                  <para>Fare clic sul pulsante <guibutton>colore</guibutton> di sinistra per visualizzare la finestra di dialogo <guilabel>Selezione colore</guilabel>. Scegliere il colore per il bordo sinistro.</para>
+                  <para>Fare clic sul pulsante <guibutton>colore</guibutton> di destra. Scegliere il colore per il bordo destro.</para>
+                </listitem>
+                <listitem>
+                  <para>Scegliere <guilabel>Gradiente verticale</guilabel> dall'elenco a tendina <guilabel>Colori</guilabel>. Questo creerà un effetto gradiente a partire dal bordo superiore dello schermo verso quello inferiore.</para>
+                  <para>Fare clic sul pulsante <guibutton>colore</guibutton> di sinistra per visualizzare il dialogo <guilabel>Selezione colore</guilabel>. Scegliere il colore per il bordo superiore.</para>
+                  <para>Fare clic sul pulsante <guibutton>colore</guibutton> di destra. Scegliere il colore per il bordo inferiore.</para>
+                </listitem>
+              </itemizedlist>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </section>
+
+  <section xml:id="prefs-font"><info><title>Preferenze dei font</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdesk-38"/>
+    <anchor xml:id="goscustdesk-83"/>
+    <anchor xml:id="goscustdesk-94"/>
+    <indexterm><primary>strumento preferenze</primary> <secondary>Font</secondary></indexterm>
+    <indexterm><primary>font</primary> <secondary>desktop</secondary></indexterm>
+    <indexterm><primary>font</primary> <secondary>applicazioni</secondary></indexterm>
+    <indexterm><primary>font</primary> <secondary>titolo della finestra</secondary></indexterm>
+    <indexterm><primary>font</primary> <secondary>terminale</secondary></indexterm>
+    <indexterm><primary>font</primary> <secondary>rendering</secondary></indexterm>
+    <para>Usare la sezione <guilabel>font</guilabel> dello strumento preferenze dell'<application>Aspetto</application> per selezionare quali caratteri utilizzare nelle diverse parti della scrivania e il modo in cui i caratteri sono visualizzati sullo schermo.</para>
+
+    <section xml:id="prefs-font-choose"><info><title>Scegliere il font</title></info>
+      <para>Il pulsante di selezione dei caratteri mostra il nome del font e la sua dimensione in punti. Il nome del carattere viene mostrato anche in stile grassetto, corsivo o regolare.</para>
+      <para>Per modificare il font, fare clic sul pulsante di selezione per aprire la finestra di dialogo sulla scelta del font. Selezionare la famiglia, lo stile e la dimensione dagli elenchi. L'area per l'anteprima mostra la scelta corrente. Per confermare le modifiche e aggiornare il desktop, fare clic su <guibutton>OK</guibutton>.</para>
+      <para>È possibile scegliere il font per le seguenti parti del desktop:</para>
+
+      <variablelist>
+       	<varlistentry>
+      	  <term><guilabel>Font delle applicazioni</guilabel></term>
+      	  <listitem>
+      	    <para>Questo tipo di carattere è usato nei menù, nelle barre degli strumenti e nelle finestre di dialogo delle applicazioni.</para>
+      	  </listitem>
+      	</varlistentry>
+      	<varlistentry>
+      	  <term><guilabel>Font dei documenti</guilabel></term>
+      	  <listitem>
+      	    <para>Questo tipo di carattere è usato per visualizzare i documenti nelle applicazioni.</para>
+      	    <note><para>In alcune applicazioni è possibile sovrascrivere questa scelta dalla finestra di dialogo delle preferenze dell'applicazione.</para></note>
+      	  </listitem>
+      	</varlistentry>
+       	<varlistentry>
+      	  <term><guilabel>Font del desktop</guilabel></term>
+      	  <listitem>
+      	    <para>Questo tipo di carattere è usato nelle icone sulla scrivania.</para>
+      	  </listitem>
+      	</varlistentry>
+       	<varlistentry>
+      	  <term><guilabel>Font del titolo delle finestre</guilabel></term>
+      	  <listitem>
+      	    <para>Questo tipo di carattere è usato nella barra del titolo delle finestre.</para>
+      	  </listitem>
+      	</varlistentry>
+       	<varlistentry>
+      	  <term><guilabel>Font a larghezza fissa</guilabel></term>
+      	  <listitem>
+      	    <para>Questo tipo di carattere è usato nel <application>Terminale</application> e nelle applicazioni inerenti la programmazione.</para>
+      	  </listitem>
+      	</varlistentry>
+      	</variablelist>
+  	</section>
+	
+  	<section xml:id="prefs-font-rendering"><info><title>Resa sullo schermo</title></info>
+      <para>È possibile impostare le seguenti opzioni su come visualizzare i font sullo schermo:</para>
+	
+    	<variablelist>
+     	<varlistentry>
+    	  <term><guilabel>Rendering</guilabel></term>
+    	  <listitem>
+    	    <para>Per specificare come rendere visivamente il font sullo schermo, selezionare una delle seguenti opzioni:</para>
+                  <itemizedlist>
+                    <listitem>
+                      <para><guilabel>Monocromatico</guilabel>: visualizza i caratteri solo in bianco e nero. I bordi dei caratteri potrebbero apparire dentellati dato che i caratteri non utilizzano l'antialiasing. L'<firstterm>antialiasing</firstterm> è un effetto applicato ai bordi dei caratteri per renderli più uniformi.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Ottimizza forma</guilabel>: usa l'antialiaing dove è possibile. Usare quest'opzione per i monitor a tubo catodico (CRT).</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Ottimizza contrasto</guilabel>: regola i caratteri per dare il miglior contrasto possibile e utilizza anche l'antialiasing in modo che i caratteri abbiano bordi più omogenei. Questa opzione migliora l'accessibilità del Desktop Nexaris per gli utenti con disabilità visive.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Sfumatura subpixel (LCD)</guilabel>: utilizza tecniche che sfruttano la forma dei singoli pixel degli schermi LCD per rendere i caratteri più uniformi e morbidi. Usare quest'opzione con schermi LCD o piatti.</para>
+                    </listitem>
+                  </itemizedlist>
+    	  </listitem>
+    	</varlistentry>
+     	<varlistentry>
+    	  <term><guibutton>Dettagli</guibutton></term>
+    	  <listitem>
+    	    <para>Fare clic su questo pulsante per specificare ulteriori dettagli sulla resa dei font sullo schermo.</para>
+                  <itemizedlist>
+                    <listitem>
+                      <para><guilabel>Risoluzione (punti per pollice)</guilabel>: usare questo controllo di selezione per specificare la risoluzione da usare nella visualizzazione dei caratteri.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Arrotondamento</guilabel>: selezionare una delle opzioni per specificare come utilizzare l'antialiasing con il font.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Hinting</guilabel>: l'<firstterm>hinting</firstterm> è una tecnica di resa dei caratteri che ne migliora la qualità alle piccole dimensioni e su schermi a bassa risoluzione. Selezionare una delle opzioni per specificare come applicare l'hinting ai font.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Ordine subpixel</guilabel>: selezionare una di queste opzioni per specificare l'ordine dei colori di subpixel per il tipo di carattere selezionato. Usare quest'opzione con schermi LCD o a schermo piatto.</para>
+                    </listitem>
+                  </itemizedlist>
+    	  </listitem>
+    	</varlistentry>
+    </variablelist>
+   
+    </section>
+
+<!-- go to fonts folder no longer exists
+    <sect4 id="goscustdesk-83">
+      <title>Previewing a Font</title>
+      <indexterm>
+        <primary>fonts</primary>
+        <secondary>previewing</secondary>
+      </indexterm>
+      <para>A preview of a font shows the characters of a font at different sizes, as well as copyright and technical information. To preview a font, perform the following steps:</para>
+      <orderedlist>
+        <listitem>
+          <para>Open the <application>Appearance</application> preference tool by choosing <menuchoice><guimenu>System</guimenu><guisubmenu>Preferences</guisubmenu><guimenuitem>Font</guimenuitem></menuchoice> in the top panel.</para>
+        </listitem>
+        <listitem><para>Click on <guibutton>Details</guibutton>.</para></listitem>
+        <listitem><para>Click on <guibutton>Go to font folder</guibutton>. The <guilabel>Fonts</guilabel> folder opens.</para></listitem>
+        <listitem>
+          <para>Open a font to display a preview.</para>
+        </listitem>
+      </orderedlist>
+    </sect4>
+-->
+
+<!-- go to fonts folder no longer exists
+    <sect4 id="goscustdesk-94">
+      <title>Adding a TrueType Font</title>
+      <para>To add a TrueType font to your system, perform the following steps:</para>
+      <orderedlist>
+        <listitem>
+          <para>Open the <application>Font</application> preference tool by choosing <menuchoice><guimenu>System</guimenu><guisubmenu>Preferences</guisubmenu><guimenuitem>Font</guimenuitem></menuchoice> in the panel menubar.</para>
+        </listitem>
+        <listitem><para>Click on <guibutton>Details</guibutton>.</para></listitem>
+        <listitem><para>Click on <guibutton>Go to font folder</guibutton>. The <guilabel>Fonts</guilabel> folder opens.</para></listitem>      
+        <listitem>
+          <para>Open a file manager window and select the TrueType font that
+you want to add.</para>
+        </listitem>
+        <listitem>
+          <para>Copy the TrueType font file that you want to add to the <guilabel>Fonts</guilabel> folder.</para>
+        </listitem>
+      </orderedlist>
+      <warning><para>The new font will not appear in the <guilabel>Fonts</guilabel> folder until you next log in. You will need to relaunch applications for them to have access to the new font. These are known bugs in Nexaris.</para></warning>
+      
+      <tip><para>You can also open the <guilabel>Fonts</guilabel> folder by typing the following URI into <application>Caja</application> file manager's <link linkend="caja-open-location">Open Location dialog</link>: <command>fonts:///</command>.</para></tip>
+    </sect4>
+-->
+  </section>
+
+  <section xml:id="prefs-menustoolbars"><info><title>Preferenze di interfaccia</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustuserinter-2"/>    
+    <indexterm><primary>barre degli strumenti, personalizzare l'aspetto</primary></indexterm>
+    <indexterm><primary>strumento preferenze</primary> <secondary>Menù &amp; barre degli strumenti</secondary></indexterm>
+    <indexterm><primary>menù</primary> <secondary>nelle applicazioni, personalizzare l'aspetto</secondary></indexterm>
+    <para>È possibile usare la sezione <guilabel>Interfaccia</guilabel> dello strumento preferenze dell'<application>Aspetto</application> per personalizzare l'aspetto di menù, barre dei menù e barre degli strumenti per le applicazioni che fanno parte di Nexaris.</para>
+    <para>Mano a mano che si eseguono modifiche alle impostazioni, l'anteprima si aggiorna. Questo consente di vedere le modifiche se nessuna applicazione è attualmente aperta.</para>
+    <variablelist>
+     	<varlistentry>
+    	  <term><guilabel>Mostra le icone nei menù</guilabel></term>
+    	  <listitem>
+    	    <para>Selezionare questa opzione per visualizzare un'icona a fianco degli elementi nei menù delle applicazioni e nel pannello dei menù. Non tutti gli elementi dei menù hanno un'icona.</para>
+    	  </listitem>
+    	</varlistentry>
+    	<varlistentry>
+    	  <term><guilabel>Tasti scorciatoie personalizzabili</guilabel></term>
+	      <listitem><para>Selezionare questa opzione per definire nuove scorciatoie da tastiera per gli elementi dei menù.</para>
+	      <para>Per modificare i tasti scorciatoia di un'applicazione, aprire il menù e con il puntatore del mouse sull'oggetto del menù da modificare, premere la nuova combinazione di tasti. Per rimuovere una scorciatoia, premere <keycap>Backspace</keycap> o <keycap>Canc</keycap>.</para>
+	      <warning>
+	        <para>Quando viene usata questa caratteristica, non si viene avvisati se l'assegnazione di una nuova scorciatoia a un comando la rimuove da un altro.</para>
+	        <para>Non c'è alcun modo per ripristinare la scorciatoia originale e predefinita per un comando.</para>
+	        <para>Questa caratteristica non gestisce le scorciatoie comuni a tutte le applicazioni, come <keycombo><keycap>Ctrl</keycap><keycap>C</keycap></keycombo> per la copia. Questo può portare a delle inconsistenze nelle applicazioni Nexaris.</para>
+	      </warning>
+	      </listitem>
+      </varlistentry>
+     	<varlistentry>
+    	  <term><guilabel>Etichette dei pulsanti della barra degli strumenti</guilabel></term>
+    	  <listitem>
+    	    <para>Selezionare una delle seguenti opzioni per specificare cosa visualizzare nella barra degli strumenti delle applicazioni Nexaris-conformi:</para>
+                  <itemizedlist>
+                    <listitem>
+                      <para><guilabel>Testo sotto le icone</guilabel>: selezionare questa opzione per visualizzare le barre degli strumenti con testo e icona per ogni elemento.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Testo accanto le icone</guilabel>: selezionare questa opzione per visualizzare le barre degli strumenti con un'icona per ogni pulsante e del testo per quelli più importanti.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Solo icone</guilabel>: selezionare questa opzione per visualizzare le barre degli strumenti con un'icona per ogni elemento.</para>
+                    </listitem>
+                    <listitem>
+                      <para><guilabel>Solo testo</guilabel>: selezionare questa opzione per visualizzare le barre degli strumenti con solo il testo per ogni elemento.</para>
+                    </listitem>
+                  </itemizedlist>
+    	  </listitem>
+    	</varlistentry>
+    </variablelist>
+  </section>
+  </section>
+
+  <section xml:id="prefs-windows"><info><title>Preferenze delle finestre</title></info>
+    <!-- preserve for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdesk-58"/>    
+
+    <indexterm><primary>gestore finestre</primary> <secondary>personalizzazione</secondary></indexterm>
+    <indexterm><primary>strumento preferenze</primary> <secondary>Finestre</secondary></indexterm>
+    <para>Usare lo strumento preferenze delle <application>Finestre</application> per personalizzare il comportamento delle finestre nel Desktop Nexaris.</para>
+    <para>In <xref linkend="goscustwindows-TBL-14"/> sono elencate le preferenze per le finestre che è possibile modificare.</para>
+    <table frame="topbot" xml:id="goscustwindows-TBL-14"><info><title>Preferenze delle finestre</title></info>
+      <tgroup cols="2" colsep="1" rowsep="1">
+        <colspec colname="colspec0" colwidth="18.86*"/>
+        <colspec colname="colspec1" colwidth="47.14*"/>
+        <thead>
+          <row>
+            <entry colsep="0" rowsep="1">
+              <para>Elemento dialogo</para>
+            </entry>
+            <entry colsep="0" rowsep="1">
+              <para>Descrizione</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Seleziona le finestre quando il mouse si sposta sopra di esse</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Selezionare questa opzione per dare il focus a una finestra quando si "punta" quella finestra. La finestra mantiene il focus finché non si punta un'altra finestra.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Porta in primo piano la finestra selezionata dopo un intervallo</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Selezionare questa opzione per portare una finestra sopra le altre con un breve ritardo da quando la finestra ha ricevuto il focus.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Intervallo prima di portare in primo piano</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Specifica l'intervallo di attesa prima di portare in primo piano una finestra che ha ricevuto il focus.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Doppio clic sulla barra della finestra per eseguire questa azione</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Seleziona il comportamento da seguire quando si fa doppio clic sulla barra del titolo di una finestra. Selezionare una tra le seguenti opzioni:</para>
+              <itemizedlist>
+                <listitem>
+                  <para><guilabel>Massimizza</guilabel>: massimizza la finestra.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Massimizza verticalmente</guilabel>: Massimizza la finestra in verticale senza modificarne la larghezza.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Massimizza orizzontalmente</guilabel>: Massimizza la finestra in orizzontale senza modificarne l'altezza.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Minimizza</guilabel>: minimizza la finestra.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Arrotola</guilabel>: arrotola la finestra.</para>
+                </listitem>
+                <listitem>
+                  <para><guilabel>Nessuna</guilabel>: non fare nulla.</para>
+                </listitem>
+              </itemizedlist>
+              <para>Se una finestra è già massimizzata o arrotolata, facendo doppio clic sulla barra del titolo la si riporta al suo stato normale.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Per muovere una finestra tenere premuto questo tasto mentre la si cattura</guilabel></para>
+            </entry>
+            <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+              <para>Selezionare il tasto da premere e tenere premuto quando si trascina una finestra per muovere la finestra stessa.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <note>
+      <para>La posizione dei tasti Control, Alt e Super sulla tastiera può essere modificata attraverso la finestra di dialogo delle preferenze della tastiera. Per maggiori informazioni, consultare <xref linkend="prefs-keyboard-layoutoptions"/>.</para>
+    </note>
+  </section>
+
+  <section xml:id="prefs-screensaver"><info><title>Preferenze del salvaschermo</title></info>
+    <indexterm><primary>strumento preferenze</primary> <secondary>salvaschermo</secondary></indexterm>
+    <para>Un <firstterm>salvaschermo</firstterm> mostra delle immagini in movimento sullo schermo quando il computer non è in uso. I salvaschermo inoltre impediscono che i monitor più vecchi vengano danneggiati dal mantenere visualizzata la stessa immagine per lunghi periodi di tempo. Per fermare il salvaschermo e tornare alla scrivania, muovere il mouse o premere un tasto sulla tastiera.</para>
+    <para>Usare lo strumento preferenze del <application>Salvaschermo</application> per impostare il tipo di salvaschermo, l'intervallo di tempo prima che il salvaschermo si avvii e se richiedere o meno una password per tornare al desktop.</para>
+    <para>È possibile modificare le seguenti impostazioni:</para>
+    <variablelist>
+    	<varlistentry>
+    	  <term>Salvaschermo</term>
+    	  <listitem><para>Selezionare dall'elenco il <guilabel>Tema del salvaschermo</guilabel>. Viene mostrata una versione ridotta del tema salvaschermo selezionato. Premere <guibutton>Anteprima</guibutton> per mostrare il tema selezionato sull'intero schermo. Durante l'anteprima, usare i pulsanti freccia sulla parte superiore dello schermo per spostarsi nell'elenco dei temi di salvaschermo.</para>
+    	  <itemizedlist>
+	        <listitem><para>Il tema <guilabel>Schermo vuoto</guilabel> non mostra alcuna immagine, ma solo uno schermo nero.</para></listitem>
+	        <listitem><para>Il tema <guilabel>Casuale</guilabel> seleziona in modo casuale dall'elenco il salvaschermo da mostrare.</para></listitem>
+        </itemizedlist>
+    	  <para>I salvaschermo mostrati nell'elenco, dipendono dal proprio distributore o rivenditore.</para></listitem>
+    	</varlistentry>
+    	<varlistentry>
+    	  <term>Considerare il computer come inattivo dopo...</term>
+    	  <listitem><para>Se non vi è alcun input dall'utente per la durata di questo intervallo di tempo (come lo spostamento del mouse o la digitazione), allora il computer è considerato inattivo. Ciò potrebbe aver effetto sulla gestione energetica (il monitor potrebbe spegnersi, per esempio) o sulla messaggistica istantanea (le applicazioni per chat potrebbero impostare il proprio stato ad "assente"). Usare il controllo scorrevole per impostare la lunghezza di tale intervallo in minuti o ore.</para></listitem>
+    	</varlistentry>
+    	<varlistentry>
+    	  <term>Attiva il salvaschermo quando il computer è inattivo</term>
+    	  <listitem><para>Selezionare questa opzione per far sì che il salvaschermo sia avviato dopo l'intervallo di tempo impostato.</para></listitem>
+    	</varlistentry>
+    	<varlistentry>
+    	  <term>Blocca lo schermo quando il salvaschermo viene avviato</term>
+    	  <listitem><para>Quando questa opzione è selezionata, viene richiesto l'inserimento della propria password quando si tenta di ritornare al desktop. Per maggiori informazioni sul blocco dello schermo, consultare <xref linkend="lock-screen"/>.</para></listitem>  	
+    	</varlistentry>
+  </variablelist>
+  </section>
+</section>
+
+<section xml:id="prefs-internet-and-network"><info><title>Internet e rete</title></info>
+
+  <section xml:id="prefs-network-admin"><info><title>Impostazioni di rete</title></info>
+    <para>Le <application>Impostazioni di rete</application> consentono di specificare il modo con cui il sistema si collega agli altri computer e ad Internet.</para>
+    <para>Quando viene avviato <application>Impostazioni di rete</application> è necessario fornire la password di amministratore. Questo è dovuto al fatto che le modifiche apportate con questo strumento influenzano l'intero sistema.</para>
+
+  <section xml:id="prefs-network-admin-getting-started"><info><title>Per iniziare</title></info>
+    <para>La finestra di <application>Impostazioni di rete</application> contiene quattro sezioni a scheda:</para>
+    <variablelist>
+	 <varlistentry>
+	   <term><guilabel>Connessioni</guilabel></term>
+	   <listitem>
+		<para>Mostra tutte le interfacce di rete e consente di modificarne le impostazioni.</para>
+	   </listitem>
+	 </varlistentry>
+
+	 <varlistentry>
+	   <term><guilabel>Generale</guilabel></term>
+	   <listitem>
+		<para>Consente di modificare i nomi di host e dominio.</para>
+	   </listitem>
+	 </varlistentry>
+
+    	 <varlistentry>
+	   <term><guilabel>DNS</guilabel></term>
+	   <listitem>
+		<para>Contiene due sezioni, i <guilabel>Server DNS</guilabel> vengono utilizzati dal computer per risolvere gli indirizzi IP dai nomi dei domini. I <guilabel>domini di ricerca</guilabel> sono i domini predefiniti in cui il computer andrà a cercare un qualsiasi host quando non è specificato alcun dominio.</para>
+	   </listitem>
+	 </varlistentry>
+
+	 <varlistentry>
+	   <term><guilabel>Host</guilabel></term>
+	   <listitem>
+		<para>Mostra l'elenco degli alias per accedere ad altri computer.</para>
+	   </listitem>
+	 </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="prefs-network-admin-usage"><info><title>Utilizzo</title></info>
+
+    <section xml:id="tool-modify-connection"><info><title>Modificare le impostazioni di una connessione</title></info>
+	 <para>Nella sezione <guilabel>Connessioni</guilabel>, selezionare l'interfaccia da modificare e premere il pulsante <guilabel>Proprietà</guilabel>. In base al tipo di interfaccia è possibile modificare impostazioni differenti.</para>
+
+	 <variablelist>
+	   <varlistentry>
+		<term>Interfacce Ethernet e IRLAN</term>
+		<listitem>
+		  <para>È possibile modificare il modo in cui l'interfaccia viene configurata (DHCP o manuale); se l'interfaccia viene configurata manualmente è possibile anche modificare l'indirizzo IP, la maschera di rete e il gateway.</para>
+		</listitem>
+	   </varlistentry>
+
+	   <varlistentry>
+		<term>Interfacce wireless</term>
+		<listitem>
+		  <para>È possibile modificare il modo in cui l'interfaccia viene configurata (DHCP o manuale); se l'interfaccia viene configurata manualmente è possibile modificare l'indirizzo IP, la maschera di rete e il gateway oltre al nome della rete (ESSID) per questa interfaccia.</para>
+		</listitem>
+	   </varlistentry>
+
+	   <varlistentry>
+		<term>Interfacce parallel line</term>
+		<listitem>
+		  <para>È possibile modificare l'indirizzo IP dell'interfaccia e l'indirizzo IP remoto.</para>
+		</listitem>
+	   </varlistentry>
+
+	   <varlistentry>
+		<term>Interfacce PPP/modem</term>
+		<listitem>
+		  <para>È possibile modificare il dispositivo modem, se eseguire le chiamate a toni o a impulsi, il volume dell'altoparlante del modem, il numero di telefono, il nome utente e la password forniti dal proprio ISP e altre impostazioni avanzate per PPP.</para>
+		</listitem>
+	   </varlistentry>
+	 </variablelist>
+    </section>
+
+    <section><info><title>Attivare o disattivare un'interfaccia</title></info>
+	 <para>Nella sezione <guilabel>Connessioni</guilabel>, abilitare o disabilitare la casella di spunta a fianco dell'interfaccia.</para>
+    </section>
+    
+    <section><info><title>Modificare il nome di host e di dominio</title></info>
+	 <para>Nella sezione <guilabel>Generale</guilabel>, modificare le caselle di testo nome host o nome dominio.</para>
+    </section>
+
+    <section><info><title>Aggiungere un nuovo server DNS</title></info>
+	 <para>Nella sezione <guilabel>Server DNS</guilabel>, premere <guilabel>Aggiungi</guilabel> e completare la riga con il nuovo DNS.</para>
+    </section>
+
+    <section><info><title>Cancellare un DNS</title></info>
+	 <para>Nella sezione <guilabel>Server DNS</guilabel>, selezionare un indirizzo IP dall'elenco e premere <guilabel>Elimina</guilabel>.</para>
+    </section>
+
+    <section><info><title>Aggiungere un nuovo dominio di ricerca</title></info>
+	 <para>Nella sezione <guilabel>Domini di ricerca</guilabel>, premere <guilabel>Aggiungi</guilabel> e completare la riga con il nuovo dominio di ricerca.</para>
+    </section>
+
+    <section><info><title>Cancellare un dominio di ricerca</title></info>
+	 <para>Nella sezione <guilabel>Domini di ricerca</guilabel>, selezionare dall'elenco un dominio di ricerca e premere <guilabel>Elimina</guilabel>.</para>
+    </section>
+
+    <section><info><title>Aggiungere un nuovo alias di host</title></info>
+	 <para>Nella sezione <guilabel>Host</guilabel>, premere <guilabel>Aggiungi</guilabel> e nelle finestra che compare inserire un indirizzo IP e gli alias a cui punterà.</para>
+    </section>
+
+    <section><info><title>Modificare un alias di host</title></info>
+	 <para>Nella sezione <guilabel>Host</guilabel>, selezionare un alias, premere il pulsante <guilabel>Proprietà</guilabel> dall'elenco e modificare le impostazioni dell'alias nella finestra che compare.</para>
+    </section>
+
+    <section><info><title>Cancellare un alias di host</title></info>
+	 <para>Nella sezione <guilabel>Host</guilabel>, selezionare un alias dall'elenco e premere <guilabel>Elimina</guilabel>.</para>
+    </section>
+
+    <section xml:id="prefs-network-admin-add-new-profile"><info><title>Salvare la configurazione attuale come una "Posizione"</title></info>
+	 <para>Premere il pulsante <guilabel>Aggiungi</guilabel> a fianco del menù <guilabel>Posizioni</guilabel> e nella finestra che compare specificare il nome della posizione.</para>
+    </section>
+
+    <section><info><title>Cancellare una posizione</title></info>
+	 <para>Premere il pulsante <guilabel>Elimina</guilabel> a fianco del menù <guilabel>Posizioni</guilabel>e Il profilo selezionato verrà eliminato.</para>
+    </section>
+
+    <section><info><title>Passare ad una posizione</title></info>
+	 <para>Selezionare una posizione dal menù <guilabel>Posizioni</guilabel> per modificare automaticamente tutte le configurazioni a quelle della posizione scelta.</para>
+    </section>
+
+  </section>
+  </section>
+
+  <section xml:id="prefs-networkproxy"><info><title>Preferenze del proxy di rete</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdesk-50"/>       
+    <indexterm><primary>Strumento preferenze</primary> <secondary>Proxy di rete</secondary></indexterm>
+    <indexterm><primary>proxy di rete</primary> <secondary>impostazione delle preferenze</secondary></indexterm>
+    <indexterm><primary>Internet</primary> <secondary>configurare la connessione</secondary></indexterm>
+    <indexterm><primary>proxy</primary> <secondary>impostazione delle preferenze</secondary></indexterm>
+    <para>Le <application>Preferenze del Proxy di rete</application> consentono di configurare come si connette ad internet il vostro sistema.</para>
+    <para>È possibile configurare il Desktop Nexaris per connettersi ad un <firstterm>server proxy</firstterm>, e specificare i dettagli del server. Un server proxy è un server che intercetta le richieste verso un altro server, e soddisfa la richiesta esso stesso, se gli è possibile. Si può inserire il nome del dominio o l'indirizzo del Protocollo Internet (IP) del server proxy. Un <firstterm>nome di dominio</firstterm> è un identificativo alfabetico univoco per un computer in una rete. Un <firstterm>indirizzo IP</firstterm> è un identificativo numerico univoco per un computer in una rete.</para>
+    <para>Poiché è possibile che sia necessario utilizzare una configurazione proxy diversa in base al luogo in cui ci si trova, lo strumento <application>Preferenze del proxy di rete</application> consente di definire configurazioni diverse e passare da una all'altra utilizzando l'elenco a discesa <guilabel>Posizione</guilabel>. Scegliere <guilabel>Nuova posizione</guilabel> per creare una nuova configurazione del proxy per una nuova posizione. Le posizioni possono essere rimosse utilizzando il pulsate <guilabel>Rimuovi posizione</guilabel>.</para>
+  
+    <variablelist>
+      <varlistentry>
+        <term><guilabel>Connessione ad internet diretta</guilabel></term>
+        <listitem><para>Selezionare questa opzione per collegarsi a Internet senza passare per un server proxy.</para></listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guilabel>configurazione proxy manuale</guilabel></term>
+        <listitem><para>Selezionare questa opzione per collegarsi ad Internet attraverso un server proxy e per configurare il proxy manualmente.</para>
+
+        <variablelist>
+          <varlistentry>
+            <term><guilabel>proxy HTTP</guilabel></term>
+            <listitem>
+              <para>Inserire il nome del dominio o l'indirizzo IP del server proxy da utilizzare quando viene richiesto un servizio HTTP. Inserire il numero della porta del servizio HTTP sul server proxy nel campo <guilabel>Porta</guilabel>.</para>
+              <para>Se il server proxy HTTP richiede autenticazione, fare clic su <guibutton>Dettagli</guibutton> per inserire il nome utente e la password.</para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><guilabel>Proxy HTTP sicuro</guilabel></term>
+            <listitem><para>Inserire il nome del dominio o l'indirizzo IP del server proxy da utilizzare quando viene richiesto un servizio HTTP sicuro. Inserire il numero della porta del servizio HTTP sicuro sul server proxy nel campo <guilabel>Porta</guilabel>.</para></listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><guilabel>proxy FTP</guilabel></term>
+            <listitem><para>Inserire il nome del dominio o l'indirizzo IP del server proxy da utilizzare quando viene richiesto un servizio FTP. Inserire il numero della porta del servizio FTP sul server proxy nel campo <guilabel>Porta</guilabel>.</para></listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><guilabel>Host Socks</guilabel></term>
+            <listitem><para>Inserire il nome del dominio o l'indirizzo IP dell'host Socks da utilizzare. Inserire il numero della porta del protocollo Socks sul server proxy nel campo <guilabel>Porta</guilabel>.</para></listitem>
+          </varlistentry>
+        </variablelist>
+      </listitem></varlistentry>
+      <varlistentry><term><guilabel>Configurazione del proxy automatica</guilabel></term><listitem><para>Selezionare questa opzione per connettersi a Internet attraverso un server proxy e si vuole configurare il server proxy automaticamente.</para>
+      <para>La configurazione automatica del proxy funziona attraverso l'uso di un file PAC che il browser scarica da un server web. Se non viene specificato un URL per un file PAC nella casella <guilabel>URL di autoconfigurazione</guilabel>, il browser cercherà di localizzarne uno automaticamente.</para>
+      <variablelist>
+      <varlistentry><term><guilabel>URL di autoconfigurazione</guilabel></term><listitem><para>Inserire l'URL di un file PAC che contiene l'informazione richiesta per configurare il server proxy automaticamente.</para></listitem></varlistentry>
+      </variablelist></listitem></varlistentry>
+    </variablelist>
+    
+    <para>Impostare quali host non dovrebbero usare il proxy in <guilabel>Elenco di host da ignorare</guilabel> nella sezione a scheda <guilabel>Host ignorati</guilabel>. Quando si accede a quegli host ci si collegherà direttamente ad Internet, senza un proxy.</para>
+  </section>
+
+  <section xml:id="prefs-remotedesktop"><info><title>Preferenze del desktop remoto</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustdesk-90"/>
+    <indexterm><primary>Impostare le preferenze di condivisione della sessione</primary></indexterm>           
+    <para>Lo strumento delle preferenze <application>Desktop remoto</application> consente di condividere una sessione del Desktop Nexaris tra più utenti e di impostare le preferenze per la condivisione della sessione.</para>
+    <para>In <xref linkend="goscustdesk-TBL-91"/> sono elencate le preferenze di condivisione della sessione che è possibile impostare. Queste preferenze svolgono un ruolo importante per la sicurezza del vostro sistema.</para>
+    <table frame="topbot" xml:id="goscustdesk-TBL-91"><info><title>Preferenze di condivisione della sessione</title></info>
+      <tgroup cols="2" colsep="1" rowsep="1">
+        <colspec colname="colspec18" colwidth="19.21*"/>
+        <colspec colname="colspec19" colwidth="46.79*"/>
+        <thead>
+          <row>
+            <entry colsep="0" rowsep="1">
+              <para>Elemento dialogo</para>
+            </entry>
+            <entry colsep="0" rowsep="1">
+              <para>Descrizione</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Consenti ad altri utenti di vedere il vostro desktop</guilabel></para>
+            </entry>
+            <entry colsep="0" rowsep="0" valign="top">
+              <para>Selezionare questa opzione per abilitare gli utenti remoti a visualizzare la vostra sessione. Tutti gli eventi di tastiera, puntatore e degli appunti dall'utente remoto vengono ignorati.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colsep="0" rowsep="0" valign="top">
+              <para><guilabel>Consenti ad altri utenti di controllare il vostro desktop</guilabel></para>
+            </entry>
+            <entry colsep="0" rowsep="0" valign="top">
+              <para>Selezionare questa opzione per consentire ad altri di avere l'accesso e il controllo della vostra sessione da una posizione remota.</para>
+            </entry>
+          </row>
+          <!--
+          <row>
+            <entry colname="colspec18" colsep="0" rowsep="0">
+              <para>
+                <guilabel>Users
+can view your desktop using this command:</guilabel>
+                
+              </para>
+            </entry>
+            <entry colname="colspec19" colsep="0" rowsep="0">
+              <para>Click on the command text to send it to
+another user by email.</para>
+            </entry>
+          </row>
+          -->
+          <row>
+            <entry colname="colspec18" colsep="0" rowsep="0">
+              <para><guilabel>Quando un utente cerca di vedere o controllare la vostra scrivania</guilabel></para>
+            </entry>
+            <entry colname="colspec19" colsep="0" rowsep="0">
+              <para>Selezionare le seguenti considerazioni di sicurezza quando un utente cerca di vedere o controllare la vostra scrivania: <itemizedlist><listitem><para><guilabel>Richiedere conferma</guilabel>: selezionare questa opzione affinché venga chiesta la conferma quando gli utenti remoti vogliono condividere la sessione. Questa opzione vi consente di essere consapevoli degli utenti che si connettono alla vostra sessione. È possibile anche impostare un orario per la connessione dell'utente remoto alla vostra sessione.</para></listitem><listitem><para><guilabel>Richiedere all'utente di inserire questa password</guilabel>: selezionare questa opzione per autenticare l'utente remoto se viene usata l'autenticazione. Questa opzione fornisce un maggiore livello di sicurezza.</para></listitem></itemizedlist></para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec18" colsep="0" rowsep="0">
+              <para><guilabel>Password</guilabel></para>
+            </entry>
+            <entry colname="colspec19" colsep="0" rowsep="0">
+              <para>Inserire la password che il client dovrà inserire per visualizzare o controllare la vostra sessione.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </section>  
+</section>
+
+<section xml:id="prefs-hardware"><info><title>Hardware</title></info>
+	
+  <section xml:id="prefs-keyboard"><info><title>Preferenze della tastiera</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustperiph-2"/>       
+    <indexterm><primary>strumento preferenze</primary> <secondary>Tastiera</secondary> </indexterm>
+    <indexterm><primary>tastiera</primary> <secondary>configurazione delle preferenze generali</secondary></indexterm>
+    <para>Utilizzare lo strumento di preferenze della <application>Tastiera</application> per modificare le preferenze di ripetizione automatica della tastiera e per configurare le impostazioni per la pausa dalla digitazione.</para>
+    <!--
+    adds no information until each tab can be briefly summarized.
+    
+    <para>You can set the preferences for the <application>Keyboard</application>
+preference tool in the following functional areas:</para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <guilabel>Keyboard</guilabel>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <guilabel>Typing Break</guilabel>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <guilabel>Layouts</guilabel>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <guilabel>Layout Options</guilabel>
+        </para>
+      </listitem>
+    </itemizedlist>
+    -->
+    <para>Per aprire lo strumento <xref linkend="prefs-keyboard-a11y"/>, fare clic sul pulsante <guibutton>Accassibilità</guibutton>.</para>    
+    <section xml:id="goscustdesk-40"><info><title>Preferenze della tastiera</title></info>
+      
+      <para>Utilizzare la sezione <guilabel>Generale</guilabel> per impostare le preferenze della tastiera generali.</para>
+      <para>In <xref linkend="goscustperiph-TBL-3"/> sono elencate le preferenze della tastiera che è possibile modificare.</para>
+      <table frame="topbot" xml:id="goscustperiph-TBL-3"><info><title>Preferenze della tastiera</title></info>
+        
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec18" colwidth="19.21*"/>
+          <colspec colname="colspec19" colwidth="46.79*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Ripetizione dei caratteri quando si tiene premuto un tasto</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Selezionare questa opzione per abilitare la ripetizione della tastiera. Se la ripetizione della tastiera è abilitata, quando si preme e si tiene premuto un tasto, l'azione associata con il tasto è eseguita ripetutamente. Per esempio, se si preme e si mantiene premuto un tasto di carattere, il carattere verrà digitato ripetutamente.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Ritardo</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Selezionare il ritardo dal momento in cui si preme un tasto al momento in cui l'azione si ripete.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Velocità</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Selezionare la velocità con cui l'azione viene ripetuta.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Il cursore lampeggia nelle caselle e nei campi di testo</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Selezionare questa opzione per abilitare il lampeggiamento del cursore nei campi e nelle caselle di testo.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Velocità</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Utilizzare il controllo scorrevole per specificare la velocità con cui il cursore lampeggia nei campi e nelle caselle di testo.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para><guilabel>Digita qui per verificare le impostazioni</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>L'area di verifica è un'interfaccia interattiva per poter vedere il comportamento delle impostazioni della tastiera durante la digitazione. Digitare del testo in quest'area per verificare le impostazioni.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section xml:id="prefs-keyboard-layouts"><info><title>Preferenze della disposizione della tastiera</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="goscustdesk-100"/>         
+      <para>Utilizzare la scheda <guilabel>Disposizioni</guilabel> per impostare la lingua della propria tastiera, così come il produttore e il modello della tastiera che si sta usando.</para>
+      <para>In questo modo è possibile usare in Nexaris i tasti multimediali speciali presenti sulla tastiera, così come mostrare i caratteri corretti relativi alla lingua della vostra tastiera</para>
+      
+      <variablelist>
+	      <varlistentry>
+	        <term><guilabel>modello della tastiera</guilabel></term>
+	        <listitem><para>Utilizzare il pulsante (etichettato con il modello di tastiera attualmente selezionato) per scegliere un altro costruttore e modello di tastiera.</para></listitem>
+	      </varlistentry>
+	      <varlistentry>
+	        <term><guilabel>Disposizione distinta per ciascuna finestra</guilabel></term>
+	        <listitem><para>Quando questa opzione è selezionata, ciascuna finestra ha una propria disposizione di tastiera. Il passaggio a una diversa disposizione ha effetto solo sulla finestra corrente.</para>
+	        <para>Questo consente, ad esempio, di scrivere con una configurazione di tastiera Russa in un elaboratore di testi, e passare ad un browser web scrivendo con una configurazione Inglese.</para></listitem>
+              </varlistentry>
+	      <varlistentry>
+	        <term><guilabel>Configurazione selezionata</guilabel></term>
+	        <listitem><para>È possibile passare da una disposizione selezionata ad un'altra per cambiare i caratteri che la propria tastiera produce quando si digita del testo. Per aggiungere una disposizione, fare clic su <guibutton>Aggiungi</guibutton>. È possibile avere fino a quattro disposizioni. Per rimuovere una disposizione, selezionarla e premere <guibutton>Rimuovi</guibutton>.</para>
+	        <para>Per cambiare disposizione di tastiera, utilizzare l'applet del pannello <application>Keyboard Indicator</application>.</para>
+                 <para>Per aggiungere una disposizione all'elenco, fare clic su <guibutton>Aggiungi</guibutton>. Viene aperta una finestra di dialogo che consente di selezionare la disposizione in base al paese o alla lingua.</para> 
+	        </listitem>
+	      </varlistentry>
+      </variablelist>
+      
+      <para>Fare clic su <guibutton>Ripristina ai valori predefiniti</guibutton> per ripristinare tutte le impostazioni relative alla disposizione della tastiera al loro stato iniziale per il sistema e la lingua in uso.</para>
+
+      <para>Fare clic sul pulsante <guibutton>Opzioni della disposizione</guibutton> per aprire la finestra di dialogo <guilabel>Opzioni per la disposizione della tastiera</guilabel>.</para>
+   </section>
+    
+    <section xml:id="prefs-keyboard-layoutoptions"><info><title>Opzioni per la disposizione della tastiera</title></info> 
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="goscustdesk-101"/>
+      <para>La finestra <guilabel>Opzioni per la disposizione della tastiera</guilabel> contiene le opzioni per il comportamento dei modificatori di tastiera e per impostare le opzioni di certe scorciatoie.</para>
+      <para>Espandere ciascuna etichetta di gruppo per mostrare le opzioni disponibili. Un'etichetta in grassetto indica che l'opzione nel gruppo è stata modificata rispetto all'impostazione predefinita.</para>
+      <note><para>Le opzioni in questa finestra dipendono dal server X che si sta utilizzando. Non tutte le opzioni seguenti potrebbero essere elencate nel vostro sistema, e non tutte le opzioni mostrate potrebbero funzionare.</para></note>
+
+      <!-- the options of mystery!!!       
+           for future reference, these are in
+           /etc/X11/xkb/rules/xorg.xml
+      -->
+      <variablelist>
+        <varlistentry>
+                <term><guilabel>Aggiungi il simbolo dell'Euro a certi tasti</guilabel></term>
+                <listitem>
+                  <para>Utilizzare queste opzioni per aggiungere il simbolo valuta dell'Euro € ad un tasto come carattere di terzo livello. Per poter accedere a questo simbolo, si deve assegnare un <guilabel>selettore di terzo livello</guilabel>.</para>
+                </listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Comportamento dei tasti Alt/Win</guilabel></term>
+                <listitem><para>Questo gruppo di opzioni consentono di assegnare il comportamento dei tasti modificatori Super, Meta, Hyper, di Unix ai tasti <keycap>Alt</keycap> e <keycap>Windows</keycap> della tastiera.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Comportamento del tasto Blocco Maiuscole</guilabel></term>
+                <listitem><para>Questo gruppo presenta diverse opzioni per il tasto <keycap>Blocco Maiuscole</keycap>.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Posizione del taso Compose</guilabel></term>
+                <listitem>
+                  <para>Il tasto Compose permette di combinare due pressioni di tasto per ottenere un singolo carattere. Questo può essere usato per creare un carattere accentato che potrebbe non essere nella disposizione di tastiera in uso. Per esempio, premere il tasto Compose, poi <keycap>'</keycap>, infine <keycap>e</keycap> per ottenere il carattere e minuscolo acuto.</para>
+                </listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>posizione del tasto Control</guilabel></term>
+                <listitem><para>Utilizzare questo gruppo di opzioni per impostare la posizione del tasto <keycap>Ctrl</keycap> in modo da corrispondere alla disposizione su alcune tastiere più vecchie.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Comportamento Shift/Lock</guilabel></term>
+                <listitem><para>Seleziona i tasti o le combinazioni di tasti per far cambiare disposizione di tastiera quando premuti.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Opzioni di compatibilità varie</guilabel></term>
+                <listitem>
+                  <variablelist>
+	                  <varlistentry>
+	                    <term><guilabel>Il tasto Shift con i tasti del tastierino numerico funzionano come in MS Windows</guilabel>.</term>
+                    	<listitem>
+                    	  <para>Con questa opzione selezionata, usando <keycap>Shift</keycap> con i tasti sul tastierino numerico quando <keycap>BlocNum</keycap> è disattivato, si estende la selezione corrente.</para>
+                    	  <para>Con questa opzione non selezionata, usare <keycap>Shift</keycap> con i tasti sul tastierino numerico per ottenere l'inverso del comportamento corrente per quel tasto. Ad esempio, quando <keycap>BlocNum</keycap> è disattivato, il tasto <keycap>8</keycap> agisce come freccia in alto. Premere <keycombo><keycap>Shift</keycap><keycap>8</keycap></keycombo> per scrivere il numero '8'.</para></listitem>
+                    	</varlistentry>
+                    	<varlistentry><term><guilabel>Tasti speciali (Ctrl+Alt+&lt;key&gt;) gestiti in un server.</guilabel></term>
+	<listitem><para>Selezionare questa opzione per fare in modo che certe scorciatoie da tastiera siano passate ad X Window System invece che essere gestite da Nexaris.</para></listitem>
+</varlistentry>
+                    </variablelist>
+                </listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Selezionatori di terzo livello</guilabel></term>
+                <listitem>
+                  <para>Un tasto di <firstterm>terzo livello</firstterm> consente di ottenere un terzo carattere da un singolo tasto, nello stesso modo in cui premendo <keycap>Shift</keycap> assieme al tasto viene prodotto un diverso carattere rispetto alla semplice pressione del tasto.</para>
+                  <para>Utilizzare questo gruppo per selezionare un tasto da far agire come tasto modificatore di terzo livello.</para>
+                  <para>Premendo il tasto di terzo livello e <keycap>Shift</keycap> viene prodotto dal tasto un quarto carattere.</para>
+                  <para>I caratteri di terzo e quarto livello per la vostra disposizione di tastiera sono indicati nella Finestra Visualizza Disposizione <application>Indicatore Tastiera</application>.</para>
+                  <!-- better link, pending CVS commit of gswitchit docs: "help:gswitchit?layout-view" -->
+                </listitem>
+        </varlistentry>
+        <varlistentry>
+                <term><guilabel>Usare i LED della tastiera per mostrare un gruppo alternativo.</guilabel></term>
+                <listitem>
+                  <para>Utilizzare questa opzione per specificare che uno degli indicatori luminosi sulla propria tastiera debba indicare quando è un uso una disposizione dei tasti alternativa.</para>
+                  <note><para>La luce della tastiera selezionata non indicherà più la sua funzione standard. Ad esempio, la luce Blocco Maiuscole non reagirà più al tasto <keycap>Blocco Maiuscole</keycap>.</para></note>
+                </listitem>
+        </varlistentry>
+      </variablelist>
+    </section>
+
+    <section xml:id="prefs-keyboard-a11y"><info><title>Preferenze di accessibilità della tastiera</title></info>
+    <indexterm><primary>AcessX</primary> <see>strumento preferenze, Accessibilità della Tastiera</see></indexterm>
+    <indexterm><primary>tastiera</primary> <secondary>configurazione opzioni di accessibilità</secondary></indexterm>
+    <indexterm><primary>accessibilità</primary> <secondary>configurazione tastiera</secondary></indexterm>
+    <indexterm><primary>strumento preferenze</primary> <secondary>Accessibilità della Tastiera</secondary></indexterm>
+
+    <!-- Maintained for 2.8 compatibility -->
+      <anchor xml:id="goscustaccess-6"/>
+      <anchor xml:id="goscustaccess-8"/>
+      <anchor xml:id="goscustaccess-9"/>
+      <para>La sezione scheda <guilabel>Accessibilità</guilabel> consente di impostare opzioni come il filtraggio della pressione di tasti accidentale e di utilizzare tasti scorciatoia senza dover tenere premuti diversi tasti contemporaneamente. Queste caratteristiche sono anche note come AccessX.</para>
+
+       <para>Questa sezione descrive ciascuna delle preferenze modificabili. Per una descrizione maggiormente orientata al funzionamento dell'accessibilità della tastiera, consultare la <citetitle>Guida all'Accessibilità del Desktop Nexaris</citetitle>.</para>
+
+      <para>In <xref linkend="goscustdesk-TBL-85"/> sono elencate le preferenze di accessibilità che è possibile modificare.</para>
+     <table frame="topbot" xml:id="goscustdesk-TBL-85"><info><title>Preferenze di accessibilità</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colwidth="50*"/>
+          <colspec colwidth="50*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry>
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Le opzioni di Accessibilità possono essere commutate mediante scorciatoie da tastiera</guilabel>.</para>
+                </entry>
+                <entry valign="top">
+                   <para>Selezionare questa opzione per mostrare un'icona nell'area di notifica in grado di offrire un rapido accesso alle funzionalità di accessibilità.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Simula la pressione di tasti simultanei</guilabel></para>
+                  <indexterm><primary>accessibilità</primary> <secondary>tasti permanenti</secondary></indexterm>
+                </entry>
+                <entry valign="top">
+                <para>Selezionare questa opzione per eseguire simultaneamente diverse operazioni premendo i tasti in sequenza. In alternativa, per abilitare la permanenza dei tasti, premere <keycap>Shift</keycap> cinque volte.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                    <para><guilabel>Disabilita tasti permanenti se due tasti vengono premuti contemporaneamente</guilabel></para>
+                </entry>
+                <entry valign="top">
+                    <para>Selezionare questa opzione per specificare che se si premono due tasti contemporaneamente, non è più possibile premere tasti in successione per eseguire l'inserimento di tasti multipli simultanei.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Accetta solo pressioni di tasti di lunga durata</guilabel></para>
+                  <indexterm><primary>accessibilità</primary> <secondary>tasti lenti</secondary></indexterm>
+                </entry>
+                <entry valign="top">
+                <para>Selezionare questa opzione per controllare il tempo necessario per accettare un tasto durante una pressione prolungata. In alternativa, per abilitare il rallentamento dei tasti, premere e mantenere premuto <keycap>Shift</keycap> per otto secondi.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Ritardo</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Utilizzare il controllo scorrevole per specificare il tempo per il quale occorre premere e tenere premuto un tasto prima che questo venga accettato.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Ignora la pressione rapida di tasti duplicati</guilabel></para>
+                  <indexterm><primary>accessibilità</primary> <secondary>ripetizione tasti</secondary></indexterm>
+                </entry>
+                <entry valign="top">
+                <para>Selezionare questa opzione per accettare una digitazione valida e controllare le caratteristiche di ripetizione della tastiera.</para>
+                </entry>
+             </row>
+             <row>
+                <entry valign="top">
+                  <para><guilabel>Ritardo</guilabel></para>
+                </entry>
+                <entry valign="top">
+                   <para>Utilizzare il controllo scorrevole per specificare l'intervallo da attendere dopo la prima pressione di un tasto prima che questo venga automaticamente ripetuto.</para>
+                </entry>
+             </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Digita qui per verificare le impostazioni</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>L'area di verifica è un'interfaccia interattiva per poter vedere il comportamento delle impostazioni della tastiera durante la digitazione. Digitare del testo in quest'area per verificare le impostazioni.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <para>Per configurare il riscontro audio per l'accessibilità della tastiera, fare clic sul pulsante <guibutton>Riscontro audio</guibutton> per aprire la finestra di dialogo <guilabel>Riscontro audio di accessibilità della tastiera</guilabel>.</para>
+    </section>
+
+   <section><info><title>Riscontro audio di accessibilità della tastiera</title></info>
+      <para>Configurare le funzioni audio per l'accessibilità della tastiera.</para>
+      <para>In <xref linkend="goscustdesk-TBL-86"/> sono elencate le preferenze che è possibile modificare.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-86"><info><title>Preferenze di riscontro audio</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colwidth="50*"/>
+          <colspec colwidth="50*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry>
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Segnale acustico quando vengono attivate o disabilitate le funzioni di accessibilità</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Selezionare questa opzione per indicare con un segnale acustico quando le funzioni come i tasti permanenti o il rallentamento dei tasti sono abilitate o disabilitate.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                 <para><guilabel>Segnale acustico quando viene premuto un tasto di commutazione</guilabel></para>
+                 <indexterm><primary>accessibilità</primary> <secondary>tasti di commutazione</secondary></indexterm>
+              </entry>
+	      <entry valign="top">
+                 <para>Selezionare questa opzione per avvisare con un segnale acustico della pressione di un tasto di commutazione. Si udirà un beep all'attivazione di un tasto di commutazione, due beep quando questo viene disattivato.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                 <para><guilabel>Segnale acustico quando viene premuto un tasto modificatore</guilabel></para>
+              </entry>
+              <entry valign="top">
+                 <para>Selezionare questa opzione per avvisare con un segnale acustico quando viene premuto un tasto modificatore.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                 <para><guilabel>Segnale acustico quando viene premuto un tasto</guilabel></para>
+              </entry>
+              <entry valign="top">
+                 <para>Selezionare questa opzione per avvisare con un segnale acustico quando viene premuto un qualsiasi tasto.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                 <para><guilabel>Segnale acustico quando viene accettato un tasto</guilabel></para>
+              </entry>
+              <entry valign="top">
+                 <para>Selezionare questa opzione per avvisare con un segnale acustico quando viene accettato un tasto.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                 <para><guilabel>Segnale acustico quando viene rifiutato un tasto</guilabel></para>
+              </entry>
+              <entry valign="top">
+                 <para>Selezionare questa opzione per avvisare con un segnale acustico quando viene rifiutato un tasto.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+   </section>
+ 
+   <section><info><title>Preferenze del mouse da tastiera</title></info>
+     <anchor xml:id="goscustaccess-10"/>
+     <para>Le opzioni nella sezione <guilabel>Mouse da tastiera</guilabel> consentono di configurare la tastiera come sostituto per il mouse.</para>
+      <para>In <xref linkend="goscustdesk-TBL-88"/> sono elencate le preferenze del mouse da tastiera che è possibile modificare.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-88"><info><title>Preferenze di interruzione della digitazione</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colwidth="50*"/>
+          <colspec colwidth="50*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry>
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Controllare il puntatore usando il tastierino numerico</guilabel></para>
+                <indexterm><primary>accessibilità</primary> <secondary>tasti per il mouse</secondary></indexterm>
+              </entry>
+              <entry valign="top">
+               <para>Selezionare questa opzione per emulare il movimento del mouse con i tasti del tastierino numerico. L'elenco dei tasti e i loro risultati è disponibile nella <citetitle>Guida alla Accessibilità del Desktop Nexaris</citetitle> alla voce: <citetitle>Abilitare la tastiera all'emulazione del mouse</citetitle>.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Accelerazione</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Utilizzare il controllo scorrevole per specificare quanto tempo il puntatore impiega per accelerare fino alla massima velocità.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Velocità</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Utilizzare il controllo scorrevole per specificare la velocità massima con cui il puntatore si muove attraversando lo schermo.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Ritardo</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Utilizzare il controllo scorrevole per specificare il tempo che intercorre tra la pressione di un tasto e il movimento del mouse.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+  </section>
+
+    <section xml:id="goscustdesk-86"><info><title>Preferenze di interruzione della digitazione</title></info>
+      
+      <para>Configurare le preferenze di interruzione dalla digitazione per fare il modo che Nexaris inviti a prendersi un po' di riposo dopo aver usato la tastiera e il mouse per lungo tempo. Durante un'interruzione dalla digitazione lo schermo risulterà bloccato.</para>
+      <para>In <xref linkend="goscustdesk-TBL-87"/> sono elencate le preferenze di interruzione dalla digitazione che è possibile modificare.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-87"><info><title>Preferenze di interruzione della digitazione</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colwidth="50*"/>
+          <colspec colwidth="50*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry>
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry valign="top">
+                <para><guilabel>Blocca lo schermo per forzare una pausa dalla digitazione</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Selezionare questa opzione per bloccare lo schermo quando si è nel mezzo di una interruzione dalla digitazione.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>L'intervallo di lavoro dura</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Utilizzare il controllo di selezione per specificare quanto al lungo si può lavorare prima che si verifichi un'interruzione dalla digitazione.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guilabel>L'intervallo dura ...</guilabel></para>
+              </entry>
+              <entry valign="top">
+                <para>Utilizzare il controllo di selezione per specificare la lunghezza della durata dell'interruzione dalla digitazione. </para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para>Consenti posposizione delle pause</para>
+              </entry>
+              <entry valign="top">
+                <para>Selezionare questa opzione se si vuole essere in grado di posporre le interruzioni dalla digitazione.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <note><para>Se si interrompe autonomamente l'uso della della tastiera e del mouse per un tempo pari all'impostazione <guilabel>Durata della pausa</guilabel>, il conteggio dell'intervallo di lavoro verrà azzerato.</para></note>
+    </section>    
+  </section>
+
+  <section xml:id="prefs-mouse"><info><title>Preferenze del mouse</title></info>
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="goscustperiph-5"/>
+    <indexterm><primary>strumento preferenze</primary> <secondary>Mouse</secondary></indexterm>
+    <indexterm><primary>mouse</primary> <secondary>configurazione</secondary></indexterm>
+
+    <para>Con lo strumento delle preferenze <application>Mouse</application> è possibile:</para>
+    <itemizedlist>
+      <listitem>
+        <para>configurare il mouse per utenti mancini o destrimani,</para>
+      </listitem>
+      <listitem>      
+        <para>specificare la velocità e la sensibilità del movimento del mouse,</para>
+      </listitem>
+      <listitem>
+        <para>configurare le funzioni di accessibilità della tastiera.</para>
+      </listitem>
+    </itemizedlist>
+    
+    <section xml:id="goscustdesk-55"><info><title>Preferenze generali del mouse</title></info>
+      <para>Utilizzare la sezione <guilabel>Generale</guilabel> per specificare se i pulsanti del mouse sono configurati per utenti mancini o destrimani e per configurarne la velocità e la sensibilità.</para>
+      <para>In <xref linkend="goscustperiph-TBL-6"/> sono elencate le preferenze generali per il mouse che è possibile modificare.</para>
+
+    <!-- convert to variablelist -->
+    <table frame="topbot" xml:id="goscustperiph-TBL-6"><info><title>Preferenze dei pulsanti del mouse</title></info>
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec18" colwidth="19.21*"/>
+          <colspec colname="colspec19" colwidth="46.79*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>per mano destra</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Selezionare questa opzione per configurare il mouse per l'uso con la mano destra. Quando viene configurato in questo modo, il pulsante sinistro è il pulsante primario mentre quello destro è quello secondario.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>per mano sinistra</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Selezionare questa opzione per configurare il mouse per utenti mancini. Quando viene configurato in questo modo, le funzioni del pulsante sinistro e di quello destro sono invertite.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Mostra la posizione del puntatore quando si preme il tasto Control</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Selezionare questa opzione per abilitare un'animazione sul puntatore del mouse quando viene premuto e rilasciato il tasto <keycap>Ctrl</keycap>. Questa caratteristica consente di localizzare il puntatore del mouse.</para>
+                <note>
+                  <para>La posizione del tasto Control sulla tastiera può essere modificata attraverso la finestra di dialogo delle preferenze della tastiera. Per maggiori informazioni, consultare <xref linkend="prefs-keyboard-layoutoptions"/>.</para>
+                </note>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Accelerazione</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Utilizzare il controllo scorrevole per specificare la velocità di movimento del puntatore del mouse sullo schermo.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Sensibilità</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Utilizzare il controllo scorrevole per specificare la sensibilità ai movimenti del mouse.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Soglia</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Utilizzare il controllo scorrevole per specificare la distanza a cui è necessario spostare un oggetto prima che il movimento sia interpretato come un'azione di trascinamento "drag-and-drop".</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Timeout</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Utilizzare il controllo scorrevole per specificare il lasso di tempo consentito tra due clic per eseguire un doppio clic. Se l'intervallo tra il primo e il secondo clic eccede il tempo qui specificato, l'azione non è interpretata come un doppio clic.</para>
+                <para>Utilizzare l'immagine della lampadina per verificare la sensibilità del doppio-clic: la luce si accenderà brevemente con un clic, ma resterà accesa con un doppio-clic.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section xml:id="goscustdesk-53"><info><title>Preferenze di accessibilità del mouse</title></info>
+      <para>Utilizzare la sezione <guilabel>Accessibilità</guilabel> per configurare le caratteristiche di accessibilità del mouse in grado di aiutare persone con difficoltà nel posizionare con precisione il puntatore o nella pressione dei pulsanti del mouse:</para>
+      <itemizedlist>
+         <listitem>
+            <para>Apre un menù a comparsa facendo clic e mantenendo premuto il pulsante primario del mouse, utile per gli utenti che possono usare un solo pulsante.</para>
+         </listitem>
+         <listitem>
+            <para>Eseguire i diversi tipi di clic dei pulsanti del mouse via software; ciò è utile per quegli utenti che non sono in grado di manipolare alcun pulsante. I tipi di clic che possono essere eseguiti sono: <variablelist>
+                 <varlistentry>
+                   <term>Clic singolo</term>
+                   <listitem>
+                     <para>Un singolo clic del pulsante primario del mouse</para>
+                   </listitem>
+                 </varlistentry>
+                 <varlistentry>
+                   <term>Doppio clic</term>
+                   <listitem>
+                     <para>Un doppio clic del pulsante primario del mouse</para>
+                   </listitem>
+                 </varlistentry>
+                 <varlistentry>
+                   <term>Clic di trascinamento</term>
+                   <listitem>
+                     <para>Un clic che inizializza un'operazione di trascinamento</para>
+                   </listitem>
+                 </varlistentry>
+                 <varlistentry>
+                   <term>Clic secondario</term>
+                   <listitem>
+                     <para>Un singolo clic del pulsante secondario del mouse</para>
+                   </listitem>
+                 </varlistentry>
+               </variablelist></para>
+         </listitem>
+      </itemizedlist>
+      <para>In <xref linkend="goscustdesk-TBL-47"/> sono elencate le preferenze per l'accessibilità del mouse che è possibile modificare.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-47"><info><title>Preferenze del movimento del mouse</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colwidth="30.10*"/>
+          <colspec colwidth="69.90*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry>
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Attiva il clic secondario tenendo premuto il pulsante primario</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Selezionare questa opzione per abilitare la simulazione del clic secondario premendo il pulsante primario per un periodo di tempo prolungato.</para>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Il controllo scorrevole <guilabel>Ritardo</guilabel> nella sezione <guilabel>Clic secondario simulato</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Utilizzare il controllo scorrevole per indicare per quanto tempo il pulsante primario deve essere tenuto premuto prima di simulare un clic secondario.</para>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Inizia il clic quando il puntatore cessa di muoversi</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Selezionare questa opzione per abilitare il clic automatico quando il movimento del mouse si ferma. Usare le ulteriori preferenze nella sezione <guilabel>Clic automatico</guilabel> per configurare come viene selezionato il tipo di clic.</para>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Il controllo scorrevole <guilabel>Ritardo</guilabel> nella sezione <guilabel>Clic automatico</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Utilizzare il controllo scorrevole per specificare per quanto tempo il puntatore deve rimanere fermo prima che un clic automatico possa essere eseguito.</para>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Controllo scorrevole <guilabel>Soglia di movimento</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Utilizzare il controllo scorrevole per specificare di quanto il puntatore può muoversi perché lo si consideri ancora fermo.</para>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Seleziona il tipo di clic prima</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Selezionare questa opzione per scegliere il tipo di clic da eseguire da una finestra o da un'applet del pannello.</para> 
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Mostra la finestra tipo di clic</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Quando questa opzione è abilitata, le diverse tipologie di clic (clic singolo, doppio clic, clic di trascinamento o clic secondario) possono essere selezionate da una finestra.</para> 
+                <note><para>Al posto delle finestra è possibile utilizzare l'applet del pannello <guilabel>Clic automatico</guilabel>.</para></note>
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Scegli il tipo di clic con i gesti del mouse</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Selezionare questa opzione per scegliere il tipo di clic eseguendo dei movimenti predeterminati con il mouse. Le tre caselle di scelta al di sotto di questa opzione consentono di assegnare delle direzioni per eseguire i  vari tipi di clic. Ogni direzione può essere usata solo per un tipo di clic.</para> 
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Clic singolo</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Scegliere la direzione per eseguire un clic singolo.</para> 
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Doppio clic</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Scegliere la direzione per eseguire un doppio clic.</para> 
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Clic di trascinamento</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Scegliere la direzione per eseguire un clic di trascinamento.</para> 
+              </entry>
+            </row>
+            <row>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para><guilabel>Clic secondario</guilabel></para>
+              </entry>
+              <entry rowsep="0" colsep="0" valign="top">
+                <para>Scegliere la direzione per eseguire un clic secondario.</para> 
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+  </section>
+
+  <section xml:id="goscustdesk-70"><info><title>Monitor</title></info>
+    <indexterm><primary>strumento preferenze</primary> <secondary>Monitor</secondary></indexterm>
+    <para>Utilizzare <application>Preferenze del monitor</application> per configurare gli schermi utilizzati dal vostro computer.</para>
+<note><para>Su molte tastiere di computer portatili, si può usare la combinazione di tasti <keycombo><keycap>Fn</keycap><keycap>F7</keycap></keycombo> per scorrere tra diverse configurazioni di monitor tipiche senza dover avviare <application>Preferenze del Monitor</application>.</para></note>
+<para>Trascinare la rappresentazione grafica dei monitor nella porzione alta della finestra per impostare come sono disposti i vostri monitor. <application>Preferenze del monitor</application> mostra delle etichette nell'angolo superiore sinistro di ciascun monitor per aiutarvi ad identificare quale rettangolo corrisponde a ciascun monitor.</para>
+<para>Le modifiche apportate in <application>Preferenze del monitor</application> non avranno effetto fino a che non si fa clic sul pulsante <guibutton>Applica</guibutton> Le impostazioni saranno automaticamente riportate a quelle precedenti se non si confermano i cambiamenti. Ciò per evitare che cattive configurazioni rendano il vostro computer inutilizzabile.</para>
+
+<variablelist>
+	<varlistentry>
+    <term><guilabel>Stessa immagine su tutti i monitor</guilabel></term>
+    <listitem><para>Quando viene selezionata questa opzione, l'intera scrivania verrà adattata su un singolo monitor, e ogni monitor mostrerà la medesima copia della vostra scrivania. Quando l'opzione non è selezionata, la scrivania verrà estesa su più monitor, e ciascun monitor mostrerà solo una parte dell'intera scrivania.</para></listitem>
+  </varlistentry>
+	<varlistentry>
+    <term><guilabel>Individua monitor</guilabel></term>
+    <listitem><para>Fare clic su questo pulsante per individuare i monitor aggiunti o collegati di recente.</para></listitem>
+  </varlistentry>
+  <varlistentry>
+    <term><guilabel>Mostra i monitor sul pannello</guilabel></term>
+    <listitem><para>Quando viene selezionata questa opzione, un'icona verrà posta sul pannello consentendovi di modificare rapidamente alcune impostazioni senza dover aprire <application>Preferenze del monitor</application>.</para></listitem>
+  </varlistentry>
+</variablelist>
+
+<para>L'elenco seguente spiega le opzioni che possono essere impostate per ciascun monitor. Il monitor attualmente selezionato è quello la cui rappresentazione grafica mostra un profilo nero in grassetto. È anche indicato dal colore dello sfondo dell'etichetta della sezione.</para>
+
+<variablelist>
+	<varlistentry>
+    <term><guilabel>On</guilabel> / <guilabel>Off</guilabel></term>
+    <listitem><para>I singoli monitor possono essere completamente disattivati selezionando <guilabel>Off</guilabel>.</para></listitem>
+  </varlistentry>
+	<varlistentry>
+    <term><guilabel>Risoluzione</guilabel></term>
+    <listitem><para>Selezionare la risoluzione da usare per il monitor selezionato dall'elenco a discesa. <emphasis>Risoluzione</emphasis> si riferisce alla dimensione in pixel dello schermo. Una risoluzione maggiore significa che più oggetti possono stare sullo schermo, ma tutto risulterà più piccolo.</para></listitem>
+  </varlistentry>
+	<varlistentry>
+    <term><guilabel>Frequenza di aggiornamento</guilabel></term>
+    <listitem><para>Impostare la frequenza di aggiornamento da utilizzare per il monitor attualmente selezionato. La <emphasis>frequenza di aggiornamento</emphasis> determina quanto spesso viene ridisegnato lo schermo. Una risoluzione troppo bassa (sotto i 60) rende il monitor sfarfallante e potrebbe creare fastidio agli occhi. Questo è un problema che non si presenta con i monitor LCD.</para></listitem>
+  </varlistentry>
+	<varlistentry>
+    <term><guilabel>Rotazione</guilabel></term>
+    <listitem><para>Selezionare la rotazione per il monitor selezionato. Questa opzione potrebbe non essere supportata da tutte le schede grafiche.</para></listitem>
+  </varlistentry>
+</variablelist>
+</section>
+
+  <section xml:id="goscustmulti-2"><info><title>Preferenze del suono</title></info>
+    
+    <indexterm><primary>strumento preferenze</primary> <secondary>Suono</secondary></indexterm>
+    <indexterm><primary>suono</primary> <secondary>impostazione delle preferenze</secondary></indexterm>
+    <indexterm><primary>suono</primary> <secondary>associare eventi a suoni</secondary></indexterm>
+    <indexterm><primary>eventi, associa suoni con</primary></indexterm>
+    <indexterm><primary>volume</primary></indexterm>
+    <para>Lo strumento delle preferenze del <application>Suono</application> consente di controllare il suono in ingresso ed in uscita. È possibile anche specificare quali suoni riprodurre quando si verifica un evento particolare.</para>
+    <para>Con lo strumento di preferenze del <application>Suono</application> è possibile modificare le impostazioni nelle seguenti aree:</para>
+    <itemizedlist>
+      <listitem>
+        <para><guilabel>Eventi Sonori</guilabel></para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Input</guilabel></para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Output</guilabel></para>
+      </listitem>
+    </itemizedlist>
+    <para>Si può cambiare il volume generale utilizzando il controllo scorrevole <guilabel>Volume di uscita</guilabel>nella parte alta della finestra. La casella <guilabel>Muto</guilabel> consente di eliminare temporaneamente il suono in uscita senza alterare le impostazioni di volume correnti.</para>
+
+    <section xml:id="goscustdesk-48"><info><title>Preferenze degli Effetti sonori</title></info>
+      <para>Un tema sonoro è una collezione di effetti acustici che sono associati ai vari eventi, come ad esempio aprire una finestra di dialogo, fare clic su un pulsante o selezionare l'oggetto di un menu. Uno dei più frequenti eventi acustici è il suono<emphasis>Avviso di sistema</emphasis> che è spesso riprodotto per indicare un errore di inserimento da tastiera. Utilizzare la sezione scheda <guilabel>Effetti sonori</guilabel> dello strumento preferenze del <application>Suono</application> per selezionare un tema sonoro e modificare il suono dell'avviso.</para>
+      <para>In <xref linkend="goscustmulti-TBL-6"/> sono elencate le preferenze degli effetti sonori che è possibile modificare.</para>
+      <table frame="topbot" xml:id="goscustmulti-TBL-6"><info><title>Preferenze degli Effetti sonori</title></info>
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec18" colwidth="19.21*"/>
+          <colspec colname="colspec19" colwidth="46.79*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para>Controllo scorrevole <guilabel>Volume di avviso</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Utilizzare il controllo scorrevole <guilabel>Volume di avviso</guilabel> per controllare il volume degli eventi sonori.</para>
+                <para>La casella <guilabel>Muto</guilabel> consente di escludere temporaneamente gli eventi sonori senza alterare il volume corrente.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Tema Sonoro</guilabel></para>
+              </entry>
+              <entry colsep="0" rowsep="0" valign="top">
+                <para>Utilizzare questo elenco per selezionare un tema sonoro differente.</para>
+                <para>Selezionare <guilabel>Nessun suono</guilabel> per disattivare tutti gli eventi sonori.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para>Elenco <guilabel>Scegliere un suono di avviso</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Selezionare un suono alternativo per gli Avvisi di sistema da questo elenco.</para>
+                <para>Selezionare un elemento dalla lista riprodurrà il suono corrispondente.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para>Casella <guilabel>Abilitare i suoni di Finestre e Pulsanti</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Deselezionare questa opzione se non si vuole sentire i suoni relativi alle finestre (come ad esempio la comparsa di una finestra di dialogo o di un menù) e ai clic sui pulsanti.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section><info><title>Preferenze del Suono in ingresso</title></info>
+      <para>Utilizzare la sezione scheda <guilabel>Ingresso</guilabel> per impostare le vostre preferenze sul suono in ingresso.</para>
+      <para>In <xref linkend="goscustdesk-TBL-1"/> sono elencate le preferenze del suono in ingresso che è possibile modificare.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-1"><info><title>Preferenze del Suono in ingresso</title></info>
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec18" colwidth="19.21*"/>
+          <colspec colname="colspec19" colwidth="46.79*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para>Controllo scorrevole <guilabel>Volume di ingresso</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Utilizzare il controllo scorrevole di ingresso per regolare il livello di ingresso.</para>
+                <para>La casella <guilabel>Muto</guilabel> consente di escludere temporaneamente tutto il suono in ingresso senza alterare il livello di input corrente.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Livello di Ingresso</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0" valign="top">
+                <para>Il display <guilabel>Volume di ingresso</guilabel> fornisce un riscontro visivo che aiuta a selezionare un corretto volume di ingresso.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para>Elenco <guilabel>Scegliere un dispositivo per l'ingresso audio</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Selezionare il dispositivo da cui si vuole ricevere il suono in ingresso.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <note><para>Si noti che il volume di ingresso può anche essere controllato dall'icona del microfono nell'area di notifica del pannello quando una applicazione attende suoni in ingresso.</para></note>
+    </section>
+
+    <section><info><title>Preferenze del Suono in uscita</title></info>
+      <para>Utilizzare la sezione scheda <guilabel>Uscita</guilabel> per impostare le vostre preferenze sui suoni in uscita.</para>
+      <para>in <xref linkend="goscustdesk-TBL-2"/> sono elencate le preferenze del suono in uscita che è possibile modificare.</para>
+      <table frame="topbot" xml:id="goscustdesk-TBL-2"><info><title>Preferenze del Suono in uscita</title></info>
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec18" colwidth="19.21*"/>
+          <colspec colname="colspec19" colwidth="46.79*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para>Controllo scorrevole <guilabel>Volume di uscita</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Utilizzare il controllo scorrevole del volume di uscita per regolare il volume generale.</para>
+                <para>La casella <guilabel>Muto</guilabel> consente di escludere temporaneamente tutto il suono in uscita senza alterare il volume corrente.</para>
+                <para>Notare che il controllo scorrevole <guilabel>Volume di uscita</guilabel> è situato sopra la scheda nella parte alta della finestra.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para>Elenco <guilabel>Scegliere un dispositivo per il suono in uscita</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Selezionare il dispositivo da cui si vuole udire il suono in uscita.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec18" colsep="0" rowsep="0">
+                <para>Controllo scorrevole <guilabel>Bilanciamento</guilabel></para>
+              </entry>
+              <entry colname="colspec19" colsep="0" rowsep="0">
+                <para>Utilizzare il controllo scorrevole <guilabel>Bilanciamento</guilabel> per regolare il bilanciamento destra/sinistra di un dispositivo di output che ha più di un canale (per esempio stereo o 5.1).</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <note><para>Si noti che il volume di uscita può anche essere controllato dall'icona a forma di altoparlante nell'area di notifica del pannello.</para></note>
+    </section>
+
+    <section xml:id="goscustdesk-41"><info><title>Preferenze delle applicazioni audio</title></info>
+      <para>Utilizzare la sezione scheda <guilabel>Applicazioni</guilabel> per controllare il volume del suono riprodotto dalle singole applicazioni.</para>
+      <para>Ciascuna applicazione che è riproduce dell'audio è identificata dal suo nome e dalla sua icona.</para>
+    </section>
+  </section>
+
+<!--
+<sect2 id="goscustdesk-79">
+<title>Customizing PalmOS Devices</title>
+<indexterm><primary>preference tools</primary><secondary>PalmOS devices</secondary>
+</indexterm><para>Information to be supplied in a future release.</para>
+</sect2>
+-->
+</section>
+
+<section xml:id="prefs-system"><info><title>Sistema</title></info>
+
+  <section xml:id="prefs-sessions"><info><title>Preferenze delle sessioni</title></info>
+    <!-- preserve for backwards compatibility: 2.12 -->
+    <anchor xml:id="goscustsession-5"/>   
+    <indexterm><primary>strumento preferenze</primary> <secondary>Sessioni</secondary></indexterm>
+    <indexterm><primary>sessioni</primary> <secondary>preferenze</secondary></indexterm>
+    <indexterm><primary>applicazioni di avvio</primary> <secondary>personalizzazione</secondary></indexterm>
+    <para>Lo strumento preferenze delle <application>Sessioni</application> consente di gestire la vostra sessione, impostando le preferenze e specificando quali applicazioni avviare all'avvio della sessione. È possibile configurare le sessioni in modo che queste salvino lo stato delle applicazioni nel Desktop Nexaris e ripristinarne lo stato quando si avvia una nuova sessione. È possibile inoltre usare questo strumento di preferenze per gestire più sessioni Nexaris.</para>
+    <para>È possibile personalizzare le impostazioni per le sessioni e i programmi di avvio nelle seguenti aree funzionali:</para>
+    <itemizedlist>
+      <listitem>
+        <para><guilabel>Opzioni della Sessione</guilabel></para>
+      </listitem>
+      <listitem>
+        <para><guilabel>Programmi di Avvio</guilabel></para>
+      </listitem>
+    </itemizedlist>
+
+    <section xml:id="goscustsession-16"><info><title>Impostare le preferenze della sessione</title></info>
+      <indexterm><primary>sessioni</primary> <secondary>impostare le opzioni</secondary></indexterm>
+      <para>Utilizzare la scheda <guilabel>Opzioni della sessione</guilabel> per gestire più sessioni e per impostare le preferenze per la sessione attuale.</para>
+      <para>In <xref linkend="goscustsession-TBL-11"/> sono elencate le opzioni di sessione che è possibile modificare.</para>
+      <table frame="topbot" xml:id="goscustsession-TBL-11"><info><title>Opzioni della sessione</title></info>
+        <tgroup cols="2" colsep="1" rowsep="1">
+          <colspec colname="colspec0" colwidth="18.86*"/>
+          <colspec colname="colspec1" colwidth="47.14*"/>
+          <thead>
+            <row>
+              <entry colsep="0" rowsep="1">
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry colsep="0" rowsep="1">
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Memorizza automaticamente le applicazioni in esecuzione quando si termina la sessione</guilabel></para>
+              </entry>
+              <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+                <indexterm><primary>applicazioni di avvio</primary> <secondary>gestite dalla sessione</secondary></indexterm>
+                <para>Selezionare questa opzione se si vuole che il gestore delle sessioni salvi lo stato della vostra sessione quando si esegue la disconnessione. Il gestore delle sessioni salva le applicazioni gestite dalla sessione che sono attualmente aperte e le impostazioni loro associate quando si effettua il log out. La prossima volta che si avvia una nuova sessione, le applicazioni saranno lanciate automaticamente con le impostazioni salvate.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec0" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Ricorda le applicazioni attualmente in esecuzione</guilabel></para>
+              </entry>
+              <entry colname="colspec1" colsep="0" rowsep="0" valign="top">
+                <indexterm><primary>applicazioni di avvio</primary> <secondary>gestite dalla sessione</secondary></indexterm>
+                <para>Selezionare questa opzione affinché il gestore della sessione salvi lo stato attuale della sessione. In questo modo vengono salvate tutte le applicazioni aperte e le impostazioni associate a tali applicazioni. Al successivo avvio della sessione, le applicazioni vengono aperte automaticamente con le impostazioni salvate.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section xml:id="goscustsession-12"><info><title>Configurare le applicazioni di avvio</title></info>
+      <indexterm><primary>applicazioni di avvio</primary> <secondary>non gestite dalla sessione</secondary></indexterm>
+      <para>Utilizzare la sezione <guilabel>Programmi d'avvio</guilabel> dello strumento preferenze delle <application>Sessioni</application> per specificare le <firstterm>applicazioni d'avvio</firstterm> non gestite tramite la sessione. Le applicazioni d'avvio sono applicazioni che si avviano automaticamente all'inizio di una sessione. Basta specificare il comando che esegue l'applicazione non gestita dalla sessione nella scheda <guilabel>Programmi d'avvio</guilabel>. Tali comandi vengono eseguiti automaticamente quando si esegue il log in.</para>
+      <para>È possibile avviare automaticamente applicazioni gestite dalle sessioni. Per maggiori informazioni, consultare <xref linkend="goscustsession-16"/>.</para>
+      <para>In <xref linkend="goscustsession-TBL-19"/> sono elencate le preferenze delle applicazioni di avvio che è possibile modificare.</para>
+      <table frame="topbot" xml:id="goscustsession-TBL-19"><info><title>Preferenze dei programmi di avvio</title></info>
+        <tgroup cols="2">
+          <colspec colname="col1" colwidth="18.86*"/>
+          <colspec colname="col2" colwidth="47.14*"/>
+          <thead>
+            <row>
+              <entry colname="col1" colsep="0">
+                <para>Elemento dialogo</para>
+              </entry>
+              <entry colname="col2" colsep="0">
+                <para>Descrizione</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="col1" colsep="0" rowsep="0" valign="top">
+                <para><guilabel>Programmi di avvio aggiuntivi</guilabel></para>
+              </entry>
+              <entry colname="col2" colsep="0" rowsep="0" valign="top">
+                <para>Utilizzare questa tabella per operare sulle applicazioni di avvio non gestite dalla sessione come segue:</para>
+                <itemizedlist>
+                  <listitem>
+                    <para>Per aggiungere un programma avviato automaticamente, fare clic sul pulsante <guibutton>Aggiungi</guibutton>. Verrà mostrata la finestra di dialogo <guilabel>Nuovo programma di avvio</guilabel>. Inserire il nome dell'applicazione nel campo <guilabel>Nome</guilabel>. Quindi specificare il comando da lanciare nel campo <guilabel>Comando</guilabel>. È possibile anche indicare un commento nel campo <guilabel>Commento</guilabel>.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Per modificare un'applicazione d'avvio, selezionarla, quindi fare clic sul pulsante <guibutton>Modifica</guibutton>. Viene mostrata la finestra di dialogo <guilabel>Modifica programma d'avvio</guilabel>. Usare questo dialogo per modificare il comando e l'ordine di avvio per l'applicazione.</para>
+                  </listitem>
+                  <listitem>
+                    <para>Per cancellare una applicazione di avvio, selezionare l'applicazione e fare clic sul pulsante <guilabel>Rimuovi</guilabel>.</para>
+                  </listitem>
+                </itemizedlist>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+  </section>
+</section>
+</chapter>

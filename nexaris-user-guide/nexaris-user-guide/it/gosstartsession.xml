@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="sessions" xml:lang="it">
+    <info><title>Sessioni dell'ambiente grafico</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosgetstarted-1"/>
+
+  <highlights>
+    <para>Questo capitolo fornisce le informazioni necessarie per accedere al desktop Nexaris e per arrestarlo, così come per avviare, gestire e terminare una sessione desktop.</para>
+  </highlights>
+
+  <section xml:id="gosgetstarted-69"><info><title>Avvio di una sessione</title></info>
+    <indexterm><primary>sessioni</primary></indexterm>
+    <para>Una <firstterm>sessione</firstterm> è l'intervallo di tempo che si impiega utilizzando Nexaris, compreso tra l'accesso e la terminazione di una sessione. Durante una sessione si usano applicazioni, si stampa, si naviga sul web e così via.</para>
+    <para>Effettuando l'accesso si da il via alla propria sessione in Nexaris. La schermata di accesso è la porta d'ingresso al Desktop Nexaris: in essa si inseriscono il proprio nome utente e la password ad esso associata e si selezionano delle opzioni come ad esempio la lingua che si vuole utilizzare nella sessione di Nexaris.</para>
+    <tip><para>Di solito, il logout pone fine alla sessione, ma è possibile scegliere di salvare lo stato della sessione in corso e ripristinarlo a un successivo utilizzo di Nexaris: consultare <xref linkend="gosstartsession-2"/>.</para></tip>
+    
+    <!--
+    2.14 has moved all this out of the standard dialogs.
+    
+    The session manager saves and restores the following: 
+    <itemizedlist>
+      <listitem>
+        <para>The appearance and behavior settings, for example fonts, colors,
+and mouse settings. </para>
+      </listitem>
+      <listitem>
+        <para>The applications that you were running, for example file manager
+and text editor windows. You cannot save and restore applications that the
+session manager does not manage. For example, if you start the <application>vi</application> editor from the command line in a terminal window, session
+manager cannot restore your editing session. </para>
+      </listitem>
+    </itemizedlist>
+    -->
+    
+    
+    <section xml:id="gosstartsession-85"><info><title>Accedere a Nexaris</title></info>
+      <indexterm><primary>sessione</primary> <secondary>accesso</secondary></indexterm>
+      <indexterm><primary>accesso</primary> <secondary>alla sessione</secondary></indexterm>
+      <indexterm><primary>avvio della sessione</primary></indexterm>
+      <para>Per accedere ad una sessione, procedere come segue:</para>
+      <orderedlist>
+        <listitem>
+          <para>Nella schermata di accesso, fare clic sull'icona <guilabel>Sessione</guilabel>. Scegliere Nexaris Desktop dall'elenco degli ambienti grafici disponibili. Questo passo potrebbe non essere necessario, poiché Nexaris è spesso l'ambiente grafico predefinito.</para>
+        </listitem>
+        <listitem>
+          <para>Inserire il proprio nome utente nel campo <guilabel>Nome utente</guilabel> della schermata di accesso e premere <keycap>Invio</keycap>.</para>
+        </listitem>
+        <listitem>
+          <para>Inserire la propria password nel campo <guilabel>Password</guilabel> della schermata di accesso e premere <keycap>Invio</keycap>.</para>
+        </listitem>
+      </orderedlist>
+      <para>Una volta eseguito correttamente l'accesso, sono necessari pochi secondi per l'avvio di Nexaris. Una volta pronto, verrà mostrata la scrivania e si potrà iniziare ad usare il proprio computer.</para>
+      <para>Se è la prima volta che si esegue l'accesso, il gestore di sessione avvia una nuova sessione. Se l'accesso era già stato effettuato in precedenza e si erano salvate le impostazioni della precedente sessione al suo termine, il gestore di sessione ripristina la sessione precedente.</para>
+      <para>Se si desidera effettuare l'arresto o il riavvio del sistema prima dell'accesso, fare clic sull'icona <guilabel>Sistema</guilabel> nella schermata di accesso. Verrà mostrata una finestra di dialogo. Selezionare l'opzione richiesta e fare clic su <guibutton>OK</guibutton>. </para>
+      <para>Il proprio distributore o rivenditore potrebbe aver cambiato la schermata di accesso; perciò l'icona <guilabel>Sistema</guilabel> potrebbe non essere presente. In questo caso, l'opzione per arrestare il sistema può essere trovata facendo clic sull'icona <guilabel>Altro</guilabel>, oppure facendo clic su un pulsante separato <guibutton>Arresta</guibutton></para>
+<!--What about failsafe nexaris?-->
+    </section>
+
+    <section xml:id="gosstartsession-86"><info><title>Utilizzare una lingua differente</title></info>
+      <indexterm><primary>sessioni</primary> <secondary>accesso con una lingua differente</secondary></indexterm>
+      <indexterm><primary>accesso con una lingua differente</primary></indexterm>
+      <indexterm><primary>accesso</primary> <secondary>ad una sessione in una lingua differente</secondary></indexterm>
+      <para>Per effettuare l'accesso ad una sessione utilizzando una lingua differente, procedere come segue.</para>
+      <orderedlist>
+        <listitem>
+          <para>Nella schermata di accesso, fare clic sull'icona <guilabel>Lingua</guilabel>. Scegliere la lingua richiesta dall'elenco di quelle disponibili.</para>
+        </listitem>
+        <listitem>
+          <para>Inserire il proprio nome utente nel campo <guilabel>Nome utente</guilabel> della schermata di accesso e premere <keycap>Invio</keycap>.</para>
+        </listitem>
+        <listitem>
+          <para>Inserire la propria password nel campo <guilabel>Password</guilabel> della schermata di accesso e premere <keycap>Invio</keycap>.</para>
+        </listitem>
+      </orderedlist>
+      <note>
+        <para>Accedendo ad una sessione in una lingua differente, si modifica la lingua dell'interfaccia grafica, non viene alterata la configurazione della tastiera. Per modificare anche il comportamento della tastiera, utilizzare l'applet <application>Keyboard indicator</application>.</para>
+      </note>
+      <tip>
+        <para>Il distributore del vostro sistema o il rivenditore potrebbero aver alterato la schermata di accesso in modo da non mostrare più l'icona della <guilabel>Lingua</guilabel>. In questo caso, l'opzione per cambiare la lingua può essere trovata facendo clic sull'icona <guilabel>Altro</guilabel>.</para>
+      </tip>
+    </section>
+  </section>
+
+  <section xml:id="lock-screen"><info><title>Blocco dello schermo</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gosstartsession-1"/>        
+    <screenshot>
+      <mediaobject><imageobject> <imagedata fileref="figures/lockscreen_icon.png" format="PNG"/> </imageobject> <textobject> <phrase>Icona Blocca lo schermo.</phrase> </textobject></mediaobject>
+    </screenshot>
+    <indexterm><primary>sessioni</primary> <secondary>bloccare lo schermo</secondary></indexterm>
+    <indexterm><primary>bloccare lo schermo</primary></indexterm>
+    <indexterm><primary>pulsante di blocco</primary></indexterm>
+    <para>Bloccare lo schermo impedisce l'accesso alle vostre applicazioni ed informazioni, consentendovi di lasciare incustodito il vostro computer. Mentre lo schermo è bloccato entra in esecuzione il salvaschermo.</para>
+    
+    <para>Per bloccare lo schermo, eseguire una delle seguenti azioni:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Selezionare <menuchoice><guimenu>Sistema</guimenu><guimenuitem>Blocca schermo</guimenuitem></menuchoice>.</para>
+      </listitem>
+      <listitem>
+        <para>Se il pulsante <guibutton>Blocca lo schermo</guibutton> è presente su un pannello, fare clic sul pulsante <guibutton>Blocca lo schermo</guibutton>.</para>
+        <note><para>Il pulsante <guibutton>Blocca lo schermo</guibutton> non è presente sui pannelli in modo predefinito. Per aggiungerlo, consultare <xref linkend="panels-addobject"/>.</para></note>
+      </listitem>
+    </itemizedlist>
+    <para>Per sbloccare lo schermo, muovere il mouse o premere un tasto qualsiasi, inserire la propria password nella finestra di dialogo di sblocco, quindi premere <keycap>Invio</keycap>.</para>
+    <para>Se un altro utente vuole utilizzare il computer mentre questo è bloccato, può farlo spostando il mouse e cliccando su <guibutton>Cambia utente</guibutton>. Verrà mostrata la schermata di accesso, e potrà accedere al sistema inserendo le proprie credenziali. Non gli sarà permesso di accedere ad alcuna delle vostre applicazioni o informazioni. Quando l'utente effettua la disconnessione, lo schermo verrà nuovamente bloccato e potrete accedere alla vostra sessione sbloccando lo schermo.</para>
+  <para>È possibile lasciare un messaggio agli utenti che hanno bloccato i loro schermi. Muovere il mouse oppure premere un tasto qualsiasi, quindi fare clic su <guibutton>Lascia un messaggio</guibutton>. Digitare il proprio messaggio nell'apposita casella quindi premere <guibutton>Salva</guibutton>. Il vostro messaggio verrà mostrato quando l'utente sbloccherà il proprio schermo.</para>
+  </section>
+
+  <section xml:id="gosstartsession-2"><info><title>Impostare i programmi per l'avvio automatico all'accesso</title></info>
+    <indexterm><primary>strumento preferenze</primary> <secondary>Sessioni</secondary></indexterm>
+    <indexterm><primary>sessioni</primary> <secondary>avviamento</secondary></indexterm>
+  <para>È possibile impostare che determinati programmi vengano avviati automaticamente quando si accede alla sessione. Per esempio potrebbe essere desiderabile far partire un browser web immediatamente dopo aver eseguito l'accesso. I programmi che sono avviati automaticamente all'accesso sono definiti <firstterm>programmi d'avvio</firstterm>. I programmi d'avvio sono salvati automaticamente e chiusi in modo corretto dal gestore di sessione al termine della stessa, quindi riavviati quando si esegue l'accesso.</para>
+  <para>Lo strumento preferenze delle <application>Sessioni</application> consente di definire quali programmi sono avviati automaticamente all'accesso. Sono disponibili due schede, la scheda <guilabel>Programmi d'avvio</guilabel> e la scheda <guilabel>Opzioni</guilabel>.</para>
+
+    <section xml:id="gosstartsession-21"><info><title>Scheda Programmi d'avvio</title></info>
+        <!-- Preserve IDs for backwards compatibility -->
+        <anchor xml:id="gosstartsession-6"/>
+        <anchor xml:id="gosstartsession-10"/>
+      <para>È possibile utilizzare la scheda <guilabel>Programmi d'avvio</guilabel> per aggiungere, modificare oppure rimuovere i programmi d'avvio.</para>
+      <para>In questa scheda è visibile un elenco dei programmi d'avvio. L'elenco mostra una breve descrizione per ciascun programma, accanto a una casella di spunta che denota se il programma d'avvio è abilitato oppure no. I programmi non abilitati non verranno avviati automaticamente quando si esegue l'accesso.</para>
+
+      <section xml:id="gosstartsession-211"><info><title>Abilitare/Disabilitare programmi d'avvio</title></info>
+       <para>Per abilitare l'avvio automatico di un programma, mettere un segno di spunta alla casella che corrisponde a quel programma.</para>
+       <para>Per disabilitare l'avvio automatico di un programma, togliere il segno di spunta dalla casella.</para>
+      </section>
+
+      <section xml:id="gosstartsession-212"><info><title>Aggiungere un nuovo programma d'avvio</title></info>
+       <para>Per aggiungere un nuovo programma d'avvio, procedere come segue:</para>
+       <procedure>
+        <step>
+         <para>Fare clic sul pulsante <guibutton>Aggiungi</guibutton> per aprire la finestra di dialogo <application>Aggiunta di un programma d'avvio</application>.</para>
+        </step>
+        <step>
+         <para>Usare la casella di testo <guilabel>Nome</guilabel> per specificare un nome per il nuovo programma d'avvio.</para>
+        </step>
+        <step>
+         <para>Usare la casella di testo <guilabel>Comando</guilabel> per specificare il comando che invoca l'applicazione. Per esempio, il comando <userinput>pluma</userinput> avvia l'<application>Editor di testi pluma</application>. Se non si conosce il comando esatto, fare clic su <guibutton>Esplora</guibutton> per scegliere il percorso del comando.</para>
+        </step>
+        <step>
+         <para>Inserire una descrizione dell'applicazione nella casella di testo <guilabel>Commento</guilabel>. Questa verrà mostrata come descrizione del programma nell'elenco dei programmi d'avvio.</para>
+        </step>
+        <step>
+         <para>Fare clic su <guibutton>Aggiungi</guibutton>. L'applicazione viene aggiunta all'elenco dei programmi d'avvio con la relativa casella di spunta posta nello stato selezionato (abilitato).</para>
+        </step>
+       </procedure>
+      </section>
+
+      <section xml:id="gosstartsession-213"><info><title>Rimuovere un programma d'avvio</title></info>
+       <para>Per rimuovere un programma d'avvio, selezionarlo dall'elenco dei programmi d'avvio e fare clic su <guibutton>Rimuovi</guibutton>.</para>
+      </section>
+
+      <section xml:id="gosstartsession-214"><info><title>Modificare un programma d'avvio</title></info>
+       <para>Per modificare un programma d'avvio esistente, selezionarlo dall'elenco dei programmi d'avvio e fare clic su <guibutton>Modifica</guibutton>. Verrà mostrata una finestra di dialogo che consente di modificare le proprietà del programma. Consultare la sezione <xref linkend="gosstartsession-212"/> per maggiori informazioni sulle opzioni disponibili in questa finestra di dialogo.</para>
+      </section>
+    </section>
+    
+    <section xml:id="gosstartsession-22"><info><title>Scheda Opzioni della sessione</title></info>
+      <!-- Preserve IDs for backwards compatibility -->
+      <anchor xml:id="gosstartsession-9"/>
+      <anchor xml:id="gosgetstarted-74"/>
+      <para>Il gestore delle sessioni è in grado di ricordare quali applicazioni erano in esecuzione al termine della sessione e di riavviarle automaticamente al successivo accesso. Per far sì che ciò avvenga ogni volta che si termina la sessione, attivare l'opzione <guilabel>Memorizza automaticamente le applicazioni in esecuzione terminando la sessione</guilabel>. Invece, per far sì che ciò avvenga solo una volta, fare clic su <guibutton>Memorizza applicazioni attualmente in esecuzione</guibutton> prima di terminare la sessione.</para>
+    </section>
+  </section>
+  
+  <section xml:id="shutdown"><info><title>Terminare una sessione</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gosgetstarted-73"/>        
+    <indexterm><primary>sessioni</primary> <secondary>conclusione</secondary></indexterm>
+    <indexterm><primary>sessioni</primary> <secondary>terminare la sessione</secondary></indexterm>
+    <indexterm><primary>terminare la sessione</primary></indexterm>
+    <indexterm><primary>uscita</primary></indexterm>
+    <indexterm><primary>arresto</primary></indexterm>  
+    <!--  
+    commenting this out for now. A shot of the shutdown button would be good too.
+    <screenshot>
+      <mediaobject>
+        <imageobject>
+          <imagedata fileref="figures/logout_icon.png" format="PNG"/>
+        </imageobject>
+        <textobject>
+          <phrase>Log Out icon.</phrase>
+        </textobject>
+      </mediaobject>
+    </screenshot>
+    -->
+    <para>Quando si è finito di usare il proprio computer, è possibile scegliere tra una delle seguenti azioni:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Terminare la sessione, lasciando il computer pronto per essere usato da un altro utente. Per terminare la sessione di Nexaris, selezionare <menuchoice><guimenu>Sistema</guimenu><guimenuitem>Termina sessione di <replaceable>nome-utente</replaceable></guimenuitem></menuchoice>.</para>
+      </listitem>
+      <listitem>
+        <para>Arrestare il computer in uso e interrompere l'alimentazione. Per arrestare, selezionare <menuchoice><guimenu>Sistema</guimenu><guimenuitem>Arresta</guimenuitem></menuchoice> e fare clic sul pulsante <guibutton>Arresta</guibutton> dalla finestra di dialogo che viene visualizzata.</para>
+      </listitem>
+      <listitem>
+        <para>A seconda della configurazione del vostro sistema, potrebbe essere disponibile anche <firstterm>Ibernare</firstterm> il computer. Durante l'ibernazione, viene utilizzata meno corrente, ma tutte le applicazioni e i documenti aperti saranno preservati e saranno ancora aperti quando si interrompe l'ibernazione. Si può uscire dallo stato di ibernazione muovendo il mouse o premendo un tasto.</para>
+      </listitem>
+    </itemizedlist>
+    
+    <note>
+        <para>Alcuni rivenditori e distributori consentono di ibernare il computer in due modi, chiamati usualmente "ibernazione" e <firstterm>sospensione</firstterm>. Entrambi preservano i file e le applicazioni aperte, ma uno non necessita di alimentare il computer, l'altro invece lascia il computer in esecuzione in uno stato che fa uso di una minore quantità di energia.</para>
+    </note>
+       
+    <para>Quando si pone fine ad una sessione, si viene avvisati della presenza di applicazioni con documenti non salvati. È possibile scegliere di salvare il proprio lavoro, oppure di annullare il comando di terminazione della sessione o di arresto.</para>
+
+    <para>Prima di abbandonare una sessione, potreste voler salvare le vostre impostazioni correnti in modo da poter recuperare la sessione in un secondo momento. Nello strumento <xref linkend="prefs-sessions"/>, potrete selezionare un'opzione per salvare automaticamente le impostazioni correnti.</para>
+  </section>
+</chapter>

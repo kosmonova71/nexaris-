@@ -1,0 +1,662 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="basic-skills" xml:lang="it">
+    <info><title>Competenze di base</title></info>
+
+<!-- Maintained for 2.8 compatibility -->
+<anchor xml:id="part1-1"/>
+<anchor xml:id="gosbasic-1"/>
+<anchor xml:id="gosbasic-46"/> <!-- was Using Windows -->
+
+<highlights>
+  <para>Questo capitolo introduce alle competenze di base necessarie per utilizzare il Desktop Nexaris.</para>
+</highlights>
+
+<section xml:id="mouse-skills"><info><title>Utilizzo del mouse</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosbasic-2"/>
+
+  <indexterm><primary>competenze di base</primary> <secondary>utilizzo del mouse</secondary></indexterm>
+  <indexterm><primary>mouse</primary> <secondary>competenze di base</secondary></indexterm>
+  
+  <!-- Notes for future development of the mouse section
+  Contents list:
+  * buttons
+  * click, drag, etc
+  * what you actually do with those: the concept of focus, selection, etc. 
+    basically, an introduction to the 'noun, verb' grammar of GUIs
+  * pointers
+  -->
+
+  <para>Questa sezione descrive cosa fanno i pulsanti del mouse e cosa rappresentano i diversi puntatori.</para>
+
+    <para>Un mouse è un dispositivo di puntamento che consente di spostare un puntatore sullo schermo. Il puntatore del mouse è di solito una piccola freccia con la quale puntare gli oggetti sullo schermo. Premendo un pulsante sul mouse, si esegue una particolare azione sull'oggetto su cui è situato il puntatore; l'azione dipende da quale pulsante viene premuto.</para>
+
+  <section xml:id="mouse-conventions"><info><title>Convenzioni per i pulsanti del mouse</title><titleabbrev>Pulsanti</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosgetstarted-44"/>
+
+    <indexterm><primary>mouse</primary> <secondary>convenzioni dei pulsanti</secondary></indexterm>
+
+    <para>Le istruzioni in questo manuale fanno riferimento a mouse per destrorsi con tre pulsanti, il tipo più comune. Se si Utilizza un altro tipo di mouse o di dispositivo di puntamento, è necessario individuare i pulsanti corrispondenti sul proprio mouse. Se si usa un mouse per mancini, consultare il paragrafo successivo sull'impostazione dell'orientamento del mouse.</para>
+
+        <note><para>Se si imposta il proprio mouse per l'uso con la mano sinistra, occorre invertire le convenzioni per i pulsanti usate in questo manuale. Lo stesso vale nella maggior parte della documentazione e in molte applicazioni.</para></note>
+
+    <para>In alcuni mouse è assente il pulsante centrale. Se si dispone di un mouse a due pulsanti, il sistema può essere configurato per utilizzare il <firstterm>chording</firstterm> che consente di simulare il pulsante centrale. Se il chording è attivo, premere simultaneamente i pulsanti destro e sinistro simulerà la pressione del pulsante centrale. Ad ogni modo, la presenza del pulsante centrale non è necessaria per poter utilizzare Nexaris.</para>
+
+    <para>Le convenzioni per i pulsanti del mouse usate in questo manuale sono le seguenti:</para>
+    <variablelist>
+      <varlistentry>
+        <term>Pulsante sinistro del mouse</term>
+        <listitem><para>Il pulsante sul lato sinistro di un mouse. Questo è il pulsante principale del mouse, usato per selezionare testi, attivare finestre, premere tasti, ecc. Quando si dice "fare clic", è implicito che si debba fare clic col pulsante sinistro, a meno che non sia indicato specificatamente.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Pulsante centrale del mouse</term>
+        <listitem><para>Il pulsante centrale di un mouse. Su molti mouse con la rotellina, la rotellina stessa può essere premuta per operare come un pulsante centrale.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Pulsante destro del mouse</term>
+        <listitem><para>Il pulsante sul lato destro di un mouse. Spesso, utilizzando questo pulsante viene mostrato un menù contestuale per l'oggetto al di sotto del puntatore.</para></listitem>
+      </varlistentry>
+    </variablelist>
+
+    <para>Utilizzare le <application>Preferenze del mouse</application> per invertire l'orientamento del mouse. In tal caso sarà necessario invertite anche le convenzioni per i pulsanti del mouse usate in questo manuale e in altra documentazione di Nexaris. Per maggiori informazioni su come impostare le preferenze per il mouse, consultare <xref linkend="prefs-mouse"/>.</para>
+
+  </section>
+
+  <section xml:id="mouse-actions"><info><title>Azioni del mouse</title><titleabbrev>Azioni</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosgetstarted-45"/>
+    <anchor xml:id="gosbasic-6"/>
+    
+    <indexterm><primary>mouse</primary> <secondary>convenzioni di azione</secondary></indexterm>
+    <indexterm><primary>Utilizzo del mouse</primary> <secondary>Terminologia delle azioni</secondary></indexterm>
+    
+    <para>Le convenzioni seguenti sono utilizzate in questo manuale per descrivere le azioni eseguite con il mouse:</para>
+    
+    <!-- convert to variablelist -->
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="36.36*"/>
+        <colspec colname="colspec1" colwidth="63.64*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Azione</para>
+            </entry>
+            <entry>
+              <para>Definizione</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Clic</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Premere e rilasciare il pulsante sinistro del mouse senza spostare il mouse.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Clic col pulsante sinistro</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Come <emphasis>clic</emphasis>. Questa dizione viene impiegata quando vi è una possibile confusione con il <emphasis>clic col pulsante destro</emphasis>.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Clic col pulsante centrale</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Premere e rilasciare il pulsante centrale del mouse senza spostare il mouse.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Clic col pulsante destro</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Premere e rilasciare il pulsante destro del mouse senza spostare il mouse.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Doppio clic</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Premere e rilasciare il pulsante sinistro del mouse due volte in rapida successione senza spostare il mouse. È possibile configurare la sensibilità al doppio clic modificando l'impostazione <emphasis>Tempo disponibile per il doppio clic</emphasis>: per maggiori informazioni consultare <xref linkend="prefs-mouse"/>. </para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Fare clic e trascinare</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Premere e non rilasciare il pulsante sinistro del mouse, quindi spostare il mouse con il pulsante ancora premuto; infine rilasciare il pulsante.</para>
+                            
+              <para>Il trascinamento con il mouse viene utilizzato in molti contesti diversi. Questo serve per spostare un oggetto sullo schermo con il mouse. L'oggetto viene <emphasis>liberato</emphasis> nella posizione in cui viene rilasciato il pulsante del mouse. Questa azione è anche chiamata <emphasis>drag-and-drop</emphasis>. Cliccare su un elemento dell'interfaccia per spostarlo viene a volte definito <emphasis>afferrare</emphasis>.</para>		  
+			  
+			                
+              <para>Per esempio, è possibile cambiare la posizione di una finestra trascinandola per mezzo della sua barra del titolo, oppure spostare un file trascinando la sua icona da una finestra e rilasciandola su un'altra.</para>           
+              
+              <para>Tipicamente viene usato il pulsante sinistro del mouse per compiere le azioni di trascinamento, sebbene il pulsante centrale sia talvolta utilizzato per azioni di trascinamento alternative.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Fare clic e tenere premuto</para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Premere senza rilasciare il pulsante sinistro del mouse.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    
+    <indexterm><primary>mouse</primary> <secondary>azioni</secondary></indexterm>
+
+    <para>È possibile svolgere le seguenti azioni con il mouse:</para>
+    
+    <!--
+    Problem with the word 'action' here, since it's already used
+    to describe things like click, drag, etc. Suggestion: tasks?
+    -->
+
+    <variablelist>
+      <varlistentry>
+        <term>Pulsante sinistro del mouse</term>
+        <listitem>
+          <itemizedlist>
+            <listitem><para>Selezionare del testo.</para></listitem>
+            <listitem><para>Selezionare gli oggetti.</para></listitem>
+            <listitem><para>Trascinare gli oggetti.</para></listitem>
+            <listitem><para>Attivare gli oggetti.</para></listitem>
+          </itemizedlist>        
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Pulsante centrale del mouse</term>
+        <listitem>
+          <itemizedlist>
+            <listitem><para>Incollare del testo.</para></listitem>
+            <listitem><para>Spostare gli oggetti.</para></listitem>
+            <listitem><para>Spostare le finestre sullo sfondo.</para></listitem>
+          </itemizedlist>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Pulsante destro del mouse</term>
+        <listitem><para>Utilizzare il pulsante destro del mouse per aprire un menù contestuale di un oggetto, se è disponibile un menù. Per la maggior parte degli oggetti, è anche possibile usare la scorciatoia da tastiera <keycombo><keycap>Shift</keycap><keycap>F10</keycap></keycombo>, che consente di aprire il menù contestuale una volta che l'oggetto è stato selezionato.</para></listitem>
+      </varlistentry>
+    </variablelist>
+
+    <para>Ad esempio, durante l'esplorazione di file tramite un file manager, si seleziona un documento facendo clic col pulsante sinistro del mouse e lo si apre facendo doppio clic con lo stesso pulsante. Facendo clic col pulsante destro invece, viene richiamato un menù contestuale per quel file.</para>
+
+    <tip><para>Nella maggior parte delle applicazioni, è possibile selezionare del testo con il pulsante sinistro del mouse e incollarlo in un'altra applicazione con il pulsante centrale. Ciò è chiamato copia della selezione primaria e opera in modo indipendente dalle normali operazioni di copia e incolla dagli appunti.</para></tip>
+
+    <tip><para>Per selezionare più oggetti, è possibile tenere premuto il tasto <keycap>Ctrl</keycap> per selezionarli uno ad uno, oppure tenere premuto il tasto <keycap>Shift</keycap> per farlo in gruppi contigui. È anche possibile tracciare un <firstterm>riquadro di selezione</firstterm> per selezionare diversi oggetti avviando il trascinamento in un punto vuoto vicino ad essi e tracciando un rettangolo.</para></tip>
+
+  </section>
+
+  <section xml:id="mouse-pointers"><info><title>Puntatori del mouse</title><titleabbrev>Puntatori</titleabbrev></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-7"/>
+
+    <indexterm><primary>mouse</primary> <secondary>puntatori</secondary></indexterm>
+    <indexterm><primary>puntatori</primary> <see>puntatori del mouse</see></indexterm>
+
+    <para>Quando si opera con il mouse, l'aspetto del puntatore può cambiare. L'aspetto del puntatore fornisce un riscontro su una particolare operazione, una posizione o uno stato.</para>
+
+   <para>I seguenti puntatori del mouse sono mostrati quando il mouse passa sopra i diversi elementi dello schermo:</para>
+   
+   <note><para>I vostri puntatori del mouse potrebbero essere diversi da quelli mostrati qui se state utilizzato un tema per il puntatore differente. Il vostro distributore o fornitore potrebbe aver impostato un diverso tema predefinito.</para></note>
+   
+   <variablelist>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/normal_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore normale.</phrase> </textobject> </inlinemediaobject> Puntatore normale</term>
+        <listitem><para>Questo puntatore compare durante il normale utilizzo del mouse.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/busy_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore in elaborazione.</phrase> </textobject> </inlinemediaobject> Puntatore in elaborazione</term>
+        <listitem><para>Questo puntatore compare sopra una finestra che è occupata per l'esecuzione di una attività. Non è possibile usare il mouse per fornire alla finestra alcun input, ma è possibile spostarlo su un'altra finestra e lavorare con quella.</para></listitem>
+      </varlistentry>      
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/resize_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore di ridimensionamento.</phrase> </textobject> </inlinemediaobject> Puntatore di ridimensionamento</term>
+        <listitem><para>Questo puntatore indica che è possibile trascinare il controllo per ridimensionare parti dell'interfaccia. Appare sopra i bordi delle finestre e sulle maniglie di ridimensionamento tra i riquadri in una finestra. La direzione delle frecce indica in quale direzione è possibile ridimensionare.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/hyperlink_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore mano</phrase> </textobject> </inlinemediaobject> Puntatore mano</term>
+        <listitem><para>Questo puntatore appare quando si è sopra ad un <glossterm>collegamento ipertestuale</glossterm>, ad esempio in una pagina web. Questo puntatore indica che è possibile fare clic sul collegamento per caricare un nuovo documento o eseguire una azione.</para></listitem>
+      </varlistentry>      
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/ibeam_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore sbarra verticale</phrase> </textobject> </inlinemediaobject> Puntatore sbarra verticale</term>
+        <listitem><para>Questo puntatore è mostrato quando il mouse è sopra a del testo che è possibile selezionare o modificare. Fare clic per posizionare il cursore dove si vuole digitare del testo, oppure trascinare per selezionare il testo.</para></listitem>
+      </varlistentry>      
+    </variablelist>      
+      
+   <para>I seguenti puntatori del mouse sono mostrati durante il trascinamento di un oggetto come ad esempio un file o una porzione di testo. Essi indicano il risultato del rilascio del pulsante del mouse nel punto in cui è stato spostato.</para>      
+      
+    <variablelist>      
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/move_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore di spostamento.</phrase> </textobject> </inlinemediaobject> Puntatore di spostamento</term>
+        <listitem><para>Questo puntatore indica che, quando si rilascia l'oggetto, questo viene spostato dalla vecchia posizione a quella nuova.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/copy_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore copia.</phrase> </textobject> </inlinemediaobject> Puntatore copia</term>
+        <listitem><para>Questo puntatore indica che, quando si rilascia l'oggetto, in quel punto viene creata una sua copia.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/link_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore collegamento simbolico.</phrase> </textobject> </inlinemediaobject> Puntatore collegamento simbolico</term>
+        <listitem><para>Questo puntatore indica che, quando si rilascia l'oggetto, in quel punto viene creato un <firstterm>collegamento simbolico</firstterm> a quell'oggetto. Un collegamento simbolico è un tipo speciale di file che punta ad un altro file o cartella. Per maggiori informazioni, consultare <xref linkend="caja-symlink"/>.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/ask_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore chiedi.</phrase> </textobject> </inlinemediaobject> Puntatore chiedi</term>
+        <listitem><para>Questo puntatore indica che, quando si rilascia l'oggetto, viene offerta la possibilità di scegliere l'azione da compiere attraverso un menù. Ad esempio è possibile spostare, copiare, oppure creare un collegamento simbolico.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/not_available_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore di non-disponibile </phrase> </textobject> </inlinemediaobject> Puntatore di non-disponibile</term>
+        <listitem><para>Questo puntatore indica che non è possibile rilasciare l'oggetto nella posizione corrente. Rilasciando il pulsante del mouse in queste condizioni non ha alcun effetto: l'oggetto viene riportato alla posizione iniziale.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/move_panel_object_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore sposta oggetto del pannello.</phrase> </textobject> </inlinemediaobject> Puntatore sposta oggetto del pannello</term>
+        <listitem><para>Questo puntatore appare quando si trascina un pannello o un oggetto del pannello con il pulsante centrale del mouse. Per maggiori informazioni, consultare <xref linkend="panels"/>.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><inlinemediaobject> <imageobject> <imagedata format="PNG" fileref="figures/movewindow_pointer.png"/> </imageobject> <textobject> <phrase>Puntatore muovi finestra.</phrase> </textobject> </inlinemediaobject> Puntatore muovi finestra</term>
+        <listitem><para>Questo puntatore appare quando si trascina una finestra per spostarla. Per maggiori informazioni sullo spostamento delle finestre, consultare <xref linkend="windows-manipulating"/>.</para></listitem>
+      </varlistentry>
+
+    </variablelist>
+  </section>
+</section>
+
+<section xml:id="keyboard-skills"><info><title>Utilizzo della tastiera</title></info>
+  
+
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gosbasic-51"/>
+
+  <indexterm><primary>competenze di base</primary> <secondary>utilizzo della tastiera</secondary></indexterm>
+  <indexterm><primary>Tastiera</primary> <secondary>Competenze di base</secondary></indexterm>
+
+  <para>Per quasi tutte le operazioni eseguibili con il mouse, è possibile utilizzare anche la tastiera. I <firstterm>tasti scorciatoia</firstterm> sono tasti che permettono di eseguire velocemente una determinata operazione.</para>
+
+  <para>È possibile usare i tasti scorciatoia per eseguire operazioni generiche relative al Desktop Nexaris, così come per operare con gli elementi dell'interfaccia - ad esempio pannelli e finestre. È anche possibile usare i tasti scorciatoia all'interno delle applicazioni. Per personalizzare i tasti scorciatoia, utilizzare lo strumento delle preferenze <application>Scorciatoie da tastiera</application>. Consultare <xref linkend="prefs-keyboard-shortcuts"/> per maggiori informazioni sulla configurazione delle scorciatoie da tastiera.</para>
+
+  <note><para>Molte tastiere per PC sono fornite di due tasti speciali per il sistema operativo Windows: un tasto con un logo di "Microsoft Windows ®" e un tasto per l'accesso ai menù contestuali.</para>
+  <para>In Nexaris, il tasto Windows è spesso configurato per agire come un tasto modificatore aggiuntivo, indicato come <firstterm>tasto Super</firstterm>. Il tasto menù contestuale può essere usato per accedere al menù contestuale dell'elemento selezionato, analogamente alla scorciatoia da tastiera <keycombo><keycap>Shift</keycap><keycap>F10</keycap></keycombo>.</para></note>
+
+  <para>È anche possibile modificare le preferenze del Desktop Nexaris per utilizzare le funzioni di accessibilità della tastiera. Consultare <xref linkend="prefs-keyboard-a11y"/> per maggiori informazioni sulle funzioni di accessibilità della tastiera.</para>
+
+  <para>Le sezioni seguenti descrivono i tasti scorciatoia che è possibile impiegare in tutto l'ambiente desktop e le applicazioni.</para>
+
+  <section xml:id="shortcuts-global"><info><title>Tasti scorciatoia globali</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-62"/>
+
+    <indexterm><primary>tasti scorciatoia</primary> <secondary>globali</secondary></indexterm>
+
+    <para>I tasti scorciatoia globali consentono di utilizzare la tastiera per compiere delle operazioni relative al vostro desktop, piuttosto che all'applicazione o alla finestra correntemente selezionata. La seguente tabella elenca alcuni tasti scorciatoia globali:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="35.67*"/>
+        <colspec colname="colspec1" colwidth="64.33*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Tasti scorciatoia</para>
+            </entry>
+            <entry>
+              <para>Funzione</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F1</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Apre il <guimenu>Menù applicazioni</guimenu>.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F2</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Mostra la finestra di dialogo <guilabel>Esegui applicazione</guilabel>. Consultare <xref linkend="tools-run-app"/> per maggiori informazioni.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Stampa dello schermo</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Cattura una schermata dell'intero desktop. Consultare <xref linkend="tools-screenshot"/> per maggiori informazioni.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>Stampa dello schermo</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Cattura una schermata dalla finestra che ha il focus.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>Alt</keycap> <keycap>Tasti freccia</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Passa allo spazio di lavoro nella direzione specificata rispetto a quello in uso. Consultare <xref linkend="overview-workspaces"/> per maggiori informazioni sull'uso di spazi di lavoro multipli.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>Alt</keycap> <keycap>D</keycap></keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Minimizza tutte le finestre e dà il focus alla scrivania.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>Tab</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Passa da una finestra all'altra. Viene mostrato un elenco delle finestre che è possibile selezionare. Rilasciare i tasti per selezionare una finestra. È possibile premere il tasto <keycap>Shift</keycap> per spostarsi ciclicamente tra le finestre nell'ordine inverso.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>Alt</keycap> <keycap>Tab</keycap></keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Passa il focus tra i pannelli e la scrivania. Viene mostrato un elenco di oggetti che è possibile selezionare. Rilasciare i tasti per selezionare un oggetto. È possibile premere il tasto <keycap>Shift</keycap> per spostarsi ciclicamente tra gli oggetti nell'ordine inverso.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-window"><info><title>Tasti scorciatoia di una finestra</title></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-58"/>
+
+    <indexterm><primary>tasti scorciatoia</primary> <secondary>finestra</secondary></indexterm>
+
+    <para>I tasti scorciatoia di finestra consentono di usare la tastiera per compiere operazioni sulla finestra che al momento ha il focus. La seguente tabella elenca alcuni tasti scorciatoia di finestra:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="35.67*"/>
+        <colspec colname="colspec1" colwidth="64.33*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Tasti scorciatoia</para>
+            </entry>
+            <entry>
+              <para>Funzione</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>Tab</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Passa da una finestra all'altra. Viene mostrato un elenco delle finestre che è possibile selezionare. Rilasciare i tasti per selezionare una finestra. È possibile premere il tasto <keycap>Shift</keycap> per spostarsi ciclicamente tra le finestre nell'ordine inverso.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F4</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Chiude la finestra che ha il focus.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F5</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Demassimizza la finestra corrente, se questa è massimizzata.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F7</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Muove la finestra che ha il focus. Dopo aver premuto questa scorciatoia, è possibile muovere la finestra usando sia il mouse che i tasti freccia. Per completare il movimento, fare clic col mouse o premere un qualsiasi altro tasto sulla tastiera.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F8</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Ridimensiona la finestra che ha il focus. Dopo aver premuto questa scorciatoia, è possibile ridimensionare la finestra usando sia il mouse che i tasti freccia. Per completare il ridimensionamento, fare clic col mouse o premere un qualsiasi tasto sulla tastiera.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F9</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Minimizza la finestra corrente.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>F10</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Massimizza la finestra corrente.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Alt</keycap><keycap>spazio</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Apre il menù finestra per la finestra attualmente selezionata. Il menù finestra consente di compiere alcune azioni sulla finestra, come la minimizzazione, lo spostamento tra gli spazi di lavoro e la chiusura.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Shift</keycap><keycap>Ctrl</keycap><keycap>Alt</keycap> <keycap>Tasti freccia</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Sposta la finestra in uso su un altro spazio di lavoro nella direzione specificata. Consultare <xref linkend="overview-workspaces"/> per maggiori informazioni sull'uso di spazi di lavoro multipli.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-apps"><info><title>Tasti di una applicazione</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-59"/>
+    <anchor xml:id="gosbasic-61"/> <!-- was Panel Shortcut Keys -->
+
+    <indexterm><primary>tasti scorciatoia</primary> <secondary>applicazione</secondary></indexterm>
+
+    <para>I tasti scorciatoia di applicazione consentono di eseguire operazioni relative all'applicazione. È possibile utilizzare i tasti scorciatoia per compiere tali operazioni più velocemente che usando il mouse. La seguente tabella elenca alcuni dei tasti scorciatoia di applicazione più comuni:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="45.00*"/>
+        <colspec colname="colspec1" colwidth="55.00*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Tasti scorciatoia</para>
+            </entry>
+            <entry>
+              <para>Azione</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>N</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Crea un nuovo documento o finestra.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>X</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Taglia in testo o regione selezionata e lo pone negli appunti.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>C</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Copia il testo o regione selezionata negli appunti.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>V</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Incolla il contenuto degli appunti.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>Z</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1">
+              <para>Annulla l'ultima azione.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para><keycombo> <keycap>Ctrl</keycap><keycap>S</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1">
+              <para>Salva il documento corrente sul disco.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0">
+              <para><keycap>F1</keycap></para>
+            </entry>
+            <entry colname="colspec1">
+              <para>Carica il documento di aiuto in linea per l'applicazione.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+
+    <para>In aggiunta a questi tasti scorciatoia, tutte le applicazioni supportano un insieme di tasti per lo spostamento e l'interazione con l'interfaccia utente. Tali tasti consentono di compiere operazioni che normalmente richiedono l'utilizzo di un mouse. La seguente tabella descrive alcuni tasti di controllo dell'interfaccia:</para>
+
+    <informaltable frame="topbot">
+      <tgroup cols="2" colsep="0" rowsep="0">
+        <colspec colname="colspec0" colwidth="45.00*"/>
+        <colspec colname="colspec1" colwidth="55.00*"/>
+        <thead>
+          <row rowsep="1">
+            <entry>
+              <para>Tasti</para>
+            </entry>
+            <entry>
+              <para>Azione</para>
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para>Tasti freccia o <keycap>Tab</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Spostano attraverso i controlli nell'interfaccio o tra gli elementi di un elenco.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Invio</keycap> o <keycap>barra spaziatrice</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Attiva o sceglie l'elemento selezionato.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>F10</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Attiva il menù più a sinistra della finestra dell'applicazione.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycombo> <keycap>Shift</keycap><keycap>F10</keycap> </keycombo></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Attiva il menù contestuale per l'elemento selezionato.</para>
+            </entry>
+          </row>
+          <row>
+            <entry colname="colspec0" valign="top">
+              <para><keycap>Esc</keycap></para>
+            </entry>
+            <entry colname="colspec1" valign="top">
+              <para>Chiude un menù senza selezionare una voce di menù oppure annulla un'operazione di trascinamento.</para>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="shortcuts-access"><info><title>Tasti di accesso</title></info>
+    
+
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gosbasic-63"/>
+
+    <indexterm><primary>tasti di accesso</primary></indexterm>
+
+    <para>Una <firstterm>barra dei menù</firstterm> è una barra situata nella parte superiore della finestra che contiene i menù dell'applicazione. Un <firstterm>tasto di accesso</firstterm> è una lettera sottolineata presente in una barra dei menù, in un menù o in una finestra di dialogo, che può essere utilizzato per compiere un'azione. In una barra dei menù, sono sottolineati i tasti di accesso per ciascun menù.</para>
+
+    <para>Per aprire un menù, tenere premuto il tasto <keycap>Alt</keycap>, quindi premere il tasto di accesso. All'interno del menù, i tasti di accesso per ciascuna voce di menù sono sottolineati. Per scegliere una voce di menù quando il menù è visualizzato, basta semplicemente premere il tasto di accesso per la voce di menù.</para>
+
+    <para>Ad esempio, per aprire una nuova finestra nell'applicazione <application>Aiuto</application>, premere <keycombo><keycap>Alt</keycap><keycap>F</keycap></keycombo> per aprire il menù <guimenu>File</guimenu>, quindi premere <keycap>N</keycap> per attivare la voce di menù <guimenuitem>Nuova finestra</guimenuitem>.</para>
+
+    <para>È anche possibile utilizzare i tasti di accesso per accedere agli elementi di una finestra di dialogo. In una tale finestra, quasi tutti gli elementi presentano una lettera sottolineata. Per accedere a un particolare elemento di un dialogo, tenere premuto <keycap>Alt</keycap> quindi premere il tasto di accesso.</para>
+  </section>
+</section>
+
+</chapter>

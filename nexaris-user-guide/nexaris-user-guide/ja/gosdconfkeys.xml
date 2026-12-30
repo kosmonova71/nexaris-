@@ -1,0 +1,1597 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:its="http://www.w3.org/2005/11/its" version="5.0" its:version="2.0" xml:id="nexaris-dconf-list" xml:lang="ja">
+  <info>
+    <title>Nexaris デスクトップの Dconf キー一覧</title>
+  </info>
+  <section xml:id="org.nexaris.accessibility-keyboard">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/accessibility/keyboard/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/accessibility/keyboard/
+$ gsettings list-keys org.nexaris.accessibility-keyboard</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/enable
+$ gsettings get org.nexaris.accessibility-keyboard enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>feature-state-change-beep</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/feature-state-change-beep
+$ gsettings get org.nexaris.accessibility-keyboard feature-state-change-beep</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>timeout-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/timeout-enable
+$ gsettings get org.nexaris.accessibility-keyboard timeout-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>timeout</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/timeout
+$ gsettings get org.nexaris.accessibility-keyboard timeout</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-delay</term>
+        <listitem>
+          <para>(i) @delay ミリ秒以内に同じキーを複数回叩いても無視します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-delay
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-beep-reject</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-beep-reject
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-beep-reject</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-max-speed</term>
+        <listitem>
+          <para>(i) 最高速時に 1 秒あたり何ピクセル移動するかを指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-max-speed
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-max-speed</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-accel-time</term>
+        <listitem>
+          <para>(i) 停止状態から最高速まで加速するのに何ミリ秒かかるかを設定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-accel-time
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-accel-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-init-delay</term>
+        <listitem>
+          <para>(i) マウスキーでマウスが移動を開始するまでに遅延させる時間をミリ秒で指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-init-delay
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-init-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-delay</term>
+        <listitem>
+          <para>(i) @delay ミリ秒間キーを押し続けないと、キー入力を無視します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-delay
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-beep-press</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-press
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-press</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-beep-accept</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-accept
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-accept</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-beep-reject</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-reject
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-reject</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-latch-to-lock</term>
+        <listitem>
+          <para>(b) 2回連続して押された修飾キーは、同じキーが再び押されるまで固定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-latch-to-lock
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-latch-to-lock</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-two-key-off</term>
+        <listitem>
+          <para>(b) 同時に２つのキーが押されたときは無効にします。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-two-key-off
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-two-key-off</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-modifier-beep</term>
+        <listitem>
+          <para>(b) 修飾キーが押されたらビープ音を鳴らします。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-modifier-beep
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-modifier-beep</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>togglekeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/togglekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard togglekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.accessibility-startup">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/accessibility/startup/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/accessibility/startup/
+$ gsettings list-keys org.nexaris.accessibility-startup</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>exec-ats</term>
+        <listitem>
+          <para>(as) Nexaris デスクトップのログイン時に起動する、各種支援アプリケーションの一覧です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/startup/exec-ats
+$ gsettings get org.nexaris.accessibility-startup exec-ats</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-at-mobility">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/applications/at/mobility/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/at/mobility/
+$ gsettings list-keys org.nexaris.applications-at-mobility</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) ログインやメニュー、あるいはコマンドラインで利用する、操作支援アプリケーションです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/mobility/exec
+$ gsettings get org.nexaris.applications-at-mobility exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>startup</term>
+        <listitem>
+          <para>(b) Nexaris ログイン時に、お気に入りの操作支援アプリケーションを起動します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/mobility/startup
+$ gsettings get org.nexaris.applications-at-mobility startup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-at-visual">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/applications/at/visual/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/at/visual/
+$ gsettings list-keys org.nexaris.applications-at-visual</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) ログインやメニュー、あるいはコマンドラインで利用する、視覚支援アプリケーションです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/visual/exec
+$ gsettings get org.nexaris.applications-at-visual exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>startup</term>
+        <listitem>
+          <para>(b) Nexaris ログイン時に、お気に入りの資格支援アプリケーションを起動します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/visual/startup
+$ gsettings get org.nexaris.applications-at-visual startup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-browser">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/applications/browser/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/browser/
+$ gsettings list-keys org.nexaris.applications-browser</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) すべての URL で使用する標準のブラウザです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/exec
+$ gsettings get org.nexaris.applications-browser exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>needs-term</term>
+        <listitem>
+          <para>(b) 標準のブラウザを起動するのに、端末が必要かどうかを設定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/needs-term
+$ gsettings get org.nexaris.applications-browser needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nremote</term>
+        <listitem>
+          <para>(b) 標準のブラウザーに Netscape remote を認識させるかどうかを設定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/nremote
+$ gsettings get org.nexaris.applications-browser nremote</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-calculator">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/applications/calculator/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/calculator/
+$ gsettings list-keys org.nexaris.applications-calculator</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) 計算が必要なときに起動させる電卓プログラムです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calculator/exec
+$ gsettings get org.nexaris.applications-calculator exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-office.calendar">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/applications/calendar/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/calendar/
+$ gsettings list-keys org.nexaris.applications-office.calendar</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>標準のカレンダー用アプリケーションです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calendar/exec
+$ gsettings get org.nexaris.applications-office.calendar exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>needs-term</term>
+        <listitem>
+          <para>(b) 標準のカレンダー用アプリケーションを起動するのに、端末が必要かどうかを設定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calendar/needs-term
+$ gsettings get org.nexaris.applications-office.calendar needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-office.tasks">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/applications/tasks/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/tasks/
+$ gsettings list-keys org.nexaris.applications-office.tasks</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) 既定のタスク管理アプリケーション</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/tasks/exec
+$ gsettings get org.nexaris.applications-office.tasks exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>needs-term</term>
+        <listitem>
+          <para>(b) 既定のタスク管理アプリケーションを実行するのに、端末が必要かどうかを設定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/tasks/needs-term
+$ gsettings get org.nexaris.applications-office.tasks needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-terminal">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/applications/terminal/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/terminal/
+$ gsettings list-keys org.nexaris.applications-terminal</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>端末から起動する必要があるアプリケーションで使用する、端末プログラムです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/terminal/exec
+$ gsettings get org.nexaris.applications-terminal exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>exec-arg</term>
+        <listitem>
+          <para>(s) 端末でプログラムを実行するために使用する、'exec' キーで定義された引数。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/terminal/exec-arg
+$ gsettings get org.nexaris.applications-terminal exec-arg</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.background">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/background/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/background/
+$ gsettings list-keys org.nexaris.background</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>draw-background</term>
+        <listitem>
+          <para>(b) Nexaris にデスクトップの背景を描写させます。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/draw-background
+$ gsettings get org.nexaris.background draw-background</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>show-desktop-icons</term>
+        <listitem>
+          <para>(b) Nexaris ファイルマネージャ（Caja）にデスクトップ・アイコンを描かせます。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/show-desktop-icons
+$ gsettings get org.nexaris.background show-desktop-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>background-fade</term>
+        <listitem>
+          <para>(b) TRUE に設定すると、デスクトップの背景にフェード効果を与えます。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/background-fade
+$ gsettings get org.nexaris.background background-fade</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>picture-options</term>
+        <listitem>
+          <para>() wallpaper_filename で指定した画像を、どのように描写するかを設定します。設定可能な値は、次のとおりです："none"、"wallpaper"、"centered"、"scaled"、"stretched"、"zoom"、"spanned"</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-options
+$ gsettings get org.nexaris.background picture-options</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>picture-filename</term>
+        <listitem>
+          <para>(s) 背景の画像に使用するファイルです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-filename
+$ gsettings get org.nexaris.background picture-filename</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>picture-opacity</term>
+        <listitem>
+          <para>(i) 背景の画像に適用する透明度です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-opacity
+$ gsettings get org.nexaris.background picture-opacity</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>primary-color</term>
+        <listitem>
+          <para>(s) グラデーション時の左側もしくは上側の色、あるいは単一の色です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/primary-color
+$ gsettings get org.nexaris.background primary-color</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>secondary-color</term>
+        <listitem>
+          <para>(s) グラデーション時の右側または下部の色で、単一色には使用しません。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/secondary-color
+$ gsettings get org.nexaris.background secondary-color</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>color-shading-type</term>
+        <listitem>
+          <para>() 背景色の濃淡をどのように着けるかを設定します。指定可能な値は "horizontal-gradient"、"vertical-gradient"、"solid "です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/color-shading-type
+$ gsettings get org.nexaris.background color-shading-type</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.debug">
+    <title>Dconf ディレクトリ: /org/nexaris/debug/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/debug/
+$ gsettings list-keys org.nexaris.debug</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>Caja</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/caja
+$ gsettings get org.nexaris.debug caja</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Marco</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/marco
+$ gsettings get org.nexaris.debug marco</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-session</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-session
+$ gsettings get org.nexaris.debug nexaris-session</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-settings-daemon</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-settings-daemon
+$ gsettings get org.nexaris.debug nexaris-settings-daemon</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-panel</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-panel
+$ gsettings get org.nexaris.debug nexaris-panel</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.file-views">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/file-views/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/file-views/
+$ gsettings list-keys org.nexaris.file-views</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>icon-theme</term>
+        <listitem>
+          <para>(s) ファイルのアイコンに適用するテーマです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/file-views/icon-theme
+$ gsettings get org.nexaris.file-views icon-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.interface">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/interface/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/interface/
+$ gsettings list-keys org.nexaris.interface</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>accessibility</term>
+        <listitem>
+          <para>(b) アプリケーションが支援機能をサポートするかどうかを設定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/accessibility
+$ gsettings get org.nexaris.interface accessibility</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>enable-animations</term>
+        <listitem>
+          <para>(b) アニメーションを有効にするかどうかを設定します。注意：これはグローバルな設定キーなので、ウィンドウマネージャーやパネルなどの振舞いを変更します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/enable-animations
+$ gsettings get org.nexaris.interface enable-animations</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menus-have-tearoff</term>
+        <listitem>
+          <para>(b) メニューを切り離せるようにするかどうかを設定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menus-have-tearoff
+$ gsettings get org.nexaris.interface menus-have-tearoff</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>toolbar-style</term>
+        <listitem>
+          <para>(s) ツールバーの表示形式を設定します。設定可能な値: "both"、"both-horiz"、"icons"、"text"</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-style
+$ gsettings get org.nexaris.interface toolbar-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menus-have-icons</term>
+        <listitem>
+          <para>(b) メニュー項目の隣にアイコンを表示するか指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menus-have-icons
+$ gsettings get org.nexaris.interface menus-have-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>buttons-have-icons</term>
+        <listitem>
+          <para>(b) ボタンにラベルだけでなく、アイコンも表示するか指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/buttons-have-icons
+$ gsettings get org.nexaris.interface buttons-have-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menubar-detachable</term>
+        <listitem>
+          <para>(b) ユーザがメニューバーを取り外して移動できるようにするか指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menubar-detachable
+$ gsettings get org.nexaris.interface menubar-detachable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>toolbar-detachable</term>
+        <listitem>
+          <para>(b) ユーザがツールバーを取り外して移動できるようにするか指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-detachable
+$ gsettings get org.nexaris.interface toolbar-detachable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>toolbar-icons-size</term>
+        <listitem>
+          <para>(s) ツールバーに表示するアイコンの大きさです。設定可能な値: "small-toolbar" または "large-toolbar"</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-icons-size
+$ gsettings get org.nexaris.interface toolbar-icons-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cursor-blink</term>
+        <listitem>
+          <para>(b) カーソルを点滅させるかどうかを指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/cursor-blink
+$ gsettings get org.nexaris.interface cursor-blink</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cursor-blink-time</term>
+        <listitem>
+          <para>(i) カーソルが点滅する間隔を、ミリ秒単位で指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/cursor-blink-time
+$ gsettings get org.nexaris.interface cursor-blink-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>icon-theme</term>
+        <listitem>
+          <para>(s) パネルや Caja などで使用するアイコンのテーマです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/icon-theme
+$ gsettings get org.nexaris.interface icon-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-theme</term>
+        <listitem>
+          <para>(s) GTK+ が使用する既定のテーマ名です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-theme
+$ gsettings get org.nexaris.interface gtk-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-key-theme</term>
+        <listitem>
+          <para>(s) GTK+ が使用する既定のテーマ名です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-key-theme
+$ gsettings get org.nexaris.interface gtk-key-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-color-scheme</term>
+        <listitem>
+          <para>(s) 'gtk-color-scheme' で定義された "name:color " を '\n' で区切ったリストです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-color-scheme
+$ gsettings get org.nexaris.interface gtk-color-scheme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>font-name</term>
+        <listitem>
+          <para>(s) GTK+ が使用する既定のフォント名です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/font-name
+$ gsettings get org.nexaris.interface font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-preedit-style</term>
+        <listitem>
+          <para>(s) gtk+が使用する GTK+ の入力メソッド Preedit スタイルの名前です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-preedit-style
+$ gsettings get org.nexaris.interface gtk-im-preedit-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-status-style</term>
+        <listitem>
+          <para>(s) gtk+が使用する GTK+ の入力メソッド Status スタイルの名前です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-status-style
+$ gsettings get org.nexaris.interface gtk-im-status-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-module</term>
+        <listitem>
+          <para>(s) GTK+ が使用する GTK+ 入力メソッドのモジュール名です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-module
+$ gsettings get org.nexaris.interface gtk-im-module</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-dialogs-use-header</term>
+        <listitem>
+          <para>(b) ファイル選択、色選択、フォント選択などの GTK+ 組み込みダイアログが、アクションウィジェットを表示するために、上部のヘッダーバーや下部のアクションエリアを使用するかどうかを設定します。この設定は GtkDialog を直接使用するカスタムダイアログやメッセージ・ダイアログには影響しません。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-dialogs-use-header
+$ gsettings get org.nexaris.interface gtk-dialogs-use-header</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-overlay-scrolling</term>
+        <listitem>
+          <para>(b) GTK+ の組み込みスクロールウィンドウでオーバーレイ・スクロールを使用するかどうかを指定します。オーバーレイ・スクロールは、フォーカスを得るまで、スクロールバーを隠したり小さくしたりします。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-overlay-scrolling
+$ gsettings get org.nexaris.interface gtk-overlay-scrolling</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-enable-animations</term>
+        <listitem>
+          <para>(b) ツールキット全体でアニメーションを有効にするかどうかを指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-enable-animations
+$ gsettings get org.nexaris.interface gtk-enable-animations</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>document-font-name</term>
+        <listitem>
+          <para>(s) 文書の表示に使用する既定のフォント名です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/document-font-name
+$ gsettings get org.nexaris.interface document-font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>monospace-font-name</term>
+        <listitem>
+          <para>(s) 端末などで使用する等幅（固定幅）のフォント名です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/monospace-font-name
+$ gsettings get org.nexaris.interface monospace-font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>use-custom-font</term>
+        <listitem>
+          <para>(b) GTK+ アプリケーションで、カスタムフォントを使用するか指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/use-custom-font
+$ gsettings get org.nexaris.interface use-custom-font</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>status-bar-meter-on-right</term>
+        <listitem>
+          <para>(b) 右側にステータスバー・メーターを表示するかどうか。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/status-bar-meter-on-right
+$ gsettings get org.nexaris.interface status-bar-meter-on-right</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>file-chooser-backend</term>
+        <listitem>
+          <para>(s) GtkFileChooser ウィジェットがファイルシステムモデルとして使用するモジュールです。設定可能な値: "gio"、"gtk+"</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/file-chooser-backend
+$ gsettings get org.nexaris.interface file-chooser-backend</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menubar-accel</term>
+        <listitem>
+          <para>(s) メニューバーを開くためのキーボード・ショートカットです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menubar-accel
+$ gsettings get org.nexaris.interface menubar-accel</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>show-input-method-menu</term>
+        <listitem>
+          <para>(b) エントリビューやテキストビューのコンテキストメニューで、入力方法を変更できるようにするかどうかを指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/show-input-method-menu
+$ gsettings get org.nexaris.interface show-input-method-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>show-unicode-menu</term>
+        <listitem>
+          <para>(b) エントリやテキストビューのコンテキストメニューで、制御文字を挿入できるようにするかどうかを指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/show-unicode-menu
+$ gsettings get org.nexaris.interface show-unicode-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-decoration-layout</term>
+        <listitem>
+          <para>(s) この設定では、クライアント側の装飾付きウィンドウのタイトルバーに配置するボタンと、そのボタンを右から左に配置するかどうかを決定します。https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-decoration-layout を参照してください。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-decoration-layout
+$ gsettings get org.nexaris.interface gtk-decoration-layout</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-shell-shows-app-menu</term>
+        <listitem>
+          <para>(b) この設定は、MenuModel プロトコルを使用して、アプリケーション・メニューをウィンドウまたはパネルのどこに表示するかを決定します。以下を参照してください： https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-shell-shows-app-menu.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-shell-shows-app-menu
+$ gsettings get org.nexaris.interface gtk-shell-shows-app-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-shell-shows-menubar</term>
+        <listitem>
+          <para>(b) この設定は、MenuModel プロトコルを使用して、ウィンドウ・メニューバーをウィンドウまたはパネルのどこに表示するかを決定します。以下を参照してください： https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-shell-shows-menubar.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-shell-shows-menubar
+$ gsettings get org.nexaris.interface gtk-shell-shows-menubar</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>automatic-mnemonics</term>
+        <listitem>
+          <para>(b) ユーザが Alt キーを押したときに、ニーモニックを自動的に表示・非表示するかどうかを指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/automatic-mnemonics
+$ gsettings get org.nexaris.interface automatic-mnemonics</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>window-scaling-factor</term>
+        <listitem>
+          <para>(i) これは、ウィンドウの座標から実際のデバイスのピクセルにマッピングする GTK のスケールファクタを制御します。従来のシステムではこの値は 1 ですが、非常に高密度のディスプレイ（例：HiDPIやRetina）ではこの値（多くの場合 2）が大きくなることがあります。0 に設定すると自動検出されます。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/window-scaling-factor
+$ gsettings get org.nexaris.interface window-scaling-factor</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>window-scaling-factor-qt-sync</term>
+        <listitem>
+          <para>(b) この設定は、Nexaris が QT アプリケーションのスケールファクタを制御するかどうかを決定します。セッションの初期化時にGTKのスケールファクタと同期させる場合は Enable、他の場所でこの値を制御する場合は Disable です。セッションの再起動が必要となります。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/window-scaling-factor-qt-sync
+$ gsettings get org.nexaris.interface window-scaling-factor-qt-sync</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-enable-primary-paste</term>
+        <listitem>
+          <para>(b) true の場合、gtk+ は最初の貼り付け選択を使用します。これは通常、マウスの中ボタンのクリックで起動します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-enable-primary-paste
+$ gsettings get org.nexaris.interface gtk-enable-primary-paste</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.lockdown">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/lockdown/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/lockdown/
+$ gsettings list-keys org.nexaris.lockdown</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>disable-command-line</term>
+        <listitem>
+          <para>(b) ユーザが端末にアクセスしたり、実行するコマンドラインを指定できないようにします。例えば、パネルの「アプリケーションの実行」ダイアログにアクセスできないようにします。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-command-line
+$ gsettings get org.nexaris.lockdown disable-command-line</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-save-to-disk</term>
+        <listitem>
+          <para>(b) ユーザがファイルを保存できないようにします。例えば、すべてのアプリケーションで「名前を付けて保存」ダイアログへのアクセスを無効にできます。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-save-to-disk
+$ gsettings get org.nexaris.lockdown disable-save-to-disk</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-printing</term>
+        <listitem>
+          <para>(b) ユーザが印刷できないようにします。例えば、すべてのアプリケーションで「印刷」ダイアログへのアクセスを無効にできます。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-printing
+$ gsettings get org.nexaris.lockdown disable-printing</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-print-setup</term>
+        <listitem>
+          <para>(b) ユーザが印刷設定を変更できないようにします。例えば、すべてのアプリケーションで「印刷設定」ダイアログへのアクセスを無効にできます。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-print-setup
+$ gsettings get org.nexaris.lockdown disable-print-setup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-user-switching</term>
+        <listitem>
+          <para>(b) ユーザがセッション使用中のとき、そのユーザが別のアカウントに切り替えられないようにします。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-user-switching
+$ gsettings get org.nexaris.lockdown disable-user-switching</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-lock-screen</term>
+        <listitem>
+          <para>(b) ユーザが画面をロックできないようにします。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-lock-screen
+$ gsettings get org.nexaris.lockdown disable-lock-screen</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-application-handlers</term>
+        <listitem>
+          <para>(b) URL や MIME タイプを扱うアプリケーションを実行させません。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-application-handlers
+$ gsettings get org.nexaris.lockdown disable-application-handlers</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-theme-settings</term>
+        <listitem>
+          <para>(b) ユーザがテーマの設定を変更できないようにします。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-theme-settings
+$ gsettings get org.nexaris.lockdown disable-theme-settings</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-log-out</term>
+        <listitem>
+          <para>(b) ユーザがログアウトできないようにします。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-log-out
+$ gsettings get org.nexaris.lockdown disable-log-out</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.peripherals-keyboard">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/peripherals/keyboard/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/peripherals/keyboard/
+$ gsettings list-keys org.nexaris.peripherals-keyboard</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>repeat</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/repeat
+$ gsettings get org.nexaris.peripherals-keyboard repeat</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>click</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/click
+$ gsettings get org.nexaris.peripherals-keyboard click</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>rate</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/rate
+$ gsettings get org.nexaris.peripherals-keyboard rate</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>delay</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/delay
+$ gsettings get org.nexaris.peripherals-keyboard delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>click-volume</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/click-volume
+$ gsettings get org.nexaris.peripherals-keyboard click-volume</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-mode</term>
+        <listitem>
+          <para>(s) 有効な値は "on"、"off"、"custom" です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-mode
+$ gsettings get org.nexaris.peripherals-keyboard bell-mode</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-pitch</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-pitch
+$ gsettings get org.nexaris.peripherals-keyboard bell-pitch</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-duration</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-duration
+$ gsettings get org.nexaris.peripherals-keyboard bell-duration</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-custom-file</term>
+        <listitem>
+          <para>(s) ベル音を再生するファイルの名前です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-custom-file
+$ gsettings get org.nexaris.peripherals-keyboard bell-custom-file</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>remember-numlock-state</term>
+        <listitem>
+          <para>(b) trueに設定すると、Nexaris はセッション間で NumLock LED の状態を記憶します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/remember-numlock-state
+$ gsettings get org.nexaris.peripherals-keyboard remember-numlock-state</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>numlock-state</term>
+        <listitem>
+          <para>() NumLock LED の記憶状況です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/numlock-state
+$ gsettings get org.nexaris.peripherals-keyboard numlock-state</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.peripherals-mouse">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/peripherals/mouse/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/peripherals/mouse/
+$ gsettings list-keys org.nexaris.peripherals-mouse</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>left-handed</term>
+        <listitem>
+          <para>(b) 左手用マウスとして、マウスの左ボタンと右ボタンを入れ替えます。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/left-handed
+$ gsettings get org.nexaris.peripherals-mouse left-handed</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>motion-acceleration</term>
+        <listitem>
+          <para>(d) マウスの動作の加速度乗数です。値 -1 がシステムの既定値です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/motion-acceleration
+$ gsettings get org.nexaris.peripherals-mouse motion-acceleration</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>motion-threshold</term>
+        <listitem>
+          <para>(i) マウスの加速度的な動作が有効になるまでに、マウスポインタが移動する必要距離をピクセル単位で指定します。システムの既定値は -1 です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/motion-threshold
+$ gsettings get org.nexaris.peripherals-mouse motion-threshold</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>drag-threshold</term>
+        <listitem>
+          <para>(i) ドラッグが開始されるまでの距離です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/drag-threshold
+$ gsettings get org.nexaris.peripherals-mouse drag-threshold</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>double-click</term>
+        <listitem>
+          <para>(i) ダブルクリックの長さです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/double-click
+$ gsettings get org.nexaris.peripherals-mouse double-click</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>middle-button-enabled</term>
+        <listitem>
+          <para>(b) マウスの左右のボタンを同時にクリックすると、中ボタンのエミュレーションを可能にします。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/middle-button-enabled
+$ gsettings get org.nexaris.peripherals-mouse middle-button-enabled</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>locate-pointer</term>
+        <listitem>
+          <para>(b) CTRL キーを押した時と離した時に、ポインタの現在の位置を強調表示します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/locate-pointer
+$ gsettings get org.nexaris.peripherals-mouse locate-pointer</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cursor-theme</term>
+        <listitem>
+          <para>(s) カーソルテーマの名前です。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/cursor-theme
+$ gsettings get org.nexaris.peripherals-mouse cursor-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cursor-size</term>
+        <listitem>
+          <para>(i) cursor_theme で参照されるカーソルの大きさです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/cursor-size
+$ gsettings get org.nexaris.peripherals-mouse cursor-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.sound">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/sound/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/sound/
+$ gsettings list-keys org.nexaris.sound</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>default-mixer-device</term>
+        <listitem>
+          <para>(s) マルチメディア・キーの割り当てで使われる、既定のミキサーデバイスです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/default-mixer-device
+$ gsettings get org.nexaris.sound default-mixer-device</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>default-mixer-tracks</term>
+        <listitem>
+          <para>(as) マルチメディア・キーの割り当てで使われる、既定のミキサートラックです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/default-mixer-tracks
+$ gsettings get org.nexaris.sound default-mixer-tracks</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>enable-esd</term>
+        <listitem>
+          <para>(b) 起動時にサウンドを有効にします。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/enable-esd
+$ gsettings get org.nexaris.sound enable-esd</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>event-sounds</term>
+        <listitem>
+          <para>(b) ユーザのイベントで音を鳴らすかどうかを指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/event-sounds
+$ gsettings get org.nexaris.sound event-sounds</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>theme-name</term>
+        <listitem>
+          <para>(s) イベント音に使う XDG サウンドテーマです。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/theme-name
+$ gsettings get org.nexaris.sound theme-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>input-feedback-sounds</term>
+        <listitem>
+          <para>(b) 入力イベント時に音を鳴らすかどうかを指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/input-feedback-sounds
+$ gsettings get org.nexaris.sound input-feedback-sounds</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.thumbnail-cache">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/thumbnail-cache/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/thumbnail-cache/
+$ gsettings list-keys org.nexaris.thumbnail-cache</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>maximum-age</term>
+        <listitem>
+          <para>(i) サムネイル・キャッシュの最大寿命を日単位で指定します。-1 を指定すると、クリアを無効にできます。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnail-cache/maximum-age
+$ gsettings get org.nexaris.thumbnail-cache maximum-age</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>maximum-size</term>
+        <listitem>
+          <para>(i) サムネイル・キャッシュの最大寿命をメガバイト単位で指定します。-1 を指定すると、クリアを無効にできます。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnail-cache/maximum-size
+$ gsettings get org.nexaris.thumbnail-cache maximum-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.thumbnailers">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/thumbnailers/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/thumbnailers/
+$ gsettings list-keys org.nexaris.thumbnailers</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>disable-all</term>
+        <listitem>
+          <para>(b) trueに設定すると、外部サムネイルプログラムがすべて無効化されます。これは、独立して無効化/有効化されているかどうかとは関係ありません。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnailers/disable-all
+$ gsettings get org.nexaris.thumbnailers disable-all</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable</term>
+        <listitem>
+          <para>(as) MIME タイプがリストに含まれる場合、ファイルのサムネイルは作成されません。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnailers/disable
+$ gsettings get org.nexaris.thumbnailers disable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.typing-break">
+    <title>Dconf ディレクトリ: /org/nexaris/desktop/typing-break/</title>
+    <para>dconf キーの一覧を取得するには、次のコマンドを実行します。</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/typing-break/
+$ gsettings list-keys org.nexaris.typing-break</screen>
+    </para>
+    <para>以下の dconf キー一覧には、dconf キーのデータタイプがかっこ内に示されています。その隣に説明がある場合があります。この一覧には、<command>dconf</command> コマンドまたは <command>gsettings</command> コマンドを使用して、キーの値を読み取る事例も含んでいます。</para>
+    <variablelist>
+      <info>
+        <title>dconf キーの一覧</title>
+      </info>
+      <varlistentry>
+        <term>type-time</term>
+        <listitem>
+          <para>(i) 一休みが始まるまでの、タイピング時間の分数</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/type-time
+$ gsettings get org.nexaris.typing-break type-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>break-time</term>
+        <listitem>
+          <para>(i) 一休みする時間の分数を指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/break-time
+$ gsettings get org.nexaris.typing-break break-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>allow-postpone</term>
+        <listitem>
+          <para>(b) 一休みする時間を延長するかどうか指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/allow-postpone
+$ gsettings get org.nexaris.typing-break allow-postpone</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>enabled</term>
+        <listitem>
+          <para>(b) キーボードのロックを有効にするかどうかを指定します。</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/enabled
+$ gsettings get org.nexaris.typing-break enabled</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+</section>

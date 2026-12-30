@@ -722,6 +722,7 @@ static void panel_addto_make_application_model(PanelAddtoDialog* dialog)
 	if (! nexarismenu_tree_load_sync (tree, &error)) {
 		g_warning("Applications menu tree loading got error:%s\n", error->message);
 		g_error_free(error);
+		error = NULL;
 		g_clear_object(&tree);
 	}
 
@@ -739,6 +740,7 @@ static void panel_addto_make_application_model(PanelAddtoDialog* dialog)
 	if (! nexarismenu_tree_load_sync (tree, &error)) {
 		g_warning("Settings menu tree loading got error:%s\n", error->message);
 		g_error_free(error);
+		error = NULL;
 		g_clear_object(&tree);
 	}
 
@@ -950,6 +952,15 @@ panel_addto_dialog_free (PanelAddtoDialog *dialog)
 		gtk_window_destroy (GTK_WINDOW (dialog->addto_dialog));
 	dialog->addto_dialog = NULL;
 
+	/* Free the item models before the PanelAddtoItemInfo structs they
+	 * reference, so no live PanelAddtoItem is left pointing at freed
+	 * memory. */
+	g_clear_object (&dialog->filter_applet_model);
+	g_clear_object (&dialog->applet_model);
+	g_clear_object (&dialog->filter_application_model);
+	g_clear_object (&dialog->application_model);
+	g_clear_object (&dialog->menu_tree);
+
 	for (item = dialog->applet_list; item != NULL; item = item->next) {
 		PanelAddtoItemInfo *applet;
 
@@ -963,12 +974,6 @@ panel_addto_dialog_free (PanelAddtoDialog *dialog)
 
 	panel_addto_dialog_free_application_list (dialog->application_list);
 	panel_addto_dialog_free_application_list (dialog->settings_list);
-
-	g_clear_object (&dialog->filter_applet_model);
-	g_clear_object (&dialog->applet_model);
-	g_clear_object (&dialog->filter_application_model);
-	g_clear_object (&dialog->application_model);
-	g_clear_object (&dialog->menu_tree);
 
 	g_free (dialog);
 }

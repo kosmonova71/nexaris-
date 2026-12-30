@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<glossary xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="glossary-1" xml:lang="ja">
+    <info><title>用語の解説</title></info>
+  
+  <glossentry xml:id="glossary-6">
+    <glossterm>アプレット</glossterm>
+    <glossdef>
+      <para>アプレットとは、<application>音量調節</application>など、パネル内に存在する、小さくて対話的なアプリケーションのことです。各アプレットにはシンプルなユーザインタフェースがあり、マウスやキーボードで操作することができます。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-40">
+    <glossterm>デスクトップ</glossterm>
+    <glossdef>
+      <para>いろいろなパネルやウィンドウのように、Nexaris デスクトップの中でグラフィカルなインタフェースを持たない部分です。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-31">
+    <glossterm>デスクトップの背景</glossterm>
+    <glossdef>
+      <para>デスクトップに適用する画像または色です。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-9">
+    <glossterm>デスクトップのオブジェクト</glossterm>
+    <glossdef>
+      <para>ファイルやフォルダ、そしてアプリケーションなどを開く際に使用することが可能なデスクトップ上のアイコンのことです。デスクトップのオブジェクトは、ファイルやフォルダ、そしてアプリケーションなどにアクセスするための方法を提供してくれます。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-20">
+    <glossterm>DNS 名</glossterm>
+    <glossdef>
+      <para>ネットワーク上からコンピュータを特定する際に使用する他と重複することない英文字からなる文字列です。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-8">
+    <glossterm>引き出し</glossterm>
+    <glossdef>
+      <para>引き出しはパネルに追加することが可能なスライド式の拡張オブジェクトで、アイコンをクリックすると引き出しを開いたり閉じたりできます。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-fileextension">
+    <glossterm>ファイルの拡張子</glossterm>
+    <glossdef>
+      <para>ファイル名の最後のピリオド(.)の後の部分です。例えば、<filename>picture.jpeg</filename> というファイルの拡張子は <filename>jpeg</filename> です。</para>
+      <para>ファイル拡張子は、ファイルの種類を識別することができます。<application>Caja</application> ファイルマネージャは、ファイルを開く時この情報を使って処理方法を決定します。この点については、<xref linkend="caja-open-file"/>を見てください。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-23">
+    <glossterm>初期化 (フォーマット)</glossterm>
+    <glossdef>
+      <para>メディアの初期化とは、メディアを特定のファイルシステムで利用できる状態にするということです。メディアを初期化すると、そのメディアに書き込まれていたすべての情報が上書き消去されます。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-10">
+    <glossterm>Nexaris 対応アプリケーション</glossterm>
+    <glossdef>
+      <para>Nexaris 標準のプログラミング・ライブラリを使用したアプリケーションは、 Nexaris 対応アプリケーションと呼びます。例えば、<application>Caja</application> ファイルマネージャや <application>Pluma</application> テキストエディタは、Nexaris 対応アプリケーションです。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-21">
+    <glossterm>IP アドレス</glossterm>
+    <glossdef>
+      <para>ネットワーク上からコンピュータを特定する際に使用する他と重複することない数字からなる文字列です。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-25">
+    <glossterm>キーボード・ショートカット</glossterm>
+    <glossdef>
+      <para><firstterm>キーボード・ショートカット</firstterm>とは、標準的な操作方法の代替となる、単独キーまたはキーの組み合わせのことです。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-3">
+    <glossterm>ランチャ</glossterm>
+    <glossdef>
+      <para>ランチャは特定のアプリケーションを起動したり、コマンドを実行したり、あるいはファイルを開きます。一般的にランチャはパネルの中に常駐しているか、もしくはメニューの中にあります。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-11">
+    <glossterm>メニューバー</glossterm>
+    <glossdef>
+      <para>メニューバーはアプリケーション・ウィンドウの上側に配置されるバーのことで、その中にはアプリケーションのメニュー項目がランチャとして並べられています。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-27">
+    <glossterm>MIME タイプ</glossterm>
+    <glossdef>
+      <para>Multipurpose Internet Mail Extension（MIME）タイプは、ファイルのフォーマットを識別します。この MIME タイプによって、アプリケーションがファイルを読むことができるようになります。例えば、電子メールアプリケーションは <literal>image/png</literal> MIME タイプを使用して、Portable Networks Graphic（PNG）ファイルが電子メールに添付されていることを検出することができます。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-24">
+    <glossterm>マウント</glossterm>
+    <glossdef>
+      <para>マウントとは、ファイルシステムにアクセスするために利用可能な状態にするということです。ファイルシステムをマウントすると、そのファイルシステムがお使いのファイルシステムのサブフォルダとして追加されます。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-4">
+    <glossterm>ペイン</glossterm>
+    <glossdef>
+      <para>ペインとは、ウィンドウを細分化したものです。例えば、<application>Caja</application> のウィンドウには、サイドペインとビューペインがあります。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-2">
+    <glossterm>設定ツール</glossterm>
+    <glossdef>
+      <para>Nexaris デスクトップの特定の動きを制御するだけのソフトウェア・ツールのことです。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-5">
+    <glossterm>ショートカットキー</glossterm>
+    <glossdef>
+      <para>ショートカットキーとは各種の「キー押下」(<firstterm>キーストローク</firstterm>) ことであり、素早く任意のアクションを実行するために提供されています。（訳注。ここで言うキーストロークは、キーを押し込んだ時に沈む深さのことではありません。）</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-15">
+    <glossterm>スタックの順番</glossterm>
+    <glossdef>
+      <para>「スタックの順番」とは画面上でウィンドウをお互いに上に積み重ねてく際の順番のことです。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-13">
+    <glossterm>ステータスバー</glossterm>
+    <glossdef>
+      <para>ステータスバーはアプリケーション・ウィンドウの下側に配置されるバーのことで、ウィンドウに中に何を表示しているか等の現在の状態について説明する情報が表示されます。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-28">
+    <glossterm>シンボリックリンク</glossterm>
+    <glossdef>
+      <para>特殊なファイルの一つであり、自分以外のファイルまたはフォルダを指します。シンボリックリンク上で何かアクションを実施すると、そのアクションはシンボリックリンクが指しているファイルまたはフォルダが対象になります。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-12">
+    <glossterm>ツールバー</glossterm>
+    <glossdef>
+      <para>ツールバーはアプリケーションでよく利用するコマンドを実行するボタンが内蔵されたバーです。基本的に、ツールバーはメニューバーの下に表示されます。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-29">
+    <glossterm>URI</glossterm>
+    <glossdef>
+      <para><firstterm>Uniform Resource Identifier</firstterm> (略して URI) は、ファイルシステムまたはインターネット上にある特定の場所を表す文字列です。例えば、ウェブページのアドレスは URI の１つです。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-19">
+    <glossterm>URL</glossterm>
+    <glossdef>
+      <para><firstterm>Uniform Resource Locator</firstterm> (略して URL) はインターネット上にある特定の場所を表す文字列です。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-16">
+    <glossterm>表示モード</glossterm>
+    <glossdef>
+      <para>フォルダを特定の方法で表示することができる <application>Caja</application> コンポーネントです。例えば、<application>Caja</application> にはアイコン表示があり、フォルダの内容をアイコンとして表示することができます。また、<application>Caja</application>には、フォルダの内容を一覧として表示できる一覧表示もあります。</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-7">
+    <glossterm>ワークスペース</glossterm>
+    <glossdef>
+      <para>ワークスペースは Nexaris デスクトップの中にある個々の作業領域です。その領域毎にいろいろ作業できるようになっています。</para>
+    </glossdef>
+  </glossentry>
+</glossary>

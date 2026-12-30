@@ -1,0 +1,1597 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:its="http://www.w3.org/2005/11/its" version="5.0" its:version="2.0" xml:id="nexaris-dconf-list" xml:lang="sr">
+  <info>
+    <title>Исписивање кључева д-конфа Мејтове радне површи</title>
+  </info>
+  <section xml:id="org.nexaris.accessibility-keyboard">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/accessibility/keyboard/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/accessibility/keyboard/
+$ gsettings list-keys org.nexaris.accessibility-keyboard</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/enable
+$ gsettings get org.nexaris.accessibility-keyboard enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>feature-state-change-beep</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/feature-state-change-beep
+$ gsettings get org.nexaris.accessibility-keyboard feature-state-change-beep</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>timeout-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/timeout-enable
+$ gsettings get org.nexaris.accessibility-keyboard timeout-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>timeout</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/timeout
+$ gsettings get org.nexaris.accessibility-keyboard timeout</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-delay</term>
+        <listitem>
+          <para>(i) Занемарује више притисака на _исти_ кључ у распону од @delay милисекунде.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-delay
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bouncekeys-beep-reject</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/bouncekeys-beep-reject
+$ gsettings get org.nexaris.accessibility-keyboard bouncekeys-beep-reject</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-max-speed</term>
+        <listitem>
+          <para>(i) Колико тачака у секунди да прелази при највећој брзини.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-max-speed
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-max-speed</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-accel-time</term>
+        <listitem>
+          <para>(i) Колико је милисекунди потребно да би од нуле стигао до највеће брзине.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-accel-time
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-accel-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>mousekeys-init-delay</term>
+        <listitem>
+          <para>(i) Колико времена (у милисекундама) треба да прође пре него што тастери за померање миша почну да раде.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/mousekeys-init-delay
+$ gsettings get org.nexaris.accessibility-keyboard mousekeys-init-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-delay</term>
+        <listitem>
+          <para>(i) Не сматра тастер притиснутим док се не држи бар @delay милисекундe.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-delay
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-beep-press</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-press
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-press</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-beep-accept</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-accept
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-accept</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>slowkeys-beep-reject</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/slowkeys-beep-reject
+$ gsettings get org.nexaris.accessibility-keyboard slowkeys-beep-reject</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-latch-to-lock</term>
+        <listitem>
+          <para>(b) Задржава измењиваче када су притиснути два пута за редом све док се исти измењивач поново не притисне.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-latch-to-lock
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-latch-to-lock</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-two-key-off</term>
+        <listitem>
+          <para>(b) Онемогућава ако су два тастера притиснута истовремено.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-two-key-off
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-two-key-off</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>stickykeys-modifier-beep</term>
+        <listitem>
+          <para>(b) Пишти када је притиснут измењивач.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/stickykeys-modifier-beep
+$ gsettings get org.nexaris.accessibility-keyboard stickykeys-modifier-beep</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>togglekeys-enable</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/keyboard/togglekeys-enable
+$ gsettings get org.nexaris.accessibility-keyboard togglekeys-enable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.accessibility-startup">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/accessibility/startup/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/accessibility/startup/
+$ gsettings list-keys org.nexaris.accessibility-startup</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>exec-ats</term>
+        <listitem>
+          <para>(as) Списак програма испомоћи који се покрећу приликом пријављивања у Мејтову радну површ.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/accessibility/startup/exec-ats
+$ gsettings get org.nexaris.accessibility-startup exec-ats</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-at-mobility">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/applications/at/mobility/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/at/mobility/
+$ gsettings list-keys org.nexaris.applications-at-mobility</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) Омиљени програм технологије моторичке испомоћи који ће се користити за пријављивање, изборник или рад на линији наредби.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/mobility/exec
+$ gsettings get org.nexaris.applications-at-mobility exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>startup</term>
+        <listitem>
+          <para>(b) Да Мејт покрене жељени програм технологије моторичке испомоћи за време пријављивања.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/mobility/startup
+$ gsettings get org.nexaris.applications-at-mobility startup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-at-visual">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/applications/at/visual/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/at/visual/
+$ gsettings list-keys org.nexaris.applications-at-visual</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) Омиљени програм технологије визуелне испомоћи који ће се користити за пријављивање, изборник или рад на линији наредби.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/visual/exec
+$ gsettings get org.nexaris.applications-at-visual exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>startup</term>
+        <listitem>
+          <para>(b) Да Мејт покрене жељени програм технологије визуелне испомоћи за време пријављивања.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/at/visual/startup
+$ gsettings get org.nexaris.applications-at-visual startup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-browser">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/applications/browser/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/browser/
+$ gsettings list-keys org.nexaris.applications-browser</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) Основни прегледник за све адресе.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/exec
+$ gsettings get org.nexaris.applications-browser exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>needs-term</term>
+        <listitem>
+          <para>(b) Да ли је основном прегледнику потребан терминал да би радио.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/needs-term
+$ gsettings get org.nexaris.applications-browser needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nremote</term>
+        <listitem>
+          <para>(b) Да ли основни прегледник разуме удаљеног нетскејпа.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/browser/nremote
+$ gsettings get org.nexaris.applications-browser nremote</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-calculator">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/applications/calculator/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/calculator/
+$ gsettings list-keys org.nexaris.applications-calculator</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) Програм дигитрона који ће се користити када покренете програме којима је исти потребан.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calculator/exec
+$ gsettings get org.nexaris.applications-calculator exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-office.calendar">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/applications/calendar/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/calendar/
+$ gsettings list-keys org.nexaris.applications-office.calendar</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) Основни програм за календар</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calendar/exec
+$ gsettings get org.nexaris.applications-office.calendar exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>needs-term</term>
+        <listitem>
+          <para>(b) Да ли је основном програму календара потребан терминал да би радио</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/calendar/needs-term
+$ gsettings get org.nexaris.applications-office.calendar needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-office.tasks">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/applications/tasks/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/tasks/
+$ gsettings list-keys org.nexaris.applications-office.tasks</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) Основни програм задатака</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/tasks/exec
+$ gsettings get org.nexaris.applications-office.tasks exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>needs-term</term>
+        <listitem>
+          <para>(b) Да ли је основном програму задатака потребан терминал да би радио</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/tasks/needs-term
+$ gsettings get org.nexaris.applications-office.tasks needs-term</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.applications-terminal">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/applications/terminal/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/applications/terminal/
+$ gsettings list-keys org.nexaris.applications-terminal</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>exec</term>
+        <listitem>
+          <para>(s) Програм терминала који ће се користити када се покрену програми који захтевају један.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/terminal/exec
+$ gsettings get org.nexaris.applications-terminal exec</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>exec-arg</term>
+        <listitem>
+          <para>(s) Аргумент који се користи за извршавање програма у терминалу дефинисан кључем „exec“.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/applications/terminal/exec-arg
+$ gsettings get org.nexaris.applications-terminal exec-arg</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.background">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/background/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/background/
+$ gsettings list-keys org.nexaris.background</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>draw-background</term>
+        <listitem>
+          <para>(b) Да ли ће Мејт да исцрта позадину радне површи.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/draw-background
+$ gsettings get org.nexaris.background draw-background</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>show-desktop-icons</term>
+        <listitem>
+          <para>(b) Да ли ће Мејтов управни датотека (Цаја) да исцрта иконице радне површи.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/show-desktop-icons
+$ gsettings get org.nexaris.background show-desktop-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>background-fade</term>
+        <listitem>
+          <para>(b) Ако је изабрано, тада ће Мејт да измени позадину радне површи са дејством ишчезавања.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/background-fade
+$ gsettings get org.nexaris.background background-fade</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>picture-options</term>
+        <listitem>
+          <para>() Одређује како се исцртава слика постављена помоћу wallpaper_filename. Могуће вредности су „none“ (ништа), „wallpaper“ (позадина), „centered“ (центрирано), „scaled“ (преко целог екрана), „stretched“ (развучено), „zoom“ (увећано) и „spanned“ (протегнуто).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-options
+$ gsettings get org.nexaris.background picture-options</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>picture-filename</term>
+        <listitem>
+          <para>(s) Која ће се датотека користити за слику позадине.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-filename
+$ gsettings get org.nexaris.background picture-filename</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>picture-opacity</term>
+        <listitem>
+          <para>(i) Непровидност којом ће бити исцртана слика позадине.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/picture-opacity
+$ gsettings get org.nexaris.background picture-opacity</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>primary-color</term>
+        <listitem>
+          <para>(s) Боја на врху или левој страни при исцртавању претапања боја, или боја једнобојне позадине.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/primary-color
+$ gsettings get org.nexaris.background primary-color</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>secondary-color</term>
+        <listitem>
+          <para>(s) Боја на дну или десној страни при исцртавању претапања боја; не користи се за једнобојну позадину.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/secondary-color
+$ gsettings get org.nexaris.background secondary-color</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>color-shading-type</term>
+        <listitem>
+          <para>() Како ће се претапати боје позадине. Могуће вредности су „horizontal-gradient“, „vertical-gradient“ и „solid“.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/background/color-shading-type
+$ gsettings get org.nexaris.background color-shading-type</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.debug">
+    <title>Директоријум д-конфа: /org/nexaris/debug/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/debug/
+$ gsettings list-keys org.nexaris.debug</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>caja</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/caja
+$ gsettings get org.nexaris.debug caja</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>marco</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/marco
+$ gsettings get org.nexaris.debug marco</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-session</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-session
+$ gsettings get org.nexaris.debug nexaris-session</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-settings-daemon</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-settings-daemon
+$ gsettings get org.nexaris.debug nexaris-settings-daemon</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>nexaris-panel</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/debug/nexaris-panel
+$ gsettings get org.nexaris.debug nexaris-panel</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.file-views">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/file-views/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/file-views/
+$ gsettings list-keys org.nexaris.file-views</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>icon-theme</term>
+        <listitem>
+          <para>(s) Тема којаће се користити за приказивање иконица датотека.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/file-views/icon-theme
+$ gsettings get org.nexaris.file-views icon-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.interface">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/interface/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/interface/
+$ gsettings list-keys org.nexaris.interface</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>accessibility</term>
+        <listitem>
+          <para>(b) Да ли програми треба да садрже подршку за приступачност.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/accessibility
+$ gsettings get org.nexaris.interface accessibility</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>enable-animations</term>
+        <listitem>
+          <para>(b) Да ли се приказују анимације. Напомена: ово је општи кључ, и измениће понашање управника прозора, панела, итд.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/enable-animations
+$ gsettings get org.nexaris.interface enable-animations</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menus-have-tearoff</term>
+        <listitem>
+          <para>(b) Да ли ће бити могуће откинути изборнике.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menus-have-tearoff
+$ gsettings get org.nexaris.interface menus-have-tearoff</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>toolbar-style</term>
+        <listitem>
+          <para>(s) Стил траке алата. Допуштене вредности су „both“ (текст и иконице), „both-horiz“ (текст поред иконица), „icons“ (иконице), и „text“ (текст).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-style
+$ gsettings get org.nexaris.interface toolbar-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menus-have-icons</term>
+        <listitem>
+          <para>(b) Да ли изборници могу да прикажу иконицу поред уноса изборника.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menus-have-icons
+$ gsettings get org.nexaris.interface menus-have-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>buttons-have-icons</term>
+        <listitem>
+          <para>(b) Да ли дугмад могу да прикажу иконицу као додатак тексту дугмета.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/buttons-have-icons
+$ gsettings get org.nexaris.interface buttons-have-icons</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menubar-detachable</term>
+        <listitem>
+          <para>(b) Да ли корисник може да одвоји траке изборника и да их помера наоколо.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menubar-detachable
+$ gsettings get org.nexaris.interface menubar-detachable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>toolbar-detachable</term>
+        <listitem>
+          <para>(b) Да ли корисник може да одвоји траке алата и да их помера наоколо.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-detachable
+$ gsettings get org.nexaris.interface toolbar-detachable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>toolbar-icons-size</term>
+        <listitem>
+          <para>(s) Величина иконица на траци алата, „small-toolbar“ (мале) или „large-toolbar“ (велике).</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/toolbar-icons-size
+$ gsettings get org.nexaris.interface toolbar-icons-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cursor-blink</term>
+        <listitem>
+          <para>(b) Да ли курсор треба да трепери.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/cursor-blink
+$ gsettings get org.nexaris.interface cursor-blink</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cursor-blink-time</term>
+        <listitem>
+          <para>(i) Време између два трептаја курсора, у милисекундама.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/cursor-blink-time
+$ gsettings get org.nexaris.interface cursor-blink-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>icon-theme</term>
+        <listitem>
+          <para>(s) Тема иконица која ће се користити за панел, Цају, итд.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/icon-theme
+$ gsettings get org.nexaris.interface icon-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-theme</term>
+        <listitem>
+          <para>(s) Основни назив основне теме коју користи гтк+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-theme
+$ gsettings get org.nexaris.interface gtk-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-key-theme</term>
+        <listitem>
+          <para>(s) Основни назив основне теме коју користи гтк+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-key-theme
+$ gsettings get org.nexaris.interface gtk-key-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-color-scheme</term>
+        <listitem>
+          <para>(s) Списак „name:color“ (назив:боја) раздвојен „\n“ као што је одређено подешавањем „gtk-color-scheme“ (гтк-шема-боје)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-color-scheme
+$ gsettings get org.nexaris.interface gtk-color-scheme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>font-name</term>
+        <listitem>
+          <para>(s) Назив основног словног лика ког користи гтк+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/font-name
+$ gsettings get org.nexaris.interface font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-preedit-style</term>
+        <listitem>
+          <para>(s) Назив стила предприпреме Гтк+ методе уноса који користи гтк+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-preedit-style
+$ gsettings get org.nexaris.interface gtk-im-preedit-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-status-style</term>
+        <listitem>
+          <para>(s) Назив стила стања Гтк+ методе уноса који користи гтк+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-status-style
+$ gsettings get org.nexaris.interface gtk-im-status-style</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-im-module</term>
+        <listitem>
+          <para>(s) Назив модула методе уноса који користи Гтк+.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-im-module
+$ gsettings get org.nexaris.interface gtk-im-module</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-dialogs-use-header</term>
+        <listitem>
+          <para>(b) Да ли ће уграђени Гтк+ прозорчићи као што је бирач датотека, бирач боја или бирач врсте слова користити траку заглавља на врху за приказивање справица радње, или област радње на дну. Ова поставка не утиче на произвољне прозорчиће који непосредно користе Гтк прозорче, или на прозорчиће порука.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-dialogs-use-header
+$ gsettings get org.nexaris.interface gtk-dialogs-use-header</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-overlay-scrolling</term>
+        <listitem>
+          <para>(b) Да ли ће уграђени Гтк+ премакнути прозори да користе премицање прегледа. Премицање прегледа скрива и умањује величину траке клизача све док не добије фокус.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-overlay-scrolling
+$ gsettings get org.nexaris.interface gtk-overlay-scrolling</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-enable-animations</term>
+        <listitem>
+          <para>(b) Да ли ће да омогући анимације целокупног скупа алата.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-enable-animations
+$ gsettings get org.nexaris.interface gtk-enable-animations</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>document-font-name</term>
+        <listitem>
+          <para>(s) Назив основног словног лика који се користи за читање докумената.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/document-font-name
+$ gsettings get org.nexaris.interface document-font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>monospace-font-name</term>
+        <listitem>
+          <para>(s) Назив словног лика утврђене (сталне) ширине који се користе на местима као што су терминали.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/monospace-font-name
+$ gsettings get org.nexaris.interface monospace-font-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>use-custom-font</term>
+        <listitem>
+          <para>(b) Да ли ће да користи произвољну врсту слова у Гтк+ програмима.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/use-custom-font
+$ gsettings get org.nexaris.interface use-custom-font</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>status-bar-meter-on-right</term>
+        <listitem>
+          <para>(b) Да ли ће да прикаже мерач на десној страни траке стања.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/status-bar-meter-on-right
+$ gsettings get org.nexaris.interface status-bar-meter-on-right</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>file-chooser-backend</term>
+        <listitem>
+          <para>(s) Модул који ће се користити као модел система датотека за елемент „GtkFileChooser“ (Гтк бирач датотеке). Дозвољене вредности су „gio“ и „gtk+“.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/file-chooser-backend
+$ gsettings get org.nexaris.interface file-chooser-backend</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>menubar-accel</term>
+        <listitem>
+          <para>(s) Пречица тастатуре за отварање изборника.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/menubar-accel
+$ gsettings get org.nexaris.interface menubar-accel</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>show-input-method-menu</term>
+        <listitem>
+          <para>(b) Да ли приручни изборници уноса и приказа текста треба да понуде измену методе уноса.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/show-input-method-menu
+$ gsettings get org.nexaris.interface show-input-method-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>show-unicode-menu</term>
+        <listitem>
+          <para>(b) Да ли приручни изборници уноса и приказа текста треба да понуде уметање контролних знакова.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/show-unicode-menu
+$ gsettings get org.nexaris.interface show-unicode-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-decoration-layout</term>
+        <listitem>
+          <para>(s) Ова поставка одређује која дугмад треба да се стави на насловну траку украшених прозора са стране клијента, и да ли треба да буду постављена са леве или десне стране. Видите „https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-decoration-layout“.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-decoration-layout
+$ gsettings get org.nexaris.interface gtk-decoration-layout</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-shell-shows-app-menu</term>
+        <listitem>
+          <para>(b) Ова поставка одређује где треба бити приказан изборник програма – у прозору или на панелу протоколом „Модел изборника“. Видите „https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-shell-shows-app-menu“.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-shell-shows-app-menu
+$ gsettings get org.nexaris.interface gtk-shell-shows-app-menu</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-shell-shows-menubar</term>
+        <listitem>
+          <para>(b) Ова поставка одређује где ће бити приказане траке изборника – у прозору или на панелу протоколом „Модел изборника“. Видите „https://developer.gnome.org/gtk3/stable/GtkSettings.html#GtkSettings--gtk-shell-shows-menubar“.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-shell-shows-menubar
+$ gsettings get org.nexaris.interface gtk-shell-shows-menubar</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>automatic-mnemonics</term>
+        <listitem>
+          <para>(b) Одређује да ли треба аутоматски приказати и сакрити мнемонике када корисник притисне тастер Алт.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/automatic-mnemonics
+$ gsettings get org.nexaris.interface automatic-mnemonics</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>window-scaling-factor</term>
+        <listitem>
+          <para>(i) Овим се одређује чинилац сразмере Гтк-а који мапира од координата прозора до стварних пиксела уређаја. На традиционалним системима ово је 1, али на екранима са врло великом густином (нп. HiDPI, Retina) ово може бити већа вредност (често 2). Поставите на 0 за самооткривање.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/window-scaling-factor
+$ gsettings get org.nexaris.interface window-scaling-factor</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>window-scaling-factor-qt-sync</term>
+        <listitem>
+          <para>(b) Ова поставка одређује да ли Мејт управља чиниоцем сразмере за КуТ програме. Укључите ово да усагласите са чиниоцем сразмере Гтк-а приликом покретања сесије, искључите да управљате овом вредношћу негде другде.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/window-scaling-factor-qt-sync
+$ gsettings get org.nexaris.interface window-scaling-factor-qt-sync</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>gtk-enable-primary-paste</term>
+        <listitem>
+          <para>(b) Ако је изабрано, гтк+ ће користити први избор убацивања, који се обично покреће кликом на средње дугме миша.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/interface/gtk-enable-primary-paste
+$ gsettings get org.nexaris.interface gtk-enable-primary-paste</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.lockdown">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/lockdown/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/lockdown/
+$ gsettings list-keys org.nexaris.lockdown</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>disable-command-line</term>
+        <listitem>
+          <para>(b) Спречава корисника да приступа терминалу или да издаје наредбу за извршавање. На пример, ово ће искључити приступ прозорчету „Покрени програм“ са панела.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-command-line
+$ gsettings get org.nexaris.lockdown disable-command-line</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-save-to-disk</term>
+        <listitem>
+          <para>(b) Спречава корисника да чува датотеке на диску. На пример, ово ће искључити приступ прозорчету „Сачувај као“ из сваког програма.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-save-to-disk
+$ gsettings get org.nexaris.lockdown disable-save-to-disk</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-printing</term>
+        <listitem>
+          <para>(b) Спречава корисника да штампа. На пример, ово ће искључити приступ прозорчету „Штампај“ из сваког програма.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-printing
+$ gsettings get org.nexaris.lockdown disable-printing</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-print-setup</term>
+        <listitem>
+          <para>(b) Спречава корисника да мења подешавања штампе. На пример, ово ће искључити приступ прозорчету „Подешавање штампе“ из сваког програма.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-print-setup
+$ gsettings get org.nexaris.lockdown disable-print-setup</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-user-switching</term>
+        <listitem>
+          <para>(b) Спречава корисника да се пребаци на други налог док је његова сесија још увек радна.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-user-switching
+$ gsettings get org.nexaris.lockdown disable-user-switching</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-lock-screen</term>
+        <listitem>
+          <para>(b) Спречава корисника да закључа екран.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-lock-screen
+$ gsettings get org.nexaris.lockdown disable-lock-screen</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-application-handlers</term>
+        <listitem>
+          <para>(b) Спречава покретање програма који прихватају адресе и МИМЕ врсте.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-application-handlers
+$ gsettings get org.nexaris.lockdown disable-application-handlers</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-theme-settings</term>
+        <listitem>
+          <para>(b) Спречава корисника да измени поставке теме.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-theme-settings
+$ gsettings get org.nexaris.lockdown disable-theme-settings</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable-log-out</term>
+        <listitem>
+          <para>(b) Спречава корисника да се одјави.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/lockdown/disable-log-out
+$ gsettings get org.nexaris.lockdown disable-log-out</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.peripherals-keyboard">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/peripherals/keyboard/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/peripherals/keyboard/
+$ gsettings list-keys org.nexaris.peripherals-keyboard</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>repeat</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/repeat
+$ gsettings get org.nexaris.peripherals-keyboard repeat</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>click</term>
+        <listitem>
+          <para>(b)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/click
+$ gsettings get org.nexaris.peripherals-keyboard click</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>rate</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/rate
+$ gsettings get org.nexaris.peripherals-keyboard rate</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>delay</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/delay
+$ gsettings get org.nexaris.peripherals-keyboard delay</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>click-volume</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/click-volume
+$ gsettings get org.nexaris.peripherals-keyboard click-volume</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-mode</term>
+        <listitem>
+          <para>(s) могуће вредности су „on“, „off“ и „custom“.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-mode
+$ gsettings get org.nexaris.peripherals-keyboard bell-mode</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-pitch</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-pitch
+$ gsettings get org.nexaris.peripherals-keyboard bell-pitch</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-duration</term>
+        <listitem>
+          <para>(i)</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-duration
+$ gsettings get org.nexaris.peripherals-keyboard bell-duration</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>bell-custom-file</term>
+        <listitem>
+          <para>(s) Назив датотеке звука звона који треба пустити.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/bell-custom-file
+$ gsettings get org.nexaris.peripherals-keyboard bell-custom-file</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>remember-numlock-state</term>
+        <listitem>
+          <para>(b) Када је изабрано, Мејт ће запамтити стање лампице нумеричке тастатуре између сесија.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/remember-numlock-state
+$ gsettings get org.nexaris.peripherals-keyboard remember-numlock-state</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>numlock-state</term>
+        <listitem>
+          <para>() Запамћене стање лампице нумеричке тастатуре.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/keyboard/numlock-state
+$ gsettings get org.nexaris.peripherals-keyboard numlock-state</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.peripherals-mouse">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/peripherals/mouse/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/peripherals/mouse/
+$ gsettings list-keys org.nexaris.peripherals-mouse</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>left-handed</term>
+        <listitem>
+          <para>(b) Замењује лево и десно дугме миша, за леворуке.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/left-handed
+$ gsettings get org.nexaris.peripherals-mouse left-handed</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>motion-acceleration</term>
+        <listitem>
+          <para>(d) Фактор убрзања за кретање миша. Вредност -1 јесте основна системска.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/motion-acceleration
+$ gsettings get org.nexaris.peripherals-mouse motion-acceleration</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>motion-threshold</term>
+        <listitem>
+          <para>(i) Растојање у пикселима које показивач мора да пређе пре него што се покрене убрзано кретање миша. Основна системска вредност је -1.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/motion-threshold
+$ gsettings get org.nexaris.peripherals-mouse motion-threshold</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>drag-threshold</term>
+        <listitem>
+          <para>(i) Растојање пре почетка превлачења.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/drag-threshold
+$ gsettings get org.nexaris.peripherals-mouse drag-threshold</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>double-click</term>
+        <listitem>
+          <para>(i) Дужина двоструког клика.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/double-click
+$ gsettings get org.nexaris.peripherals-mouse double-click</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>middle-button-enabled</term>
+        <listitem>
+          <para>(b) Омогућава опонашање средњег тастера миша кроз истовремени клик левог и десног тастера.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/middle-button-enabled
+$ gsettings get org.nexaris.peripherals-mouse middle-button-enabled</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>locate-pointer</term>
+        <listitem>
+          <para>(b) Истиче тренутну локацију показивача када се притисне и пусти тастер Ктрл.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/locate-pointer
+$ gsettings get org.nexaris.peripherals-mouse locate-pointer</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cursor-theme</term>
+        <listitem>
+          <para>(s) Назив теме курсора.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/cursor-theme
+$ gsettings get org.nexaris.peripherals-mouse cursor-theme</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cursor-size</term>
+        <listitem>
+          <para>(i) Величина курсора на коју указује тема курсора.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/peripherals/mouse/cursor-size
+$ gsettings get org.nexaris.peripherals-mouse cursor-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.sound">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/sound/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/sound/
+$ gsettings list-keys org.nexaris.sound</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>default-mixer-device</term>
+        <listitem>
+          <para>(s) Основни уређај мешача кога користе свезе мултимедијалних тастера.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/default-mixer-device
+$ gsettings get org.nexaris.sound default-mixer-device</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>default-mixer-tracks</term>
+        <listitem>
+          <para>(s) Основне нумере мешача кога користе свезе мултимедијалних тастера.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/default-mixer-tracks
+$ gsettings get org.nexaris.sound default-mixer-tracks</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>enable-esd</term>
+        <listitem>
+          <para>(b) Омогућава покретање сервера звука.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/enable-esd
+$ gsettings get org.nexaris.sound enable-esd</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>event-sounds</term>
+        <listitem>
+          <para>(b) Да ли ће пуштати звуке при корисниковим догађајима.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/event-sounds
+$ gsettings get org.nexaris.sound event-sounds</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>theme-name</term>
+        <listitem>
+          <para>(s) XДГ тема звука која се користи за звуке догађаја.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/theme-name
+$ gsettings get org.nexaris.sound theme-name</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>input-feedback-sounds</term>
+        <listitem>
+          <para>(b) Да ли ће пуштати звук при догађајима улаза.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/sound/input-feedback-sounds
+$ gsettings get org.nexaris.sound input-feedback-sounds</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.thumbnail-cache">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/thumbnail-cache/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/thumbnail-cache/
+$ gsettings list-keys org.nexaris.thumbnail-cache</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>maximum-age</term>
+        <listitem>
+          <para>(i) Најдуже трајање сличица у остави, у данима. Поставите на -1 да онемогућите уклањање.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnail-cache/maximum-age
+$ gsettings get org.nexaris.thumbnail-cache maximum-age</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>maximum-size</term>
+        <listitem>
+          <para>(i) Највећа величина оставе сличица, у мегабајтима. Поставите на -1 да онемогућите уклањање.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnail-cache/maximum-size
+$ gsettings get org.nexaris.thumbnail-cache maximum-size</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.thumbnailers">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/thumbnailers/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/thumbnailers/
+$ gsettings list-keys org.nexaris.thumbnailers</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>disable-all</term>
+        <listitem>
+          <para>(b) Штиклирајте да искључите све спољне програме за прављење сличица, независно од тога да ли су они независно искључени или укључени.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnailers/disable-all
+$ gsettings get org.nexaris.thumbnailers disable-all</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>disable</term>
+        <listitem>
+          <para>(as) Сличице неће бити прављене за датотеке чије се миме-врсте налазе на списку.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/thumbnailers/disable
+$ gsettings get org.nexaris.thumbnailers disable</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+  <section xml:id="org.nexaris.typing-break">
+    <title>Директоријум д-конфа: /org/nexaris/desktop/typing-break/</title>
+    <para>Да добијете списак д-конф кључева, покрените једну од следећих наредби:</para>
+    <para its:translate="no">
+      <screen>$ dconf list /org/nexaris/desktop/typing-break/
+$ gsettings list-keys org.nexaris.typing-break</screen>
+    </para>
+    <para>На следећем списку д-конф кључева, врста података д-конф кључа је приказана у загради, поред описа, ако је доступан. Списак такође садржи пример за читање вредности кључа коришћењем наредби <command>„dconf“</command> или <command>„gsettings“</command>.</para>
+    <variablelist>
+      <info>
+        <title>Списак д-конф кључева</title>
+      </info>
+      <varlistentry>
+        <term>type-time</term>
+        <listitem>
+          <para>(i) Број минута куцања пре него што почне одмор.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/type-time
+$ gsettings get org.nexaris.typing-break type-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>break-time</term>
+        <listitem>
+          <para>(i) Колико минута треба да траје одмор од куцања.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/break-time
+$ gsettings get org.nexaris.typing-break break-time</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>allow-postpone</term>
+        <listitem>
+          <para>(b) Да ли се може одложити екран за одмор од куцања.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/allow-postpone
+$ gsettings get org.nexaris.typing-break allow-postpone</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>enabled</term>
+        <listitem>
+          <para>(b) Да ли је или није укључено закључавање тастатуре.</para>
+          <para its:translate="no">
+            <screen>$ dconf read /org/nexaris/desktop/typing-break/enabled
+$ gsettings get org.nexaris.typing-break enabled</screen>
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+</section>

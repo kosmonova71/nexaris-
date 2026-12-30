@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<glossary xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" version="5.0" xml:id="glossary-1" xml:lang="it">
+    <info><title>Glossario</title></info>
+  
+  <glossentry xml:id="glossary-6">
+    <glossterm>applet</glossterm>
+    <glossdef>
+      <para>Un'applet è una piccola applicazione interattiva che risiede dentro un pannello, come ad esempio il <application>Volume</application>. Ogni applet dispone di una semplice interfaccia utente su cui operare con il mouse o con la tastiera.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-40">
+    <glossterm>scrivania</glossterm>
+    <glossdef>
+      <para>La parte del Desktop Nexaris in cui non ci sono elementi dell'interfaccia grafica, come pannelli e finestre.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-31">
+    <glossterm>sfondo della scrivania</glossterm>
+    <glossdef>
+      <para>L'immagine o il colore che è applicato alla propria scrivania.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-9">
+    <glossterm>oggetto della scrivania</glossterm>
+    <glossdef>
+      <para>Un'icona sulla scrivania che è possibile usare per aprire file, cartelle e applicazioni. È possibile utilizzare gli oggetti della scrivania per fornire un accesso rapido a file, cartelle e applicazioni che si usano frequentemente.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-20">
+    <glossterm>nome DNS</glossterm>
+    <glossdef>
+      <para>Un identificatore alfabetico univoco per un computer su una rete.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-8">
+    <glossterm>cassetto</glossterm>
+    <glossdef>
+      <para>Un cassetto è un'estensione scorrevole di un pannello che è possibile aprire o chiudere con una icona a forma di cassetto.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-fileextension">
+    <glossterm>estensione del file</glossterm>
+    <glossdef>
+      <para>La porzione terminale del nome di un file, che segue l'ultimo punto (,) nel nome. Ad esempio l'estensione del file <filename>immagine.jpeg</filename> è <filename>jpeg</filename></para>
+      <para>L'estensione del file può identificare il tipo del file. Il gestore dei file <application>Caja</application> utilizza questa informazione quando determina cosa fare quando si apre un file. Per maggiori informazioni, vedere <xref linkend="caja-open-file"/>.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-23">
+    <glossterm>formattare</glossterm>
+    <glossdef>
+      <para>Formattare un supporto vuol dire preparare il supporto all'uso con un particolare file system. Quando si formatta un supporto, vengono sovrascritte tutte le informazioni presenti sul dispositivo.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-10">
+    <glossterm>applicazione Nexaris-conforme</glossterm>
+    <glossdef>
+      <para>Un'applicazione che utilizza le librerie standard di programmazione di Nexaris viene detta una applicazione Nexaris-conforme. Ad esempio il file manager <application>Caja</application> e l'editor di testi <application>pluma</application> sono applicazioni Nexaris-conformi.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-21">
+    <glossterm>indirizzo IP</glossterm>
+    <glossdef>
+      <para>Un identificatore numerico univoco per un computer su una rete.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-25">
+    <glossterm>scorciatoia da tastiera</glossterm>
+    <glossdef>
+      <para>Una <firstterm>scorciatoia da tastiera</firstterm> è un tasto o una combinazione di tasti che fornisce un metodo alternativo ai modi tradizionali per compiere un'azione.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-3">
+    <glossterm>lanciatore</glossterm>
+    <glossdef>
+      <para>Un lanciatore avvia una particolare applicazione, esegue un comando o apre un file. Una lanciatore può essere posto su un pannello o in un menù.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-11">
+    <glossterm>barra dei menu</glossterm>
+    <glossdef>
+      <para>Una barra dei menù è una barra nella parte superiore di una finestra di applicazione che contiene i menù relativi all'applicazione.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-27">
+    <glossterm>Tipo MIME</glossterm>
+    <glossdef>
+      <para>Un tipo MIME (Multiporpose Internet Mail Extension) identifica il formato di un file. Il tipo MIME consente ad una applicazione di leggere il file. Ad esempio, una applicazione per posta elettronica può utilizzare il tipo MIME <literal>image/png</literal> per dedurre che un file PNG (Portable Networks Graphic) è allegato all'email.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-24">
+    <glossterm>mount</glossterm>
+    <glossdef>
+      <para>Effettuare il mount, talvolta indicato come montare, vuol dire rendere disponibile per l'accesso un file system. Quando si monta un file system, quest'ultimo viene attaccato come sottodirectory al vostro file system.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-4">
+    <glossterm>riquadro</glossterm>
+    <glossdef>
+      <para>Un riquadro è una suddivisione di una finestra. A titolo di esempio, la finestra di <application>Caja</application> contiene un riquadro laterale ed uno di visualizzazione.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-2">
+    <glossterm>strumento delle preferenze</glossterm>
+    <glossdef>
+      <para>Un strumento software dedicato che controlla una specifica parte del comportamento del Desktop Nexaris.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-5">
+    <glossterm>tasti scorciatoia</glossterm>
+    <glossdef>
+      <para>I tasti scorciatoia sono associazioni di tasti che forniscono un modo rapido per eseguire un'azione.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-15">
+    <glossterm>ordine di stack</glossterm>
+    <glossdef>
+      <para>L'ordine di stack è l'ordine in cui le finestre risultano impilate una sull'altra sullo schermo in uso.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-13">
+    <glossterm>barra di stato</glossterm>
+    <glossdef>
+      <para>Una barra di stato è una barra sulla parte inferiore di una finestra che fornisce informazioni sullo stato corrente di ciò che è mostrato nella finestra.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-28">
+    <glossterm>collegamento simbolico</glossterm>
+    <glossdef>
+      <para>Un tipo speciale di file che punta ad un altro file o cartella. Quando si esegue una azione sul collegamento simbolico, l'azione è eseguita sul file o sulla cartella alla quale punta il collegamento.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-12">
+    <glossterm>barra degli strumenti</glossterm>
+    <glossdef>
+      <para>Una barra degli strumenti è una barra che contiene i pulsanti per i comandi più comunemente utilizzati di una applicazione. Di solito la barra degli strumenti appare sotto la barra dei menù.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-29">
+    <glossterm>Uniform Resource Identifier</glossterm>
+    <glossdef>
+      <para>Uno Uniform Resource Identifier (UR) è una stringa che identifica una particolare posizione su un file system o sul Web. Per esempio, l'indirizzo di una pagina web è un URI.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-19">
+    <glossterm>Uniform Resource Locator</glossterm>
+    <glossdef>
+      <para>Uno Uniform Resource Locator (URL) è l'indirizzo di una particolare posizione sul Web.</para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-16">
+    <glossterm>vista</glossterm>
+    <glossdef>
+      <para>Un componente di <application>Caja</application> che consente di mostrare una cartella in un modo particolare. Ad esempio, <application>Caja</application> dispone di una vista ad icone che consente di mostrare il contenuto delle cartelle come icone. <application>Caja</application> dispone anche di una vista ad elenco che consente di visualizzare il contenuto di una cartella come un elenco.  </para>
+    </glossdef>
+  </glossentry>
+  <glossentry xml:id="glossary-7">
+    <glossterm>spazio di lavoro</glossterm>
+    <glossdef>
+      <para>Uno spazio di lavoro è un'area indipendente nel Desktop Nexaris su cui è possibile lavorare.</para>
+    </glossdef>
+  </glossentry>
+</glossary>

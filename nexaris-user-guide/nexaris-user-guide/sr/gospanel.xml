@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?db.chunk.max_depth 3?>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="panels" xml:lang="sr">
+    <info><title>Коришћење панела</title></info>
+  
+  <!-- Maintained for 2.8 compatibility -->
+  <anchor xml:id="gospanel-1"/>
+
+  <!-- Desktop Overview / Panels -->
+  <anchor xml:id="gosoverview-502"/>
+
+  <highlights>
+    <para>Ово поглавље описује како се користе панели на врху и дну Мејтове радне површи, како се прилагођавају објекти који се на њима појављују и како се нови панели додају на радну површ.</para>
+  </highlights>
+
+  <section xml:id="panels-intro"><info><title>Увод</title></info>
+    
+    <!-- Maintained for 2.8 compatibility -->
+    <anchor xml:id="gospanel-2"/>
+
+    <indexterm><primary>панели</primary> <secondary>увод</secondary></indexterm>
+
+    <para>Панел је област на Мејтовој радној површи у којој имате приступ одређеним радњама и информацијама, без обзира на стање прозора вашег програма. На пример, на основним Мејтовим панелима можете да покрећете програме, видите датум и време, управљате јачином звука система и још много тога.</para> 
+    <para>Можете да прилагодите панеле према вашим жељама. Можете да промените њихово понашање и изглед, а можете и да додате или уклоните објекте са својих панела. Можете направити више панела и одабрати различита својства, објекте и позадине за сваки панел. Такође можете сакрити панеле.</para>
+    <para>По основи, Мејтова радна површ садржи панел на горњој и на доњој ивици екрана. Следећи одељак описује те панеле.</para>
+
+    <section xml:id="top-panel"><info><title>Горњи ивични панел</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-6"/>         
+      <indexterm><primary>панели</primary> <secondary>панел на горњој ивици</secondary> <see>панел на горњој ивици</see></indexterm>
+      <indexterm><primary>панел на горњој ивици</primary> <secondary>увод</secondary></indexterm>
+      <para>По основи, панел на горњој ивици садржи следеће објекте:</para>
+      <note><para>Може бити да је ваша дистрибуција Мејта изменила ову основну поставу.</para></note>
+           
+      <variablelist>
+      	<varlistentry>
+      		<term>Програмчић <application>Класични изборник</application></term>
+      		<listitem><para>Класични изборник садржи изборнике <guimenu>Програми</guimenu>, <guimenu>Пречице</guimenu>, и <guimenu>Систем</guimenu>. За више о класичном изборнику, видите <xref linkend="menubar"/>.</para></listitem>
+      	</varlistentry>
+      	<varlistentry>
+      	  <term>Скуп иконица покретача програма</term>
+          <listitem><para>Тачан број иконица зависи од ваше дистрибуције Мејта, али углавном ћете наћи барем покретач за <application>Веб прегледника</application> и <application>клијента е-поште</application> и <application>Прегледника помоћи</application>. Кликните на неки покретач да отворите одговарајући програм.</para></listitem>
+        </varlistentry>
+      	<varlistentry>
+      	  <term>Програмчић <application>Област обавештења</application></term>
+          <listitem><para>Приказује иконице других програма које могу захтевати вашу пажњу или којима ћете можда желети да приступите без пребацивања из тренутног прозора програма. За више о овоме, видите <xref linkend="panels-notification-area"/>.</para>
+          <para>Све док неки програм не дода иконицу у област обавештења, само уска трака је видљива.</para>
+          </listitem>
+        </varlistentry>
+
+         
+        <varlistentry>
+          <term>Програмчић <application>Часовник</application></term>
+          <listitem><para><application>Часовник</application> приказује тренутно време. Кликните на време да отворите мали календар. Такође можете видети карту света кликом на прошириви натпис <guilabel>Места</guilabel>. За више о овоме, видите <link xlink:href="help:nexaris-clock">Упутство програмчића часовника</link>.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Програмчић <application>Управљање јачином звука</application></term>
+          <listitem><para><application>Управљање јачином звука</application> вам омогућава да управљате јачином звука у звучницима на вашем систему. За више о овоме, видите упутство управљања јачином звука.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><default:indexterm xmlns="http://docbook.org/ns/docbook">
+            <primary>top edge panel</primary>
+            <secondary>window list icon</secondary>
+          </default:indexterm> Иконица <application>Бирача прозора</application></term>
+          <listitem><para><application>Бирач прозора</application> наводи све ваше отворене прозоре. Да бисте дали фокус прозору, кликните на иконицу бирача прозора у крајњем десном углу панела на горњој ивици, а затим одаберите прозор. За више о томе, видите <xref linkend="windows-focus"/>.</para></listitem>
+        </varlistentry>
+      </variablelist>
+    </section>
+
+    <section xml:id="bottom-panel"><info><title>Доњи ивични панел</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-3"/>        
+      <indexterm><primary>панели</primary> <secondary>панел на доњој ивици</secondary> <see>панел на доњој ивици</see></indexterm>
+      <indexterm><primary>панел на доњој ивици</primary> <secondary>увод</secondary></indexterm>
+      <para>По основи, панел на доњој ивици садржи следеће објекте:</para>
+      <note><para>Може бити да је ваша дистрибуција Мејта изменила ову основну поставу.</para></note>
+      <indexterm><primary>панел на доњој ивици</primary> <secondary>основни садржај</secondary></indexterm>            
+      <variablelist>
+      	<varlistentry>
+      		<term>Дугме <guibutton>Прикажи радну површ</guibutton></term>
+      		<listitem><para>Кликните на ово дугме да смањите све отворене прозоре и прикажете радну површ. Кликните поново да вратите све прозоре у претходно стање.</para></listitem>
+      	</varlistentry>
+      	<varlistentry>
+      		<term>Програмчић <application>Списак прозора</application></term>
+      		<listitem><para>Приказује дугме за сваки отворени прозор. <application>Списак прозора</application> вам омогућава да умањите и да вратите прозоре. За више о овоме, видите <xref linkend="windowlist"/>.</para></listitem>
+      	</varlistentry>
+      	<varlistentry>
+      		<term>Програмчић <application>Пребацивач радних простора</application></term>
+      		<listitem><para>Омогућава вам да се пребацујете између радних простора. За више о овоме, видите <xref linkend="overview-workspaces"/>.</para></listitem>
+      	</varlistentry>      	
+      </variablelist>
+    </section>
+  </section>
+
+  <section xml:id="gospanel-5"><info><title>Управљање панелима</title></info>
+    <!-- Desktop Overview / Panels / To Create Panels -->
+    <anchor xml:id="gosoverview-26"/>
+    <anchor xml:id="gospanel-11"/><!-- To Interact With a Panel -->
+    <indexterm><primary>панели</primary> <secondary>управљање</secondary></indexterm>
+    <para>Следећи одељак описује како да управљате вашим панелима.</para>
+    <para>Да бисте радили са панелом, морате да кликнете на слободно место на панелу, а не на било који од објеката који се на њему налазе. Ако су дугмад скривања видљива на панелу, такође можете кликнути средњим тастером миша или десним тастером миша на једно од њих да бисте изабрали панел.</para>
+
+    <section xml:id="gospanel-12"><info><title>Премештање панела</title></info>
+      <indexterm><primary>панели</primary> <secondary>премештање</secondary></indexterm>	  
+	  <para>Да преместите панел на другу страну екрана, притисните и држите <keycap>Алт</keycap> и превуците панел на ново место. Кликните на празно место на панелу да започнете превлачење.</para>
+      <para>Панел који није постављен да се рашири по читавој ширини екрана може бити превучен са ивице екрана и стављен било где другде. Видите <xref linkend="panel-properties"/> за појединостима о томе како да поставите својство ширења панела.</para>
+    </section>
+
+    <section xml:id="panel-properties"><info><title>Особине панела</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-28"/>         
+      <indexterm><primary>управник датотека</primary> <secondary>измена својстава</secondary></indexterm>
+      <para>Можете да измените својства сваког панела, као што је његов положај, понашање скривањаа и видљиви изглед.</para>
+      <para>Да измените својства панела, кликните десним тастером миша на празан простор на панелу, затим изаберите <guimenuitem>Својства</guimenuitem>. Прозорче <guilabel>Својства панела</guilabel> садржи два одељка, <guilabel>Опште</guilabel> и <guilabel>Позадина</guilabel>.</para>
+      
+      <section xml:id="panel-properties-general"><info><title>Картица општих својстава</title></info>
+        <para>На картици <guilabel>Опште</guilabel>, можете да измените величину панела, положај и својства скривања. Следећа табела описује елементе прозорчета у одељку <guilabel>Опште</guilabel>:</para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colname="colspec0" colwidth="28.57*"/>
+            <colspec colname="colspec1" colwidth="71.43*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>Елемент прозорчета</para>
+                </entry>
+                <entry>
+                  <para>Опис</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry colname="colspec0">
+                  <para><guilabel>Усмерење</guilabel></para>
+                </entry>
+                <entry colname="colspec1">
+                  <para>Изаберите положај панела на вашем систему. Кликните на жељени положај панела.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Величина</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Користите вртеће дугме да одредите величину панела.</para>
+                </entry>
+              </row>
+              <row>
+                <entry colname="colspec0">
+                  <para><guilabel>Рашири</guilabel></para>
+                </entry>
+                <entry colname="colspec1">
+                  <para>По основи, панел се шири читавом дужином ивице екрана на месту где се налази. Панел који се не шири може се преместити са ивица екрана на било који део екрана.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Сам сакриј</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Изаберите ову опцију ако желите да панел буде у потпуности видљив само када је показивач миша изнад њега. Панел се скрива изван екрана дуж своје најдуже ивице, остављајући уски део видљив дуж ивице радне површ. Померите показивач миша преко видљивог дела панела да га вратите у приказ.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Прикажи дугмиће за скривање</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Изаберите ову опцију да приказажете дугмад за скривање на сваком крају панела. Кликом на то дугме померате панел по дужини, склањајући га ван екрана, осим дугмета скривања на супротном крају. Кликните на ово дугме да вратите видљивост панела у потпуности.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Стрелице на дугмићима за скривање</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Изаберите ову опцију да прикажете стрелице на дугмићима за скривање, ако су дугмићи скривања укључени.</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+      </section>
+
+      <section xml:id="panel-properties-background"><info><title>Картица својстава позадине</title></info>
+        <para>Можете да изаберете врсту позадине за панел у картици <guilabel>Позадина</guilabel>. Избори су следећи:</para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colwidth="32.32*"/>
+            <colspec colwidth="67.68*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>Елемент прозорчета</para>
+                </entry>
+                <entry>
+                  <para>Опис</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Ништа (користи системску тему)</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Изаберите ову опцију да би панели користитли поставке из алата <xref linkend="prefs-theme"/>. Ово доводи до тога да позадина панела изгледа исто као остатак радне површи и програма.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Пуна боја</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Изаберите ову опцију да одредите једну боју за позадину панела. Кликните на дугме <guibutton>Боја</guibutton> да прикажете прозорче за одабир боје и из њега изаберите жељену боју.</para>
+                  <para>Користите клизач <guilabel>Врста</guilabel> да одредите степен провидности или непровидности за боју. На пример, да учините панел провидним, померите клизач <guilabel>Провидно</guilabel> на крај.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><guilabel>Слика за позадину</guilabel></para>
+                </entry>
+                <entry valign="top">
+                  <para>Изаберите ову опцију да одредите слику за позадину панела. Кликните на дугме да потражите датотеку слике. Када изаберете датотеку, кликните на <guibutton>У реду</guibutton>.</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+        
+        <!-- section folded in: preserve id for backwards compatibility: 2.12 -->
+        <anchor xml:id="gospanel-61"/>
+        <indexterm><primary>панели</primary> <secondary>промена позадине</secondary></indexterm>
+        <!-- Shaun, why does this bit here change the vertical space between the previous 
+        table and the following paragraph? -->
+             
+        <para>Можете такође да превучете боју или слику на панел да поставите боју или слику као позадину панела. Можете да превучете боју или слику из многих програма. На пример:</para>
+        <itemizedlist>
+          <listitem>
+            <para>Можете да превучете боју из било ког прозорчета бирача боје.</para>     
+          </listitem>
+          <listitem>
+            <para>Можете да превучете датотеку слике из <application>Цаје</application> управника датотека да је поставите као позадину панела.</para>     
+          </listitem>
+          <listitem>
+            <para>Можете да превучете боју или шаблон из прозорчета <guilabel>позадина и обележја</guilabel> (видите <xref linkend="caja-backgrounds-and-emblems"/>) у <application>Цаји</application> управника датотека на панел да је поставите као позадину.</para>         
+          </listitem>
+        </itemizedlist>
+        <para>Кликните <guibutton>Затвори</guibutton> да затворите прозорче <guilabel>Својства панела</guilabel>.</para>
+      </section>
+    </section>
+
+    <section xml:id="gospanel-7"><info><title>Скривање панела</title></info>
+      <indexterm><primary>панели</primary> <secondary>скривање</secondary></indexterm>
+      <para>Можете да сакријете или прикажете панел ако има дугмиће за скривање. Ако дугмићи за скривање нису видљиви на панелу, измените својства панела тако да дугмићи за скривање буду видљиви.</para>
+      <para>Дугмићи за скривање се налазе на оба краја панела. Дугмићи за скривање садрже изборну иконицу стрелице. Следећа илустрација приказује дугмиће за скривање.</para>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/four_hide_button.png" format="PNG"/> </imageobject> <textobject> <phrase>Водоравни и усправни панел, оба са дугмићима за скривање.</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para>Да сакријете панел, кликните на једно од дугмића за скривање. Панел ће се смањити у смеру стрелице на дугмету за скривање. Дугме за скривање на другом крају панела остаје видљиво.</para>
+      <para>Да поново прикажете скривени панел, кликните на видљиво дугме за скривање. Панел ће се раширити у смеру стрелице на дугмету за скривање. Сада су видљива оба дугмета за скривање.</para>
+      <para>Можете поставити панел да се сам скрива. Када подесите самостално скривање, панел се сам скрива када миш не показује на њега. Панел се поново појављује када покажете на део екрана на коме се налази. Да поставите панел да се сам скрива, измените својства панела према упутствима у <xref linkend="panel-properties"/>.</para>
+    </section>
+
+    <section xml:id="gospanel-10"><info><title>Додавање новог панела</title></info>
+      <indexterm><primary>панели</primary> <secondary>додавање новог</secondary></indexterm>
+      <para>Да додате панел, кликните десним тастером миша на слободно место на било којом панелу, а затим одаберите <guimenuitem>Нови панел</guimenuitem>. Нови панел бива додат на радну површ Мејта. Нови панел не садржи објекте, а можете га прилагодити својим жељама.</para>
+    </section>
+
+    <section xml:id="gospanel-31"><info><title>Брисање панела</title></info>
+      <!-- Desktop Overview / Panels / To Delete Panels -->
+      <anchor xml:id="gosoverview-508"/>
+      <indexterm><primary>панели</primary><secondary>брисање</secondary></indexterm>
+      <para>Да обришете панел са Мејтове радне површи, десни клик на панел који желите да обришете, затим изаберите <menuchoice><guimenuitem>Обришите овај панел</guimenuitem></menuchoice>.</para>
+      <note>
+        <para>Увек морате имати барем један панел на Мејтовој радној површи. Ако имате само један панел на Мејтовој радној површи, нећете моћи да га обришете.</para>
+      </note>
+    </section>
+  </section>
+  
+  <!-- =============================================== managing panel objects -->
+  <section xml:id="gospanel-8"><info><title>Објекти панела</title></info>
+    <!-- Desktop Overview / Panels / To Manipulate Panel Objects -->
+    <anchor xml:id="gosoverview-21"/>
+    <indexterm><primary>панели</primary> <secondary>објекти панела</secondary> <see>објекти панела</see></indexterm>
+    <para>Овај одељак описује објекте које можете да додате на панеле и да их користите са њих.</para>
+    <section xml:id="gospanel-100"><info><title>Деловање са објектима панела</title></info>
+      
+      <indexterm><primary>објекти панела</primary> <secondary>деловање са</secondary></indexterm>
+      <para>Ви користите дугмад миша да делујете са објектом панела на следеће начине:</para>
+      <variablelist>
+        <varlistentry>
+          <term>Леви клик</term>
+          <listitem>
+            <para>Покрећете објекат панела.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Средњи клик</term>
+          <listitem>
+            <para>Омогућава вам да ухватите објекат, затим да га превучете на ново место.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Десни клик</term>
+          <listitem>
+            <para>Отвара искачући изборник објекта панела.</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+
+      <section xml:id="gospanel-39"><info><title>Да изаберете програмче</title></info>
+        <indexterm><primary>програмчићи</primary> <secondary>бирање</secondary></indexterm>
+        <para>Нека ограничења се примењују тамо где можете кликнути на програмче како бисте приказали искачући изборник објекта панела или како бисте преместили програмче, као што следи:</para>
+        <itemizedlist>
+          <listitem>
+            <para>Неки програмчићи имају искачуће изборнике наредби програмчету специфичних који се отварају када десним тастером миша кликнете на одређене делове програмчета. На пример, програмче <application><xref linkend="windowlist"/></application> има усправну ручицу на левој страни, а дугмићи који представљају ваше прозоре на десној страни. Да отворите искачући изборник објекта панела за програмче <application>Списак прозора</application>, морате десним тастером миша кликнути на ручицу. Ако десним тастером миша кликнете на дугме са десне стране, отвориће се искачући изборник за дугме.</para>
+          </listitem>
+          <listitem>
+            <para>Неки програмчићи имају подручја која не можете користити за одабир програмчета. На пример, програмче <application>Линија наредби</application> има поље у које уносите наредбе. Не можете кликнути средњим или десним тастером миша на ово поље да бисте изабрали програмче. Уместо тога, притисните средњим или десним тастером миша на други део програмчета.</para>
+          </listitem>
+        </itemizedlist>
+      </section>
+    </section>
+
+    <section xml:id="panels-addobject"><info><title>Додавање објекта на панел</title></info>
+      <!-- preserve for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-15"/>   
+
+      <!-- Desktop Overview / Panels / To Add Objects to Panels -->
+      <anchor xml:id="gosoverview-4"/>
+      <anchor xml:id="gospanel-40"/><!-- To Add an Applet to a Panel -->
+      <indexterm><primary>објекти панела</primary> <secondary>додавање</secondary></indexterm>
+      <para>Да додате објекат на панел, обавите следеће кораке:</para>
+      <orderedlist>
+        <listitem><para>Десни клик на празан простор на панелу да отворите искачући изборник панела.</para></listitem>
+        <listitem><para>Изаберите <guisubmenu>Додај на панел</guisubmenu>.</para>
+          <para>Отвориће се прозорче <guilabel>Додај на панел</guilabel>. Доступни објекти панела су исписани азбучним редом, са <xref linkend="launchers"/> на врху.</para>
+          <tip><para>Можете да упишете део назива или описа објекта у пољу <guilabel>нађи</guilabel>. Ово ће сузити списак на те објекте који одговарају ономе што уписујете.</para>
+          <para>Да вратите читав списак, обришите текст у пољу <guilabel>нађи</guilabel>.</para>
+          </tip>
+        </listitem>
+        <listitem><para>Или превуците објекат са списка на панел или изаберите објекат са списка и кликните <guibutton>Додај</guibutton> да га додате на место на панелу где сте прво кликнули десним тастером миша.</para></listitem>
+      </orderedlist>
+      
+      <para>Такође можете да додате неку ставку из изборника <guimenu>Програми</guimenu> на панел: десни клик на ставку изборника и изаберите <guimenuitem>Додај овај покретач на панел</guimenuitem>.</para>
+
+      <para>Сваки покретач одговара <filename>„.desktop“</filename> датотеци. Можете да превучете <filename>„.desktop“</filename> датотеку на ваше панеле да додате покретач на панел.</para>
+<!--Each menu corresponds to a directory. You can drag the directory on to your panels to add the directory to the panel as a menu object. Is this still true?-->
+    </section>
+
+    <section xml:id="gospanel-9"><info><title>Измена својстава објекта</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-41"/><!-- To Modify Preferences for an Applet -->
+      <indexterm><primary>објекти панела</primary> <secondary>измена својстава</secondary></indexterm>
+      <para>Неки објекти панела, попут покретача и фиока, имају скуп повезаних својстава. Својства се разликују за сваку врсту објекта, и наводе детаље као што следи: <itemizedlist><listitem><para>Наредба која покреће програм покретача.</para></listitem><listitem><para>Место изворне датотеке за изборник.</para></listitem><listitem><para>Иконица која представља објекат.</para></listitem></itemizedlist></para>
+      <para>Да измените својства објекта, обавите следеће кораке:</para>
+      <orderedlist>
+        <listitem>
+          <indexterm><primary>искачући изборник објекта панела, илустрација</primary></indexterm>
+          <para>Десни клик на објекат да отворите искачући изборник објекта панела, као што је приказано у <xref linkend="gospanel-FIG-54"/>.</para>
+          <figure xml:id="gospanel-FIG-54"><info><title>Искачући изборник објекта панела</title></info>
+            
+            <screenshot>
+              <mediaobject><imageobject> <imagedata fileref="figures/panel_object_popup_menu.png" format="PNG"/> </imageobject> <textobject> <phrase>Искачући изборник објекта панела. Ставке изборника: својства, уклони са панела, закључај, премести.</phrase> </textobject></mediaobject>
+            </screenshot>
+          </figure>
+        </listitem>
+        <listitem>
+          <para>Изаберите <guimenuitem>Својства</guimenuitem>. Користите прозорче <guilabel>Својства</guilabel> да измените својства као што је захтевано. Својства у прозорчету <guilabel>Својства</guilabel> зависи од тога који објекат изаберете у кораку 1.</para>
+        </listitem>
+        <listitem>
+          <para>Затворите прозорче <guilabel>Својства</guilabel>.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+
+    <section xml:id="gospanel-32"><info><title>Премештање објекта панела</title></info>
+      <indexterm><primary>објекти панела</primary> <secondary>премештање</secondary></indexterm>
+      <para>Можете премештати објекте панела на панелу, и са једног панела на други. Такође можете премештати објекте између панела и полица.</para>
+      <para>Да преместите објект панела, средњи клик и држите објекат и превуците га на ново место. Када отпустите средње дугме миша, објекат се усидрава на ново место.</para>
+      <para>Или, можете да користите искачући изборник објекта панела да бисте га преместили, као што следи:</para>
+      <orderedlist>
+        <listitem>
+          <para>Десни клик на објекат, затим изаберите <guimenuitem>Премести</guimenuitem>.</para>
+        </listitem>
+        <listitem>
+          <para>Покажите на ново место за објекат, затим кликните било које дугме миша да усидрите објекат на то ново место. Ово место може бити на било ком од панела који су тренутно на Мејтовој радној површи.</para>
+        </listitem>
+      </orderedlist>
+      <para>Премештање објекта панела утиче на положај осталих објеката на панелу. Да управљате премештањем објеката на панелу, можете одредити режим превлачења. Да то урадите, притисните следеће тастере како будете премештали објекат панела:</para>
+      <informaltable frame="topbot">
+        <tgroup cols="3" colsep="0" rowsep="0">
+          <colspec colname="colspec2" colwidth="15.00*"/>
+          <colspec colname="colspec1" colwidth="30.00*"/>
+          <colspec colname="colspec3" colwidth="54.00*"/>
+          <thead>
+            <row rowsep="1">
+              <entry colname="colspec2">
+                <para>Кључ</para>
+              </entry>
+              <entry>
+                <para>Режим премештања</para>
+              </entry>
+              <entry colname="colspec3">
+                <para>Опис</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry colname="colspec2" valign="top">
+                <para>Без тастера</para>
+              </entry>
+              <entry colname="colspec1" valign="top">
+                <para>Премештање разменом</para>
+              </entry>
+              <entry colname="colspec3" valign="top">
+                <para>Објекти размењују места са другим објектима панела. Премештање разменом јесте основни режим премештања.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec2" valign="top">
+                <para>Тастер <keycap>Алт</keycap></para>
+              </entry>
+              <entry valign="top">
+                <para>Слободно премештање</para>
+              </entry>
+              <entry colname="colspec3" valign="top">
+                <para>Објекти прескачу преко осталих објеката панела на следећи празан простор на панелу.</para>
+              </entry>
+            </row>
+            <row>
+              <entry colname="colspec2" valign="top">
+                <para>Тастер <keycap>Шифт</keycap></para>
+              </entry>
+              <entry valign="top">
+                <para>Премештање гурањем</para>
+              </entry>
+              <entry colname="colspec3" valign="top">
+                <para>Објекат гура остале објекте панела дуж панела.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id="gospanel-566"><info><title>Закључавање објекта панела</title></info>
+      <indexterm><primary>објекти панела</primary> <secondary>закључавање</secondary></indexterm>
+      <indexterm><primary>закључавање објеката панела</primary></indexterm>
+      <para>Можете да закључате објекте панела тако да стално буду на истом месту на панелу. Користите ово ако не желите да неки објекти панела промене положај када премештате друге објекте панела.</para>
+      <para>Да закључате објекат на његово тренутно место на панелу, десни клик на објекат да отворите искачући изборник, затим изаберите <guimenuitem>Закључај на панел</guimenuitem>. Поништите ово да откључате објекат.</para>
+    </section>
+
+    <section xml:id="gospanel-33"><info><title>Уклањање објекта панела</title></info>
+      <indexterm><primary>објекти панела</primary> <secondary>уклањање</secondary></indexterm>
+      <para>Да уклоните објекат са панела, десни клик на објекат да отворите искачући изборник и затим изаберите <guimenuitem>Уклони са панела</guimenuitem>.</para>
+    </section>
+  </section>
+  
+  <!-- ============================================== big bag o' panel objects -->
+  <!-- <remark>won't work because of yelp topic clumping</remark>
+    <para>This section describes the different objects you can add to your panels.</para>
+    <para>For a list of the objects that are on the top and bottom panels by default, see <xref linkend="top-panel"/> and <xref linkend="bottom-panel"/>.</para>
+  -->
+  <section xml:id="gospanel-17"><info><title>Програмчићи</title></info>
+    <indexterm><primary>програмчићи</primary> <secondary>увод</secondary></indexterm>
+    <indexterm><primary>објекти панела</primary> <secondary>програмчићи</secondary> <see>програмчићи</see></indexterm>
+    <para>Програмче је мали програм чије корисничко сучеље пребива на панелу. Следећа фигура приказује следеће програмчиће, с лева на десно:</para>
+    <itemizedlist>
+      <listitem>
+        <para><application><xref linkend="windowlist"/></application>: Приказује прозоре тренутно отворене на систему.</para>
+      </listitem>
+      <listitem>
+        <para><application>Управљање јачином звука</application>: Омогућава вам да управљате јачином звука у звучницима на вашем систему.</para>
+      </listitem>
+      <listitem>
+        <para><link xlink:href="help:nexaris-clock"><application>Часовник</application></link>: Приказује тренутни датум и време..</para>
+      </listitem>
+    </itemizedlist>
+    <screenshot>
+      <mediaobject><imageobject> <imagedata fileref="figures/sample_applet.png" format="PNG"/> </imageobject> <textobject> <phrase>Програмчићи узорка. Контекст описује графику.</phrase> </textobject></mediaobject>
+    </screenshot>
+  </section>  
+
+  <section xml:id="launchers"><info><title>Покретачи</title></info>
+    <!-- preserve id for backwards compatibility: 2.12 -->
+    <anchor xml:id="gospanel-16"/>
+    <indexterm><primary>објекти панела</primary> <secondary>покретачи</secondary> <see>покретачи</see></indexterm>
+    <para><firstterm>Покретач</firstterm> јесте објекат који обавља нарочиту радњу када га отворите.</para>
+    <para>МОжете наћи покретаче на панелима, на траци изборника панела и на радној површи. Покретач је представљен иконицом на свим овим местима.</para>
+    <para>Можете користити покретач да урадите било шта од следећег:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Да покренете нарочити програм.</para>
+      </listitem>
+      <listitem>
+        <para>Да извршите наредбу.</para>
+      </listitem>
+      <listitem>
+        <para>Да отворите фасциклу.</para>
+      </listitem>
+      <listitem>
+        <para>Да отворите Веб прегледника на одређеној страници на Вебу.</para>
+      </listitem>
+      <listitem>
+        <para>Отворите посебне <firstterm>Јединствене ресурсне одреднике</firstterm> (URI). Мејтова радна површ садржи посебне ЈРО-е који вам омогућавају да приступите нарочитим функцијама из управника датотека. <default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>special URI
+locations</primary><secondary>and launchers</secondary></default:indexterm></para>
+      </listitem>
+    </itemizedlist>
+
+    <para>Можете да измените својства покретача. На пример, у својства покретача спадају назив покретача, иконица која представља покретач, и како покретач ради. За више о овоме, видите <xref linkend="launchers-modify"/>.</para>
+    <note><para>У одређеним приликама, покретач у изборнику неће приказати иконицу. На пример, ако не наводи ниједну иконицу за приказивање, или ако је читав изборник постављен да не приказује иконице.</para></note>
+
+    <section xml:id="gospanel-34"><info><title>Додавање покретача на панел</title></info>
+      <indexterm><primary>покретачи</primary> <secondary>додавање на панел</secondary></indexterm>
+      <para>Можете додати покретач на панел на један од следећих начина:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Из искачућег изборника панела</para>
+          <para>Десни клик на празно место на панелу, затим изаберите <guimenu>Додај на панел</guimenu>. Отвориће се прозорче <guilabel>Додај на панел</guilabel> (видите <xref linkend="panels-addobject"/>).</para>
+          <para>Да направите нови покретач, изаберите <guilabel>Произвољни покретач програма</guilabel> са списка. Приказаће се прозорче <guilabel>Направите покретал</guilabel>. За више информација о својствима у овом прозорчету, видите <xref linkend="launchers-properties"/>.</para>
+          <para>Или, да додате постојећи покретач на панел, изаберите <guilabel>Покретач програма</guilabel> са списка. Изаберите покретач који желите да додате са списка ставки изборника.</para>
+        </listitem>
+        <listitem>
+          <para>Из било ког изборника</para>
+          <para>Да додате покретач на панел из изборника, урадите нешто од следећег:</para>
+          <itemizedlist>
+            <listitem><para>Отворите изборник који садржи покретач. Превуците покретач на панел.</para></listitem>
+            <listitem><para>Отворите изборник који садржи покретач и кликните десним тастером миша на наслов покретача. Изаберите <guimenuitem>Додај овај покретач на панел</guimenuitem>. Ова метода ће радити само ако се покретач налази у подизборнику изборника који сте отворили.</para></listitem>
+          </itemizedlist>
+        </listitem>
+        <listitem>
+          <para>Из управника датотека</para>
+          <para>Да додате покретач на панел из управника датотека, нађите <filename>„.desktop“</filename> датотеку за покретач на вашем систему датотека, затим превуците <filename>„.desktop“</filename> датотеку на панел.</para>
+        </listitem>
+      </itemizedlist>
+    </section>
+
+    <section xml:id="launchers-modify"><info><title>Измена покретача</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-36"/>        
+      <indexterm><primary>покретачи</primary> <secondary>измена својстава</secondary></indexterm>
+      <para>Да измените својства покретача на панелу, обавите следеће кораке:</para>
+      <orderedlist>
+        <listitem>
+          <para>Десни клик на покретач да отворите искачући изборник објекта панела. </para>
+        </listitem>
+        <listitem>
+          <para>Изаберите <guimenuitem>Својства</guimenuitem>. Користите прозорче <guilabel>Својства покретача</guilabel> да измените својства као што је захтевано. За више информација о прозорчету <guilabel>Својства покретача</guilabel> видите <xref linkend="launchers-properties"/>.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните <guibutton>Затвори</guibutton> да затворите прозорче <guilabel>Својства покретача</guilabel>.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+
+    <section xml:id="launchers-properties"><info><title>Поставке покретача</title></info> 
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-52"/><!-- To Create a Launcher With the Create Launcher Dialog -->
+         
+      <para>Када правите или уређујете покретач, следећа својства се могу поставити:</para>
+      <variablelist>
+        <varlistentry><term>Врста</term>
+          <listitem>
+            <para>Користите падајући списак да одредите да ли овај покретач покреће неки програм или отвара путању:</para>
+            <variablelist>
+              <varlistentry><term>Програм</term>
+                <listitem>
+                  <para>Покретач покреће програм.</para>
+                </listitem>     
+              </varlistentry>
+              <varlistentry><term>Програм у терминалу</term>
+                <listitem>
+                  <para>Покретач покреће програм у прозору терминала.</para>
+                </listitem>     
+              </varlistentry>
+              <varlistentry><term>Место</term>
+                <listitem>
+                  <para>Покретач отвара датотеку, веб страницу или друга места.</para>
+                </listitem>
+              </varlistentry>
+            </variablelist>
+            <para>Ако уређујете покретач места, овај падајући изборник неће бити приказан. Ако уређујете покретач програма, опција <guilabel>Места</guilabel> неће бити доступна.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry><term>Назив</term>
+          <listitem>
+            <para>Ово је назив који се приказује ако додате покретач у изборник или на радну површ.</para>
+          </listitem>     
+        </varlistentry>
+        <varlistentry><term>Наредба</term>
+          <listitem>
+            <para>За покретач програма, наведите наредбу за извршавање када кликнете на њега. За примере наредби, видите <xref linkend="launchers-properties-commands"/>.</para>
+          </listitem>     
+        </varlistentry>
+        <varlistentry><term>Место</term>
+          <listitem>
+            <para>За покретач места, наведите место које ће се отворити. Кликните <guibutton>Разгледај</guibutton> да изаберете место на вашем рачунару, или упушите веб адресу за покретање веб странице. За примере места, видите <xref linkend="launchers-properties-commands"/></para>
+          </listitem>     
+        </varlistentry>
+        <varlistentry><term>Напомена</term>
+          <listitem>
+            <para>Ово се приказује као облачић када покажете на иконицу покретача на панелу.</para>
+          </listitem>     
+        </varlistentry>
+      </variablelist>
+      
+      <para>Да измените иконицу покретача, кликните на дугме које показује тренутну иконицу. Биће приказано прозорче бирача иконица. Из њега изаберите иконицу.</para>
+  
+      <section xml:id="launchers-properties-commands"><info><title>Наредбе и места покретача</title></info>
+        <!-- Maintained for backwards compatibility: 2.14 -->
+        <anchor xml:id="gospanel-556"/>        
+        <para>Примере наредби и места која можете користити у прозорчету <guilabel>Својства покретача</guilabel> можете наћи испод.</para>
+        
+        <para>Ако изаберете <guilabel>Програм</guilabel> или <guilabel>Програм у терминалу</guilabel> из падајућег поља <guilabel>Врста</guilabel>, биће приказано текстуално поље <guilabel>Наредба</guilabel>. Скедећа табела приказује неке примере наредби и радњи које наредба извршава:</para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colname="colspec0" colwidth="47.36*"/>
+            <colspec colname="colspec1" colwidth="52.64*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>Пример наредбе програма</para>
+                </entry>
+                <entry>
+                  <para>Радња</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry colname="colspec0" valign="top">
+                  <para><command>pluma</command></para>
+                </entry>
+                <entry colname="colspec1" valign="top">
+                  <para>Покреће програм <application>плуму</application> уређивач текста.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><command>pluma /Лична фасцикла/корисник/Моје богатство.txt</command></para>
+                </entry>
+                <entry valign="top">
+                  <para>Отвара датотеку <filename>/Лична фасцикла/корисник/Моје богатство.txt</filename> у програму <application>плума</application> уређивачу текста.</para>
+                </entry>
+              </row>
+              <row>
+                <entry colname="colspec0" valign="top">
+                  <para><command>caja /Лична фасцикла/корисник/Пројекти</command></para>
+                </entry>
+                <entry colname="colspec1" valign="top">
+                  <para>Отвара фасциклу <filename>/Лична фасцикла/корисник/Пројекти</filename> у прозору прегледника датотека.</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+        <para>Ако изаберете <guilabel>Место</guilabel> из падајућег списка <guilabel>Врста</guilabel>, биће приказано текстуално поље <guilabel>Место</guilabel>. Следећа табела показује неке примере места и радње које ће се десити ако кликнете на покретач:<default:indexterm xmlns="http://docbook.org/ns/docbook"><primary>special URIs</primary><secondary>launchers</secondary></default:indexterm></para>
+        <informaltable frame="topbot">
+          <tgroup cols="2" colsep="0" rowsep="0">
+            <colspec colname="colspec0" colwidth="47.36*"/>
+            <colspec colname="colspec1" colwidth="52.64*"/>
+            <thead>
+              <row rowsep="1">
+                <entry>
+                  <para>Пример места</para>
+                </entry>
+                <entry>
+                  <para>Радња</para>
+                </entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry colname="colspec0" valign="top">
+                  <para><command>датотека:///Лична фасцикла/корисник/Моје богатство.txt</command></para>
+                </entry>
+                <entry colname="colspec1" valign="top">
+                  <para>Отвара датотеку <filename>/Лична фасцикла/корисник/Моје богатство.txt</filename> у основном прегледнику за ту врсту датотеке.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><command>датотека:///Лична фасцикла/корисник/Пројекти</command></para>
+                </entry>
+                <entry valign="top">
+                  <para>Отвара фасциклу <filename>/Лична фасцикла/корисник/Пројекти</filename> у прозору прегледника датотека.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><command>https://nexaris-desktop.org</command></para>
+                </entry>
+                <entry valign="top">
+                  <para>Отвара Мејтов веб сајт у вашем основном прегледнику.</para>
+                </entry>
+              </row>
+              <row>
+                <entry valign="top">
+                  <para><command>ftp://ftp.nexaris-desktop.org</command></para>
+                </entry>
+                <entry valign="top">
+                  <para>Отвара Мејтов ФТП сајт у вашем основном прегледнику.</para>
+                </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+      </section>
+    </section>    
+  </section>
+
+  <section xml:id="gospanel-557"><info><title>Дугмад</title></info>
+    <indexterm><primary>дугмад</primary> <secondary>додавање на панел</secondary></indexterm>
+    <indexterm><primary>дугмад радње</primary> <see>дугмад</see></indexterm>
+    <para>Можете додати дугмад на ваше панеле да обезбедите брзи приступ општим радњама и функцијама.</para>
+
+    <section xml:id="gospanel-563"><info><title>Дугме за приморавање затварања</title></info>
+      <indexterm><primary>дугмад</primary> <secondary>Приморај затварање</secondary></indexterm>
+      <indexterm><primary>објекти панела</primary> <secondary>дугме за приморавање затварања</secondary></indexterm>
+      <indexterm><primary>дугме за приморавање затварања</primary></indexterm>
+      <indexterm><primary>окончавање програма</primary></indexterm>
+      <indexterm><primary>програми</primary> <secondary>окончавање</secondary></indexterm>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/force_quit.png" format="PNG"/> </imageobject> <textobject> <phrase>Иконица присилног затварања.</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para>Дугме <guibutton>присилног затварања</guibutton> вам омогућава да кликнете на прозор да бисте присилили затварање програма. Ово дугме је корисно ако желите да окончате програм који не одговара на ваше наредбе, ако је програм, на пример, замрзнут или је отказао.</para>
+      <para>Да додате дугме <guibutton>Приморај затварање</guibutton> на панел, десни клик на празан простор на панелу. Изаберите <guimenu>Додај на панел</guimenu>, затим изаберите <application>Приморај затварање</application> из прозорчета „Додај на панел“. Видите <xref linkend="panels-addobject"/> за више о томе.</para>
+      <para>Да окончате програма, кликните на дугме <guibutton>Приморај затварање</guibutton>, затим кликните на прозор програма који желите да окончате. Ако не желите да окончате програм након што сте кликнули на дугме <guibutton>Приморај затварање</guibutton>, притисните <keycap>Esc</keycap>.</para>
+    </section>
+
+    <section xml:id="panel-lock-screen"><info><title>Дугме закључавања екрана</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-21"/>
+
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/lockscreen_icon.png" format="PNG"/> </imageobject> <textobject> <phrase>Иконица закључавања екрана.</phrase> </textobject></mediaobject>
+      </screenshot>
+      <indexterm><primary>дугмад</primary> <secondary>Закључај</secondary></indexterm>
+      <indexterm><primary>објекти панела</primary> <secondary>дугме за закључавање</secondary></indexterm>
+      <indexterm><primary>Дугме закључавања</primary></indexterm>
+      <indexterm><primary>закључавање екрана</primary></indexterm>
+      <para>Дугме <guibutton>Закључај екран</guibutton> закључава ваш екран и покреће вашег чувара екрана када кликнете на њега. Да поново приступите вашој сесији, мораћете да унесете вашу лозинку.</para>
+      <para>Да додате дугме <guibutton>Закључај екран</guibutton> на панел, десни клик на празан простор на панелу. Изаберите <guimenu>Додај на панел</guimenu>, затим изаберите <application>Закључај екран</application> из прозорчета „Додај на панел“. Видите <xref linkend="panels-addobject"/> за више о томе.</para>
+      <para>Десни клик на дугме <guibutton>Закључај екран</guibutton> да отворите изборник наредби које се односе на чувар екрана. <xref linkend="gosstartsession-TBL-83"/> описује наредбе које су доступне из изборника.</para>
+      <table frame="topbot" xml:id="gosstartsession-TBL-83"><info><title>Ставке изборника закључавања екрана</title></info>
+        <tgroup cols="2" colsep="0" rowsep="0">
+          <colspec colname="colspec0" colwidth="43.55*"/>
+          <colspec colname="colspec1" colwidth="56.45*"/>
+          <thead>
+            <row rowsep="1">
+              <entry>
+                <para>Ставка изборника</para>
+              </entry>
+              <entry>
+                <para>Функција</para>
+              </entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry valign="top">
+                <para><guimenuitem>Покрени чувара екрана</guimenuitem></para>
+              </entry>
+              <entry valign="top">
+                <para>Одмах покреће чувара екрана.</para>
+                <para>Ово ће такође закључати екран ако сте поставили <guilabel>Закључај екран када је чувар екрана покренут</guilabel> у алату поставки <application>чувара екрана</application>.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guimenuitem>Закључај екран</guimenuitem></para>
+              </entry>
+              <entry valign="top">
+                <para>Одмах закључава екран. Ова наредба обавља исту функцију као када кликнете на дугме <guibutton>Закључај екран</guibutton>.</para>
+              </entry>
+            </row>
+            <row>
+              <entry valign="top">
+                <para><guimenuitem>Својства</guimenuitem></para>
+              </entry>
+              <entry valign="top">
+                <para>Отвара алат <xref linkend="prefs-screensaver"/>, у коме можете да подесите врсту чувара екрана који је приказан када закључате екран.</para>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section xml:id="gospanel-20"><info><title>Дугме одјављивања</title></info>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/logout_icon.png" format="PNG"/> </imageobject> <textobject> <phrase>Иконица одјављивања.</phrase> </textobject></mediaobject>
+      </screenshot>
+      <indexterm><primary>дугмад</primary> <secondary>Одјави ме</secondary></indexterm>
+      <indexterm><primary>објекти панела</primary> <secondary>дугме за одјављивање</secondary></indexterm>
+      <indexterm><primary>Дугме за одјављивање</primary></indexterm>
+      <para>Дугме <guibutton>Одјави ме</guibutton> вам омогућава да се одјавите из Мејтове сесије или се пребаците на други кориснички налог.</para>
+      <para>Да додате дугме <guibutton>Одјави ме</guibutton> на панел, десни клик на празан простор на панелу. Изаберите <guimenu>Додај на панел</guimenu>, затим изаберите <application>Одјави ме</application> из прозорчета „Додај на панел“. Видите <xref linkend="panels-addobject"/> за више о томе.</para>
+      <para>Да се одјавите са ваше сесије или да промените корисника, кликните на дугме <guibutton>Одјави ме</guibutton> а затим кликните на одговарајуће дугме у прозорчету које ће се појавити.</para>
+    </section>
+
+    <section xml:id="gospanel-555"><info><title>Дугме покретања</title></info>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/run_button.png" format="PNG"/> </imageobject> <textobject> <phrase>Иконица покретања програма.</phrase> </textobject></mediaobject>
+      </screenshot>
+      <indexterm><primary>дугмад</primary> <secondary>Покрени</secondary></indexterm>
+      <indexterm><primary>објекти панела</primary> <secondary>дугме за покретање</secondary></indexterm>
+      <indexterm><primary>Дугме за покретање</primary></indexterm>
+      <para>Дугме <guibutton>Покрени</guibutton> отвара прозорче <guilabel>Покрени програм</guilabel>, које вам омогућава да покренете програм његовим бирањем са списка.</para>
+      <para>Да додате дугме <guibutton>Покрени</guibutton> на панел, десни клик на празан простор на панелу. Изаберите <guimenu>Додај на панел</guimenu>, затим изаберите <application>Покрени</application> из прозорчета „Додај на панел“. Видите <xref linkend="panels-addobject"/> за више о томе.</para>
+      <para>Да отворите прозорче <application>Покрени програм</application>, кликните на дугме <guibutton>Покрени</guibutton>.</para>
+      <para>За више о прозорчету <guilabel>Покрени програм</guilabel>, видите <xref linkend="gospanel-23"/>.</para>
+    </section>
+
+    <section xml:id="gospanel-554"><info><title>Дугме претраге</title></info>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/searchtool_button.png" format="PNG"/> </imageobject> <textobject> <phrase>Иконица алата претраге.</phrase> </textobject></mediaobject>
+      </screenshot>
+      <indexterm><primary>дугмад</primary> <secondary>Тражи</secondary></indexterm>
+      <indexterm><primary>објекти панела</primary> <secondary>дугме за претрагу</secondary></indexterm>
+      <indexterm><primary>Дугме претраге</primary></indexterm>
+      <para>Дугме <guibutton>Тражи</guibutton> отвара <application>Алат за претрагу</application>, који вам омогућава да тражите датотеке на рачунару.</para>
+      <para>Да додате дугме <guibutton>претраге</guibutton> на панел, десни клик на празан простор на панелу. Изаберите <guimenu>Додај на панел</guimenu>, затим изаберите <application>Тражи датотеке</application> из прозорчета „Додај на панел“. Видите <xref linkend="panels-addobject"/> за више о томе.</para>
+      <para>Да отворите <application>Алат за претрагу</application>, кликните на дугме <guibutton>Тражи</guibutton>.</para>
+      <para>За више информација о <application>алату за претрагу</application>, видите <link xlink:href="help:nexaris-search-tool">Упутство алата за претрагу</link>.</para>
+    </section>
+
+    <section xml:id="gospanel-564"><info><title>Дугме за приказивање радног простора</title></info>
+      <indexterm><primary>дугмад</primary> <secondary>Умањи прозоре</secondary></indexterm>
+      <indexterm><primary>објекти панела</primary> <secondary>дугме за смањивање прозора</secondary></indexterm>
+      <indexterm><primary>Дугме за смањивање прозора</primary></indexterm>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/show_desktop_button.png" format="PNG"/> </imageobject> <textobject> <phrase>Иконица приказивања радне површи.</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para>Можете да користите дугме <guibutton>Прикажи радну површ</guibutton> да умањите све отворене прозоре и да прикажете радну површ.</para>
+      <para>Да додате дугме <guibutton>Прикажи радну површ</guibutton> на панел, десни клик на празан простор на панелу. Изаберите <guimenu>Додај на панел</guimenu>, затим изаберите <application>Прикажи радну површ</application> из прозорчета „Додај на панел“. Видите <xref linkend="panels-addobject"/> за више о томе.</para>
+      <para>Да умањите све прозоре и прикажете радну површ, кликните на дугме <guibutton>Прикажи радну површ</guibutton>. Да вратите све прозоре на њихово претходно стање, опет кликните на њега.</para>
+    </section>
+  </section>
+
+  <section xml:id="panel-menus"><info><title>Изборници</title></info>
+    <!-- Desktop Overview / Menus -->
+    <anchor xml:id="gosoverview-42"/>
+    <anchor xml:id="gospanel-37"/>
+
+    <indexterm><primary>изборници</primary> <secondary>додавање на панел</secondary></indexterm>
+    <indexterm><primary>објекти панела</primary> <secondary>изборници</secondary></indexterm>
+    <para>Можете додати следеће врсте изборника на панеле:</para>
+    <itemizedlist>
+      <listitem>
+        <para><guimenu>Класични изборник</guimenu>: Можете да приступите скоро свим уобичајеним програмима, наредбама, и опцијама подешавања из изборника у класичном изборнику. Садржи изборнике <guimenu>Програми</guimenu>, <guimenu>Пречице</guimenu>, и <guimenu>Систем</guimenu>.</para>
+        <para>Да додате <guibutton>Класични изборник</guibutton> на панел, десни клик на празан простор на панелу. Изаберите <guimenu>Додај на панел</guimenu>, затим изаберите <application>Класични изборник</application> из прозорчета „Додај на панел“. Видите <xref linkend="panels-addobject"/> за више о томе.</para>
+      </listitem>
+      <listitem>
+        <para><guimenu>Сажети изборник</guimenu>: Садржи исте ставке као класични изборник, али их организује у један изборник уместо у три, те тако заузима мање места на панелу.</para>
+        <para>Да додате <guibutton>Сажети изборник</guibutton> на панел, десни клик на празан простор на панелу. Изаберите <guimenu>Додај на панел</guimenu>, затим изаберите <application>Сажети изборник</application> из прозорчета „Додај на панел“. Видите <xref linkend="panels-addobject"/> за више о томе.</para>
+      </listitem>
+      <listitem>
+        <para><guimenu>Подизборници</guimenu>: Можете да додате подизборник класичног или сажетог изборника директно на панел. На пример, можете додати подизборник <guimenu>Игре</guimenu> из изборника <guimenu>Програми</guimenu> на панел.</para>
+        <para>Да додате подизборник на панел, отворите подизборник, десни клик на покретач, затим изаберите <menuchoice><guimenu>Цео изборник</guimenu><guimenuitem>Додај ово на панел као изброник</guimenuitem></menuchoice>.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+
+  <section xml:id="gospanel-18"><info><title>Фиоке</title></info>
+    <indexterm><primary>објекти панела</primary> <secondary>фиоке</secondary> <see>фиоке</see></indexterm>
+    <para>Фиока је проширење панела. Фиоку можете отворити и затворити на исти начин на који можете приказати и сакрити панел. Фиока може садржати све објекте панела, укључујући покретаче, изборнике, програмчиће и друге фиоке. Када отворите фиоку, можете да користите објекте на исти начин као и објекте на панелу.</para>
+    <para>Следећа фигура приказује отворену фиоку која садржи два објекта панеле.</para>
+    <screenshot>
+      <mediaobject><imageobject> <imagedata fileref="figures/open_drawer.png" format="PNG"/> </imageobject> <textobject> <phrase>Отворена фиока. Контекст описује графику.</phrase> </textobject></mediaobject>
+    </screenshot>
+    <para>Стрелица на иконици показује да представља фиоку или изборник.</para>
+    <para>Можете додати, преместити и уклонити објекте из фиоке на исти начин као што то радите са објектима на панелима.</para>
+
+    <section xml:id="gospanel-42"><info><title>Да отворите и затворите фиоку</title></info>
+      <indexterm><primary>фиоке</primary> <secondary>отварање</secondary></indexterm>
+      <indexterm><primary>фиоке</primary> <secondary>затварање</secondary></indexterm>
+      <para>Да отворите фиоку, кликните на иконицу фиоке на панелу. Можете да затворите фиоку на следеће начине:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Кликните на иконицу фиоке.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните на дугме скривања фиоке.</para>
+        </listitem>
+      </itemizedlist>
+    </section>
+
+    <section xml:id="gospanel-420"><info><title>Да додате фиоку на панел</title></info>
+      <indexterm><primary>фиоке</primary> <secondary>додавање на панел</secondary></indexterm>
+      <para>Можете додати фиоку на панел на један од следећих начина:</para>
+      <variablelist>
+      <varlistentry>
+        <term>Из искачућег изборника панела</term>
+        <listitem>
+          <orderedlist>
+            <listitem><para>Десни клик на паразан простор на панелу, затим изаберите <guimenuitem>Додај на панел</guimenuitem>.</para></listitem>
+            <listitem><para>У прозорчету <application>Додај на панел</application>, изаберите <guilabel>Фиока</guilabel>. Кликните <guibutton>Додај</guibutton>, затим кликните <guibutton>Затвори</guibutton>.</para></listitem>
+          </orderedlist>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Из било ког изборника</term>
+        <listitem>
+          <para>Можете да додате изборник као објекат фиоке на панел.</para>
+          <para>Да додате изборник као фиоку на панел, отворите изборник са панела. Десни клик на неки покретач у изборнику, затим изаберите <menuchoice><guimenu>Цео изборник</guimenu><guimenuitem>Додај ово као фиоку на панел</guimenuitem></menuchoice>.</para>
+        </listitem>
+      </varlistentry>
+      </variablelist>
+    </section>
+
+    <section xml:id="gospanel-54"><info><title>Да додате објекат у фиоку</title></info>
+      <indexterm><primary>фиоке</primary> <secondary>додавање објеката у</secondary></indexterm>
+      <para>Можете додати објекат у фиоку на исти начин као што додајете објекте на панеле. За више информација, видите <xref linkend="panels-addobject"/>.</para>
+    </section>
+
+    <section xml:id="gospanel-550"><info><title>Да измените својстав фиоке</title></info>
+      <indexterm><primary>фиоке</primary> <secondary>измена својстава</secondary></indexterm>
+      <para>Можете појединачно да измените својства сваке фиоке. На пример, можете да измените видни изглед фиоке и то да ли има дугмад за скривање.</para>
+      <para>Да измените својства за фиоку, обавите следеће кораке:</para>
+      <orderedlist>
+        <listitem>
+          <para>Десни клик на фиоку, затим изаберите <guimenuitem>Својства</guimenuitem> да прикажете прозорче <guilabel>Својства фиоке</guilabel>. Прозорче приказује одељак <guilabel>Опште</guilabel>.</para>
+        </listitem>
+        <listitem>
+          <para>Изаберите својства за фиоку у прозорчету. Следећа табела описује елементе у одељку <guilabel>Опште</guilabel>:</para>
+          <informaltable frame="topbot">
+            <tgroup cols="2" colsep="0" rowsep="0">
+              <colspec colname="colspec0" colwidth="28.57*"/>
+              <colspec colname="colspec1" colwidth="71.43*"/>
+              <thead>
+                <row rowsep="1">
+                  <entry>
+                    <para>Елемент прозорчета</para>
+                  </entry>
+                  <entry>
+                    <para>Опис</para>
+                  </entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry colname="colspec0">
+                    <para><guilabel>Величина</guilabel></para>
+                  </entry>
+                  <entry colname="colspec1">
+                    <para>Одредите ширину фиоке када је отворена.</para>
+                  </entry>
+                </row>
+                <row>
+                  <entry colname="colspec0">
+                    <para><guilabel>Иконица</guilabel></para>
+                  </entry>
+                  <entry colname="colspec1">
+                    <para>Изаберите иконицу која представља фиоку. Кликните на дугме <guibutton>Иконица</guibutton> да прикажете прозорче бирача иконице. Изаберите иконицу из прозорчета и кликните <guibutton>У реду</guibutton> да потврдите избор.</para>
+                  </entry>
+                </row>
+                <row>
+                  <entry valign="top">
+                    <para><guilabel>Прикажи дугмиће за скривање</guilabel></para>
+                  </entry>
+                  <entry valign="top">
+                    <para>Изаберите ову опцију да прикажете дугмад за скривање на фиоци. Када кликнете на једно од дугмади, фиока ће се затворити.</para>
+                  </entry>
+                </row>
+                <row>
+                  <entry valign="top">
+                    <para><guilabel>Стрелице на дугмићима за скривање</guilabel></para>
+                  </entry>
+                  <entry valign="top">
+                    <para>Изаберите ову опцију да прикажете стрелице на дугмићима за скривање, ако су дугмићи за скривање укључени.</para>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </informaltable>
+        </listitem>
+        <listitem>
+          <para>Можете користити одељак <guilabel>Позадина</guilabel> да поставите позадину за фиоку. За информације о томе како да попуните одељак <guilabel>Позадина</guilabel>, видите <xref linkend="panel-properties"/>. Можете такође да превучете боју или слику на фиоку да поставите боју или слику као позадину фиоке. За више информација, видите <xref linkend="panel-properties-background"/>.</para>
+        </listitem>
+        <listitem>
+          <para>Кликните <guibutton>Затвори</guibutton> да затворите прозорче <guilabel>Својства фиоке</guilabel>.</para>
+        </listitem>
+      </orderedlist>
+    </section>
+  </section>
+
+  <section xml:id="panel-default"><info><title>Основни објекти панела</title></info>
+    <!-- a temporary home for things that should one day be in a greater list of panel objects -->
+    
+    <para>Овај одељак покрива објекте панела који се појављују на основној Мејтовој радној површи.</para>
+    
+    <section xml:id="panel-windowselector"><info><title>Програмче бирача прозора</title></info> 
+      <!-- preserve for backwards compatibility: 2.12 -->
+      <anchor xml:id="gosmarco-27"/>
+
+      <indexterm><primary>панел на горњој ивици</primary> <secondary>иконица бирача прозора</secondary></indexterm>
+      <indexterm><primary>бирач прозора</primary> <secondary>панел на горњој ивици</secondary></indexterm>
+      <para>Можете да видите списак свих прозора који су тренутно отворени. Можете такође да изаберете прозор коме ћете дати фокус. Да видите списак прозора, кликните на програмче <application>Бирач прозора</application>. Следећа слика приказује пример програмчета <application>Бирач прозора</application>:</para>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/openwindows_menu.png" format="PNG"/> </imageobject> <textobject> <phrase>Програмче бирача прозора приказано са горњег панела.</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para>Да дате фокус прозору, изаберите прозор из програмчета <application>Бирач прозора</application>.</para>
+      <para><application>Бирач прозора</application> исписује прозоре на свим радним просторима. Прозори на свим радним просторима осим на текућем радном простору се исписују испод раздвојне линије.</para>
+    </section>  
+
+    <section xml:id="panels-notification-area"><info><title>Програмче обавештајне зоне</title></info>
+      <!-- preserve id for backwards compatibility: 2.12 -->
+      <anchor xml:id="gospanel-567"/>
+
+      <indexterm><primary>програмчићи</primary> <secondary>Обавештајна зона</secondary></indexterm>
+      <indexterm><primary>објекти панела</primary> <secondary>Обавештајна зона</secondary></indexterm>
+      <indexterm><primary>Програмче обавештајне зоне</primary></indexterm>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/notification_area_icon.png" format="PNG"/> </imageobject> <textobject> <phrase>Иконица обавештајне зоне.</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para>Програмче <application>обавештајне зоне</application> приказује иконице из разних програма да прикажу активност у програму. На пример, када користите програм <application>ЦД пуштач</application> за пуштање ЦД дискова, иконица ЦД диска се приказује у програмчету <application>Обавештајна зона</application>. График изнад илуструје иконицу ЦД диска у програмчету <application>Обавештајна зона</application>.</para>
+    </section>
+     
+    <section xml:id="goseditmainmenu-65"><info><title>Класични изборник</title></info>
+      <screenshot>
+        <mediaobject><imageobject> <imagedata fileref="figures/menu_bar_applet.png" format="PNG"/> </imageobject> <textobject> <phrase>Програмче класичног изборника. Изборници: Програми, Пречице, Систем.</phrase> </textobject></mediaobject>
+      </screenshot>
+      <para><application>Класични изборник</application> садржи изборнике <guimenu>Програми</guimenu>, <guimenu>Пречице</guimenu> и <guimenu>Систем</guimenu>. Можете да приступите скоро свим стандардним програмима, наредбама и опцијама подешавања из <application>Класичног изборника</application>. За више о коришћењу Класичног изборника, видите <xref linkend="menubar"/>.</para>
+    </section>
+
+<!-- This has been pasted from the Window List manual so that the Window List applet help is integrated into the GUG. -->
+<!-- This section needs gross refactoring (making task-based for starters) -->
+
+ <section xml:id="windowlist"><info><title>Списак прозора</title></info>
+	 <para>Програмче <application>Списак прозора</application> вам омогућава управљање прозорима који су отворени на Мејтовој радној површи. Списак прозора користи дугме за представљање сваког прозора или групе прозора који су отворени. Стање дугмади у програмчету варира у зависности од стања прозора који дугме представља. Следећа табела објашњава могућа стања дугмади <application>Списак прозора</application>.</para>
+	<informaltable>
+	<tgroup cols="2">
+	<colspec colname="col1"/>
+	<colspec colname="col2"/>
+	<thead>
+	<row valign="top">
+	<entry colname="col1"><para>Савезна покрајина</para></entry>
+	<entry colname="col2"><para>Показује...</para></entry>
+	</row>
+	</thead>
+	<tbody>
+	<row valign="top">
+	<entry colname="col1"><para>Дугме је притиснуто.</para></entry>
+	<entry colname="col2"><para>Прозор је у фокусу.</para></entry>
+	</row>
+	<row valign="top">
+	<entry colname="col1"><para>Дугме изгледа замућено. Текст дугмета је окружен средњим заградама.</para></entry>
+	<entry colname="col2"><para>Прозор је умањен.</para></entry>
+	</row> 
+	<row valign="top">
+	<entry colname="col1"><para>Дугме није притиснуто, и није замућено.</para></entry>
+	<entry colname="col2"><para>Прозор је приказан на радној површи и није умањен.</para></entry>
+	</row>
+	<row valign="top">
+	<entry colname="col1"><para>Постоји број у заградама на крају наслова дугмета.</para></entry>
+	<entry colname="col2"><para>Дугме представља групу дугмади.</para></entry>
+	</row>
+	</tbody>
+	</tgroup>
+	</informaltable>
+
+<!-- ================ Usage ================================ -->
+  <section xml:id="windowlist-usage"><info><title>Употреба</title></info>
+	 <para>Можете да користите <application>Списак прозора</application> да обавите следеће задатке:</para>
+	<itemizedlist>
+	<listitem>
+	<para>Да дате фокус прозору</para>
+	<para>Ако кликнете на дугме списка прозора које представља прозор који је на радној површи али није у фокусу, програмче тај прозор поставити у први план.</para>
+	</listitem>
+	<listitem>
+	<para>Да умањите прозор</para>
+	<para>Ако кликнете на дугме списка прозора које представља прозор који је у првом плану, програмче ће умањити тај прозор.</para>
+	</listitem>
+	<listitem>
+	<para>Да вратите умањени прозор</para>
+	<para>Ако кликнете на дугме списка прозора које представља умањени прозор, програмче ће вратити тај прозор.</para>
+	</listitem>
+	</itemizedlist>
+	
+	<para>Можете да измените редослед дугмади списка прозора превлачењем дугмета на друго место на списку прозора.</para>
+	
+  </section>
+<!-- ============= Preferences ============================= -->
+  <section xml:id="windowlist-prefs"><info><title>Поставке</title></info> 
+	 <para>Да подесите <application>Списак прозора</application>, десни клик на ручку са леве стране дугмади прозора, затим изаберите <guimenuitem>Поставке</guimenuitem>. Можете изменити следеће поставке:</para>
+    
+    <!-- Maintained for compatibility -->
+    <anchor xml:id="windowlist-prefs-behavior"/>
+    <anchor xml:id="windowlist-prefs-size"/>
+    
+	 <variablelist>
+	 <varlistentry><term><guilabel>Садржај списка прозора</guilabel></term>
+	 <listitem>
+	 <para>Да одредите који ће се прозори приказивати на списку прозора, изаберите једну од следећих опција:</para>
+	 	<itemizedlist>
+	 	<listitem>
+	 	<para><guilabel>Прикажи прозоре са текућег радног простора</guilabel></para>
+	 	<para>Изаберите ову опцију да прикажете само прозоре који су отворени на тренутном радном простору.</para>
+	 	</listitem>
+	 	<listitem><para><guilabel>Прикажи прозоре са свих радних простора</guilabel></para>
+	 	<para>Изаберите ову опцију да прикажете прозоре који су отворени на свим радним просторима.</para>
+	 	</listitem>
+	 	</itemizedlist>
+	 </listitem>
+	 </varlistentry>
+	 
+	 <varlistentry><term><guilabel>Груписање прозора</guilabel></term>
+	 <listitem>
+	 <para>Да одредите када списак прозора треба да групише прозоре који припадају истом програму, изаберите једну од следећих опција:</para>
+		<itemizedlist>
+	 	<listitem>
+	 	<para><guilabel>Никад не групиши прозоре</guilabel></para>
+	 	<para>Изаберите ову опцију да се никада не групишу прозори истог програма под једним дугметом.</para>
+		</listitem>
+	 	<listitem>
+	 	<para><guilabel>Групиши прозоре када је прозор ограничен</guilabel></para>
+	 	<para>Изаберите ову опцију да се прозори истог програма групишу под једним дугметом када је простор на панелу ограничен.</para>
+		</listitem>
+	 	<listitem>
+	 	<para><guilabel>Увек групиши прозоре</guilabel></para>
+	 	<para>Изаберите ову опцију да се увек групишу прозори истог програма под једним дугметом.</para>
+		</listitem>
+		</itemizedlist>
+	 </listitem>
+	 </varlistentry>
+	 
+	 <varlistentry><term><guilabel>Показује умањене прозоре</guilabel></term>
+	 <listitem>
+	 <para>Да дефинишете како се понаша списак прозора када вратите прозоре, изаберите једну од следећих опција.</para>
+	 	<itemizedlist>
+	 	<listitem>
+	 	<para><guilabel>Прикажи на текућем радном простору</guilabel></para>
+	 	<para>Изаберите ову опцију да се врати прозор из програмчета на тренутни радни простор, чак и када се прозор пре тога није налазио на том радном простору.</para>
+	 	</listitem>
+	 	<listitem><para><guilabel>Прикажи на изворном радном простору</guilabel></para>
+	 	<para>Изаберите ову опцију да се пребаците на радни простор на коме се прозор налазио када сте вратили прозор из програмчета.</para>
+	 	</listitem>
+	 	</itemizedlist>
+	 <para>Ове опције су доступне само ако је изабрано <guilabel>Прикажи прозоре са свих радних простора</guilabel> у одељку <guilabel>Садржај списка прозора</guilabel>.</para>
+	 </listitem>
+	 </varlistentry>
+	 </variablelist>
+
+  </section>
+ </section>
+
+  </section>
+</chapter>
