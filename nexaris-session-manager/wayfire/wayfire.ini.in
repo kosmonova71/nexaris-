@@ -11,12 +11,18 @@
 [core]
 
 # List of plugins to be enabled.
+# Critical plugins are always on: foreign/ext foreign-toplevel, IPC, vswitch,
+# decoration, window management, and idle/lock/IME/shortcuts integration.
+# Eye-candy plugins are intentionally absent; add them to a user override if
+# wanted. ipc-rules is opt-in.
 plugins = \
   alpha \
   animate \
   autostart \
   command \
   decoration \
+  ext-toplevel \
+  expo \
   fast-switcher \
   foreign-toplevel \
   grid \
@@ -25,17 +31,17 @@ plugins = \
   input-method-v1 \
   invert \
   ipc \
-  ipc-rules \
   vswitch \
   move \
   oswitch \
   place \
+  preserve-output \
   resize \
+  scale \
   security-context-v1 \
   session-lock \
   shortcuts-inhibit \
   switcher \
-  vk-color-management \
   window-rules \
   wm-actions \
   xdg-activation \
@@ -48,7 +54,8 @@ close_top_view = <super> KEY_Q | <alt> KEY_F4
 vwidth = 4
 vheight = 1
 
-# Prefer client-side decoration or server-side decoration
+# Nexaris currently prefers client-side decorations. For traditional
+# server-side titlebars, set this to "server" and re-test Caja/GTK4 apps.
 preferred_decoration_mode = client
 
 # Nexaris dialogs are not forced to be modal.

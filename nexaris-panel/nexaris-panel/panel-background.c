@@ -66,7 +66,7 @@ panel_background_prepare_css (GdkDisplay *display)
 	provider = gtk_css_provider_new ();
 	gtk_css_provider_load_from_string (provider,
 					 ".nexaris-custom-panel-background{\n"
-					 " background-color: rgba (0, 0, 0, 0);\n"
+					 " background-color: rgba(0, 0, 0, 0);\n"
 					 " background-image: none;\n"
 					 "}");
 	gtk_style_context_add_provider_for_display (display,

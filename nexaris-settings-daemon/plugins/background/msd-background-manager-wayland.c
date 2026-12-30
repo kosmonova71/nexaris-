@@ -513,12 +513,31 @@ ipc_connect (void)
 	if (path == NULL) {
 		const gchar *runtime = g_getenv ("XDG_RUNTIME_DIR");
 		const gchar *display = g_getenv ("WAYLAND_DISPLAY");
+		int          i;
 
 		if (runtime == NULL || display == NULL)
 			return -1;
-		g_snprintf (fallback, sizeof (fallback),
-			    "%s/nexaris-compositor-%s-.socket", runtime, display);
-		path = fallback;
+		/* nexaris-compositor- first: that is the compositor shipped
+		 * here; wayfire- covers upstream builds. */
+		for (i = 0; i < 2; i++) {
+			g_snprintf (fallback, sizeof (fallback),
+				    "%s/%s-%s-.socket", runtime,
+				    i == 0 ? "nexaris-compositor" : "wayfire",
+				    display);
+			fd = socket (AF_UNIX, SOCK_STREAM, 0);
+			if (fd < 0)
+				return -1;
+
+			memset (&addr, 0, sizeof (addr));
+			addr.sun_family = AF_UNIX;
+			g_strlcpy (addr.sun_path, fallback, sizeof (addr.sun_path));
+
+			if (connect (fd, (struct sockaddr *) &addr, sizeof (addr)) == 0)
+				return fd;
+
+			close (fd);
+		}
+		return -1;
 	}
 
 	fd = socket (AF_UNIX, SOCK_STREAM, 0);

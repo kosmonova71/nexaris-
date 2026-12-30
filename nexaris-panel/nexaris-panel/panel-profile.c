@@ -1651,8 +1651,6 @@ panel_profile_ensure_toplevel_per_screen ()
 		guint      i;
 
 		if (n_monitors == 0) {
-			if (monitors)
-				g_object_unref (monitors);
 			return;
 		}
 
@@ -1697,7 +1695,6 @@ panel_profile_ensure_toplevel_per_screen ()
 		}
 
 		g_free (has_panel);
-		g_object_unref (monitors);
 	}
 }
 

@@ -246,25 +246,43 @@ else
     echo "Press Ctrl-C to end. Logs: $TEST_HOME/wayfire.log"
 fi
 
+# The compositor names its IPC socket nexaris-compositor-<display>-.socket
+# (plugins/ipc/ipc.cpp); upstream wayfire builds still use wayfire-<display>-.socket.
+# Match both, and prefer the newest socket so a leftover session's socket
+# cannot be mistaken for the one this run just started.
+compositor_ipc_sockets() {
+    local socket_path
+    for socket_path in "${XDG_RUNTIME_DIR:-/nonexistent}"/{nexaris-compositor,wayfire}-*.socket; do
+        [[ -S "$socket_path" ]] && printf '%s\n' "$socket_path"
+    done
+}
+
 declare -A PREEXISTING_WAYFIRE_SOCKETS=()
-for socket_path in "${XDG_RUNTIME_DIR:-/nonexistent}"/wayfire-*.socket; do
-    [[ -S "$socket_path" ]] && PREEXISTING_WAYFIRE_SOCKETS["$socket_path"]=1
-done
+while IFS= read -r socket_path; do
+    [[ -n "$socket_path" ]] && PREEXISTING_WAYFIRE_SOCKETS["$socket_path"]=1
+done < <(compositor_ipc_sockets)
 
 discover_session_display() {
-    local socket_path socket_name display
-    for socket_path in "${XDG_RUNTIME_DIR:-/nonexistent}"/wayfire-*.socket; do
-        [[ -S "$socket_path" ]] || continue
+    local socket_path socket_name display newest="" newest_mtime=0 mtime
+    while IFS= read -r socket_path; do
         [[ -n "${PREEXISTING_WAYFIRE_SOCKETS[$socket_path]:-}" ]] && continue
-        socket_name="${socket_path##*/}"
-        display="${socket_name#wayfire-}"
-        display="${display%-.socket}"
-        WAYFIRE_SOCKET="$socket_path"
-        WAYLAND_DISPLAY="$display"
-        export WAYFIRE_SOCKET WAYLAND_DISPLAY
-        return 0
-    done
-    return 1
+        mtime="$(stat -c %Y "$socket_path" 2>/dev/null || echo 0)"
+        if ((mtime > newest_mtime)); then
+            newest="$socket_path"
+            newest_mtime=$mtime
+        fi
+    done < <(compositor_ipc_sockets)
+    [[ -n "$newest" ]] || return 1
+
+    socket_name="${newest##*/}"
+    socket_name="${socket_name#nexaris-compositor-}"
+    socket_name="${socket_name#wayfire-}"
+    display="${socket_name%.socket}"
+    display="${display%-}"
+    WAYFIRE_SOCKET="$newest"
+    WAYLAND_DISPLAY="$display"
+    export WAYFIRE_SOCKET WAYLAND_DISPLAY
+    return 0
 }
 
 wayfire_ipc() {

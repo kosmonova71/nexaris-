@@ -1324,6 +1324,11 @@ caja_file_management_properties_dialog_show (GCallback close_callback, GtkWindow
     caja_compat_connect_delete_event ((GtkWidget *) gtk_builder_get_object (builder, "file_management_dialog"),
                                       G_CALLBACK (delete_event_callback), close_callback);
 
+    /* GTK4: without an associated window the GtkApplication quits as
+     * soon as activate returns. */
+    gtk_window_set_application (GTK_WINDOW (gtk_builder_get_object (builder, "file_management_dialog")),
+                                GTK_APPLICATION (g_application_get_default ()));
+
     caja_file_management_properties_dialog_setup (builder, window);
 
     g_object_unref (builder);

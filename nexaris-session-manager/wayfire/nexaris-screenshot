@@ -26,7 +26,15 @@ notify() {
 focused_window_geometry() {
     socket="${WAYFIRE_SOCKET:-}"
     if [ -z "$socket" ] && [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
-        socket="$XDG_RUNTIME_DIR/wayfire-$WAYLAND_DISPLAY-.socket"
+        # nexaris-compositor- is this tree's compositor; wayfire- covers
+        # upstream builds.
+        for prefix in nexaris-compositor wayfire; do
+            candidate="$XDG_RUNTIME_DIR/$prefix-$WAYLAND_DISPLAY-.socket"
+            if [ -S "$candidate" ]; then
+                socket="$candidate"
+                break
+            fi
+        done
     fi
     [ -S "$socket" ] || return 1
     python3 - "$socket" <<'PY'

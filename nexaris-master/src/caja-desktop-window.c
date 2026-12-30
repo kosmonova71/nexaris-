@@ -197,7 +197,8 @@ static int
 caja_wayland_ipc_connect (void)
 {
     const gchar   *path = g_getenv ("WAYFIRE_SOCKET");
-    gchar          fallback[512];
+    gchar          fallbacks[2][512];
+    int            n_paths = 0, i;
     struct sockaddr_un addr;
     int            fd;
 
@@ -207,25 +208,34 @@ caja_wayland_ipc_connect (void)
 
         if (runtime == NULL || display == NULL)
             return -1;
-        g_snprintf (fallback, sizeof (fallback),
+        /* nexaris-compositor- first: that is the compositor shipped here;
+         * wayfire- covers upstream builds. */
+        g_snprintf (fallbacks[0], sizeof (fallbacks[0]),
+                    "%s/nexaris-compositor-%s-.socket", runtime, display);
+        g_snprintf (fallbacks[1], sizeof (fallbacks[1]),
                     "%s/wayfire-%s-.socket", runtime, display);
-        path = fallback;
+        n_paths = 2;
     }
 
-    fd = socket (AF_UNIX, SOCK_STREAM, 0);
-    if (fd < 0)
-        return -1;
+    for (i = 0; i < (n_paths > 0 ? n_paths : 1); i++) {
+        if (n_paths > 0)
+            path = fallbacks[i];
 
-    memset (&addr, 0, sizeof (addr));
-    addr.sun_family = AF_UNIX;
-    g_strlcpy (addr.sun_path, path, sizeof (addr.sun_path));
+        fd = socket (AF_UNIX, SOCK_STREAM, 0);
+        if (fd < 0)
+            return -1;
 
-    if (connect (fd, (struct sockaddr *) &addr, sizeof (addr)) < 0) {
+        memset (&addr, 0, sizeof (addr));
+        addr.sun_family = AF_UNIX;
+        g_strlcpy (addr.sun_path, path, sizeof (addr.sun_path));
+
+        if (connect (fd, (struct sockaddr *) &addr, sizeof (addr)) == 0)
+            return fd;
+
         close (fd);
-        return -1;
     }
 
-    return fd;
+    return -1;
 }
 
 static gchar *

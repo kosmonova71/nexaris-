@@ -165,3 +165,8 @@ nexaris-kbd-gtk4/test/Makefile
 *.pc
 nexaris-settings-daemon-master/plugins/wlrandr/wlrandr.nexaris-settings-plugin
 nexaris-settings-daemon-master/data/org.nexaris.SettingsDaemon.service
+
+# caja-actions autotools generated artifacts
+caja-actions/omf.make
+caja-actions/xmldocs.make
+caja-actions/tools/check-header

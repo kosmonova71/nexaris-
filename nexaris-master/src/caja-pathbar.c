@@ -1173,12 +1173,28 @@ caja_path_bar_check_icon_theme (CajaPathBar *path_bar)
 void
 caja_path_bar_clear_buttons (CajaPathBar *path_bar)
 {
-    while (path_bar->button_list != NULL)
-    {
-        gtk_container_remove (GTK_CONTAINER (path_bar), BUTTON_DATA (path_bar->button_list->data)->button);
-    }
+    GList *list = path_bar->button_list;
+    GList *next;
+
+    path_bar->button_list = NULL;
     path_bar->first_scrolled_button = NULL;
     path_bar->fake_root = NULL;
+
+    for (; list != NULL; list = next)
+    {
+        ButtonData *button_data = list->data;
+        GtkWidget  *button = button_data->button;
+
+        next = list->next;
+        g_list_free_1 (list);
+
+        /* Unparenting drops the parent's reference; with no other
+         * owners the button is finalized and button_data_free() (the
+         * weak notify) releases button_data, so it must not be touched
+         * afterwards. */
+        if (button != NULL && gtk_widget_get_parent (button) != NULL)
+            gtk_widget_unparent (button);
+    }
 }
 
 static void
@@ -1700,10 +1716,48 @@ button_data_file_changed (CajaFile *file,
 
             if (position != -1)
             {
-                for (idx = 0; idx <= position; idx++)
+                GList *node = path_bar->button_list;
+
+                /* remove this and the following buttons; the list
+                 * head is the deepest (current) button.  Unparenting
+                 * finalizes each button and button_data_free() (weak
+                 * notify) releases its ButtonData, so list links must
+                 * be dropped before unparenting and the data must not
+                 * be touched afterwards. */
+                for (idx = 0; idx <= position && node != NULL; idx++)
                 {
-                    gtk_container_remove (GTK_CONTAINER (path_bar),
-                                          BUTTON_DATA (path_bar->button_list->data)->button);
+                    ButtonData *removed_data = node->data;
+                    GtkWidget  *removed_button = removed_data->button;
+                    GList      *next = node->next;
+
+                    path_bar->button_list = g_list_delete_link (path_bar->button_list, node);
+                    if (removed_data == path_bar->current_button_data)
+                        path_bar->current_button_data = NULL;
+                    if (removed_button != NULL &&
+                        gtk_widget_get_parent (removed_button) != NULL)
+                        gtk_widget_unparent (removed_button);
+
+                    node = next;
+                }
+
+                {
+                    GList *scan;
+
+                    for (scan = path_bar->button_list; scan != NULL; scan = scan->next)
+                    {
+                        if (scan == path_bar->first_scrolled_button)
+                            break;
+                    }
+                    if (scan == NULL)
+                        path_bar->first_scrolled_button = NULL;
+
+                    for (scan = path_bar->button_list; scan != NULL; scan = scan->next)
+                    {
+                        if (scan == path_bar->fake_root)
+                            break;
+                    }
+                    if (scan == NULL)
+                        path_bar->fake_root = NULL;
                 }
             }
         }

@@ -1425,7 +1425,7 @@ panel_addto_present (GtkWidget *item,
 		monitor = NULL;
 	if (!monitor)
 		monitor = g_list_model_get_item (monitors, 0);
-	g_object_unref (monitors);
+	/* gdk_display_get_monitors() is transfer-none; do not unref. */
 	if (!monitor)
 		g_error ("panel_addto_present: no monitor available");
 	gdk_monitor_get_geometry (monitor, &monitor_geom);

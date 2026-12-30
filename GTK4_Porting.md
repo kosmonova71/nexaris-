@@ -246,12 +246,50 @@ Open decision: whether to build a GSettings→wayfire.ini/IPC bridge for the
 X11Only msd plugins, or accept compositor-owned configuration. The
 `msd-wayfire-ipc.[ch]` bridge was built for keyboard/mouse plugins.
 
+### Nexaris Wayfire fork — default plugin policy
+
+The compositor is a full fork, so critical plugins are baked into the default
+configuration rather than left to user config. Verified in-tree:
+`foreign-toplevel` and `ext-toplevel` are both built
+(`nexaris-compositor/plugins/protocols/meson.build:2`), layer-shell is core,
+explicit sync (`linux-drm-syncobj`) is core, and screencopy/ext-image-capture
+sources are core.
+
+Default on: `foreign-toplevel ext-toplevel ipc vswitch decoration move resize
+place grid wm-actions idle autostart command oswitch preserve-output
+shortcuts-inhibit xdg-activation session-lock input-method-v1
+security-context-v1 gtk-shell window-rules alpha zoom invert animate expo
+scale switcher fast-switcher`.
+
+Opt-in: `cube wobbly wrot blur simple-tile vswipe wsets extra-gestures
+ipc-rules vk-color-management wayfire-shell` (the last only if wf-shell clients
+are shipped). `fisheye` is not built and must not be advertised.
+
+`nexaris-compositor/metadata/core.xml` and `nexaris-compositor.ini` are aligned
+to this list; the Nexaris session template at
+`nexaris-session-manager/wayfire/wayfire.ini.in` is authoritative for the
+desktop (it disables `wf-shell` autostart and starts the Nexaris session). The
+template currently uses `preferred_decoration_mode = client`; traditional
+server-side titlebars require an explicit `server` switch plus Caja/GTK4
+retesting.
+
+Verification order: (1) dual foreign-toplevel plus the xfw-lite/panel contract,
+(2) IPC contract/permissions/errors, (3) lock/idle end-to-end, (4) output
+round-trips/hotplug/fractional scaling, (5) decoration SSD/CSD, input/IME,
+(6) explicit sync/NVIDIA and capture, (7) eye candy/tiling/color. Caja DnD is
+a Caja/GTK4 issue, separate from the compositor plugin set.
+
 ---
 
 ## Pass log (chronological, newest last)
 
 The pass log lives in this section; newest entries first. Highlights:
 
+- **2026-12-29**: compositor fork default plugin policy aligned — both
+  foreign-toplevel protocols plus IPC/output/lock/IME/shortcuts protocols on by
+  default; eye candy, `ipc-rules`, and `wayfire-shell` moved to opt-in;
+  `fisheye` removed because it is not built. Default policy and verification
+  order documented above.
 - **2026-12-28**: session-manager + settings-daemon fix pass (idle-monitor
   teardown UAF, dialog-timer UAF, wayfire IPC socket timeouts,
   `gsm-util.c` invalid `close` signal connect, presence leaks,

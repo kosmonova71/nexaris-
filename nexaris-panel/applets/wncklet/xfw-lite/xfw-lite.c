@@ -553,10 +553,11 @@ json_arr_len (Json *arr)
 /* ------------------------------------------------------------------ */
 /* wayfire JSON IPC client                                              */
 /*                                                                     */
-/* Socket path: $WAYFIRE_SOCKET, else $XDG_RUNTIME_DIR/wayfire-<display>-.socket
- * Protocol: 4-byte little-endian length + JSON method/data payload.   */
-/* Two connections: a synchronous query channel and a persistent event  */
-/* subscription channel.                                                 */
+/* Socket path: $WAYFIRE_SOCKET, else $XDG_RUNTIME_DIR/<prefix>-<display>-.socket
+ * where <prefix> is nexaris-compositor (this tree's compositor) or wayfire
+ * (upstream builds). Protocol: 4-byte little-endian length + JSON
+ * method/data payload. Two connections: a synchronous query channel and a
+ * persistent event subscription channel. */
 /* ------------------------------------------------------------------ */
 
 /* Wayfire IPC messages are small JSON documents; cap frame sizes so a
@@ -658,15 +659,25 @@ xfw_ipc_socket_path (void)
 	display = getenv ("WAYLAND_DISPLAY");
 	if (runtime && display)
 	{
-		candidate = g_string_new (NULL);
-		g_string_printf (candidate, "%s/wayfire-%s-.socket",
-		                 runtime, display);
-		if (g_file_test (candidate->str, G_FILE_TEST_EXISTS))
-			return g_string_free (candidate, FALSE);
-		g_string_free (candidate, TRUE);
+		/* nexaris-compositor- first: that is the compositor shipped here;
+		 * wayfire- covers upstream builds. */
+		static const char *const prefixes[] = {
+			"nexaris-compositor", "wayfire"
+		};
+		size_t i;
+
+		for (i = 0; i < G_N_ELEMENTS (prefixes); i++)
+		{
+			candidate = g_string_new (NULL);
+			g_string_printf (candidate, "%s/%s-%s-.socket",
+			                 runtime, prefixes[i], display);
+			if (g_file_test (candidate->str, G_FILE_TEST_EXISTS))
+				return g_string_free (candidate, FALSE);
+			g_string_free (candidate, TRUE);
+		}
 	}
 
-	/* last resort: first wayfire socket in the runtime dir */
+	/* last resort: first compositor IPC socket in the runtime dir */
 	if (runtime)
 	{
 		g_autoptr (GDir) dir = g_dir_open (runtime, 0, NULL);
@@ -676,7 +687,8 @@ xfw_ipc_socket_path (void)
 		{
 			while ((name = g_dir_read_name (dir)) != NULL)
 			{
-				if (g_str_has_prefix (name, "wayfire-") &&
+				if ((g_str_has_prefix (name, "nexaris-compositor-") ||
+				     g_str_has_prefix (name, "wayfire-")) &&
 				    g_str_has_suffix (name, ".socket"))
 				{
 					g_autofree char *full =

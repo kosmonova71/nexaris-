@@ -119,14 +119,66 @@ enum
     AUTORUN_OTHER_APP,
 };
 
+/* GListStore items must be GObjects; a boxed type makes
+ * g_list_store_new() fail its g_type_is_a(item_type, G_TYPE_OBJECT)
+ * assertion, leaving a NULL store. */
 typedef struct
 {
+    GObject parent;
     GdkPaintable *icon;
     char *name;
     GAppInfo *app_info;
     char *x_content_type;
     int type;
 } CajaAutorunItem;
+
+typedef struct
+{
+    GObjectClass parent_class;
+} CajaAutorunItemClass;
+
+GType caja_autorun_item_get_type (void);
+
+static void caja_autorun_item_init (CajaAutorunItem *item);
+static void caja_autorun_item_class_init (CajaAutorunItemClass *klass);
+
+G_DEFINE_TYPE (CajaAutorunItem, caja_autorun_item, G_TYPE_OBJECT)
+
+static void
+caja_autorun_item_dispose (GObject *object)
+{
+    CajaAutorunItem *item = (CajaAutorunItem *) object;
+
+    g_clear_object (&item->icon);
+    g_clear_object (&item->app_info);
+    g_free (item->x_content_type);
+
+    G_OBJECT_CLASS (caja_autorun_item_parent_class)->dispose (object);
+}
+
+static void
+caja_autorun_item_finalize (GObject *object)
+{
+    CajaAutorunItem *item = (CajaAutorunItem *) object;
+
+    g_free (item->name);
+
+    G_OBJECT_CLASS (caja_autorun_item_parent_class)->finalize (object);
+}
+
+static void
+caja_autorun_item_init (CajaAutorunItem *item)
+{
+}
+
+static void
+caja_autorun_item_class_init (CajaAutorunItemClass *klass)
+{
+    GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
+
+    gobject_class->dispose = caja_autorun_item_dispose;
+    gobject_class->finalize = caja_autorun_item_finalize;
+}
 
 static CajaAutorunItem *
 caja_autorun_item_new (GdkPaintable *icon,
@@ -135,45 +187,16 @@ caja_autorun_item_new (GdkPaintable *icon,
                        const char *x_content_type,
                        int type)
 {
-    CajaAutorunItem *item = g_new0 (CajaAutorunItem, 1);
+    CajaAutorunItem *item = g_object_new (caja_autorun_item_get_type (), NULL);
 
-    item->icon = g_object_ref (icon);
+    item->icon = icon ? g_object_ref (icon) : NULL;
     item->name = g_strdup (name);
-    item->app_info = g_object_ref (app_info);
+    item->app_info = app_info ? g_object_ref (app_info) : NULL;
     item->x_content_type = g_strdup (x_content_type);
     item->type = type;
 
     return item;
 }
-
-static void
-caja_autorun_item_free (CajaAutorunItem *item)
-{
-    g_clear_object (&item->icon);
-    g_free (item->name);
-    g_clear_object (&item->app_info);
-    g_free (item->x_content_type);
-    g_free (item);
-}
-
-static CajaAutorunItem *
-caja_autorun_item_copy (CajaAutorunItem *item)
-{
-    CajaAutorunItem *copy = g_new0 (CajaAutorunItem, 1);
-
-    copy->icon = g_object_ref (item->icon);
-    copy->name = g_strdup (item->name);
-    copy->app_info = g_object_ref (item->app_info);
-    copy->x_content_type = g_strdup (item->x_content_type);
-    copy->type = item->type;
-
-    return copy;
-}
-
-GType caja_autorun_item_get_type (void);
-
-G_DEFINE_BOXED_TYPE (CajaAutorunItem, caja_autorun_item,
-                     caja_autorun_item_copy, caja_autorun_item_free);
 
 static gboolean should_autorun_mount (GMount *mount);
 
@@ -404,7 +427,7 @@ combo_box_changed (GtkDropDown *drop_down,
         return;
     }
 
-    app_info = item->app_info;
+    app_info = item->app_info ? g_object_ref (item->app_info) : NULL;
     x_content_type = g_strdup (item->x_content_type);
     type = item->type;
     g_object_unref (item);
@@ -635,6 +658,13 @@ combo_factory_bind (GtkListItemFactory *factory,
     icon = g_object_get_data (G_OBJECT (list_item), "caja-autorun-icon");
     label = g_object_get_data (G_OBJECT (list_item), "caja-autorun-label");
 
+    if (item == NULL)
+    {
+        gtk_image_set_from_paintable (GTK_IMAGE (icon), NULL);
+        gtk_label_set_label (GTK_LABEL (label), "");
+        return;
+    }
+
     if (item->icon)
         gtk_image_set_from_paintable (GTK_IMAGE (icon), item->icon);
     else if (item->app_info)
@@ -714,16 +744,19 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
             for (i = 0; i < n; i++)
             {
                 CajaAutorunItem *item = g_list_model_get_item (old_model, i);
-                caja_autorun_item_free (item);
                 g_object_unref (item);
             }
-            g_object_unref (old_model);
         }
     }
 
     store = g_list_store_new (caja_autorun_item_get_type ());
-    gtk_drop_down_set_factory (drop_down, create_combo_factory ());
+    {
+        GtkListItemFactory *factory = create_combo_factory ();
+        gtk_drop_down_set_factory (drop_down, factory);
+        g_object_unref (factory);
+    }
     gtk_drop_down_set_model (drop_down, G_LIST_MODEL (store));
+    g_object_unref (store);
 
     index = 0;
 
@@ -737,7 +770,7 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
         item = caja_autorun_item_new (paintable, _("No applications found"), NULL, x_content_type, AUTORUN_ASK);
         g_clear_object (&paintable);
         g_list_store_append (store, item);
-        caja_autorun_item_free (item);
+        g_object_unref (item);
     }
     else
     {
@@ -749,7 +782,7 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
             item = caja_autorun_item_new (paintable, _("Ask what to do"), NULL, x_content_type, AUTORUN_ASK);
             g_clear_object (&paintable);
             g_list_store_append (store, item);
-            caja_autorun_item_free (item);
+            g_object_unref (item);
             index++;
         }
 
@@ -760,7 +793,7 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
             item = caja_autorun_item_new (paintable, _("Do Nothing"), NULL, x_content_type, AUTORUN_IGNORE);
             g_clear_object (&paintable);
             g_list_store_append (store, item);
-            caja_autorun_item_free (item);
+            g_object_unref (item);
             index++;
         }
 
@@ -771,7 +804,7 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
             item = caja_autorun_item_new (paintable, _("Open Folder"), NULL, x_content_type, AUTORUN_OPEN_FOLDER);
             g_clear_object (&paintable);
             g_list_store_append (store, item);
-            caja_autorun_item_free (item);
+            g_object_unref (item);
             index++;
         }
 
@@ -794,7 +827,7 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
                 item = caja_autorun_item_new (NULL, open_string, app_info, x_content_type, AUTORUN_APP);
                 g_free (open_string);
                 g_list_store_append (store, item);
-                caja_autorun_item_free (item);
+                g_object_unref (item);
 
                 if (g_app_info_equal (app_info, default_app_info))
                 {
@@ -813,7 +846,7 @@ caja_autorun_prepare_combo_box (GtkWidget *combo_box,
         item = caja_autorun_item_new (paintable, _("Open with other Application..."), NULL, x_content_type, AUTORUN_OTHER_APP);
         g_clear_object (&paintable);
         g_list_store_append (store, item);
-        caja_autorun_item_free (item);
+        g_object_unref (item);
         index++;
     }
 
