@@ -1454,6 +1454,7 @@ static gboolean cli_show;
 static gboolean cli_hide;
 static gboolean cli_toggle;
 static gboolean cli_start_hidden;
+static gboolean cli_query;
 
 typedef enum {
 	VIS_NONE,
@@ -1504,6 +1505,8 @@ static GOptionEntry preference_option_entries[] = {
 	  "Hide the on-screen keyboard", NULL },
 	{ "start-hidden", 0, 0, G_OPTION_ARG_NONE, &cli_start_hidden,
 	  "Start without showing the keyboard window", NULL },
+	{ "query-visible", 0, 0, G_OPTION_ARG_NONE, &cli_query,
+	  "Print 1 if the keyboard is shown, 0 otherwise, and exit", NULL },
 	{ NULL, 0, 0, 0, NULL, NULL, NULL }
 };
 
@@ -1525,10 +1528,23 @@ on_command_line (GtkApplication *app, GApplicationCommandLine *cmdline,
 			cli_show = TRUE;
 		else if (g_strcmp0 (argv[i], "--start-hidden") == 0)
 			cli_start_hidden = TRUE;
+		else if (g_strcmp0 (argv[i], "--query-visible") == 0)
+			cli_query = TRUE;
 		else if (g_strcmp0 (argv[i], "--preferences") == 0)
 			o->want_prefs = TRUE;
 	}
 	g_strfreev (argv);
+
+	/* --query-visible answers on the caller's stdout (forwarded over
+	 * D-Bus for remote invocations) and must not disturb visibility. */
+	if (cli_query) {
+		cli_query = FALSE;
+		g_application_command_line_print (cmdline,
+			o->window ? "1\n" : "0\n");
+		if (!o->did_activate)
+			cli_start_hidden = TRUE;
+		return 0;
+	}
 
 	/* Remote invocations arrive here instead of activate.  Before the
 	 * first activation the flags are left for activate_impl to consume;

@@ -63,15 +63,126 @@ _launch_osk (const gchar *action)
   }
 }
 
-/* The applet is a toggle: active means "show the OSK".  Explicit
- * --show/--hide commands (rather than --toggle) keep the button state
- * authoritative even if the keyboard was hidden by other means. */
+/* The applet is a toggle whose state mirrors the real OSK visibility.
+ * nexaris-osk owns the org.nexaris.OSK bus name while running and
+ * answers "--query-visible" on the caller's stdout via the normal
+ * GApplication command-line forwarding, so the panel can ask the live
+ * instance instead of guessing. */
+static gboolean
+_osk_name_owned (void)
+{
+  g_autoptr(GDBusConnection) bus = NULL;
+  g_autoptr(GVariant) res = NULL;
+  gboolean owned = FALSE;
+
+  bus = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, NULL);
+  if (bus == NULL)
+    return FALSE;
+
+  res = g_dbus_connection_call_sync (bus, "org.freedesktop.DBus",
+    "/org/freedesktop/DBus", "org.freedesktop.DBus",
+    "NameHasOwner", g_variant_new ("(s)", "org.nexaris.OSK"),
+    G_VARIANT_TYPE ("(b)"), G_DBUS_CALL_FLAGS_NONE, 500, NULL, NULL);
+  if (res != NULL)
+    g_variant_get (res, "(b)", &owned);
+
+  return owned;
+}
+
+static gboolean
+_osk_query_visible (void)
+{
+  gchar *out = NULL, *err = NULL;
+  gint status = 0;
+  gboolean visible = FALSE;
+
+  if (!g_spawn_command_line_sync ("nexaris-osk --query-visible",
+                                  &out, &err, &status, NULL))
+    return FALSE;
+
+  if (out != NULL && out[0] == '1')
+    visible = TRUE;
+
+  g_free (out);
+  g_free (err);
+  return visible;
+}
+
+static void
+_set_toggle_active (OskApplet *applet, gboolean active)
+{
+  if (gtk_toggle_button_get_active (
+        GTK_TOGGLE_BUTTON (applet->button)) == active)
+    return;
+
+  applet->updating = TRUE;
+  gtk_toggle_button_set_active (
+    GTK_TOGGLE_BUTTON (applet->button), active);
+  applet->updating = FALSE;
+}
+
+static void
+_sync_osk_state (OskApplet *applet)
+{
+  if (applet->updating)
+    return;
+
+  /* Only ask the running instance; never spawn the OSK just to query
+   * it, or merely having the panel would start the keyboard. */
+  if (!_osk_name_owned ()) {
+    _set_toggle_active (applet, FALSE);
+    return;
+  }
+
+  _set_toggle_active (applet, _osk_query_visible ());
+}
+
+static gboolean
+_resync_osk_state (gpointer data)
+{
+  _sync_osk_state ((OskApplet *) data);
+  return G_SOURCE_REMOVE;
+}
+
+/* Early resync right after a launch command: if the OSK process is
+ * still starting and has not claimed its bus name yet, leave the
+ * toggle alone rather than flipping it back off. */
+static gboolean
+_resync_osk_state_lenient (gpointer data)
+{
+  OskApplet *applet = (OskApplet *) data;
+
+  if (_osk_name_owned ())
+    _set_toggle_active (applet, _osk_query_visible ());
+  return G_SOURCE_REMOVE;
+}
+
+static gboolean
+_sync_osk_state_idle (gpointer data)
+{
+  _sync_osk_state ((OskApplet *) data);
+  return G_SOURCE_REMOVE;
+}
+
+/* Explicit --show/--hide (rather than --toggle) keeps the command
+ * deterministic; the state is then re-queried once the primary instance
+ * has processed it. */
 static void
 _on_button_toggled (GtkToggleButton *button, gpointer user_data)
 {
-  (void) user_data;
+  OskApplet *applet = OSK_APPLET (user_data);
+
+  if (applet->updating)
+    return;
 
   _launch_osk (gtk_toggle_button_get_active (button) ? "show" : "hide");
+
+  /* The command is forwarded over D-Bus asynchronously; check again
+   * shortly after to pick up the real state (and cover slow starts). */
+  g_timeout_add_full (G_PRIORITY_DEFAULT, 400, _resync_osk_state_lenient,
+                      g_object_ref (applet), g_object_unref);
+  g_timeout_add_full (G_PRIORITY_DEFAULT, 1500, _resync_osk_state,
+                      g_object_ref (applet), g_object_unref);
 }
 
 static gboolean
@@ -112,6 +223,10 @@ osk_applet_init (OskApplet *applet)
 
   /* Pack button into applet */
   gtk_widget_set_parent (applet->button, GTK_WIDGET (applet));
+
+  /* Sync the toggle with the real OSK state once the panel is up. */
+  g_idle_add_full (G_PRIORITY_DEFAULT_IDLE, _sync_osk_state_idle,
+                   g_object_ref (applet), g_object_unref);
 }
 
 Nexaris_PANEL_APPLET_IN_PROCESS_FACTORY ("OSKAppletFactory",

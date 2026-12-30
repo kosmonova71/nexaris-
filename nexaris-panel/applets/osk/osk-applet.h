@@ -26,6 +26,11 @@ struct _OskApplet {
   /* widgets */
   GtkWidget *button;
   GtkWidget *icon;
+
+  /* TRUE while the toggle state is being set programmatically from a
+   * query of the running nexaris-osk, so "toggled" does not re-issue
+   * a show/hide command. */
+  gboolean updating;
 };
 
 struct _OskAppletClass {
