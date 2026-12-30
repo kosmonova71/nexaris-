@@ -469,9 +469,13 @@ key_repeat_tick (gpointer data)
 }
 
 static void
-cancel_key_repeat (GtkWidget *button)
+cancel_key_repeat (GtkWidget *button, gpointer user_data)
 {
-	guint id = GPOINTER_TO_UINT (
+	guint id;
+
+	(void) user_data;
+
+	id = GPOINTER_TO_UINT (
 		g_object_get_data (G_OBJECT (button), "rep-id"));
 
 	if (id != 0) {
@@ -837,7 +841,7 @@ on_key_gesture_released (GtkGestureClick *gesture, int n_press,
 	if (!rep)
 		return;
 
-	cancel_key_repeat (button);
+	cancel_key_repeat (button, NULL);
 
 	guint kc = GPOINTER_TO_UINT (
 		g_object_get_data (G_OBJECT (button), "kc"));

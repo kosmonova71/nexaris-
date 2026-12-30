@@ -4358,6 +4358,13 @@ clipboard_text_received_cb (GObject      *source_object,
     }
 
     window = TERMINAL_WINDOW (gtk_widget_get_ancestor (GTK_WIDGET (data->screen), GTK_TYPE_WINDOW));
+    if (window == NULL)
+    {
+        g_object_unref (data->screen);
+        g_slice_free (PasteData, data);
+        return;
+    }
+
     {
         PasteConfirmData *cdata = g_slice_new (PasteConfirmData);
         cdata->screen = data->screen;   /* ownership transfers to cdata */

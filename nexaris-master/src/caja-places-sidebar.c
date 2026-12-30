@@ -240,7 +240,7 @@ G_DEFINE_TYPE_WITH_CODE (CajaPlacesSidebarProvider, caja_places_sidebar_provider
                                  sidebar_provider_iface_init));
 
 static cairo_surface_t *
-get_eject_icon (gboolean highlighted)
+get_eject_icon (GtkWidget *widget, gboolean highlighted)
 {
     GdkPixbuf *eject;
     cairo_surface_t *eject_surface;
@@ -248,7 +248,7 @@ get_eject_icon (gboolean highlighted)
     int icon_size, icon_scale;
 
     icon_size = caja_get_icon_size_for_stock_size (GTK_ICON_SIZE_MENU);
-    icon_scale = gdk_window_get_scale_factor (gdk_get_default_root_window ());
+    icon_scale = gtk_widget_get_scale_factor (widget);
 
     eject_icon_info = caja_icon_info_lookup_from_name ("media-eject", icon_size, icon_scale);
     eject = caja_icon_info_get_pixbuf_at_size (eject_icon_info, icon_size);
@@ -401,7 +401,7 @@ add_place (CajaPlacesSidebar *sidebar,
     }
 
     if (show_eject_button) {
-        eject = get_eject_icon (FALSE);
+        eject = get_eject_icon (GTK_WIDGET (sidebar), FALSE);
     } else {
         eject = NULL;
     }
@@ -3291,7 +3291,7 @@ update_eject_buttons (CajaPlacesSidebar *sidebar,
 
             gtk_list_store_set (sidebar->store,
                         &iter,
-                        PLACES_SIDEBAR_COLUMN_EJECT_ICON, get_eject_icon (FALSE),
+                        PLACES_SIDEBAR_COLUMN_EJECT_ICON, get_eject_icon (GTK_WIDGET (sidebar), FALSE),
                         -1);
             gtk_tree_model_filter_refilter (GTK_TREE_MODEL_FILTER (sidebar->filter_model));
 
@@ -3313,7 +3313,7 @@ update_eject_buttons (CajaPlacesSidebar *sidebar,
                      path);
         gtk_list_store_set (sidebar->store,
                     &iter,
-                    PLACES_SIDEBAR_COLUMN_EJECT_ICON, get_eject_icon (TRUE),
+                    PLACES_SIDEBAR_COLUMN_EJECT_ICON, get_eject_icon (GTK_WIDGET (sidebar), TRUE),
                     -1);
         gtk_tree_model_filter_refilter (GTK_TREE_MODEL_FILTER (sidebar->filter_model));
 
