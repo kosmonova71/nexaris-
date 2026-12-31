@@ -244,9 +244,7 @@ have_randr = have_x11 and randr_dep.found()
 config_h.set('HAVE_RANDR', have_randr)
 
 # libAdapta theming support (XApp soft-fork of libadwaita)
-libadapta_dep = dependency('libadapta-1.5', required: false)
-have_libadapta = libadapta_dep.found()
-config_h.set('HAVE_LIBADAPTA', have_libadapta)
+  libadapta_dep = dependency('libadapta-1.5', required: false)
 
 # Evolution Data Server support for calendar integration
 eds_opt = get_option('enable-eds')

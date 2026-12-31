@@ -28,12 +28,3 @@ option('enable-deprecation-flags',
   value: true,
   description: 'Enable extra compiler warning flags')
 
-option('libadapta-theme',
-  type: 'boolean',
-  value: true,
-  description: 'Enable libAdapta theme support')
-
-option('theme-dir',
-  type: 'string',
-  value: '/usr/share/themes',
-  description: 'Base theme directory for libAdapta lookup')

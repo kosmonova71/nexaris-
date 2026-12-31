@@ -512,7 +512,6 @@ meson_options() {
                 -Dgtk-doc="$WITH_DOCUMENTATION"
                 -Dintrospection=false
                 -Denable-deprecation-flags=true
-                -Dlibadapta-theme=true
                 -Dstartup-notification=enabled
                 -Dsystemd=enabled
             )

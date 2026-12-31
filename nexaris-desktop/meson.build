@@ -45,12 +45,6 @@ enable_systemd = get_option('systemd')
 # Deprecation flags option
 enable_deprecation_flags = get_option('enable-deprecation-flags')
 
-# libAdapta theme support option
-enable_libadapta = get_option('libadapta-theme')
-
-# Theme directory option (where to look for libadapta-1.5 subdirectories)
-theme_dir = get_option('theme-dir')
-
 # Before making a release, the LT_VERSION string should be modified.
 # The string is of the form C:R:A.
 # - If interfaces have been changed or added, but binary compatibility has
@@ -88,14 +82,6 @@ if get_option('enable-deprecation-flags')
   common_flags += '-Werror=format=2'
 endif
 
-# Add libAdapta theme support if enabled
-# Note: find_directory not available in this meson version; 
-# theme define is provided manually or via -D flag
-if get_option('libadapta-theme')
-  # Add libAdapta theme support define via common_flags
-  # Users can also define LIBADAPTA_THEME_DIR manually at build time
-  common_flags += '-DLIBADAPTA_THEME_OPTION=1'
-endif
 # GTK dependency - GTK4 only
 gtk_dep = dependency('gtk4', version: '>= 4.0.0')
 m_dep = cc.find_library('m', required: false)
