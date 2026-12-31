@@ -1707,6 +1707,10 @@ panel_menu_bar_close_others (GtkWidget *keep_item)
 	}
 }
 
+#ifdef GDK_WINDOWING_WAYLAND
+static void menu_popup_set_layer (GtkWidget *popover, GtkWidget *widget);
+#endif
+
 static void
 panel_menu_item_popup_submenu (PanelMenuItem *item)
 {
@@ -1741,6 +1745,11 @@ panel_menu_item_popup_submenu (PanelMenuItem *item)
 				  in_popup ? GTK_POS_RIGHT : GTK_POS_BOTTOM);
 	gtk_popover_set_has_arrow (GTK_POPOVER (submenu), FALSE);
 	gtk_popover_set_autohide (GTK_POPOVER (submenu), TRUE);
+
+#ifdef GDK_WINDOWING_WAYLAND
+	menu_popup_set_layer (submenu, GTK_WIDGET (item));
+#endif
+
 	gtk_popover_popup (GTK_POPOVER (submenu));
 }
 
@@ -1887,29 +1896,6 @@ panel_menu_item_set_drag_uri (GtkWidget  *item,
 #define PANEL_POPUP_LAYER_TOPLEVEL "panel-popup-layer-toplevel"
 #define PANEL_POPUP_LAYER_TIMER "panel-popup-layer-timer"
 
-static PanelToplevel *
-menu_popup_get_toplevel (GtkWidget *widget)
-{
-	GtkWidget *panel_widget = gtk_widget_get_ancestor (widget, PANEL_TYPE_WIDGET);
-	if (panel_widget)
-		return PANEL_WIDGET (panel_widget)->toplevel;
-	return NULL;
-}
-
-static gboolean
-menu_popup_layer_restore_timeout (gpointer user_data)
-{
-	GtkWidget *popover = GTK_WIDGET (user_data);
-	PanelToplevel *toplevel = g_object_get_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TOPLEVEL);
-
-	if (toplevel)
-		gtk_layer_set_layer (GTK_WINDOW (toplevel), GTK_LAYER_SHELL_LAYER_TOP);
-
-	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TIMER, NULL);
-	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TOPLEVEL, NULL);
-	return G_SOURCE_REMOVE;
-}
-
 static void
 menu_popup_restore_layer (GtkWidget *popover, gpointer user_data)
 {
@@ -1924,6 +1910,20 @@ menu_popup_restore_layer (GtkWidget *popover, gpointer user_data)
 	}
 	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TIMER, NULL);
 	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TOPLEVEL, NULL);
+}
+
+static gboolean
+menu_popup_layer_restore_timeout (gpointer user_data)
+{
+	GtkWidget *popover = GTK_WIDGET (user_data);
+	PanelToplevel *toplevel = g_object_get_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TOPLEVEL);
+
+	if (toplevel)
+		gtk_layer_set_layer (GTK_WINDOW (toplevel), GTK_LAYER_SHELL_LAYER_TOP);
+
+	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TIMER, NULL);
+	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TOPLEVEL, NULL);
+	return G_SOURCE_REMOVE;
 }
 
 static void
@@ -1945,6 +1945,21 @@ menu_popup_promote_layer (GtkWidget       *popover,
 	*timer_id = g_timeout_add_seconds (30, menu_popup_layer_restore_timeout, popover);
 	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TIMER, timer_id);
 }
+
+static void
+menu_popup_set_layer (GtkWidget *popover, GtkWidget *widget)
+{
+	PanelToplevel *toplevel = NULL;
+
+	if (widget != NULL) {
+		GtkWidget *panel_widget = gtk_widget_get_ancestor (widget, PANEL_TYPE_WIDGET);
+		if (panel_widget)
+			toplevel = PANEL_WIDGET (panel_widget)->toplevel;
+	}
+
+	if (toplevel)
+		menu_popup_promote_layer (popover, toplevel);
+}
 #endif /* GDK_WINDOWING_WAYLAND */
 
 void
@@ -1958,9 +1973,7 @@ panel_menu_popup_at_widget (GtkWidget       *menu,
 	GdkRectangle r;
 
 #ifdef GDK_WINDOWING_WAYLAND
-	PanelToplevel *toplevel = menu_popup_get_toplevel (widget);
-	if (toplevel)
-		menu_popup_promote_layer (menu, toplevel);
+	menu_popup_set_layer (menu, widget);
 #endif
 
 	if (widget_anchor == GDK_GRAVITY_NORTH_WEST ||
@@ -1999,9 +2012,7 @@ panel_menu_popup_at_point (GtkWidget *menu,
 	GdkRectangle r = { x, y, 1, 1 };
 
 #ifdef GDK_WINDOWING_WAYLAND
-	PanelToplevel *toplevel = menu_popup_get_toplevel (widget);
-	if (toplevel)
-		menu_popup_promote_layer (menu, toplevel);
+	menu_popup_set_layer (menu, widget);
 #endif
 
 	gtk_widget_set_parent (menu, widget);

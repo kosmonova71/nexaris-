@@ -17,6 +17,11 @@
 
 #include <config.h>
 
+#include <gtk/gtk.h>
+#ifdef GDK_WINDOWING_WAYLAND
+#include <gtk4-layer-shell/gtk4-layer-shell.h>
+#endif
+
 #include <nexaris-panel-applet.h>
 
 #include "sn-dbus-menu.h"
@@ -30,6 +35,63 @@
 #define NEXARIS_IS_PANEL_APPLET(obj) \
     (G_TYPE_CHECK_INSTANCE_TYPE ((obj), nexaris_panel_applet_get_type ()))
 #endif
+
+#ifdef GDK_WINDOWING_WAYLAND
+#define SN_ITEM_POPUP_LAYER_WINDOW_KEY "sn-item-popup-layer-window"
+#define SN_ITEM_POPUP_LAYER_TIMER "sn-item-popup-layer-timer"
+
+static gboolean
+sn_item_restore_layer_timeout (gpointer user_data)
+{
+	GtkWidget *popover = GTK_WIDGET (user_data);
+	GtkWindow *window = g_object_get_data (G_OBJECT (popover), SN_ITEM_POPUP_LAYER_WINDOW_KEY);
+	if (window)
+		gtk_layer_set_layer (window, GTK_LAYER_SHELL_LAYER_TOP);
+	g_object_set_data (G_OBJECT (popover), SN_ITEM_POPUP_LAYER_TIMER, NULL);
+	g_object_set_data (G_OBJECT (popover), SN_ITEM_POPUP_LAYER_WINDOW_KEY, NULL);
+	return G_SOURCE_REMOVE;
+}
+
+static void
+sn_item_restore_layer (GtkWidget *popover, gpointer user_data)
+{
+	GtkWindow *window = (GtkWindow *) user_data;
+	if (window)
+		gtk_layer_set_layer (window, GTK_LAYER_SHELL_LAYER_TOP);
+
+	guint *timer_id = g_object_get_data (G_OBJECT (popover), SN_ITEM_POPUP_LAYER_TIMER);
+	if (timer_id) {
+		g_source_remove (*timer_id);
+		g_free (timer_id);
+	}
+	g_object_set_data (G_OBJECT (popover), SN_ITEM_POPUP_LAYER_TIMER, NULL);
+	g_object_set_data (G_OBJECT (popover), SN_ITEM_POPUP_LAYER_WINDOW_KEY, NULL);
+}
+
+static void
+sn_item_promote_layer (GtkWidget *popover, GtkWidget *button)
+{
+	GtkRoot *root = gtk_widget_get_root (button);
+	GtkWindow *window = (GtkWindow *) root;
+	if (!window)
+		return;
+
+	gtk_layer_set_layer (window, GTK_LAYER_SHELL_LAYER_OVERLAY);
+
+	guint *timer_id = g_object_get_data (G_OBJECT (popover), SN_ITEM_POPUP_LAYER_TIMER);
+	if (timer_id) {
+		g_source_remove (*timer_id);
+		g_free (timer_id);
+	}
+
+	g_object_set_data (G_OBJECT (popover), SN_ITEM_POPUP_LAYER_WINDOW_KEY, window);
+	g_signal_connect (popover, "closed", G_CALLBACK (sn_item_restore_layer), window);
+
+	timer_id = g_new0 (guint, 1);
+	*timer_id = g_timeout_add_seconds (30, sn_item_restore_layer_timeout, popover);
+	g_object_set_data (G_OBJECT (popover), SN_ITEM_POPUP_LAYER_TIMER, timer_id);
+}
+#endif /* GDK_WINDOWING_WAYLAND */
 
 struct _SnItemPrivate
 {
@@ -212,6 +274,10 @@ sn_item_show_menu (SnItem *item)
     {
       if (gtk_widget_get_parent (priv->menu) == NULL)
         gtk_widget_set_parent (priv->menu, widget);
+
+#ifdef GDK_WINDOWING_WAYLAND
+      sn_item_promote_layer (GTK_WIDGET (priv->menu), widget);
+#endif
 
       gtk_popover_popup (GTK_POPOVER (priv->menu));
     }

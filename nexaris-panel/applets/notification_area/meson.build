@@ -1,6 +1,7 @@
 notification_area_deps = [
   gtk_dep,
   nexaris_desktop_dep,
+  wayland_deps[0],
 ]
 
 notification_area_c_args = [

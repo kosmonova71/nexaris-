@@ -91,7 +91,7 @@ wncklet_deps = [
 # wncklet_deps += x11_dep  # disabled for Wayland-only build
 
 if have_wncklet_wayland
-  wncklet_deps += [wayland_deps[1]]
+  wncklet_deps += [wayland_deps[0], wayland_deps[1]]
 endif
 
 wncklet_inc_dirs = [

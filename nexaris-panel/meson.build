@@ -305,6 +305,7 @@ libnexaris_panel_applet_deps = [
   gtk_dep,
   gio_dep,
   gio_unix_dep,
+  layer_shell_dep,
 ]
 # X11 disabled - Wayland is the primary backend
 # libnexaris_panel_applet_deps += x11_dep  # disabled for Wayland-only build
