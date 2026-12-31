@@ -541,6 +541,12 @@ meson_options() {
         nexaris-compositor)
             options+=(
                 -Duse_system_wlroots=enabled
+                # Always build the in-tree wf-config subproject so the
+                # matching libwf-config is installed into the same prefix.
+                # The auto mode can pick up a staged/system wf-config .pc at
+                # build time while the binary later resolves a different
+                # libwf-config.so.1 at runtime (ABI mismatch -> segfault).
+                -Duse_system_wfconfig=disabled
             )
             ;;
         nexaris-session-manager)
