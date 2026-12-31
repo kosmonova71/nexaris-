@@ -23,6 +23,14 @@
   * Warn before pasting clipboard content that contains multiple lines
     (new ``confirm-paste`` gsetting, default true) to avoid accidentally
     executing several commands at once
+  * Trim copied text directly instead of reading it back asynchronously,
+    so a concurrent paste or a newer clipboard cannot be raced/clobbered
+  * Right-click popup now appears at the correct position (click point
+    translated into window coordinates, below the menubar/tab bar)
+  * Paste-confirmation dialog data released when closed without pressing
+    a button (Alt+F4 / window close) instead of leaking
+  * Find dialog reference released on window close to avoid leaking the
+    dialog and its search state
   * Show an ``Invalid regular expression`` error in the Find dialog when
     the regex entered is invalid instead of silently disabling Find
   * Zoom the terminal font with [Ctrl]+scroll wheel on the terminal area

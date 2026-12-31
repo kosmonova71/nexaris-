@@ -64,9 +64,9 @@ correctly under Wayfire.
 | Nexarismenus | ✅ links | ✅ session | ✅ | rename completed: `nexaris-applications/settings.menu` + `nexaris-*.directory` installed; lib scans `share/nexaris/desktop-directories`; gir scan verified |
 | libNexarisweather-gtk4 | ✅ links, zero warnings | ✅ widgets verified | ✅ | per-locale `Locations.<lang>.xml` not generated |
 | libNexariskbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | keyboard indicator/layout UI is X11-only; Wayland settings bridge bypasses this library |
-| Nexaristerminal | ✅ links | ✅ verified | ✅ | resize-cell snapping and window-position restore are gone (inherent GTK4/Wayland limits) |
+| Nexaristerminal | ✅ links | ✅ verified | ✅ | resize-cell snapping and window-position restore are gone (inherent GTK4/Wayland limits); right-click popup translated into window coordinates, paste-confirmation dialog cleaned up on close-without-button, copied text trimmed without a clipboard round-trip race, Find dialog reference released on window close |
 | Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11 plugins gated; keyboard/mouse/wlrandr/clipboard/background have Wayland paths |
-| caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination; interactive DnD source paths ported; GtkUIManager edge cases need verification |
+| caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination; interactive DnD source paths ported; GtkUIManager edge cases need verification; eject-icon scale now uses the sidebar widget scale factor instead of the removed GTK3 root window |
 | caja-actions | ✅ builds (`make` clean) | ❌ headless smoke not yet run | ❌ | GTK4 port complete: tree views→GtkListView/GListStore, GtkComboBox→GtkDropDown, assistants→GtkStack, GtkUIManager edge cases need verification; wired into install.sh (autotools) |
 | Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout | appearance, display, keybindings, keyboard, mouse, time-admin, about-me (fingerprint: GtkAssistant→GtkStack), default-applications, accessibility, network (+ common lib) are GTK4-native and `-Wdeprecated-declarations`-clean; system-info dependency-gated; windows excluded (X11/marco); typing-break deleted |
 | marco | ❌ removed | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction |
@@ -343,6 +343,7 @@ The pass log lives in this section; newest entries first. Highlights:
   caja clipboard copy/cut/paste fix; caja X11 removal completed;
   workspace audit fixes.
 - **2026-12-02**: X11→Wayland hardening pass (caja + terminal).
+- **2026-12-31**: bugfix pass on GTK4-ported code: caja eject-icon scale factor uses the sidebar widget scale instead of the removed GTK3 root window; OSK `cancel_key_repeat` matches the `destroy` signal signature; terminal right-click popup translated into window coordinates, paste-confirmation data released on close-without-button, copied text trimmed without a clipboard round-trip race, Find dialog reference released on window close.
 - **2026-11-30**: caja icon-container input pass; caja GtkMenu compat layer;
   caja-actions base-window `show_widget_recursive` visibility fix.
 - **2026-11-29**: current-tree verification (make clean, make check passes);

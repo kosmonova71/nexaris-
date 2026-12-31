@@ -1,5 +1,8 @@
 ### caja 1.29.1
 
+  * Places sidebar: eject icons use the sidebar widget scale factor on
+    HiDPI displays instead of falling back to scale 1 from the removed
+    GTK3 default root window
   * Drag and drop: draw the drop-target frame from the theme selection
     color. The GTK4 port painted a fixed blue on a signal widgets no
     longer emit, so the highlight never appeared.
