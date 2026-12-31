@@ -86,6 +86,8 @@ struct _NexarisPanelAppletClass {
 
 GtkWidget*              nexaris_panel_applet_new                       (void);
 
+GType                   nexaris_panel_applet_get_type                  (void) G_GNUC_CONST;
+
 NexarisPanelAppletOrient   nexaris_panel_applet_get_orient                (NexarisPanelApplet   *applet);
 
 guint                   nexaris_panel_applet_get_size                  (NexarisPanelApplet   *applet);

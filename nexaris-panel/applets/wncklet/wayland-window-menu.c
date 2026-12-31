@@ -27,11 +27,19 @@
 
 #include <gtk/gtk.h>
 #include <nexaris-panel-compat.h>
+#include <nexaris-panel-applet.h>
 #include <gdk/wayland/gdkwayland.h>
 #include <glib/gi18n.h>
 #include <libxfce4windowing/libxfce4windowing.h>
 
 #include "wayland-window-menu.h"
+
+#ifndef NEXARIS_PANEL_APPLET
+#define NEXARIS_PANEL_APPLET(obj) \
+    (G_TYPE_CHECK_INSTANCE_CAST ((obj), nexaris_panel_applet_get_type (), NexarisPanelApplet))
+#define NEXARIS_IS_PANEL_APPLET(obj) \
+    (G_TYPE_CHECK_INSTANCE_TYPE ((obj), nexaris_panel_applet_get_type ()))
+#endif
 
 #define SELECTOR_MAX_WIDTH 50
 
@@ -838,8 +846,34 @@ wayland_window_menu_new (void)
 
 	{
 		GtkWidget *container = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-		gtk_popover_set_position (GTK_POPOVER (data->popover),
-		                          GTK_POS_BOTTOM);
+		GtkWidget *widget = data->button;
+		GtkWidget *parent = widget;
+		NexarisPanelAppletOrient orient = Nexaris_PANEL_APPLET_ORIENT_UP;
+
+		/* Honor panel orientation so the window menu pops away from the
+		 * panel edge instead of being hidden under it. */
+		while (parent != NULL && !NEXARIS_IS_PANEL_APPLET (parent))
+			parent = gtk_widget_get_parent (parent);
+
+		if (parent != NULL)
+			orient = nexaris_panel_applet_get_orient (NEXARIS_PANEL_APPLET (parent));
+
+		switch (orient) {
+		case Nexaris_PANEL_APPLET_ORIENT_UP:
+			gtk_popover_set_position (GTK_POPOVER (data->popover), GTK_POS_TOP);
+			break;
+		case Nexaris_PANEL_APPLET_ORIENT_DOWN:
+			gtk_popover_set_position (GTK_POPOVER (data->popover), GTK_POS_BOTTOM);
+			break;
+		case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+			gtk_popover_set_position (GTK_POPOVER (data->popover), GTK_POS_LEFT);
+			break;
+		case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
+		default:
+			gtk_popover_set_position (GTK_POPOVER (data->popover), GTK_POS_RIGHT);
+			break;
+		}
+
 		box_append (GTK_BOX (container), data->button);
 		gtk_widget_set_parent (data->popover, data->button);
 		gtk_widget_set_visible (container, TRUE);

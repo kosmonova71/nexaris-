@@ -17,10 +17,19 @@
 
 #include <config.h>
 
+#include <nexaris-panel-applet.h>
+
 #include "sn-dbus-menu.h"
 #include "sn-item.h"
 
 #include "na-item.h"
+
+#ifndef NEXARIS_PANEL_APPLET
+#define NEXARIS_PANEL_APPLET(obj) \
+    (G_TYPE_CHECK_INSTANCE_CAST ((obj), nexaris_panel_applet_get_type (), NexarisPanelApplet))
+#define NEXARIS_IS_PANEL_APPLET(obj) \
+    (G_TYPE_CHECK_INSTANCE_TYPE ((obj), nexaris_panel_applet_get_type ()))
+#endif
 
 struct _SnItemPrivate
 {
@@ -364,7 +373,36 @@ sn_item_ready (SnItem *item)
   priv = SN_ITEM (item)->priv;
   priv->menu = GTK_WIDGET (sn_dbus_menu_new (priv->bus_name, menu));
   g_object_ref_sink (priv->menu);
-  gtk_popover_set_position (GTK_POPOVER (priv->menu), GTK_POS_BOTTOM);
+
+  {
+    GtkWidget *widget = GTK_WIDGET (item);
+    GtkWidget *parent = widget;
+    NexarisPanelAppletOrient orient = Nexaris_PANEL_APPLET_ORIENT_UP;
+
+    /* Honor panel orientation so menus pop away from the panel edge
+     * instead of being hidden under it. */
+    while (parent != NULL && !NEXARIS_IS_PANEL_APPLET (parent))
+      parent = gtk_widget_get_parent (parent);
+
+    if (parent != NULL)
+      orient = nexaris_panel_applet_get_orient (NEXARIS_PANEL_APPLET (parent));
+
+    switch (orient) {
+    case Nexaris_PANEL_APPLET_ORIENT_UP:
+      gtk_popover_set_position (GTK_POPOVER (priv->menu), GTK_POS_TOP);
+      break;
+    case Nexaris_PANEL_APPLET_ORIENT_DOWN:
+      gtk_popover_set_position (GTK_POPOVER (priv->menu), GTK_POS_BOTTOM);
+      break;
+    case Nexaris_PANEL_APPLET_ORIENT_LEFT:
+      gtk_popover_set_position (GTK_POPOVER (priv->menu), GTK_POS_LEFT);
+      break;
+    case Nexaris_PANEL_APPLET_ORIENT_RIGHT:
+    default:
+      gtk_popover_set_position (GTK_POPOVER (priv->menu), GTK_POS_RIGHT);
+      break;
+    }
+  }
 }
 
 static const gchar *
