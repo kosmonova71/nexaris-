@@ -67,6 +67,7 @@ class MainWindow:
                                  redo_button=self.tree.get_object('redo_button'))
         self.main_window = self.tree.get_object('mainwindow')
         self._build_edit_popup()
+        self._build_menu_popup()
         self._connect_revert_dialog()
         self.setupMenuTree()
         self.setupItemTree()
@@ -105,6 +106,35 @@ class MainWindow:
         self._popup_delete.set_sensitive(False)
         self._popup_revert.set_sensitive(False)
         self._popup_properties.set_sensitive(False)
+
+    def _build_menu_popup(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        self._menu_popup_new = Gtk.Button(label=_('_New Menu'))
+        self._menu_popup_new.set_use_underline(True)
+        self._menu_popup_new.set_halign(Gtk.Align.START)
+        self._menu_popup_new.connect('clicked', lambda b: self.on_new_menu_button_clicked(None))
+        self._menu_popup_properties = Gtk.Button(label=_('_Properties'))
+        self._menu_popup_properties.set_use_underline(True)
+        self._menu_popup_properties.set_halign(Gtk.Align.START)
+        self._menu_popup_properties.connect('clicked', lambda b: self.on_menu_properties_activate(None))
+        self._menu_popup_delete = Gtk.Button(label=_('_Delete'))
+        self._menu_popup_delete.set_use_underline(True)
+        self._menu_popup_delete.set_halign(Gtk.Align.START)
+        self._menu_popup_delete.connect('clicked', lambda b: self.on_menu_delete_activate(None))
+        self._menu_popup_up = Gtk.Button(label=_('Move _Up'))
+        self._menu_popup_up.set_use_underline(True)
+        self._menu_popup_up.set_halign(Gtk.Align.START)
+        self._menu_popup_up.connect('clicked', lambda b: self.on_menu_move_up_button_clicked(None))
+        self._menu_popup_down = Gtk.Button(label=_('Move _Down'))
+        self._menu_popup_down.set_use_underline(True)
+        self._menu_popup_down.set_halign(Gtk.Align.START)
+        self._menu_popup_down.connect('clicked', lambda b: self.on_menu_move_down_button_clicked(None))
+        for button in (self._menu_popup_new, self._menu_popup_properties,
+                       self._menu_popup_delete, self._menu_popup_up,
+                       self._menu_popup_down):
+            button.add_css_class('flat')
+            box.append(button)
+        self._menu_popup = Gtk.Popover(child=box)
 
     def _connect_revert_dialog(self):
         dialog = self.tree.get_object('revertdialog')
@@ -247,6 +277,14 @@ class MainWindow:
         drop_target.connect('drop', self._menu_drop)
         menus.add_controller(drop_target)
         menus.get_selection().set_mode(Gtk.SelectionMode.BROWSE)
+        menus.connect('cursor-changed', self.on_menu_tree_cursor_changed)
+        keys = Gtk.EventControllerKey()
+        keys.connect('key-pressed', self._on_menu_tree_key_pressed)
+        menus.add_controller(keys)
+        click = Gtk.GestureClick()
+        click.set_button(3)
+        click.connect('pressed', self._on_menu_tree_right_click)
+        menus.add_controller(click)
 
     def setupItemTree(self):
         items = self.tree.get_object('item_tree')
@@ -288,6 +326,7 @@ class MainWindow:
         keys = Gtk.EventControllerKey()
         keys.connect('key-pressed', self._on_item_tree_key_pressed)
         items.add_controller(keys)
+        items.connect('cursor-changed', self.on_item_tree_cursor_changed)
 
     def _cell_data_toggle_func(self, tree_column, renderer, model, treeiter, data=None):
         if isinstance(model[treeiter][3], NexarisMenu.TreeSeparator):
@@ -602,20 +641,22 @@ class MainWindow:
             self.editor.revertMenu(item)
 
     def on_edit_properties_activate(self, menu):
-        item_tree = self.tree.get_object('item_tree')
-        items, iter = item_tree.get_selection().get_selected()
+        items, iter = self.tree.get_object('item_tree').get_selection().get_selected()
         if not iter:
             return
-        item = items[iter][3]
-        if not isinstance(item, NexarisMenu.TreeEntry) and not isinstance(item, NexarisMenu.TreeDirectory):
-            return
+        self._openProperties(items[iter][3])
 
+    def _openProperties(self, item):
         if isinstance(item, NexarisMenu.TreeEntry):
             file_path = os.path.join(util.getUserItemPath(), item.get_desktop_file_id())
             file_type = 'Item'
         elif isinstance(item, NexarisMenu.TreeDirectory):
+            if not item.get_desktop_file_path():
+                return
             file_path = os.path.join(util.getUserDirectoryPath(), os.path.split(item.get_desktop_file_path())[1])
             file_type = 'Menu'
+        else:
+            return
 
         copied = False
         if not os.path.isfile(file_path):
@@ -630,6 +671,104 @@ class MainWindow:
             process = subprocess.Popen(['nexaris -desktop-item-edit', file_path], env=os.environ)
             GLib.timeout_add(100, self.waitForEditProcess, process, file_path, original_path)
 
+    def _get_selected_menu(self):
+        menus, iter = self.tree.get_object('menu_tree').get_selection().get_selected()
+        if iter is None:
+            return None
+        return menus[iter][2]
+
+    def on_menu_properties_activate(self, button):
+        menu = self._get_selected_menu()
+        if menu is None:
+            return
+        self._openProperties(menu)
+
+    def on_menu_delete_activate(self, button):
+        menu = self._get_selected_menu()
+        if menu is None:
+            return
+        self.editor.deleteMenu(menu)
+        self.loadUpdates()
+
+    def _get_sibling(self, menus, iter, offset):
+        indices = menus.get_path(iter).get_indices()
+        parent = menus.iter_parent(iter)
+        index = indices[-1] + offset
+        if index < 0 or index >= menus.iter_n_children(parent):
+            return None
+        return menus[menus.get_iter(tuple(indices[:-1]) + (index,))][2]
+
+    def on_menu_move_up_button_clicked(self, button):
+        menus, iter = self.tree.get_object('menu_tree').get_selection().get_selected()
+        if iter is None:
+            return
+        before = self._get_sibling(menus, iter, -1)
+        if before is None:
+            return
+        menu = menus[iter][2]
+        if not self.editor.moveMenu(menu, menu.get_parent(), before=before):
+            self.loadUpdates()
+
+    def on_menu_move_down_button_clicked(self, button):
+        menus, iter = self.tree.get_object('menu_tree').get_selection().get_selected()
+        if iter is None:
+            return
+        after = self._get_sibling(menus, iter, 1)
+        if after is None:
+            return
+        menu = menus[iter][2]
+        if not self.editor.moveMenu(menu, menu.get_parent(), after=after):
+            self.loadUpdates()
+
+    def _on_menu_tree_key_pressed(self, controller, keyval, keycode, state):
+        if keyval == Gdk.KEY_Delete:
+            self.on_menu_delete_activate(None)
+            return True
+        if keyval == Gdk.KEY_Menu or (keyval == Gdk.KEY_F10 and state & Gdk.ModifierType.SHIFT_MASK):
+            self._show_menu_popup(self.tree.get_object('menu_tree'))
+            return True
+        return False
+
+    def _on_menu_tree_right_click(self, gesture, n_press, x, y):
+        menu_tree = self.tree.get_object('menu_tree')
+        info = menu_tree.get_path_at_pos(int(x), int(y))
+        if info is not None:
+            path, col, cellx, celly = info
+            menu_tree.grab_focus()
+            menu_tree.set_cursor(path, col, False)
+        self._show_menu_popup(menu_tree, (x, y))
+
+    def _show_menu_popup(self, menu_tree, point=None):
+        if point is None:
+            self._menu_popup.set_pointing_to(None)
+        else:
+            rect = Gdk.Rectangle()
+            rect.x = int(point[0]) - 1
+            rect.y = int(point[1]) - 1
+            rect.width = 2
+            rect.height = 2
+            self._menu_popup.set_pointing_to(rect)
+        self._menu_popup.set_parent(menu_tree)
+        self._menu_popup.popup()
+
+    def _update_menu_popup_sensitivity(self, menus, iter):
+        menu = menus[iter][2]
+        parent = menus.iter_parent(iter)
+        index = menus.get_path(iter).get_indices()[-1]
+        count = menus.iter_n_children(parent)
+        self._menu_popup_new.set_sensitive(True)
+        self._menu_popup_properties.set_sensitive(bool(menu.get_desktop_file_path()))
+        self._menu_popup_delete.set_sensitive(True)
+        self._menu_popup_up.set_sensitive(index > 0)
+        self._menu_popup_down.set_sensitive(index < count - 1)
+
+    def _update_item_action_buttons(self, has_item, can_go_up=False, can_go_down=False):
+        self.tree.get_object('new_separator_button').set_sensitive(has_item)
+        self.tree.get_object('properties_button').set_sensitive(has_item)
+        self.tree.get_object('delete_button').set_sensitive(has_item)
+        self.tree.get_object('move_up_button').set_sensitive(has_item and can_go_up)
+        self.tree.get_object('move_down_button').set_sensitive(has_item and can_go_down)
+
     def on_menu_tree_cursor_changed(self, treeview):
         selection = treeview.get_selection()
         if selection is None:
@@ -641,14 +780,8 @@ class MainWindow:
         item_tree = self.tree.get_object('item_tree')
         item_tree.get_selection().unselect_all()
         self.loadItems(self.menu_store[menu_path][2], menu_path)
-        self._popup_delete.set_sensitive(False)
-        self._popup_revert.set_sensitive(False)
-        self._popup_properties.set_sensitive(False)
-        self.tree.get_object('move_up_button').set_sensitive(False)
-        self.tree.get_object('move_down_button').set_sensitive(False)
-        self.tree.get_object('new_separator_button').set_sensitive(False)
-        self.tree.get_object('properties_button').set_sensitive(False)
-        self.tree.get_object('delete_button').set_sensitive(False)
+        self._update_menu_popup_sensitivity(menus, iter)
+        self._update_item_action_buttons(False)
 
     def on_item_tree_show_toggled(self, cell, path):
         item = self.item_store[path][3]
@@ -685,9 +818,8 @@ class MainWindow:
 
         index = items.get_path(iter).get_indices()[0]
         can_go_up = index > 0
-        can_go_down = index < len(items) - 1
-        self.tree.get_object('move_up_button').set_sensitive(can_go_up)
-        self.tree.get_object('move_down_button').set_sensitive(can_go_down)
+        can_go_down = index < items.iter_n_children(None) - 1
+        self._update_item_action_buttons(True, can_go_up, can_go_down)
 
     def on_item_tree_row_activated(self, treeview, path, column):
         self.on_edit_properties_activate(None)
