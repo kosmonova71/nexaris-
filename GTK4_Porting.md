@@ -115,6 +115,11 @@ Runtime feature gaps; none block the build.
   runtime layout-switch protocol). Library loads and stays inert on Wayland.
 - **Nexariscontrol-center keyboard capplet**: calls `xkl_*` directly; left as-is
   on Wayland.
+- **Nexariscontrol-center mouse capplet**: without X the compositor owns input
+  devices, but this compositor exposes no Wayland input-device protocol (the
+  legacy MATE one is not implemented either), so the capplet receives no device
+  capabilities and falls back to generic behavior. The compositor's
+  `input/list-devices` IPC only reports name, type and enabled state.
 - **caja spatial windows**: geometry autosave/window-state tracking use GTK4
   size/maximized notifications. Drop highlights use the `.drag-highlight`
   outline (`data/caja.css`), colored from `@theme_selected_bg_color`.
@@ -156,7 +161,7 @@ and build under GTK4 (`dependency('gtk4', version: '>= 4.0.0')`,
 | accessibility | `at-enable-dialog.ui` | GTK4-compatible |
 | appearance | `appearance.ui` (in `data/`) | GTK4 |
 | default-applications | `nexaris-default-applications-properties.ui` | GTK4 |
-| display | `display-capplet.ui` | GTK4; wlrandr backend only |
+| display | `display-capplet.ui` | GTK4; wlrandr backend plus read-only wlout fallback |
 | keybindings | `nexaris-keybinding-properties.ui` | GTK4 |
 | keyboard | `nexaris-keyboard-properties-*.ui` | GTK4 |
 | mouse | `nexaris-mouse-properties.ui` | GTK4 |
