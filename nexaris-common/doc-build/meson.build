@@ -19,6 +19,6 @@ configure_file(
   output : 'nexaris-doc-common',
   configuration : doc_data,
   install : true,
-  install_mode: ['rwxr-xr-x', 'root', 'root'],
+  install_mode: 'rwxr-xr-x',
   install_dir : bindir
 )

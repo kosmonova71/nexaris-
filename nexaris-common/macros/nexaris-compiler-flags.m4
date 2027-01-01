@@ -111,7 +111,7 @@ AC_DEFUN([nexaris_CXX_WARNINGS],[
 	;;
     maximum|error)
         warning_flags="-Wall -Woverloaded-virtual -Wextra -Wshadow -Wformat-nonliteral -Werror=format-security -Wno-unused-parameter -Wpointer-arith -Wcast-align -Wmissing-declarations -Wredundant-decls"
-	if test "$enable_compile_warnings" = "error" ; then
+	if test "$enable_cxx_warnings" = "error" ; then
 	    warning_flags="$warning_flags -Werror"
 	fi
 	;;

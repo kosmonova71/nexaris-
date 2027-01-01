@@ -1,5 +1,5 @@
 project('nexaris-common',
-  version: '1.28.0',
+  version: '1.28.1',
   meson_version: '>=0.50.0',
   license: 'GPLv3+',
 )
@@ -9,7 +9,6 @@ datadir = join_paths([ get_option('prefix'),get_option('datadir') ])
 pkgdatadir = join_paths([ get_option('prefix'),get_option('datadir'),'nexaris-common' ])
 bindir = join_paths([ get_option('prefix'), 'bin' ])
 aclocaldir = join_paths([ datadir, 'aclocal' ])
-mm_mandir = join_paths(prefix, get_option('mandir'))
 
 subdir('macros')
 subdir('doc')

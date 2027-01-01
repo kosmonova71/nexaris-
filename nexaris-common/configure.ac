@@ -1,7 +1,10 @@
 AC_PREREQ(2.54)
-AC_INIT([nexaris-common], [1.28.0], [https://github.com/nexaris-desktop/nexaris-common])
+AC_INIT([nexaris-common], [1.28.1], [https://github.com/nexaris-desktop/nexaris-common])
 
 AC_CONFIG_SRCDIR([macros/nexaris-autogen])
+AC_CONFIG_MACRO_DIR([macros])
+
+nexaris_COMMON_INIT
 
 AM_INIT_AUTOMAKE([1.9 foreign no-dist-gzip dist-xz check-news])
 
@@ -12,6 +15,9 @@ if test -z "$enable_maintainer_mode"; then
 fi
 
 AM_MAINTAINER_MODE([enable])
+
+AC_PROG_CC
+nexaris_COMPILE_WARNINGS
 
 AC_CONFIG_FILES([
 Makefile

@@ -1,3 +1,10 @@
+### nexaris-common 1.28.1
+
+  * fix `nexaris_CXX_WARNINGS` so `--enable-cxx-warnings=error` adds `-Werror`
+  * invoke `nexaris_COMPILE_WARNINGS` in the package's own `configure.ac`
+  * install helper scripts without hard-coded root ownership
+  * document Meson/autotools builds and fix the stale README
+
 ### nexaris-common 1.28.0
 
   * release 1.28.0

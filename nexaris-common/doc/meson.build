@@ -1,4 +1,4 @@
-man1_dir = join_paths(mm_mandir, 'man1')
+man1_dir = join_paths(get_option('mandir'), 'man1')
 
 install_data('nexaris-autogen.1',
   install_dir : man1_dir

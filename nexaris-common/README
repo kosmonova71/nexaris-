@@ -1,36 +1,90 @@
-This directory contains sample files that should be in pretty much every
-nexaris application.
+# nexaris-common
 
------------------------------------------------------------------------------
+Shared build bootstrap and helper macros for Nexaris components.
 
-To make this work both for nexaris Applications inside and outside the
-nexaris repository tree I did the following:
+The package provides:
 
-* There is an `INSIDE_nexaris_COMMON' automake conditional which is defined
-  in two places:
+- Autoconf/Automake macros in `macros/` for bootstrap, compiler warnings, and
+  code coverage.
+- The `nexaris-autogen` bootstrap helper used by component `autogen.sh` scripts.
+- Documentation helper files and templates in `doc/` and `doc-build/`.
+- A Meson build of the same package, including the installed macro files.
 
-  - macros/aclocal-includes.m4 defines this to always be false.
+Meson is the primary build used by CI. Autotools remains supported for
+components that still use it.
 
-  - nexaris-common/configure.in does not include anything from macros and
-    defines this to be true.
+## Requirements
 
-* We use this automake conditional in the macros/Makefile.am to install
-  $(MACROS), autogen.sh, nexaris-common.m4 and a newly created nexaris-macros.dep
-  in `$(datadir)/aclocal/nexaris'.
+Meson build:
 
-  Since aclocal doesn't look in subdirectories we can safely install them
-  there even when compiling from the repository.
+- Meson >= 0.50
+- Ninja (or another Meson backend)
 
-  Also, there is no need to make any change to any existing application
-  in the nexaris repository tree - really fine...
+Autotools build:
 
-* When we're outside the nexaris repository tree, we simply need to tell aclocal
-  that it should also look in `$(datadir)/aclocal/nexaris' and it will find all
-  the macros.
+- autoconf, automake, libtool, gettext, pkg-config
+- autoconf-archive for the warning and debug macros
+- optional: gtk-doc and yelp-tools for documentation builds
 
-  There is a `nexaris-skel' module in the repository that can be used as a
-  starting point when writing a new nexaris application that should be used
-  outside the repository.
+## Build and install
 
-February 4, 1999,
-Martin Baulig <martin@home-of-linux.org>
+Meson:
+
+```sh
+meson setup builddir --prefix=/usr
+meson compile -C builddir
+meson install -C builddir
+```
+
+Autotools:
+
+```sh
+./autogen.sh
+./configure --prefix=/usr
+make -j"$(nproc)"
+make check
+make distcheck
+```
+
+## Install layout
+
+- macros: `$prefix/share/aclocal`
+- `nexaris-autogen` and `nexaris-doc-common`: `$prefix/bin`
+- man pages: `$prefix/share/man/man1`
+- documentation makefiles: `$prefix/share/nexaris-common/data`
+
+## Using the macros
+
+Components using Autotools should put the macros on Automake's macro search
+path (for example with `AC_CONFIG_MACRO_DIR`) or install this package so its
+macros are available through `aclocal`.
+
+A typical `configure.ac` looks like:
+
+```m4
+AC_CONFIG_MACRO_DIR([macros])
+nexaris_COMMON_INIT
+
+...
+
+AC_PROG_CC
+nexaris_COMPILE_WARNINGS
+```
+
+`nexaris_COMMON_INIT` makes `aclocal` honor `ACLOCAL_FLAGS` and the configured
+macro directory. `nexaris_COMPILE_WARNINGS` accepts
+`--enable-compile-warnings=no|minimum|yes|maximum|error` and substitutes
+`WARN_CFLAGS`; add `$(WARN_CFLAGS)` to the flags of the targets that should
+use them. The C++ counterpart, `nexaris_CXX_WARNINGS`, accepts
+`--enable-cxx-warnings=...` and substitutes `WARN_CXXFLAGS`.
+
+For coverage builds, `nexaris_CODE_COVERAGE` adds
+`--enable-code-coverage` and the `make check-code-coverage` target; it requires
+GCC, `lcov`, and `genhtml`.
+
+## Meson layout
+
+`macros/meson.build` installs the `.m4` files and `nexaris-autogen`.
+`doc/meson.build` installs the man pages, and `doc-build/meson.build`
+installs the documentation helper data and generated `nexaris-doc-common`
+script.
