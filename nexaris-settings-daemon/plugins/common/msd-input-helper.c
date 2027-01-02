@@ -39,6 +39,7 @@
 #endif
 
 #include "msd-input-helper.h"
+#include "msd-wayfire-ipc.h"
 
 gboolean
 supports_xinput_devices (void)
@@ -156,7 +157,22 @@ touchpad_is_present (void)
 gboolean
 touchpad_is_present (void)
 {
-        return FALSE;
+        gchar *response;
+        gchar *lower;
+        gboolean present;
+
+        response = msd_wayfire_ipc_call ("input/list-devices", "{}");
+        if (response == NULL)
+                return FALSE;
+
+        lower = g_ascii_strdown (response, -1);
+        present = lower != NULL &&
+                  (strstr (lower, "touchpad") != NULL ||
+                   strstr (lower, "\"type\":\"3\"") != NULL ||
+                   strstr (lower, "\"type\":3") != NULL);
+        g_free (lower);
+        g_free (response);
+        return present;
 }
 
 #endif /* GDK_WINDOWING_X11 */

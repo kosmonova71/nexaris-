@@ -155,7 +155,9 @@ Runtime feature gaps; none block the build.
   `input/list-devices` IPC only reports name, type and enabled state. The
   unsupported touchpad enable/disable control is hidden on Wayland; the other
   touchpad settings continue to be sent to Wayfire. Cursor theme and size are
-  now also applied through Wayfire's input configuration IPC.
+  now also applied through Wayfire's input configuration IPC. The settings
+  daemon can discover touchpads through `input/list-devices` for media-key and
+  touchpad UI presence checks.
 - **caja spatial windows**: geometry autosave/window-state tracking use GTK4
   size/maximized notifications. Drop highlights use the `.drag-highlight`
   outline (`data/caja.css`), colored from `@theme_selected_bg_color`.
