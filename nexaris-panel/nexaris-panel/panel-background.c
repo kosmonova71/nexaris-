@@ -37,6 +37,8 @@
 
 static gboolean panel_background_composite (PanelBackground *background);
 static void load_background_file (PanelBackground *background);
+static void panel_background_update_image_monitor (PanelBackground *background);
+static gboolean panel_background_reload_image (gpointer user_data);
 
 /* Displays for which the custom-background CSS provider has already
  * been installed; avoids stacking duplicate providers on every
@@ -338,13 +340,14 @@ load_background_file (PanelBackground *background)
 {
 	GError *error = NULL;
 
-	if (!background->image ||
-	    !g_file_test (background->image, G_FILE_TEST_IS_REGULAR))
-		return;
+	g_clear_object (&background->loaded_image);
 
-	/* FIXME add a monitor on the file so that we reload the background
-	 * when it changes
-	 */
+	if (!background->image ||
+	    !g_file_test (background->image, G_FILE_TEST_IS_REGULAR)) {
+		panel_background_update_has_alpha (background);
+		return;
+	}
+
 	background->loaded_image =
 		gdk_pixbuf_new_from_file (background->image, &error);
 	if (!background->loaded_image) {
@@ -355,6 +358,85 @@ load_background_file (PanelBackground *background)
 	}
 
 	panel_background_update_has_alpha (background);
+}
+
+static gboolean
+panel_background_reload_image (gpointer user_data)
+{
+	PanelBackground *background = user_data;
+
+	background->image_reload_timeout = 0;
+	free_transformed_resources (background);
+	panel_background_transform (background);
+	return G_SOURCE_REMOVE;
+}
+
+static void
+panel_background_image_changed (GFileMonitor      *monitor,
+			       GFile             *file,
+			       GFile             *other_file,
+			       GFileMonitorEvent  event,
+			       PanelBackground   *background)
+{
+	GFile *image_file;
+
+	(void) event;
+
+	if (!background->image)
+		return;
+
+	image_file = g_file_new_for_path (background->image);
+	if (!g_file_equal (file, image_file) &&
+	    (!other_file || !g_file_equal (other_file, image_file))) {
+		g_object_unref (image_file);
+		return;
+	}
+	g_object_unref (image_file);
+
+	if (background->image_reload_timeout)
+		g_source_remove (background->image_reload_timeout);
+	background->image_reload_timeout =
+		g_timeout_add (150, panel_background_reload_image, background);
+}
+
+static void
+panel_background_update_image_monitor (PanelBackground *background)
+{
+	GFile *image_file;
+	GFile *parent;
+	GError *error = NULL;
+
+	if (background->image_reload_timeout) {
+		g_source_remove (background->image_reload_timeout);
+		background->image_reload_timeout = 0;
+	}
+	if (background->image_monitor)
+		g_file_monitor_cancel (background->image_monitor);
+	g_clear_object (&background->image_monitor);
+
+	if (!background->image)
+		return;
+
+	image_file = g_file_new_for_path (background->image);
+	parent = g_file_get_parent (image_file);
+	g_object_unref (image_file);
+	if (!parent)
+		return;
+
+	background->image_monitor =
+		g_file_monitor_directory (parent, G_FILE_MONITOR_WATCH_MOVES,
+					  NULL, &error);
+	g_object_unref (parent);
+	if (!background->image_monitor) {
+		g_warning ("Unable to monitor panel background image '%s': %s",
+			   background->image,
+			   error ? error->message : "unknown error");
+		g_clear_error (&error);
+		return;
+	}
+
+	g_signal_connect (background->image_monitor, "changed",
+			  G_CALLBACK (panel_background_image_changed), background);
 }
 
 void
@@ -412,6 +494,7 @@ panel_background_set_image_no_update (PanelBackground *background,
 	else
 		background->image = NULL;
 
+	panel_background_update_image_monitor (background);
 	panel_background_update_has_alpha (background);
 }
 
@@ -644,6 +727,8 @@ panel_background_init (PanelBackground              *background,
 	background->widget   = NULL;
 
 	background->default_pattern     = NULL;
+	background->image_monitor       = NULL;
+	background->image_reload_timeout = 0;
 
 	background->default_color.red   = 0.;
 	background->default_color.green = 0.;
@@ -663,6 +748,14 @@ panel_background_init (PanelBackground              *background,
 void
 panel_background_free (PanelBackground *background)
 {
+	if (background->image_reload_timeout) {
+		g_source_remove (background->image_reload_timeout);
+		background->image_reload_timeout = 0;
+	}
+	if (background->image_monitor)
+		g_file_monitor_cancel (background->image_monitor);
+	g_clear_object (&background->image_monitor);
+
 	free_transformed_resources (background);
 
 	g_clear_pointer (&background->image, g_free);

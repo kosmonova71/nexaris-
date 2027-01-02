@@ -1104,7 +1104,7 @@ position_calendar_popup (ClockData *cd)
                 /*Set up GTK Layer Shell: margins are relative to the
                  *output edges, so anchor the top-left corner and offset it*/
                 gtk_layer_init_for_window (window);
-                gtk_layer_set_layer (window, GTK_LAYER_SHELL_LAYER_TOP);
+                gtk_layer_set_layer (window, GTK_LAYER_SHELL_LAYER_OVERLAY);
                 gtk_layer_set_monitor (window, pmon);
                 gtk_layer_set_anchor (window, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
                 gtk_layer_set_anchor (window, GTK_LAYER_SHELL_EDGE_TOP, TRUE);

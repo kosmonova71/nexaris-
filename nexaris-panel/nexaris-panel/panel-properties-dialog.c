@@ -72,6 +72,7 @@ typedef struct {
 	GtkWidget     *color_button;
 	GtkWidget     *color_label;
 	GtkWidget     *image_chooser;
+	GtkWidget     *image_clear;
 	char          *image_filename;
 	GtkWidget     *opacity_scale;
 	GtkWidget     *opacity_label;
@@ -124,6 +125,8 @@ file_chooser_set_filename (PanelPropertiesDialog *dialog, const char *filename)
 	label = dialog->image_filename ? g_path_get_basename (dialog->image_filename) : NULL;
 	gtk_button_set_label (GTK_BUTTON (dialog->image_chooser),
 	                      label ? label : _("No image"));
+	gtk_widget_set_sensitive (dialog->image_clear,
+				  dialog->image_filename != NULL);
 	g_free (label);
 }
 
@@ -420,6 +423,8 @@ panel_properties_dialog_image_changed (PanelPropertiesDialog *dialog)
 
 static void panel_properties_dialog_image_browse (GtkButton             *button,
 					      PanelPropertiesDialog *dialog);
+static void panel_properties_dialog_image_clear_clicked (GtkButton             *button,
+							 PanelPropertiesDialog *dialog);
 
 static void
 panel_properties_dialog_setup_image_chooser (PanelPropertiesDialog *dialog,
@@ -428,6 +433,9 @@ panel_properties_dialog_setup_image_chooser (PanelPropertiesDialog *dialog,
 	char *image;
 
 	dialog->image_chooser = PANEL_GTK_BUILDER_GET (gui, "image_chooser");
+	dialog->image_clear = PANEL_GTK_BUILDER_GET (gui, "image_clear");
+	g_return_if_fail (dialog->image_chooser != NULL);
+	g_return_if_fail (dialog->image_clear != NULL);
 
 	image = panel_profile_get_background_image (dialog->toplevel);
 	file_chooser_set_filename (dialog,
@@ -440,9 +448,13 @@ panel_properties_dialog_setup_image_chooser (PanelPropertiesDialog *dialog,
 	g_signal_connect_swapped (dialog->image_chooser, "clicked",
 				  G_CALLBACK (panel_properties_dialog_image_browse),
 				  dialog);
+	g_signal_connect_swapped (dialog->image_clear, "clicked",
+				  G_CALLBACK (panel_properties_dialog_image_clear_clicked),
+				  dialog);
 
 	if ( ! panel_profile_background_key_is_writable (dialog->toplevel, "image")) {
 		gtk_widget_set_sensitive (dialog->image_chooser, FALSE);
+		gtk_widget_set_sensitive (dialog->image_clear, FALSE);
 		gtk_widget_set_visible (dialog->writability_warn_background, TRUE);
 	}
 }
@@ -495,6 +507,14 @@ panel_properties_dialog_image_browse (GtkButton             *button,
 	                      dialog);
 
 	g_object_unref (file_dialog);
+}
+
+static void
+panel_properties_dialog_image_clear_clicked (GtkButton             *button,
+					     PanelPropertiesDialog *dialog)
+{
+	file_chooser_set_filename (dialog, NULL);
+	panel_properties_dialog_image_changed (dialog);
 }
 
 static void
@@ -823,16 +843,14 @@ static void
 panel_properties_dialog_update_background_image (PanelPropertiesDialog *dialog,
 						 gchar                 *text)
 {
-	char       *old_text;
+	char *old_text = file_chooser_get_filename (dialog);
+	char *new_text = PANEL_GLIB_STR_EMPTY (text) ? NULL : g_strdup (text);
 
-	old_text = file_chooser_get_filename (dialog);
+	if (g_strcmp0 (old_text, new_text) != 0)
+		file_chooser_set_filename (dialog, new_text);
 
-	if (!PANEL_GLIB_STR_EMPTY (text) &&
-	    (!old_text || strcmp (text, old_text)))
-		file_chooser_set_filename (dialog, text);
-
-	if (old_text)
-		g_free (old_text);
+	g_free (new_text);
+	g_free (old_text);
 }
 
 static void
@@ -961,6 +979,7 @@ panel_properties_dialog_new (PanelToplevel *toplevel)
 	gtk_builder_set_translation_domain (gui, GETTEXT_PACKAGE);
 
 	dialog->properties_dialog = PANEL_GTK_BUILDER_GET (gui, "panel_properties_dialog");
+	gtk_window_set_default_size (GTK_WINDOW (dialog->properties_dialog), 460, -1);
 	g_signal_connect (dialog->properties_dialog, "close-request",
 			  G_CALLBACK (panel_properties_dialog_close_request), dialog);
 
@@ -970,6 +989,7 @@ panel_properties_dialog_new (PanelToplevel *toplevel)
 		g_signal_connect_swapped (btn, "clicked",
 					  G_CALLBACK (panel_properties_dialog_help_clicked), dialog);
 		btn = PANEL_GTK_BUILDER_GET (gui, "closebutton1");
+		gtk_widget_add_css_class (btn, "suggested-action");
 		g_signal_connect_swapped (btn, "clicked",
 					  G_CALLBACK (panel_properties_dialog_close_clicked), dialog);
 	}
@@ -979,9 +999,24 @@ panel_properties_dialog_new (PanelToplevel *toplevel)
 
 	dialog->writability_warn_general = PANEL_GTK_BUILDER_GET (gui, "writability_warn_general");
 	dialog->writability_warn_background = PANEL_GTK_BUILDER_GET (gui, "writability_warn_background");
+	gtk_widget_add_css_class (dialog->writability_warn_general, "warning");
+	gtk_widget_add_css_class (dialog->writability_warn_background, "warning");
 
 	dialog->general_vbox  = PANEL_GTK_BUILDER_GET (gui, "general_vbox");
 	dialog->general_table = PANEL_GTK_BUILDER_GET (gui, "general_table");
+	gtk_widget_set_margin_start (dialog->general_vbox, 12);
+	gtk_widget_set_margin_end (dialog->general_vbox, 12);
+	gtk_widget_set_margin_top (dialog->general_vbox, 12);
+	gtk_widget_set_margin_bottom (dialog->general_vbox, 12);
+
+	GtkWidget *background_vbox = PANEL_GTK_BUILDER_GET (gui, "vbox5");
+	gtk_widget_set_margin_start (background_vbox, 12);
+	gtk_widget_set_margin_end (background_vbox, 12);
+	gtk_widget_set_margin_top (background_vbox, 12);
+	gtk_widget_set_margin_bottom (background_vbox, 12);
+
+	GtkWidget *notebook = PANEL_GTK_BUILDER_GET (gui, "notebook");
+	gtk_notebook_set_scrollable (GTK_NOTEBOOK (notebook), TRUE);
 
 	panel_properties_dialog_setup_orientation_combo  (dialog, gui);
 	panel_properties_dialog_setup_size_spin          (dialog, gui);

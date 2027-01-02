@@ -107,6 +107,18 @@ Runtime feature gaps; none block the build.
   exports the same three actions (main menu / run dialog / kill dialog) over
   D-Bus on `org.nexaris.Panel` at `/org/nexaris/Panel/Actions`,
   interface `org.nexaris.Panel.Actions1`.
+- **Panel Properties**: the GTK4 dialog uses a wider, clearer layout with
+  consistent margins and a direct clear control for background images.
+  External background-image setting changes now clear the chooser state as
+  well as set it.
+- **Wayland panel autohide**: pointer containment now uses the panel and
+  autohide-surface enter/leave state instead of comparing surface-local
+  coordinates with monitor-global panel geometry.
+- **Multi-monitor panel framing**: bevel placement now compares panel bounds
+  against the selected monitor's origin and edges.
+- **Panel background images**: the panel watches the containing directory and
+  reloads its background when the selected image changes or is atomically
+  replaced.
 - **libwnck-gtk4 is X11-only**: `libwnck/util.c` requires `GDK_IS_X11_DISPLAY`;
   raw Xlib elsewhere. Nothing links it on Wayland (wncklet uses xfw-lite).
 - **libNexariskbd-gtk4 keyboard visuals are X11-only**: XKB event handling and
@@ -237,8 +249,9 @@ counterparts; graceful degradation on Wayland.
   wayfire config template — done.
 - **Phase 2 (Core session)**: gsm-idle-monitor (ext-idle-notify-v1), gsm-inhibit-dialog,
   mdm (X11-only by design), msm-gnome/gsm-util/gsm-manager/main — done.
-- **Phase 3 (Panel applets)**: clock popup (layer-shell anchor reconstruction),
-  wncklet (xfw-lite shim, runtime-verified), window-menu/window-list/showdesktop — done.
+- **Phase 3 (Panel applets)**: clock popup (layer-shell anchor reconstruction
+  on the overlay layer); panel menus stay promoted while any cascaded popup is
+  open, wncklet (xfw-lite shim, runtime-verified), window-menu/window-list/showdesktop — done.
 - **Phase 4 (Control center + settings-daemon plugins)**: clipboard (wlr-data-control),
   xrandr→wlrandr (wlr-output-management), background (layer-shell), mouse/keyboard
   (Wayfire IPC bridge) — done. keybindings/media-keys/a11y-keyboard/xrdb/xrandr

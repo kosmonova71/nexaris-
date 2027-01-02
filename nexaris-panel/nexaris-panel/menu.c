@@ -1893,37 +1893,28 @@ panel_menu_item_set_drag_uri (GtkWidget  *item,
 }
 
 #ifdef GDK_WINDOWING_WAYLAND
-#define PANEL_POPUP_LAYER_TOPLEVEL "panel-popup-layer-toplevel"
-#define PANEL_POPUP_LAYER_TIMER "panel-popup-layer-timer"
+#define PANEL_POPUP_LAYER_CONNECTED "panel-popup-layer-connected"
+#define PANEL_POPUP_LAYER_PROMOTED "panel-popup-layer-promoted"
+#define PANEL_POPUP_LAYER_COUNT "panel-popup-layer-count"
 
 static void
 menu_popup_restore_layer (GtkWidget *popover, gpointer user_data)
 {
 	PanelToplevel *toplevel = PANEL_TOPLEVEL (user_data);
+	guint popup_count;
 
-	gtk_layer_set_layer (GTK_WINDOW (toplevel), GTK_LAYER_SHELL_LAYER_TOP);
+	if (!g_object_get_data (G_OBJECT (popover), PANEL_POPUP_LAYER_PROMOTED))
+		return;
 
-	guint *timer_id = g_object_get_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TIMER);
-	if (timer_id) {
-		g_source_remove (*timer_id);
-		g_free (timer_id);
-	}
-	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TIMER, NULL);
-	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TOPLEVEL, NULL);
-}
-
-static gboolean
-menu_popup_layer_restore_timeout (gpointer user_data)
-{
-	GtkWidget *popover = GTK_WIDGET (user_data);
-	PanelToplevel *toplevel = g_object_get_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TOPLEVEL);
-
-	if (toplevel)
+	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_PROMOTED, NULL);
+	popup_count = GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (toplevel),
+							  PANEL_POPUP_LAYER_COUNT));
+	if (popup_count > 0)
+		popup_count--;
+	g_object_set_data (G_OBJECT (toplevel), PANEL_POPUP_LAYER_COUNT,
+			   GUINT_TO_POINTER (popup_count));
+	if (popup_count == 0)
 		gtk_layer_set_layer (GTK_WINDOW (toplevel), GTK_LAYER_SHELL_LAYER_TOP);
-
-	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TIMER, NULL);
-	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TOPLEVEL, NULL);
-	return G_SOURCE_REMOVE;
 }
 
 static void
@@ -1932,18 +1923,22 @@ menu_popup_promote_layer (GtkWidget       *popover,
 {
 	gtk_layer_set_layer (GTK_WINDOW (toplevel), GTK_LAYER_SHELL_LAYER_OVERLAY);
 
-	guint *timer_id = g_object_get_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TIMER);
-	if (timer_id) {
-		g_source_remove (*timer_id);
-		g_free (timer_id);
+	if (!g_object_get_data (G_OBJECT (popover), PANEL_POPUP_LAYER_PROMOTED)) {
+		guint popup_count = GPOINTER_TO_UINT (
+			g_object_get_data (G_OBJECT (toplevel), PANEL_POPUP_LAYER_COUNT));
+
+		popup_count++;
+		g_object_set_data (G_OBJECT (toplevel), PANEL_POPUP_LAYER_COUNT,
+				   GUINT_TO_POINTER (popup_count));
+		g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_PROMOTED,
+				   GINT_TO_POINTER (1));
+		if (!g_object_get_data (G_OBJECT (popover), PANEL_POPUP_LAYER_CONNECTED)) {
+			g_signal_connect (popover, "closed",
+					  G_CALLBACK (menu_popup_restore_layer), toplevel);
+			g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_CONNECTED,
+					   GINT_TO_POINTER (1));
+		}
 	}
-
-	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TOPLEVEL, toplevel);
-	g_signal_connect (popover, "closed", G_CALLBACK (menu_popup_restore_layer), toplevel);
-
-	timer_id = g_new0 (guint, 1);
-	*timer_id = g_timeout_add_seconds (30, menu_popup_layer_restore_timeout, popover);
-	g_object_set_data (G_OBJECT (popover), PANEL_POPUP_LAYER_TIMER, timer_id);
 }
 
 static void

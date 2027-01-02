@@ -59,6 +59,8 @@ struct _PanelBackground {
 	GtkWidget              *widget;
 	cairo_pattern_t        *default_pattern;
 	GdkRGBA                 default_color;
+	GFileMonitor           *image_monitor;
+	guint                   image_reload_timeout;
 
 	guint                   fit_image : 1;
 	guint                   stretch_image : 1;

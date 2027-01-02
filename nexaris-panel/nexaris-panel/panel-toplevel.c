@@ -1486,6 +1486,11 @@ static gboolean panel_toplevel_contains_pointer(PanelToplevel* toplevel)
 	if (!gtk_widget_get_realized (widget))
 		return FALSE;
 
+#ifdef HAVE_WAYLAND
+	if (GDK_IS_WAYLAND_DISPLAY (gtk_widget_get_display (widget)))
+		return toplevel->priv->pointer_inside;
+#endif /* HAVE_WAYLAND */
+
 #ifdef HAVE_X11
 	if (GDK_IS_X11_DISPLAY (gtk_widget_get_display (widget))) {
 		GdkDisplay *display = gtk_widget_get_display (widget);
@@ -1700,16 +1705,18 @@ void panel_toplevel_update_edges(PanelToplevel* toplevel)
 	edges = PANEL_EDGE_NONE;
 
 	/* We don't want any bevels with a color/image background */
-	if (toplevel->priv->geometry.y > 0)
+	if (toplevel->priv->geometry.y > monitor_geom.y)
 		edges |= PANEL_EDGE_TOP;
 
-	if (toplevel->priv->geometry.x > 0)
+	if (toplevel->priv->geometry.x > monitor_geom.x)
 		edges |= PANEL_EDGE_LEFT;
 
-	if (toplevel->priv->geometry.y < (monitor_geom.height - height))
+	if (toplevel->priv->geometry.y <
+	    (monitor_geom.y + monitor_geom.height - height))
 		edges |= PANEL_EDGE_BOTTOM;
 
-	if (toplevel->priv->geometry.x < (monitor_geom.width - width))
+	if (toplevel->priv->geometry.x <
+	    (monitor_geom.x + monitor_geom.width - width))
 		edges |= PANEL_EDGE_RIGHT;
 
 	/* There is a conflict in the position algorithm when a

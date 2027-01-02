@@ -421,6 +421,15 @@ Author: Wolfgang Ulbrich
                           <object class="GtkButton" id="image_chooser">
                             <property name="visible">True</property>
                             <property name="can_focus">True</property>
+                            <property name="hexpand">True</property>
+                          </object>
+</child>
+                        <child>
+                          <object class="GtkButton" id="image_clear">
+                            <property name="visible">True</property>
+                            <property name="can_focus">True</property>
+                            <property name="label" translatable="yes">Clear</property>
+                            <property name="tooltip_text" translatable="yes">Clear the panel background image</property>
                           </object>
 </child>
                       </object>
