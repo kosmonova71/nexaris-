@@ -75,7 +75,7 @@ static const NexarisAccessProfile profiles[] = {
 
 #define N_PROFILES (sizeof(profiles) / sizeof(profiles[0]))
 
-static void apply_profile_locked(GSettings *settings, const gchar *profile);
+static gboolean apply_profile_locked(GSettings *settings, const gchar *profile);
 
 static const gchar *
 property_name_for_key(const gchar *key) {
@@ -234,7 +234,11 @@ static gboolean set_property(GDBusConnection *connection,
     g_settings_set_double(settings, "magnifier-factor", g_variant_get_double(value));
   else if (g_strcmp0(property_name, "ActiveProfile") == 0) {
     const gchar *profile = g_variant_get_string(value, NULL);
-    apply_profile_locked(settings, profile);
+    if (!apply_profile_locked(settings, profile)) {
+      g_set_error(error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+                  "Unknown accessibility profile '%s'", profile);
+      return FALSE;
+    }
     g_settings_set_string(settings, "active-profile", profile);
   } else {
     g_set_error(error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
@@ -258,12 +262,18 @@ static void method_call(GDBusConnection *connection,
   if (g_strcmp0(method_name, "SetProfile") == 0) {
     const gchar *profile = NULL;
     g_variant_get(parameters, "(s)", &profile);
-    apply_profile_locked(settings, profile);
+    if (!apply_profile_locked(settings, profile)) {
+      g_dbus_method_invocation_return_error(invocation, G_IO_ERROR,
+          G_IO_ERROR_INVALID_ARGUMENT, "Unknown accessibility profile '%s'", profile);
+      return;
+    }
     g_settings_set_string(settings, "active-profile", profile);
     g_dbus_method_invocation_return_value(invocation, NULL);
   } else if (g_strcmp0(method_name, "GetProfile") == 0) {
-    const gchar *profile = g_settings_get_string(settings, "active-profile");
-    g_dbus_method_invocation_return_value(invocation, g_variant_new("(s)", profile));
+    gchar *profile = g_settings_get_string(settings, "active-profile");
+    GVariant *value = g_variant_new("(s)", profile);
+    g_free(profile);
+    g_dbus_method_invocation_return_value(invocation, value);
   } else if (g_strcmp0(method_name, "ListProfiles") == 0) {
     GVariantBuilder tb;
     GVariantBuilder ab;
@@ -276,7 +286,11 @@ static void method_call(GDBusConnection *connection,
   } else if (g_strcmp0(method_name, "ApplyProfile") == 0) {
     const gchar *profile = NULL;
     g_variant_get(parameters, "(s)", &profile);
-    apply_profile_locked(settings, profile);
+    if (!apply_profile_locked(settings, profile)) {
+      g_dbus_method_invocation_return_error(invocation, G_IO_ERROR,
+          G_IO_ERROR_INVALID_ARGUMENT, "Unknown accessibility profile '%s'", profile);
+      return;
+    }
     g_dbus_method_invocation_return_value(invocation, NULL);
   } else {
     g_dbus_method_invocation_return_error(invocation, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
@@ -290,7 +304,7 @@ static const GDBusInterfaceVTable vtable = {
   .set_property = set_property,
 };
 
-static void apply_profile_locked(GSettings *settings, const gchar *profile) {
+static gboolean apply_profile_locked(GSettings *settings, const gchar *profile) {
   gboolean hc = FALSE, sm = FALSE, cf = FALSE, ts = FALSE;
   gboolean va = FALSE, sn = FALSE, osk = FALSE, sk = FALSE, sl = FALSE, bk = FALSE, sr = FALSE;
   gboolean profile_found = FALSE;
@@ -314,8 +328,7 @@ static void apply_profile_locked(GSettings *settings, const gchar *profile) {
   }
 
   if (!profile_found) {
-    g_warning("Unknown accessibility profile '%s', ignoring", profile);
-    return;
+    return FALSE;
   }
 
   g_settings_set_boolean(settings, "high-contrast", hc);
@@ -332,6 +345,7 @@ static void apply_profile_locked(GSettings *settings, const gchar *profile) {
 
   gboolean any = hc || sm || cf || ts || va || sn || osk || sk || sl || bk || sr;
   g_settings_set_boolean(settings, "enable", any);
+  return TRUE;
 }
 
 static void on_bus_acquired(GDBusConnection *connection,

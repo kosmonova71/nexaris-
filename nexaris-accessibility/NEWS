@@ -4,3 +4,4 @@ nexaris-accessibility 1.0.0
   GTK4-native settings dialog, D-Bus interface org.nexaris.Accessibility.
 - Emit D-Bus property-change notifications when accessibility settings change
   through GSettings, not only through D-Bus property writes.
+- Reject unknown accessibility profile names without changing stored settings.
