@@ -40,6 +40,8 @@ environment.
 - **marco removed** from the workspace (2026-12-04); project targets Wayland-only
   (Wayfire compositor; X11/XWayland being dropped). Staged binaries remain but
   cannot be rebuilt.
+- **Panel X11 backend disabled** in the default Meson option and `install.sh`;
+  the verified installer build reports Wayland enabled and X11/XRandR disabled.
 - **libAdapta** is the theming bridge for GTK4/libadwaita apps on non-GNOME
   desktops; themes ship `libadapta-1.5` subdirectories.
 - **GTK3 dependency removal complete** (2026-12-04): nothing in `stage/` links
@@ -68,7 +70,7 @@ correctly under Wayfire.
 | Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11 plugins gated; keyboard/mouse/wlrandr/clipboard/background have Wayland paths |
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination; interactive DnD source paths ported; GtkUIManager edge cases need verification; eject-icon scale now uses the sidebar widget scale factor instead of the removed GTK3 root window |
 | caja-actions | ✅ builds (`make` clean) | ❌ headless smoke not yet run | ❌ | GTK4 port complete: tree views→GtkListView/GListStore, GtkComboBox→GtkDropDown, assistants→GtkStack, GtkUIManager edge cases need verification; wired into install.sh (autotools) |
-| Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout | appearance, display, keybindings, keyboard, mouse, time-admin, about-me (fingerprint: GtkAssistant→GtkStack), default-applications, accessibility, network (+ common lib) are GTK4-native and `-Wdeprecated-declarations`-clean; system-info dependency-gated; windows excluded (X11/marco); typing-break deleted. Startup sizing now uses the GTK4 monitor model and clamps to the available primary-monitor geometry. |
+| Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout | appearance, display, keybindings, keyboard, mouse, time-admin, about-me (fingerprint: GtkAssistant→GtkStack), default-applications, accessibility, network (+ common lib) are GTK4-native; keyboard layouts/models/options use xkbregistry + Wayfire IPC (keyboard drawing preview not ported); system-info dependency-gated; windows excluded (X11/marco); typing-break deleted. Startup sizing now uses the GTK4 monitor model and clamps to the available primary-monitor geometry. |
 | marco | ❌ removed | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction |
 | Nexarispolkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; tray icon uses `nexaris-libs/nexaris-sni` SNI; `dbusmenu-glib-0.4` required |
 | libNexarismixer | ✅ builds | n/a (lib) | n/a | no GTK dep |
@@ -124,12 +126,11 @@ Runtime feature gaps; none block the build.
   parent's layer when it changes, keeping panel menus above the panel surface.
 - **libwnck-gtk4 is X11-only**: `libwnck/util.c` requires `GDK_IS_X11_DISPLAY`;
   raw Xlib elsewhere. Nothing links it on Wayland (wncklet uses xfw-lite).
-- **libNexariskbd-gtk4 keyboard visuals are X11-only**: XKB event handling and
-  status/indicator widgets use a private X connection. No Wayland equivalent
-  exists (libxklavier is X11-only; xkbcommon exposes no key geometry; no
-  runtime layout-switch protocol). Library loads and stays inert on Wayland.
-- **Nexariscontrol-center keyboard capplet**: calls `xkl_*` directly; left as-is
-  on Wayland.
+- **libNexariskbd-gtk4 keyboard visuals remain X11-only**: XKB event handling
+  and status/indicator widgets use a private X connection. The GTK4 keyboard
+  capplet now uses xkbregistry and GSettings; the settings daemon translates
+  saved layout/variant pairs into Wayfire `xkb_layout`/`xkb_variant` options.
+  Keyboard-drawing preview and the legacy indicator are still not ported.
 - **Nexariscontrol-center mouse capplet**: without X the compositor owns input
   devices, but this compositor exposes no Wayland input-device protocol (the
   legacy MATE one is not implemented either), so the capplet receives no device
@@ -207,7 +208,8 @@ and build under GTK4 (`dependency('gtk4', version: '>= 4.0.0')`,
   `GtkApplication` (2026-12-29); still needs `GtkTreeView`/`GtkListStore` →
   `GListStore`/`GtkListView` port and `GtkStatusIcon` → `MsdStatusIcon`.
 - **keyboard**: `main()` converted from `gtk_main()`/`gtk_main_quit()` to
-  `GtkApplication` (2026-12-29); still X11-only (`xkl_*` / libxklavier).
+  `GtkApplication` (2026-12-29); layout/model/options UI now uses xkbregistry
+  and the Wayland settings-daemon bridge (2027-01-02).
 - **at-properties** (accessibility): `main()` converted from `gtk_main()`/
   `gtk_main_quit()` to `GtkApplication` (2026-12-29); still uses X11-specific
   code (`GdkScreen`/`X11`) needing rewrite.
@@ -372,6 +374,14 @@ The pass log lives in this section; newest entries first. Highlights:
 - **2026-12-02**: X11→Wayland hardening pass (caja + terminal).
 - **2026-12-31**: bugfix pass on GTK4-ported code: caja eject-icon scale factor uses the sidebar widget scale instead of the removed GTK3 root window; OSK `cancel_key_repeat` matches the `destroy` signal signature; terminal right-click popup translated into window coordinates, paste-confirmation data released on close-without-button, copied text trimmed without a clipboard round-trip race, Find dialog reference released on window close.
 - **2027-01-02**: GTK4 dialog/accessibility pass: authentication, user-share error, session fatal-error, terminal search, and Caja timed-wait dialogs now use comfortable content padding and resizable/destroy-with-parent defaults. Added label/mnemonic relationships or accessible names across Caja, panel, terminal, applets, control center, OSK, weather, and caja-actions forms; restored keyboard focus on 65 interactive Builder controls and repaired malformed Caja-Actions icon-chooser Builder markup. All 65 GTK4-scope Builder files parse, and the selected 11 components build and test through `install.sh --no-install`.
+- **2027-01-02**: panel's default and installer Meson options now explicitly
+  disable X11. The targeted `install.sh --no-deps --no-install --only
+  nexaris-panel` build/test reports Wayland enabled, X11/XRandR disabled, and
+  passes its desktop-file test.
+- **2027-01-02**: keyboard capplet layout/model/options UI moved off
+  libxklavier to xkbregistry and GSettings; settings-daemon IPC now separates
+  legacy `layout<TAB>variant` entries into Wayfire `xkb_layout` and
+  `xkb_variant`. The keyboard target builds; runtime UI preview remains absent.
 - **2026-11-30**: caja icon-container input pass; caja GtkMenu compat layer;
   caja-actions base-window `show_widget_recursive` visibility fix.
 - **2026-11-29**: current-tree verification (make clean, make check passes);
@@ -418,6 +428,11 @@ The pass log lives in this section; newest entries first. Highlights:
    drop-finish paths).
 
 ### Still GTK3 — not yet ported
+
+The GTK3 applications listed here are not present in this workspace and are
+not in `install.sh`'s 29-project build list. Porting them requires restoring
+their source trees or choosing external replacements; this checkout cannot
+produce Wayland builds for those missing sources.
 
 - eom (~35.6k C; libpeas-gtk blocker), Nexarismedia (~14.7k C), Nexarispower-manager (~22.6k C),
   nexaris-sensors-applet (~8.5k C), Nexarisindicator-applet (GTK3-only

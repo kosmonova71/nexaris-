@@ -369,11 +369,52 @@ apply_wayfire_keyboard_settings (GSettings *settings,
 
                         if (layouts != NULL && layouts[0] != NULL)
                         {
-                                joined = g_strjoinv (",", layouts);
-                                esc = msd_wayfire_json_escape (joined);
-                                g_string_append_printf (opts, "\"input/xkb_layout\":%s,",
-                                                        esc);
-                                g_free (esc);
+                                GString *layout_names = g_string_new (NULL);
+                                GString *layout_variants = g_string_new (NULL);
+                                gchar *variant_joined;
+                                guint i;
+
+                                for (i = 0; layouts[i] != NULL; i++)
+                                {
+                                        gchar **parts = g_strsplit (layouts[i], "\t", 2);
+
+                                        if (parts[0] == NULL || parts[0][0] == '\0')
+                                        {
+                                                g_warning ("Ignoring empty keyboard layout entry");
+                                                g_strfreev (parts);
+                                                continue;
+                                        }
+
+                                        if (layout_names->len > 0)
+                                        {
+                                                g_string_append_c (layout_names, ',');
+                                                g_string_append_c (layout_variants, ',');
+                                        }
+                                        g_string_append (layout_names, parts[0]);
+                                        if (parts[1] != NULL)
+                                                g_string_append (layout_variants, parts[1]);
+                                        g_strfreev (parts);
+                                }
+
+                                joined = g_string_free (layout_names, FALSE);
+                                if (joined[0] != '\0')
+                                {
+                                        esc = msd_wayfire_json_escape (joined);
+                                        g_string_append_printf (opts, "\"input/xkb_layout\":%s,",
+                                                                esc);
+                                        g_free (esc);
+
+                                        variant_joined = g_string_free (layout_variants, FALSE);
+                                        esc = msd_wayfire_json_escape (variant_joined);
+                                        g_string_append_printf (opts, "\"input/xkb_variant\":%s,",
+                                                                esc);
+                                        g_free (esc);
+                                        g_free (variant_joined);
+                                }
+                                else
+                                {
+                                        g_string_free (layout_variants, TRUE);
+                                }
                                 g_free (joined);
                         }
 

@@ -442,6 +442,7 @@ packages=(
     libnotify-devel
     libsecret-devel
     libselinux-devel
+    libxkbcommon-devel
     libsoup3-devel
     startup-notification-devel
     libudisks2-devel
@@ -534,7 +535,7 @@ meson_options() {
                 -Denable-deprecation-flags=true
                 -Dcompile-warnings=yes
                 -Denable-debug=disabled
-                -Denable-x11=auto
+                -Denable-x11=disabled
                 -Denable-wayland=auto
                 -Denable-eds=disabled
                 -Din-process-applets=all

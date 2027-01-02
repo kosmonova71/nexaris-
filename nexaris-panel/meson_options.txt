@@ -12,8 +12,8 @@ option('enable-eds',
 
 option('enable-x11',
   type: 'feature',
-  value: 'auto',
-  description: 'Explicitly enable or disable X11 support'
+  value: 'disabled',
+  description: 'Enable the legacy X11 backend (disabled in Nexaris builds)'
 )
 
 option('enable-wayland',
