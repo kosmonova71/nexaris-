@@ -45,5 +45,17 @@
       <summary>NumLock state</summary>
       <description>The remembered state of the NumLock LED.</description>
     </key>
+    <key name="model" type="s">
+      <default>''</default>
+      <summary>Keyboard model</summary>
+    </key>
+    <key name="layouts" type="as">
+      <default>[]</default>
+      <summary>Keyboard layouts and variants</summary>
+    </key>
+    <key name="options" type="as">
+      <default>[]</default>
+      <summary>Keyboard options</summary>
+    </key>
   </schema>
 </schemalist>

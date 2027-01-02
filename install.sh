@@ -574,6 +574,9 @@ meson_options() {
                 -Daccountsservice=disabled
                 -Dwayland=disabled
             )
+            if [[ "$PREFIX" != "/usr" ]]; then
+                options+=(--sysconfdir=etc)
+            fi
             ;;
         nexaris-applets)
             # GTK4 port; deps come from the staged tree plus system

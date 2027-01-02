@@ -130,7 +130,15 @@ Runtime feature gaps; none block the build.
   and status/indicator widgets use a private X connection. The GTK4 keyboard
   capplet now uses xkbregistry and GSettings; the settings daemon translates
   saved layout/variant pairs into Wayfire `xkb_layout`/`xkb_variant` options.
-  Keyboard-drawing preview and the legacy indicator are still not ported.
+  The capplet settings now live in the settings-daemon schema, with one-time
+  migration from the optional legacy keyboard schema. The preferences app
+  starts on Wayland; keyboard-drawing preview and the legacy indicator are
+  still not ported.
+- **Accessibility service coverage is partial**: the GTK4 capplet's global
+  enable toggle now uses `org.nexaris.accessibility`. The manager/schema are
+  present, but compositor integrations for magnification, colour filters,
+  text scaling, visual alerts, speech notifications, and an on-screen keyboard
+  remain unverified or unavailable.
 - **Nexariscontrol-center mouse capplet**: without X the compositor owns input
   devices, but this compositor exposes no Wayland input-device protocol (the
   legacy MATE one is not implemented either), so the capplet receives no device
@@ -211,8 +219,9 @@ and build under GTK4 (`dependency('gtk4', version: '>= 4.0.0')`,
   `GtkApplication` (2026-12-29); layout/model/options UI now uses xkbregistry
   and the Wayland settings-daemon bridge (2027-01-02).
 - **at-properties** (accessibility): `main()` converted from `gtk_main()`/
-  `gtk_main_quit()` to `GtkApplication` (2026-12-29); still uses X11-specific
-  code (`GdkScreen`/`X11`) needing rewrite.
+  `gtk_main_quit()` to `GtkApplication` (2026-12-29); global enable now binds
+  to the central `org.nexaris.accessibility` schema. Specific accessibility
+  feature integrations remain incomplete.
 - **caja**: `caja-connect-server-dialog-main.c` and
   `caja-file-management-properties-main.c` converted from `gtk_main()`/
   `gtk_main_quit()` to `GtkApplication` (2026-12-29).
@@ -379,9 +388,12 @@ The pass log lives in this section; newest entries first. Highlights:
   nexaris-panel` build/test reports Wayland enabled, X11/XRandR disabled, and
   passes its desktop-file test.
 - **2027-01-02**: keyboard capplet layout/model/options UI moved off
-  libxklavier to xkbregistry and GSettings; settings-daemon IPC now separates
-  legacy `layout<TAB>variant` entries into Wayfire `xkb_layout` and
-  `xkb_variant`. The keyboard target builds; runtime UI preview remains absent.
+  libxklavier to xkbregistry and the settings-daemon-owned GSettings schema;
+  legacy values migrate when the old schema is installed. Settings-daemon IPC
+  separates `layout<TAB>variant` entries into Wayfire `xkb_layout` and
+  `xkb_variant`. The keyboard target builds and launches on Wayland; runtime UI
+  preview remains absent. Accessibility's global enable toggle now uses the
+  central accessibility schema; compositor feature integrations remain partial.
 - **2026-11-30**: caja icon-container input pass; caja GtkMenu compat layer;
   caja-actions base-window `show_widget_recursive` visibility fix.
 - **2026-11-29**: current-tree verification (make clean, make check passes);

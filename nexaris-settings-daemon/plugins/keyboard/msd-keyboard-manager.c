@@ -68,7 +68,7 @@
 #endif
 
 #define MSD_KEYBOARD_SCHEMA "org.nexaris.peripherals-keyboard"
-#define MSD_KEYBOARD_XKB_SCHEMA "org.nexaris.peripherals-keyboard-xkb.kbd"
+#define MSD_LEGACY_KEYBOARD_XKB_SCHEMA "org.nexaris.peripherals-keyboard-xkb.kbd"
 
 #define KEY_REPEAT         "repeat"
 #define KEY_CLICK          "click"
@@ -308,6 +308,53 @@ numlock_install_xkb_callback (MsdKeyboardManager *manager)
 
 #endif /* MSD_KEYBOARD_X11_XKB */
 
+static void
+migrate_legacy_keyboard_layout_settings (GSettings *settings)
+{
+        GSettingsSchemaSource *source = g_settings_schema_source_get_default ();
+        GSettingsSchema       *schema;
+        GSettings             *legacy;
+        gchar                **current;
+        gchar                **previous;
+        gchar                 *current_model;
+        gchar                 *previous_model;
+
+        if (source == NULL)
+                return;
+
+        schema = g_settings_schema_source_lookup (
+                source, MSD_LEGACY_KEYBOARD_XKB_SCHEMA, TRUE);
+        if (schema == NULL)
+                return;
+
+        legacy = g_settings_new_full (schema, NULL, NULL);
+        current = g_settings_get_strv (settings, "layouts");
+        previous = g_settings_get_strv (legacy, "layouts");
+        if (current[0] == NULL && previous[0] != NULL)
+                g_settings_set_strv (settings, "layouts",
+                                     (const gchar * const *) previous);
+        g_strfreev (current);
+        g_strfreev (previous);
+
+        current = g_settings_get_strv (settings, "options");
+        previous = g_settings_get_strv (legacy, "options");
+        if (current[0] == NULL && previous[0] != NULL)
+                g_settings_set_strv (settings, "options",
+                                     (const gchar * const *) previous);
+        g_strfreev (current);
+        g_strfreev (previous);
+
+        current_model = g_settings_get_string (settings, "model");
+        previous_model = g_settings_get_string (legacy, "model");
+        if (current_model[0] == '\0' && previous_model[0] != '\0')
+                g_settings_set_string (settings, "model", previous_model);
+        g_free (current_model);
+        g_free (previous_model);
+
+        g_object_unref (legacy);
+        g_settings_schema_unref (schema);
+}
+
 /* Wayland: key repeat, LED default state and the XKB layout are owned
  * by the compositor.  Push the Nexaris GSettings values to Wayfire over
  * its JSON IPC.  Bell/click-volume settings have no Wayfire
@@ -350,98 +397,86 @@ apply_wayfire_keyboard_settings (GSettings *settings,
                  * by wayfire but avoid emitting one */
         }
 
-        /* XKB layout/model/options from libnexaris-kbd's GSettings schema
-         * (org.nexaris.peripherals-keyboard-xkb.kbd), when present. */
+        /* Layout entries use the legacy layout<TAB>variant representation. */
         {
-                GSettingsSchemaSource *source = g_settings_schema_source_get_default ();
-                GSettingsSchema       *schema;
+                gchar **layouts = g_settings_get_strv (settings, "layouts");
+                gchar **options = g_settings_get_strv (settings, "options");
+                gchar  *model = g_settings_get_string (settings, "model");
+                gchar  *joined;
+                gchar  *esc;
 
-                schema = g_settings_schema_source_lookup (
-                        source, MSD_KEYBOARD_XKB_SCHEMA, TRUE);
-                if (schema != NULL)
+                if (layouts != NULL && layouts[0] != NULL)
                 {
-                        GSettings *xkb = g_settings_new (MSD_KEYBOARD_XKB_SCHEMA);
-                        gchar    **layouts  = g_settings_get_strv (xkb, "layouts");
-                        gchar    **options  = g_settings_get_strv (xkb, "options");
-                        gchar     *model    = g_settings_get_string (xkb, "model");
-                        gchar     *joined;
-                        gchar     *esc;
+                        GString *layout_names = g_string_new (NULL);
+                        GString *layout_variants = g_string_new (NULL);
+                        gchar *variant_joined;
+                        guint i;
 
-                        if (layouts != NULL && layouts[0] != NULL)
+                        for (i = 0; layouts[i] != NULL; i++)
                         {
-                                GString *layout_names = g_string_new (NULL);
-                                GString *layout_variants = g_string_new (NULL);
-                                gchar *variant_joined;
-                                guint i;
+                                gchar **parts = g_strsplit (layouts[i], "\t", 2);
 
-                                for (i = 0; layouts[i] != NULL; i++)
+                                if (parts[0] == NULL || parts[0][0] == '\0')
                                 {
-                                        gchar **parts = g_strsplit (layouts[i], "\t", 2);
-
-                                        if (parts[0] == NULL || parts[0][0] == '\0')
-                                        {
-                                                g_warning ("Ignoring empty keyboard layout entry");
-                                                g_strfreev (parts);
-                                                continue;
-                                        }
-
-                                        if (layout_names->len > 0)
-                                        {
-                                                g_string_append_c (layout_names, ',');
-                                                g_string_append_c (layout_variants, ',');
-                                        }
-                                        g_string_append (layout_names, parts[0]);
-                                        if (parts[1] != NULL)
-                                                g_string_append (layout_variants, parts[1]);
+                                        g_warning ("Ignoring empty keyboard layout entry");
                                         g_strfreev (parts);
+                                        continue;
                                 }
 
-                                joined = g_string_free (layout_names, FALSE);
-                                if (joined[0] != '\0')
+                                if (layout_names->len > 0)
                                 {
-                                        esc = msd_wayfire_json_escape (joined);
-                                        g_string_append_printf (opts, "\"input/xkb_layout\":%s,",
-                                                                esc);
-                                        g_free (esc);
-
-                                        variant_joined = g_string_free (layout_variants, FALSE);
-                                        esc = msd_wayfire_json_escape (variant_joined);
-                                        g_string_append_printf (opts, "\"input/xkb_variant\":%s,",
-                                                                esc);
-                                        g_free (esc);
-                                        g_free (variant_joined);
+                                        g_string_append_c (layout_names, ',');
+                                        g_string_append_c (layout_variants, ',');
                                 }
-                                else
-                                {
-                                        g_string_free (layout_variants, TRUE);
-                                }
-                                g_free (joined);
+                                g_string_append (layout_names, parts[0]);
+                                if (parts[1] != NULL)
+                                        g_string_append (layout_variants, parts[1]);
+                                g_strfreev (parts);
                         }
 
-                        if (options != NULL && options[0] != NULL)
+                        joined = g_string_free (layout_names, FALSE);
+                        if (joined[0] != '\0')
                         {
-                                joined = g_strjoinv (",", options);
                                 esc = msd_wayfire_json_escape (joined);
-                                g_string_append_printf (opts, "\"input/xkb_options\":%s,",
+                                g_string_append_printf (opts, "\"input/xkb_layout\":%s,",
                                                         esc);
                                 g_free (esc);
-                                g_free (joined);
-                        }
 
-                        if (model != NULL && model[0] != '\0')
+                                variant_joined = g_string_free (layout_variants, FALSE);
+                                esc = msd_wayfire_json_escape (variant_joined);
+                                g_string_append_printf (opts, "\"input/xkb_variant\":%s,",
+                                                        esc);
+                                g_free (esc);
+                                g_free (variant_joined);
+                        }
+                        else
                         {
-                                esc = msd_wayfire_json_escape (model);
-                                g_string_append_printf (opts, "\"input/xkb_model\":%s,",
-                                                        esc);
-                                g_free (esc);
+                                g_string_free (layout_variants, TRUE);
                         }
-
-                        g_free (model);
-                        g_strfreev (options);
-                        g_strfreev (layouts);
-                        g_object_unref (xkb);
-                        g_settings_schema_unref (schema);
+                        g_free (joined);
                 }
+
+                if (options != NULL && options[0] != NULL)
+                {
+                        joined = g_strjoinv (",", options);
+                        esc = msd_wayfire_json_escape (joined);
+                        g_string_append_printf (opts, "\"input/xkb_options\":%s,",
+                                                esc);
+                        g_free (esc);
+                        g_free (joined);
+                }
+
+                if (model != NULL && model[0] != '\0')
+                {
+                        esc = msd_wayfire_json_escape (model);
+                        g_string_append_printf (opts, "\"input/xkb_model\":%s,",
+                                                esc);
+                        g_free (esc);
+                }
+
+                g_free (model);
+                g_strfreev (options);
+                g_strfreev (layouts);
         }
 
         /* Strip the trailing comma, close the object. */
@@ -553,6 +588,7 @@ start_keyboard_idle_cb (MsdKeyboardManager *manager)
 
         manager->priv->have_xkb = 0;
         manager->priv->settings = g_settings_new (MSD_KEYBOARD_SCHEMA);
+        migrate_legacy_keyboard_layout_settings (manager->priv->settings);
 
         /* Essential - xkb initialization should happen before */
 #ifdef ENABLE_KEYBOARD_XKB
