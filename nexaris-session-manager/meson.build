@@ -38,13 +38,6 @@ libstartup_dep = dependency('libstartup-notification-1.0', version: '>= 0.5', re
 nexaris_desktop_dep = dependency('nexaris-desktop-2.0', required: true)
 dbus_glib_dep = dependency('dbus-glib-1', version: '>= 0.76', required: true)
 
-x11_dep = dependency('x11', required: false)
-xext_dep = dependency('xext', required: false)
-xau_dep = dependency('xau', required: false)
-xtst_dep = dependency('xtst', required: false)
-xrender_dep = dependency('xrender', required: false)
-xtrans_dep = dependency('xtrans', required: false)
-
 wayland_dep = dependency('wayland-client', required: false)
 wayland_scanner = find_program('wayland-scanner', required: false)
 have_wayland = wayland_dep.found() and wayland_scanner.found()
@@ -101,39 +94,11 @@ else
     config_h.set('HAVE_DCONF', '0')
 endif
 
-# X11 support requires both libX11 and a GTK4 build with the X11 backend
-# (GDK_WINDOWING_X11); a Wayland-only GTK4 cannot use the X11 code paths.
-gtk4_has_x11 = cc.compiles('''
-#include <gtk/gtk.h>
-#ifndef GDK_WINDOWING_X11
-#error "GTK4 was built without the X11 backend"
-#endif
-int main (void) { return 0; }
-''', name: 'GTK4 X11 backend check', dependencies: gtk_dep)
-have_x11 = x11_dep.found() and gtk4_has_x11
-if x11_dep.found() and not gtk4_has_x11
-    message('libX11 found but GTK4 has no X11 backend: X11 support disabled')
-endif
-
-build_xtest = have_x11 and xtst_dep.found()
-if build_xtest
-    config_h.set('HAVE_XTEST', 1)
-endif
-
-build_xrender = have_x11 and xrender_dep.found()
-if build_xrender
-    config_h.set('HAVE_XRENDER', 1)
-endif
-
-build_xsync = have_x11 and cc.has_header('X11/extensions/sync.h', prefix: '#include <X11/Xlib.h>')
-if build_xsync
-    config_h.set('HAVE_XSYNC', 1)
-endif
-
-build_xtrans = xtrans_dep.found()
-if build_xtrans
-    config_h.set('HAVE_XTRANS', 1)
-endif
+have_x11 = false
+build_xtest = false
+build_xrender = false
+build_xsync = false
+build_xtrans = false
 
 if have_wayland
     config_h.set('HAVE_WAYLAND', 1)
@@ -187,18 +152,6 @@ nexaris_session_deps = [
     dbus_glib_dep,
     nexaris_desktop_dep,
 ]
-if have_x11
-    nexaris_session_deps += [x11_dep, xext_dep, xau_dep]
-endif
-if build_xtest
-    nexaris_session_deps += [xtst_dep]
-endif
-if build_xrender
-    nexaris_session_deps += [xrender_dep]
-endif
-if build_xtrans
-    nexaris_session_deps += [xtrans_dep]
-endif
 if have_wayland
     nexaris_session_deps += [wayland_dep]
 endif
@@ -218,7 +171,7 @@ libegg = static_library(
     'libegg',
     'nexaris-submodules/libegg/eggdesktopfile.c',
     'nexaris-submodules/libegg/eggdesktopfile.h',
-    dependencies: [glib_dep, gio_dep, gtk_dep] + (have_x11 ? [x11_dep] : []),
+    dependencies: [glib_dep, gio_dep, gtk_dep],
     include_directories: libegg_inc,
 )
 libegg_dep = declare_dependency(

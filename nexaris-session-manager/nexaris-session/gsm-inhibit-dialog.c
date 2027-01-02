@@ -34,7 +34,7 @@
 #include <glib-object.h>
 #include <gtk/gtk.h>
 
-#if defined(GDK_WINDOWING_X11)
+#if defined(HAVE_X11)
 #include <gdk/x11/gdkx.h>
 #endif
 
@@ -219,7 +219,7 @@ scale_pixbuf (GdkPixbuf *pixbuf,
         }
 }
 
-#if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER) && GTK_MAJOR_VERSION < 4
+#if defined(HAVE_X11) && defined(HAVE_XRENDER) && GTK_MAJOR_VERSION < 4
 static GdkPixbuf *
 pixbuf_get_from_pixmap (Display *display,
                         Pixmap xpixmap,
@@ -289,7 +289,7 @@ get_pixbuf_for_window (GdkDisplay *gdkdisplay,
 {
         GdkPixbuf *pixbuf = NULL;
 
-#if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER) && GTK_MAJOR_VERSION < 4
+#if defined(HAVE_X11) && defined(HAVE_XRENDER) && GTK_MAJOR_VERSION < 4
         Display   *display;
         Window     xwindow;
         Pixmap     xpixmap;
@@ -842,14 +842,14 @@ gsm_inhibit_dialog_constructor (GType                  type,
                                 GObjectConstructParam *construct_properties)
 {
 GsmInhibitDialog *dialog;
-#if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER)
+#if defined(HAVE_X11) && defined(HAVE_XRENDER)
 	GdkDisplay *gdkdisplay;
 #endif /* HAVE_XRENDER */
 	dialog = GSM_INHIBIT_DIALOG (G_OBJECT_CLASS (gsm_inhibit_dialog_parent_class)->constructor (type,
                                                                                                     n_construct_properties,
                                                                                                     construct_properties));
 
-#if defined(GDK_WINDOWING_X11) && defined(HAVE_XRENDER)
+#if defined(HAVE_X11) && defined(HAVE_XRENDER)
 	gdkdisplay = gdk_display_get_default ();
 	if (GDK_IS_X11_DISPLAY (gdkdisplay)) {
 		gdk_x11_display_error_trap_push (gdkdisplay);

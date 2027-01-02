@@ -32,7 +32,7 @@
 #include <glib/gi18n.h>
 #include <glib/gstdio.h>
 #include <gtk/gtk.h>
-#ifdef GDK_WINDOWING_X11
+#ifdef HAVE_X11
 #include <gdk/x11/gdkx.h>
 #endif
 
@@ -897,7 +897,7 @@ gsm_util_dialog_add_button (GtkDialog   *dialog,
 gboolean
 gsm_util_session_is_wayland (void)
 {
-#ifdef GDK_WINDOWING_X11
+#ifdef HAVE_X11
 	GdkDisplay *display;
 
 	display = gdk_display_get_default ();

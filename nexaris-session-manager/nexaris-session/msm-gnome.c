@@ -35,7 +35,7 @@
 
 #include <gtk/gtk.h>
 
-#ifdef GDK_WINDOWING_X11
+#ifdef HAVE_X11
 #include <X11/Xatom.h>
 #include <X11/Xlib.h>
 #include <gdk/x11/gdkx.h>
@@ -51,7 +51,7 @@
 #define GNOME_KEYRING_DAEMON "gnome-keyring-daemon"
 
 static gboolean gnome_compat_started = FALSE;
-#ifdef GDK_WINDOWING_X11
+#ifdef HAVE_X11
 static Window gnome_smproxy_window = None;
 #endif
 
@@ -98,7 +98,7 @@ gnome_keyring_daemon_startup (void)
 static void
 msm_compat_gnome_smproxy_startup (void)
 {
-#ifdef GDK_WINDOWING_X11
+#ifdef HAVE_X11
   Atom gnome_sm_proxy;
   Display *dpy;
   Window root;
@@ -130,13 +130,13 @@ msm_compat_gnome_smproxy_startup (void)
 
   XSync (dpy, False);
   gdk_x11_display_error_trap_pop_ignored (gdkdisplay);
-#endif /* GDK_WINDOWING_X11 */
+#endif /* HAVE_X11 */
 }
 
 static void
 msm_compat_gnome_smproxy_shutdown (void)
 {
-#ifdef GDK_WINDOWING_X11
+#ifdef HAVE_X11
   GdkDisplay *gdkdisplay;
 
   if (! GDK_IS_X11_DISPLAY (gdk_display_get_default ()))
@@ -152,7 +152,7 @@ msm_compat_gnome_smproxy_shutdown (void)
       gnome_smproxy_window = None;
     }
   gdk_x11_display_error_trap_pop_ignored (gdkdisplay);
-#endif /* GDK_WINDOWING_X11 */
+#endif /* HAVE_X11 */
 }
 
 void
@@ -171,7 +171,7 @@ msm_gnome_start (void)
 
     for (i = 0; array[i]; i++) {
       if (strcmp (array[i], "smproxy") == 0) {
-#ifdef GDK_WINDOWING_X11
+#ifdef HAVE_X11
         if (GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
           g_debug ("MsmGnome: starting smproxy");
           msm_compat_gnome_smproxy_startup ();

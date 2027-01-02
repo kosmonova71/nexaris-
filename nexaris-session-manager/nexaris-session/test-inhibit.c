@@ -28,7 +28,7 @@
 #include <unistd.h>
 
 #include <gtk/gtk.h>
-#ifdef GDK_WINDOWING_X11
+#ifdef HAVE_X11
 #include <gdk/x11/gdkx.h>
 #endif
 #include <dbus/dbus-glib.h>
@@ -79,7 +79,7 @@ do_inhibit_for_window (GdkSurface *surface)
         startup_id = g_getenv ("DESKTOP_AUTOSTART_ID");
         app_id = "caja-cd-burner";
         reason = "A CD burn is in progress.";
-#ifdef GDK_WINDOWING_X11
+#ifdef HAVE_X11
         toplevel_xid = gdk_x11_surface_get_xid (surface);
 #else
         toplevel_xid = 0;
