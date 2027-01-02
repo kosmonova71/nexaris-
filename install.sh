@@ -484,10 +484,12 @@ else
     log "Skipping dnf dependency install (not root); using existing system packages"
 fi
 
-require_command meson
-require_command ninja
-require_command make
-require_command pkg-config
+if [[ "$DRY_RUN" != true ]]; then
+    require_command meson
+    require_command ninja
+    require_command make
+    require_command pkg-config
+fi
 
 # ---------------------------------------------------------------------------
 # Per-project meson options

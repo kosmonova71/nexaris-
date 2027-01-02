@@ -155,6 +155,7 @@ make check
 
 # Meson test
 meson test -C builddir --suite name
+meson test -C builddir_installer
 ```
 
 ### Workspace-level test/build runs
@@ -173,6 +174,9 @@ Notes:
 
 - `--only` skips unlisted projects entirely — their deps must already be
   installed (e.g. from a previous full `install.sh` run).
+- Meson test directories created by `install.sh` are usually
+  `<component>/builddir_installer`; `meson test -C builddir_installer`
+  is the reproducible workspace-wide form.
 - Test coverage is thin: nexaris-weather-gtk4, nexaris-desktop, nexaris-menus,
   nexaris-terminal, and nexaris-control-center (display tests only) define
   Meson tests. nexaris-panel, nexaris-session-manager, libwnck-gtk4,

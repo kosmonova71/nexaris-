@@ -31,6 +31,10 @@ status — trust it over any other document.
 
 Target platform: **Fedora (dnf)**.
 
+Prerequisites for the supported build path are installed automatically by
+`install.sh` through `dnf`; run it as a regular user for a staged build or
+with the appropriate privileges for a system-wide install.
+
 ```bash
 ./install.sh --dry-run   # preview the build
 ./install.sh             # build + install everything to /usr
@@ -39,8 +43,9 @@ sudo ./install.sh --prefix=$PWD/stage/usr   # staged install instead
 
 `install.sh` installs dependencies, builds all components in dependency
 order with Meson, runs tests, and installs into a prefix. Useful flags:
-`--only <project>`, `--no-tests`, `--no-install`, `--keep-going`,
-`--list`. Run `./install.sh --help` for the full list.
+`--only <project>`, `--no-tests`, `--no-install`, `--no-deps`,
+`--keep-going`, `--list`, and `--wipe`. Run `./install.sh --help` for the
+full list.
 
 After building:
 
@@ -48,6 +53,10 @@ After building:
 source ./nexaris-env.sh          # PATH/pkg-config for the staged install
 ./test-wayland-session.sh        # smoke-test a Wayland session
 ```
+
+Use `./install.sh --list` to show the 29-project build matrix in dependency
+order. `--only` builds a selected subset without rebuilding dependencies,
+so dependencies must already be installed for the selected prefix.
 
 ## Repository layout
 
