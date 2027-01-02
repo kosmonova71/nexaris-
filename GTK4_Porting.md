@@ -61,11 +61,11 @@ correctly under Wayfire.
 | ----------- | ------- | --------- | --------- | ------- |
 | libNexaris-desktop | ✅ links | ✅ session | ✅ | `nexaris-gtk4-stubs.c`: `NexarisBG` now renders wallpaper images for all placements (was solid-white placeholder), plus real `create_thumbnail`/`is_dark`/`get_image_size`; `NexarisImageMenuItem` is a GtkButton subclass emitting `activate` with a real image+label layout; `NexarisColorSelection(Dialog)`/`NexarisHSV` remain compile stubs (no callers); `Nexarisrr` ported via upstream sources + GTK4 compat shims; `NexarisRRLabeler` ported to GTK4/Wayland via `gtk-layer-shell` |
 | Nexarissession-manager | ✅ links | ✅ session | ✅ | XSMP/ICE kept (protocol libs, X11-only semantics) |
-| Nexarispanel + applets | ✅ links, zero warnings | ✅ session | ✅ | layer-shell + in-process applets; StatusNotifier watcher verified; real-item icon rendering unverified |
+| Nexarispanel + applets | ✅ links, zero warnings | ✅ session | ✅ | layer-shell + in-process applets; StatusNotifier watcher verified; new keyboard-layout applet reads and switches Wayfire XKB layouts (build/desktop validation passed; session runtime pending); real-item icon rendering unverified |
 | libwnck-gtk4 | ✅ links | n/a (lib) | ❌ X11-only | unused on Wayland (xfw-lite instead) |
 | Nexarismenus | ✅ links | ✅ session | ✅ | rename completed: `nexaris-applications/settings.menu` + `nexaris-*.directory` installed; lib scans `share/nexaris/desktop-directories`; gir scan verified |
 | libNexarisweather-gtk4 | ✅ links, zero warnings | ✅ widgets verified | ✅ | per-locale `Locations.<lang>.xml` not generated |
-| libNexariskbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | keyboard indicator/layout UI is X11-only; Wayland settings bridge bypasses this library |
+| libNexariskbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | legacy indicator/layout UI remains X11-only; the panel now has a separate Wayfire-IPC keyboard-layout applet |
 | Nexaristerminal | ✅ links | ✅ verified | ✅ | resize-cell snapping and window-position restore are gone (inherent GTK4/Wayland limits); right-click popup translated into window coordinates, paste-confirmation dialog cleaned up on close-without-button, copied text trimmed without a clipboard round-trip race, Find dialog reference released on window close |
 | Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11 plugins gated; keyboard/mouse/wlrandr/clipboard/background have Wayland paths |
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination; interactive DnD source paths ported; GtkUIManager edge cases need verification; eject-icon scale now uses the sidebar widget scale factor instead of the removed GTK3 root window |
@@ -132,8 +132,9 @@ Runtime feature gaps; none block the build.
   saved layout/variant pairs into Wayfire `xkb_layout`/`xkb_variant` options.
   The capplet settings now live in the settings-daemon schema, with one-time
   migration from the optional legacy keyboard schema. The preferences app
-  starts on Wayland; keyboard-drawing preview and the legacy indicator are
-  still not ported.
+  starts on Wayland. A separate panel applet now displays and switches the
+  active layout through Wayfire's existing IPC state query/event; the legacy
+  library indicator and keyboard-drawing preview remain X11-only/unported.
 - **Accessibility service coverage is partial**: the GTK4 capplet's global
   enable toggle now uses `org.nexaris.accessibility`. The manager/schema are
   present, but compositor integrations for magnification, colour filters,
@@ -394,6 +395,10 @@ The pass log lives in this section; newest entries first. Highlights:
   `xkb_variant`. The keyboard target builds and launches on Wayland; runtime UI
   preview remains absent. Accessibility's global enable toggle now uses the
   central accessibility schema; compositor feature integrations remain partial.
+- **2027-01-02**: added a Wayland-only Wncklet keyboard-layout applet. It
+  tracks the compositor's existing keyboard state/event IPC and switches
+  layouts through `wayfire/set-keyboard-state`. The panel build and desktop
+  validation pass; live applet runtime validation is pending.
 - **2026-11-30**: caja icon-container input pass; caja GtkMenu compat layer;
   caja-actions base-window `show_widget_recursive` visibility fix.
 - **2026-11-29**: current-tree verification (make clean, make check passes);

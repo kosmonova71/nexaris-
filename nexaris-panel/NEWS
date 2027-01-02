@@ -1,5 +1,6 @@
 ### nexaris-panel 1.29.2
 
+  * wayland: add a panel applet to display and switch keyboard layouts
   * Force quit (Wayland): mark windows whose process is unresponsive
     (uninterruptible/dead state) as "Not responding" and preselect the
     first one, while still listing all windows

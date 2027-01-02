@@ -41,6 +41,7 @@ enum {
 	SCREEN_WINDOW_OPENED,
 	SCREEN_WINDOW_CLOSED,
 	SCREEN_ACTIVE_WINDOW_CHANGED,
+	SCREEN_KEYBOARD_LAYOUT_CHANGED,
 	N_SCREEN_SIGNALS
 };
 static guint screen_signals[N_SCREEN_SIGNALS];
@@ -2319,6 +2320,9 @@ struct _XfwScreen {
 	XfwIpcConn ipc_events;
 	gboolean ipc_up;
 	gboolean show_desktop;
+	char *keyboard_layout;
+	char **keyboard_layouts;
+	guint keyboard_layout_index;
 	guint ipc_refresh_idle;
 	guint ipc_sync_idle;
 };
@@ -2546,6 +2550,10 @@ xfw_screen_class_init (XfwScreenClass *klass)
 		              G_SIGNAL_RUN_LAST, 0, NULL, NULL,
 		              g_cclosure_marshal_VOID__OBJECT,
 		              G_TYPE_NONE, 1, XFW_TYPE_WINDOW);
+	screen_signals[SCREEN_KEYBOARD_LAYOUT_CHANGED] =
+		g_signal_new ("keyboard-layout-changed", XFW_TYPE_SCREEN,
+		              G_SIGNAL_RUN_LAST, 0, NULL, NULL,
+		              g_cclosure_marshal_VOID__VOID, G_TYPE_NONE, 0);
 
 	gobject_class->get_property = xfw_screen_get_property;
 	g_object_class_install_property (gobject_class, PROP_SCREEN_SHOW_DESKTOP,
@@ -2585,6 +2593,8 @@ xfw_screen_finalize (GObject *object)
 	g_list_free_full (screen->windows, g_object_unref);
 	g_hash_table_destroy (screen->apps);
 	g_clear_object (&screen->workspace_manager);
+	g_free (screen->keyboard_layout);
+	g_strfreev (screen->keyboard_layouts);
 
 	if (screen->toplevel_manager)
 		zwlr_foreign_toplevel_manager_v1_destroy (screen->toplevel_manager);
@@ -2852,12 +2862,101 @@ xfw_screen_on_view_workspace_changed (XfwScreen *screen, Json *event)
 }
 
 static void
+xfw_screen_update_keyboard_layout (XfwScreen *screen, Json *state)
+{
+	Json *possible_layouts;
+	gsize n_layouts;
+	gchar **layouts;
+	const gchar *layout;
+	gint64 layout_index;
+	gboolean changed;
+	gsize i;
+
+	if (!state || state->type != JSON_OBJ)
+		return;
+
+	possible_layouts = json_obj_get (state, "possible-layouts");
+	if (!possible_layouts || possible_layouts->type != JSON_ARR)
+		return;
+
+	n_layouts = json_arr_len (possible_layouts);
+	layout_index = json_get_int (state, "layout-index", 0);
+	if (layout_index < 0 || (n_layouts > 0 && (guint64) layout_index >= n_layouts))
+		return;
+
+	layouts = g_new0 (gchar *, n_layouts + 1);
+	for (i = 0; i < n_layouts; i++)
+	{
+		Json *item = json_arr_get (possible_layouts, i);
+		if (!item || item->type != JSON_STR || !item->str)
+		{
+			g_strfreev (layouts);
+			return;
+		}
+		layouts[i] = g_strdup (item->str);
+	}
+
+	layout = json_get_str (state, "layout", "unknown");
+	changed = g_strcmp0 (screen->keyboard_layout, layout) != 0 ||
+	          screen->keyboard_layout_index != (guint) layout_index;
+	if (!changed && screen->keyboard_layouts)
+	{
+		for (i = 0; i < n_layouts; i++)
+			if (g_strcmp0 (screen->keyboard_layouts[i], layouts[i]) != 0)
+				changed = TRUE;
+		changed |= g_strv_length (screen->keyboard_layouts) != n_layouts;
+	}
+	else if (!screen->keyboard_layouts)
+	{
+		changed = TRUE;
+	}
+
+	g_free (screen->keyboard_layout);
+	g_strfreev (screen->keyboard_layouts);
+	screen->keyboard_layout = g_strdup (layout);
+	screen->keyboard_layouts = layouts;
+	screen->keyboard_layout_index = (guint) layout_index;
+
+	if (changed)
+		g_signal_emit (screen, screen_signals[SCREEN_KEYBOARD_LAYOUT_CHANGED], 0);
+}
+
+static void
+xfw_screen_keyboard_state_async_finish (GObject *source, GAsyncResult *res,
+                                        gpointer user_data)
+{
+	XfwScreen *screen = XFW_SCREEN (user_data);
+	GError *error = NULL;
+	Json *state = xfw_ipc_query_async_finish (res, &error);
+
+	(void) source;
+	if (error)
+	{
+		g_clear_error (&error);
+		return;
+	}
+	if (state && state->type == JSON_OBJ)
+		xfw_screen_update_keyboard_layout (screen, state);
+	json_free (state);
+}
+
+static void
+xfw_screen_query_keyboard_state (XfwScreen *screen)
+{
+	xfw_ipc_query_async (&screen->ipc_query, "wayfire/get-keyboard-state",
+	                     NULL, NULL, G_OBJECT (screen), NULL,
+	                     xfw_screen_keyboard_state_async_finish, screen);
+}
+
+static void
 xfw_screen_ipc_event (XfwScreen *screen, Json *event)
 {
 	const char *name = json_get_str (event, "event", "");
 
 	if (strcmp (name, "view-workspace-changed") == 0)
 		xfw_screen_on_view_workspace_changed (screen, event);
+	else if (strcmp (name, "keyboard-modifier-state-changed") == 0)
+		xfw_screen_update_keyboard_layout (screen, json_get_obj (event, "state"));
 	else if (strcmp (name, "wset-workspace-changed") == 0 ||
 	         strcmp (name, "output-wset-changed") == 0 ||
 	         strcmp (name, "output-added") == 0 ||
@@ -2909,6 +3008,7 @@ xfw_screen_ipc_init (XfwScreen *screen)
 	screen->ipc_up = TRUE;
 
 	xfw_screen_ipc_refresh_async (screen);
+	xfw_screen_query_keyboard_state (screen);
 }
 
 /* fallback for compositors without wayfire IPC: a single
@@ -3026,6 +3126,62 @@ gboolean
 xfw_screen_get_show_desktop (XfwScreen *screen)
 {
 	return screen->show_desktop;
+}
+
+const gchar *
+xfw_screen_get_keyboard_layout (XfwScreen *screen)
+{
+	return screen->keyboard_layout;
+}
+
+guint
+xfw_screen_get_keyboard_layout_count (XfwScreen *screen)
+{
+	return screen->keyboard_layouts ? g_strv_length (screen->keyboard_layouts) : 0;
+}
+
+const gchar *
+xfw_screen_get_keyboard_layout_at (XfwScreen *screen, guint index)
+{
+	if (!screen->keyboard_layouts || index >= g_strv_length (screen->keyboard_layouts))
+		return NULL;
+
+	return screen->keyboard_layouts[index];
+}
+
+void
+xfw_screen_set_keyboard_layout_async (XfwScreen *screen, guint index,
+                                      GCancellable *cancellable,
+                                      GAsyncReadyCallback callback,
+                                      gpointer user_data)
+{
+	g_autofree gchar *params = NULL;
+
+	if (!screen->ipc_up)
+	{
+		complete_error_idle (G_OBJECT (screen), callback, user_data,
+			g_error_new (G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+			             "No wayfire IPC available"));
+		return;
+	}
+	if (index >= xfw_screen_get_keyboard_layout_count (screen))
+	{
+		complete_error_idle (G_OBJECT (screen), callback, user_data,
+			g_error_new (G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+			             "Keyboard layout index is out of range"));
+		return;
+	}
+
+	params = g_strdup_printf ("{\"layout-index\":%u}", index);
+	xfw_ipc_query_async (&screen->ipc_query, "wayfire/set-keyboard-state",
+	                     params, NULL, G_OBJECT (screen), cancellable,
+	                     callback, user_data);
+}
+
+gboolean
+xfw_screen_set_keyboard_layout_async_finish (GAsyncResult *res, GError **error)
+{
+	return xfw_ipc_call_async_finish (res, error);
 }
 
 void

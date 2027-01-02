@@ -56,3 +56,15 @@ X-Nexaris-Bugzilla-Product=nexaris-panel
 X-Nexaris-Bugzilla-Component=Show Desktop Button
 X-Nexaris-Bugzilla-Version=@VERSION@
 X-Nexaris-Bugzilla-OtherBinaries=wnck-applet
+
+[KeyboardLayoutApplet]
+Name=Keyboard Layout
+Description=View and switch the active keyboard layout
+Icon=input-keyboard
+NexarisComponentId=OAFIID:Nexaris_KeyboardLayoutApplet;
+Platforms=Wayland;
+X-Nexaris-Bugzilla-Bugzilla=Nexaris
+X-Nexaris-Bugzilla-Product=nexaris-panel
+X-Nexaris-Bugzilla-Component=keyboard layout
+X-Nexaris-Bugzilla-Version=@VERSION@
+X-Nexaris-Bugzilla-OtherBinaries=wnck-applet

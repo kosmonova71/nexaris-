@@ -50,6 +50,7 @@
 #include "window-list.h"
 #include "showdesktop.h"
 #include "workspace-switcher.h"
+#include "keyboard-layout.h"
 
 void wncklet_display_help(GtkWidget* widget, const char* doc_id, const char* link_id, const char* icon_name)
 {
@@ -141,6 +142,8 @@ static gboolean wncklet_factory(NexarisPanelApplet* applet, const char* iid, gpo
 		retval = window_list_applet_fill(applet);
 	else if (!strcmp(iid, "ShowDesktopApplet"))
 		retval = show_desktop_applet_fill(applet);
+	else if (!strcmp(iid, "KeyboardLayoutApplet"))
+		retval = keyboard_layout_applet_fill(applet);
 
 	return retval;
 }

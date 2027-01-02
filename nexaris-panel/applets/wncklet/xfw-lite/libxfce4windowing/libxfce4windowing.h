@@ -142,6 +142,15 @@ XfwWorkspaceManager *xfw_screen_get_workspace_manager (XfwScreen *screen);
 GList *xfw_screen_get_seats (XfwScreen *screen);
 GList *xfw_screen_get_monitors (XfwScreen *screen);
 gboolean xfw_screen_get_show_desktop (XfwScreen *screen);
+const gchar *xfw_screen_get_keyboard_layout (XfwScreen *screen);
+guint xfw_screen_get_keyboard_layout_count (XfwScreen *screen);
+const gchar *xfw_screen_get_keyboard_layout_at (XfwScreen *screen, guint index);
+void xfw_screen_set_keyboard_layout_async (XfwScreen *screen, guint index,
+                                           GCancellable *cancellable,
+                                           GAsyncReadyCallback callback,
+                                           gpointer user_data);
+gboolean xfw_screen_set_keyboard_layout_async_finish (GAsyncResult *res,
+                                                      GError **error);
 void xfw_screen_set_show_desktop_async (XfwScreen *screen, gboolean show,
                                         GCancellable *cancellable,
                                         GAsyncReadyCallback callback,

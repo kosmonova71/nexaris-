@@ -16,6 +16,7 @@ applets/notification_area/main.c
 applets/notification_area/notification-area-preferences-dialog.ui
 applets/notification_area/org.nexaris .panel.applet.notification-area.gschema.xml.in
 applets/notification_area/org.nexaris .panel.NotificationAreaApplet.nexaris -panel-applet.desktop.in.in
+applets/wncklet/keyboard-layout.c
 applets/wncklet/org.nexaris .panel.applet.window-list.gschema.xml.in
 applets/wncklet/org.nexaris .panel.applet.workspace-switcher.gschema.xml.in
 applets/wncklet/org.nexaris .panel.Wncklet.nexaris -panel-applet.desktop.in.in

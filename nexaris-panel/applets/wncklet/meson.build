@@ -49,6 +49,8 @@ wncklet_sources = [
   'window-list.h',
   'showdesktop.c',
   'showdesktop.h',
+  'keyboard-layout.c',
+  'keyboard-layout.h',
   'workspace-switcher.c',
   'workspace-switcher.h',
   wncklet_built_sources,
