@@ -54,7 +54,7 @@
                         <child>
                           <object class="GtkDropDown" id="prefs_cpu_number">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can_focus">True</property>
                           </object>
 </child>
                       </object>
@@ -105,7 +105,7 @@
                             <child>
                               <object class="GtkDropDown" id="prefs_show_mode">
                                 <property name="visible">True</property>
-                                <property name="can_focus">False</property>
+                                <property name="can_focus">True</property>
                               </object>
 </child>
                           </object>

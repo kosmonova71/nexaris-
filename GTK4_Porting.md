@@ -355,6 +355,7 @@ The pass log lives in this section; newest entries first. Highlights:
   workspace audit fixes.
 - **2026-12-02**: X11→Wayland hardening pass (caja + terminal).
 - **2026-12-31**: bugfix pass on GTK4-ported code: caja eject-icon scale factor uses the sidebar widget scale instead of the removed GTK3 root window; OSK `cancel_key_repeat` matches the `destroy` signal signature; terminal right-click popup translated into window coordinates, paste-confirmation data released on close-without-button, copied text trimmed without a clipboard round-trip race, Find dialog reference released on window close.
+- **2027-01-02**: GTK4 dialog/accessibility pass: authentication, user-share error, session fatal-error, terminal search, and Caja timed-wait dialogs now use comfortable content padding and resizable/destroy-with-parent defaults. Added label/mnemonic relationships or accessible names across Caja, panel, terminal, applets, control center, OSK, weather, and caja-actions forms; restored keyboard focus on 65 interactive Builder controls and repaired malformed Caja-Actions icon-chooser Builder markup. All 65 GTK4-scope Builder files parse, and the selected 11 components build and test through `install.sh --no-install`.
 - **2026-11-30**: caja icon-container input pass; caja GtkMenu compat layer;
   caja-actions base-window `show_widget_recursive` visibility fix.
 - **2026-11-29**: current-tree verification (make clean, make check passes);

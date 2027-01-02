@@ -206,7 +206,6 @@
                         <property name="use_underline">True</property>
                       </object>
                     </child>
-                </child>
                 <child>
                   <object class="GtkBox" id="PathVBox">
                     <property name="visible">True</property>
@@ -326,5 +325,7 @@
       <action-widget response="-6">CancelButton</action-widget>
       <action-widget response="-5">OKButton</action-widget>
     </action-widgets>
+  </object>
+    </child>
   </object>
 </interface>

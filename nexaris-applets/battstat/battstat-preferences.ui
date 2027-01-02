@@ -151,9 +151,16 @@
                                   </object>
 </child>
                                 <child>
+                                  <object class="GtkLabel" id="spin_ptr_label">
+                                    <property name="label" translatable="yes">_Percent</property>
+                                    <property name="use-underline">True</property>
+                                    <property name="mnemonic-widget">spin_ptr</property>
+                                  </object>
+</child>
+                                <child>
                                   <object class="GtkComboBoxText" id="combo_ptr">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
+                                    <property name="can_focus">True</property>
                                     <property name="halign">start</property>
                                     <items>
                                       <item translatable="yes">Percent</item>

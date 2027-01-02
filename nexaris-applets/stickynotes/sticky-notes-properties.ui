@@ -89,7 +89,7 @@
                         <property name="margin-start">12</property>
                         <property name="label" translatable="yes">Font C_olor:</property>
                         <property name="use_underline">True</property>
-                        <property name="mnemonic-widget">color_label</property>
+                        <property name="mnemonic-widget">font_color</property>
                         <property name="xalign">0</property>
                       </object>
 </child>
@@ -100,6 +100,7 @@
                         <property name="margin-start">12</property>
                         <property name="label" translatable="yes">Note _Color:</property>
                         <property name="use_underline">True</property>
+                        <property name="mnemonic-widget">note_color</property>
                         <property name="xalign">0</property>
                       </object>
 </child>

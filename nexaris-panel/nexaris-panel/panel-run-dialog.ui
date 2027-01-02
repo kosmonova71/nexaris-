@@ -105,6 +105,13 @@
                         <property name="orientation">horizontal</property>
                         <property name="spacing">4</property>
                         <child>
+                          <object class="GtkLabel" id="command_entry_label">
+                            <property name="label" translatable="yes">_Command:</property>
+                            <property name="use-underline">True</property>
+                            <property name="mnemonic-widget">comboboxentry</property>
+                          </object>
+                        </child>
+                        <child>
                           <object class="GtkEntry" id="comboboxentry">
                             <property name="visible">True</property>
                             <property name="can_focus">True</property>

@@ -449,8 +449,9 @@ wayland_bg_dialog_new (void)
                                 "Changes applied immediately");
 
     /*Color dropdown*/
-    colorlabel = gtk_label_new ("Colors:");
+    colorlabel = gtk_label_new_with_mnemonic (_("_Colors:"));
     colorbox = bg_dropdown_new (bg_color_labels, bg_color_ids, shading_type);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (colorlabel), colorbox);
 
     g_signal_connect (colorbox, "notify::selected",
                       G_CALLBACK (update_color_background_options), colorbox);
@@ -460,6 +461,14 @@ wayland_bg_dialog_new (void)
 
     colorbutton1 = gtk_color_dialog_button_new (NULL);
     colorbutton2 = gtk_color_dialog_button_new (NULL);
+    gtk_accessible_update_property (GTK_ACCESSIBLE (colorbutton1),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("Primary gradient color"),
+                                    -1);
+    gtk_accessible_update_property (GTK_ACCESSIBLE (colorbutton2),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("Secondary gradient color"),
+                                    -1);
     gtk_widget_set_tooltip_text (colorbutton1, "Color for gradient top/left or solid color \n"
                                  "Applies on selecting any color");
 
@@ -483,14 +492,16 @@ wayland_bg_dialog_new (void)
               G_CALLBACK (update_secondary_color), colorbutton2);
 
     /*file chooser and it's label for the color bg case*/
-    filelabel  = gtk_label_new ("Image:");
-    stylelabel  = gtk_label_new ("Style:");
+    filelabel  = gtk_label_new_with_mnemonic (_("_Image:"));
+    stylelabel  = gtk_label_new_with_mnemonic (_("_Style:"));
 
     fileentry = gtk_entry_new ();
     gtk_entry_set_text (GTK_ENTRY (fileentry),
                         (filename && *filename) ? filename : "");
     gtk_editable_set_editable (GTK_EDITABLE (fileentry), FALSE);
     gtk_widget_set_hexpand (fileentry, TRUE);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (filelabel), fileentry);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (stylelabel), stylebox);
 
     filebutton = gtk_button_new_with_mnemonic (_("_Browse..."));
 

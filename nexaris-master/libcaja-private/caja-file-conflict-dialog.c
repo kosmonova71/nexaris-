@@ -577,7 +577,7 @@ static void
 caja_file_conflict_dialog_init (CajaFileConflictDialog *fcd)
 {
     GtkWidget *hbox, *vbox, *vbox2;
-    GtkWidget *widget, *dialog_area;
+    GtkWidget *widget, *dialog_area, *label;
     CajaFileConflictDialogPrivate *details;
     GtkDialog *dialog;
 
@@ -635,6 +635,9 @@ caja_file_conflict_dialog_init (CajaFileConflictDialog *fcd)
     gtk_container_add (GTK_CONTAINER (details->expander), hbox);
 
     widget = gtk_entry_new ();
+    label = gtk_label_new_with_mnemonic (_("_New name:"));
+    gtk_box_pack_start (GTK_BOX (hbox), label, FALSE, FALSE, 0);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
     gtk_box_pack_start (GTK_BOX (hbox), widget, TRUE, TRUE, 6);
     details->entry = widget;
     g_signal_connect (widget, "changed",

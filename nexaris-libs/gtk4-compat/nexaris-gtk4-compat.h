@@ -2930,6 +2930,51 @@ nexariscc_compat_dialog_get_content_area_impl (GtkWidget *dialog)
 #define gtk_dialog_get_content_area(d) \
     nexariscc_compat_dialog_get_content_area_impl ((GtkWidget *) (d))
 
+/* ------------------------------------------------------------------ */
+/* Dialog defaults / content styling                                  */
+/* ------------------------------------------------------------------ */
+
+/* Apply sensible, consistent defaults to a dialog:
+ *   - resizable        (the user can enlarge cramped content)
+ *   - destroy-with-parent (the dialog disappears with its transient parent)
+ *   - default size     (dialogs are not tiny / awkwardly shaped)
+ * Pass @default_width <= 0 to keep the widget's natural size.
+ * Every call used here exists in both GTK3 and GTK4. */
+static inline void
+nexariscc_compat_dialog_setup_defaults (GtkWindow *dialog,
+                                        gboolean   resizable,
+                                        gint       default_width,
+                                        gint       default_height)
+{
+    g_return_if_fail (dialog != NULL);
+
+    gtk_window_set_resizable (dialog, resizable);
+    gtk_window_set_destroy_with_parent (dialog, TRUE);
+    if (default_width > 0)
+        gtk_window_set_default_size (dialog, default_width, default_height);
+}
+
+/* Style a dialog's content area with comfortable padding and spacing.
+ *
+ * This replaces the cramped GTK3 idiom of
+ *   gtk_container_set_border_width (dialog, N) +
+ *   gtk_box_set_spacing   (content_area, 2)
+ * by putting padding on the content area itself and giving children
+ * breathing room.  Safe under GTK3 and GTK4. */
+static inline void
+nexariscc_compat_dialog_style_content (GtkWidget *content_area)
+{
+    g_return_if_fail (content_area != NULL);
+
+    gtk_widget_set_margin_start (content_area, 12);
+    gtk_widget_set_margin_end   (content_area, 12);
+    gtk_widget_set_margin_top   (content_area, 6);
+    gtk_widget_set_margin_bottom(content_area, 6);
+
+    if (GTK_IS_BOX (content_area))
+        gtk_box_set_spacing (GTK_BOX (content_area), 18);
+}
+
 static inline void
 nexariscc_compat_window_present (GtkWindow *window)
 {

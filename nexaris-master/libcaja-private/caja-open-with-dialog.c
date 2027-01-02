@@ -982,8 +982,12 @@ caja_open_with_dialog_init (CajaOpenWithDialog *dialog)
     gtk_container_add (GTK_CONTAINER (expander), hbox);
     gtk_widget_set_visible (hbox, TRUE);
 
+    label = gtk_label_new_with_mnemonic (_("_Command:"));
+    gtk_box_pack_start (GTK_BOX (hbox), label, FALSE, FALSE, 0);
+
     dialog->details->entry = gtk_entry_new ();
     gtk_entry_set_activates_default (GTK_ENTRY (dialog->details->entry), TRUE);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (label), dialog->details->entry);
 
     gtk_box_pack_start (GTK_BOX (hbox), dialog->details->entry,
                         TRUE, TRUE, 0);

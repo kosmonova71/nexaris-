@@ -906,41 +906,45 @@ ui_build_panel (Ui *ui)
     gtk_box_append (GTK_BOX (inner), on_off_row);
 
     GtkWidget *res_row = gtk_box_new (GTK_ORIENTATION_VERTICAL, 4);
-    GtkWidget *res_label = gtk_label_new (_("Resolution"));
+    GtkWidget *res_label = gtk_label_new_with_mnemonic (_("_Resolution"));
     gtk_widget_set_halign (res_label, GTK_ALIGN_START);
     gtk_box_append (GTK_BOX (res_row), res_label);
     ui->resolution_dropdown = gtk_drop_down_new (G_LIST_MODEL (gtk_string_list_new (NULL)), NULL);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (res_label), ui->resolution_dropdown);
     gtk_box_append (GTK_BOX (res_row), ui->resolution_dropdown);
     g_signal_connect (ui->resolution_dropdown, "notify::selected", G_CALLBACK (ui_on_resolution_changed), ui);
     gtk_box_append (GTK_BOX (inner), res_row);
 
     GtkWidget *rate_row = gtk_box_new (GTK_ORIENTATION_VERTICAL, 4);
-    GtkWidget *rate_label = gtk_label_new (_("Refresh Rate"));
+    GtkWidget *rate_label = gtk_label_new_with_mnemonic (_("_Refresh rate"));
     gtk_widget_set_halign (rate_label, GTK_ALIGN_START);
     gtk_box_append (GTK_BOX (rate_row), rate_label);
     ui->rate_dropdown = gtk_drop_down_new (G_LIST_MODEL (gtk_string_list_new (NULL)), NULL);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (rate_label), ui->rate_dropdown);
     gtk_box_append (GTK_BOX (rate_row), ui->rate_dropdown);
     g_signal_connect (ui->rate_dropdown, "notify::selected", G_CALLBACK (ui_on_rate_changed), ui);
     gtk_box_append (GTK_BOX (inner), rate_row);
 
     GtkWidget *rot_row = gtk_box_new (GTK_ORIENTATION_VERTICAL, 4);
-    GtkWidget *rot_label = gtk_label_new (_("Rotation"));
+    GtkWidget *rot_label = gtk_label_new_with_mnemonic (_("_Rotation"));
     gtk_widget_set_halign (rot_label, GTK_ALIGN_START);
     gtk_box_append (GTK_BOX (rot_row), rot_label);
     ui->rotation_dropdown = gtk_drop_down_new (G_LIST_MODEL (gtk_string_list_new ((const gchar * const []) {
         _("Normal"), _("Left"), _("Right"), _("Upside Down"), NULL
     })), NULL);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (rot_label), ui->rotation_dropdown);
     gtk_box_append (GTK_BOX (rot_row), ui->rotation_dropdown);
     g_signal_connect (ui->rotation_dropdown, "notify::selected", G_CALLBACK (ui_on_rotation_changed), ui);
     gtk_box_append (GTK_BOX (inner), rot_row);
 
     GtkWidget *scale_row = gtk_box_new (GTK_ORIENTATION_VERTICAL, 4);
-    GtkWidget *scale_label = gtk_label_new (_("Scale"));
+    GtkWidget *scale_label = gtk_label_new_with_mnemonic (_("_Scale"));
     gtk_widget_set_halign (scale_label, GTK_ALIGN_START);
     gtk_box_append (GTK_BOX (scale_row), scale_label);
     ui->scale_dropdown = gtk_drop_down_new (G_LIST_MODEL (gtk_string_list_new ((const gchar * const []) {
         "1.00", "1.25", "1.50", "1.75", "2.00", NULL
     })), NULL);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (scale_label), ui->scale_dropdown);
     gtk_box_append (GTK_BOX (scale_row), ui->scale_dropdown);
     g_signal_connect (ui->scale_dropdown, "notify::selected", G_CALLBACK (ui_on_scale_changed), ui);
     gtk_box_append (GTK_BOX (inner), scale_row);
@@ -949,8 +953,14 @@ ui_build_panel (Ui *ui)
     GtkWidget *pos_label = gtk_label_new (_("Position"));
     gtk_widget_set_halign (pos_label, GTK_ALIGN_START);
     gtk_box_append (GTK_BOX (pos_row), pos_label);
+    GtkWidget *x_label = gtk_label_new_with_mnemonic (_("_X:"));
+    gtk_box_append (GTK_BOX (pos_row), x_label);
     ui->position_x_spin = gtk_spin_button_new_with_range (0, 10000, 1);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (x_label), ui->position_x_spin);
+    GtkWidget *y_label = gtk_label_new_with_mnemonic (_("_Y:"));
+    gtk_box_append (GTK_BOX (pos_row), y_label);
     ui->position_y_spin = gtk_spin_button_new_with_range (0, 10000, 1);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (y_label), ui->position_y_spin);
     gtk_box_append (GTK_BOX (pos_row), ui->position_x_spin);
     gtk_box_append (GTK_BOX (pos_row), ui->position_y_spin);
     g_signal_connect (ui->position_x_spin, "value-changed", G_CALLBACK (ui_on_position_changed), ui);

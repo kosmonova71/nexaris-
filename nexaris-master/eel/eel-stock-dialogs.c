@@ -282,6 +282,9 @@ timed_wait_callback (gpointer callback_data)
 						     GTK_MESSAGE_INFO,
 						     GTK_BUTTONS_NONE,
 						     NULL));
+	caja_compat_dialog_setup_defaults (GTK_WINDOW (dialog), TRUE, 420, -1);
+	caja_compat_dialog_style_content (
+		gtk_dialog_get_content_area (GTK_DIALOG (dialog)));
 
 	g_object_set (dialog,
 		      "text", wait->wait_message,

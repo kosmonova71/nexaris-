@@ -330,6 +330,7 @@ This command should include a 'COMMAND' keyword, which will be substituted at ru
                                     <property name="halign">end</property>
                                     <property name="label" translatable="yes">_Command pattern :</property>
                                     <property name="use_underline">True</property>
+                                    <property name="mnemonic_widget">TerminalPrefixEntry</property>
                                   </object>
                                   <packing>
                                     <property name="left_attach">0</property>
@@ -398,6 +399,7 @@ This command should include a 'COMMAND' keyword, which will be substituted at ru
                                     <property name="halign">end</property>
                                     <property name="label" translatable="yes">Running _desktop environment :</property>
                                     <property name="use_underline">True</property>
+                                    <property name="mnemonic_widget">DesktopComboBox</property>
                                   </object>
                                   <packing>
                                     <property name="left_attach">0</property>
@@ -407,7 +409,7 @@ This command should include a 'COMMAND' keyword, which will be substituted at ru
                                 <child>
                                   <object class="GtkDropDown" id="DesktopComboBox">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
+                                    <property name="can_focus">True</property>
                                     <property name="hexpand">True</property>
                                   </object>
                                   <packing>
@@ -730,7 +732,9 @@ This command should include a 'COMMAND' keyword, which will be substituted at ru
                                     <property name="halign">end</property>
                                     <property name="margin_left">4</property>
                                     <property name="margin_right">4</property>
-                                    <property name="label" translatable="yes">Periodicity :</property>
+                                    <property name="label" translatable="yes">_Periodicity :</property>
+                                    <property name="use_underline">True</property>
+                                    <property name="mnemonic_widget">AutoSavePeriodicitySpinButton</property>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>

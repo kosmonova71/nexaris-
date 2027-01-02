@@ -135,6 +135,10 @@ stickynote_new_aux (GdkDisplay *screen,
                                                         "title_label"));
     note->w_body = GTK_WIDGET (gtk_builder_get_object (builder,
                                                        "body_text"));
+    gtk_accessible_update_property (GTK_ACCESSIBLE (note->w_body),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("Sticky note text"),
+                                    -1);
     note->w_scroller = GTK_WIDGET (gtk_builder_get_object (builder,
                                                            "body_scroller"));
     note->w_lock = GTK_WIDGET (gtk_builder_get_object (builder,

@@ -129,7 +129,7 @@ terminal_search_dialog_new (GtkWindow   *parent)
 	gtk_window_set_transient_for (GTK_WINDOW (dialog), parent);
 	gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
 	gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
-	gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
+	gtk_window_set_resizable (GTK_WINDOW (dialog), TRUE);
 
 	content_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
 	gtk_widget_set_margin_top (content_box, 12);
@@ -150,7 +150,7 @@ terminal_search_dialog_new (GtkWindow   *parent)
 	gtk_widget_set_visible (priv->error_label, FALSE);
 	gtk_box_append (GTK_BOX (content_box), priv->error_label);
 
-	label = gtk_label_new (_("Search for:"));
+	label = gtk_label_new_with_mnemonic (_("_Search for:"));
 	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
 	gtk_grid_attach (GTK_GRID (grid), label, 0, 0, 1, 1);
 
@@ -158,6 +158,7 @@ terminal_search_dialog_new (GtkWindow   *parent)
 	gtk_widget_set_hexpand (entry, TRUE);
 	gtk_widget_set_size_request (entry, 300, -1);
 	gtk_grid_attach (GTK_GRID (grid), entry, 1, 0, 1, 1);
+	gtk_label_set_mnemonic_widget (GTK_LABEL (label), entry);
 	priv->search_text_entry = entry;
 
 	priv->completion_list = gtk_list_box_new ();

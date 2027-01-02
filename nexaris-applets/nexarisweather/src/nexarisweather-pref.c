@@ -1008,11 +1008,11 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 		label = gtk_label_new ("    ");
 		gtk_widget_set_visible (label, TRUE);
 		gtk_box_pack_start (GTK_BOX (pref->priv->basic_radar_url_hbox), label, FALSE, FALSE, 0);
-
 		label = gtk_label_new_with_mnemonic (_("A_ddress:"));
 		gtk_widget_set_visible (label, TRUE);
 		gtk_box_pack_start (GTK_BOX (pref->priv->basic_radar_url_hbox), label, FALSE, FALSE, 0);
 		pref->priv->basic_radar_url_entry = gtk_entry_new ();
+		gtk_label_set_mnemonic_widget (GTK_LABEL (label), pref->priv->basic_radar_url_entry);
 		gtk_widget_set_visible (pref->priv->basic_radar_url_entry, TRUE);
 		gtk_box_pack_start (GTK_BOX (pref->priv->basic_radar_url_hbox), pref->priv->basic_radar_url_entry, TRUE, TRUE, 0);
 
@@ -1049,6 +1049,8 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 	gtk_spin_button_set_update_policy (GTK_SPIN_BUTTON (pref->priv->basic_update_spin), GTK_UPDATE_IF_VALID);
 
 	pref_basic_update_sec_lbl = gtk_label_new (_("minutes"));
+	gtk_label_set_mnemonic_widget (GTK_LABEL (pref_basic_update_sec_lbl),
+				       pref->priv->basic_update_spin);
 	gtk_widget_set_visible (pref_basic_update_sec_lbl, TRUE);
 
 	if ( ! g_settings_is_writable (pref->priv->applet->settings, "auto-update-interval"))
@@ -1139,7 +1141,6 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 
 	nexarisweather_pref_set_accessibility (pref);
 	gtk_label_set_mnemonic_widget (GTK_LABEL (pref_basic_update_sec_lbl), pref->priv->basic_update_spin);
-	gtk_label_set_mnemonic_widget (GTK_LABEL (label), pref->priv->basic_radar_url_entry);
 
     /* Set the initial values */
     update_dialog (pref);

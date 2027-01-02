@@ -38,6 +38,7 @@
 
 #include <dbus/dbus-glib.h>
 
+#include "../../nexaris-libs/gtk4-compat/nexaris-gtk4-compat.h"
 #include "gsm-util.h"
 
 static gchar *_saved_session_dir = NULL;
@@ -402,6 +403,9 @@ gsm_util_init_error (gboolean    fatal,
 
         g_free (msg);
 
+        nexariscc_compat_dialog_setup_defaults (GTK_WINDOW (dialog), TRUE, 480, -1);
+        nexariscc_compat_dialog_style_content (
+                gtk_dialog_get_content_area (GTK_DIALOG (dialog)));
         gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
         gsm_util_dialog_run (GTK_DIALOG (dialog));
 

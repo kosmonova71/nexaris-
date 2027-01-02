@@ -1292,6 +1292,10 @@ show_dialog:
     data->user_data = user_data;
 
     combo_box = gtk_drop_down_new (NULL, NULL);
+    gtk_accessible_update_property (GTK_ACCESSIBLE (combo_box),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("Application to open this media"),
+                                    -1);
     caja_autorun_prepare_combo_box (combo_box, x_content_type, FALSE, TRUE, FALSE, autorun_combo_changed, data);
     caja_compat_connect_key_press_dash (combo_box,
                                         G_CALLBACK (combo_box_enter_ok),

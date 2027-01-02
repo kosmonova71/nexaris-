@@ -28,6 +28,7 @@ static GtkWidget *create_switch_row(const gchar *title,
   }
 
   gtk_box_append(GTK_BOX(label_box), title_label);
+  gtk_label_set_mnemonic_widget(GTK_LABEL(title_label), switch_);
   gtk_box_append(GTK_BOX(row), label_box);
   gtk_box_append(GTK_BOX(row), switch_);
 
@@ -76,6 +77,7 @@ static GtkWidget *create_spin_row(const gchar *title,
   }
 
   gtk_box_append(GTK_BOX(label_box), title_label);
+  gtk_label_set_mnemonic_widget(GTK_LABEL(title_label), spin);
   gtk_box_append(GTK_BOX(row), label_box);
   gtk_box_append(GTK_BOX(row), spin);
   gtk_box_append(GTK_BOX(row), adj_label);

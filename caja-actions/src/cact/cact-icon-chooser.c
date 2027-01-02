@@ -479,6 +479,10 @@ fillup_icons_by_path( CactIconChooser *editor )
 	GtkWidget *browse;
 
 	entry = base_window_get_widget( BASE_WINDOW( editor ), "PathEntry" );
+	gtk_accessible_update_property (GTK_ACCESSIBLE (entry),
+					GTK_ACCESSIBLE_PROPERTY_LABEL,
+					_("Icon file path"),
+					-1);
 	browse = base_window_get_widget( BASE_WINDOW( editor ), "PathBrowseButton" );
 
 	editor->private->path_preview = base_window_get_widget( BASE_WINDOW( editor ), "PathPreview" );

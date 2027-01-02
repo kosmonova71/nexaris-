@@ -336,7 +336,7 @@
                             <child>
                               <object class="GtkComboBox" id="default_view_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                                 <property name="model">model1</property>
                                 <child>
                                   <object class="GtkCellRendererText" id="renderer1" />
@@ -365,7 +365,7 @@
                             <child>
                               <object class="GtkComboBox" id="sort_order_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                                 <property name="model">model2</property>
                                 <child>
                                   <object class="GtkCellRendererText" id="renderer2" />
@@ -440,7 +440,7 @@
                                 <child>
                                   <object class="GtkComboBox" id="icon_view_zoom_combobox">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="model">model3</property>
                                     <child>
                                       <object class="GtkCellRendererText" id="renderer3" />
@@ -508,7 +508,7 @@
                                 <child>
                                   <object class="GtkComboBox" id="compact_view_zoom_combobox">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="model">model4</property>
                                     <child>
                                       <object class="GtkCellRendererText" id="renderer4" />
@@ -560,7 +560,7 @@
                                 <child>
                                   <object class="GtkComboBox" id="list_view_zoom_combobox">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="model">model5</property>
                                     <child>
                                       <object class="GtkCellRendererText" id="renderer5" />
@@ -845,12 +845,15 @@
                               <object class="GtkLabel" id="captions_label_0">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">_First:</property>
+                                <property name="use-underline">True</property>
+                                <property name="mnemonic-widget">captions_0_combobox</property>
                               </object>
                             </child>
                             <child>
                               <object class="GtkComboBoxText" id="captions_0_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                               </object>
                             </child>
                           </object>
@@ -863,12 +866,15 @@
                               <object class="GtkLabel" id="captions_label_1">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">_Second:</property>
+                                <property name="use-underline">True</property>
+                                <property name="mnemonic-widget">captions_1_combobox</property>
                               </object>
                             </child>
                             <child>
                               <object class="GtkComboBoxText" id="captions_1_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                               </object>
                             </child>
                           </object>
@@ -881,12 +887,15 @@
                               <object class="GtkLabel" id="captions_label_2">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">_Third:</property>
+                                <property name="use-underline">True</property>
+                                <property name="mnemonic-widget">captions_2_combobox</property>
                               </object>
                             </child>
                             <child>
                               <object class="GtkComboBoxText" id="captions_2_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                               </object>
                             </child>
                           </object>
@@ -927,7 +936,7 @@
                         <child>
                           <object class="GtkComboBoxText" id="date_format_combobox">
                             <property name="visible">True</property>
-                            <property name="can-focus">False</property>
+                            <property name="can-focus">True</property>
                           </object>
                         </child>
                       </object>
@@ -1068,7 +1077,7 @@
                             <child>
                               <object class="GtkComboBox" id="preview_text_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                                 <property name="model">model6</property>
                                 <child>
                                   <object class="GtkCellRendererText" id="renderer6" />
@@ -1123,7 +1132,7 @@
                             <child>
                               <object class="GtkComboBox" id="preview_image_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                                 <property name="model">model7</property>
                                 <child>
                                   <object class="GtkCellRendererText" id="renderer7" />
@@ -1152,7 +1161,7 @@
                             <child>
                               <object class="GtkComboBox" id="preview_image_size_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                                 <property name="model">model8</property>
                                 <child>
                                   <object class="GtkCellRendererText" id="renderer8" />
@@ -1181,7 +1190,7 @@
                             <child>
                               <object class="GtkComboBox" id="preview_image_directory_limit_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                                 <property name="model">model11</property>
                                 <child>
                                   <object class="GtkCellRendererText" id="renderer11" />
@@ -1236,7 +1245,7 @@
                             <child>
                               <object class="GtkComboBox" id="preview_sound_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                                 <property name="model">model9</property>
                                 <child>
                                   <object class="GtkCellRendererText" id="renderer9" />
@@ -1291,7 +1300,7 @@
                             <child>
                               <object class="GtkComboBox" id="preview_folder_combobox">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
+                                <property name="can-focus">True</property>
                                 <property name="model">model10</property>
                                 <child>
                                   <object class="GtkCellRendererText" id="renderer10" />
@@ -1378,7 +1387,7 @@
                                 <child>
                                   <object class="GtkDropDown" id="media_audio_cdda_combobox">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="hexpand">True</property>
                                   </object>
                                 </child>
@@ -1394,7 +1403,7 @@
                                 <child>
                                   <object class="GtkDropDown" id="media_video_dvd_combobox">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="hexpand">True</property>
                                   </object>
                                 </child>
@@ -1410,7 +1419,7 @@
                                 <child>
                                   <object class="GtkDropDown" id="media_music_player_combobox">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="hexpand">True</property>
                                   </object>
                                 </child>
@@ -1426,7 +1435,7 @@
                                 <child>
                                   <object class="GtkDropDown" id="media_dcf_combobox">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="hexpand">True</property>
                                   </object>
                                 </child>
@@ -1442,7 +1451,7 @@
                                 <child>
                                   <object class="GtkDropDown" id="media_software_combobox">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="hexpand">True</property>
                                   </object>
                                 </child>
@@ -1526,14 +1535,14 @@
                                 <child>
                                   <object class="GtkComboBox" id="media_other_type_combobox">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="hexpand">True</property>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkDropDown" id="media_other_action_combobox">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="hexpand">True</property>
                                   </object>
                                 </child>

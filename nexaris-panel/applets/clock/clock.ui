@@ -46,6 +46,13 @@
                   </object>
                 </child>
                 <child>
+                  <object class="GtkLabel" id="seconds_label">
+                    <property name="label" translatable="yes">_Seconds</property>
+                    <property name="use-underline">True</property>
+                    <property name="mnemonic-widget">seconds_spin</property>
+                  </object>
+                </child>
+                <child>
                   <!-- n-columns=3 n-rows=3 -->
                   <object class="GtkGrid" id="table1">
                     <property name="visible">True</property>
@@ -78,6 +85,13 @@
                           </object>
                         </child>
                         <child>
+                          <object class="GtkLabel" id="minutes_label">
+                            <property name="label" translatable="yes">_Minutes</property>
+                            <property name="use-underline">True</property>
+                            <property name="mnemonic-widget">minutes_spin</property>
+                          </object>
+                        </child>
+                        <child>
                           <object class="GtkSpinButton" id="seconds_spin">
                             <property name="visible">True</property>
                             <property name="width-chars">2</property>
@@ -100,7 +114,7 @@
                     <child>
                       <object class="GtkLabel" id="label236">
                         <property name="visible">True</property>
-                        <property name="label" translatable="yes">_Time:</property>
+                        <property name="label" translatable="yes">_Hour:</property>
                         <property name="mnemonic-widget">hours_spin</property>
                         <property name="xalign">0</property>
                       </object>
@@ -592,8 +606,9 @@
                       <object class="GtkLabel" id="label240">
                         <property name="visible">True</property>
                         <property name="valign">center</property>
-                        <property name="label" translatable="yes">&lt;i&gt;(optional)&lt;/i&gt;</property>
-                        <property name="use-markup">True</property>
+                        <property name="label" translatable="yes">_Format (optional)</property>
+                        <property name="use-underline">True</property>
+                        <property name="mnemonic-widget">edit-location-latitude-combo</property>
                         <property name="xalign">0</property>
                       </object>
                     </child>
@@ -601,8 +616,9 @@
                       <object class="GtkLabel" id="label239">
                         <property name="visible">True</property>
                         <property name="valign">center</property>
-                        <property name="label" translatable="yes">&lt;i&gt;(optional)&lt;/i&gt;</property>
-                        <property name="use-markup">True</property>
+                        <property name="label" translatable="yes">_Format (optional)</property>
+                        <property name="use-underline">True</property>
+                        <property name="mnemonic-widget">edit-location-longitude-combo</property>
                         <property name="xalign">0</property>
                       </object>
                     </child>

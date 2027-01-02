@@ -1013,6 +1013,7 @@ In this case, the defined conditions will be applied to the current folder, and 
                                                 <property name="halign">end</property>
                                                 <property name="label" translatable="yes">T_oolbar label :</property>
                                                 <property name="use_underline">True</property>
+                                                <property name="mnemonic_widget">ActionToolbarLabelEntry</property>
                                               </object>
                                               <packing>
                                                 <property name="left_attach">0</property>
@@ -1041,6 +1042,7 @@ In this case, the defined conditions will be applied to the current folder, and 
                                                 <property name="halign">end</property>
                                                 <property name="label" translatable="yes">Toolti_p :</property>
                                                 <property name="use_underline">True</property>
+                                                <property name="mnemonic_widget">ActionTooltipEntry</property>
                                               </object>
                                               <packing>
                                                 <property name="left_attach">0</property>
@@ -1054,6 +1056,7 @@ In this case, the defined conditions will be applied to the current folder, and 
                                                 <property name="halign">end</property>
                                                 <property name="label" translatable="yes">_Icon :</property>
                                                 <property name="use_underline">True</property>
+                                                <property name="mnemonic_widget">ActionIconEntry</property>
                                               </object>
                                               <packing>
                                                 <property name="left_attach">0</property>
@@ -1424,6 +1427,7 @@ If this is not an absolute path, then the PATH environment variable at execution
                                             <property name="visible">True</property>
                                             <property name="can_focus">False</property>
                                             <property name="halign">end</property>
+                                            <property name="mnemonic_widget">CommandPathEntry</property>
                                             <property name="label" translatable="yes">_Path :</property>
                                             <property name="use_underline">True</property>
                                             <property name="mnemonic_widget">CommandPathEntry</property>
@@ -1452,6 +1456,7 @@ If this is not an absolute path, then the PATH environment variable at execution
                                             <property name="visible">True</property>
                                             <property name="can_focus">False</property>
                                             <property name="halign">end</property>
+                                            <property name="mnemonic_widget">CommandParametersEntry</property>
                                             <property name="label" translatable="yes">P_arameters :</property>
                                             <property name="use_underline">True</property>
                                             <property name="mnemonic_widget">CommandParametersEntry</property>
@@ -1468,6 +1473,7 @@ If this is not an absolute path, then the PATH environment variable at execution
                                             <property name="halign">end</property>
                                             <property name="label" translatable="yes">_Working directory :</property>
                                             <property name="use_underline">True</property>
+                                            <property name="mnemonic_widget">WorkingDirectoryEntry</property>
                                           </object>
                                           <packing>
                                             <property name="left_attach">0</property>
@@ -1731,6 +1737,7 @@ Only relevant when chosen execution mode is Normal.</property>
                                             <property name="halign">end</property>
                                             <property name="label" translatable="yes">Startup Window Manager _class :</property>
                                             <property name="use_underline">True</property>
+                                            <property name="mnemonic_widget">StartupWMClassEntry</property>
                                           </object>
                                           <packing>
                                             <property name="left_attach">0</property>
@@ -1790,6 +1797,7 @@ Only relevant when chosen execution mode is Normal.</property>
                                             <property name="halign">end</property>
                                             <property name="label" translatable="yes">Execute as _user :</property>
                                             <property name="use_underline">True</property>
+                                            <property name="mnemonic_widget">ExecuteAsEntry</property>
                                           </object>
                                           <packing>
                                             <property name="expand">False</property>
@@ -2819,6 +2827,7 @@ If the current selection does not match this condition, then the item will not b
                                             <property name="halign">end</property>
                                             <property name="label" translatable="yes">_Count :</property>
                                             <property name="use_underline">True</property>
+                                            <property name="mnemonic_widget">SelectionCountSigneCombobox</property>
                                           </object>
                                           <packing>
                                             <property name="expand">False</property>
@@ -2832,7 +2841,7 @@ If the current selection does not match this condition, then the item will not b
                                         <child>
                                           <object class="GtkDropDown" id="SelectionCountSigneCombobox">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">False</property>
+                                            <property name="can_focus">True</property>
                                           </object>
                                           <packing>
                                             <property name="expand">False</property>
@@ -2859,6 +2868,8 @@ If the current selection does not match this condition, then the item will not b
                                           <object class="GtkLabel" id="label87">
                                             <property name="visible">True</property>
                                             <property name="can_focus">False</property>
+                                            <property name="label" translatable="yes">selected items</property>
+                                            <property name="mnemonic_widget">SelectionCountNumberEntry</property>
                                           </object>
                                           <packing>
                                             <property name="expand">True</property>
@@ -3135,6 +3146,7 @@ This may be used for example for testing the presence of a prerequisite daemon.<
                                             <property name="halign">end</property>
                                             <property name="label" translatable="yes">Appears if the file is e_xecutable :</property>
                                             <property name="use_underline">True</property>
+                                            <property name="mnemonic_widget">TryExecEntry</property>
                                           </object>
                                           <packing>
                                             <property name="left_attach">0</property>
@@ -3178,6 +3190,7 @@ This may be used for example to test for a prerequisite package.</property>
                                             <property name="halign">end</property>
                                             <property name="label" translatable="yes">Appears if the name is _registered on D-Bus :</property>
                                             <property name="use_underline">True</property>
+                                            <property name="mnemonic_widget">ShowIfRegisteredEntry</property>
                                           </object>
                                           <packing>
                                             <property name="left_attach">0</property>
@@ -3191,6 +3204,7 @@ This may be used for example to test for a prerequisite package.</property>
                                             <property name="halign">end</property>
                                             <property name="label" translatable="yes">Appears if the command outputs "_true" :</property>
                                             <property name="use_underline">True</property>
+                                            <property name="mnemonic_widget">ShowIfTrueEntry</property>
                                           </object>
                                           <packing>
                                             <property name="left_attach">0</property>
@@ -3204,6 +3218,7 @@ This may be used for example to test for a prerequisite package.</property>
                                             <property name="halign">end</property>
                                             <property name="label" translatable="yes">Appears if the _binary is running :</property>
                                             <property name="use_underline">True</property>
+                                            <property name="mnemonic_widget">ShowIfRunningEntry</property>
                                           </object>
                                           <packing>
                                             <property name="left_attach">0</property>
@@ -3299,6 +3314,7 @@ This may be used for example to test for a prerequisite package.</property>
                                             <property name="valign">start</property>
                                             <property name="label" translatable="yes">_Description :</property>
                                             <property name="use_underline">True</property>
+                                            <property name="mnemonic_widget">ActionDescriptionText</property>
                                           </object>
                                           <packing>
                                             <property name="left_attach">0</property>

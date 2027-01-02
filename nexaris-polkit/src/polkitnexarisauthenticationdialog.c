@@ -787,9 +787,8 @@ polkit_nexaris_authentication_dialog_constructed (GObject *object)
 
   content_area = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
 
-  gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
-  gtk_box_set_spacing (GTK_BOX (content_area), 2); /* 2 * 5 + 2 = 12 */
-  gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
+  nexariscc_compat_dialog_setup_defaults (GTK_WINDOW (dialog), TRUE, 480, -1);
+  nexariscc_compat_dialog_style_content (content_area);
   gtk_window_set_icon_name (GTK_WINDOW (dialog), "dialog-password");
 
   hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
@@ -849,8 +848,13 @@ polkit_nexaris_authentication_dialog_constructed (GObject *object)
   /* user combobox */
   if (g_strv_length (dialog->priv->users) > 1)
     {
+      label = gtk_label_new_with_mnemonic (_("_User:"));
+      gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+      gtk_box_pack_start (GTK_BOX (main_vbox), label, FALSE, FALSE, 0);
+
       dialog->priv->user_combobox = gtk_drop_down_new (NULL, NULL);
       gtk_box_pack_start (GTK_BOX (main_vbox), GTK_WIDGET (dialog->priv->user_combobox), FALSE, FALSE, 0);
+      gtk_label_set_mnemonic_widget (GTK_LABEL (label), dialog->priv->user_combobox);
 
       create_user_combobox (dialog);
 
@@ -1124,7 +1128,7 @@ polkit_nexaris_authentication_dialog_new (const gchar    *action_id,
 
   gtk_window_set_position (window, GTK_WIN_POS_CENTER);
   gtk_window_set_modal (window, TRUE);
-  gtk_window_set_resizable (window, FALSE);
+  gtk_window_set_resizable (window, TRUE);
   gtk_window_set_keep_above (window, TRUE);
   gtk_window_set_title (window, _("Authenticate"));
   /* Window close is handled by the authenticator's "close-request"

@@ -795,12 +795,13 @@
                         <property name="row-spacing">6</property>
                         <property name="column-spacing">12</property>
                         <child>
-                          <object class="GtkLabel">
+                          <object class="GtkLabel" id="net_threshold1_label">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="halign">start</property>
                             <property name="label" translatable="yes">Threshold _1:</property>
                             <property name="use-underline">True</property>
+                            <property name="mnemonic-widget">net_threshold1_spin_button</property>
                           </object>
 </child>
                         <child>
@@ -823,12 +824,13 @@
                           </object>
 </child>
                         <child>
-                          <object class="GtkLabel">
+                          <object class="GtkLabel" id="net_threshold2_label">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="halign">start</property>
                             <property name="label" translatable="yes">Threshold _2:</property>
                             <property name="use-underline">True</property>
+                            <property name="mnemonic-widget">net_threshold2_spin_button</property>
                           </object>
 </child>
                         <child>
@@ -851,12 +853,13 @@
                           </object>
 </child>
                         <child>
-                          <object class="GtkLabel">
+                          <object class="GtkLabel" id="net_threshold3_label">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="halign">start</property>
                             <property name="label" translatable="yes">Threshold _3:</property>
                             <property name="use-underline">True</property>
+                            <property name="mnemonic-widget">net_threshold3_spin_button</property>
                           </object>
 </child>
                         <child>

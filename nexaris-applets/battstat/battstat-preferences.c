@@ -262,6 +262,10 @@ static void
 battstat_preferences_init (BattstatPreferences *dialog)
 {
   gtk_widget_init_template (GTK_WIDGET (dialog));
+  gtk_accessible_update_property (GTK_ACCESSIBLE (dialog->combo_ptr),
+                                  GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                  _("Low battery threshold unit"),
+                                  -1);
 
   nexarisapplets_compat_connect_delete_event (dialog,
                     G_CALLBACK (gtk_widget_hide_on_delete), NULL);

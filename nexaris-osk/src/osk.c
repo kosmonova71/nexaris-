@@ -23,6 +23,7 @@
 
 #define _GNU_SOURCE
 #include <gtk/gtk.h>
+#include <glib/gi18n.h>
 #include <gdk/wayland/gdkwayland.h>
 #include <wayland-client.h>
 #include <xkbcommon/xkbcommon.h>
@@ -1473,7 +1474,7 @@ show_preferences_dialog (OskState *o)
 	gtk_widget_set_margin_start (box, 12);
 	gtk_widget_set_margin_end (box, 12);
 
-	GtkWidget *layout_label = gtk_label_new ("Keyboard Layout:");
+	GtkWidget *layout_label = gtk_label_new_with_mnemonic (_("Keyboard _Layout:"));
 	gtk_label_set_xalign (GTK_LABEL (layout_label), 0.0);
 	gtk_box_append (GTK_BOX (box), layout_label);
 
@@ -1482,6 +1483,7 @@ show_preferences_dialog (OskState *o)
 		gtk_string_list_append (strings, layout_choices[i].label);
 
 	preferences_combo = gtk_drop_down_new ((GListModel *) strings, NULL);
+	gtk_label_set_mnemonic_widget (GTK_LABEL (layout_label), preferences_combo);
 	gtk_box_append (GTK_BOX (box), preferences_combo);
 	g_object_unref (strings);
 
@@ -1493,7 +1495,7 @@ show_preferences_dialog (OskState *o)
 		}
 	}
 
-	GtkWidget *size_label = gtk_label_new ("Key Size:");
+	GtkWidget *size_label = gtk_label_new_with_mnemonic (_("Key _Size:"));
 	gtk_label_set_xalign (GTK_LABEL (size_label), 0.0);
 	gtk_box_append (GTK_BOX (box), size_label);
 
@@ -1503,6 +1505,8 @@ show_preferences_dialog (OskState *o)
 
 	preferences_size_combo = gtk_drop_down_new (
 		(GListModel *) size_strings, NULL);
+	gtk_label_set_mnemonic_widget (GTK_LABEL (size_label),
+				       preferences_size_combo);
 	gtk_box_append (GTK_BOX (box), preferences_size_combo);
 	g_object_unref (size_strings);
 
@@ -1516,8 +1520,8 @@ show_preferences_dialog (OskState *o)
 		}
 	}
 
-	preferences_shifted_check = gtk_check_button_new_with_label (
-		"Show shifted characters on keys");
+	preferences_shifted_check = gtk_check_button_new_with_mnemonic (
+		_("Show shifted _characters on keys"));
 	gtk_toggle_button_set_active (
 		GTK_TOGGLE_BUTTON (preferences_shifted_check),
 		osk.show_shifted);

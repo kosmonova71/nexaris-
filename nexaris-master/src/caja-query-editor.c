@@ -418,6 +418,11 @@ location_row_create_widgets (CajaQueryEditorRow *row)
 
     entry = gtk_entry_new ();
     gtk_entry_set_text (GTK_ENTRY (entry), g_get_home_dir ());
+    gtk_entry_set_placeholder_text (GTK_ENTRY (entry), _("Folder to search"));
+    gtk_accessible_update_property (GTK_ACCESSIBLE (entry),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("Folder to search"),
+                                    -1);
     gtk_widget_set_tooltip_text (entry,
                                  _("Select folder to search in"));
     gtk_widget_show (entry);
@@ -515,6 +520,10 @@ static GtkWidget *
 tags_row_create_widgets (CajaQueryEditorRow *row)
 {
     GtkWidget *entry = gtk_entry_new();
+    gtk_accessible_update_property (GTK_ACCESSIBLE (entry),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("Tags to match"),
+                                    -1);
     gtk_entry_set_max_length (GTK_ENTRY (entry), MAX_TAGS_ENTRY_LEN);
     gtk_widget_set_tooltip_text (entry,
         _("Tags separated by spaces. "
@@ -919,6 +928,10 @@ type_row_create_widgets (CajaQueryEditorRow *row)
 
     store = gtk_list_store_new (4, G_TYPE_STRING, G_TYPE_POINTER, G_TYPE_STRING, G_TYPE_BOOLEAN);
     combo = gtk_combo_box_new_with_model (GTK_TREE_MODEL (store));
+    gtk_accessible_update_property (GTK_ACCESSIBLE (combo),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("File type filter"),
+                                    -1);
     g_object_unref (store);
 
     cell = gtk_cell_renderer_text_new ();
@@ -1139,6 +1152,10 @@ static GtkWidget *modtime_row_create_widgets(CajaQueryEditorRow *row)
 
     store = gtk_list_store_new(2, G_TYPE_BOOLEAN, G_TYPE_STRING);
     combo = gtk_combo_box_new_with_model(GTK_TREE_MODEL(store));
+    gtk_accessible_update_property (GTK_ACCESSIBLE (combo),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("Modification time comparison"),
+                                    -1);
     g_object_unref(store);
 
     cell = gtk_cell_renderer_text_new();
@@ -1155,6 +1172,10 @@ static GtkWidget *modtime_row_create_widgets(CajaQueryEditorRow *row)
 
     duration_store = gtk_list_store_new(2, G_TYPE_INT, G_TYPE_STRING);
     duration_combo = gtk_combo_box_new_with_model(GTK_TREE_MODEL(duration_store));
+    gtk_accessible_update_property (GTK_ACCESSIBLE (duration_combo),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("Modification time period"),
+                                    -1);
     g_object_unref(duration_store);
 
     gtk_cell_layout_pack_start(GTK_CELL_LAYOUT(duration_combo), cell, TRUE);
@@ -1295,6 +1316,10 @@ static GtkWidget *size_row_create_widgets(CajaQueryEditorRow *row)
 
     store = gtk_list_store_new(2, G_TYPE_BOOLEAN, G_TYPE_STRING);
     combo = gtk_combo_box_new_with_model(GTK_TREE_MODEL(store));
+    gtk_accessible_update_property (GTK_ACCESSIBLE (combo),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("File size comparison"),
+                                    -1);
     g_object_unref(store);
 
     cell = gtk_cell_renderer_text_new();
@@ -1311,6 +1336,10 @@ static GtkWidget *size_row_create_widgets(CajaQueryEditorRow *row)
 
     size_store = gtk_list_store_new(2, G_TYPE_INT64, G_TYPE_STRING);
     size_combo = gtk_combo_box_new_with_model(GTK_TREE_MODEL(size_store));
+    gtk_accessible_update_property (GTK_ACCESSIBLE (size_combo),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("File size"),
+                                    -1);
     g_object_unref(size_store);
 
     gtk_cell_layout_pack_start(GTK_CELL_LAYOUT(size_combo), cell, TRUE);
@@ -1445,6 +1474,10 @@ static GtkWidget *
 contained_text_row_create_widgets (CajaQueryEditorRow *row)
 {
     GtkWidget *entry = gtk_entry_new();
+    gtk_accessible_update_property (GTK_ACCESSIBLE (entry),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("Text to search for"),
+                                    -1);
     gtk_widget_set_tooltip_text (entry,
         _("Matches files that contains specified text."));
 

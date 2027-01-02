@@ -22,6 +22,7 @@
               <object class="GtkLabel" id="new-profile-name-label">
                 <property name="label" translatable="yes">_Name:</property>
                 <property name="use-underline">True</property>
+                <property name="mnemonic-widget">new-profile-name-entry</property>
                 <property name="halign">start</property>
               </object>
             </child>

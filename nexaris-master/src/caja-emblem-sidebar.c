@@ -343,6 +343,9 @@ create_rename_emblem_dialog (CajaEmblemSidebar *emblem_sidebar,
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_box_pack_start (GTK_BOX (hbox), image, TRUE, TRUE, 8);
 
+    label = gtk_label_new_with_mnemonic (_("_Name:"));
+    gtk_label_set_mnemonic_widget (GTK_LABEL (label), entry);
+    gtk_box_pack_start (GTK_BOX (hbox), label, FALSE, FALSE, 8);
     gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
 
     gtk_box_pack_start (GTK_BOX (hbox), entry, TRUE, FALSE, 8);
@@ -630,6 +633,10 @@ create_add_emblems_dialog (CajaEmblemSidebar *emblem_sidebar,
         gtk_box_pack_start (GTK_BOX (hbox), image, FALSE, FALSE, 0);
 
         entry = gtk_entry_new ();
+        gtk_accessible_update_property (GTK_ACCESSIBLE (entry),
+                                        GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                        _("Name for emblem"),
+                                        -1);
         gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
         g_signal_connect (entry, "changed",
                           G_CALLBACK (emblem_name_entry_changed_cb),

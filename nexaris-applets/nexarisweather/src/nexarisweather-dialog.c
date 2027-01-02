@@ -297,6 +297,10 @@ static void
 nexarisweather_dialog_init (NexarisWeatherDialog *dialog)
 {
     gtk_widget_init_template (GTK_WIDGET (dialog));
+    gtk_accessible_update_property (GTK_ACCESSIBLE (dialog->forecast_text),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL,
+                                    _("Weather forecast"),
+                                    -1);
 }
 
 static GObject*

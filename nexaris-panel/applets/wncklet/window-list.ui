@@ -87,7 +87,9 @@
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
                                 <property name="tooltip-text" translatable="yes">Thumbnail width in pixels. Window aspect ratio will be maintained.</property>
-                                <property name="label" translatable="yes">Thumbnail width:</property>
+                                <property name="label" translatable="yes">_Thumbnail width:</property>
+                                <property name="use-underline">True</property>
+                                <property name="mnemonic-widget">thumbnail_size_spin</property>
                               </object>
 </child>
                             <child>

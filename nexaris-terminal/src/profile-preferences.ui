@@ -309,6 +309,7 @@ Author: Wolfgang Ulbrich
                                 <property name="halign">center</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">columns</property>
+                                <property name="mnemonic-widget">default-size-columns-spinbutton</property>
                               </object>
                             </child>
                           </object>
@@ -327,6 +328,7 @@ Author: Wolfgang Ulbrich
                                 <property name="halign">center</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">rows</property>
+                                <property name="mnemonic-widget">default-size-rows-spinbutton</property>
                               </object>
                             </child>
                           </object>
@@ -997,6 +999,7 @@ Author: Wolfgang Ulbrich
                     <property name="valign">center</property>
                     <property name="label" translatable="yes">_Scrollbar is:</property>
                     <property name="use-underline">True</property>
+                    <property name="mnemonic-widget">scrollbar-position-combobox</property>
                     <property name="justify">center</property>
                   </object>
                 </child>
@@ -1031,6 +1034,7 @@ Author: Wolfgang Ulbrich
                         <property name="halign">start</property>
                         <property name="valign">center</property>
                         <property name="label" translatable="yes">lines</property>
+                        <property name="mnemonic-widget">scrollback-lines-spinbutton</property>
                         <property name="justify">center</property>
                       </object>
                     </child>
