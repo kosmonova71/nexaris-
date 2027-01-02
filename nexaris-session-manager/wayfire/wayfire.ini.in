@@ -10,6 +10,10 @@
 
 [core]
 
+# Nexaris is Wayland-only. Do not start XWayland or expose X11/XWayland
+# compatibility when the compositor boots.
+xwayland = false
+
 # List of plugins to be enabled.
 # Critical plugins are always on: foreign/ext foreign-toplevel, IPC, vswitch,
 # decoration, window management, and idle/lock/IME/shortcuts integration.
@@ -84,7 +88,7 @@ modifier = <super> <alt>
 [autostart]
 # Make bus-activated and systemd-managed services aware of the Wayland
 # environment (also fixes the slow startup of Gtk+3 applications).
-0_env = dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY
+0_env = dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_SESSION_TYPE
 
 # The Nexaris session.  Run while the session does, then kill this compositor so
 # the display manager sees the session end and returns to the login screen.

@@ -435,7 +435,6 @@ packages=(
     iso-codes-devel
     itstool
     json-glib-devel
-    libSM-devel
     libcanberra-devel
     libexif-devel
     libgtop2-devel
@@ -446,12 +445,6 @@ packages=(
     libsoup3-devel
     startup-notification-devel
     libudisks2-devel
-    libX11-devel
-    libXdamage-devel
-    libXext-devel
-    libXinerama-devel
-    libXrandr-devel
-    libXtst-devel
     make
     meson
     ninja-build
@@ -470,7 +463,6 @@ packages=(
     wayland-devel
     wayland-protocols-devel
     wl-clipboard
-    xorg-x11-proto-devel
     yelp-tools
     icon-naming-utils
 )

@@ -22,10 +22,11 @@ x11_plugins =		\
 	keybindings	\
 	xrandr		\
 	xrdb		\
-	xsettings	\
 	$(NULL)
 
-disabled_plugins = $(NULL)
+disabled_plugins =	\
+	xsettings	\
+	$(NULL)
 
 if GTK4_X11
 enabled_plugins += $(x11_plugins)

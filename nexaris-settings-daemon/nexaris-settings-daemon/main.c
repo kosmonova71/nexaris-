@@ -473,7 +473,7 @@ main (int argc, char *argv[])
 
 #ifdef HAVE_WAYLAND
         if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ())) {
-                g_debug ("Running in a Wayland session; only the xsettings plugin (for XWayland) will be active");
+                g_debug ("Running in a pure Wayland session");
         }
 #endif /* HAVE_WAYLAND */
 

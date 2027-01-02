@@ -700,7 +700,6 @@ int main(int argc, char** argv)
 	struct sigaction sa;
 	GError* error = NULL;
 	const char* display_str;
-	gchar* saved_display = NULL;
 	GsmManager* manager;
 	GsmStore* client_store;
 	GsmXsmpServer* xsmp_server;
@@ -736,13 +735,6 @@ int main(int argc, char** argv)
 	sa.sa_flags = 0;
 	sigemptyset(&sa.sa_mask);
 	sigaction(SIGPIPE, &sa, 0);
-
-	/* On a Wayland session the compositor is already running: the display
-	 * manager started it through startmatewayland, and this process is a
-	 * child of the compositor. Remember the X11 (Xwayland) display
-         * the compositor provided, because GDK may overwrite DISPLAY with the
-         * Wayland socket name during gtk_init and we want the correct value for X11 clients below. */
-	saved_display = g_strdup (g_getenv ("DISPLAY"));
 
 	{
 		GOptionContext* context = g_option_context_new ((char*) _(" - the Nexaris session manager"));
@@ -820,16 +812,6 @@ int main(int argc, char** argv)
 		if (display_str != NULL) {
 			gsm_util_setenv ("WAYLAND_DISPLAY", display_str);
 		}
-
-		/* Set the Xwayland display for X11 clients.  Use the value the
-		 * compositor provided before gtk_init (which may have overwritten
-		 * DISPLAY with the Wayland socket name) rather than reading DISPLAY
-		 * back from the environment. */
-		if (saved_display != NULL && saved_display[0] != '\0') {
-			gsm_util_setenv ("DISPLAY", saved_display);
-		}
-		g_free (saved_display);
-		saved_display = NULL;
 	}
 
 	/* Some third-party programs rely on Nexaris_DESKTOP_SESSION_ID to

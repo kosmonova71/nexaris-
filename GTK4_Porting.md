@@ -170,6 +170,11 @@ Runtime feature gaps; none block the build.
 - **Wayland background IPC discovery**: workarea queries scan the runtime
   directory for Nexaris/Wayfire sockets when the display-derived fallback name
   is unavailable.
+- **Pure Wayland transition**: Wayfire disables XWayland in `[core]`, the
+  session exports only Wayland session variables, and XSETTINGS is excluded
+  from the settings-daemon plugin set because it exists only for X11/XWayland
+  compatibility. Legacy source directories remain under audit and are not
+  built by the active Wayland-only targets.
 - **XSettings HiDPI detection**: monitor model references are initialized and
   released correctly during scale-factor and DPI calculations.
 - **XSettings on Wayland**: when XWayland is not ready during settings-daemon
