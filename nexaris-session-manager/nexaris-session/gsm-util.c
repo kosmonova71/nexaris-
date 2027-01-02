@@ -56,10 +56,17 @@ static const char * const variable_blacklist[] = {
 gchar **
 gsm_get_screen_locker_command (void)
 {
-        const char *screen_locker_command[] = {
+        const char *wayland_screen_locker_command[] = {
+                "swaylock --daemonize",
+                NULL
+        };
+        const char *x11_screen_locker_command[] = {
                 "xscreensaver-command -lock",
                 NULL
         };
+        const char * const *screen_locker_command =
+                gsm_util_session_is_wayland () ?
+                wayland_screen_locker_command : x11_screen_locker_command;
         gchar **screen_locker_argv = NULL;
         gsize   i;
 

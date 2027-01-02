@@ -1,5 +1,6 @@
 ### nexaris -session-manager 1.29.0
 
+  * wayland: use swaylock when available for session-manager lock requests
   * wayfire: add Wayland media-key bindings (volume, brightness,
     play/pause/next/previous/stop) via the new nexaris-media-keys helper
   * Translations update from Fedora Weblate (#338)

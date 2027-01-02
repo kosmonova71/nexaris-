@@ -47,7 +47,9 @@ environment.
 - **GTK3 dependency removal complete** (2026-12-04): nothing in `stage/` links
   `libgtk-3` anymore.
 - **Screensaver/lock removed from build** (2026-12-19): GDM is the sole login
-  screen; no in-session lock client; lock entries fall back to xscreensaver.
+  screen; Wayland session-manager lock requests now use optional
+  `swaylock --daemonize`, while X11 keeps the xscreensaver fallback. PAM
+  authentication and suspend/lock behavior still need live-session verification.
 
 ---
 
@@ -425,8 +427,8 @@ The pass log lives in this section; newest entries first. Highlights:
 
 ### Critical (must fix for real session use)
 
-1. Verify screen locking with PAM authentication (screensaver removed;
-   GDM sole login; xscreensaver fallback).
+1. Verify Wayland screen locking with PAM authentication and suspend/lock
+   behavior (`swaylock` is an optional external client; not installed by core).
 2. Test on real DRM seat (hardware).
 
 ### High (core workflows verification)
