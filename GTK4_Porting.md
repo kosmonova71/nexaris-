@@ -68,7 +68,7 @@ correctly under Wayfire.
 | Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11 plugins gated; keyboard/mouse/wlrandr/clipboard/background have Wayland paths |
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination; interactive DnD source paths ported; GtkUIManager edge cases need verification; eject-icon scale now uses the sidebar widget scale factor instead of the removed GTK3 root window |
 | caja-actions | ✅ builds (`make` clean) | ❌ headless smoke not yet run | ❌ | GTK4 port complete: tree views→GtkListView/GListStore, GtkComboBox→GtkDropDown, assistants→GtkStack, GtkUIManager edge cases need verification; wired into install.sh (autotools) |
-| Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout | appearance, display, keybindings, keyboard, mouse, time-admin, about-me (fingerprint: GtkAssistant→GtkStack), default-applications, accessibility, network (+ common lib) are GTK4-native and `-Wdeprecated-declarations`-clean; system-info dependency-gated; windows excluded (X11/marco); typing-break deleted |
+| Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout | appearance, display, keybindings, keyboard, mouse, time-admin, about-me (fingerprint: GtkAssistant→GtkStack), default-applications, accessibility, network (+ common lib) are GTK4-native and `-Wdeprecated-declarations`-clean; system-info dependency-gated; windows excluded (X11/marco); typing-break deleted. Startup sizing now uses the GTK4 monitor model and clamps to the available primary-monitor geometry. |
 | marco | ❌ removed | was WM-verified on X11 | n/a | tree deleted 2026-12-04; Wayfire-only direction |
 | Nexarispolkit | ✅ links, zero warnings | n/a (agent) | ✅ | GTK4 port 2026-12-06; tray icon uses `nexaris-libs/nexaris-sni` SNI; `dbusmenu-glib-0.4` required |
 | libNexarismixer | ✅ builds | n/a (lib) | n/a | no GTK dep |
@@ -110,7 +110,8 @@ Runtime feature gaps; none block the build.
 - **Panel Properties**: the GTK4 dialog uses a wider, clearer layout with
   consistent margins and a direct clear control for background images.
   External background-image setting changes now clear the chooser state as
-  well as set it.
+  well as set it. The panel-size range now refreshes when monitor geometry or
+  scale-factor changes, preventing stale limits after display changes.
 - **Wayland panel autohide**: pointer containment now uses the panel and
   autohide-surface enter/leave state instead of comparing surface-local
   coordinates with monitor-global panel geometry.
@@ -119,6 +120,8 @@ Runtime feature gaps; none block the build.
 - **Panel background images**: the panel watches the containing directory and
   reloads its background when the selected image changes or is atomically
   replaced.
+- **Panel popup stacking**: Wayfire xdg popups now follow their layer-shell
+  parent's layer when it changes, keeping panel menus above the panel surface.
 - **libwnck-gtk4 is X11-only**: `libwnck/util.c` requires `GDK_IS_X11_DISPLAY`;
   raw Xlib elsewhere. Nothing links it on Wayland (wncklet uses xfw-lite).
 - **libNexariskbd-gtk4 keyboard visuals are X11-only**: XKB event handling and

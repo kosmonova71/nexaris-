@@ -46,6 +46,9 @@ typedef struct {
 	PanelToplevel *toplevel;
 	GSettings     *settings;
 	GSettings     *background_settings;
+	GListModel    *monitors;
+	gulong         monitors_changed_handler;
+	GSList        *monitor_handlers;
 
 	GtkWidget     *properties_dialog;
 
@@ -85,6 +88,12 @@ typedef struct {
 	int            selection_emitted;
 } PanelPropertiesDialog;
 
+typedef struct {
+	GdkMonitor *monitor;
+	gulong      geometry_handler;
+	gulong      scale_handler;
+} PanelMonitorHandler;
+
 static GQuark panel_properties_dialog_quark = 0;
 
 static void panel_properties_dialog_opacity_changed (PanelPropertiesDialog *dialog);
@@ -92,6 +101,26 @@ static void panel_properties_dialog_opacity_changed (PanelPropertiesDialog *dial
 static void
 panel_properties_dialog_free (PanelPropertiesDialog *dialog)
 {
+	GSList *l;
+
+	if (dialog->monitors_changed_handler && dialog->monitors) {
+		g_signal_handler_disconnect (dialog->monitors,
+					     dialog->monitors_changed_handler);
+		dialog->monitors_changed_handler = 0;
+	}
+
+	for (l = dialog->monitor_handlers; l; l = l->next) {
+		PanelMonitorHandler *handler = l->data;
+
+		g_signal_handler_disconnect (handler->monitor, handler->geometry_handler);
+		g_signal_handler_disconnect (handler->monitor, handler->scale_handler);
+		g_object_unref (handler->monitor);
+		g_free (handler);
+	}
+	g_slist_free (dialog->monitor_handlers);
+	dialog->monitor_handlers = NULL;
+	g_clear_object (&dialog->monitors);
+
 	if (dialog->settings)
 		g_object_unref (dialog->settings);
 	dialog->settings = NULL;
@@ -672,11 +701,12 @@ static void panel_properties_dialog_response (PanelPropertiesDialog *dialog,
 					      GtkWidget             *properties_dialog);
 static void panel_properties_dialog_destroy (PanelPropertiesDialog *dialog);
 
-static void
+static gboolean
 panel_properties_dialog_close_request (GtkWindow            *window,
 				       PanelPropertiesDialog *dialog)
 {
 	panel_properties_dialog_destroy (dialog);
+	return FALSE;
 }
 
 static void
@@ -729,19 +759,11 @@ panel_properties_dialog_destroy (PanelPropertiesDialog *dialog)
 }
 
 static void
-panel_properties_dialog_update_orientation (PanelPropertiesDialog *dialog,
-					    PanelOrientation       orientation)
+panel_properties_dialog_update_size_range (PanelPropertiesDialog *dialog)
 {
-	gsize                 i;
-	int                   max_size;
-	int                   spin_size;
-	int                   profile_size;
-
-	/* change the maximum size of the panel */
-	/* TODO: we should also do this when the monitor size changes */
-	max_size = panel_toplevel_get_maximum_size (dialog->toplevel);
-	spin_size = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (dialog->size_spin));
-	profile_size = panel_profile_get_toplevel_size (dialog->toplevel);
+	int max_size = panel_toplevel_get_maximum_size (dialog->toplevel);
+	int spin_size = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (dialog->size_spin));
+	int profile_size = panel_profile_get_toplevel_size (dialog->toplevel);
 
 	gtk_spin_button_set_range (GTK_SPIN_BUTTON (dialog->size_spin),
 				   panel_toplevel_get_minimum_size (dialog->toplevel),
@@ -753,6 +775,79 @@ panel_properties_dialog_update_orientation (PanelPropertiesDialog *dialog,
 	else if (spin_size != profile_size)
 		gtk_spin_button_set_value (GTK_SPIN_BUTTON (dialog->size_spin),
 					   MIN (profile_size, max_size));
+}
+
+static void
+panel_properties_dialog_monitor_changed (GObject *monitor,
+					 GParamSpec *pspec,
+					 PanelPropertiesDialog *dialog)
+{
+	panel_properties_dialog_update_size_range (dialog);
+}
+
+static void
+panel_properties_dialog_update_monitor_handlers (PanelPropertiesDialog *dialog)
+{
+	GSList *l;
+	guint i;
+
+	for (l = dialog->monitor_handlers; l; l = l->next) {
+		PanelMonitorHandler *handler = l->data;
+
+		g_signal_handler_disconnect (handler->monitor, handler->geometry_handler);
+		g_signal_handler_disconnect (handler->monitor, handler->scale_handler);
+		g_object_unref (handler->monitor);
+		g_free (handler);
+	}
+	g_slist_free (dialog->monitor_handlers);
+	dialog->monitor_handlers = NULL;
+
+	if (!dialog->monitors)
+		return;
+
+	for (i = 0; i < g_list_model_get_n_items (dialog->monitors); i++) {
+		GdkMonitor *monitor = g_list_model_get_item (dialog->monitors, i);
+		PanelMonitorHandler *handler = g_new0 (PanelMonitorHandler, 1);
+
+		if (!monitor) {
+			g_free (handler);
+			continue;
+		}
+
+		handler->monitor = g_object_ref (monitor);
+		handler->geometry_handler =
+			g_signal_connect (monitor, "notify::geometry",
+					  G_CALLBACK (panel_properties_dialog_monitor_changed),
+					  dialog);
+		handler->scale_handler =
+			g_signal_connect (monitor, "notify::scale-factor",
+					  G_CALLBACK (panel_properties_dialog_monitor_changed),
+					  dialog);
+		dialog->monitor_handlers =
+			g_slist_prepend (dialog->monitor_handlers, handler);
+		g_object_unref (monitor);
+	}
+
+	panel_properties_dialog_update_size_range (dialog);
+}
+
+static void
+panel_properties_dialog_monitors_changed (GListModel *monitors,
+					  guint position,
+					  guint removed,
+					  guint added,
+					  PanelPropertiesDialog *dialog)
+{
+	panel_properties_dialog_update_monitor_handlers (dialog);
+}
+
+static void
+panel_properties_dialog_update_orientation (PanelPropertiesDialog *dialog,
+					    PanelOrientation       orientation)
+{
+	gsize                 i;
+
+	panel_properties_dialog_update_size_range (dialog);
 
 	/* update the orientation combo box */
 	for (i = 0; i < G_N_ELEMENTS (orientation_items); i++) {
@@ -1028,6 +1123,15 @@ panel_properties_dialog_new (PanelToplevel *toplevel)
 
 	g_signal_connect_swapped (dialog->expand_toggle, "toggled",
 				  G_CALLBACK (panel_properties_dialog_setup_orientation_combo_sensitivty), dialog);
+
+	dialog->monitors = gdk_display_get_monitors (
+		gtk_widget_get_display (dialog->properties_dialog));
+	g_object_ref (dialog->monitors);
+	dialog->monitors_changed_handler =
+		g_signal_connect (dialog->monitors, "items-changed",
+				  G_CALLBACK (panel_properties_dialog_monitors_changed),
+				  dialog);
+	panel_properties_dialog_update_monitor_handlers (dialog);
 
 	panel_properties_update_arrows_toggle_visible (
 		dialog, GTK_TOGGLE_BUTTON (dialog->hidebuttons_toggle));
