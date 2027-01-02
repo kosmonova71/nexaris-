@@ -119,6 +119,7 @@ struct NexarisXSettingsManagerPrivate
         GSettings *plugin_settings;
         fontconfig_monitor_handle_t *fontconfig_handle;
         gint window_scale;
+        guint xsettings_retry_id;
 };
 
 #define MSD_XSETTINGS_ERROR msd_xsettings_error_quark ()
@@ -966,10 +967,77 @@ setup_xsettings_managers (NexarisXSettingsManager *manager)
                                                              &terminated);
         if (! manager->priv->managers [0]) {
                g_warning ("Could not create xsettings manager for screen!");
+                XCloseDisplay (xdisplay);
+                manager->priv->xdisplay = NULL;
+                g_free (manager->priv->managers);
+                manager->priv->managers = NULL;
                 return FALSE;
         }
 
         return TRUE;
+}
+
+static void
+apply_initial_xsettings (NexarisXSettingsManager *manager)
+{
+        guint i;
+        GVariant *overrides;
+
+        if (manager->priv->managers == NULL ||
+            manager->priv->gsettings == NULL)
+                return;
+
+        if (manager->priv->managers != NULL) {
+        for (i = 0; i < G_N_ELEMENTS (translations); i++) {
+                GVariant  *val;
+                GSettings *gsettings;
+
+                gsettings = g_hash_table_lookup (manager->priv->gsettings,
+                                                 translations[i].gsettings_schema);
+                if (gsettings == NULL)
+                        continue;
+
+                val = g_settings_get_value (gsettings,
+                                            translations[i].gsettings_key);
+                process_value (manager, &translations[i], val);
+                g_variant_unref (val);
+        }
+        }
+
+        update_xft_settings (manager);
+
+        for (i = 0; manager->priv->managers [i]; i++)
+                xsettings_manager_set_string (manager->priv->managers [i],
+                                              "Net/FallbackIconTheme",
+                                              "nexaris");
+
+        if (manager->priv->plugin_settings != NULL) {
+                overrides = g_settings_get_value (manager->priv->plugin_settings,
+                                                  XSETTINGS_OVERRIDE_KEY);
+                for (i = 0; manager->priv->managers [i]; i++)
+                        xsettings_manager_set_overrides (manager->priv->managers [i],
+                                                         overrides);
+                g_variant_unref (overrides);
+        }
+
+        for (i = 0; manager->priv->managers [i]; i++)
+                xsettings_manager_notify (manager->priv->managers [i]);
+}
+
+static gboolean
+xsettings_wayland_retry_cb (NexarisXSettingsManager *manager)
+{
+        manager->priv->xsettings_retry_id = 0;
+
+        if (!setup_xsettings_managers (manager))
+                manager->priv->xsettings_retry_id =
+                        g_timeout_add_seconds (1,
+                                               (GSourceFunc) xsettings_wayland_retry_cb,
+                                               manager);
+        else
+                apply_initial_xsettings (manager);
+
+        return G_SOURCE_REMOVE;
 }
 
 gboolean
@@ -984,10 +1052,29 @@ nexaris_xsettings_manager_start (NexarisXSettingsManager *manager,
         nexaris_settings_profile_start (NULL);
 
         if (!setup_xsettings_managers (manager)) {
+#ifdef GDK_WINDOWING_WAYLAND
+                if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()) &&
+                    manager->priv->xsettings_retry_id == 0) {
+                        g_warning ("XWayland XSettings unavailable; will retry");
+                        manager->priv->xsettings_retry_id =
+                                g_timeout_add_seconds (1,
+                                                       (GSourceFunc) xsettings_wayland_retry_cb,
+                                                       manager);
+                        nexaris_settings_profile_end (NULL);
+                } else {
+                        g_set_error (error, MSD_XSETTINGS_ERROR,
+                                     MSD_XSETTINGS_ERROR_INIT,
+                                     "Could not initialize xsettings manager.");
+                        nexaris_settings_profile_end (NULL);
+                        return FALSE;
+                }
+#else
                 g_set_error (error, MSD_XSETTINGS_ERROR,
                              MSD_XSETTINGS_ERROR_INIT,
                              "Could not initialize xsettings manager.");
+                nexaris_settings_profile_end (NULL);
                 return FALSE;
+#endif
         }
 
         manager->priv->gsettings = g_hash_table_new_full (g_str_hash, g_str_equal,
@@ -1008,6 +1095,7 @@ nexaris_xsettings_manager_start (NexarisXSettingsManager *manager,
 
         g_list_free (list);
 
+        if (manager->priv->managers != NULL) {
         for (i = 0; i < G_N_ELEMENTS (translations); i++) {
                 GVariant  *val;
                 GSettings *gsettings;
@@ -1025,6 +1113,7 @@ nexaris_xsettings_manager_start (NexarisXSettingsManager *manager,
                 process_value (manager, &translations[i], val);
                 g_variant_unref (val);
         }
+        }
 
         /* Detect changes in monitor configuration / scale. GTK4 has no
          * GdkDisplay::monitors-changed or per-monitor change signals;
@@ -1040,7 +1129,8 @@ nexaris_xsettings_manager_start (NexarisXSettingsManager *manager,
 
         manager->priv->gsettings_font = g_settings_new (FONT_RENDER_SCHEMA);
         g_signal_connect (manager->priv->gsettings_font, "changed", G_CALLBACK (xft_callback), manager);
-        update_xft_settings (manager);
+        if (manager->priv->managers != NULL)
+                update_xft_settings (manager);
 
         /* Plugin settings (overrides) */
         manager->priv->plugin_settings = g_settings_new (XSETTINGS_PLUGIN_SCHEMA);
@@ -1048,20 +1138,23 @@ nexaris_xsettings_manager_start (NexarisXSettingsManager *manager,
 
         start_fontconfig_monitor (manager);
 
-        for (i = 0; manager->priv->managers [i]; i++)
-                xsettings_manager_set_string (manager->priv->managers [i],
-                                              "Net/FallbackIconTheme",
-                                              "nexaris");
+        if (manager->priv->managers != NULL) {
+                for (i = 0; manager->priv->managers [i]; i++)
+                        xsettings_manager_set_string (manager->priv->managers [i],
+                                                      "Net/FallbackIconTheme",
+                                                      "nexaris");
 
-        for (i = 0; manager->priv->managers [i]; i++) {
-                xsettings_manager_notify (manager->priv->managers [i]);
+                for (i = 0; manager->priv->managers [i]; i++)
+                        xsettings_manager_notify (manager->priv->managers [i]);
         }
 
         /* Load initial overrides */
         GVariant *overrides = g_settings_get_value (manager->priv->plugin_settings, XSETTINGS_OVERRIDE_KEY);
-        for (i = 0; manager->priv->managers [i]; i++) {
-                xsettings_manager_set_overrides (manager->priv->managers [i], overrides);
-                xsettings_manager_notify (manager->priv->managers [i]);
+        if (manager->priv->managers != NULL) {
+                for (i = 0; manager->priv->managers [i]; i++) {
+                        xsettings_manager_set_overrides (manager->priv->managers [i], overrides);
+                        xsettings_manager_notify (manager->priv->managers [i]);
+                }
         }
         g_variant_unref (overrides);
 
@@ -1077,6 +1170,11 @@ nexaris_xsettings_manager_stop (NexarisXSettingsManager *manager)
         int i;
 
         g_debug ("Stopping xsettings manager");
+
+        if (p->xsettings_retry_id != 0) {
+                g_source_remove (p->xsettings_retry_id);
+                p->xsettings_retry_id = 0;
+        }
 
         if (p->managers != NULL) {
                 for (i = 0; p->managers [i]; ++i)
@@ -1122,6 +1220,7 @@ static void
 nexaris_xsettings_manager_init (NexarisXSettingsManager *manager)
 {
         manager->priv = nexaris_xsettings_manager_get_instance_private (manager);
+        manager->priv->xsettings_retry_id = 0;
 }
 
 static void

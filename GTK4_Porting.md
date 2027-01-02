@@ -172,6 +172,10 @@ Runtime feature gaps; none block the build.
   is unavailable.
 - **XSettings HiDPI detection**: monitor model references are initialized and
   released correctly during scale-factor and DPI calculations.
+- **XSettings on Wayland**: when XWayland is not ready during settings-daemon
+  startup, the XSETTINGS/X resources bridge retries once per second and applies
+  the saved values and overrides after a connection succeeds. Startup paths
+  now avoid dereferencing an unavailable XSettings manager array.
 
 ---
 
