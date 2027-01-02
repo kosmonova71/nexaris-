@@ -129,7 +129,8 @@ static gboolean
 crypt_buffer (const guchar key[STORE_KEY_LEN],
               const guchar iv[STORE_IV_LEN],
               const guchar *input, gsize input_len,
-              guchar *output, guchar *tag, gboolean encrypt)
+              guchar *output, guchar *tag, gboolean encrypt,
+              gsize *out_length)
 {
   EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new ();
   int len = 0;
@@ -180,6 +181,9 @@ crypt_buffer (const guchar key[STORE_KEY_LEN],
       ok = TRUE;
     }
 
+  if (ok && out_length != NULL)
+    *out_length = (gsize) total;
+
 out:
   EVP_CIPHER_CTX_free (ctx);
   return ok;
@@ -222,7 +226,7 @@ load_or_create_key (const gchar *path, guchar key[STORE_KEY_LEN],
   return TRUE;
 }
 
-static gchar *
+static guchar *
 encrypt_store (const guchar key[STORE_KEY_LEN], const gchar *plaintext,
                gsize *out_length)
 {
@@ -230,6 +234,7 @@ encrypt_store (const guchar key[STORE_KEY_LEN], const gchar *plaintext,
   guchar tag[STORE_TAG_LEN];
   gsize plain_len = strlen (plaintext) + 1;
   gsize cipher_len;
+  gsize cipher_total = 0;
   guchar *cipher;
   guchar *blob;
   gsize offset;
@@ -240,26 +245,26 @@ encrypt_store (const guchar key[STORE_KEY_LEN], const gchar *plaintext,
   cipher_len = plain_len + EVP_MAX_BLOCK_LENGTH;
   cipher = g_malloc0 (cipher_len);
   if (!crypt_buffer (key, iv, (const guchar *) plaintext, plain_len,
-                     cipher, tag, TRUE))
+                     cipher, tag, TRUE, &cipher_total))
     {
       g_free (cipher);
       return NULL;
     }
 
-  blob = g_malloc (STORE_HEADER_LEN + STORE_IV_LEN + cipher_len + STORE_TAG_LEN);
+  blob = g_malloc (STORE_HEADER_LEN + STORE_IV_LEN + cipher_total + STORE_TAG_LEN);
   memcpy (blob, STORE_MAGIC, STORE_HEADER_LEN);
   memcpy (blob + STORE_HEADER_LEN, iv, STORE_IV_LEN);
   offset = STORE_HEADER_LEN + STORE_IV_LEN;
-  memcpy (blob + offset, cipher, cipher_len);
-  offset += cipher_len;
+  memcpy (blob + offset, cipher, cipher_total);
+  offset += cipher_total;
   memcpy (blob + offset, tag, STORE_TAG_LEN);
 
   g_free (cipher);
-  *out_length = STORE_HEADER_LEN + STORE_IV_LEN + cipher_len + STORE_TAG_LEN;
+  *out_length = STORE_HEADER_LEN + STORE_IV_LEN + cipher_total + STORE_TAG_LEN;
   return blob;
 }
 
-static gchar *
+static guchar *
 decrypt_store (const guchar key[STORE_KEY_LEN], const guchar *blob,
                gsize length)
 {
@@ -267,8 +272,6 @@ decrypt_store (const guchar key[STORE_KEY_LEN], const guchar *blob,
   const guchar *cipher;
   const guchar *tag;
   gsize cipher_len;
-  guchar *plain;
-  gchar *result;
 
   if (length < STORE_HEADER_LEN + STORE_IV_LEN + STORE_TAG_LEN)
     return NULL;
@@ -280,16 +283,25 @@ decrypt_store (const guchar key[STORE_KEY_LEN], const guchar *blob,
   tag = cipher + (length - STORE_HEADER_LEN - STORE_IV_LEN - STORE_TAG_LEN);
   cipher_len = length - STORE_HEADER_LEN - STORE_IV_LEN - STORE_TAG_LEN;
 
-  plain = g_malloc (cipher_len + 1);
-  if (!crypt_buffer (key, iv, cipher, cipher_len, plain, (guchar *) tag, FALSE))
+  /* New writes store the exact ciphertext length.  Older builds wrote a
+   * block-padded buffer followed by the tag, so retry with progressively
+   * shorter ciphertexts when authentication of the full length fails. */
+  for (;;)
     {
-      g_free (plain);
-      return NULL;
-    }
-  plain[cipher_len] = '\0';
-  result = (gchar *) plain;
+      guchar *plain = g_malloc (cipher_len + 1);
 
-  return result;
+      if (crypt_buffer (key, iv, cipher, cipher_len, plain, (guchar *) tag,
+                        FALSE, NULL))
+        {
+          plain[cipher_len] = '\0';
+          return plain;
+        }
+      g_free (plain);
+
+      if (cipher_len == 0)
+        return NULL;
+      cipher_len--;
+    }
 }
 
 static JsonNode *
@@ -336,11 +348,17 @@ store_to_json (KeyringStore *store)
           json_object_set_string_member (i_obj, "id", item->id);
           json_object_set_string_member (i_obj, "label", item->label);
           json_object_set_string_member (i_obj, "type", item->type);
-          json_object_set_string_member (
-              i_obj, "secret",
-              item->secret_len > 0
-                  ? (gchar *) g_base64_encode (item->secret, item->secret_len)
-                  : "");
+          if (item->secret_len > 0)
+            {
+              gchar *secret_b64 =
+                  g_base64_encode (item->secret, item->secret_len);
+              json_object_set_string_member (i_obj, "secret", secret_b64);
+              g_free (secret_b64);
+            }
+          else
+            {
+              json_object_set_string_member (i_obj, "secret", "");
+            }
           json_object_set_double_member (i_obj, "created", (double) item->created);
           json_object_set_double_member (i_obj, "modified", (double) item->modified);
 
@@ -447,6 +465,8 @@ keyring_store_create_item (KeyringStore *store,
 {
   StoreItem *item = g_new0 (StoreItem, 1);
 
+  (void) store;
+
   item->id = g_strdup (id);
   item->label = g_strdup (label);
   item->type = g_strdup (type);
@@ -535,7 +555,6 @@ collection_from_json (KeyringStore *store, JsonObject *c_obj)
       JsonObject *i_obj = json_array_get_object_element (items, i);
       StoreItem *item = g_new0 (StoreItem, 1);
       JsonArray *attrs;
-      guint a;
 
       item->id = g_strdup (json_object_get_string_member (i_obj, "id"));
       item->label = g_strdup (json_object_get_string_member (i_obj, "label"));
@@ -662,7 +681,7 @@ load_encrypted (KeyringStore *store, GError **error)
   guchar key[STORE_KEY_LEN];
   guchar *blob;
   gsize blob_length = 0;
-  gchar *json;
+  guchar *json;
   gboolean ok;
 
   if (!load_or_create_key (store->key_path, key, error))
@@ -682,7 +701,7 @@ load_encrypted (KeyringStore *store, GError **error)
       return FALSE;
     }
 
-  ok = deserialize_store (store, json);
+  ok = deserialize_store (store, (const gchar *) json);
   g_free (json);
 
   if (!ok)
@@ -695,7 +714,7 @@ load_encrypted (KeyringStore *store, GError **error)
 static void
 import_legacy_store (KeyringStore *store)
 {
-  const gchar *legacy =
+  gchar *legacy =
       g_build_filename (g_get_home_dir (), ".nexaris", "keyring",
                         "secrets.conf", NULL);
   GKeyFile *key_file;
@@ -705,7 +724,10 @@ import_legacy_store (KeyringStore *store)
   StoreCollection *default_collection;
 
   if (!g_file_test (legacy, G_FILE_TEST_EXISTS))
-    return;
+    {
+      g_free (legacy);
+      return;
+    }
 
   key_file = g_key_file_new ();
   if (!g_key_file_load_from_file (key_file, legacy, G_KEY_FILE_NONE, &error))
@@ -714,6 +736,7 @@ import_legacy_store (KeyringStore *store)
                error != NULL ? error->message : "unknown error");
       g_clear_error (&error);
       g_key_file_free (key_file);
+      g_free (legacy);
       return;
     }
 
@@ -723,15 +746,17 @@ import_legacy_store (KeyringStore *store)
   for (i = 0; keys != NULL && i < g_strv_length (keys); i++)
     {
       const gchar *label = keys[i];
-      const gchar *secret = g_key_file_get_string (key_file, "secrets", label,
-                                                   NULL);
+      gchar *secret = g_key_file_get_string (key_file, "secrets", label, NULL);
       StoreItem *item;
+      gchar *uuid;
 
       if (secret == NULL)
         continue;
 
       item = g_new0 (StoreItem, 1);
-      item->id = strip_dashes (g_uuid_string_random ());
+      uuid = g_uuid_string_random ();
+      item->id = strip_dashes (uuid);
+      g_free (uuid);
       item->label = g_strdup (label);
       item->type = g_strdup ("text/plain");
       item->attributes =
@@ -741,11 +766,13 @@ import_legacy_store (KeyringStore *store)
       item->created = item->modified = g_get_real_time ();
       default_collection->items =
           g_list_append (default_collection->items, item);
+      g_free (secret);
     }
 
   g_strfreev (keys);
   g_key_file_free (key_file);
   g_debug ("Imported %d secrets from legacy keyring %s", i, legacy);
+  g_free (legacy);
 }
 
 KeyringStore *
@@ -768,16 +795,19 @@ keyring_store_new (const gchar *store_path, const gchar *key_path,
   store->aliases = g_hash_table_new_full (g_str_hash, g_str_equal, g_free,
                                           g_free);
 
-  if (!g_mkdir_with_parents (g_path_get_dirname (store->store_path), 0700))
-    {
-      if (*error != NULL && !g_error_matches (*error, G_IO_ERROR, G_IO_ERROR_EXISTS))
-        {
-          g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-                       "Cannot create directory for %s", store->store_path);
-          goto fail;
-        }
-      g_clear_error (error);
-    }
+  {
+    gchar *dir = g_path_get_dirname (store->store_path);
+
+    if (g_mkdir_with_parents (dir, 0700) != 0)
+      {
+        g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+                     "Cannot create directory for %s: %s",
+                     store->store_path, g_strerror (errno));
+        g_free (dir);
+        goto fail;
+      }
+    g_free (dir);
+  }
 
   if (!load_or_create_key (store->key_path, key, error))
     goto fail;

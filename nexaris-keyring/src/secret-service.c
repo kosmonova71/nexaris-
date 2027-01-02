@@ -18,10 +18,11 @@
 #define ITEM_PATH_PREFIX "/org/freedesktop/secrets/item/"
 #define SESSION_PATH_PREFIX "/org/freedesktop/secrets/session/"
 #define PROMPT_PATH_PREFIX "/org/freedesktop/secrets/prompt/"
+#define ALIAS_PATH_PREFIX "/org/freedesktop/secrets/aliases/"
 
 #define DEFAULT_COLLECTION_ID "default"
 #define SESSION_COLLECTION_ID "session"
-#define PROMPT_AUTO_COMPLETE_MS 2000
+#define PROMPT_AUTO_COMPLETE_MS 60000
 
 typedef enum {
   OBJ_SERVICE,
@@ -47,6 +48,9 @@ typedef struct {
   gchar *path;
   gboolean completed;
   guint timeout_source;
+  gboolean result_is_array;
+  gchar *result_path;
+  GList *result_paths;
 } SecretPrompt;
 
 typedef struct {
@@ -114,7 +118,7 @@ static const gchar *interface_xml =
     "    <method name=\"GetSecrets\">"
     "      <arg name=\"items\" type=\"ao\" direction=\"in\"/>"
     "      <arg name=\"session\" type=\"o\" direction=\"in\"/>"
-    "      <arg name=\"secrets\" type=\"a{o(oa{sv}say)}\" direction=\"out\"/>"
+    "      <arg name=\"secrets\" type=\"a{o(oayays)}\" direction=\"out\"/>"
     "    </method>"
     "    <method name=\"ReadAlias\">"
     "      <arg name=\"name\" type=\"s\" direction=\"in\"/>"
@@ -149,7 +153,7 @@ static const gchar *interface_xml =
     "    </method>"
     "    <method name=\"CreateItem\">"
     "      <arg name=\"properties\" type=\"a{sv}\" direction=\"in\"/>"
-    "      <arg name=\"secret\" type=\"(oa{sv}say)\" direction=\"in\"/>"
+    "      <arg name=\"secret\" type=\"(oayays)\" direction=\"in\"/>"
     "      <arg name=\"replace\" type=\"b\" direction=\"in\"/>"
     "      <arg name=\"item\" type=\"o\" direction=\"out\"/>"
     "      <arg name=\"prompt\" type=\"o\" direction=\"out\"/>"
@@ -176,10 +180,10 @@ static const gchar *interface_xml =
     "    </method>"
     "    <method name=\"GetSecret\">"
     "      <arg name=\"session\" type=\"o\" direction=\"in\"/>"
-    "      <arg name=\"secret\" type=\"(oa{sv}say)\" direction=\"out\"/>"
+    "      <arg name=\"secret\" type=\"(oayays)\" direction=\"out\"/>"
     "    </method>"
     "    <method name=\"SetSecret\">"
-    "      <arg name=\"secret\" type=\"(oa{sv}say)\" direction=\"in\"/>"
+    "      <arg name=\"secret\" type=\"(oayays)\" direction=\"in\"/>"
     "    </method>"
     "  </interface>"
     "  <interface name=\"org.freedesktop.Secret.Session\">"
@@ -218,6 +222,7 @@ static const GDBusInterfaceVTable interface_vtable = {
   method_call,
   get_property,
   set_property,
+  { 0 }, /* padding */
 };
 
 static gchar *
@@ -263,6 +268,12 @@ prompt_path (const gchar *id)
 }
 
 static gchar *
+alias_path (const gchar *name)
+{
+  return g_strconcat (ALIAS_PATH_PREFIX, name, NULL);
+}
+
+static gchar *
 path_id (const gchar *path, const gchar *prefix)
 {
   if (g_str_has_prefix (path, prefix))
@@ -281,20 +292,28 @@ return_error (GDBusMethodInvocation *invocation, const gchar *name,
 }
 
 typedef struct {
-  const gchar *session_path;
+  gchar *session_path;
   const gchar *cipher;
   GVariant *params;
   guchar *body;
   gsize body_len;
+  guchar *iv;
+  gsize iv_len;
 } ParsedSecret;
 
 static void
 parsed_secret_free (ParsedSecret *secret)
 {
+  g_free (secret->session_path);
+  secret->session_path = NULL;
   g_variant_unref (secret->params);
+  secret->params = NULL;
   g_free (secret->body);
   secret->body = NULL;
   secret->body_len = 0;
+  g_free (secret->iv);
+  secret->iv = NULL;
+  secret->iv_len = 0;
 }
 
 static gboolean
@@ -451,14 +470,34 @@ aes_128_cbc_encrypt_pkcs7 (const guchar *key, const guchar *iv,
   return TRUE;
 }
 
+static GVariant *
+bytes_new (const guchar *data, gsize len)
+{
+  static const guchar empty_byte = 0;
+
+  if (data == NULL || len == 0)
+    {
+      data = &empty_byte;
+      len = 0;
+    }
+
+  return g_variant_new_fixed_array (G_VARIANT_TYPE_BYTE, data, len, 1);
+}
+
+static const guchar *
+bytes_get (GVariant *value, gsize *len)
+{
+  return g_variant_get_fixed_array (value, len, 1);
+}
+
 static gboolean
 parse_secret (GVariant *secret, ParsedSecret *out)
 {
   GVariant *children[4];
   const gchar *session;
-  const gchar *cipher_text;
-  const gchar *body_data = NULL;
-  gsize length = 0;
+  const guchar *body_data = NULL;
+  const guchar *param_data = NULL;
+  gsize body_len = 0, param_len = 0;
 
   memset (out, 0, sizeof (*out));
 
@@ -476,18 +515,23 @@ parse_secret (GVariant *secret, ParsedSecret *out)
     }
 
   session = g_variant_get_string (children[0], NULL);
-  cipher_text = g_variant_get_string (children[2], NULL);
-  g_variant_get (children[3], "ay", &body_data, &length);
+  param_data = bytes_get (children[1], &param_len);
+  body_data = bytes_get (children[2], &body_len);
 
   out->session_path = g_strdup (session);
-  out->cipher = g_strdup (cipher_text);
-  out->params = g_variant_ref (children[1]);
-  out->body_len = length;
-  out->body = g_malloc (length ? length : 1);
-  if (length > 0)
-    memcpy (out->body, body_data, length);
+  out->cipher = NULL;
+  out->params = g_variant_new ("a{sv}", NULL);
+  out->iv_len = param_len;
+  out->iv = g_malloc (param_len ? param_len : 1);
+  if (param_len > 0)
+    memcpy (out->iv, param_data, param_len);
+  out->body_len = body_len;
+  out->body = g_malloc (body_len ? body_len : 1);
+  if (body_len > 0)
+    memcpy (out->body, body_data, body_len);
 
   g_variant_unref (children[0]);
+  g_variant_unref (children[1]);
   g_variant_unref (children[2]);
   g_variant_unref (children[3]);
 
@@ -507,6 +551,7 @@ lookup_property (GVariant *properties, const gchar *full,
     {
       if (g_strcmp0 (key, full) == 0 || g_strcmp0 (key, short_name) == 0)
         return value;
+      g_variant_unref (value);
     }
 
   return NULL;
@@ -587,50 +632,47 @@ paths_to_variant (GList *paths)
 
 static GVariant *
 build_secret (const gchar *session_path, SecretSession *session,
-              const guchar *plaintext, gsize plaintext_len)
+              const guchar *plaintext, gsize plaintext_len,
+              const gchar *content_type)
 {
-  if (session != NULL && session->dh2)
-    {
-      guchar iv[16];
-      guchar *ciphertext = NULL;
-      gsize ciphertext_len = 0;
-      GVariantBuilder builder;
-      GVariant *params;
-      GVariant *body;
-      GVariant *result;
+  GVariantBuilder builder;
+  guchar iv[16];
+  guchar *ciphertext = NULL;
+  gsize ciphertext_len = 0;
+  gboolean encrypt = (session != NULL && session->dh2);
 
+  if (encrypt)
+    {
       for (gsize i = 0; i < 16; i++)
         iv[i] = (guchar) g_random_int_range (0, 256);
       if (!aes_128_cbc_encrypt_pkcs7 (session->dh_key, iv, plaintext,
                                       plaintext_len, &ciphertext,
                                       &ciphertext_len))
         return NULL;
-
-      g_variant_builder_init (&builder, G_VARIANT_TYPE ("a{sv}"));
-      g_variant_builder_add (&builder, "{sv}", "iv",
-                             g_variant_new ("ay", iv, 16));
-      params = g_variant_builder_end (&builder);
-      body = g_variant_new ("ay", ciphertext, ciphertext_len);
-      result = g_variant_new ("(oa{sv}say)", session_path, params, "dh-2", body);
-
-      g_free (ciphertext);
-      g_variant_unref (params);
-      g_variant_unref (body);
-
-      return result;
     }
 
-  {
-    GVariant *params = g_variant_new ("ay", NULL, 0);
-    GVariant *body = g_variant_new ("ay", plaintext, plaintext_len);
-    GVariant *result =
-        g_variant_new ("(oa{sv}say)", session_path, params, "plain", body);
+  g_variant_builder_init (&builder, G_VARIANT_TYPE ("(oayays)"));
+  g_variant_builder_add (&builder, "o", session_path);
 
-    g_variant_unref (params);
-    g_variant_unref (body);
+  if (encrypt)
+    {
+      g_variant_builder_add_value (&builder, bytes_new (iv, 16));
+      g_variant_builder_add_value (&builder,
+                                   bytes_new (ciphertext, ciphertext_len));
+    }
+  else
+    {
+      g_variant_builder_add_value (&builder, bytes_new (NULL, 0));
+      g_variant_builder_add_value (&builder,
+                                   bytes_new (plaintext, plaintext_len));
+    }
 
-    return result;
-  }
+  g_variant_builder_add (&builder, "s",
+                         content_type != NULL ? content_type : "text/plain");
+
+  g_free (ciphertext);
+
+  return g_variant_builder_end (&builder);
 }
 
 static StoreCollection *
@@ -813,6 +855,24 @@ create_prompt (Daemon *daemon)
 }
 
 static void
+prompt_set_result_object (SecretPrompt *prompt, const gchar *path)
+{
+  prompt->result_is_array = FALSE;
+  g_free (prompt->result_path);
+  prompt->result_path = g_strdup (path);
+  prompt->result_paths = NULL;
+}
+
+static void
+prompt_set_result_array (SecretPrompt *prompt, GList *paths)
+{
+  prompt->result_is_array = TRUE;
+  g_free (prompt->result_path);
+  prompt->result_path = NULL;
+  prompt->result_paths = paths;
+}
+
+static void
 prompt_complete (Daemon *daemon, SecretPrompt *prompt, gboolean dismissed)
 {
   GVariant *params;
@@ -828,12 +888,37 @@ prompt_complete (Daemon *daemon, SecretPrompt *prompt, gboolean dismissed)
       prompt->timeout_source = 0;
     }
 
-  params = g_variant_new ("(bv)", dismissed,
-                         g_variant_new ("v", g_variant_new_string ("")));
+  GVariant *result;
+  if (prompt->result_is_array)
+    {
+      GVariantBuilder *result_builder =
+          g_variant_builder_new (G_VARIANT_TYPE ("ao"));
+      GList *l;
+
+      for (l = prompt->result_paths; l != NULL; l = l->next)
+        g_variant_builder_add (result_builder, "o", l->data);
+      result = g_variant_builder_end (result_builder);
+      g_variant_builder_unref (result_builder);
+    }
+  else if (prompt->result_path != NULL)
+    result = g_variant_new ("o", prompt->result_path);
+  else
+    {
+      GVariantBuilder *result_builder =
+          g_variant_builder_new (G_VARIANT_TYPE ("ao"));
+      result = g_variant_builder_end (result_builder);
+      g_variant_builder_unref (result_builder);
+    }
+
+  params = g_variant_new ("(bv)", dismissed, result);
   g_dbus_connection_emit_signal (daemon->connection, NULL, prompt->path,
                                  "org.freedesktop.Secret.Prompt", "Completed",
                                  params, NULL);
-  g_variant_unref (params);
+
+  g_free (prompt->result_path);
+  g_list_free (prompt->result_paths);
+  prompt->result_path = NULL;
+  prompt->result_paths = NULL;
 
   DaemonObject *object =
       g_hash_table_lookup (daemon->objects, prompt->path);
@@ -908,26 +993,8 @@ validate_secret (Daemon *daemon, GVariant *secret, const gchar *sender,
   is_dh2 = session->dh2;
   if (is_dh2)
     {
-      if (g_strcmp0 (out->cipher, "dh-2") != 0)
-        {
-          parsed_secret_free (out);
-          return_error (invocation, "org.freedesktop.Secret.Error.InvalidArguments",
-                        "Expected a dh-2 secret");
-          return FALSE;
-        }
-
-      GVariantIter iter;
-      const gchar *key;
-      GVariant *value;
-      const guchar *iv_data = NULL;
-      gsize iv_len = 0;
-
-      g_variant_iter_init (&iter, out->params);
-      while (g_variant_iter_next (&iter, "{&sv}", &key, &value))
-        {
-          if (g_strcmp0 (key, "iv") == 0)
-            g_variant_get (value, "ay", &iv_data, &iv_len);
-        }
+      const guchar *iv_data = out->iv;
+      gsize iv_len = out->iv_len;
 
       if (iv_data == NULL || iv_len != 16)
         {
@@ -952,16 +1019,6 @@ validate_secret (Daemon *daemon, GVariant *secret, const gchar *sender,
       g_free (out->body);
       out->body = plain ? plain : g_malloc (1);
       out->body_len = plain_len;
-    }
-  else
-    {
-      if (g_strcmp0 (out->cipher, "plain") != 0)
-        {
-          parsed_secret_free (out);
-          return_error (invocation, "org.freedesktop.Secret.Error.InvalidArguments",
-                        "Only plain sessions are supported");
-          return FALSE;
-        }
     }
 
   return TRUE;
@@ -1235,11 +1292,10 @@ handle_open_session (Daemon *daemon, GVariant *parameters,
   GVariant *output = NULL;
   SecretSession *session;
 
-  g_variant_get (parameters, "(sv)", &algorithm, &input);
+  g_variant_get (parameters, "(&sv)", &algorithm, &input);
 
   if (g_strcmp0 (algorithm, "plain") != 0 &&
-      g_strcmp0 (algorithm, "dh-2") != 0 &&
-      g_strcmp0 (algorithm, "dh-ietf1024-sha256-aes128-cbc-pkcs7") != 0)
+      g_strcmp0 (algorithm, "dh-2") != 0)
     {
       return_error (invocation,
                     "org.freedesktop.Secret.Error.InvalidArguments",
@@ -1269,8 +1325,16 @@ handle_open_session (Daemon *daemon, GVariant *parameters,
       gsize shared_len = 0;
       guchar *work_buf = NULL;
       gsize work_len = 0;
+      GVariant *dh_params = input;
+      gboolean dh_params_owned = FALSE;
 
-      g_variant_iter_init (&iter, input);
+      if (g_variant_is_of_type (input, G_VARIANT_TYPE_VARIANT))
+        {
+          g_variant_get (input, "v", &dh_params);
+          dh_params_owned = TRUE;
+        }
+
+      g_variant_iter_init (&iter, dh_params);
       while (g_variant_iter_next (&iter, "{&sv}", &key, &value))
         {
           if (g_strcmp0 (key, "p") == 0)
@@ -1279,10 +1343,20 @@ handle_open_session (Daemon *daemon, GVariant *parameters,
             g = value;
           else if (g_strcmp0 (key, "y") == 0)
             y = value;
+          else
+            g_variant_unref (value);
         }
 
       if (p == NULL || g == NULL || y == NULL)
         {
+          if (p != NULL)
+            g_variant_unref (p);
+          if (g != NULL)
+            g_variant_unref (g);
+          if (y != NULL)
+            g_variant_unref (y);
+          if (dh_params_owned)
+            g_variant_unref (dh_params);
           return_error (invocation,
                         "org.freedesktop.Secret.Error.InvalidArguments",
                         "dh-2 parameters missing");
@@ -1297,9 +1371,9 @@ handle_open_session (Daemon *daemon, GVariant *parameters,
       {
         const guchar *p_data, *g_data, *y_data, *x_data;
         gsize p_len, g_len, y_len;
-        g_variant_get (p, "ay", &p_data, &p_len);
-        g_variant_get (g, "ay", &g_data, &g_len);
-        g_variant_get (y, "ay", &y_data, &y_len);
+        p_data = g_variant_get_fixed_array (p, &p_len, 1);
+        g_data = g_variant_get_fixed_array (g, &g_len, 1);
+        y_data = g_variant_get_fixed_array (y, &y_len, 1);
         x_data = client_x;
 
         work_len = p_len;
@@ -1309,6 +1383,11 @@ handle_open_session (Daemon *daemon, GVariant *parameters,
           {
             g_free (work_buf);
             g_free (client_x);
+            g_variant_unref (p);
+            g_variant_unref (g);
+            g_variant_unref (y);
+            if (dh_params_owned)
+              g_variant_unref (dh_params);
             return_error (invocation,
                           "org.freedesktop.Secret.Error.InvalidArguments",
                           "dh-2 key generation failed");
@@ -1325,6 +1404,11 @@ handle_open_session (Daemon *daemon, GVariant *parameters,
           {
             g_free (work_buf);
             g_free (client_x);
+            g_variant_unref (p);
+            g_variant_unref (g);
+            g_variant_unref (y);
+            if (dh_params_owned)
+              g_variant_unref (dh_params);
             return_error (invocation,
                           "org.freedesktop.Secret.Error.InvalidArguments",
                           "dh-2 shared secret failed");
@@ -1339,25 +1423,29 @@ handle_open_session (Daemon *daemon, GVariant *parameters,
 
       {
         GVariantBuilder builder;
+        GVariant *y_value = bytes_new (server_y, server_y_len);
         g_variant_builder_init (&builder, G_VARIANT_TYPE ("a{sv}"));
-        g_variant_builder_add (&builder, "{sv}", "y",
-                               g_variant_new ("ay", server_y, server_y_len));
-        output = g_variant_new ("v", g_variant_builder_end (&builder));
+        g_variant_builder_add (&builder, "{sv}", "y", y_value);
+        output = g_variant_builder_end (&builder);
       }
 
       g_free (work_buf);
       g_free (client_x);
+      g_variant_unref (p);
+      g_variant_unref (g);
+      g_variant_unref (y);
+      if (dh_params_owned)
+        g_variant_unref (dh_params);
     }
   else
     {
-      output = g_variant_new ("v", g_variant_new ("a{sv}", NULL));
+      output = g_variant_new ("a{sv}", NULL);
     }
 
-  g_printerr ("[nxrk] OpenSession returning variant\n");
+  g_debug ("OpenSession returning variant");
   g_dbus_method_invocation_return_value (
       invocation, g_variant_new ("(vo)", output, session->path));
-  g_printerr ("[nxrk] OpenSession returned\n");
-  g_variant_unref (output);
+  g_debug ("OpenSession returned");
 }
 
 static void
@@ -1368,24 +1456,31 @@ handle_create_collection (Daemon *daemon, GVariant *parameters,
   const gchar *alias;
   GVariant *label_value;
   GVariant *locked_value;
-  const gchar *label = NULL;
+  gchar *label = NULL;
   gboolean locked = FALSE;
   StoreCollection *collection;
   gchar *collection_path_;
+  SecretPrompt *prompt;
 
-  g_variant_get (parameters, "(a{sv}s)", &properties, &alias);
+  g_variant_get (parameters, "(@a{sv}&s)", &properties, &alias);
 
   label_value = lookup_property (properties,
                                  "org.freedesktop.Secret.Collection.Label",
                                  "Label");
   if (label_value != NULL)
-    label = g_variant_get_string (label_value, NULL);
+    label = g_variant_dup_string (label_value, NULL);
 
   locked_value = lookup_property (properties,
                                   "org.freedesktop.Secret.Collection.Locked",
                                   "Locked");
   if (locked_value != NULL)
     locked = g_variant_get_boolean (locked_value);
+
+  if (label_value != NULL)
+    g_variant_unref (label_value);
+  if (locked_value != NULL)
+    g_variant_unref (locked_value);
+  g_variant_unref (properties);
 
   if (alias != NULL && alias[0] != '\0' &&
       g_hash_table_contains (daemon->store->aliases, alias))
@@ -1397,6 +1492,7 @@ handle_create_collection (Daemon *daemon, GVariant *parameters,
 
       if (existing == NULL)
         {
+          g_free (label);
           return_error (invocation,
                         "org.freedesktop.Secret.Error.AlreadyExists",
                         "Alias already in use");
@@ -1405,17 +1501,31 @@ handle_create_collection (Daemon *daemon, GVariant *parameters,
 
       collection_path_ = g_strdup (collection_path (existing->id));
 
+      prompt = create_prompt (daemon);
+      if (prompt == NULL)
+        {
+          g_free (label);
+          g_free (collection_path_);
+          return_error (invocation, "org.freedesktop.Secret.Error.NoMemory",
+                        "Cannot create prompt");
+          return;
+        }
+
+      prompt_set_result_object (prompt, collection_path_);
+
       g_dbus_method_invocation_return_value (
-          invocation, g_variant_new ("(oo)", collection_path_, ""));
+          invocation, g_variant_new ("(oo)", collection_path_, prompt->path));
       g_free (collection_path_);
+      g_free (label);
       return;
     }
 
   if (label == NULL)
-    label = (alias != NULL && alias[0] != '\0') ? alias : "Collection";
+    label = g_strdup ((alias != NULL && alias[0] != '\0') ? alias : "Collection");
 
   collection = keyring_store_create_collection (daemon->store, new_id (), label,
                                                 TRUE, locked);
+  g_free (label);
   collection_path_ = collection_path (collection->id);
 
   if (alias != NULL && alias[0] != '\0')
@@ -1425,6 +1535,7 @@ handle_create_collection (Daemon *daemon, GVariant *parameters,
   if (register_object (daemon, OBJ_COLLECTION, collection, collection_path_,
                       collection_iface) == NULL)
     {
+      g_free (collection_path_);
       return_error (invocation, "org.freedesktop.Secret.Error.NoMemory",
                     "Cannot register collection");
       return;
@@ -1433,13 +1544,24 @@ handle_create_collection (Daemon *daemon, GVariant *parameters,
   emit_collection_created (daemon, collection_path_);
   if (!keyring_store_save (daemon->store, NULL))
     {
+      g_free (collection_path_);
       return_error (invocation, "org.freedesktop.Secret.Error.NoMemory",
                     "Cannot persist keyring");
       return;
     }
 
+  prompt = create_prompt (daemon);
+  if (prompt == NULL)
+    {
+      g_free (collection_path_);
+      return_error (invocation, "org.freedesktop.Secret.Error.NoMemory",
+                    "Cannot create prompt");
+      return;
+    }
+  prompt_set_result_object (prompt, collection_path_);
   g_dbus_method_invocation_return_value (
-      invocation, g_variant_new ("(oo)", collection_path_, ""));
+      invocation, g_variant_new ("(oo)", collection_path_, prompt->path));
+  g_free (collection_path_);
 }
 
 static void
@@ -1462,10 +1584,22 @@ static void
 reply_search (GDBusMethodInvocation *invocation, GList *unlocked,
               GList *locked)
 {
+  GVariantBuilder *unlocked_builder =
+      g_variant_builder_new (G_VARIANT_TYPE ("ao"));
+  GVariantBuilder *locked_builder = g_variant_builder_new (G_VARIANT_TYPE ("ao"));
+  GList *l;
+
+  for (l = unlocked; l != NULL; l = l->next)
+    g_variant_builder_add (unlocked_builder, "o", l->data);
+  for (l = locked; l != NULL; l = l->next)
+    g_variant_builder_add (locked_builder, "o", l->data);
+
   g_dbus_method_invocation_return_value (
       invocation,
-      g_variant_new ("(aoao)", paths_to_variant (unlocked),
-                     paths_to_variant (locked)));
+      g_variant_new ("(aoao)", unlocked_builder, locked_builder));
+
+  g_variant_builder_unref (unlocked_builder);
+  g_variant_builder_unref (locked_builder);
   g_list_free_full (unlocked, g_free);
   g_list_free_full (locked, g_free);
 }
@@ -1479,12 +1613,13 @@ handle_service_search_items (Daemon *daemon, GVariant *parameters,
   GList *locked = NULL;
   GList *l;
 
-  g_variant_get (parameters, "(a{ss})", &attributes);
+  g_variant_get (parameters, "(@a{ss})", &attributes);
 
   for (l = daemon->store->collections; l != NULL; l = l->next)
     append_matches ((StoreCollection *) l->data, attributes, &unlocked,
                    &locked);
 
+  g_variant_unref (attributes);
   reply_search (invocation, unlocked, locked);
 }
 
@@ -1497,10 +1632,22 @@ handle_collection_search_items (Daemon *daemon, DaemonObject *object,
   GList *unlocked = NULL;
   GList *locked = NULL;
 
-  g_variant_get (parameters, "(a{ss})", &attributes);
-  append_matches (object->obj, attributes, &unlocked, &locked);
+  (void) daemon;
 
-  reply_search (invocation, unlocked, locked);
+  g_variant_get (parameters, "(@a{ss})", &attributes);
+  append_matches (object->obj, attributes, &unlocked, &locked);
+  g_variant_unref (attributes);
+
+  GVariantBuilder *builder = g_variant_builder_new (G_VARIANT_TYPE ("ao"));
+  GList *l;
+  for (l = unlocked; l != NULL; l = l->next)
+    g_variant_builder_add (builder, "o", l->data);
+  g_dbus_method_invocation_return_value (
+      invocation, g_variant_new ("(ao)", builder));
+  g_variant_builder_unref (builder);
+
+  g_list_free_full (unlocked, g_free);
+  g_list_free_full (locked, g_free);
 }
 
 static void
@@ -1513,7 +1660,7 @@ handle_unlock_lock (Daemon *daemon, GVariant *parameters,
   GList *result = NULL;
   SecretPrompt *prompt;
 
-  g_variant_get (parameters, "(ao)", &objects);
+  g_variant_get (parameters, "(@ao)", &objects);
 
   g_variant_iter_init (&iter, objects);
   while (g_variant_iter_next (&iter, "&o", &path))
@@ -1525,6 +1672,7 @@ handle_unlock_lock (Daemon *daemon, GVariant *parameters,
                         "org.freedesktop.Secret.Error.NoSuchObject",
                         "Object does not exist");
           g_list_free_full (result, g_free);
+          g_variant_unref (objects);
           return;
         }
       collection->locked = !unlock;
@@ -1537,6 +1685,7 @@ handle_unlock_lock (Daemon *daemon, GVariant *parameters,
       return_error (invocation, "org.freedesktop.Secret.Error.NoMemory",
                     "Cannot create prompt");
       g_list_free_full (result, g_free);
+      g_variant_unref (objects);
       return;
     }
 
@@ -1545,14 +1694,25 @@ handle_unlock_lock (Daemon *daemon, GVariant *parameters,
       return_error (invocation, "org.freedesktop.Secret.Error.NoMemory",
                     "Cannot persist keyring");
       g_list_free_full (result, g_free);
+      g_variant_unref (objects);
       return;
     }
 
+  prompt_set_result_array (prompt, result);
+
+  GVariantBuilder *unlocked_builder =
+      g_variant_builder_new (G_VARIANT_TYPE ("ao"));
+  GList *l;
+
+  for (l = result; l != NULL; l = l->next)
+    g_variant_builder_add (unlocked_builder, "o", l->data);
+
   g_dbus_method_invocation_return_value (
       invocation,
-      g_variant_new ("(aoo)", paths_to_variant (result), prompt->path));
+      g_variant_new ("(aoo)", unlocked_builder, prompt->path));
 
-  g_list_free_full (result, g_free);
+  g_variant_builder_unref (unlocked_builder);
+  g_variant_unref (objects);
 }
 
 static void
@@ -1578,7 +1738,7 @@ handle_service_change_lock (Daemon *daemon, GVariant *parameters,
   const gchar *collection_path;
   StoreCollection *collection;
 
-  g_variant_get (parameters, "(o)", &collection_path);
+  g_variant_get (parameters, "(&o)", &collection_path);
   collection = collection_for_path (daemon, collection_path);
   if (collection == NULL)
     {
@@ -1596,7 +1756,7 @@ handle_service_change_lock (Daemon *daemon, GVariant *parameters,
       return;
     }
 
-  g_dbus_method_invocation_return_value (invocation, g_variant_new ("(o)", ""));
+  g_dbus_method_invocation_return_value (invocation, g_variant_new ("(o)", "/"));
 }
 
 static void
@@ -1608,13 +1768,12 @@ handle_get_secrets (Daemon *daemon, GVariant *parameters,
   const gchar *session_path;
   GVariantIter iter;
   const gchar *item_path_;
-  GVariantBuilder *dict;
+  GVariantBuilder dict;
   SecretSession *session;
 
-  g_variant_get (parameters, "(aoo)", &items, &session_path);
+  g_variant_get (parameters, "(@ao&o)", &items, &session_path);
 
-  g_printerr ("[nxrk] GetSecrets items=%p session=%s\n", (void *) items,
-              session_path);
+  g_debug ("GetSecrets items=%p session=%s", (void *) items, session_path);
 
   session = g_hash_table_lookup (daemon->sessions, session_path);
   if (session == NULL || session->closed ||
@@ -1622,10 +1781,11 @@ handle_get_secrets (Daemon *daemon, GVariant *parameters,
     {
       return_error (invocation, "org.freedesktop.Secret.Error.NoSuchObject",
                     "Invalid secret session");
+      g_variant_unref (items);
       return;
     }
 
-  dict = g_variant_builder_new (G_VARIANT_TYPE ("a{o(oa{sv}say)}"));
+  g_variant_builder_init (&dict, G_VARIANT_TYPE ("a{o(oayays)}"));
 
   g_variant_iter_init (&iter, items);
   while (g_variant_iter_next (&iter, "&o", &item_path_))
@@ -1647,15 +1807,24 @@ handle_get_secrets (Daemon *daemon, GVariant *parameters,
         continue;
 
       GVariant *secret =
-          build_secret (session_path, session, item->secret, item->secret_len);
-      g_variant_builder_add (dict, "{o(oa{sv}say)}", item_path_, secret);
-      g_variant_unref (secret);
+          build_secret (session_path, session, item->secret, item->secret_len,
+                  item->type);
+      if (secret == NULL)
+        continue;
+
+      {
+        GVariantBuilder entry;
+        g_variant_builder_init (&entry, G_VARIANT_TYPE ("{o(oayays)}"));
+        g_variant_builder_add (&entry, "o", item_path_);
+        g_variant_builder_add_value (&entry, secret);
+        g_variant_builder_add_value (&dict, g_variant_builder_end (&entry));
+      }
     }
 
   g_dbus_method_invocation_return_value (
-      invocation,
-      g_variant_new ("(a{o(oa{sv}say)})", g_variant_builder_end (dict)));
-  g_printerr ("[nxrk] GetSecrets done\n");
+      invocation, g_variant_new ("(a{o(oayays)})", &dict));
+
+  g_variant_unref (items);
 }
 
 static void
@@ -1674,6 +1843,10 @@ handle_read_alias (Daemon *daemon, const gchar *name,
   g_dbus_method_invocation_return_value (
       invocation, g_variant_new ("(o)", collection_path (id)));
 }
+
+static void
+register_alias_path (Daemon *daemon, const gchar *name,
+                     StoreCollection *collection);
 
 static void
 handle_set_alias (Daemon *daemon, const gchar *name, const gchar *path,
@@ -1701,6 +1874,7 @@ handle_set_alias (Daemon *daemon, const gchar *name, const gchar *path,
 
   g_hash_table_insert (daemon->store->aliases, g_strdup (name),
                        g_strdup (collection->id));
+  register_alias_path (daemon, name, collection);
   g_dbus_method_invocation_return_value (invocation, g_variant_new ("()"));
 }
 
@@ -1788,8 +1962,8 @@ handle_collection_create_item (Daemon *daemon, DaemonObject *object,
   GVariant *label_value;
   GVariant *attributes_value;
   GVariant *type_value;
-  const gchar *label = NULL;
-  const gchar *type = "text/plain";
+  gchar *label = NULL;
+  gchar *type;
   GHashTable *attributes;
   ParsedSecret secret;
   StoreItem *existing = NULL;
@@ -1797,14 +1971,19 @@ handle_collection_create_item (Daemon *daemon, DaemonObject *object,
   SecretPrompt *prompt;
   gchar *item_path_;
 
-  g_variant_get (parameters, "(a{sv}(oa{sv}say)b)", &properties, &secret_struct,
-                 &replace);
+  GVariant *c0 = g_variant_get_child_value (parameters, 0);
+  GVariant *c1 = g_variant_get_child_value (parameters, 1);
+  GVariant *c2 = g_variant_get_child_value (parameters, 2);
+  g_variant_get (c2, "b", &replace);
+  g_variant_unref (c2);
+  properties = c0;
+  secret_struct = c1;
 
   label_value = lookup_property (properties,
                                  "org.freedesktop.Secret.Item.Label",
                                  "Label");
   if (label_value != NULL)
-    label = g_variant_get_string (label_value, NULL);
+    label = g_variant_dup_string (label_value, NULL);
 
   attributes_value = lookup_property (properties,
                                       "org.freedesktop.Secret.Item.Attributes",
@@ -1812,7 +1991,14 @@ handle_collection_create_item (Daemon *daemon, DaemonObject *object,
   type_value = lookup_property (properties, "org.freedesktop.Secret.Item.Type",
                                "Type");
   if (type_value != NULL)
-    type = g_variant_get_string (type_value, NULL);
+    type = g_variant_dup_string (type_value, NULL);
+  else
+    type = g_strdup ("text/plain");
+
+  if (label_value != NULL)
+    g_variant_unref (label_value);
+  if (type_value != NULL)
+    g_variant_unref (type_value);
 
   attributes =
       g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
@@ -1825,13 +2011,18 @@ handle_collection_create_item (Daemon *daemon, DaemonObject *object,
       g_variant_iter_init (&iter, attributes_value);
       while (g_variant_iter_next (&iter, "{&ss}", &key, &value))
         g_hash_table_insert (attributes, g_strdup (key), g_strdup (value));
+
+      g_variant_unref (attributes_value);
     }
 
   if (!validate_secret (daemon, secret_struct, sender, invocation,
                         &secret))
     {
       g_hash_table_unref (attributes);
-      parsed_secret_free (&secret);
+      g_variant_unref (properties);
+      g_variant_unref (secret_struct);
+      g_free (label);
+      g_free (type);
       return;
     }
 
@@ -1871,6 +2062,7 @@ handle_collection_create_item (Daemon *daemon, DaemonObject *object,
           existing->type = g_strdup (type);
         }
       item = existing;
+      item_path_ = item_path (item->id);
       emit_item_changed (daemon, object->obj, item);
     }
   else
@@ -1883,9 +2075,15 @@ handle_collection_create_item (Daemon *daemon, DaemonObject *object,
       if (register_object (daemon, OBJ_ITEM, item, item_path_, item_iface) ==
           NULL)
         {
+          g_free (item_path_);
           g_hash_table_unref (attributes);
+          g_free (label);
+          g_free (type);
           return_error (invocation, "org.freedesktop.Secret.Error.NoMemory",
                         "Cannot register item");
+          g_variant_unref (properties);
+          g_variant_unref (secret_struct);
+          parsed_secret_free (&secret);
           return;
         }
       emit_item_created (daemon, object->obj, item);
@@ -1893,26 +2091,58 @@ handle_collection_create_item (Daemon *daemon, DaemonObject *object,
 
   if (!keyring_store_save (daemon->store, NULL))
     {
+      g_free (item_path_);
       g_hash_table_unref (attributes);
+      g_free (label);
+      g_free (type);
       return_error (invocation, "org.freedesktop.Secret.Error.NoMemory",
                     "Cannot persist keyring");
+      g_variant_unref (properties);
+      g_variant_unref (secret_struct);
+      parsed_secret_free (&secret);
+      return;
+    }
+
+  if (!((StoreCollection *) object->obj)->locked)
+    {
+      g_dbus_method_invocation_return_value (
+          invocation, g_variant_new ("(oo)", item_path_, "/"));
+      g_free (item_path_);
+      g_hash_table_unref (attributes);
+      g_free (label);
+      g_free (type);
+      g_variant_unref (properties);
+      g_variant_unref (secret_struct);
+      parsed_secret_free (&secret);
       return;
     }
 
   prompt = create_prompt (daemon);
   if (prompt == NULL)
     {
+      g_free (item_path_);
       g_hash_table_unref (attributes);
+      g_free (label);
+      g_free (type);
       return_error (invocation, "org.freedesktop.Secret.Error.NoMemory",
                     "Cannot create prompt");
+      g_variant_unref (properties);
+      g_variant_unref (secret_struct);
+      parsed_secret_free (&secret);
       return;
     }
 
+  prompt_set_result_object (prompt, item_path_);
   g_dbus_method_invocation_return_value (
       invocation,
-      g_variant_new ("(oo)", item_path (item->id), prompt->path));
+      g_variant_new ("(oo)", item_path_, prompt->path));
 
+  g_free (item_path_);
   g_hash_table_unref (attributes);
+  g_free (label);
+  g_free (type);
+  g_variant_unref (properties);
+  g_variant_unref (secret_struct);
   parsed_secret_free (&secret);
 }
 
@@ -1922,21 +2152,20 @@ handle_item_get_secret (Daemon *daemon, DaemonObject *object,
                         GDBusMethodInvocation *invocation,
                         const gchar *sender)
 {
-  GVariant *secret_struct;
-  ParsedSecret secret;
+  const gchar *session_path;
+  SecretSession *session;
   StoreCollection *collection;
   StoreItem *item = (StoreItem *) object->obj;
 
-  g_variant_get (parameters, "((oa{sv}say))", &secret_struct);
+  g_variant_get (parameters, "(&o)", &session_path);
 
-  if (!validate_secret (daemon, secret_struct, sender, invocation,
-                        &secret))
+  session = get_session (daemon, session_path, sender, invocation);
+  if (session == NULL)
     return;
 
   collection = collection_for_item (daemon->store, object->obj);
   if (collection == NULL)
     {
-      parsed_secret_free (&secret);
       return_error (invocation, "org.freedesktop.Secret.Error.NoSuchObject",
                     "Item has no collection");
       return;
@@ -1944,18 +2173,25 @@ handle_item_get_secret (Daemon *daemon, DaemonObject *object,
 
   if (collection->locked)
     {
-      parsed_secret_free (&secret);
       return_error (invocation, "org.freedesktop.Secret.Error.Deny",
                     "Item is locked");
       return;
     }
 
-  g_dbus_method_invocation_return_value (
-      invocation,
-      build_secret (secret.session_path,
-                    get_session (daemon, secret.session_path, sender, invocation),
-                    item->secret, item->secret_len));
-  parsed_secret_free (&secret);
+  {
+    GVariant *value = build_secret (session_path, session, item->secret,
+                                    item->secret_len, item->type);
+
+    if (value == NULL)
+      {
+        return_error (invocation, "org.freedesktop.Secret.Error.NoMemory",
+                      "Cannot encode secret");
+        return;
+      }
+
+    g_dbus_method_invocation_return_value (
+        invocation, g_variant_new ("(@(oayays))", value));
+  }
 }
 
 static void
@@ -1969,11 +2205,16 @@ handle_item_set_secret (Daemon *daemon, DaemonObject *object,
   StoreCollection *collection;
   StoreItem *item = (StoreItem *) object->obj;
 
-  g_variant_get (parameters, "((oa{sv}say))", &secret_struct);
+  g_variant_get (parameters, "(@(oayays))", &secret_struct);
 
   if (!validate_secret (daemon, secret_struct, sender, invocation,
                         &secret))
-    return;
+    {
+      g_variant_unref (secret_struct);
+      return;
+    }
+
+  g_variant_unref (secret_struct);
 
   collection = collection_for_item (daemon->store, object->obj);
   if (collection == NULL)
@@ -2051,6 +2292,7 @@ method_call (GDBusConnection *connection, const gchar *sender,
   Daemon *daemon = object->daemon;
   (void) connection;
   (void) object_path;
+  (void) interface_name;
 
   switch (object->kind)
     {
@@ -2074,14 +2316,14 @@ method_call (GDBusConnection *connection, const gchar *sender,
       else if (g_strcmp0 (method_name, "ReadAlias") == 0)
         {
           const gchar *name;
-          g_variant_get (parameters, "(s)", &name);
+          g_variant_get (parameters, "(&s)", &name);
           handle_read_alias (daemon, name, invocation);
         }
       else if (g_strcmp0 (method_name, "SetAlias") == 0)
         {
           const gchar *name;
           const gchar *path;
-          g_variant_get (parameters, "(so)", &name, &path);
+          g_variant_get (parameters, "(&s&o)", &name, &path);
           handle_set_alias (daemon, name, path, invocation);
         }
       else
@@ -2164,6 +2406,25 @@ ensure_collections (Daemon *daemon)
 }
 
 static void
+register_alias_path (Daemon *daemon, const gchar *name,
+                     StoreCollection *collection)
+{
+  if (collection == NULL)
+    return;
+
+  DaemonObject *existing =
+      g_hash_table_lookup (daemon->objects, alias_path (name));
+  if (existing != NULL)
+    {
+      existing->obj = collection;
+      return;
+    }
+
+  register_object (daemon, OBJ_COLLECTION, collection, alias_path (name),
+                   collection_iface);
+}
+
+static void
 register_all_objects (Daemon *daemon)
 {
   for (GList *l = daemon->store->collections; l != NULL; l = l->next)
@@ -2182,6 +2443,18 @@ register_all_objects (Daemon *daemon)
                            item_iface);
         }
     }
+
+  GList *names = g_hash_table_get_keys (daemon->store->aliases);
+  for (GList *l = names; l != NULL; l = l->next)
+    {
+      const gchar *name = l->data;
+      const gchar *id =
+          g_hash_table_lookup (daemon->store->aliases, name);
+      StoreCollection *collection =
+          id != NULL ? keyring_store_get_collection (daemon->store, id) : NULL;
+      register_alias_path (daemon, name, collection);
+    }
+  g_list_free (names);
 }
 
 static void
@@ -2213,11 +2486,11 @@ daemon_new (KeyringStore *store, gboolean replace, GError **error)
 
   daemon->store = store;
   daemon->objects = g_hash_table_new_full (g_str_hash, g_str_equal, g_free,
-                                           g_free);
+                                            NULL);
   daemon->sessions = g_hash_table_new_full (g_str_hash, g_str_equal, g_free,
-                                            g_free);
+                                            NULL);
   daemon->prompts = g_hash_table_new_full (g_str_hash, g_str_equal, g_free,
-                                           g_free);
+                                           NULL);
 
   daemon->connection = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, error);
   if (daemon->connection == NULL)
@@ -2307,8 +2580,10 @@ daemon_destroy (Daemon *daemon)
     {
       SecretSession *session =
           g_hash_table_lookup (daemon->sessions, l->data);
+      g_hash_table_remove (daemon->sessions, l->data);
       g_free (session->path);
       g_free (session->sender);
+      g_free (session->dh_key);
       g_free (session);
     }
   g_list_free (paths);
@@ -2317,6 +2592,7 @@ daemon_destroy (Daemon *daemon)
   for (l = paths; l != NULL; l = l->next)
     {
       SecretPrompt *prompt = g_hash_table_lookup (daemon->prompts, l->data);
+      g_hash_table_remove (daemon->prompts, l->data);
       if (prompt->timeout_source != 0)
         g_source_remove (prompt->timeout_source);
       g_free (prompt->path);

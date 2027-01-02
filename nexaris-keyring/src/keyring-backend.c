@@ -238,6 +238,8 @@ keyring_backend_unlock (KeyringBackend *backend,
   g_return_val_if_fail (backend, FALSE);
   g_return_val_if_fail (error, FALSE);
 
+  (void) cancellable;
+
   collection = keyring_store_get_default_collection (backend->priv->store);
   if (collection == NULL)
     return set_error (error, "Keyring has no default collection");
@@ -283,6 +285,8 @@ keyring_backend_store_secret (KeyringBackend *backend,
   g_return_val_if_fail (secret != NULL, FALSE);
   g_return_val_if_fail (error, FALSE);
 
+  (void) cancellable;
+
   collection = get_collection (backend, error);
   if (collection == NULL)
     return FALSE;
@@ -292,6 +296,7 @@ keyring_backend_store_secret (KeyringBackend *backend,
     {
       g_free (item->label);
       item->label = g_strdup (label);
+      g_free (item->type);
       item->type = g_strdup ("text/plain");
       g_hash_table_unref (item->attributes);
       item_attributes =
@@ -381,11 +386,12 @@ keyring_backend_delete_secret (KeyringBackend *backend,
 {
   StoreCollection *collection;
   StoreItem *item;
-  GList *link;
 
   g_return_val_if_fail (backend, FALSE);
   g_return_val_if_fail (label != NULL, FALSE);
   g_return_val_if_fail (error, FALSE);
+
+  (void) cancellable;
 
   collection = get_collection (backend, error);
   if (collection == NULL)
@@ -395,7 +401,6 @@ keyring_backend_delete_secret (KeyringBackend *backend,
   if (item == NULL)
     return set_error (error, "Secret not found");
 
-  link = g_list_find (collection->items, item);
   collection->items = g_list_remove (collection->items, item);
   g_free (item->id);
   g_free (item->label);
@@ -476,6 +481,8 @@ keyring_backend_save (KeyringBackend *backend,
   g_return_val_if_fail (backend, FALSE);
   g_return_val_if_fail (error, FALSE);
 
+  (void) cancellable;
+
   collection = keyring_store_get_default_collection (backend->priv->store);
   if (collection == NULL)
     return set_error (error, "Keyring has no default collection");
@@ -500,6 +507,8 @@ keyring_backend_load (KeyringBackend *backend,
 
   g_return_val_if_fail (backend, FALSE);
   g_return_val_if_fail (error, FALSE);
+
+  (void) cancellable;
 
   store = keyring_store_new (backend->priv->store->store_path,
                              backend->priv->store->key_path, error);
