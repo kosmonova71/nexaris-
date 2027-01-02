@@ -348,6 +348,7 @@ update (SnItemV0 *v0)
           texture = texture_from_surface (surface);
           cairo_surface_destroy (surface);
           set_item_paintable (image, GDK_PAINTABLE (texture));
+          gtk_image_set_pixel_size (image, icon_size);
         }
     }
   else
