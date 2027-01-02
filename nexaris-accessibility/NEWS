@@ -2,3 +2,5 @@ nexaris-accessibility 1.0.0
 
 - Initial accessibility subsystem: central manager service, GSettings schema,
   GTK4-native settings dialog, D-Bus interface org.nexaris.Accessibility.
+- Emit D-Bus property-change notifications when accessibility settings change
+  through GSettings, not only through D-Bus property writes.

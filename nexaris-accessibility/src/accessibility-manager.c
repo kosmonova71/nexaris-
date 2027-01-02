@@ -45,6 +45,7 @@ struct _NexarisAccessibilityManager {
   GDBusConnection *connection;
   guint owner_id;
   guint registration_id;
+  gulong settings_changed_id;
   gboolean registered;
 };
 
@@ -75,6 +76,74 @@ static const NexarisAccessProfile profiles[] = {
 #define N_PROFILES (sizeof(profiles) / sizeof(profiles[0]))
 
 static void apply_profile_locked(GSettings *settings, const gchar *profile);
+
+static const gchar *
+property_name_for_key(const gchar *key) {
+  if (g_strcmp0(key, "high-contrast") == 0)
+    return "HighContrast";
+  if (g_strcmp0(key, "screen-magnifier") == 0)
+    return "ScreenMagnifier";
+  if (g_strcmp0(key, "color-filters") == 0)
+    return "ColorFilters";
+  if (g_strcmp0(key, "color-filter-type") == 0)
+    return "ColorFilterType";
+  if (g_strcmp0(key, "text-scaling") == 0)
+    return "TextScaling";
+  if (g_strcmp0(key, "visual-alerts") == 0)
+    return "VisualAlerts";
+  if (g_strcmp0(key, "speech-notifications") == 0)
+    return "SpeechNotifications";
+  if (g_strcmp0(key, "on-screen-keyboard") == 0)
+    return "OnScreenKeyboard";
+  if (g_strcmp0(key, "sticky-keys") == 0)
+    return "StickyKeys";
+  if (g_strcmp0(key, "slow-keys") == 0)
+    return "SlowKeys";
+  if (g_strcmp0(key, "bounce-keys") == 0)
+    return "BounceKeys";
+  if (g_strcmp0(key, "screen-reader") == 0)
+    return "ScreenReader";
+  if (g_strcmp0(key, "screen-reader-engine") == 0)
+    return "ScreenReaderEngine";
+  if (g_strcmp0(key, "magnifier-factor") == 0)
+    return "MagnifierFactor";
+  if (g_strcmp0(key, "active-profile") == 0)
+    return "ActiveProfile";
+  return NULL;
+}
+
+static void
+on_settings_changed(GSettings *settings,
+                    const gchar *key,
+                    gpointer user_data) {
+  NexarisAccessibilityManager *self = (NexarisAccessibilityManager *)user_data;
+  const gchar *property_name;
+  GVariant *value;
+  GVariantBuilder changed_properties;
+  GVariantBuilder invalidated_properties;
+
+  if (self->connection == NULL)
+    return;
+
+  g_dbus_connection_emit_signal(self->connection, NULL, NEXARIS_ACCESSIBILITY_PATH,
+      NEXARIS_ACCESSIBILITY_INTERFACE, "SettingsChanged",
+      g_variant_new_tuple(NULL, 0), NULL);
+
+  property_name = property_name_for_key(key);
+  if (property_name == NULL)
+    return;
+
+  value = g_settings_get_value(settings, key);
+  g_variant_builder_init(&changed_properties, G_VARIANT_TYPE("a{sv}"));
+  g_variant_builder_add(&changed_properties, "{sv}", property_name, value);
+  g_variant_unref(value);
+  g_variant_builder_init(&invalidated_properties, G_VARIANT_TYPE("as"));
+  g_dbus_connection_emit_signal(self->connection, NULL, NEXARIS_ACCESSIBILITY_PATH,
+      "org.freedesktop.DBus.Properties", "PropertiesChanged",
+      g_variant_new("(s@a{sv}@as)", NEXARIS_ACCESSIBILITY_INTERFACE,
+                    g_variant_builder_end(&changed_properties),
+                    g_variant_builder_end(&invalidated_properties)), NULL);
+}
 
 static GVariant *get_property(GDBusConnection *connection,
                               const gchar *sender,
@@ -132,8 +201,7 @@ static gboolean set_property(GDBusConnection *connection,
                              const gchar *property_name,
                              GVariant *value,
                              GError **error,
-                             gpointer user_data) {
-  NexarisAccessibilityManager *self = (NexarisAccessibilityManager *)user_data;
+                             gpointer user_data G_GNUC_UNUSED) {
   GSettings *settings = nexaris_accessibility_settings_ref();
 
   if (g_strcmp0(property_name, "HighContrast") == 0)
@@ -174,10 +242,6 @@ static gboolean set_property(GDBusConnection *connection,
     return FALSE;
   }
 
-  if (self->connection != NULL)
-    g_dbus_connection_emit_signal(self->connection, NULL, NEXARIS_ACCESSIBILITY_PATH,
-        NEXARIS_ACCESSIBILITY_INTERFACE, "SettingsChanged",
-        g_variant_new_tuple(NULL, 0), NULL);
   return TRUE;
 }
 
@@ -357,6 +421,8 @@ static void on_name_lost(GDBusConnection *connection,
 NexarisAccessibilityManager *nexaris_accessibility_manager_new(void) {
   NexarisAccessibilityManager *self = g_new0(NexarisAccessibilityManager, 1);
   self->settings = nexaris_accessibility_settings_ref();
+  self->settings_changed_id = g_signal_connect(self->settings, "changed",
+                                                G_CALLBACK(on_settings_changed), self);
   self->node_info = g_dbus_node_info_new_for_xml(introspection_xml, NULL);
   if (self->node_info == NULL)
     g_error("Failed to parse D-Bus introspection XML");
@@ -376,6 +442,8 @@ void nexaris_accessibility_manager_free(NexarisAccessibilityManager *manager) {
     return;
   if (manager->owner_id != 0)
     g_bus_unown_name(manager->owner_id);
+  if (manager->settings_changed_id != 0)
+    g_signal_handler_disconnect(manager->settings, manager->settings_changed_id);
   if (manager->registered && manager->connection != NULL && manager->registration_id != 0)
     g_dbus_connection_unregister_object(manager->connection, manager->registration_id);
   if (manager->connection != NULL)

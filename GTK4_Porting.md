@@ -136,10 +136,11 @@ Runtime feature gaps; none block the build.
   active layout through Wayfire's existing IPC state query/event; the legacy
   library indicator and keyboard-drawing preview remain X11-only/unported.
 - **Accessibility service coverage is partial**: the GTK4 capplet's global
-  enable toggle uses `org.nexaris.accessibility`, and the settings daemon now
+  enable toggle uses `org.nexaris.accessibility`, and the settings daemon
   reflects it into `org.nexaris.interface/accessibility` while preserving
-  automatic activation for screen-reader/on-screen-keyboard settings; runtime
-  validation is pending. The manager/schema are present, but compositor
+  automatic activation for screen-reader, on-screen-keyboard, and magnifier
+  settings in `org.nexaris.applications-at`; runtime validation is pending.
+  The manager/schema are present, but compositor
   integrations for magnification, colour filters, text scaling, visual alerts,
   speech notifications, and an on-screen keyboard remain unverified or
   unavailable.

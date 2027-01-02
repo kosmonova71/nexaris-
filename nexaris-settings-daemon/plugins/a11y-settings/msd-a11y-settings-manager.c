@@ -61,14 +61,16 @@ update_toolkit_accessibility (MsdA11ySettingsManager *manager)
 	gboolean accessibility_enabled;
 	gboolean screen_reader;
 	gboolean keyboard;
+	gboolean magnifier;
 
 	accessibility_enabled = manager->priv->accessibility_settings &&
 		g_settings_get_boolean (manager->priv->accessibility_settings, "enable");
 	screen_reader = g_settings_get_boolean (manager->priv->a11y_apps_settings, "screen-reader-enabled");
 	keyboard = g_settings_get_boolean (manager->priv->a11y_apps_settings, "screen-keyboard-enabled");
+	magnifier = g_settings_get_boolean (manager->priv->a11y_apps_settings, "screen-magnifier-enabled");
 
 	g_settings_set_boolean (manager->priv->interface_settings, "accessibility",
-	                        accessibility_enabled || screen_reader || keyboard);
+	                        accessibility_enabled || screen_reader || keyboard || magnifier);
 }
 
 static void
@@ -77,10 +79,11 @@ apps_settings_changed (GSettings              *settings G_GNUC_UNUSED,
 		       MsdA11ySettingsManager *manager)
 {
 	if (g_str_equal (key, "screen-reader-enabled") == FALSE &&
-	    g_str_equal (key, "screen-keyboard-enabled") == FALSE)
+	    g_str_equal (key, "screen-keyboard-enabled") == FALSE &&
+	    g_str_equal (key, "screen-magnifier-enabled") == FALSE)
 		return;
 
-	g_debug ("screen reader or OSK enablement changed");
+	g_debug ("assistive application enablement changed");
 	update_toolkit_accessibility (manager);
 }
 
@@ -104,7 +107,7 @@ msd_a11y_settings_manager_start (MsdA11ySettingsManager *manager,
         nexaris_settings_profile_start (NULL);
 
 	manager->priv->interface_settings = g_settings_new ("org.nexaris.interface");
-	manager->priv->a11y_apps_settings = g_settings_new ("org.gnome.desktop.a11y.applications");
+	manager->priv->a11y_apps_settings = g_settings_new ("org.nexaris.applications-at");
 	{
 		GSettingsSchemaSource *source = g_settings_schema_source_get_default ();
 		GSettingsSchema *schema = source ?

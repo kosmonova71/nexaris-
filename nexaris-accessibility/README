@@ -32,7 +32,8 @@ D-Bus interface org.nexaris.Accessibility
     StickyKeys, SlowKeys, BounceKeys, ScreenReader, ScreenReaderEngine,
     MagnifierFactor, ActiveProfile
     Methods:    SetProfile, GetProfile, ListProfiles, ApplyProfile
-    Signals:    SettingsChanged
+    Signals:    SettingsChanged for any schema update, plus the standard
+                PropertiesChanged signal for updates to exported properties.
 
 AT-SPI2
 -------
