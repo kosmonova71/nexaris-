@@ -157,7 +157,8 @@ Runtime feature gaps; none block the build.
   touchpad settings continue to be sent to Wayfire. Cursor theme and size are
   now also applied through Wayfire's input configuration IPC. The settings
   daemon can discover touchpads through `input/list-devices` for media-key and
-  touchpad UI presence checks.
+  touchpad UI presence checks. Media-key touchpad toggle/on/off actions now
+  persist the touchpad-enabled setting instead of only showing OSD state.
 - **caja spatial windows**: geometry autosave/window-state tracking use GTK4
   size/maximized notifications. Drop highlights use the `.drag-highlight`
   outline (`data/caja.css`), colored from `@theme_selected_bg_color`.

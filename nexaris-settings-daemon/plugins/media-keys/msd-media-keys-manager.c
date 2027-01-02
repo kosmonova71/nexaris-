@@ -737,6 +737,7 @@ do_touchpad_action (MsdMediaKeysManager *manager)
 
         if (touchpad_is_present () == FALSE) {
                 do_touchpad_osd_action (manager, FALSE);
+                g_object_unref (settings);
                 return;
         }
 
@@ -744,6 +745,23 @@ do_touchpad_action (MsdMediaKeysManager *manager)
 
         g_settings_set_boolean (settings, TOUCHPAD_ENABLED_KEY, !state);
         g_object_unref (settings);
+}
+
+static void
+do_touchpad_set_action (MsdMediaKeysManager *manager,
+                        gboolean              enabled)
+{
+        GSettings *settings;
+
+        if (touchpad_is_present () == FALSE) {
+                do_touchpad_osd_action (manager, FALSE);
+                return;
+        }
+
+        settings = g_settings_new (TOUCHPAD_SCHEMA);
+        g_settings_set_boolean (settings, TOUCHPAD_ENABLED_KEY, enabled);
+        g_object_unref (settings);
+        do_touchpad_osd_action (manager, enabled);
 }
 
 #ifdef HAVE_LIBNexarisMIXER
@@ -1387,10 +1405,10 @@ do_action (MsdMediaKeysManager *manager,
                 do_touchpad_action (manager);
                 break;
         case TOUCHPAD_ON_KEY:
-                do_touchpad_osd_action(manager, TRUE);
+                do_touchpad_set_action (manager, TRUE);
                 break;
         case TOUCHPAD_OFF_KEY:
-                do_touchpad_osd_action(manager, FALSE);
+                do_touchpad_set_action (manager, FALSE);
                 break;
         case MUTE_KEY:
         case VOLUME_DOWN_KEY:
