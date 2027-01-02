@@ -164,6 +164,9 @@ Runtime feature gaps; none block the build.
   outline (`data/caja.css`), colored from `@theme_selected_bg_color`.
 - **xfw-lite IPC**: frame sizes capped at 16 MiB; `\uXXXX` escapes validate hex
   digits and reject surrogates/out-of-range codepoints.
+- **Wayland background fading**: repeated wallpaper changes preserve the
+  current blended frame when restarting a fade, and reduced-motion settings
+  finish the fade immediately instead of leaving stale timeout state.
 
 ---
 

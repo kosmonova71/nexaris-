@@ -208,8 +208,10 @@ on_fade_tick (MonitorWindow *mw)
 		return TRUE;
 	}
 
-	if (animations_are_disabled (mw))
+	if (animations_are_disabled (mw)) {
+		on_fade_finished (mw);
 		return FALSE;
+	}
 
 	/* Accumulate the end surface in place, so the fade is
 	 * exponential rather than linear (looks good, matches X11).
@@ -273,13 +275,29 @@ start_or_continue_fade (MsdBackgroundManagerWayland *manager,
 	 */
 	cancel_fade (mw);
 
-	mw->fading_surface = cairo_surface_create_similar (mw->surface,
-							   cairo_surface_get_content (mw->surface),
-							   mw->width, mw->height);
-	cr = cairo_create (mw->fading_surface);
-	cairo_set_source_surface (cr, mw->surface, 0, 0);
-	cairo_paint (cr);
-	cairo_destroy (cr);
+	if (mw->fading_surface != NULL) {
+		cairo_surface_t *old_fading_surface = mw->fading_surface;
+
+		mw->fading_surface = cairo_surface_create_similar (old_fading_surface,
+								   cairo_surface_get_content (old_fading_surface),
+								   mw->width, mw->height);
+		cr = cairo_create (mw->fading_surface);
+		cairo_set_source_surface (cr, old_fading_surface, 0, 0);
+		cairo_paint (cr);
+		cairo_destroy (cr);
+		cairo_surface_destroy (old_fading_surface);
+	} else {
+		mw->fading_surface = cairo_surface_create_similar (mw->surface,
+								   cairo_surface_get_content (mw->surface),
+								   mw->width, mw->height);
+		cr = cairo_create (mw->fading_surface);
+		cairo_set_source_surface (cr, mw->surface, 0, 0);
+		cairo_paint (cr);
+		cairo_destroy (cr);
+	}
+
+	if (mw->end_surface != NULL)
+		cairo_surface_destroy (mw->end_surface);
 
 	mw->end_surface = new_surface;
 	mw->fade_start_time = get_current_time ();
