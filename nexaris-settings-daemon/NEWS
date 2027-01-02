@@ -1,5 +1,6 @@
 ### nexaris-settings-daemon 1.29.1
 
+  * a11y: bridge the global accessibility setting to toolkit accessibility
   * mouse: apply pointer and touchpad settings through Wayfire on GTK4 builds without the X11 backend
   * background: don't initialize alpha channel
   * wayland/background: respect show-desktop-icons setting

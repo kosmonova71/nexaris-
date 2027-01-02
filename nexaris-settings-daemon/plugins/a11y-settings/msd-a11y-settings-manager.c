@@ -42,6 +42,7 @@ struct MsdA11ySettingsManagerPrivate
 {
         GSettings *interface_settings;
         GSettings *a11y_apps_settings;
+        GSettings *accessibility_settings;
 };
 
 enum {
@@ -55,28 +56,44 @@ G_DEFINE_TYPE_WITH_PRIVATE (MsdA11ySettingsManager, msd_a11y_settings_manager, G
 static gpointer manager_object = NULL;
 
 static void
+update_toolkit_accessibility (MsdA11ySettingsManager *manager)
+{
+	gboolean accessibility_enabled;
+	gboolean screen_reader;
+	gboolean keyboard;
+
+	accessibility_enabled = manager->priv->accessibility_settings &&
+		g_settings_get_boolean (manager->priv->accessibility_settings, "enable");
+	screen_reader = g_settings_get_boolean (manager->priv->a11y_apps_settings, "screen-reader-enabled");
+	keyboard = g_settings_get_boolean (manager->priv->a11y_apps_settings, "screen-keyboard-enabled");
+
+	g_settings_set_boolean (manager->priv->interface_settings, "accessibility",
+	                        accessibility_enabled || screen_reader || keyboard);
+}
+
+static void
 apps_settings_changed (GSettings              *settings G_GNUC_UNUSED,
 		       const char             *key,
 		       MsdA11ySettingsManager *manager)
 {
-	gboolean screen_reader, keyboard;
-
 	if (g_str_equal (key, "screen-reader-enabled") == FALSE &&
 	    g_str_equal (key, "screen-keyboard-enabled") == FALSE)
 		return;
 
 	g_debug ("screen reader or OSK enablement changed");
+	update_toolkit_accessibility (manager);
+}
 
-	screen_reader = g_settings_get_boolean (manager->priv->a11y_apps_settings, "screen-reader-enabled");
-	keyboard = g_settings_get_boolean (manager->priv->a11y_apps_settings, "screen-keyboard-enabled");
+static void
+accessibility_settings_changed (GSettings              *settings G_GNUC_UNUSED,
+				const char             *key,
+				MsdA11ySettingsManager *manager)
+{
+	if (!g_str_equal (key, "enable"))
+		return;
 
-	if (screen_reader || keyboard) {
-		g_debug ("Enabling accessibility, screen reader or OSK enabled");
-		g_settings_set_boolean (manager->priv->interface_settings, "accessibility", TRUE);
-	} else if (screen_reader == FALSE && keyboard == FALSE) {
-		g_debug ("Disabling accessibility, screen reader and OSK disabled");
-		g_settings_set_boolean (manager->priv->interface_settings, "accessibility", FALSE);
-	}
+	g_debug ("global accessibility enablement changed");
+	update_toolkit_accessibility (manager);
 }
 
 gboolean
@@ -88,17 +105,29 @@ msd_a11y_settings_manager_start (MsdA11ySettingsManager *manager,
 
 	manager->priv->interface_settings = g_settings_new ("org.nexaris.interface");
 	manager->priv->a11y_apps_settings = g_settings_new ("org.gnome.desktop.a11y.applications");
+	{
+		GSettingsSchemaSource *source = g_settings_schema_source_get_default ();
+		GSettingsSchema *schema = source ?
+			g_settings_schema_source_lookup (source, "org.nexaris.accessibility", TRUE) :
+			NULL;
+
+		if (schema) {
+			manager->priv->accessibility_settings = g_settings_new_full (schema, NULL, NULL);
+			g_settings_schema_unref (schema);
+		} else {
+			g_warning ("The org.nexaris.accessibility schema is not installed");
+		}
+	}
 
 	g_signal_connect (G_OBJECT (manager->priv->a11y_apps_settings), "changed",
 			  G_CALLBACK (apps_settings_changed), manager);
+	if (manager->priv->accessibility_settings)
+		g_signal_connect (G_OBJECT (manager->priv->accessibility_settings), "changed",
+				  G_CALLBACK (accessibility_settings_changed), manager);
 
-	/* If any of the screen reader or on-screen keyboard are enabled,
-	 * make sure a11y is enabled for the toolkits.
-	 * We don't do the same thing for the reverse so it's possible to
-	 * enable AT-SPI for the toolkits without using an a11y app */
-	if (g_settings_get_boolean (manager->priv->a11y_apps_settings, "screen-keyboard-enabled") ||
-	    g_settings_get_boolean (manager->priv->a11y_apps_settings, "screen-reader-enabled"))
-		g_settings_set_boolean (manager->priv->interface_settings, "accessibility", TRUE);
+	/* Keep toolkit accessibility enabled for the global switch and for
+	 * assistive applications enabled through the desktop settings. */
+	update_toolkit_accessibility (manager);
 
         nexaris_settings_profile_end (NULL);
         return TRUE;
@@ -114,6 +143,10 @@ msd_a11y_settings_manager_stop (MsdA11ySettingsManager *manager)
 	if (manager->priv->a11y_apps_settings) {
 		g_object_unref (manager->priv->a11y_apps_settings);
 		manager->priv->a11y_apps_settings = NULL;
+	}
+	if (manager->priv->accessibility_settings) {
+		g_object_unref (manager->priv->accessibility_settings);
+		manager->priv->accessibility_settings = NULL;
 	}
         g_debug ("Stopping a11y_settings manager");
 }

@@ -67,7 +67,7 @@ correctly under Wayfire.
 | libNexarisweather-gtk4 | ✅ links, zero warnings | ✅ widgets verified | ✅ | per-locale `Locations.<lang>.xml` not generated |
 | libNexariskbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | legacy indicator/layout UI remains X11-only; the panel now has a separate Wayfire-IPC keyboard-layout applet |
 | Nexaristerminal | ✅ links | ✅ verified | ✅ | resize-cell snapping and window-position restore are gone (inherent GTK4/Wayland limits); right-click popup translated into window coordinates, paste-confirmation dialog cleaned up on close-without-button, copied text trimmed without a clipboard round-trip race, Find dialog reference released on window close |
-| Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11 plugins gated; keyboard/mouse/wlrandr/clipboard/background have Wayland paths |
+| Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11 plugins gated; keyboard/mouse/wlrandr/clipboard/background have Wayland paths; global accessibility enable is wired to toolkit accessibility (runtime validation pending) |
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination; interactive DnD source paths ported; GtkUIManager edge cases need verification; eject-icon scale now uses the sidebar widget scale factor instead of the removed GTK3 root window |
 | caja-actions | ✅ builds (`make` clean) | ❌ headless smoke not yet run | ❌ | GTK4 port complete: tree views→GtkListView/GListStore, GtkComboBox→GtkDropDown, assistants→GtkStack, GtkUIManager edge cases need verification; wired into install.sh (autotools) |
 | Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout | appearance, display, keybindings, keyboard, mouse, time-admin, about-me (fingerprint: GtkAssistant→GtkStack), default-applications, accessibility, network (+ common lib) are GTK4-native; keyboard layouts/models/options use xkbregistry + Wayfire IPC (keyboard drawing preview not ported); system-info dependency-gated; windows excluded (X11/marco); typing-break deleted. Startup sizing now uses the GTK4 monitor model and clamps to the available primary-monitor geometry. |
@@ -136,10 +136,13 @@ Runtime feature gaps; none block the build.
   active layout through Wayfire's existing IPC state query/event; the legacy
   library indicator and keyboard-drawing preview remain X11-only/unported.
 - **Accessibility service coverage is partial**: the GTK4 capplet's global
-  enable toggle now uses `org.nexaris.accessibility`. The manager/schema are
-  present, but compositor integrations for magnification, colour filters,
-  text scaling, visual alerts, speech notifications, and an on-screen keyboard
-  remain unverified or unavailable.
+  enable toggle uses `org.nexaris.accessibility`, and the settings daemon now
+  reflects it into `org.nexaris.interface/accessibility` while preserving
+  automatic activation for screen-reader/on-screen-keyboard settings; runtime
+  validation is pending. The manager/schema are present, but compositor
+  integrations for magnification, colour filters, text scaling, visual alerts,
+  speech notifications, and an on-screen keyboard remain unverified or
+  unavailable.
 - **Nexariscontrol-center mouse capplet**: without X the compositor owns input
   devices, but this compositor exposes no Wayland input-device protocol (the
   legacy MATE one is not implemented either), so the capplet receives no device
@@ -399,6 +402,10 @@ The pass log lives in this section; newest entries first. Highlights:
   tracks the compositor's existing keyboard state/event IPC and switches
   layouts through `wayfire/set-keyboard-state`. The panel build and desktop
   validation pass; live applet runtime validation is pending.
+- **2027-01-02**: the settings-daemon accessibility plugin now bridges the
+  central accessibility `enable` setting to toolkit accessibility while
+  retaining the existing screen-reader/on-screen-keyboard auto-enable behavior.
+  The targeted build passes; runtime validation is pending.
 - **2026-11-30**: caja icon-container input pass; caja GtkMenu compat layer;
   caja-actions base-window `show_widget_recursive` visibility fix.
 - **2026-11-29**: current-tree verification (make clean, make check passes);
