@@ -59,13 +59,7 @@ static void help_cb (GtkAction      *action,
                             &error);
 
     if (error) {
-	GtkWidget *dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE,
-						    _("There was an error displaying help: %s"), error->message);
-	g_signal_connect (dialog, "response",
-	                  G_CALLBACK (gtk_widget_destroy),
-	                  NULL);
-	gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-	gtk_widget_set_visible (dialog, TRUE);
+	nexarisapplets_show_error (NULL, _("There was an error displaying help"), error->message);
         g_error_free (error);
         error = NULL;
     }

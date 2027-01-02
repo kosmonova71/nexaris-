@@ -730,7 +730,7 @@ static void update_fortune_dialog(FishApplet* fish)
 	/* xgettext:no-c-format */
 	label_text = g_strdup_printf (_("%s the Fish Says:"), fish->name);
 
-	text = g_strdup_printf ("<big><big>%s</big></big>", label_text);
+	text = g_markup_printf_escaped ("<big><big>%s</big></big>", label_text);
 	gtk_label_set_markup (GTK_LABEL (fish->fortune_label), text);
 	g_free (text);
 

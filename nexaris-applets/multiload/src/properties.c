@@ -182,231 +182,234 @@ on_net_threshold3_spin_button_value_changed (GtkSpinButton *spin_button,
 }
 
 static void
-color_button_set (GtkColorChooser *button,
-                  GSettings       *settings,
-                  const char      *key,
-                  GdkRGBA         *color)
+color_button_set (GtkColorDialogButton *button,
+                  GSettings            *settings,
+                  const char           *key,
+                  GdkRGBA              *color)
 {
     gchar   *color_string;
+    const GdkRGBA *rgba = gtk_color_dialog_button_get_rgba (button);
 
-    gtk_color_chooser_get_rgba (button, color);
+    if (rgba != NULL)
+        *color = *rgba;
+
     color_string = gdk_rgba_to_string (color);
     g_settings_set_string (settings, key, color_string);
     g_free (color_string);
 }
 
 static void
-on_cpuload_usr_color_button_color_set (GtkColorButton  *button,
+on_cpuload_usr_color_button_color_set (GtkColorDialogButton *button,
                                        MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_CPULOAD_USR_COLOR,
                       &(ma->graphs[graph_cpuload]->colors[cpuload_usr]));
 }
 
 static void
-on_cpuload_sys_color_button_color_set (GtkColorButton  *button,
+on_cpuload_sys_color_button_color_set (GtkColorDialogButton *button,
                                        MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_CPULOAD_SYS_COLOR,
                       &(ma->graphs[graph_cpuload]->colors[cpuload_sys]));
 }
 
 static void
-on_cpuload_nice_color_button_color_set (GtkColorButton  *button,
+on_cpuload_nice_color_button_color_set (GtkColorDialogButton *button,
                                         MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_CPULOAD_NICE_COLOR,
                       &(ma->graphs[graph_cpuload]->colors[cpuload_nice]));
 }
 
 static void
-on_cpuload_iowait_color_button_color_set (GtkColorButton  *button,
+on_cpuload_iowait_color_button_color_set (GtkColorDialogButton *button,
                                           MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_CPULOAD_IOWAIT_COLOR,
                       &(ma->graphs[graph_cpuload]->colors[cpuload_iowait]));
 }
 
 static void
-on_cpuload_free_color_button_color_set (GtkColorButton *button,
+on_cpuload_free_color_button_color_set (GtkColorDialogButton *button,
                                         MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_CPULOAD_IDLE_COLOR,
                       &(ma->graphs[graph_cpuload]->colors[cpuload_free]));
 }
 
 static void
-on_memload_user_color_button_color_set (GtkColorButton  *button,
+on_memload_user_color_button_color_set (GtkColorDialogButton *button,
                                         MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_MEMLOAD_USER_COLOR,
                       &(ma->graphs[graph_memload]->colors[memload_user]));
 }
 
 static void
-on_memload_shared_color_button_color_set (GtkColorButton  *button,
+on_memload_shared_color_button_color_set (GtkColorDialogButton *button,
                                           MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_MEMLOAD_SHARED_COLOR,
                       &(ma->graphs[graph_memload]->colors[memload_shared]));
 }
 
 static void
-on_memload_buffer_color_button_color_set (GtkColorButton  *button,
+on_memload_buffer_color_button_color_set (GtkColorDialogButton *button,
                                           MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_MEMLOAD_BUFFER_COLOR,
                       &(ma->graphs[graph_memload]->colors[memload_buffer]));
 }
 
 static void
-on_memload_cached_color_button_color_set (GtkColorButton  *button,
+on_memload_cached_color_button_color_set (GtkColorDialogButton *button,
                                           MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_MEMLOAD_CACHED_COLOR,
                       &(ma->graphs[graph_memload]->colors[memload_cached]));
 }
 
 static void
-on_memload_free_color_button_color_set (GtkColorButton  *button,
+on_memload_free_color_button_color_set (GtkColorDialogButton *button,
                                         MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_MEMLOAD_FREE_COLOR,
                       &(ma->graphs[graph_memload]->colors[memload_free]));
 }
 
 static void
-on_netload2_in_color_button_color_set (GtkColorButton  *button,
+on_netload2_in_color_button_color_set (GtkColorDialogButton *button,
                                        MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_NETLOAD2_IN_COLOR,
                       &(ma->graphs[graph_netload2]->colors[netload2_in]));
 }
 
 static void
-on_netload2_out_color_button_color_set (GtkColorButton  *button,
+on_netload2_out_color_button_color_set (GtkColorDialogButton *button,
                                         MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_NETLOAD2_OUT_COLOR,
                       &(ma->graphs[graph_netload2]->colors[netload2_out]));
 }
 
 static void
-on_netload2_loopback_color_button_color_set (GtkColorButton  *button,
+on_netload2_loopback_color_button_color_set (GtkColorDialogButton *button,
                                              MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_NETLOAD2_LOOPBACK_COLOR,
                       &(ma->graphs[graph_netload2]->colors[netload2_loopback]));
 }
 
 static void
-on_netload2_background_color_button_color_set (GtkColorButton  *button,
+on_netload2_background_color_button_color_set (GtkColorDialogButton *button,
                                                MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_NETLOAD2_BACKGROUND_COLOR,
                       &(ma->graphs[graph_netload2]->colors[netload2_background]));
 }
 
 static void
-on_netload2_gridline_color_button_color_set (GtkColorButton  *button,
+on_netload2_gridline_color_button_color_set (GtkColorDialogButton *button,
                                              MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_NETLOAD2_GRIDLINE_COLOR,
                       &(ma->graphs[graph_netload2]->colors[netload2_gridline]));
 }
 
 static void
-on_netload2_indicator_color_button_color_set (GtkColorButton  *button,
+on_netload2_indicator_color_button_color_set (GtkColorDialogButton *button,
                                               MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_NETLOAD2_INDICATOR_COLOR,
                       &(ma->graphs[graph_netload2]->colors[netload2_indicator]));
 }
 
 static void
-on_swapload_used_color_button_color_set (GtkColorButton  *button,
+on_swapload_used_color_button_color_set (GtkColorDialogButton *button,
                                          MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_SWAPLOAD_USED_COLOR,
                       &(ma->graphs[graph_swapload]->colors[swapload_used]));
 }
 
 static void
-on_swapload_free_color_button_color_set (GtkColorButton  *button,
+on_swapload_free_color_button_color_set (GtkColorDialogButton *button,
                                          MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_SWAPLOAD_FREE_COLOR,
                       &(ma->graphs[graph_swapload]->colors[swapload_free]));
 }
 
 static void
-on_loadavg_average_color_button_color_set (GtkColorButton  *button,
+on_loadavg_average_color_button_color_set (GtkColorDialogButton *button,
                                            MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_LOADAVG_AVERAGE_COLOR,
                       &(ma->graphs[graph_loadavg]->colors[loadavg_average]));
 }
 
 static void
-on_loadavg_background_color_button_color_set (GtkColorButton  *button,
+on_loadavg_background_color_button_color_set (GtkColorDialogButton *button,
                                               MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_LOADAVG_BACKGROUND_COLOR,
                       &(ma->graphs[graph_loadavg]->colors[loadavg_background]));
 }
 
 static void
-on_loadavg_gridline_color_button_color_set (GtkColorButton  *button,
+on_loadavg_gridline_color_button_color_set (GtkColorDialogButton *button,
                                             MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_LOADAVG_GRIDLINE_COLOR,
                       &(ma->graphs[graph_loadavg]->colors[loadavg_gridline]));
 }
 
 static void
-on_diskload_read_color_button_color_set (GtkColorButton  *button,
+on_diskload_read_color_button_color_set (GtkColorDialogButton *button,
                                          MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_DISKLOAD_READ_COLOR,
                       &(ma->graphs[graph_diskload]->colors[diskload_read]));
 }
 
 static void
-on_diskload_write_color_button_color_set (GtkColorButton  *button,
+on_diskload_write_color_button_color_set (GtkColorDialogButton *button,
                                           MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_DISKLOAD_WRITE_COLOR,
                       &(ma->graphs[graph_diskload]->colors[diskload_write]));
 }
 
 static void
-on_diskload_free_color_button_color_set (GtkColorButton  *button,
+on_diskload_free_color_button_color_set (GtkColorDialogButton *button,
                                          MultiloadApplet *ma)
 {
-    color_button_set (GTK_COLOR_CHOOSER (button),
+    color_button_set (button,
                       ma->settings, KEY_DISKLOAD_FREE_COLOR,
                       &(ma->graphs[graph_diskload]->colors[diskload_free]));
 }
@@ -530,7 +533,7 @@ read_color_button (GtkWidget    *widget,
         gdk_rgba_parse (&color, "#000000");
     }
     g_free (color_string);
-    gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (widget), &color);
+    gtk_color_dialog_button_set_rgba (GTK_COLOR_DIALOG_BUTTON (widget), &color);
 
     if (!g_settings_is_writable (settings, key))
         hard_set_sensitive (widget, FALSE);

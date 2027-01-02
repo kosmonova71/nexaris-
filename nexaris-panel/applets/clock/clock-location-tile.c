@@ -521,14 +521,18 @@ format_time (struct tm   *now,
         hours = offset / 3600;
         minutes = labs (offset % 3600) / 60;
 
-        if (minutes != 0) {
-                tmp = g_strdup_printf ("%s <small>%s %+ld:%ld</small>", buf, tzname, hours, minutes);
-        }
-        else if (hours != 0) {
-                tmp = g_strdup_printf ("%s <small>%s %+ld</small>", buf, tzname, hours);
-        }
-        else {
-                tmp = g_strdup_printf ("%s <small>%s</small>", buf, tzname);
+        {
+                char *escaped_tz = g_markup_escape_text (tzname, -1);
+                if (minutes != 0) {
+                        tmp = g_strdup_printf ("%s <small>%s %+ld:%ld</small>", buf, escaped_tz, hours, minutes);
+                }
+                else if (hours != 0) {
+                        tmp = g_strdup_printf ("%s <small>%s %+ld</small>", buf, escaped_tz, hours);
+                }
+                else {
+                        tmp = g_strdup_printf ("%s <small>%s</small>", buf, escaped_tz);
+                }
+                g_free (escaped_tz);
         }
 
         utf8 = g_locale_to_utf8 (tmp, -1, NULL, NULL, NULL);
@@ -604,8 +608,11 @@ clock_location_tile_refresh (ClockLocationTile *this, gboolean force_refresh)
         copy_tm (&now, &(priv->last_refresh));
         priv->last_offset = clock_location_get_offset (priv->location);
 
-        tmp = g_strdup_printf ("<big><b>%s</b></big>",
-                               clock_location_get_display_name (priv->location));
+        {
+                char *escaped_name = g_markup_escape_text (clock_location_get_display_name (priv->location), -1);
+                tmp = g_strdup_printf ("<big><b>%s</b></big>", escaped_name);
+                g_free (escaped_name);
+        }
         gtk_label_set_markup (GTK_LABEL (priv->city_label), tmp);
         g_free (tmp);
 

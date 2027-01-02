@@ -350,13 +350,29 @@ show_confirm_missing_permissions_dialog (PropertyPage             *page,
    */
   primary = g_strdup_printf (_("Caja needs to add some permissions to your folder \"%s\" in order to share it"),
 			     display_name);
-  secondary = g_strdup_printf (_("The folder \"%s\" needs the following extra permissions for sharing to work:\n"
-				 "%s%s%s"
-				 "Do you want Caja to add these permissions to the folder automatically?"),
+  {
+    GString *perms = g_string_new ("");
+
+    if (need_mask & S_IRGRP)
+      g_string_append (perms, _("  - read permission by group\n"));
+    if (need_mask & S_IROTH)
+      g_string_append (perms, _("  - read permission by others\n"));
+    if (need_mask & S_IWGRP)
+      g_string_append (perms, _("  - write permission by group\n"));
+    if (need_mask & S_IWOTH)
+      g_string_append (perms, _("  - write permission by others\n"));
+    if (need_mask & S_IXGRP)
+      g_string_append (perms, _("  - execute permission by group\n"));
+    if (need_mask & S_IXOTH)
+      g_string_append (perms, _("  - execute permission by others\n"));
+
+    secondary = g_strdup_printf (_("The folder \"%s\" needs the following extra permissions for sharing to work:\n"
+				     "%s"
+				     "Do you want Caja to add these permissions to the folder automatically?"),
 				display_name,
-				(need_mask & (S_IRGRP | S_IROTH)) ? _("  - read permission by others\n") : "",
-				(need_mask & (S_IWGRP | S_IWOTH)) ? _("  - write permission by others\n") : "",
-				(need_mask & (S_IXGRP | S_IXOTH)) ? _("  - execute permission by others\n") : "");
+				perms->str);
+    g_string_free (perms, TRUE);
+  }
   g_free (display_name);
 
   share_dialog_add_label (box, primary);
@@ -1116,9 +1132,14 @@ get_share_info_for_file_info (CajaFileInfo *file, ShareInfo **share_info, gboole
 
       share_name = uri + strlen (NETWORK_SHARE_PREFIX);
 
-      /* FIXME: NULL GError */
-      if (!shares_get_share_info_for_share_name (share_name, share_info, NULL))
+      GError *error = NULL;
+      if (!shares_get_share_info_for_share_name (share_name, share_info, &error))
         {
+          if (error != NULL)
+            {
+              g_warning ("shares_get_share_info_for_share_name: %s", error->message);
+              g_clear_error (&error);
+            }
           *share_info = NULL;
           *is_shareable = TRUE; /* it *has* the prefix, anyway... we are just unsynchronized with what nexaris-vfs thinks */
         }
@@ -1137,9 +1158,18 @@ get_share_info_for_file_info (CajaFileInfo *file, ShareInfo **share_info, gboole
   if (!local_path || !g_file_is_native(f))
     goto out;
 
-  /* FIXME: NULL GError */
-  if (!shares_get_share_info_for_path (local_path, share_info, NULL))
-    goto out;
+  {
+    GError *error = NULL;
+    if (!shares_get_share_info_for_path (local_path, share_info, &error))
+      {
+        if (error != NULL)
+          {
+            g_warning ("shares_get_share_info_for_path: %s", error->message);
+            g_clear_error (&error);
+          }
+        goto out;
+      }
+  }
 
   *is_shareable = TRUE;
 

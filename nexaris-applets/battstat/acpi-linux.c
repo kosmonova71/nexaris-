@@ -383,7 +383,7 @@ gboolean acpi_process_event (struct acpi_info * acpiinfo)
             result = FALSE;
     }
 
-    g_string_free (buffer, FALSE);
+    (void) g_string_free (buffer, TRUE);
     return result;
 }
 

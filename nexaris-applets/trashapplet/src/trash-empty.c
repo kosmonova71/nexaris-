@@ -30,8 +30,8 @@
 #include "config.h"
 
 /* only one concurrent trash empty operation can occur */
-static GtkDialog          *trash_empty_confirm_dialog;
 static GtkDialog          *trash_empty_dialog;
+static GtkWidget          *trash_empty_confirm_dialog;
 static GtkProgressBar     *trash_empty_progress_bar;
 static GtkLabel           *trash_empty_location;
 static GtkLabel           *trash_empty_file;
@@ -286,28 +286,34 @@ trash_empty_require_confirmation (void)
   return confirm_trash;
 }
 
-static void
-trash_empty_confirmation_response (GtkDialog *dialog,
-                                   gint       response_id,
-                                   gpointer   user_data)
-{
-  if (response_id == GTK_RESPONSE_YES)
-    trash_empty_start (GTK_WIDGET (dialog));
-
-  gtk_widget_destroy (GTK_WIDGET (dialog));
-  g_assert (trash_empty_confirm_dialog == NULL);
-}
-
 /*
  * The code in trash_empty_show_confirmation_dialog() was taken from
  * libcaja-private/caja-file-operations.c (confirm_empty_trash)
  * by Michiel Sikkes <michiel@eyesopened.nl> and adapted for the applet.
  */
 static void
+trash_empty_confirm_cancel (GtkButton *button, gpointer data)
+{
+    GtkWidget *dialog = GTK_WIDGET (data);
+
+    trash_empty_confirm_dialog = NULL;
+    gtk_window_destroy (GTK_WINDOW (dialog));
+}
+
+static void
+trash_empty_confirm_empty (GtkButton *button, gpointer data)
+{
+    GtkWidget *dialog = GTK_WIDGET (data);
+
+    trash_empty_start (dialog);
+    trash_empty_confirm_dialog = NULL;
+    gtk_window_destroy (GTK_WINDOW (dialog));
+}
+
+static void
 trash_empty_show_confirmation_dialog (GtkWidget *parent)
 {
-  GtkWidget *dialog;
-  GtkWidget *button;
+  GtkWidget *dialog, *content, *label, *buttons;
 
   if (!trash_empty_require_confirmation ())
     {
@@ -315,42 +321,46 @@ trash_empty_show_confirmation_dialog (GtkWidget *parent)
       return;
     }
 
-  dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL,
-                                   GTK_MESSAGE_WARNING,
-                                   GTK_BUTTONS_NONE,
-                                   _("Empty all of the items from "
-                                     "the trash?"));
-  trash_empty_confirm_dialog = GTK_DIALOG (dialog);
+  dialog = gtk_window_new (GTK_WINDOW_TOPLEVEL);
+  gtk_window_set_title (GTK_WINDOW (dialog), _("Empty Trash?"));
+  gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
+  if (parent)
+    gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (parent));
+
+  content = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
+  gtk_window_set_child (GTK_WINDOW (dialog), content);
+
+  label = gtk_label_new (_("Empty all of the items from the trash?"));
+  gtk_label_set_justify (GTK_LABEL (label), GTK_JUSTIFY_LEFT);
+  gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
+  gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+  gtk_box_pack_start (GTK_BOX (content), label, FALSE, FALSE, 12);
+
+  label = gtk_label_new (_("If you choose to empty the trash, all items in it will be permanently lost. Please note that you can also delete them separately."));
+  gtk_label_set_justify (GTK_LABEL (label), GTK_JUSTIFY_LEFT);
+  gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
+  gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+  gtk_box_pack_start (GTK_BOX (content), label, FALSE, FALSE, 12);
+
+  buttons = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
+  gtk_box_pack_end (GTK_BOX (content), buttons, FALSE, FALSE, 0);
+
+  GtkWidget *cancel = gtk_button_new_with_label (_("_Cancel"));
+  GtkWidget *empty = gtk_button_new_with_label (_("_Empty Trash"));
+  gtk_box_pack_start (GTK_BOX (buttons), cancel, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (buttons), empty, FALSE, FALSE, 0);
+
+  g_signal_connect (cancel, "clicked", G_CALLBACK (trash_empty_confirm_cancel), dialog);
+  g_signal_connect (empty, "clicked", G_CALLBACK (trash_empty_confirm_empty), dialog);
+
+  trash_empty_confirm_dialog = dialog;
   g_object_add_weak_pointer (G_OBJECT (dialog),
                              (gpointer *) &trash_empty_confirm_dialog);
 
-  gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-                                            _("If you choose to empty "
-                                              "the trash, all items in "
-                                              "it will be permanently "
-                                              "lost. Please note that "
-                                              "you can also delete them "
-                                              "separately."));
-
   atk_object_set_role (gtk_widget_get_accessible (dialog), ATK_ROLE_ALERT);
 
-  gtk_dialog_add_button (GTK_DIALOG (dialog), "gtk-cancel",
-                         GTK_RESPONSE_CANCEL);
-
-  button = gtk_button_new_with_mnemonic (_("_Empty Trash"));
-  gtk_widget_set_visible (button, TRUE);
-  gtk_widget_set_can_default (button, TRUE);
-
-  gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button,
-                                GTK_RESPONSE_YES);
-
-  gtk_dialog_set_default_response (GTK_DIALOG (dialog),
-                                   GTK_RESPONSE_YES);
-
-  gtk_widget_set_visible (dialog, TRUE);
-
-  g_signal_connect (dialog, "response",
-                    G_CALLBACK (trash_empty_confirmation_response), NULL);
+  gtk_widget_show (dialog);
+  gtk_window_present (GTK_WINDOW (dialog));
 }
 
 void

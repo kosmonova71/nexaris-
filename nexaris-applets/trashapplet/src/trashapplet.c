@@ -407,7 +407,6 @@ error_dialog (TrashApplet *applet, const gchar *error, ...)
 {
   va_list args;
   gchar *error_string;
-  GtkWidget *dialog;
 
   g_return_if_fail (error != NULL);
 
@@ -415,17 +414,7 @@ error_dialog (TrashApplet *applet, const gchar *error, ...)
   error_string = g_strdup_vprintf (error, args);
   va_end (args);
 
-  dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL,
-                                   GTK_MESSAGE_ERROR, GTK_BUTTONS_OK,
-                                   "%s", error_string);
-
-  g_signal_connect (dialog, "response",
-                    G_CALLBACK (gtk_widget_destroy),
-                    NULL);
-
-  gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-  gtk_widget_set_visible (dialog, TRUE);
-
+  nexarisapplets_show_error (NULL, _("Error"), error_string);
   g_free (error_string);
 }
 
@@ -522,88 +511,121 @@ trash_applet_show_about (GtkAction   *action,
     gtk_widget_set_visible (about, TRUE);
 }
 
+typedef struct {
+    GtkWidget *window;
+    GMainLoop *loop;
+    int response;
+} ConfirmData;
+
+static void
+confirm_cancel_clicked (GtkButton *button, gpointer data)
+{
+    ConfirmData *d = data;
+    d->response = GTK_RESPONSE_CANCEL;
+    g_main_loop_quit (d->loop);
+}
+
+static void
+confirm_delete_clicked (GtkButton *button, gpointer data)
+{
+    ConfirmData *d = data;
+    d->response = GTK_RESPONSE_YES;
+    g_main_loop_quit (d->loop);
+}
+
 static gboolean
 confirm_delete_immediately (GtkWidget *parent_view,
                             gint num_files,
                             gboolean all)
 {
-  GtkWidget *dialog, *hbox, *vbox, *image, *label;
-  GtkRoot *root;
-  gchar *str, *prompt, *detail;
-  int response;
+    GtkWidget *dialog, *hbox, *vbox, *image, *label, *buttons;
+    GtkRoot *root;
+    gchar *str, *prompt, *detail;
+    ConfirmData data;
 
-  dialog = gtk_dialog_new ();
-  atk_object_set_role (gtk_widget_get_accessible (dialog), ATK_ROLE_ALERT);
-  gtk_window_set_title (GTK_WINDOW (dialog), _("Delete Immediately?"));
-  gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
-  gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
+    dialog = gtk_window_new (GTK_WINDOW_TOPLEVEL);
+    atk_object_set_role (gtk_widget_get_accessible (dialog), ATK_ROLE_ALERT);
+    gtk_window_set_title (GTK_WINDOW (dialog), _("Delete Immediately?"));
+    gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
+    gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 
-  root = gtk_widget_get_root (parent_view);
-  if (GTK_IS_WINDOW (root))
-    gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (root));
-  gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
+    root = gtk_widget_get_root (parent_view);
+    if (GTK_IS_WINDOW (root))
+        gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (root));
+    gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
 
-  gtk_box_set_spacing (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), 14);
+    GtkWidget *content = gtk_box_new (GTK_ORIENTATION_VERTICAL, 14);
+    gtk_window_set_child (GTK_WINDOW (dialog), content);
 
-  hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
-  gtk_container_set_border_width (GTK_CONTAINER (hbox), 5);
-  gtk_widget_set_visible (hbox, TRUE);
-  gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), hbox,
-                      FALSE, FALSE, 0);
+    gtk_box_set_spacing (GTK_BOX (content), 14);
 
-  image = gtk_image_new_from_icon_name ("dialog-question",
-                                        GTK_ICON_SIZE_DIALOG);
-  gtk_widget_set_halign (image, GTK_ALIGN_CENTER);
-  gtk_widget_set_valign (image, GTK_ALIGN_START);
-  gtk_widget_set_visible (image, TRUE);
-  gtk_box_pack_start (GTK_BOX (hbox), image, FALSE, FALSE, 0);
+    hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
+    gtk_container_set_border_width (GTK_CONTAINER (hbox), 5);
+    gtk_widget_set_visible (hbox, TRUE);
+    gtk_box_pack_start (GTK_BOX (content), hbox, FALSE, FALSE, 0);
 
-  vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
-  gtk_box_pack_start (GTK_BOX (hbox), vbox, TRUE, TRUE, 0);
-  gtk_widget_set_visible (vbox, TRUE);
+    image = gtk_image_new_from_icon_name ("dialog-question", GTK_ICON_SIZE_DIALOG);
+    gtk_widget_set_halign (image, GTK_ALIGN_CENTER);
+    gtk_widget_set_valign (image, GTK_ALIGN_START);
+    gtk_widget_set_visible (image, TRUE);
+    gtk_box_pack_start (GTK_BOX (hbox), image, FALSE, FALSE, 0);
 
-  if (all)
+    vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
+    gtk_box_pack_start (GTK_BOX (hbox), vbox, TRUE, TRUE, 0);
+    gtk_widget_set_visible (vbox, TRUE);
+
+    if (all)
     {
-      prompt = _("Cannot move items to trash, do you want to delete them immediately?");
-      detail = g_strdup_printf ("None of the %d selected items can be moved to the Trash", num_files);
+        prompt = _("Cannot move items to trash, do you want to delete them immediately?");
+        detail = g_strdup_printf ("None of the %d selected items can be moved to the Trash", num_files);
     }
-  else
+    else
     {
-      prompt = _("Cannot move some items to trash, do you want to delete these immediately?");
-      detail = g_strdup_printf ("%d of the selected items cannot be moved to the Trash", num_files);
+        prompt = _("Cannot move some items to trash, do you want to delete these immediately?");
+        detail = g_strdup_printf ("%d of the selected items cannot be moved to the Trash", num_files);
     }
 
-  str = g_strconcat ("<span weight=\"bold\" size=\"larger\">",
-                     prompt, "</span>", NULL);
-  label = gtk_label_new (str);
-  gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
-  gtk_label_set_justify (GTK_LABEL (label), GTK_JUSTIFY_LEFT);
-  gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
-  gtk_label_set_xalign (GTK_LABEL (label), 0.0);
-  gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
-  gtk_widget_set_visible (label, TRUE);
-  g_free (str);
+    str = g_strconcat ("<span weight=\"bold\" size=\"larger\">",
+                       prompt, "</span>", NULL);
+    label = gtk_label_new (str);
+    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
+    gtk_label_set_justify (GTK_LABEL (label), GTK_JUSTIFY_LEFT);
+    gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
+    gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+    gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
+    gtk_widget_set_visible (label, TRUE);
+    g_free (str);
 
-  label = gtk_label_new (detail);
-  gtk_label_set_justify (GTK_LABEL (label), GTK_JUSTIFY_LEFT);
-  gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
-  gtk_label_set_xalign (GTK_LABEL (label), 0.0);
-  gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
-  gtk_widget_set_visible (label, TRUE);
-  g_free (detail);
+    label = gtk_label_new (detail);
+    gtk_label_set_justify (GTK_LABEL (label), GTK_JUSTIFY_LEFT);
+    gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
+    gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+    gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
+    gtk_widget_set_visible (label, TRUE);
+    g_free (detail);
 
-  gtk_dialog_add_button (GTK_DIALOG (dialog), "gtk-cancel",
-                         GTK_RESPONSE_CANCEL);
-  gtk_dialog_add_button (GTK_DIALOG (dialog), "gtk-delete",
-                         GTK_RESPONSE_YES);
-  gtk_dialog_set_default_response (GTK_DIALOG (dialog),
-                                   GTK_RESPONSE_YES);
+    buttons = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
+    gtk_box_pack_end (GTK_BOX (content), buttons, FALSE, FALSE, 0);
 
-  response = gtk_dialog_run (GTK_DIALOG (dialog));
+    GtkWidget *cancel = gtk_button_new_with_label (_("_Cancel"));
+    GtkWidget *delete = gtk_button_new_with_label (_("_Delete"));
+    gtk_box_pack_start (GTK_BOX (buttons), cancel, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (buttons), delete, FALSE, FALSE, 0);
 
-  gtk_widget_destroy (GTK_WIDGET (dialog));
+    data.window = dialog;
+    data.loop = g_main_loop_new (NULL, FALSE);
+    data.response = GTK_RESPONSE_CANCEL;
 
-  return response == GTK_RESPONSE_YES;
+    g_signal_connect (cancel, "clicked", G_CALLBACK (confirm_cancel_clicked), &data);
+    g_signal_connect (delete, "clicked", G_CALLBACK (confirm_delete_clicked), &data);
+
+    gtk_widget_show (dialog);
+    gtk_window_present (GTK_WINDOW (dialog));
+    g_main_loop_run (data.loop);
+    g_main_loop_unref (data.loop);
+    gtk_widget_destroy (dialog);
+
+    return data.response == GTK_RESPONSE_YES;
 }
 
 static void

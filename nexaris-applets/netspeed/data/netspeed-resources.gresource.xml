@@ -4,5 +4,6 @@
     <file compressed="true">netspeed-details.ui</file>
     <file compressed="true">netspeed-menu.xml</file>
     <file compressed="true">netspeed-preferences.ui</file>
+    <file compressed="true">connect-dialog.ui</file>
   </gresource>
 </gresources>

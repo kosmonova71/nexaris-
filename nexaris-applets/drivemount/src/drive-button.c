@@ -566,7 +566,6 @@ static void
 open_drive (DriveButton *self,
             GtkWidget   *item)
 {
-    GtkWidget *dialog;
     GError *error = NULL;
     GFile *file = NULL;
     GList *files = NULL;
@@ -604,21 +603,9 @@ open_drive (DriveButton *self,
     }
 
     if (!app_info || error) {
-        dialog = gtk_message_dialog_new (GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (self))),
-                                                     GTK_DIALOG_DESTROY_WITH_PARENT,
-                                                     GTK_MESSAGE_ERROR,
-                                                     GTK_BUTTONS_OK,
-                                                     _("Cannot execute Caja"));
-        if (error)
-            gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog), "%s", error->message);
-        else
-            gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog), "Could not find Caja");
-
-        g_signal_connect (dialog, "response",
-                          G_CALLBACK (gtk_widget_destroy),
-                          NULL);
-
-        gtk_widget_set_visible (dialog, TRUE);
+        nexarisapplets_show_error (GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (self))),
+                                  _("Cannot execute Caja"),
+                                  error ? error->message : _("Could not find Caja"));
         g_error_free (error);
     }
 
@@ -699,6 +686,9 @@ gvm_check_dvd_only (const char *udi,
     char *path;
     gboolean retval;
 
+    (void) udi;
+    (void) device;
+
     path = g_build_path (G_DIR_SEPARATOR_S, mount_point, "video_ts", NULL);
     retval = g_file_test (path, G_FILE_TEST_IS_DIR);
     g_free (path);
@@ -719,7 +709,7 @@ static gboolean
 check_dvd_video (DriveButton *self)
 {
     GFile *file;
-    char *udi, *device_path, *mount_path;
+    char *device_path, *mount_path;
     gboolean result;
     GMount *mount;
 
@@ -742,13 +732,10 @@ check_dvd_video (DriveButton *self)
 
     device_path = g_volume_get_identifier (self->volume,
                                            G_VOLUME_IDENTIFIER_KIND_UNIX_DEVICE);
-    udi = g_volume_get_identifier (self->volume,
-                                   G_VOLUME_IDENTIFIER_KIND_HAL_UDI);
 
-    result = gvm_check_dvd_only (udi, device_path, mount_path);
+    result = gvm_check_dvd_only (NULL, device_path, mount_path);
 
     g_free (device_path);
-    g_free (udi);
     g_free (mount_path);
 
     return result;

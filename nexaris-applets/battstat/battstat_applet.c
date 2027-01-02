@@ -147,8 +147,7 @@ battstat_error_dialog (GtkWidget  *applet,
 {
     GtkWidget *dialog;
 
-    dialog = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_ERROR,
-                                     GTK_BUTTONS_OK, "%s", msg);
+    dialog = nexarisapplets_message_dialog_error (msg);
 
     g_signal_connect_swapped (dialog, "response",
                               G_CALLBACK (gtk_widget_destroy),
@@ -271,7 +270,7 @@ battery_full_dialog (GtkWidget *applet)
     cairo_surface_t *surface;
 
     gchar *new_label;
-    dialog = gtk_dialog_new_with_buttons (_("Battery Notice"),
+    dialog = nexarisapplets_dialog_new_with_buttons (_("Battery Notice"),
                                           NULL,
                                           GTK_DIALOG_DESTROY_WITH_PARENT,
                                           "gtk-ok",
@@ -429,14 +428,14 @@ battery_low_dialog (ProgressData  *battery,
         return;
 
     battery->battery_low_dialog =
-            gtk_dialog_new_with_buttons (_("Battery Notice"),
+            nexarisapplets_dialog_new_with_buttons (_("Battery Notice"),
                                          NULL,
                                          GTK_DIALOG_DESTROY_WITH_PARENT,
                                          "gtk-ok",
                                          GTK_RESPONSE_ACCEPT,
                                          NULL);
 
-    gtk_dialog_set_default_response (GTK_DIALOG (battery->battery_low_dialog),
+    nexarisapplets_dialog_set_default_response (GTK_DIALOG (battery->battery_low_dialog),
                                      GTK_RESPONSE_ACCEPT);
 
     g_signal_connect_swapped (battery->battery_low_dialog, "response",

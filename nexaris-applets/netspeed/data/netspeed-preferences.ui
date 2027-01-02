@@ -50,10 +50,10 @@
                           </object>
 </child>
                         <child>
-                          <object class="GtkComboBoxText" id="network_device_combo">
+                          <object class="GtkDropDown" id="network_device_combo">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <signal name="changed" handler="on_network_device_combo_changed" swapped="no"/>
+                            <signal name="notify::selected" handler="on_network_device_combo_changed" swapped="no"/>
                           </object>
 </child>
                       </object>

@@ -270,14 +270,14 @@ invest_applet_preferences_cb (GtkAction    *action,
     gchar *symbols_text;
     gint response, refresh_interval, cycle_interval;
 
-    dialog = gtk_dialog_new_with_buttons (_("Investment Applet Preferences"),
+    dialog = nexarisapplets_dialog_new_with_buttons (_("Investment Applet Preferences"),
                                           NULL,
                                           GTK_DIALOG_MODAL,
                                           _("_Cancel"), GTK_RESPONSE_CANCEL,
                                           _("_OK"), GTK_RESPONSE_OK,
                                           NULL);
 
-    gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_OK);
+    nexarisapplets_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_OK);
     gtk_window_set_default_size (GTK_WINDOW (dialog), 350, 150);
 
     content_area = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
@@ -411,15 +411,7 @@ invest_applet_help_cb (GtkAction    *action,
     gtk_show_uri_on_window (NULL, "help:nexaris-invest-applet", gtk_get_current_event_time (), &error);
 
     if (error) {
-        GtkWidget *dialog = gtk_message_dialog_new (NULL,
-                                                    GTK_DIALOG_DESTROY_WITH_PARENT,
-                                                    GTK_MESSAGE_ERROR,
-                                                    GTK_BUTTONS_CLOSE,
-                                                    _("Could not display help"));
-        gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-                                                  "%s", error->message);
-        gtk_dialog_run (GTK_DIALOG (dialog));
-        gtk_widget_destroy (dialog);
+        nexarisapplets_show_error (NULL, _("Could not display help"), error->message);
         g_error_free (error);
     }
 }

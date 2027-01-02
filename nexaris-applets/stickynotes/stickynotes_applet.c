@@ -215,20 +215,29 @@ stickynotes_applet_init (NexarisPanelApplet *nexaris_panel_applet)
      */
 
     screen = gtk_widget_get_display (GTK_WIDGET (nexaris_panel_applet));
+    screen_height = 0;
 #ifdef GDK_WINDOWING_X11
-    if (GDK_IS_X11_DISPLAY (gdk_screen_get_display (screen)))
-        screen_height = HeightOfScreen (gdk_x11_screen_get_xscreen (screen)) / scale;
-
+    if (GDK_IS_X11_DISPLAY (screen))
+        screen_height = HeightOfScreen (gdk_x11_display_get_xscreen (screen)) / scale;
     else
+#endif
     {
         /*No root window or primary monitor in wayland unless compositors add it back*/
         GdkRectangle geometry = {0};
-        GdkMonitor *monitor;
-        monitor = gdk_display_get_monitor (gdk_screen_get_display (screen), 0);
-        gdk_monitor_get_geometry (monitor, &geometry);
+        GListModel *monitors = gdk_display_get_monitors (screen);
+
+        if (monitors != NULL && g_list_model_get_n_items (monitors) > 0) {
+            GdkMonitor *monitor = g_list_model_get_item (monitors, 0);
+
+            if (monitor != NULL) {
+                gdk_monitor_get_geometry (monitor, &geometry);
+                g_object_unref (monitor);
+            }
+        }
+        if (monitors != NULL)
+            g_object_unref (monitors);
         screen_height = geometry.height;
     }
-#endif
 
     stickynotes->max_height = (int) (0.8 * (double) screen_height);
 
@@ -557,9 +566,9 @@ stickynotes_applet_update_prefs (void)
                                   fixed_size);
     stickynotes->force_fixed_size = fixed_size;
 
-    gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (stickynotes->w_prefs_color),
+    nexarisapplets_color_chooser_set_rgba (GTK_COLOR_CHOOSER (stickynotes->w_prefs_color),
                                 &color);
-    gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (stickynotes->w_prefs_font_color),
+    nexarisapplets_color_chooser_set_rgba (GTK_COLOR_CHOOSER (stickynotes->w_prefs_font_color),
                                 &font_color);
 
     gtk_font_button_set_font_name (GTK_FONT_BUTTON (stickynotes->w_prefs_font),

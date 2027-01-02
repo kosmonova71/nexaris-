@@ -25,6 +25,45 @@
 #define GET_WIDGET(x) (GTK_WIDGET (gtk_builder_get_object (builder, (x))))
 #define NUM_THEME_DIRECTORIES 2
 
+static void
+show_error (GtkWindow *parent, const gchar *summary, const gchar *detail)
+{
+    GtkAlertDialog *dialog = gtk_alert_dialog_new ("%s", summary);
+
+    gtk_alert_dialog_set_detail (dialog, detail);
+    gtk_alert_dialog_set_modal (dialog, TRUE);
+    gtk_alert_dialog_show (dialog, parent);
+}
+
+static void
+theme_item_setup (GtkListItem *list_item, gpointer user_data)
+{
+    GtkWidget *label = gtk_label_new (NULL);
+
+    gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+    gtk_list_item_set_child (list_item, label);
+}
+
+static void
+theme_item_bind (GtkListItem *list_item, gpointer user_data)
+{
+    GtkWidget *label = gtk_list_item_get_child (list_item);
+    const gchar *name = gtk_list_item_get_item (list_item);
+
+    gtk_label_set_text (GTK_LABEL (label), name);
+}
+
+static void
+free_theme_paths (GPtrArray *paths)
+{
+    guint i;
+
+    for (i = 0; i < paths->len; i++)
+        g_free (g_ptr_array_index (paths, i));
+
+    g_ptr_array_unref (paths);
+}
+
 static char *theme_directories[NUM_THEME_DIRECTORIES];
 
 enum {
@@ -97,7 +136,6 @@ int
 load_theme (EyesApplet  *eyes_applet,
             const gchar *theme_dir)
 {
-    GtkWidget *dialog;
     FILE      *theme_file = NULL;
     gchar     *file_name;
 
@@ -115,15 +153,9 @@ load_theme (EyesApplet  *eyes_applet,
 
     /* if it's still NULL we've got a major problem */
     if (theme_file == NULL) {
-        dialog = gtk_message_dialog_new_with_markup (NULL,
-                                                     GTK_DIALOG_DESTROY_WITH_PARENT,
-                                                     GTK_MESSAGE_ERROR, GTK_BUTTONS_OK,
-                                                     "<b>%s</b>\n\n%s",
-                                                     _("Can not launch the eyes applet."),
-                                                     _("There was a fatal error while trying to load the theme."));
-
-        gtk_dialog_run (GTK_DIALOG (dialog));
-        gtk_widget_destroy (dialog);
+        show_error (GTK_WINDOW (eyes_applet->applet),
+                    _("Can not launch the eyes applet."),
+                    _("There was a fatal error while trying to load the theme."));
 
         gtk_widget_destroy (GTK_WIDGET (eyes_applet->applet));
 
@@ -175,24 +207,30 @@ destroy_theme (EyesApplet *eyes_applet)
 }
 
 static void
-theme_selected_cb (GtkTreeSelection *selection,
+theme_selected_cb (GtkSingleSelection *selection,
+                   GParamSpec *pspec,
                    gpointer          data)
 {
     EyesApplet *eyes_applet = data;
-    GtkTreeModel *model;
-    GtkTreeIter iter;
+    gpointer paths_data;
     gchar *theme;
+    gint index;
 
-    if (!gtk_tree_selection_get_selected (selection, &model, &iter))
+    index = gtk_single_selection_get_selected (selection);
+    if (index < 0)
         return;
 
-    gtk_tree_model_get (model, &iter, COL_THEME_DIR, &theme, -1);
+    paths_data = g_object_get_data (G_OBJECT (eyes_applet->prop_box.pbox),
+                                   "theme-paths");
+    if (paths_data == NULL)
+        return;
 
-    g_return_if_fail (theme);
+    theme = g_ptr_array_index ((GPtrArray *) paths_data, index);
+    if (theme == NULL)
+        return;
 
     if (!g_ascii_strncasecmp (theme, eyes_applet->theme_dir,
                               strlen (theme))) {
-        g_free (theme);
         return;
     }
 
@@ -204,8 +242,6 @@ theme_selected_cb (GtkTreeSelection *selection,
     g_settings_set_string (eyes_applet->settings,
                            GEYES_SETTINGS_THEME_PATH_KEY,
                            theme);
-
-    g_free (theme);
 }
 
 static void
@@ -218,17 +254,9 @@ phelp_cb (GtkDialog *dialog)
                             &error);
 
     if (error) {
-        GtkWidget *error_dialog
-            = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL,
-                                      GTK_MESSAGE_ERROR,
-                                      GTK_BUTTONS_CLOSE,
-                                      _("There was an error displaying help: %s"),
-                                      error->message);
-        g_signal_connect (error_dialog, "response",
-                          G_CALLBACK (gtk_widget_destroy),
-                          NULL);
-        gtk_window_set_resizable (GTK_WINDOW (error_dialog), FALSE);
-        gtk_widget_set_visible (error_dialog, TRUE);
+        show_error (GTK_WINDOW (dialog),
+                    _("There was an error displaying help"),
+                    error->message);
         g_clear_error (&error);
     }
 }
@@ -256,14 +284,15 @@ properties_cb (GtkAction  *action,
     GtkBuilder *builder;
     GtkWidget *tree;
     GtkWidget *label;
-    GtkListStore *model;
-    GtkTreeViewColumn *column;
-    GtkCellRenderer *cell;
-    GtkTreeIter iter;
+    GtkStringList *model;
+    GtkSingleSelection *selection;
+    GtkListItemFactory *factory;
+    GPtrArray *paths;
     GDir *dfd;
     const char *dp;
     GError *error = NULL;
     int i;
+    guint theme_index = 0;
 
     if (eyes_applet->prop_box.pbox) {
         gtk_window_present (GTK_WINDOW (eyes_applet->prop_box.pbox));
@@ -280,13 +309,19 @@ properties_cb (GtkAction  *action,
     tree = GET_WIDGET("themes_treeview");
     label = GET_WIDGET("select_theme_label");
 
-    model = gtk_list_store_new (TOTAL_COLS, G_TYPE_STRING, G_TYPE_STRING);
-    gtk_tree_view_set_model (GTK_TREE_VIEW (tree), GTK_TREE_MODEL (model));
-    cell = gtk_cell_renderer_text_new ();
-    column = gtk_tree_view_column_new_with_attributes ("not used", cell, "text",
-                                                       COL_THEME_NAME,
-                                                       NULL);
-    gtk_tree_view_append_column (GTK_TREE_VIEW (tree), column);
+    model = gtk_string_list_new (NULL);
+    selection = gtk_single_selection_new (G_LIST_MODEL (model));
+    factory = gtk_signal_list_item_factory_new ();
+    g_signal_connect (factory, "setup", G_CALLBACK (theme_item_setup), NULL);
+    g_signal_connect (factory, "bind", G_CALLBACK (theme_item_bind), NULL);
+
+    gtk_list_view_set_model (GTK_LIST_VIEW (tree), (GtkSelectionModel *) selection);
+    gtk_list_view_set_factory (GTK_LIST_VIEW (tree), factory);
+    g_object_unref (factory);
+
+    paths = g_ptr_array_new ();
+    g_object_set_data_full (G_OBJECT (eyes_applet->prop_box.pbox), "theme-paths",
+                           paths, (GDestroyNotify) free_theme_paths);
 
     if (!g_settings_is_writable (eyes_applet->settings, GEYES_SETTINGS_THEME_PATH_KEY)) {
         gtk_widget_set_sensitive (tree, FALSE);
@@ -305,33 +340,24 @@ properties_cb (GtkAction  *action,
                 gchar *theme_dir;
 
                 theme_dir = g_build_filename (theme_directories[i], dp, NULL);
-                gtk_list_store_append (model, &iter);
-                gtk_list_store_set (model, &iter,
-                                    COL_THEME_DIR, theme_dir,
-                                    COL_THEME_NAME, dp,
-                                    -1);
+                gtk_string_list_append (model, dp);
+                g_ptr_array_add (paths, theme_dir);
 
                 if (!g_ascii_strncasecmp (eyes_applet->theme_dir, theme_dir,
                                           strlen (theme_dir))) {
-                    GtkTreePath *path;
-
-                    path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
-                    gtk_tree_view_set_cursor (GTK_TREE_VIEW (tree),
-                                              path, NULL, FALSE);
-                    gtk_tree_path_free (path);
+                    gtk_single_selection_set_selected (selection, theme_index);
                 }
-                g_free (theme_dir);
+
+                theme_index++;
             }
         }
         g_dir_close (dfd);
     }
-    g_object_unref (model);
-
     /* signals (GTK4: gtk_builder_connect_signals was removed) */
     g_signal_connect (eyes_applet->prop_box.pbox, "response",
                       G_CALLBACK (presponse_cb), eyes_applet);
-    g_signal_connect (gtk_tree_view_get_selection (GTK_TREE_VIEW (tree)),
-                      "changed", G_CALLBACK (theme_selected_cb), eyes_applet);
+    g_signal_connect (selection, "notify::selected",
+                      G_CALLBACK (theme_selected_cb), eyes_applet);
 
     g_object_unref (builder);
 

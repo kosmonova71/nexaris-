@@ -137,23 +137,13 @@ start_procman (MultiloadApplet *ma)
     g_free (monitor);
 
     if (error) {
-        GtkWidget *dialog;
+        GtkAlertDialog *dialog = gtk_alert_dialog_new ("%s", _("There was an error executing nexaris-system-monitor"));
+        gchar *detail = g_strdup_printf ("%s", error->message);
 
-        dialog = gtk_message_dialog_new (NULL,
-                                         GTK_DIALOG_DESTROY_WITH_PARENT,
-                                         GTK_MESSAGE_ERROR,
-                                         GTK_BUTTONS_OK,
-                                         _("There was an error executing '%s': %s"),
-                                         "nexaris-system-monitor",
-                                         error->message);
-
-        g_signal_connect (dialog, "response",
-                          G_CALLBACK (gtk_widget_destroy),
-                          NULL);
-
-        gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-
-        gtk_widget_set_visible (dialog, TRUE);
+        gtk_alert_dialog_set_detail (dialog, detail);
+        g_free (detail);
+        gtk_alert_dialog_set_modal (dialog, TRUE);
+        gtk_alert_dialog_show (dialog, NULL);
 
         g_error_free (error);
     }

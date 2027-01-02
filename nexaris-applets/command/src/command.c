@@ -83,6 +83,7 @@ static void interval_value_changed (GtkSpinButton *spin_button, gpointer user_da
 static void width_value_changed (GtkSpinButton *spin_button, gpointer user_data);
 static void command_async_ready_callback (GObject *source_object, GAsyncResult *res, gpointer user_data);
 static gboolean timeout_callback (CommandApplet *command_applet);
+static void set_plain_output (GtkLabel *label, const gchar *text);
 
 static const GtkActionEntry applet_menu_actions [] = {
     { "Preferences", "document-properties", N_("_Preferences"), NULL, NULL, G_CALLBACK (command_settings_callback) },
@@ -109,7 +110,7 @@ settings_command_changed (GSettings *settings, gchar *key, CommandApplet *comman
 
     if (!g_shell_parse_argv (cmdline, NULL, &argv, &error))
     {
-        gtk_label_set_text (command_applet->label, ERROR_OUTPUT);
+        set_plain_output (command_applet->label, ERROR_OUTPUT);
         g_clear_error (&error);
         g_free (cmdline);
         return;
@@ -197,7 +198,7 @@ command_text_changed (GtkWidget *widget, GdkEvent  *event, gpointer user_data)
     }
 
     if (strlen (text) == 0) {
-        gtk_label_set_text (command_applet->label, ERROR_OUTPUT);
+        set_plain_output (command_applet->label, ERROR_OUTPUT);
         return TRUE;
     }
 
@@ -314,13 +315,20 @@ settings_interval_changed (GSettings *settings, gchar *key, CommandApplet *comma
 }
 
 static void
+set_plain_output (GtkLabel *label, const gchar *text)
+{
+    gtk_label_set_use_markup (label, FALSE);
+    gtk_label_set_text (label, text);
+}
+
+static void
 process_command_output (CommandApplet *command_applet, gchar *output)
 {
     gtk_widget_set_tooltip_text (GTK_WIDGET (command_applet->label), command_applet->cmdline);
 
     if ((output == NULL) || (output[0] == '\0'))
     {
-        gtk_label_set_text (command_applet->label, ERROR_OUTPUT);
+        set_plain_output (command_applet->label, ERROR_OUTPUT);
         return;
     }
 
@@ -339,6 +347,10 @@ process_command_output (CommandApplet *command_applet, gchar *output)
                 gtk_label_set_use_markup (command_applet->label, TRUE);
                 gtk_label_set_markup (command_applet->label, goutput);
             }
+            else
+            {
+                set_plain_output (command_applet->label, ERROR_OUTPUT);
+            }
 
             if (icon)
                 gtk_image_set_from_icon_name (command_applet->image, icon, GTK_ICON_SIZE_LARGE_TOOLBAR);
@@ -351,7 +363,9 @@ process_command_output (CommandApplet *command_applet, gchar *output)
             g_free (tooltip);
         }
         else
-            gtk_label_set_text (command_applet->label, ERROR_OUTPUT);
+        {
+            set_plain_output (command_applet->label, ERROR_OUTPUT);
+        }
 
         g_key_file_free (file);
     }
@@ -366,7 +380,7 @@ process_command_output (CommandApplet *command_applet, gchar *output)
             *g_utf8_offset_to_pointer(output, command_applet->width) = '\0';
         }
 
-        gtk_label_set_text (command_applet->label, output);
+        set_plain_output (command_applet->label, output);
     }
 }
 
@@ -383,7 +397,7 @@ static void command_async_ready_callback (GObject *source_object, GAsyncResult *
         process_command_output (command_applet, output);
     } else {
         if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_FAILED)) {
-            gtk_label_set_text (command_applet->label, ERROR_OUTPUT);
+            set_plain_output (command_applet->label, ERROR_OUTPUT);
         }
         g_error_free (error);
     }
@@ -405,7 +419,7 @@ static gboolean timeout_callback (CommandApplet *command_applet)
         gchar **argv;
         GError *error = NULL;
         if (!g_shell_parse_argv (command_applet->cmdline, NULL, &argv, &error)) {
-            gtk_label_set_text (command_applet->label, ERROR_OUTPUT);
+            set_plain_output (command_applet->label, ERROR_OUTPUT);
             g_clear_error (&error);
             return G_SOURCE_CONTINUE;
         }

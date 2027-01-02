@@ -53,13 +53,6 @@ xstuff_atom_get (const char *atom_name)
 
     return retval;
 }
-#else
-static Atom
-xstuff_atom_get (const char *atom_name)
-{
-    (void) atom_name;
-    return None;
-}
 #endif
 
 int

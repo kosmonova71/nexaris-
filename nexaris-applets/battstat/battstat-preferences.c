@@ -76,7 +76,7 @@ combo_ptr_cb (GtkWidget *combo_ptr,
 {
   BattstatPreferences *dialog = data;
 
-  if (gtk_combo_box_get_active (GTK_COMBO_BOX (combo_ptr)))
+  if (nexarisapplets_combo_box_get_active (GTK_COMBO_BOX (combo_ptr)))
     dialog->battstat->red_value_is_time = TRUE;
   else
     dialog->battstat->red_value_is_time = FALSE;
@@ -181,9 +181,9 @@ battstat_preferences_update (BattstatPreferences *dialog)
   gtk_spin_button_set_value (GTK_SPIN_BUTTON (dialog->spin_ptr), dialog->battstat->red_val);
 
   if (dialog->battstat->red_value_is_time)
-    gtk_combo_box_set_active (GTK_COMBO_BOX (dialog->combo_ptr), 1);
+    nexarisapplets_combo_box_set_active (GTK_COMBO_BOX (dialog->combo_ptr), 1);
   else
-    gtk_combo_box_set_active (GTK_COMBO_BOX (dialog->combo_ptr), 0);
+    nexarisapplets_combo_box_set_active (GTK_COMBO_BOX (dialog->combo_ptr), 0);
 
   if (!g_settings_is_writable (dialog->battstat->settings, "full-battery-notification"))
     gtk_widget_set_sensitive (dialog->full_toggle, FALSE);

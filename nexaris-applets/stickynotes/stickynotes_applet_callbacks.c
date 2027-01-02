@@ -411,19 +411,9 @@ menu_help_cb (GtkAction         *action,
                             &error);
 
     if (error) {
-        GtkWidget *dialog = gtk_message_dialog_new (NULL,
-                                                    GTK_DIALOG_MODAL,
-                                                    GTK_MESSAGE_ERROR,
-                                                    GTK_BUTTONS_CLOSE,
-                                                    _("There was an error displaying help: %s"),
-                                                    error->message);
-
-        g_signal_connect (dialog, "response",
-                          G_CALLBACK (gtk_widget_destroy),
-                          NULL);
-
-        gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-        gtk_widget_set_visible (dialog, TRUE);
+        nexarisapplets_show_error (NULL,
+                                  _("There was an error displaying help"),
+                                  error->message);
         g_error_free (error);
     }
 }
@@ -542,10 +532,8 @@ preferences_color_cb (GtkWidget *button,
 
     GdkRGBA color, font_color;
 
-    gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (stickynotes->w_prefs_color),
-                                &color);
-    gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (stickynotes->w_prefs_font_color),
-                                &font_color);
+    color = *gtk_color_dialog_button_get_rgba (GTK_COLOR_DIALOG_BUTTON (stickynotes->w_prefs_color));
+    font_color = *gtk_color_dialog_button_get_rgba (GTK_COLOR_DIALOG_BUTTON (stickynotes->w_prefs_font_color));
 
     color_str = gdk_rgba_to_string (&color);
     font_color_str = gdk_rgba_to_string (&font_color);
@@ -664,18 +652,9 @@ preferences_response_cb (GtkWidget *dialog,
                                 &error);
 
         if (error) {
-            dialog = gtk_message_dialog_new (NULL,
-                                             GTK_DIALOG_MODAL,
-                                             GTK_MESSAGE_ERROR,
-                                             GTK_BUTTONS_CLOSE,
-                                             _("There was an error displaying help: %s"),
-                                             error->message);
-
-            g_signal_connect (dialog, "response",
-                              G_CALLBACK (gtk_widget_destroy),
-                              NULL);
-            gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-            gtk_widget_set_visible (dialog, TRUE);
+            nexarisapplets_show_error (GTK_WINDOW (dialog),
+                                       _("There was an error displaying help"),
+                                       error->message);
             g_error_free (error);
         }
     }

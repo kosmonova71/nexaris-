@@ -35,8 +35,9 @@ typedef struct _NexarisImageMenuItemClass         NexarisImageMenuItemClass;
 
 struct _NexarisImageMenuItem
 {
-    /* GtkMenuItem was removed in GTK4; use GtkWidget instead */
-    GtkWidget widget;
+    /* GtkMenuItem was removed in GTK4; GtkButton provides the "activate"
+     * signal and click/key handling that menu items had. */
+    GtkButton button;
 
   /*< private >*/
     NexarisImageMenuItemPrivate *priv;
@@ -48,7 +49,7 @@ struct _NexarisImageMenuItem
  */
 struct _NexarisImageMenuItemClass
 {
-    GtkWidgetClass parent_class;
+    GtkButtonClass parent_class;
 };
 
 GType      nexaris_image_menu_item_get_type          (void) G_GNUC_CONST;

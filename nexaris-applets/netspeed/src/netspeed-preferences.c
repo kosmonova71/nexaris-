@@ -111,13 +111,14 @@ netspeed_preferences_response (GtkDialog *dialog,
 }
 
 static void
-on_network_device_combo_changed (GtkComboBox         *combo,
-                                 NetspeedPreferences *preferences)
+on_network_device_combo_changed (GtkDropDown         *combo,
+                                GParamSpec          *pspec,
+                                NetspeedPreferences *preferences)
 {
   gint active;
   gboolean old_auto_change_device, auto_change_device;
 
-  active = gtk_combo_box_get_active (combo);
+  active = (gint) gtk_drop_down_get_selected (combo);
   g_assert (active > -1);
 
   old_auto_change_device = auto_change_device = g_settings_get_boolean (preferences->settings,
@@ -193,22 +194,24 @@ fill_device_combo (NetspeedPreferences *preferences, GSettings *settings)
   const gchar *current_device_name;
   gboolean auto_change_device;
 
+  GtkStringList *model = gtk_string_list_new (NULL);
+
   /* Default means device with default route set */
-  gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (preferences->network_device_combo),
-                                  _("Default"));
+  gtk_string_list_append (model, _("Default"));
   ptr = preferences->devices = get_available_devices ();
   current_device_name = netspeed_applet_get_current_device_name (preferences->netspeed);
   auto_change_device = g_settings_get_boolean (settings, "auto-change-device");
   for (i = 0; ptr; ptr = g_list_next (ptr)) {
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (preferences->network_device_combo),
-                                    ptr->data);
+    gtk_string_list_append (model, ptr->data);
     if (g_str_equal (ptr->data, current_device_name))
       active = (i + 1);
     ++i;
   }
   if (active < 0 || auto_change_device)
     active = 0;
-  gtk_combo_box_set_active (GTK_COMBO_BOX (preferences->network_device_combo), active);
+  gtk_drop_down_set_model (GTK_DROP_DOWN (preferences->network_device_combo), G_LIST_MODEL (model));
+  g_object_unref (model);
+  gtk_drop_down_set_selected (GTK_DROP_DOWN (preferences->network_device_combo), active);
 }
 
 GtkWidget *

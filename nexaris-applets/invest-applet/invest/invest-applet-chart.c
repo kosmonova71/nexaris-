@@ -442,7 +442,6 @@ chart_draw_cb (GtkWidget *widget, cairo_t *cr, InvestChart *chart)
     max_price += price_range * 0.05;
 
     /* Calculate scaling factors */
-    gdouble x_scale = (gdouble)(width - 100) / (max_time - min_time);
     gdouble y_scale = (gdouble)(height - 100) / (max_price - min_price);
 
     /* Draw grid */

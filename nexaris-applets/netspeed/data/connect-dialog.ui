@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk+" version="4.0"/>
+  <object class="GtkDialog" id="connect_dialog">
+    <property name="title" translatable="yes">Nexaris Network Speed Monitor</property>
+    <property name="modal">True</property>
+    <child internal-child="content_area">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">12</property>
+        <property name="margin">12</property>
+        <child>
+          <object class="GtkLabel" id="question_label">
+            <property name="wrap">True</property>
+            <property name="xalign">0</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="halign">end</property>
+            <child>
+              <object class="GtkButton" id="no_button">
+                <property name="label" translatable="yes">_No</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="yes_button">
+                <property name="label" translatable="yes">_Yes</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <action-widgets>
+      <action-widget response="-7">no_button</action-widget>
+      <action-widget response="-11">yes_button</action-widget>
+    </action-widgets>
+  </object>
+</interface>

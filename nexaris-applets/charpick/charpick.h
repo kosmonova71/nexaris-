@@ -29,6 +29,8 @@ struct _charpick_data {
     GtkWidget       *propwindow;
     GtkWidget       *about_dialog;
     GtkWidget       *pref_tree;
+    GtkStringList  *pref_list;
+    GtkSingleSelection *pref_selection;
     GtkWidget       *menu;
     GtkWidget       *add_edit_dialog;
     GtkWidget       *add_edit_entry;

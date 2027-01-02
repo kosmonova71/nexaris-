@@ -37,44 +37,8 @@
 
 #define NEVER_SENSITIVE "never_sensitive"
 
-/* GTK4 libnexaris-weather returns a NexarisWeatherLocation tree from
- * nexarisweather_xml_load_locations() instead of a GtkTreeModel.  The
- * preferences dialog still wants a tree store; rebuild one below. */
-#define NexarisWEATHER_XML_COL_LOC     0
-#define NexarisWEATHER_XML_COL_POINTER 1
-
 WeatherLocation *nexarisweather_location_to_weather_location (NexarisWeatherLocation *gloc,
                                                            const char          *name);
-
-static void
-nexarisweather_pref_store_add_location (GtkTreeStore        *store,
-                                     GtkTreeIter         *parent,
-                                     NexarisWeatherLocation *loc)
-{
-    GtkTreeIter iter;
-    WeatherLocation *wloc;
-    const char *name;
-    NexarisWeatherLocation **children;
-
-    name = nexarisweather_location_get_name (loc);
-    wloc = nexarisweather_location_to_weather_location (loc, NULL);
-
-    gtk_tree_store_insert_with_values (store, &iter,
-                                       parent ? parent : NULL, -1,
-                                       NexarisWEATHER_XML_COL_LOC, name ? name : "",
-                                       NexarisWEATHER_XML_COL_POINTER, wloc,
-                                       -1);
-
-    children = nexarisweather_location_get_children (loc);
-    if (children)
-    {
-        NexarisWeatherLocation **c;
-
-        for (c = children; *c; c++)
-            nexarisweather_pref_store_add_location (store, &iter, *c);
-        nexarisweather_location_free_children (loc, children);
-    }
-}
 
 struct _NexarisWeatherPrefPrivate {
 	GtkWidget* notebook;
@@ -101,7 +65,11 @@ struct _NexarisWeatherPrefPrivate {
 	GtkWidget* basic_update_btn;
 	GtkWidget* tree;
 
-	GtkTreeModel* model;
+	GtkStringList* location_strings;
+	GtkSingleSelection* selection;
+	NexarisWeatherLocation **locations;
+	guint n_locations;
+	NexarisWeatherLocation *world;
 
 	NexarisWeatherApplet* applet;
 };
@@ -111,7 +79,7 @@ enum {
 	PROP_NexarisWEATHER_APPLET,
 };
 
-G_DEFINE_TYPE_WITH_PRIVATE (NexarisWeatherPref, nexarisweather_pref, GTK_TYPE_DIALOG);
+G_DEFINE_TYPE_WITH_PRIVATE (NexarisWeatherPref, nexarisweather_pref, GTK_TYPE_WINDOW);
 
 /* set sensitive and setup NEVER_SENSITIVE appropriately */
 static void hard_set_sensitive(GtkWidget* w, gboolean sensitivity)
@@ -193,8 +161,25 @@ static void nexarisweather_pref_set_accessibility(NexarisWeatherPref* pref)
     set_access_namedesc(pref->priv->basic_radar_url_entry, _("Address Entry"), _("Enter the URL"));
 }
 
-/* Update pref dialog from nexarisweather_pref */
-static gboolean update_dialog(NexarisWeatherPref* pref)
+static void
+show_error (GtkWindow *parent, const gchar *summary, const gchar *detail)
+{
+	GtkAlertDialog *dialog = gtk_alert_dialog_new ("%s", summary);
+
+	gtk_alert_dialog_set_detail (dialog, detail);
+	gtk_alert_dialog_set_modal (dialog, TRUE);
+	gtk_alert_dialog_show (dialog, parent);
+}
+
+static void
+set_dropdown_unit (GtkDropDown *combo, gint unit)
+{
+	if (unit >= 2)
+		gtk_drop_down_set_selected (combo, unit - 2);
+}
+
+static gboolean
+update_dialog(NexarisWeatherPref* pref)
 {
     NexarisWeatherApplet* gw_applet = pref->priv->applet;
 
@@ -204,17 +189,17 @@ static gboolean update_dialog(NexarisWeatherPref* pref)
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(pref->priv->basic_update_btn), gw_applet->nexarisweather_pref.update_enabled);
     soft_set_sensitive(pref->priv->basic_update_spin, gw_applet->nexarisweather_pref.update_enabled);
 
-    gtk_combo_box_set_active (GTK_COMBO_BOX (pref->priv->basic_temp_combo),
-                              (gint) gw_applet->nexarisweather_pref.temperature_unit - 2);
+    set_dropdown_unit(GTK_DROP_DOWN(pref->priv->basic_temp_combo),
+                      (gint) gw_applet->nexarisweather_pref.temperature_unit);
 
-    gtk_combo_box_set_active (GTK_COMBO_BOX (pref->priv->basic_speed_combo),
-                              (gint) gw_applet->nexarisweather_pref.speed_unit - 2);
+    set_dropdown_unit(GTK_DROP_DOWN(pref->priv->basic_speed_combo),
+                      (gint) gw_applet->nexarisweather_pref.speed_unit);
 
-    gtk_combo_box_set_active (GTK_COMBO_BOX (pref->priv->basic_pres_combo),
-                              (gint) gw_applet->nexarisweather_pref.pressure_unit - 2);
+    set_dropdown_unit(GTK_DROP_DOWN(pref->priv->basic_pres_combo),
+                      (gint) gw_applet->nexarisweather_pref.pressure_unit);
 
-    gtk_combo_box_set_active (GTK_COMBO_BOX (pref->priv->basic_dist_combo),
-                              (gint) gw_applet->nexarisweather_pref.distance_unit - 2);
+    set_dropdown_unit(GTK_DROP_DOWN(pref->priv->basic_dist_combo),
+                      (gint) gw_applet->nexarisweather_pref.distance_unit);
 
 	#ifdef RADARMAP
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(pref->priv->basic_radar_btn), gw_applet->nexarisweather_pref.radar_enabled);
@@ -237,181 +222,205 @@ static gboolean update_dialog(NexarisWeatherPref* pref)
 }
 
 static void
-on_row_selected (GtkTreeSelection *selection,
-                 NexarisWeatherPref  *pref)
+item_setup (GtkListItem *list_item, gpointer user_data)
 {
+	GtkWidget *label = gtk_label_new (NULL);
+
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_list_item_set_child (list_item, label);
+}
+
+static void
+item_bind (GtkListItem *list_item, gpointer user_data)
+{
+	GtkWidget *label = gtk_list_item_get_child (list_item);
+	const gchar *text = gtk_list_item_get_item (list_item);
+
+	gtk_label_set_text (GTK_LABEL (label), text);
+}
+
+static gchar *
+make_location_text (const gchar *name, guint depth)
+{
+	GString *text = g_string_new (NULL);
+
+	for (guint i = 0; i < depth; i++)
+		g_string_append (text, "\u00a0\u00a0\u00a0\u00a0");
+
+	g_string_append (text, name ? name : "");
+
+	return g_string_free (text, FALSE);
+}
+
+static void
+flat_add_location (NexarisWeatherPref *pref, NexarisWeatherLocation *loc, guint depth)
+{
+	const gchar *name = nexarisweather_location_get_name (loc);
+	gchar *text = make_location_text (name, depth);
+
+	pref->priv->locations = g_renew (NexarisWeatherLocation *,
+	                                pref->priv->locations,
+	                                pref->priv->n_locations + 1);
+	pref->priv->locations[pref->priv->n_locations] = loc;
+	pref->priv->n_locations++;
+
+	gtk_string_list_append (pref->priv->location_strings, text);
+	g_free (text);
+}
+
+static void
+flat_build_recursive (NexarisWeatherPref *pref, NexarisWeatherLocation *loc, guint depth)
+{
+	flat_add_location (pref, loc, depth);
+
+	NexarisWeatherLocation **children = nexarisweather_location_get_children (loc);
+	if (children)
+	{
+		for (NexarisWeatherLocation **child = children; *child; child++)
+			flat_build_recursive (pref, *child, depth + 1);
+
+		nexarisweather_location_free_children (loc, children);
+	}
+}
+
+static gint
+flat_find_location (NexarisWeatherPref *pref, const gchar *location, gint start)
+{
+	guint n, i;
+
+	if (pref->priv->n_locations == 0 || location == NULL || location[0] == '\0')
+		return -1;
+
+	if (start < 0)
+		start = 0;
+
+	n = pref->priv->n_locations;
+
+	for (i = 0; i < n; i++)
+	{
+		gint index = (start + i) % (gint) n;
+		const gchar *name = nexarisweather_location_get_name (pref->priv->locations[index]);
+
+		if (name != NULL && g_ascii_strncasecmp (name, location, strlen (location)) == 0)
+			return index;
+	}
+
+	return -1;
+}
+
+static void
+select_flat_location (NexarisWeatherPref *pref, gint index)
+{
+	gtk_single_selection_set_selected (pref->priv->selection, index);
+	gtk_list_view_scroll_to (GTK_LIST_VIEW (pref->priv->tree), index, GTK_LIST_SCROLL_NONE, NULL);
+}
+
+static void
+load_locations(NexarisWeatherPref* pref)
+{
+	NexarisWeatherLocation *world;
+	GtkStringList *strings;
+	GtkSingleSelection *selection;
+	GtkListItemFactory *factory;
+	gint i;
+
+	world = nexarisweather_xml_load_locations ();
+	if (world == NULL)
+	{
+		show_error (GTK_WINDOW (pref),
+			    _("Failed to load the Locations XML database."),
+			    _("Please report this as a bug."));
+		return;
+	}
+
+	strings = gtk_string_list_new (NULL);
+	pref->priv->world = world;
+	pref->priv->location_strings = strings;
+	pref->priv->locations = NULL;
+	pref->priv->n_locations = 0;
+
+	flat_build_recursive (pref, world, 0);
+
+	selection = gtk_single_selection_new (G_LIST_MODEL (strings));
+	factory = gtk_signal_list_item_factory_new ();
+	g_signal_connect (factory, "setup", G_CALLBACK (item_setup), NULL);
+	g_signal_connect (factory, "bind", G_CALLBACK (item_bind), NULL);
+
+	pref->priv->selection = selection;
+	gtk_list_view_set_model (GTK_LIST_VIEW (pref->priv->tree), (GtkSelectionModel *) selection);
+	gtk_list_view_set_factory (GTK_LIST_VIEW (pref->priv->tree), factory);
+	g_object_unref (factory);
+
+	if (pref->priv->applet->nexarisweather_pref.location)
+	{
+		WeatherLocation *current = pref->priv->applet->nexarisweather_pref.location;
+
+		for (i = 0; i < (gint) pref->priv->n_locations; i++)
+		{
+			WeatherLocation *wloc = nexarisweather_location_to_weather_location (pref->priv->locations[i], NULL);
+
+			if (wloc != NULL && weather_location_equal (wloc, current))
+			{
+				weather_location_free (wloc);
+				gtk_single_selection_set_selected (selection, i);
+				gtk_list_view_scroll_to (GTK_LIST_VIEW (pref->priv->tree), i, GTK_LIST_SCROLL_NONE, NULL);
+				break;
+			}
+
+			weather_location_free (wloc);
+		}
+	}
+}
+
+static void
+on_row_selected (GtkSingleSelection *selection,
+                 GParamSpec *pspec,
+                 NexarisWeatherPref *pref)
+{
+	gint index = gtk_single_selection_get_selected (selection);
+	WeatherLocation *wloc;
+	WeatherLocation *new_location;
 	NexarisWeatherApplet* gw_applet = pref->priv->applet;
-	GtkTreeModel* model;
-	WeatherLocation* loc = NULL;
-	GtkTreeIter iter;
 
-	if (!gtk_tree_selection_get_selected(selection, &model, &iter))
+	if (index < 0 || index >= (gint) pref->priv->n_locations)
 		return;
 
-	gtk_tree_model_get(model, &iter, NexarisWEATHER_XML_COL_POINTER, &loc, -1);
-
-	if (!loc)
-	{
+	wloc = nexarisweather_location_to_weather_location (pref->priv->locations[index], NULL);
+	if (wloc == NULL)
 		return;
-	}
 
-	g_settings_set_string (gw_applet->settings, "location1", loc->code);
-	g_settings_set_string (gw_applet->settings, "location2", loc->zone);
-	g_settings_set_string (gw_applet->settings, "location3", loc->radar);
-	g_settings_set_string (gw_applet->settings, "location4", loc->name);
-	g_settings_set_string (gw_applet->settings, "coordinates", loc->coordinates);
+	new_location = weather_location_new (wloc->name, wloc->code, wloc->zone, wloc->radar,
+	                                    wloc->coordinates, NULL, NULL);
 
-	if (gw_applet->nexarisweather_pref.location)
-	{
-		weather_location_free(gw_applet->nexarisweather_pref.location);
-	}
+	g_settings_set_string (gw_applet->settings, "location1", wloc->code);
+	g_settings_set_string (gw_applet->settings, "location2", wloc->zone);
+	g_settings_set_string (gw_applet->settings, "location3", wloc->radar);
+	g_settings_set_string (gw_applet->settings, "location4", wloc->name);
+	g_settings_set_string (gw_applet->settings, "coordinates", wloc->coordinates);
 
-	gw_applet->nexarisweather_pref.location =
-		weather_location_new (loc->name, loc->code, loc->zone, loc->radar, loc->coordinates,
-			NULL, NULL);
+	weather_location_free (gw_applet->nexarisweather_pref.location);
+	gw_applet->nexarisweather_pref.location = new_location;
+
+	weather_location_free (wloc);
 
 	nexarisweather_update(gw_applet);
 }
 
-static gboolean compare_location(GtkTreeModel* model, GtkTreePath* path, GtkTreeIter* iter, gpointer user_data)
-{
-    NexarisWeatherPref* pref = user_data;
-    WeatherLocation* loc;
-    GtkTreeView* view;
-
-    gtk_tree_model_get(model, iter, NexarisWEATHER_XML_COL_POINTER, &loc, -1);
-
-    if (!loc)
-    {
-		return FALSE;
-	}
-
-    if (!weather_location_equal(loc, pref->priv->applet->nexarisweather_pref.location))
-    {
-		return FALSE;
-	}
-
-    view = GTK_TREE_VIEW(pref->priv->tree);
-    gtk_tree_view_expand_to_path(view, path);
-    gtk_tree_view_set_cursor(view, path, NULL, FALSE);
-    gtk_tree_view_scroll_to_cell(view, path, NULL, TRUE, 0.5, 0.5);
-
-    return TRUE;
-}
-
-static void load_locations(NexarisWeatherPref* pref)
-{
-	GtkTreeView* tree = GTK_TREE_VIEW(pref->priv->tree);
-	GtkTreeViewColumn* column;
-	GtkCellRenderer* cell_renderer;
-
-	/* Add a column for the locations */
-	cell_renderer = gtk_cell_renderer_text_new();
-	column = gtk_tree_view_column_new_with_attributes("not used", cell_renderer, "text", NexarisWEATHER_XML_COL_LOC, NULL);
-	gtk_tree_view_append_column(tree, column);
-	gtk_tree_view_set_expander_column(GTK_TREE_VIEW(tree), column);
-
-	/* load locations from xml file */
-	{
-		NexarisWeatherLocation *world = nexarisweather_xml_load_locations ();
-
-		if (world)
-		{
-			GtkTreeStore *store = gtk_tree_store_new (2,
-				G_TYPE_STRING, G_TYPE_POINTER);
-
-			nexarisweather_pref_store_add_location (store, NULL, world);
-			nexarisweather_location_unref (world);
-			pref->priv->model = GTK_TREE_MODEL (store);
-		}
-		else
-			pref->priv->model = NULL;
-	}
-
-	if (!pref->priv->model)
-	{
-		GtkWidget* d = gtk_message_dialog_new(NULL, 0, GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, _("Failed to load the Locations XML database.  Please report this as a bug."));
-		gtk_dialog_run(GTK_DIALOG(d));
-		gtk_widget_destroy(d);
-	}
-
-	gtk_tree_view_set_model (tree, pref->priv->model);
-
-	if (pref->priv->applet->nexarisweather_pref.location)
-	{
-		/* Select the current (default) location */
-		gtk_tree_model_foreach(GTK_TREE_MODEL(pref->priv->model), compare_location, pref);
-	}
-}
-
 static void
-on_show_notifications_toggled (GtkToggleButton *button,
-                               NexarisWeatherPref *pref)
-{
-	NexarisWeatherApplet* gw_applet = pref->priv->applet;
-
-	gboolean toggled = gtk_toggle_button_get_active(button);
-
-	if (toggled != gw_applet->nexarisweather_pref.show_notifications)
-	{
-		/* sync with nexarisweather_pref struct */
-		gw_applet->nexarisweather_pref.show_notifications = toggled;
-
-		/* sync with gsettings */
-		g_settings_set_boolean (gw_applet->settings, "show-notifications", toggled);
-	}
-}
-
-static void
-on_auto_update_toggled (GtkToggleButton *button,
-                        NexarisWeatherPref *pref)
-{
-	NexarisWeatherApplet* gw_applet = pref->priv->applet;
-	gboolean toggled;
-	gint nxtSunEvent;
-
-	toggled = gtk_toggle_button_get_active(button);
-	gw_applet->nexarisweather_pref.update_enabled = toggled;
-	soft_set_sensitive(pref->priv->basic_update_spin, toggled);
-	g_settings_set_boolean (gw_applet->settings, "auto-update", toggled);
-
-	if (gw_applet->timeout_tag > 0)
-	{
-		g_source_remove(gw_applet->timeout_tag);
-	}
-
-	if (gw_applet->suncalc_timeout_tag > 0)
-	{
-		g_source_remove(gw_applet->suncalc_timeout_tag);
-	}
-
-	if (gw_applet->nexarisweather_pref.update_enabled)
-	{
-		gw_applet->timeout_tag
-			= g_timeout_add_seconds ((guint) gw_applet->nexarisweather_pref.update_interval,
-		                                 timeout_cb, gw_applet);
-
-		nxtSunEvent = weather_info_next_sun_event (gw_applet->nexarisweather_info);
-		if (nxtSunEvent >= 0)
-		{
-			gw_applet->suncalc_timeout_tag
-				= g_timeout_add_seconds ((guint) nxtSunEvent,
-				                         suncalc_timeout_cb, gw_applet);
-		}
-	}
-}
-
-static void
-on_temp_combo_changed (GtkComboBox     *combo,
+on_temp_combo_changed (GtkDropDown     *combo,
+                       GParamSpec *pspec,
                        NexarisWeatherPref *pref)
 {
 	NexarisWeatherApplet* gw_applet = pref->priv->applet;
 	TempUnit new_unit, old_unit;
+	gint selected = gtk_drop_down_get_selected (combo);
 
 	g_return_if_fail(gw_applet != NULL);
 
-	new_unit = gtk_combo_box_get_active(combo) + 2;
+	if (selected < 0)
+		return;
 
+	new_unit = (TempUnit) (selected + 2);
 	old_unit = gw_applet->nexarisweather_pref.temperature_unit;
 
 	if (new_unit == old_unit)
@@ -432,16 +441,20 @@ on_temp_combo_changed (GtkComboBox     *combo,
 }
 
 static void
-on_speed_combo_changed (GtkComboBox     *combo,
-                        NexarisWeatherPref *pref)
+on_speed_combo_changed (GtkDropDown     *combo,
+                       GParamSpec *pspec,
+                       NexarisWeatherPref *pref)
 {
 	NexarisWeatherApplet* gw_applet = pref->priv->applet;
 	SpeedUnit new_unit, old_unit;
+	gint selected = gtk_drop_down_get_selected (combo);
 
 	g_return_if_fail(gw_applet != NULL);
 
-	new_unit = gtk_combo_box_get_active(combo) + 2;
+	if (selected < 0)
+		return;
 
+	new_unit = (SpeedUnit) (selected + 2);
 	old_unit = gw_applet->nexarisweather_pref.speed_unit;
 
 	if (new_unit == old_unit)
@@ -460,16 +473,20 @@ on_speed_combo_changed (GtkComboBox     *combo,
 }
 
 static void
-on_pres_combo_changed (GtkComboBox     *combo,
-                       NexarisWeatherPref *pref)
+on_pres_combo_changed (GtkDropDown     *combo,
+                      GParamSpec *pspec,
+                      NexarisWeatherPref *pref)
 {
 	NexarisWeatherApplet* gw_applet = pref->priv->applet;
 	PressureUnit new_unit, old_unit;
+	gint selected = gtk_drop_down_get_selected (combo);
 
 	g_return_if_fail(gw_applet != NULL);
 
-	new_unit = gtk_combo_box_get_active(combo) + 2;
+	if (selected < 0)
+		return;
 
+	new_unit = (PressureUnit) (selected + 2);
 	old_unit = gw_applet->nexarisweather_pref.pressure_unit;
 
 	if (new_unit == old_unit)
@@ -488,16 +505,20 @@ on_pres_combo_changed (GtkComboBox     *combo,
 }
 
 static void
-on_dist_combo_changed (GtkComboBox     *combo,
-                       NexarisWeatherPref *pref)
+on_dist_combo_changed (GtkDropDown     *combo,
+                      GParamSpec *pspec,
+                      NexarisWeatherPref *pref)
 {
 	NexarisWeatherApplet* gw_applet = pref->priv->applet;
 	DistanceUnit new_unit, old_unit;
+	gint selected = gtk_drop_down_get_selected (combo);
 
 	g_return_if_fail(gw_applet != NULL);
 
-	new_unit = gtk_combo_box_get_active(combo) + 2;
+	if (selected < 0)
+		return;
 
+	new_unit = (DistanceUnit) (selected + 2);
 	old_unit = gw_applet->nexarisweather_pref.distance_unit;
 
 	if (new_unit == old_unit)
@@ -577,6 +598,63 @@ on_radar_url_changed  (GtkWidget       *widget,
 }
 
 static void
+on_show_notifications_toggled (GtkToggleButton *button,
+                               NexarisWeatherPref *pref)
+{
+	NexarisWeatherApplet* gw_applet = pref->priv->applet;
+
+	gboolean toggled = gtk_toggle_button_get_active(button);
+
+	if (toggled != gw_applet->nexarisweather_pref.show_notifications)
+	{
+		/* sync with nexarisweather_pref struct */
+		gw_applet->nexarisweather_pref.show_notifications = toggled;
+
+		/* sync with gsettings */
+		g_settings_set_boolean (gw_applet->settings, "show-notifications", toggled);
+	}
+}
+
+static void
+on_auto_update_toggled (GtkToggleButton *button,
+                        NexarisWeatherPref *pref)
+{
+	NexarisWeatherApplet* gw_applet = pref->priv->applet;
+	gboolean toggled;
+	gint nxtSunEvent;
+
+	toggled = gtk_toggle_button_get_active(button);
+	gw_applet->nexarisweather_pref.update_enabled = toggled;
+	soft_set_sensitive(pref->priv->basic_update_spin, toggled);
+	g_settings_set_boolean (gw_applet->settings, "auto-update", toggled);
+
+	if (gw_applet->timeout_tag > 0)
+	{
+		g_source_remove(gw_applet->timeout_tag);
+	}
+
+	if (gw_applet->suncalc_timeout_tag > 0)
+	{
+		g_source_remove(gw_applet->suncalc_timeout_tag);
+	}
+
+	if (gw_applet->nexarisweather_pref.update_enabled)
+	{
+		gw_applet->timeout_tag
+			= g_timeout_add_seconds ((guint) gw_applet->nexarisweather_pref.update_interval,
+		                                 timeout_cb, gw_applet);
+
+		nxtSunEvent = weather_info_next_sun_event (gw_applet->nexarisweather_info);
+		if (nxtSunEvent >= 0)
+		{
+			gw_applet->suncalc_timeout_tag
+				= g_timeout_add_seconds ((guint) nxtSunEvent,
+				                         suncalc_timeout_cb, gw_applet);
+		}
+	}
+}
+
+static void
 on_update_interval_changed (GtkSpinButton   *button,
                             NexarisWeatherPref *pref)
 {
@@ -598,22 +676,6 @@ on_update_interval_changed (GtkSpinButton   *button,
 	}
 }
 
-static gboolean free_data(GtkTreeModel* model, GtkTreePath* path, GtkTreeIter* iter, gpointer data)
-{
-	WeatherLocation* location;
-
-	gtk_tree_model_get(model, iter, NexarisWEATHER_XML_COL_POINTER, &location, -1);
-
-	if (!location)
-	{
-	   return FALSE;
-	}
-
-	weather_location_free(location);
-
-	return FALSE;
-}
-
 static GtkWidget* create_hig_category(GtkWidget* main_box, gchar* title)
 {
 	GtkWidget* vbox;
@@ -625,7 +687,7 @@ static GtkWidget* create_hig_category(GtkWidget* main_box, gchar* title)
 	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
 	gtk_box_pack_start (GTK_BOX (main_box), vbox, FALSE, FALSE, 0);
 
-	tmp = g_strdup_printf ("<b>%s</b>", title);
+	tmp = g_markup_printf_escaped ("<b>%s</b>", title);
 	label = gtk_label_new (NULL);
 	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
 	gtk_label_set_markup (GTK_LABEL (label), tmp);
@@ -644,120 +706,30 @@ static GtkWidget* create_hig_category(GtkWidget* main_box, gchar* title)
 	return vbox2;
 }
 
-static gboolean find_location(GtkTreeModel* model, GtkTreeIter* iter, const gchar* location, gboolean go_parent)
-{
-	GtkTreeIter iter_child;
-	GtkTreeIter iter_parent;
-	gchar* aux_loc;
-	gboolean valid;
-	size_t len;
-
-	if ((len = strlen (location)) == 0)
-		return FALSE;
-
-	do {
-
-		gtk_tree_model_get (model, iter, NexarisWEATHER_XML_COL_LOC, &aux_loc, -1);
-
-		if (g_ascii_strncasecmp (aux_loc, location, len) == 0)
-		{
-			g_free (aux_loc);
-			return TRUE;
-		}
-
-		if (gtk_tree_model_iter_has_child(model, iter))
-		{
-			gtk_tree_model_iter_nth_child(model, &iter_child, iter, 0);
-
-			if (find_location (model, &iter_child, location, FALSE))
-			{
-				/* Manual copying of the iter */
-				iter->stamp = iter_child.stamp;
-				iter->user_data = iter_child.user_data;
-				iter->user_data2 = iter_child.user_data2;
-				iter->user_data3 = iter_child.user_data3;
-
-				g_free (aux_loc);
-
-				return TRUE;
-			}
-		}
-
-		g_free (aux_loc);
-
-		valid = gtk_tree_model_iter_next(model, iter);
-
-	} while (valid);
-
-	if (go_parent)
-	{
-		iter_parent = *iter;
-
-		while (gtk_tree_model_iter_parent (model, iter, &iter_parent))
-		{
-			if (gtk_tree_model_iter_next (model, iter))
-			{
-				return find_location (model, iter, location, TRUE);
-			}
-
-			iter_parent = *iter;
-		}
-	}
-
-	return FALSE;
-}
-
 static void
 on_find_next_clicked (GtkButton       *button,
                       NexarisWeatherPref *pref)
 {
-	GtkTreeView *tree;
-	GtkTreeModel *model;
 	GtkEntry *entry;
-	GtkTreeSelection *selection;
-	GtkTreeIter iter;
-	GtkTreeIter iter_parent;
-	GtkTreePath *path;
 	const gchar *location;
+	gint current, start, index;
 
-	tree = GTK_TREE_VIEW (pref->priv->tree);
-	model = gtk_tree_view_get_model (tree);
 	entry = GTK_ENTRY (pref->priv->find_entry);
-
-	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (tree));
-
-	if (gtk_tree_selection_count_selected_rows (selection) >= 1)
-	{
-		gtk_tree_selection_get_selected (selection, &model, &iter);
-		/* Select next or select parent */
-		if (!gtk_tree_model_iter_next (model, &iter))
-		{
-			iter_parent = iter;
-
-			if (!gtk_tree_model_iter_parent (model, &iter, &iter_parent) || !gtk_tree_model_iter_next (model, &iter))
-			{
-				gtk_tree_model_get_iter_first (model, &iter);
-			}
-		}
-
-	}
-	else
-	{
-		gtk_tree_model_get_iter_first (model, &iter);
-	}
-
 	location = gtk_entry_get_text (entry);
 
-	if (find_location (model, &iter, location, TRUE))
+	current = gtk_single_selection_get_selected (pref->priv->selection);
+
+	if (current >= 0)
+		start = (current + 1) % (gint) pref->priv->n_locations;
+	else
+		start = 0;
+
+	index = flat_find_location (pref, location, start);
+
+	if (index >= 0)
 	{
 		gtk_widget_set_sensitive (pref->priv->find_next_btn, TRUE);
-
-		path = gtk_tree_model_get_path (model, &iter);
-		gtk_tree_view_expand_to_path (tree, path);
-		gtk_tree_selection_select_path (selection, path);
-		gtk_tree_view_scroll_to_cell (tree, path, NULL, TRUE, 0.5, 0);
-
-		gtk_tree_path_free (path);
+		select_flat_location (pref, index);
 	}
 	else
 	{
@@ -769,33 +741,13 @@ static void
 find_entry_changed (GtkEditable     *entry,
                     NexarisWeatherPref *pref)
 {
-	GtkTreeView *tree;
-	GtkTreeModel *model;
-	GtkTreeSelection *selection;
-	GtkTreeIter iter;
-	GtkTreePath *path;
-	const gchar *location;
+	const gchar *location = gtk_entry_get_text (GTK_ENTRY (entry));
+	gint index = flat_find_location (pref, location, 0);
 
-	tree = GTK_TREE_VIEW (pref->priv->tree);
-	model = gtk_tree_view_get_model (tree);
-
-	g_return_if_fail (model != NULL);
-
-	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (tree));
-	gtk_tree_model_get_iter_first (model, &iter);
-
-	location = gtk_entry_get_text (GTK_ENTRY (entry));
-
-	if (find_location (model, &iter, location, TRUE))
+	if (index >= 0)
 	{
 		gtk_widget_set_sensitive (pref->priv->find_next_btn, TRUE);
-
-		path = gtk_tree_model_get_path (model, &iter);
-		gtk_tree_view_expand_to_path (tree, path);
-		gtk_tree_selection_select_iter (selection, &iter);
-		gtk_tree_view_scroll_to_cell (tree, path, NULL, TRUE, 0.5, 0);
-
-		gtk_tree_path_free (path);
+		select_flat_location (pref, index);
 	}
 	else
 	{
@@ -803,7 +755,23 @@ find_entry_changed (GtkEditable     *entry,
 	}
 }
 
-static void help_cb(GtkDialog* dialog, NexarisWeatherPref* pref)
+static void
+on_close_clicked (GtkButton *button, NexarisWeatherPref *pref)
+{
+	gtk_window_destroy (GTK_WINDOW (pref));
+}
+
+static void
+help_cb(GtkWindow *window, NexarisWeatherPref* pref);
+
+static void
+on_help_clicked (GtkButton *button, NexarisWeatherPref *pref)
+{
+	help_cb (GTK_WINDOW (pref), pref);
+}
+
+static void
+help_cb(GtkWindow *window, NexarisWeatherPref* pref)
 {
 	gint current_page;
 	gchar *uri;
@@ -811,7 +779,7 @@ static void help_cb(GtkDialog* dialog, NexarisWeatherPref* pref)
 
 	current_page = gtk_notebook_get_current_page (GTK_NOTEBOOK (pref->priv->notebook));
 	uri = g_strdup_printf ("help:nexarisweather/nexarisweather-prefs#nexarisweather-%s", (current_page == 0) ? "metric" : "change-location");
-	gtk_show_uri_on_window (GTK_WINDOW (dialog),
+	gtk_show_uri_on_window (window,
 	                        uri,
 	                        gtk_get_current_event_time (),
 	                        &error);
@@ -819,51 +787,25 @@ static void help_cb(GtkDialog* dialog, NexarisWeatherPref* pref)
 
 	if (error)
 	{
-		GtkWidget* error_dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, _("There was an error displaying help: %s"), error->message);
-		g_signal_connect (error_dialog, "response",
-		                  G_CALLBACK (gtk_widget_destroy),
-		                  NULL);
-		gtk_window_set_resizable (GTK_WINDOW (error_dialog), FALSE);
-		gtk_widget_set_visible (error_dialog, TRUE);
+		show_error (window, _("There was an error displaying help"), error->message);
 		g_error_free (error);
 		error = NULL;
 	}
 }
 
 static void
-on_response (GtkDialog       *dialog,
-             gint             id,
-             NexarisWeatherPref *pref)
-{
-	if (id == GTK_RESPONSE_HELP)
-	{
-		help_cb(dialog, pref);
-	}
-	else
-	{
-		gtk_widget_destroy(GTK_WIDGET(dialog));
-	}
-}
-
-static void
 nexarisweather_pref_create (NexarisWeatherPref* pref)
 {
-	GtkWidget* pref_vbox;
-	#ifdef RADARMAP
-		GtkWidget* radar_toggle_hbox;
-	#endif /* RADARMAP */
 	GtkWidget* pref_basic_update_lbl;
 	GtkWidget* pref_basic_update_hbox;
 	GtkAdjustment* pref_basic_update_spin_adj;
 	GtkWidget* pref_basic_update_sec_lbl;
 	GtkWidget* pref_basic_note_lbl;
 	GtkWidget* pref_loc_hbox;
-	GtkWidget* pref_loc_note_lbl;
-	GtkWidget* scrolled_window;
+		GtkWidget* scrolled_window;
 	GtkWidget* label;
 	GtkWidget* value_hbox;
 	GtkWidget* tree_label;
-	GtkTreeSelection *selection;
 	GtkWidget* pref_basic_vbox;
 	GtkWidget* vbox;
 	GtkWidget* frame;
@@ -879,30 +821,51 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 	GtkWidget* pref_find_label;
 	GtkWidget* pref_find_hbox;
 	GtkWidget* image;
+	GtkWidget* content;
+	GtkWidget* header;
+	GtkWidget* close_button;
+	GtkWidget* help_button;
+	GtkWidget* radar_toggle_hbox;
+	const gchar *temp_units[3];
+	const gchar *speed_units[5];
+	const gchar *pres_units[6];
+	const gchar *dist_units[3];
 
-	g_object_set (pref, "destroy-with-parent", TRUE, NULL);
+	gtk_window_set_destroy_with_parent (GTK_WINDOW (pref), TRUE);
 	gtk_window_set_title (GTK_WINDOW (pref), _("Weather Preferences"));
-	gtk_dialog_add_buttons (GTK_DIALOG (pref), "gtk-close", GTK_RESPONSE_CLOSE, "gtk-help", GTK_RESPONSE_HELP, NULL);
-	gtk_dialog_set_default_response (GTK_DIALOG (pref), GTK_RESPONSE_CLOSE);
-	gtk_container_set_border_width (GTK_CONTAINER (pref), 5);
 	gtk_window_set_resizable (GTK_WINDOW (pref), TRUE);
+	gtk_window_set_default_size (GTK_WINDOW (pref), 520, 600);
 
-	pref_vbox = gtk_dialog_get_content_area (GTK_DIALOG (pref));
-	gtk_box_set_spacing (GTK_BOX (pref_vbox), 2);
-	gtk_widget_set_visible (pref_vbox, TRUE);
+	header = gtk_header_bar_new ();
+		gtk_window_set_titlebar (GTK_WINDOW (pref), header);
+
+	close_button = gtk_button_new_with_label (_("Close"));
+	g_signal_connect (close_button, "clicked", G_CALLBACK (on_close_clicked), pref);
+	help_button = gtk_button_new_with_label (_("Help"));
+	g_signal_connect (help_button, "clicked", G_CALLBACK (on_help_clicked), pref);
+	gtk_header_bar_pack_end (GTK_HEADER_BAR (header), close_button);
+	gtk_header_bar_pack_end (GTK_HEADER_BAR (header), help_button);
+
+	content = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+	gtk_widget_set_margin_start (content, 5);
+	gtk_widget_set_margin_end (content, 5);
+	gtk_widget_set_margin_top (content, 5);
+	gtk_widget_set_margin_bottom (content, 5);
+	gtk_window_set_child (GTK_WINDOW (pref), content);
 
 	pref->priv->notebook = gtk_notebook_new ();
-	gtk_container_set_border_width (GTK_CONTAINER (pref->priv->notebook), 5);
-	gtk_widget_set_visible (pref->priv->notebook, TRUE);
-	gtk_box_pack_start (GTK_BOX (pref_vbox), pref->priv->notebook, TRUE, TRUE, 0);
+	gtk_box_pack_start (GTK_BOX (content), pref->priv->notebook, TRUE, TRUE, 0);
 
   /*
    * General settings page.
    */
 
 	pref_basic_vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 18);
-	gtk_container_set_border_width (GTK_CONTAINER (pref_basic_vbox), 12);
-	gtk_container_add (GTK_CONTAINER (pref->priv->notebook), pref_basic_vbox);
+	gtk_widget_set_margin_start (pref_basic_vbox, 12);
+	gtk_widget_set_margin_end (pref_basic_vbox, 12);
+	gtk_widget_set_margin_top (pref_basic_vbox, 12);
+	gtk_widget_set_margin_bottom (pref_basic_vbox, 12);
+	gtk_notebook_append_page (GTK_NOTEBOOK (pref->priv->notebook), pref_basic_vbox, gtk_label_new (_("General")));
 
 	pref->priv->basic_update_btn = gtk_check_button_new_with_mnemonic (_("_Automatically update every:"));
 	gtk_widget_set_halign (pref->priv->basic_update_btn, GTK_ALIGN_START);
@@ -918,21 +881,18 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 	 * Units settings page.
 	 */
 
-	/* Temperature Unit */
 	temp_label = gtk_label_new_with_mnemonic (_("_Temperature unit:"));
 	gtk_label_set_use_markup (GTK_LABEL (temp_label), TRUE);
 	gtk_label_set_justify (GTK_LABEL (temp_label), GTK_JUSTIFY_LEFT);
 	gtk_label_set_xalign (GTK_LABEL (temp_label), 0.0);
 	gtk_widget_set_visible (temp_label, TRUE);
 
-	temp_combo = gtk_combo_box_text_new ();
+	temp_units[0] = _("Kelvin");
+	temp_units[1] = _("Celsius");
+	temp_units[2] = _("Fahrenheit");
+	temp_combo = gtk_drop_down_new (G_LIST_MODEL (gtk_string_list_new (temp_units)), NULL);
 	pref->priv->basic_temp_combo = temp_combo;
 	gtk_label_set_mnemonic_widget (GTK_LABEL (temp_label), temp_combo);
-	//gtk_combo_box_append_text (GTK_COMBO_BOX (temp_combo), _("Default"));
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (temp_combo), _("Kelvin"));
-	/* TRANSLATORS: Celsius is sometimes referred Centigrade */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (temp_combo), _("Celsius"));
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (temp_combo), _("Fahrenheit"));
 	gtk_widget_set_visible (temp_combo, TRUE);
 
 	if ( ! g_settings_is_writable (pref->priv->applet->settings, "temperature-unit"))
@@ -940,26 +900,20 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 		hard_set_sensitive (pref->priv->basic_temp_combo, FALSE);
 	}
 
-	/* Speed Unit */
 	speed_label = gtk_label_new_with_mnemonic (_("_Wind speed unit:"));
 	gtk_label_set_use_markup (GTK_LABEL (speed_label), TRUE);
 	gtk_label_set_justify (GTK_LABEL (speed_label), GTK_JUSTIFY_LEFT);
 	gtk_label_set_xalign (GTK_LABEL (speed_label), 0.0);
 	gtk_widget_set_visible (speed_label, TRUE);
 
-	speed_combo = gtk_combo_box_text_new ();
+	speed_units[0] = _("m/s");
+	speed_units[1] = _("km/h");
+	speed_units[2] = _("mph");
+	speed_units[3] = _("knots");
+	speed_units[4] = _("Beaufort scale");
+	speed_combo = gtk_drop_down_new (G_LIST_MODEL (gtk_string_list_new (speed_units)), NULL);
 	pref->priv->basic_speed_combo = speed_combo;
 	gtk_label_set_mnemonic_widget (GTK_LABEL (speed_label), speed_combo);
-	//gtk_combo_box_append_text (GTK_COMBO_BOX (speed_combo), _("Default"));
-	/* TRANSLATOR: The wind speed unit "meters per second" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (speed_combo), _("m/s"));
-	/* TRANSLATOR: The wind speed unit "kilometers per hour" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (speed_combo), _("km/h"));
-	/* TRANSLATOR: The wind speed unit "miles per hour" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (speed_combo), _("mph"));
-	/* TRANSLATOR: The wind speed unit "knots" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (speed_combo), _("knots"));
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (speed_combo), _("Beaufort scale"));
 	gtk_widget_set_visible (speed_combo, TRUE);
 
 	if (!g_settings_is_writable (pref->priv->applet->settings, "speed-unit"))
@@ -967,29 +921,21 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 		hard_set_sensitive (pref->priv->basic_speed_combo, FALSE);
 	}
 
-	/* Pressure Unit */
 	pres_label = gtk_label_new_with_mnemonic (_("_Pressure unit:"));
 	gtk_label_set_use_markup (GTK_LABEL (pres_label), TRUE);
 	gtk_label_set_justify (GTK_LABEL (pres_label), GTK_JUSTIFY_LEFT);
 	gtk_label_set_xalign (GTK_LABEL (pres_label), 0.0);
 	gtk_widget_set_visible (pres_label, TRUE);
 
-	pres_combo = gtk_combo_box_text_new ();
+	pres_units[0] = _("kPa");
+	pres_units[1] = _("hPa");
+	pres_units[2] = _("mb");
+	pres_units[3] = _("mmHg");
+	pres_units[4] = _("inHg");
+	pres_units[5] = _("atm");
+	pres_combo = gtk_drop_down_new (G_LIST_MODEL (gtk_string_list_new (pres_units)), NULL);
 	pref->priv->basic_pres_combo = pres_combo;
 	gtk_label_set_mnemonic_widget (GTK_LABEL (pres_label), pres_combo);
-	//gtk_combo_box_append_text (GTK_COMBO_BOX (pres_combo), _("Default"));
-	/* TRANSLATOR: The pressure unit "kiloPascals" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (pres_combo), _("kPa"));
-	/* TRANSLATOR: The pressure unit "hectoPascals" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (pres_combo), _("hPa"));
-	/* TRANSLATOR: The pressure unit "millibars" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (pres_combo), _("mb"));
-	/* TRANSLATOR: The pressure unit "millibars of mercury" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (pres_combo), _("mmHg"));
-	/* TRANSLATOR: The pressure unit "inches of mercury" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (pres_combo), _("inHg"));
-	/* TRANSLATOR: The pressure unit "atmospheres" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (pres_combo), _("atm"));
 	gtk_widget_set_visible (pres_combo, TRUE);
 
 	if (!g_settings_is_writable(pref->priv->applet->settings, "pressure-unit"))
@@ -997,23 +943,18 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 		hard_set_sensitive(pref->priv->basic_pres_combo, FALSE);
 	}
 
-	/* Distance Unit */
 	dist_label = gtk_label_new_with_mnemonic (_("_Visibility unit:"));
 	gtk_label_set_use_markup (GTK_LABEL (dist_label), TRUE);
 	gtk_label_set_justify (GTK_LABEL (dist_label), GTK_JUSTIFY_LEFT);
 	gtk_label_set_xalign (GTK_LABEL (dist_label), 0.0);
 	gtk_widget_set_visible (dist_label, TRUE);
 
-	dist_combo = gtk_combo_box_text_new ();
+	dist_units[0] = _("meters");
+	dist_units[1] = _("km");
+	dist_units[2] = _("miles");
+	dist_combo = gtk_drop_down_new (G_LIST_MODEL (gtk_string_list_new (dist_units)), NULL);
 	pref->priv->basic_dist_combo = dist_combo;
 	gtk_label_set_mnemonic_widget (GTK_LABEL (dist_label), dist_combo);
-	//gtk_combo_box_append_text (GTK_COMBO_BOX (dist_combo), _("Default"));
-	/* TRANSLATOR: The distance unit "meters" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (dist_combo), _("meters"));
-	/* TRANSLATOR: The distance unit "kilometers" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (dist_combo), _("km"));
-	/* TRANSLATOR: The distance unit "miles" */
-	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (dist_combo), _("miles"));
 	gtk_widget_set_visible (dist_combo, TRUE);
 
 	if ( ! g_settings_is_writable (pref->priv->applet->settings, "distance-unit"))
@@ -1123,7 +1064,7 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 	gtk_box_pack_start (GTK_BOX (value_hbox), pref->priv->basic_update_spin, FALSE, FALSE, 0);
 	gtk_box_pack_start (GTK_BOX (value_hbox), pref_basic_update_sec_lbl, FALSE, FALSE, 0);
 
-	gtk_container_add (GTK_CONTAINER (frame), pref_basic_update_hbox);
+	gtk_box_pack_start (GTK_BOX (frame), pref_basic_update_hbox, FALSE, FALSE, 0);
 
 	frame = create_hig_category (pref_basic_vbox, _("Display"));
 
@@ -1137,38 +1078,35 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 		gtk_box_pack_start (GTK_BOX (vbox), pref->priv->basic_radar_url_hbox, TRUE, TRUE, 0);
 	#endif /* RADARMAP */
 
-	#ifdef HAVE_LIBNOTIFY
-		/* add the show-notification toggle button to the vbox of the display section */
+#ifdef HAVE_LIBNOTIFY
 		gtk_box_pack_start (GTK_BOX (vbox), pref->priv->basic_show_notifications_btn, TRUE, TRUE, 0);
-	#endif
+#endif
 
-	gtk_container_add (GTK_CONTAINER (frame), vbox);
+	gtk_box_pack_start (GTK_BOX (frame), vbox, TRUE, TRUE, 0);
 
 	pref_basic_note_lbl = gtk_label_new (_("General"));
 	gtk_widget_set_visible (pref_basic_note_lbl, TRUE);
-	gtk_notebook_set_tab_label (GTK_NOTEBOOK (pref->priv->notebook), gtk_notebook_get_nth_page (GTK_NOTEBOOK (pref->priv->notebook), 0), pref_basic_note_lbl);
+	gtk_notebook_set_tab_label (GTK_NOTEBOOK (pref->priv->notebook), 0, pref_basic_note_lbl);
 
   /*
    * Location page.
    */
 	pref_loc_hbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
-	gtk_container_set_border_width (GTK_CONTAINER (pref_loc_hbox), 12);
-	gtk_container_add (GTK_CONTAINER (pref->priv->notebook), pref_loc_hbox);
+	gtk_widget_set_margin_start (pref_loc_hbox, 12);
+	gtk_widget_set_margin_end (pref_loc_hbox, 12);
+	gtk_widget_set_margin_top (pref_loc_hbox, 12);
+	gtk_widget_set_margin_bottom (pref_loc_hbox, 12);
+	gtk_notebook_append_page (GTK_NOTEBOOK (pref->priv->notebook), pref_loc_hbox, gtk_label_new (_("Location")));
 
 	tree_label = gtk_label_new_with_mnemonic (_("_Select a location:"));
 	gtk_label_set_xalign (GTK_LABEL (tree_label), 0.0);
 	gtk_box_pack_start (GTK_BOX (pref_loc_hbox), tree_label, FALSE, FALSE, 0);
 
 	scrolled_window = gtk_scrolled_window_new (NULL, NULL);
-	gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (scrolled_window), GTK_SHADOW_IN);
 	gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_window), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 
-	pref->priv->tree = gtk_tree_view_new ();
+	pref->priv->tree = gtk_list_view_new (NULL, NULL);
 	gtk_label_set_mnemonic_widget (GTK_LABEL (tree_label), GTK_WIDGET (pref->priv->tree));
-	gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (pref->priv->tree), FALSE);
-
-	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (pref->priv->tree));
-
 	gtk_container_add (GTK_CONTAINER (scrolled_window), pref->priv->tree);
 	gtk_widget_set_visible (pref->priv->tree, TRUE);
 	gtk_widget_set_visible (scrolled_window, TRUE);
@@ -1188,7 +1126,6 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 	image = gtk_image_new_from_icon_name ("edit-find", GTK_ICON_SIZE_BUTTON);
 	gtk_button_set_image (GTK_BUTTON (pref->priv->find_next_btn), image);
 
-	gtk_container_set_border_width (GTK_CONTAINER (pref_find_hbox), 0);
 	gtk_box_pack_start (GTK_BOX (pref_find_hbox), pref_find_label, FALSE, FALSE, 0);
 	gtk_box_pack_start (GTK_BOX (pref_find_hbox), pref->priv->find_entry, TRUE, TRUE, 0);
 	gtk_box_pack_start (GTK_BOX (pref_find_hbox), pref->priv->find_next_btn, FALSE, FALSE, 0);
@@ -1200,10 +1137,6 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 		hard_set_sensitive (scrolled_window, FALSE);
 	}
 
-	pref_loc_note_lbl = gtk_label_new (_("Location"));
-	gtk_widget_set_visible (pref_loc_note_lbl, TRUE);
-	gtk_notebook_set_tab_label (GTK_NOTEBOOK (pref->priv->notebook), gtk_notebook_get_nth_page (GTK_NOTEBOOK (pref->priv->notebook), 1), pref_loc_note_lbl);
-
 	nexarisweather_pref_set_accessibility (pref);
 	gtk_label_set_mnemonic_widget (GTK_LABEL (pref_basic_update_sec_lbl), pref->priv->basic_update_spin);
 	gtk_label_set_mnemonic_widget (GTK_LABEL (label), pref->priv->basic_radar_url_entry);
@@ -1212,10 +1145,10 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
     update_dialog (pref);
 
     /* signals */
-    g_signal_connect (temp_combo,  "changed", G_CALLBACK (on_temp_combo_changed), pref);
-    g_signal_connect (speed_combo, "changed", G_CALLBACK (on_speed_combo_changed), pref);
-    g_signal_connect (dist_combo,  "changed", G_CALLBACK (on_dist_combo_changed), pref);
-    g_signal_connect (pres_combo,  "changed", G_CALLBACK (on_pres_combo_changed), pref);
+    g_signal_connect (temp_combo,  "notify::selected", G_CALLBACK (on_temp_combo_changed), pref);
+    g_signal_connect (speed_combo, "notify::selected", G_CALLBACK (on_speed_combo_changed), pref);
+    g_signal_connect (dist_combo,  "notify::selected", G_CALLBACK (on_dist_combo_changed), pref);
+    g_signal_connect (pres_combo,  "notify::selected", G_CALLBACK (on_pres_combo_changed), pref);
     g_signal_connect (pref->priv->basic_update_btn, "toggled", G_CALLBACK (on_auto_update_toggled), pref);
 #ifdef RADARMAP
     g_signal_connect (pref->priv->basic_radar_btn, "toggled", G_CALLBACK (on_radar_toggled), pref);
@@ -1224,12 +1157,15 @@ nexarisweather_pref_create (NexarisWeatherPref* pref)
 #endif /* RADARMAP */
 #ifdef HAVE_LIBNOTIFY
     g_signal_connect (pref->priv->basic_show_notifications_btn, "toggled", G_CALLBACK (on_show_notifications_toggled), pref);
-#endif /* HAVE_LIBNOTIFY */
+#endif
     g_signal_connect (pref->priv->find_next_btn, "clicked", G_CALLBACK (on_find_next_clicked), pref);
     g_signal_connect (pref->priv->find_entry, "changed", G_CALLBACK (find_entry_changed), pref);
-    g_signal_connect (selection, "changed", G_CALLBACK (on_row_selected), pref);
+    if (pref->priv->selection != NULL)
+        g_signal_connect (pref->priv->selection, "notify::selected", G_CALLBACK (on_row_selected), pref);
+    else
+        gtk_widget_set_sensitive (pref->priv->find_next_btn, FALSE);
+
     g_signal_connect (pref->priv->basic_update_spin, "value-changed", G_CALLBACK (on_update_interval_changed), pref);
-    g_signal_connect (pref, "response", G_CALLBACK (on_response), pref);
 }
 
 static void nexarisweather_pref_set_property(GObject* object, guint prop_id, const GValue* value, GParamSpec *pspec)
@@ -1241,7 +1177,6 @@ static void nexarisweather_pref_set_property(GObject* object, guint prop_id, con
             pref->priv->applet = g_value_get_pointer(value);
             break;
         default:
-            /* We don't have any other property... */
             G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
             break;
     }
@@ -1256,7 +1191,6 @@ static void nexarisweather_pref_get_property(GObject* object, guint prop_id, GVa
             g_value_set_pointer(value, pref->priv->applet);
             break;
         default:
-            /* We don't have any other property... */
             G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
             break;
     }
@@ -1292,8 +1226,19 @@ static void nexarisweather_pref_finalize(GObject* object)
 {
 	NexarisWeatherPref* self = NexarisWEATHER_PREF(object);
 
-	gtk_tree_model_foreach(self->priv->model, free_data, NULL);
-	g_object_unref(G_OBJECT(self->priv->model));
+	if (self->priv->tree != NULL)
+		gtk_list_view_set_model (GTK_LIST_VIEW (self->priv->tree), NULL);
+
+	if (self->priv->selection != NULL)
+		g_object_unref (self->priv->selection);
+
+	if (self->priv->location_strings != NULL)
+		g_object_unref (self->priv->location_strings);
+
+	if (self->priv->world != NULL)
+		nexarisweather_location_unref (self->priv->world);
+
+	g_free (self->priv->locations);
 
 	G_OBJECT_CLASS(nexarisweather_pref_parent_class)->finalize(object);
 }

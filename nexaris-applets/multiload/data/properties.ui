@@ -248,7 +248,7 @@
                             <property name="column-spacing">12</property>
                             <property name="column-homogeneous">True</property>
                             <child>
-                              <object class="GtkColorButton" id="cpuload_usr_color_button">
+                              <object class="GtkColorDialogButton" id="cpuload_usr_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -256,7 +256,7 @@
 </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="cpuload_sys_color_button">
+                              <object class="GtkColorDialogButton" id="cpuload_sys_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -264,7 +264,7 @@
 </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="cpuload_nice_color_button">
+                              <object class="GtkColorDialogButton" id="cpuload_nice_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -272,7 +272,7 @@
 </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="cpuload_iowait_color_button">
+                              <object class="GtkColorDialogButton" id="cpuload_iowait_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -280,7 +280,7 @@
 </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="cpuload_free_color_button">
+                              <object class="GtkColorDialogButton" id="cpuload_free_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -350,7 +350,7 @@
                             <property name="column-spacing">12</property>
                             <property name="column-homogeneous">True</property>
                             <child>
-                              <object class="GtkColorButton" id="memload_user_color_button">
+                              <object class="GtkColorDialogButton" id="memload_user_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -367,7 +367,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="memload_shared_color_button">
+                              <object class="GtkColorDialogButton" id="memload_shared_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -384,7 +384,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="memload_buffer_color_button">
+                              <object class="GtkColorDialogButton" id="memload_buffer_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -401,7 +401,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="memload_cached_color_button">
+                              <object class="GtkColorDialogButton" id="memload_cached_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -418,7 +418,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="memload_free_color_button">
+                              <object class="GtkColorDialogButton" id="memload_free_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -452,7 +452,7 @@
                             <property name="column-spacing">12</property>
                             <property name="column-homogeneous">True</property>
                             <child>
-                              <object class="GtkColorButton" id="netload2_in_color_button">
+                              <object class="GtkColorDialogButton" id="netload2_in_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -469,7 +469,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="netload2_out_color_button">
+                              <object class="GtkColorDialogButton" id="netload2_out_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -486,7 +486,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="netload2_loopback_color_button">
+                              <object class="GtkColorDialogButton" id="netload2_loopback_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -503,7 +503,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="netload2_background_color_button">
+                              <object class="GtkColorDialogButton" id="netload2_background_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -520,7 +520,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="netload2_gridline_color_button">
+                              <object class="GtkColorDialogButton" id="netload2_gridline_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -537,7 +537,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="netload2_indicator_color_button">
+                              <object class="GtkColorDialogButton" id="netload2_indicator_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -571,7 +571,7 @@
                             <property name="column-spacing">12</property>
                             <property name="column-homogeneous">True</property>
                             <child>
-                              <object class="GtkColorButton" id="swapload_used_color_button">
+                              <object class="GtkColorDialogButton" id="swapload_used_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -588,7 +588,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="swapload_free_color_button">
+                              <object class="GtkColorDialogButton" id="swapload_free_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -622,7 +622,7 @@
                             <property name="column-spacing">12</property>
                             <property name="column-homogeneous">True</property>
                             <child>
-                              <object class="GtkColorButton" id="loadavg_average_color_button">
+                              <object class="GtkColorDialogButton" id="loadavg_average_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -639,7 +639,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="loadavg_background_color_button">
+                              <object class="GtkColorDialogButton" id="loadavg_background_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -656,7 +656,7 @@
                               </object>
 </child>
                             <child>
-                              <object class="GtkColorButton" id="loadavg_gridline_color_button">
+                              <object class="GtkColorDialogButton" id="loadavg_gridline_color_button">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
@@ -696,7 +696,7 @@
                                 <property name="column-spacing">12</property>
                                 <property name="column-homogeneous">True</property>
                                 <child>
-                                  <object class="GtkColorButton" id="diskload_read_color_button">
+                                  <object class="GtkColorDialogButton" id="diskload_read_color_button">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
                                     <property name="receives-default">True</property>
@@ -713,7 +713,7 @@
                                   </object>
 </child>
                                 <child>
-                                  <object class="GtkColorButton" id="diskload_write_color_button">
+                                  <object class="GtkColorDialogButton" id="diskload_write_color_button">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
                                     <property name="receives-default">True</property>
@@ -730,7 +730,7 @@
                                   </object>
 </child>
                                 <child>
-                                  <object class="GtkColorButton" id="diskload_free_color_button">
+                                  <object class="GtkColorDialogButton" id="diskload_free_color_button">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
                                     <property name="receives-default">True</property>

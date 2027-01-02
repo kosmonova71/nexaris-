@@ -294,8 +294,8 @@ stickynote_new_aux (GdkDisplay *screen,
     /* Connect a properties dialog to the note */
     gtk_window_set_transient_for (GTK_WINDOW (note->w_properties),
                                   GTK_WINDOW (note->w_window));
-    gtk_dialog_set_default_response (GTK_DIALOG (note->w_properties),
-                                     GTK_RESPONSE_CLOSE);
+    nexarisapplets_dialog_set_default_response (GTK_DIALOG (note->w_properties),
+                                                 GTK_RESPONSE_CLOSE);
     g_signal_connect (note->w_properties, "response",
                       G_CALLBACK (response_cb),
                       note);
@@ -436,7 +436,7 @@ void stickynote_change_properties (StickyNote *note)
     if (color_str) {
         GdkRGBA color;
         gdk_rgba_parse (&color, color_str);
-        gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (note->w_color),
+        nexarisapplets_color_chooser_set_rgba (GTK_COLOR_CHOOSER (note->w_color),
                                     &color);
         g_free (color_str);
     }
@@ -451,7 +451,7 @@ void stickynote_change_properties (StickyNote *note)
     if (color_str) {
         GdkRGBA font_color;
         gdk_rgba_parse (&font_color, color_str);
-        gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (note->w_font_color),
+        nexarisapplets_color_chooser_set_rgba (GTK_COLOR_CHOOSER (note->w_font_color),
                                     &font_color);
         g_free (color_str);
     }

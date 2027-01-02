@@ -310,12 +310,11 @@ error_dialog (const char *fmt , ...)
   va_list ap;
   va_start (ap, fmt);
   char str[1000];
-  vsprintf (str, fmt, ap);
+  vsnprintf (str, sizeof (str), fmt, ap);
   va_end (ap);
   GtkWidget *dialog;
 
-  dialog = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_ERROR,
-                                   GTK_BUTTONS_OK, "%s", str);
+  dialog = nexarisapplets_message_dialog_error (str);
 
   g_signal_connect_swapped (dialog, "response",
                             G_CALLBACK (gtk_widget_destroy),

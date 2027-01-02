@@ -57,10 +57,9 @@ load_graph_draw (LoadGraph *g)
    * (after the user resized the applet in the prop dialog). */
 
   if (!g->surface)
-    g->surface = gdk_window_create_similar_surface (gtk_widget_get_window (g->disp),
-                                                    CAIRO_CONTENT_COLOR,
-                                                    (int) g->draw_width,
-                                                    (int) g->draw_height);
+    g->surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32,
+                                            (int) g->draw_width,
+                                            (int) g->draw_height);
 
   cr = cairo_create (g->surface);
   cairo_set_line_width (cr, 1.0);
@@ -321,10 +320,9 @@ load_graph_configure (GtkWidget *widget, GdkEventConfigure *event,
     load_graph_alloc (c);
 
     if (!c->surface)
-        c->surface = gdk_window_create_similar_surface (gtk_widget_get_window (c->disp),
-                                                        CAIRO_CONTENT_COLOR,
-                                                        (int) c->draw_width,
-                                                        (int) c->draw_height);
+        c->surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32,
+                                                (int) c->draw_width,
+                                                (int) c->draw_height);
     gtk_widget_queue_draw (widget);
 
     return TRUE;

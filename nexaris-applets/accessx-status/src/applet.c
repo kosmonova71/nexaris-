@@ -38,8 +38,19 @@
  * event filters have no GTK4 equivalent so they are stubbed out - the
  * applet updates on XKB notify via polling instead. */
 #ifndef GDK_WINDOW_XDISPLAY
-#define GDK_WINDOW_XDISPLAY(win) \
-    gdk_x11_display_get_xdisplay (gdk_surface_get_display ((GdkSurface *) (win)))
+static inline Display *
+accessx_x11_display (GdkWindow *window)
+{
+    Display *display;
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    display = gdk_x11_display_get_xdisplay (gdk_surface_get_display ((GdkSurface *) window));
+#pragma GCC diagnostic pop
+
+    return display;
+}
+#define GDK_WINDOW_XDISPLAY(win) accessx_x11_display ((GdkSurface *) (win))
 #endif
 #ifndef GDK_WINDOW_XID
 #define GDK_WINDOW_XID(win) gdk_x11_surface_get_xid ((GdkSurface *) (win))
@@ -53,6 +64,20 @@ typedef enum {
 typedef GdkFilterReturn (*GdkFilterFunc) (GdkXEvent *gdk_xevent,
                                           GdkEvent  *event,
                                           gpointer   data);
+
+static inline GdkPixbuf *
+accessx_pixbuf_from_surface (cairo_surface_t *surface,
+                             int x, int y, int w, int h)
+{
+    GdkPixbuf *pixbuf;
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    pixbuf = gdk_pixbuf_get_from_surface (surface, x, y, w, h);
+#pragma GCC diagnostic pop
+
+    return pixbuf;
+}
 
 static inline unsigned long
 gdk_window_add_filter (gpointer display, GdkFilterFunc function, gpointer data)
@@ -175,19 +200,9 @@ help_cb (GtkAction*           action,
     {
         GtkWidget* parent = gtk_widget_get_parent (GTK_WIDGET (sapplet->applet));
 
-        GtkWidget* dialog = gtk_message_dialog_new (GTK_WINDOW (parent),
-                                                    GTK_DIALOG_DESTROY_WITH_PARENT,
-                                                    GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE,
-                                                    _("There was an error launching the help viewer: %s"),
-                                                    error->message);
-
-        g_signal_connect (dialog, "response",
-                          G_CALLBACK (gtk_widget_destroy),
-                          NULL);
-
-        gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-
-        gtk_widget_set_visible (dialog, TRUE);
+        nexarisapplets_show_error (GTK_WINDOW (parent),
+                                  _("There was an error launching the help viewer"),
+                                  error->message);
         g_error_free (error);
     }
 }
@@ -221,20 +236,9 @@ dialog_cb (GtkAction*           action,
 
     if (error != NULL)
     {
-        GtkWidget* dialog = gtk_message_dialog_new (NULL,
-                                                    GTK_DIALOG_DESTROY_WITH_PARENT,
-                                                    GTK_MESSAGE_ERROR,
-                                                    GTK_BUTTONS_CLOSE,
-                                                    _("There was an error launching the keyboard preferences dialog: %s"),
-                                                    error->message);
-
-        g_signal_connect (dialog, "response",
-                          G_CALLBACK (gtk_widget_destroy),
-                          NULL);
-
-        gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-
-        gtk_widget_set_visible (dialog, TRUE);
+        nexarisapplets_show_error (NULL,
+                                  _("There was an error launching the keyboard preferences dialog"),
+                                  error->message);
         g_error_free (error);
     }
 
@@ -471,7 +475,7 @@ accessx_status_applet_get_glyph_pixbuf (GtkWidget* widget,
     cairo_destroy (cr);
 
     g_object_unref (layout);
-    glyph_pixbuf = gdk_pixbuf_get_from_surface (surface, 0, 0, w, h);
+    glyph_pixbuf = accessx_pixbuf_from_surface (surface, 0, 0, w, h);
     cairo_surface_destroy (surface);
     return glyph_pixbuf;
 }
@@ -1300,7 +1304,6 @@ disable_applet (AccessxStatusApplet* sapplet)
 static void
 popup_error_dialog (AccessxStatusApplet* sapplet)
 {
-    GtkWidget* dialog;
     gchar* error_txt;
 
     switch (sapplet->error_type)
@@ -1315,20 +1318,7 @@ popup_error_dialog (AccessxStatusApplet* sapplet)
             break;
     }
 
-    dialog = gtk_message_dialog_new (NULL,
-                                     GTK_DIALOG_DESTROY_WITH_PARENT,
-                                     GTK_MESSAGE_ERROR,
-                                     GTK_BUTTONS_CLOSE,
-                                     _("Error: %s"),
-                                     error_txt);
-
-    g_signal_connect (dialog, "response",
-                      G_CALLBACK (gtk_widget_destroy),
-                      NULL);
-
-    gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-
-    gtk_widget_set_visible (dialog, TRUE);
+    nexarisapplets_show_error (NULL, _("Error"), error_txt);
     g_free (error_txt);
 }
 

@@ -451,7 +451,106 @@ nexaris_bg_get_filename (NexarisBG *bg)
 	return bg->filename;
 }
 
-/* Render the background into a new ARGB32 cairo surface of @width x @height. */
+/* Convert a GdkPixbuf to an ARGB32 cairo surface (premultiplied,
+ * native-endian BGRA on little-endian hosts - same layout cairo uses). */
+static cairo_surface_t *
+nexaris_pixbuf_to_cairo_surface (const GdkPixbuf *pixbuf)
+{
+	cairo_surface_t *surface;
+	const guchar    *src;
+	guchar          *dst;
+	int              sw, sh, src_stride, dst_stride, row, col, channels;
+	gboolean         has_alpha;
+
+	if (pixbuf == NULL)
+		return NULL;
+	sw = gdk_pixbuf_get_width (pixbuf);
+	sh = gdk_pixbuf_get_height (pixbuf);
+	if (sw <= 0 || sh <= 0)
+		return NULL;
+
+	surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32, sw, sh);
+	dst = cairo_image_surface_get_data (surface);
+	dst_stride = cairo_image_surface_get_stride (surface);
+	src = gdk_pixbuf_get_pixels (pixbuf);
+	src_stride = gdk_pixbuf_get_rowstride (pixbuf);
+	channels = gdk_pixbuf_get_n_channels (pixbuf);
+	has_alpha = gdk_pixbuf_get_has_alpha (pixbuf);
+
+	for (row = 0; row < sh; row++) {
+		const guchar *sp = src + row * src_stride;
+		guint32      *dp = (guint32 *) (dst + row * dst_stride);
+
+		for (col = 0; col < sw; col++) {
+			const guchar *px = sp + col * channels;
+			guint a = has_alpha ? px[3] : 255;
+
+			dp[col] = (a << 24) |
+				  (((guint) px[0] * a / 255) << 16) |
+				  (((guint) px[1] * a / 255) << 8) |
+				  ((guint) px[2] * a / 255);
+		}
+	}
+	cairo_surface_mark_dirty (surface);
+
+	return surface;
+}
+
+/* Convert an opaque ARGB32/RGB24 cairo surface back into a GdkPixbuf. */
+static GdkPixbuf *
+nexaris_cairo_surface_to_pixbuf (cairo_surface_t *surface,
+				 int              width,
+				 int              height)
+{
+	GdkPixbuf *pixbuf;
+	guchar    *dst;
+	int        dst_stride, row, col;
+	int        src_stride;
+
+	if (surface == NULL || width <= 0 || height <= 0)
+		return NULL;
+
+	pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB, TRUE, 8, width, height);
+	if (pixbuf == NULL)
+		return NULL;
+
+	dst = gdk_pixbuf_get_pixels (pixbuf);
+	dst_stride = gdk_pixbuf_get_rowstride (pixbuf);
+	src_stride = cairo_image_surface_get_stride (surface);
+
+	for (row = 0; row < height; row++) {
+		const guint32 *sp =
+			(const guint32 *) (cairo_image_surface_get_data (surface) +
+					   row * src_stride);
+		guchar *dp = dst + row * dst_stride;
+
+		for (col = 0; col < width; col++) {
+			guint32 px = sp[col];
+			guint a = px >> 24;
+			guint r, g, b;
+
+			if (a == 0) {
+				r = g = b = 0;
+			} else {
+				/* unpremultiply */
+				r = (((px >> 16) & 0xff) * 255 + a / 2) / a;
+				g = (((px >> 8) & 0xff) * 255 + a / 2) / a;
+				b = ((px & 0xff) * 255 + a / 2) / a;
+			}
+			r = CLAMP (r, 0, 255);
+			g = CLAMP (g, 0, 255);
+			b = CLAMP (b, 0, 255);
+			dp[col * 4 + 0] = r;
+			dp[col * 4 + 1] = g;
+			dp[col * 4 + 2] = b;
+			dp[col * 4 + 3] = a;
+		}
+	}
+
+	return pixbuf;
+}
+
+/* Render the background into a new RGB24 cairo surface of @width x @height. */
 static cairo_surface_t *
 nexaris_bg_render_surface (NexarisBG *bg,
 			int     width,
@@ -504,26 +603,41 @@ nexaris_bg_render_surface (NexarisBG *bg,
 	if (bg->draw_background && bg->filename != NULL &&
 	    bg->filename[0] != '\0') {
 		GdkPixbuf *img;
+		cairo_surface_t *img_surface;
 		int        iw, ih;
-		double     scale, dx, dy, alpha;
+		double     scale, alpha;
 
 		img = gdk_pixbuf_new_from_file (bg->filename, NULL);
-		if (img != NULL) {
-			iw = gdk_pixbuf_get_width (img);
-			ih = gdk_pixbuf_get_height (img);
+		img_surface = img ? nexaris_pixbuf_to_cairo_surface (img) : NULL;
+		if (img_surface != NULL) {
+			iw = cairo_image_surface_get_width (img_surface);
+			ih = cairo_image_surface_get_height (img_surface);
 			alpha = CLAMP (bg->picture_opacity / 100.0, 0.0, 1.0);
 
+			cairo_set_source_surface (cr, img_surface, 0, 0);
+			cairo_surface_destroy (img_surface);
+
 			switch (bg->placement) {
-			case Nexaris_BG_PLACEMENT_TILED:
+			case Nexaris_BG_PLACEMENT_TILED: {
+				int tx, ty;
+
+				cairo_save (cr);
+				for (ty = 0; ty < height; ty += ih) {
+					for (tx = 0; tx < width; tx += iw) {
+						cairo_save (cr);
+						cairo_translate (cr, tx, ty);
+						cairo_paint_with_alpha (cr, alpha);
+						cairo_restore (cr);
+					}
+				}
+				cairo_restore (cr);
 				break;
+			}
 
 			case Nexaris_BG_PLACEMENT_CENTERED:
-				dx = (width - iw) / 2.0;
-				dy = (height - ih) / 2.0;
 				cairo_save (cr);
-				cairo_translate (cr, dx, dy);
-				/* Use solid white placeholder instead of deprecated gdk_cairo_set_source_pixbuf */
-				cairo_set_source_rgb (cr, 1, 1, 1);
+				cairo_translate (cr, (width - iw) / 2.0,
+						(height - ih) / 2.0);
 				cairo_paint_with_alpha (cr, alpha);
 				cairo_restore (cr);
 				break;
@@ -531,12 +645,11 @@ nexaris_bg_render_surface (NexarisBG *bg,
 			case Nexaris_BG_PLACEMENT_SCALED:
 				scale = MIN ((double) width / iw,
 					    (double) height / ih);
-				dx = (width - iw * scale) / 2.0;
-				dy = (height - ih * scale) / 2.0;
 				cairo_save (cr);
-				cairo_translate (cr, dx, dy);
+				cairo_translate (cr,
+						(width - iw * scale) / 2.0,
+						(height - ih * scale) / 2.0);
 				cairo_scale (cr, scale, scale);
-				cairo_set_source_rgb (cr, 1, 1, 1);
 				cairo_paint_with_alpha (cr, alpha);
 				cairo_restore (cr);
 				break;
@@ -545,7 +658,6 @@ nexaris_bg_render_surface (NexarisBG *bg,
 				cairo_save (cr);
 				cairo_scale (cr, (double) width / iw,
 					     (double) height / ih);
-				cairo_set_source_rgb (cr, 1, 1, 1);
 				cairo_paint_with_alpha (cr, alpha);
 				cairo_restore (cr);
 				break;
@@ -555,19 +667,19 @@ nexaris_bg_render_surface (NexarisBG *bg,
 			default:
 				scale = MAX ((double) width / iw,
 					    (double) height / ih);
-				dx = (width - iw * scale) / 2.0;
-				dy = (height - ih * scale) / 2.0;
 				cairo_save (cr);
-				cairo_translate (cr, dx, dy);
+				cairo_translate (cr,
+						(width - iw * scale) / 2.0,
+						(height - ih * scale) / 2.0);
 				cairo_scale (cr, scale, scale);
-				cairo_set_source_rgb (cr, 1, 1, 1);
 				cairo_paint_with_alpha (cr, alpha);
 				cairo_restore (cr);
 				break;
 			}
-
-			g_object_unref (img);
 		}
+
+		if (img != NULL)
+			g_object_unref (img);
 	}
 
 	cairo_destroy (cr);
@@ -635,7 +747,31 @@ nexaris_bg_get_image_size (NexarisBG                     *bg,
 			int                         *width,
 			int                         *height)
 {
-	return FALSE;
+	GdkPixbuf *img;
+	int        iw, ih;
+
+	(void) factory;
+	(void) best_width;
+	(void) best_height;
+
+	g_return_val_if_fail (Nexaris_IS_BG (bg), FALSE);
+
+	if (bg->filename == NULL || bg->filename[0] == '\0')
+		return FALSE;
+
+	img = gdk_pixbuf_new_from_file (bg->filename, NULL);
+	if (img == NULL)
+		return FALSE;
+
+	iw = gdk_pixbuf_get_width (img);
+	ih = gdk_pixbuf_get_height (img);
+	g_object_unref (img);
+
+	if (width)
+		*width = iw;
+	if (height)
+		*height = ih;
+	return TRUE;
 }
 
 GdkPixbuf *
@@ -645,7 +781,23 @@ nexaris_bg_create_thumbnail (NexarisBG                     *bg,
 			  int                          dest_width,
 			  int                          dest_height)
 {
-	return NULL;
+	cairo_surface_t *surface;
+	GdkPixbuf       *pixbuf;
+
+	(void) factory;
+	(void) screen;
+
+	g_return_val_if_fail (Nexaris_IS_BG (bg), NULL);
+
+	surface = nexaris_bg_render_surface (bg, dest_width, dest_height);
+	if (surface == NULL)
+		return NULL;
+
+	pixbuf = nexaris_cairo_surface_to_pixbuf (surface, dest_width,
+						  dest_height);
+	cairo_surface_destroy (surface);
+
+	return pixbuf;
 }
 
 gboolean
@@ -653,12 +805,47 @@ nexaris_bg_is_dark (NexarisBG *bg,
 		 int    dest_width,
 		 int    dest_height)
 {
-	return FALSE;
+	cairo_surface_t *surface;
+	const guint8    *data;
+	int              stride, w, h, x, y;
+	guint64          total = 0;
+	guint            count = 0;
+
+	g_return_val_if_fail (Nexaris_IS_BG (bg), FALSE);
+
+	/* Sample a small render; the background is opaque RGB24 so we can
+	 * average the luma directly. */
+	w = CLAMP (dest_width, 1, 64);
+	h = CLAMP (dest_height, 1, 64);
+	surface = nexaris_bg_render_surface (bg, w, h);
+	if (surface == NULL)
+		return FALSE;
+
+	data = cairo_image_surface_get_data (surface);
+	stride = cairo_image_surface_get_stride (surface);
+	for (y = 0; y < h; y++) {
+		const guint8 *row = data + y * stride;
+
+		for (x = 0; x < w; x++) {
+			/* RGB24/BGRX byte order on little-endian: B,G,R,X */
+			guint luma = (row[x * 4 + 2] * 77 +
+				      row[x * 4 + 1] * 150 +
+				      row[x * 4 + 0] * 29) >> 8;
+
+			total += luma;
+			count++;
+		}
+	}
+	cairo_surface_destroy (surface);
+
+	return count > 0 && (total / count) < 128;
 }
 
 gboolean
 nexaris_bg_has_multiple_sizes (NexarisBG *bg)
 {
+	/* GTK4's gdk-pixbuf no longer exposes frame counts for animated
+	 * images; report FALSE (static rendering only). */
 	return FALSE;
 }
 
@@ -676,7 +863,11 @@ nexaris_bg_create_frame_thumbnail (NexarisBG                     *bg,
 				int                          dest_height,
 				int                          frame_num)
 {
-	return NULL;
+	/* Animated wallpapers are rendered as a static frame; the frame
+	 * index is ignored because the GTK4 stub has no animation clock. */
+	(void) frame_num;
+	return nexaris_bg_create_thumbnail (bg, factory, screen,
+					    dest_width, dest_height);
 }
 
 void
@@ -1117,9 +1308,31 @@ nexaris_color_selection_dialog_new (const gchar *title)
 	dialog->colorsel = nexaris_color_selection_new ();
 	gtk_box_append (GTK_BOX (vbox), dialog->colorsel);
 
-	dialog->ok_button = gtk_button_new_with_label ("OK");
-	dialog->cancel_button = gtk_button_new_with_label ("Cancel");
-	dialog->help_button = gtk_button_new_with_label ("Help");
+	{
+		GtkWidget *action_area, *spacer, *help_button;
+
+		action_area = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+		help_button = gtk_button_new_with_label ("Help");
+		dialog->help_button = help_button;
+		spacer = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+		dialog->ok_button = gtk_button_new_with_label ("OK");
+		dialog->cancel_button = gtk_button_new_with_label ("Cancel");
+
+		gtk_widget_set_hexpand (spacer, TRUE);
+		gtk_box_append (GTK_BOX (action_area), help_button);
+		gtk_box_append (GTK_BOX (action_area), spacer);
+		gtk_box_append (GTK_BOX (action_area), dialog->cancel_button);
+		gtk_box_append (GTK_BOX (action_area), dialog->ok_button);
+		gtk_box_append (GTK_BOX (vbox), action_area);
+
+		g_signal_connect_swapped (dialog->ok_button, "clicked",
+					  G_CALLBACK (gtk_window_close),
+					  dialog);
+		g_signal_connect_swapped (dialog->cancel_button, "clicked",
+					  G_CALLBACK (gtk_window_close),
+					  dialog);
+		gtk_widget_set_visible (help_button, FALSE);
+	}
 
 	return GTK_WIDGET (dialog);
 }
@@ -1136,15 +1349,18 @@ nexaris_color_selection_dialog_get_color_selection (NexarisColorSelectionDialog 
 
 struct _NexarisImageMenuItemPrivate
 {
+	GtkWidget *box;
 	GtkWidget *image;
 };
 
-G_DEFINE_TYPE (NexarisImageMenuItem, nexaris_image_menu_item, GTK_TYPE_WIDGET)
+G_DEFINE_TYPE (NexarisImageMenuItem, nexaris_image_menu_item, GTK_TYPE_BUTTON)
 
 static void
 nexaris_image_menu_item_init (NexarisImageMenuItem *item)
 {
 	item->priv = g_new0 (NexarisImageMenuItemPrivate, 1);
+	item->priv->box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+	gtk_button_set_child (GTK_BUTTON (item), item->priv->box);
 }
 
 static void
@@ -1172,8 +1388,13 @@ nexaris_image_menu_item_new_internal (const gchar *label)
 	item = g_object_new (Nexaris_TYPE_IMAGE_MENU_ITEM, NULL);
 
 	if (label) {
-		GtkWidget *lbl = gtk_label_new (label);
-		gtk_widget_set_parent (lbl, GTK_WIDGET (item));
+		GtkWidget *lbl;
+
+		lbl = gtk_label_new_with_mnemonic (label);
+		gtk_label_set_xalign (GTK_LABEL (lbl), 0.0);
+		gtk_label_set_mnemonic_widget (GTK_LABEL (lbl),
+					       GTK_WIDGET (item));
+		gtk_box_append (GTK_BOX (item->priv->box), lbl);
 	}
 
 	return GTK_WIDGET (item);
@@ -1201,11 +1422,25 @@ void
 nexaris_image_menu_item_set_image (NexarisImageMenuItem *image_menu_item,
 				GtkWidget         *image)
 {
+	g_return_if_fail (Nexaris_IS_IMAGE_MENU_ITEM (image_menu_item));
+
+	if (image_menu_item->priv->image == image)
+		return;
+	if (image_menu_item->priv->image != NULL)
+		gtk_widget_unparent (image_menu_item->priv->image);
+
 	image_menu_item->priv->image = image;
+	if (image != NULL) {
+		/* Keep the image before the label inside the button's box. */
+		gtk_box_prepend (GTK_BOX (image_menu_item->priv->box), image);
+		gtk_widget_set_visible (image, TRUE);
+	}
 }
 
 GtkWidget *
 nexaris_image_menu_item_get_image (NexarisImageMenuItem *image_menu_item)
 {
+	g_return_val_if_fail (Nexaris_IS_IMAGE_MENU_ITEM (image_menu_item), NULL);
+
 	return image_menu_item->priv->image;
 }

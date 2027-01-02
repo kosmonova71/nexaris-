@@ -321,11 +321,12 @@ cpufreq_prefs_dialog_show_perc_toggled (GtkWidget    *show_perc,
 
 static void
 cpufreq_prefs_dialog_cpu_number_changed (GtkWidget    *cpu_combo,
-                                         CPUFreqPrefs *prefs)
+                                        GParamSpec   *pspec,
+                                        CPUFreqPrefs *prefs)
 {
     gint cpu;
 
-    cpu = gtk_combo_box_get_active (GTK_COMBO_BOX (prefs->priv->cpu_combo));
+    cpu = (gint) gtk_drop_down_get_selected (GTK_DROP_DOWN (cpu_combo));
 
     if (cpu >= 0) {
         g_object_set (G_OBJECT (prefs),
@@ -336,11 +337,12 @@ cpufreq_prefs_dialog_cpu_number_changed (GtkWidget    *cpu_combo,
 
 static void
 cpufreq_prefs_dialog_show_mode_changed (GtkWidget    *show_mode_combo,
-                                        CPUFreqPrefs *prefs)
+                                       GParamSpec   *pspec,
+                                       CPUFreqPrefs *prefs)
 {
     CPUFreqShowMode show_mode;
 
-    show_mode = gtk_combo_box_get_active (GTK_COMBO_BOX (show_mode_combo));
+    show_mode = (CPUFreqShowMode) gtk_drop_down_get_selected (GTK_DROP_DOWN (show_mode_combo));
     g_object_set (G_OBJECT (prefs),
                   "show-mode", show_mode,
                   NULL);
@@ -414,13 +416,13 @@ static void
 cpufreq_prefs_dialog_update (CPUFreqPrefs *prefs)
 {
     if (cpufreq_utils_get_n_cpus () > 1) {
-        gtk_combo_box_set_active (GTK_COMBO_BOX (prefs->priv->cpu_combo),
-                                  MIN (prefs->priv->cpu,
-                                  cpufreq_utils_get_n_cpus () - 1));
+        gtk_drop_down_set_selected (GTK_DROP_DOWN (prefs->priv->cpu_combo),
+                                   MIN (prefs->priv->cpu,
+                                        cpufreq_utils_get_n_cpus () - 1));
     }
 
-    gtk_combo_box_set_active (GTK_COMBO_BOX (prefs->priv->show_mode_combo),
-                              prefs->priv->show_mode);
+    gtk_drop_down_set_selected (GTK_DROP_DOWN (prefs->priv->show_mode_combo),
+                               prefs->priv->show_mode);
 
     switch (prefs->priv->show_text_mode) {
     case CPUFREQ_MODE_TEXT_FREQUENCY:
@@ -450,79 +452,38 @@ cpufreq_prefs_dialog_update (CPUFreqPrefs *prefs)
 static void
 cpufreq_prefs_dialog_cpu_combo_setup (CPUFreqPrefs *prefs)
 {
-    GtkListStore    *model;
-    GtkTreeIter      iter;
-    GtkCellRenderer *renderer;
+    GtkStringList *model;
     guint            i;
     guint            n_cpus;
 
-    model = gtk_list_store_new (1, G_TYPE_STRING);
-    gtk_combo_box_set_model (GTK_COMBO_BOX (prefs->priv->cpu_combo),
-                             GTK_TREE_MODEL (model));
+    model = gtk_string_list_new (NULL);
 
     n_cpus = cpufreq_utils_get_n_cpus ();
 
     for (i = 0; i < n_cpus; i++) {
-        gchar *text_label;
+        gchar *text_label = g_strdup_printf ("CPU %u", i);
 
-        text_label = g_strdup_printf ("CPU %u", i);
-
-        gtk_list_store_append (model, &iter);
-        gtk_list_store_set (model, &iter,
-                            0, text_label,
-                            -1);
-
+        gtk_string_list_append (model, text_label);
         g_free (text_label);
     }
 
+    gtk_drop_down_set_model (GTK_DROP_DOWN (prefs->priv->cpu_combo), G_LIST_MODEL (model));
     g_object_unref (model);
-
-    renderer = gtk_cell_renderer_text_new ();
-    gtk_cell_layout_clear (GTK_CELL_LAYOUT (prefs->priv->cpu_combo));
-    gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (prefs->priv->cpu_combo),
-                                renderer, TRUE);
-    gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (prefs->priv->cpu_combo),
-                                    renderer,
-                                    "text", 0,
-                                    NULL);
 }
 
 static void
 cpufreq_prefs_dialog_show_mode_combo_setup (CPUFreqPrefs *prefs)
 {
-    GtkListStore    *model;
-    GtkTreeIter      iter;
-    GtkCellRenderer *renderer;
+    GtkStringList *model;
 
-    model = gtk_list_store_new (1, G_TYPE_STRING);
-    gtk_combo_box_set_model (GTK_COMBO_BOX (prefs->priv->show_mode_combo),
-                             GTK_TREE_MODEL (model));
+    model = gtk_string_list_new (NULL);
 
-    gtk_list_store_append (model, &iter);
-    gtk_list_store_set (model, &iter,
-                        0, _("Graphic"),
-                        -1);
+    gtk_string_list_append (model, _("Graphic"));
+    gtk_string_list_append (model, _("Text"));
+    gtk_string_list_append (model, _("Graphic and Text"));
 
-    gtk_list_store_append (model, &iter);
-    gtk_list_store_set (model, &iter,
-                        0, _("Text"),
-                        -1);
-
-    gtk_list_store_append (model, &iter);
-    gtk_list_store_set (model, &iter,
-                        0, _("Graphic and Text"),
-                        -1);
-
+    gtk_drop_down_set_model (GTK_DROP_DOWN (prefs->priv->show_mode_combo), G_LIST_MODEL (model));
     g_object_unref (model);
-
-    renderer = gtk_cell_renderer_text_new ();
-    gtk_cell_layout_clear (GTK_CELL_LAYOUT (prefs->priv->show_mode_combo));
-    gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (prefs->priv->show_mode_combo),
-                                renderer, TRUE);
-    gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (prefs->priv->show_mode_combo),
-                                    renderer,
-                                    "text", 0,
-                                    NULL);
 }
 
 static void
@@ -572,11 +533,11 @@ cpufreq_prefs_dialog_create (CPUFreqPrefs *prefs)
                       G_CALLBACK (cpufreq_prefs_dialog_show_perc_toggled),
                       prefs);
 
-    g_signal_connect (prefs->priv->cpu_combo, "changed",
+    g_signal_connect (prefs->priv->cpu_combo, "notify::selected",
                       G_CALLBACK (cpufreq_prefs_dialog_cpu_number_changed),
                       prefs);
 
-    g_signal_connect (prefs->priv->show_mode_combo, "changed",
+    g_signal_connect (prefs->priv->show_mode_combo, "notify::selected",
                       G_CALLBACK (cpufreq_prefs_dialog_show_mode_changed),
                       prefs);
 }

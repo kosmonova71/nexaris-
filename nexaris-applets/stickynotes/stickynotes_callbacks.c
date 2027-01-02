@@ -216,9 +216,9 @@ properties_apply_color_cb (StickyNote *note)
     if (!gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (note->w_def_color))) {
         GdkRGBA color, font_color;
 
-        gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (note->w_color),
+        nexarisapplets_color_chooser_get_rgba (GTK_COLOR_CHOOSER (note->w_color),
                                     &color);
-        gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (note->w_font_color),
+        nexarisapplets_color_chooser_get_rgba (GTK_COLOR_CHOOSER (note->w_font_color),
                                     &font_color);
 
         color_str = gdk_rgba_to_string (&color);
@@ -265,6 +265,6 @@ void
 properties_activate_cb (GtkWidget  *widget,
                         StickyNote *note)
 {
-    gtk_dialog_response (GTK_DIALOG (note->w_properties),
-                         GTK_RESPONSE_CLOSE);
+    nexarisapplets_dialog_response (GTK_DIALOG (note->w_properties),
+                                  GTK_RESPONSE_CLOSE);
 }

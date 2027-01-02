@@ -174,13 +174,7 @@ timer_callback (TimerApplet *applet)
 
             if (g_settings_get_boolean (applet->settings, SHOW_DIALOG_KEY))
             {
-                GtkWidget *dialog = gtk_message_dialog_new_with_markup (NULL,
-                                                                        GTK_DIALOG_MODAL,
-                                                                        GTK_MESSAGE_INFO,
-                                                                        GTK_BUTTONS_OK,
-                                                                        "<b>%s</b>\n\n%s", name, _("Timer finished!"));
-                gtk_dialog_run (GTK_DIALOG (dialog));
-                gtk_widget_destroy (dialog);
+                nexarisapplets_show_error (NULL, name, _("Timer finished!"));
             }
 
             /* stop further calls */

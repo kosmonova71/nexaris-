@@ -49,7 +49,7 @@ add_edit_dialog_create (charpick_data *curr_data, gchar *string, gchar *title)
     GtkWidget *hbox;
     GtkWidget *label;
 
-    dialog = gtk_dialog_new_with_buttons (_(title),
+    dialog = nexarisapplets_dialog_new_with_buttons (_(title),
                                           GTK_WINDOW (curr_data->propwindow),
                                           GTK_DIALOG_DESTROY_WITH_PARENT,
                                           "gtk-cancel", GTK_RESPONSE_CANCEL,
@@ -60,7 +60,7 @@ add_edit_dialog_create (charpick_data *curr_data, gchar *string, gchar *title)
                                   GTK_WINDOW (curr_data->propwindow));
     gtk_widget_set_sensitive (curr_data->propwindow, FALSE);
 
-    gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_OK);
+    nexarisapplets_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_OK);
     gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
     gtk_box_set_spacing (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), 2);
 
@@ -90,18 +90,56 @@ add_edit_dialog_create (charpick_data *curr_data, gchar *string, gchar *title)
     curr_data->add_edit_entry = entry;
 }
 
+static gboolean
+charlist_equal (gpointer data, gpointer user_data)
+{
+    return g_ascii_strcasecmp (data, (const char *) user_data) == 0;
+}
+
+static void
+palette_factory_setup (GtkListItemFactory *factory, GtkListItem *list_item)
+{
+    GtkWidget *label = gtk_label_new (NULL);
+
+    (void) factory;
+    gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+    gtk_list_item_set_child (GTK_LIST_ITEM (list_item), label);
+}
+
+static void
+palette_factory_bind (GtkListItemFactory *factory, GtkListItem *list_item)
+{
+    GtkStringObject *item = GTK_STRING_OBJECT (gtk_list_item_get_item (list_item));
+    GtkWidget *label = gtk_list_item_get_child (GTK_LIST_ITEM (list_item));
+
+    (void) factory;
+    gtk_label_set_text (GTK_LABEL (label), gtk_string_object_get_string (item));
+}
+
+static gboolean
+selected_palette (charpick_data *curr_data, guint *position, char **charlist)
+{
+    GtkSingleSelection *selection = curr_data->pref_selection;
+
+    *position = gtk_single_selection_get_selected (selection);
+    if (*position == GTK_INVALID_LIST_POSITION)
+        return FALSE;
+
+    *charlist = (char *) gtk_string_list_get_string (curr_data->pref_list, *position);
+    return TRUE;
+}
+
 static void
 add_palette_cb (GtkDialog     *dialog,
                 int            response_id,
                 charpick_data *curr_data)
 {
-    GList            *list = curr_data->chartable;
-    GtkTreeModel     *model;
-    GtkTreeIter       iter;
-    GtkTreeSelection *selection;
-    GtkTreePath      *path;
-    char             *new;
+    GList *list;
+    char *new;
+    guint position;
+    gboolean first;
 
+    (void) dialog;
     gtk_widget_set_sensitive (curr_data->propwindow, TRUE);
 
     if (response_id != GTK_RESPONSE_OK) {
@@ -113,13 +151,16 @@ add_palette_cb (GtkDialog     *dialog,
 
     gtk_widget_destroy (curr_data->add_edit_dialog);
 
-    if (!new || strlen (new) == 0)
+    if (!new || strlen (new) == 0) {
+        g_free (new);
         return;
+    }
 
-    list = g_list_append (list, new);
+    first = (curr_data->chartable == NULL);
+    list = g_list_append (curr_data->chartable, new);
+    curr_data->chartable = list;
 
-    if (curr_data->chartable == NULL) {
-        curr_data->chartable = list;
+    if (first) {
         g_free (curr_data->charlist);
         curr_data->charlist = g_strdup (curr_data->chartable->data);
         build_table (curr_data);
@@ -133,19 +174,11 @@ add_palette_cb (GtkDialog     *dialog,
     save_chartable (curr_data);
     populate_menu (curr_data);
 
-    model = gtk_tree_view_get_model (GTK_TREE_VIEW (curr_data->pref_tree));
-
-    gtk_list_store_append (GTK_LIST_STORE (model), &iter);
-    gtk_list_store_set (GTK_LIST_STORE (model), &iter, 0, new, 1, new, -1);
-
-    selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (curr_data->pref_tree));
-    gtk_tree_selection_select_iter (selection, &iter);
-
-    path = gtk_tree_model_get_path (model, &iter);
-    gtk_tree_view_scroll_to_cell (GTK_TREE_VIEW (curr_data->pref_tree),
-                                  path, NULL, FALSE, 0.0, 0.0);
-
-    gtk_tree_path_free (path);
+    gtk_string_list_append (curr_data->pref_list, new);
+    position = g_list_model_get_n_items (G_LIST_MODEL (curr_data->pref_list)) - 1;
+    gtk_single_selection_set_selected (curr_data->pref_selection, position);
+    gtk_list_view_scroll_to (GTK_LIST_VIEW (curr_data->pref_tree), position,
+                            GTK_LIST_SCROLL_NONE, NULL);
 }
 
 static void
@@ -153,12 +186,12 @@ edit_palette_cb (GtkDialog     *dialog,
                  int            response_id,
                  charpick_data *curr_data)
 {
-    GtkTreeSelection *selection;
-    GtkTreeIter       iter;
-    GtkTreeModel     *model;
-    GList            *list;
-    char             *new;
-    char             *charlist;
+    GList *node;
+    char  *new;
+    char  *old;
+    char  *glist_str;
+    guint  position;
+    gboolean was_current;
 
     gtk_widget_set_sensitive (curr_data->propwindow, TRUE);
 
@@ -167,27 +200,42 @@ edit_palette_cb (GtkDialog     *dialog,
         return;
     }
 
-    selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (curr_data->pref_tree));
-
-    if (!gtk_tree_selection_get_selected (selection, &model, &iter))
-        return;
-
-    gtk_tree_model_get (model, &iter, 1, &charlist, -1);
-
     new = gtk_editable_get_chars (GTK_EDITABLE (curr_data->add_edit_entry), 0, -1);
 
     gtk_widget_destroy (curr_data->add_edit_dialog);
 
-    if (!new || (g_ascii_strcasecmp (new, charlist) == 0))
+    if (!new || strlen (new) == 0) {
+        g_free (new);
         return;
+    }
 
-    list = g_list_find (curr_data->chartable, charlist);
-    list->data = new;
-    save_chartable (curr_data);
-    populate_menu (curr_data);
-    gtk_list_store_set (GTK_LIST_STORE (model), &iter, 0, new, 1, new, -1);
+    if (!selected_palette (curr_data, &position, &old)) {
+        g_free (new);
+        return;
+    }
 
-    if (g_ascii_strcasecmp (curr_data->charlist, charlist) == 0) {
+    if (g_ascii_strcasecmp (new, old) == 0) {
+        g_free (new);
+        return;
+    }
+
+    node = g_list_find_custom (curr_data->chartable, old, (GCompareFunc) charlist_equal);
+    if (node == NULL) {
+        g_free (new);
+        return;
+    }
+
+    was_current = g_ascii_strcasecmp (curr_data->charlist, old) == 0;
+    glist_str = node->data;
+    node->data = new;
+    g_free (glist_str);
+
+    {
+        const char *replacements[] = { new, NULL };
+        gtk_string_list_splice (curr_data->pref_list, position, 1, replacements);
+    }
+
+    if (was_current) {
         g_free (curr_data->charlist);
         curr_data->charlist = g_strdup (new);
         build_table (curr_data);
@@ -198,7 +246,9 @@ edit_palette_cb (GtkDialog     *dialog,
                                    curr_data->charlist);
     }
 
-    g_free (charlist);
+    save_chartable (curr_data);
+    populate_menu (curr_data);
+    g_free (new);
 }
 
 static void
@@ -226,18 +276,12 @@ static void
 edit_palette (GtkButton     *button,
               charpick_data *curr_data)
 {
-    GtkTreeSelection *selection;
-    GtkTreeIter iter;
-    GtkTreeModel *model;
     char *charlist;
+    guint position;
 
     if (curr_data->add_edit_dialog == NULL) {
-        selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (curr_data->pref_tree));
-
-        if (!gtk_tree_selection_get_selected (selection, &model, &iter))
+        if (!selected_palette (curr_data, &position, &charlist))
             return;
-
-        gtk_tree_model_get (model, &iter, 1, &charlist, -1);
 
         add_edit_dialog_create (curr_data, charlist, _("Edit Palette"));
 
@@ -259,62 +303,64 @@ static void
 delete_palette (GtkButton     *button,
                 charpick_data *curr_data)
 {
-    GtkTreeSelection *selection;
-    GtkTreeIter       iter;
-    GtkTreeIter       next;
-    GtkTreeModel     *model;
-    gchar            *charlist;
+    GList *node;
+    char  *charlist;
+    guint  position;
+    gboolean was_current;
 
-    selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (curr_data->pref_tree));
-
-    if (!gtk_tree_selection_get_selected (selection, &model, &iter))
+    if (!selected_palette (curr_data, &position, &charlist))
         return;
 
-    gtk_tree_model_get (model, &iter, 1, &charlist, -1);
+    node = g_list_find_custom (curr_data->chartable, charlist,
+                              (GCompareFunc) charlist_equal);
+    if (node == NULL)
+        return;
 
-    curr_data->chartable = g_list_remove (curr_data->chartable, charlist);
+    was_current = g_ascii_strcasecmp (curr_data->charlist, charlist) == 0;
 
-    if (g_ascii_strcasecmp (curr_data->charlist, charlist) == 0) {
+    if (was_current) {
+        GList *remaining = node->next != NULL ? node->next :
+                           (node->prev != NULL ? node->prev : NULL);
+
         g_free (curr_data->charlist);
-        curr_data->charlist = curr_data->chartable != NULL ?
-            g_strdup (curr_data->chartable->data) : g_strdup ("");
+        curr_data->charlist = remaining != NULL ? g_strdup (remaining->data) : g_strdup ("");
+    }
+
+    gtk_string_list_remove (curr_data->pref_list, position);
+    curr_data->chartable = g_list_delete_link (curr_data->chartable, node);
+
+    if (was_current) {
+        build_table (curr_data);
         if (g_settings_is_writable (curr_data->settings, "current-list"))
             g_settings_set_string (curr_data->settings,
                                    "current-list",
                                    curr_data->charlist);
     }
-    g_free (charlist);
 
     save_chartable (curr_data);
     populate_menu (curr_data);
 
     gtk_widget_grab_focus (curr_data->pref_tree);
-    next = iter;
-    if (gtk_tree_model_iter_next (model, &next) )
-        gtk_tree_selection_select_iter (selection, &next);
-    else {
-        GtkTreePath *path;
-        path = gtk_tree_model_get_path (model, &iter);
-        if (gtk_tree_path_prev (path))
-            gtk_tree_selection_select_path (selection, path);
-        gtk_tree_path_free (path);
-    }
-    gtk_list_store_remove (GTK_LIST_STORE (model), &iter);
 }
 
 static void
-selection_changed (GtkTreeSelection *selection,
-                   gpointer          data)
+selection_changed (GObject     *object,
+                   GParamSpec  *pspec,
+                   gpointer     data)
 {
     GtkWidget *scrolled = data;
     GtkWidget *edit_button, *delete_button;
     gboolean selected;
 
-    selected = gtk_tree_selection_get_selected (selection, NULL, NULL);
+    (void) pspec;
+    selected = gtk_single_selection_get_selected_item (GTK_SINGLE_SELECTION (object)) != NULL;
+
     edit_button = g_object_get_data (G_OBJECT (scrolled), "edit_button");
-    gtk_widget_set_sensitive (edit_button, selected);
+    if (edit_button)
+        gtk_widget_set_sensitive (edit_button, selected);
     delete_button = g_object_get_data (G_OBJECT (scrolled), "delete_button");
-    gtk_widget_set_sensitive (delete_button, selected);
+    if (delete_button)
+        gtk_widget_set_sensitive (delete_button, selected);
 }
 
 static GtkWidget *
@@ -323,11 +369,12 @@ create_palettes_tree (charpick_data *curr_data,
 {
     GtkWidget *scrolled;
     GtkWidget *tree;
-    GtkListStore *model;
-    GtkCellRenderer *cell;
-    GtkTreeViewColumn *column;
-    GList *list = curr_data->chartable;
-    GtkTreeSelection *selection;
+    GtkStringList *list;
+    GtkListItemFactory *factory;
+    const char *empty_strings[] = { NULL };
+    const char **strings;
+    GList *gl;
+    guint n, i;
 
     scrolled = gtk_scrolled_window_new (NULL, NULL);
     gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (scrolled),
@@ -336,43 +383,41 @@ create_palettes_tree (charpick_data *curr_data,
                                     GTK_POLICY_AUTOMATIC,
                                     GTK_POLICY_AUTOMATIC);
 
-    model = gtk_list_store_new (2, G_TYPE_STRING, G_TYPE_POINTER);
-    tree = gtk_tree_view_new_with_model (GTK_TREE_MODEL (model));
+    n = g_list_length (curr_data->chartable);
+    if (n == 0) {
+        strings = empty_strings;
+    } else {
+        strings = g_new0 (const char *, n + 1);
+        i = 0;
+        for (gl = curr_data->chartable; gl != NULL; gl = g_list_next (gl))
+            strings[i++] = gl->data;
+    }
+
+    list = gtk_string_list_new (strings);
+    if (n != 0)
+        g_free (strings);
+
+    curr_data->pref_list = list;
+    curr_data->pref_selection = gtk_single_selection_new (G_LIST_MODEL (list));
+
+    factory = gtk_signal_list_item_factory_new ();
+    g_signal_connect (factory, "setup",
+                      G_CALLBACK (palette_factory_setup), NULL);
+    g_signal_connect (factory, "bind",
+                      G_CALLBACK (palette_factory_bind), NULL);
+
+    tree = gtk_list_view_new (GTK_SELECTION_MODEL (curr_data->pref_selection), factory);
     curr_data->pref_tree = tree;
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), tree);
     gtk_container_add (GTK_CONTAINER (scrolled), tree);
     set_access_namedesc (tree,
                          _("Palettes list"),
                          _("List of available palettes"));
-    g_object_unref (G_OBJECT (model));
-    cell = gtk_cell_renderer_text_new ();
-    column = gtk_tree_view_column_new_with_attributes ("hello",
-                                                       cell,
-                                                       "text",
-                                                       0, NULL);
-    gtk_tree_view_append_column (GTK_TREE_VIEW (tree), column);
-    gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (tree), FALSE);
 
-    while (list) {
-        GtkTreeIter iter;
-        gchar *charlist = list->data;
-
-        gtk_list_store_append (GTK_LIST_STORE (model), &iter);
-        gtk_list_store_set (GTK_LIST_STORE (model),
-                            &iter, 0,
-                            charlist, 1,
-                            charlist, -1);
-
-        list = g_list_next (list);
-    }
-
-    selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (tree));
-    g_signal_connect (selection, "changed",
-                      G_CALLBACK (selection_changed),
-                      scrolled);
+    g_object_unref (G_OBJECT (factory));
+    g_object_unref (G_OBJECT (list));
 
     return scrolled;
-
 }
 
 static GtkWidget *
@@ -386,7 +431,7 @@ create_hig_catagory (GtkWidget *main_box,
     vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
     gtk_box_pack_start (GTK_BOX (main_box), vbox, TRUE, TRUE, 0);
 
-    tmp = g_strdup_printf ("<b>%s</b>", title);
+    tmp = g_markup_printf_escaped ("<b>%s</b>", title);
     label = gtk_label_new (NULL);
     gtk_label_set_xalign (GTK_LABEL (label), 0.0);
     gtk_label_set_markup (GTK_LABEL (label), tmp);
@@ -483,6 +528,10 @@ default_chars_frame_create (charpick_data *curr_data)
     set_access_namedesc (button, _("Delete button"),
                          _("Click to delete the selected palette"));
 
+    g_signal_connect (curr_data->pref_selection, "notify::selected-item",
+                      G_CALLBACK (selection_changed), scrolled);
+    selection_changed (G_OBJECT (curr_data->pref_selection), NULL, scrolled);
+
     if (! g_settings_is_writable (curr_data->settings, "chartable"))
         gtk_widget_set_sensitive (vbox3, FALSE);
 
@@ -533,7 +582,7 @@ show_preferences_dialog (GtkAction     *action,
         return;
     }
 
-    curr_data->propwindow = gtk_dialog_new_with_buttons (_("Character Palette Preferences"), 
+    curr_data->propwindow = nexarisapplets_dialog_new_with_buttons (_("Character Palette Preferences"),
                                                          NULL,
                                                          GTK_DIALOG_DESTROY_WITH_PARENT,
                                                          "gtk-close", GTK_RESPONSE_CLOSE,
@@ -542,7 +591,7 @@ show_preferences_dialog (GtkAction     *action,
     gtk_window_set_default_size (GTK_WINDOW (curr_data->propwindow), 350, 350);
     gtk_container_set_border_width (GTK_CONTAINER (curr_data->propwindow), 5);
     gtk_box_set_spacing (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (curr_data->propwindow))), 2);
-    gtk_dialog_set_default_response (GTK_DIALOG (curr_data->propwindow), GTK_RESPONSE_CLOSE);
+    nexarisapplets_dialog_set_default_response (GTK_DIALOG (curr_data->propwindow), GTK_RESPONSE_CLOSE);
 
     default_chars_frame_create (curr_data);
     g_signal_connect (curr_data->propwindow, "response",

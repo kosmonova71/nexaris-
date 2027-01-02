@@ -19,6 +19,15 @@
 export XDG_SESSION_TYPE=wayland
 [ -n "$XDG_CURRENT_DESKTOP" ] || export XDG_CURRENT_DESKTOP=Nexaris
 
+# Ensure a D-Bus session bus is available.  nexaris-session requires
+# DBUS_SESSION_BUS_ADDRESS to connect to the session bus; without it the
+# session manager exits immediately and wayfire.ini's autostart then runs
+# `killall nexaris-compositor`, tearing the compositor down and bouncing
+# the session back to the display manager.
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && command -v dbus-launch >/dev/null 2>&1; then
+    eval "$(dbus-launch --sh-syntax)"
+fi
+
 # Make sure we have a runtime directory for the Wayland socket.
 if [ -z "$XDG_RUNTIME_DIR" ] || [ ! -d "$XDG_RUNTIME_DIR" ]; then
     runtime_dir="/tmp/${USER:-Nexaris}-runtime"

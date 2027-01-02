@@ -36,7 +36,7 @@
 
 #include "netspeed.h"
 
-#define GET_COLOR_CHOOSER(x) (GTK_COLOR_CHOOSER (gtk_builder_get_object (builder, (x))))
+#define GET_COLOR_BUTTON(x) (GTK_COLOR_DIALOG_BUTTON (gtk_builder_get_object (builder, (x))))
 #define GET_DRAWING_AREA(x) (GTK_DRAWING_AREA (gtk_builder_get_object (builder, (x))))
 #define GET_WIDGET(x) (GTK_WIDGET (gtk_builder_get_object (builder, (x))))
 
@@ -635,6 +635,7 @@ search_for_up_if (NetspeedApplet *netspeed)
     g_list_free_full (devices, g_free);
 }
 
+#ifdef HAVE_NL
 static char *
 format_time (guint32 sec)
 {
@@ -666,6 +667,7 @@ format_time (guint32 sec)
 
     return res;
 }
+#endif /* HAVE_NL */
 
 static char *
 mac_addr_n2a (const unsigned char *hw)
@@ -984,6 +986,23 @@ timeout_function (NetspeedApplet *netspeed)
     return TRUE;
 }
 
+static GtkWidget *
+create_connect_dialog (const gchar *question)
+{
+    GtkBuilder *builder;
+    GtkWidget *dialog;
+
+    builder = gtk_builder_new ();
+    gtk_builder_set_translation_domain (builder, GETTEXT_PACKAGE);
+    gtk_builder_add_from_resource (builder, NETSPEED_RESOURCE_PATH "connect-dialog.ui", NULL);
+
+    dialog = GTK_WIDGET (gtk_builder_get_object (builder, "connect_dialog"));
+    gtk_label_set_text (GTK_LABEL (gtk_builder_get_object (builder, "question_label")), question);
+
+    g_object_unref (builder);
+    return dialog;
+}
+
 /* Display a section of netspeed help
  */
 void
@@ -1006,17 +1025,11 @@ netspeed_applet_display_help (GtkWidget   *dialog,
     g_free (uri);
 
     if (ret == FALSE) {
-        GtkWidget *error_dialog = gtk_message_dialog_new (NULL,
-                                                          GTK_DIALOG_MODAL,
-                                                          GTK_MESSAGE_ERROR,
-                                                          GTK_BUTTONS_OK,
-                                                          _("There was an error displaying help:\n%s"),
-                                                          error->message);
-        g_signal_connect (error_dialog, "response",
-                          G_CALLBACK (gtk_widget_destroy), NULL);
+        GtkAlertDialog *error_dialog = gtk_alert_dialog_new ("%s", _("There was an error displaying help"));
 
-        gtk_window_set_resizable (GTK_WINDOW (error_dialog), FALSE);
-        gtk_widget_set_visible (error_dialog, TRUE);
+        gtk_alert_dialog_set_detail (error_dialog, error->message);
+        gtk_alert_dialog_set_modal (error_dialog, TRUE);
+        gtk_alert_dialog_show (error_dialog, NULL);
         g_error_free (error);
     }
 }
@@ -1111,13 +1124,16 @@ da_draw (GtkDrawingArea *area,
 }
 
 static void
-incolor_changed_cb (GtkColorChooser *button,
+incolor_changed_cb (GtkColorDialogButton *button,
                     NetspeedApplet  *netspeed)
 {
-    GdkRGBA color;
+    GdkRGBA color = { 0.0, 0.0, 0.0, 1.0 };
     gchar *string;
+    const GdkRGBA *rgba = gtk_color_dialog_button_get_rgba (button);
 
-    gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (button), &color);
+    if (rgba != NULL)
+        color = *rgba;
+
     netspeed->in_color = color;
 
     string = gdk_rgba_to_string (&color);
@@ -1126,13 +1142,16 @@ incolor_changed_cb (GtkColorChooser *button,
 }
 
 static void
-outcolor_changed_cb (GtkColorChooser *button,
+outcolor_changed_cb (GtkColorDialogButton *button,
                      NetspeedApplet  *netspeed)
 {
-    GdkRGBA color;
+    GdkRGBA color = { 0.0, 0.0, 0.0, 1.0 };
     gchar *string;
+    const GdkRGBA *rgba = gtk_color_dialog_button_get_rgba (button);
 
-    gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (button), &color);
+    if (rgba != NULL)
+        color = *rgba;
+
     netspeed->out_color = color;
 
     string = gdk_rgba_to_string (&color);
@@ -1219,8 +1238,8 @@ showinfo_cb (GtkAction      *action,
     netspeed->netlink_box   = GET_WIDGET ("netlink_box");
     netspeed->wireless_box  = GET_WIDGET ("wireless_box");
 
-    gtk_color_chooser_set_rgba (GET_COLOR_CHOOSER ("incolor_sel"),  &netspeed->in_color);
-    gtk_color_chooser_set_rgba (GET_COLOR_CHOOSER ("outcolor_sel"),  &netspeed->out_color);
+    gtk_color_dialog_button_set_rgba (GET_COLOR_BUTTON ("incolor_sel"),  &netspeed->in_color);
+    gtk_color_dialog_button_set_rgba (GET_COLOR_BUTTON ("outcolor_sel"),  &netspeed->out_color);
 
     fill_details_dialog (netspeed);
 
@@ -1304,11 +1323,7 @@ netspeed_applet_button_press_event (GtkWidget      *widget,
                 question = g_strdup_printf (_("Do you want to connect %s now?"),
                                             netspeed->devinfo->name);
 
-            netspeed->connect_dialog =
-                gtk_message_dialog_new (NULL,
-                                        GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
-                                        GTK_MESSAGE_QUESTION, GTK_BUTTONS_YES_NO,
-                                        "%s", question);
+            netspeed->connect_dialog = create_connect_dialog (question);
 
             response = gtk_dialog_run (GTK_DIALOG (netspeed->connect_dialog));
             gtk_widget_destroy (netspeed->connect_dialog);
@@ -1316,7 +1331,6 @@ netspeed_applet_button_press_event (GtkWidget      *widget,
             g_free (question);
 
             if (response == GTK_RESPONSE_YES) {
-                GtkWidget *dialog;
                 char      *command;
 
                 command = g_strdup_printf ("%s %s",
@@ -1324,12 +1338,14 @@ netspeed_applet_button_press_event (GtkWidget      *widget,
                                            netspeed->devinfo->name);
 
                 if (!g_spawn_command_line_async (command, &error)) {
-                    dialog = gtk_message_dialog_new_with_markup (NULL,
-                                                                 GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
-                                                                 GTK_MESSAGE_ERROR, GTK_BUTTONS_OK,
-                                                                 _("<b>Running command %s failed</b>\n%s"), command, error->message);
-                    gtk_dialog_run (GTK_DIALOG (dialog));
-                    gtk_widget_destroy (dialog);
+                    GtkAlertDialog *dialog = gtk_alert_dialog_new ("%s", _("Running command failed"));
+                    gchar *detail;
+
+                    detail = g_strdup_printf ("%s\n%s", command, error->message);
+                    gtk_alert_dialog_set_detail (dialog, detail);
+                    g_free (detail);
+                    gtk_alert_dialog_set_modal (dialog, TRUE);
+                    gtk_alert_dialog_show (dialog, NULL);
 
                     g_error_free (error);
                 }

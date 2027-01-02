@@ -198,7 +198,6 @@ gksu_context_menu_activate (CajaMenuItem *item,
   gchar *mime_type = NULL;
   gchar *cmd = NULL;
   gchar *full_cmd = NULL;
-  gchar *tmp = NULL;
   gboolean is_desktop = FALSE;
 
   uri = caja_file_info_get_uri (file);
@@ -241,21 +240,63 @@ gksu_context_menu_activate (CajaMenuItem *item,
       return;
     }
 
-  /*
-   * FIXME: remove any FreeDesktop substitution variable for now; we
-   * need to process them!
+  /* Process FreeDesktop Exec substitution variables instead of
+   * truncating the command at the first '%'.  Standalone specifiers
+   * such as %f/%F/%u/%U are replaced with the target for .desktop
+   * files, and removed (the target is appended below) otherwise.
    */
-  tmp = strstr (cmd, "%");
-  if (tmp)
-    *tmp = '\0';
+  {
+    GString *clean = g_string_new ("");
+    const char *p = cmd;
+    gchar *file_arg = NULL;
 
-  if (is_desktop)
-    full_cmd = cmd;
-  else
-    {
-      full_cmd = g_strdup_printf ("%s '%s'", cmd, uri);
-      g_free (cmd);
-    }
+    if (is_desktop)
+      file_arg = g_filename_from_uri (uri, NULL, NULL);
+
+    while (*p != '\0')
+      {
+        if (*p == '%' && p[1] != '\0')
+          {
+            char spec = p[1];
+            if (spec == '%')
+              {
+                g_string_append_c (clean, '%');
+                p += 2;
+                continue;
+              }
+            if (spec == 'f' || spec == 'F' || spec == 'u' || spec == 'U')
+              {
+                if (is_desktop && file_arg != NULL)
+                  g_string_append (clean, file_arg);
+                p += 2;
+                continue;
+              }
+            if (spec == 'd' || spec == 'D' || spec == 'n' || spec == 'N' ||
+                spec == 'i' || spec == 'c' || spec == 'k' || spec == 'v' ||
+                spec == 'm')
+              {
+                p += 2;
+                continue;
+              }
+          }
+        g_string_append_c (clean, *p);
+        p++;
+      }
+
+    g_free (file_arg);
+
+    if (is_desktop)
+      {
+        g_free (cmd);
+        full_cmd = g_string_free (clean, FALSE);
+      }
+    else
+      {
+        full_cmd = g_strdup_printf ("%s '%s'", clean->str, uri);
+        g_string_free (clean, TRUE);
+        g_free (cmd);
+      }
+  }
 
   if ((exec_path = g_find_program_in_path ("gksu")) == NULL)
     {

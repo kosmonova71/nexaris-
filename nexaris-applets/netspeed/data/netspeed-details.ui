@@ -57,7 +57,7 @@
                 <property name="can-focus">False</property>
                 <property name="spacing">6</property>
                 <child>
-                  <object class="GtkColorButton" id="incolor_sel">
+                  <object class="GtkColorDialogButton" id="incolor_sel">
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
                     <property name="receives-default">True</property>
@@ -73,7 +73,7 @@
                   </object>
 </child>
                 <child>
-                  <object class="GtkColorButton" id="outcolor_sel">
+                  <object class="GtkColorDialogButton" id="outcolor_sel">
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
                     <property name="receives-default">True</property>

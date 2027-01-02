@@ -216,6 +216,8 @@ cpufreq_applet_init (CPUFreqApplet *applet)
 
     nexarisapplets_compat_connect_button_press (applet, G_CALLBACK (cpufreq_applet_button_press), NULL);
     nexarisapplets_compat_connect_key_press (applet, G_CALLBACK (cpufreq_applet_key_press), NULL);
+    g_signal_connect (GTK_WIDGET (applet), "size-allocate",
+                      G_CALLBACK (cpufreq_applet_size_allocate), NULL);
 
     cpufreq_applet_style_updated (GTK_WIDGET (applet));
 }

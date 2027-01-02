@@ -138,8 +138,6 @@ timer_cb (EyesApplet *eyes_applet)
 #ifdef ENABLE_IN_PROCESS
     GtkAllocation allocation;
 #else
-    int applet_x,applet_y;
-    gdouble dx, dy;
 #endif
 
     display = gtk_widget_get_display (GTK_WIDGET (eyes_applet->applet));
@@ -161,11 +159,14 @@ timer_cb (EyesApplet *eyes_applet)
              *so we don't need to correct anything in the value of y
              */
 #else
-            gtk_widget_translate_coordinates (eyes_applet->eyes[i],
-                                              gtk_widget_get_toplevel(eyes_applet->eyes[i]),
-                                              0, 0, &dx, &dy);
-            x -= dx;
-            y -= dy;
+            graphene_point_t src = {0, 0}, dst;
+            if (gtk_widget_compute_point (eyes_applet->eyes[i],
+                                         gtk_widget_get_toplevel (eyes_applet->eyes[i]),
+                                         &src, &dst))
+            {
+                x -= dst.x;
+                y -= dst.y;
+            }
 #endif
 
             if ((x != eyes_applet->pointer_last_x[i]) ||
@@ -372,17 +373,9 @@ help_cb (GtkAction  *action,
                             &error);
 
     if (error) {
-        GtkWidget *dialog
-            = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL,
-                                      GTK_MESSAGE_ERROR,
-                                      GTK_BUTTONS_CLOSE,
-                                      _("There was an error displaying help: %s"),
-                                      error->message);
-        g_signal_connect (dialog, "response",
-                          G_CALLBACK (gtk_widget_destroy),
-                          NULL);
-        gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-        gtk_widget_set_visible (dialog, TRUE);
+        nexarisapplets_show_error (NULL,
+                                  _("There was an error displaying help"),
+                                  error->message);
         g_clear_error (&error);
     }
 }
