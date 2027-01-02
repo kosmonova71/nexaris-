@@ -26,16 +26,7 @@ requires+=(
 	libgles2-mesa-dev
 	libglib2.0-dev
 	libgtk-4-dev
-	libice-dev
-	libsm-dev
-	libstartup-notification0-dev
 	libsystemd-dev
-	libx11-dev
-	libxau-dev
-	libxext-dev
-	libxrender-dev
-	libxt-dev
-	libxtst-dev
 	make
 	nexaris -common
 	xmlto

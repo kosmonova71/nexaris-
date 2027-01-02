@@ -4,12 +4,6 @@ option('enable-deprecation-flags',
   description: 'use *_DISABLE_DEPRECATED flags'
 )
 
-option('startup-notification',
-  type: 'feature',
-  value: 'auto',
-  description: 'startup notification support'
-)
-
 option('systemd',
   type: 'feature',
   value: 'auto',

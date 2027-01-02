@@ -14,7 +14,6 @@ cc = meson.get_compiler('c')
 
 # Options
 enable_deprecation_flags = get_option('enable-deprecation-flags')
-enable_startup_notification = get_option('startup-notification')
 enable_systemd = get_option('systemd')
 
 # Installation directories
@@ -34,7 +33,6 @@ gio_unix_dep = dependency('gio-unix-2.0', required: true)
 # Other dependencies
 dconf_dep = dependency('dconf', version: '>= 0.13.4', required: false)
 libsystemd_dep = dependency('libsystemd', required: enable_systemd)
-libstartup_dep = dependency('libstartup-notification-1.0', version: '>= 0.5', required: enable_startup_notification)
 nexaris_desktop_dep = dependency('nexaris-desktop-2.0', required: true)
 dbus_glib_dep = dependency('dbus-glib-1', version: '>= 0.76', required: true)
 
@@ -86,7 +84,6 @@ config_h.set_quoted('PACKAGE_STRING', package_name + ' ' + package_version)
 config_h.set_quoted('VERSION', package_version)
 config_h.set_quoted('PACKAGE_VERSION', package_version)
 config_h.set_quoted('GETTEXT_PACKAGE', package_name)
-config_h.set('HAVE_STARTUP_NOTIFICATION', libstartup_dep.found())
 config_h.set('HAVE_SYSTEMD', libsystemd_dep.found())
 if dconf_dep.found()
     config_h.set('HAVE_DCONF', '1')

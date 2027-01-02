@@ -547,7 +547,6 @@ meson_options() {
         nexaris-session-manager)
             options+=(
                 -Denable-deprecation-flags=true
-                -Dstartup-notification=enabled
                 -Dsystemd=enabled
                 -Ddefault-compositor=nexaris-compositor
             )

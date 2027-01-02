@@ -177,7 +177,8 @@ Runtime feature gaps; none block the build.
   built by the active Wayland-only targets. Session-manager XSMP/ICE server
   support is also removed from active sources and build dependencies; D-Bus
   session clients remain supported. The session manager no longer probes X11
-  libraries or compiles its X11 idle-monitor and smproxy paths.
+  libraries, compiles its X11 idle-monitor/smproxy paths, or depends on the
+  unused startup-notification library.
   Settings-daemon configuration no longer probes or enables X11 libraries or
   XKB layout-switching support.
 - **XSettings HiDPI detection**: monitor model references are initialized and
