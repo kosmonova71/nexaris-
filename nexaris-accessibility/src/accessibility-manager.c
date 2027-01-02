@@ -162,7 +162,7 @@ static GVariant *get_property(GDBusConnection *connection,
   else if (g_strcmp0(property_name, "ColorFilters") == 0)
     value = g_variant_new_boolean(g_settings_get_boolean(settings, "color-filters"));
   else if (g_strcmp0(property_name, "ColorFilterType") == 0)
-    value = g_variant_new_string(g_settings_get_string(settings, "color-filter-type"));
+    value = g_variant_new_take_string(g_settings_get_string(settings, "color-filter-type"));
   else if (g_strcmp0(property_name, "TextScaling") == 0)
     value = g_variant_new_boolean(g_settings_get_boolean(settings, "text-scaling"));
   else if (g_strcmp0(property_name, "VisualAlerts") == 0)
@@ -180,11 +180,11 @@ static GVariant *get_property(GDBusConnection *connection,
   else if (g_strcmp0(property_name, "ScreenReader") == 0)
     value = g_variant_new_boolean(g_settings_get_boolean(settings, "screen-reader"));
   else if (g_strcmp0(property_name, "ScreenReaderEngine") == 0)
-    value = g_variant_new_string(g_settings_get_string(settings, "screen-reader-engine"));
+    value = g_variant_new_take_string(g_settings_get_string(settings, "screen-reader-engine"));
   else if (g_strcmp0(property_name, "MagnifierFactor") == 0)
     value = g_variant_new_double(g_settings_get_double(settings, "magnifier-factor"));
   else if (g_strcmp0(property_name, "ActiveProfile") == 0)
-    value = g_variant_new_string(g_settings_get_string(settings, "active-profile"));
+    value = g_variant_new_take_string(g_settings_get_string(settings, "active-profile"));
   else {
     g_set_error(error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
                 "No such property '%s'", property_name);
