@@ -152,7 +152,9 @@ Runtime feature gaps; none block the build.
   devices, but this compositor exposes no Wayland input-device protocol (the
   legacy MATE one is not implemented either), so the capplet receives no device
   capabilities and falls back to generic behavior. The compositor's
-  `input/list-devices` IPC only reports name, type and enabled state.
+  `input/list-devices` IPC only reports name, type and enabled state. The
+  unsupported touchpad enable/disable control is hidden on Wayland; the other
+  touchpad settings continue to be sent to Wayfire.
 - **caja spatial windows**: geometry autosave/window-state tracking use GTK4
   size/maximized notifications. Drop highlights use the `.drag-highlight`
   outline (`data/caja.css`), colored from `@theme_selected_bg_color`.
