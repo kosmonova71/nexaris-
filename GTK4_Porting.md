@@ -62,7 +62,7 @@ correctly under Wayfire.
 | Component | Build | Runtime | Wayland | Notes |
 | ----------- | ------- | --------- | --------- | ------- |
 | libNexaris-desktop | ✅ links | ✅ session | ✅ | `nexaris-gtk4-stubs.c`: `NexarisBG` now renders wallpaper images for all placements (was solid-white placeholder), plus real `create_thumbnail`/`is_dark`/`get_image_size`; `NexarisImageMenuItem` is a GtkButton subclass emitting `activate` with a real image+label layout; `NexarisColorSelection(Dialog)`/`NexarisHSV` remain compile stubs (no callers); `Nexarisrr` ported via upstream sources + GTK4 compat shims; `NexarisRRLabeler` ported to GTK4/Wayland via `gtk-layer-shell` |
-| Nexarissession-manager | ✅ links | ✅ session | ✅ | XSMP/ICE kept (protocol libs, X11-only semantics) |
+| Nexarissession-manager | ✅ links | ✅ session | ✅ | Wayland media-key helper also toggles screen-reader startup with the X11-equivalent Alt+Super+S shortcut; XSMP/ICE kept (protocol libs, X11-only semantics) |
 | Nexarispanel + applets | ✅ links, zero warnings | ✅ session | ✅ | layer-shell + in-process applets; StatusNotifier watcher verified; new keyboard-layout applet reads and switches Wayfire XKB layouts (build/desktop validation passed; session runtime pending); real-item icon rendering unverified |
 | libwnck-gtk4 | ✅ links | n/a (lib) | ❌ X11-only | unused on Wayland (xfw-lite instead) |
 | Nexarismenus | ✅ links | ✅ session | ✅ | rename completed: `nexaris-applications/settings.menu` + `nexaris-*.directory` installed; lib scans `share/nexaris/desktop-directories`; gir scan verified |

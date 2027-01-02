@@ -10,6 +10,7 @@
 #   volume-up | volume-down | volume-mute | mic-mute
 #   brightness-up | brightness-down
 #   play-pause | next | previous | stop
+#   screen-reader-toggle
 #
 # Audio uses the first available of wpctl (PipeWire), pactl (PulseAudio) or
 # amixer (ALSA); brightness uses brightnessctl or /sys/class/backlight;
@@ -87,6 +88,20 @@ player() {
     playerctl "$1"
 }
 
+toggle_accessibility_setting() {
+    key=$1
+    current=$(gsettings get org.nexaris.applications-at "$key")
+    case "$current" in
+        true)  next=false ;;
+        false) next=true ;;
+        *)
+            echo "unexpected value for accessibility setting $key: $current" >&2
+            return 1
+            ;;
+    esac
+    gsettings set org.nexaris.applications-at "$key" "$next"
+}
+
 case "${1:-}" in
     volume-up)      volume "+" ;;
     volume-down)    volume "-" ;;
@@ -98,8 +113,9 @@ case "${1:-}" in
     next)           player next ;;
     previous)       player previous ;;
     stop)           player stop ;;
+    screen-reader-toggle) toggle_accessibility_setting screen-reader-enabled ;;
     *)
-        echo "usage: nexaris-media-keys <volume-up|volume-down|volume-mute|mic-mute|brightness-up|brightness-down|play-pause|next|previous|stop>" >&2
+        echo "usage: nexaris-media-keys <volume-up|volume-down|volume-mute|mic-mute|brightness-up|brightness-down|play-pause|next|previous|stop|screen-reader-toggle>" >&2
         exit 2
         ;;
 esac

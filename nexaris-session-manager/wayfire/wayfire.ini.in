@@ -215,6 +215,13 @@ always_binding_media_stop =
 release_binding_media_stop =
 repeatable_binding_media_stop = KEY_STOPCD
 
+# Accessibility shortcut: match the X11 screen-reader toggle default.
+binding_screen_reader = <alt> <super> KEY_S
+command_screen_reader = nexaris-media-keys screen-reader-toggle
+always_binding_screen_reader =
+release_binding_screen_reader =
+repeatable_binding_screen_reader =
+
 # Windows ----------------------------------------------------------------------
 
 # Actions related to window management functionalities.
