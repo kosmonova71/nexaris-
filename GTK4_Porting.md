@@ -142,7 +142,8 @@ Runtime feature gaps; none block the build.
   reflects it into `org.nexaris.interface/accessibility` while preserving
   automatic activation for screen-reader, on-screen-keyboard, and magnifier
   settings in `org.nexaris.applications-at`; accessibility media-key toggles
-  now use the same schema. Runtime validation is pending.
+  and default-applications screen-reader startup now use the same schema.
+  Runtime validation is pending.
   The manager/schema are present, but compositor
   integrations for magnification, colour filters, text scaling, visual alerts,
   speech notifications, and an on-screen keyboard remain unverified or
