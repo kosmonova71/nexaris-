@@ -80,6 +80,7 @@ msd_mouse_wayfire_apply_settings (GSettings *mouse,
         gint tp_handedness, tp_two_fg, tp_three_fg;
         gint tp_v_edge, tp_h_edge, tp_v_2fg, tp_h_2fg;
         const char *scroll_method, *click_method;
+        gchar *cursor_theme;
 
         if (mouse == NULL || touchpad == NULL)
                 return;
@@ -114,6 +115,18 @@ msd_mouse_wayfire_apply_settings (GSettings *mouse,
                                 g_settings_get_boolean (touchpad, KEY_TOUCHPAD_DISABLE_W_TYPING) ? "true" : "false");
         g_string_append_printf (opts, "\"input/tap_to_click\":\"%s\",",
                                 g_settings_get_boolean (touchpad, KEY_TOUCHPAD_TAP_TO_CLICK) ? "true" : "false");
+
+        cursor_theme = g_settings_get_string (mouse, "cursor-theme");
+        {
+                gchar *escaped_theme =
+                        msd_wayfire_json_escape (cursor_theme[0] != '\0' ?
+                                                 cursor_theme : "default");
+                g_string_append_printf (opts, "\"input/cursor_theme\":%s,",
+                                        escaped_theme);
+                g_free (escaped_theme);
+        }
+        g_free (cursor_theme);
+
         g_string_append_printf (opts, "\"input/cursor_size\":\"%d\",",
                                 g_settings_get_int (mouse, "cursor-size"));
 
