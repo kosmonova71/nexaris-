@@ -14,14 +14,14 @@ i18n.merge_file(
   )
 
 backgrounds = [
-  'Float-into-MATE.png',
+  'Float-into-nexaris.png',
   'GreenTraditional.jpg',
-  'MATE-Stripes-Dark.png',
-  'MATE-Stripes-Light.png',
+  'NexarisStripes-Dark.png',
+  'NexarisStripes-Light.png',
   'Stripes.png',
-  'Ubuntu-Mate-Cold-no-logo.png',
-  'Ubuntu-Mate-Dark-no-logo.png',
-  'Ubuntu-Mate-Radioactive-no-logo.png',
-  'Ubuntu-Mate-Warm-no-logo.png',
+  'Ubuntu-NexarisCold-no-logo.png',
+  'Ubuntu-NexarisDark-no-logo.png',
+  'Ubuntu-NexarisRadioactive-no-logo.png',
+  'Ubuntu-NexarisWarm-no-logo.png',
 ]
 install_data(backgrounds, install_dir: join_paths(backgrounddir, 'desktop'))
