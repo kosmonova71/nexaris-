@@ -170,6 +170,8 @@ Runtime feature gaps; none block the build.
 - **Wayland background IPC discovery**: workarea queries scan the runtime
   directory for Nexaris/Wayfire sockets when the display-derived fallback name
   is unavailable.
+- **XSettings HiDPI detection**: monitor model references are initialized and
+  released correctly during scale-factor and DPI calculations.
 
 ---
 

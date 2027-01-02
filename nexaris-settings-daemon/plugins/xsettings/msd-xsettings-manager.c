@@ -247,7 +247,7 @@ static int
 get_window_scale_auto (void)
 {
         GdkDisplay   *display;
-        GdkMonitor   *monitor;
+        GdkMonitor   *monitor = NULL;
         GdkRectangle  rect;
         int width_mm, height_mm;
         int monitor_scale, window_scale;
@@ -273,15 +273,19 @@ get_window_scale_auto (void)
         height_mm = gdk_monitor_get_height_mm (monitor);
         monitor_scale = gdk_monitor_get_scale_factor (monitor);
 
-        if (rect.height * monitor_scale < HIDPI_MIN_HEIGHT)
+        if (rect.height * monitor_scale < HIDPI_MIN_HEIGHT) {
+                g_object_unref (monitor);
                 return 1;
+        }
 
         /* Some monitors/TV encode the aspect ratio (16/9 or 16/10) instead of the physical size */
         if ((width_mm == 160 && height_mm == 90) ||
             (width_mm == 160 && height_mm == 100) ||
             (width_mm == 16 && height_mm == 9) ||
-            (width_mm == 16 && height_mm == 10))
+            (width_mm == 16 && height_mm == 10)) {
+                g_object_unref (monitor);
                 return 1;
+        }
 
         if (width_mm > 0 && height_mm > 0) {
                 double dpi_x, dpi_y;
@@ -294,6 +298,7 @@ get_window_scale_auto (void)
                         window_scale = 2;
         }
 
+        g_object_unref (monitor);
         return window_scale;
 }
 
@@ -364,6 +369,7 @@ get_dpi_from_x_server (void)
                 } else {
                         dpi = (width_dpi + height_dpi) / 2.0;
                 }
+                g_object_unref (monitor);
         } else {
                 /* Huh!?  No screen? */
 
