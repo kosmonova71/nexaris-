@@ -62,7 +62,7 @@ correctly under Wayfire.
 | Component | Build | Runtime | Wayland | Notes |
 | ----------- | ------- | --------- | --------- | ------- |
 | libNexaris-desktop | ✅ links | ✅ session | ✅ | `nexaris-gtk4-stubs.c`: `NexarisBG` now renders wallpaper images for all placements (was solid-white placeholder), plus real `create_thumbnail`/`is_dark`/`get_image_size`; `NexarisImageMenuItem` is a GtkButton subclass emitting `activate` with a real image+label layout; `NexarisColorSelection(Dialog)`/`NexarisHSV` remain compile stubs (no callers); `Nexarisrr` ported via upstream sources + GTK4 compat shims; `NexarisRRLabeler` ported to GTK4/Wayland via `gtk-layer-shell` |
-| Nexarissession-manager | ✅ links | ✅ session | ✅ | Wayland media-key helper also toggles screen-reader startup with the X11-equivalent Alt+Super+S shortcut; XSMP/ICE kept (protocol libs, X11-only semantics) |
+| Nexarissession-manager | ✅ links | ✅ session | ✅ | Wayland media-key helper also toggles screen-reader startup with the Alt+Super+S shortcut; XSMP/ICE removed from the active build |
 | Nexarispanel + applets | ✅ links, zero warnings | ✅ session | ✅ | layer-shell + in-process applets; StatusNotifier watcher verified; new keyboard-layout applet reads and switches Wayfire XKB layouts (build/desktop validation passed; session runtime pending); real-item icon rendering unverified |
 | libwnck-gtk4 | ✅ links | n/a (lib) | ❌ X11-only | unused on Wayland (xfw-lite instead) |
 | Nexarismenus | ✅ links | ✅ session | ✅ | rename completed: `nexaris-applications/settings.menu` + `nexaris-*.directory` installed; lib scans `share/nexaris/desktop-directories`; gir scan verified |
@@ -291,15 +291,17 @@ Success criteria: all capplets compile with `-Denable-deprecation-flags=true`
 | XRootWindow | `gdk_window_get_root_window()` |
 | XGetInputFocus | `gtk_window_get_focus()` |
 
-Coding patterns: keep `#ifdef GDK_WINDOWING_X11` with `#ifdef GDK_WINDOWING_WAYLAND`
-counterparts; graceful degradation on Wayland.
+Coding patterns: use component-owned feature guards for optional backend code;
+the session manager's `HAVE_X11` paths are disabled in this pure-Wayland build.
+Use Wayland-native APIs and graceful degradation where compositor protocols are
+optional.
 
 ### Phase status
 
 - **Phase 1 (Foundation)**: session-manager wayfire integration, xfw-lite shim,
   wayfire config template — done.
 - **Phase 2 (Core session)**: gsm-idle-monitor (ext-idle-notify-v1), gsm-inhibit-dialog,
-  mdm (X11-only by design), msm-gnome/gsm-util/gsm-manager/main — done.
+  mdm (Xauthority authentication excluded), msm-gnome/gsm-util/gsm-manager/main — done.
 - **Phase 3 (Panel applets)**: clock popup (layer-shell anchor reconstruction
   on the overlay layer); panel menus stay promoted while any cascaded popup is
   open, wncklet (xfw-lite shim, runtime-verified), window-menu/window-list/showdesktop — done.
