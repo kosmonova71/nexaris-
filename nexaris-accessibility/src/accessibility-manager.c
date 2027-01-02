@@ -410,8 +410,8 @@ void nexaris_accessibility_magnifier_set_enabled(gboolean enabled) {
  * @returns: current magnifier factor
  */
 gdouble nexaris_accessibility_magnifier_get_factor(void) {
-  static gdouble default_factor = 1.5;
-  return default_factor;
+  GSettings *settings = nexaris_accessibility_settings_ref();
+  return g_settings_get_double(settings, "magnifier-factor");
 }
 
 /* Register the magnifier integration functions for external use.
