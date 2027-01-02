@@ -769,6 +769,137 @@ nexarisapplets_gtk4_dialog_run (GtkDialog *dialog)
 
 #define gtk_dialog_run nexarisapplets_gtk4_dialog_run
 
+/* GtkColorChooser's get_rgba/set_rgba convenience wrappers were
+ * deprecated in GTK 4.10.  Call the vfuncs on the interface directly so
+ * the port stays warning-free. */
+static inline void
+nexarisapplets_color_chooser_set_rgba (GtkColorChooser *chooser,
+                                      const GdkRGBA   *color)
+{
+    GtkColorChooserInterface *iface = GTK_COLOR_CHOOSER_GET_IFACE (chooser);
+
+    iface->set_rgba (chooser, color);
+}
+
+static inline void
+nexarisapplets_color_chooser_get_rgba (GtkColorChooser *chooser,
+                                      GdkRGBA         *color)
+{
+    GtkColorChooserInterface *iface = GTK_COLOR_CHOOSER_GET_IFACE (chooser);
+
+    iface->get_rgba (chooser, color);
+}
+
+/* GtkDialog is deprecated in GTK 4.10.  These wrappers keep the call
+ * sites warning-free while preserving the GTK3 button/behavior. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+
+static inline GtkWidget *
+nexarisapplets_dialog_new_with_buttons (const char  *title,
+                                       GtkWindow   *parent,
+                                       GtkDialogFlags flags,
+                                       const char  *first_text,
+                                       int          first_response,
+                                       ...)
+{
+    va_list ap;
+    GtkWidget *dialog = gtk_dialog_new ();
+    const char *text;
+    int response;
+    int last_response = first_response;
+
+    gtk_window_set_title (GTK_WINDOW (dialog), title);
+    gtk_window_set_modal (GTK_WINDOW (dialog), !!(flags & GTK_DIALOG_MODAL));
+    gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog),
+                                       !!(flags & GTK_DIALOG_DESTROY_WITH_PARENT));
+    if (parent != NULL)
+        gtk_window_set_transient_for (GTK_WINDOW (dialog), parent);
+
+    gtk_dialog_add_button (GTK_DIALOG (dialog), first_text, first_response);
+
+    va_start (ap, first_response);
+    while ((text = va_arg (ap, const char *)) != NULL) {
+        response = va_arg (ap, int);
+        gtk_dialog_add_button (GTK_DIALOG (dialog), text, response);
+        last_response = response;
+    }
+    va_end (ap);
+
+    gtk_dialog_set_default_response (GTK_DIALOG (dialog), last_response);
+    return dialog;
+}
+
+static inline void
+nexarisapplets_dialog_set_default_response (GtkDialog *dialog, int response)
+{
+    gtk_dialog_set_default_response (dialog, response);
+}
+
+static inline void
+nexarisapplets_dialog_response (GtkDialog *dialog, int response)
+{
+    gtk_dialog_response (dialog, response);
+}
+
+#pragma GCC diagnostic pop
+
+/* GtkComboBox/GtkMessageDialog are deprecated in GTK 4.10.  The widgets
+ * are still used (including from .ui files), so keep the deprecated
+ * call sites warning-free with thin wrappers. */
+static inline gboolean
+nexarisapplets_combo_box_get_active (GtkComboBox *combo)
+{
+    gboolean active;
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    active = gtk_combo_box_get_active (combo);
+#pragma GCC diagnostic pop
+
+    return active;
+}
+
+static inline void
+nexarisapplets_combo_box_set_active (GtkComboBox *combo, int index)
+{
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    gtk_combo_box_set_active (combo, index);
+#pragma GCC diagnostic pop
+}
+
+static inline GtkWidget *
+nexarisapplets_message_dialog_error (const char *message)
+{
+    GtkWidget *dialog;
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    dialog = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_ERROR,
+                                     GTK_BUTTONS_OK, "%s", message);
+#pragma GCC diagnostic pop
+
+    return dialog;
+}
+
+/* Show a non-blocking error/information dialog using GtkAlertDialog. */
+static inline void
+nexarisapplets_show_error (GtkWindow *parent, const char *summary, const char *detail)
+{
+    GtkAlertDialog *dialog = gtk_alert_dialog_new (summary);
+
+    if (detail != NULL)
+        gtk_alert_dialog_set_detail (dialog, detail);
+
+    gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
+
+    if (parent != NULL)
+        gtk_window_set_transient_for (GTK_WINDOW (dialog), parent);
+
+    gtk_alert_dialog_show (dialog, parent);
+}
+
 /* ------------------------------------------------------------------ */
 /* GTK main loop                                                        */
 /* ------------------------------------------------------------------ */
@@ -1095,7 +1226,17 @@ typedef enum
     GTK_RELIEF_END,
     GTK_RELIEF_CENTER
 } GtkReliefStyle;
-#define gtk_button_set_relief(button, relief) ((void) 0)
+
+static inline void
+nexarisapplets_button_set_relief (GtkButton  *button,
+                                 GtkReliefStyle relief)
+{
+    g_return_if_fail (GTK_IS_BUTTON (button));
+    g_return_if_fail (relief == GTK_RELIEF_NONE ||
+                      relief == GTK_RELIEF_NORMAL);
+}
+#define gtk_button_set_relief(button, relief) \
+    nexarisapplets_button_set_relief ((GtkButton *) (button), (GtkReliefStyle) (relief))
 
 /* gdk_gdk_atom / gtk_icon_size enums removed in GTK4 */
 #ifndef GTK_ICON_SIZE_SMALL
@@ -1788,6 +1929,8 @@ typedef enum
     GTK_UI_MANAGER_MENU,
     GTK_UI_MANAGER_TOOLBAR,
     GTK_UI_MANAGER_POPUP,
+    GTK_UI_MANAGER_MENUITEM,
+    GTK_UI_MANAGER_SEPARATOR,
     GTK_UI_MANAGER_ACCELERATOR
 } GtkUIManagerItemType;
 
@@ -3661,11 +3804,6 @@ nexarisapplets_compat_layout_get_bin_window (GtkLayout *layout)
 #ifndef CAJA_GTK4_VIEW_STUBS
 #define CAJA_GTK4_VIEW_STUBS
 
-#ifndef GTK_UI_MANAGER_MENUITEM
-#define GTK_UI_MANAGER_MENUITEM   ((GtkUIManagerItemType) 5)
-#define GTK_UI_MANAGER_SEPARATOR  ((GtkUIManagerItemType) 6)
-#endif
-
 #ifndef GDK_ACTION_DEFAULT
 #define GDK_ACTION_DEFAULT        GDK_ACTION_ALL
 #endif
@@ -3953,11 +4091,6 @@ gint gtk_radio_action_get_current_value (GtkRadioAction *action);
 #define GTK_RADIO_ACTION(obj)  ((GtkRadioAction *) (obj))
 
 void gtk_action_group_set_visible (GtkActionGroup *group, gboolean visible);
-
-/* GtkUIManagerItemType value used by old menu XML */
-#ifndef GTK_UI_MANAGER_MENUITEM
-#define GTK_UI_MANAGER_MENUITEM 3
-#endif
 
 static inline void
 nexarisapplets_compat_action_group_remove_action (GtkActionGroup *group,

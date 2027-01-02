@@ -3926,14 +3926,18 @@ caja_compat_action_group_set_translation_domain (GtkActionGroup *group,
 void gtk_action_group_set_translation_domain (GtkActionGroup *group,
                                               const gchar    *domain);
 
-static inline void
-caja_compat_accel_map_add_entry (const gchar *accel_path,
-                                 guint         accel_key,
-                                 GdkModifierType accel_mods)
-{
-    (void) accel_path; (void) accel_key; (void) accel_mods;
-}
-#define gtk_accel_map_add_entry caja_compat_accel_map_add_entry
+/* GtkAccelMap was removed in GTK4.  The path->key table used by
+ * gtk_action_set_accel_path() is implemented for real in
+ * libcaja-private/caja-ui-manager-gtk4.c; persistence (save/load) and
+ * the GtkAccelMap object API remain stubs. */
+void gtk_accel_map_add_entry (const gchar    *accel_path,
+                              guint           accel_key,
+                              GdkModifierType accel_mods);
+gboolean gtk_accel_map_change_entry (const gchar    *accel_path,
+                                     guint           accel_key,
+                                     GdkModifierType accel_mods,
+                                     gboolean        replace);
+guint gtk_accel_map_lookup (const gchar *accel_path);
 
 /* GtkAccelMap was removed in GTK4. */
 typedef struct _GtkAccelMap GtkAccelMap;
@@ -3997,23 +4001,11 @@ caja_compat_accel_map_foreach_unlocked (GtkAccelMap        *accel_map,
 }
 #define gtk_accel_map_foreach_unlocked caja_compat_accel_map_foreach_unlocked
 
-static inline void
-caja_compat_accel_map_change_entry (const gchar *accel_path,
-                                    guint         accel_key,
-                                    GdkModifierType accel_mods,
-                                    gboolean       replace)
-{
-    (void) accel_path; (void) accel_key; (void) accel_mods; (void) replace;
-}
-#define gtk_accel_map_change_entry caja_compat_accel_map_change_entry
+/* gtk_accel_map_change_entry is declared above with the other real
+ * implementations. */
 
-static inline guint
-caja_compat_accel_map_lookup (const gchar *accel_path)
-{
-    (void) accel_path;
-    return 0;
-}
-#define gtk_accel_map_lookup caja_compat_accel_map_lookup
+/* gtk_accel_map_lookup is declared above with the other real
+ * implementations. */
 
 static inline void
 caja_compat_accel_map_lock (void)

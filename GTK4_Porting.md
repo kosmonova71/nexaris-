@@ -57,7 +57,7 @@ correctly under Wayfire.
 
 | Component | Build | Runtime | Wayland | Notes |
 | ----------- | ------- | --------- | --------- | ------- |
-| libNexaris-desktop | ✅ links | ✅ session | ✅ | `NexarisBG` stubs in `nexaris-gtk4-stubs.c`; `Nexarisrr` ported via upstream sources + GTK4 compat shims; `NexarisRRLabeler` ported to GTK4/Wayland via `gtk-layer-shell` |
+| libNexaris-desktop | ✅ links | ✅ session | ✅ | `nexaris-gtk4-stubs.c`: `NexarisBG` now renders wallpaper images for all placements (was solid-white placeholder), plus real `create_thumbnail`/`is_dark`/`get_image_size`; `NexarisImageMenuItem` is a GtkButton subclass emitting `activate` with a real image+label layout; `NexarisColorSelection(Dialog)`/`NexarisHSV` remain compile stubs (no callers); `Nexarisrr` ported via upstream sources + GTK4 compat shims; `NexarisRRLabeler` ported to GTK4/Wayland via `gtk-layer-shell` |
 | Nexarissession-manager | ✅ links | ✅ session | ✅ | XSMP/ICE kept (protocol libs, X11-only semantics) |
 | Nexarispanel + applets | ✅ links, zero warnings | ✅ session | ✅ | layer-shell + in-process applets; StatusNotifier watcher verified; real-item icon rendering unverified |
 | libwnck-gtk4 | ✅ links | n/a (lib) | ❌ X11-only | unused on Wayland (xfw-lite instead) |
@@ -75,7 +75,7 @@ correctly under Wayfire.
 | caja-dropbox | ✅ builds | n/a (ext) | ✅ | GTK via libcaja-extension (gtk4) |
 | Nexarisuser-share | ✅ builds, zero warnings | partial | ✅ | `flock()` singleton replaces X selection; obexpush tray icon uses shared SNI; .ui ported to 4.0 |
 | python-caja | ✅ builds | n/a (binding) | ✅ | C ext on GTK4 libcaja-extension; examples still GTK2-era (docs-only) |
-| Nexarisapplets | ✅ links | ✅ session | ✅ | GTK4 port 2026-12-06; in-process applets |
+| Nexarisapplets | ✅ links | ✅ session | ✅ | GTK4 port 2026-12-06; clean build with zero warnings; in-process applets |
 | Nexarisnotification-daemon | ✅ GTK4, installed | ✅ D-Bus lifecycle + popup | ✅ | panel applet ported to GTK4 and enabled by default |
 | mozo | ✅ GTK4, launches | ✅ Xvfb smoke | ✅ | menu editor rewritten to GTK4 (`Gtk.Popover`/`DragSource`) |
 | nexaris-accessibility | ✅ links | ✅ verified | ✅ n/a | Central accessibility manager (D-Bus `org.nexaris.Accessibility`); GSettings schema `org.nexaris.accessibility`; GTK4 settings dialog |
@@ -290,6 +290,12 @@ a Caja/GTK4 issue, separate from the compositor plugin set.
 
 The pass log lives in this section; newest entries first. Highlights:
 
+- **2026-01-01**: polish/verification pass — compat-header consolidation into
+  `nexaris-libs/gtk4-compat/` verified (9 components build+install clean);
+  headless Wayland smoke test all scenarios PASS; fixed `GtkAlertDialog`
+  misuse (`gtk_window_set_modal`/`set_transient_for` on a GObject, plus
+  printf-format safety) in ge yes, multiload, netspeed, and nexarisweather
+  applets; netspeed color callbacks no longer use uninitialized `GdkRGBA`.
 - **2026-12-29**: compositor fork default plugin policy aligned — both
   foreign-toplevel protocols plus IPC/output/lock/IME/shortcuts protocols on by
   default; eye candy, `ipc-rules`, and `wayfire-shell` moved to opt-in;

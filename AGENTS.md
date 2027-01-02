@@ -17,6 +17,13 @@
 - `nexaris-env.sh` — source to get PATH/PKG_CONFIG_PATH/XDG_* for the staged
   install in `stage/` + `local-rpms/`.
 - `test-wayland-session.sh` — boots a headless/nested Wayland test session.
+- `nexaris-libs/gtk4-compat/nexaris-gtk4-compat.h` — canonical GTK3→GTK4
+  compat shim shared by nexaris-control-center, nexaris-polkit,
+  nexaris-user-share, and nexaris-screensaver via thin per-component
+  `*-gtk4-compat.h` wrappers. **Edit the canonical file, not the
+  wrappers.** caja/applets keep their own divergent compat headers
+  (they carry GtkUIManager/GtkAction machinery the shared header
+  intentionally lacks).
 
 ## libAdapta & Theming
 

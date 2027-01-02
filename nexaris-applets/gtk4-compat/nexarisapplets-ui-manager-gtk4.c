@@ -777,17 +777,37 @@ gtk_toggle_action_get_active (GtkToggleAction *action)
 void
 gtk_radio_action_set_group (GtkRadioAction *action, GSList *group)
 {
+    GtkAction *a;
+    GSList *l;
+
     if (action == NULL)
         return;
-    GtkAction *a = GTK_ACTION (action);
+    a = GTK_ACTION (action);
     g_return_if_fail (GTK_IS_ACTION (a));
-    /* GTK3: the group list is shared/borrowed — do not free the old
-     * one here (it may be shared with sibling radio actions). */
-    a->radio_group = group;
-    /* add self to each member's group? GTK3 semantics: group is a list the
-     * action belongs to; ensure siblings know about each other. */
+    g_return_if_fail (!g_slist_find (group, a));
+
+    /* GTK3 semantics: radio_group is a single list shared by every
+     * member (the action included).  Leaving an old group shrinks the
+     * shared list for the remaining members; joining prepends the
+     * action and re-points every member at the new shared head. */
     if (a->radio_group)
-        a->radio_group = g_slist_append (a->radio_group, a);
+    {
+        a->radio_group = g_slist_remove (a->radio_group, a);
+        for (l = a->radio_group; l; l = l->next)
+            ((GtkAction *) l->data)->radio_group = a->radio_group;
+    }
+
+    a->radio_group = g_slist_prepend (group, a);
+
+    if (group)
+    {
+        for (l = a->radio_group; l; l = l->next)
+            ((GtkAction *) l->data)->radio_group = a->radio_group;
+    }
+    else
+    {
+        gtk_toggle_action_set_active (action, TRUE);
+    }
 }
 
 GSList *
@@ -974,8 +994,10 @@ gtk_action_group_add_radio_actions (GtkActionGroup *group,
     if (group == NULL)
         return;
 g_return_if_fail (GTK_IS_ACTION_GROUP (group));
-    /* GTK3: all actions created here form one radio group; the entry whose
-     * value matches @value starts active. */
+    /* GTK3: each action joins the shared radio group as it is created;
+     * gtk_radio_action_set_group/get_group keep every member pointed
+     * at the same list.  The entry matching @value starts active and
+     * accelerators go through add_action_with_accel like GTK3. */
     for (i = 0; i < n_entries; i++)
     {
         GtkAction *action = group_create_action (
@@ -984,34 +1006,16 @@ g_return_if_fail (GTK_IS_ACTION_GROUP (group));
             entries[i].tooltip, entries[i].stock_id,
             NULL, callback, user_data,
             TRUE, FALSE, entries[i].value);
-        gtk_action_group_add_action (group, action);
+
+        gtk_radio_action_set_group ((GtkRadioAction *) action, radio_group);
+        radio_group = gtk_radio_action_get_group ((GtkRadioAction *) action);
+
+        if ((gint) action->radio_value == value)
+            gtk_toggle_action_set_active ((GtkToggleAction *) action, TRUE);
+
+        gtk_action_group_add_action_with_accel (group, action,
+                                                 entries[i].accelerator);
         g_object_unref (action);
-        action = gtk_action_group_get_action (group, entries[i].name);
-        if (action)
-        {
-            GSList *l;
-            if (!radio_group)
-                radio_group = g_slist_append (radio_group, action);
-            else
-            {
-                for (l = radio_group; l; l = l->next)
-                    ((GtkAction *) l->data)->radio_group =
-                        g_slist_append (((GtkAction *) l->data)->radio_group, action);
-                action->radio_group = radio_group;
-                for (l = radio_group; l; l = l->next)
-                    ((GtkAction *) l->data)->radio_group = radio_group;
-            }
-        }
-    }
-    /* mark the action matching @value active */
-    for (i = 0; i < n_entries; i++)
-    {
-        GtkAction *action = gtk_action_group_get_action (group, entries[i].name);
-        if (action && (gint) GTK_ACTION (action)->radio_value == value)
-        {
-            GTK_ACTION (action)->is_active = TRUE;
-            action_sync_gaction (action);
-        }
     }
 }
 
@@ -1115,10 +1119,13 @@ g_return_if_fail (GTK_IS_ACTION_GROUP (group));
                 ui_manager_unregister_action (group->manager, action);
             action->group = NULL;
             group->actions = g_list_remove (group->actions, action);
-            /* Rebuild shortcuts after delisting but before the unref
-             * can free the action. */
+            /* The toolbar/menu widgets cached for this action are now
+             * stale; flag a rebuild before the unref can free it. */
             if (group->manager)
+            {
+                group->manager->dirty = TRUE;
                 ui_manager_refresh_shortcuts (group->manager);
+            }
             g_object_unref (action);
             return;
         }
@@ -1218,15 +1225,6 @@ ui_node_type_from_tag (const gchar *tag)
     if (!strcmp (tag, "placeholder")) return UI_NODE_PLACEHOLDER;
     if (!strcmp (tag, "toolitem")) return UI_NODE_TOOLITEM;
     return UI_NODE_ROOT;
-}
-
-static const gchar *
-xml_prop (xmlNode *xnode, const gchar *name)
-{
-    xmlChar *v = xmlGetProp (xnode, (const xmlChar *) name);
-    const gchar *ret = v ? (const gchar *) v : NULL;
-    /* caller must not free; xmlFree handled by keeping prop - simplify: copy */
-    return ret;
 }
 
 static UiNode *
@@ -1384,13 +1382,6 @@ gmenu_fill (GtkUIManager *manager, GMenu *menu, UiNode *parent)
     GList *l;
     for (l = parent->children; l; l = l->next)
         gmenu_append_node (manager, menu, l->data);
-}
-
-/* Find top-level node by path name under root. */
-static UiNode *
-ui_manager_top_node (GtkUIManager *manager, const gchar *name)
-{
-    return ui_node_find_child (manager->root, name);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1895,7 +1886,7 @@ gtk_ui_manager_add_ui_from_string (GtkUIManager *manager,
     if (length < 0)
         length = strlen (ui_description);
     copy = g_strndup (ui_description, length);
-    if (action_group)
+    if (action_group && action_group->manager == NULL)
         action_group->manager = manager;
     ui_parse_fragment (manager, copy, action_group, 0);
     g_free (copy);
@@ -2004,6 +1995,27 @@ gtk_ui_manager_remove_ui (GtkUIManager *manager, guint merge_id)
     }
 }
 
+/* Cached get_widget() results are raw widget pointers; drop them from
+ * the hash when the widget is finalized so a later lookup cannot hand
+ * back a dangling pointer. */
+typedef struct
+{
+    GtkUIManager *manager;  /* weak */
+    gchar        *path;
+} UiManagerCachedWidget;
+
+static void
+ui_manager_cached_widget_destroyed (gpointer data, GObject *dead)
+{
+    UiManagerCachedWidget *cached = data;
+
+    (void) dead;
+    if (cached->manager)
+        g_hash_table_remove (cached->manager->widgets, cached->path);
+    g_free (cached->path);
+    g_free (cached);
+}
+
 GtkWidget *
 gtk_ui_manager_get_widget (GtkUIManager *manager, const gchar *path)
 {
@@ -2025,7 +2037,20 @@ gtk_ui_manager_get_widget (GtkUIManager *manager, const gchar *path)
 
     widget = build_widget_for_node (manager, node);
     if (widget)
+    {
+        UiManagerCachedWidget *cached = g_new (UiManagerCachedWidget, 1);
+
+        cached->manager = manager;
+        /* The hash owns its key copy; cached->path is a second
+         * allocation so remove_all() cannot free it out from under
+         * the weak notify. */
+        cached->path = g_strdup (path);
         g_hash_table_insert (manager->widgets, g_strdup (path), widget);
+        g_object_add_weak_pointer (G_OBJECT (manager),
+                                   (gpointer *) &cached->manager);
+        g_object_weak_ref (G_OBJECT (widget),
+                           ui_manager_cached_widget_destroyed, cached);
+    }
     return widget;
 }
 
