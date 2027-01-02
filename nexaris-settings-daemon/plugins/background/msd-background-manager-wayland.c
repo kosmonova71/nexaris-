@@ -555,6 +555,45 @@ ipc_connect (void)
 
 			close (fd);
 		}
+
+		/* Some compositor builds use an IPC socket name that does not
+		 * include WAYLAND_DISPLAY verbatim. Last-resort scan, matching
+		 * the same naming filters used by the panel and shared IPC client.
+		 */
+		if (runtime != NULL) {
+			GDir *dir = g_dir_open (runtime, 0, NULL);
+			const gchar *name;
+
+			if (dir != NULL) {
+				while ((name = g_dir_read_name (dir)) != NULL) {
+					gchar *candidate_path;
+
+					if ((!g_str_has_prefix (name, "nexaris-compositor-") &&
+					     !g_str_has_prefix (name, "wayfire-")) ||
+					    !g_str_has_suffix (name, ".socket"))
+						continue;
+
+					candidate_path = g_build_filename (runtime, name, NULL);
+					fd = socket (AF_UNIX, SOCK_STREAM, 0);
+					if (fd >= 0) {
+						memset (&addr, 0, sizeof (addr));
+						addr.sun_family = AF_UNIX;
+						g_strlcpy (addr.sun_path, candidate_path,
+							   sizeof (addr.sun_path));
+
+						if (connect (fd, (struct sockaddr *) &addr,
+							     sizeof (addr)) == 0) {
+							g_free (candidate_path);
+							g_dir_close (dir);
+							return fd;
+						}
+						close (fd);
+					}
+					g_free (candidate_path);
+				}
+				g_dir_close (dir);
+			}
+		}
 		return -1;
 	}
 

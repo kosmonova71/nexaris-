@@ -167,6 +167,9 @@ Runtime feature gaps; none block the build.
 - **Wayland background fading**: repeated wallpaper changes preserve the
   current blended frame when restarting a fade, and reduced-motion settings
   finish the fade immediately instead of leaving stale timeout state.
+- **Wayland background IPC discovery**: workarea queries scan the runtime
+  directory for Nexaris/Wayfire sockets when the display-derived fallback name
+  is unavailable.
 
 ---
 
