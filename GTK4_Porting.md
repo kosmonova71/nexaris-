@@ -69,7 +69,7 @@ correctly under Wayfire.
 | libNexarisweather-gtk4 | ✅ links, zero warnings | ✅ widgets verified | ✅ | per-locale `Locations.<lang>.xml` not generated |
 | libNexariskbd-gtk4 | ✅ builds | n/a (lib) | ❌ X11-only | legacy indicator/layout UI remains X11-only; the panel now has a separate Wayfire-IPC keyboard-layout applet |
 | Nexaristerminal | ✅ links | ✅ verified | ✅ | resize-cell snapping and window-position restore are gone (inherent GTK4/Wayland limits); right-click popup translated into window coordinates, paste-confirmation dialog cleaned up on close-without-button, copied text trimmed without a clipboard round-trip race, Find dialog reference released on window close |
-| Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11 plugins gated; keyboard/mouse/wlrandr/clipboard/background have Wayland paths; global accessibility enable is wired to toolkit accessibility (runtime validation pending) |
+| Nexarissettings-daemon | ✅ builds, zero warnings | ✅ verified | ✅ | X11-only plugins are excluded from the pure-Wayland build; keyboard/mouse/wlrandr/clipboard/background have Wayland paths; global accessibility enable is wired to toolkit accessibility (runtime validation pending) |
 | caja | ✅ builds (`make` clean) | ✅ standalone 40s headless cage smoke | ✅ partial | `GtkDropTargetAsync` places-sidebar destination; interactive DnD source paths ported; GtkUIManager edge cases need verification; eject-icon scale now uses the sidebar widget scale factor instead of the removed GTK3 root window |
 | caja-actions | ✅ builds (`make` clean) | ❌ headless smoke not yet run | ❌ | GTK4 port complete: tree views→GtkListView/GListStore, GtkComboBox→GtkDropDown, assistants→GtkStack, GtkUIManager edge cases need verification; wired into install.sh (autotools) |
 | Nexariscontrol-center | ✅ builds without Marco | ✅ capplets + shell launch | ✅ wlrandr + read-only wlout | appearance, display, keybindings, keyboard, mouse, time-admin, about-me (fingerprint: GtkAssistant→GtkStack), default-applications, accessibility, network (+ common lib) are GTK4-native; keyboard layouts/models/options use xkbregistry + Wayfire IPC (keyboard drawing preview not ported); system-info dependency-gated; windows excluded (X11/marco); typing-break deleted. Startup sizing now uses the GTK4 monitor model and clamps to the available primary-monitor geometry. |
@@ -174,7 +174,10 @@ Runtime feature gaps; none block the build.
   session exports only Wayland session variables, and XSETTINGS is excluded
   from the settings-daemon plugin set because it exists only for X11/XWayland
   compatibility. Legacy source directories remain under audit and are not
-  built by the active Wayland-only targets.
+  built by the active Wayland-only targets. Session-manager XSMP/ICE server
+  support is also removed from active sources and build dependencies; D-Bus
+  session clients remain supported. Settings-daemon configuration no longer
+  probes or enables X11 libraries or XKB layout-switching support.
 - **XSettings HiDPI detection**: monitor model references are initialized and
   released correctly during scale-factor and DPI calculations.
 - **XSettings on Wayland**: when XWayland is not ready during settings-daemon

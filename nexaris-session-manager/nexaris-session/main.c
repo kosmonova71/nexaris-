@@ -49,7 +49,6 @@
 #endif
 #include "gsm-util.h"
 #include "gsm-manager.h"
-#include "gsm-xsmp-server.h"
 #include "gsm-store.h"
 
 #include "msm-gnome.h"
@@ -702,7 +701,6 @@ int main(int argc, char** argv)
 	const char* display_str;
 	GsmManager* manager;
 	GsmStore* client_store;
-	GsmXsmpServer* xsmp_server;
 	GSettings* debug_settings = NULL;
 	GSettings* accessibility_settings;
 	MdmSignalHandler* signal_handler;
@@ -846,8 +844,6 @@ int main(int argc, char** argv)
 
 	client_store = gsm_store_new();
 
-	xsmp_server = gsm_xsmp_server_new(client_store);
-
 	/* Now make sure they succeeded. (They'll call
 	 * gsm_util_init_error() if they failed.)
 	 */
@@ -879,7 +875,6 @@ int main(int argc, char** argv)
 		load_standard_apps(manager, GSM_DEFAULT_SESSION_KEY);
 	}
 
-	gsm_xsmp_server_start(xsmp_server);
 	_gsm_manager_set_renderer (manager, gl_renderer);
 	gsm_manager_start(manager);
 
@@ -889,11 +884,6 @@ int main(int argc, char** argv)
 	}
 
 	gsm_util_run_main_loop ();
-
-	if (xsmp_server != NULL)
-	{
-		g_object_unref(xsmp_server);
-	}
 
 	if (manager != NULL)
 	{

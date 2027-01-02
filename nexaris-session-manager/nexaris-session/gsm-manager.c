@@ -52,7 +52,6 @@
 #include "gsm-inhibitor.h"
 #include "gsm-presence.h"
 
-#include "gsm-xsmp-client.h"
 #include "gsm-dbus-client.h"
 
 #include "gsm-autostart-app.h"
@@ -2483,89 +2482,6 @@ _client_has_startup_id (const char *id,
         return (strcmp (startup_id_a, startup_id_b) == 0);
 }
 
-static void
-on_client_disconnected (GsmClient  *client,
-                        GsmManager *manager)
-{
-        GsmManagerPrivate *priv;
-
-        g_debug ("GsmManager: disconnect client");
-
-        priv = gsm_manager_get_instance_private (manager);
-
-        _disconnect_client (manager, client);
-        gsm_store_remove (priv->clients, gsm_client_peek_id (client));
-        if (priv->phase >= GSM_MANAGER_PHASE_QUERY_END_SESSION
-            && gsm_store_size (priv->clients) == 0) {
-                g_debug ("GsmManager: last client disconnected - exiting");
-                end_phase (manager);
-        }
-}
-
-static gboolean
-on_xsmp_client_register_request (GsmXSMPClient *client,
-                                 char         **id,
-                                 GsmManager    *manager)
-{
-        gboolean handled;
-        char    *new_id;
-        GsmApp  *app;
-        GsmManagerPrivate *priv;
-
-        handled = TRUE;
-        new_id = NULL;
-        priv = gsm_manager_get_instance_private (manager);
-
-        if (priv->phase >= GSM_MANAGER_PHASE_QUERY_END_SESSION) {
-                goto out;
-        }
-
-        if (IS_STRING_EMPTY (*id)) {
-                new_id = gsm_util_generate_startup_id ();
-        } else {
-                GsmClient *sm_client;
-
-                sm_client = (GsmClient *)gsm_store_find (priv->clients,
-                                                         (GsmStoreFunc)_client_has_startup_id,
-                                                         *id);
-                /* We can't have two clients with the same id. */
-                if (sm_client != NULL) {
-                        goto out;
-                }
-
-                new_id = g_strdup (*id);
-        }
-
-        g_debug ("GsmManager: Adding new client %s to session", new_id);
-
-        g_signal_connect (client,
-                          "disconnected",
-                          G_CALLBACK (on_client_disconnected),
-                          manager);
-
-        /* If it's a brand new client id, we just accept the client*/
-        if (IS_STRING_EMPTY (*id)) {
-                goto out;
-        }
-
-        app = find_app_for_startup_id (manager, new_id);
-        if (app != NULL) {
-                gsm_client_set_app_id (GSM_CLIENT (client), gsm_app_peek_app_id (app));
-                gsm_app_registered (app);
-                goto out;
-        }
-
-        /* app not found */
-        g_free (new_id);
-        new_id = NULL;
-
- out:
-        g_free (*id);
-        *id = new_id;
-
-        return handled;
-}
-
 static gboolean
 auto_save_is_enabled (GsmManager *manager)
 {
@@ -2733,28 +2649,6 @@ on_client_end_session_response (GsmClient  *client,
 }
 
 static void
-on_xsmp_client_logout_request (GsmXSMPClient *client,
-                               gboolean       show_dialog,
-                               GsmManager    *manager)
-{
-        GError *error;
-        int     logout_mode;
-
-        if (show_dialog) {
-                logout_mode = GSM_MANAGER_LOGOUT_MODE_NORMAL;
-        } else {
-                logout_mode = GSM_MANAGER_LOGOUT_MODE_NO_CONFIRMATION;
-        }
-
-        error = NULL;
-        gsm_manager_logout (manager, logout_mode, &error);
-        if (error != NULL) {
-                g_warning ("Unable to logout: %s", error->message);
-                g_error_free (error);
-        }
-}
-
-static void
 on_store_client_added (GsmStore   *store,
                        const char *id,
                        GsmManager *manager)
@@ -2764,18 +2658,6 @@ on_store_client_added (GsmStore   *store,
         g_debug ("GsmManager: Client added: %s", id);
 
         client = (GsmClient *)gsm_store_lookup (store, id);
-
-        /* a bit hacky */
-        if (GSM_IS_XSMP_CLIENT (client)) {
-                g_signal_connect (client,
-                                  "register-request",
-                                  G_CALLBACK (on_xsmp_client_register_request),
-                                  manager);
-                g_signal_connect (client,
-                                  "logout-request",
-                                  G_CALLBACK (on_xsmp_client_logout_request),
-                                  manager);
-        }
 
         g_signal_connect (client,
                           "end-session-response",

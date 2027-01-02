@@ -56,7 +56,6 @@ GLIB_REQUIRED_VERSION=2.58.0
 GIO_REQUIRED_VERSION=2.50.0
 GTK_REQUIRED_VERSION=4.0.0
 Nexaris_DESKTOP_REQUIRED_VERSION=1.29.0
-LIBNEXARISKBD_REQUIRED_VERSION=1.17.0
 LIBNOTIFY_REQUIRED_VERSION=0.7.0
 LIBATSPI_REQUIRED_VERSION=2.0
 LIBNEXARISMIXER_REQUIRED_VERSION=1.10.0
@@ -141,38 +140,7 @@ AM_CONDITIONAL(BUILD_WAYLAND, test "x${have_wayland}" = "xyes")
 # of the have_wayland check above.
 AM_CONDITIONAL(BUILD_WAYLAND_BG, test "x${have_wayland}" = "xyes")
 
-# ---------------------------------------------------------------------------
-# - GTK4 X11 backend
-# ---------------------------------------------------------------------------
-
-# GDK_WINDOWING_X11 is defined by GTK4's gdkconfig.h only when GTK4 itself was
-# built with the X11 backend. X11-only plugins are disabled when it is absent.
-AC_ARG_ENABLE([x11],
-  AS_HELP_STRING([--enable-x11],
-                 [build X11-only plugins and code paths (default: no; the daemon is Wayland-only unless this is enabled)]),
-  [], [enable_x11=no])
-
-AC_MSG_CHECKING([for GTK4 X11 backend])
-save_CPPFLAGS="$CPPFLAGS"
-CPPFLAGS="$CPPFLAGS $SETTINGS_PLUGIN_CFLAGS"
-AC_COMPILE_IFELSE(
-	[AC_LANG_PROGRAM(
-		[[#include <gtk/gtk.h>
-		  #ifndef GDK_WINDOWING_X11
-		  #error "GTK4 was built without the X11 backend"
-		  #endif]],
-		[[return 0;]])],
-	[have_gtk4_x11=yes],
-	[have_gtk4_x11=no])
-CPPFLAGS="$save_CPPFLAGS"
-AC_MSG_RESULT([$have_gtk4_x11])
-if test "x$enable_x11" != "xyes"; then
-  have_gtk4_x11=no
-fi
-AM_CONDITIONAL(GTK4_X11, test "x${have_gtk4_x11}" = "xyes")
-if test "x${have_gtk4_x11}" = "xyes"; then
-  AC_DEFINE([ENABLE_X11], 1, [build X11-only plugins and code paths])
-fi
+AM_CONDITIONAL([GTK4_X11], [false])
 
 PKG_CHECK_MODULES(DCONF, dconf >= 0.13.4)
 
@@ -244,68 +212,12 @@ else
 fi
 AC_SUBST(DBUS_SYS_DIR)
 
-dnl ---------------------------------------------------------------------------
-dnl - X11 stuff
-dnl ---------------------------------------------------------------------------
-
-# Like AC_CHECK_HEADERS, but it uses the already-computed -I directories.
-#
-AC_DEFUN([AC_CHECK_X_HEADERS], [
-  ac_save_CPPFLAGS="$CPPFLAGS"
-  if test \! -z "$includedir" ; then
-    CPPFLAGS="$CPPFLAGS -I$includedir"
-  fi
-  CPPFLAGS="$CPPFLAGS $X_CFLAGS"
-  AC_CHECK_HEADERS([$1],[$2],[$3],[$4])
-  CPPFLAGS="$ac_save_CPPFLAGS"])
-
-# Like AC_CHECK_LIB, but it uses the already-computed -I and -L directories.
-# Use this sparingly; it probably doesn't work very well on X programs.
-#
-AC_DEFUN([AC_CHECK_X_LIB], [
-  ac_save_CPPFLAGS="$CPPFLAGS"
-  ac_save_LDFLAGS="$LDFLAGS"
-#  ac_save_LIBS="$LIBS"
-
-  if test \! -z "$includedir" ; then
-    CPPFLAGS="$CPPFLAGS -I$includedir"
-  fi
-  # note: $X_CFLAGS includes $x_includes
-  CPPFLAGS="$CPPFLAGS $X_CFLAGS"
-
-  if test \! -z "$libdir" ; then
-    LDFLAGS="$LDFLAGS -L$libdir"
-  fi
-  # note: $X_LIBS includes $x_libraries
-  LDFLAGS="$LDFLAGS $ALL_X_LIBS"
-
-  AC_CHECK_LIB([$1], [$2], [$3], [$4], [$5])
-  CPPFLAGS="$ac_save_CPPFLAGS"
-  LDFLAGS="$ac_save_LDFLAGS"
-#  LIBS="$ac_save_LIBS"
-  ])
-
-AC_PATH_XTRA
-
-if test "x${have_gtk4_x11}" = "xyes"; then
-	ALL_X_LIBS="$X_LIBS $X_PRE_LIBS -lXext -lX11 $X_EXTRA_LIBS"
-
-	X11_LIBS="$ALL_X_LIBS"
-	AC_SUBST(X11_LIBS)
-
-	PKG_CHECK_MODULES(XINPUT, xi, [], [XINPUT_LIBS=""; XINPUT_CFLAGS=""])
-	AC_SUBST(XINPUT_LIBS)
-	AC_SUBST(XINPUT_CFLAGS)
-
-	AC_CHECK_X_HEADERS([X11/extensions/XKB.h])
-else
-	X11_LIBS=""
-	XINPUT_LIBS=""
-	XINPUT_CFLAGS=""
-	AC_SUBST(X11_LIBS)
-	AC_SUBST(XINPUT_LIBS)
-	AC_SUBST(XINPUT_CFLAGS)
-fi
+X11_LIBS=""
+XINPUT_LIBS=""
+XINPUT_CFLAGS=""
+AC_SUBST(X11_LIBS)
+AC_SUBST(XINPUT_LIBS)
+AC_SUBST(XINPUT_CFLAGS)
 
 dnl ---------------------------------------------------------------------------
 dnl - Fontconfig
@@ -317,22 +229,10 @@ dnl ---------------------------------------------------------------------------
 dnl - Keyboard plugin stuff
 dnl ---------------------------------------------------------------------------
 
-AC_ARG_ENABLE([keyboard-xkb],
-  AS_HELP_STRING([--enable-keyboard-xkb],
-                 [enable keyboard layout switching (requires a GTK4 port of libnexaris-kbd)]),
-  [], [enable_keyboard_xkb=no])
-if test "x${enable_keyboard_xkb}" = "xyes" -a "x${have_gtk4_x11}" != "xyes"; then
-	enable_keyboard_xkb=no
-fi
-AM_CONDITIONAL([ENABLE_KEYBOARD_XKB], [test "x$enable_keyboard_xkb" = "xyes"])
+AM_CONDITIONAL([ENABLE_KEYBOARD_XKB], [false])
 
-if test "x$enable_keyboard_xkb" = "xyes"; then
-  PKG_CHECK_MODULES(LIBNEXARISKBDUI, [libnexaris-kbdui >= $LIBNEXARISKBD_REQUIRED_VERSION libnexaris-kbd >= $LIBNEXARISKBD_REQUIRED_VERSION libxklavier >= 5.2])
-  AC_DEFINE([ENABLE_KEYBOARD_XKB], 1, [keyboard layout switching via libnexaris-kbd])
-else
-  LIBNEXARISKBDUI_CFLAGS=""
-  LIBNEXARISKBDUI_LIBS=""
-fi
+LIBNEXARISKBDUI_CFLAGS=""
+LIBNEXARISKBDUI_LIBS=""
 AC_SUBST(LIBNEXARISKBDUI_CFLAGS)
 AC_SUBST(LIBNEXARISKBDUI_LIBS)
 

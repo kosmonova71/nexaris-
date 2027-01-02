@@ -13,10 +13,8 @@ enabled_plugins =	\
 	typing-break	\
 	$(NULL)
 
-# X11-only plugins: key grabbing, XKB layouts, XRandR, Xresources and
-# XSETTINGS require an X11 display.  Pointer/keyboard acceleration is
-# handled through the Wayfire IPC bridge, so keyboard and mouse also
-# run on Wayland sessions.
+# Legacy X11-only plugins remain in the source distribution but are not
+# enabled in the pure-Wayland build.
 x11_plugins =		\
 	a11y-keyboard	\
 	keybindings	\
@@ -28,11 +26,7 @@ disabled_plugins =	\
 	xsettings	\
 	$(NULL)
 
-if GTK4_X11
-enabled_plugins += $(x11_plugins)
-else
 disabled_plugins += $(x11_plugins)
-endif
 
 enabled_plugins += mouse
 

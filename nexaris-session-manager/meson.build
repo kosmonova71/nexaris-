@@ -39,8 +39,6 @@ nexaris_desktop_dep = dependency('nexaris-desktop-2.0', required: true)
 dbus_glib_dep = dependency('dbus-glib-1', version: '>= 0.76', required: true)
 
 x11_dep = dependency('x11', required: false)
-sm_dep = dependency('sm', required: true)
-ice_dep = dependency('ice', required: true)
 xext_dep = dependency('xext', required: false)
 xau_dep = dependency('xau', required: false)
 xtst_dep = dependency('xtst', required: false)
@@ -188,8 +186,6 @@ nexaris_session_deps = [
     gtk_dep,
     dbus_glib_dep,
     nexaris_desktop_dep,
-    sm_dep,
-    ice_dep,
 ]
 if have_x11
     nexaris_session_deps += [x11_dep, xext_dep, xau_dep]
